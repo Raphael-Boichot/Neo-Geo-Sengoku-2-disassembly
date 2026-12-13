@@ -142,6 +142,10 @@ end
 local replay = os.getenv("REPLAY") and io.open(os.getenv("REPLAY"), "r")
 if replay then
   tries = 1
+  for _ = 1, tonumber(os.getenv("REPLAY_SKIP") or "0") do   -- with START_STATE: segments before it
+    local line = replay:read("l")
+    while line and line:sub(1, 1) == "#" do line = replay:read("l") end
+  end
   plan = function()
     local line = replay:read("l")
     while line and line:sub(1, 1) == "#" do line = replay:read("l") end

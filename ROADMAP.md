@@ -67,8 +67,10 @@ Each stage ends with a measurable result and a status line in the README. Levels
       (`$100001` bit 4). Hidden content: [docs/aes.md](docs/aes.md), [docs/hidden.md](docs/hidden.md).
 - [x] Maps: P ROM byte map ([docs/rom_map.png](docs/rom_map.png)), C ROM tile sheets (played /
       never seen), sound command map ([docs/sound.md](docs/sound.md)).
-- [ ] Reach the late areas: the bot does not clear area 1 alone. Energy-orb pickup, an
-      invincibility / credit poke for the one-credit ending (forced), states every 1,200 frames.
+- [x] Reach the late areas: the search bot (`BOT=search`, save / reload segments, two players)
+      cleared areas 1-3 with three seeds and plays area 4; a state is kept at every area; traced
+      coverage of areas 2 and 3 from those states.
+- [ ] The end of area 4, the final boss and the ending; the one-credit ending (owner: no credit lost).
 - [ ] Feed every run back to the tracer (`make missed`), regenerate, and measure: instructions
       traced / run / never run by routine.
 - [ ] Stage 1 level table in the README.
@@ -77,9 +79,9 @@ Each stage ends with a measurable result and a status line in the README. Levels
 
 Ordered by what each step unlocks per hour of work (owner's goal: a guide the community can reuse).
 
-1. **Late areas in MAME** (unlocks coverage, tiles, ROM reads and sound for areas 2-4 and the
-   ending): poke-based invincibility or area select through `$1001F6`, then the varied bot from a
-   saved state per area. Re-run the tile log and ROM-read log on those states.
+1. **Finish the game with the search bot** (ending, final boss; then a no-continue run for the
+   one-credit ending), traced coverage of every area from its state, then the tile and ROM-read
+   logs again: 4,206 non-blank tiles and 114 KB of data still unseen (2026-12-13).
 2. **L4 early: work RAM map** from an access database (every instruction touching `$100000-$10F2FF`)
    and the object struct (`OBJ_*` offsets from the spawner's block layout); this is what makes the
    source readable, and what the Game Boy Camera project regretted doing late.
