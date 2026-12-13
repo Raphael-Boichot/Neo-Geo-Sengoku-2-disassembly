@@ -69,26 +69,26 @@ loc_000192:
 	dc.b	0x88,0x51,0xCF,0xFF,0xD8,0x36,0x07,0x4E,0x75
 loc_000F72:
 	lea.l	(ram_108000).l,a5	| 000F72
-	move.b	0x7DB4(a5),d0	| 000F78
+	move.b	(BIOS_START_FLAG-A5_BASE,a5),d0	| 000F78
 	andi.w	#0x3,d0	| 000F7C
 loc_000F80:
-	move.b	d0,0x7DB4(a5)	| 000F80
+	move.b	d0,(BIOS_START_FLAG-A5_BASE,a5)	| 000F80
 	beq.w	loc_001030	| 000F84
-	tst.b	0x7DAF(a5)	| 000F88
+	tst.b	(BIOS_USER_MODE-A5_BASE,a5)	| 000F88
 	beq.w	loc_001030	| 000F8C
-	tst.b	-0x7E5E(a5)	| 000F90
+	tst.b	(ram_1001A2-A5_BASE,a5)	| 000F90
 loc_000F94:
 	beq.w	loc_001030	| 000F94
-	tst.b	-0x7E64(a5)	| 000F98
+	tst.b	(ram_10019C-A5_BASE,a5)	| 000F98
 	bne.w	loc_00103C	| 000F9C
 loc_000FA0:
-	cmpi.b	#0x1,0x7DAF(a5)	| 000FA0
+	cmpi.b	#0x1,(BIOS_USER_MODE-A5_BASE,a5)	| 000FA0
 	bne.w	loc_000FB4	| 000FA6
 loc_000FAA:
-	move.b	#0x2,0x7DAF(a5)	| 000FAA
+	move.b	#0x2,(BIOS_USER_MODE-A5_BASE,a5)	| 000FAA
 	bra.w	loc_001034	| 000FB0
 loc_000FB4:
-	move.b	-0x7E63(a5),d1	| 000FB4
+	move.b	(ram_10019D-A5_BASE,a5),d1	| 000FB4
 	eori.b	#0x3,d1	| 000FB8
 	andi.w	#0x3,d1	| 000FBC
 	and.w	d0,d1	| 000FC0
@@ -96,64 +96,64 @@ loc_000FB4:
 loc_000FC4:
 	bcc.b	loc_000FF6	| 000FC4
 loc_000FC6:
-	cmpi.b	#0x3,0x7DB6(a5)	| 000FC6
+	cmpi.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 000FC6
 loc_000FCC:
 	beq.b	loc_000FE4	| 000FCC
-	tst.b	-0x7E61(a5)	| 000FCE
+	tst.b	(ram_10019F-A5_BASE,a5)	| 000FCE
 	beq.b	loc_000FDE	| 000FD2
 loc_000FD4:
-	cmpi.b	#0x2,0x7DB6(a5)	| 000FD4
+	cmpi.b	#0x2,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 000FD4
 	bne.w	loc_000FF6	| 000FDA
 loc_000FDE:
-	tst.b	-0x7E60(a5)	| 000FDE
+	tst.b	(ram_1001A0-A5_BASE,a5)	| 000FDE
 loc_000FE2:
 	bne.b	loc_000FEA	| 000FE2
 loc_000FE4:
 	andi.w	#0x1FE,d0	| 000FE4
 	bra.b	loc_000FF6	| 000FE8
 loc_000FEA:
-	cmpi.b	#0x64,-0x7E60(a5)	| 000FEA
+	cmpi.b	#0x64,(ram_1001A0-A5_BASE,a5)	| 000FEA
 	beq.b	loc_000FF6	| 000FF0
 loc_000FF2:
-	subq.b	#0x1,-0x7E60(a5)	| 000FF2
+	subq.b	#0x1,(ram_1001A0-A5_BASE,a5)	| 000FF2
 loc_000FF6:
 	move.w	d1,ccr	| 000FF6
 	bvc.b	loc_001028	| 000FF8
-	cmpi.b	#0x3,0x7DB7(a5)	| 000FFA
+	cmpi.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 000FFA
 loc_001000:
 	beq.b	loc_001016	| 001000
 loc_001002:
-	tst.b	-0x7E61(a5)	| 001002
+	tst.b	(ram_10019F-A5_BASE,a5)	| 001002
 	beq.b	loc_001010	| 001006
 loc_001008:
-	cmpi.b	#0x2,0x7DB7(a5)	| 001008
+	cmpi.b	#0x2,(ram_10FDB7-A5_BASE,a5)	| 001008
 	bne.b	loc_001028	| 00100E
 loc_001010:
-	tst.b	-0x7E5F(a5)	| 001010
+	tst.b	(ram_1001A1-A5_BASE,a5)	| 001010
 	bne.b	loc_00101C	| 001014
 loc_001016:
 	andi.w	#0xFD,d0	| 001016
 	bra.b	loc_001028	| 00101A
 loc_00101C:
-	cmpi.b	#0x64,-0x7E5F(a5)	| 00101C
+	cmpi.b	#0x64,(ram_1001A1-A5_BASE,a5)	| 00101C
 	beq.b	loc_001028	| 001022
-	subq.b	#0x1,-0x7E5F(a5)	| 001024
+	subq.b	#0x1,(ram_1001A1-A5_BASE,a5)	| 001024
 loc_001028:
 	and.b	d1,d0	| 001028
-	move.b	d0,0x7DB4(a5)	| 00102A
+	move.b	d0,(BIOS_START_FLAG-A5_BASE,a5)	| 00102A
 	bra.b	loc_001034	| 00102E
 loc_001030:
-	clr.b	0x7DB4(a5)	| 001030
+	clr.b	(BIOS_START_FLAG-A5_BASE,a5)	| 001030
 loc_001034:
-	move.b	0x7DB4(a5),-0x7E64(a5)	| 001034
+	move.b	(BIOS_START_FLAG-A5_BASE,a5),(ram_10019C-A5_BASE,a5)	| 001034
 	rts	| 00103A
 loc_00103C:
-	clr.b	0x7DB4(a5)	| 00103C
-	move.b	#0x2,0x7DAF(a5)	| 001040
+	clr.b	(BIOS_START_FLAG-A5_BASE,a5)	| 00103C
+	move.b	#0x2,(BIOS_USER_MODE-A5_BASE,a5)	| 001040
 	rts	| 001046
 loc_001048:
-	clr.b	-0x7E64(a5)	| 001048
-	bclr.b	#0x1,-0x7FFF(a5)	| 00104C
+	clr.b	(ram_10019C-A5_BASE,a5)	| 001048
+	bclr.b	#0x1,(ram_100001-A5_BASE,a5)	| 00104C
 	rts	| 001052
 loc_001054:
 	addq.b	#0x1,(ram_10D812).l	| 001054
@@ -161,7 +161,7 @@ loc_001054:
 loc_00105C:
 	lea.l	(ram_108000).l,a5	| 00105C
 loc_001062:
-	addq.w	#0x1,-0x7F74(a5)	| 001062
+	addq.w	#0x1,(ram_10008C-A5_BASE,a5)	| 001062
 loc_001066:
 	moveq	#0x0,d0	| 001066
 loc_001068:
@@ -170,7 +170,7 @@ loc_00106E:
 	add.w	d0,d0	| 00106E
 	add.w	d0,d0	| 001070
 	movea.l	(tbl_001082,pc,d0.w),a0	| 001072
-	bclr.b	#0x1,-0x7FFF(a5)	| 001076
+	bclr.b	#0x1,(ram_100001-A5_BASE,a5)	| 001076
 loc_00107C:
 	andi.w	#0xF8FF,sr	| 00107C
 	jmp	(a0)	| 001080
@@ -182,68 +182,68 @@ tbl_001082:
 loc_001092:
 	lea.l	(ram_108000).l,a5	| 001092
 loc_001098:
-	clr.b	0x5812(a5)	| 001098
-	clr.b	0x7DAF(a5)	| 00109C
+	clr.b	(ram_10D812-A5_BASE,a5)	| 001098
+	clr.b	(BIOS_USER_MODE-A5_BASE,a5)	| 00109C
 	move.w	#0x7,(REG_IRQACK).l	| 0010A0
 loc_0010A8:
-	bclr.b	#0x7,0x7D80(a5)	| 0010A8
+	bclr.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 0010A8
 	bsr.w	sub_001E58	| 0010AE
-	clr.w	-0x8000(a5)	| 0010B2
-	clr.l	-0x7F7C(a5)	| 0010B6
-	lea.l	-0x7E64(a5),a0	| 0010BA
+	clr.w	(ram_100000-A5_BASE,a5)	| 0010B2
+	clr.l	(ram_100084-A5_BASE,a5)	| 0010B6
+	lea.l	(ram_10019C-A5_BASE,a5),a0	| 0010BA
 	move.w	#0x6FFF,d0	| 0010BE
 	moveq	#0x0,d1	| 0010C2
 loc_0010C4:
 	move.w	d1,(a0)+	| 0010C4
 	dbra	d0,loc_0010C4	| 0010C6
 	jsr	(sub_001E04,pc)	| 0010CA
-	move.b	0x7D82(a5),-0x7E61(a5)	| 0010CE
+	move.b	(BIOS_MVS_FLAG-A5_BASE,a5),(ram_10019F-A5_BASE,a5)	| 0010CE
 	bsr.w	sub_0010E8	| 0010D4
 loc_0010D8:
 	jsr	(sub_0345B2).l	| 0010D8
-	clr.w	-0x7F74(a5)	| 0010DE
+	clr.w	(ram_10008C-A5_BASE,a5)	| 0010DE
 	jmp	(SYSTEM_RETURN).l	| 0010E2
 sub_0010E8:
-	move.b	0x7D83(a5),-0x7E62(a5)	| 0010E8
+	move.b	(BIOS_COUNTRY_CODE-A5_BASE,a5),(ram_10019E-A5_BASE,a5)	| 0010E8
 loc_0010EE:
-	cmpi.b	#0x2,-0x7E62(a5)	| 0010EE
+	cmpi.b	#0x2,(ram_10019E-A5_BASE,a5)	| 0010EE
 	beq.b	loc_0010F8	| 0010F4
 	rts	| 0010F6
 loc_0010F8:
-	tst.b	0x7D92(a5)	| 0010F8
+	tst.b	(ram_10FD92-A5_BASE,a5)	| 0010F8
 	bne.b	loc_001100	| 0010FC
 	rts	| 0010FE
 loc_001100:
-	move.b	#0x3,-0x7E62(a5)	| 001100
+	move.b	#0x3,(ram_10019E-A5_BASE,a5)	| 001100
 	rts	| 001106
 loc_001108:
-	clr.b	0x7DAF(a5)	| 001108
+	clr.b	(BIOS_USER_MODE-A5_BASE,a5)	| 001108
 loc_00110C:
 	jmp	(SYSTEM_RETURN).l	| 00110C
 loc_001112:
 	move.b	#0x1,(BIOS_TITLE_MODE).l	| 001112
-	clr.w	-0x8000(a5)	| 00111A
-	andi.b	#0x7F,0x7D80(a5)	| 00111E
+	clr.w	(ram_100000-A5_BASE,a5)	| 00111A
+	andi.b	#0x7F,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 00111E
 loc_001124:
 	jsr	(sub_001E58,pc)	| 001124
 loc_001128:
-	move.b	#0x88,-0x7E6E(a5)	| 001128
-	move.l	#loc_0332A2,-0x7F70(a5)	| 00112E
+	move.b	#0x88,(ram_100192-A5_BASE,a5)	| 001128
+	move.l	#loc_0332A2,(ram_100090-A5_BASE,a5)	| 00112E
 	bra.b	loc_001168	| 001136
 loc_001138:
-	andi.b	#0x7F,0x7D80(a5)	| 001138
-	clr.w	-0x8000(a5)	| 00113E
+	andi.b	#0x7F,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 001138
+	clr.w	(ram_100000-A5_BASE,a5)	| 00113E
 	jsr	(sub_001E58,pc)	| 001142
-	move.b	#0x88,-0x7E6E(a5)	| 001146
-	bclr.b	#0x1,-0x7FFF(a5)	| 00114C
-	clr.w	-0x7E66(a5)	| 001152
+	move.b	#0x88,(ram_100192-A5_BASE,a5)	| 001146
+	bclr.b	#0x1,(ram_100001-A5_BASE,a5)	| 00114C
+	clr.w	(ram_10019A-A5_BASE,a5)	| 001152
 loc_001156:
-	addq.w	#0x1,-0x7FFE(a5)	| 001156
+	addq.w	#0x1,(ram_100002-A5_BASE,a5)	| 001156
 loc_00115A:
-	andi.w	#0x1,-0x7FFE(a5)	| 00115A
-	move.l	#loc_030C2A,-0x7F70(a5)	| 001160
+	andi.w	#0x1,(ram_100002-A5_BASE,a5)	| 00115A
+	move.l	#loc_030C2A,(ram_100090-A5_BASE,a5)	| 001160
 loc_001168:
-	lea.l	-0x7E64(a5),a0	| 001168
+	lea.l	(ram_10019C-A5_BASE,a5),a0	| 001168
 loc_00116C:
 	move.w	#0x6FFF,d0	| 00116C
 loc_001170:
@@ -252,35 +252,35 @@ loc_001172:
 	move.w	d1,(a0)+	| 001172
 	dbra	d0,loc_001172	| 001174
 loc_001178:
-	move.b	#0x1,0x7DB0(a5)	| 001178
-	move.b	#0x1,0x7DB1(a5)	| 00117E
+	move.b	#0x1,(BIOS_CREDIT_DEC1-A5_BASE,a5)	| 001178
+	move.b	#0x1,(BIOS_CREDIT_DEC2-A5_BASE,a5)	| 00117E
 	jsr	(sub_001E04,pc)	| 001184
-	clr.l	-0x7E56(a5)	| 001188
+	clr.l	(ram_1001AA-A5_BASE,a5)	| 001188
 	move.w	(REG_LSPCMODE).l,d0	| 00118C
 	andi.w	#0x8,d0	| 001192
 	beq.b	loc_0011A0	| 001196
-	move.l	#loc_003000,-0x7E56(a5)	| 001198
+	move.l	#loc_003000,(ram_1001AA-A5_BASE,a5)	| 001198
 loc_0011A0:
 	clr.w	(REG_TIMERSTOP).l	| 0011A0
 loc_0011A6:
 	bsr.w	sub_0010E8	| 0011A6
 loc_0011AA:
-	move.b	0x7D91(a5),d0	| 0011AA
+	move.b	(ram_10FD91-A5_BASE,a5),d0	| 0011AA
 	beq.b	loc_0011B4	| 0011AE
 	move.b	#0x64,d0	| 0011B0
 loc_0011B4:
-	move.b	d0,-0x7E60(a5)	| 0011B4
-	move.b	d0,-0x7E5F(a5)	| 0011B8
+	move.b	d0,(ram_1001A0-A5_BASE,a5)	| 0011B4
+	move.b	d0,(ram_1001A1-A5_BASE,a5)	| 0011B8
 loc_0011BC:
-	move.b	0x7D8A(a5),-0x7E5D(a5)	| 0011BC
+	move.b	(ram_10FD8A-A5_BASE,a5),(ram_1001A3-A5_BASE,a5)	| 0011BC
 loc_0011C2:
-	move.b	0x7D82(a5),-0x7E61(a5)	| 0011C2
+	move.b	(BIOS_MVS_FLAG-A5_BASE,a5),(ram_10019F-A5_BASE,a5)	| 0011C2
 	bne.b	loc_0011D6	| 0011C8
-	move.b	#0x4,-0x7E60(a5)	| 0011CA
-	move.b	#0x4,-0x7E5F(a5)	| 0011D0
+	move.b	#0x4,(ram_1001A0-A5_BASE,a5)	| 0011CA
+	move.b	#0x4,(ram_1001A1-A5_BASE,a5)	| 0011D0
 loc_0011D6:
-	move.b	#0x1,-0x7E5E(a5)	| 0011D6
-	lea.l	-0x5394(a5),a6	| 0011DC
+	move.b	#0x1,(ram_1001A2-A5_BASE,a5)	| 0011D6
+	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 0011DC
 	jsr	(sub_0078E8).w	| 0011E0
 loc_0011E4:
 	move.b	#0x1,0x8D(a6)	| 0011E4
@@ -290,7 +290,7 @@ loc_0011E4:
 loc_0011FA:
 	jsr	(sub_002300).w	| 0011FA
 	jsr	(sub_002340).w	| 0011FE
-	move.b	#0x1,-0x7E6D(a5)	| 001202
+	move.b	#0x1,(ram_100193-A5_BASE,a5)	| 001202
 loc_001208:
 	move.w	#0x0,(0x401FFE).l	| 001208
 loc_001210:
@@ -298,56 +298,56 @@ loc_001210:
 loc_001218:
 	move.l	#0x3AE7,d0	| 001218
 loc_00121E:
-	add.l	-0x7E56(a5),d0	| 00121E
+	add.l	(ram_1001AA-A5_BASE,a5),d0	| 00121E
 loc_001222:
 	move.l	d0,(REG_TIMERHIGH).l	| 001222
 loc_001228:
-	clr.b	0x5854(a5)	| 001228
-	clr.b	0x5855(a5)	| 00122C
-	clr.b	-0x7E5C(a5)	| 001230
-	clr.b	-0x7E6C(a5)	| 001234
-	clr.b	-0x7E6B(a5)	| 001238
-	move.w	#0x1,0x5822(a5)	| 00123C
-	move.w	#0x0,0x581E(a5)	| 001242
+	clr.b	(ram_10D854-A5_BASE,a5)	| 001228
+	clr.b	(ram_10D855-A5_BASE,a5)	| 00122C
+	clr.b	(ram_1001A4-A5_BASE,a5)	| 001230
+	clr.b	(ram_100194-A5_BASE,a5)	| 001234
+	clr.b	(ram_100195-A5_BASE,a5)	| 001238
+	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 00123C
+	move.w	#0x0,(ram_10D81E-A5_BASE,a5)	| 001242
 loc_001248:
-	move.w	#0x400,0x584C(a5)	| 001248
-	move.b	#0x0,0x582A(a5)	| 00124E
-	move.w	#0x0,0x5828(a5)	| 001254
-	move.w	#0xFFFF,-0x74A6(a5)	| 00125A
-	move.l	#ram_100B5A,-0x74AE(a5)	| 001260
+	move.w	#0x400,(ram_10D84C-A5_BASE,a5)	| 001248
+	move.b	#0x0,(ram_10D82A-A5_BASE,a5)	| 00124E
+	move.w	#0x0,(ram_10D828-A5_BASE,a5)	| 001254
+	move.w	#0xFFFF,(ram_100B5A-A5_BASE,a5)	| 00125A
+	move.l	#ram_100B5A,(ram_100B52-A5_BASE,a5)	| 001260
 loc_001268:
-	move.l	#loc_035890,0x581A(a5)	| 001268
+	move.l	#loc_035890,(ram_10D81A-A5_BASE,a5)	| 001268
 	jsr	(sub_002F52).w	| 001270
-	clr.b	0x6258(a5)	| 001274
+	clr.b	(ram_10E258-A5_BASE,a5)	| 001274
 loc_001278:
-	ori.b	#0x80,0x7D80(a5)	| 001278
-	move.b	#0x0,-0x7E6E(a5)	| 00127E
+	ori.b	#0x80,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 001278
+	move.b	#0x0,(ram_100192-A5_BASE,a5)	| 00127E
 loc_001284:
-	ori.b	#0x2,-0x7E6E(a5)	| 001284
-	clr.w	-0x7E70(a5)	| 00128A
-	clr.b	0x5F44(a5)	| 00128E
+	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 001284
+	clr.w	(ram_100190-A5_BASE,a5)	| 00128A
+	clr.b	(ram_10DF44-A5_BASE,a5)	| 00128E
 loc_001292:
-	move.l	#0x200000,0x5F40(a5)	| 001292
+	move.l	#0x200000,(ram_10DF40-A5_BASE,a5)	| 001292
 loc_00129A:
 	lea.l	(ram_108000).l,a5	| 00129A
-	tst.b	0x5812(a5)	| 0012A0
+	tst.b	(ram_10D812-A5_BASE,a5)	| 0012A0
 	beq.b	loc_0012B2	| 0012A4
 	move.w	#0x7F,d0	| 0012A6
 	jsr	(sub_00263C).w	| 0012AA
-	subq.b	#0x1,0x5812(a5)	| 0012AE
+	subq.b	#0x1,(ram_10D812-A5_BASE,a5)	| 0012AE
 loc_0012B2:
-	move.b	#0x1,0x7DB0(a5)	| 0012B2
-	move.b	#0x1,0x7DB1(a5)	| 0012B8
+	move.b	#0x1,(BIOS_CREDIT_DEC1-A5_BASE,a5)	| 0012B2
+	move.b	#0x1,(BIOS_CREDIT_DEC2-A5_BASE,a5)	| 0012B8
 	clr.b	(REG_NOSHADOW).l	| 0012BE
-	move.b	#0x1,-0x7E6D(a5)	| 0012C4
+	move.b	#0x1,(ram_100193-A5_BASE,a5)	| 0012C4
 	moveq	#0x0,d0	| 0012CA
 loc_0012CC:
 	addq.w	#0x1,d0	| 0012CC
 loc_0012CE:
-	tst.b	-0x7E6D(a5)	| 0012CE
+	tst.b	(ram_100193-A5_BASE,a5)	| 0012CE
 	bne.b	loc_0012CC	| 0012D2
 loc_0012D4:
-	move.b	-0x8000(a5),d1	| 0012D4
+	move.b	(ram_100000-A5_BASE,a5),d1	| 0012D4
 	move.w	d1,ccr	| 0012D8
 loc_0012DA:
 	bvc.b	loc_0012E4	| 0012DA
@@ -357,19 +357,19 @@ loc_0012DC:
 loc_0012E4:
 	jsr	(sub_01194A).l	| 0012E4
 	bsr.w	sub_00140E	| 0012EA
-	tst.b	-0x7E61(a5)	| 0012EE
+	tst.b	(ram_10019F-A5_BASE,a5)	| 0012EE
 	bne.b	loc_00134E	| 0012F2
-	move.b	-0x7E15(a5),d0	| 0012F4
+	move.b	(ram_1001EB-A5_BASE,a5),d0	| 0012F4
 loc_0012F8:
 	andi.w	#0xA,d0	| 0012F8
 loc_0012FC:
 	beq.b	loc_00134E	| 0012FC
-	btst.b	#0x0,-0x7FFF(a5)	| 0012FE
+	btst.b	#0x0,(ram_100001-A5_BASE,a5)	| 0012FE
 	bne.b	loc_00130E	| 001304
-	btst.b	#0x1,-0x7E6E(a5)	| 001306
+	btst.b	#0x1,(ram_100192-A5_BASE,a5)	| 001306
 	bne.b	loc_00134E	| 00130C
 loc_00130E:
-	eori.b	#0x1,-0x7E5C(a5)	| 00130E
+	eori.b	#0x1,(ram_1001A4-A5_BASE,a5)	| 00130E
 loc_001314:
 	bne.b	loc_00133C	| 001314
 	lea.l	(dat_0013FA,pc),a0	| 001316
@@ -377,7 +377,7 @@ loc_001314:
 	jsr	(sub_0027C6).w	| 00131C
 	move.w	#0x68,d0	| 001320
 	jsr	(sub_00263C).w	| 001324
-	btst.b	#0x0,-0x7FFF(a5)	| 001328
+	btst.b	#0x0,(ram_100001-A5_BASE,a5)	| 001328
 	beq.b	loc_00137E	| 00132E
 	lea.l	(dat_001FC3,pc),a0	| 001330
 loc_001334:
@@ -391,32 +391,32 @@ loc_00133C:
 	move.w	#0x68,d0	| 001346
 	jsr	(sub_00263C).w	| 00134A
 loc_00134E:
-	btst.b	#0x1,-0x7FFF(a5)	| 00134E
+	btst.b	#0x1,(ram_100001-A5_BASE,a5)	| 00134E
 	bne.w	loc_00129A	| 001354
-	btst.b	#0x0,-0x7E5C(a5)	| 001358
+	btst.b	#0x0,(ram_1001A4-A5_BASE,a5)	| 001358
 	beq.b	loc_001372	| 00135E
-	btst.b	#0x0,-0x7FFF(a5)	| 001360
+	btst.b	#0x0,(ram_100001-A5_BASE,a5)	| 001360
 	beq.w	loc_0013D6	| 001366
 	bsr.w	sub_001E68	| 00136A
 loc_00136E:
 	bra.w	loc_0013D6	| 00136E
 loc_001372:
-	tst.b	-0x8000(a5)	| 001372
+	tst.b	(ram_100000-A5_BASE,a5)	| 001372
 	bpl.b	loc_00137E	| 001376
 	clr.b	(REG_SHADOW).l	| 001378
 loc_00137E:
 	jsr	(sub_0350C2).l	| 00137E
 loc_001384:
-	lea.l	-0x7F70(a5),a6	| 001384
+	lea.l	(ram_100090-A5_BASE,a5),a6	| 001384
 loc_001388:
 	movea.l	(a6),a0	| 001388
 	jsr	(a0)	| 00138A
-	btst.b	#0x2,-0x7E6E(a5)	| 00138C
+	btst.b	#0x2,(ram_100192-A5_BASE,a5)	| 00138C
 loc_001392:
 	beq.b	loc_0013CE	| 001392
 	move.l	#ram_102E6C,d0	| 001394
 loc_00139A:
-	clr.b	0x5F45(a5)	| 00139A
+	clr.b	(ram_10DF45-A5_BASE,a5)	| 00139A
 loc_00139E:
 	movea.l	d0,a6	| 00139E
 	movea.l	(a6),a0	| 0013A0
@@ -425,15 +425,15 @@ loc_00139E:
 loc_0013A8:
 	move.l	a6,d0	| 0013A8
 	move.w	0x4(a6),d0	| 0013AA
-	addq.b	#0x1,0x5F45(a5)	| 0013AE
+	addq.b	#0x1,(ram_10DF45-A5_BASE,a5)	| 0013AE
 	cmpi.w	#0xFFFF,d0	| 0013B2
 	bne.b	loc_00139E	| 0013B6
-	move.b	-0x8000(a5),d0	| 0013B8
+	move.b	(ram_100000-A5_BASE,a5),d0	| 0013B8
 	move.w	d0,ccr	| 0013BC
 	bne.b	loc_0013CE	| 0013BE
 	moveq	#0x0,d0	| 0013C0
 loc_0013C2:
-	move.b	0x5F45(a5),d0	| 0013C2
+	move.b	(ram_10DF45-A5_BASE,a5),d0	| 0013C2
 	lea.l	(0x704B).w,a0	| 0013C6
 	jsr	(sub_002110).w	| 0013CA
 loc_0013CE:
@@ -453,9 +453,9 @@ dat_001404:
 	.ascii	"PAUSE"
 	dc.b	0xFF,0xFF
 sub_00140E:
-	move.b	-0x7E64(a5),d0	| 00140E
+	move.b	(ram_10019C-A5_BASE,a5),d0	| 00140E
 	beq.w	loc_0014C4	| 001412
-	tst.w	-0x7E70(a5)	| 001416
+	tst.w	(ram_100190-A5_BASE,a5)	| 001416
 	bmi.w	loc_0014C6	| 00141A
 	move.w	#0x401,d0	| 00141E
 	jsr	(sub_00263C).w	| 001422
@@ -465,21 +465,21 @@ sub_00140E:
 	jsr	(sub_00263C).w	| 001432
 	move.w	#0x107,d0	| 001436
 	jsr	(sub_00263C).w	| 00143A
-	clr.b	0x5F44(a5)	| 00143E
-	move.b	-0x7E64(a5),d0	| 001442
-	ori.b	#0x80,-0x7E70(a5)	| 001446
-	move.b	d0,-0x7E63(a5)	| 00144C
+	clr.b	(ram_10DF44-A5_BASE,a5)	| 00143E
+	move.b	(ram_10019C-A5_BASE,a5),d0	| 001442
+	ori.b	#0x80,(ram_100190-A5_BASE,a5)	| 001446
+	move.b	d0,(ram_10019D-A5_BASE,a5)	| 00144C
 loc_001450:
-	clr.b	-0x7E64(a5)	| 001450
+	clr.b	(ram_10019C-A5_BASE,a5)	| 001450
 loc_001454:
-	move.b	0x7D8A(a5),-0x7E5D(a5)	| 001454
-	clr.w	-0x7E0A(a5)	| 00145A
+	move.b	(ram_10FD8A-A5_BASE,a5),(ram_1001A3-A5_BASE,a5)	| 001454
+	clr.w	(ram_1001F6-A5_BASE,a5)	| 00145A
 loc_00145E:
-	move.l	#loc_031186,-0x7F70(a5)	| 00145E
-	tst.b	-0x7E61(a5)	| 001466
+	move.l	#loc_031186,(ram_100090-A5_BASE,a5)	| 00145E
+	tst.b	(ram_10019F-A5_BASE,a5)	| 001466
 loc_00146A:
 	bne.b	loc_001474	| 00146A
-	move.l	#loc_030466,-0x7F70(a5)	| 00146C
+	move.l	#loc_030466,(ram_100090-A5_BASE,a5)	| 00146C
 loc_001474:
 	move.b	d0,d1	| 001474
 loc_001476:
@@ -489,57 +489,57 @@ loc_00147A:
 loc_00147E:
 	lsr.w	#0x1,d1	| 00147E
 loc_001480:
-	move.b	d0,0x7DB6(a5)	| 001480
+	move.b	d0,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 001480
 loc_001484:
 	beq.b	loc_001496	| 001484
 loc_001486:
-	clr.w	-0x7E52(a5)	| 001486
+	clr.w	(ram_1001AE-A5_BASE,a5)	| 001486
 loc_00148A:
-	move.b	0x7D88(a5),-0x7E51(a5)	| 00148A
-	move.b	#0x3,-0x7E60(a5)	| 001490
+	move.b	(ram_10FD88-A5_BASE,a5),(ram_1001AF-A5_BASE,a5)	| 00148A
+	move.b	#0x3,(ram_1001A0-A5_BASE,a5)	| 001490
 loc_001496:
-	move.b	d1,0x7DB7(a5)	| 001496
+	move.b	d1,(ram_10FDB7-A5_BASE,a5)	| 001496
 	beq.b	loc_0014AC	| 00149A
-	clr.w	-0x7E50(a5)	| 00149C
-	move.b	0x7D88(a5),-0x7E4F(a5)	| 0014A0
-	move.b	#0x3,-0x7E5F(a5)	| 0014A6
+	clr.w	(ram_1001B0-A5_BASE,a5)	| 00149C
+	move.b	(ram_10FD88-A5_BASE,a5),(ram_1001B1-A5_BASE,a5)	| 0014A0
+	move.b	#0x3,(ram_1001A1-A5_BASE,a5)	| 0014A6
 loc_0014AC:
-	tst.b	-0x7E61(a5)	| 0014AC
+	tst.b	(ram_10019F-A5_BASE,a5)	| 0014AC
 	beq.b	loc_0014C4	| 0014B0
-	move.b	0x7D91(a5),d0	| 0014B2
+	move.b	(ram_10FD91-A5_BASE,a5),d0	| 0014B2
 	beq.b	loc_0014BC	| 0014B6
 	move.b	#0x64,d0	| 0014B8
 loc_0014BC:
-	move.b	d0,-0x7E60(a5)	| 0014BC
-	move.b	d0,-0x7E5F(a5)	| 0014C0
+	move.b	d0,(ram_1001A0-A5_BASE,a5)	| 0014BC
+	move.b	d0,(ram_1001A1-A5_BASE,a5)	| 0014C0
 loc_0014C4:
 	rts	| 0014C4
 loc_0014C6:
 	move.w	d0,ccr	| 0014C6
 	bcc.b	loc_0014F4	| 0014C8
-	ori.b	#0x1,-0x7E63(a5)	| 0014CA
-	lea.l	-0x5394(a5),a6	| 0014D0
+	ori.b	#0x1,(ram_10019D-A5_BASE,a5)	| 0014CA
+	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 0014D0
 	jsr	(sub_0078E8).w	| 0014D4
-	andi.b	#0xFE,-0x7E64(a5)	| 0014D8
+	andi.b	#0xFE,(ram_10019C-A5_BASE,a5)	| 0014D8
 loc_0014DE:
-	clr.l	-0x7E4E(a5)	| 0014DE
-	clr.w	-0x7E52(a5)	| 0014E2
-	move.b	0x7D88(a5),-0x7E51(a5)	| 0014E6
-	move.b	#0x1,0x7DB6(a5)	| 0014EC
+	clr.l	(ram_1001B2-A5_BASE,a5)	| 0014DE
+	clr.w	(ram_1001AE-A5_BASE,a5)	| 0014E2
+	move.b	(ram_10FD88-A5_BASE,a5),(ram_1001AF-A5_BASE,a5)	| 0014E6
+	move.b	#0x1,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 0014EC
 	rts	| 0014F2
 loc_0014F4:
 	move.w	d0,ccr	| 0014F4
 loc_0014F6:
 	bvc.b	loc_001526	| 0014F6
-	ori.b	#0x2,-0x7E63(a5)	| 0014F8
-	lea.l	-0x5294(a5),a6	| 0014FE
+	ori.b	#0x2,(ram_10019D-A5_BASE,a5)	| 0014F8
+	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 0014FE
 	move.b	#0x1,0x8D(a6)	| 001502
 	jsr	(sub_0078E8).w	| 001508
-	andi.b	#0xFD,-0x7E64(a5)	| 00150C
-	clr.l	-0x7E4A(a5)	| 001512
-	clr.w	-0x7E50(a5)	| 001516
-	move.b	0x7D88(a5),-0x7E4F(a5)	| 00151A
-	move.b	#0x1,0x7DB7(a5)	| 001520
+	andi.b	#0xFD,(ram_10019C-A5_BASE,a5)	| 00150C
+	clr.l	(ram_1001B6-A5_BASE,a5)	| 001512
+	clr.w	(ram_1001B0-A5_BASE,a5)	| 001516
+	move.b	(ram_10FD88-A5_BASE,a5),(ram_1001B1-A5_BASE,a5)	| 00151A
+	move.b	#0x1,(ram_10FDB7-A5_BASE,a5)	| 001520
 loc_001526:
 	rts	| 001526
 loc_001528:
@@ -550,10 +550,10 @@ loc_001536:
 	ori.w	#0x700,sr	| 001536
 	movem.l	d0-d7/a0-a6,-(a7)	| 00153A
 	lea.l	(ram_108000).l,a5	| 00153E
-	move.w	#0x4EF9,0x5814(a5)	| 001544
-	move.l	0x581A(a5),0x5816(a5)	| 00154A
+	move.w	#0x4EF9,(ram_10D814-A5_BASE,a5)	| 001544
+	move.l	(ram_10D81A-A5_BASE,a5),(ram_10D816-A5_BASE,a5)	| 00154A
 	moveq	#0x0,d0	| 001550
-	move.w	0x581E(a5),d0	| 001552
+	move.w	(ram_10D81E-A5_BASE,a5),d0	| 001552
 	lsl.l	#0x7,d0	| 001556
 loc_001558:
 	move.l	d0,d1	| 001558
@@ -562,44 +562,44 @@ loc_00155A:
 	add.l	d1,d0	| 00155C
 	move.w	#0x820,(REG_LSPCMODE).l	| 00155E
 	addi.l	#0x3AE7,d0	| 001566
-	add.l	-0x7E56(a5),d0	| 00156C
+	add.l	(ram_1001AA-A5_BASE,a5),d0	| 00156C
 	move.l	d0,(REG_TIMERHIGH).l	| 001570
-	addq.l	#0x1,-0x7F7C(a5)	| 001576
+	addq.l	#0x1,(ram_100084-A5_BASE,a5)	| 001576
 loc_00157A:
-	tst.b	-0x7E6D(a5)	| 00157A
+	tst.b	(ram_100193-A5_BASE,a5)	| 00157A
 	beq.b	loc_0015F8	| 00157E
-	move.b	-0x7E6E(a5),d0	| 001580
+	move.b	(ram_100192-A5_BASE,a5),d0	| 001580
 	bmi.b	loc_0015F8	| 001584
-	clr.b	-0x7E6D(a5)	| 001586
-	addq.l	#0x1,-0x7E6A(a5)	| 00158A
-	tst.b	-0x7E6C(a5)	| 00158E
+	clr.b	(ram_100193-A5_BASE,a5)	| 001586
+	addq.l	#0x1,(ram_100196-A5_BASE,a5)	| 00158A
+	tst.b	(ram_100194-A5_BASE,a5)	| 00158E
 	bne.b	loc_0015F8	| 001592
 	jsr	(sub_034902).l	| 001594
 	bsr.w	sub_001904	| 00159A
-	btst.b	#0x1,-0x7FFF(a5)	| 00159E
+	btst.b	#0x1,(ram_100001-A5_BASE,a5)	| 00159E
 loc_0015A4:
 	bne.b	loc_0015F8	| 0015A4
-	move.b	-0x7E5C(a5),d0	| 0015A6
-	andi.b	#0x1,-0x7E5C(a5)	| 0015AA
+	move.b	(ram_1001A4-A5_BASE,a5),d0	| 0015A6
+	andi.b	#0x1,(ram_1001A4-A5_BASE,a5)	| 0015AA
 	andi.b	#0x2,d0	| 0015B0
 loc_0015B4:
 	bne.b	loc_0015BE	| 0015B4
-	btst.b	#0x0,-0x7E5C(a5)	| 0015B6
+	btst.b	#0x0,(ram_1001A4-A5_BASE,a5)	| 0015B6
 	bne.b	loc_0015F4	| 0015BC
 loc_0015BE:
 	bsr.w	sub_00180C	| 0015BE
 	bsr.w	sub_00187C	| 0015C2
-	move.b	-0x7E6E(a5),d0	| 0015C6
+	move.b	(ram_100192-A5_BASE,a5),d0	| 0015C6
 loc_0015CA:
 	move.w	d0,ccr	| 0015CA
 	bcs.b	loc_0015E0	| 0015CC
-	lea.l	-0x74A6(a5),a0	| 0015CE
-	move.l	a0,-0x74AE(a5)	| 0015D2
+	lea.l	(ram_100B5A-A5_BASE,a5),a0	| 0015CE
+	move.l	a0,(ram_100B52-A5_BASE,a5)	| 0015D2
 	jsr	(sub_002580).w	| 0015D6
-	move.w	#0xFFFF,-0x74A6(a5)	| 0015DA
+	move.w	#0xFFFF,(ram_100B5A-A5_BASE,a5)	| 0015DA
 loc_0015E0:
 	clr.b	(REG_PALBANK0).l	| 0015E0
-	btst.b	#0x4,-0x7E6E(a5)	| 0015E6
+	btst.b	#0x4,(ram_100192-A5_BASE,a5)	| 0015E6
 	beq.b	loc_0015F4	| 0015EC
 	clr.b	(REG_PALBANK1).l	| 0015EE
 loc_0015F4:
@@ -614,12 +614,12 @@ loc_0015F8:
 	move.b	#0x0,(REG_WATCHDOG).l	| 001618
 	rte	| 001620
 sub_001622:
-	lea.l	0x578C(a5),a0	| 001622
-	move.w	0x580E(a5),d0	| 001626
+	lea.l	(ram_10D78C-A5_BASE,a5),a0	| 001622
+	move.w	(ram_10D80E-A5_BASE,a5),d0	| 001626
 	move.w	(a0,d0.w),d1	| 00162A
 	bmi.b	loc_00164C	| 00162E
-	addq.w	#0x2,0x580E(a5)	| 001630
-	andi.w	#0x7E,0x580E(a5)	| 001634
+	addq.w	#0x2,(ram_10D80E-A5_BASE,a5)	| 001630
+	andi.w	#0x7E,(ram_10D80E-A5_BASE,a5)	| 001634
 	move.b	#0xFF,(a0,d0.w)	| 00163A
 	cmpi.b	#0x1,d1	| 001640
 loc_001644:
@@ -631,20 +631,20 @@ loc_00164C:
 sub_00164E:
 	move.w	#0x800,(REG_LSPCMODE).l	| 00164E
 loc_001656:
-	move.b	0x5854(a5),d0	| 001656
+	move.b	(ram_10D854-A5_BASE,a5),d0	| 001656
 loc_00165A:
 	move.w	#0x5854,(0xFDF00000).l	| 00165A
-	move.b	d0,0x5855(a5)	| 001662
+	move.b	d0,(ram_10D855-A5_BASE,a5)	| 001662
 	beq.b	loc_001692	| 001666
-	clr.w	0x5824(a5)	| 001668
-	move.w	0x5822(a5),d0	| 00166C
+	clr.w	(ram_10D824-A5_BASE,a5)	| 001668
+	move.w	(ram_10D822-A5_BASE,a5),d0	| 00166C
 loc_001670:
 	lsl.w	#0x7,d0	| 001670
 	move.w	d0,d1	| 001672
 	add.w	d0,d0	| 001674
 loc_001676:
 	add.w	d1,d0	| 001676
-	move.w	d0,0x5820(a5)	| 001678
+	move.w	d0,(ram_10D820-A5_BASE,a5)	| 001678
 	move.w	#0x8D0,(REG_LSPCMODE).l	| 00167C
 	move.w	#0x0,(REG_TIMERHIGH).l	| 001684
 	move.w	d0,(REG_TIMERLOW).l	| 00168C
@@ -654,45 +654,45 @@ loc_001692:
 sub_00169E:
 	move.b	(REG_P1CNT).l,d0	| 00169E
 	move.b	(REG_P2CNT).l,d3	| 0016A4
-	tst.b	0x5F44(a5)	| 0016AA
+	tst.b	(ram_10DF44-A5_BASE,a5)	| 0016AA
 	beq.b	loc_0016CC	| 0016AE
-	movea.l	0x5F40(a5),a0	| 0016B0
+	movea.l	(ram_10DF40-A5_BASE,a5),a0	| 0016B0
 loc_0016B4:
-	tst.b	0x5F44(a5)	| 0016B4
+	tst.b	(ram_10DF44-A5_BASE,a5)	| 0016B4
 	bpl.b	loc_0016C4	| 0016B8
 loc_0016BA:
 	move.b	d0,(a0)+	| 0016BA
 	move.b	d3,(a0)+	| 0016BC
 loc_0016BE:
-	move.l	a0,0x5F40(a5)	| 0016BE
+	move.l	a0,(ram_10DF40-A5_BASE,a5)	| 0016BE
 	bra.b	loc_0016CC	| 0016C2
 loc_0016C4:
 	move.b	(a0)+,d0	| 0016C4
 loc_0016C6:
 	move.b	(a0)+,d3	| 0016C6
-	move.l	a0,0x5F40(a5)	| 0016C8
+	move.l	a0,(ram_10DF40-A5_BASE,a5)	| 0016C8
 loc_0016CC:
 	not.b	d0	| 0016CC
 loc_0016CE:
-	move.b	-0x7E32(a5),d1	| 0016CE
-	move.b	d0,-0x7E32(a5)	| 0016D2
+	move.b	(ram_1001CE-A5_BASE,a5),d1	| 0016CE
+	move.b	d0,(ram_1001CE-A5_BASE,a5)	| 0016D2
 loc_0016D6:
-	move.b	d1,-0x7E2F(a5)	| 0016D6
+	move.b	d1,(ram_1001D1-A5_BASE,a5)	| 0016D6
 	move.b	d1,d2	| 0016DA
 	and.b	d0,d1	| 0016DC
-	move.b	d1,-0x7E2C(a5)	| 0016DE
+	move.b	d1,(ram_1001D4-A5_BASE,a5)	| 0016DE
 loc_0016E2:
 	move.b	d2,d1	| 0016E2
 loc_0016E4:
 	eor.b	d0,d1	| 0016E4
 loc_0016E6:
 	and.b	d1,d2	| 0016E6
-	move.b	d2,-0x7E2A(a5)	| 0016E8
-	lea.l	-0x7E29(a5),a0	| 0016EC
+	move.b	d2,(ram_1001D6-A5_BASE,a5)	| 0016E8
+	lea.l	(ram_1001D7-A5_BASE,a5),a0	| 0016EC
 loc_0016F0:
 	and.b	d1,d0	| 0016F0
 loc_0016F2:
-	move.b	0x1(a0),-0x7E2B(a5)	| 0016F2
+	move.b	0x1(a0),(ram_1001D5-A5_BASE,a5)	| 0016F2
 	move.b	0x2(a0),0x1(a0)	| 0016F8
 loc_0016FE:
 	move.b	0x3(a0),0x2(a0)	| 0016FE
@@ -705,21 +705,21 @@ loc_001716:
 	move.b	d0,(a0)	| 00171A
 	move.b	d3,d0	| 00171C
 	not.b	d0	| 00171E
-	move.b	-0x7E31(a5),d1	| 001720
-	move.b	d0,-0x7E31(a5)	| 001724
-	move.b	d1,-0x7E2E(a5)	| 001728
+	move.b	(ram_1001CF-A5_BASE,a5),d1	| 001720
+	move.b	d0,(ram_1001CF-A5_BASE,a5)	| 001724
+	move.b	d1,(ram_1001D2-A5_BASE,a5)	| 001728
 	move.b	d1,d2	| 00172C
 	and.b	d0,d1	| 00172E
-	move.b	d1,-0x7E21(a5)	| 001730
+	move.b	d1,(ram_1001DF-A5_BASE,a5)	| 001730
 	move.b	d2,d1	| 001734
 	eor.b	d0,d1	| 001736
 	and.b	d1,d2	| 001738
-	move.b	d2,-0x7E1F(a5)	| 00173A
-	lea.l	-0x7E1E(a5),a0	| 00173E
+	move.b	d2,(ram_1001E1-A5_BASE,a5)	| 00173A
+	lea.l	(ram_1001E2-A5_BASE,a5),a0	| 00173E
 loc_001742:
 	and.b	d1,d0	| 001742
 loc_001744:
-	move.b	0x1(a0),-0x7E20(a5)	| 001744
+	move.b	0x1(a0),(ram_1001E0-A5_BASE,a5)	| 001744
 	move.b	0x2(a0),0x1(a0)	| 00174A
 	move.b	0x3(a0),0x2(a0)	| 001750
 	move.b	0x4(a0),0x3(a0)	| 001756
@@ -733,69 +733,69 @@ loc_00176C:
 	move.b	(REG_STATUS_B).l,d0	| 00176E
 loc_001774:
 	not.b	d0	| 001774
-	move.b	-0x7E30(a5),d1	| 001776
-	move.b	d0,-0x7E30(a5)	| 00177A
-	move.b	d1,-0x7E2D(a5)	| 00177E
+	move.b	(ram_1001D0-A5_BASE,a5),d1	| 001776
+	move.b	d0,(ram_1001D0-A5_BASE,a5)	| 00177A
+	move.b	d1,(ram_1001D3-A5_BASE,a5)	| 00177E
 	move.b	d1,d2	| 001782
 	and.b	d0,d1	| 001784
-	move.b	d1,-0x7E16(a5)	| 001786
+	move.b	d1,(ram_1001EA-A5_BASE,a5)	| 001786
 	move.b	d2,d1	| 00178A
 	eor.b	d0,d1	| 00178C
 	and.b	d1,d2	| 00178E
-	move.b	d2,-0x7E14(a5)	| 001790
+	move.b	d2,(ram_1001EC-A5_BASE,a5)	| 001790
 	and.b	d1,d0	| 001794
-	move.b	d0,-0x7E15(a5)	| 001796
-	clr.b	-0x7E13(a5)	| 00179A
-	clr.b	-0x7E12(a5)	| 00179E
-	clr.b	-0x7E11(a5)	| 0017A2
-	move.b	-0x7E63(a5),d0	| 0017A6
+	move.b	d0,(ram_1001EB-A5_BASE,a5)	| 001796
+	clr.b	(ram_1001ED-A5_BASE,a5)	| 00179A
+	clr.b	(ram_1001EE-A5_BASE,a5)	| 00179E
+	clr.b	(ram_1001EF-A5_BASE,a5)	| 0017A2
+	move.b	(ram_10019D-A5_BASE,a5),d0	| 0017A6
 	beq.b	loc_0017E0	| 0017AA
 	move.w	d0,ccr	| 0017AC
 loc_0017AE:
 	bcc.b	loc_0017C2	| 0017AE
 loc_0017B0:
-	move.b	-0x7E2C(a5),-0x7E13(a5)	| 0017B0
-	move.b	-0x7E2B(a5),-0x7E12(a5)	| 0017B6
-	move.b	-0x7E2A(a5),-0x7E11(a5)	| 0017BC
+	move.b	(ram_1001D4-A5_BASE,a5),(ram_1001ED-A5_BASE,a5)	| 0017B0
+	move.b	(ram_1001D5-A5_BASE,a5),(ram_1001EE-A5_BASE,a5)	| 0017B6
+	move.b	(ram_1001D6-A5_BASE,a5),(ram_1001EF-A5_BASE,a5)	| 0017BC
 loc_0017C2:
 	move.w	d0,ccr	| 0017C2
 	bvc.b	loc_0017DE	| 0017C4
-	move.b	-0x7E21(a5),d0	| 0017C6
+	move.b	(ram_1001DF-A5_BASE,a5),d0	| 0017C6
 loc_0017CA:
-	or.b	d0,-0x7E13(a5)	| 0017CA
+	or.b	d0,(ram_1001ED-A5_BASE,a5)	| 0017CA
 loc_0017CE:
-	move.b	-0x7E20(a5),d0	| 0017CE
+	move.b	(ram_1001E0-A5_BASE,a5),d0	| 0017CE
 loc_0017D2:
-	or.b	d0,-0x7E12(a5)	| 0017D2
-	move.b	-0x7E1F(a5),d0	| 0017D6
-	or.b	d0,-0x7E11(a5)	| 0017DA
+	or.b	d0,(ram_1001EE-A5_BASE,a5)	| 0017D2
+	move.b	(ram_1001E1-A5_BASE,a5),d0	| 0017D6
+	or.b	d0,(ram_1001EF-A5_BASE,a5)	| 0017DA
 loc_0017DE:
 	rts	| 0017DE
 loc_0017E0:
-	move.b	-0x7E2C(a5),-0x7E13(a5)	| 0017E0
-	move.b	-0x7E2B(a5),-0x7E12(a5)	| 0017E6
-	move.b	-0x7E2A(a5),-0x7E11(a5)	| 0017EC
-	move.b	-0x7E21(a5),d0	| 0017F2
-	or.b	d0,-0x7E13(a5)	| 0017F6
-	move.b	-0x7E20(a5),d0	| 0017FA
+	move.b	(ram_1001D4-A5_BASE,a5),(ram_1001ED-A5_BASE,a5)	| 0017E0
+	move.b	(ram_1001D5-A5_BASE,a5),(ram_1001EE-A5_BASE,a5)	| 0017E6
+	move.b	(ram_1001D6-A5_BASE,a5),(ram_1001EF-A5_BASE,a5)	| 0017EC
+	move.b	(ram_1001DF-A5_BASE,a5),d0	| 0017F2
+	or.b	d0,(ram_1001ED-A5_BASE,a5)	| 0017F6
+	move.b	(ram_1001E0-A5_BASE,a5),d0	| 0017FA
 loc_0017FE:
-	or.b	d0,-0x7E12(a5)	| 0017FE
-	move.b	-0x7E1F(a5),d0	| 001802
-	or.b	d0,-0x7E11(a5)	| 001806
+	or.b	d0,(ram_1001EE-A5_BASE,a5)	| 0017FE
+	move.b	(ram_1001E1-A5_BASE,a5),d0	| 001802
+	or.b	d0,(ram_1001EF-A5_BASE,a5)	| 001806
 	rts	| 00180A
 sub_00180C:
 	move.w	#0x1,(REG_VRAMMOD).l	| 00180C
 	lea.l	(REG_VRAMADDR).l,a1	| 001814
-	move.b	-0x7D7E(a5),d7	| 00181A
+	move.b	(ram_100282-A5_BASE,a5),d7	| 00181A
 	beq.w	loc_001872	| 00181E
 	move.w	d7,ccr	| 001822
 	bcc.b	loc_00184A	| 001824
-	move.w	-0x7D7A(a5),d0	| 001826
-	move.w	-0x7D7C(a5),-0x7D7A(a5)	| 00182A
-	move.w	d0,-0x7D7C(a5)	| 001830
+	move.w	(ram_100286-A5_BASE,a5),d0	| 001826
+	move.w	(ram_100284-A5_BASE,a5),(ram_100286-A5_BASE,a5)	| 00182A
+	move.w	d0,(ram_100284-A5_BASE,a5)	| 001830
 	lsr.w	#0x6,d0	| 001834
-	move.w	-0x7D78(a5),d3	| 001836
-	lea.l	-0x7768(a5),a0	| 00183A
+	move.w	(ram_100288-A5_BASE,a5),d3	| 001836
+	lea.l	(ram_100898-A5_BASE,a5),a0	| 00183A
 	move.w	d0,d2	| 00183E
 loc_001840:
 	addi.w	#0x8200,d2	| 001840
@@ -805,13 +805,13 @@ loc_00184A:
 	move.w	d7,ccr	| 00184A
 loc_00184C:
 	bvc.b	loc_001872	| 00184C
-	move.w	-0x7D70(a5),d0	| 00184E
-	move.w	-0x7D72(a5),-0x7D70(a5)	| 001852
-	move.w	d0,-0x7D72(a5)	| 001858
+	move.w	(ram_100290-A5_BASE,a5),d0	| 00184E
+	move.w	(ram_10028E-A5_BASE,a5),(ram_100290-A5_BASE,a5)	| 001852
+	move.w	d0,(ram_10028E-A5_BASE,a5)	| 001858
 loc_00185C:
 	lsr.w	#0x6,d0	| 00185C
-	move.w	-0x7D6E(a5),d3	| 00185E
-	lea.l	-0x7668(a5),a0	| 001862
+	move.w	(ram_100292-A5_BASE,a5),d3	| 00185E
+	lea.l	(ram_100998-A5_BASE,a5),a0	| 001862
 	move.w	d0,d2	| 001866
 loc_001868:
 	addi.w	#0x8200,d2	| 001868
@@ -819,20 +819,20 @@ loc_00186C:
 	move.w	d2,(a1)	| 00186C
 	bsr.w	sub_0019E4	| 00186E
 loc_001872:
-	clr.w	-0x7D74(a5)	| 001872
-	clr.w	-0x7D6A(a5)	| 001876
+	clr.w	(ram_10028C-A5_BASE,a5)	| 001872
+	clr.w	(ram_100296-A5_BASE,a5)	| 001876
 	rts	| 00187A
 sub_00187C:
 	lea.l	(REG_VRAMADDR).l,a1	| 00187C
 loc_001882:
 	move.w	#0x1,(REG_VRAMMOD).l	| 001882
-	move.b	-0x7D7E(a5),d7	| 00188A
+	move.b	(ram_100282-A5_BASE,a5),d7	| 00188A
 	beq.w	loc_001872	| 00188E
-	ori.b	#0x8,-0x7E6E(a5)	| 001892
+	ori.b	#0x8,(ram_100192-A5_BASE,a5)	| 001892
 loc_001898:
 	move.w	d7,ccr	| 001898
 	bcc.b	loc_0018CA	| 00189A
-	move.w	-0x7D7A(a5),d0	| 00189C
+	move.w	(ram_100286-A5_BASE,a5),d0	| 00189C
 loc_0018A0:
 	move.w	d0,d2	| 0018A0
 loc_0018A2:
@@ -844,12 +844,12 @@ loc_0018A8:
 loc_0018AA:
 	moveq	#0x0,d2	| 0018AA
 loc_0018AC:
-	move.w	-0x7D78(a5),d3	| 0018AC
+	move.w	(ram_100288-A5_BASE,a5),d3	| 0018AC
 	moveq	#0x0,d0	| 0018B0
 	bsr.w	sub_001BF4	| 0018B2
 	moveq	#0x0,d0	| 0018B6
 	moveq	#0xF,d1	| 0018B8
-	lea.l	-0x7768(a5),a0	| 0018BA
+	lea.l	(ram_100898-A5_BASE,a5),a0	| 0018BA
 loc_0018BE:
 	move.l	d0,(a0)+	| 0018BE
 	move.l	d0,(a0)+	| 0018C0
@@ -862,20 +862,20 @@ loc_0018CA:
 loc_0018CC:
 	bvc.b	loc_0018FC	| 0018CC
 loc_0018CE:
-	move.w	-0x7D70(a5),d0	| 0018CE
+	move.w	(ram_100290-A5_BASE,a5),d0	| 0018CE
 	move.w	d0,d2	| 0018D2
 	lsr.w	#0x6,d2	| 0018D4
 	addi.w	#0x8200,d2	| 0018D6
 loc_0018DA:
 	move.w	d2,(a1)	| 0018DA
 	moveq	#0x0,d2	| 0018DC
-	move.w	-0x7D6E(a5),d3	| 0018DE
+	move.w	(ram_100292-A5_BASE,a5),d3	| 0018DE
 	moveq	#0x0,d0	| 0018E2
 	bsr.w	sub_001BF4	| 0018E4
 loc_0018E8:
 	moveq	#0x0,d0	| 0018E8
 	moveq	#0xF,d1	| 0018EA
-	lea.l	-0x7668(a5),a0	| 0018EC
+	lea.l	(ram_100998-A5_BASE,a5),a0	| 0018EC
 loc_0018F0:
 	move.l	d0,(a0)+	| 0018F0
 	move.l	d0,(a0)+	| 0018F2
@@ -883,12 +883,12 @@ loc_0018F0:
 	move.l	d0,(a0)+	| 0018F6
 	dbra	d1,loc_0018F0	| 0018F8
 loc_0018FC:
-	andi.b	#0xF7,-0x7E6E(a5)	| 0018FC
+	andi.b	#0xF7,(ram_100192-A5_BASE,a5)	| 0018FC
 	rts	| 001902
 sub_001904:
 	move.w	#0x200,(REG_VRAMMOD).l	| 001904
 	lea.l	(REG_VRAMADDR).l,a1	| 00190C
-	lea.l	0x2E6C(a5),a3	| 001912
+	lea.l	(ram_10AE6C-A5_BASE,a5),a3	| 001912
 	moveq	#0x7,d7	| 001916
 loc_001918:
 	move.b	0x73(a3),d6	| 001918
@@ -1065,7 +1065,7 @@ tbl_001C02:
 	dc.b	0x4E,0x75
 sub_001E04:
 	move.l	#0xFF00FF00,d0	| 001E04
-	lea.l	0x578C(a5),a0	| 001E0A
+	lea.l	(ram_10D78C-A5_BASE,a5),a0	| 001E0A
 	move.l	d0,(a0)+	| 001E0E
 	move.l	d0,(a0)+	| 001E10
 	move.l	d0,(a0)+	| 001E12
@@ -1104,12 +1104,12 @@ loc_001E48:
 	move.l	d0,(a0)+	| 001E48
 	move.l	d0,(a0)+	| 001E4A
 	move.l	d0,(a0)+	| 001E4C
-	clr.w	0x580C(a5)	| 001E4E
+	clr.w	(ram_10D80C-A5_BASE,a5)	| 001E4E
 loc_001E52:
-	clr.w	0x580E(a5)	| 001E52
+	clr.w	(ram_10D80E-A5_BASE,a5)	| 001E52
 	rts	| 001E56
 sub_001E58:
-	lea.l	-0x7F70(a5),a0	| 001E58
+	lea.l	(ram_100090-A5_BASE,a5),a0	| 001E58
 loc_001E5C:
 	moveq	#0x15,d0	| 001E5C
 loc_001E5E:
@@ -1119,7 +1119,7 @@ loc_001E5E:
 loc_001E66:
 	rts	| 001E66
 sub_001E68:
-	tst.b	0x5F46(a5)	| 001E68
+	tst.b	(ram_10DF46-A5_BASE,a5)	| 001E68
 	bne.w	loc_001E8C	| 001E6C
 loc_001E70:
 	lea.l	(dat_001FA4,pc),a0	| 001E70
@@ -1127,13 +1127,13 @@ loc_001E70:
 loc_001E76:
 	jsr	(sub_002706).w	| 001E76
 loc_001E7A:
-	move.b	#0x1,0x5F46(a5)	| 001E7A
-	clr.b	0x5F47(a5)	| 001E80
+	move.b	#0x1,(ram_10DF46-A5_BASE,a5)	| 001E7A
+	clr.b	(ram_10DF47-A5_BASE,a5)	| 001E80
 loc_001E84:
-	clr.b	0x5F48(a5)	| 001E84
-	clr.b	0x5F49(a5)	| 001E88
+	clr.b	(ram_10DF48-A5_BASE,a5)	| 001E84
+	clr.b	(ram_10DF49-A5_BASE,a5)	| 001E88
 loc_001E8C:
-	move.b	-0x7E2B(a5),d0	| 001E8C
+	move.b	(ram_1001D5-A5_BASE,a5),d0	| 001E8C
 	moveq	#0x10,d1	| 001E90
 	btst.b	#0x0,d0	| 001E92
 loc_001E96:
@@ -1143,7 +1143,7 @@ loc_001E96:
 	bne.b	loc_001EA2	| 001E9E
 	moveq	#0x0,d1	| 001EA0
 loc_001EA2:
-	add.b	d1,0x5F48(a5)	| 001EA2
+	add.b	d1,(ram_10DF48-A5_BASE,a5)	| 001EA2
 loc_001EA6:
 	moveq	#0x1,d1	| 001EA6
 	btst.b	#0x3,d0	| 001EA8
@@ -1153,7 +1153,7 @@ loc_001EA6:
 	bne.b	loc_001EB8	| 001EB4
 	moveq	#0x0,d1	| 001EB6
 loc_001EB8:
-	move.b	0x5F48(a5),d2	| 001EB8
+	move.b	(ram_10DF48-A5_BASE,a5),d2	| 001EB8
 	move.b	d2,d3	| 001EBC
 	andi.w	#0xF0,d2	| 001EBE
 loc_001EC2:
@@ -1162,50 +1162,50 @@ loc_001EC2:
 loc_001EC8:
 	andi.w	#0xF,d3	| 001EC8
 	or.w	d2,d3	| 001ECC
-	move.b	d3,0x5F48(a5)	| 001ECE
+	move.b	d3,(ram_10DF48-A5_BASE,a5)	| 001ECE
 loc_001ED2:
 	btst.b	#0x5,d0	| 001ED2
 	beq.b	loc_001EE8	| 001ED6
-	addq.b	#0x1,0x5F47(a5)	| 001ED8
-	cmpi.b	#0x4,0x5F47(a5)	| 001EDC
+	addq.b	#0x1,(ram_10DF47-A5_BASE,a5)	| 001ED8
+	cmpi.b	#0x4,(ram_10DF47-A5_BASE,a5)	| 001EDC
 	bls.b	loc_001EE8	| 001EE2
 loc_001EE4:
-	clr.b	0x5F47(a5)	| 001EE4
+	clr.b	(ram_10DF47-A5_BASE,a5)	| 001EE4
 loc_001EE8:
 	btst.b	#0x4,d0	| 001EE8
 	beq.b	loc_001F12	| 001EEC
 	moveq	#0x0,d0	| 001EEE
-	move.b	0x5F47(a5),d0	| 001EF0
+	move.b	(ram_10DF47-A5_BASE,a5),d0	| 001EF0
 	lea.l	(dat_001F38,pc),a0	| 001EF4
 	move.b	(a0,d0.w),d0	| 001EF8
 	jsr	(sub_00263C).w	| 001EFC
-	cmpi.b	#0x4,0x5F47(a5)	| 001F00
+	cmpi.b	#0x4,(ram_10DF47-A5_BASE,a5)	| 001F00
 	beq.b	loc_001F12	| 001F06
 	moveq	#0x0,d0	| 001F08
-	move.b	0x5F48(a5),d0	| 001F0A
+	move.b	(ram_10DF48-A5_BASE,a5),d0	| 001F0A
 	jsr	(sub_00263C).w	| 001F0E
 loc_001F12:
 	lea.l	(dat_001F90,pc),a0	| 001F12
 	moveq	#0x0,d0	| 001F16
-	move.b	0x5F47(a5),d0	| 001F18
+	move.b	(ram_10DF47-A5_BASE,a5),d0	| 001F18
 	add.w	d0,d0	| 001F1C
 	add.w	d0,d0	| 001F1E
 	movea.l	(a0,d0.w),a0	| 001F20
 	jsr	(sub_002706).w	| 001F24
 	moveq	#0x0,d1	| 001F28
-	move.b	0x5F48(a5),d1	| 001F2A
+	move.b	(ram_10DF48-A5_BASE,a5),d1	| 001F2A
 	move.w	#0x7219,d2	| 001F2E
 	jsr	(sub_002212).w	| 001F32
 	rts	| 001F36
 dat_001F38:
 	dc.b	0x00,0x18,0x1A,0x0A,0x20,0xFF
 sub_001F3E:
-	btst.b	#0x2,-0x7FFF(a5)	| 001F3E
+	btst.b	#0x2,(ram_100001-A5_BASE,a5)	| 001F3E
 	bne.b	loc_001F48	| 001F44
 loc_001F46:
 	rts	| 001F46
 loc_001F48:
-	lea.l	0x578C(a5),a4	| 001F48
+	lea.l	(ram_10D78C-A5_BASE,a5),a4	| 001F48
 	move.w	#0x708C,d5	| 001F4C
 	moveq	#0x7,d6	| 001F50
 	moveq	#0x0,d4	| 001F52
@@ -1213,16 +1213,16 @@ loc_001F54:
 	move.w	d5,d2	| 001F54
 	moveq	#0x7,d7	| 001F56
 loc_001F58:
-	clr.b	-0x74B0(a5)	| 001F58
+	clr.b	(ram_100B50-A5_BASE,a5)	| 001F58
 loc_001F5C:
 	tst.b	(a4)+	| 001F5C
 	bmi.b	loc_001F66	| 001F5E
-	move.b	#0x4,-0x74B0(a5)	| 001F60
+	move.b	#0x4,(ram_100B50-A5_BASE,a5)	| 001F60
 loc_001F66:
-	cmp.w	0x580E(a5),d4	| 001F66
+	cmp.w	(ram_10D80E-A5_BASE,a5),d4	| 001F66
 loc_001F6A:
 	bne.b	loc_001F72	| 001F6A
-	move.b	#0x8,-0x74B0(a5)	| 001F6C
+	move.b	#0x8,(ram_100B50-A5_BASE,a5)	| 001F6C
 loc_001F72:
 	move.b	(a4)+,d1	| 001F72
 	jsr	(sub_002212).w	| 001F74
@@ -1233,7 +1233,7 @@ loc_001F7A:
 	dbra	d7,loc_001F58	| 001F80
 	addq.w	#0x1,d5	| 001F84
 	dbra	d6,loc_001F54	| 001F86
-	clr.b	-0x74B0(a5)	| 001F8A
+	clr.b	(ram_100B50-A5_BASE,a5)	| 001F8A
 	rts	| 001F8E
 dat_001F90:
 	dc.b	0x00,0x00,0x1F,0xE6,0x00,0x00,0x1F,0xF7,0x00,0x00,0x20,0x08,0x00,0x00,0x20,0x19
@@ -1325,14 +1325,14 @@ loc_0020C8:
 dat_0020CE:
 	dc.b	0xFF,0x40,0xC0,0xFF,0x80,0x70,0x90,0xFF,0x00,0x10,0xF0,0xFF,0xFF,0xFF,0xFF,0xFF
 sub_0020DE:
-	clr.b	-0x74AF(a5)	| 0020DE
+	clr.b	(ram_100B51-A5_BASE,a5)	| 0020DE
 	swap	d0	| 0020E2
 loc_0020E4:
 	jsr	(sub_0020F8,pc)	| 0020E4
 	swap	d0	| 0020E8
-	tst.b	-0x74AF(a5)	| 0020EA
+	tst.b	(ram_100B51-A5_BASE,a5)	| 0020EA
 	bne.b	sub_002128	| 0020EE
-	move.b	#0x2,-0x74AF(a5)	| 0020F0
+	move.b	#0x2,(ram_100B51-A5_BASE,a5)	| 0020F0
 loc_0020F6:
 	bra.b	sub_002128	| 0020F6
 sub_0020F8:
@@ -1345,14 +1345,14 @@ sub_0020F8:
 	swap	d4	| 00210A
 	bra.w	loc_0021B6	| 00210C
 sub_002110:
-	clr.b	-0x74AF(a5)	| 002110
+	clr.b	(ram_100B51-A5_BASE,a5)	| 002110
 	swap	d0	| 002114
 	jsr	(sub_002128,pc)	| 002116
 loc_00211A:
 	swap	d0	| 00211A
-	tst.b	-0x74AF(a5)	| 00211C
+	tst.b	(ram_100B51-A5_BASE,a5)	| 00211C
 	bne.b	sub_002128	| 002120
-	move.b	#0x2,-0x74AF(a5)	| 002122
+	move.b	#0x2,(ram_100B51-A5_BASE,a5)	| 002122
 sub_002128:
 	move.w	d0,d1	| 002128
 loc_00212A:
@@ -1370,13 +1370,13 @@ loc_002142:
 	move.w	a0,d4	| 002148
 	swap	d4	| 00214A
 loc_00214C:
-	cmpi.b	#0x1,-0x74AF(a5)	| 00214C
+	cmpi.b	#0x1,(ram_100B51-A5_BASE,a5)	| 00214C
 	beq.b	loc_002162	| 002152
 	move.w	#0x320,d4	| 002154
 loc_002158:
 	tst.w	d3	| 002158
 	beq.b	loc_00216E	| 00215A
-	move.b	#0x1,-0x74AF(a5)	| 00215C
+	move.b	#0x1,(ram_100B51-A5_BASE,a5)	| 00215C
 loc_002162:
 	move.w	#0x0,d4	| 002162
 	move.b	(a1,d3.w),d4	| 002166
@@ -1386,13 +1386,13 @@ loc_00216E:
 	move.l	d4,(REG_VRAMADDR).l	| 00216E
 	adda.w	#0x20,a0	| 002174
 	addi.l	#0x200000,d4	| 002178
-	cmpi.b	#0x1,-0x74AF(a5)	| 00217E
+	cmpi.b	#0x1,(ram_100B51-A5_BASE,a5)	| 00217E
 	beq.b	loc_002194	| 002184
 loc_002186:
 	move.w	#0x320,d4	| 002186
 	tst.w	d2	| 00218A
 	beq.b	loc_0021A0	| 00218C
-	move.b	#0x1,-0x74AF(a5)	| 00218E
+	move.b	#0x1,(ram_100B51-A5_BASE,a5)	| 00218E
 loc_002194:
 	move.w	#0x0,d4	| 002194
 loc_002198:
@@ -1402,14 +1402,14 @@ loc_0021A0:
 	move.l	d4,(REG_VRAMADDR).l	| 0021A0
 	adda.w	#0x20,a0	| 0021A6
 	addi.l	#0x200000,d4	| 0021AA
-	tst.b	-0x74AF(a5)	| 0021B0
+	tst.b	(ram_100B51-A5_BASE,a5)	| 0021B0
 loc_0021B4:
 	bne.b	loc_0021C4	| 0021B4
 loc_0021B6:
 	move.w	#0x320,d4	| 0021B6
 	tst.w	d1	| 0021BA
 	beq.b	loc_0021D0	| 0021BC
-	move.b	#0x1,-0x74AF(a5)	| 0021BE
+	move.b	#0x1,(ram_100B51-A5_BASE,a5)	| 0021BE
 loc_0021C4:
 	move.w	#0x0,d4	| 0021C4
 loc_0021C8:
@@ -1419,13 +1419,13 @@ loc_0021D0:
 	move.l	d4,(REG_VRAMADDR).l	| 0021D0
 	adda.w	#0x20,a0	| 0021D6
 	addi.l	#0x200000,d4	| 0021DA
-	tst.b	-0x74AF(a5)	| 0021E0
+	tst.b	(ram_100B51-A5_BASE,a5)	| 0021E0
 loc_0021E4:
 	bne.b	loc_0021F4	| 0021E4
 	move.w	#0x320,d4	| 0021E6
 	tst.w	d0	| 0021EA
 	beq.b	loc_002200	| 0021EC
-	move.b	#0x1,-0x74AF(a5)	| 0021EE
+	move.b	#0x1,(ram_100B51-A5_BASE,a5)	| 0021EE
 loc_0021F4:
 	move.w	#0x0,d4	| 0021F4
 loc_0021F8:
@@ -1446,7 +1446,7 @@ loc_00221C:
 	lsr.w	#0x4,d1	| 00221C
 loc_00221E:
 	moveq	#0x0,d3	| 00221E
-	move.b	-0x74B0(a5),d3	| 002220
+	move.b	(ram_100B50-A5_BASE,a5),d3	| 002220
 	andi.w	#0xF,d3	| 002224
 	ror.w	#0x4,d3	| 002228
 	addi.w	#0x300,d3	| 00222A
@@ -1500,14 +1500,14 @@ dat_0022C0:
 	dc.b	0x03,0x20,0x03,0x20,0x03,0x20,0x03,0x20,0x03,0x20,0x03,0x20,0x03,0x20,0x03,0x20
 sub_002300:
 	move.w	#0x320,d1	| 002300
-	addq.b	#0x1,-0x7E6C(a5)	| 002304
+	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 002304
 	move.w	#0x7000,d2	| 002308
 	move.w	#0x7FF,d0	| 00230C
 	bsr.w	sub_00203C	| 002310
 loc_002314:
 	bsr.w	sub_00231E	| 002314
 loc_002318:
-	subq.b	#0x1,-0x7E6C(a5)	| 002318
+	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 002318
 	rts	| 00231C
 sub_00231E:
 	move.w	#0x7000,d2	| 00231E
@@ -1523,7 +1523,7 @@ loc_00232E:
 	bsr.w	sub_002056	| 00233A
 	rts	| 00233E
 sub_002340:
-	addq.b	#0x1,-0x7E6C(a5)	| 002340
+	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 002340
 	move.w	#0x54,d2	| 002344
 	move.w	#0x17B,d0	| 002348
 	move.w	#0x0,d1	| 00234C
@@ -1539,7 +1539,7 @@ loc_00236C:
 	move.w	#0xFFF,d1	| 00236C
 	bsr.w	sub_00203C	| 002370
 	move.l	#0x8400C800,(REG_VRAMADDR).l	| 002374
-	subq.b	#0x1,-0x7E6C(a5)	| 00237E
+	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 00237E
 	rts	| 002382
 sub_002384:
 	andi.w	#0xF,d0	| 002384
@@ -1565,23 +1565,23 @@ sub_0023D4:
 loc_0023D6:
 	bra.b	loc_0023EC	| 0023D6
 sub_0023D8:
-	move.w	-0x7E08(a5),d0	| 0023D8
+	move.w	(ram_1001F8-A5_BASE,a5),d0	| 0023D8
 	move.w	d0,d1	| 0023DC
 	asr.w	#0x1,d1	| 0023DE
 loc_0023E0:
-	move.w	d1,-0x7E06(a5)	| 0023E0
-	move.w	d1,-0x7E04(a5)	| 0023E4
-	move.w	d1,-0x7E02(a5)	| 0023E8
+	move.w	d1,(ram_1001FA-A5_BASE,a5)	| 0023E0
+	move.w	d1,(ram_1001FC-A5_BASE,a5)	| 0023E4
+	move.w	d1,(ram_1001FE-A5_BASE,a5)	| 0023E8
 loc_0023EC:
-	ori.b	#0x1,-0x7E6E(a5)	| 0023EC
-	move.w	-0x7E00(a5),d1	| 0023F2
+	ori.b	#0x1,(ram_100192-A5_BASE,a5)	| 0023EC
+	move.w	(ram_100200-A5_BASE,a5),d1	| 0023F2
 	bmi.b	loc_002406	| 0023F6
 	lea.l	(dat_050000).l,a0	| 0023F8
 	add.w	d1,d1	| 0023FE
 	add.w	d1,d1	| 002400
 	movea.l	(a0,d1.w),a0	| 002402
 loc_002406:
-	movea.l	-0x74AE(a5),a1	| 002406
+	movea.l	(ram_100B52-A5_BASE,a5),a1	| 002406
 loc_00240A:
 	move.w	(a0)+,d1	| 00240A
 	move.w	d1,(a1)+	| 00240C
@@ -1600,7 +1600,7 @@ loc_002414:
 	add.w	d2,d2	| 00242A
 	or.w	d5,d2	| 00242C
 loc_00242E:
-	sub.w	-0x7E06(a5),d2	| 00242E
+	sub.w	(ram_1001FA-A5_BASE,a5),d2	| 00242E
 	bpl.b	loc_002438	| 002432
 loc_002434:
 	moveq	#0x0,d2	| 002434
@@ -1625,7 +1625,7 @@ loc_002450:
 	move.w	d7,d5	| 00245A
 	andi.w	#0x1,d5	| 00245C
 	or.w	d5,d3	| 002460
-	sub.w	-0x7E02(a5),d3	| 002462
+	sub.w	(ram_1001FE-A5_BASE,a5),d3	| 002462
 	bpl.b	loc_00246C	| 002466
 	moveq	#0x0,d3	| 002468
 	bra.b	loc_002488	| 00246A
@@ -1652,7 +1652,7 @@ loc_002498:
 	move.w	d7,d5	| 002498
 	andi.w	#0x1,d5	| 00249A
 	or.w	d5,d4	| 00249E
-	sub.w	-0x7E04(a5),d4	| 0024A0
+	sub.w	(ram_1001FC-A5_BASE,a5),d4	| 0024A0
 	bpl.b	loc_0024AA	| 0024A4
 	moveq	#0x0,d4	| 0024A6
 	bra.b	loc_0024C6	| 0024A8
@@ -1680,8 +1680,8 @@ loc_0024C6:
 	bra.w	loc_00240A	| 0024D4
 loc_0024D8:
 	subq.w	#0x2,a1	| 0024D8
-	move.l	a1,-0x74AE(a5)	| 0024DA
-	andi.b	#0xFE,-0x7E6E(a5)	| 0024DE
+	move.l	a1,(ram_100B52-A5_BASE,a5)	| 0024DA
+	andi.b	#0xFE,(ram_100192-A5_BASE,a5)	| 0024DE
 	rts	| 0024E4
 sub_0024E6:
 	tst.w	0x64(a6)	| 0024E6
@@ -1710,7 +1710,7 @@ loc_002518:
 sub_00251E:
 	movem.l	d0-d2/a0-a1,-(a7)	| 00251E
 	moveq	#0x0,d0	| 002522
-	move.b	0x5F72(a5),d0	| 002524
+	move.b	(ram_10DF72-A5_BASE,a5),d0	| 002524
 	lea.l	(loc_00253A,pc),a0	| 002528
 	move.b	(a0,d0.w),d0	| 00252C
 	bsr.w	sub_00260C	| 002530
@@ -1769,16 +1769,16 @@ loc_0025B0:
 	bra.b	loc_002586	| 0025B2
 loc_0025B4:
 	rts	| 0025B4
-	movea.l	-0x74AE(a5),a1	| 0025B6
-	ori.b	#0x1,-0x7E6E(a5)	| 0025BA
+	movea.l	(ram_100B52-A5_BASE,a5),a1	| 0025B6
+	ori.b	#0x1,(ram_100192-A5_BASE,a5)	| 0025BA
 	move.w	d0,(a1)+	| 0025C0
 loc_0025C2:
 	move.w	(a0)+,(a1)+	| 0025C2
 	bra.b	loc_0025D6	| 0025C4
 sub_0025C6:
-	movea.l	-0x74AE(a5),a1	| 0025C6
+	movea.l	(ram_100B52-A5_BASE,a5),a1	| 0025C6
 loc_0025CA:
-	ori.b	#0x1,-0x7E6E(a5)	| 0025CA
+	ori.b	#0x1,(ram_100192-A5_BASE,a5)	| 0025CA
 loc_0025D0:
 	move.w	(a0),d0	| 0025D0
 	bmi.b	loc_0025E6	| 0025D2
@@ -1794,10 +1794,10 @@ loc_0025DA:
 	move.l	(a0)+,(a1)+	| 0025E2
 	bra.b	loc_0025D0	| 0025E4
 loc_0025E6:
-	move.l	a1,-0x74AE(a5)	| 0025E6
+	move.l	a1,(ram_100B52-A5_BASE,a5)	| 0025E6
 	move.w	#0xFFFF,(a1)	| 0025EA
 loc_0025EE:
-	andi.b	#0xFE,-0x7E6E(a5)	| 0025EE
+	andi.b	#0xFE,(ram_100192-A5_BASE,a5)	| 0025EE
 loc_0025F4:
 	rts	| 0025F4
 	lea.l	(dat_040000).l,a1	| 0025F6
@@ -1820,7 +1820,7 @@ sub_00260C:
 	add.w	d2,d2	| 002618
 	add.w	d1,d2	| 00261A
 	move.w	0x50(a6),d1	| 00261C
-	sub.w	-0x7568(a5),d1	| 002620
+	sub.w	(ram_100A98-A5_BASE,a5),d1	| 002620
 loc_002624:
 	cmpi.w	#0x6E,d1	| 002624
 	ble.w	loc_002636	| 002628
@@ -1839,8 +1839,8 @@ sub_00263C:
 	swap	d0	| 002644
 	move.b	(a7),d0	| 002646
 	addq.l	#0x2,a7	| 002648
-	lea.l	0x578C(a5),a0	| 00264A
-	move.w	0x580C(a5),d1	| 00264E
+	lea.l	(ram_10D78C-A5_BASE,a5),a0	| 00264A
+	move.w	(ram_10D80C-A5_BASE,a5),d1	| 00264E
 	tst.w	d0	| 002652
 	beq.b	loc_00266E	| 002654
 	tst.b	(a0,d1.w)	| 002656
@@ -1848,10 +1848,10 @@ loc_00265A:
 	beq.b	loc_00268A	| 00265A
 	move.w	d0,(a0,d1.w)	| 00265C
 loc_002660:
-	addq.w	#0x2,0x580C(a5)	| 002660
+	addq.w	#0x2,(ram_10D80C-A5_BASE,a5)	| 002660
 loc_002664:
-	andi.w	#0x7E,0x580C(a5)	| 002664
-	move.w	0x580C(a5),d1	| 00266A
+	andi.w	#0x7E,(ram_10D80C-A5_BASE,a5)	| 002664
+	move.w	(ram_10D80C-A5_BASE,a5),d1	| 00266A
 loc_00266E:
 	swap	d0	| 00266E
 	tst.w	d0	| 002670
@@ -1859,8 +1859,8 @@ loc_00266E:
 	tst.b	(a0,d1.w)	| 002674
 	beq.b	loc_00268A	| 002678
 	move.w	d0,(a0,d1.w)	| 00267A
-	addq.w	#0x2,0x580C(a5)	| 00267E
-	andi.w	#0x7E,0x580C(a5)	| 002682
+	addq.w	#0x2,(ram_10D80C-A5_BASE,a5)	| 00267E
+	andi.w	#0x7E,(ram_10D80C-A5_BASE,a5)	| 002682
 	moveq	#0x0,d0	| 002688
 loc_00268A:
 	rts	| 00268A
@@ -1953,18 +1953,18 @@ loc_002714:
 loc_002716:
 	clr.b	d0	| 002716
 loc_002718:
-	move.w	d2,0x5F4A(a5)	| 002718
-	move.w	d0,0x5F4C(a5)	| 00271C
+	move.w	d2,(ram_10DF4A-A5_BASE,a5)	| 002718
+	move.w	d0,(ram_10DF4C-A5_BASE,a5)	| 00271C
 loc_002720:
 	moveq	#0x0,d1	| 002720
 loc_002722:
 	move.b	(a0)+,d1	| 002722
 	cmpi.b	#0xD,d1	| 002724
 	bne.b	loc_002736	| 002728
-	move.w	0x5F4A(a5),d2	| 00272A
+	move.w	(ram_10DF4A-A5_BASE,a5),d2	| 00272A
 	addq.w	#0x1,d2	| 00272E
 loc_002730:
-	move.w	0x5F4C(a5),d0	| 002730
+	move.w	(ram_10DF4C-A5_BASE,a5),d0	| 002730
 	bra.b	loc_002718	| 002734
 loc_002736:
 	cmpi.b	#0xFE,d1	| 002736
@@ -1985,7 +1985,7 @@ sub_002758:
 	lea.l	(dat_054060).l,a0	| 002758
 	moveq	#0x0,d1	| 00275E
 loc_002760:
-	move.b	-0x7E62(a5),d1	| 002760
+	move.b	(ram_10019E-A5_BASE,a5),d1	| 002760
 	add.w	d1,d1	| 002764
 	add.w	d1,d1	| 002766
 	movea.l	(a0,d1.w),a0	| 002768
@@ -2004,7 +2004,7 @@ loc_002778:
 sub_00277A:
 	lea.l	(dat_054060).l,a0	| 00277A
 	moveq	#0x0,d1	| 002780
-	move.b	-0x7E62(a5),d1	| 002782
+	move.b	(ram_10019E-A5_BASE,a5),d1	| 002782
 	add.w	d1,d1	| 002786
 	add.w	d1,d1	| 002788
 	movea.l	(a0,d1.w),a0	| 00278A
@@ -2094,8 +2094,8 @@ loc_00282E:
 loc_002844:
 	rts	| 002844
 sub_002846:
-	move.w	-0x7E66(a5),d0	| 002846
-	addq.w	#0x1,-0x7E66(a5)	| 00284A
+	move.w	(ram_10019A-A5_BASE,a5),d0	| 002846
+	addq.w	#0x1,(ram_10019A-A5_BASE,a5)	| 00284A
 	lea.l	(0xC04200).l,a0	| 00284E
 	andi.w	#0xFF,d0	| 002854
 loc_002858:
@@ -2105,7 +2105,7 @@ loc_00285C:
 loc_00285E:
 	rts	| 00285E
 sub_002860:
-	lea.l	-0x5194(a5),a0	| 002860
+	lea.l	(ram_102E6C-A5_BASE,a5),a0	| 002860
 	move.l	#loc_00285E,(a0)	| 002864
 	move.l	#ram_102F6C,d0	| 00286A
 loc_002870:
@@ -2120,26 +2120,26 @@ loc_002874:
 	move.w	#0xFFFF,0x108(a0)	| 002896
 	move.l	#ram_10306C,d0	| 00289C
 	move.w	#0x7D,d1	| 0028A2
-	lea.l	-0x5496(a5),a0	| 0028A6
+	lea.l	(ram_102B6A-A5_BASE,a5),a0	| 0028A6
 loc_0028AA:
 	move.w	d0,(a0)+	| 0028AA
 loc_0028AC:
 	addi.w	#0x100,d0	| 0028AC
 	dbra	d1,loc_0028AA	| 0028B0
-	move.b	#0x0,-0x5396(a5)	| 0028B4
-	move.b	#0xFC,-0x5395(a5)	| 0028BA
+	move.b	#0x0,(ram_102C6A-A5_BASE,a5)	| 0028B4
+	move.b	#0xFC,(ram_102C6B-A5_BASE,a5)	| 0028BA
 	rts	| 0028C0
 sub_0028C2:
 	moveq	#0x0,d7	| 0028C2
-	move.b	-0x5396(a5),d7	| 0028C4
+	move.b	(ram_102C6A-A5_BASE,a5),d7	| 0028C4
 	addq.b	#0x2,d7	| 0028C8
-	cmp.b	-0x5395(a5),d7	| 0028CA
+	cmp.b	(ram_102C6B-A5_BASE,a5),d7	| 0028CA
 loc_0028CE:
 	beq.b	loc_002926	| 0028CE
-	move.b	d7,-0x5396(a5)	| 0028D0
+	move.b	d7,(ram_102C6A-A5_BASE,a5)	| 0028D0
 loc_0028D4:
 	subq.b	#0x2,d7	| 0028D4
-	lea.l	-0x5496(a5),a1	| 0028D6
+	lea.l	(ram_102B6A-A5_BASE,a5),a1	| 0028D6
 	move.l	d0,-(a7)	| 0028DA
 	moveq	#0x0,d0	| 0028DC
 loc_0028DE:
@@ -2150,7 +2150,7 @@ loc_0028DE:
 	move.l	(a7)+,d0	| 0028EE
 	move.l	a0,(a1)	| 0028F0
 	move.w	d0,0x8(a1)	| 0028F2
-	lea.l	-0x5194(a5),a0	| 0028F6
+	lea.l	(ram_102E6C-A5_BASE,a5),a0	| 0028F6
 loc_0028FA:
 	move.l	a0,d7	| 0028FA
 loc_0028FC:
@@ -2175,11 +2175,11 @@ loc_002926:
 sub_00292C:
 	cmpi.w	#0xFFFF,0x6(a6)	| 00292C
 	beq.b	loc_002990	| 002932
-	lea.l	-0x5496(a5),a0	| 002934
-	move.b	-0x5395(a5),d0	| 002938
+	lea.l	(ram_102B6A-A5_BASE,a5),a0	| 002934
+	move.b	(ram_102C6B-A5_BASE,a5),d0	| 002938
 	andi.w	#0xFF,d0	| 00293C
 loc_002940:
-	addq.b	#0x2,-0x5395(a5)	| 002940
+	addq.b	#0x2,(ram_102C6B-A5_BASE,a5)	| 002940
 	move.w	a6,(a0,d0.w)	| 002944
 	move.l	#0x100000,d0	| 002948
 	move.w	0x6(a6),d0	| 00294E
@@ -2531,44 +2531,44 @@ loc_002D00:
 sub_002D02:
 	move.w	0x54(a6),d0	| 002D02
 	sub.w	0x24(a6),d0	| 002D06
-	sub.w	-0x7566(a5),d0	| 002D0A
-	add.w	-0x7558(a5),d0	| 002D0E
+	sub.w	(ram_100A9A-A5_BASE,a5),d0	| 002D0A
+	add.w	(ram_100AA8-A5_BASE,a5),d0	| 002D0E
 	addi.w	#0x10,d0	| 002D12
 	move.w	d0,0x16(a6)	| 002D16
 loc_002D1A:
 	move.w	0x50(a6),d0	| 002D1A
-	sub.w	-0x7568(a5),d0	| 002D1E
-	add.w	-0x755C(a5),d0	| 002D22
+	sub.w	(ram_100A98-A5_BASE,a5),d0	| 002D1E
+	add.w	(ram_100AA4-A5_BASE,a5),d0	| 002D22
 	move.w	d0,0x14(a6)	| 002D26
 	rts	| 002D2A
 sub_002D2C:
 	move.w	0x54(a6),d0	| 002D2C
 	sub.w	0x24(a6),d0	| 002D30
 loc_002D34:
-	sub.w	0x2EC0(a5),d0	| 002D34
-	sub.w	0x2E86(a5),d0	| 002D38
+	sub.w	(ram_10AEC0-A5_BASE,a5),d0	| 002D34
+	sub.w	(ram_10AE86-A5_BASE,a5),d0	| 002D38
 	addi.w	#0x10,d0	| 002D3C
 loc_002D40:
 	move.w	d0,0x16(a6)	| 002D40
 	move.w	0x50(a6),d0	| 002D44
 loc_002D48:
-	sub.w	0x2EBC(a5),d0	| 002D48
+	sub.w	(ram_10AEBC-A5_BASE,a5),d0	| 002D48
 loc_002D4C:
-	sub.w	0x2E84(a5),d0	| 002D4C
+	sub.w	(ram_10AE84-A5_BASE,a5),d0	| 002D4C
 	move.w	d0,0x14(a6)	| 002D50
 	rts	| 002D54
 	move.w	0x54(a6),d0	| 002D56
 	sub.w	0x24(a6),d0	| 002D5A
-	sub.w	0x2FC0(a5),d0	| 002D5E
+	sub.w	(ram_10AFC0-A5_BASE,a5),d0	| 002D5E
 loc_002D62:
-	sub.w	0x2F86(a5),d0	| 002D62
+	sub.w	(ram_10AF86-A5_BASE,a5),d0	| 002D62
 	addi.w	#0x10,d0	| 002D66
 	move.w	d0,0x16(a6)	| 002D6A
 	move.w	0x50(a6),d0	| 002D6E
 loc_002D72:
-	sub.w	0x2FBC(a5),d0	| 002D72
+	sub.w	(ram_10AFBC-A5_BASE,a5),d0	| 002D72
 loc_002D76:
-	sub.w	0x2F84(a5),d0	| 002D76
+	sub.w	(ram_10AF84-A5_BASE,a5),d0	| 002D76
 loc_002D7A:
 	move.w	d0,0x14(a6)	| 002D7A
 	rts	| 002D7E
@@ -2765,7 +2765,7 @@ loc_002F4A:
 	move.w	(a0,d0.w),0x12(a6)	| 002F4A
 	rts	| 002F50
 sub_002F52:
-	lea.l	-0x7D68(a5),a0	| 002F52
+	lea.l	(ram_100298-A5_BASE,a5),a0	| 002F52
 	moveq	#0x0,d0	| 002F56
 	moveq	#0x2F,d1	| 002F58
 loc_002F5A:
@@ -2778,16 +2778,16 @@ loc_002F5A:
 	move.l	d0,(a0)+	| 002F66
 	move.l	d0,(a0)+	| 002F68
 	dbra	d1,loc_002F5A	| 002F6A
-	move.l	#ram_10B66C,0x5F62(a5)	| 002F6E
-	move.l	#loc_00FFFE,0x5F5E(a5)	| 002F76
-	clr.w	0x5F5A(a5)	| 002F7E
+	move.l	#ram_10B66C,(ram_10DF62-A5_BASE,a5)	| 002F6E
+	move.l	#loc_00FFFE,(ram_10DF5E-A5_BASE,a5)	| 002F76
+	clr.w	(ram_10DF5A-A5_BASE,a5)	| 002F7E
 	rts	| 002F82
 sub_002F84:
-	addq.b	#0x1,-0x7E6C(a5)	| 002F84
-	tst.w	0x5F5A(a5)	| 002F88
+	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 002F84
+	tst.w	(ram_10DF5A-A5_BASE,a5)	| 002F88
 	beq.w	loc_00301A	| 002F8C
-	lea.l	-0x7D68(a5),a4	| 002F90
-	adda.l	0x5F5E(a5),a4	| 002F94
+	lea.l	(ram_100298-A5_BASE,a5),a4	| 002F90
+	adda.l	(ram_10DF5E-A5_BASE,a5),a4	| 002F94
 loc_002F98:
 	moveq	#0x0,d0	| 002F98
 	move.w	(a4)+,d0	| 002F9A
@@ -2798,10 +2798,10 @@ loc_002F9C:
 	adda.l	d0,a6	| 002FAA
 	move.l	a4,-(a7)	| 002FAC
 	clr.b	(a6)	| 002FAE
-	move.b	-0x74C2(a5),d0	| 002FB0
+	move.b	(ram_100B3E-A5_BASE,a5),d0	| 002FB0
 	move.w	d0,ccr	| 002FB4
 	bcs.b	loc_00300A	| 002FB6
-	cmpi.b	#0x2,0x5F73(a5)	| 002FB8
+	cmpi.b	#0x2,(ram_10DF73-A5_BASE,a5)	| 002FB8
 	beq.b	loc_00300A	| 002FBE
 	tst.w	0x24(a6)	| 002FC0
 	ble.b	loc_00300A	| 002FC4
@@ -2809,11 +2809,11 @@ loc_002F9C:
 	beq.b	loc_00300A	| 002FCC
 	move.w	a6,-(a7)	| 002FCE
 	move.b	(a7)+,d0	| 002FD0
-	add.w	-0x7E68(a5),d0	| 002FD2
+	add.w	(ram_100198-A5_BASE,a5),d0	| 002FD2
 	andi.w	#0x1,d0	| 002FD6
 	beq.b	loc_00300A	| 002FDA
 	movea.l	a6,a1	| 002FDC
-	lea.l	0x566C(a5),a0	| 002FDE
+	lea.l	(ram_10D66C-A5_BASE,a5),a0	| 002FDE
 	move.w	0x16(a1),d0	| 002FE2
 	add.w	0x24(a1),d0	| 002FE6
 	move.w	d0,0x16(a0)	| 002FEA
@@ -2830,13 +2830,13 @@ loc_00300A:
 	movea.l	0x38(a6),a0	| 00300A
 	jsr	(a0)	| 00300E
 	movea.l	(a7)+,a4	| 003010
-	subq.w	#0x1,0x5F5A(a5)	| 003012
+	subq.w	#0x1,(ram_10DF5A-A5_BASE,a5)	| 003012
 	bne.w	loc_002F98	| 003016
 loc_00301A:
-	move.l	#ram_10B66C,0x5F62(a5)	| 00301A
-	move.l	#loc_00FFFE,0x5F5E(a5)	| 003022
-	subq.b	#0x1,-0x7E6C(a5)	| 00302A
-	clr.w	0x5F5C(a5)	| 00302E
+	move.l	#ram_10B66C,(ram_10DF62-A5_BASE,a5)	| 00301A
+	move.l	#loc_00FFFE,(ram_10DF5E-A5_BASE,a5)	| 003022
+	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 00302A
+	clr.w	(ram_10DF5C-A5_BASE,a5)	| 00302E
 	rts	| 003032
 loc_003034:
 	movea.l	a6,a3	| 003034
@@ -2849,14 +2849,14 @@ sub_00303C:
 	move.b	0x20(a6),d3	| 003048
 	move.l	0x22(a6),d4	| 00304C
 	move.w	0xA(a6),d5	| 003050
-	movea.l	0x5F62(a5),a3	| 003054
+	movea.l	(ram_10DF62-A5_BASE,a5),a3	| 003054
 	cmpa.l	#ram_10D62C,a3	| 003058
 	ble.b	loc_003064	| 00305E
 	moveq	#-0x1,d6	| 003060
 	rts	| 003062
 loc_003064:
 	move.b	#0xFF,(a3)	| 003064
-	addi.w	#0x40,0x5F64(a5)	| 003068
+	addi.w	#0x40,(ram_10DF64-A5_BASE,a5)	| 003068
 	move.l	d0,0x10(a3)	| 00306E
 	move.l	d1,0x14(a3)	| 003072
 	move.b	d2,0x1E(a3)	| 003076
@@ -2867,7 +2867,7 @@ loc_003064:
 	move.l	a1,0x3C(a3)	| 00308A
 loc_00308E:
 	move.w	a3,d1	| 00308E
-	lea.l	-0x7D68(a5),a0	| 003090
+	lea.l	(ram_100298-A5_BASE,a5),a0	| 003090
 	move.w	d5,d0	| 003094
 	andi.w	#0xFF8,d0	| 003096
 	lsr.w	#0x2,d0	| 00309A
@@ -2880,9 +2880,9 @@ loc_00309C:
 	move.w	0xA(a1),d3	| 0030AC
 	cmp.w	d3,d5	| 0030B0
 	bhi.b	loc_0030C6	| 0030B2
-	cmp.w	0x5F60(a5),d0	| 0030B4
+	cmp.w	(ram_10DF60-A5_BASE,a5),d0	| 0030B4
 	bhi.b	loc_0030BE	| 0030B8
-	move.w	d0,0x5F60(a5)	| 0030BA
+	move.w	d0,(ram_10DF60-A5_BASE,a5)	| 0030BA
 loc_0030BE:
 	move.w	d1,(a0,d0.w)	| 0030BE
 	move.w	d2,d1	| 0030C2
@@ -2891,13 +2891,13 @@ loc_0030C6:
 	addq.w	#0x2,d0	| 0030C6
 	bra.b	loc_00309C	| 0030C8
 loc_0030CA:
-	cmp.w	0x5F60(a5),d0	| 0030CA
+	cmp.w	(ram_10DF60-A5_BASE,a5),d0	| 0030CA
 	bhi.b	loc_0030D4	| 0030CE
-	move.w	d0,0x5F60(a5)	| 0030D0
+	move.w	d0,(ram_10DF60-A5_BASE,a5)	| 0030D0
 loc_0030D4:
 	move.w	d1,(a0,d0.w)	| 0030D4
-	addq.w	#0x1,0x5F5A(a5)	| 0030D8
-	addq.w	#0x1,0x5F5C(a5)	| 0030DC
+	addq.w	#0x1,(ram_10DF5A-A5_BASE,a5)	| 0030D8
+	addq.w	#0x1,(ram_10DF5C-A5_BASE,a5)	| 0030DC
 	clr.w	d6	| 0030E0
 	rts	| 0030E2
 loc_0030E4:
@@ -2939,23 +2939,23 @@ sub_003198:
 	andi.w	#0xE0,d0	| 0031A0
 loc_0031A4:
 	rol.b	#0x2,d0	| 0031A4
-	move.w	-0x7E68(a5),(0x9F00000).l	| 0031A6
+	move.w	(ram_100198-A5_BASE,a5),(0x9F00000).l	| 0031A6
 	move.b	d0,0x23(a6)	| 0031AE
 	move.l	a0,d0	| 0031B2
 	andi.l	#0x1FFFFF,d0	| 0031B4
 loc_0031BA:
 	movea.l	d0,a0	| 0031BA
-	move.w	(a0)+,0x5F52(a5)	| 0031BC
+	move.w	(a0)+,(ram_10DF52-A5_BASE,a5)	| 0031BC
 	move.w	(a0)+,0x18(a6)	| 0031C0
 	move.w	(a0)+,0x1A(a6)	| 0031C4
-	clr.b	0x5F6D(a5)	| 0031C8
+	clr.b	(ram_10DF6D-A5_BASE,a5)	| 0031C8
 loc_0031CC:
 	move.w	(a0)+,d6	| 0031CC
 	bpl.b	loc_0031DA	| 0031CE
 	andi.w	#0x7FFF,d6	| 0031D0
-	move.b	#0x1,0x5F6D(a5)	| 0031D4
+	move.b	#0x1,(ram_10DF6D-A5_BASE,a5)	| 0031D4
 loc_0031DA:
-	move.w	0x5F52(a5),d0	| 0031DA
+	move.w	(ram_10DF52-A5_BASE,a5),d0	| 0031DA
 	add.w	d0,d0	| 0031DE
 loc_0031E0:
 	add.w	d0,d0	| 0031E0
@@ -2967,25 +2967,25 @@ loc_0031EC:
 loc_0031F0:
 	movea.l	(a4,d6.w),a4	| 0031F0
 loc_0031F4:
-	move.w	(a4)+,0x5F4E(a5)	| 0031F4
+	move.w	(a4)+,(ram_10DF4E-A5_BASE,a5)	| 0031F4
 	move.w	(a4)+,d0	| 0031F8
-	move.w	d0,0x5F50(a5)	| 0031FA
+	move.w	d0,(ram_10DF50-A5_BASE,a5)	| 0031FA
 	swap	d0	| 0031FE
 loc_003200:
-	tst.b	0x5F6D(a5)	| 003200
+	tst.b	(ram_10DF6D-A5_BASE,a5)	| 003200
 	beq.b	loc_003224	| 003204
 	exg	d1,a0	| 003206
 loc_003208:
 	lea.l	(dat_004370,pc),a0	| 003208
 loc_00320C:
 	nop	| 00320C
-	move.w	0x5F52(a5),d0	| 00320E
+	move.w	(ram_10DF52-A5_BASE,a5),d0	| 00320E
 	add.w	d0,d0	| 003212
 	adda.w	d0,a0	| 003214
 loc_003216:
 	move.w	(a0),d0	| 003216
 loc_003218:
-	sub.w	0x5F4E(a5),d0	| 003218
+	sub.w	(ram_10DF4E-A5_BASE,a5),d0	| 003218
 	lsl.w	#0x4,d0	| 00321C
 	sub.w	(a4)+,d0	| 00321E
 loc_003220:
@@ -3003,12 +3003,12 @@ loc_003232:
 	move.w	d0,d1	| 003232
 	add.w	d1,d1	| 003234
 	add.w	d1,d1	| 003236
-	move.w	d1,0x5F54(a5)	| 003238
+	move.w	d1,(ram_10DF54-A5_BASE,a5)	| 003238
 loc_00323C:
 	add.w	d1,d1	| 00323C
 	add.w	d1,d1	| 00323E
 loc_003240:
-	move.w	d1,0x5F56(a5)	| 003240
+	move.w	d1,(ram_10DF56-A5_BASE,a5)	| 003240
 loc_003244:
 	move.w	0x12(a6),d2	| 003244
 	mulu.w	d0,d2	| 003248
@@ -3029,38 +3029,38 @@ loc_00326A:
 	andi.w	#0x1F0,d1	| 00326E
 	lsr.w	#0x4,d1	| 003272
 	move.w	d1,(0xA9F00000).l	| 003274
-	move.b	d1,0x5F52(a5)	| 00327A
+	move.b	d1,(ram_10DF52-A5_BASE,a5)	| 00327A
 loc_00327E:
-	move.b	d0,0x5F53(a5)	| 00327E
-	lea.l	-0x7768(a5),a2	| 003282
-	move.w	-0x7D78(a5),d0	| 003286
+	move.b	d0,(ram_10DF53-A5_BASE,a5)	| 00327E
+	lea.l	(ram_100898-A5_BASE,a5),a2	| 003282
+	move.w	(ram_100288-A5_BASE,a5),d0	| 003286
 loc_00328A:
 	move.w	d0,d6	| 00328A
 loc_00328C:
 	swap	d6	| 00328C
 loc_00328E:
-	move.w	-0x7D74(a5),d6	| 00328E
-	move.w	-0x7D7A(a5),d7	| 003292
+	move.w	(ram_10028C-A5_BASE,a5),d6	| 00328E
+	move.w	(ram_100286-A5_BASE,a5),d7	| 003292
 	move.b	0x1E(a6),d1	| 003296
 	move.w	d1,ccr	| 00329A
 	bcc.b	loc_0032B2	| 00329C
-	lea.l	-0x7668(a5),a2	| 00329E
-	move.w	-0x7D6E(a5),d0	| 0032A2
+	lea.l	(ram_100998-A5_BASE,a5),a2	| 00329E
+	move.w	(ram_100292-A5_BASE,a5),d0	| 0032A2
 	move.w	d0,d6	| 0032A6
 	swap	d6	| 0032A8
-	move.w	-0x7D6A(a5),d6	| 0032AA
-	move.w	-0x7D70(a5),d7	| 0032AE
+	move.w	(ram_100296-A5_BASE,a5),d6	| 0032AA
+	move.w	(ram_100290-A5_BASE,a5),d7	| 0032AE
 loc_0032B2:
 	move.w	d7,d1	| 0032B2
 	swap	d7	| 0032B4
 	move.w	d1,d7	| 0032B6
 loc_0032B8:
 	lsr.w	#0x6,d7	| 0032B8
-	sub.w	0x5F4E(a5),d0	| 0032BA
+	sub.w	(ram_10DF4E-A5_BASE,a5),d0	| 0032BA
 	bmi.w	loc_0036BA	| 0032BE
 	cmp.w	d0,d6	| 0032C2
 	bhi.w	loc_0036BA	| 0032C4
-	move.w	0x5F56(a5),d0	| 0032C8
+	move.w	(ram_10DF56-A5_BASE,a5),d0	| 0032C8
 	neg.w	d0	| 0032CC
 	add.w	0x16(a6),d0	| 0032CE
 	cmpi.w	#0xFEE0,d0	| 0032D2
@@ -3073,12 +3073,12 @@ loc_0032E6:
 	move.b	0x23(a6),d1	| 0032E6
 	eor.b	d2,d1	| 0032EA
 loc_0032EC:
-	move.b	d1,0x5F6C(a5)	| 0032EC
+	move.b	d1,(ram_10DF6C-A5_BASE,a5)	| 0032EC
 	andi.w	#0x1,d1	| 0032F0
 loc_0032F4:
 	beq.b	loc_003304	| 0032F4
 loc_0032F6:
-	move.w	0x5F4E(a5),d1	| 0032F6
+	move.w	(ram_10DF4E-A5_BASE,a5),d1	| 0032F6
 	lsl.w	#0x4,d1	| 0032FA
 	neg.w	d1	| 0032FC
 	sub.w	0x18(a6),d1	| 0032FE
@@ -3129,11 +3129,11 @@ loc_003358:
 	addi.w	#0x8400,d5	| 00335A
 	swap	d5	| 00335E
 	move.l	d5,-0x2(a3)	| 003360
-	move.b	0x5F6C(a5),d2	| 003364
+	move.b	(ram_10DF6C-A5_BASE,a5),d2	| 003364
 loc_003368:
 	andi.w	#0x2,d2	| 003368
 	beq.b	loc_003378	| 00336C
-	move.w	0x5F56(a5),d1	| 00336E
+	move.w	(ram_10DF56-A5_BASE,a5),d1	| 00336E
 	sub.w	0x1A(a6),d1	| 003372
 loc_003376:
 	bra.b	loc_00337E	| 003376
@@ -3168,14 +3168,14 @@ loc_0033A8:
 	sub.w	0x16(a6),d1	| 0033AA
 	sub.w	d0,d1	| 0033AE
 	lsl.w	#0x7,d1	| 0033B0
-	move.b	0x5F52(a5),d2	| 0033B2
+	move.b	(ram_10DF52-A5_BASE,a5),d2	| 0033B2
 	move.w	d6,d5	| 0033B6
 loc_0033B8:
 	add.w	d5,d5	| 0033B8
 	adda.w	d5,a2	| 0033BA
 	or.b	d2,d1	| 0033BC
 	move.w	d1,(a2)+	| 0033BE
-	move.w	0x5F4E(a5),d0	| 0033C0
+	move.w	(ram_10DF4E-A5_BASE,a5),d0	| 0033C0
 loc_0033C4:
 	subq.w	#0x2,d0	| 0033C4
 	bmi.b	loc_0033D0	| 0033C6
@@ -3186,32 +3186,32 @@ loc_0033D0:
 	rts	| 0033D0
 sub_0033D2:
 	lea.l	(dat_003EF8,pc),a1	| 0033D2
-	move.w	0x5F50(a5),d0	| 0033D6
+	move.w	(ram_10DF50-A5_BASE,a5),d0	| 0033D6
 	subq.w	#0x1,d0	| 0033DA
 	add.w	d0,d0	| 0033DC
 loc_0033DE:
 	add.w	d0,d0	| 0033DE
 	movea.l	(a1,d0.w),a1	| 0033E0
-	move.b	0x5F6C(a5),d3	| 0033E4
-	eor.b	d3,0x5F6D(a5)	| 0033E8
-	move.b	0x5F6D(a5),d3	| 0033EC
+	move.b	(ram_10DF6C-A5_BASE,a5),d3	| 0033E4
+	eor.b	d3,(ram_10DF6D-A5_BASE,a5)	| 0033E8
+	move.b	(ram_10DF6D-A5_BASE,a5),d3	| 0033EC
 loc_0033F0:
 	swap	d7	| 0033F0
 	move.w	d6,d5	| 0033F2
 	lsl.w	#0x6,d5	| 0033F4
 	add.w	d7,d5	| 0033F6
-	move.w	d5,0x5F58(a5)	| 0033F8
+	move.w	d5,(ram_10DF58-A5_BASE,a5)	| 0033F8
 	move.w	d3,ccr	| 0033FC
 	bcc.b	loc_003410	| 0033FE
-	move.w	0x5F4E(a5),d4	| 003400
+	move.w	(ram_10DF4E-A5_BASE,a5),d4	| 003400
 	subq.w	#0x1,d4	| 003404
-	move.w	0x5F54(a5),d2	| 003406
+	move.w	(ram_10DF54-A5_BASE,a5),d2	| 003406
 	mulu.w	d2,d4	| 00340A
-	move.w	d4,0x5F6A(a5)	| 00340C
+	move.w	d4,(ram_10DF6A-A5_BASE,a5)	| 00340C
 loc_003410:
-	tst.b	0x5855(a5)	| 003410
+	tst.b	(ram_10D855-A5_BASE,a5)	| 003410
 	beq.w	loc_003530	| 003414
-	move.w	0x5F4E(a5),d0	| 003418
+	move.w	(ram_10DF4E-A5_BASE,a5),d0	| 003418
 	subq.w	#0x1,d0	| 00341C
 	lea.l	(dat_003520,pc),a2	| 00341E
 	tst.b	0x20(a6)	| 003422
@@ -3222,24 +3222,24 @@ loc_00342A:
 	bvs.b	loc_003430	| 00342C
 	addq.w	#0x4,a2	| 00342E
 loc_003430:
-	move.l	(a2),0x5F66(a5)	| 003430
+	move.l	(a2),(ram_10DF66-A5_BASE,a5)	| 003430
 loc_003434:
-	move.w	0x5F50(a5),d1	| 003434
+	move.w	(ram_10DF50-A5_BASE,a5),d1	| 003434
 	subq.w	#0x1,d1	| 003438
-	move.w	0x5F58(a5),d5	| 00343A
-	addi.w	#0x40,0x5F58(a5)	| 00343E
+	move.w	(ram_10DF58-A5_BASE,a5),d5	| 00343A
+	addi.w	#0x40,(ram_10DF58-A5_BASE,a5)	| 00343E
 	swap	d5	| 003444
 	move.l	a4,-(a7)	| 003446
 loc_003448:
 	move.w	d3,ccr	| 003448
 	bcc.b	loc_003458	| 00344A
-	adda.w	0x5F6A(a5),a4	| 00344C
-	move.w	0x5F54(a5),d4	| 003450
-	sub.w	d4,0x5F6A(a5)	| 003454
+	adda.w	(ram_10DF6A-A5_BASE,a5),a4	| 00344C
+	move.w	(ram_10DF54-A5_BASE,a5),d4	| 003450
+	sub.w	d4,(ram_10DF6A-A5_BASE,a5)	| 003454
 loc_003458:
 	moveq	#0x0,d2	| 003458
 	move.l	#0x10000,d4	| 00345A
-	movea.l	0x5F66(a5),a2	| 003460
+	movea.l	(ram_10DF66-A5_BASE,a5),a2	| 003460
 loc_003464:
 	jmp	(a2)	| 003464
 loc_003466:
@@ -3300,14 +3300,14 @@ loc_0034E2:
 	movea.l	(a7)+,a4	| 0034E2
 	move.w	d3,ccr	| 0034E4
 	bcs.b	loc_0034EC	| 0034E6
-	adda.w	0x5F54(a5),a4	| 0034E8
+	adda.w	(ram_10DF54-A5_BASE,a5),a4	| 0034E8
 loc_0034EC:
 	move.w	0x12(a6),d1	| 0034EC
 	beq.b	loc_00350E	| 0034F0
 	addq.b	#0x1,d1	| 0034F2
 	beq.b	loc_00350E	| 0034F4
 	moveq	#0x0,d1	| 0034F6
-	move.b	0x5F53(a5),d1	| 0034F8
+	move.b	(ram_10DF53-A5_BASE,a5),d1	| 0034F8
 	clr.w	d5	| 0034FC
 loc_0034FE:
 	move.l	d5,-0x2(a3)	| 0034FE
@@ -3330,9 +3330,9 @@ dat_003520:
 	dc.l	loc_0034AC
 	dc.l	loc_0034CC
 loc_003530:
-	addq.b	#0x1,-0x7E6C(a5)	| 003530
+	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 003530
 	move.w	#0x1,0x2(a3)	| 003534
-	move.w	0x5F4E(a5),d0	| 00353A
+	move.w	(ram_10DF4E-A5_BASE,a5),d0	| 00353A
 	subq.w	#0x1,d0	| 00353E
 loc_003540:
 	lea.l	(dat_00361C,pc),a2	| 003540
@@ -3344,24 +3344,24 @@ loc_00354C:
 	bvs.b	loc_003552	| 00354E
 	addq.w	#0x4,a2	| 003550
 loc_003552:
-	move.l	(a2),0x5F66(a5)	| 003552
+	move.l	(a2),(ram_10DF66-A5_BASE,a5)	| 003552
 loc_003556:
-	move.w	0x5F50(a5),d1	| 003556
+	move.w	(ram_10DF50-A5_BASE,a5),d1	| 003556
 	subq.w	#0x1,d1	| 00355A
-	move.w	0x5F58(a5),-0x2(a3)	| 00355C
-	addi.w	#0x40,0x5F58(a5)	| 003562
+	move.w	(ram_10DF58-A5_BASE,a5),-0x2(a3)	| 00355C
+	addi.w	#0x40,(ram_10DF58-A5_BASE,a5)	| 003562
 loc_003568:
 	move.l	a4,-(a7)	| 003568
 	move.w	d3,ccr	| 00356A
 	bcc.b	loc_00357A	| 00356C
-	adda.w	0x5F6A(a5),a4	| 00356E
+	adda.w	(ram_10DF6A-A5_BASE,a5),a4	| 00356E
 loc_003572:
-	move.w	0x5F54(a5),d4	| 003572
-	sub.w	d4,0x5F6A(a5)	| 003576
+	move.w	(ram_10DF54-A5_BASE,a5),d4	| 003572
+	sub.w	d4,(ram_10DF6A-A5_BASE,a5)	| 003576
 loc_00357A:
 	moveq	#0x0,d2	| 00357A
 	move.w	0x20(a6),d5	| 00357C
-	movea.l	0x5F66(a5),a2	| 003580
+	movea.l	(ram_10DF66-A5_BASE,a5),a2	| 003580
 	jmp	(a2)	| 003584
 loc_003586:
 	move.b	(a1,d1.w),d2	| 003586
@@ -3414,12 +3414,12 @@ loc_0035DE:
 	movea.l	(a7)+,a4	| 0035DE
 	move.w	d3,ccr	| 0035E0
 	bcs.b	loc_0035E8	| 0035E2
-	adda.w	0x5F54(a5),a4	| 0035E4
+	adda.w	(ram_10DF54-A5_BASE,a5),a4	| 0035E4
 loc_0035E8:
 	tst.w	0x12(a6)	| 0035E8
 	beq.b	loc_003600	| 0035EC
 	moveq	#0x0,d2	| 0035EE
-	move.b	0x5F53(a5),d2	| 0035F0
+	move.b	(ram_10DF53-A5_BASE,a5),d2	| 0035F0
 loc_0035F4:
 	move.w	#0x0,(a3)	| 0035F4
 	move.w	#0x0,(a3)	| 0035F8
@@ -3430,11 +3430,11 @@ loc_003600:
 	swap	d2	| 003604
 	cmp.w	d2,d6	| 003606
 	bls.b	loc_003612	| 003608
-	subq.b	#0x1,-0x7E6C(a5)	| 00360A
+	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 00360A
 	bra.w	loc_0036BA	| 00360E
 loc_003612:
 	dbra	d0,loc_003556	| 003612
-	subq.b	#0x1,-0x7E6C(a5)	| 003616
+	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 003616
 	rts	| 00361A
 dat_00361C:
 	dc.l	loc_003586
@@ -3442,17 +3442,17 @@ dat_00361C:
 	dc.l	loc_0035B8
 	dc.l	loc_0035D0
 loc_00362C:
-	move.w	0x5F4E(a5),d0	| 00362C
+	move.w	(ram_10DF4E-A5_BASE,a5),d0	| 00362C
 	subq.w	#0x1,d0	| 003630
 	move.l	#0x10000,d4	| 003632
 	btst.b	#0x0,0x1E(a6)	| 003638
 	bne.b	loc_00364A	| 00363E
-	move.w	-0x7D74(a5),d1	| 003640
-	move.w	d6,-0x7D74(a5)	| 003644
+	move.w	(ram_10028C-A5_BASE,a5),d1	| 003640
+	move.w	d6,(ram_10028C-A5_BASE,a5)	| 003644
 	bra.b	loc_003652	| 003648
 loc_00364A:
-	move.w	-0x7D6A(a5),d1	| 00364A
-	move.w	d6,-0x7D6A(a5)	| 00364E
+	move.w	(ram_100296-A5_BASE,a5),d1	| 00364A
+	move.w	d6,(ram_100296-A5_BASE,a5)	| 00364E
 loc_003652:
 	lea.l	(dat_003F58,pc),a1	| 003652
 	swap	d7	| 003656
@@ -3533,31 +3533,31 @@ loc_0036BA:
 	dc.b	0x5F,0x50,0x53,0x40,0xD0,0x40,0xD0,0x40,0x26,0x73,0x00,0x00,0x30,0x2D,0x5F,0x4E
 loc_003800:
 	subq.w	#0x1,d0	| 003800
-	move.b	0x5F6C(a5),d3	| 003802
+	move.b	(ram_10DF6C-A5_BASE,a5),d3	| 003802
 	swap	d7	| 003806
 	move.w	d6,d5	| 003808
 	lsl.w	#0x6,d5	| 00380A
 	add.w	d7,d5	| 00380C
-	move.w	d5,0x5F58(a5)	| 00380E
+	move.w	d5,(ram_10DF58-A5_BASE,a5)	| 00380E
 	move.w	d3,ccr	| 003812
 	bcc.b	loc_003822	| 003814
 	move.w	d0,d4	| 003816
-	move.w	0x5F54(a5),d2	| 003818
+	move.w	(ram_10DF54-A5_BASE,a5),d2	| 003818
 	mulu.w	d2,d4	| 00381C
-	move.w	d4,0x5F6A(a5)	| 00381E
+	move.w	d4,(ram_10DF6A-A5_BASE,a5)	| 00381E
 loc_003822:
-	move.w	0x5F50(a5),d1	| 003822
+	move.w	(ram_10DF50-A5_BASE,a5),d1	| 003822
 	subq.w	#0x1,d1	| 003826
-	move.w	0x5F58(a5),d5	| 003828
-	addi.w	#0x40,0x5F58(a5)	| 00382C
+	move.w	(ram_10DF58-A5_BASE,a5),d5	| 003828
+	addi.w	#0x40,(ram_10DF58-A5_BASE,a5)	| 00382C
 	swap	d5	| 003832
 	move.l	a4,-(a7)	| 003834
 	move.w	d3,ccr	| 003836
 	bcc.b	loc_003846	| 003838
-	adda.w	0x5F6A(a5),a4	| 00383A
+	adda.w	(ram_10DF6A-A5_BASE,a5),a4	| 00383A
 loc_00383E:
-	move.w	0x5F54(a5),d4	| 00383E
-	sub.w	d4,0x5F6A(a5)	| 003842
+	move.w	(ram_10DF54-A5_BASE,a5),d4	| 00383E
+	sub.w	d4,(ram_10DF6A-A5_BASE,a5)	| 003842
 loc_003846:
 	moveq	#0x0,d2	| 003846
 	move.l	#0x10000,d4	| 003848
@@ -3620,7 +3620,7 @@ loc_0038E8:
 	movea.l	(a7)+,a4	| 0038E8
 	move.w	d3,ccr	| 0038EA
 	bcs.b	loc_0038F2	| 0038EC
-	adda.w	0x5F54(a5),a4	| 0038EE
+	adda.w	(ram_10DF54-A5_BASE,a5),a4	| 0038EE
 loc_0038F2:
 	addq.w	#0x1,d6	| 0038F2
 	move.l	d6,d1	| 0038F4
@@ -3719,8 +3719,8 @@ sub_003CF2:
 loc_003D06:
 	rts	| 003D06
 sub_003D08:
-	move.w	#0x2,0x5F4E(a5)	| 003D08
-	move.w	#0x1,0x5F50(a5)	| 003D0E
+	move.w	#0x2,(ram_10DF4E-A5_BASE,a5)	| 003D08
+	move.w	#0x1,(ram_10DF50-A5_BASE,a5)	| 003D0E
 loc_003D14:
 	moveq	#0x10,d1	| 003D14
 	move.w	0x12(a6),d2	| 003D16
@@ -3743,25 +3743,25 @@ loc_003D3A:
 	andi.w	#0x1F0,d1	| 003D3E
 loc_003D42:
 	lsr.w	#0x4,d1	| 003D42
-	move.b	d1,0x5F52(a5)	| 003D44
-	move.b	d0,0x5F53(a5)	| 003D48
-	lea.l	-0x7768(a5),a2	| 003D4C
-	move.w	-0x7D78(a5),d0	| 003D50
+	move.b	d1,(ram_10DF52-A5_BASE,a5)	| 003D44
+	move.b	d0,(ram_10DF53-A5_BASE,a5)	| 003D48
+	lea.l	(ram_100898-A5_BASE,a5),a2	| 003D4C
+	move.w	(ram_100288-A5_BASE,a5),d0	| 003D50
 	move.w	d0,d6	| 003D54
 	swap	d6	| 003D56
-	move.w	-0x7D74(a5),d6	| 003D58
+	move.w	(ram_10028C-A5_BASE,a5),d6	| 003D58
 loc_003D5C:
-	move.w	-0x7D7A(a5),d7	| 003D5C
+	move.w	(ram_100286-A5_BASE,a5),d7	| 003D5C
 	move.b	0x1E(a6),d1	| 003D60
 	move.w	d1,ccr	| 003D64
 	bcc.b	loc_003D7C	| 003D66
 loc_003D68:
-	lea.l	-0x7668(a5),a2	| 003D68
-	move.w	-0x7D6E(a5),d0	| 003D6C
+	lea.l	(ram_100998-A5_BASE,a5),a2	| 003D68
+	move.w	(ram_100292-A5_BASE,a5),d0	| 003D6C
 	move.w	d0,d6	| 003D70
 	swap	d6	| 003D72
-	move.w	-0x7D6A(a5),d6	| 003D74
-	move.w	-0x7D70(a5),d7	| 003D78
+	move.w	(ram_100296-A5_BASE,a5),d6	| 003D74
+	move.w	(ram_100290-A5_BASE,a5),d7	| 003D78
 loc_003D7C:
 	move.w	d7,d1	| 003D7C
 loc_003D7E:
@@ -3821,7 +3821,7 @@ loc_003E08:
 	sub.w	0x16(a6),d1	| 003E0A
 	sub.w	d0,d1	| 003E0E
 	lsl.w	#0x7,d1	| 003E10
-	move.b	0x5F52(a5),d2	| 003E12
+	move.b	(ram_10DF52-A5_BASE,a5),d2	| 003E12
 loc_003E16:
 	move.w	d6,d5	| 003E16
 	add.w	d5,d5	| 003E18
@@ -3834,11 +3834,11 @@ loc_003E16:
 loc_003E28:
 	lsl.w	#0x6,d5	| 003E28
 	add.w	d7,d5	| 003E2A
-	move.w	d5,0x5F58(a5)	| 003E2C
-	move.w	0x5F50(a5),d1	| 003E30
+	move.w	d5,(ram_10DF58-A5_BASE,a5)	| 003E2C
+	move.w	(ram_10DF50-A5_BASE,a5),d1	| 003E30
 	subq.w	#0x1,d1	| 003E34
-	move.w	0x5F58(a5),d5	| 003E36
-	addi.w	#0x40,0x5F58(a5)	| 003E3A
+	move.w	(ram_10DF58-A5_BASE,a5),d5	| 003E36
+	addi.w	#0x40,(ram_10DF58-A5_BASE,a5)	| 003E3A
 	swap	d5	| 003E40
 	move.l	#0x10000,d4	| 003E42
 	move.w	#0x7A9,d5	| 003E48
@@ -3848,7 +3848,7 @@ loc_003E28:
 	move.l	d5,-0x2(a3)	| 003E56
 	add.l	d4,d5	| 003E5A
 	jsr	(sub_003E80,pc)	| 003E5C
-	move.w	0x5F58(a5),d5	| 003E60
+	move.w	(ram_10DF58-A5_BASE,a5),d5	| 003E60
 	swap	d5	| 003E64
 loc_003E66:
 	move.w	#0x7A9,d5	| 003E66
@@ -3866,7 +3866,7 @@ sub_003E80:
 	beq.b	loc_003EA2	| 003E88
 loc_003E8A:
 	moveq	#0x0,d1	| 003E8A
-	move.b	0x5F53(a5),d1	| 003E8C
+	move.b	(ram_10DF53-A5_BASE,a5),d1	| 003E8C
 	clr.w	d5	| 003E90
 loc_003E92:
 	move.l	d5,-0x2(a3)	| 003E92
@@ -3990,7 +3990,7 @@ dat_004370:
 	dc.b	0x00,0x06,0x00,0x07,0x00,0x0A,0x00,0x05,0x00,0x07,0x00,0x0A,0x00,0x0D,0x00,0x08
 loc_0043EE:
 	moveq	#0x0,d0	| 0043EE
-	move.w	-0x74CA(a5),d0	| 0043F0
+	move.w	(ram_100B36-A5_BASE,a5),d0	| 0043F0
 	swap	d0	| 0043F4
 	moveq	#0x0,d1	| 0043F6
 	move.b	0x82(a1),d1	| 0043F8
@@ -4005,7 +4005,7 @@ loc_004404:
 	add.l	d0,0x50(a1)	| 004404
 loc_004408:
 	moveq	#0x0,d0	| 004408
-	move.w	-0x74C8(a5),d0	| 00440A
+	move.w	(ram_100B38-A5_BASE,a5),d0	| 00440A
 	swap	d0	| 00440E
 	moveq	#0x0,d1	| 004410
 	move.b	0x83(a1),d1	| 004412
@@ -4029,7 +4029,7 @@ loc_004432:
 	jsr	(sub_004708,pc)	| 004442
 	jmp	(sub_0046EA,pc)	| 004446
 	moveq	#0x0,d0	| 00444A
-	move.w	-0x74CA(a5),d0	| 00444C
+	move.w	(ram_100B36-A5_BASE,a5),d0	| 00444C
 	swap	d0	| 004450
 	moveq	#0x0,d1	| 004452
 	move.b	0x82(a1),d1	| 004454
@@ -4044,7 +4044,7 @@ loc_004460:
 	nop	| 004466
 loc_004468:
 	moveq	#0x0,d0	| 004468
-	move.w	-0x74C8(a5),d0	| 00446A
+	move.w	(ram_100B38-A5_BASE,a5),d0	| 00446A
 	swap	d0	| 00446E
 	moveq	#0x0,d1	| 004470
 	move.b	0x83(a1),d1	| 004472
@@ -4057,7 +4057,7 @@ loc_00447E:
 	bra.b	loc_00442E	| 004482
 loc_004484:
 	moveq	#0x0,d0	| 004484
-	move.w	-0x74CA(a5),d0	| 004486
+	move.w	(ram_100B36-A5_BASE,a5),d0	| 004486
 	swap	d0	| 00448A
 	moveq	#0x0,d1	| 00448C
 	moveq	#0x0,d1	| 00448E
@@ -4065,7 +4065,7 @@ loc_004484:
 	jsr	(sub_00268C).w	| 004494
 	add.l	d0,0x50(a1)	| 004498
 	moveq	#0x0,d0	| 00449C
-	move.w	-0x74C8(a5),d0	| 00449E
+	move.w	(ram_100B38-A5_BASE,a5),d0	| 00449E
 	swap	d0	| 0044A2
 	moveq	#0x0,d1	| 0044A4
 	move.w	0x60(a1),d1	| 0044A6
@@ -4230,63 +4230,63 @@ loc_00464A:
 	dbra	d6,loc_004612	| 004654
 	rts	| 004658
 sub_00465A:
-	cmpi.w	#0x8,-0x7E0A(a5)	| 00465A
+	cmpi.w	#0x8,(ram_1001F6-A5_BASE,a5)	| 00465A
 	bne.b	loc_004664	| 004660
 	rts	| 004662
 loc_004664:
-	move.w	-0x7568(a5),d0	| 004664
+	move.w	(ram_100A98-A5_BASE,a5),d0	| 004664
 loc_004668:
 	addi.w	#0xA8,d0	| 004668
 	sub.w	0x50(a6),d0	| 00466C
 	bpl.b	loc_004682	| 004670
 	neg.w	d0	| 004672
-	cmp.w	-0x74CE(a5),d0	| 004674
+	cmp.w	(ram_100B32-A5_BASE,a5),d0	| 004674
 	bls.w	loc_0046A6	| 004678
-	move.w	d0,-0x74CE(a5)	| 00467C
+	move.w	d0,(ram_100B32-A5_BASE,a5)	| 00467C
 	bra.b	loc_0046A6	| 004680
 loc_004682:
 	move.l	0x50(a6),d0	| 004682
 	addi.l	#loc_008000,d0	| 004686
 loc_00468C:
 	swap	d0	| 00468C
-	sub.w	-0x7568(a5),d0	| 00468E
+	sub.w	(ram_100A98-A5_BASE,a5),d0	| 00468E
 	subi.w	#0x38,d0	| 004692
 loc_004696:
-	cmp.w	-0x74CC(a5),d0	| 004696
+	cmp.w	(ram_100B34-A5_BASE,a5),d0	| 004696
 	bhi.b	loc_0046A6	| 00469A
-	move.w	d0,-0x74CC(a5)	| 00469C
+	move.w	d0,(ram_100B34-A5_BASE,a5)	| 00469C
 	bne.b	loc_0046A6	| 0046A0
-	clr.w	-0x74CC(a5)	| 0046A2
+	clr.w	(ram_100B34-A5_BASE,a5)	| 0046A2
 loc_0046A6:
 	rts	| 0046A6
 sub_0046A8:
-	clr.w	-0x74CA(a5)	| 0046A8
-	move.b	-0x74C2(a5),d0	| 0046AC
+	clr.w	(ram_100B36-A5_BASE,a5)	| 0046A8
+	move.b	(ram_100B3E-A5_BASE,a5),d0	| 0046AC
 	move.w	d0,ccr	| 0046B0
 loc_0046B2:
 	bcs.w	loc_0046E8	| 0046B2
-	move.b	-0x74C4(a5),d0	| 0046B6
-	or.b	-0x74C3(a5),d0	| 0046BA
-	move.b	-0x74C4(a5),-0x74C3(a5)	| 0046BE
+	move.b	(ram_100B3C-A5_BASE,a5),d0	| 0046B6
+	or.b	(ram_100B3D-A5_BASE,a5),d0	| 0046BA
+	move.b	(ram_100B3C-A5_BASE,a5),(ram_100B3D-A5_BASE,a5)	| 0046BE
 loc_0046C4:
 	tst.b	d0	| 0046C4
 	beq.w	loc_0046D6	| 0046C6
 	bpl.b	loc_0046D2	| 0046CA
-	clr.b	-0x74C4(a5)	| 0046CC
+	clr.b	(ram_100B3C-A5_BASE,a5)	| 0046CC
 loc_0046D0:
 	bra.b	loc_0046D6	| 0046D0
 loc_0046D2:
 	bra.w	loc_0046E8	| 0046D2
 loc_0046D6:
-	move.w	-0x74CE(a5),d0	| 0046D6
+	move.w	(ram_100B32-A5_BASE,a5),d0	| 0046D6
 loc_0046DA:
-	move.w	-0x74CC(a5),d1	| 0046DA
+	move.w	(ram_100B34-A5_BASE,a5),d1	| 0046DA
 	cmp.w	d0,d1	| 0046DE
 	bgt.b	loc_0046E4	| 0046E0
 loc_0046E2:
 	move.w	d1,d0	| 0046E2
 loc_0046E4:
-	move.w	d0,-0x74CA(a5)	| 0046E4
+	move.w	d0,(ram_100B36-A5_BASE,a5)	| 0046E4
 loc_0046E8:
 	rts	| 0046E8
 sub_0046EA:
@@ -4393,16 +4393,16 @@ loc_0047E6:
 	move.w	0x54(a1),d2	| 0047E6
 	jsr	(sub_0049A8,pc)	| 0047EA
 	add.w	d3,d0	| 0047EE
-	move.w	d0,-0x7554(a5)	| 0047F0
+	move.w	d0,(ram_100AAC-A5_BASE,a5)	| 0047F0
 loc_0047F4:
-	move.w	d4,-0x7552(a5)	| 0047F4
+	move.w	d4,(ram_100AAE-A5_BASE,a5)	| 0047F4
 	jsr	(sub_0049C0,pc)	| 0047F8
 loc_0047FC:
 	adda.w	d1,a3	| 0047FC
 loc_0047FE:
 	moveq	#0x13,d6	| 0047FE
 loc_004800:
-	lea.l	-0x7550(a5),a2	| 004800
+	lea.l	(ram_100AB0-A5_BASE,a5),a2	| 004800
 loc_004804:
 	move.w	(a3,d2.w),(a2)+	| 004804
 	addq.w	#0x2,d2	| 004808
@@ -4430,17 +4430,17 @@ loc_004822:
 loc_004832:
 	dbra	d6,loc_004804	| 004832
 loc_004836:
-	lea.l	-0x7550(a5),a0	| 004836
+	lea.l	(ram_100AB0-A5_BASE,a5),a0	| 004836
 loc_00483A:
 	lea.l	(dat_040582).l,a2	| 00483A
 loc_004840:
 	moveq	#0x13,d6	| 004840
-	addq.b	#0x1,-0x7E6C(a5)	| 004842
+	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 004842
 loc_004846:
-	move.w	-0x7554(a5),d3	| 004846
-	add.w	-0x7552(a5),d3	| 00484A
+	move.w	(ram_100AAC-A5_BASE,a5),d3	| 004846
+	add.w	(ram_100AAE-A5_BASE,a5),d3	| 00484A
 	move.l	#0x10000,d5	| 00484E
-	move.w	-0x7554(a5),d2	| 004854
+	move.w	(ram_100AAC-A5_BASE,a5),d2	| 004854
 	sub.w	0x70(a1),d2	| 004858
 	lsr.w	#0x6,d2	| 00485C
 	addq.w	#0x1,d2	| 00485E
@@ -4481,7 +4481,7 @@ loc_0048A6:
 loc_0048AA:
 	dbra	d6,loc_004868	| 0048AA
 loc_0048AE:
-	subq.b	#0x1,-0x7E6C(a5)	| 0048AE
+	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 0048AE
 loc_0048B2:
 	rts	| 0048B2
 sub_0048B4:
@@ -4497,13 +4497,13 @@ loc_0048D8:
 	move.w	0x50(a1),d1	| 0048D8
 	jsr	(sub_0049A8,pc)	| 0048DC
 	add.w	d4,d0	| 0048E0
-	move.w	d0,-0x7554(a5)	| 0048E2
-	move.w	d3,-0x7552(a5)	| 0048E6
+	move.w	d0,(ram_100AAC-A5_BASE,a5)	| 0048E2
+	move.w	d3,(ram_100AAE-A5_BASE,a5)	| 0048E6
 	jsr	(sub_0049C0,pc)	| 0048EA
 loc_0048EE:
 	adda.w	d2,a3	| 0048EE
 	moveq	#0x19,d6	| 0048F0
-	lea.l	-0x7550(a5),a2	| 0048F2
+	lea.l	(ram_100AB0-A5_BASE,a5),a2	| 0048F2
 loc_0048F6:
 	move.w	(a3,d1.w),(a2)+	| 0048F6
 	addi.w	#0x20,d1	| 0048FA
@@ -4531,16 +4531,16 @@ loc_00492A:
 loc_00492C:
 	dbra	d6,loc_0048F6	| 00492C
 loc_004930:
-	lea.l	-0x7550(a5),a0	| 004930
+	lea.l	(ram_100AB0-A5_BASE,a5),a0	| 004930
 	lea.l	(dat_040582).l,a2	| 004934
 	moveq	#0x19,d6	| 00493A
-	addq.b	#0x1,-0x7E6C(a5)	| 00493C
+	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 00493C
 	move.l	#0x10000,d5	| 004940
 loc_004946:
-	move.w	-0x7554(a5),d3	| 004946
-	add.w	-0x7552(a5),d3	| 00494A
+	move.w	(ram_100AAC-A5_BASE,a5),d3	| 004946
+	add.w	(ram_100AAE-A5_BASE,a5),d3	| 00494A
 loc_00494E:
-	move.w	-0x7552(a5),d2	| 00494E
+	move.w	(ram_100AAE-A5_BASE,a5),d2	| 00494E
 loc_004952:
 	lsr.w	#0x6,d2	| 004952
 	addq.w	#0x1,d2	| 004954
@@ -4570,12 +4570,12 @@ loc_004988:
 loc_004990:
 	addq.l	#0x2,a0	| 004990
 loc_004992:
-	addi.w	#0x40,-0x7552(a5)	| 004992
+	addi.w	#0x40,(ram_100AAE-A5_BASE,a5)	| 004992
 loc_004998:
-	andi.w	#0x7C0,-0x7552(a5)	| 004998
+	andi.w	#0x7C0,(ram_100AAE-A5_BASE,a5)	| 004998
 	dbra	d6,loc_004946	| 00499E
 loc_0049A2:
-	subq.b	#0x1,-0x7E6C(a5)	| 0049A2
+	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 0049A2
 	rts	| 0049A6
 sub_0049A8:
 	move.w	0x70(a1),d0	| 0049A8
@@ -4659,7 +4659,7 @@ loc_004A5E:
 	rts	| 004A62
 sub_004A64:
 	move.w	#0xFFFF,0xAE(a6)	| 004A64
-	lea.l	-0x5394(a5),a1	| 004A6A
+	lea.l	(ram_102C6C-A5_BASE,a5),a1	| 004A6A
 	tst.b	(a1)	| 004A6E
 	bmi.b	loc_004A92	| 004A70
 	move.l	0x50(a6),d0	| 004A72
@@ -4672,7 +4672,7 @@ sub_004A64:
 	move.w	d0,0xAC(a6)	| 004A8C
 	lea.l	(a1),a4	| 004A90
 loc_004A92:
-	lea.l	-0x5294(a5),a1	| 004A92
+	lea.l	(ram_102D6C-A5_BASE,a5),a1	| 004A92
 	tst.b	(a1)	| 004A96
 	bmi.b	loc_004AC0	| 004A98
 	move.l	0x50(a6),d0	| 004A9A
@@ -4693,10 +4693,10 @@ loc_004AC0:
 	rts	| 004ACE
 sub_004AD0:
 	move.w	#0xFFFF,0xAE(a6)	| 004AD0
-	lea.l	0x61AA(a5),a2	| 004AD6
+	lea.l	(ram_10E1AA-A5_BASE,a5),a2	| 004AD6
 	bra.b	loc_004AE6	| 004ADA
 	move.w	#0xFFFF,0xAE(a6)	| 004ADC
-	lea.l	0x6186(a5),a2	| 004AE2
+	lea.l	(ram_10E186-A5_BASE,a5),a2	| 004AE2
 loc_004AE6:
 	cmpi.w	#0xFFFF,(a2)	| 004AE6
 	beq.w	loc_004B2A	| 004AEA
@@ -4721,7 +4721,7 @@ loc_004B1E:
 	move.w	0xAE(a6),d1	| 004B24
 	rts	| 004B28
 loc_004B2A:
-	lea.l	0x566C(a5),a1	| 004B2A
+	lea.l	(ram_10D66C-A5_BASE,a5),a1	| 004B2A
 	move.l	0x50(a6),d0	| 004B2E
 	move.l	0x54(a6),d1	| 004B32
 	move.l	0x50(a1),d2	| 004B36
@@ -4730,15 +4730,15 @@ loc_004B2A:
 	swap	d1	| 004B42
 	move.w	d1,0xAE(a6)	| 004B44
 	move.w	d0,0xAC(a6)	| 004B48
-	lea.l	0x566C(a5),a4	| 004B4C
+	lea.l	(ram_10D66C-A5_BASE,a5),a4	| 004B4C
 	moveq	#-0x1,d1	| 004B50
 	rts	| 004B52
 sub_004B54:
 	move.w	#0xFFFF,0xAE(a6)	| 004B54
-	lea.l	-0x5394(a5),a1	| 004B5A
+	lea.l	(ram_102C6C-A5_BASE,a5),a1	| 004B5A
 	tst.b	(a1)	| 004B5E
 	bmi.b	loc_004B8C	| 004B60
-	cmpi.l	#0xFFFFFFFF,-0x54A4(a5)	| 004B62
+	cmpi.l	#0xFFFFFFFF,(ram_102B5C-A5_BASE,a5)	| 004B62
 	bne.b	loc_004B8C	| 004B6A
 	move.l	0x50(a6),d0	| 004B6C
 	move.l	0x54(a6),d1	| 004B70
@@ -4750,10 +4750,10 @@ sub_004B54:
 	move.w	d0,0xAC(a6)	| 004B86
 	lea.l	(a1),a4	| 004B8A
 loc_004B8C:
-	lea.l	-0x5294(a5),a1	| 004B8C
+	lea.l	(ram_102D6C-A5_BASE,a5),a1	| 004B8C
 	tst.b	(a1)	| 004B90
 	bmi.b	loc_004BC4	| 004B92
-	cmpi.l	#0xFFFFFFFF,-0x54A0(a5)	| 004B94
+	cmpi.l	#0xFFFFFFFF,(ram_102B60-A5_BASE,a5)	| 004B94
 	bne.b	loc_004BC4	| 004B9C
 	move.l	0x50(a6),d0	| 004B9E
 	move.l	0x54(a6),d1	| 004BA2
@@ -4769,7 +4769,7 @@ loc_004B8C:
 loc_004BC4:
 	cmpi.w	#0xFFFF,0xAE(a6)	| 004BC4
 	beq.w	loc_004B2A	| 004BCA
-	lea.l	-0x54A4(a5),a0	| 004BCE
+	lea.l	(ram_102B5C-A5_BASE,a5),a0	| 004BCE
 	moveq	#0x0,d0	| 004BD2
 	move.b	0x8D(a4),d0	| 004BD4
 	add.w	d0,d0	| 004BD8
@@ -4807,23 +4807,23 @@ loc_004C34:
 loc_004C40:
 	rts	| 004C40
 sub_004C42:
-	cmpa.l	-0x54A4(a5),a6	| 004C42
+	cmpa.l	(ram_102B5C-A5_BASE,a5),a6	| 004C42
 	bne.b	loc_004C50	| 004C46
 loc_004C48:
-	move.l	#0xFFFFFFFF,-0x54A4(a5)	| 004C48
+	move.l	#0xFFFFFFFF,(ram_102B5C-A5_BASE,a5)	| 004C48
 loc_004C50:
-	cmpa.l	-0x54A0(a5),a6	| 004C50
+	cmpa.l	(ram_102B60-A5_BASE,a5),a6	| 004C50
 	bne.b	loc_004C5E	| 004C54
-	move.l	#0xFFFFFFFF,-0x54A0(a5)	| 004C56
+	move.l	#0xFFFFFFFF,(ram_102B60-A5_BASE,a5)	| 004C56
 loc_004C5E:
 	rts	| 004C5E
 sub_004C60:
 	moveq	#-0x1,d0	| 004C60
-	cmpa.l	-0x54A4(a5),a6	| 004C62
+	cmpa.l	(ram_102B5C-A5_BASE,a5),a6	| 004C62
 	bne.b	loc_004C6A	| 004C66
 	moveq	#0x0,d0	| 004C68
 loc_004C6A:
-	cmpa.l	-0x54A0(a5),a6	| 004C6A
+	cmpa.l	(ram_102B60-A5_BASE,a5),a6	| 004C6A
 	bne.b	loc_004C72	| 004C6E
 	moveq	#0x0,d0	| 004C70
 loc_004C72:
@@ -4867,7 +4867,7 @@ tbl_004CDE:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x80,0x00,0x80
 sub_004CE8:
 	move.w	0x54(a6),d0	| 004CE8
-	sub.w	-0x7566(a5),d0	| 004CEC
+	sub.w	(ram_100A9A-A5_BASE,a5),d0	| 004CEC
 	subi.w	#0x3C,d0	| 004CF0
 	bmi.b	loc_004D18	| 004CF4
 	cmpi.w	#0x74,d0	| 004CF6
@@ -4936,7 +4936,7 @@ sub_004D96:
 	moveq	#-0x2,d0	| 004D96
 loc_004D98:
 	move.w	0x50(a6),d1	| 004D98
-	sub.w	-0x7568(a5),d1	| 004D9C
+	sub.w	(ram_100A98-A5_BASE,a5),d1	| 004D9C
 	cmpi.w	#0xFFF0,d1	| 004DA0
 loc_004DA4:
 	ble.b	loc_004DC0	| 004DA4
@@ -4959,7 +4959,7 @@ loc_004DC0:
 loc_004DC6:
 	rts	| 004DC6
 sub_004DC8:
-	move.w	-0x74B6(a5),d0	| 004DC8
+	move.w	(ram_100B4A-A5_BASE,a5),d0	| 004DC8
 loc_004DCC:
 	cmp.b	0xB8(a6),d0	| 004DCC
 	beq.b	loc_004DD6	| 004DD0
@@ -4988,12 +4988,12 @@ sub_004DFE:
 	moveq	#0x0,d0	| 004DFE
 	move.l	0x54(a6),d1	| 004E00
 	swap	d1	| 004E04
-	move.w	-0x7566(a5),d2	| 004E06
-	add.w	-0x755E(a5),d2	| 004E0A
+	move.w	(ram_100A9A-A5_BASE,a5),d2	| 004E06
+	add.w	(ram_100AA2-A5_BASE,a5),d2	| 004E0A
 	cmp.w	d2,d1	| 004E0E
 	blt.b	loc_004E1E	| 004E10
-	move.w	-0x7566(a5),d2	| 004E12
-	add.w	-0x7560(a5),d2	| 004E16
+	move.w	(ram_100A9A-A5_BASE,a5),d2	| 004E12
+	add.w	(ram_100AA0-A5_BASE,a5),d2	| 004E16
 	cmp.w	d2,d1	| 004E1A
 	blt.b	loc_004E22	| 004E1C
 loc_004E1E:
@@ -5007,8 +5007,8 @@ sub_004E2A:
 	moveq	#0x0,d0	| 004E2A
 	move.l	0x54(a6),d1	| 004E2C
 	swap	d1	| 004E30
-	move.w	-0x7566(a5),d2	| 004E32
-	add.w	-0x7560(a5),d2	| 004E36
+	move.w	(ram_100A9A-A5_BASE,a5),d2	| 004E32
+	add.w	(ram_100AA0-A5_BASE,a5),d2	| 004E36
 	cmp.w	d2,d1	| 004E3A
 	blt.b	loc_004E42	| 004E3C
 	move.l	d2,d1	| 004E3E
@@ -5041,11 +5041,11 @@ loc_004E78:
 	tst.b	0xF8(a6)	| 004E84
 	beq.b	loc_004EA0	| 004E88
 	clr.b	0xF8(a6)	| 004E8A
-	subq.b	#0x1,-0x74C4(a5)	| 004E8E
+	subq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 004E8E
 	bmi.b	loc_004EC4	| 004E92
 	bne.b	loc_004EA0	| 004E94
-	addq.w	#0x1,-0x74B6(a5)	| 004E96
-	move.b	#0x1,0x5F74(a5)	| 004E9A
+	addq.w	#0x1,(ram_100B4A-A5_BASE,a5)	| 004E96
+	move.b	#0x1,(ram_10DF74-A5_BASE,a5)	| 004E9A
 loc_004EA0:
 	rts	| 004EA0
 sub_004EA2:
@@ -5053,12 +5053,12 @@ sub_004EA2:
 	tst.b	0xF8(a6)	| 004EA6
 	beq.b	loc_004EC2	| 004EAA
 	clr.b	0xF8(a6)	| 004EAC
-	subq.b	#0x1,-0x74C4(a5)	| 004EB0
+	subq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 004EB0
 	bmi.b	loc_004EC4	| 004EB4
 	bne.b	loc_004EC2	| 004EB6
 loc_004EB8:
-	addq.w	#0x1,-0x74B6(a5)	| 004EB8
-	move.b	#0x1,0x5F74(a5)	| 004EBC
+	addq.w	#0x1,(ram_100B4A-A5_BASE,a5)	| 004EB8
+	move.b	#0x1,(ram_10DF74-A5_BASE,a5)	| 004EBC
 loc_004EC2:
 	rts	| 004EC2
 loc_004EC4:
@@ -5068,7 +5068,7 @@ sub_004EC8:
 	beq.b	loc_004ED8	| 004ECC
 	bmi.b	loc_004ED8	| 004ECE
 loc_004ED0:
-	addq.b	#0x1,-0x74C4(a5)	| 004ED0
+	addq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 004ED0
 	neg.b	0xF8(a6)	| 004ED4
 loc_004ED8:
 	rts	| 004ED8
@@ -5105,7 +5105,7 @@ loc_004F42:
 	jmp	(sub_00292C).w	| 004F54
 loc_004F58:
 	move.w	0xB0(a6),d0	| 004F58
-	add.w	-0x7E68(a5),d0	| 004F5C
+	add.w	(ram_100198-A5_BASE,a5),d0	| 004F5C
 	andi.w	#0x1,d0	| 004F60
 	bne.b	loc_004F68	| 004F64
 	rts	| 004F66
@@ -5188,7 +5188,7 @@ loc_005072:
 	beq.b	loc_005092	| 005072
 	lea.l	(dat_0050D8,pc),a0	| 005074
 	moveq	#0x0,d0	| 005078
-	move.b	-0x7E5D(a5),d0	| 00507A
+	move.b	(ram_1001A3-A5_BASE,a5),d0	| 00507A
 loc_00507E:
 	add.w	d0,d0	| 00507E
 	add.w	d0,d0	| 005080
@@ -5200,25 +5200,25 @@ loc_00507E:
 loc_005092:
 	jmp	(sub_00292C).w	| 005092
 sub_005096:
-	tst.w	-0x7E70(a5)	| 005096
+	tst.w	(ram_100190-A5_BASE,a5)	| 005096
 loc_00509A:
 	bne.b	loc_00509E	| 00509A
 	rts	| 00509C
 loc_00509E:
-	lea.l	-0x7E4A(a5),a0	| 00509E
+	lea.l	(ram_1001B6-A5_BASE,a5),a0	| 00509E
 loc_0050A2:
-	lea.l	-0x7E52(a5),a1	| 0050A2
+	lea.l	(ram_1001AE-A5_BASE,a5),a1	| 0050A2
 loc_0050A6:
 	tst.b	0x8D(a4)	| 0050A6
 	beq.b	loc_0050B4	| 0050AA
-	lea.l	-0x7E46(a5),a0	| 0050AC
-	lea.l	-0x7E50(a5),a1	| 0050B0
+	lea.l	(ram_1001BA-A5_BASE,a5),a0	| 0050AC
+	lea.l	(ram_1001B0-A5_BASE,a5),a1	| 0050B0
 loc_0050B4:
 	tst.w	(a1)	| 0050B4
 	bne.b	loc_0050BA	| 0050B6
 	rts	| 0050B8
 loc_0050BA:
-	lea.l	-0x7E46(a5),a1	| 0050BA
+	lea.l	(ram_1001BA-A5_BASE,a5),a1	| 0050BA
 	move.l	#loc_001000,(a1)+	| 0050BE
 loc_0050C4:
 	move.w	#0x0,ccr	| 0050C4
@@ -5235,18 +5235,18 @@ dat_0050D8:
 dat_0050F8:
 	dc.b	0x66,0x60,0x65,0xFF
 sub_0050FC:
-	tst.w	-0x7E70(a5)	| 0050FC
+	tst.w	(ram_100190-A5_BASE,a5)	| 0050FC
 loc_005100:
 	bne.b	loc_005104	| 005100
 	rts	| 005102
 loc_005104:
-	lea.l	-0x7E4A(a5),a0	| 005104
+	lea.l	(ram_1001B6-A5_BASE,a5),a0	| 005104
 loc_005108:
-	lea.l	-0x7E52(a5),a1	| 005108
+	lea.l	(ram_1001AE-A5_BASE,a5),a1	| 005108
 	tst.b	0x8D(a4)	| 00510C
 	beq.b	loc_00511A	| 005110
-	lea.l	-0x7E46(a5),a0	| 005112
-	lea.l	-0x7E50(a5),a1	| 005116
+	lea.l	(ram_1001BA-A5_BASE,a5),a0	| 005112
+	lea.l	(ram_1001B0-A5_BASE,a5),a1	| 005116
 loc_00511A:
 	tst.w	(a1)	| 00511A
 	bne.b	loc_005120	| 00511C
@@ -5324,8 +5324,8 @@ loc_0051B8:
 loc_0051BC:
 	move.w	0x50(a6),d0	| 0051BC
 	move.w	0x50(a6),d1	| 0051C0
-	sub.w	-0x5344(a5),d0	| 0051C4
-	sub.w	-0x5244(a5),d1	| 0051C8
+	sub.w	(ram_102CBC-A5_BASE,a5),d0	| 0051C4
+	sub.w	(ram_102DBC-A5_BASE,a5),d1	| 0051C8
 	eor.w	d0,d1	| 0051CC
 loc_0051CE:
 	moveq	#0x1,d0	| 0051CE
@@ -5338,11 +5338,11 @@ sub_0051D8:
 	move.l	0x50(a6),d0	| 0051D8
 	move.l	0x54(a6),d1	| 0051DC
 	move.w	d5,d2	| 0051E0
-	add.w	-0x7568(a5),d2	| 0051E2
+	add.w	(ram_100A98-A5_BASE,a5),d2	| 0051E2
 	swap	d2	| 0051E6
 	clr.w	d2	| 0051E8
 	move.w	d6,d3	| 0051EA
-	add.w	-0x7566(a5),d3	| 0051EC
+	add.w	(ram_100A9A-A5_BASE,a5),d3	| 0051EC
 	swap	d3	| 0051F0
 	clr.w	d3	| 0051F2
 	jsr	(sub_002AA8).w	| 0051F4
@@ -5365,22 +5365,22 @@ loc_005234:
 	move.w	#0xB4,0xB0(a6)	| 00523A
 	move.w	#0x258,0xB2(a6)	| 005240
 	move.w	#0x2A30,0xB4(a6)	| 005246
-	clr.b	0x5F74(a5)	| 00524C
+	clr.b	(ram_10DF74-A5_BASE,a5)	| 00524C
 	move.l	#loc_005256,(a6)	| 005250
 loc_005256:
-	btst.b	#0x3,-0x7FFF(a5)	| 005256
+	btst.b	#0x3,(ram_100001-A5_BASE,a5)	| 005256
 	beq.b	loc_005260	| 00525C
 	rts	| 00525E
 loc_005260:
-	tst.w	-0x7E34(a5)	| 005260
+	tst.w	(ram_1001CC-A5_BASE,a5)	| 005260
 	beq.b	loc_005268	| 005264
 	rts	| 005266
 loc_005268:
-	tst.b	-0x74C2(a5)	| 005268
+	tst.b	(ram_100B3E-A5_BASE,a5)	| 005268
 	beq.b	loc_005270	| 00526C
 	rts	| 00526E
 loc_005270:
-	tst.w	-0x74C4(a5)	| 005270
+	tst.w	(ram_100B3C-A5_BASE,a5)	| 005270
 	beq.w	loc_005288	| 005274
 	move.w	#0xB4,0xB0(a6)	| 005278
 	move.w	#0x258,0xB2(a6)	| 00527E
@@ -5392,11 +5392,11 @@ loc_005288:
 	rts	| 005294
 loc_005296:
 	clr.w	0xB0(a6)	| 005296
-	move.w	-0x7E68(a5),d0	| 00529A
+	move.w	(ram_100198-A5_BASE,a5),d0	| 00529A
 	andi.w	#0x10,d0	| 00529E
 	beq.b	loc_0052BA	| 0052A2
 	jsr	(loc_003034).w	| 0052A4
-	move.w	-0x7E68(a5),d0	| 0052A8
+	move.w	(ram_100198-A5_BASE,a5),d0	| 0052A8
 	andi.w	#0xF,d0	| 0052AC
 	bne.b	loc_0052BA	| 0052B0
 	move.w	#0x61,d0	| 0052B2
@@ -5410,10 +5410,10 @@ loc_0052C2:
 	lea.l	(dat_03029E).l,a0	| 0052C8
 	bra.w	loc_0052F6	| 0052CE
 loc_0052D2:
-	tst.b	0x5F74(a5)	| 0052D2
+	tst.b	(ram_10DF74-A5_BASE,a5)	| 0052D2
 	beq.b	loc_0052E2	| 0052D6
 	move.w	#0x2A30,0xB4(a6)	| 0052D8
-	clr.b	0x5F74(a5)	| 0052DE
+	clr.b	(ram_10DF74-A5_BASE,a5)	| 0052DE
 loc_0052E2:
 	subq.w	#0x1,0xB4(a6)	| 0052E2
 	bmi.b	loc_0052EA	| 0052E6
@@ -5423,18 +5423,18 @@ loc_0052EA:
 loc_0052F0:
 	lea.l	(dat_030298).l,a0	| 0052F0
 loc_0052F6:
-	cmpi.b	#0x3,0x5F73(a5)	| 0052F6
+	cmpi.b	#0x3,(ram_10DF73-A5_BASE,a5)	| 0052F6
 	bne.b	loc_005304	| 0052FC
 	lea.l	(loc_013A70).l,a0	| 0052FE
 loc_005304:
 	move.w	#0x3000,d0	| 005304
 	jsr	(sub_0028C2).w	| 005308
-	move.w	-0x7568(a5),d0	| 00530C
+	move.w	(ram_100A98-A5_BASE,a5),d0	| 00530C
 loc_005310:
 	subi.w	#0x40,d0	| 005310
 loc_005314:
 	move.w	d0,0x50(a1)	| 005314
-	move.w	-0x7566(a5),d0	| 005318
+	move.w	(ram_100A9A-A5_BASE,a5),d0	| 005318
 	addi.w	#0xD4,d0	| 00531C
 	move.w	d0,0x54(a1)	| 005320
 	rts	| 005324
@@ -5443,10 +5443,10 @@ sub_005326:
 	add.w	d0,d0	| 00532C
 loc_00532E:
 	add.w	d0,d0	| 00532E
-	move.l	(a0,d0.w),-0x74BC(a5)	| 005330
-	clr.l	-0x74C0(a5)	| 005336
-	clr.b	-0x74C4(a5)	| 00533A
-	clr.w	-0x7E34(a5)	| 00533E
+	move.l	(a0,d0.w),(ram_100B44-A5_BASE,a5)	| 005330
+	clr.l	(ram_100B40-A5_BASE,a5)	| 005336
+	clr.b	(ram_100B3C-A5_BASE,a5)	| 00533A
+	clr.w	(ram_1001CC-A5_BASE,a5)	| 00533E
 	jsr	(sub_00539C,pc)	| 005342
 	move.w	#0x1000,d0	| 005346
 loc_00534A:
@@ -5454,33 +5454,33 @@ loc_00534A:
 	jsr	(sub_0028C2).w	| 00534E
 	rts	| 005352
 sub_005354:
-	move.w	-0x7568(a5),d0	| 005354
+	move.w	(ram_100A98-A5_BASE,a5),d0	| 005354
 	lsr.w	#0x4,d0	| 005358
-	cmp.w	-0x74C0(a5),d0	| 00535A
+	cmp.w	(ram_100B40-A5_BASE,a5),d0	| 00535A
 	bls.b	loc_005368	| 00535E
-	addq.w	#0x1,-0x74C0(a5)	| 005360
+	addq.w	#0x1,(ram_100B40-A5_BASE,a5)	| 005360
 	jsr	(sub_00539C,pc)	| 005364
 loc_005368:
-	move.b	-0x8000(a5),d0	| 005368
+	move.b	(ram_100000-A5_BASE,a5),d0	| 005368
 	move.w	d0,ccr	| 00536C
 	bne.b	loc_00539A	| 00536E
 	moveq	#0x0,d0	| 005370
-	move.w	-0x74C0(a5),d0	| 005372
+	move.w	(ram_100B40-A5_BASE,a5),d0	| 005372
 	lea.l	(0x7009).w,a0	| 005376
 	jsr	(sub_002110).w	| 00537A
 	moveq	#0x0,d0	| 00537E
-	move.w	-0x74B6(a5),d0	| 005380
+	move.w	(ram_100B4A-A5_BASE,a5),d0	| 005380
 	lea.l	(0x706A).w,a0	| 005384
 	jsr	(sub_002110).w	| 005388
 	moveq	#0x0,d0	| 00538C
-	move.b	-0x74C4(a5),d0	| 00538E
+	move.b	(ram_100B3C-A5_BASE,a5),d0	| 00538E
 	lea.l	(loc_00700A).w,a0	| 005392
 	jsr	(sub_002110).w	| 005396
 loc_00539A:
 	rts	| 00539A
 sub_00539C:
-	movea.l	-0x74BC(a5),a4	| 00539C
-	clr.w	-0x74B6(a5)	| 0053A0
+	movea.l	(ram_100B44-A5_BASE,a5),a4	| 00539C
+	clr.w	(ram_100B4A-A5_BASE,a5)	| 0053A0
 loc_0053A4:
 	moveq	#0x0,d0	| 0053A4
 loc_0053A6:
@@ -5503,17 +5503,17 @@ tbl_0053B2:
 	dc.l	loc_005592
 	dc.l	loc_00559A
 loc_0053DE:
-	move.l	a4,-0x74BC(a5)	| 0053DE
+	move.l	a4,(ram_100B44-A5_BASE,a5)	| 0053DE
 loc_0053E2:
 	moveq	#0x0,d0	| 0053E2
 	rts	| 0053E4
 loc_0053E6:
 	move.b	(a4)+,d0	| 0053E6
-	move.l	a4,-0x74BC(a5)	| 0053E8
+	move.l	a4,(ram_100B44-A5_BASE,a5)	| 0053E8
 	tst.b	d0	| 0053EC
 	rts	| 0053EE
 loc_0053F0:
-	lea.l	0x2E6C(a5),a0	| 0053F0
+	lea.l	(ram_10AE6C-A5_BASE,a5),a0	| 0053F0
 	move.b	(a4)+,-(a7)	| 0053F4
 	move.w	(a7)+,d0	| 0053F6
 	clr.b	d0	| 0053F8
@@ -5569,27 +5569,27 @@ dat_005496:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x10,0xAE,0xBC,0x00,0x10,0xAE,0xC0
 	dc.b	0x00,0x10,0xAF,0xBC,0x00,0x10,0xAF,0xC0,0x00,0x10,0x0A,0x98,0x00,0x10,0x0A,0x9A
 loc_0054B6:
-	btst.b	#0x5,-0x8000(a5)	| 0054B6
+	btst.b	#0x5,(ram_100000-A5_BASE,a5)	| 0054B6
 	bne.w	loc_005566	| 0054BC
 	moveq	#0x0,d0	| 0054C0
 	move.b	(a4),d0	| 0054C2
 	beq.b	loc_0054EC	| 0054C4
 	subq.w	#0x1,d0	| 0054C6
 	bne.b	loc_0054DC	| 0054C8
-	tst.w	-0x7E70(a5)	| 0054CA
+	tst.w	(ram_100190-A5_BASE,a5)	| 0054CA
 	beq.b	loc_0054EC	| 0054CE
-	cmpi.b	#0x3,-0x7E63(a5)	| 0054D0
+	cmpi.b	#0x3,(ram_10019D-A5_BASE,a5)	| 0054D0
 loc_0054D6:
 	bne.b	loc_0054EC	| 0054D6
 	bra.w	loc_005566	| 0054D8
 loc_0054DC:
-	tst.b	0x5F44(a5)	| 0054DC
+	tst.b	(ram_10DF44-A5_BASE,a5)	| 0054DC
 	bne.b	loc_0054EC	| 0054E0
-	cmpi.b	#0x3,-0x7E63(a5)	| 0054E2
+	cmpi.b	#0x3,(ram_10019D-A5_BASE,a5)	| 0054E2
 	bne.w	loc_005566	| 0054E8
 loc_0054EC:
 	move.b	0x1(a4),d0	| 0054EC
-	move.b	-0x7E5D(a5),d1	| 0054F0
+	move.b	(ram_1001A3-A5_BASE,a5),d1	| 0054F0
 	btst.l	d1,d0	| 0054F4
 	beq.w	loc_005566	| 0054F6
 	addq.w	#0x2,a4	| 0054FA
@@ -5614,9 +5614,9 @@ loc_005506:
 	move.b	(a4)+,0x55(a1)	| 00553A
 	clr.w	0x56(a1)	| 00553E
 	clr.l	0x24(a1)	| 005542
-	move.w	-0x7568(a5),d0	| 005546
+	move.w	(ram_100A98-A5_BASE,a5),d0	| 005546
 	add.w	d0,0x50(a1)	| 00554A
-	move.w	-0x7566(a5),d0	| 00554E
+	move.w	(ram_100A9A-A5_BASE,a5),d0	| 00554E
 	add.w	d0,0x54(a1)	| 005552
 	move.b	(a4)+,0xB9(a1)	| 005556
 	move.b	(a4)+,0xBA(a1)	| 00555A
@@ -5626,7 +5626,7 @@ loc_005566:
 	lea.l	0xC(a4),a4	| 005566
 	bra.w	loc_0053A4	| 00556A
 loc_00556E:
-	move.b	(a4)+,-0x74B5(a5)	| 00556E
+	move.b	(a4)+,(ram_100B4B-A5_BASE,a5)	| 00556E
 	bra.w	loc_0053A4	| 005572
 loc_005576:
 	moveq	#0x0,d0	| 005576
@@ -5638,10 +5638,10 @@ loc_005580:
 	jsr	(sub_00263C).w	| 005582
 	bra.w	loc_0053A4	| 005586
 loc_00558A:
-	move.b	(a4)+,0x5F72(a5)	| 00558A
+	move.b	(a4)+,(ram_10DF72-A5_BASE,a5)	| 00558A
 	bra.w	loc_0053A4	| 00558E
 loc_005592:
-	move.b	(a4)+,0x5F73(a5)	| 005592
+	move.b	(a4)+,(ram_10DF73-A5_BASE,a5)	| 005592
 	bra.w	loc_0053A4	| 005596
 loc_00559A:
 	lea.l	(dat_0056C4,pc),a0	| 00559A
@@ -5683,26 +5683,26 @@ dat_0056C4:
 	dc.b	0x53,0x6E,0x00,0xB0,0x67,0x02,0x4E,0x75,0x4E,0xF8,0x29,0x2C,0x00,0x00,0xFF,0xFF
 	dc.b	0x00,0x00,0xFF,0xFF,0xFF,0xFE,0xFF,0xFF,0x00,0x00,0x00,0x00
 sub_005730:
-	clr.w	0x5F76(a5)	| 005730
-	clr.w	0x5F78(a5)	| 005734
-	clr.w	0x5F7A(a5)	| 005738
-	clr.w	0x5F7C(a5)	| 00573C
+	clr.w	(ram_10DF76-A5_BASE,a5)	| 005730
+	clr.w	(ram_10DF78-A5_BASE,a5)	| 005734
+	clr.w	(ram_10DF7A-A5_BASE,a5)	| 005738
+	clr.w	(ram_10DF7C-A5_BASE,a5)	| 00573C
 loc_005740:
 	moveq	#-0x1,d0	| 005740
 loc_005742:
-	lea.l	0x5F7E(a5),a0	| 005742
+	lea.l	(ram_10DF7E-A5_BASE,a5),a0	| 005742
 	moveq	#0x3,d1	| 005746
 loc_005748:
 	jsr	(sub_005770,pc)	| 005748
 	dbra	d1,loc_005748	| 00574C
 	move.l	d0,(a0)+	| 005750
-	lea.l	0x6082(a5),a0	| 005752
+	lea.l	(ram_10E082-A5_BASE,a5),a0	| 005752
 	moveq	#0x3,d1	| 005756
 loc_005758:
 	jsr	(sub_005770,pc)	| 005758
 	dbra	d1,loc_005758	| 00575C
 	move.l	d0,(a0)+	| 005760
-	lea.l	0x6186(a5),a0	| 005762
+	lea.l	(ram_10E186-A5_BASE,a5),a0	| 005762
 loc_005766:
 	jsr	(sub_005770,pc)	| 005766
 	move.l	d0,(a0)+	| 00576A
@@ -5733,8 +5733,8 @@ sub_005792:
 	tst.b	0xE8(a6)	| 005792
 	bne.b	loc_0057FE	| 005796
 	move.l	#ram_10E082,d0	| 005798
-	add.w	0x5F78(a5),d0	| 00579E
-	addq.w	#0x2,0x5F78(a5)	| 0057A2
+	add.w	(ram_10DF78-A5_BASE,a5),d0	| 00579E
+	addq.w	#0x2,(ram_10DF78-A5_BASE,a5)	| 0057A2
 	exg	d0,a0	| 0057A6
 	move.w	a6,(a0)	| 0057A8
 	rts	| 0057AA
@@ -5745,8 +5745,8 @@ sub_0057AC:
 	move.w	d0,ccr	| 0057B6
 	bcc.b	loc_005802	| 0057B8
 	move.l	#ram_10DF7E,d0	| 0057BA
-	add.w	0x5F76(a5),d0	| 0057C0
-	addq.w	#0x2,0x5F76(a5)	| 0057C4
+	add.w	(ram_10DF76-A5_BASE,a5),d0	| 0057C0
+	addq.w	#0x2,(ram_10DF76-A5_BASE,a5)	| 0057C4
 	exg	d0,a0	| 0057C8
 	move.w	a6,(a0)	| 0057CA
 	rts	| 0057CC
@@ -5759,9 +5759,9 @@ sub_0057CE:
 	tst.b	0x7A(a6)	| 0057DC
 	bne.b	loc_005802	| 0057E0
 	move.l	#ram_10E1AA,d0	| 0057E2
-	add.w	0x5F7C(a5),d0	| 0057E8
-	addq.w	#0x2,0x5F7C(a5)	| 0057EC
-	andi.w	#0x1E,0x5F7C(a5)	| 0057F0
+	add.w	(ram_10DF7C-A5_BASE,a5),d0	| 0057E8
+	addq.w	#0x2,(ram_10DF7C-A5_BASE,a5)	| 0057EC
+	andi.w	#0x1E,(ram_10DF7C-A5_BASE,a5)	| 0057F0
 	exg	d0,a0	| 0057F6
 	move.w	a6,(a0)	| 0057F8
 	rts	| 0057FA
@@ -5776,9 +5776,9 @@ sub_005804:
 	tst.b	0xE8(a6)	| 005804
 	bne.b	loc_0057FE	| 005808
 	move.l	#ram_10E186,d0	| 00580A
-	add.w	0x5F7A(a5),d0	| 005810
-	addq.w	#0x2,0x5F7A(a5)	| 005814
-	andi.w	#0x1E,0x5F7A(a5)	| 005818
+	add.w	(ram_10DF7A-A5_BASE,a5),d0	| 005810
+	addq.w	#0x2,(ram_10DF7A-A5_BASE,a5)	| 005814
+	andi.w	#0x1E,(ram_10DF7A-A5_BASE,a5)	| 005818
 loc_00581E:
 	exg	d0,a0	| 00581E
 	move.w	a6,(a0)	| 005820
@@ -5787,14 +5787,14 @@ sub_005824:
 	jsr	(sub_00583E,pc)	| 005824
 loc_005828:
 	jsr	(sub_0058B6,pc)	| 005828
-	clr.w	0x5F76(a5)	| 00582C
-	clr.w	0x5F78(a5)	| 005830
-	clr.w	0x5F7A(a5)	| 005834
-	clr.w	0x5F7C(a5)	| 005838
+	clr.w	(ram_10DF76-A5_BASE,a5)	| 00582C
+	clr.w	(ram_10DF78-A5_BASE,a5)	| 005830
+	clr.w	(ram_10DF7A-A5_BASE,a5)	| 005834
+	clr.w	(ram_10DF7C-A5_BASE,a5)	| 005838
 	rts	| 00583C
 sub_00583E:
-	lea.l	0x61AA(a5),a4	| 00583E
-	lea.l	0x6082(a5),a3	| 005842
+	lea.l	(ram_10E1AA-A5_BASE,a5),a4	| 00583E
+	lea.l	(ram_10E082-A5_BASE,a5),a3	| 005842
 loc_005846:
 	move.l	#0x100000,d0	| 005846
 loc_00584C:
@@ -5807,7 +5807,7 @@ loc_00584C:
 	jsr	(sub_00587A,pc)	| 005860
 	bra.b	loc_005846	| 005864
 loc_005866:
-	lea.l	0x6082(a5),a0	| 005866
+	lea.l	(ram_10E082-A5_BASE,a5),a0	| 005866
 	moveq	#-0x1,d0	| 00586A
 	moveq	#0x3,d1	| 00586C
 loc_00586E:
@@ -5816,7 +5816,7 @@ loc_00586E:
 	move.l	d0,(a0)+	| 005876
 	rts	| 005878
 sub_00587A:
-	lea.l	0x6082(a5),a3	| 00587A
+	lea.l	(ram_10E082-A5_BASE,a5),a3	| 00587A
 	tst.b	0xE8(a1)	| 00587E
 	bne.b	loc_0058B4	| 005882
 loc_005884:
@@ -5837,7 +5837,7 @@ loc_005884:
 loc_0058B4:
 	rts	| 0058B4
 sub_0058B6:
-	lea.l	0x5F7E(a5),a4	| 0058B6
+	lea.l	(ram_10DF7E-A5_BASE,a5),a4	| 0058B6
 loc_0058BA:
 	move.l	#0x100000,d0	| 0058BA
 	move.w	(a4)+,d0	| 0058C0
@@ -5847,7 +5847,7 @@ loc_0058BA:
 	movea.l	d0,a1	| 0058CE
 	tst.w	0x8A(a1)	| 0058D0
 	bmi.b	loc_0058E4	| 0058D4
-	btst.b	#0x4,-0x8000(a5)	| 0058D6
+	btst.b	#0x4,(ram_100000-A5_BASE,a5)	| 0058D6
 	bne.b	loc_0058BA	| 0058DC
 	tst.b	0xE8(a1)	| 0058DE
 	bne.b	loc_0058BA	| 0058E2
@@ -5856,12 +5856,12 @@ loc_0058E4:
 	jsr	(sub_0058FA,pc)	| 0058E8
 	bra.b	loc_0058BA	| 0058EC
 loc_0058EE:
-	lea.l	0x6186(a5),a0	| 0058EE
+	lea.l	(ram_10E186-A5_BASE,a5),a0	| 0058EE
 	moveq	#-0x1,d0	| 0058F2
 	jsr	(sub_005770,pc)	| 0058F4
 	rts	| 0058F8
 sub_0058FA:
-	lea.l	0x6186(a5),a3	| 0058FA
+	lea.l	(ram_10E186-A5_BASE,a5),a3	| 0058FA
 loc_0058FE:
 	move.l	#0x100000,d0	| 0058FE
 	move.w	(a3)+,d0	| 005904
@@ -5920,7 +5920,7 @@ loc_005984:
 	tst.b	0xE8(a2)	| 005984
 	bne.w	loc_005E10	| 005988
 loc_00598C:
-	cmpi.b	#0x1,0x5F73(a5)	| 00598C
+	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 00598C
 	beq.b	loc_0059BA	| 005992
 	moveq	#0x0,d5	| 005994
 	moveq	#0x0,d0	| 005996
@@ -6233,7 +6233,7 @@ sub_005D14:
 	bvc.w	loc_005E10	| 005D1A
 	tst.w	0x86(a2)	| 005D1E
 	bmi.b	loc_005D3E	| 005D22
-	cmpi.b	#0x1,0x5F73(a5)	| 005D24
+	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 005D24
 	beq.b	loc_005D3E	| 005D2A
 	move.b	0x22(a2),d0	| 005D2C
 	move.b	0x22(a1),d1	| 005D30
@@ -6266,7 +6266,7 @@ sub_005D7A:
 	move.b	0x79(a2),d0	| 005D7A
 	move.w	d0,ccr	| 005D7E
 	bcc.w	loc_005E10	| 005D80
-	cmpi.b	#0x1,0x5F73(a5)	| 005D84
+	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 005D84
 	beq.b	loc_005D9E	| 005D8A
 	move.b	0x22(a2),d0	| 005D8C
 	move.b	0x22(a1),d1	| 005D90
@@ -6663,9 +6663,9 @@ dat_006328:
 	.ascii	" SENGOKU2 SAVE DATA "
 sub_00633C:
 	move.b	#0xFF,0x8F(a6)	| 00633C
-	btst.b	#0x6,-0x8000(a5)	| 006342
+	btst.b	#0x6,(ram_100000-A5_BASE,a5)	| 006342
 	bne.b	loc_006368	| 006348
-	tst.w	-0x7E34(a5)	| 00634A
+	tst.w	(ram_1001CC-A5_BASE,a5)	| 00634A
 	bne.b	loc_006368	| 00634E
 	cmpi.b	#0x2,0xBD(a6)	| 006350
 	bhi.b	loc_006368	| 006356
@@ -6692,16 +6692,16 @@ loc_006374:
 	move.b	#0x1,0x20(a6)	| 006390
 loc_006396:
 	clr.b	0xE7(a6)	| 006396
-	lea.l	-0x7E2C(a5),a4	| 00639A
-	move.l	-0x7E4E(a5),d0	| 00639E
+	lea.l	(ram_1001D4-A5_BASE,a5),a4	| 00639A
+	move.l	(ram_1001B2-A5_BASE,a5),d0	| 00639E
 	lea.l	(0x70C3).w,a0	| 0063A2
 	tst.b	0x8D(a6)	| 0063A6
 	beq.b	loc_0063B8	| 0063AA
-	lea.l	-0x7E21(a5),a4	| 0063AC
-	move.l	-0x7E4A(a5),d0	| 0063B0
+	lea.l	(ram_1001DF-A5_BASE,a5),a4	| 0063AC
+	move.l	(ram_1001B6-A5_BASE,a5),d0	| 0063B0
 	lea.l	(0x73C3).w,a0	| 0063B4
 loc_0063B8:
-	btst.b	#0x6,-0x7FFF(a5)	| 0063B8
+	btst.b	#0x6,(ram_100001-A5_BASE,a5)	| 0063B8
 	beq.b	loc_0063CC	| 0063BE
 	move.b	(a4),0x1(a4)	| 0063C0
 	move.b	(a4),0x3(a4)	| 0063C4
@@ -6710,7 +6710,7 @@ loc_0063CC:
 	tst.b	(a6)	| 0063CC
 	bmi.b	loc_0063DC	| 0063CE
 	jsr	(sub_0020DE).w	| 0063D0
-	move.w	-0x7E34(a5),d0	| 0063D4
+	move.w	(ram_1001CC-A5_BASE,a5),d0	| 0063D4
 	bne.w	loc_0068DC	| 0063D8
 loc_0063DC:
 	movea.l	(a6),a0	| 0063DC
@@ -6722,10 +6722,10 @@ loc_0063DC:
 	jsr	(sub_0057CE).w	| 0063EA
 	tst.w	0xB0(a6)	| 0063EE
 	bne.b	loc_00640A	| 0063F2
-	tst.w	-0x7E34(a5)	| 0063F4
+	tst.w	(ram_1001CC-A5_BASE,a5)	| 0063F4
 	bne.b	loc_00640A	| 0063F8
 	jsr	(sub_005804).w	| 0063FA
-	btst.b	#0x3,-0x8000(a5)	| 0063FE
+	btst.b	#0x3,(ram_100000-A5_BASE,a5)	| 0063FE
 	beq.b	loc_00640A	| 006404
 	jsr	(sub_005792).w	| 006406
 loc_00640A:
@@ -6861,7 +6861,7 @@ loc_0065BC:
 	bne.b	loc_006604	| 0065D2
 	lea.l	(dat_006662,pc),a0	| 0065D4
 	moveq	#0x0,d1	| 0065D8
-	move.b	-0x7E5D(a5),d1	| 0065DA
+	move.b	(ram_1001A3-A5_BASE,a5),d1	| 0065DA
 	add.w	d1,d1	| 0065DE
 	add.w	d1,d1	| 0065E0
 	andi.w	#0x40,d0	| 0065E2
@@ -6869,9 +6869,9 @@ loc_0065BC:
 	addq.w	#0x2,d1	| 0065E8
 loc_0065EA:
 	move.w	(a0,d1.w),d0	| 0065EA
-	tst.w	-0x7E70(a5)	| 0065EE
+	tst.w	(ram_100190-A5_BASE,a5)	| 0065EE
 	beq.b	loc_006604	| 0065F2
-	tst.b	0x5F44(a5)	| 0065F4
+	tst.b	(ram_10DF44-A5_BASE,a5)	| 0065F4
 	bmi.b	loc_006604	| 0065F8
 	sub.w	d0,0x86(a6)	| 0065FA
 	bcc.b	loc_006604	| 0065FE
@@ -6883,7 +6883,7 @@ loc_006604:
 	move.b	0x8E(a6),d0	| 006608
 	add.w	d0,d0	| 00660C
 	add.w	d0,d0	| 00660E
-	move.b	0x5F73(a5),d1	| 006610
+	move.b	(ram_10DF73-A5_BASE,a5),d1	| 006610
 	lsl.w	#0x4,d1	| 006614
 	add.w	d1,d0	| 006616
 	lea.l	(dat_006622,pc),a0	| 006618
@@ -6957,24 +6957,24 @@ sub_0066EA:
 	swap	d0	| 0066EA
 	swap	d1	| 0066EC
 	moveq	#0x0,d2	| 0066EE
-	move.w	-0x7568(a5),d2	| 0066F0
-	add.w	-0x7564(a5),d2	| 0066F4
+	move.w	(ram_100A98-A5_BASE,a5),d2	| 0066F0
+	add.w	(ram_100A9C-A5_BASE,a5),d2	| 0066F4
 	cmp.w	d2,d0	| 0066F8
 	blt.b	loc_006708	| 0066FA
-	move.w	-0x7568(a5),d2	| 0066FC
+	move.w	(ram_100A98-A5_BASE,a5),d2	| 0066FC
 loc_006700:
-	add.w	-0x7562(a5),d2	| 006700
+	add.w	(ram_100A9E-A5_BASE,a5),d2	| 006700
 	cmp.w	d2,d0	| 006704
 	blt.b	loc_00670A	| 006706
 loc_006708:
 	move.l	d2,d0	| 006708
 loc_00670A:
-	move.w	-0x7566(a5),d2	| 00670A
-	add.w	-0x755E(a5),d2	| 00670E
+	move.w	(ram_100A9A-A5_BASE,a5),d2	| 00670A
+	add.w	(ram_100AA2-A5_BASE,a5),d2	| 00670E
 	cmp.w	d2,d1	| 006712
 	blt.b	loc_006722	| 006714
-	move.w	-0x7566(a5),d2	| 006716
-	add.w	-0x7560(a5),d2	| 00671A
+	move.w	(ram_100A9A-A5_BASE,a5),d2	| 006716
+	add.w	(ram_100AA0-A5_BASE,a5),d2	| 00671A
 	cmp.w	d2,d1	| 00671E
 	blt.b	loc_006724	| 006720
 loc_006722:
@@ -7004,7 +7004,7 @@ loc_006752:
 	clr.b	0xFC(a6)	| 00676E
 	moveq	#0x0,d0	| 006772
 	lea.l	(dat_0067A8,pc),a0	| 006774
-	move.b	-0x7E5D(a5),d0	| 006778
+	move.b	(ram_1001A3-A5_BASE,a5),d0	| 006778
 	add.w	d0,d0	| 00677C
 	move.b	(a0,d0.w),0xF8(a6)	| 00677E
 	move.b	#0x3C,0xF2(a6)	| 006784
@@ -7019,7 +7019,7 @@ dat_0067A8:
 	dc.b	0x78,0xF0,0x64,0xF0,0x50,0xF0,0x46,0xF0,0x3C,0xF0,0x37,0xF0,0x32,0xF0,0x2D,0xF0
 loc_0067B8:
 	jsr	(sub_007204,pc)	| 0067B8
-	cmpi.b	#0x1,0x5F73(a5)	| 0067BC
+	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 0067BC
 	bne.w	loc_006836	| 0067C2
 	move.w	#0x2000,d0	| 0067C6
 	lea.l	(loc_0075CA,pc),a0	| 0067CA
@@ -7036,7 +7036,7 @@ loc_0067B8:
 	move.l	#loc_0065BC,0xEA(a6)	| 006800
 	move.b	#0x10,0xE4(a6)	| 006808
 	move.w	#0xFFB0,0x50(a6)	| 00680E
-	move.w	-0x7568(a5),d0	| 006814
+	move.w	(ram_100A98-A5_BASE,a5),d0	| 006814
 	add.w	d0,0x50(a6)	| 006818
 	move.w	#0x6,0x86(a6)	| 00681C
 	move.w	#0x78,0xB0(a6)	| 006822
@@ -7062,12 +7062,12 @@ loc_006886:
 	moveq	#0x64,d0	| 006886
 	moveq	#-0x1C,d1	| 006888
 loc_00688A:
-	tst.w	-0x7E70(a5)	| 00688A
+	tst.w	(ram_100190-A5_BASE,a5)	| 00688A
 	beq.b	loc_00689E	| 00688E
 	moveq	#0x0,d0	| 006890
 	move.b	0x8D(a6),d0	| 006892
 	addq.w	#0x1,d0	| 006896
-	and.b	-0x7E63(a5),d0	| 006898
+	and.b	(ram_10019D-A5_BASE,a5),d0	| 006898
 	beq.b	loc_0068A4	| 00689C
 loc_00689E:
 	move.l	#loc_0067B8,(a6)	| 00689E
@@ -7080,9 +7080,9 @@ loc_0068A4:
 	move.w	#0x9A,0x50(a6)	| 0068BA
 	move.w	#0xC8,0x54(a6)	| 0068C0
 loc_0068C6:
-	move.w	-0x7568(a5),d0	| 0068C6
+	move.w	(ram_100A98-A5_BASE,a5),d0	| 0068C6
 	add.w	d0,0x50(a6)	| 0068CA
-	move.w	-0x7566(a5),d0	| 0068CE
+	move.w	(ram_100A9A-A5_BASE,a5),d0	| 0068CE
 	add.w	d0,0x54(a6)	| 0068D2
 	move.b	#0xFF,(a6)	| 0068D6
 	rts	| 0068DA
@@ -7122,7 +7122,7 @@ loc_00692C:
 	lea.l	(dat_0069FA,pc),a0	| 00694A
 	move.l	(a0,d0.w),(a6)	| 00694E
 	move.l	#loc_0065BC,0xEA(a6)	| 006952
-	move.w	-0x7568(a5),d0	| 00695A
+	move.w	(ram_100A98-A5_BASE,a5),d0	| 00695A
 	addi.w	#0xA0,d0	| 00695E
 	sub.w	0x50(a6),d0	| 006962
 	bpl.b	loc_00696C	| 006966
@@ -7134,7 +7134,7 @@ loc_00696C:
 	add.w	d0,d0	| 006976
 	lea.l	(dat_006A1A,pc),a0	| 006978
 	move.w	(a0,d0.w),0x74(a6)	| 00697C
-	cmpi.b	#0x1,0x5F73(a5)	| 006982
+	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 006982
 	bne.b	loc_0069D8	| 006988
 	move.w	0x8(a0,d0.w),0x72(a6)	| 00698A
 	move.w	#0x30,0x24(a6)	| 006990
@@ -7374,7 +7374,7 @@ loc_006D06:
 	move.l	#loc_0065BC,0xEA(a6)	| 006D44
 	move.b	#0x10,0xE4(a6)	| 006D4C
 	move.w	#0xFFB0,0x50(a6)	| 006D52
-	move.w	-0x7568(a5),d0	| 006D58
+	move.w	(ram_100A98-A5_BASE,a5),d0	| 006D58
 	add.w	d0,0x50(a6)	| 006D5C
 	move.w	#0x78,0xB0(a6)	| 006D60
 	move.b	#0x8,0xE5(a6)	| 006D66
@@ -7510,7 +7510,7 @@ loc_006F5C:
 	move.b	0x8D(a6),d0	| 006F62
 	add.w	d0,d0	| 006F66
 	add.w	d0,d0	| 006F68
-	lea.l	-0x7E4E(a5),a0	| 006F6A
+	lea.l	(ram_1001B2-A5_BASE,a5),a0	| 006F6A
 	move.l	(a0,d0.w),d0	| 006F6E
 	jsr	(sub_034634).l	| 006F72
 	tst.w	d1	| 006F78
@@ -7534,7 +7534,7 @@ loc_006FB4:
 	move.b	#0xFF,(a6)	| 006FB4
 	rts	| 006FB8
 loc_006FBA:
-	tst.w	-0x7E70(a5)	| 006FBA
+	tst.w	(ram_100190-A5_BASE,a5)	| 006FBA
 	beq.b	loc_006FD8	| 006FBE
 	moveq	#0x3,d1	| 006FC0
 loc_006FC2:
@@ -7543,14 +7543,14 @@ loc_006FC2:
 	cmpi.b	#0x2,(a3)	| 006FC8
 	beq.b	loc_00701A	| 006FCC
 	moveq	#0x0,d1	| 006FCE
-	tst.b	-0x7E5E(a5)	| 006FD0
+	tst.b	(ram_1001A2-A5_BASE,a5)	| 006FD0
 	beq.w	loc_007004	| 006FD4
 loc_006FD8:
-	move.b	-0x7E67(a5),d1	| 006FD8
+	move.b	(ram_100199-A5_BASE,a5),d1	| 006FD8
 	andi.w	#0x20,d1	| 006FDC
 	beq.b	loc_007004	| 006FE0
 	moveq	#0x1,d1	| 006FE2
-	lea.l	0x7DB0(a5),a0	| 006FE4
+	lea.l	(BIOS_CREDIT_DEC1-A5_BASE,a5),a0	| 006FE4
 	clr.w	(a0)	| 006FE8
 	adda.w	d0,a0	| 006FEA
 	move.b	#0x1,(a0)	| 006FEC
@@ -7578,18 +7578,18 @@ loc_00701C:
 	moveq	#0x0,d0	| 00701C
 	move.b	0x8D(a6),d0	| 00701E
 	move.b	#0xFF,0xF0(a6)	| 007022
-	lea.l	-0x7E52(a5),a0	| 007028
+	lea.l	(ram_1001AE-A5_BASE,a5),a0	| 007028
 	add.w	d0,d0	| 00702C
 	subq.w	#0x1,(a0,d0.w)	| 00702E
 	bne.b	loc_007094	| 007032
-	move.b	#0x1,0x5F74(a5)	| 007034
+	move.b	#0x1,(ram_10DF74-A5_BASE,a5)	| 007034
 	bsr.w	sub_007204	| 00703A
 	moveq	#0x0,d0	| 00703E
 	move.b	0x8D(a6),d0	| 007040
 	add.w	d0,d0	| 007044
 	add.w	d0,d0	| 007046
 loc_007048:
-	lea.l	-0x7E4E(a5),a0	| 007048
+	lea.l	(ram_1001B2-A5_BASE,a5),a0	| 007048
 	move.l	(a0,d0.w),d0	| 00704C
 	jsr	(sub_034634).l	| 007050
 	tst.w	d1	| 007056
@@ -7597,9 +7597,9 @@ loc_007048:
 	move.l	#loc_007188,(a6)	| 00705A
 	bra.w	loc_007188	| 007060
 loc_007064:
-	lea.l	0x7DB6(a5),a0	| 007064
+	lea.l	(BIOS_PLAYER_MOD1-A5_BASE,a5),a0	| 007064
 loc_007068:
-	lea.l	-0x7E60(a5),a1	| 007068
+	lea.l	(ram_1001A0-A5_BASE,a5),a1	| 007068
 	moveq	#0x0,d1	| 00706C
 	move.b	0x8D(a6),d1	| 00706E
 	moveq	#0x3,d2	| 007072
@@ -7611,11 +7611,11 @@ loc_007068:
 loc_007088:
 	move.b	d2,(a0,d1.w)	| 007088
 	move.b	#0xFF,(a6)	| 00708C
-	bclr.b	d1,-0x7E63(a5)	| 007090
+	bclr.b	d1,(ram_10019D-A5_BASE,a5)	| 007090
 loc_007094:
 	bra.w	sub_007204	| 007094
 loc_007098:
-	tst.b	-0x7E5E(a5)	| 007098
+	tst.b	(ram_1001A2-A5_BASE,a5)	| 007098
 	beq.w	loc_007126	| 00709C
 	move.b	#0x9,0xB6(a6)	| 0070A0
 	move.b	#0x3C,0xB7(a6)	| 0070A6
@@ -7623,13 +7623,13 @@ loc_007098:
 	lea.l	(dat_0467B8).l,a3	| 0070B2
 	moveq	#0x0,d5	| 0070B8
 	move.b	0x8D(a6),d5	| 0070BA
-	lea.l	-0x7E60(a5),a0	| 0070BE
+	lea.l	(ram_1001A0-A5_BASE,a5),a0	| 0070BE
 loc_0070C2:
 	move.b	(a0,d5.w),d6	| 0070C2
 	lsl.w	#0x3,d5	| 0070C6
 	movea.l	(a3,d5.w),a0	| 0070C8
 	jsr	(sub_002706).w	| 0070CC
-	tst.b	-0x7E61(a5)	| 0070D0
+	tst.b	(ram_10019F-A5_BASE,a5)	| 0070D0
 	bne.b	loc_0070F0	| 0070D4
 	movea.l	0x4(a3,d5.w),a0	| 0070D6
 	jsr	(sub_002706).w	| 0070DA
@@ -7647,7 +7647,7 @@ loc_0070FC:
 	beq.b	loc_007106	| 007100
 	clr.b	0xB7(a6)	| 007102
 loc_007106:
-	tst.b	-0x7E5E(a5)	| 007106
+	tst.b	(ram_1001A2-A5_BASE,a5)	| 007106
 loc_00710A:
 	beq.b	loc_007126	| 00710A
 	subq.b	#0x1,0xB7(a6)	| 00710C
@@ -7661,12 +7661,12 @@ loc_007126:
 	moveq	#0x0,d0	| 007126
 	move.b	0x8D(a6),d0	| 007128
 	addq.w	#0x1,d0	| 00712C
-	and.b	-0x7E63(a5),d0	| 00712E
+	and.b	(ram_10019D-A5_BASE,a5),d0	| 00712E
 	bne.w	loc_00717A	| 007132
 	jsr	(sub_007204,pc)	| 007136
 	move.l	#loc_0071A4,(a6)	| 00713A
 	moveq	#0x0,d1	| 007140
-	lea.l	0x7DB6(a5),a0	| 007142
+	lea.l	(BIOS_PLAYER_MOD1-A5_BASE,a5),a0	| 007142
 	move.b	0x8D(a6),d1	| 007146
 	move.b	#0x3,(a0,d1.w)	| 00714A
 	bra.w	loc_0071A4	| 007150
@@ -7682,7 +7682,7 @@ loc_007162:
 	moveq	#0x0,d0	| 00716C
 	move.b	0x8D(a6),d0	| 00716E
 	addq.w	#0x1,d0	| 007172
-	and.b	-0x7E63(a5),d0	| 007174
+	and.b	(ram_10019D-A5_BASE,a5),d0	| 007174
 	beq.b	loc_007182	| 007178
 loc_00717A:
 	move.b	0x8D(a6),d1	| 00717A
@@ -7703,11 +7703,11 @@ loc_0071A4:
 	move.w	#0x78,0xB6(a6)	| 0071A4
 	move.b	#0xFF,0xFF(a6)	| 0071AA
 	move.l	#loc_0071FE,(a6)	| 0071B0
-	tst.b	-0x7E61(a5)	| 0071B6
+	tst.b	(ram_10019F-A5_BASE,a5)	| 0071B6
 	bne.b	loc_0071CC	| 0071BA
 	moveq	#0x0,d0	| 0071BC
 	move.b	0x8D(a6),d0	| 0071BE
-	lea.l	-0x7E60(a5),a0	| 0071C2
+	lea.l	(ram_1001A0-A5_BASE,a5),a0	| 0071C2
 	tst.b	(a0,d0.w)	| 0071C6
 	beq.b	loc_0071FA	| 0071CA
 loc_0071CC:
@@ -7719,10 +7719,10 @@ loc_0071D8:
 	clr.b	0xFF(a6)	| 0071D8
 loc_0071DC:
 	moveq	#0x0,d1	| 0071DC
-	lea.l	0x7DB6(a5),a0	| 0071DE
+	lea.l	(BIOS_PLAYER_MOD1-A5_BASE,a5),a0	| 0071DE
 	move.b	0x8D(a6),d1	| 0071E2
 	move.b	#0x0,(a0,d1.w)	| 0071E6
-	bclr.b	d1,-0x7E63(a5)	| 0071EC
+	bclr.b	d1,(ram_10019D-A5_BASE,a5)	| 0071EC
 	jsr	(sub_00672A,pc)	| 0071F0
 	move.b	#0xFF,(a6)	| 0071F4
 	rts	| 0071F8
@@ -7787,7 +7787,7 @@ loc_0072A2:
 	move.l	#loc_007220,(a6)	| 0072B6
 	bra.b	loc_007302	| 0072BC
 loc_0072BE:
-	move.w	-0x7E68(a5),d0	| 0072BE
+	move.w	(ram_100198-A5_BASE,a5),d0	| 0072BE
 	andi.w	#0x1,d0	| 0072C2
 	beq.w	loc_00732C	| 0072C6
 	move.w	#0x6,0x72(a6)	| 0072CA
@@ -7829,7 +7829,7 @@ loc_00733E:
 loc_007348:
 	tst.b	(a4)	| 007348
 	bmi.w	loc_007368	| 00734A
-	tst.w	-0x7E70(a5)	| 00734E
+	tst.w	(ram_100190-A5_BASE,a5)	| 00734E
 	beq.w	loc_007368	| 007352
 	lea.l	(dat_046AA8).l,a0	| 007356
 	add.w	d0,d0	| 00735C
@@ -7839,11 +7839,11 @@ loc_007348:
 loc_007368:
 	moveq	#0x0,d0	| 007368
 	move.b	0x8D(a4),d0	| 00736A
-	lea.l	0x7DB6(a5),a3	| 00736E
+	lea.l	(BIOS_PLAYER_MOD1-A5_BASE,a5),a3	| 00736E
 	adda.w	d0,a3	| 007372
 	cmpi.b	#0x1,(a3)	| 007374
 	bne.w	loc_006FBA	| 007378
-	tst.w	-0x7E70(a5)	| 00737C
+	tst.w	(ram_100190-A5_BASE,a5)	| 00737C
 	beq.w	loc_006FBA	| 007380
 	tst.b	(a4)	| 007384
 	bmi.w	loc_007498	| 007386
@@ -7858,7 +7858,7 @@ loc_007368:
 	move.b	0x8E(a6),d1	| 0073A4
 	bne.b	loc_0073B8	| 0073A8
 	addi.w	#0x18,d0	| 0073AA
-	tst.b	0x5F73(a5)	| 0073AE
+	tst.b	(ram_10DF73-A5_BASE,a5)	| 0073AE
 	beq.b	loc_0073D2	| 0073B2
 	addq.w	#0x8,d0	| 0073B4
 	bra.b	loc_0073D2	| 0073B6
@@ -7868,7 +7868,7 @@ loc_0073B8:
 	bgt.b	loc_0073D2	| 0073C0
 loc_0073C2:
 	moveq	#0x0,d1	| 0073C2
-	move.w	-0x7E68(a5),d1	| 0073C4
+	move.w	(ram_100198-A5_BASE,a5),d1	| 0073C4
 	andi.w	#0x20,d1	| 0073C8
 	lsr.w	#0x2,d1	| 0073CC
 	addq.w	#0x8,d1	| 0073CE
@@ -7912,7 +7912,7 @@ loc_00743A:
 	swap	d0	| 00743A
 	move.w	#0xE5F,d0	| 00743C
 	move.l	d0,(REG_VRAMADDR).l	| 007440
-	lea.l	-0x7E52(a5),a0	| 007446
+	lea.l	(ram_1001AE-A5_BASE,a5),a0	| 007446
 	add.w	d1,d1	| 00744A
 	move.w	(a0,d1.w),d1	| 00744C
 	subq.w	#0x1,d1	| 007450
@@ -7976,7 +7976,7 @@ loc_0074FA:
 	rts	| 00750A
 loc_00750C:
 	movea.l	0x94(a6),a4	| 00750C
-	move.w	-0x7E68(a5),d0	| 007510
+	move.w	(ram_100198-A5_BASE,a5),d0	| 007510
 	andi.w	#0x1,d0	| 007514
 	beq.b	loc_00751C	| 007518
 	rts	| 00751A
@@ -7987,15 +7987,15 @@ loc_00751C:
 	jsr	(sub_002D02).w	| 007528
 	jmp	(loc_003034).w	| 00752C
 sub_007530:
-	tst.w	-0x7E34(a5)	| 007530
+	tst.w	(ram_1001CC-A5_BASE,a5)	| 007530
 	bne.b	loc_00756C	| 007534
-	btst.b	#0x4,-0x8000(a5)	| 007536
+	btst.b	#0x4,(ram_100000-A5_BASE,a5)	| 007536
 	bne.b	loc_00756C	| 00753C
 	subq.b	#0x1,0xF8(a4)	| 00753E
 	bcc.b	loc_00756C	| 007542
 	moveq	#0x0,d0	| 007544
 	lea.l	(dat_0067A8,pc),a0	| 007546
-	move.b	-0x7E5D(a5),d0	| 00754A
+	move.b	(ram_1001A3-A5_BASE,a5),d0	| 00754A
 	add.w	d0,d0	| 00754E
 	move.b	(a0,d0.w),0xF8(a4)	| 007550
 	moveq	#0x0,d0	| 007556
@@ -8006,7 +8006,7 @@ sub_007530:
 	bpl.b	loc_00756C	| 007566
 	clr.b	(a0,d0.w)	| 007568
 loc_00756C:
-	tst.w	-0x7E34(a5)	| 00756C
+	tst.w	(ram_1001CC-A5_BASE,a5)	| 00756C
 	bne.b	loc_0075C8	| 007570
 	tst.b	0xF6(a4)	| 007572
 	beq.b	loc_00757E	| 007576
@@ -8071,7 +8071,7 @@ loc_007610:
 	move.l	#loc_00763E,(a6)	| 007638
 loc_00763E:
 	addq.w	#0x5,0x50(a6)	| 00763E
-	move.w	-0x7568(a5),d0	| 007642
+	move.w	(ram_100A98-A5_BASE,a5),d0	| 007642
 	addi.w	#0x1C0,d0	| 007646
 	cmp.w	0x50(a6),d0	| 00764A
 	ble.b	loc_00766E	| 00764E
@@ -8095,7 +8095,7 @@ loc_00767E:
 	move.w	#0x53,d0	| 00767E
 	jsr	(sub_00260C).w	| 007682
 	move.w	#0x5D,0xB0(a6)	| 007686
-	tst.l	-0x7E56(a5)	| 00768C
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 00768C
 	bne.b	loc_007694	| 007690
 	rts	| 007692
 loc_007694:
@@ -8121,7 +8121,7 @@ loc_0076E0:
 	bpl.w	loc_007780	| 0076E8
 	tst.b	0xB8(a6)	| 0076EC
 	bne.b	loc_00770A	| 0076F0
-	move.w	-0x7E68(a5),d0	| 0076F2
+	move.w	(ram_100198-A5_BASE,a5),d0	| 0076F2
 	andi.w	#0xF,d0	| 0076F6
 	bne.w	loc_007788	| 0076FA
 	move.w	#0x1865,d0	| 0076FE
@@ -8152,10 +8152,10 @@ loc_007748:
 	move.w	#0x1867,d0	| 00775A
 	jsr	(sub_00263C).w	| 00775E
 loc_007762:
-	bclr.b	#0x4,-0x7E6E(a5)	| 007762
+	bclr.b	#0x4,(ram_100192-A5_BASE,a5)	| 007762
 	andi.w	#0x1,d0	| 007768
 	bne.b	loc_007774	| 00776C
-	bset.b	#0x4,-0x7E6E(a5)	| 00776E
+	bset.b	#0x4,(ram_100192-A5_BASE,a5)	| 00776E
 loc_007774:
 	subq.w	#0x1,0xB0(a6)	| 007774
 	beq.b	loc_00777C	| 007778
@@ -8198,7 +8198,7 @@ loc_0077E4:
 	jsr	(sub_0057CE).w	| 007802
 	move.w	a6,-(a7)	| 007806
 	move.b	(a7)+,d0	| 007808
-	add.w	-0x7E68(a5),d0	| 00780A
+	add.w	(ram_100198-A5_BASE,a5),d0	| 00780A
 	andi.w	#0x1,d0	| 00780E
 	beq.b	loc_00782E	| 007812
 	jsr	(sub_002B34).w	| 007814
@@ -8221,7 +8221,7 @@ sub_007844:
 	rts	| 007854
 sub_007856:
 	move.w	#0xFFFF,0xAE(a6)	| 007856
-	lea.l	0x6082(a5),a2	| 00785C
+	lea.l	(ram_10E082-A5_BASE,a5),a2	| 00785C
 	cmpi.w	#0xFFFF,(a2)	| 007860
 	beq.w	loc_0078BE	| 007864
 loc_007868:
@@ -8254,7 +8254,7 @@ loc_0078AA:
 	move.w	0xAE(a6),d1	| 0078B8
 	rts	| 0078BC
 loc_0078BE:
-	lea.l	0x566C(a5),a1	| 0078BE
+	lea.l	(ram_10D66C-A5_BASE,a5),a1	| 0078BE
 	move.l	0x50(a6),d0	| 0078C2
 	move.l	0x54(a6),d1	| 0078C6
 	move.l	0x50(a1),d2	| 0078CA
@@ -8263,42 +8263,42 @@ loc_0078BE:
 	swap	d1	| 0078D6
 	move.w	d1,0xAE(a6)	| 0078D8
 	move.w	d0,0xAC(a6)	| 0078DC
-	lea.l	0x566C(a5),a4	| 0078E0
+	lea.l	(ram_10D66C-A5_BASE,a5),a4	| 0078E0
 	moveq	#-0x1,d1	| 0078E4
 	rts	| 0078E6
 sub_0078E8:
 	moveq	#0x0,d0	| 0078E8
-	move.b	0x7D8C(a5),d0	| 0078EA
+	move.b	(ram_10FD8C-A5_BASE,a5),d0	| 0078EA
 	add.w	d0,d0	| 0078EE
 	add.w	d0,d0	| 0078F0
 	move.l	(tbl_007910,pc,d0.w),d0	| 0078F2
 	tst.b	0x8D(a6)	| 0078F6
 	beq.b	loc_007906	| 0078FA
-	move.l	d0,-0x7E3E(a5)	| 0078FC
-	clr.b	-0x7E39(a5)	| 007900
+	move.l	d0,(ram_1001C2-A5_BASE,a5)	| 0078FC
+	clr.b	(ram_1001C7-A5_BASE,a5)	| 007900
 	rts	| 007904
 loc_007906:
-	move.l	d0,-0x7E42(a5)	| 007906
-	clr.b	-0x7E3A(a5)	| 00790A
+	move.l	d0,(ram_1001BE-A5_BASE,a5)	| 007906
+	clr.b	(ram_1001C6-A5_BASE,a5)	| 00790A
 	rts	| 00790E
 tbl_007910:
 	dc.b	0x00,0x05,0x00,0x00,0x00,0x06,0x00,0x00,0x00,0x12,0x00,0x00
 sub_00791C:
-	lea.l	-0x5394(a5),a6	| 00791C
+	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 00791C
 	tst.b	(a6)	| 007920
 	bmi.b	loc_007928	| 007922
 	bsr.w	sub_007932	| 007924
 loc_007928:
-	lea.l	-0x5294(a5),a6	| 007928
+	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 007928
 	tst.b	(a6)	| 00792C
 	bpl.b	sub_007932	| 00792E
 	rts	| 007930
 sub_007932:
 	moveq	#0x0,d0	| 007932
-	lea.l	-0x7E3A(a5),a2	| 007934
+	lea.l	(ram_1001C6-A5_BASE,a5),a2	| 007934
 	move.b	0x8D(a6),d0	| 007938
 	adda.w	d0,a2	| 00793C
-	move.b	0x7D8B(a5),d0	| 00793E
+	move.b	(ram_10FD8B-A5_BASE,a5),d0	| 00793E
 	beq.w	loc_007998	| 007942
 	cmpi.b	#0x1,d0	| 007946
 	bne.b	loc_007954	| 00794A
@@ -8311,15 +8311,15 @@ loc_007954:
 	add.w	d0,d0	| 00795A
 	move.w	d0,d2	| 00795C
 	add.w	d0,d0	| 00795E
-	lea.l	-0x7E4E(a5),a0	| 007960
+	lea.l	(ram_1001B2-A5_BASE,a5),a0	| 007960
 	adda.w	d0,a0	| 007964
-	lea.l	-0x7E42(a5),a1	| 007966
+	lea.l	(ram_1001BE-A5_BASE,a5),a1	| 007966
 	adda.w	d0,a1	| 00796A
 	move.l	(a0),d1	| 00796C
 	cmp.l	(a1),d1	| 00796E
 	bls.b	loc_007998	| 007970
 	moveq	#0x0,d0	| 007972
-	move.b	0x7D8C(a5),d0	| 007974
+	move.b	(ram_10FD8C-A5_BASE,a5),d0	| 007974
 	add.w	d0,d0	| 007978
 	add.w	d0,d0	| 00797A
 	lea.l	(loc_00799E,pc),a0	| 00797C
@@ -8330,7 +8330,7 @@ loc_007954:
 	abcd	-(a0),-(a1)	| 007988
 	abcd	-(a0),-(a1)	| 00798A
 	abcd	-(a0),-(a1)	| 00798C
-	lea.l	-0x7E52(a5),a0	| 00798E
+	lea.l	(ram_1001AE-A5_BASE,a5),a0	| 00798E
 	adda.w	d2,a0	| 007992
 	addq.w	#0x1,(a0)	| 007994
 	addq.b	#0x1,(a2)	| 007996
@@ -8407,87 +8407,87 @@ loc_007A30:
 	rts	| 007A32
 loc_007A34:
 	move.w	#0x2080,(0x65F00000).l	| 007A34
-	move.w	#0x0,-0x7E6A(a5)	| 007A3C
+	move.w	#0x0,(ram_100196-A5_BASE,a5)	| 007A3C
 	rts	| 007A42
 loc_007A44:
-	ori.b	#0x2,-0x7E6E(a5)	| 007A44
-	andi.b	#0xFB,-0x7E6E(a5)	| 007A4A
-	clr.b	-0x7D7E(a5)	| 007A50
-	move.b	#0x0,0x2EDF(a5)	| 007A54
-	move.b	#0x0,0x2FDF(a5)	| 007A5A
-	move.b	#0x0,0x30DF(a5)	| 007A60
-	move.b	#0x0,0x31DF(a5)	| 007A66
-	move.b	#0x0,0x32DF(a5)	| 007A6C
-	move.b	#0x0,0x33DF(a5)	| 007A72
-	move.b	#0x0,0x34DF(a5)	| 007A78
-	move.b	#0x0,0x35DF(a5)	| 007A7E
+	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 007A44
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 007A4A
+	clr.b	(ram_100282-A5_BASE,a5)	| 007A50
+	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 007A54
+	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 007A5A
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 007A60
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 007A66
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 007A6C
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007A72
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007A78
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007A7E
 	jsr	(sub_002300).w	| 007A84
 	jsr	(sub_002340).w	| 007A88
 	move.l	#loc_007A9E,0xC(a6)	| 007A8C
-	move.l	#loc_00253E,-0x7F70(a5)	| 007A94
+	move.l	#loc_00253E,(ram_100090-A5_BASE,a5)	| 007A94
 	rts	| 007A9C
 loc_007A9E:
-	ori.b	#0x80,-0x7E6E(a5)	| 007A9E
+	ori.b	#0x80,(ram_100192-A5_BASE,a5)	| 007A9E
 	lea.l	(dat_046E14).l,a0	| 007AA4
-	tst.b	-0x7E62(a5)	| 007AAA
+	tst.b	(ram_10019E-A5_BASE,a5)	| 007AAA
 	beq.b	loc_007AB6	| 007AAE
 	lea.l	(dat_046E98).l,a0	| 007AB0
 loc_007AB6:
 	jsr	(sub_002796).w	| 007AB6
-	move.w	-0x7FFE(a5),d0	| 007ABA
+	move.w	(ram_100002-A5_BASE,a5),d0	| 007ABA
 	addq.w	#0x6,d0	| 007ABE
-	move.w	d0,-0x7E0A(a5)	| 007AC0
-	move.l	#0x46F1C,0x5F40(a5)	| 007AC4
-	tst.w	-0x7FFE(a5)	| 007ACC
+	move.w	d0,(ram_1001F6-A5_BASE,a5)	| 007AC0
+	move.l	#0x46F1C,(ram_10DF40-A5_BASE,a5)	| 007AC4
+	tst.w	(ram_100002-A5_BASE,a5)	| 007ACC
 	beq.b	loc_007ADA	| 007AD0
-	move.l	#0x47F1C,0x5F40(a5)	| 007AD2
+	move.l	#0x47F1C,(ram_10DF40-A5_BASE,a5)	| 007AD2
 loc_007ADA:
-	move.b	#0x1,0x5F44(a5)	| 007ADA
-	clr.w	-0x7E70(a5)	| 007AE0
-	move.b	#0x0,-0x7E5D(a5)	| 007AE4
-	bclr.b	#0x5,-0x7FFF(a5)	| 007AEA
+	move.b	#0x1,(ram_10DF44-A5_BASE,a5)	| 007ADA
+	clr.w	(ram_100190-A5_BASE,a5)	| 007AE0
+	move.b	#0x0,(ram_1001A3-A5_BASE,a5)	| 007AE4
+	bclr.b	#0x5,(ram_100001-A5_BASE,a5)	| 007AEA
 	bra.b	loc_007B4C	| 007AF0
 loc_007AF2:
-	ori.b	#0x2,-0x7E6E(a5)	| 007AF2
-	andi.b	#0xFB,-0x7E6E(a5)	| 007AF8
-	clr.b	-0x7D7E(a5)	| 007AFE
-	move.b	#0x0,0x2EDF(a5)	| 007B02
-	move.b	#0x0,0x2FDF(a5)	| 007B08
-	move.b	#0x0,0x30DF(a5)	| 007B0E
-	move.b	#0x0,0x31DF(a5)	| 007B14
-	move.b	#0x0,0x32DF(a5)	| 007B1A
-	move.b	#0x0,0x33DF(a5)	| 007B20
-	move.b	#0x0,0x34DF(a5)	| 007B26
-	move.b	#0x0,0x35DF(a5)	| 007B2C
+	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 007AF2
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 007AF8
+	clr.b	(ram_100282-A5_BASE,a5)	| 007AFE
+	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 007B02
+	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 007B08
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 007B0E
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 007B14
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 007B1A
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007B20
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007B26
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007B2C
 	jsr	(sub_002300).w	| 007B32
 	jsr	(sub_002340).w	| 007B36
 	move.l	#loc_007B4C,0xC(a6)	| 007B3A
-	move.l	#loc_00253E,-0x7F70(a5)	| 007B42
+	move.l	#loc_00253E,(ram_100090-A5_BASE,a5)	| 007B42
 	rts	| 007B4A
 loc_007B4C:
-	ori.b	#0x80,-0x7E6E(a5)	| 007B4C
-	cmpi.w	#0x8,-0x7E0A(a5)	| 007B52
+	ori.b	#0x80,(ram_100192-A5_BASE,a5)	| 007B4C
+	cmpi.w	#0x8,(ram_1001F6-A5_BASE,a5)	| 007B52
 	beq.b	loc_007B62	| 007B58
-	clr.w	-0x7E66(a5)	| 007B5A
-	clr.l	-0x7E6A(a5)	| 007B5E
+	clr.w	(ram_10019A-A5_BASE,a5)	| 007B5A
+	clr.l	(ram_100196-A5_BASE,a5)	| 007B5E
 loc_007B62:
 	move.w	#0x7F8,0xB0(a6)	| 007B62
-	tst.w	-0x7E70(a5)	| 007B68
+	tst.w	(ram_100190-A5_BASE,a5)	| 007B68
 	beq.b	loc_007B9E	| 007B6C
-	andi.b	#0xFD,-0x7E6E(a5)	| 007B6E
-	btst.b	#0x5,-0x7FFF(a5)	| 007B74
+	andi.b	#0xFD,(ram_100192-A5_BASE,a5)	| 007B6E
+	btst.b	#0x5,(ram_100001-A5_BASE,a5)	| 007B74
 	beq.b	loc_007B9E	| 007B7A
-	move.b	#0x0,-0x7E5D(a5)	| 007B7C
-	move.l	#0x46F1C,0x5F40(a5)	| 007B82
-	move.b	#0xFF,0x5F44(a5)	| 007B8A
-	tst.w	-0x7FFE(a5)	| 007B90
+	move.b	#0x0,(ram_1001A3-A5_BASE,a5)	| 007B7C
+	move.l	#0x46F1C,(ram_10DF40-A5_BASE,a5)	| 007B82
+	move.b	#0xFF,(ram_10DF44-A5_BASE,a5)	| 007B8A
+	tst.w	(ram_100002-A5_BASE,a5)	| 007B90
 	beq.b	loc_007B9E	| 007B94
-	move.l	#0x47F1C,0x5F40(a5)	| 007B96
+	move.l	#0x47F1C,(ram_10DF40-A5_BASE,a5)	| 007B96
 loc_007B9E:
 	jsr	(sub_002860).w	| 007B9E
 	jsr	(sub_002F52).w	| 007BA2
 	jsr	(sub_005730).w	| 007BA6
-	move.w	-0x7E0A(a5),d0	| 007BAA
+	move.w	(ram_1001F6-A5_BASE,a5),d0	| 007BAA
 	lea.l	(dat_007BF4,pc),a0	| 007BAE
 	add.w	d0,d0	| 007BB2
 	add.w	d0,d0	| 007BB4
@@ -8496,14 +8496,14 @@ loc_007B9E:
 loc_007BBC:
 	lea.l	(dat_046C66).l,a0	| 007BBC
 	jsr	(sub_002706).w	| 007BC2
-	clr.b	0x5854(a5)	| 007BC6
+	clr.b	(ram_10D854-A5_BASE,a5)	| 007BC6
 	lea.l	(loc_0087FE,pc),a0	| 007BCA
 	move.w	#0x7000,d0	| 007BCE
 	jsr	(sub_0028C2).w	| 007BD2
-	move.l	#0xFFFFFFFF,-0x54A4(a5)	| 007BD6
-	move.l	#0xFFFFFFFF,-0x54A0(a5)	| 007BDE
-	andi.b	#0x7F,-0x7E6E(a5)	| 007BE6
-	ori.b	#0x4,-0x7E6E(a5)	| 007BEC
+	move.l	#0xFFFFFFFF,(ram_102B5C-A5_BASE,a5)	| 007BD6
+	move.l	#0xFFFFFFFF,(ram_102B60-A5_BASE,a5)	| 007BDE
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 007BE6
+	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 007BEC
 	rts	| 007BF2
 dat_007BF4:
 	dc.l	loc_007E28
@@ -8516,75 +8516,75 @@ dat_007BF4:
 	dc.l	loc_007D14
 	dc.l	loc_0082B2
 loc_007C18:
-	move.l	#loc_0043EE,0x2E6C(a5)	| 007C18
-	move.l	#loc_0043EE,0x2F6C(a5)	| 007C20
-	move.l	#loc_0043EE,0x306C(a5)	| 007C28
-	move.l	#loc_0043EE,0x316C(a5)	| 007C30
-	move.l	#loc_0043EE,0x326C(a5)	| 007C38
-	move.l	#loc_0043EE,0x336C(a5)	| 007C40
-	move.l	#loc_0043EE,0x346C(a5)	| 007C48
-	move.l	#loc_0043EE,0x356C(a5)	| 007C50
-	move.w	(loc_007A34+2,pc),-0x7D7C(a5)	| 007C58
-	move.w	#0x3980,-0x7D7A(a5)	| 007C5E
-	move.w	#0x64,-0x7D78(a5)	| 007C64
-	move.w	#0x840,-0x7D72(a5)	| 007C6A
-	move.w	#0x1040,-0x7D70(a5)	| 007C70
-	move.w	#0x20,-0x7D6E(a5)	| 007C76
-	lea.l	0x2E6C(a5),a1	| 007C7C
+	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 007C18
+	move.l	#loc_0043EE,(ram_10AF6C-A5_BASE,a5)	| 007C20
+	move.l	#loc_0043EE,(ram_10B06C-A5_BASE,a5)	| 007C28
+	move.l	#loc_0043EE,(ram_10B16C-A5_BASE,a5)	| 007C30
+	move.l	#loc_0043EE,(ram_10B26C-A5_BASE,a5)	| 007C38
+	move.l	#loc_0043EE,(ram_10B36C-A5_BASE,a5)	| 007C40
+	move.l	#loc_0043EE,(ram_10B46C-A5_BASE,a5)	| 007C48
+	move.l	#loc_0043EE,(ram_10B56C-A5_BASE,a5)	| 007C50
+	move.w	(loc_007A34+2,pc),(ram_100284-A5_BASE,a5)	| 007C58
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 007C5E
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 007C64
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 007C6A
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 007C70
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 007C76
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 007C7C
 	move.w	#0x1840,d0	| 007C80
 	move.b	#0x20,d1	| 007C84
 	move.w	#0x9,d2	| 007C88
 	jsr	(sub_0044CA).w	| 007C8C
 	jsr	(sub_00459A).w	| 007C90
-	lea.l	0x2F6C(a5),a1	| 007C94
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 007C94
 	move.w	#0x40,d0	| 007C98
 	move.b	#0x20,d1	| 007C9C
 	move.w	#0xA,d2	| 007CA0
 	jsr	(sub_0044CA).w	| 007CA4
 	jsr	(sub_00459A).w	| 007CA8
-	move.b	#0x0,0x30DF(a5)	| 007CAC
-	move.b	#0x0,0x31DF(a5)	| 007CB2
-	move.b	#0x0,0x32DF(a5)	| 007CB8
-	move.b	#0x0,0x33DF(a5)	| 007CBE
-	move.b	#0x0,0x34DF(a5)	| 007CC4
-	move.b	#0x0,0x35DF(a5)	| 007CCA
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 007CAC
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 007CB2
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 007CB8
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007CBE
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007CC4
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007CCA
 	jsr	(sub_008AFA,pc)	| 007CD0
 	nop	| 007CD4
-	move.b	#0x3,-0x7D7E(a5)	| 007CD6
+	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 007CD6
 	moveq	#0x7,d0	| 007CDC
 	jsr	(sub_005326).w	| 007CDE
-	clr.w	-0x7568(a5)	| 007CE2
-	clr.w	-0x7566(a5)	| 007CE6
-	clr.l	-0x755C(a5)	| 007CEA
-	clr.l	-0x7558(a5)	| 007CEE
-	move.w	#0x38,-0x7564(a5)	| 007CF2
-	move.w	#0x108,-0x7562(a5)	| 007CF8
-	move.w	#0xB0,-0x755E(a5)	| 007CFE
-	move.w	#0xDF,-0x7560(a5)	| 007D04
-	move.l	#loc_008680,-0x7F70(a5)	| 007D0A
+	clr.w	(ram_100A98-A5_BASE,a5)	| 007CE2
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 007CE6
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 007CEA
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 007CEE
+	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 007CF2
+	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 007CF8
+	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 007CFE
+	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 007D04
+	move.l	#loc_008680,(ram_100090-A5_BASE,a5)	| 007D0A
 	rts	| 007D12
 loc_007D14:
-	move.l	#loc_0043EE,0x2E6C(a5)	| 007D14
-	move.l	#loc_004484,0x2F6C(a5)	| 007D1C
-	move.l	#loc_0043EE,0x306C(a5)	| 007D24
-	move.l	#loc_0043EE,0x316C(a5)	| 007D2C
-	move.l	#loc_0043EE,0x326C(a5)	| 007D34
-	move.l	#loc_0043EE,0x336C(a5)	| 007D3C
-	move.l	#loc_0043EE,0x346C(a5)	| 007D44
-	move.l	#loc_0043EE,0x356C(a5)	| 007D4C
-	move.w	(loc_007A34+2,pc),-0x7D7C(a5)	| 007D54
-	move.w	#0x3980,-0x7D7A(a5)	| 007D5A
-	move.w	#0x64,-0x7D78(a5)	| 007D60
-	move.w	#0x840,-0x7D72(a5)	| 007D66
-	move.w	#0x1040,-0x7D70(a5)	| 007D6C
-	move.w	#0x20,-0x7D6E(a5)	| 007D72
-	lea.l	0x2E6C(a5),a1	| 007D78
+	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 007D14
+	move.l	#loc_004484,(ram_10AF6C-A5_BASE,a5)	| 007D1C
+	move.l	#loc_0043EE,(ram_10B06C-A5_BASE,a5)	| 007D24
+	move.l	#loc_0043EE,(ram_10B16C-A5_BASE,a5)	| 007D2C
+	move.l	#loc_0043EE,(ram_10B26C-A5_BASE,a5)	| 007D34
+	move.l	#loc_0043EE,(ram_10B36C-A5_BASE,a5)	| 007D3C
+	move.l	#loc_0043EE,(ram_10B46C-A5_BASE,a5)	| 007D44
+	move.l	#loc_0043EE,(ram_10B56C-A5_BASE,a5)	| 007D4C
+	move.w	(loc_007A34+2,pc),(ram_100284-A5_BASE,a5)	| 007D54
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 007D5A
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 007D60
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 007D66
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 007D6C
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 007D72
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 007D78
 	move.w	#0x1840,d0	| 007D7C
 	move.b	#0x20,d1	| 007D80
 	move.w	#0xB,d2	| 007D84
 	jsr	(sub_0044CA).w	| 007D88
 	jsr	(sub_00459A).w	| 007D8C
-	lea.l	0x2F6C(a5),a1	| 007D90
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 007D90
 	move.w	#0x40,d0	| 007D94
 	move.b	#0x20,d1	| 007D98
 	move.w	#0xC,d2	| 007D9C
@@ -8592,72 +8592,72 @@ loc_007D14:
 	jsr	(sub_00459A).w	| 007DA4
 	move.w	#0xE667,0x5C(a1)	| 007DA8
 	move.w	#0x0,0x60(a1)	| 007DAE
-	move.b	#0x52,0x2EDF(a5)	| 007DB4
-	move.b	#0x82,0x2FDF(a5)	| 007DBA
-	move.b	#0x0,0x30DF(a5)	| 007DC0
-	move.b	#0x0,0x31DF(a5)	| 007DC6
-	move.b	#0x0,0x32DF(a5)	| 007DCC
-	move.b	#0x0,0x33DF(a5)	| 007DD2
-	move.b	#0x0,0x34DF(a5)	| 007DD8
-	move.b	#0x0,0x35DF(a5)	| 007DDE
+	move.b	#0x52,(ram_10AEDF-A5_BASE,a5)	| 007DB4
+	move.b	#0x82,(ram_10AFDF-A5_BASE,a5)	| 007DBA
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 007DC0
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 007DC6
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 007DCC
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007DD2
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007DD8
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007DDE
 	jsr	(sub_008AFA,pc)	| 007DE4
 	nop	| 007DE8
-	move.b	#0x3,-0x7D7E(a5)	| 007DEA
+	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 007DEA
 	moveq	#0x8,d0	| 007DF0
 	jsr	(sub_005326).w	| 007DF2
-	clr.w	-0x7568(a5)	| 007DF6
-	clr.w	-0x7566(a5)	| 007DFA
-	clr.l	-0x755C(a5)	| 007DFE
-	clr.l	-0x7558(a5)	| 007E02
-	move.w	#0x38,-0x7564(a5)	| 007E06
-	move.w	#0x108,-0x7562(a5)	| 007E0C
-	move.w	#0xB0,-0x755E(a5)	| 007E12
-	move.w	#0xDF,-0x7560(a5)	| 007E18
-	move.l	#loc_008680,-0x7F70(a5)	| 007E1E
+	clr.w	(ram_100A98-A5_BASE,a5)	| 007DF6
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 007DFA
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 007DFE
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 007E02
+	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 007E06
+	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 007E0C
+	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 007E12
+	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 007E18
+	move.l	#loc_008680,(ram_100090-A5_BASE,a5)	| 007E1E
 	rts	| 007E26
 loc_007E28:
 	movea.l	(a7)+,a0	| 007E28
-	move.b	#0x0,0x30DF(a5)	| 007E2A
-	move.b	#0x0,0x31DF(a5)	| 007E30
-	move.b	#0x0,0x32DF(a5)	| 007E36
-	move.b	#0x0,0x33DF(a5)	| 007E3C
-	move.b	#0x0,0x34DF(a5)	| 007E42
-	move.b	#0x0,0x35DF(a5)	| 007E48
-	move.l	#loc_0043EE,0x2E6C(a5)	| 007E4E
-	move.l	#loc_0043EE,0x2F6C(a5)	| 007E56
-	move.l	#loc_0043EE,0x306C(a5)	| 007E5E
-	move.l	#loc_0043EE,0x316C(a5)	| 007E66
-	move.l	#loc_0043EE,0x326C(a5)	| 007E6E
-	move.l	#loc_0043EE,0x336C(a5)	| 007E76
-	move.l	#loc_0043EE,0x346C(a5)	| 007E7E
-	move.l	#loc_0043EE,0x356C(a5)	| 007E86
-	move.w	(loc_007A34+2,pc),-0x7D7C(a5)	| 007E8E
-	move.w	#0x3980,-0x7D7A(a5)	| 007E94
-	move.w	#0x64,-0x7D78(a5)	| 007E9A
-	move.w	#0x840,-0x7D72(a5)	| 007EA0
-	move.w	#0x1040,-0x7D70(a5)	| 007EA6
-	move.w	#0x20,-0x7D6E(a5)	| 007EAC
-	move.l	#loc_007EC2,-0x7F70(a5)	| 007EB2
-	andi.b	#0x7F,-0x7E6E(a5)	| 007EBA
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 007E2A
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 007E30
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 007E36
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007E3C
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007E42
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007E48
+	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 007E4E
+	move.l	#loc_0043EE,(ram_10AF6C-A5_BASE,a5)	| 007E56
+	move.l	#loc_0043EE,(ram_10B06C-A5_BASE,a5)	| 007E5E
+	move.l	#loc_0043EE,(ram_10B16C-A5_BASE,a5)	| 007E66
+	move.l	#loc_0043EE,(ram_10B26C-A5_BASE,a5)	| 007E6E
+	move.l	#loc_0043EE,(ram_10B36C-A5_BASE,a5)	| 007E76
+	move.l	#loc_0043EE,(ram_10B46C-A5_BASE,a5)	| 007E7E
+	move.l	#loc_0043EE,(ram_10B56C-A5_BASE,a5)	| 007E86
+	move.w	(loc_007A34+2,pc),(ram_100284-A5_BASE,a5)	| 007E8E
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 007E94
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 007E9A
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 007EA0
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 007EA6
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 007EAC
+	move.l	#loc_007EC2,(ram_100090-A5_BASE,a5)	| 007EB2
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 007EBA
 	rts	| 007EC0
 loc_007EC2:
-	move.w	#0xFFFF,-0x7E00(a5)	| 007EC2
+	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 007EC2
 	lea.l	(dat_011068).l,a0	| 007EC8
-	move.w	#0x3F,-0x7E08(a5)	| 007ECE
+	move.w	#0x3F,(ram_1001F8-A5_BASE,a5)	| 007ECE
 	jsr	(sub_0023D8).w	| 007ED4
 	lea.l	(dat_011908).l,a0	| 007ED8
 	jsr	(sub_0023D8).w	| 007EDE
-	move.l	#loc_007EEC,-0x7F70(a5)	| 007EE2
+	move.l	#loc_007EEC,(ram_100090-A5_BASE,a5)	| 007EE2
 	rts	| 007EEA
 loc_007EEC:
-	lea.l	0x2E6C(a5),a1	| 007EEC
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 007EEC
 	move.w	#0x1840,d0	| 007EF0
 	move.b	#0x20,d1	| 007EF4
 	move.w	#0x0,d2	| 007EF8
 	jsr	(sub_0044CA).w	| 007EFC
 loc_007F00:
 	jsr	(sub_00459A).w	| 007F00
-	lea.l	0x2F6C(a5),a1	| 007F04
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 007F04
 	move.w	#0x40,d0	| 007F08
 	move.b	#0x20,d1	| 007F0C
 	move.w	#0x1,d2	| 007F10
@@ -8665,45 +8665,45 @@ loc_007F00:
 	jsr	(sub_00459A).w	| 007F18
 	jsr	(sub_008AFA,pc)	| 007F1C
 	nop	| 007F20
-	move.b	#0x3,-0x7D7E(a5)	| 007F22
+	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 007F22
 	lea.l	(loc_0088CC,pc),a0	| 007F28
 	move.w	#0x3000,d0	| 007F2C
 	jsr	(sub_0028C2).w	| 007F30
 	move.w	#0x12C,0xB0(a1)	| 007F34
 	moveq	#0x0,d0	| 007F3A
 	jsr	(sub_005326).w	| 007F3C
-	clr.w	-0x7568(a5)	| 007F40
-	clr.w	-0x7566(a5)	| 007F44
-	clr.l	-0x755C(a5)	| 007F48
-	clr.l	-0x7558(a5)	| 007F4C
-	move.w	#0x38,-0x7564(a5)	| 007F50
-	move.w	#0x108,-0x7562(a5)	| 007F56
-	move.w	#0xB0,-0x755E(a5)	| 007F5C
-	move.w	#0xDF,-0x7560(a5)	| 007F62
-	move.l	#loc_008680,-0x7F70(a5)	| 007F68
+	clr.w	(ram_100A98-A5_BASE,a5)	| 007F40
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 007F44
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 007F48
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 007F4C
+	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 007F50
+	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 007F56
+	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 007F5C
+	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 007F62
+	move.l	#loc_008680,(ram_100090-A5_BASE,a5)	| 007F68
 	bra.w	loc_007BBC	| 007F70
 loc_007F74:
-	move.l	#loc_0043EE,0x2E6C(a5)	| 007F74
-	move.l	#loc_0043EE,0x2F6C(a5)	| 007F7C
-	move.l	#loc_0043EE,0x306C(a5)	| 007F84
-	move.l	#loc_0043EE,0x316C(a5)	| 007F8C
-	move.l	#loc_0043EE,0x326C(a5)	| 007F94
-	move.l	#loc_0043EE,0x336C(a5)	| 007F9C
-	move.l	#loc_0043EE,0x346C(a5)	| 007FA4
-	move.l	#loc_0043EE,0x356C(a5)	| 007FAC
-	move.w	(loc_007A34+2,pc),-0x7D7C(a5)	| 007FB4
-	move.w	#0x3980,-0x7D7A(a5)	| 007FBA
-	move.w	#0x64,-0x7D78(a5)	| 007FC0
-	move.w	#0x840,-0x7D72(a5)	| 007FC6
-	move.w	#0x1040,-0x7D70(a5)	| 007FCC
-	move.w	#0x20,-0x7D6E(a5)	| 007FD2
-	lea.l	0x2E6C(a5),a1	| 007FD8
+	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 007F74
+	move.l	#loc_0043EE,(ram_10AF6C-A5_BASE,a5)	| 007F7C
+	move.l	#loc_0043EE,(ram_10B06C-A5_BASE,a5)	| 007F84
+	move.l	#loc_0043EE,(ram_10B16C-A5_BASE,a5)	| 007F8C
+	move.l	#loc_0043EE,(ram_10B26C-A5_BASE,a5)	| 007F94
+	move.l	#loc_0043EE,(ram_10B36C-A5_BASE,a5)	| 007F9C
+	move.l	#loc_0043EE,(ram_10B46C-A5_BASE,a5)	| 007FA4
+	move.l	#loc_0043EE,(ram_10B56C-A5_BASE,a5)	| 007FAC
+	move.w	(loc_007A34+2,pc),(ram_100284-A5_BASE,a5)	| 007FB4
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 007FBA
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 007FC0
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 007FC6
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 007FCC
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 007FD2
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 007FD8
 	move.w	#0x1840,d0	| 007FDC
 	move.b	#0x20,d1	| 007FE0
 	move.w	#0x3,d2	| 007FE4
 	jsr	(sub_0044CA).w	| 007FE8
 	jsr	(sub_00459A).w	| 007FEC
-	lea.l	0x2F6C(a5),a1	| 007FF0
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 007FF0
 	move.w	#0x40,d0	| 007FF4
 	move.b	#0x20,d1	| 007FF8
 	move.w	#0x4,d2	| 007FFC
@@ -8711,59 +8711,59 @@ loc_008000:
 	jsr	(sub_0044CA).w	| 008000
 	jsr	(sub_00459A).w	| 008004
 loc_008008:
-	move.b	#0x0,0x30DF(a5)	| 008008
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 008008
 loc_00800E:
-	move.b	#0x0,0x31DF(a5)	| 00800E
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 00800E
 loc_008014:
-	move.b	#0x0,0x32DF(a5)	| 008014
-	move.b	#0x0,0x33DF(a5)	| 00801A
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 008014
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 00801A
 loc_008020:
-	move.b	#0x0,0x34DF(a5)	| 008020
-	move.b	#0x0,0x35DF(a5)	| 008026
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 008020
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 008026
 loc_00802C:
 	jsr	(sub_008AFA,pc)	| 00802C
 loc_008030:
 	nop	| 008030
-	move.b	#0x3,-0x7D7E(a5)	| 008032
+	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 008032
 	lea.l	(loc_0088CC,pc),a0	| 008038
 	move.w	#0x3000,d0	| 00803C
 	jsr	(sub_0028C2).w	| 008040
 	moveq	#0x1,d0	| 008044
 	jsr	(sub_005326).w	| 008046
-	clr.w	-0x7568(a5)	| 00804A
-	clr.w	-0x7566(a5)	| 00804E
-	clr.l	-0x755C(a5)	| 008052
-	clr.l	-0x7558(a5)	| 008056
-	move.w	#0x38,-0x7564(a5)	| 00805A
-	move.w	#0x108,-0x7562(a5)	| 008060
-	move.w	#0xB0,-0x755E(a5)	| 008066
-	move.w	#0xDF,-0x7560(a5)	| 00806C
-	move.l	#loc_008680,-0x7F70(a5)	| 008072
+	clr.w	(ram_100A98-A5_BASE,a5)	| 00804A
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 00804E
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 008052
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 008056
+	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 00805A
+	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 008060
+	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 008066
+	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 00806C
+	move.l	#loc_008680,(ram_100090-A5_BASE,a5)	| 008072
 	rts	| 00807A
 loc_00807C:
-	move.l	#loc_0043EE,0x2E6C(a5)	| 00807C
-	move.l	#loc_004484,0x2F6C(a5)	| 008084
-	move.l	#loc_0043EE,0x306C(a5)	| 00808C
-	move.l	#loc_0043EE,0x316C(a5)	| 008094
-	move.l	#loc_0043EE,0x326C(a5)	| 00809C
-	move.l	#loc_0043EE,0x336C(a5)	| 0080A4
-	move.l	#loc_0043EE,0x346C(a5)	| 0080AC
-	move.l	#loc_0043EE,0x356C(a5)	| 0080B4
-	move.w	(loc_007A34+2,pc),-0x7D7C(a5)	| 0080BC
-	move.w	#0x3980,-0x7D7A(a5)	| 0080C2
-	move.w	#0x64,-0x7D78(a5)	| 0080C8
-	move.w	#0x840,-0x7D72(a5)	| 0080CE
-	move.w	#0x1040,-0x7D70(a5)	| 0080D4
-	move.w	#0x20,-0x7D6E(a5)	| 0080DA
+	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 00807C
+	move.l	#loc_004484,(ram_10AF6C-A5_BASE,a5)	| 008084
+	move.l	#loc_0043EE,(ram_10B06C-A5_BASE,a5)	| 00808C
+	move.l	#loc_0043EE,(ram_10B16C-A5_BASE,a5)	| 008094
+	move.l	#loc_0043EE,(ram_10B26C-A5_BASE,a5)	| 00809C
+	move.l	#loc_0043EE,(ram_10B36C-A5_BASE,a5)	| 0080A4
+	move.l	#loc_0043EE,(ram_10B46C-A5_BASE,a5)	| 0080AC
+	move.l	#loc_0043EE,(ram_10B56C-A5_BASE,a5)	| 0080B4
+	move.w	(loc_007A34+2,pc),(ram_100284-A5_BASE,a5)	| 0080BC
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 0080C2
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 0080C8
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 0080CE
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 0080D4
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 0080DA
 loc_0080E0:
-	lea.l	0x2E6C(a5),a1	| 0080E0
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 0080E0
 	move.w	#0x1840,d0	| 0080E4
 	move.b	#0x20,d1	| 0080E8
 	move.w	#0xB,d2	| 0080EC
 	jsr	(sub_0044CA).w	| 0080F0
 loc_0080F4:
 	jsr	(sub_00459A).w	| 0080F4
-	lea.l	0x2F6C(a5),a1	| 0080F8
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 0080F8
 	move.w	#0x40,d0	| 0080FC
 	move.b	#0x20,d1	| 008100
 loc_008104:
@@ -8772,19 +8772,19 @@ loc_008104:
 	jsr	(sub_00459A).w	| 00810C
 	move.w	#0xE667,0x5C(a1)	| 008110
 	move.w	#0x0,0x60(a1)	| 008116
-	move.b	#0x52,0x2EDF(a5)	| 00811C
-	move.b	#0x82,0x2FDF(a5)	| 008122
-	move.b	#0x0,0x30DF(a5)	| 008128
-	move.b	#0x0,0x31DF(a5)	| 00812E
-	move.b	#0x0,0x32DF(a5)	| 008134
-	move.b	#0x0,0x33DF(a5)	| 00813A
+	move.b	#0x52,(ram_10AEDF-A5_BASE,a5)	| 00811C
+	move.b	#0x82,(ram_10AFDF-A5_BASE,a5)	| 008122
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 008128
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 00812E
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 008134
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 00813A
 loc_008140:
-	move.b	#0x0,0x34DF(a5)	| 008140
-	move.b	#0x0,0x35DF(a5)	| 008146
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 008140
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 008146
 	jsr	(sub_008AFA,pc)	| 00814C
 loc_008150:
 	nop	| 008150
-	move.b	#0x3,-0x7D7E(a5)	| 008152
+	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 008152
 	lea.l	(loc_0088CC,pc),a0	| 008158
 loc_00815C:
 	move.w	#0x3000,d0	| 00815C
@@ -8793,92 +8793,92 @@ loc_008164:
 	moveq	#0x2,d0	| 008164
 loc_008166:
 	jsr	(sub_005326).w	| 008166
-	clr.w	-0x7568(a5)	| 00816A
-	clr.w	-0x7566(a5)	| 00816E
-	clr.l	-0x755C(a5)	| 008172
-	clr.l	-0x7558(a5)	| 008176
-	move.w	#0x38,-0x7564(a5)	| 00817A
-	move.w	#0x108,-0x7562(a5)	| 008180
-	move.w	#0xB0,-0x755E(a5)	| 008186
-	move.w	#0xDF,-0x7560(a5)	| 00818C
-	move.l	#loc_008680,-0x7F70(a5)	| 008192
+	clr.w	(ram_100A98-A5_BASE,a5)	| 00816A
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 00816E
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 008172
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 008176
+	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 00817A
+	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 008180
+	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 008186
+	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 00818C
+	move.l	#loc_008680,(ram_100090-A5_BASE,a5)	| 008192
 	rts	| 00819A
 loc_00819C:
-	move.b	#0x0,0x31DF(a5)	| 00819C
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 00819C
 loc_0081A2:
-	move.b	#0x0,0x32DF(a5)	| 0081A2
-	move.b	#0x0,0x33DF(a5)	| 0081A8
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 0081A2
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 0081A8
 loc_0081AE:
-	move.b	#0x0,0x34DF(a5)	| 0081AE
-	move.b	#0x0,0x35DF(a5)	| 0081B4
-	move.l	#loc_0043EE,0x2E6C(a5)	| 0081BA
-	move.l	#loc_0043EE,0x2F6C(a5)	| 0081C2
-	move.l	#loc_0043EE,0x306C(a5)	| 0081CA
-	move.l	#loc_0043EE,0x316C(a5)	| 0081D2
-	move.l	#loc_0043EE,0x326C(a5)	| 0081DA
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 0081AE
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0081B4
+	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 0081BA
+	move.l	#loc_0043EE,(ram_10AF6C-A5_BASE,a5)	| 0081C2
+	move.l	#loc_0043EE,(ram_10B06C-A5_BASE,a5)	| 0081CA
+	move.l	#loc_0043EE,(ram_10B16C-A5_BASE,a5)	| 0081D2
+	move.l	#loc_0043EE,(ram_10B26C-A5_BASE,a5)	| 0081DA
 loc_0081E2:
-	move.l	#loc_0043EE,0x336C(a5)	| 0081E2
+	move.l	#loc_0043EE,(ram_10B36C-A5_BASE,a5)	| 0081E2
 loc_0081EA:
-	move.l	#loc_0043EE,0x346C(a5)	| 0081EA
-	move.l	#loc_0043EE,0x356C(a5)	| 0081F2
-	move.w	#0x2880,-0x7D7C(a5)	| 0081FA
-	move.w	#0x3D80,-0x7D7A(a5)	| 008200
-	move.w	#0x54,-0x7D78(a5)	| 008206
-	move.w	#0x840,-0x7D72(a5)	| 00820C
-	move.w	#0x1040,-0x7D70(a5)	| 008212
-	move.w	#0x20,-0x7D6E(a5)	| 008218
-	lea.l	0x2E6C(a5),a1	| 00821E
+	move.l	#loc_0043EE,(ram_10B46C-A5_BASE,a5)	| 0081EA
+	move.l	#loc_0043EE,(ram_10B56C-A5_BASE,a5)	| 0081F2
+	move.w	#0x2880,(ram_100284-A5_BASE,a5)	| 0081FA
+	move.w	#0x3D80,(ram_100286-A5_BASE,a5)	| 008200
+	move.w	#0x54,(ram_100288-A5_BASE,a5)	| 008206
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 00820C
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 008212
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 008218
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 00821E
 	move.w	#0x1840,d0	| 008222
 	move.b	#0x20,d1	| 008226
 	move.w	#0x16,d2	| 00822A
 	jsr	(sub_0044CA).w	| 00822E
 	jsr	(sub_00459A).w	| 008232
-	lea.l	0x2F6C(a5),a1	| 008236
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 008236
 	move.w	#0x40,d0	| 00823A
 	move.b	#0x20,d1	| 00823E
 	move.w	#0x17,d2	| 008242
 	jsr	(sub_0044CA).w	| 008246
 	jsr	(sub_00459A).w	| 00824A
-	lea.l	0x306C(a5),a1	| 00824E
+	lea.l	(ram_10B06C-A5_BASE,a5),a1	| 00824E
 	move.w	#0x2040,d0	| 008252
 	move.b	#0x20,d1	| 008256
 	move.w	#0x15,d2	| 00825A
 	jsr	(sub_0044CA).w	| 00825E
 	jsr	(sub_008AFA,pc)	| 008262
 	nop	| 008266
-	move.b	#0x3,-0x7D7E(a5)	| 008268
+	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 008268
 	lea.l	(loc_0088CC,pc),a0	| 00826E
 	move.w	#0x3000,d0	| 008272
 	jsr	(sub_0028C2).w	| 008276
 	moveq	#0x4,d0	| 00827A
 	jsr	(sub_005326).w	| 00827C
-	clr.w	-0x7568(a5)	| 008280
-	clr.w	-0x7566(a5)	| 008284
-	clr.l	-0x755C(a5)	| 008288
-	clr.l	-0x7558(a5)	| 00828C
-	move.w	#0x38,-0x7564(a5)	| 008290
-	move.w	#0x108,-0x7562(a5)	| 008296
-	move.w	#0xB0,-0x755E(a5)	| 00829C
-	move.w	#0xDF,-0x7560(a5)	| 0082A2
-	move.l	#loc_008680,-0x7F70(a5)	| 0082A8
+	clr.w	(ram_100A98-A5_BASE,a5)	| 008280
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 008284
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 008288
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 00828C
+	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 008290
+	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 008296
+	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 00829C
+	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 0082A2
+	move.l	#loc_008680,(ram_100090-A5_BASE,a5)	| 0082A8
 	rts	| 0082B0
 loc_0082B2:
-	move.l	#loc_0043EE,0x2E6C(a5)	| 0082B2
-	move.l	#loc_0043EE,0x2F6C(a5)	| 0082BA
-	move.l	#loc_0043EE,0x306C(a5)	| 0082C2
-	move.l	#loc_0043EE,0x316C(a5)	| 0082CA
-	move.l	#loc_0043EE,0x326C(a5)	| 0082D2
-	move.l	#loc_0043EE,0x336C(a5)	| 0082DA
-	move.l	#loc_0043EE,0x346C(a5)	| 0082E2
-	move.l	#loc_0043EE,0x356C(a5)	| 0082EA
-	move.b	#0x0,-0x7E5D(a5)	| 0082F2
-	move.w	(loc_007A34+2,pc),-0x7D7C(a5)	| 0082F8
-	move.w	#0x3980,-0x7D7A(a5)	| 0082FE
-	move.w	#0x64,-0x7D78(a5)	| 008304
-	move.w	#0x840,-0x7D72(a5)	| 00830A
-	move.w	#0x1040,-0x7D70(a5)	| 008310
-	move.w	#0x20,-0x7D6E(a5)	| 008316
-	lea.l	0x2E6C(a5),a1	| 00831C
+	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 0082B2
+	move.l	#loc_0043EE,(ram_10AF6C-A5_BASE,a5)	| 0082BA
+	move.l	#loc_0043EE,(ram_10B06C-A5_BASE,a5)	| 0082C2
+	move.l	#loc_0043EE,(ram_10B16C-A5_BASE,a5)	| 0082CA
+	move.l	#loc_0043EE,(ram_10B26C-A5_BASE,a5)	| 0082D2
+	move.l	#loc_0043EE,(ram_10B36C-A5_BASE,a5)	| 0082DA
+	move.l	#loc_0043EE,(ram_10B46C-A5_BASE,a5)	| 0082E2
+	move.l	#loc_0043EE,(ram_10B56C-A5_BASE,a5)	| 0082EA
+	move.b	#0x0,(ram_1001A3-A5_BASE,a5)	| 0082F2
+	move.w	(loc_007A34+2,pc),(ram_100284-A5_BASE,a5)	| 0082F8
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 0082FE
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 008304
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 00830A
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 008310
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 008316
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 00831C
 	move.w	#0x40,d0	| 008320
 	move.b	#0x20,d1	| 008324
 	move.w	#0x27,d2	| 008328
@@ -8886,35 +8886,35 @@ loc_0082B2:
 	jsr	(sub_00456C).w	| 008330
 	move.b	#0x87,0x73(a1)	| 008334
 	move.b	#0x2,0x82(a1)	| 00833A
-	move.b	#0x0,0x30DF(a5)	| 008340
-	move.b	#0x0,0x31DF(a5)	| 008346
-	move.b	#0x0,0x32DF(a5)	| 00834C
-	move.b	#0x0,0x33DF(a5)	| 008352
-	move.b	#0x0,0x34DF(a5)	| 008358
-	move.b	#0x0,0x35DF(a5)	| 00835E
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 008340
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 008346
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 00834C
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 008352
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 008358
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 00835E
 	jsr	(sub_008AFA,pc)	| 008364
 	nop	| 008368
-	move.b	#0x1,-0x7D7E(a5)	| 00836A
-	clr.w	-0x7568(a5)	| 008370
-	clr.w	-0x7566(a5)	| 008374
-	clr.l	-0x755C(a5)	| 008378
-	clr.l	-0x7558(a5)	| 00837C
-	move.w	#0x38,-0x7564(a5)	| 008380
-	move.w	#0x108,-0x7562(a5)	| 008386
-	move.w	#0xC8,-0x755E(a5)	| 00838C
-	move.w	#0xDF,-0x7560(a5)	| 008392
-	move.b	#0x0,0x582A(a5)	| 008398
-	move.w	#0x4,0x5828(a5)	| 00839E
-	move.w	#0xB3,0x581E(a5)	| 0083A4
-	move.w	#0x1,0x5822(a5)	| 0083AA
-	bset.b	#0x3,-0x8000(a5)	| 0083B0
-	move.l	#loc_008406,-0x7F70(a5)	| 0083B6
+	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 00836A
+	clr.w	(ram_100A98-A5_BASE,a5)	| 008370
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 008374
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 008378
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 00837C
+	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 008380
+	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 008386
+	move.w	#0xC8,(ram_100AA2-A5_BASE,a5)	| 00838C
+	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 008392
+	move.b	#0x0,(ram_10D82A-A5_BASE,a5)	| 008398
+	move.w	#0x4,(ram_10D828-A5_BASE,a5)	| 00839E
+	move.w	#0xB3,(ram_10D81E-A5_BASE,a5)	| 0083A4
+	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 0083AA
+	bset.b	#0x3,(ram_100000-A5_BASE,a5)	| 0083B0
+	move.l	#loc_008406,(ram_100090-A5_BASE,a5)	| 0083B6
 loc_0083BE:
 	lea.l	(loc_008528,pc),a0	| 0083BE
 	move.w	#0x1500,d0	| 0083C2
 	jsr	(sub_0028C2).w	| 0083C6
-	clr.w	-0x7E60(a5)	| 0083CA
-	move.w	-0x7E68(a5),d0	| 0083CE
+	clr.w	(ram_1001A0-A5_BASE,a5)	| 0083CA
+	move.w	(ram_100198-A5_BASE,a5),d0	| 0083CE
 	andi.w	#0xF,d0	| 0083D2
 	add.w	d0,d0	| 0083D6
 	lea.l	(dat_0083E6,pc),a0	| 0083D8
@@ -8925,46 +8925,46 @@ dat_0083E6:
 	dc.b	0x00,0x21,0x00,0x23,0x00,0x26,0x00,0x27,0x00,0x22,0x00,0x2A,0x00,0x2B,0x00,0x2C
 	dc.b	0x00,0x2D,0x00,0x36,0x00,0x38,0x00,0x39,0x00,0x3A,0x00,0x3B,0x00,0x3F,0x00,0x3D
 loc_008406:
-	lea.l	0x566C(a5),a0	| 008406
-	move.w	-0x7568(a5),0x50(a0)	| 00840A
-	move.w	-0x7566(a5),0x54(a0)	| 008410
+	lea.l	(ram_10D66C-A5_BASE,a5),a0	| 008406
+	move.w	(ram_100A98-A5_BASE,a5),0x50(a0)	| 00840A
+	move.w	(ram_100A9A-A5_BASE,a5),0x54(a0)	| 008410
 	addi.w	#0xA0,0x50(a0)	| 008416
 	addi.w	#0xC8,0x54(a0)	| 00841C
 	move.b	#0x40,0xE4(a0)	| 008422
-	move.b	#0x1,0x5854(a5)	| 008428
-	move.w	-0x7E68(a5),d0	| 00842E
+	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 008428
+	move.w	(ram_100198-A5_BASE,a5),d0	| 00842E
 	andi.w	#0x1,d0	| 008432
 	beq.b	loc_008452	| 008436
 	move.l	a6,-(a7)	| 008438
-	lea.l	-0x5294(a5),a6	| 00843A
+	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 00843A
 	jsr	(sub_00633C).l	| 00843E
-	lea.l	-0x5394(a5),a6	| 008444
+	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 008444
 	jsr	(sub_00633C).l	| 008448
 	movea.l	(a7)+,a6	| 00844E
 	bra.b	loc_00846A	| 008450
 loc_008452:
 	move.l	a6,-(a7)	| 008452
-	lea.l	-0x5394(a5),a6	| 008454
+	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 008454
 	jsr	(sub_00633C).l	| 008458
-	lea.l	-0x5294(a5),a6	| 00845E
+	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 00845E
 	jsr	(sub_00633C).l	| 008462
 	movea.l	(a7)+,a6	| 008468
 loc_00846A:
-	clr.w	-0x74CA(a5)	| 00846A
-	move.l	-0x5344(a5),d0	| 00846E
-	add.l	-0x5244(a5),d0	| 008472
+	clr.w	(ram_100B36-A5_BASE,a5)	| 00846A
+	move.l	(ram_102CBC-A5_BASE,a5),d0	| 00846E
+	add.l	(ram_102DBC-A5_BASE,a5),d0	| 008472
 	asr.l	#0x1,d0	| 008476
 	swap	d0	| 008478
-	move.w	-0x7568(a5),d1	| 00847A
+	move.w	(ram_100A98-A5_BASE,a5),d1	| 00847A
 	addi.w	#0x9B,d1	| 00847E
 	cmp.w	d1,d0	| 008482
 	bge.b	loc_00849C	| 008484
 	sub.w	d0,d1	| 008486
 	neg.w	d1	| 008488
-	move.w	#0xFFFC,-0x74CA(a5)	| 00848A
+	move.w	#0xFFFC,(ram_100B36-A5_BASE,a5)	| 00848A
 	cmpi.w	#0xFFFC,d1	| 008490
 	ble.b	loc_0084B8	| 008494
-	move.w	d1,-0x74CA(a5)	| 008496
+	move.w	d1,(ram_100B36-A5_BASE,a5)	| 008496
 	bra.b	loc_0084B8	| 00849A
 loc_00849C:
 	addi.w	#0xA,d1	| 00849C
@@ -8972,35 +8972,35 @@ loc_00849C:
 	ble.b	loc_0084B8	| 0084A2
 	sub.w	d0,d1	| 0084A4
 	neg.w	d1	| 0084A6
-	move.w	#0x4,-0x74CA(a5)	| 0084A8
+	move.w	#0x4,(ram_100B36-A5_BASE,a5)	| 0084A8
 	cmpi.w	#0x4,d1	| 0084AE
 	bge.b	loc_0084B8	| 0084B2
-	move.w	d1,-0x74CA(a5)	| 0084B4
+	move.w	d1,(ram_100B36-A5_BASE,a5)	| 0084B4
 loc_0084B8:
-	move.w	-0x74CA(a5),d0	| 0084B8
-	add.w	d0,-0x7568(a5)	| 0084BC
-	sub.w	d0,-0x5380(a5)	| 0084C0
-	sub.w	d0,-0x5280(a5)	| 0084C4
-	move.w	#0xFFFF,-0x532C(a5)	| 0084C8
-	move.w	#0xFFFF,-0x522C(a5)	| 0084CE
+	move.w	(ram_100B36-A5_BASE,a5),d0	| 0084B8
+	add.w	d0,(ram_100A98-A5_BASE,a5)	| 0084BC
+	sub.w	d0,(ram_102C80-A5_BASE,a5)	| 0084C0
+	sub.w	d0,(ram_102D80-A5_BASE,a5)	| 0084C4
+	move.w	#0xFFFF,(ram_102CD4-A5_BASE,a5)	| 0084C8
+	move.w	#0xFFFF,(ram_102DD4-A5_BASE,a5)	| 0084CE
 	move.w	#0xFF,d1	| 0084D4
-	sub.w	-0x5340(a5),d1	| 0084D8
+	sub.w	(ram_102CC0-A5_BASE,a5),d1	| 0084D8
 	subi.b	#0x1F,d1	| 0084DC
 	asr.b	#0x2,d1	| 0084E0
-	sub.b	d1,-0x532C(a5)	| 0084E2
-	sub.b	d1,-0x532B(a5)	| 0084E6
+	sub.b	d1,(ram_102CD4-A5_BASE,a5)	| 0084E2
+	sub.b	d1,(ram_102CD5-A5_BASE,a5)	| 0084E6
 	move.w	#0xFF,d1	| 0084EA
-	sub.w	-0x5240(a5),d1	| 0084EE
+	sub.w	(ram_102DC0-A5_BASE,a5),d1	| 0084EE
 	subi.b	#0x1F,d1	| 0084F2
 	asr.b	#0x2,d1	| 0084F6
-	sub.b	d1,-0x522C(a5)	| 0084F8
-	sub.b	d1,-0x522B(a5)	| 0084FC
+	sub.b	d1,(ram_102DD4-A5_BASE,a5)	| 0084F8
+	sub.b	d1,(ram_102DD5-A5_BASE,a5)	| 0084FC
 	swap	d0	| 008500
 	clr.w	d0	| 008502
 	asl.l	#0x6,d0	| 008504
-	move.l	d0,0x584C(a5)	| 008506
+	move.l	d0,(ram_10D84C-A5_BASE,a5)	| 008506
 	jsr	(sub_0353FC).l	| 00850A
-	lea.l	0x2E6C(a5),a1	| 008510
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 008510
 	moveq	#0x7,d7	| 008514
 loc_008516:
 	move.w	d7,-(a7)	| 008516
@@ -9032,7 +9032,7 @@ loc_00854C:
 	jsr	(sub_002846).w	| 00856C
 	andi.w	#0x3F,d0	| 008570
 	add.w	d2,d0	| 008574
-	add.w	-0x7568(a5),d0	| 008576
+	add.w	(ram_100A98-A5_BASE,a5),d0	| 008576
 	move.w	d0,0x50(a6)	| 00857A
 	andi.w	#0x1,d0	| 00857E
 	move.b	d0,0x22(a6)	| 008582
@@ -9093,7 +9093,7 @@ loc_008624:
 loc_008656:
 	jsr	(sub_002B34).w	| 008656
 	move.w	0x50(a6),d0	| 00865A
-	sub.w	-0x7568(a5),d0	| 00865E
+	sub.w	(ram_100A98-A5_BASE,a5),d0	| 00865E
 	bmi.b	loc_008674	| 008662
 	jsr	(sub_002CD2).w	| 008664
 	move.l	a0,0x3C(a6)	| 008668
@@ -9105,35 +9105,35 @@ loc_008678:
 	ori.b	#0x16,(a5)	| 008678
 	ori.b	#0x16,(a5)	| 00867C
 loc_008680:
-	clr.w	-0x74CE(a5)	| 008680
-	move.w	#0x2,-0x74CC(a5)	| 008684
-	lea.l	0x566C(a5),a0	| 00868A
-	move.w	-0x7568(a5),0x50(a0)	| 00868E
-	move.w	-0x7566(a5),0x54(a0)	| 008694
+	clr.w	(ram_100B32-A5_BASE,a5)	| 008680
+	move.w	#0x2,(ram_100B34-A5_BASE,a5)	| 008684
+	lea.l	(ram_10D66C-A5_BASE,a5),a0	| 00868A
+	move.w	(ram_100A98-A5_BASE,a5),0x50(a0)	| 00868E
+	move.w	(ram_100A9A-A5_BASE,a5),0x54(a0)	| 008694
 	addi.w	#0xA0,0x50(a0)	| 00869A
 	addi.w	#0xC8,0x54(a0)	| 0086A0
 	move.b	#0x40,0xE4(a0)	| 0086A6
 	move.l	a6,-(a7)	| 0086AC
-	lea.l	-0x5394(a5),a6	| 0086AE
+	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 0086AE
 	jsr	(sub_00633C).l	| 0086B2
-	lea.l	-0x5294(a5),a6	| 0086B8
+	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 0086B8
 	jsr	(sub_00633C).l	| 0086BC
 	movea.l	(a7)+,a6	| 0086C2
-	cmpi.w	#0x6,-0x7E34(a5)	| 0086C4
+	cmpi.w	#0x6,(ram_1001CC-A5_BASE,a5)	| 0086C4
 	beq.b	loc_0086D4	| 0086CA
-	cmpi.w	#0xD,-0x7E34(a5)	| 0086CC
+	cmpi.w	#0xD,(ram_1001CC-A5_BASE,a5)	| 0086CC
 	bne.b	loc_0086E0	| 0086D2
 loc_0086D4:
-	move.w	-0x74C6(a5),-0x74CE(a5)	| 0086D4
-	move.w	#0x2,-0x74CC(a5)	| 0086DA
+	move.w	(ram_100B3A-A5_BASE,a5),(ram_100B32-A5_BASE,a5)	| 0086D4
+	move.w	#0x2,(ram_100B34-A5_BASE,a5)	| 0086DA
 loc_0086E0:
 	jsr	(sub_0046A8).w	| 0086E0
-	move.w	-0x74CA(a5),d0	| 0086E4
-	add.w	d0,-0x7568(a5)	| 0086E8
-	sub.w	d0,-0x5380(a5)	| 0086EC
-	sub.w	d0,-0x5280(a5)	| 0086F0
+	move.w	(ram_100B36-A5_BASE,a5),d0	| 0086E4
+	add.w	d0,(ram_100A98-A5_BASE,a5)	| 0086E8
+	sub.w	d0,(ram_102C80-A5_BASE,a5)	| 0086EC
+	sub.w	d0,(ram_102D80-A5_BASE,a5)	| 0086F0
 	jsr	(sub_005354).w	| 0086F4
-	lea.l	0x2E6C(a5),a1	| 0086F8
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 0086F8
 	moveq	#0x7,d7	| 0086FC
 loc_0086FE:
 	move.w	d7,-(a7)	| 0086FE
@@ -9142,18 +9142,18 @@ loc_0086FE:
 	lea.l	0x100(a1),a1	| 008704
 	move.w	(a7)+,d7	| 008708
 	dbra	d7,loc_0086FE	| 00870A
-	move.l	-0x7FFC(a5),d0	| 00870E
-	cmp.l	-0x7E4E(a5),d0	| 008712
+	move.l	(ram_100004-A5_BASE,a5),d0	| 00870E
+	cmp.l	(ram_1001B2-A5_BASE,a5),d0	| 008712
 	bgt.b	loc_00871C	| 008716
-	move.l	-0x7E4E(a5),d0	| 008718
+	move.l	(ram_1001B2-A5_BASE,a5),d0	| 008718
 loc_00871C:
-	cmp.l	-0x7E4A(a5),d0	| 00871C
+	cmp.l	(ram_1001B6-A5_BASE,a5),d0	| 00871C
 	bgt.b	loc_008726	| 008720
-	move.l	-0x7E4A(a5),d0	| 008722
+	move.l	(ram_1001B6-A5_BASE,a5),d0	| 008722
 loc_008726:
 	lea.l	(0x7283).w,a0	| 008726
 	jsr	(sub_0020DE).w	| 00872A
-	tst.b	0x5F44(a5)	| 00872E
+	tst.b	(ram_10DF44-A5_BASE,a5)	| 00872E
 	bne.b	loc_008736	| 008732
 	rts	| 008734
 loc_008736:
@@ -9161,24 +9161,24 @@ loc_008736:
 	bmi.b	loc_00873E	| 00873A
 	rts	| 00873C
 loc_00873E:
-	move.l	#SYSTEM_RETURN,-0x7F70(a5)	| 00873E
+	move.l	#SYSTEM_RETURN,(ram_100090-A5_BASE,a5)	| 00873E
 	rts	| 008746
 loc_008748:
-	clr.b	-0x7E5E(a5)	| 008748
-	andi.b	#0xFB,-0x7E6E(a5)	| 00874C
-	ori.b	#0x2,-0x7E6E(a5)	| 008752
-	clr.b	-0x7D7E(a5)	| 008758
+	clr.b	(ram_1001A2-A5_BASE,a5)	| 008748
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 00874C
+	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 008752
+	clr.b	(ram_100282-A5_BASE,a5)	| 008758
 	jsr	(sub_002300).w	| 00875C
 	jsr	(sub_002340).w	| 008760
 	jsr	(sub_00609A).l	| 008764
-	tst.b	0x5D76(a5)	| 00876A
+	tst.b	(ram_10DD76-A5_BASE,a5)	| 00876A
 	beq.b	loc_0087A4	| 00876E
-	tst.w	-0x7E0A(a5)	| 008770
+	tst.w	(ram_1001F6-A5_BASE,a5)	| 008770
 	beq.b	loc_0087A4	| 008774
-	cmpi.w	#0x3,-0x7E0A(a5)	| 008776
+	cmpi.w	#0x3,(ram_1001F6-A5_BASE,a5)	| 008776
 	bhi.b	loc_0087A4	| 00877C
 	move.l	#loc_008790,0xC(a6)	| 00877E
-	move.l	#loc_0314BA,-0x7F70(a5)	| 008786
+	move.l	#loc_0314BA,(ram_100090-A5_BASE,a5)	| 008786
 	rts	| 00878E
 loc_008790:
 	jsr	(sub_002300).w	| 008790
@@ -9188,14 +9188,14 @@ loc_008790:
 	jsr	(sub_0060FC).l	| 00879C
 	movea.l	(a7)+,a6	| 0087A2
 loc_0087A4:
-	clr.b	-0x7D7E(a5)	| 0087A4
+	clr.b	(ram_100282-A5_BASE,a5)	| 0087A4
 	moveq	#0x3A,d0	| 0087A8
 	jsr	(sub_00277A).w	| 0087AA
 	move.w	#0x42,d0	| 0087AE
 	jsr	(sub_00263C).w	| 0087B2
-	andi.b	#0xFB,-0x7E6E(a5)	| 0087B6
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 0087B6
 	move.w	#0x1E,0xB0(a6)	| 0087BC
-	move.l	#loc_0087CA,-0x7F70(a5)	| 0087C2
+	move.l	#loc_0087CA,(ram_100090-A5_BASE,a5)	| 0087C2
 loc_0087CA:
 	subq.w	#0x1,0xB0(a6)	| 0087CA
 	bmi.b	loc_0087D2	| 0087CE
@@ -9205,8 +9205,8 @@ loc_0087D2:
 	move.w	#0x120,0xB0(a6)	| 0087D2
 	move.l	#loc_0087DE,(a6)	| 0087D8
 loc_0087DE:
-	move.b	-0x7E2B(a5),d0	| 0087DE
-	or.b	-0x7E20(a5),d0	| 0087E2
+	move.b	(ram_1001D5-A5_BASE,a5),d0	| 0087DE
+	or.b	(ram_1001E0-A5_BASE,a5),d0	| 0087E2
 loc_0087E6:
 	andi.w	#0xF0,d0	| 0087E6
 	bne.b	loc_0087F4	| 0087EA
@@ -9214,59 +9214,59 @@ loc_0087E6:
 	bmi.b	loc_0087F4	| 0087F0
 	rts	| 0087F2
 loc_0087F4:
-	move.l	#SYSTEM_RETURN,-0x7F70(a5)	| 0087F4
+	move.l	#SYSTEM_RETURN,(ram_100090-A5_BASE,a5)	| 0087F4
 	rts	| 0087FC
 loc_0087FE:
 	move.l	a6,-(a7)	| 0087FE
-	lea.l	-0x5394(a5),a6	| 008800
+	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 008800
 	jsr	(sub_007856).l	| 008804
 	move.l	a4,0x90(a6)	| 00880A
-	lea.l	-0x5294(a5),a6	| 00880E
+	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 00880E
 	jsr	(sub_007856).l	| 008812
 	move.l	a4,0x90(a6)	| 008818
 	movea.l	(a7)+,a6	| 00881C
 	jsr	(sub_005824).w	| 00881E
-	tst.b	0x5F44(a5)	| 008822
+	tst.b	(ram_10DF44-A5_BASE,a5)	| 008822
 	bne.w	loc_008870	| 008826
-	tst.b	-0x7E64(a5)	| 00882A
+	tst.b	(ram_10019C-A5_BASE,a5)	| 00882A
 	beq.b	loc_008832	| 00882E
 	rts	| 008830
 loc_008832:
-	cmpi.w	#0x8,-0x7E0A(a5)	| 008832
+	cmpi.w	#0x8,(ram_1001F6-A5_BASE,a5)	| 008832
 	beq.b	loc_008872	| 008838
-	move.b	0x7DB6(a5),d0	| 00883A
+	move.b	(BIOS_PLAYER_MOD1-A5_BASE,a5),d0	| 00883A
 	subq.b	#0x1,d0	| 00883E
 	cmpi.b	#0x1,d0	| 008840
 	bhi.b	loc_008848	| 008844
 	rts	| 008846
 loc_008848:
-	move.b	0x7DB7(a5),d0	| 008848
+	move.b	(ram_10FDB7-A5_BASE,a5),d0	| 008848
 	subq.b	#0x1,d0	| 00884C
 	cmpi.b	#0x1,d0	| 00884E
 	bhi.b	loc_008856	| 008852
 	rts	| 008854
 loc_008856:
-	clr.b	-0x7E5E(a5)	| 008856
-	move.b	#0x3,0x7DB6(a5)	| 00885A
-	move.b	#0x3,0x7DB7(a5)	| 008860
-	move.l	#loc_008748,-0x7F70(a5)	| 008866
+	clr.b	(ram_1001A2-A5_BASE,a5)	| 008856
+	move.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 00885A
+	move.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 008860
+	move.l	#loc_008748,(ram_100090-A5_BASE,a5)	| 008866
 	rts	| 00886E
 loc_008870:
 	rts	| 008870
 loc_008872:
 	moveq	#0x4,d0	| 008872
-	cmpi.b	#0x3,0x7DB6(a5)	| 008874
+	cmpi.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 008874
 	beq.b	loc_008888	| 00887A
 	moveq	#0x0,d0	| 00887C
-	cmpi.b	#0x3,0x7DB7(a5)	| 00887E
+	cmpi.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 00887E
 	beq.b	loc_008888	| 008884
 	rts	| 008886
 loc_008888:
 	lea.l	(dat_046C38).l,a0	| 008888
 	movea.l	(a0,d0.w),a0	| 00888E
 	jsr	(sub_002706).w	| 008892
-	clr.b	-0x7E5E(a5)	| 008896
-	move.w	#0x2,-0x7E34(a5)	| 00889A
+	clr.b	(ram_1001A2-A5_BASE,a5)	| 008896
+	move.w	#0x2,(ram_1001CC-A5_BASE,a5)	| 00889A
 	move.l	#loc_0088AE,(a6)	| 0088A0
 	move.w	#0x258,0xB0(a6)	| 0088A6
 	rts	| 0088AC
@@ -9275,18 +9275,18 @@ loc_0088AE:
 	beq.b	loc_0088B6	| 0088B2
 	rts	| 0088B4
 loc_0088B6:
-	move.b	#0x3,0x7DB6(a5)	| 0088B6
-	move.b	#0x3,0x7DB7(a5)	| 0088BC
-	move.l	#loc_008748,-0x7F70(a5)	| 0088C2
+	move.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 0088B6
+	move.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 0088BC
+	move.l	#loc_008748,(ram_100090-A5_BASE,a5)	| 0088C2
 	rts	| 0088CA
 loc_0088CC:
 	subq.w	#0x1,0xB0(a6)	| 0088CC
 	bpl.w	loc_00892A	| 0088D0
-	tst.b	-0x7E62(a5)	| 0088D4
+	tst.b	(ram_10019E-A5_BASE,a5)	| 0088D4
 	bne.w	loc_00892C	| 0088D8
 	lea.l	(dat_046D50).l,a2	| 0088DC
 	moveq	#0x0,d0	| 0088E2
-	move.w	-0x7E0A(a5),d0	| 0088E4
+	move.w	(ram_1001F6-A5_BASE,a5),d0	| 0088E4
 	add.w	d0,d0	| 0088E8
 	add.w	d0,d0	| 0088EA
 	movea.l	(a2,d0.w),a2	| 0088EC
@@ -9314,7 +9314,7 @@ loc_00892A:
 loc_00892C:
 	lea.l	(dat_046D68).l,a2	| 00892C
 	moveq	#0x0,d0	| 008932
-	move.w	-0x7E0A(a5),d0	| 008934
+	move.w	(ram_1001F6-A5_BASE,a5),d0	| 008934
 	add.w	d0,d0	| 008938
 	add.w	d0,d0	| 00893A
 	movea.l	(a2,d0.w),a2	| 00893C
@@ -9333,27 +9333,27 @@ loc_008940:
 	move.w	#0x0,0x76(a6)	| 008970
 	move.l	#loc_00897C,(a6)	| 008976
 loc_00897C:
-	move.b	-0x8000(a5),d0	| 00897C
+	move.b	(ram_100000-A5_BASE,a5),d0	| 00897C
 	move.w	d0,ccr	| 008980
 	bcc.w	loc_008AE6	| 008982
 	lea.l	(dat_046C96).l,a0	| 008986
 	jsr	(sub_002706).w	| 00898C
 	move.l	#loc_008996,(a6)	| 008990
 loc_008996:
-	move.b	-0x8000(a5),d0	| 008996
+	move.b	(ram_100000-A5_BASE,a5),d0	| 008996
 	move.w	d0,ccr	| 00899A
 	bcc.w	loc_008AE8	| 00899C
-	btst.b	#0x0,-0x7E16(a5)	| 0089A0
+	btst.b	#0x0,(ram_1001EA-A5_BASE,a5)	| 0089A0
 	beq.w	loc_008A7A	| 0089A6
-	move.b	-0x7E21(a5),d0	| 0089AA
+	move.b	(ram_1001DF-A5_BASE,a5),d0	| 0089AA
 	jsr	(sub_002384).w	| 0089AE
 	add.w	d0,0x14(a6)	| 0089B2
 	add.w	d1,0x16(a6)	| 0089B6
 	move.w	0x16(a6),d0	| 0089BA
-	add.w	-0x7566(a5),d0	| 0089BE
+	add.w	(ram_100A9A-A5_BASE,a5),d0	| 0089BE
 	move.w	d0,0x54(a6)	| 0089C2
 	jsr	(sub_002C74).w	| 0089C6
-	move.b	-0x7E2B(a5),d4	| 0089CA
+	move.b	(ram_1001D5-A5_BASE,a5),d4	| 0089CA
 	btst.b	#0x4,d4	| 0089CE
 	beq.b	loc_0089E6	| 0089D2
 	clr.w	0x74(a6)	| 0089D4
@@ -9383,15 +9383,15 @@ loc_008A12:
 	bpl.b	loc_008A22	| 008A1C
 	move.w	d1,0x74(a6)	| 008A1E
 loc_008A22:
-	btst.b	#0x4,-0x7E20(a5)	| 008A22
+	btst.b	#0x4,(ram_1001E0-A5_BASE,a5)	| 008A22
 	beq.b	loc_008A30	| 008A28
 	eori.b	#0x1,0x1E(a6)	| 008A2A
 loc_008A30:
-	btst.b	#0x5,-0x7E20(a5)	| 008A30
+	btst.b	#0x5,(ram_1001E0-A5_BASE,a5)	| 008A30
 	beq.b	loc_008A3E	| 008A36
 	eori.b	#0x1,0x22(a6)	| 008A38
 loc_008A3E:
-	btst.b	#0x6,-0x7E21(a5)	| 008A3E
+	btst.b	#0x6,(ram_1001DF-A5_BASE,a5)	| 008A3E
 	beq.b	loc_008A60	| 008A44
 	addq.b	#0x1,0x68(a6)	| 008A46
 	addq.b	#0x1,0x69(a6)	| 008A4A
@@ -9400,7 +9400,7 @@ loc_008A3E:
 	move.b	#0xFF,0x68(a6)	| 008A54
 	move.b	#0xFF,0x69(a6)	| 008A5A
 loc_008A60:
-	btst.b	#0x7,-0x7E21(a5)	| 008A60
+	btst.b	#0x7,(ram_1001DF-A5_BASE,a5)	| 008A60
 	beq.b	loc_008A7A	| 008A66
 	subq.b	#0x1,0x68(a6)	| 008A68
 	subq.b	#0x1,0x69(a6)	| 008A6C
@@ -9445,7 +9445,7 @@ loc_008AE8:
 	rts	| 008AF8
 sub_008AFA:
 	move.l	a6,-(a7)	| 008AFA
-	lea.l	-0x5394(a5),a6	| 008AFC
+	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 008AFC
 	moveq	#0x0,d1	| 008B00
 	jsr	(sub_00672A).l	| 008B02
 	lea.l	(loc_007220,pc),a0	| 008B08
@@ -9456,7 +9456,7 @@ sub_008AFA:
 	move.w	#0x1000,d0	| 008B1C
 	jsr	(sub_0028C2).w	| 008B20
 	move.l	a6,0x94(a1)	| 008B24
-	lea.l	-0x5294(a5),a6	| 008B28
+	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 008B28
 	moveq	#0x1,d1	| 008B2C
 	jsr	(sub_00672A).l	| 008B2E
 	lea.l	(loc_007220,pc),a0	| 008B34
@@ -9470,93 +9470,93 @@ sub_008AFA:
 	movea.l	(a7)+,a6	| 008B54
 	rts	| 008B56
 loc_008B58:
-	andi.b	#0xFB,-0x7E6E(a5)	| 008B58
-	clr.b	-0x7D7E(a5)	| 008B5E
-	ori.b	#0x2,-0x7E6E(a5)	| 008B62
-	move.b	#0x0,0x2EDF(a5)	| 008B68
-	move.b	#0x0,0x2FDF(a5)	| 008B6E
-	move.b	#0x0,0x30DF(a5)	| 008B74
-	move.b	#0x0,0x31DF(a5)	| 008B7A
-	move.b	#0x0,0x32DF(a5)	| 008B80
-	move.b	#0x0,0x33DF(a5)	| 008B86
-	move.b	#0x0,0x34DF(a5)	| 008B8C
-	move.b	#0x0,0x35DF(a5)	| 008B92
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 008B58
+	clr.b	(ram_100282-A5_BASE,a5)	| 008B5E
+	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 008B62
+	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 008B68
+	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 008B6E
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 008B74
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 008B7A
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 008B80
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 008B86
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 008B8C
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 008B92
 	jsr	(sub_002300).w	| 008B98
 	jsr	(sub_002340).w	| 008B9C
 	move.l	#loc_008BB2,0xC(a6)	| 008BA0
-	move.l	#loc_00253E,-0x7F70(a5)	| 008BA8
+	move.l	#loc_00253E,(ram_100090-A5_BASE,a5)	| 008BA8
 	rts	| 008BB0
 loc_008BB2:
-	ori.b	#0x80,-0x7E6E(a5)	| 008BB2
-	clr.w	-0x74C8(a5)	| 008BB8
-	clr.w	-0x74CA(a5)	| 008BBC
-	clr.w	0x61CE(a5)	| 008BC0
+	ori.b	#0x80,(ram_100192-A5_BASE,a5)	| 008BB2
+	clr.w	(ram_100B38-A5_BASE,a5)	| 008BB8
+	clr.w	(ram_100B36-A5_BASE,a5)	| 008BBC
+	clr.w	(ram_10E1CE-A5_BASE,a5)	| 008BC0
 	jsr	(sub_002860).w	| 008BC4
-	move.b	#0x80,0x2EDF(a5)	| 008BC8
-	move.b	#0x80,0x2FDF(a5)	| 008BCE
-	move.b	#0x80,0x30DF(a5)	| 008BD4
-	move.b	#0x80,0x31DF(a5)	| 008BDA
-	move.b	#0x80,0x32DF(a5)	| 008BE0
+	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 008BC8
+	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 008BCE
+	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 008BD4
+	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 008BDA
+	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 008BE0
 loc_008BE6:
-	move.b	#0x80,0x33DF(a5)	| 008BE6
-	move.b	#0x80,0x34DF(a5)	| 008BEC
-	move.b	#0x80,0x35DF(a5)	| 008BF2
-	move.l	#loc_00442E,0x2E6C(a5)	| 008BF8
-	move.l	#loc_00442E,0x2F6C(a5)	| 008C00
-	move.l	#loc_0043EE,0x306C(a5)	| 008C08
-	move.l	#loc_0043EE,0x316C(a5)	| 008C10
-	move.l	#loc_0043EE,0x326C(a5)	| 008C18
-	move.l	#loc_0043EE,0x336C(a5)	| 008C20
-	move.l	#loc_0043EE,0x346C(a5)	| 008C28
-	move.l	#loc_0043EE,0x356C(a5)	| 008C30
-	clr.w	-0x7568(a5)	| 008C38
-	clr.w	-0x7566(a5)	| 008C3C
-	clr.l	-0x755C(a5)	| 008C40
-	clr.l	-0x7558(a5)	| 008C44
-	clr.b	0x5854(a5)	| 008C48
-	andi.b	#0x7F,-0x7E6E(a5)	| 008C4C
-	ori.b	#0x4,-0x7E6E(a5)	| 008C52
+	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 008BE6
+	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 008BEC
+	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 008BF2
+	move.l	#loc_00442E,(ram_10AE6C-A5_BASE,a5)	| 008BF8
+	move.l	#loc_00442E,(ram_10AF6C-A5_BASE,a5)	| 008C00
+	move.l	#loc_0043EE,(ram_10B06C-A5_BASE,a5)	| 008C08
+	move.l	#loc_0043EE,(ram_10B16C-A5_BASE,a5)	| 008C10
+	move.l	#loc_0043EE,(ram_10B26C-A5_BASE,a5)	| 008C18
+	move.l	#loc_0043EE,(ram_10B36C-A5_BASE,a5)	| 008C20
+	move.l	#loc_0043EE,(ram_10B46C-A5_BASE,a5)	| 008C28
+	move.l	#loc_0043EE,(ram_10B56C-A5_BASE,a5)	| 008C30
+	clr.w	(ram_100A98-A5_BASE,a5)	| 008C38
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 008C3C
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 008C40
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 008C44
+	clr.b	(ram_10D854-A5_BASE,a5)	| 008C48
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 008C4C
+	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 008C52
 	lea.l	(dat_009348,pc),a0	| 008C58
 	move.w	#0x2000,d0	| 008C5C
 loc_008C60:
 	jsr	(sub_0028C2).w	| 008C60
 	move.l	a6,0x94(a1)	| 008C64
 	clr.b	0x14(a6)	| 008C68
-	move.l	#loc_008C76,-0x7F70(a5)	| 008C6C
+	move.l	#loc_008C76,(ram_100090-A5_BASE,a5)	| 008C6C
 	rts	| 008C74
 loc_008C76:
 	tst.b	0x14(a6)	| 008C76
 	beq.w	loc_009316	| 008C7A
-	tst.w	-0x7E0A(a5)	| 008C7E
+	tst.w	(ram_1001F6-A5_BASE,a5)	| 008C7E
 	beq.w	loc_0092CC	| 008C82
-	cmpi.w	#0x4,-0x7E0A(a5)	| 008C86
+	cmpi.w	#0x4,(ram_1001F6-A5_BASE,a5)	| 008C86
 	beq.b	loc_008CAC	| 008C8C
-	cmpi.w	#0x5,-0x7E0A(a5)	| 008C8E
+	cmpi.w	#0x5,(ram_1001F6-A5_BASE,a5)	| 008C8E
 	beq.b	loc_008CBA	| 008C94
 	bhi.w	loc_0092CC	| 008C96
-	cmpi.w	#0x3,-0x7E0A(a5)	| 008C9A
+	cmpi.w	#0x3,(ram_1001F6-A5_BASE,a5)	| 008C9A
 	bne.b	loc_008CC8	| 008CA0
-	move.l	#loc_0098C2,-0x7F70(a5)	| 008CA2
+	move.l	#loc_0098C2,(ram_100090-A5_BASE,a5)	| 008CA2
 	rts	| 008CAA
 loc_008CAC:
-	clr.b	-0x7E5E(a5)	| 008CAC
-	move.l	#loc_033AB6,-0x7F70(a5)	| 008CB0
+	clr.b	(ram_1001A2-A5_BASE,a5)	| 008CAC
+	move.l	#loc_033AB6,(ram_100090-A5_BASE,a5)	| 008CB0
 	rts	| 008CB8
 loc_008CBA:
-	clr.b	-0x7E5E(a5)	| 008CBA
-	move.l	#loc_009E96,-0x7F70(a5)	| 008CBE
+	clr.b	(ram_1001A2-A5_BASE,a5)	| 008CBA
+	move.l	#loc_009E96,(ram_100090-A5_BASE,a5)	| 008CBE
 	rts	| 008CC6
 loc_008CC8:
-	move.w	#0x1280,-0x7D7C(a5)	| 008CC8
-	move.w	#0x2B80,-0x7D7A(a5)	| 008CCE
-	move.w	#0x64,-0x7D78(a5)	| 008CD4
-	move.b	#0x1,-0x7D7E(a5)	| 008CDA
+	move.w	#0x1280,(ram_100284-A5_BASE,a5)	| 008CC8
+	move.w	#0x2B80,(ram_100286-A5_BASE,a5)	| 008CCE
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 008CD4
+	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 008CDA
 	lea.l	(dat_0093E6,pc),a0	| 008CE0
 	move.w	#0x2000,d0	| 008CE4
 	jsr	(sub_0028C2).w	| 008CE8
 	move.l	a6,0x94(a1)	| 008CEC
 	clr.b	0x14(a6)	| 008CF0
-	move.l	#loc_008CFC,-0x7F70(a5)	| 008CF4
+	move.l	#loc_008CFC,(ram_100090-A5_BASE,a5)	| 008CF4
 loc_008CFC:
 	tst.b	0x14(a6)	| 008CFC
 	beq.w	loc_00930C	| 008D00
@@ -9567,23 +9567,23 @@ loc_008CFC:
 	jsr	(sub_0028C2).w	| 008D14
 	move.l	a6,0x94(a1)	| 008D18
 	clr.b	0x14(a6)	| 008D1C
-	move.l	#loc_008DC4,-0x7F70(a5)	| 008D20
-	lea.l	0x2F6C(a5),a1	| 008D28
+	move.l	#loc_008DC4,(ram_100090-A5_BASE,a5)	| 008D20
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 008D28
 	move.w	#0x840,d0	| 008D2C
 	move.b	#0x20,d1	| 008D30
 	move.w	#0xC,d2	| 008D34
 	jsr	(sub_0044CA).w	| 008D38
-	move.b	#0x87,0x2FDF(a5)	| 008D3C
-	lea.l	0x2E6C(a5),a1	| 008D42
+	move.b	#0x87,(ram_10AFDF-A5_BASE,a5)	| 008D3C
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 008D42
 	move.w	#0x40,d0	| 008D46
 	move.b	#0x14,d1	| 008D4A
 	move.w	#0x2,d2	| 008D4E
 	jsr	(sub_0044CA).w	| 008D52
-	move.b	#0x82,0x2EDF(a5)	| 008D56
-	lea.l	0x2F6C(a5),a1	| 008D5C
+	move.b	#0x82,(ram_10AEDF-A5_BASE,a5)	| 008D56
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 008D5C
 	lea.l	(dat_009334,pc),a4	| 008D60
 	moveq	#0x0,d0	| 008D64
-	move.w	-0x7E0A(a5),d0	| 008D66
+	move.w	(ram_1001F6-A5_BASE,a5),d0	| 008D66
 	add.w	d0,d0	| 008D6A
 	add.w	d0,d0	| 008D6C
 	adda.w	d0,a4	| 008D6E
@@ -9595,63 +9595,63 @@ loc_008CFC:
 	moveq	#0x14,d1	| 008D7C
 	moveq	#0x20,d2	| 008D7E
 	jsr	(loc_0045B4).w	| 008D80
-	lea.l	0x2E6C(a5),a1	| 008D84
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 008D84
 	move.w	#0x95,d0	| 008D88
 	moveq	#0x14,d1	| 008D8C
 	moveq	#0x0,d2	| 008D8E
 	jsr	(loc_0045B4).w	| 008D90
-	move.w	#0x2,0x5828(a5)	| 008D94
-	move.w	#0x1,0x5822(a5)	| 008D9A
-	move.w	#0x2,0x581E(a5)	| 008DA0
-	move.w	#0x100,0x582A(a5)	| 008DA6
-	move.l	#loc_012000,0x2FCC(a5)	| 008DAC
-	move.b	#0x1,0x5854(a5)	| 008DB4
+	move.w	#0x2,(ram_10D828-A5_BASE,a5)	| 008D94
+	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 008D9A
+	move.w	#0x2,(ram_10D81E-A5_BASE,a5)	| 008DA0
+	move.w	#0x100,(ram_10D82A-A5_BASE,a5)	| 008DA6
+	move.l	#loc_012000,(ram_10AFCC-A5_BASE,a5)	| 008DAC
+	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 008DB4
 	jsr	(sub_035272).l	| 008DBA
-	clr.l	0x2FC8(a5)	| 008DC0
+	clr.l	(ram_10AFC8-A5_BASE,a5)	| 008DC0
 loc_008DC4:
 	tst.b	0x14(a6)	| 008DC4
 	beq.w	loc_0092F6	| 008DC8
-	clr.b	0x5854(a5)	| 008DCC
-	move.b	#0x81,0x2FDF(a5)	| 008DD0
-	move.b	#0x81,0x2EDF(a5)	| 008DD6
+	clr.b	(ram_10D854-A5_BASE,a5)	| 008DCC
+	move.b	#0x81,(ram_10AFDF-A5_BASE,a5)	| 008DD0
+	move.b	#0x81,(ram_10AEDF-A5_BASE,a5)	| 008DD6
 	jsr	(sub_002340).w	| 008DDC
-	move.w	#0x20,-0x7E04(a5)	| 008DE0
-	move.w	#0xFFDB,-0x7E02(a5)	| 008DE6
-	move.w	#0xFFD6,-0x7E06(a5)	| 008DEC
+	move.w	#0x20,(ram_1001FC-A5_BASE,a5)	| 008DE0
+	move.w	#0xFFDB,(ram_1001FE-A5_BASE,a5)	| 008DE6
+	move.w	#0xFFD6,(ram_1001FA-A5_BASE,a5)	| 008DEC
 	lea.l	(dat_0495AE).l,a0	| 008DF2
 	moveq	#0x0,d0	| 008DF8
-	move.w	-0x7E0A(a5),d0	| 008DFA
+	move.w	(ram_1001F6-A5_BASE,a5),d0	| 008DFA
 	add.w	d0,d0	| 008DFE
 	add.w	d0,d0	| 008E00
 	movea.l	(a0,d0.w),a0	| 008E02
 	move.l	a0,0x16(a6)	| 008E06
-	move.w	#0xFFFF,-0x7E00(a5)	| 008E0A
+	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 008E0A
 	jsr	(sub_0023D4).w	| 008E10
-	move.l	#loc_008E20,-0x7F70(a5)	| 008E14
+	move.l	#loc_008E20,(ram_100090-A5_BASE,a5)	| 008E14
 	bra.w	loc_0092F6	| 008E1C
 loc_008E20:
 	lea.l	(dat_009318,pc),a4	| 008E20
-	move.w	-0x7E0A(a5),d0	| 008E24
+	move.w	(ram_1001F6-A5_BASE,a5),d0	| 008E24
 	add.w	d0,d0	| 008E28
 	add.w	d0,d0	| 008E2A
 	adda.w	d0,a4	| 008E2C
-	lea.l	0x2E6C(a5),a1	| 008E2E
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 008E2E
 	move.w	#0x40,d0	| 008E32
 	move.w	#0x34,d1	| 008E36
 	move.w	(a4),d2	| 008E3A
 	jsr	(sub_0044CA).w	| 008E3C
 	jsr	(sub_00459A).w	| 008E40
-	move.b	#0x86,0x2EDF(a5)	| 008E44
-	move.l	#loc_0043EE,0x2E6C(a5)	| 008E4A
-	lea.l	0x2F6C(a5),a1	| 008E52
+	move.b	#0x86,(ram_10AEDF-A5_BASE,a5)	| 008E44
+	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 008E4A
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 008E52
 	move.w	#0x840,d0	| 008E56
 	move.w	#0x14,d1	| 008E5A
 	move.w	0x2(a4),d2	| 008E5E
 	jsr	(sub_0044CA).w	| 008E62
 	jsr	(sub_00459A).w	| 008E66
-	clr.b	0x2FDF(a5)	| 008E6A
-	move.l	#loc_0043EE,0x2F6C(a5)	| 008E6E
-	lea.l	0x306C(a5),a1	| 008E76
+	clr.b	(ram_10AFDF-A5_BASE,a5)	| 008E6A
+	move.l	#loc_0043EE,(ram_10AF6C-A5_BASE,a5)	| 008E6E
+	lea.l	(ram_10B06C-A5_BASE,a5),a1	| 008E76
 	move.w	#0xD40,d0	| 008E7A
 	move.b	#0x14,d1	| 008E7E
 	move.w	#0x0,d2	| 008E82
@@ -9660,83 +9660,83 @@ loc_008E20:
 	moveq	#0x14,d1	| 008E8C
 	moveq	#0x0,d2	| 008E8E
 	jsr	(loc_0045B4).w	| 008E90
-	move.w	#0x10,0x30C0(a5)	| 008E94
+	move.w	#0x10,(ram_10B0C0-A5_BASE,a5)	| 008E94
 	lea.l	(dat_00950A,pc),a0	| 008E9A
 	move.w	#0x2000,d0	| 008E9E
 	jsr	(sub_0028C2).w	| 008EA2
 	move.l	a6,0x94(a1)	| 008EA6
 	clr.b	0x14(a6)	| 008EAA
-	move.b	#0x1,0x5854(a5)	| 008EAE
-	move.w	#0x6,0x5828(a5)	| 008EB4
-	move.w	#0x8000,0x584C(a5)	| 008EBA
-	move.w	#0x1,0x5822(a5)	| 008EC0
+	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 008EAE
+	move.w	#0x6,(ram_10D828-A5_BASE,a5)	| 008EB4
+	move.w	#0x8000,(ram_10D84C-A5_BASE,a5)	| 008EBA
+	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 008EC0
 loc_008EC6:
-	move.w	#0x0,0x582A(a5)	| 008EC6
-	move.w	#0x1,0x581E(a5)	| 008ECC
-	move.l	#loc_008EDA,-0x7F70(a5)	| 008ED2
+	move.w	#0x0,(ram_10D82A-A5_BASE,a5)	| 008EC6
+	move.w	#0x1,(ram_10D81E-A5_BASE,a5)	| 008ECC
+	move.l	#loc_008EDA,(ram_100090-A5_BASE,a5)	| 008ED2
 loc_008EDA:
-	move.w	-0x7E68(a5),d0	| 008EDA
+	move.w	(ram_100198-A5_BASE,a5),d0	| 008EDA
 	andi.w	#0x3,d0	| 008EDE
 	bne.b	loc_008F02	| 008EE2
 	movea.l	0x16(a6),a0	| 008EE4
-	addq.w	#0x1,-0x7E06(a5)	| 008EE8
-	addq.w	#0x1,-0x7E02(a5)	| 008EEC
-	subq.w	#0x1,-0x7E04(a5)	| 008EF0
+	addq.w	#0x1,(ram_1001FA-A5_BASE,a5)	| 008EE8
+	addq.w	#0x1,(ram_1001FE-A5_BASE,a5)	| 008EEC
+	subq.w	#0x1,(ram_1001FC-A5_BASE,a5)	| 008EF0
 	bne.b	loc_008EFE	| 008EF4
-	move.l	#loc_008F02,-0x7F70(a5)	| 008EF6
+	move.l	#loc_008F02,(ram_100090-A5_BASE,a5)	| 008EF6
 loc_008EFE:
 	jsr	(sub_0023D4).w	| 008EFE
 loc_008F02:
-	subi.w	#0x80,0x584C(a5)	| 008F02
-	cmpi.w	#0x100,0x584C(a5)	| 008F08
+	subi.w	#0x80,(ram_10D84C-A5_BASE,a5)	| 008F02
+	cmpi.w	#0x100,(ram_10D84C-A5_BASE,a5)	| 008F08
 	bhi.b	loc_008F1E	| 008F0E
-	move.w	#0x100,0x584C(a5)	| 008F10
-	move.l	#loc_008F1E,-0x7F70(a5)	| 008F16
+	move.w	#0x100,(ram_10D84C-A5_BASE,a5)	| 008F10
+	move.l	#loc_008F1E,(ram_100090-A5_BASE,a5)	| 008F16
 loc_008F1E:
 	tst.b	0x14(a6)	| 008F1E
 	beq.w	loc_0092F6	| 008F22
-	move.w	-0x7E06(a5),0x20(a6)	| 008F26
-	move.w	-0x7E04(a5),0x22(a6)	| 008F2C
-	move.w	-0x7E02(a5),0x24(a6)	| 008F32
+	move.w	(ram_1001FA-A5_BASE,a5),0x20(a6)	| 008F26
+	move.w	(ram_1001FC-A5_BASE,a5),0x22(a6)	| 008F2C
+	move.w	(ram_1001FE-A5_BASE,a5),0x24(a6)	| 008F32
 	move.w	#0x0,0x26(a6)	| 008F38
-	move.l	#loc_008F46,-0x7F70(a5)	| 008F3E
+	move.l	#loc_008F46,(ram_100090-A5_BASE,a5)	| 008F3E
 loc_008F46:
 	movea.l	0x16(a6),a0	| 008F46
 	addq.w	#0x1,0x20(a6)	| 008F4A
 	addq.w	#0x1,0x22(a6)	| 008F4E
 	addq.w	#0x1,0x24(a6)	| 008F52
 	addq.w	#0x1,0x26(a6)	| 008F56
-	move.w	0x20(a6),-0x7E06(a5)	| 008F5A
-	move.w	0x22(a6),-0x7E04(a5)	| 008F60
-	move.w	0x24(a6),-0x7E02(a5)	| 008F66
+	move.w	0x20(a6),(ram_1001FA-A5_BASE,a5)	| 008F5A
+	move.w	0x22(a6),(ram_1001FC-A5_BASE,a5)	| 008F60
+	move.w	0x24(a6),(ram_1001FE-A5_BASE,a5)	| 008F66
 	jsr	(sub_0023D4).w	| 008F6C
 	lea.l	(dat_0495C6).l,a0	| 008F70
-	move.w	0x26(a6),-0x7E08(a5)	| 008F76
+	move.w	0x26(a6),(ram_1001F8-A5_BASE,a5)	| 008F76
 	jsr	(sub_0023D8).w	| 008F7C
-	cmpi.w	#0x3F,-0x7E08(a5)	| 008F80
+	cmpi.w	#0x3F,(ram_1001F8-A5_BASE,a5)	| 008F80
 	bls.w	loc_0092F6	| 008F86
-	move.l	#loc_008FB0,-0x7F70(a5)	| 008F8A
-	move.b	#0x80,0x2EDF(a5)	| 008F92
-	move.b	#0x80,0x2FDF(a5)	| 008F98
-	move.b	#0x80,0x30DF(a5)	| 008F9E
-	clr.b	-0x7D7E(a5)	| 008FA4
-	clr.b	0x5854(a5)	| 008FA8
+	move.l	#loc_008FB0,(ram_100090-A5_BASE,a5)	| 008F8A
+	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 008F92
+	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 008F98
+	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 008F9E
+	clr.b	(ram_100282-A5_BASE,a5)	| 008FA4
+	clr.b	(ram_10D854-A5_BASE,a5)	| 008FA8
 	bra.w	loc_0092F6	| 008FAC
 loc_008FB0:
-	cmpi.w	#0x2,-0x7E0A(a5)	| 008FB0
+	cmpi.w	#0x2,(ram_1001F6-A5_BASE,a5)	| 008FB0
 	beq.w	loc_00918A	| 008FB6
-	move.w	#0x2880,-0x7D7C(a5)	| 008FBA
-	move.w	#0x4180,-0x7D7A(a5)	| 008FC0
-	move.w	#0x64,-0x7D78(a5)	| 008FC6
-	move.b	#0x1,-0x7D7E(a5)	| 008FCC
+	move.w	#0x2880,(ram_100284-A5_BASE,a5)	| 008FBA
+	move.w	#0x4180,(ram_100286-A5_BASE,a5)	| 008FC0
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 008FC6
+	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 008FCC
 	clr.b	0x14(a6)	| 008FD2
 	move.l	#loc_00442E,d0	| 008FD6
-	move.l	d0,0x2E6C(a5)	| 008FDC
-	move.l	d0,0x2F6C(a5)	| 008FE0
-	move.l	d0,0x306C(a5)	| 008FE4
-	move.l	d0,0x316C(a5)	| 008FE8
-	move.l	d0,0x326C(a5)	| 008FEC
-	lea.l	0x2E6C(a5),a1	| 008FF0
+	move.l	d0,(ram_10AE6C-A5_BASE,a5)	| 008FDC
+	move.l	d0,(ram_10AF6C-A5_BASE,a5)	| 008FE0
+	move.l	d0,(ram_10B06C-A5_BASE,a5)	| 008FE4
+	move.l	d0,(ram_10B16C-A5_BASE,a5)	| 008FE8
+	move.l	d0,(ram_10B26C-A5_BASE,a5)	| 008FEC
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 008FF0
 	move.w	#0x40,d0	| 008FF4
 	move.b	#0x20,d1	| 008FF8
 	move.w	#0x33,d2	| 008FFC
@@ -9746,7 +9746,7 @@ loc_009000:
 	move.b	#0x81,0x73(a1)	| 009008
 	move.w	#0xFFF0,0x54(a1)	| 00900E
 	move.w	#0x1,0x1C(a1)	| 009014
-	lea.l	0x2F6C(a5),a1	| 00901A
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 00901A
 	move.w	#0x840,d0	| 00901E
 	move.b	#0x20,d1	| 009022
 	move.w	#0x34,d2	| 009026
@@ -9755,7 +9755,7 @@ loc_009000:
 	move.b	#0x81,0x73(a1)	| 009032
 	move.w	#0xFFF0,0x54(a1)	| 009038
 	move.w	#0x2,0x1C(a1)	| 00903E
-	lea.l	0x306C(a5),a1	| 009044
+	lea.l	(ram_10B06C-A5_BASE,a5),a1	| 009044
 	move.w	#0x1040,d0	| 009048
 	move.b	#0x20,d1	| 00904C
 	move.w	#0x35,d2	| 009050
@@ -9765,10 +9765,10 @@ loc_009000:
 	move.w	#0xFFE0,0x54(a1)	| 009062
 	move.w	#0x2,0x1C(a1)	| 009068
 loc_00906E:
-	move.l	#loc_00907A,-0x7F70(a5)	| 00906E
+	move.l	#loc_00907A,(ram_100090-A5_BASE,a5)	| 00906E
 	bra.w	loc_0092F6	| 009076
 loc_00907A:
-	lea.l	0x316C(a5),a1	| 00907A
+	lea.l	(ram_10B16C-A5_BASE,a5),a1	| 00907A
 	move.w	#0x1840,d0	| 00907E
 	move.b	#0x20,d1	| 009082
 	move.w	#0x36,d2	| 009086
@@ -9777,7 +9777,7 @@ loc_00907A:
 	move.b	#0x83,0x73(a1)	| 009092
 	move.w	#0xFFE0,0x54(a1)	| 009098
 	move.w	#0x5,0x1C(a1)	| 00909E
-	lea.l	0x326C(a5),a1	| 0090A4
+	lea.l	(ram_10B26C-A5_BASE,a5),a1	| 0090A4
 	move.w	#0x2040,d0	| 0090A8
 	move.b	#0x20,d1	| 0090AC
 	move.w	#0x37,d2	| 0090B0
@@ -9786,19 +9786,19 @@ loc_00907A:
 	move.b	#0x83,0x73(a1)	| 0090BC
 	move.w	#0x10,0x1C(a1)	| 0090C2
 	move.w	#0x20,0x54(a1)	| 0090C8
-	move.l	#0xFFFF8000,0x2EC8(a5)	| 0090CE
-	move.l	#0xFFFFA000,0x2FC8(a5)	| 0090D6
-	move.l	#0xFFFFC000,0x30C8(a5)	| 0090DE
-	move.l	#0xFFFFE000,0x31C8(a5)	| 0090E6
-	clr.l	0x32C8(a5)	| 0090EE
-	move.b	#0x83,0x2EDF(a5)	| 0090F2
-	move.b	#0x83,0x2FDF(a5)	| 0090F8
-	move.b	#0x83,0x30DF(a5)	| 0090FE
-	move.l	#0xFFFFD000,0x2ECC(a5)	| 009104
-	move.l	#0xFFFFD000,0x2FCC(a5)	| 00910C
-	move.l	#0xFFFFD000,0x30CC(a5)	| 009114
-	move.l	#0xFFFFD000,0x31CC(a5)	| 00911C
-	move.l	#0xFFFFD000,0x32CC(a5)	| 009124
+	move.l	#0xFFFF8000,(ram_10AEC8-A5_BASE,a5)	| 0090CE
+	move.l	#0xFFFFA000,(ram_10AFC8-A5_BASE,a5)	| 0090D6
+	move.l	#0xFFFFC000,(ram_10B0C8-A5_BASE,a5)	| 0090DE
+	move.l	#0xFFFFE000,(ram_10B1C8-A5_BASE,a5)	| 0090E6
+	clr.l	(ram_10B2C8-A5_BASE,a5)	| 0090EE
+	move.b	#0x83,(ram_10AEDF-A5_BASE,a5)	| 0090F2
+	move.b	#0x83,(ram_10AFDF-A5_BASE,a5)	| 0090F8
+	move.b	#0x83,(ram_10B0DF-A5_BASE,a5)	| 0090FE
+	move.l	#0xFFFFD000,(ram_10AECC-A5_BASE,a5)	| 009104
+	move.l	#0xFFFFD000,(ram_10AFCC-A5_BASE,a5)	| 00910C
+	move.l	#0xFFFFD000,(ram_10B0CC-A5_BASE,a5)	| 009114
+	move.l	#0xFFFFD000,(ram_10B1CC-A5_BASE,a5)	| 00911C
+	move.l	#0xFFFFD000,(ram_10B2CC-A5_BASE,a5)	| 009124
 	move.w	#0x2000,d0	| 00912C
 	lea.l	(loc_009738,pc),a0	| 009130
 	jsr	(sub_0028C2).w	| 009134
@@ -9807,25 +9807,25 @@ loc_00907A:
 	move.w	#0x2100,d0	| 009140
 	jsr	(sub_0028C2).w	| 009144
 	move.l	a6,0x94(a1)	| 009148
-	move.l	#loc_009158,-0x7F70(a5)	| 00914C
+	move.l	#loc_009158,(ram_100090-A5_BASE,a5)	| 00914C
 	bra.w	loc_0092F6	| 009154
 loc_009158:
 	tst.b	0x14(a6)	| 009158
 	beq.w	loc_0092F6	| 00915C
-	move.b	#0x80,0x2EDF(a5)	| 009160
-	move.b	#0x80,0x2FDF(a5)	| 009166
-	move.b	#0x80,0x30DF(a5)	| 00916C
-	move.b	#0x80,0x31DF(a5)	| 009172
-	move.b	#0x80,0x32DF(a5)	| 009178
-	move.l	#loc_009218,-0x7F70(a5)	| 00917E
+	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 009160
+	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 009166
+	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 00916C
+	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 009172
+	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 009178
+	move.l	#loc_009218,(ram_100090-A5_BASE,a5)	| 00917E
 	bra.w	loc_0092F6	| 009186
 loc_00918A:
-	move.b	#0x1,-0x7D7E(a5)	| 00918A
+	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 00918A
 	clr.b	0x14(a6)	| 009190
 	move.l	#loc_0043EE,d0	| 009194
-	move.l	d0,0x2E6C(a5)	| 00919A
-	move.l	d0,0x2F6C(a5)	| 00919E
-	lea.l	0x2E6C(a5),a1	| 0091A2
+	move.l	d0,(ram_10AE6C-A5_BASE,a5)	| 00919A
+	move.l	d0,(ram_10AF6C-A5_BASE,a5)	| 00919E
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 0091A2
 	move.w	#0x40,d0	| 0091A6
 	move.b	#0x20,d1	| 0091AA
 	move.w	#0x33,d2	| 0091AE
@@ -9846,23 +9846,23 @@ loc_00918A:
 	move.w	#0x2100,d0	| 0091E6
 	jsr	(sub_0028C2).w	| 0091EA
 	move.l	a6,0x94(a1)	| 0091EE
-	move.l	#loc_0091FE,-0x7F70(a5)	| 0091F2
+	move.l	#loc_0091FE,(ram_100090-A5_BASE,a5)	| 0091F2
 	bra.w	loc_0092F6	| 0091FA
 loc_0091FE:
 	tst.b	0x14(a6)	| 0091FE
 	beq.w	loc_0092F6	| 009202
-	move.b	#0x80,0x2EDF(a5)	| 009206
-	move.l	#loc_009218,-0x7F70(a5)	| 00920C
+	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 009206
+	move.l	#loc_009218,(ram_100090-A5_BASE,a5)	| 00920C
 	bra.w	loc_0092F6	| 009214
 loc_009218:
-	move.w	#0x2080,-0x7D7C(a5)	| 009218
-	move.w	#0x3980,-0x7D7A(a5)	| 00921E
-	move.w	#0x64,-0x7D78(a5)	| 009224
-	move.w	#0x840,-0x7D72(a5)	| 00922A
-	move.w	#0x1040,-0x7D70(a5)	| 009230
-	move.w	#0x20,-0x7D6E(a5)	| 009236
-	move.b	#0x3,-0x7D7E(a5)	| 00923C
-	lea.l	0x2E6C(a5),a1	| 009242
+	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 009218
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 00921E
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 009224
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 00922A
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 009230
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 009236
+	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 00923C
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 009242
 	move.w	#0x1840,d0	| 009246
 	move.b	#0x14,d1	| 00924A
 	move.w	#0x0,d2	| 00924E
@@ -9871,7 +9871,7 @@ loc_009218:
 	moveq	#0x14,d1	| 009258
 	moveq	#0x0,d2	| 00925A
 	jsr	(loc_0045B4).w	| 00925C
-	move.w	#0x3F,-0x7E08(a5)	| 009260
+	move.w	#0x3F,(ram_1001F8-A5_BASE,a5)	| 009260
 	clr.b	0x14(a6)	| 009266
 	move.w	#0x2000,d0	| 00926A
 	lea.l	(loc_009CD0,pc),a0	| 00926E
@@ -9881,13 +9881,13 @@ loc_009218:
 	lea.l	(loc_009C8A,pc),a0	| 00927E
 	jsr	(sub_0028C2).w	| 009282
 	move.l	a6,0x94(a1)	| 009286
-	move.l	#loc_009296,-0x7F70(a5)	| 00928A
+	move.l	#loc_009296,(ram_100090-A5_BASE,a5)	| 00928A
 	bra.w	loc_0092F6	| 009292
 loc_009296:
-	subq.w	#0x2,-0x7E08(a5)	| 009296
+	subq.w	#0x2,(ram_1001F8-A5_BASE,a5)	| 009296
 	bcc.b	loc_0092B8	| 00929A
-	clr.w	-0x7E08(a5)	| 00929C
-	move.l	#loc_0092C6,-0x7F70(a5)	| 0092A0
+	clr.w	(ram_1001F8-A5_BASE,a5)	| 00929C
+	move.l	#loc_0092C6,(ram_100090-A5_BASE,a5)	| 0092A0
 	lea.l	(loc_00982A,pc),a0	| 0092A8
 	move.w	#0x2000,d0	| 0092AC
 	jsr	(sub_0028C2).w	| 0092B0
@@ -9900,7 +9900,7 @@ loc_0092C6:
 	tst.b	0x14(a6)	| 0092C6
 	beq.b	loc_0092F6	| 0092CA
 loc_0092CC:
-	move.l	#loc_007AF2,-0x7F70(a5)	| 0092CC
+	move.l	#loc_007AF2,(ram_100090-A5_BASE,a5)	| 0092CC
 	move.w	#0x401,d0	| 0092D4
 	jsr	(sub_00263C).w	| 0092D8
 	move.w	#0x101,d0	| 0092DC
@@ -9912,7 +9912,7 @@ loc_0092CC:
 	rts	| 0092F4
 loc_0092F6:
 	moveq	#0x6,d7	| 0092F6
-	lea.l	0x2E6C(a5),a1	| 0092F8
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 0092F8
 loc_0092FC:
 	move.w	d7,-(a7)	| 0092FC
 	movea.l	(a1),a0	| 0092FE
@@ -9921,7 +9921,7 @@ loc_0092FC:
 	move.w	(a7)+,d7	| 009306
 	dbra	d7,loc_0092FC	| 009308
 loc_00930C:
-	move.b	-0x7E12(a5),d0	| 00930C
+	move.b	(ram_1001EE-A5_BASE,a5),d0	| 00930C
 	andi.w	#0xF0,d0	| 009310
 	bne.b	loc_0092CC	| 009314
 loc_009316:
@@ -10012,7 +10012,7 @@ loc_009716:
 	jsr	(sub_002B34).w	| 009716
 	jsr	(sub_002CD2).w	| 00971A
 	move.l	a0,0x3C(a6)	| 00971E
-	move.w	-0x7E68(a5),d0	| 009722
+	move.w	(ram_100198-A5_BASE,a5),d0	| 009722
 	addq.w	#0x1,0x14(a6)	| 009726
 	andi.w	#0x2,d0	| 00972A
 	beq.b	loc_009734	| 00972E
@@ -10070,7 +10070,7 @@ loc_009800:
 	jmp	(loc_003034).w	| 009804
 loc_009808:
 	moveq	#0x0,d0	| 009808
-	move.w	-0x7E0A(a5),d0	| 00980A
+	move.w	(ram_1001F6-A5_BASE,a5),d0	| 00980A
 	add.w	d0,d0	| 00980E
 	add.w	d0,d0	| 009810
 	lea.l	(dat_048F1C).l,a0	| 009812
@@ -10080,7 +10080,7 @@ loc_009808:
 	bra.w	loc_009848	| 009826
 loc_00982A:
 	moveq	#0x0,d0	| 00982A
-	move.w	-0x7E0A(a5),d0	| 00982C
+	move.w	(ram_1001F6-A5_BASE,a5),d0	| 00982C
 	add.w	d0,d0	| 009830
 	add.w	d0,d0	| 009832
 	lea.l	(dat_048F34).l,a0	| 009834
@@ -10091,8 +10091,8 @@ loc_009848:
 	movea.l	0xB8(a6),a4	| 009848
 loc_00984C:
 	moveq	#0x0,d0	| 00984C
-	clr.w	0x61CE(a5)	| 00984E
-	move.b	(a4)+,0x61CF(a5)	| 009852
+	clr.w	(ram_10E1CE-A5_BASE,a5)	| 00984E
+	move.b	(a4)+,(ram_10E1CF-A5_BASE,a5)	| 009852
 	move.b	(a4)+,d0	| 009856
 	jsr	(sub_00277A).w	| 009858
 	moveq	#0x0,d0	| 00985C
@@ -10103,7 +10103,7 @@ loc_009866:
 	clr.w	0xB0(a6)	| 009866
 	moveq	#0x0,d0	| 00986A
 	move.b	(a4)+,d0	| 00986C
-	tst.l	-0x7E56(a5)	| 00986E
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 00986E
 	beq.b	loc_009876	| 009872
 	move.b	(a4),d0	| 009874
 loc_009876:
@@ -10132,27 +10132,27 @@ loc_009890:
 loc_0098C0:
 	rts	| 0098C0
 loc_0098C2:
-	move.w	#0x2080,-0x7D7C(a5)	| 0098C2
-	move.w	#0x3980,-0x7D7A(a5)	| 0098C8
-	move.w	#0x64,-0x7D78(a5)	| 0098CE
-	move.w	#0x840,-0x7D72(a5)	| 0098D4
-	move.w	#0x1040,-0x7D70(a5)	| 0098DA
-	move.w	#0x20,-0x7D6E(a5)	| 0098E0
-	move.b	#0x3,-0x7D7E(a5)	| 0098E6
-	lea.l	0x2F6C(a5),a1	| 0098EC
+	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 0098C2
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 0098C8
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 0098CE
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 0098D4
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 0098DA
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 0098E0
+	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 0098E6
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 0098EC
 	move.w	#0x40,d0	| 0098F0
 	move.b	#0x20,d1	| 0098F4
 	move.w	#0xA,d2	| 0098F8
 	jsr	(sub_0044CA).w	| 0098FC
-	lea.l	0x2E6C(a5),a1	| 009900
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 009900
 	move.w	#0x1840,d0	| 009904
 	move.b	#0x20,d1	| 009908
 	move.w	#0x9,d2	| 00990C
 	jsr	(sub_0044CA).w	| 009910
-	move.l	#loc_0043EE,0x2E6C(a5)	| 009914
-	move.l	#loc_0043EE,0x2F6C(a5)	| 00991C
-	move.b	#0x83,0x2EDF(a5)	| 009924
-	move.b	#0x83,0x2FDF(a5)	| 00992A
+	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 009914
+	move.l	#loc_0043EE,(ram_10AF6C-A5_BASE,a5)	| 00991C
+	move.b	#0x83,(ram_10AEDF-A5_BASE,a5)	| 009924
+	move.b	#0x83,(ram_10AFDF-A5_BASE,a5)	| 00992A
 	moveq	#0x30,d0	| 009930
 	moveq	#0x14,d1	| 009932
 	moveq	#0x0,d2	| 009934
@@ -10176,20 +10176,20 @@ loc_0098C2:
 	clr.b	0x14(a6)	| 00997A
 	move.w	#0x34,d0	| 00997E
 	jsr	(sub_00263C).w	| 009982
-	move.l	#loc_00999C,-0x7F70(a5)	| 009986
-	andi.b	#0x7F,-0x7E6E(a5)	| 00998E
-	ori.b	#0x4,-0x7E6E(a5)	| 009994
+	move.l	#loc_00999C,(ram_100090-A5_BASE,a5)	| 009986
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 00998E
+	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 009994
 	rts	| 00999A
 loc_00999C:
 	tst.b	0x14(a6)	| 00999C
 	bpl.w	loc_0092F6	| 0099A0
 	clr.b	0x14(a6)	| 0099A4
-	lea.l	0x2E6C(a5),a1	| 0099A8
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 0099A8
 	moveq	#0x51,d0	| 0099AC
 	moveq	#0x14,d1	| 0099AE
 	moveq	#0x0,d2	| 0099B0
 	jsr	(loc_0045B4).w	| 0099B2
-	lea.l	0x2F6C(a5),a1	| 0099B6
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 0099B6
 	moveq	#0x50,d0	| 0099BA
 	moveq	#0x14,d1	| 0099BC
 	moveq	#0x0,d2	| 0099BE
@@ -10210,7 +10210,7 @@ loc_00999C:
 loc_0099FA:
 	tst.b	0x14(a6)	| 0099FA
 	bpl.w	loc_0092F6	| 0099FE
-	move.l	#loc_007AF2,-0x7F70(a5)	| 009A02
+	move.l	#loc_007AF2,(ram_100090-A5_BASE,a5)	| 009A02
 loc_009A0A:
 	rts	| 009A0A
 loc_009A0C:
@@ -10257,7 +10257,7 @@ loc_009A8C:
 	jsr	(sub_002D02).w	| 009AA0
 	move.w	0x54(a6),0xA(a6)	| 009AA4
 	move.b	0x8D(a6),d0	| 009AAA
-	btst.l	d0,-0x7E63(a5)	| 009AAE
+	btst.l	d0,(ram_10019D-A5_BASE,a5)	| 009AAE
 	bne.b	loc_009AB6	| 009AB2
 	rts	| 009AB4
 loc_009AB6:
@@ -10275,7 +10275,7 @@ loc_009ABC:
 	move.l	#loc_0030E4,0x38(a6)	| 009AF2
 	move.l	#loc_009B12,(a6)	| 009AFA
 	move.w	#0x1E,0xB0(a6)	| 009B00
-	tst.l	-0x7E56(a5)	| 009B06
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 009B06
 	beq.b	loc_009B12	| 009B0A
 	move.w	#0x19,0xB0(a6)	| 009B0C
 loc_009B12:
@@ -10283,7 +10283,7 @@ loc_009B12:
 	bne.w	loc_009BEC	| 009B16
 	moveq	#0x3,d6	| 009B1A
 	move.w	#0x3C,0xB0(a6)	| 009B1C
-	tst.l	-0x7E56(a5)	| 009B22
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 009B22
 	beq.b	loc_009B2E	| 009B26
 	move.w	#0x32,0xB0(a6)	| 009B28
 loc_009B2E:
@@ -10307,7 +10307,7 @@ loc_009B50:
 	jsr	(sub_00263C).w	| 009B74
 	move.l	#loc_009B90,(a6)	| 009B78
 	move.w	#0x78,0xB0(a6)	| 009B7E
-	tst.l	-0x7E56(a5)	| 009B84
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 009B84
 	beq.b	loc_009B90	| 009B88
 	move.w	#0x64,0xB0(a6)	| 009B8A
 loc_009B90:
@@ -10322,12 +10322,12 @@ loc_009B90:
 	move.w	#0xE3,d0	| 009BB2
 	jsr	(sub_00263C).w	| 009BB6
 	move.w	#0x78,0xB0(a6)	| 009BBA
-	tst.l	-0x7E56(a5)	| 009BC0
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 009BC0
 	beq.b	loc_009BCC	| 009BC4
 	move.w	#0x64,0xB0(a6)	| 009BC6
 loc_009BCC:
 	subq.w	#0x2,0x16(a6)	| 009BCC
-	subi.l	#0x4000,0x2EC0(a5)	| 009BD0
+	subi.l	#0x4000,(ram_10AEC0-A5_BASE,a5)	| 009BD0
 	subq.w	#0x1,0xB0(a6)	| 009BD8
 	bpl.b	loc_009BEC	| 009BDC
 	movea.l	0x94(a6),a0	| 009BDE
@@ -10387,7 +10387,7 @@ loc_009CA4:
 	movea.l	0x94(a6),a0	| 009CA4
 	tst.b	0x14(a0)	| 009CA8
 	bmi.w	loc_009D14	| 009CAC
-	move.w	0x61CE(a5),d0	| 009CB0
+	move.w	(ram_10E1CE-A5_BASE,a5),d0	| 009CB0
 	bne.b	loc_009CB8	| 009CB4
 	rts	| 009CB6
 loc_009CB8:
@@ -10434,52 +10434,52 @@ loc_009D56:
 	beq.w	loc_009716	| 009D5E
 	jmp	(sub_00292C).w	| 009D62
 loc_009D66:
-	move.w	#0x3,-0x7E34(a5)	| 009D66
+	move.w	#0x3,(ram_1001CC-A5_BASE,a5)	| 009D66
 	move.w	#0x3C,0xB0(a6)	| 009D6C
 	move.l	#loc_009D88,(a6)	| 009D72
-	move.b	-0x5306(a5),d0	| 009D78
-	add.b	-0x5206(a5),d0	| 009D7C
+	move.b	(ram_102CFA-A5_BASE,a5),d0	| 009D78
+	add.b	(ram_102DFA-A5_BASE,a5),d0	| 009D7C
 	andi.w	#0x3,d0	| 009D80
-	move.w	d0,0x61D0(a5)	| 009D84
+	move.w	d0,(ram_10E1D0-A5_BASE,a5)	| 009D84
 loc_009D88:
-	move.w	#0x6,-0x52E4(a5)	| 009D88
-	move.w	#0x6,-0x51E4(a5)	| 009D8E
+	move.w	#0x6,(ram_102D1C-A5_BASE,a5)	| 009D88
+	move.w	#0x6,(ram_102E1C-A5_BASE,a5)	| 009D8E
 	subq.w	#0x1,0xB0(a6)	| 009D94
 	beq.b	loc_009D9C	| 009D98
 	rts	| 009D9A
 loc_009D9C:
-	move.w	#0x7,-0x7E34(a5)	| 009D9C
-	bclr.b	#0x4,-0x7E6E(a5)	| 009DA2
+	move.w	#0x7,(ram_1001CC-A5_BASE,a5)	| 009D9C
+	bclr.b	#0x4,(ram_100192-A5_BASE,a5)	| 009DA2
 	move.l	#loc_009DCC,(a6)	| 009DA8
 	move.w	#0x10E,0xB0(a6)	| 009DAE
 	move.w	#0x30,d0	| 009DB4
-	cmpi.w	#0x3,-0x7E0A(a5)	| 009DB8
+	cmpi.w	#0x3,(ram_1001F6-A5_BASE,a5)	| 009DB8
 	bne.b	loc_009DC8	| 009DBE
 	move.w	#0x31,d0	| 009DC0
-	clr.b	-0x7E5E(a5)	| 009DC4
+	clr.b	(ram_1001A2-A5_BASE,a5)	| 009DC4
 loc_009DC8:
 	jsr	(sub_00263C).w	| 009DC8
 loc_009DCC:
-	move.w	#0x6,-0x52E4(a5)	| 009DCC
-	move.w	#0x6,-0x51E4(a5)	| 009DD2
+	move.w	#0x6,(ram_102D1C-A5_BASE,a5)	| 009DCC
+	move.w	#0x6,(ram_102E1C-A5_BASE,a5)	| 009DD2
 	subq.w	#0x1,0xB0(a6)	| 009DD8
 	beq.b	loc_009DE0	| 009DDC
 	rts	| 009DDE
 loc_009DE0:
-	bset.b	#0x6,-0x7E6E(a5)	| 009DE0
+	bset.b	#0x6,(ram_100192-A5_BASE,a5)	| 009DE0
 	clr.w	0xB8(a6)	| 009DE6
-	move.w	-0x7E0A(a5),d0	| 009DEA
+	move.w	(ram_1001F6-A5_BASE,a5),d0	| 009DEA
 	add.w	d0,d0	| 009DEE
 	add.w	d0,d0	| 009DF0
 	lea.l	(dat_049316).l,a0	| 009DF2
 	move.l	(a0,d0.w),0xBC(a6)	| 009DF8
 	move.l	#loc_009E04,(a6)	| 009DFE
 loc_009E04:
-	move.w	#0x6,-0x52E4(a5)	| 009E04
-	move.w	#0x6,-0x51E4(a5)	| 009E0A
-	move.w	#0xFFFF,-0x7E00(a5)	| 009E10
+	move.w	#0x6,(ram_102D1C-A5_BASE,a5)	| 009E04
+	move.w	#0x6,(ram_102E1C-A5_BASE,a5)	| 009E0A
+	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 009E10
 	movea.l	0xBC(a6),a0	| 009E16
-	move.w	0xB8(a6),-0x7E08(a5)	| 009E1A
+	move.w	0xB8(a6),(ram_1001F8-A5_BASE,a5)	| 009E1A
 	jsr	(sub_0023D8).w	| 009E20
 	lea.l	(dat_011908).l,a0	| 009E24
 	jsr	(sub_0023D8).w	| 009E2A
@@ -10489,110 +10489,110 @@ loc_009E04:
 	rts	| 009E3A
 loc_009E3C:
 	move.l	#loc_009E50,(a6)	| 009E3C
-	tst.b	-0x7E5E(a5)	| 009E42
+	tst.b	(ram_1001A2-A5_BASE,a5)	| 009E42
 	bne.b	loc_009E50	| 009E46
-	move.w	#0xE,-0x7E34(a5)	| 009E48
+	move.w	#0xE,(ram_1001CC-A5_BASE,a5)	| 009E48
 	rts	| 009E4E
 loc_009E50:
-	move.w	#0x6,-0x52E4(a5)	| 009E50
-	move.w	#0x6,-0x51E4(a5)	| 009E56
-	tst.b	-0x5295(a5)	| 009E5C
+	move.w	#0x6,(ram_102D1C-A5_BASE,a5)	| 009E50
+	move.w	#0x6,(ram_102E1C-A5_BASE,a5)	| 009E56
+	tst.b	(ram_102D6B-A5_BASE,a5)	| 009E5C
 	bpl.b	loc_009E64	| 009E60
 	rts	| 009E62
 loc_009E64:
-	tst.b	-0x5195(a5)	| 009E64
+	tst.b	(ram_102E6B-A5_BASE,a5)	| 009E64
 	bpl.b	loc_009E6C	| 009E68
 	rts	| 009E6A
 loc_009E6C:
-	cmpi.b	#0x2,0x7DB6(a5)	| 009E6C
+	cmpi.b	#0x2,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 009E6C
 	bne.b	loc_009E76	| 009E72
 	rts	| 009E74
 loc_009E76:
-	cmpi.b	#0x2,0x7DB7(a5)	| 009E76
+	cmpi.b	#0x2,(ram_10FDB7-A5_BASE,a5)	| 009E76
 	bne.b	loc_009E80	| 009E7C
 	rts	| 009E7E
 loc_009E80:
-	addq.w	#0x1,-0x7E0A(a5)	| 009E80
-	move.l	#loc_008B58,-0x7F70(a5)	| 009E84
-	bclr.b	#0x6,-0x7E6E(a5)	| 009E8C
+	addq.w	#0x1,(ram_1001F6-A5_BASE,a5)	| 009E80
+	move.l	#loc_008B58,(ram_100090-A5_BASE,a5)	| 009E84
+	bclr.b	#0x6,(ram_100192-A5_BASE,a5)	| 009E8C
 	jmp	(sub_00292C).w	| 009E92
 loc_009E96:
-	andi.b	#0xFB,-0x7E6E(a5)	| 009E96
-	ori.b	#0x2,-0x7E6E(a5)	| 009E9C
-	clr.b	-0x7D7E(a5)	| 009EA2
-	move.b	#0x0,0x2EDF(a5)	| 009EA6
-	move.b	#0x0,0x2FDF(a5)	| 009EAC
-	move.b	#0x0,0x30DF(a5)	| 009EB2
-	move.b	#0x0,0x31DF(a5)	| 009EB8
-	move.b	#0x0,0x32DF(a5)	| 009EBE
-	move.b	#0x0,0x33DF(a5)	| 009EC4
-	move.b	#0x0,0x34DF(a5)	| 009ECA
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 009E96
+	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 009E9C
+	clr.b	(ram_100282-A5_BASE,a5)	| 009EA2
+	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 009EA6
+	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 009EAC
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 009EB2
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 009EB8
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 009EBE
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 009EC4
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 009ECA
 loc_009ED0:
-	move.b	#0x0,0x35DF(a5)	| 009ED0
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 009ED0
 	jsr	(sub_002300).w	| 009ED6
 	jsr	(sub_002340).w	| 009EDA
 	move.l	#loc_009EF0,0xC(a6)	| 009EDE
-	move.l	#loc_002546,-0x7F70(a5)	| 009EE6
+	move.l	#loc_002546,(ram_100090-A5_BASE,a5)	| 009EE6
 	rts	| 009EEE
 loc_009EF0:
-	ori.b	#0x80,-0x7E6E(a5)	| 009EF0
+	ori.b	#0x80,(ram_100192-A5_BASE,a5)	| 009EF0
 	lea.l	(dat_00A536,pc),a0	| 009EF6
 loc_009EFA:
 	nop	| 009EFA
-	move.w	#0xFFFF,-0x7E00(a5)	| 009EFC
+	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 009EFC
 loc_009F02:
-	move.w	#0xA,-0x7E08(a5)	| 009F02
+	move.w	#0xA,(ram_1001F8-A5_BASE,a5)	| 009F02
 	jsr	(sub_0023D8).w	| 009F08
-	clr.w	-0x7E08(a5)	| 009F0C
+	clr.w	(ram_1001F8-A5_BASE,a5)	| 009F0C
 	lea.l	(dat_00A5B8,pc),a0	| 009F10
 loc_009F14:
 	nop	| 009F14
 	jsr	(sub_0023D8).w	| 009F16
-	clr.w	-0x74C8(a5)	| 009F1A
-	clr.w	-0x74CA(a5)	| 009F1E
+	clr.w	(ram_100B38-A5_BASE,a5)	| 009F1A
+	clr.w	(ram_100B36-A5_BASE,a5)	| 009F1E
 loc_009F22:
 	move.w	#0x41,d0	| 009F22
 	jsr	(sub_00263C).w	| 009F26
 	jsr	(sub_002860).w	| 009F2A
-	move.b	#0x80,0x2EDF(a5)	| 009F2E
+	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 009F2E
 loc_009F34:
-	move.b	#0x80,0x2FDF(a5)	| 009F34
+	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 009F34
 loc_009F3A:
-	move.b	#0x80,0x30DF(a5)	| 009F3A
-	move.b	#0x80,0x31DF(a5)	| 009F40
-	move.b	#0x80,0x32DF(a5)	| 009F46
-	move.b	#0x80,0x33DF(a5)	| 009F4C
-	move.b	#0x80,0x34DF(a5)	| 009F52
+	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 009F3A
+	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 009F40
+	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 009F46
+	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 009F4C
+	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 009F52
 loc_009F58:
-	move.b	#0x80,0x35DF(a5)	| 009F58
-	move.l	#loc_00442E,0x2E6C(a5)	| 009F5E
+	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 009F58
+	move.l	#loc_00442E,(ram_10AE6C-A5_BASE,a5)	| 009F5E
 loc_009F66:
-	move.l	#loc_00442E,0x2F6C(a5)	| 009F66
-	move.l	#loc_0043EE,0x306C(a5)	| 009F6E
+	move.l	#loc_00442E,(ram_10AF6C-A5_BASE,a5)	| 009F66
+	move.l	#loc_0043EE,(ram_10B06C-A5_BASE,a5)	| 009F6E
 loc_009F76:
-	move.l	#loc_0043EE,0x316C(a5)	| 009F76
+	move.l	#loc_0043EE,(ram_10B16C-A5_BASE,a5)	| 009F76
 loc_009F7E:
-	move.l	#loc_0043EE,0x326C(a5)	| 009F7E
-	move.l	#loc_0043EE,0x336C(a5)	| 009F86
-	move.l	#loc_0043EE,0x346C(a5)	| 009F8E
-	move.l	#loc_0043EE,0x356C(a5)	| 009F96
+	move.l	#loc_0043EE,(ram_10B26C-A5_BASE,a5)	| 009F7E
+	move.l	#loc_0043EE,(ram_10B36C-A5_BASE,a5)	| 009F86
+	move.l	#loc_0043EE,(ram_10B46C-A5_BASE,a5)	| 009F8E
+	move.l	#loc_0043EE,(ram_10B56C-A5_BASE,a5)	| 009F96
 loc_009F9E:
-	clr.w	-0x7568(a5)	| 009F9E
-	clr.w	-0x7566(a5)	| 009FA2
-	clr.l	-0x755C(a5)	| 009FA6
-	clr.l	-0x7558(a5)	| 009FAA
-	andi.b	#0x7F,-0x7E6E(a5)	| 009FAE
-	move.l	#loc_009FBE,-0x7F70(a5)	| 009FB4
+	clr.w	(ram_100A98-A5_BASE,a5)	| 009F9E
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 009FA2
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 009FA6
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 009FAA
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 009FAE
+	move.l	#loc_009FBE,(ram_100090-A5_BASE,a5)	| 009FB4
 	rts	| 009FBC
 loc_009FBE:
-	ori.b	#0x80,-0x7E6E(a5)	| 009FBE
-	btst.b	#0x0,0x61D1(a5)	| 009FC4
+	ori.b	#0x80,(ram_100192-A5_BASE,a5)	| 009FBE
+	btst.b	#0x0,(ram_10E1D1-A5_BASE,a5)	| 009FC4
 	bne.w	loc_00A136	| 009FCA
-	move.b	#0x0,-0x7D7E(a5)	| 009FCE
-	move.w	#0x2080,-0x7D7C(a5)	| 009FD4
-	move.w	#0x3980,-0x7D7A(a5)	| 009FDA
-	move.w	#0x64,-0x7D78(a5)	| 009FE0
-	lea.l	0x2F6C(a5),a1	| 009FE6
+	move.b	#0x0,(ram_100282-A5_BASE,a5)	| 009FCE
+	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 009FD4
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 009FDA
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 009FE0
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 009FE6
 	move.w	#0x40,d0	| 009FEA
 	move.b	#0x20,d1	| 009FEE
 	move.w	#0x0,d2	| 009FF2
@@ -10609,11 +10609,11 @@ loc_00A000:
 	jsr	(loc_0045B4).w	| 00A016
 	clr.l	0x60(a1)	| 00A01A
 	move.l	#0x10000,0x5C(a1)	| 00A01E
-	lea.l	0x2E6C(a5),a1	| 00A026
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 00A026
 	move.w	#0x5280,d0	| 00A02A
 	move.b	#0x14,d1	| 00A02E
 	move.w	#0x38,d2	| 00A032
-	tst.b	-0x7E62(a5)	| 00A036
+	tst.b	(ram_10019E-A5_BASE,a5)	| 00A036
 	beq.b	loc_00A03E	| 00A03A
 	addq.w	#0x1,d2	| 00A03C
 loc_00A03E:
@@ -10625,20 +10625,20 @@ loc_00A03E:
 	move.w	#0x10,0x24(a6)	| 00A05C
 	move.l	#0xA65A,0x26(a6)	| 00A062
 	clr.w	0x1C(a1)	| 00A06A
-	clr.b	0x582A(a5)	| 00A06E
-	move.w	#0x1,0x5828(a5)	| 00A072
-	move.w	#0x68,0x581E(a5)	| 00A078
-	move.w	#0x1,0x5822(a5)	| 00A07E
-	move.w	#0x90,0x584C(a5)	| 00A084
-	move.l	#0xFFFF0000,0x5850(a5)	| 00A08A
-	move.b	#0x1,0x5854(a5)	| 00A092
+	clr.b	(ram_10D82A-A5_BASE,a5)	| 00A06E
+	move.w	#0x1,(ram_10D828-A5_BASE,a5)	| 00A072
+	move.w	#0x68,(ram_10D81E-A5_BASE,a5)	| 00A078
+	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 00A07E
+	move.w	#0x90,(ram_10D84C-A5_BASE,a5)	| 00A084
+	move.l	#0xFFFF0000,(ram_10D850-A5_BASE,a5)	| 00A08A
+	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 00A092
 	jsr	(sub_0351DE).l	| 00A098
-	andi.b	#0x7F,-0x7E6E(a5)	| 00A09E
-	ori.b	#0x4,-0x7E6E(a5)	| 00A0A4
-	move.l	#loc_00A0B4,-0x7F70(a5)	| 00A0AA
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 00A09E
+	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 00A0A4
+	move.l	#loc_00A0B4,(ram_100090-A5_BASE,a5)	| 00A0AA
 	rts	| 00A0B2
 loc_00A0B4:
-	lea.l	0x2E6C(a5),a1	| 00A0B4
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 00A0B4
 	move.l	0x54(a1),d0	| 00A0B8
 	andi.l	#0xFF000,d0	| 00A0BC
 	bne.w	loc_00A11E	| 00A0C2
@@ -10650,20 +10650,20 @@ loc_00A0B4:
 	move.l	a0,0x26(a6)	| 00A0DA
 	cmpi.b	#0xFF,d4	| 00A0DE
 	bne.b	loc_00A11E	| 00A0E2
-	move.l	#loc_00A0FA,-0x7F70(a5)	| 00A0E4
-	lea.l	0x2E6C(a5),a1	| 00A0EC
+	move.l	#loc_00A0FA,(ram_100090-A5_BASE,a5)	| 00A0E4
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 00A0EC
 	clr.l	0x54(a1)	| 00A0F0
 	move.b	#0x86,0x73(a1)	| 00A0F4
 loc_00A0FA:
-	cmpi.w	#0x280,0x2EC0(a5)	| 00A0FA
+	cmpi.w	#0x280,(ram_10AEC0-A5_BASE,a5)	| 00A0FA
 	bls.b	loc_00A11E	| 00A100
-	move.l	#loc_00A294,-0x7F70(a5)	| 00A102
-	move.b	#0x81,0x2EDF(a5)	| 00A10A
-	move.b	#0x81,0x2FDF(a5)	| 00A110
+	move.l	#loc_00A294,(ram_100090-A5_BASE,a5)	| 00A102
+	move.b	#0x81,(ram_10AEDF-A5_BASE,a5)	| 00A10A
+	move.b	#0x81,(ram_10AFDF-A5_BASE,a5)	| 00A110
 	move.l	#0xA65A,0x26(a6)	| 00A116
 loc_00A11E:
 	moveq	#0x2,d7	| 00A11E
-	lea.l	0x2E6C(a5),a1	| 00A120
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 00A120
 loc_00A124:
 	move.w	d7,-(a7)	| 00A124
 	movea.l	(a1),a0	| 00A126
@@ -10673,12 +10673,12 @@ loc_00A124:
 	dbra	d7,loc_00A124	| 00A130
 	rts	| 00A134
 loc_00A136:
-	move.b	#0x1,-0x7D7E(a5)	| 00A136
+	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 00A136
 	jsr	(sub_0353DE).l	| 00A13C
-	move.w	#0x2080,-0x7D7C(a5)	| 00A142
-	move.w	#0x3980,-0x7D7A(a5)	| 00A148
-	move.w	#0x64,-0x7D78(a5)	| 00A14E
-	lea.l	0x2F6C(a5),a1	| 00A154
+	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 00A142
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 00A148
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 00A14E
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 00A154
 	move.w	#0x40,d0	| 00A158
 	move.b	#0x20,d1	| 00A15C
 	move.w	#0x0,d2	| 00A160
@@ -10695,11 +10695,11 @@ loc_00A136:
 	move.b	#0x87,0x73(a1)	| 00A188
 	clr.l	0x60(a1)	| 00A18E
 	move.l	#0x10000,0x5C(a1)	| 00A192
-	lea.l	0x2E6C(a5),a1	| 00A19A
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 00A19A
 	move.w	#0x5280,d0	| 00A19E
 	move.b	#0x14,d1	| 00A1A2
 	move.w	#0x38,d2	| 00A1A6
-	tst.b	-0x7E62(a5)	| 00A1AA
+	tst.b	(ram_10019E-A5_BASE,a5)	| 00A1AA
 	beq.b	loc_00A1B2	| 00A1AE
 	addq.w	#0x1,d2	| 00A1B0
 loc_00A1B2:
@@ -10709,21 +10709,21 @@ loc_00A1B2:
 	move.w	#0x0,0x22(a6)	| 00A1C4
 	move.w	#0x10,0x24(a6)	| 00A1CA
 	move.l	#0xA65A,0x26(a6)	| 00A1D0
-	move.b	#0x1,0x582A(a5)	| 00A1D8
-	move.w	#0x4,0x5828(a5)	| 00A1DE
-	move.w	#0xB0,0x581E(a5)	| 00A1E4
-	move.w	#0x1,0x5822(a5)	| 00A1EA
-	move.l	#0x2000000,0x584C(a5)	| 00A1F0
-	move.b	#0x1,0x5854(a5)	| 00A1F8
-	andi.b	#0x7F,-0x7E6E(a5)	| 00A1FE
-	ori.b	#0x4,-0x7E6E(a5)	| 00A204
+	move.b	#0x1,(ram_10D82A-A5_BASE,a5)	| 00A1D8
+	move.w	#0x4,(ram_10D828-A5_BASE,a5)	| 00A1DE
+	move.w	#0xB0,(ram_10D81E-A5_BASE,a5)	| 00A1E4
+	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 00A1EA
+	move.l	#0x2000000,(ram_10D84C-A5_BASE,a5)	| 00A1F0
+	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 00A1F8
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 00A1FE
+	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 00A204
 	lea.l	(dat_00A3C2,pc),a0	| 00A20A
 	move.w	#0x1500,d0	| 00A20E
 	jsr	(sub_0028C2).w	| 00A212
-	move.l	#loc_00A220,-0x7F70(a5)	| 00A216
+	move.l	#loc_00A220,(ram_100090-A5_BASE,a5)	| 00A216
 	rts	| 00A21E
 loc_00A220:
-	lea.l	0x2E6C(a5),a1	| 00A220
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 00A220
 	move.l	0x54(a1),d0	| 00A224
 	andi.l	#0xFF000,d0	| 00A228
 	bne.w	loc_00A28A	| 00A22E
@@ -10735,28 +10735,28 @@ loc_00A220:
 	move.l	a0,0x26(a6)	| 00A246
 	cmpi.b	#0xFF,d4	| 00A24A
 	bne.b	loc_00A28A	| 00A24E
-	move.l	#loc_00A266,-0x7F70(a5)	| 00A250
-	lea.l	0x2E6C(a5),a1	| 00A258
+	move.l	#loc_00A266,(ram_100090-A5_BASE,a5)	| 00A250
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 00A258
 	clr.l	0x54(a1)	| 00A25C
 	move.b	#0x86,0x73(a1)	| 00A260
 loc_00A266:
-	cmpi.w	#0x280,0x2EC0(a5)	| 00A266
+	cmpi.w	#0x280,(ram_10AEC0-A5_BASE,a5)	| 00A266
 	bls.b	loc_00A28A	| 00A26C
-	move.l	#loc_00A294,-0x7F70(a5)	| 00A26E
-	move.b	#0x81,0x2EDF(a5)	| 00A276
-	move.b	#0x81,0x2FDF(a5)	| 00A27C
+	move.l	#loc_00A294,(ram_100090-A5_BASE,a5)	| 00A26E
+	move.b	#0x81,(ram_10AEDF-A5_BASE,a5)	| 00A276
+	move.b	#0x81,(ram_10AFDF-A5_BASE,a5)	| 00A27C
 	move.l	#0xA65A,0x26(a6)	| 00A282
 loc_00A28A:
 	jsr	(sub_0353FC).l	| 00A28A
 	bra.w	loc_00A11E	| 00A290
 loc_00A294:
-	clr.b	0x5854(a5)	| 00A294
-	move.b	#0x1,-0x7D7E(a5)	| 00A298
+	clr.b	(ram_10D854-A5_BASE,a5)	| 00A294
+	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 00A298
 	moveq	#0x3B,d0	| 00A29E
 	jsr	(sub_00277A).w	| 00A2A0
 	move.w	#0x3C,0xB0(a6)	| 00A2A4
-	move.l	#loc_00A2D6,-0x7F70(a5)	| 00A2AA
-	btst.b	#0x1,0x61D1(a5)	| 00A2B2
+	move.l	#loc_00A2D6,(ram_100090-A5_BASE,a5)	| 00A2AA
+	btst.b	#0x1,(ram_10E1D1-A5_BASE,a5)	| 00A2B2
 	bne.b	loc_00A2BC	| 00A2B8
 	rts	| 00A2BA
 loc_00A2BC:
@@ -10777,17 +10777,17 @@ loc_00A2DE:
 	move.w	#0x120,0xB0(a6)	| 00A2E6
 	move.l	#loc_00A2F2,(a6)	| 00A2EC
 loc_00A2F2:
-	move.b	-0x7E2B(a5),d0	| 00A2F2
-	or.b	-0x7E20(a5),d0	| 00A2F6
+	move.b	(ram_1001D5-A5_BASE,a5),d0	| 00A2F2
+	or.b	(ram_1001E0-A5_BASE,a5),d0	| 00A2F6
 	andi.w	#0xF0,d0	| 00A2FA
 	bne.b	loc_00A308	| 00A2FE
 	subq.w	#0x1,0xB0(a6)	| 00A300
 	bmi.b	loc_00A308	| 00A304
 	rts	| 00A306
 loc_00A308:
-	move.b	#0x3,0x7DB6(a5)	| 00A308
-	move.b	#0x3,0x7DB7(a5)	| 00A30E
-	move.l	#loc_008748,-0x7F70(a5)	| 00A314
+	move.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 00A308
+	move.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 00A30E
+	move.l	#loc_008748,(ram_100090-A5_BASE,a5)	| 00A314
 	rts	| 00A31C
 sub_00A31E:
 	moveq	#0x0,d2	| 00A31E
@@ -10990,7 +10990,7 @@ dat_00ABF0:
 	dc.b	0xA7,0x7B,0xA7,0x7C,0xA7,0x7D,0xA7,0x7E,0xA7,0x7F,0xA7,0x80,0xA7,0x81,0xA7,0x82
 	dc.b	0xA7,0x83,0xA7,0x84,0xA7,0x85
 loc_00AC66:
-	cmpi.b	#0x1,0x5F73(a5)	| 00AC66
+	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 00AC66
 	beq.w	loc_00BA4A	| 00AC6C
 	move.b	#0x10,0xE4(a6)	| 00AC70
 	bsr.w	sub_00B65C	| 00AC76
@@ -11377,9 +11377,9 @@ loc_00B168:
 loc_00B16E:
 	clr.b	0x20(a6)	| 00B16E
 	move.w	#0x2,0xB0(a6)	| 00B172
-	tst.b	-0x7E5E(a5)	| 00B178
+	tst.b	(ram_1001A2-A5_BASE,a5)	| 00B178
 	beq.w	loc_00ADA0	| 00B17C
-	tst.w	-0x7E34(a5)	| 00B180
+	tst.w	(ram_1001CC-A5_BASE,a5)	| 00B180
 	bne.w	loc_00ADA0	| 00B184
 	move.w	#0xE,0x74(a6)	| 00B188
 	move.w	#0x18EF,d0	| 00B18E
@@ -12147,7 +12147,7 @@ loc_00BBF2:
 	andi.w	#0xF,d0	| 00BBF6
 	move.w	d0,d1	| 00BBFA
 	addq.w	#0x1,d1	| 00BBFC
-	btst.b	#0x0,-0x7E67(a5)	| 00BBFE
+	btst.b	#0x0,(ram_100199-A5_BASE,a5)	| 00BBFE
 loc_00BC04:
 	beq.b	loc_00BC08	| 00BC04
 	subq.w	#0x2,d1	| 00BC06
@@ -12763,9 +12763,9 @@ loc_00C482:
 loc_00C488:
 	move.b	0x21(a6),0x20(a6)	| 00C488
 	move.w	#0x2,0xB0(a6)	| 00C48E
-	tst.b	-0x7E5E(a5)	| 00C494
+	tst.b	(ram_1001A2-A5_BASE,a5)	| 00C494
 	beq.w	loc_00BF40	| 00C498
-	tst.w	-0x7E34(a5)	| 00C49C
+	tst.w	(ram_1001CC-A5_BASE,a5)	| 00C49C
 	bne.w	loc_00BF40	| 00C4A0
 	move.w	#0xE,0x74(a6)	| 00C4A4
 	move.w	#0x18EF,d0	| 00C4AA
@@ -13080,7 +13080,7 @@ loc_00C984:
 	jsr	(sub_0057CE).w	| 00C984
 	jsr	(sub_002D02).w	| 00C988
 	move.w	0x54(a6),0xA(a6)	| 00C98C
-	move.w	-0x7E68(a5),d0	| 00C992
+	move.w	(ram_100198-A5_BASE,a5),d0	| 00C992
 	andi.w	#0x1,d0	| 00C996
 	move.b	d0,0x20(a6)	| 00C99A
 	jmp	(loc_003034).w	| 00C99E
@@ -13633,9 +13633,9 @@ loc_00D290:
 loc_00D296:
 	move.b	0x21(a6),0x20(a6)	| 00D296
 	move.w	#0x2,0xB0(a6)	| 00D29C
-	tst.b	-0x7E5E(a5)	| 00D2A2
+	tst.b	(ram_1001A2-A5_BASE,a5)	| 00D2A2
 	beq.w	loc_00CE86	| 00D2A6
-	tst.w	-0x7E34(a5)	| 00D2AA
+	tst.w	(ram_1001CC-A5_BASE,a5)	| 00D2AA
 	bne.w	loc_00CE86	| 00D2AE
 	move.w	#0x21,0x74(a6)	| 00D2B2
 	move.w	#0x18EF,d0	| 00D2B8
@@ -14211,12 +14211,12 @@ loc_00DB42:
 loc_00DB54:
 	tst.b	0x23(a6)	| 00DB54
 	bmi.b	loc_00DB78	| 00DB58
-	move.w	-0x7E68(a5),d0	| 00DB5A
+	move.w	(ram_100198-A5_BASE,a5),d0	| 00DB5A
 	andi.w	#0x1F,d0	| 00DB5E
 	bne.b	loc_00DB78	| 00DB62
 	move.w	#0xD,0x74(a6)	| 00DB64
 	jsr	(sub_002846).w	| 00DB6A
-	add.w	-0x7E68(a5),d0	| 00DB6E
+	add.w	(ram_100198-A5_BASE,a5),d0	| 00DB6E
 	andi.w	#0xF,d0	| 00DB72
 	beq.b	loc_00DB90	| 00DB76
 loc_00DB78:
@@ -14483,9 +14483,9 @@ loc_00DF1C:
 loc_00DF22:
 	move.b	0x21(a6),0x20(a6)	| 00DF22
 	move.w	#0x2,0xB0(a6)	| 00DF28
-	tst.b	-0x7E5E(a5)	| 00DF2E
+	tst.b	(ram_1001A2-A5_BASE,a5)	| 00DF2E
 	beq.w	loc_00DC02	| 00DF32
-	tst.w	-0x7E34(a5)	| 00DF36
+	tst.w	(ram_1001CC-A5_BASE,a5)	| 00DF36
 	bne.w	loc_00DC02	| 00DF3A
 	move.w	#0x1D,0x74(a6)	| 00DF3E
 	move.w	#0x18EE,d0	| 00DF44
@@ -15495,7 +15495,7 @@ loc_01005E:
 	subq.w	#0x1,0xB0(a6)	| 010062
 	bne.b	loc_010072	| 010066
 	jsr	(sub_00292C).w	| 010068
-	subq.b	#0x1,-0x74C4(a5)	| 01006C
+	subq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 01006C
 	rts	| 010070
 loc_010072:
 	jsr	(sub_002D2C).w	| 010072
@@ -16368,9 +16368,9 @@ loc_0122E8:
 	addi.w	#0x32,d0	| 012312
 	move.w	d0,0xB6(a6)	| 012316
 	moveq	#0x0,d0	| 01231A
-	move.w	-0x7E0A(a5),d0	| 01231C
+	move.w	(ram_1001F6-A5_BASE,a5),d0	| 01231C
 	lsl.w	#0x4,d0	| 012320
-	add.b	-0x7E5D(a5),d0	| 012322
+	add.b	(ram_1001A3-A5_BASE,a5),d0	| 012322
 	sub.w	d0,0xB6(a6)	| 012326
 	move.l	#loc_012334,(a6)	| 01232A
 	bra.w	loc_013096	| 012330
@@ -16606,9 +16606,9 @@ loc_01272E:
 sub_012738:
 	jsr	(sub_002846).w	| 012738
 	andi.w	#0xF,d0	| 01273C
-	add.b	-0x7E5D(a5),d0	| 012740
-	add.w	-0x7E0A(a5),d0	| 012744
-	add.w	-0x7E0A(a5),d0	| 012748
+	add.b	(ram_1001A3-A5_BASE,a5),d0	| 012740
+	add.w	(ram_1001F6-A5_BASE,a5),d0	| 012744
+	add.w	(ram_1001F6-A5_BASE,a5),d0	| 012748
 	cmpi.w	#0xB,d0	| 01274C
 	bls.b	loc_01277C	| 012750
 	jsr	(sub_004AD0).w	| 012752
@@ -16886,9 +16886,9 @@ loc_012AEC:
 	move.w	#0xF,0x74(a6)	| 012B00
 	clr.b	0x79(a6)	| 012B06
 	move.l	#loc_012B26,(a6)	| 012B0A
-	cmpi.b	#0x6,-0x7E5D(a5)	| 012B10
+	cmpi.b	#0x6,(ram_1001A3-A5_BASE,a5)	| 012B10
 	bhi.b	loc_012B26	| 012B16
-	cmpi.w	#0x2,-0x7E0A(a5)	| 012B18
+	cmpi.w	#0x2,(ram_1001F6-A5_BASE,a5)	| 012B18
 	bhi.b	loc_012B26	| 012B1E
 	move.l	#loc_012B2A,(a6)	| 012B20
 loc_012B26:
@@ -16903,7 +16903,7 @@ loc_012B32:
 	beq.b	loc_012B42	| 012B3C
 	move.w	#0x122,d1	| 012B3E
 loc_012B42:
-	add.w	-0x7568(a5),d1	| 012B42
+	add.w	(ram_100A98-A5_BASE,a5),d1	| 012B42
 	move.w	d1,0x50(a6)	| 012B46
 	jsr	(sub_002846).w	| 012B4A
 	andi.w	#0x3F,d0	| 012B4E
@@ -17057,7 +17057,7 @@ loc_012D80:
 loc_012D88:
 	move.l	#loc_012D8E,(a6)	| 012D88
 loc_012D8E:
-	cmpi.b	#0x3,-0x74C4(a5)	| 012D8E
+	cmpi.b	#0x3,(ram_100B3C-A5_BASE,a5)	| 012D8E
 	bls.b	loc_012D98	| 012D94
 	rts	| 012D96
 loc_012D98:
@@ -17108,7 +17108,7 @@ loc_012E3E:
 loc_012E46:
 	move.l	#loc_012E4C,(a6)	| 012E46
 loc_012E4C:
-	cmpi.b	#0x3,-0x74C4(a5)	| 012E4C
+	cmpi.b	#0x3,(ram_100B3C-A5_BASE,a5)	| 012E4C
 	bls.b	loc_012E56	| 012E52
 	rts	| 012E54
 loc_012E56:
@@ -17183,7 +17183,7 @@ loc_012F60:
 	move.l	#loc_012F6C,(a6)	| 012F60
 	move.w	#0x2,0x74(a6)	| 012F66
 loc_012F6C:
-	cmpi.b	#0x3,-0x74C4(a5)	| 012F6C
+	cmpi.b	#0x3,(ram_100B3C-A5_BASE,a5)	| 012F6C
 	bls.b	loc_012F76	| 012F72
 	rts	| 012F74
 loc_012F76:
@@ -20027,7 +20027,7 @@ loc_017F82:
 	swap	d0	| 017F8A
 	move.w	d0,-(a7)	| 017F8C
 	move.b	(a7)+,d0	| 017F8E
-	add.w	-0x7E68(a5),d0	| 017F90
+	add.w	(ram_100198-A5_BASE,a5),d0	| 017F90
 	andi.w	#0x1,d0	| 017F94
 	beq.b	loc_017FA0	| 017F98
 	move.b	#0x1,0x20(a6)	| 017F9A
@@ -20078,7 +20078,7 @@ loc_018038:
 	swap	d0	| 018040
 	move.w	d0,-(a7)	| 018042
 	move.b	(a7)+,d0	| 018044
-	add.w	-0x7E68(a5),d0	| 018046
+	add.w	(ram_100198-A5_BASE,a5),d0	| 018046
 	andi.w	#0x1,d0	| 01804A
 	beq.b	loc_018056	| 01804E
 	move.b	#0x1,0x20(a6)	| 018050
@@ -20176,7 +20176,7 @@ loc_018192:
 loc_01819A:
 	moveq	#0x0,d0	| 01819A
 	moveq	#0x0,d1	| 01819C
-	move.b	-0x7E5D(a5),d0	| 01819E
+	move.b	(ram_1001A3-A5_BASE,a5),d0	| 01819E
 	lea.l	(dat_0182B4,pc),a0	| 0181A2
 	move.b	(a0,d0.w),d1	| 0181A6
 	jsr	(sub_002846).w	| 0181AA
@@ -20389,9 +20389,9 @@ loc_018488:
 sub_0184A0:
 	move.l	(a7)+,d7	| 0184A0
 	moveq	#0x0,d0	| 0184A2
-	add.w	-0x7E0A(a5),d0	| 0184A4
+	add.w	(ram_1001F6-A5_BASE,a5),d0	| 0184A4
 	lsl.w	#0x3,d0	| 0184A8
-	add.b	-0x7E5D(a5),d0	| 0184AA
+	add.b	(ram_1001A3-A5_BASE,a5),d0	| 0184AA
 	cmpi.w	#0x16,d0	| 0184AE
 	bls.w	loc_01853C	| 0184B2
 	tst.b	0xB6(a6)	| 0184B6
@@ -20436,16 +20436,16 @@ loc_01853C:
 	move.l	d7,-(a7)	| 01853C
 	rts	| 01853E
 sub_018540:
-	tst.b	0x5F44(a5)	| 018540
+	tst.b	(ram_10DF44-A5_BASE,a5)	| 018540
 	beq.b	loc_018548	| 018544
 	rts	| 018546
 loc_018548:
 	moveq	#0x0,d0	| 018548
-	move.b	-0x7E5D(a5),d0	| 01854A
+	move.b	(ram_1001A3-A5_BASE,a5),d0	| 01854A
 	add.w	d0,d0	| 01854E
-	move.w	-0x7E0A(a5),d1	| 018550
+	move.w	(ram_1001F6-A5_BASE,a5),d1	| 018550
 	lsl.w	#0x4,d1	| 018554
-	add.w	-0x7E0A(a5),d1	| 018556
+	add.w	(ram_1001F6-A5_BASE,a5),d1	| 018556
 	add.w	d1,d0	| 01855A
 	move.b	d0,-(a7)	| 01855C
 	move.w	(a7)+,d0	| 01855E
@@ -20461,10 +20461,10 @@ loc_018548:
 	move.b	#0x8,0xE5(a6)	| 018586
 	move.b	#0x8,0xE6(a6)	| 01858C
 	move.l	#loc_0030E4,0x38(a6)	| 018592
-	move.w	-0x7568(a5),d0	| 01859A
+	move.w	(ram_100A98-A5_BASE,a5),d0	| 01859A
 	addi.w	#0x104,d0	| 01859E
 	move.w	d0,0x50(a6)	| 0185A2
-	move.w	-0x7566(a5),d0	| 0185A6
+	move.w	(ram_100A9A-A5_BASE,a5),d0	| 0185A6
 	addi.w	#0x78,d0	| 0185AA
 	move.w	d0,0x54(a6)	| 0185AE
 	move.w	#0xB8B8,0x68(a6)	| 0185B2
@@ -20495,7 +20495,7 @@ loc_018604:
 	move.l	#loc_01861A,(a6)	| 018614
 loc_01861A:
 	addq.w	#0x1,0x54(a6)	| 01861A
-	move.w	-0x7566(a5),d0	| 01861E
+	move.w	(ram_100A9A-A5_BASE,a5),d0	| 01861E
 	addi.w	#0xC0,d0	| 018622
 	cmp.w	0x54(a6),d0	| 018626
 	bgt.w	loc_018748	| 01862A
@@ -20602,7 +20602,7 @@ loc_018834:
 	eori.w	#0x1,0xB0(a6)	| 018838
 	bra.w	loc_018748	| 01883E
 loc_018842:
-	move.w	-0x7568(a5),d0	| 018842
+	move.w	(ram_100A98-A5_BASE,a5),d0	| 018842
 	addi.w	#0x104,d0	| 018846
 	move.w	d0,0x50(a6)	| 01884A
 	move.b	0x21(a6),0x20(a6)	| 01884E
@@ -20639,7 +20639,7 @@ loc_0188B6:
 	move.l	d0,0x5C(a6)	| 0188CC
 	tst.b	0x7A(a6)	| 0188D0
 	bne.w	loc_018748	| 0188D4
-	move.w	-0x7568(a5),d0	| 0188D8
+	move.w	(ram_100A98-A5_BASE,a5),d0	| 0188D8
 	addi.w	#0x104,d0	| 0188DC
 	move.w	d0,0x50(a6)	| 0188E0
 	clr.b	0xE8(a6)	| 0188E4
@@ -20682,7 +20682,7 @@ loc_018952:
 	move.l	a6,0x94(a1)	| 018980
 	move.w	#0xA,0x74(a6)	| 018984
 	move.w	#0x3C,0xB2(a6)	| 01898A
-	tst.l	-0x7E56(a5)	| 018990
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 018990
 	beq.b	loc_01899C	| 018994
 	move.w	#0x32,0xB2(a6)	| 018996
 loc_01899C:
@@ -20816,7 +20816,7 @@ loc_018BAE:
 	bne.b	loc_018BDA	| 018BB2
 	jsr	(sub_002846).w	| 018BB4
 	andi.w	#0x1F,d0	| 018BB8
-	add.b	-0x7E5D(a5),d0	| 018BBC
+	add.b	(ram_1001A3-A5_BASE,a5),d0	| 018BBC
 	cmpi.w	#0xC,d0	| 018BC0
 	bls.b	loc_018BDA	| 018BC4
 	move.w	#0x3600,d0	| 018BC6
@@ -20827,7 +20827,7 @@ loc_018BAE:
 loc_018BDA:
 	jsr	(sub_004A64).w	| 018BDA
 	move.l	a4,0x90(a6)	| 018BDE
-	move.w	-0x7E68(a5),d0	| 018BE2
+	move.w	(ram_100198-A5_BASE,a5),d0	| 018BE2
 	andi.w	#0x7,d0	| 018BE6
 	bne.w	loc_018C04	| 018BEA
 	move.w	0xAC(a6),0x84(a6)	| 018BEE
@@ -20841,7 +20841,7 @@ loc_018C04:
 	cmpi.w	#0x78,0xAE(a6)	| 018C0C
 	bgt.b	loc_018C50	| 018C12
 	moveq	#0xF,d1	| 018C14
-	tst.w	-0x7E0A(a5)	| 018C16
+	tst.w	(ram_1001F6-A5_BASE,a5)	| 018C16
 	beq.b	loc_018C1E	| 018C1A
 	moveq	#0x7,d1	| 018C1C
 loc_018C1E:
@@ -20862,10 +20862,10 @@ loc_018C3E:
 loc_018C50:
 	jsr	(sub_002846).w	| 018C50
 	andi.w	#0x3F,d0	| 018C54
-	move.w	-0x7E0A(a5),d1	| 018C58
+	move.w	(ram_1001F6-A5_BASE,a5),d1	| 018C58
 	lsl.w	#0x3,d1	| 018C5C
 	add.w	d1,d0	| 018C5E
-	move.b	-0x7E5D(a5),d1	| 018C60
+	move.b	(ram_1001A3-A5_BASE,a5),d1	| 018C60
 	lsl.w	#0x3,d1	| 018C64
 	add.w	d1,d0	| 018C66
 	cmpi.w	#0x3C,d0	| 018C68
@@ -20880,10 +20880,10 @@ loc_018C50:
 loc_018C84:
 	jsr	(sub_002846).w	| 018C84
 	andi.w	#0x3F,d0	| 018C88
-	move.w	-0x7E0A(a5),d1	| 018C8C
+	move.w	(ram_1001F6-A5_BASE,a5),d1	| 018C8C
 	lsl.w	#0x3,d1	| 018C90
 	add.w	d1,d0	| 018C92
-	move.b	-0x7E5D(a5),d1	| 018C94
+	move.b	(ram_1001A3-A5_BASE,a5),d1	| 018C94
 	lsl.w	#0x3,d1	| 018C98
 	add.w	d1,d0	| 018C9A
 	cmpi.w	#0x3C,d0	| 018C9C
@@ -20925,7 +20925,7 @@ loc_018D04:
 	moveq	#0x0,d1	| 018D1A
 	moveq	#0x0,d2	| 018D1C
 	moveq	#0x0,d3	| 018D1E
-	move.b	-0x7E5D(a5),d0	| 018D20
+	move.b	(ram_1001A3-A5_BASE,a5),d0	| 018D20
 	add.w	d0,d0	| 018D24
 	lea.l	(dat_018DD6,pc),a0	| 018D26
 	move.w	#0x20,0x24(a6)	| 018D2A
@@ -22346,7 +22346,7 @@ sub_01ABC4:
 	tst.b	0xF8(a1)	| 01ABC4
 	beq.b	loc_01ABD4	| 01ABC8
 	bmi.b	loc_01ABD4	| 01ABCA
-	addq.b	#0x1,-0x74C4(a5)	| 01ABCC
+	addq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 01ABCC
 	neg.b	0xF8(a1)	| 01ABD0
 loc_01ABD4:
 	rts	| 01ABD4
@@ -23855,7 +23855,7 @@ loc_01F59A:
 	swap	d0	| 01F5A2
 	move.w	d0,-(a7)	| 01F5A4
 	move.b	(a7)+,d0	| 01F5A6
-	add.w	-0x7E68(a5),d0	| 01F5A8
+	add.w	(ram_100198-A5_BASE,a5),d0	| 01F5A8
 	andi.w	#0x1,d0	| 01F5AC
 	beq.b	loc_01F5B8	| 01F5B0
 	move.b	#0x1,0x20(a6)	| 01F5B2
@@ -23894,7 +23894,7 @@ loc_01F61E:
 	swap	d0	| 01F626
 	move.w	d0,-(a7)	| 01F628
 	move.b	(a7)+,d0	| 01F62A
-	add.w	-0x7E68(a5),d0	| 01F62C
+	add.w	(ram_100198-A5_BASE,a5),d0	| 01F62C
 	andi.w	#0x1,d0	| 01F630
 	beq.b	loc_01F63C	| 01F634
 	move.b	#0x1,0x20(a6)	| 01F636
@@ -24006,7 +24006,7 @@ loc_01F7A6:
 loc_01F7C2:
 	moveq	#0x0,d0	| 01F7C2
 	moveq	#0x0,d1	| 01F7C4
-	move.b	-0x7E5D(a5),d0	| 01F7C6
+	move.b	(ram_1001A3-A5_BASE,a5),d0	| 01F7C6
 	lea.l	(dat_01F8F0,pc),a0	| 01F7CA
 	move.b	(a0,d0.w),d1	| 01F7CE
 	jsr	(sub_002846).w	| 01F7D2
@@ -24687,8 +24687,8 @@ loc_02011C:
 loc_02013A:
 	jsr	(sub_002846).w	| 02013A
 	andi.w	#0xF,d0	| 02013E
-	add.b	-0x7E5D(a5),d0	| 020142
-	add.w	-0x7E0A(a5),d0	| 020146
+	add.b	(ram_1001A3-A5_BASE,a5),d0	| 020142
+	add.w	(ram_1001F6-A5_BASE,a5),d0	| 020146
 	cmpi.w	#0xB,d0	| 02014A
 	bls.w	loc_01FF12	| 02014E
 loc_020152:
@@ -26076,17 +26076,17 @@ loc_0216BC:
 	jsr	(sub_010D98).l	| 0216BC
 	bra.w	loc_01F310	| 0216C2
 sub_0216C6:
-	tst.b	0x5F44(a5)	| 0216C6
+	tst.b	(ram_10DF44-A5_BASE,a5)	| 0216C6
 	beq.b	loc_0216CE	| 0216CA
 	rts	| 0216CC
 loc_0216CE:
 	moveq	#0x0,d0	| 0216CE
-	move.b	-0x7E5D(a5),d0	| 0216D0
+	move.b	(ram_1001A3-A5_BASE,a5),d0	| 0216D0
 	add.w	d0,d0	| 0216D4
-	move.w	-0x7E0A(a5),d1	| 0216D6
+	move.w	(ram_1001F6-A5_BASE,a5),d1	| 0216D6
 	lsl.w	#0x4,d1	| 0216DA
-	add.w	-0x7E0A(a5),d1	| 0216DC
-	add.w	-0x7E0A(a5),d1	| 0216E0
+	add.w	(ram_1001F6-A5_BASE,a5),d1	| 0216DC
+	add.w	(ram_1001F6-A5_BASE,a5),d1	| 0216E0
 	add.w	d1,d0	| 0216E4
 	move.b	d0,-(a7)	| 0216E6
 	move.w	(a7)+,d0	| 0216E8
@@ -33191,54 +33191,54 @@ dat_03029E:
 	dc.b	0x22,0xD8,0x22,0xD8,0x22,0xD8,0x2B,0x49,0x8B,0x52,0x32,0xBC,0xFF,0xFF,0x02,0x2D
 	dc.b	0x00,0xFE,0x81,0x92,0x4E,0x75
 loc_030466:
-	andi.b	#0xFB,-0x7E6E(a5)	| 030466
-	ori.b	#0x2,-0x7E6E(a5)	| 03046C
-	clr.b	-0x7D7E(a5)	| 030472
-	move.b	#0x0,0x2EDF(a5)	| 030476
-	move.b	#0x0,0x2FDF(a5)	| 03047C
-	move.b	#0x0,0x30DF(a5)	| 030482
-	move.b	#0x0,0x31DF(a5)	| 030488
-	move.b	#0x0,0x32DF(a5)	| 03048E
-	move.b	#0x0,0x33DF(a5)	| 030494
-	move.b	#0x0,0x34DF(a5)	| 03049A
-	move.b	#0x0,0x35DF(a5)	| 0304A0
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 030466
+	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 03046C
+	clr.b	(ram_100282-A5_BASE,a5)	| 030472
+	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 030476
+	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 03047C
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 030482
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 030488
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 03048E
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 030494
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 03049A
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0304A0
 	jsr	(sub_002300).w	| 0304A6
 	jsr	(sub_002340).w	| 0304AA
 	move.l	#loc_0304C0,0xC(a6)	| 0304AE
-	move.l	#loc_00253E,-0x7F70(a5)	| 0304B6
+	move.l	#loc_00253E,(ram_100090-A5_BASE,a5)	| 0304B6
 	rts	| 0304BE
 loc_0304C0:
-	ori.b	#0x82,-0x7E6E(a5)	| 0304C0
+	ori.b	#0x82,(ram_100192-A5_BASE,a5)	| 0304C0
 	jsr	(sub_002860).w	| 0304C6
-	clr.b	0x5854(a5)	| 0304CA
-	clr.b	0x2FDF(a5)	| 0304CE
-	clr.b	0x30DF(a5)	| 0304D2
-	clr.b	0x31DF(a5)	| 0304D6
-	clr.b	0x32DF(a5)	| 0304DA
-	clr.b	0x33DF(a5)	| 0304DE
-	clr.b	0x34DF(a5)	| 0304E2
-	clr.b	0x35DF(a5)	| 0304E6
-	move.l	#loc_0043EE,0x2E6C(a5)	| 0304EA
-	move.l	#loc_0043EE,0x2F6C(a5)	| 0304F2
-	move.l	#loc_0043EE,0x306C(a5)	| 0304FA
-	move.l	#loc_0043EE,0x316C(a5)	| 030502
-	move.l	#loc_0043EE,0x326C(a5)	| 03050A
-	move.l	#loc_0043EE,0x336C(a5)	| 030512
-	move.l	#loc_0043EE,0x346C(a5)	| 03051A
-	move.l	#loc_0043EE,0x356C(a5)	| 030522
-	move.w	#0x2080,-0x7D7C(a5)	| 03052A
-	move.w	#0x3980,-0x7D7A(a5)	| 030530
-	move.w	#0x64,-0x7D78(a5)	| 030536
-	move.w	#0x840,-0x7D72(a5)	| 03053C
-	move.w	#0x1040,-0x7D70(a5)	| 030542
-	move.w	#0x20,-0x7D6E(a5)	| 030548
-	move.b	#0x3,-0x7D7E(a5)	| 03054E
-	lea.l	0x2E6C(a5),a1	| 030554
+	clr.b	(ram_10D854-A5_BASE,a5)	| 0304CA
+	clr.b	(ram_10AFDF-A5_BASE,a5)	| 0304CE
+	clr.b	(ram_10B0DF-A5_BASE,a5)	| 0304D2
+	clr.b	(ram_10B1DF-A5_BASE,a5)	| 0304D6
+	clr.b	(ram_10B2DF-A5_BASE,a5)	| 0304DA
+	clr.b	(ram_10B3DF-A5_BASE,a5)	| 0304DE
+	clr.b	(ram_10B4DF-A5_BASE,a5)	| 0304E2
+	clr.b	(ram_10B5DF-A5_BASE,a5)	| 0304E6
+	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 0304EA
+	move.l	#loc_0043EE,(ram_10AF6C-A5_BASE,a5)	| 0304F2
+	move.l	#loc_0043EE,(ram_10B06C-A5_BASE,a5)	| 0304FA
+	move.l	#loc_0043EE,(ram_10B16C-A5_BASE,a5)	| 030502
+	move.l	#loc_0043EE,(ram_10B26C-A5_BASE,a5)	| 03050A
+	move.l	#loc_0043EE,(ram_10B36C-A5_BASE,a5)	| 030512
+	move.l	#loc_0043EE,(ram_10B46C-A5_BASE,a5)	| 03051A
+	move.l	#loc_0043EE,(ram_10B56C-A5_BASE,a5)	| 030522
+	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 03052A
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 030530
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 030536
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 03053C
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 030542
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 030548
+	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 03054E
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 030554
 	move.w	#0x1840,d0	| 030558
 	move.b	#0x20,d1	| 03055C
 	move.w	#0xB,d2	| 030560
 	jsr	(sub_0044CA).w	| 030564
-	lea.l	0x2E6C(a5),a1	| 030568
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 030568
 	move.w	#0x95,d0	| 03056C
 	moveq	#0x14,d1	| 030570
 	moveq	#0x0,d2	| 030572
@@ -33247,41 +33247,41 @@ loc_0304C0:
 	moveq	#0xC,d1	| 03057C
 	move.w	#0x500,d2	| 03057E
 	jsr	(loc_0045B4).w	| 030582
-	move.b	#0x87,0x2EDF(a5)	| 030586
-	lea.l	0x2F6C(a5),a1	| 03058C
+	move.b	#0x87,(ram_10AEDF-A5_BASE,a5)	| 030586
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 03058C
 	move.w	#0x0,d0	| 030590
 	move.b	#0x20,d1	| 030594
 	move.w	#0xB,d2	| 030598
 	jsr	(sub_0044CA).w	| 03059C
-	move.b	#0x80,0x2FDF(a5)	| 0305A0
-	andi.b	#0x7F,-0x7E6E(a5)	| 0305A6
-	ori.b	#0x4,-0x7E6E(a5)	| 0305AC
-	move.l	#loc_0305CE,-0x7F70(a5)	| 0305B2
+	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 0305A0
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 0305A6
+	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 0305AC
+	move.l	#loc_0305CE,(ram_100090-A5_BASE,a5)	| 0305B2
 	move.w	#0x1,0x10(a6)	| 0305BA
 	move.w	#0x2000,d0	| 0305C0
 	lea.l	(loc_0306EE,pc),a0	| 0305C4
 	jsr	(sub_0028C2).w	| 0305C8
 	rts	| 0305CC
 loc_0305CE:
-	move.w	#0x4,0x5828(a5)	| 0305CE
-	move.w	#0x1,0x5822(a5)	| 0305D4
+	move.w	#0x4,(ram_10D828-A5_BASE,a5)	| 0305CE
+	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 0305D4
 	jsr	(sub_0353DE).l	| 0305DA
-	move.b	#0x0,0x582A(a5)	| 0305E0
-	move.l	#0x4000000,0x584C(a5)	| 0305E6
-	move.w	#0x1,0x581E(a5)	| 0305EE
-	move.b	#0x1,0x5854(a5)	| 0305F4
-	clr.w	0x61D2(a5)	| 0305FA
+	move.b	#0x0,(ram_10D82A-A5_BASE,a5)	| 0305E0
+	move.l	#0x4000000,(ram_10D84C-A5_BASE,a5)	| 0305E6
+	move.w	#0x1,(ram_10D81E-A5_BASE,a5)	| 0305EE
+	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 0305F4
+	clr.w	(ram_10E1D2-A5_BASE,a5)	| 0305FA
 	move.l	#loc_030604,(a6)	| 0305FE
 loc_030604:
 	jsr	(sub_035384).l	| 030604
 	moveq	#0x0,d0	| 03060A
-	move.w	0x61D2(a5),d0	| 03060C
+	move.w	(ram_10E1D2-A5_BASE,a5),d0	| 03060C
 	add.w	d0,d0	| 030610
 	add.w	d0,d0	| 030612
 	lea.l	(dat_04A3B0).l,a0	| 030614
 	movea.l	(a0,d0.w),a0	| 03061A
 	jsr	(sub_002706).w	| 03061E
-	move.b	-0x7E12(a5),d0	| 030622
+	move.b	(ram_1001EE-A5_BASE,a5),d0	| 030622
 	andi.w	#0x2,d0	| 030626
 	beq.b	loc_030646	| 03062A
 	move.w	#0x62,d0	| 03062C
@@ -33292,7 +33292,7 @@ loc_030604:
 loc_030640:
 	move.w	#0x0,0x10(a6)	| 030640
 loc_030646:
-	move.b	-0x7E12(a5),d0	| 030646
+	move.b	(ram_1001EE-A5_BASE,a5),d0	| 030646
 	andi.w	#0x1,d0	| 03064A
 	beq.b	loc_030664	| 03064E
 	move.w	#0x62,d0	| 030650
@@ -33301,7 +33301,7 @@ loc_030646:
 	bpl.b	loc_030664	| 03065C
 	move.w	#0x4,0x10(a6)	| 03065E
 loc_030664:
-	tst.w	0x61D2(a5)	| 030664
+	tst.w	(ram_10E1D2-A5_BASE,a5)	| 030664
 	bne.b	loc_030670	| 030668
 	andi.w	#0x3,0x10(a6)	| 03066A
 loc_030670:
@@ -33311,26 +33311,26 @@ loc_030670:
 	add.w	d0,d0	| 03067C
 	movea.l	(a0,d0.w),a0	| 03067E
 	jsr	(sub_002706).w	| 030682
-	move.b	-0x7E12(a5),d0	| 030686
+	move.b	(ram_1001EE-A5_BASE,a5),d0	| 030686
 	andi.w	#0xF0,d0	| 03068A
 	beq.b	loc_0306D6	| 03068E
 	move.w	#0x63,d0	| 030690
 	jsr	(sub_00263C).w	| 030694
 	lea.l	(dat_04A33C).l,a0	| 030698
 	move.w	0x10(a6),d0	| 03069E
-	move.b	(a0,d0.w),-0x7E5D(a5)	| 0306A2
+	move.b	(a0,d0.w),(ram_1001A3-A5_BASE,a5)	| 0306A2
 	cmpi.w	#0x4,0x10(a6)	| 0306A8
 	bne.b	loc_0306C0	| 0306AE
-	move.w	#0x8,-0x7E0A(a5)	| 0306B0
-	move.l	#loc_008B58,-0x7F70(a5)	| 0306B6
+	move.w	#0x8,(ram_1001F6-A5_BASE,a5)	| 0306B0
+	move.l	#loc_008B58,(ram_100090-A5_BASE,a5)	| 0306B6
 	bra.b	loc_0306D6	| 0306BE
 loc_0306C0:
-	move.l	#loc_031186,-0x7F70(a5)	| 0306C0
-	cmpi.w	#0x2,0x61D2(a5)	| 0306C8
+	move.l	#loc_031186,(ram_100090-A5_BASE,a5)	| 0306C0
+	cmpi.w	#0x2,(ram_10E1D2-A5_BASE,a5)	| 0306C8
 	bne.b	loc_0306D6	| 0306CE
-	bset.b	#0x3,-0x8000(a5)	| 0306D0
+	bset.b	#0x3,(ram_100000-A5_BASE,a5)	| 0306D0
 loc_0306D6:
-	lea.l	0x2E6C(a5),a1	| 0306D6
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 0306D6
 	moveq	#0x7,d7	| 0306DA
 loc_0306DC:
 	move.w	d7,-(a7)	| 0306DC
@@ -33341,42 +33341,42 @@ loc_0306DC:
 	dbra	d7,loc_0306DC	| 0306E8
 	rts	| 0306EC
 loc_0306EE:
-	clr.w	0x61D2(a5)	| 0306EE
-	move.b	0x7DB6(a5),d0	| 0306F2
-	and.b	0x7DB7(a5),d0	| 0306F6
+	clr.w	(ram_10E1D2-A5_BASE,a5)	| 0306EE
+	move.b	(BIOS_PLAYER_MOD1-A5_BASE,a5),d0	| 0306F2
+	and.b	(ram_10FDB7-A5_BASE,a5),d0	| 0306F6
 	bne.b	loc_0306FE	| 0306FA
 	rts	| 0306FC
 loc_0306FE:
-	move.b	-0x7E16(a5),d0	| 0306FE
+	move.b	(ram_1001EA-A5_BASE,a5),d0	| 0306FE
 	andi.w	#0xF,d0	| 030702
 	cmpi.w	#0x9,d0	| 030706
 	beq.b	loc_03070E	| 03070A
 	rts	| 03070C
 loc_03070E:
-	btst.b	#0x0,-0x7E21(a5)	| 03070E
+	btst.b	#0x0,(ram_1001DF-A5_BASE,a5)	| 03070E
 	bne.b	loc_030718	| 030714
 	rts	| 030716
 loc_030718:
-	btst.b	#0x1,-0x7E2B(a5)	| 030718
+	btst.b	#0x1,(ram_1001D5-A5_BASE,a5)	| 030718
 	bne.b	loc_030722	| 03071E
 	rts	| 030720
 loc_030722:
 	move.l	#loc_030728,(a6)	| 030722
 loc_030728:
-	btst.b	#0x0,-0x7E20(a5)	| 030728
+	btst.b	#0x0,(ram_1001E0-A5_BASE,a5)	| 030728
 	bne.b	loc_030732	| 03072E
 	rts	| 030730
 loc_030732:
 	move.l	#loc_030738,(a6)	| 030732
 loc_030738:
-	move.w	#0x1,0x61D2(a5)	| 030738
-	move.b	-0x7E16(a5),d0	| 03073E
+	move.w	#0x1,(ram_10E1D2-A5_BASE,a5)	| 030738
+	move.b	(ram_1001EA-A5_BASE,a5),d0	| 03073E
 	andi.w	#0xF,d0	| 030742
 	cmpi.w	#0x5,d0	| 030746
 	beq.b	loc_03074E	| 03074A
 	rts	| 03074C
 loc_03074E:
-	move.b	-0x7E28(a5),d0	| 03074E
+	move.b	(ram_1001D8-A5_BASE,a5),d0	| 03074E
 	andi.w	#0x5,d0	| 030752
 	cmpi.w	#0x5,d0	| 030756
 	beq.b	loc_03075E	| 03075A
@@ -33384,13 +33384,13 @@ loc_03074E:
 loc_03075E:
 	move.l	#loc_030764,(a6)	| 03075E
 loc_030764:
-	move.b	-0x7E16(a5),d0	| 030764
+	move.b	(ram_1001EA-A5_BASE,a5),d0	| 030764
 	andi.w	#0xF,d0	| 030768
 	cmpi.w	#0xA,d0	| 03076C
 	beq.b	loc_030774	| 030770
 	rts	| 030772
 loc_030774:
-	move.b	-0x7E1D(a5),d0	| 030774
+	move.b	(ram_1001E3-A5_BASE,a5),d0	| 030774
 	andi.w	#0xA,d0	| 030778
 	cmpi.w	#0xA,d0	| 03077C
 	beq.b	loc_030784	| 030780
@@ -33398,7 +33398,7 @@ loc_030774:
 loc_030784:
 	move.l	#loc_03078A,(a6)	| 030784
 loc_03078A:
-	move.w	#0x2,0x61D2(a5)	| 03078A
+	move.w	#0x2,(ram_10E1D2-A5_BASE,a5)	| 03078A
 	rts	| 030790
 	tst.b	(ram_100001).l	| 030792
 	bpl.w	loc_030C28	| 030798
@@ -33643,10 +33643,10 @@ loc_030C2A:
 	jsr	(sub_00263C).w	| 030C2E
 	move.w	#0x101,d0	| 030C32
 	jsr	(sub_00263C).w	| 030C36
-	ori.b	#0x2,-0x7E6E(a5)	| 030C3A
-	tst.b	0x7D8D(a5)	| 030C40
+	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 030C3A
+	tst.b	(ram_10FD8D-A5_BASE,a5)	| 030C40
 	bne.b	loc_030C64	| 030C44
-	tst.b	-0x7E61(a5)	| 030C46
+	tst.b	(ram_10019F-A5_BASE,a5)	| 030C46
 	beq.b	loc_030C54	| 030C4A
 	tst.b	(0xD00046).l	| 030C4C
 	bne.b	loc_030C64	| 030C52
@@ -33656,44 +33656,44 @@ loc_030C54:
 	move.w	#0x107,d0	| 030C5C
 	jsr	(sub_00263C).w	| 030C60
 loc_030C64:
-	tst.b	-0x7E61(a5)	| 030C64
+	tst.b	(ram_10019F-A5_BASE,a5)	| 030C64
 	bne.w	loc_030D3E	| 030C68
-	andi.b	#0xFB,-0x7E6E(a5)	| 030C6C
-	clr.b	-0x7D7E(a5)	| 030C72
-	move.b	#0x0,0x2EDF(a5)	| 030C76
-	move.b	#0x0,0x2FDF(a5)	| 030C7C
-	move.b	#0x0,0x30DF(a5)	| 030C82
-	move.b	#0x0,0x31DF(a5)	| 030C88
-	move.b	#0x0,0x32DF(a5)	| 030C8E
-	move.b	#0x0,0x33DF(a5)	| 030C94
-	move.b	#0x0,0x34DF(a5)	| 030C9A
-	move.b	#0x0,0x35DF(a5)	| 030CA0
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 030C6C
+	clr.b	(ram_100282-A5_BASE,a5)	| 030C72
+	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 030C76
+	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 030C7C
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 030C82
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 030C88
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 030C8E
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 030C94
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 030C9A
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 030CA0
 	jsr	(sub_002300).w	| 030CA6
 	jsr	(sub_002340).w	| 030CAA
 	move.l	#loc_030CC0,0xC(a6)	| 030CAE
-	move.l	#loc_00253E,-0x7F70(a5)	| 030CB6
+	move.l	#loc_00253E,(ram_100090-A5_BASE,a5)	| 030CB6
 	rts	| 030CBE
 loc_030CC0:
-	clr.w	-0x7568(a5)	| 030CC0
-	clr.w	-0x7566(a5)	| 030CC4
-	clr.l	-0x755C(a5)	| 030CC8
-	clr.l	-0x7558(a5)	| 030CCC
-	ori.b	#0x82,-0x7E6E(a5)	| 030CD0
+	clr.w	(ram_100A98-A5_BASE,a5)	| 030CC0
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 030CC4
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 030CC8
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 030CCC
+	ori.b	#0x82,(ram_100192-A5_BASE,a5)	| 030CD0
 	jsr	(sub_002860).w	| 030CD6
-	move.b	#0x80,0x2EDF(a5)	| 030CDA
-	move.b	#0x80,0x2FDF(a5)	| 030CE0
-	move.b	#0x80,0x30DF(a5)	| 030CE6
-	move.b	#0x80,0x31DF(a5)	| 030CEC
-	move.b	#0x80,0x32DF(a5)	| 030CF2
-	move.b	#0x80,0x33DF(a5)	| 030CF8
-	move.b	#0x80,0x34DF(a5)	| 030CFE
-	move.b	#0x80,0x35DF(a5)	| 030D04
-	andi.b	#0x7F,-0x7E6E(a5)	| 030D0A
-	ori.b	#0x4,-0x7E6E(a5)	| 030D10
+	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 030CDA
+	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 030CE0
+	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 030CE6
+	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 030CEC
+	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 030CF2
+	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 030CF8
+	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 030CFE
+	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 030D04
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 030D0A
+	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 030D10
 	jsr	(sub_030D50,pc)	| 030D16
 	nop	| 030D1A
-	move.l	#loc_030D3C,-0x7F70(a5)	| 030D1C
-	tst.b	-0x7E62(a5)	| 030D24
+	move.l	#loc_030D3C,(ram_100090-A5_BASE,a5)	| 030D1C
+	tst.b	(ram_10019E-A5_BASE,a5)	| 030D24
 	beq.b	loc_030D34	| 030D28
 	move.w	#0x43,d0	| 030D2A
 	jsr	(sub_00263C).w	| 030D2E
@@ -33706,14 +33706,14 @@ loc_030D3C:
 loc_030D3E:
 	move.w	#0x3C,d0	| 030D3E
 	jsr	(sub_00263C).w	| 030D42
-	move.l	#loc_032D70,-0x7F70(a5)	| 030D46
+	move.l	#loc_032D70,(ram_100090-A5_BASE,a5)	| 030D46
 	rts	| 030D4E
 sub_030D50:
 	clr.w	(0x401FFE).l	| 030D50
-	move.w	#0x2080,-0x7D7C(a5)	| 030D56
-	move.w	#0x3980,-0x7D7A(a5)	| 030D5C
-	move.w	#0x64,-0x7D78(a5)	| 030D62
-	move.b	#0x1,-0x7D7E(a5)	| 030D68
+	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 030D56
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 030D5C
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 030D62
+	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 030D68
 	lea.l	(dat_030D88,pc),a0	| 030D6E
 	nop	| 030D72
 	move.w	#0x2000,d0	| 030D74
@@ -33819,52 +33819,52 @@ dat_030D88:
 	dc.b	0x4E,0xB8,0x51,0xD8,0x0C,0x6E,0x00,0x04,0x00,0xAE,0x62,0x00,0x17,0x3C,0x4E,0xF8
 	dc.b	0x29,0x2C
 loc_031186:
-	andi.b	#0xFB,-0x7E6E(a5)	| 031186
-	ori.b	#0x2,-0x7E6E(a5)	| 03118C
-	clr.b	-0x7D7E(a5)	| 031192
-	move.b	#0x0,0x2EDF(a5)	| 031196
-	move.b	#0x0,0x2FDF(a5)	| 03119C
-	move.b	#0x0,0x30DF(a5)	| 0311A2
-	move.b	#0x0,0x31DF(a5)	| 0311A8
-	move.b	#0x0,0x32DF(a5)	| 0311AE
-	move.b	#0x0,0x33DF(a5)	| 0311B4
-	move.b	#0x0,0x34DF(a5)	| 0311BA
-	move.b	#0x0,0x35DF(a5)	| 0311C0
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 031186
+	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 03118C
+	clr.b	(ram_100282-A5_BASE,a5)	| 031192
+	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 031196
+	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 03119C
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 0311A2
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 0311A8
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 0311AE
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 0311B4
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 0311BA
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0311C0
 	jsr	(sub_002300).w	| 0311C6
 	jsr	(sub_002340).w	| 0311CA
 	move.l	#loc_0311E0,0xC(a6)	| 0311CE
-	move.l	#loc_00253E,-0x7F70(a5)	| 0311D6
+	move.l	#loc_00253E,(ram_100090-A5_BASE,a5)	| 0311D6
 	rts	| 0311DE
 loc_0311E0:
-	clr.w	-0x7568(a5)	| 0311E0
-	clr.w	-0x7566(a5)	| 0311E4
-	clr.l	-0x755C(a5)	| 0311E8
-	clr.l	-0x7558(a5)	| 0311EC
-	ori.b	#0x82,-0x7E6E(a5)	| 0311F0
+	clr.w	(ram_100A98-A5_BASE,a5)	| 0311E0
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 0311E4
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 0311E8
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 0311EC
+	ori.b	#0x82,(ram_100192-A5_BASE,a5)	| 0311F0
 	jsr	(sub_002860).w	| 0311F6
-	clr.b	0x5854(a5)	| 0311FA
-	move.w	#0x1,0x5822(a5)	| 0311FE
-	move.b	#0x80,0x2EDF(a5)	| 031204
-	move.b	#0x80,0x2FDF(a5)	| 03120A
-	move.b	#0x80,0x30DF(a5)	| 031210
-	move.b	#0x80,0x31DF(a5)	| 031216
-	move.b	#0x80,0x32DF(a5)	| 03121C
-	move.b	#0x80,0x33DF(a5)	| 031222
-	move.b	#0x80,0x34DF(a5)	| 031228
-	move.b	#0x80,0x35DF(a5)	| 03122E
-	andi.b	#0x7F,-0x7E6E(a5)	| 031234
-	ori.b	#0x4,-0x7E6E(a5)	| 03123A
+	clr.b	(ram_10D854-A5_BASE,a5)	| 0311FA
+	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 0311FE
+	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 031204
+	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 03120A
+	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 031210
+	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 031216
+	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 03121C
+	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 031222
+	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 031228
+	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 03122E
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 031234
+	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 03123A
 	jsr	(sub_031250,pc)	| 031240
 	nop	| 031244
-	move.l	#loc_03124E,-0x7F70(a5)	| 031246
+	move.l	#loc_03124E,(ram_100090-A5_BASE,a5)	| 031246
 loc_03124E:
 	rts	| 03124E
 sub_031250:
 	clr.w	(0x401FFE).l	| 031250
-	move.w	#0x2080,-0x7D7C(a5)	| 031256
-	move.w	#0x3980,-0x7D7A(a5)	| 03125C
-	move.w	#0x64,-0x7D78(a5)	| 031262
-	move.b	#0x1,-0x7D7E(a5)	| 031268
+	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 031256
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 03125C
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 031262
+	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 031268
 	lea.l	(dat_03129E,pc),a0	| 03126E
 	nop	| 031272
 	move.w	#0x2000,d0	| 031274
@@ -33872,10 +33872,10 @@ sub_031250:
 	jsr	(sub_002A4E).l	| 03127E
 	rts	| 031284
 loc_031286:
-	move.b	-0x7E12(a5),d0	| 031286
+	move.b	(ram_1001EE-A5_BASE,a5),d0	| 031286
 	andi.b	#0xF0,d0	| 03128A
 	beq.w	loc_03129A	| 03128E
-	move.l	#loc_008B58,-0x7F70(a5)	| 031292
+	move.l	#loc_008B58,(ram_100090-A5_BASE,a5)	| 031292
 loc_03129A:
 	rts	| 03129A
 	dc.b	0x4E,0x75
@@ -33910,7 +33910,7 @@ dat_03129E:
 	dc.b	0x3D,0x7C,0x00,0x3C,0x00,0xB6,0x4E,0x75
 sub_0313CC:
 	lea.l	(dat_046E14).l,a0	| 0313CC
-	tst.b	-0x7E62(a5)	| 0313D2
+	tst.b	(ram_10019E-A5_BASE,a5)	| 0313D2
 	beq.w	loc_0313E0	| 0313D6
 	lea.l	(dat_046E98).l,a0	| 0313DA
 loc_0313E0:
@@ -33928,7 +33928,7 @@ loc_0313E0:
 	move.w	#0x3C,0xB6(a6)	| 031418
 	rts	| 03141E
 sub_031420:
-	btst.b	#0x2,-0x7E12(a5)	| 031420
+	btst.b	#0x2,(ram_1001EE-A5_BASE,a5)	| 031420
 	beq.w	loc_031460	| 031426
 	lea.l	(dat_04C7FC).l,a0	| 03142A
 	move.w	#0x72B1,d2	| 031430
@@ -33944,7 +33944,7 @@ sub_031420:
 loc_03145C:
 	bra.w	loc_03149C	| 03145C
 loc_031460:
-	btst.b	#0x3,-0x7E12(a5)	| 031460
+	btst.b	#0x3,(ram_1001EE-A5_BASE,a5)	| 031460
 	beq.w	loc_03149C	| 031466
 	lea.l	(dat_04C7FC).l,a0	| 03146A
 	move.w	#0x7251,d2	| 031470
@@ -33981,7 +33981,7 @@ loc_0314CE:
 	rts	| 0314E0
 loc_0314E2:
 	jsr	(sub_031420,pc)	| 0314E2
-	btst.b	#0x4,-0x7E12(a5)	| 0314E6
+	btst.b	#0x4,(ram_1001EE-A5_BASE,a5)	| 0314E6
 	beq.w	loc_0314FE	| 0314EC
 	move.w	#0x63,d0	| 0314F0
 	jsr	(sub_00263C).w	| 0314F4
@@ -34002,14 +34002,14 @@ loc_03151C:
 	rts	| 031520
 loc_031522:
 	jsr	(sub_002300).l	| 031522
-	tst.b	0x7D8F(a5)	| 031528
+	tst.b	(ram_10FD8F-A5_BASE,a5)	| 031528
 	bne.w	dat_031FFE	| 03152C
 	lea.l	(loc_031286,pc),a0	| 031530
 	move.w	#0x2FFF,d0	| 031534
 	jsr	(sub_0028C2).l	| 031538
 	jsr	(sub_002A4E).l	| 03153E
-	clr.b	0x2EDF(a5)	| 031544
-	lea.l	0x2E6C(a5),a1	| 031548
+	clr.b	(ram_10AEDF-A5_BASE,a5)	| 031544
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 031548
 	move.w	#0x1040,d0	| 03154C
 	move.b	#0x20,d1	| 031550
 	move.w	#0x0,d2	| 031554
@@ -34031,15 +34031,15 @@ loc_03158C:
 	move.w	#0x3E,d0	| 03158C
 	jsr	(sub_00263C).w	| 031590
 	clr.w	0xB2(a6)	| 031594
-	move.w	#0x3F,-0x7E08(a5)	| 031598
-	move.w	#0xFFFF,-0x7E00(a5)	| 03159E
+	move.w	#0x3F,(ram_1001F8-A5_BASE,a5)	| 031598
+	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 03159E
 	lea.l	(dat_04B06A).l,a0	| 0315A4
 	jsr	(sub_0023D8).w	| 0315AA
 	move.l	#loc_0315B6,(a6)	| 0315AE
 	rts	| 0315B4
 loc_0315B6:
-	clr.b	0x2FDF(a5)	| 0315B6
-	lea.l	0x2F6C(a5),a1	| 0315BA
+	clr.b	(ram_10AFDF-A5_BASE,a5)	| 0315B6
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 0315BA
 	move.w	#0x840,d0	| 0315BE
 	move.b	#0x20,d1	| 0315C2
 	move.w	#0x0,d2	| 0315C6
@@ -34048,8 +34048,8 @@ loc_0315B6:
 	moveq	#0x14,d1	| 0315D0
 	moveq	#0x0,d2	| 0315D2
 	jsr	(loc_0045B4).l	| 0315D4
-	clr.b	0x2EDF(a5)	| 0315DA
-	lea.l	0x2E6C(a5),a1	| 0315DE
+	clr.b	(ram_10AEDF-A5_BASE,a5)	| 0315DA
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 0315DE
 	move.w	#0x1040,d0	| 0315E2
 	move.b	#0x20,d1	| 0315E6
 	move.w	#0x0,d2	| 0315EA
@@ -34084,7 +34084,7 @@ loc_031660:
 	bra.w	loc_032984	| 031666
 loc_03166A:
 	move.w	#0x1E,0xB0(a6)	| 03166A
-	tst.l	-0x7E56(a5)	| 031670
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 031670
 	beq.w	loc_03167E	| 031674
 	move.w	#0x19,0xB0(a6)	| 031678
 loc_03167E:
@@ -34092,19 +34092,19 @@ loc_03167E:
 	move.l	#loc_032924,(a6)	| 031686
 	bra.w	loc_032924	| 03168C
 loc_031690:
-	move.w	#0x0,0x5828(a5)	| 031690
-	move.b	#0x0,0x582A(a5)	| 031696
-	move.w	#0x0,0x584C(a5)	| 03169C
-	ori.b	#0x4,0x2EDF(a5)	| 0316A2
-	move.b	#0x1,0x5854(a5)	| 0316A8
+	move.w	#0x0,(ram_10D828-A5_BASE,a5)	| 031690
+	move.b	#0x0,(ram_10D82A-A5_BASE,a5)	| 031696
+	move.w	#0x0,(ram_10D84C-A5_BASE,a5)	| 03169C
+	ori.b	#0x4,(ram_10AEDF-A5_BASE,a5)	| 0316A2
+	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 0316A8
 	move.w	#0xF0,0xB0(a6)	| 0316AE
-	tst.l	-0x7E56(a5)	| 0316B4
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 0316B4
 	beq.w	loc_0316C2	| 0316B8
 	move.w	#0xC8,0xB0(a6)	| 0316BC
 loc_0316C2:
 	move.l	#loc_0316C8,(a6)	| 0316C2
 loc_0316C8:
-	addi.w	#0x4,0x584C(a5)	| 0316C8
+	addi.w	#0x4,(ram_10D84C-A5_BASE,a5)	| 0316C8
 	subq.w	#0x1,0xB0(a6)	| 0316CE
 	bpl.w	loc_0316DC	| 0316D2
 	move.l	#0x316DE,(a6)	| 0316D6
@@ -34398,7 +34398,7 @@ loc_032000:
 	move.w	#0x2FFF,d0	| 03201A
 	jsr	(sub_0028C2).l	| 03201E
 	jsr	(sub_002A4E).l	| 032024
-	move.b	#0x80,0x2EDF(a5)	| 03202A
+	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 03202A
 	clr.w	(0x401FFE).l	| 032030
 	rts	| 032036
 loc_032038:
@@ -34681,27 +34681,27 @@ loc_0324BE:
 	bra.w	loc_0328EC	| 0324CC
 sub_0324D0:
 	move.l	0x50(a6),0xBC(a6)	| 0324D0
-	move.w	-0x7568(a5),0x50(a6)	| 0324D6
+	move.w	(ram_100A98-A5_BASE,a5),0x50(a6)	| 0324D6
 	addi.w	#0xA0,0x50(a6)	| 0324DC
 	jsr	(sub_00260C).w	| 0324E2
 	move.l	0xBC(a6),0x50(a6)	| 0324E6
 	rts	| 0324EC
 loc_0324EE:
-	andi.b	#0xFB,-0x7E6E(a5)	| 0324EE
-	clr.b	-0x7D7E(a5)	| 0324F4
-	ori.b	#0x2,-0x7E6E(a5)	| 0324F8
-	move.b	#0x0,0x2EDF(a5)	| 0324FE
-	move.b	#0x0,0x2FDF(a5)	| 032504
-	move.b	#0x0,0x30DF(a5)	| 03250A
-	move.b	#0x0,0x31DF(a5)	| 032510
-	move.b	#0x0,0x32DF(a5)	| 032516
-	move.b	#0x0,0x33DF(a5)	| 03251C
-	move.b	#0x0,0x34DF(a5)	| 032522
-	move.b	#0x0,0x35DF(a5)	| 032528
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 0324EE
+	clr.b	(ram_100282-A5_BASE,a5)	| 0324F4
+	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 0324F8
+	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 0324FE
+	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 032504
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 03250A
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 032510
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 032516
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 03251C
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 032522
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 032528
 	jsr	(sub_002300).w	| 03252E
 	jsr	(sub_002340).w	| 032532
 	move.l	#0x32548,0xC(a6)	| 032536
-	move.l	#loc_002546,-0x7F70(a5)	| 03253E
+	move.l	#loc_002546,(ram_100090-A5_BASE,a5)	| 03253E
 	rts	| 032546
 	dc.b	0x42,0x6D,0x8A,0x98,0x42,0x6D,0x8A,0x9A,0x42,0xAD,0x8A,0xA4,0x42,0xAD,0x8A,0xA8
 	dc.b	0x00,0x2D,0x00,0x80,0x81,0x92,0x4E,0xB8,0x28,0x60,0x42,0x2D,0x58,0x54,0x3B,0x7C
@@ -34831,11 +34831,11 @@ sub_032932:
 	addq.l	#0x4,a0	| 032962
 	jsr	(sub_0023D8).l	| 032964
 	move.w	(a3)+,d0	| 03296A
-	add.w	d0,-0x7E08(a5)	| 03296C
+	add.w	d0,(ram_1001F8-A5_BASE,a5)	| 03296C
 	move.w	(a3),d0	| 032970
-	cmp.w	-0x7E08(a5),d0	| 032972
+	cmp.w	(ram_1001F8-A5_BASE,a5),d0	| 032972
 	bge.w	loc_032982	| 032976
-	move.w	d0,-0x7E08(a5)	| 03297A
+	move.w	d0,(ram_1001F8-A5_BASE,a5)	| 03297A
 	move.l	0xC(a6),(a6)	| 03297E
 loc_032982:
 	rts	| 032982
@@ -34844,11 +34844,11 @@ loc_032984:
 	addq.l	#0x4,a0	| 032986
 	jsr	(sub_0023D8).l	| 032988
 	move.w	(a3)+,d0	| 03298E
-	sub.w	d0,-0x7E08(a5)	| 032990
+	sub.w	d0,(ram_1001F8-A5_BASE,a5)	| 032990
 	move.w	(a3),d0	| 032994
-	cmp.w	-0x7E08(a5),d0	| 032996
+	cmp.w	(ram_1001F8-A5_BASE,a5),d0	| 032996
 	ble.w	loc_0329A6	| 03299A
-	move.w	d0,-0x7E08(a5)	| 03299E
+	move.w	d0,(ram_1001F8-A5_BASE,a5)	| 03299E
 	move.l	0xC(a6),(a6)	| 0329A2
 loc_0329A6:
 	rts	| 0329A6
@@ -34962,57 +34962,57 @@ dat_032C60:
 	dc.b	0x81,0x92,0x3B,0x7C,0xFF,0xFF,0x82,0x00,0x41,0xF9,0x00,0x04,0xCA,0x52,0x42,0x6D
 	dc.b	0x81,0xF8,0x4E,0xB8,0x23,0xD8,0x4E,0xB8,0x23,0x00,0x4E,0xB8,0x23,0x40,0x60,0x5A
 loc_032D70:
-	andi.b	#0xFB,-0x7E6E(a5)	| 032D70
-	clr.b	-0x7D7E(a5)	| 032D76
-	move.b	#0x0,0x2EDF(a5)	| 032D7A
-	move.b	#0x0,0x2FDF(a5)	| 032D80
-	move.b	#0x0,0x30DF(a5)	| 032D86
-	move.b	#0x0,0x31DF(a5)	| 032D8C
-	move.b	#0x0,0x32DF(a5)	| 032D92
-	move.b	#0x0,0x33DF(a5)	| 032D98
-	move.b	#0x0,0x34DF(a5)	| 032D9E
-	move.b	#0x0,0x35DF(a5)	| 032DA4
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 032D70
+	clr.b	(ram_100282-A5_BASE,a5)	| 032D76
+	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 032D7A
+	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 032D80
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 032D86
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 032D8C
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 032D92
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 032D98
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 032D9E
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 032DA4
 	jsr	(sub_002300).w	| 032DAA
 	jsr	(sub_002340).w	| 032DAE
 	move.l	#loc_032DC4,0xC(a6)	| 032DB2
-	move.l	#loc_002546,-0x7F70(a5)	| 032DBA
+	move.l	#loc_002546,(ram_100090-A5_BASE,a5)	| 032DBA
 	rts	| 032DC2
 loc_032DC4:
-	ori.b	#0x82,-0x7E6E(a5)	| 032DC4
-	clr.w	-0x7568(a5)	| 032DCA
-	clr.w	-0x7566(a5)	| 032DCE
-	clr.l	-0x755C(a5)	| 032DD2
-	clr.l	-0x7558(a5)	| 032DD6
+	ori.b	#0x82,(ram_100192-A5_BASE,a5)	| 032DC4
+	clr.w	(ram_100A98-A5_BASE,a5)	| 032DCA
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 032DCE
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 032DD2
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 032DD6
 	jsr	(sub_002860).w	| 032DDA
 	jsr	(sub_0334B4,pc)	| 032DDE
 	jsr	(sub_0334E6,pc)	| 032DE2
-	move.w	#0x2080,-0x7D7C(a5)	| 032DE6
-	move.w	#0x3980,-0x7D7A(a5)	| 032DEC
-	move.w	#0x64,-0x7D78(a5)	| 032DF2
-	move.w	#0x840,-0x7D72(a5)	| 032DF8
-	move.w	#0x1040,-0x7D70(a5)	| 032DFE
-	move.w	#0x20,-0x7D6E(a5)	| 032E04
-	move.b	#0x3,-0x7D7E(a5)	| 032E0A
-	move.b	#0x80,0x30DF(a5)	| 032E10
-	move.b	#0x80,0x31DF(a5)	| 032E16
-	move.b	#0x80,0x32DF(a5)	| 032E1C
-	move.b	#0x80,0x33DF(a5)	| 032E22
-	move.b	#0x80,0x34DF(a5)	| 032E28
-	move.b	#0x80,0x35DF(a5)	| 032E2E
-	move.l	#loc_0043EE,0x306C(a5)	| 032E34
-	move.l	#loc_0043EE,0x316C(a5)	| 032E3C
-	move.l	#loc_0043EE,0x326C(a5)	| 032E44
-	move.l	#loc_0043EE,0x336C(a5)	| 032E4C
-	move.l	#loc_0043EE,0x346C(a5)	| 032E54
-	move.l	#loc_0043EE,0x356C(a5)	| 032E5C
+	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 032DE6
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 032DEC
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 032DF2
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 032DF8
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 032DFE
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 032E04
+	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 032E0A
+	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 032E10
+	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 032E16
+	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 032E1C
+	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 032E22
+	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 032E28
+	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 032E2E
+	move.l	#loc_0043EE,(ram_10B06C-A5_BASE,a5)	| 032E34
+	move.l	#loc_0043EE,(ram_10B16C-A5_BASE,a5)	| 032E3C
+	move.l	#loc_0043EE,(ram_10B26C-A5_BASE,a5)	| 032E44
+	move.l	#loc_0043EE,(ram_10B36C-A5_BASE,a5)	| 032E4C
+	move.l	#loc_0043EE,(ram_10B46C-A5_BASE,a5)	| 032E54
+	move.l	#loc_0043EE,(ram_10B56C-A5_BASE,a5)	| 032E5C
 	lea.l	(loc_032F96,pc),a4	| 032E64
 	moveq	#0x0,d0	| 032E68
-	move.b	-0x7E62(a5),d0	| 032E6A
+	move.b	(ram_10019E-A5_BASE,a5),d0	| 032E6A
 	beq.b	loc_032E74	| 032E6E
 	addq.l	#0x2,a4	| 032E70
 	moveq	#0x0,d2	| 032E72
 loc_032E74:
-	lea.l	0x2E6C(a5),a1	| 032E74
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 032E74
 	move.w	#0x40,d0	| 032E78
 	moveq	#0x14,d1	| 032E7C
 	moveq	#0x0,d2	| 032E7E
@@ -35022,7 +35022,7 @@ loc_032E74:
 	move.l	#loc_00442E,(a1)	| 032E8C
 	jsr	(sub_00459A).w	| 032E92
 	move.w	#0xFFFC,0x60(a1)	| 032E96
-	lea.l	0x2F6C(a5),a1	| 032E9C
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 032E9C
 	move.w	#0x1840,d0	| 032EA0
 	moveq	#0x14,d1	| 032EA4
 	moveq	#0x0,d2	| 032EA6
@@ -35033,37 +35033,37 @@ loc_032E74:
 	jsr	(sub_00459A).w	| 032EBA
 	move.w	#0x4,0x60(a1)	| 032EBE
 	clr.w	0x1C(a1)	| 032EC4
-	move.b	#0x1,0x5854(a5)	| 032EC8
-	move.w	#0x3,0x5828(a5)	| 032ECE
-	move.w	#0x2,0x5822(a5)	| 032ED4
-	move.w	#0x0,0x581E(a5)	| 032EDA
-	move.l	#0x3C000,0x584C(a5)	| 032EE0
-	andi.b	#0x7F,-0x7E6E(a5)	| 032EE8
-	ori.b	#0x4,-0x7E6E(a5)	| 032EEE
-	move.l	#loc_032F22,-0x7F70(a5)	| 032EF4
+	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 032EC8
+	move.w	#0x3,(ram_10D828-A5_BASE,a5)	| 032ECE
+	move.w	#0x2,(ram_10D822-A5_BASE,a5)	| 032ED4
+	move.w	#0x0,(ram_10D81E-A5_BASE,a5)	| 032EDA
+	move.l	#0x3C000,(ram_10D84C-A5_BASE,a5)	| 032EE0
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 032EE8
+	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 032EEE
+	move.l	#loc_032F22,(ram_100090-A5_BASE,a5)	| 032EF4
 	move.w	#0x100,0x10(a6)	| 032EFC
-	tst.l	-0x7E56(a5)	| 032F02
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 032F02
 	bne.b	loc_032F0A	| 032F06
 	rts	| 032F08
 loc_032F0A:
-	move.l	#0xFFFB3333,0x2ECC(a5)	| 032F0A
-	move.l	#0x4CCCD,0x2FCC(a5)	| 032F12
+	move.l	#0xFFFB3333,(ram_10AECC-A5_BASE,a5)	| 032F0A
+	move.l	#0x4CCCD,(ram_10AFCC-A5_BASE,a5)	| 032F12
 	move.w	#0xD5,0x10(a6)	| 032F1A
 	rts	| 032F20
 loc_032F22:
 	subq.w	#0x1,0x10(a6)	| 032F22
 	bne.b	loc_032F50	| 032F26
-	clr.b	0x5854(a5)	| 032F28
+	clr.b	(ram_10D854-A5_BASE,a5)	| 032F28
 	move.l	#loc_032F50,(a6)	| 032F2C
 	lea.l	(loc_032F9A,pc),a0	| 032F32
 	move.w	#0x2000,d0	| 032F36
 	jsr	(sub_0028C2).w	| 032F3A
 	clr.w	0xBC(a1)	| 032F3E
-	move.b	#0x80,0x2EDF(a5)	| 032F42
-	move.b	#0x80,0x2FDF(a5)	| 032F48
+	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 032F42
+	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 032F48
 	rts	| 032F4E
 loc_032F50:
-	lea.l	0x2E6C(a5),a1	| 032F50
+	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 032F50
 	moveq	#0x7,d7	| 032F54
 loc_032F56:
 	move.w	d7,-(a7)	| 032F56
@@ -35072,20 +35072,20 @@ loc_032F56:
 	lea.l	0x100(a1),a1	| 032F5C
 	move.w	(a7)+,d7	| 032F60
 	dbra	d7,loc_032F56	| 032F62
-	btst.b	#0x4,-0x7FFF(a5)	| 032F66
+	btst.b	#0x4,(ram_100001-A5_BASE,a5)	| 032F66
 	bne.b	loc_032F70	| 032F6C
 	rts	| 032F6E
 loc_032F70:
-	btst.b	#0x7,-0x7E2B(a5)	| 032F70
+	btst.b	#0x7,(ram_1001D5-A5_BASE,a5)	| 032F70
 	bne.b	loc_032F8C	| 032F76
-	btst.b	#0x6,-0x7E2B(a5)	| 032F78
+	btst.b	#0x6,(ram_1001D5-A5_BASE,a5)	| 032F78
 	bne.b	loc_032F82	| 032F7E
 	rts	| 032F80
 loc_032F82:
-	move.l	#loc_0336B0,-0x7F70(a5)	| 032F82
+	move.l	#loc_0336B0,(ram_100090-A5_BASE,a5)	| 032F82
 	rts	| 032F8A
 loc_032F8C:
-	move.l	#loc_033518,-0x7F70(a5)	| 032F8C
+	move.l	#loc_033518,(ram_100090-A5_BASE,a5)	| 032F8C
 	rts	| 032F94
 loc_032F96:
 	btst.l	d7,(a0)	| 032F96
@@ -35107,7 +35107,7 @@ loc_032F9A:
 	lea.l	(dat_04C90A).l,a0	| 032FDC
 loc_032FE2:
 	moveq	#0x0,d0	| 032FE2
-	move.b	-0x7E62(a5),d0	| 032FE4
+	move.b	(ram_10019E-A5_BASE,a5),d0	| 032FE4
 	add.w	d0,d0	| 032FE8
 	add.w	d0,d0	| 032FEA
 	movea.l	(a0,d0.w),a4	| 032FEC
@@ -35121,7 +35121,7 @@ loc_032FF2:
 	move.w	(a4)+,0x50(a1)	| 033006
 	move.w	(a4)+,0x54(a1)	| 03300A
 	move.w	(a4)+,d0	| 03300E
-	tst.l	-0x7E56(a5)	| 033010
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 033010
 	beq.b	loc_03301A	| 033014
 	move.w	d0,0xB0(a1)	| 033016
 loc_03301A:
@@ -35171,7 +35171,7 @@ loc_0330A6:
 	move.l	#loc_0330D2,(a6)	| 0330AE
 	move.l	#0x0,0x98(a6)	| 0330B4
 	move.l	#0x40000,0xBC(a6)	| 0330BC
-	tst.l	-0x7E56(a5)	| 0330C4
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 0330C4
 	beq.b	loc_0330D2	| 0330C8
 	move.l	#0x4CCCD,0xBC(a6)	| 0330CA
 loc_0330D2:
@@ -35194,7 +35194,7 @@ loc_0330D2:
 	jsr	(sub_0028C2).w	| 033110
 	move.l	#loc_03312C,(a6)	| 033114
 	move.w	#0x1E,0xB0(a6)	| 03311A
-	tst.l	-0x7E56(a5)	| 033120
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 033120
 	beq.b	loc_03312C	| 033124
 	move.w	#0x19,0xB0(a6)	| 033126
 loc_03312C:
@@ -35237,30 +35237,30 @@ dat_033276:
 	dc.b	0x4E,0xB8,0x44,0xCA,0x30,0x3C,0x00,0x44,0x72,0x14,0x74,0x00,0x4E,0xB8,0x45,0xB4
 	dc.b	0x42,0xA9,0x00,0x5C,0x42,0xA9,0x00,0x60,0x4E,0xF8,0x29,0x2C
 loc_0332A2:
-	andi.b	#0xFB,-0x7E6E(a5)	| 0332A2
-	clr.b	-0x7D7E(a5)	| 0332A8
-	move.b	#0x0,0x2EDF(a5)	| 0332AC
-	move.b	#0x0,0x2FDF(a5)	| 0332B2
-	move.b	#0x0,0x30DF(a5)	| 0332B8
-	move.b	#0x0,0x31DF(a5)	| 0332BE
-	move.b	#0x0,0x32DF(a5)	| 0332C4
-	move.b	#0x0,0x33DF(a5)	| 0332CA
-	move.b	#0x0,0x34DF(a5)	| 0332D0
-	move.b	#0x0,0x35DF(a5)	| 0332D6
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 0332A2
+	clr.b	(ram_100282-A5_BASE,a5)	| 0332A8
+	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 0332AC
+	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 0332B2
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 0332B8
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 0332BE
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 0332C4
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 0332CA
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 0332D0
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0332D6
 	jsr	(sub_002300).w	| 0332DC
 	jsr	(sub_002340).w	| 0332E0
 	move.l	#loc_0332F6,0xC(a6)	| 0332E4
-	move.l	#loc_002546,-0x7F70(a5)	| 0332EC
+	move.l	#loc_002546,(ram_100090-A5_BASE,a5)	| 0332EC
 	rts	| 0332F4
 loc_0332F6:
-	ori.b	#0x82,-0x7E6E(a5)	| 0332F6
+	ori.b	#0x82,(ram_100192-A5_BASE,a5)	| 0332F6
 	move.w	#0x401,d0	| 0332FC
 	jsr	(sub_00263C).w	| 033300
 	move.w	#0x101,d0	| 033304
 	jsr	(sub_00263C).w	| 033308
-	tst.b	0x7D8D(a5)	| 03330C
+	tst.b	(ram_10FD8D-A5_BASE,a5)	| 03330C
 	bne.b	loc_033330	| 033310
-	tst.b	-0x7E61(a5)	| 033312
+	tst.b	(ram_10019F-A5_BASE,a5)	| 033312
 	beq.b	loc_033320	| 033316
 	tst.b	(0xD00046).l	| 033318
 	bne.b	loc_033330	| 03331E
@@ -35270,33 +35270,33 @@ loc_033320:
 	move.w	#0x107,d0	| 033328
 	jsr	(sub_00263C).w	| 03332C
 loc_033330:
-	clr.w	-0x7568(a5)	| 033330
-	clr.w	-0x7566(a5)	| 033334
-	clr.l	-0x755C(a5)	| 033338
-	clr.l	-0x7558(a5)	| 03333C
+	clr.w	(ram_100A98-A5_BASE,a5)	| 033330
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 033334
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 033338
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 03333C
 	jsr	(sub_002860).w	| 033340
 	jsr	(sub_0334B4,pc)	| 033344
 	jsr	(sub_0334E6,pc)	| 033348
-	move.w	#0x2080,-0x7D7C(a5)	| 03334C
-	move.w	#0x3980,-0x7D7A(a5)	| 033352
-	move.w	#0x64,-0x7D78(a5)	| 033358
-	move.w	#0x840,-0x7D72(a5)	| 03335E
-	move.w	#0x1040,-0x7D70(a5)	| 033364
-	move.w	#0x20,-0x7D6E(a5)	| 03336A
-	move.b	#0x3,-0x7D7E(a5)	| 033370
-	move.b	#0x80,0x30DF(a5)	| 033376
-	move.b	#0x80,0x31DF(a5)	| 03337C
-	move.b	#0x80,0x32DF(a5)	| 033382
-	move.b	#0x80,0x33DF(a5)	| 033388
-	move.b	#0x80,0x34DF(a5)	| 03338E
-	move.b	#0x80,0x35DF(a5)	| 033394
-	move.l	#loc_0043EE,0x306C(a5)	| 03339A
-	move.l	#loc_0043EE,0x316C(a5)	| 0333A2
-	move.l	#loc_0043EE,0x326C(a5)	| 0333AA
-	move.l	#loc_0043EE,0x336C(a5)	| 0333B2
-	move.l	#loc_0043EE,0x346C(a5)	| 0333BA
-	move.l	#loc_0043EE,0x356C(a5)	| 0333C2
-	lea.l	0x2F6C(a5),a1	| 0333CA
+	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 03334C
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 033352
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 033358
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 03335E
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 033364
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 03336A
+	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 033370
+	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 033376
+	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 03337C
+	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 033382
+	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 033388
+	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 03338E
+	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 033394
+	move.l	#loc_0043EE,(ram_10B06C-A5_BASE,a5)	| 03339A
+	move.l	#loc_0043EE,(ram_10B16C-A5_BASE,a5)	| 0333A2
+	move.l	#loc_0043EE,(ram_10B26C-A5_BASE,a5)	| 0333AA
+	move.l	#loc_0043EE,(ram_10B36C-A5_BASE,a5)	| 0333B2
+	move.l	#loc_0043EE,(ram_10B46C-A5_BASE,a5)	| 0333BA
+	move.l	#loc_0043EE,(ram_10B56C-A5_BASE,a5)	| 0333C2
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 0333CA
 	move.w	#0x40,d0	| 0333CE
 	move.b	#0x20,d1	| 0333D2
 	move.w	#0xC,d2	| 0333D6
@@ -35311,18 +35311,18 @@ loc_033330:
 	move.w	#0xFFFF,0xBC(a1)	| 0333F6
 	jsr	(sub_0334B4,pc)	| 0333FC
 	nop	| 033400
-	move.l	#loc_033420,-0x7F70(a5)	| 033402
+	move.l	#loc_033420,(ram_100090-A5_BASE,a5)	| 033402
 	move.w	#0x32,d0	| 03340A
 	jsr	(sub_00263C).w	| 03340E
-	andi.b	#0x7F,-0x7E6E(a5)	| 033412
-	ori.b	#0x4,-0x7E6E(a5)	| 033418
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 033412
+	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 033418
 	rts	| 03341E
 loc_033420:
 	lea.l	(dat_04CB7E).l,a0	| 033420
 	jsr	(sub_002706).w	| 033426
 	moveq	#0x0,d1	| 03342A
 	move.b	(BIOS_SELECT_TIMER).l,d1	| 03342C
-	move.b	#0x0,-0x74B0(a5)	| 033432
+	move.b	#0x0,(ram_100B50-A5_BASE,a5)	| 033432
 	jsr	(sub_002212).l	| 033438
 	rts	| 03343E
 loc_033440:
@@ -35335,7 +35335,7 @@ loc_033440:
 	move.l	#loc_03346C,(a6)	| 033466
 loc_03346C:
 	subq.w	#0x2,0x54(a6)	| 03346C
-	tst.l	-0x7E56(a5)	| 033470
+	tst.l	(ram_1001AA-A5_BASE,a5)	| 033470
 	beq.b	loc_03347E	| 033474
 	subi.l	#0x6666,0x54(a6)	| 033476
 loc_03347E:
@@ -35356,17 +35356,17 @@ sub_0334B4:
 	lea.l	(dat_04CA12).l,a0	| 0334B4
 	jsr	(sub_002796).l	| 0334BA
 	lea.l	(dat_04CAF4).l,a0	| 0334C0
-	cmpi.b	#0x1,-0x7E62(a5)	| 0334C6
+	cmpi.b	#0x1,(ram_10019E-A5_BASE,a5)	| 0334C6
 	bne.b	loc_0334E0	| 0334CC
 	lea.l	(dat_04CB10).l,a0	| 0334CE
-	tst.b	-0x7E61(a5)	| 0334D4
+	tst.b	(ram_10019F-A5_BASE,a5)	| 0334D4
 	beq.b	loc_0334E0	| 0334D8
 	lea.l	(dat_04CB40).l,a0	| 0334DA
 loc_0334E0:
 	jsr	(sub_002706).w	| 0334E0
 	rts	| 0334E4
 sub_0334E6:
-	btst.b	#0x7,-0x7FFF(a5)	| 0334E6
+	btst.b	#0x7,(ram_100001-A5_BASE,a5)	| 0334E6
 	bne.b	loc_0334F0	| 0334EC
 	rts	| 0334EE
 loc_0334F0:
@@ -35384,15 +35384,15 @@ loc_033508:
 	rts	| 033516
 loc_033518:
 	jsr	(sub_002300).w	| 033518
-	clr.b	-0x7E5E(a5)	| 03351C
-	clr.b	0x5854(a5)	| 033520
-	move.b	#0x80,0x2EDF(a5)	| 033524
-	move.b	#0x80,0x2FDF(a5)	| 03352A
-	andi.b	#0xFB,-0x7E6E(a5)	| 033530
+	clr.b	(ram_1001A2-A5_BASE,a5)	| 03351C
+	clr.b	(ram_10D854-A5_BASE,a5)	| 033520
+	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 033524
+	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 03352A
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 033530
 loc_033536:
 	lea.l	(dat_04CBEC).l,a0	| 033536
 	jsr	(sub_002706).w	| 03353C
-	move.l	#loc_033548,-0x7F70(a5)	| 033540
+	move.l	#loc_033548,(ram_100090-A5_BASE,a5)	| 033540
 loc_033548:
 	bsr.w	sub_033634	| 033548
 	beq.w	loc_033620	| 03354C
@@ -35407,7 +35407,7 @@ loc_033548:
 	lea.l	(dat_04CD5F).l,a0	| 03357A
 	jsr	(sub_002706).w	| 033580
 	move.w	#0x3C,0xB0(a6)	| 033584
-	move.l	#loc_033592,-0x7F70(a5)	| 03358A
+	move.l	#loc_033592,(ram_100090-A5_BASE,a5)	| 03358A
 loc_033592:
 	subq.w	#0x1,0xB0(a6)	| 033592
 	bne.w	loc_033620	| 033596
@@ -35415,7 +35415,7 @@ loc_033592:
 loc_03359C:
 	lea.l	(dat_04CCC3).l,a0	| 03359C
 	jsr	(sub_002706).w	| 0335A2
-	move.l	#loc_0335AE,-0x7F70(a5)	| 0335A6
+	move.l	#loc_0335AE,(ram_100090-A5_BASE,a5)	| 0335A6
 loc_0335AE:
 	bsr.w	sub_033634	| 0335AE
 	beq.b	loc_033620	| 0335B2
@@ -35430,7 +35430,7 @@ loc_0335AE:
 	lea.l	(dat_04CD5F).l,a0	| 0335E0
 	jsr	(sub_002706).w	| 0335E6
 	move.w	#0x3C,0xB0(a6)	| 0335EA
-	move.l	#loc_0335F8,-0x7F70(a5)	| 0335F0
+	move.l	#loc_0335F8,(ram_100090-A5_BASE,a5)	| 0335F0
 loc_0335F8:
 	subq.w	#0x1,0xB0(a6)	| 0335F8
 	bne.b	loc_033620	| 0335FC
@@ -35439,17 +35439,17 @@ loc_033600:
 	lea.l	(dat_04CDFF).l,a0	| 033600
 	jsr	(sub_002706).w	| 033606
 	move.w	#0x3C,0xB0(a6)	| 03360A
-	move.l	#loc_033618,-0x7F70(a5)	| 033610
+	move.l	#loc_033618,(ram_100090-A5_BASE,a5)	| 033610
 loc_033618:
 	subq.w	#0x1,0xB0(a6)	| 033618
 	bne.b	loc_033620	| 03361C
 	bra.b	loc_03362A	| 03361E
 loc_033620:
-	btst.b	#0x7,-0x7E2B(a5)	| 033620
+	btst.b	#0x7,(ram_1001D5-A5_BASE,a5)	| 033620
 	bne.b	loc_03362A	| 033626
 	rts	| 033628
 loc_03362A:
-	move.l	#SYSTEM_RETURN,-0x7F70(a5)	| 03362A
+	move.l	#SYSTEM_RETURN,(ram_100090-A5_BASE,a5)	| 03362A
 	rts	| 033632
 sub_033634:
 	move.b	(REG_STATUS_B).l,d0	| 033634
@@ -35469,7 +35469,7 @@ loc_03364E:
 loc_033666:
 	lea.l	(dat_04CDD7).l,a0	| 033666
 	jsr	(sub_002706).w	| 03366C
-	btst.b	#0x4,-0x7E2B(a5)	| 033670
+	btst.b	#0x4,(ram_1001D5-A5_BASE,a5)	| 033670
 	beq.w	loc_03367E	| 033676
 	moveq	#0x1,d0	| 03367A
 	rts	| 03367C
@@ -35477,7 +35477,7 @@ loc_03367E:
 	moveq	#0x0,d0	| 03367E
 	rts	| 033680
 sub_033682:
-	ori.b	#0x80,-0x7E6E(a5)	| 033682
+	ori.b	#0x80,(ram_100192-A5_BASE,a5)	| 033682
 	lea.l	(a0),a2	| 033688
 	lea.l	(a1),a3	| 03368A
 	move.l	#loc_01FFFC,d0	| 03368C
@@ -35487,56 +35487,56 @@ loc_033692:
 	bne.b	loc_0336A6	| 033696
 	subq.l	#0x1,d0	| 033698
 	bne.b	loc_033692	| 03369A
-	andi.b	#0x7F,-0x7E6E(a5)	| 03369C
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 03369C
 	moveq	#0x1,d0	| 0336A2
 	rts	| 0336A4
 loc_0336A6:
-	andi.b	#0x7F,-0x7E6E(a5)	| 0336A6
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 0336A6
 	moveq	#0x0,d0	| 0336AC
 	rts	| 0336AE
 loc_0336B0:
-	ori.b	#0x80,-0x7E6E(a5)	| 0336B0
+	ori.b	#0x80,(ram_100192-A5_BASE,a5)	| 0336B0
 	jsr	(sub_002300).w	| 0336B6
 	jsr	(sub_002340).w	| 0336BA
 	jsr	(sub_002860).w	| 0336BE
-	clr.b	0x2EDF(a5)	| 0336C2
-	clr.b	0x30DF(a5)	| 0336C6
-	clr.b	0x31DF(a5)	| 0336CA
-	clr.b	0x32DF(a5)	| 0336CE
-	clr.b	0x33DF(a5)	| 0336D2
-	clr.b	0x34DF(a5)	| 0336D6
-	clr.b	0x35DF(a5)	| 0336DA
-	lea.l	0x2F6C(a5),a1	| 0336DE
+	clr.b	(ram_10AEDF-A5_BASE,a5)	| 0336C2
+	clr.b	(ram_10B0DF-A5_BASE,a5)	| 0336C6
+	clr.b	(ram_10B1DF-A5_BASE,a5)	| 0336CA
+	clr.b	(ram_10B2DF-A5_BASE,a5)	| 0336CE
+	clr.b	(ram_10B3DF-A5_BASE,a5)	| 0336D2
+	clr.b	(ram_10B4DF-A5_BASE,a5)	| 0336D6
+	clr.b	(ram_10B5DF-A5_BASE,a5)	| 0336DA
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 0336DE
 	move.w	#0x40,d0	| 0336E2
 	move.b	#0x14,d1	| 0336E6
 	move.w	#0xC,d2	| 0336EA
 	jsr	(sub_0044CA).w	| 0336EE
-	move.w	#0x2080,-0x7D7C(a5)	| 0336F2
-	move.w	#0x3980,-0x7D7A(a5)	| 0336F8
-	move.w	#0x64,-0x7D78(a5)	| 0336FE
-	move.w	#0x840,-0x7D72(a5)	| 033704
-	move.w	#0x1040,-0x7D70(a5)	| 03370A
-	move.w	#0x20,-0x7D6E(a5)	| 033710
-	move.b	#0x3,-0x7D7E(a5)	| 033716
+	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 0336F2
+	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 0336F8
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 0336FE
+	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 033704
+	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 03370A
+	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 033710
+	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 033716
 	lea.l	(loc_0337AC,pc),a0	| 03371C
 	move.w	#0x2000,d0	| 033720
 	jsr	(sub_0028C2).w	| 033724
-	clr.w	-0x7568(a5)	| 033728
-	clr.w	-0x7566(a5)	| 03372C
-	clr.l	-0x755C(a5)	| 033730
-	clr.l	-0x7558(a5)	| 033734
-	clr.w	0x584C(a5)	| 033738
-	clr.b	0x5854(a5)	| 03373C
+	clr.w	(ram_100A98-A5_BASE,a5)	| 033728
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 03372C
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 033730
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 033734
+	clr.w	(ram_10D84C-A5_BASE,a5)	| 033738
+	clr.b	(ram_10D854-A5_BASE,a5)	| 03373C
 	lea.l	(dat_04CB87).l,a0	| 033740
 	jsr	(sub_002706).w	| 033746
-	move.l	#loc_033764,-0x7F70(a5)	| 03374A
-	andi.b	#0x7F,-0x7E6E(a5)	| 033752
-	ori.b	#0x4,-0x7E6E(a5)	| 033758
+	move.l	#loc_033764,(ram_100090-A5_BASE,a5)	| 03374A
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 033752
+	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 033758
 	clr.w	0x10(a6)	| 03375E
 	rts	| 033762
 loc_033764:
 	move.w	#0x786,(0x401FFE).l	| 033764
-	move.b	-0x7E20(a5),d0	| 03376C
+	move.b	(ram_1001E0-A5_BASE,a5),d0	| 03376C
 	andi.b	#0x30,d0	| 033770
 	beq.b	loc_0337AA	| 033774
 	addq.w	#0x1,0x10(a6)	| 033776
@@ -35545,7 +35545,7 @@ loc_033764:
 	subq.w	#0x2,0x10(a6)	| 033780
 loc_033784:
 	andi.w	#0xFF,0x10(a6)	| 033784
-	lea.l	0x2F6C(a5),a1	| 03378A
+	lea.l	(ram_10AF6C-A5_BASE,a5),a1	| 03378A
 	moveq	#0x0,d0	| 03378E
 	moveq	#0x14,d1	| 033790
 	moveq	#0x0,d2	| 033792
@@ -35569,16 +35569,16 @@ loc_0337AC:
 	move.l	a6,0x94(a1)	| 0337D6
 	move.l	#loc_0337E0,(a6)	| 0337DA
 loc_0337E0:
-	move.b	-0x7E21(a5),d0	| 0337E0
+	move.b	(ram_1001DF-A5_BASE,a5),d0	| 0337E0
 	jsr	(sub_002384).w	| 0337E4
-	add.w	d0,-0x7568(a5)	| 0337E8
-	add.w	d1,-0x7566(a5)	| 0337EC
+	add.w	d0,(ram_100A98-A5_BASE,a5)	| 0337E8
+	add.w	d1,(ram_100A9A-A5_BASE,a5)	| 0337EC
 	jsr	(sub_002C74).w	| 0337F0
-	move.b	-0x7E2B(a5),d4	| 0337F4
+	move.b	(ram_1001D5-A5_BASE,a5),d4	| 0337F4
 	btst.b	#0x4,d4	| 0337F8
 	beq.b	loc_033828	| 0337FC
 	clr.w	0x74(a6)	| 0337FE
-	move.b	-0x7E16(a5),d5	| 033802
+	move.b	(ram_1001EA-A5_BASE,a5),d5	| 033802
 	move.w	d5,ccr	| 033806
 	bvc.b	loc_033816	| 033808
 	subq.w	#0x1,0x72(a6)	| 03380A
@@ -35596,7 +35596,7 @@ loc_033828:
 	jsr	(sub_002C74).w	| 033828
 	btst.b	#0x5,d4	| 03382C
 	beq.b	loc_033858	| 033830
-	move.b	-0x7E16(a5),d5	| 033832
+	move.b	(ram_1001EA-A5_BASE,a5),d5	| 033832
 	move.w	d5,ccr	| 033836
 	bvc.b	loc_033846	| 033838
 	subq.w	#0x1,0x74(a6)	| 03383A
@@ -35616,7 +35616,7 @@ loc_033858:
 	clr.b	0x78(a6)	| 03385E
 	jsr	(sub_002B34).w	| 033862
 loc_033866:
-	btst.b	#0x6,-0x7E21(a5)	| 033866
+	btst.b	#0x6,(ram_1001DF-A5_BASE,a5)	| 033866
 	beq.b	loc_033872	| 03386C
 	jsr	(sub_002B34).w	| 03386E
 loc_033872:
@@ -35653,7 +35653,7 @@ loc_0338AE:
 	move.l	#loc_0338F6,(a6)	| 0338F0
 loc_0338F6:
 	movea.l	0x94(a6),a4	| 0338F6
-	btst.b	#0x7,-0x7E20(a5)	| 0338FA
+	btst.b	#0x7,(ram_1001E0-A5_BASE,a5)	| 0338FA
 	beq.b	loc_03391E	| 033900
 	move.w	0x50(a4),0x50(a6)	| 033902
 	move.w	0x54(a4),0x54(a6)	| 033908
@@ -35661,14 +35661,14 @@ loc_0338F6:
 	move.w	0x54(a4),0xBA(a6)	| 033914
 	clr.w	0xBC(a6)	| 03391A
 loc_03391E:
-	move.b	-0x7E2B(a5),d4	| 03391E
+	move.b	(ram_1001D5-A5_BASE,a5),d4	| 03391E
 	btst.b	#0x7,d4	| 033922
 	beq.b	loc_03392E	| 033926
 	eori.w	#0x1,0xBC(a6)	| 033928
 loc_03392E:
-	move.b	-0x7E2C(a5),d0	| 03392E
+	move.b	(ram_1001D4-A5_BASE,a5),d0	| 03392E
 	jsr	(sub_002384).w	| 033932
-	move.b	-0x7E16(a5),d2	| 033936
+	move.b	(ram_1001EA-A5_BASE,a5),d2	| 033936
 	move.w	d2,ccr	| 03393A
 	bvc.b	loc_033942	| 03393C
 	add.w	d0,d0	| 03393E
@@ -35775,53 +35775,53 @@ loc_0339E2:
 	move.w	0x9A(a6),0x54(a6)	| 033AAE
 	rts	| 033AB4
 loc_033AB6:
-	andi.b	#0xFB,-0x7E6E(a5)	| 033AB6
-	clr.b	-0x7D7E(a5)	| 033ABC
-	ori.b	#0x2,-0x7E6E(a5)	| 033AC0
-	move.b	#0x0,0x2EDF(a5)	| 033AC6
-	move.b	#0x0,0x2FDF(a5)	| 033ACC
-	move.b	#0x0,0x30DF(a5)	| 033AD2
-	move.b	#0x0,0x31DF(a5)	| 033AD8
-	move.b	#0x0,0x32DF(a5)	| 033ADE
-	move.b	#0x0,0x33DF(a5)	| 033AE4
-	move.b	#0x0,0x34DF(a5)	| 033AEA
-	move.b	#0x0,0x35DF(a5)	| 033AF0
+	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 033AB6
+	clr.b	(ram_100282-A5_BASE,a5)	| 033ABC
+	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 033AC0
+	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 033AC6
+	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 033ACC
+	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 033AD2
+	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 033AD8
+	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 033ADE
+	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 033AE4
+	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 033AEA
+	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 033AF0
 	jsr	(sub_002300).w	| 033AF6
 	jsr	(sub_002340).w	| 033AFA
 	move.l	#loc_033B10,0xC(a6)	| 033AFE
-	move.l	#loc_002546,-0x7F70(a5)	| 033B06
+	move.l	#loc_002546,(ram_100090-A5_BASE,a5)	| 033B06
 	rts	| 033B0E
 loc_033B10:
-	clr.w	-0x7568(a5)	| 033B10
-	clr.w	-0x7566(a5)	| 033B14
-	clr.l	-0x755C(a5)	| 033B18
-	clr.l	-0x7558(a5)	| 033B1C
-	ori.b	#0x80,-0x7E6E(a5)	| 033B20
+	clr.w	(ram_100A98-A5_BASE,a5)	| 033B10
+	clr.w	(ram_100A9A-A5_BASE,a5)	| 033B14
+	clr.l	(ram_100AA4-A5_BASE,a5)	| 033B18
+	clr.l	(ram_100AA8-A5_BASE,a5)	| 033B1C
+	ori.b	#0x80,(ram_100192-A5_BASE,a5)	| 033B20
 	jsr	(sub_002860).w	| 033B26
-	clr.b	0x5854(a5)	| 033B2A
-	move.w	#0x1,0x5822(a5)	| 033B2E
-	move.b	#0x80,0x2EDF(a5)	| 033B34
-	move.b	#0x80,0x2FDF(a5)	| 033B3A
+	clr.b	(ram_10D854-A5_BASE,a5)	| 033B2A
+	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 033B2E
+	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 033B34
+	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 033B3A
 loc_033B40:
-	move.b	#0x80,0x30DF(a5)	| 033B40
-	move.b	#0x80,0x31DF(a5)	| 033B46
-	move.b	#0x80,0x32DF(a5)	| 033B4C
-	move.b	#0x80,0x33DF(a5)	| 033B52
-	move.b	#0x80,0x34DF(a5)	| 033B58
-	move.b	#0x80,0x35DF(a5)	| 033B5E
-	andi.b	#0x7F,-0x7E6E(a5)	| 033B64
-	ori.b	#0x4,-0x7E6E(a5)	| 033B6A
+	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 033B40
+	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 033B46
+	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 033B4C
+	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 033B52
+	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 033B58
+	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 033B5E
+	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 033B64
+	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 033B6A
 	jsr	(sub_033B80,pc)	| 033B70
 	nop	| 033B74
-	move.l	#loc_033B7E,-0x7F70(a5)	| 033B76
+	move.l	#loc_033B7E,(ram_100090-A5_BASE,a5)	| 033B76
 loc_033B7E:
 	rts	| 033B7E
 sub_033B80:
 	clr.w	(0x401FFE).l	| 033B80
-	move.w	#0x1080,-0x7D7C(a5)	| 033B86
-	move.w	#0x2980,-0x7D7A(a5)	| 033B8C
-	move.w	#0x64,-0x7D78(a5)	| 033B92
-	move.b	#0x1,-0x7D7E(a5)	| 033B98
+	move.w	#0x1080,(ram_100284-A5_BASE,a5)	| 033B86
+	move.w	#0x2980,(ram_100286-A5_BASE,a5)	| 033B8C
+	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 033B92
+	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 033B98
 	lea.l	(dat_033BB8,pc),a0	| 033B9E
 	nop	| 033BA2
 	move.w	#0x2000,d0	| 033BA4
@@ -36047,7 +36047,7 @@ dat_033BB8:
 	dc.b	0xE3,0x28,0x20,0x6E,0x00,0x94,0x00,0x28,0x00,0x20,0x00,0xB7,0x4E,0xF8,0x29,0x2C
 	dc.b	0x0A,0x2E,0x00,0x01,0x00,0xB0,0x67,0x00,0xE3,0x10,0x60,0x00,0xE3,0x3C
 sub_0345B2:
-	lea.l	-0x7FFC(a5),a0	| 0345B2
+	lea.l	(ram_100004-A5_BASE,a5),a0	| 0345B2
 	lea.l	(dat_0345E4,pc),a1	| 0345B6
 	move.l	(a1)+,(a0)+	| 0345BA
 	move.l	(a1)+,(a0)+	| 0345BC
@@ -36079,8 +36079,8 @@ dat_0345E4:
 	.ascii	"CUFO "
 	dc.b	0x00,0x00,0x01,0x10,0x43,0x41,0x4E,0x20
 sub_034634:
-	lea.l	-0x7FFC(a5),a4	| 034634
-	lea.l	-0x7FFC(a5),a0	| 034638
+	lea.l	(ram_100004-A5_BASE,a5),a4	| 034634
+	lea.l	(ram_100004-A5_BASE,a5),a0	| 034638
 	tst.b	0x8D(a6)	| 03463C
 	beq.b	loc_034646	| 034640
 	lea.l	0xE(a4),a4	| 034642
@@ -36114,8 +36114,8 @@ loc_034668:
 	move.w	d7,d1	| 0346A2
 	rts	| 0346A4
 sub_0346A6:
-	lea.l	-0x7FFC(a5),a4	| 0346A6
-	lea.l	-0x7FFC(a5),a0	| 0346AA
+	lea.l	(ram_100004-A5_BASE,a5),a4	| 0346A6
+	lea.l	(ram_100004-A5_BASE,a5),a0	| 0346AA
 	tst.b	0x8D(a6)	| 0346AE
 	beq.b	loc_0346B8	| 0346B2
 	lea.l	0xE(a4),a4	| 0346B4
@@ -36129,14 +36129,14 @@ loc_0346BA:
 loc_0346C4:
 	rts	| 0346C4
 sub_0346C6:
-	lea.l	-0x7FFC(a5),a4	| 0346C6
-	move.b	-0x7E2B(a5),d6	| 0346CA
-	lea.l	-0x7E4E(a5),a3	| 0346CE
+	lea.l	(ram_100004-A5_BASE,a5),a4	| 0346C6
+	move.b	(ram_1001D5-A5_BASE,a5),d6	| 0346CA
+	lea.l	(ram_1001B2-A5_BASE,a5),a3	| 0346CE
 	tst.b	0x8D(a6)	| 0346D2
 	beq.b	loc_0346E4	| 0346D6
 	lea.l	0xE(a4),a4	| 0346D8
-	move.b	-0x7E20(a5),d6	| 0346DC
-	lea.l	-0x7E4A(a5),a3	| 0346E0
+	move.b	(ram_1001E0-A5_BASE,a5),d6	| 0346DC
+	lea.l	(ram_1001B6-A5_BASE,a5),a3	| 0346E0
 loc_0346E4:
 	subq.w	#0x1,0x5C(a4)	| 0346E4
 	bmi.w	loc_034752	| 0346E8
@@ -36208,7 +36208,7 @@ loc_0347A4:
 	lea.l	0x56(a4),a0	| 0347B0
 	move.b	#0xFF,0x3(a0)	| 0347B4
 	bsr.w	sub_034856	| 0347BA
-	move.w	-0x7E68(a5),d0	| 0347BE
+	move.w	(ram_100198-A5_BASE,a5),d0	| 0347BE
 	andi.w	#0x6,d0	| 0347C2
 	bne.b	loc_0347E2	| 0347C6
 	move.w	0x52(a4),d0	| 0347C8
@@ -36239,7 +36239,7 @@ loc_03480E:
 	moveq	#0x1,d0	| 034812
 	rts	| 034814
 sub_034816:
-	lea.l	-0x7FFC(a5),a0	| 034816
+	lea.l	(ram_100004-A5_BASE,a5),a0	| 034816
 	moveq	#0x9,d2	| 03481A
 	sub.w	d1,d2	| 03481C
 	lsl.w	#0x3,d2	| 03481E
@@ -36303,37 +36303,37 @@ dat_0348B0:
 	.ascii	"CUFO "
 	dc.b	0xF0,0x00,0x01,0x10,0x43,0x41,0x4E,0x20
 sub_034902:
-	btst.b	#0x1,-0x7FFF(a5)	| 034902
+	btst.b	#0x1,(ram_100001-A5_BASE,a5)	| 034902
 	bne.w	loc_034918	| 034908
-	tst.b	0x6258(a5)	| 03490C
+	tst.b	(ram_10E258-A5_BASE,a5)	| 03490C
 	bmi.w	loc_034B16	| 034910
 	bra.w	loc_034B20	| 034914
 loc_034918:
-	tst.b	0x6258(a5)	| 034918
+	tst.b	(ram_10E258-A5_BASE,a5)	| 034918
 	bmi.w	loc_034954	| 03491C
 	clr.w	(REG_VRAMMOD).l	| 034920
-	move.w	#0x6,0x622C(a5)	| 034926
-	move.w	#0x6,0x622E(a5)	| 03492C
-	move.b	#0x0,0x6236(a5)	| 034932
+	move.w	#0x6,(ram_10E22C-A5_BASE,a5)	| 034926
+	move.w	#0x6,(ram_10E22E-A5_BASE,a5)	| 03492C
+	move.b	#0x0,(ram_10E236-A5_BASE,a5)	| 034932
 	jsr	(sub_034F9C,pc)	| 034938
 	nop	| 03493C
 	jsr	(sub_034D80,pc)	| 03493E
 	nop	| 034942
-	clr.w	0x6230(a5)	| 034944
+	clr.w	(ram_10E230-A5_BASE,a5)	| 034944
 	jsr	(sub_03507E,pc)	| 034948
 	nop	| 03494C
-	ori.b	#0x80,0x6258(a5)	| 03494E
+	ori.b	#0x80,(ram_10E258-A5_BASE,a5)	| 03494E
 loc_034954:
 	clr.w	(REG_VRAMMOD).l	| 034954
 	lea.l	(dat_034B3C,pc),a0	| 03495A
 	btst.b	#0x1,(REG_STATUS_B).l	| 03495E
 	bne.w	loc_034976	| 034966
 	lea.l	(dat_034CA0,pc),a0	| 03496A
-	move.w	0x622C(a5),d6	| 03496E
-	move.w	0x622E(a5),d7	| 034972
+	move.w	(ram_10E22C-A5_BASE,a5),d6	| 03496E
+	move.w	(ram_10E22E-A5_BASE,a5),d7	| 034972
 loc_034976:
 	moveq	#0x0,d0	| 034976
-	move.b	-0x7E2C(a5),d0	| 034978
+	move.b	(ram_1001D4-A5_BASE,a5),d0	| 034978
 	andi.b	#0xF,d0	| 03497C
 	add.w	d0,d0	| 034980
 	add.w	d0,d0	| 034982
@@ -36341,7 +36341,7 @@ loc_034976:
 	jsr	(a0)	| 034988
 	btst.b	#0x1,(REG_STATUS_B).l	| 03498A
 	beq.w	loc_034A46	| 034992
-	btst.b	#0x4,-0x7E2B(a5)	| 034996
+	btst.b	#0x4,(ram_1001D5-A5_BASE,a5)	| 034996
 	beq.w	loc_0349C2	| 03499C
 	jsr	(sub_034E48,pc)	| 0349A0
 	nop	| 0349A4
@@ -36356,7 +36356,7 @@ loc_034976:
 	move.w	d1,(a0)	| 0349BC
 	bra.w	loc_034B14	| 0349BE
 loc_0349C2:
-	btst.b	#0x5,-0x7E2B(a5)	| 0349C2
+	btst.b	#0x5,(ram_1001D5-A5_BASE,a5)	| 0349C2
 	beq.w	loc_0349EE	| 0349C8
 	jsr	(sub_034E48,pc)	| 0349CC
 	nop	| 0349D0
@@ -36371,7 +36371,7 @@ loc_0349C2:
 	move.w	d1,(a0)	| 0349E8
 	bra.w	loc_034B14	| 0349EA
 loc_0349EE:
-	btst.b	#0x6,-0x7E2B(a5)	| 0349EE
+	btst.b	#0x6,(ram_1001D5-A5_BASE,a5)	| 0349EE
 	beq.w	loc_034A1A	| 0349F4
 	jsr	(sub_034E48,pc)	| 0349F8
 	nop	| 0349FC
@@ -36387,21 +36387,21 @@ loc_034A00:
 	move.w	d1,(a0)	| 034A14
 	bra.w	loc_034B14	| 034A16
 loc_034A1A:
-	btst.b	#0x7,-0x7E2B(a5)	| 034A1A
+	btst.b	#0x7,(ram_1001D5-A5_BASE,a5)	| 034A1A
 	beq.w	loc_034B14	| 034A20
 	lea.l	(0x400000).l,a0	| 034A24
 	moveq	#0x0,d0	| 034A2A
-	move.b	0x6236(a5),d0	| 034A2C
+	move.b	(ram_10E236-A5_BASE,a5),d0	| 034A2C
 	lsl.w	#0x5,d0	| 034A30
 	adda.l	d0,a0	| 034A32
-	lea.l	0x6238(a5),a1	| 034A34
+	lea.l	(ram_10E238-A5_BASE,a5),a1	| 034A34
 	move.w	#0xF,d0	| 034A38
 loc_034A3C:
 	move.w	(a0)+,(a1)+	| 034A3C
 	dbra	d0,loc_034A3C	| 034A3E
 	bra.w	loc_034B14	| 034A42
 loc_034A46:
-	btst.b	#0x4,-0x7E2B(a5)	| 034A46
+	btst.b	#0x4,(ram_1001D5-A5_BASE,a5)	| 034A46
 	beq.w	loc_034A72	| 034A4C
 	jsr	(sub_034E48,pc)	| 034A50
 	nop	| 034A54
@@ -36416,7 +36416,7 @@ loc_034A46:
 	move.w	d1,(a0)	| 034A6C
 	bra.w	loc_034B14	| 034A6E
 loc_034A72:
-	btst.b	#0x5,-0x7E2B(a5)	| 034A72
+	btst.b	#0x5,(ram_1001D5-A5_BASE,a5)	| 034A72
 	beq.w	loc_034A9E	| 034A78
 	jsr	(sub_034E48,pc)	| 034A7C
 	nop	| 034A80
@@ -36431,7 +36431,7 @@ loc_034A72:
 	move.w	d1,(a0)	| 034A98
 	bra.w	loc_034B14	| 034A9A
 loc_034A9E:
-	btst.b	#0x6,-0x7E2B(a5)	| 034A9E
+	btst.b	#0x6,(ram_1001D5-A5_BASE,a5)	| 034A9E
 	beq.w	loc_034ACA	| 034AA4
 	jsr	(sub_034E48,pc)	| 034AA8
 	nop	| 034AAC
@@ -36446,17 +36446,17 @@ loc_034A9E:
 	move.w	d1,(a0)	| 034AC4
 	bra.w	loc_034B14	| 034AC6
 loc_034ACA:
-	btst.b	#0x7,-0x7E2B(a5)	| 034ACA
+	btst.b	#0x7,(ram_1001D5-A5_BASE,a5)	| 034ACA
 	beq.w	loc_034B14	| 034AD0
-	eori.b	#0x4,0x6258(a5)	| 034AD4
-	move.w	0x622C(a5),0x6228(a5)	| 034ADA
-	move.w	0x622E(a5),0x622A(a5)	| 034AE0
+	eori.b	#0x4,(ram_10E258-A5_BASE,a5)	| 034AD4
+	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 034ADA
+	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 034AE0
 	jsr	(sub_034F8A,pc)	| 034AE6
 	nop	| 034AEA
 	lea.l	(dat_03509E,pc),a0	| 034AEC
 	nop	| 034AF0
 	move.w	#0x8300,d0	| 034AF2
-	btst.b	#0x2,0x6258(a5)	| 034AF6
+	btst.b	#0x2,(ram_10E258-A5_BASE,a5)	| 034AF6
 	bne.w	loc_034B04	| 034AFC
 	move.w	#0x300,d0	| 034B00
 loc_034B04:
@@ -36469,7 +36469,7 @@ loc_034B14:
 loc_034B16:
 	jsr	(sub_03503A,pc)	| 034B16
 	nop	| 034B1A
-	clr.b	0x6258(a5)	| 034B1C
+	clr.b	(ram_10E258-A5_BASE,a5)	| 034B1C
 loc_034B20:
 	rts	| 034B20
 sub_034B22:
@@ -36505,16 +36505,16 @@ dat_034B3C:
 loc_034B7C:
 	rts	| 034B7C
 loc_034B7E:
-	move.b	#0xA,0x6234(a5)	| 034B7E
-	move.b	#0x3,0x6235(a5)	| 034B84
-	andi.b	#0xFC,0x6258(a5)	| 034B8A
+	move.b	#0xA,(ram_10E234-A5_BASE,a5)	| 034B7E
+	move.b	#0x3,(ram_10E235-A5_BASE,a5)	| 034B84
+	andi.b	#0xFC,(ram_10E258-A5_BASE,a5)	| 034B8A
 	rts	| 034B90
 loc_034B92:
-	btst.b	#0x0,0x6258(a5)	| 034B92
+	btst.b	#0x0,(ram_10E258-A5_BASE,a5)	| 034B92
 	bne.w	loc_034BAC	| 034B98
 	jsr	(sub_034BD6,pc)	| 034B9C
 	nop	| 034BA0
-	addq.b	#0x1,0x6236(a5)	| 034BA2
+	addq.b	#0x1,(ram_10E236-A5_BASE,a5)	| 034BA2
 	jsr	(sub_034D80,pc)	| 034BA6
 	nop	| 034BAA
 loc_034BAC:
@@ -36522,11 +36522,11 @@ loc_034BAC:
 	nop	| 034BB0
 	rts	| 034BB2
 loc_034BB4:
-	btst.b	#0x0,0x6258(a5)	| 034BB4
+	btst.b	#0x0,(ram_10E258-A5_BASE,a5)	| 034BB4
 	bne.w	loc_034BCE	| 034BBA
 	jsr	(sub_034BD6,pc)	| 034BBE
 	nop	| 034BC2
-	subq.b	#0x1,0x6236(a5)	| 034BC4
+	subq.b	#0x1,(ram_10E236-A5_BASE,a5)	| 034BC4
 	jsr	(sub_034D80,pc)	| 034BC8
 	nop	| 034BCC
 loc_034BCE:
@@ -36534,14 +36534,14 @@ loc_034BCE:
 	nop	| 034BD2
 	rts	| 034BD4
 sub_034BD6:
-	btst.b	#0x2,0x6258(a5)	| 034BD6
+	btst.b	#0x2,(ram_10E258-A5_BASE,a5)	| 034BD6
 	bne.w	loc_034BFE	| 034BDC
 	lea.l	(0x400000).l,a0	| 034BE0
 	moveq	#0x0,d0	| 034BE6
-	move.b	0x6236(a5),d0	| 034BE8
+	move.b	(ram_10E236-A5_BASE,a5),d0	| 034BE8
 	lsl.w	#0x5,d0	| 034BEC
 	adda.l	d0,a0	| 034BEE
-	lea.l	0x6238(a5),a1	| 034BF0
+	lea.l	(ram_10E238-A5_BASE,a5),a1	| 034BF0
 	move.w	#0xF,d0	| 034BF4
 loc_034BF8:
 	move.w	(a1)+,(a0)+	| 034BF8
@@ -36549,15 +36549,15 @@ loc_034BF8:
 loc_034BFE:
 	rts	| 034BFE
 loc_034C00:
-	subq.b	#0x1,0x6235(a5)	| 034C00
+	subq.b	#0x1,(ram_10E235-A5_BASE,a5)	| 034C00
 	bne.w	loc_034C36	| 034C04
-	move.b	#0x3,0x6235(a5)	| 034C08
-	btst.b	#0x0,0x6258(a5)	| 034C0E
+	move.b	#0x3,(ram_10E235-A5_BASE,a5)	| 034C08
+	btst.b	#0x0,(ram_10E258-A5_BASE,a5)	| 034C0E
 	bne.w	loc_034C30	| 034C14
-	addq.w	#0x1,0x6230(a5)	| 034C18
-	cmpi.w	#0x10,0x6230(a5)	| 034C1C
+	addq.w	#0x1,(ram_10E230-A5_BASE,a5)	| 034C18
+	cmpi.w	#0x10,(ram_10E230-A5_BASE,a5)	| 034C1C
 	bcs.w	loc_034C2A	| 034C22
-	clr.w	0x6230(a5)	| 034C26
+	clr.w	(ram_10E230-A5_BASE,a5)	| 034C26
 loc_034C2A:
 	jsr	(sub_03507E,pc)	| 034C2A
 	nop	| 034C2E
@@ -36567,14 +36567,14 @@ loc_034C30:
 loc_034C36:
 	rts	| 034C36
 loc_034C38:
-	subq.b	#0x1,0x6235(a5)	| 034C38
+	subq.b	#0x1,(ram_10E235-A5_BASE,a5)	| 034C38
 	bne.w	loc_034C6A	| 034C3C
-	move.b	#0x3,0x6235(a5)	| 034C40
-	btst.b	#0x0,0x6258(a5)	| 034C46
+	move.b	#0x3,(ram_10E235-A5_BASE,a5)	| 034C40
+	btst.b	#0x0,(ram_10E258-A5_BASE,a5)	| 034C46
 	bne.w	loc_034C64	| 034C4C
-	subq.w	#0x1,0x6230(a5)	| 034C50
+	subq.w	#0x1,(ram_10E230-A5_BASE,a5)	| 034C50
 	bpl.w	loc_034C5E	| 034C54
-	move.w	#0xF,0x6230(a5)	| 034C58
+	move.w	#0xF,(ram_10E230-A5_BASE,a5)	| 034C58
 loc_034C5E:
 	jsr	(sub_03507E,pc)	| 034C5E
 	nop	| 034C62
@@ -36584,17 +36584,17 @@ loc_034C64:
 loc_034C6A:
 	rts	| 034C6A
 sub_034C6C:
-	btst.b	#0x1,0x6258(a5)	| 034C6C
+	btst.b	#0x1,(ram_10E258-A5_BASE,a5)	| 034C6C
 	bne.w	loc_034C9E	| 034C72
-	btst.b	#0x0,0x6258(a5)	| 034C76
+	btst.b	#0x0,(ram_10E258-A5_BASE,a5)	| 034C76
 	beq.w	loc_034C98	| 034C7C
-	subq.b	#0x1,0x6234(a5)	| 034C80
+	subq.b	#0x1,(ram_10E234-A5_BASE,a5)	| 034C80
 	bne.w	loc_034C9E	| 034C84
-	andi.b	#0xFE,0x6258(a5)	| 034C88
-	ori.b	#0x2,0x6258(a5)	| 034C8E
+	andi.b	#0xFE,(ram_10E258-A5_BASE,a5)	| 034C88
+	ori.b	#0x2,(ram_10E258-A5_BASE,a5)	| 034C8E
 	bra.w	loc_034C9E	| 034C94
 loc_034C98:
-	ori.b	#0x1,0x6258(a5)	| 034C98
+	ori.b	#0x1,(ram_10E258-A5_BASE,a5)	| 034C98
 loc_034C9E:
 	rts	| 034C9E
 dat_034CA0:
@@ -36663,13 +36663,13 @@ loc_034D48:
 	subi.w	#0x4,d3	| 034D4A
 	subi.w	#0x16,d3	| 034D4E
 	bhi.w	loc_034D5A	| 034D52
-	move.w	d6,0x622C(a5)	| 034D56
+	move.w	d6,(ram_10E22C-A5_BASE,a5)	| 034D56
 loc_034D5A:
 	move.w	d7,d3	| 034D5A
 	subi.w	#0x4,d3	| 034D5C
 	subi.w	#0x3,d3	| 034D60
 	bhi.w	loc_034D6C	| 034D64
-	move.w	d7,0x622E(a5)	| 034D68
+	move.w	d7,(ram_10E22E-A5_BASE,a5)	| 034D68
 loc_034D6C:
 	jsr	(sub_034F9C,pc)	| 034D6C
 	nop	| 034D70
@@ -36681,19 +36681,19 @@ loc_034D6C:
 sub_034D80:
 	lea.l	(0x400000).l,a0	| 034D80
 	moveq	#0x0,d0	| 034D86
-	move.b	0x6236(a5),d0	| 034D88
+	move.b	(ram_10E236-A5_BASE,a5),d0	| 034D88
 	lsl.w	#0x5,d0	| 034D8C
 	adda.l	d0,a0	| 034D8E
-	move.w	0x622C(a5),0x6228(a5)	| 034D90
-	move.w	0x622E(a5),0x622A(a5)	| 034D96
-	addq.w	#0x7,0x6228(a5)	| 034D9C
+	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 034D90
+	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 034D96
+	addq.w	#0x7,(ram_10E228-A5_BASE,a5)	| 034D9C
 	moveq	#0x0,d7	| 034DA0
-	move.b	0x6236(a5),d7	| 034DA2
+	move.b	(ram_10E236-A5_BASE,a5),d7	| 034DA2
 	jsr	(sub_034F3A,pc)	| 034DA6
 	nop	| 034DAA
-	subq.w	#0x5,0x6228(a5)	| 034DAC
-	addq.w	#0x2,0x622A(a5)	| 034DB0
-	lea.l	0x6238(a5),a1	| 034DB4
+	subq.w	#0x5,(ram_10E228-A5_BASE,a5)	| 034DAC
+	addq.w	#0x2,(ram_10E22A-A5_BASE,a5)	| 034DB0
+	lea.l	(ram_10E238-A5_BASE,a5),a1	| 034DB4
 	move.w	#0xF,d0	| 034DB8
 loc_034DBC:
 	move.w	(a0)+,d1	| 034DBC
@@ -36707,16 +36707,16 @@ loc_034DBC:
 	move.w	d4,d7	| 034DD2
 	jsr	(sub_034EEC,pc)	| 034DD4
 	nop	| 034DD8
-	addq.w	#0x3,0x6228(a5)	| 034DDA
+	addq.w	#0x3,(ram_10E228-A5_BASE,a5)	| 034DDA
 	move.w	d3,d7	| 034DDE
 	jsr	(sub_034EEC,pc)	| 034DE0
 	nop	| 034DE4
-	addq.w	#0x3,0x6228(a5)	| 034DE6
+	addq.w	#0x3,(ram_10E228-A5_BASE,a5)	| 034DE6
 	move.w	d2,d7	| 034DEA
 	jsr	(sub_034EEC,pc)	| 034DEC
 	nop	| 034DF0
-	subq.w	#0x6,0x6228(a5)	| 034DF2
-	addq.w	#0x1,0x622A(a5)	| 034DF6
+	subq.w	#0x6,(ram_10E228-A5_BASE,a5)	| 034DF2
+	addq.w	#0x1,(ram_10E22A-A5_BASE,a5)	| 034DF6
 	dbra	d0,loc_034DBC	| 034DFA
 	rts	| 034DFE
 sub_034E00:
@@ -36754,10 +36754,10 @@ sub_034E2E:
 sub_034E48:
 	lea.l	(0x400000).l,a0	| 034E48
 	moveq	#0x0,d0	| 034E4E
-	move.b	0x6236(a5),d0	| 034E50
+	move.b	(ram_10E236-A5_BASE,a5),d0	| 034E50
 	lsl.w	#0x5,d0	| 034E54
 	adda.l	d0,a0	| 034E56
-	move.w	0x6230(a5),d0	| 034E58
+	move.w	(ram_10E230-A5_BASE,a5),d0	| 034E58
 	add.w	d0,d0	| 034E5C
 	adda.l	d0,a0	| 034E5E
 	move.w	(a0),d1	| 034E60
@@ -36766,20 +36766,20 @@ sub_034E48:
 	jsr	(sub_034E2E,pc)	| 034E6A
 	rts	| 034E6E
 sub_034E70:
-	move.w	0x622C(a5),0x6228(a5)	| 034E70
-	move.w	0x622E(a5),0x622A(a5)	| 034E76
-	addq.w	#0x2,0x6228(a5)	| 034E7C
-	addq.w	#0x2,0x622A(a5)	| 034E80
-	move.w	0x6230(a5),d0	| 034E84
-	add.w	d0,0x622A(a5)	| 034E88
+	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 034E70
+	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 034E76
+	addq.w	#0x2,(ram_10E228-A5_BASE,a5)	| 034E7C
+	addq.w	#0x2,(ram_10E22A-A5_BASE,a5)	| 034E80
+	move.w	(ram_10E230-A5_BASE,a5),d0	| 034E84
+	add.w	d0,(ram_10E22A-A5_BASE,a5)	| 034E88
 	move.w	d4,d7	| 034E8C
 	jsr	(sub_034EEC,pc)	| 034E8E
 	nop	| 034E92
-	addq.w	#0x3,0x6228(a5)	| 034E94
+	addq.w	#0x3,(ram_10E228-A5_BASE,a5)	| 034E94
 	move.w	d3,d7	| 034E98
 	jsr	(sub_034EEC,pc)	| 034E9A
 	nop	| 034E9E
-	addq.w	#0x3,0x6228(a5)	| 034EA0
+	addq.w	#0x3,(ram_10E228-A5_BASE,a5)	| 034EA0
 	move.w	d2,d7	| 034EA4
 	jsr	(sub_034EEC,pc)	| 034EA6
 	nop	| 034EAA
@@ -36811,9 +36811,9 @@ loc_034EE2:
 	or.w	d4,d1	| 034EE8
 	rts	| 034EEA
 sub_034EEC:
-	move.w	0x6228(a5),d5	| 034EEC
+	move.w	(ram_10E228-A5_BASE,a5),d5	| 034EEC
 	lsl.w	#0x5,d5	| 034EF0
-	add.w	0x622A(a5),d5	| 034EF2
+	add.w	(ram_10E22A-A5_BASE,a5),d5	| 034EF2
 	addi.w	#0x7002,d5	| 034EF6
 	swap	d5	| 034EFA
 	clr.w	d5	| 034EFC
@@ -36831,9 +36831,9 @@ sub_034EEC:
 tbl_034F2A:
 	dc.b	0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x41,0x42,0x43,0x44,0x45,0x46
 sub_034F3A:
-	move.w	0x6228(a5),d5	| 034F3A
+	move.w	(ram_10E228-A5_BASE,a5),d5	| 034F3A
 	lsl.w	#0x5,d5	| 034F3E
-	add.w	0x622A(a5),d5	| 034F40
+	add.w	(ram_10E22A-A5_BASE,a5),d5	| 034F40
 	addi.w	#0x7002,d5	| 034F44
 	swap	d5	| 034F48
 	clr.w	d5	| 034F4A
@@ -36853,27 +36853,27 @@ sub_034F3A:
 	move.l	d5,(REG_VRAMADDR).l	| 034F82
 	rts	| 034F88
 sub_034F8A:
-	move.w	0x6228(a5),d0	| 034F8A
+	move.w	(ram_10E228-A5_BASE,a5),d0	| 034F8A
 	lsl.w	#0x5,d0	| 034F8E
-	add.w	0x622A(a5),d0	| 034F90
+	add.w	(ram_10E22A-A5_BASE,a5),d0	| 034F90
 	addi.w	#0x7002,d0	| 034F94
 	swap	d0	| 034F98
 	rts	| 034F9A
 sub_034F9C:
-	move.w	0x622C(a5),0x6228(a5)	| 034F9C
-	move.w	0x622E(a5),0x622A(a5)	| 034FA2
+	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 034F9C
+	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 034FA2
 	jsr	(sub_034F8A,pc)	| 034FA8
 	lea.l	(dat_03509E,pc),a0	| 034FAC
 	nop	| 034FB0
 	move.w	#0x300,d0	| 034FB2
-	btst.b	#0x2,0x6258(a5)	| 034FB6
+	btst.b	#0x2,(ram_10E258-A5_BASE,a5)	| 034FB6
 	beq.w	loc_034FC4	| 034FBC
 	move.w	#0x8300,d0	| 034FC0
 loc_034FC4:
 	move.l	#0x200000,d1	| 034FC4
 	jsr	(sub_034FF0,pc)	| 034FCA
 	nop	| 034FCE
-	addq.w	#0x1,0x622A(a5)	| 034FD0
+	addq.w	#0x1,(ram_10E22A-A5_BASE,a5)	| 034FD0
 	jsr	(sub_034F8A,pc)	| 034FD4
 	lea.l	(dat_0350A6,pc),a0	| 034FD8
 	nop	| 034FDC
@@ -36892,13 +36892,13 @@ loc_035000:
 	rts	| 035000
 sub_035002:
 	jsr	(sub_034F8A,pc)	| 035002
-	move.w	0x6230(a5),0x6232(a5)	| 035006
-	addq.w	#0x1,0x6232(a5)	| 03500C
+	move.w	(ram_10E230-A5_BASE,a5),(ram_10E232-A5_BASE,a5)	| 035006
+	addq.w	#0x1,(ram_10E232-A5_BASE,a5)	| 03500C
 loc_035010:
 	move.b	(a0)+,d0	| 035010
 	bmi.w	loc_035038	| 035012
 	ori.w	#0x300,d0	| 035016
-	subq.w	#0x1,0x6232(a5)	| 03501A
+	subq.w	#0x1,(ram_10E232-A5_BASE,a5)	| 03501A
 	bne.w	loc_03502A	| 03501E
 	andi.w	#0xFFF,d0	| 035022
 	ori.w	#0x8000,d0	| 035026
@@ -36910,8 +36910,8 @@ loc_03502A:
 loc_035038:
 	rts	| 035038
 sub_03503A:
-	move.w	0x622C(a5),0x6228(a5)	| 03503A
-	move.w	0x622E(a5),0x622A(a5)	| 035040
+	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 03503A
+	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 035040
 	jsr	(sub_034F8A,pc)	| 035046
 	swap	d0	| 03504A
 	move.w	d0,(REG_VRAMADDR).l	| 03504C
@@ -36928,9 +36928,9 @@ loc_035066:
 	dbra	d1,loc_035062	| 035078
 	rts	| 03507C
 sub_03507E:
-	move.w	0x622C(a5),0x6228(a5)	| 03507E
-	move.w	0x622E(a5),0x622A(a5)	| 035084
-	addq.w	#0x2,0x622A(a5)	| 03508A
+	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 03507E
+	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 035084
+	addq.w	#0x2,(ram_10E22A-A5_BASE,a5)	| 03508A
 	lea.l	(dat_0350B0,pc),a0	| 03508E
 	move.l	#0x10000,d1	| 035092
 	jsr	(sub_035002,pc)	| 035098
@@ -36945,15 +36945,15 @@ dat_0350B0:
 	dc.b	0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x41,0x42,0x43,0x44,0x45,0x46
 	dc.b	0xFF,0xFF
 sub_0350C2:
-	tst.b	0x5854(a5)	| 0350C2
+	tst.b	(ram_10D854-A5_BASE,a5)	| 0350C2
 	beq.w	loc_0350D8	| 0350C6
-	move.w	0x5828(a5),d0	| 0350CA
+	move.w	(ram_10D828-A5_BASE,a5),d0	| 0350CA
 	add.w	d0,d0	| 0350CE
 	add.w	d0,d0	| 0350D0
 	movea.l	(tbl_0350E2,pc,d0.w),a0	| 0350D2
 	jmp	(a0)	| 0350D6
 loc_0350D8:
-	move.l	#loc_035890,0x581A(a5)	| 0350D8
+	move.l	#loc_035890,(ram_10D81A-A5_BASE,a5)	| 0350D8
 	rts	| 0350E0
 tbl_0350E2:
 	dc.l	loc_0350FE
@@ -36964,9 +36964,9 @@ tbl_0350E2:
 	dc.l	loc_035360
 	dc.l	loc_035450
 loc_0350FE:
-	move.l	#loc_0354D6,0x581A(a5)	| 0350FE
-	lea.l	0x625A(a5),a1	| 035106
-	move.w	0x584C(a5),d4	| 03510A
+	move.l	#loc_0354D6,(ram_10D81A-A5_BASE,a5)	| 0350FE
+	lea.l	(ram_10E25A-A5_BASE,a5),a1	| 035106
+	move.w	(ram_10D84C-A5_BASE,a5),d4	| 03510A
 	swap	d4	| 03510E
 	clr.w	d4	| 035110
 	moveq	#0x0,d5	| 035112
@@ -36981,25 +36981,25 @@ loc_035116:
 	move.w	d0,0x1E(a1)	| 035124
 	addq.b	#0x8,d5	| 035128
 	dbra	d6,loc_035116	| 03512A
-	move.w	0x582A(a5),d0	| 03512E
+	move.w	(ram_10D82A-A5_BASE,a5),d0	| 03512E
 	clr.b	d0	| 035132
-	lea.l	0x2E6C(a5),a0	| 035134
+	lea.l	(ram_10AE6C-A5_BASE,a5),a0	| 035134
 	adda.w	d0,a0	| 035138
 	move.w	0x70(a0),d0	| 03513A
 	lsr.w	#0x6,d0	| 03513E
 	addi.w	#0x8400,d0	| 035140
-	move.w	d0,0x582C(a5)	| 035144
+	move.w	d0,(ram_10D82C-A5_BASE,a5)	| 035144
 	move.w	0x50(a0),d6	| 035148
 	sub.w	0x18(a0),d6	| 03514C
 	neg.w	d6	| 035150
 	lsl.w	#0x7,d6	| 035152
-	move.w	-0x7E68(a5),d1	| 035154
+	move.w	(ram_100198-A5_BASE,a5),d1	| 035154
 	add.w	0x54(a0),d1	| 035158
 	andi.w	#0x1F,d1	| 03515C
 	add.w	d1,d1	| 035160
 	move.w	#0xFF,d2	| 035162
-	lea.l	0x625A(a5),a0	| 035166
-	lea.l	0x5856(a5),a1	| 03516A
+	lea.l	(ram_10E25A-A5_BASE,a5),a0	| 035166
+	lea.l	(ram_10D856-A5_BASE,a5),a1	| 03516A
 loc_03516E:
 	move.w	d6,d3	| 03516E
 	add.w	(a0,d1.w),d3	| 035170
@@ -37009,40 +37009,40 @@ loc_03516E:
 	dbra	d2,loc_03516E	| 03517C
 	rts	| 035180
 loc_035182:
-	move.l	#loc_03552E,0x581A(a5)	| 035182
-	move.w	0x582A(a5),d0	| 03518A
+	move.l	#loc_03552E,(ram_10D81A-A5_BASE,a5)	| 035182
+	move.w	(ram_10D82A-A5_BASE,a5),d0	| 03518A
 	clr.b	d0	| 03518E
-	lea.l	0x2E6C(a5),a0	| 035190
+	lea.l	(ram_10AE6C-A5_BASE,a5),a0	| 035190
 	adda.w	d0,a0	| 035194
 	move.w	0x70(a0),d0	| 035196
 	lsr.w	#0x6,d0	| 03519A
 	move.w	d0,d1	| 03519C
 	addi.w	#0x8400,d0	| 03519E
-	move.w	d0,0x582C(a5)	| 0351A2
+	move.w	d0,(ram_10D82C-A5_BASE,a5)	| 0351A2
 	subi.w	#0x200,d0	| 0351A6
-	move.w	d0,0x582E(a5)	| 0351AA
+	move.w	d0,(ram_10D82E-A5_BASE,a5)	| 0351AA
 	addi.w	#0x8000,d1	| 0351AE
-	move.w	d1,0x5834(a5)	| 0351B2
+	move.w	d1,(ram_10D834-A5_BASE,a5)	| 0351B2
 	move.w	0x50(a0),d6	| 0351B6
 	sub.w	0x18(a0),d6	| 0351BA
 	neg.w	d6	| 0351BE
 	lsl.w	#0x7,d6	| 0351C0
-	move.w	d6,0x5832(a5)	| 0351C2
+	move.w	d6,(ram_10D832-A5_BASE,a5)	| 0351C2
 	move.w	0x54(a0),d6	| 0351C6
 	add.w	0x1A(a0),d6	| 0351CA
 	subi.w	#0x10,d6	| 0351CE
 	lsl.w	#0x7,d6	| 0351D2
 	ori.w	#0x20,d6	| 0351D4
-	move.w	d6,0x5830(a5)	| 0351D8
+	move.w	d6,(ram_10D830-A5_BASE,a5)	| 0351D8
 	rts	| 0351DC
 sub_0351DE:
 	moveq	#0x0,d0	| 0351DE
-	move.w	0x584C(a5),d0	| 0351E0
+	move.w	(ram_10D84C-A5_BASE,a5),d0	| 0351E0
 	swap	d0	| 0351E4
-	move.l	0x5850(a5),d1	| 0351E6
-	lea.l	0x5856(a5),a0	| 0351EA
+	move.l	(ram_10D850-A5_BASE,a5),d1	| 0351E6
+	lea.l	(ram_10D856-A5_BASE,a5),a0	| 0351EA
 	lea.l	(dat_039A9A,pc),a1	| 0351EE
-	move.w	0x581E(a5),d7	| 0351F2
+	move.w	(ram_10D81E-A5_BASE,a5),d7	| 0351F2
 	move.w	#0x87,d6	| 0351F6
 loc_0351FA:
 	move.l	d0,d2	| 0351FA
@@ -37073,29 +37073,29 @@ loc_035222:
 	dbra	d6,loc_0351FA	| 03522E
 	rts	| 035232
 loc_035234:
-	move.l	#loc_0355C6,0x581A(a5)	| 035234
-	move.w	0x582A(a5),d0	| 03523C
+	move.l	#loc_0355C6,(ram_10D81A-A5_BASE,a5)	| 035234
+	move.w	(ram_10D82A-A5_BASE,a5),d0	| 03523C
 loc_035240:
 	clr.b	d0	| 035240
-	lea.l	0x2E6C(a5),a0	| 035242
+	lea.l	(ram_10AE6C-A5_BASE,a5),a0	| 035242
 	adda.w	d0,a0	| 035246
 	move.w	0x70(a0),d0	| 035248
 	lsr.w	#0x6,d0	| 03524C
 	move.w	d0,d1	| 03524E
 	addi.w	#0x8400,d0	| 035250
-	move.w	d0,0x582C(a5)	| 035254
+	move.w	d0,(ram_10D82C-A5_BASE,a5)	| 035254
 	addi.w	#0x8000,d1	| 035258
-	move.w	d1,0x582E(a5)	| 03525C
+	move.w	d1,(ram_10D82E-A5_BASE,a5)	| 03525C
 	move.w	0x50(a0),d6	| 035260
 	sub.w	0x18(a0),d6	| 035264
 	neg.w	d6	| 035268
 	lsl.w	#0x7,d6	| 03526A
-	move.w	d6,0x5830(a5)	| 03526C
+	move.w	d6,(ram_10D830-A5_BASE,a5)	| 03526C
 	rts	| 035270
 sub_035272:
 	moveq	#0x0,d0	| 035272
 	move.l	#loc_021000,d1	| 035274
-	lea.l	0x5856(a5),a0	| 03527A
+	lea.l	(ram_10D856-A5_BASE,a5),a0	| 03527A
 	move.w	#0x2F,d6	| 03527E
 loc_035282:
 	move.l	d0,d2	| 035282
@@ -37118,45 +37118,45 @@ loc_0352A6:
 	dbra	d6,loc_0352A6	| 0352A8
 	rts	| 0352AC
 loc_0352AE:
-	move.l	#loc_035720,0x581A(a5)	| 0352AE
-	lea.l	0x2E6C(a5),a0	| 0352B6
+	move.l	#loc_035720,(ram_10D81A-A5_BASE,a5)	| 0352AE
+	lea.l	(ram_10AE6C-A5_BASE,a5),a0	| 0352B6
 	move.w	0x70(a0),d0	| 0352BA
 	lsr.w	#0x6,d0	| 0352BE
 	move.w	d0,d1	| 0352C0
 	addi.w	#0x8400,d0	| 0352C2
-	move.w	d0,0x582C(a5)	| 0352C6
+	move.w	d0,(ram_10D82C-A5_BASE,a5)	| 0352C6
 	addi.w	#0x8000,d1	| 0352CA
-	move.w	d1,0x582E(a5)	| 0352CE
+	move.w	d1,(ram_10D82E-A5_BASE,a5)	| 0352CE
 	move.w	0x50(a0),d6	| 0352D2
 	sub.w	0x18(a0),d6	| 0352D6
 	neg.w	d6	| 0352DA
 	lsl.w	#0x7,d6	| 0352DC
-	move.w	d6,0x5830(a5)	| 0352DE
-	lea.l	0x2F6C(a5),a0	| 0352E2
+	move.w	d6,(ram_10D830-A5_BASE,a5)	| 0352DE
+	lea.l	(ram_10AF6C-A5_BASE,a5),a0	| 0352E2
 	move.w	0x70(a0),d0	| 0352E6
 	lsr.w	#0x6,d0	| 0352EA
 	move.w	d0,d1	| 0352EC
 	move.w	d0,d2	| 0352EE
 	addi.w	#0x8400,d0	| 0352F0
-	move.w	d0,0x5836(a5)	| 0352F4
+	move.w	d0,(ram_10D836-A5_BASE,a5)	| 0352F4
 	addi.w	#0x8000,d1	| 0352F8
-	move.w	d1,0x5838(a5)	| 0352FC
+	move.w	d1,(ram_10D838-A5_BASE,a5)	| 0352FC
 	addi.w	#0x8200,d2	| 035300
-	move.w	d2,0x583C(a5)	| 035304
+	move.w	d2,(ram_10D83C-A5_BASE,a5)	| 035304
 	move.w	0x50(a0),d6	| 035308
 	sub.w	0x18(a0),d6	| 03530C
 	neg.w	d6	| 035310
 	lsl.w	#0x7,d6	| 035312
-	move.w	d6,0x583A(a5)	| 035314
+	move.w	d6,(ram_10D83A-A5_BASE,a5)	| 035314
 	move.w	0x54(a0),d6	| 035318
 	add.w	0x1A(a0),d6	| 03531C
 	subi.w	#0x10,d6	| 035320
 	lsl.w	#0x7,d6	| 035324
 	addi.w	#0x20,d6	| 035326
-	move.w	d6,0x583E(a5)	| 03532A
+	move.w	d6,(ram_10D83E-A5_BASE,a5)	| 03532A
 	move.w	#0x0,d0	| 03532E
-	move.l	0x584C(a5),d1	| 035332
-	lea.l	0x5856(a5),a0	| 035336
+	move.l	(ram_10D84C-A5_BASE,a5),d1	| 035332
+	lea.l	(ram_10D856-A5_BASE,a5),a0	| 035336
 	move.w	#0x33,d6	| 03533A
 loc_03533E:
 	move.l	d0,d2	| 03533E
@@ -37175,20 +37175,20 @@ loc_035350:
 	dbra	d6,loc_035350	| 03535A
 	rts	| 03535E
 loc_035360:
-	move.l	#loc_0354D6,0x581A(a5)	| 035360
-	move.w	0x582A(a5),d0	| 035368
+	move.l	#loc_0354D6,(ram_10D81A-A5_BASE,a5)	| 035360
+	move.w	(ram_10D82A-A5_BASE,a5),d0	| 035368
 	clr.b	d0	| 03536C
-	lea.l	0x2E6C(a5),a0	| 03536E
+	lea.l	(ram_10AE6C-A5_BASE,a5),a0	| 03536E
 	adda.w	d0,a0	| 035372
 	move.w	0x70(a0),d0	| 035374
 	lsr.w	#0x6,d0	| 035378
 	addi.w	#0x8400,d0	| 03537A
-	move.w	d0,0x582C(a5)	| 03537E
+	move.w	d0,(ram_10D82C-A5_BASE,a5)	| 03537E
 	rts	| 035382
 sub_035384:
-	move.l	0x584C(a5),d0	| 035384
-	lea.l	0x629A(a5),a0	| 035388
-	lea.l	0x661E(a5),a1	| 03538C
+	move.l	(ram_10D84C-A5_BASE,a5),d0	| 035384
+	lea.l	(ram_10E29A-A5_BASE,a5),a0	| 035388
+	lea.l	(ram_10E61E-A5_BASE,a5),a1	| 03538C
 	move.w	#0xFFFF,d6	| 035390
 	moveq	#0x6F,d7	| 035394
 loc_035396:
@@ -37196,19 +37196,19 @@ loc_035396:
 	sub.l	d0,-(a1)	| 035398
 	move.w	d6,d1	| 03539A
 	subi.w	#0x249,d6	| 03539C
-	move.l	0x584C(a5),d0	| 0353A0
+	move.l	(ram_10D84C-A5_BASE,a5),d0	| 0353A0
 	jsr	(sub_00268C).w	| 0353A4
 	dbra	d7,loc_035396	| 0353A8
-	move.w	0x582A(a5),d0	| 0353AC
+	move.w	(ram_10D82A-A5_BASE,a5),d0	| 0353AC
 	clr.b	d0	| 0353B0
-	lea.l	0x2E6C(a5),a0	| 0353B2
+	lea.l	(ram_10AE6C-A5_BASE,a5),a0	| 0353B2
 	adda.w	d0,a0	| 0353B6
 	move.w	0x50(a0),d6	| 0353B8
 	sub.w	0x18(a0),d6	| 0353BC
 	neg.w	d6	| 0353C0
 	lsl.w	#0x7,d6	| 0353C2
-	lea.l	0x629A(a5),a0	| 0353C4
-	lea.l	0x5856(a5),a1	| 0353C8
+	lea.l	(ram_10E29A-A5_BASE,a5),a0	| 0353C4
+	lea.l	(ram_10D856-A5_BASE,a5),a1	| 0353C8
 	move.w	#0xDF,d0	| 0353CC
 loc_0353D0:
 	move.w	d6,d1	| 0353D0
@@ -37218,7 +37218,7 @@ loc_0353D0:
 	dbra	d0,loc_0353D0	| 0353D8
 	rts	| 0353DC
 sub_0353DE:
-	lea.l	0x629A(a5),a0	| 0353DE
+	lea.l	(ram_10E29A-A5_BASE,a5),a0	| 0353DE
 	move.w	#0x1F,d0	| 0353E2
 loc_0353E6:
 	clr.l	(a0)+	| 0353E6
@@ -37232,27 +37232,27 @@ loc_0353E6:
 	dbra	d0,loc_0353E6	| 0353F6
 	rts	| 0353FA
 sub_0353FC:
-	move.l	0x584C(a5),d0	| 0353FC
-	lea.l	0x635A(a5),a1	| 035400
+	move.l	(ram_10D84C-A5_BASE,a5),d0	| 0353FC
+	lea.l	(ram_10E35A-A5_BASE,a5),a1	| 035400
 	move.w	#0xFFFF,d6	| 035404
 	moveq	#0x2F,d7	| 035408
 loc_03540A:
 	sub.l	d0,-(a1)	| 03540A
 	move.w	d6,d1	| 03540C
 	subi.w	#0x555,d6	| 03540E
-	move.l	0x584C(a5),d0	| 035412
+	move.l	(ram_10D84C-A5_BASE,a5),d0	| 035412
 	jsr	(sub_00268C).w	| 035416
 	dbra	d7,loc_03540A	| 03541A
-	move.w	0x582A(a5),d0	| 03541E
+	move.w	(ram_10D82A-A5_BASE,a5),d0	| 03541E
 	clr.b	d0	| 035422
-	lea.l	0x2E6C(a5),a0	| 035424
+	lea.l	(ram_10AE6C-A5_BASE,a5),a0	| 035424
 	adda.w	d0,a0	| 035428
 	move.w	0x50(a0),d6	| 03542A
 	sub.w	0x18(a0),d6	| 03542E
 	neg.w	d6	| 035432
 	lsl.w	#0x7,d6	| 035434
-	lea.l	0x629A(a5),a0	| 035436
-	lea.l	0x5856(a5),a1	| 03543A
+	lea.l	(ram_10E29A-A5_BASE,a5),a0	| 035436
+	lea.l	(ram_10D856-A5_BASE,a5),a1	| 03543A
 	move.w	#0x2F,d0	| 03543E
 loc_035442:
 	move.w	d6,d1	| 035442
@@ -37263,9 +37263,9 @@ loc_035448:
 	dbra	d0,loc_035442	| 03544A
 	rts	| 03544E
 loc_035450:
-	move.l	#loc_0354D6,0x581A(a5)	| 035450
-	lea.l	0x625A(a5),a1	| 035458
-	move.w	0x584C(a5),d4	| 03545C
+	move.l	#loc_0354D6,(ram_10D81A-A5_BASE,a5)	| 035450
+	lea.l	(ram_10E25A-A5_BASE,a5),a1	| 035458
+	move.w	(ram_10D84C-A5_BASE,a5),d4	| 03545C
 	swap	d4	| 035460
 	clr.w	d4	| 035462
 	moveq	#0x0,d5	| 035464
@@ -37281,25 +37281,25 @@ loc_035468:
 	addq.b	#0x8,d5	| 03547A
 	neg.l	d4	| 03547C
 	dbra	d6,loc_035468	| 03547E
-	move.w	0x582A(a5),d0	| 035482
+	move.w	(ram_10D82A-A5_BASE,a5),d0	| 035482
 	clr.b	d0	| 035486
-	lea.l	0x2E6C(a5),a0	| 035488
+	lea.l	(ram_10AE6C-A5_BASE,a5),a0	| 035488
 	adda.w	d0,a0	| 03548C
 	move.w	0x70(a0),d0	| 03548E
 	lsr.w	#0x6,d0	| 035492
 	addi.w	#0x8400,d0	| 035494
-	move.w	d0,0x582C(a5)	| 035498
+	move.w	d0,(ram_10D82C-A5_BASE,a5)	| 035498
 	move.w	0x50(a0),d6	| 03549C
 	sub.w	0x18(a0),d6	| 0354A0
 	neg.w	d6	| 0354A4
 	lsl.w	#0x7,d6	| 0354A6
-	move.w	-0x7E68(a5),d1	| 0354A8
+	move.w	(ram_100198-A5_BASE,a5),d1	| 0354A8
 	add.w	0x54(a0),d1	| 0354AC
 	andi.w	#0x1F,d1	| 0354B0
 	add.w	d1,d1	| 0354B4
 	move.w	#0xFF,d2	| 0354B6
-	lea.l	0x625A(a5),a0	| 0354BA
-	lea.l	0x5856(a5),a1	| 0354BE
+	lea.l	(ram_10E25A-A5_BASE,a5),a0	| 0354BA
+	lea.l	(ram_10D856-A5_BASE,a5),a1	| 0354BE
 loc_0354C2:
 	move.w	d6,d3	| 0354C2
 	add.w	(a0,d1.w),d3	| 0354C4
@@ -37320,12 +37320,12 @@ loc_0354F6:
 	movem.l	d0/a0/a5,-(a7)	| 0354F6
 	lea.l	(ram_108000).l,a5	| 0354FA
 	move	usp,a0	| 035500
-	move.w	0x582C(a5),(REG_VRAMADDR).l	| 035502
+	move.w	(ram_10D82C-A5_BASE,a5),(REG_VRAMADDR).l	| 035502
 	move.w	(a0)+,(REG_VRAMRW).l	| 03550A
 	move	a0,usp	| 035510
-	subq.w	#0x1,0x5826(a5)	| 035512
+	subq.w	#0x1,(ram_10D826-A5_BASE,a5)	| 035512
 	bne.b	loc_035520	| 035516
-	move.l	#loc_035890,0x5816(a5)	| 035518
+	move.l	#loc_035890,(ram_10D816-A5_BASE,a5)	| 035518
 loc_035520:
 	movem.l	(a7)+,d0/a0/a5	| 035520
 loc_035524:
@@ -37333,7 +37333,7 @@ loc_035524:
 	rte	| 03552C
 loc_03552E:
 	move.l	#loc_035542,(ram_10D816).l	| 03552E
-	lea.l	0x5856(a5),a0	| 035538
+	lea.l	(ram_10D856-A5_BASE,a5),a0	| 035538
 	move	a0,usp	| 03553C
 	bra.w	loc_0355BC	| 03553E
 loc_035542:
@@ -37343,19 +37343,19 @@ loc_035542:
 	move	usp,a0	| 035552
 	move.l	(a0)+,d1	| 035554
 	move	a0,usp	| 035556
-	move.w	0x582E(a5),-0x2(a1)	| 035558
-	add.w	0x5830(a5),d1	| 03555E
+	move.w	(ram_10D82E-A5_BASE,a5),-0x2(a1)	| 035558
+	add.w	(ram_10D830-A5_BASE,a5),d1	| 03555E
 	move.w	d1,(a1)	| 035562
 	swap	d1	| 035564
 	move.w	d1,d0	| 035566
 	lea.l	(dat_03989A,pc),a0	| 035568
 	move.w	(a0,d0.w),d1	| 03556C
-	add.w	0x5832(a5),d1	| 035570
-	move.w	0x582C(a5),-0x2(a1)	| 035574
+	add.w	(ram_10D832-A5_BASE,a5),d1	| 035570
+	move.w	(ram_10D82C-A5_BASE,a5),-0x2(a1)	| 035574
 	move.w	d1,(a1)	| 03557A
 	lsl.w	#0x5,d0	| 03557C
 	lea.l	(dat_03589A,pc),a0	| 03557E
-	move.w	0x5834(a5),-0x2(a1)	| 035582
+	move.w	(ram_10D834-A5_BASE,a5),-0x2(a1)	| 035582
 	move.w	#0x1,0x2(a1)	| 035588
 	adda.w	d0,a0	| 03558E
 	move.w	(a0)+,(a1)	| 035590
@@ -37389,17 +37389,17 @@ loc_0355C6:
 loc_0355DC:
 	movem.l	d0-d1/a0/a5,-(a7)	| 0355DC
 	lea.l	(ram_108000).l,a5	| 0355E0
-	lea.l	0x5856(a5),a0	| 0355E6
-	move.w	0x5824(a5),d0	| 0355EA
-	move.w	0x582C(a5),(REG_VRAMADDR).l	| 0355EE
+	lea.l	(ram_10D856-A5_BASE,a5),a0	| 0355E6
+	move.w	(ram_10D824-A5_BASE,a5),d0	| 0355EA
+	move.w	(ram_10D82C-A5_BASE,a5),(REG_VRAMADDR).l	| 0355EE
 	move.w	(a0,d0.w),d0	| 0355F6
 	lea.l	(dat_03989A,pc),a0	| 0355FA
 	move.w	(a0,d0.w),d1	| 0355FE
-	add.w	0x5830(a5),d1	| 035602
+	add.w	(ram_10D830-A5_BASE,a5),d1	| 035602
 	move.w	d1,(REG_VRAMRW).l	| 035606
 	lsl.w	#0x5,d0	| 03560C
 	lea.l	(dat_03589A,pc),a0	| 03560E
-	move.w	0x582E(a5),(REG_VRAMADDR).l	| 035612
+	move.w	(ram_10D82E-A5_BASE,a5),(REG_VRAMADDR).l	| 035612
 	move.w	#0x1,(REG_VRAMMOD).l	| 03561A
 	adda.w	d0,a0	| 035622
 	move.w	(a0)+,(REG_VRAMRW).l	| 035624
@@ -37422,18 +37422,18 @@ loc_0355DC:
 	move.w	(a0)+,(REG_VRAMRW).l	| 03568A
 	move.w	(a0)+,(REG_VRAMRW).l	| 035690
 	move.w	(a0)+,(REG_VRAMRW).l	| 035696
-	addq.w	#0x2,0x5824(a5)	| 03569C
-	subq.w	#0x1,0x5826(a5)	| 0356A0
+	addq.w	#0x2,(ram_10D824-A5_BASE,a5)	| 03569C
+	subq.w	#0x1,(ram_10D826-A5_BASE,a5)	| 0356A0
 	bpl.b	loc_0356E4	| 0356A4
-	move.w	0x582C(a5),d0	| 0356A6
+	move.w	(ram_10D82C-A5_BASE,a5),d0	| 0356A6
 	move.w	d0,(REG_VRAMADDR).l	| 0356AA
 	move.w	#0x9EC0,(REG_VRAMRW).l	| 0356B0
 	subi.w	#0x200,d0	| 0356B8
 	move.w	d0,(REG_VRAMADDR).l	| 0356BC
-	move.w	#0x20,0x5826(a5)	| 0356C2
-	move.l	#loc_0356F2,0x5816(a5)	| 0356C8
-	move.w	d0,0x5832(a5)	| 0356D0
-	move.w	(REG_VRAMADDR).l,0x5834(a5)	| 0356D4
+	move.w	#0x20,(ram_10D826-A5_BASE,a5)	| 0356C2
+	move.l	#loc_0356F2,(ram_10D816-A5_BASE,a5)	| 0356C8
+	move.w	d0,(ram_10D832-A5_BASE,a5)	| 0356D0
+	move.w	(REG_VRAMADDR).l,(ram_10D834-A5_BASE,a5)	| 0356D4
 	move.w	#0x0,(REG_VRAMRW).l	| 0356DC
 loc_0356E4:
 	movem.l	(a7)+,d0-d1/a0/a5	| 0356E4
@@ -37460,17 +37460,17 @@ loc_035752:
 	movem.l	d0-d1/a0-a1/a5,-(a7)	| 035752
 	lea.l	(ram_108000).l,a5	| 035756
 	lea.l	(REG_VRAMRW).l,a1	| 03575C
-	lea.l	0x5856(a5),a0	| 035762
-	move.w	0x5824(a5),d0	| 035766
-	move.w	0x582C(a5),-0x2(a1)	| 03576A
+	lea.l	(ram_10D856-A5_BASE,a5),a0	| 035762
+	move.w	(ram_10D824-A5_BASE,a5),d0	| 035766
+	move.w	(ram_10D82C-A5_BASE,a5),-0x2(a1)	| 03576A
 	move.w	(a0,d0.w),d0	| 035770
 	lea.l	(dat_03989A,pc),a0	| 035774
 	move.w	(a0,d0.w),d1	| 035778
-	add.w	0x5830(a5),d1	| 03577C
+	add.w	(ram_10D830-A5_BASE,a5),d1	| 03577C
 	move.w	d1,(a1)	| 035780
 	lsl.w	#0x5,d0	| 035782
 	lea.l	(dat_03589A,pc),a0	| 035784
-	move.w	0x582E(a5),-0x2(a1)	| 035788
+	move.w	(ram_10D82E-A5_BASE,a5),-0x2(a1)	| 035788
 	move.w	#0x1,0x2(a1)	| 03578E
 	adda.w	d0,a0	| 035794
 	move.w	(a0)+,(a1)	| 035796
@@ -37493,11 +37493,11 @@ loc_035752:
 	move.w	(a0)+,(a1)	| 0357B8
 	move.w	(a0)+,(a1)	| 0357BA
 	move.w	(a0)+,(a1)	| 0357BC
-	addq.w	#0x2,0x5824(a5)	| 0357BE
-	subq.w	#0x1,0x5826(a5)	| 0357C2
+	addq.w	#0x2,(ram_10D824-A5_BASE,a5)	| 0357BE
+	subq.w	#0x1,(ram_10D826-A5_BASE,a5)	| 0357C2
 	bpl.b	loc_0357D6	| 0357C6
-	move.l	#loc_0357E4,0x5816(a5)	| 0357C8
-	move.w	#0x8,0x5826(a5)	| 0357D0
+	move.l	#loc_0357E4,(ram_10D816-A5_BASE,a5)	| 0357C8
+	move.w	#0x8,(ram_10D826-A5_BASE,a5)	| 0357D0
 loc_0357D6:
 	movem.l	(a7)+,d0-d1/a0-a1/a5	| 0357D6
 loc_0357DA:
@@ -41851,7 +41851,7 @@ dat_04BED4:
 sub_04BFD4:
 	lea.l	(dat_04BED4,pc),a0	| 04BFD4
 	moveq	#0x0,d1	| 04BFD8
-	move.b	-0x7E62(a5),d1	| 04BFDA
+	move.b	(ram_10019E-A5_BASE,a5),d1	| 04BFDA
 	add.w	d1,d1	| 04BFDE
 	add.w	d1,d1	| 04BFE0
 	movea.l	(a0,d1.w),a0	| 04BFE2

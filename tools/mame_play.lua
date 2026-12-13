@@ -1,0 +1,14 @@
+-- MAME autoboot script for fast runs without the debugger trace: inputs (mame_inputs.lua), a bot
+-- (BOT=1: mame_bot_sengoku2.lua, BOT=varied: mame_bot_varied.lua) and the sprite tile log
+-- (TILELOG, mame_tiles.lua). Ends at LAST (default 600).
+local here = (debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "")
+local inputs = dofile(here .. "mame_inputs.lua")
+dofile(here .. "mame_tiles.lua")
+if os.getenv("BOT") == "varied" then dofile(here .. "mame_bot_varied.lua")
+elseif os.getenv("BOT") then dofile(here .. "mame_bot_sengoku2.lua") end
+local last = tonumber(os.getenv("LAST") or "600")
+emu.register_frame_done(function()
+  local f = manager.machine.screens[":screen"]:frame_number()
+  inputs(f)
+  if f >= last then manager.machine:exit() end
+end)

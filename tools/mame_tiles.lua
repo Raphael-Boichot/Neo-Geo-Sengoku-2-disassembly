@@ -1,0 +1,67 @@
+-- Sprite tiles sent to the video RAM during a MAME run (dofile'd by mame_trace.lua or mame_play.lua).
+-- TILELOG=<file>: one line per tile number written to the sprite tile maps (SCB1, VRAM $0000-$6FFF),
+-- "tile,palette,frames" (hex tile, hex palette of its first use, number of frames it was written in), written when MAME stops.
+-- Write taps on REG_VRAMADDR / REG_VRAMRW / REG_VRAMMOD ($3C0000/2/4) keep a copy of SCB1; the tile is
+-- the even word (bits 0-15) plus bits 4-7 of the odd word (bits 16-19); with auto-animation (odd word
+-- bit 3 / bit 2) the 8 / 4 tiles of the group are counted. A tile written there was sent to the display
+-- list; it may still have been off screen (NeoGeoDev wiki, Sprites: SCB1).
+local path = os.getenv("TILELOG")
+if not path then return end
+local space = manager.machine.devices[":maincpu"].spaces["program"]
+local vaddr, vmod = 0, 1
+local scb1 = {}
+local seen = {}
+local dirty = {}
+local ntiles = tonumber(os.getenv("TILES_IN_ROM") or "40960")   -- Sengoku 2: 4 x 2 MB + 2 x 512 KB C ROMs / 128
+local outside = 0
+local function note(even_word, odd_word)
+  local tile = even_word | ((odd_word & 0xF0) << 12)
+  local pal = (odd_word >> 8) & 0xFF
+  local n = 1
+  if odd_word & 0x8 ~= 0 then tile = tile & ~7; n = 8 elseif odd_word & 0x4 ~= 0 then tile = tile & ~3; n = 4 end
+  if tile >= ntiles then outside = outside + 1; OUTS = OUTS or {}; OUTS[tile] = (OUTS[tile] or 0) + 1; return end
+  for k = 0, n - 1 do
+    local s = seen[tile + k]
+    if s then s[2] = s[2] + 1 else seen[tile + k] = {pal, 1} end
+  end
+end
+local function on_write(offset, data, mask)
+  local reg = offset & 7
+  if reg == 0 then vaddr = data
+  elseif reg == 4 then vmod = data
+  elseif reg == 2 then
+    WRITES = WRITES + 1
+    if vaddr < 0x7000 then
+      scb1[vaddr] = data
+      dirty[vaddr & ~1] = true             -- noted once at the end of the frame, with both words
+    end
+    vaddr = (vaddr & 0x8000) | ((vaddr + vmod) & 0x7FFF)
+  end
+  return data
+end
+TILE_TAP = nil
+local function install()
+  if TILE_TAP then TILE_TAP:remove() end
+  TILE_TAP = space:install_write_tap(0x3C0000, 0x3C0007, "tilelog", on_write)
+end
+install()
+-- TILE_PERIODIC=1: also reinstall the tap from emu.register_periodic (checks for taps dropped mid-frame)
+if os.getenv("TILE_PERIODIC") then TILE_PER = emu.register_periodic(function() install() end) end
+WRITES = 0
+emu.register_frame_done(function()
+  for a in pairs(dirty) do
+    if scb1[a] and scb1[a + 1] then note(scb1[a], scb1[a + 1]) end
+  end
+  dirty = {}
+  install()
+end)   -- taps are dropped when the memory map is rebuilt
+TILE_STOP = emu.add_machine_stop_notifier(function()  -- keep the object: garbage collection drops it
+  local keys = {}
+  for t in pairs(seen) do keys[#keys + 1] = t end
+  table.sort(keys)
+  local f = io.open(path, "w")
+  for _, t in ipairs(keys) do f:write(string.format("%05X,%02X,%d\n", t, seen[t][1], seen[t][2])) end
+  f:close()
+  print(string.format("tilelog: %d tiles, %d writes outside the C ROMs, %d VRAMRW writes", #keys, outside, WRITES))
+  if os.getenv("TILEDEBUG") then for t, c in pairs(OUTS or {}) do if c > 500 then print(string.format("out %05X %d", t, c)) end end end
+end)

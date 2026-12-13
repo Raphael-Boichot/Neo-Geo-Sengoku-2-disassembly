@@ -59,7 +59,7 @@ def swap(b):
     return bytes(b[i ^ 1] for i in range(len(b)))
 
 
-A5_BASE = 0x108000      # lea $108000,a5 at the game entries (I: not yet proven for every routine)
+A5_BASE = 0x108000      # a5: set only by the 16 `lea $108000,a5`, otherwise saved and restored (C, code read)
 A4_BASE = None
 LAST_USED = 0x0EE130    # first byte of the final $FF fill (docs/intake.md)
 MIN_PTR = 0x200         # ROM pointers below the header end are not taken as labels (small numbers)
@@ -262,7 +262,7 @@ class Gen:
         def a5rel(mm):                      # x(a5) -> (NAME-A5_BASE,a5)
             d = int(mm.group(2), 16) * (-1 if mm.group(1) else 1)
             return f'({self.ram(A5_BASE + d)}-A5_BASE,a5{mm.group(3) or ""})'
-        # x(a5) stays numeric until a5 = A5_BASE is proven per routine (Stage 2, L4)
+        op = re.sub(r'(-?)0x([0-9A-Fa-f]+)\(a5(,[ad][0-7]\.[wl])?\)', a5rel, op)
 
         def a4rel(mm):                      # x(a4) with a4 = $D08000 -> (NAME-A4_BASE,a4)
             d = int(mm.group(2), 16) * (-1 if mm.group(1) else 1)

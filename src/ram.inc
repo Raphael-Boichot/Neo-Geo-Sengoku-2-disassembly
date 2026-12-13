@@ -2,37 +2,249 @@
 
 	.equ	ram_100000,0x100000
 	.equ	ram_100001,0x100001
+	.equ	ram_100002,0x100002
+	.equ	ram_100004,0x100004
+	.equ	ram_100084,0x100084
+	.equ	ram_10008C,0x10008C
+	.equ	ram_100090,0x100090
+	.equ	ram_100190,0x100190
+	.equ	ram_100192,0x100192
 	.equ	ram_100193,0x100193
+	.equ	ram_100194,0x100194
+	.equ	ram_100195,0x100195
+	.equ	ram_100196,0x100196
+	.equ	ram_100198,0x100198
+	.equ	ram_100199,0x100199
+	.equ	ram_10019A,0x10019A
+	.equ	ram_10019C,0x10019C
+	.equ	ram_10019D,0x10019D
+	.equ	ram_10019E,0x10019E
+	.equ	ram_10019F,0x10019F
+	.equ	ram_1001A0,0x1001A0
+	.equ	ram_1001A1,0x1001A1
+	.equ	ram_1001A2,0x1001A2
+	.equ	ram_1001A3,0x1001A3
+	.equ	ram_1001A4,0x1001A4
+	.equ	ram_1001AA,0x1001AA
+	.equ	ram_1001AE,0x1001AE
+	.equ	ram_1001AF,0x1001AF
+	.equ	ram_1001B0,0x1001B0
+	.equ	ram_1001B1,0x1001B1
+	.equ	ram_1001B2,0x1001B2
+	.equ	ram_1001B6,0x1001B6
+	.equ	ram_1001BA,0x1001BA
+	.equ	ram_1001BE,0x1001BE
+	.equ	ram_1001C2,0x1001C2
+	.equ	ram_1001C6,0x1001C6
+	.equ	ram_1001C7,0x1001C7
+	.equ	ram_1001CC,0x1001CC
+	.equ	ram_1001CE,0x1001CE
+	.equ	ram_1001CF,0x1001CF
+	.equ	ram_1001D0,0x1001D0
+	.equ	ram_1001D1,0x1001D1
+	.equ	ram_1001D2,0x1001D2
+	.equ	ram_1001D3,0x1001D3
+	.equ	ram_1001D4,0x1001D4
+	.equ	ram_1001D5,0x1001D5
+	.equ	ram_1001D6,0x1001D6
+	.equ	ram_1001D7,0x1001D7
+	.equ	ram_1001D8,0x1001D8
+	.equ	ram_1001DF,0x1001DF
+	.equ	ram_1001E0,0x1001E0
+	.equ	ram_1001E1,0x1001E1
+	.equ	ram_1001E2,0x1001E2
+	.equ	ram_1001E3,0x1001E3
+	.equ	ram_1001EA,0x1001EA
+	.equ	ram_1001EB,0x1001EB
+	.equ	ram_1001EC,0x1001EC
+	.equ	ram_1001ED,0x1001ED
+	.equ	ram_1001EE,0x1001EE
+	.equ	ram_1001EF,0x1001EF
 	.equ	ram_1001F6,0x1001F6
+	.equ	ram_1001F8,0x1001F8
+	.equ	ram_1001FA,0x1001FA
+	.equ	ram_1001FC,0x1001FC
+	.equ	ram_1001FE,0x1001FE
+	.equ	ram_100200,0x100200
+	.equ	ram_100282,0x100282
+	.equ	ram_100284,0x100284
+	.equ	ram_100286,0x100286
+	.equ	ram_100288,0x100288
+	.equ	ram_10028C,0x10028C
+	.equ	ram_10028E,0x10028E
+	.equ	ram_100290,0x100290
+	.equ	ram_100292,0x100292
+	.equ	ram_100296,0x100296
+	.equ	ram_100298,0x100298
+	.equ	ram_100898,0x100898
+	.equ	ram_100998,0x100998
+	.equ	ram_100A98,0x100A98
+	.equ	ram_100A9A,0x100A9A
+	.equ	ram_100A9C,0x100A9C
+	.equ	ram_100A9E,0x100A9E
+	.equ	ram_100AA0,0x100AA0
+	.equ	ram_100AA2,0x100AA2
+	.equ	ram_100AA4,0x100AA4
+	.equ	ram_100AA8,0x100AA8
+	.equ	ram_100AAC,0x100AAC
+	.equ	ram_100AAE,0x100AAE
+	.equ	ram_100AB0,0x100AB0
+	.equ	ram_100B32,0x100B32
+	.equ	ram_100B34,0x100B34
+	.equ	ram_100B36,0x100B36
+	.equ	ram_100B38,0x100B38
+	.equ	ram_100B3A,0x100B3A
+	.equ	ram_100B3C,0x100B3C
+	.equ	ram_100B3D,0x100B3D
+	.equ	ram_100B3E,0x100B3E
+	.equ	ram_100B40,0x100B40
+	.equ	ram_100B44,0x100B44
+	.equ	ram_100B4A,0x100B4A
+	.equ	ram_100B4B,0x100B4B
+	.equ	ram_100B50,0x100B50
+	.equ	ram_100B51,0x100B51
+	.equ	ram_100B52,0x100B52
 	.equ	ram_100B5A,0x100B5A
+	.equ	ram_102B5C,0x102B5C
+	.equ	ram_102B60,0x102B60
+	.equ	ram_102B6A,0x102B6A
+	.equ	ram_102C6A,0x102C6A
+	.equ	ram_102C6B,0x102C6B
+	.equ	ram_102C6C,0x102C6C
+	.equ	ram_102C80,0x102C80
+	.equ	ram_102CBC,0x102CBC
+	.equ	ram_102CC0,0x102CC0
+	.equ	ram_102CD4,0x102CD4
+	.equ	ram_102CD5,0x102CD5
+	.equ	ram_102CFA,0x102CFA
+	.equ	ram_102D1C,0x102D1C
+	.equ	ram_102D6B,0x102D6B
 	.equ	ram_102D6C,0x102D6C
 	.equ	ram_102D6E,0x102D6E
+	.equ	ram_102D80,0x102D80
+	.equ	ram_102DBC,0x102DBC
+	.equ	ram_102DC0,0x102DC0
+	.equ	ram_102DD4,0x102DD4
+	.equ	ram_102DD5,0x102DD5
+	.equ	ram_102DFA,0x102DFA
+	.equ	ram_102E1C,0x102E1C
+	.equ	ram_102E6B,0x102E6B
 	.equ	ram_102E6C,0x102E6C
 	.equ	ram_102F6C,0x102F6C
 	.equ	ram_10306C,0x10306C
 	.equ	ram_108000,0x108000
+	.equ	ram_10AE6C,0x10AE6C
+	.equ	ram_10AE84,0x10AE84
+	.equ	ram_10AE86,0x10AE86
+	.equ	ram_10AEBC,0x10AEBC
+	.equ	ram_10AEC0,0x10AEC0
+	.equ	ram_10AEC8,0x10AEC8
+	.equ	ram_10AECC,0x10AECC
+	.equ	ram_10AEDF,0x10AEDF
+	.equ	ram_10AF6C,0x10AF6C
+	.equ	ram_10AF84,0x10AF84
+	.equ	ram_10AF86,0x10AF86
+	.equ	ram_10AFBC,0x10AFBC
+	.equ	ram_10AFC0,0x10AFC0
+	.equ	ram_10AFC8,0x10AFC8
+	.equ	ram_10AFCC,0x10AFCC
+	.equ	ram_10AFDF,0x10AFDF
+	.equ	ram_10B06C,0x10B06C
+	.equ	ram_10B0C0,0x10B0C0
+	.equ	ram_10B0C8,0x10B0C8
+	.equ	ram_10B0CC,0x10B0CC
+	.equ	ram_10B0DF,0x10B0DF
+	.equ	ram_10B16C,0x10B16C
+	.equ	ram_10B1C8,0x10B1C8
+	.equ	ram_10B1CC,0x10B1CC
+	.equ	ram_10B1DF,0x10B1DF
+	.equ	ram_10B26C,0x10B26C
+	.equ	ram_10B2C8,0x10B2C8
+	.equ	ram_10B2CC,0x10B2CC
+	.equ	ram_10B2DF,0x10B2DF
+	.equ	ram_10B36C,0x10B36C
+	.equ	ram_10B3DF,0x10B3DF
+	.equ	ram_10B46C,0x10B46C
+	.equ	ram_10B4DF,0x10B4DF
+	.equ	ram_10B56C,0x10B56C
+	.equ	ram_10B5DF,0x10B5DF
 	.equ	ram_10B66C,0x10B66C
 	.equ	ram_10D62C,0x10D62C
 	.equ	ram_10D66C,0x10D66C
+	.equ	ram_10D78C,0x10D78C
+	.equ	ram_10D80C,0x10D80C
+	.equ	ram_10D80E,0x10D80E
 	.equ	ram_10D812,0x10D812
+	.equ	ram_10D814,0x10D814
 	.equ	ram_10D816,0x10D816
+	.equ	ram_10D81A,0x10D81A
+	.equ	ram_10D81E,0x10D81E
+	.equ	ram_10D820,0x10D820
+	.equ	ram_10D822,0x10D822
+	.equ	ram_10D824,0x10D824
 	.equ	ram_10D826,0x10D826
+	.equ	ram_10D828,0x10D828
+	.equ	ram_10D82A,0x10D82A
 	.equ	ram_10D82C,0x10D82C
+	.equ	ram_10D82E,0x10D82E
 	.equ	ram_10D830,0x10D830
 	.equ	ram_10D832,0x10D832
 	.equ	ram_10D834,0x10D834
 	.equ	ram_10D836,0x10D836
+	.equ	ram_10D838,0x10D838
 	.equ	ram_10D83A,0x10D83A
 	.equ	ram_10D83C,0x10D83C
 	.equ	ram_10D83E,0x10D83E
+	.equ	ram_10D84C,0x10D84C
+	.equ	ram_10D850,0x10D850
+	.equ	ram_10D854,0x10D854
+	.equ	ram_10D855,0x10D855
 	.equ	ram_10D856,0x10D856
 	.equ	ram_10DD56,0x10DD56
 	.equ	ram_10DD6A,0x10DD6A
 	.equ	ram_10DD76,0x10DD76
+	.equ	ram_10DF40,0x10DF40
+	.equ	ram_10DF44,0x10DF44
+	.equ	ram_10DF45,0x10DF45
+	.equ	ram_10DF46,0x10DF46
+	.equ	ram_10DF47,0x10DF47
+	.equ	ram_10DF48,0x10DF48
+	.equ	ram_10DF49,0x10DF49
+	.equ	ram_10DF4A,0x10DF4A
+	.equ	ram_10DF4C,0x10DF4C
+	.equ	ram_10DF4E,0x10DF4E
+	.equ	ram_10DF50,0x10DF50
+	.equ	ram_10DF52,0x10DF52
+	.equ	ram_10DF53,0x10DF53
+	.equ	ram_10DF54,0x10DF54
+	.equ	ram_10DF56,0x10DF56
+	.equ	ram_10DF58,0x10DF58
+	.equ	ram_10DF5A,0x10DF5A
+	.equ	ram_10DF5C,0x10DF5C
+	.equ	ram_10DF5E,0x10DF5E
+	.equ	ram_10DF60,0x10DF60
+	.equ	ram_10DF62,0x10DF62
+	.equ	ram_10DF64,0x10DF64
+	.equ	ram_10DF66,0x10DF66
+	.equ	ram_10DF6A,0x10DF6A
+	.equ	ram_10DF6C,0x10DF6C
+	.equ	ram_10DF6D,0x10DF6D
+	.equ	ram_10DF72,0x10DF72
+	.equ	ram_10DF73,0x10DF73
+	.equ	ram_10DF74,0x10DF74
+	.equ	ram_10DF76,0x10DF76
+	.equ	ram_10DF78,0x10DF78
+	.equ	ram_10DF7A,0x10DF7A
+	.equ	ram_10DF7C,0x10DF7C
 	.equ	ram_10DF7E,0x10DF7E
 	.equ	ram_10E082,0x10E082
 	.equ	ram_10E186,0x10E186
 	.equ	ram_10E1AA,0x10E1AA
+	.equ	ram_10E1CE,0x10E1CE
+	.equ	ram_10E1CF,0x10E1CF
+	.equ	ram_10E1D0,0x10E1D0
+	.equ	ram_10E1D1,0x10E1D1
+	.equ	ram_10E1D2,0x10E1D2
 	.equ	ram_10E1D4,0x10E1D4
 	.equ	ram_10E1D6,0x10E1D6
 	.equ	ram_10E1D9,0x10E1D9
@@ -44,12 +256,35 @@
 	.equ	ram_10E1E6,0x10E1E6
 	.equ	ram_10E1E7,0x10E1E7
 	.equ	ram_10E1E8,0x10E1E8
+	.equ	ram_10E228,0x10E228
+	.equ	ram_10E22A,0x10E22A
+	.equ	ram_10E22C,0x10E22C
+	.equ	ram_10E22E,0x10E22E
+	.equ	ram_10E230,0x10E230
+	.equ	ram_10E232,0x10E232
+	.equ	ram_10E234,0x10E234
+	.equ	ram_10E235,0x10E235
+	.equ	ram_10E236,0x10E236
+	.equ	ram_10E238,0x10E238
+	.equ	ram_10E258,0x10E258
+	.equ	ram_10E25A,0x10E25A
+	.equ	ram_10E29A,0x10E29A
+	.equ	ram_10E35A,0x10E35A
+	.equ	ram_10E61E,0x10E61E
 	.equ	BIOS_SYSTEM_MODE,0x10FD80
 	.equ	BIOS_SYSRET_STATUS,0x10FD81
 	.equ	BIOS_MVS_FLAG,0x10FD82
 	.equ	BIOS_COUNTRY_CODE,0x10FD83
 	.equ	BIOS_GAME_DIP,0x10FD84
+	.equ	ram_10FD88,0x10FD88
+	.equ	ram_10FD8A,0x10FD8A
+	.equ	ram_10FD8B,0x10FD8B
+	.equ	ram_10FD8C,0x10FD8C
+	.equ	ram_10FD8D,0x10FD8D
 	.equ	ram_10FD8E,0x10FD8E
+	.equ	ram_10FD8F,0x10FD8F
+	.equ	ram_10FD91,0x10FD91
+	.equ	ram_10FD92,0x10FD92
 	.equ	BIOS_P1STATUS,0x10FD94
 	.equ	BIOS_P1PREVIOUS,0x10FD95
 	.equ	BIOS_P1CURRENT,0x10FD96
@@ -75,6 +310,7 @@
 	.equ	BIOS_CREDIT_DEC3,0x10FDB2
 	.equ	BIOS_START_FLAG,0x10FDB4
 	.equ	BIOS_PLAYER_MOD1,0x10FDB6
+	.equ	ram_10FDB7,0x10FDB7
 	.equ	BIOS_MESS_POINT,0x10FDBE
 	.equ	BIOS_MESS_BUSY,0x10FDC2
 	.equ	BIOS_CRDF,0x10FDC4

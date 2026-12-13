@@ -7,6 +7,8 @@ Marks every byte as CODE (part of a traced instruction), FREE (long $FF fill)
 or DATA (everything else) and prints a region summary.  Used as a library by
 gen_source.py.
 """
+import glob
+import os
 import re
 import struct
 import sys
@@ -46,7 +48,8 @@ class Tracer:
         self.hints = hints or {}
         self.speculative = []
         self.resolved = {}        # computed jmp/jsr address -> how it was resolved
-        self.state_ptrs = set()   # move.l #routine,(a6): object state routines
+        self.state_ptrs = set()
+        self.spawned = set()      # routines handed to a task spawner   # move.l #routine,(a6): object state routines
 
     # ---------------------------------------------------------------
     def decode(self, addr):
@@ -134,11 +137,15 @@ class Tracer:
                     break
                 if mn.startswith('bsr') or COND_BRANCH.match(mn) or DBCC.match(mn):
                     self.push(self.branch_target(ins), addr, 'code')
+                    if mn.startswith('bsr') and self.branch_target(ins) in self.hints.get('spawner', ()):
+                        self.spawn_arg(prev)
                 elif mn in ('jsr', 'jmp'):
                     t, kind = self.ea_target(ins)
                     if t is not None and '(pc,' not in ins.op_str.replace(' ', '') \
                             and ',' not in ins.op_str:
                         self.push(t, addr, 'code')
+                        if mn == 'jsr' and t in self.hints.get('spawner', ()):
+                            self.spawn_arg(prev)
                     else:
                         self.indirect_jump(ins, prev)
                 if mn in STOPPERS:
@@ -198,6 +205,18 @@ class Tracer:
                         return
             return
 
+    def spawn_arg(self, prev):
+        """Call to a task spawner (hint `spawner`): the routine address it receives in a0, loaded by a
+        `lea routine(pc),a0` or `lea routine.l,a0` a few instructions before, is code."""
+        for p in reversed(prev):
+            po = p.op_str.replace(' ', '')
+            if re.search(r',a0$', po):
+                mm = re.match(r'^\$([0-9a-f]+)(?:\(pc\)|\.l|\.w),a0$', po)
+                if p.mnemonic.startswith('lea') and mm:
+                    self.push(int(mm.group(1), 16), p.address, 'code')
+                    self.spawned.add(int(mm.group(1), 16))
+                return
+
     def branch_table(self, tbl, src):
         """`jmp tbl(pc,dN.w)`: consecutive bra.w / jmp entries of one size from tbl."""
         a, size, n = tbl, None, 0
@@ -254,7 +273,7 @@ def free_mask(rom, minrun=32):
 
 
 def load_hints(path):
-    hints = {'entry': [], 'noreturn': set(), 'longtable': [], 'number': set(), 'a4': set()}
+    hints = {'entry': [], 'noreturn': set(), 'longtable': [], 'number': set(), 'a4': set(), 'spawner': set()}
     if not path:
         return hints
     for line in open(path):
@@ -273,6 +292,8 @@ def load_hints(path):
             hints['number'].add(val)
         elif key == 'a4':
             hints['a4'].add(val)
+        elif key == 'spawner':
+            hints['spawner'].add(val)
     return hints
 
 
@@ -289,6 +310,12 @@ def trace(rom, hints):
     for e in hints['entry']:
         t.push(e)
     t.run()
+    # every P ROM address executed in a MAME coverage run (coverage/*.txt) is an instruction start (C):
+    # trace from them before the tables and the speculative passes, so that they win any overlap
+    for a in sorted(mame_addresses()):
+        if t.owner[a - BASE] is None:
+            t.push(a, None, 'mame')
+            t.run()
     for tbl in hints['longtable']:
         t.long_table(tbl, None)
     t.run()
@@ -331,6 +358,16 @@ def trace(rom, hints):
                 t.run()
                 changed = True
     return t
+
+
+COVERAGE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'coverage')
+
+
+def mame_addresses(cov_dir=COVERAGE_DIR):
+    ran = set()
+    for f in sorted(glob.glob(os.path.join(cov_dir, '*.txt'))):
+        ran |= {int(x, 16) for x in open(f).read().split()}
+    return {a for a in ran if in_rom(a) and a % 2 == 0}
 
 
 TEXTY = re.compile(rb'[ -~]{6,}')

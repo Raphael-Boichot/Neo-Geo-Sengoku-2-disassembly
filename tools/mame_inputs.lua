@@ -16,6 +16,8 @@
 --                   type $80 of CardDetect, a 16-bit card answering on every other word)
 --   BRAMLOG=<file>  logs every read and write of the backup RAM ($D00000-$D0FFFF) with memory taps: one line
 --                   per byte address, access kind and 68000 pc ("D0002A,w,C128B0,count"), written when MAME stops
+--   FORCE_AES=<frame>  from that frame on, writes 0 to BIOS_MVS_FLAG ($10FD82) every frame, so the game takes
+--                   its AES (home) paths on the MVS driver: a forced run (no AES system ROM in the set)
 -- Returns a function to call once per frame with the frame number.
 local function field(name)
   for _, port in pairs(manager.machine.ioport.ports) do
@@ -107,7 +109,20 @@ local function sel_install()
     return v end) }
 end
 local has_select = (os.getenv("KEYS") or ""):find("Select") ~= nil or card_wp
+local force_aes = tonumber(os.getenv("FORCE_AES") or "-1")
+-- RAMDUMP=<file> RAMDUMP_EVERY=<n>: appends the work RAM $100000-$10FFFF (64 KB) every n frames (default 30)
+local ramdump, ramdump_every = os.getenv("RAMDUMP"), tonumber(os.getenv("RAMDUMP_EVERY") or "30")
+local ramdump_f = ramdump and io.open(ramdump, "wb")
+-- POKES="addr=value,addr=value" (hex, bytes) written every frame from POKES_AT (default 0): forced runs
+local pokes, pokes_at = {}, tonumber(os.getenv("POKES_AT") or "0")
+for a, v in string.gmatch(os.getenv("POKES") or "", "(%x+)=(%x+)") do pokes[#pokes + 1] = {tonumber(a, 16), tonumber(v, 16)} end
+local main_space = manager.machine.devices[":maincpu"].spaces["program"]
 return function(f)
+  if force_aes >= 0 and f >= force_aes then main_space:write_u8(0x10FD82, 0) end
+  if f >= pokes_at then for _, p in ipairs(pokes) do main_space:write_u8(p[1], p[2]) end end
+  if ramdump_f and f % ramdump_every == 0 then
+    ramdump_f:write(main_space:read_range(0x100000, 0x10FFFF, 8)); ramdump_f:flush()
+  end
   if c1m and f >= c1m_at then c1m_install() end
   if bram_path then bram_install() end
   if has_select then
