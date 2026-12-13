@@ -3,6 +3,8 @@
 # usage: tools/mame_coverage.sh NAME GAME [VAR=value ...]   (variables as in tools/mame_trace.lua)
 # MAME binary: MAME (default mame). ROMs: MAME_ROMS (default mame/roms) must hold neogeo.zip and the game set.
 # NVRAM_DIR: keep the backup RAM between runs (default: a fresh one per run).
+# SCRIPT: another autoboot script in tools/ (default mame_trace.lua), e.g. mame_state_run.lua;
+# MAME_ARGS: extra MAME options (e.g. -memc CARD); STATE_DIR: where states are read (default build/snap/NAME).
 # BRAMLOG_DIR: instead of coverage, log the backup RAM accesses to BRAMLOG_DIR/NAME.csv (faster, no trace).
 set -e
 R=$(cd "$(dirname "$0")/.." && pwd)
@@ -40,8 +42,8 @@ rc=0
 mkdir -p "$R/build/snap/$name"
 ( cd "$W" && env TRACEFILE="$W/trace" BOTLOG="$R/build/snap/$name/bot.log" TAG="$name" "$@" ${MAME:-mame} "$game" -bios euro -rompath "$ROMS" \
   -cfg_directory "$W/cfg" -nvram_directory "${NVRAM_DIR:-$W/nvram}" -video none -sound none -nothrottle \
-  -snapshot_directory "$R/build/snap/$name" -state_directory "$R/build/snap/$name" \
-  -debug -debugger none -autoboot_script "$R/tools/mame_trace.lua" -skip_gameinfo >"$LOG" 2>&1 ) || rc=$?
+  -snapshot_directory "$R/build/snap/$name" -state_directory "${STATE_DIR:-$R/build/snap/$name}" \
+  $MAME_ARGS -debug -debugger none -autoboot_script "$R/tools/${SCRIPT:-mame_trace.lua}" -skip_gameinfo >"$LOG" 2>&1 ) || rc=$?
 ( exec 3>"$W/trace" ) >/dev/null 2>&1 &   # unblock the reader if MAME never opened the pipe
 UNBLOCK=$!
 wait $AGG

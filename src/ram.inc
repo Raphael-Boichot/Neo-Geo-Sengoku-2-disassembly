@@ -112,22 +112,30 @@
 	.equ	ram_102C6B,0x102C6B
 	.equ	ram_102C6C,0x102C6C
 	.equ	ram_102C80,0x102C80
+	.equ	ram_102C8E,0x102C8E
+	.equ	ram_102C90,0x102C90
 	.equ	ram_102CBC,0x102CBC
 	.equ	ram_102CC0,0x102CC0
+	.equ	ram_102CD0,0x102CD0
 	.equ	ram_102CD4,0x102CD4
 	.equ	ram_102CD5,0x102CD5
 	.equ	ram_102CFA,0x102CFA
 	.equ	ram_102D1C,0x102D1C
+	.equ	ram_102D67,0x102D67
 	.equ	ram_102D6B,0x102D6B
 	.equ	ram_102D6C,0x102D6C
 	.equ	ram_102D6E,0x102D6E
 	.equ	ram_102D80,0x102D80
+	.equ	ram_102D8E,0x102D8E
+	.equ	ram_102D90,0x102D90
 	.equ	ram_102DBC,0x102DBC
 	.equ	ram_102DC0,0x102DC0
+	.equ	ram_102DD0,0x102DD0
 	.equ	ram_102DD4,0x102DD4
 	.equ	ram_102DD5,0x102DD5
 	.equ	ram_102DFA,0x102DFA
 	.equ	ram_102E1C,0x102E1C
+	.equ	ram_102E67,0x102E67
 	.equ	ram_102E6B,0x102E6B
 	.equ	ram_102E6C,0x102E6C
 	.equ	ram_102F6C,0x102F6C
@@ -136,6 +144,7 @@
 	.equ	ram_10AE6C,0x10AE6C
 	.equ	ram_10AE84,0x10AE84
 	.equ	ram_10AE86,0x10AE86
+	.equ	ram_10AE88,0x10AE88
 	.equ	ram_10AEBC,0x10AEBC
 	.equ	ram_10AEC0,0x10AEC0
 	.equ	ram_10AEC8,0x10AEC8
@@ -229,6 +238,7 @@
 	.equ	ram_10DF6A,0x10DF6A
 	.equ	ram_10DF6C,0x10DF6C
 	.equ	ram_10DF6D,0x10DF6D
+	.equ	ram_10DF6E,0x10DF6E
 	.equ	ram_10DF72,0x10DF72
 	.equ	ram_10DF73,0x10DF73
 	.equ	ram_10DF74,0x10DF74

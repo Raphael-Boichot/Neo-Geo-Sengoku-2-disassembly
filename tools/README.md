@@ -10,7 +10,12 @@
 | `missed.py` | code that ran in MAME but is not in the static trace (`make missed`): candidates for `entry` hints |
 | `hints.txt` | hand corrections for the tracer, each with its reason |
 | `mame_coverage.sh` | traced MAME run: unique executed P ROM addresses to `coverage/NAME.txt` (`BOT=1` plays with the bot) |
-| `mame_trace.lua`, `mame_inputs.lua`, `mame_run.lua`, `mame_bot_sengoku2.lua` | MAME autoboot scripts (inputs, DIPs, memory card, bot) |
+| `mame_trace.lua`, `mame_inputs.lua`, `mame_run.lua`, `mame_bot_sengoku2.lua` | MAME autoboot scripts (inputs, DIPs, memory card, `FORCE_AES`, `POKES`/`POKES_UNTIL`, `RAMDUMP`, the SP-S2 bot) |
+| `mame_play.sh`, `mame_play.lua` | fast MAME run without the trace (about 600 % speed): bot, inputs, sprite tile log, snapshots and states to `build/play/NAME/` |
+| `mame_bot_varied.lua` | seeded bot: walk, slash both ways, jump-slash, charge (A+B+C held then released), morph (D), crouch, waits; `P2=1`, `NOCONT=1`, `SNAP_EVERY` |
+| `mame_aes_menu.lua` | AES level select with the AES flag forced and Select injected: plays the hidden sequence (`STEPS`, `MENU`; `BOT=aesmenu`, `AESBOT=1` then the varied bot) - see `docs/aes.md` |
+| `mame_tiles.lua` | `TILELOG`: sprite tiles written to the tile maps (SCB1) during a run |
+| `tile_sheet.py` | sheets of the C ROM tiles: all tiles with the logged ones tinted, and the never-logged ones 32 per row |
 | `ngcd_extract.py` | extracts the ISO 9660 files of a raw MODE1/2352 Neo Geo CD data track, with a listing (LBA, size, SHA-1) |
 | `spr_match.py` | converts a C ROM pair to the `.SPR` byte order, and maps every `.SPR` tile to its MVS tile number |
 

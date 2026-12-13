@@ -5,6 +5,9 @@ local here = (debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "")
 local inputs = dofile(here .. "mame_inputs.lua")
 dofile(here .. "mame_tiles.lua")
 if os.getenv("BOT") == "varied" then dofile(here .. "mame_bot_varied.lua")
+elseif os.getenv("BOT") == "aesmenu" then                -- AES level select codes, then the varied bot
+  dofile(here .. "mame_aes_menu.lua")
+  if os.getenv("AESBOT") then dofile(here .. "mame_bot_varied.lua") end
 elseif os.getenv("BOT") then dofile(here .. "mame_bot_sengoku2.lua") end
 local last = tonumber(os.getenv("LAST") or "600")
 emu.register_frame_done(function()

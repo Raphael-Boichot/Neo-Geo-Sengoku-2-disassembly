@@ -68,6 +68,7 @@ local log = io.open(os.getenv("BOTLOG") or "bot.log", "w")
 emu.register_frame_done(function()
   local scr = manager.machine.screens[":screen"]
   local f = scr:frame_number()
+  if BOT_HOLD then return end              -- set by mame_aes_menu.lua until its menu choice is made
   if f > first then
     for _, pl in ipairs(players) do pl.step() end
     local cont = os.getenv("NOCONT") == nil or f < first + 300   -- NOCONT: one credit at the start only
@@ -75,7 +76,8 @@ emu.register_frame_done(function()
     start:set_value((cont and f % 60 < 3) and 1 or 0)
     if start2 then start2:set_value((os.getenv("P2") and cont and f % 60 >= 30 and f % 60 < 33) and 1 or 0) end
   end
-  if f % 1200 == 0 and f >= 1200 then
+  local every = tonumber(os.getenv("SNAP_EVERY") or "1200")
+  if f % every == 0 and f >= every then
     manager.machine:save(string.format("s%05d", f))
     scr:snapshot(string.format("%s_%05d.png", os.getenv("TAG") or "bot", f))
     local s = {}

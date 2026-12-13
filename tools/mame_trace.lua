@@ -23,6 +23,9 @@ local inputs = dofile(here .. "mame_inputs.lua")
 -- BOT=1: also play with tools/mame_bot_sengoku2.lua (walk right, attack, continues; states every 1,200 frames)
 dofile(here .. "mame_tiles.lua")
 if os.getenv("BOT") == "varied" then dofile(here .. "mame_bot_varied.lua")
+elseif os.getenv("BOT") == "aesmenu" then                -- AES level select codes, then the varied bot
+  dofile(here .. "mame_aes_menu.lua")
+  if os.getenv("AESBOT") then dofile(here .. "mame_bot_varied.lua") end
 elseif os.getenv("BOT") then dofile(here .. "mame_bot_sengoku2.lua") end
 emu.register_frame_done(function()
   local f = manager.machine.screens[":screen"]:frame_number()

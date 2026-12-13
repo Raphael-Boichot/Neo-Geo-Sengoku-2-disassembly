@@ -52,7 +52,7 @@ Each stage ends with a measurable result and a status line in the README. Levels
       `gen_source.py`, `stats.py`, `symbols.py`, `mame_coverage.sh`, `coverage.py`, `mame_inputs.lua`,
       the bot `mame_bot_sengoku2.lua`; `neogeo.inc` and the BIOS RAM names (`symbols/ram.csv`, W from
       the wiki + C from SP-S2) as the game's include (`include/neogeo.inc`, `symbols/bios/`).
-- [x] Layout started: `mvs/` (P ROM `src/`, `symbols/`, `coverage/`, `sm1/`-style `m1/`, `gfx/`), `ngcd/`,
+- [x] Layout started: the MVS work at the top level (P ROM `src/`, `symbols/`, `coverage/`, later `m1/`, `gfx/`), `ngcd/`,
       `tools/`, `docs/`, `ROADMAP.md`, `SKILL.md`, `HOWTO.md`.
 
 ### Stage 1. MVS P ROM: rebuild and trace (L0-L2)
