@@ -10,6 +10,7 @@
 -- Score of a try (RAM, read in MAME on this ROM):
 --   $1001F6 area counter, $102CBC player 1 X in the level, $1001B2 score (BCD long),
 --   $102D2C P1 power level (inferred: a bonus so that tries that pick up orbs win),
+--   $102CF3 / $102DF3 P1 / P2 health (6, minus 2 per hit),
 --   $1001AF / $1001B1 P1 / P2 lives: a lost life costs more than any progress inside a segment.
 -- Coin + START are pressed when no life is left (continue). Two players by default (P1ONLY=1: one):
 -- player 2 has its own plans (SEED + 1000) and walks up and down too; coins and P2 START are
@@ -28,6 +29,13 @@ local coin, start, start2 = field("Coin 1"), field("1 Player Start"), field("2 P
 local two = os.getenv("P1ONLY") == nil       -- two players by default (owner: unlocks more code)
 local nocont = os.getenv("NOCONT") ~= nil    -- one credit per player, no continue; a lost life
 local life_w = nocont and 300000 or 20000    -- then weighs more than a third of an area
+local max_tries = tonumber(os.getenv("MAX_TRIES") or "40")
+local base_lives, best_lives = 0, 0
+-- NOCONT backtracking: a base state per segment for the last HIST segments (hist_N states)
+HIST = 8
+local back_depth = tonumber(os.getenv("BACK_DEPTH") or "3")
+local max_backs = tonumber(os.getenv("MAX_BACKS") or "4")
+local backs, pending, hist_floor, base_name = {}, {}, 1, "hist_0"
 local sp = manager.machine.devices[":maincpu"].spaces["program"]
 local scr = manager.machine.screens[":screen"]
 
@@ -143,7 +151,7 @@ end
 -- state machine with one try per segment, so the frames match the kept path exactly
 local replay = os.getenv("REPLAY") and io.open(os.getenv("REPLAY"), "r")
 if replay then
-  tries = 1
+  tries, max_tries, max_backs = 1, 1, 0
   for _ = 1, tonumber(os.getenv("REPLAY_SKIP") or "0") do   -- with START_STATE: segments before it
     local line = replay:read("l")
     while line and line:sub(1, 1) == "#" do line = replay:read("l") end
@@ -165,8 +173,10 @@ local function fitness()
   local x = sp:read_u16(0x102CBC)
   local score = bcd(sp:read_u32(0x1001B2))
   local lives = sp:read_u8(0x1001AF) + (two and sp:read_u8(0x1001B1) or 0)   -- P1 + P2 lives
+  -- health: P1 $102CF3, P2 $102DF3 (6 when a life starts, 2 per hit; C: an idle run lost lives at 0)
+  local hp = sp:read_u8(0x102CF3) + (two and sp:read_u8(0x102DF3) or 0)
   local power = sp:read_u8(0x102D2C)   -- P1 power level (I: 2-4 in area 1, rises in steps): orbs
-  return area * 1000000 + x * 4 + score / 50 + lives * life_w + power * 400, area, x, score, lives
+  return area * 1000000 + x * 4 + score / 50 + lives * life_w + hp * life_w / 8 + power * 400, area, x, score, lives
 end
 
 -- one mask per frame: bits 0-7 P1 keys, 8 coin, 9 P1 start, 10-17 P2 keys, 18 P2 start
@@ -209,13 +219,20 @@ emu.register_frame_done(function()
     return
   end
   if mode == "save" then
-    set_keys(0); manager.machine:save("seg_base"); wait = 1
+    base_name = string.format("hist_%d", (segno + 1) % HIST)   -- base of segment segno + 1
+    set_keys(0); manager.machine:save(base_name); wait = 1
     k, best, bestfit = 0, nil, nil
+    base_lives = select(5, fitness()); best_lives = -1
     mode = "load_base"
     return
   end
+  if mode == "save_again" then            -- after a backtrack: the loaded state is the base
+    k, best, bestfit = 0, nil, nil
+    base_lives = select(5, fitness()); best_lives = -1
+    mode = "load_base"; return
+  end
   if mode == "load_base" then             -- every try, the first one too, starts from a load:
-    manager.machine:load("seg_base"); wait = 1; mode = "try_start"   -- the replay then matches
+    manager.machine:load(base_name); wait = 1; mode = "try_start"   -- the replay then matches
     return
   end
   if mode == "try_start" then
@@ -237,6 +254,7 @@ emu.register_frame_done(function()
       local fit = fitness()
       if not bestfit or fit > bestfit then
         bestfit, best = fit, cur
+        best_lives = select(5, fitness())
         manager.machine:save("seg_best")   -- (the keys of this frame are zeroed just below)
       end
       set_keys(0)                          -- no key of a discarded try leaks into the kept path
@@ -245,8 +263,19 @@ emu.register_frame_done(function()
     return
   end
   if mode == "after_try" then
-    if k < tries then
-      manager.machine:load("seg_base"); wait = 1; mode = "try_start"
+    -- NOCONT: while every try so far lost a life, keep trying (up to MAX_TRIES, default 40)
+    if k < tries or (nocont and best_lives < base_lives and k < max_tries) then
+      manager.machine:load(base_name); wait = 1; mode = "try_start"
+    elseif nocont and best_lives < base_lives and segno - back_depth >= hist_floor
+        and (backs[segno + 1] or 0) < max_backs then
+      -- NOCONT: no plan kept every life: go back BACK_DEPTH segments and search them again
+      backs[segno + 1] = (backs[segno + 1] or 0) + 1
+      local m = segno + 1 - back_depth
+      for i = #pending, 1, -1 do if pending[i][1] >= m then table.remove(pending, i) end end
+      segno = m - 1
+      log:write(string.format("back to seg %d (try %d at seg %d)\n", m, backs[m + back_depth], m + back_depth)); log:flush()
+      base_name = string.format("hist_%d", m % HIST)
+      manager.machine:load(base_name); wait = 1; mode = "save_again"
     else
       manager.machine:load("seg_best"); wait = 1; mode = "commit"
     end
@@ -256,7 +285,11 @@ emu.register_frame_done(function()
     segno = segno + 1
     local hex = {}
     for i = 1, seg do hex[i] = string.format("%05x", best[i]) end
-    out:write(table.concat(hex), "\n"); out:flush()
+    pending[#pending + 1] = {segno, table.concat(hex)}
+    while #pending > (nocont and back_depth or 0) do
+      out:write(pending[1][2], "\n"); out:flush(); table.remove(pending, 1)
+    end
+    hist_floor = math.max(hist_floor, segno - HIST + 2)
     local _, area, x, score, lives = fitness()
     local raw = {}
     for a = 0x1001A8, 0x1001CF do raw[#raw + 1] = string.format("%02x", sp:read_u8(a)) end
@@ -267,7 +300,10 @@ emu.register_frame_done(function()
       last_area = area; wait = 2
     end
     if segno % 10 == 0 then scr:snapshot(string.format("%s_seg%04d.png", os.getenv("TAG") or "search", segno)) end
-    if segno >= nseg then out:close(); log:close(); manager.machine:exit(); return end
+    if segno >= nseg then
+      for _, pl in ipairs(pending) do out:write(pl[2], "\n") end
+      out:close(); log:close(); manager.machine:exit(); return
+    end
     if segno % ckpt == 0 and wait == 0 then   -- checkpoints to go on from (START_STATE)
       set_keys(0); manager.machine:save(string.format("ckpt_seg%04d", segno)); wait = 2
     end
