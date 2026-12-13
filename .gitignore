@@ -1,0 +1,21 @@
+# ROM images and CD files are SNK's: never commit them
+roms/
+build/
+*.bin
+*.p1
+*.c1
+*.c2
+*.c3
+*.c4
+*.m1
+*.s1
+*.v1
+*.v2
+*.zip
+*.cue
+*.PRG
+*.SPR
+*.PCM
+*.FIX
+*.Z80
+__pycache__/

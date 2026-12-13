@@ -2,8 +2,8 @@
 
 Plan for the disassembly of **Sengoku 2** (SNK 1993, NGH 040, MAME set `sengoku2`): first the MVS
 cartridge, then the Neo Geo CD release, then (optional) a guide to convert any MVS game to NGCD.
-Written 2026-12-13 from the owner's reference list (below) before any ROM work: every fact about
-the game here is tagged, and nothing is measured yet. The levels L0-L6 and the working rules are in
+Written 2026-12-13 from the owner's reference list (below); Stage 0 (intake) is done, the rest is
+not started. Every fact about the game here is tagged. The levels L0-L6 and the working rules are in
 [`SKILL.md`](SKILL.md).
 
 Tags: **C** confirmed (read in code or seen in an emulator), **W** public reference (NeoGeoDev wiki,
@@ -22,55 +22,37 @@ second, a generic MVS -> NGCD guide third and optional.
 
 ## What Sengoku 2 is made of
 
-### MVS cartridge (MAME `sengoku2`)
+Measured at intake (2026-12-13): [docs/intake.md](docs/intake.md) has the sizes, CRC32s, the
+header fields and the CD file list; `roms.sha1` and `ngcd/files.csv` hold the SHA-1s. In short (C):
 
-| File | Size | Content | Chip side | Tag |
-|---|---|---|---|---|
-| `040-p1.p1` | 1 MB | 68000 program and data, MAME order (each 16-bit word byte-swapped), mapped `$000000-$0FFFFF` | PROG | W (CRC32 `6DDE02C2`, Red Blood) |
-| `040-s1.s1` | 128 KB | fix layer tiles (8x8, 4 bpp), same format as the board `sfix.sfix` | CHA | W |
-| `040-m1.m1` | 128 KB ? | Z80 sound program | PROG | W, size ? |
-| `040-v1.v1`, `040-v2.v2` | ? | YM2610 ADPCM-A / ADPCM-B samples | PROG | W, sizes ? |
-| `040-c1.c1` / `c2.c2` | 2 MB each | sprite tiles 16x16 4 bpp, bit planes split over the odd / even pair | CHA | W (Red Blood) |
-| `040-c3.c3` / `c4.c4` | 512 KB each | second sprite bank, same pairing | CHA | W (Red Blood) |
-
-At 1 MB the P ROM needs no P2 bank switch (I: check for writes to `$2FFFF0`). The cartridge header
-at `$100` (`NEO-GEO`, NGH, backup RAM pointer, eyecatcher byte `$114` and bank `$115`, soft DIP
-tables, entry points USER / PLAYER_START / DEMO_END / COIN_SOUND at `$122-$134`, security code at
-`$182`) is documented by the SP-S2 project (`symbols/cart_header.csv`, W).
-
-### Neo Geo CD (track 1 of the CUE + BIN image)
-
-The data track holds ISO 9660 files loaded by the CD BIOS into RAM. Known from Red Blood (W):
-`P040.PRG` (program, the CD counterpart of the P ROM), `TITLE.SPR`, `AREA1.SPR`-`AREA4.SPR`,
-`JOUCHU.SPR`, `STAFF.SPR` (sprite tiles split in "chapters" loaded between areas, sorted per
-character, not in the MVS order). Expected but not listed yet (I): `IPL.TXT` (load list), a `.FIX`,
-a `.Z80`, `.PCM` files, the title / logo files, and CD audio tracks for the music. Track 1 CRC32
-`6EFBFA46` (the NeoGeo SD Loader dump, W).
-
-Red Blood notes that need checking at intake (?): the text says `.PRG` / `.SPR` are little-endian
-16-bit, while `PRG_Palette_injector.m` searches the palettes big-endian in `P040.PRG` and
-`Prom_Palette_injector.m` little-endian in the MAME P ROM (which is word-swapped). Most likely the
-`.PRG` is plain 68000 order (I); settle it on the first dump. The NGCD port seems to carry code from
-Cyber Lip (I, Red Blood) and has sound differences (slash sound, missing scream, missing laugh in EU/US
-attract).
+- MVS: P1 1 MB (no P2 bank switch), S1 128 KB, M1 128 KB, V1 2 MB + V2 1 MB, C1/C2 2 MB and C3/C4
+  512 KB. Header: NGH `$0040`, eyecatcher by the system ROM with tile bank `$AF`, soft DIP tables for
+  Japan, USA and Europe, entries USER `$105C`, PLAYER_START `$0F72`, DEMO_END `$1048`, COIN_SOUND `$1054`.
+- NGCD track 1: 26 files. `P040.PRG` (1 MB, 68000 order) is a relinked build of the P ROM, not a
+  patch: 17.9 % of its bytes equal at the same address. `P040.FIX` is `040-s1.s1` byte for byte.
+  `P040.Z80` is a reworked M1. The six `.PCM` come mostly from the V ROMs. Every tile of the seven
+  `.SPR` is an MVS C ROM tile (fixed byte order, `tools/spr_match.py`); 928 distinct MVS tiles are
+  not on the CD. Music is on 32 CD audio tracks.
 
 ## Stages
 
 Each stage ends with a measurable result and a status line in the README. Levels are per component
 (P ROM, M1, S1, C, V, then each NGCD file): never one percentage for the whole game.
 
-### Stage 0. Intake and skeleton (small, first)
+### Stage 0. Intake and skeleton: done (2026-12-13)
 
-- [ ] Get the ROMs from the owner (never committed): the MAME `sengoku2` set, the NGCD track 1
-      `.bin` + `.cue` (+ audio tracks), and `neogeo.zip` (already uploaded: it has `sp-s2.sp1`,
-      `sfix.sfix`, `sm1.sm1`, `000-lo.lo` among other system ROMs).
-- [ ] Record size, CRC32, SHA-1 of every file in `roms/README.md`; `.gitignore` `roms/` and `build/`.
-- [ ] Settle the questions of "What Sengoku 2 is made of" (sizes, P2 bank, PRG byte order).
-- [ ] Copy the SP-S2 toolchain as the starting point: `romtool.py` (swap, hash, check), `trace.py`,
+- [x] ROMs from the owner (never committed): the MAME `sengoku2` set, the NGCD CUE + 33 BINs,
+      `neogeo.zip` (system ROMs, `sfix.sfix`, `sm1.sm1`, `000-lo.lo`)
+- [x] Size, CRC32, SHA-1 of every file: `roms.sha1` (`make roms-check`), [docs/intake.md](docs/intake.md);
+      `.gitignore` covers `roms/`, `build/` and every ROM / CD file extension
+- [x] Questions settled: sizes, no P2 bank, PRG byte order (68000 order), `.SPR` byte order, FIX = S1
+- [x] CD data track extracted (`tools/ngcd_extract.py`, `make ngcd-files` checks it against
+      `ngcd/files.csv`) and every `.SPR` tile mapped to its C ROM tile (`make spr-map`)
+- [x] Copied the SP-S2 toolchain (`tools/sp-s2/`, unmodified, commit `60864c8`) as the starting point: `romtool.py` (swap, hash, check), `trace.py`,
       `gen_source.py`, `stats.py`, `symbols.py`, `mame_coverage.sh`, `coverage.py`, `mame_inputs.lua`,
       the bot `mame_bot_sengoku2.lua`; `neogeo.inc` and the BIOS RAM names (`symbols/ram.csv`, W from
-      the wiki + C from SP-S2) as the game's include.
-- [ ] Layout: `mvs/` (P ROM `src/`, `symbols/`, `coverage/`, `sm1/`-style `m1/`, `gfx/`), `ngcd/`,
+      the wiki + C from SP-S2) as the game's include (`include/neogeo.inc`, `symbols/bios/`).
+- [x] Layout started: `mvs/` (P ROM `src/`, `symbols/`, `coverage/`, `sm1/`-style `m1/`, `gfx/`), `ngcd/`,
       `tools/`, `docs/`, `ROADMAP.md`, `SKILL.md`, `HOWTO.md`.
 
 ### Stage 1. MVS P ROM: rebuild and trace (L0-L2)
@@ -115,16 +97,16 @@ Each stage ends with a measurable result and a status line in the README. Levels
 
 ### Stage 4. NGCD: extract, rebuild, port the names
 
-- [ ] Extract the track 1 files (Red Blood `extract_NGCD_files_from_Bin.m`, ported to Python),
-      list every file with its load address from `IPL.TXT` (or the CD BIOS load calls).
+- [x] Extract the track 1 files (`tools/ngcd_extract.py`, done in Stage 0: `ngcd/files.csv`)
+- [ ] Load address of every file: `IPL.TXT` for the boot set, the program's CD BIOS load calls for the rest.
 - [ ] Rebuild track 1 byte for byte from the files (ISO 9660 + sector headers + EDC/ECC, Red Blood
       `build_Raw_Bin_from_Folder.m` / `edcre_*`): L0 of the container.
 - [ ] `P040.PRG` L0: disassemble at its load address, rebuild byte for byte.
 - [ ] Port the MVS work: byte map with address operands masked, then instruction alignment of the
       two traces (the Game Boy Camera `port_build.py` method); a name keeps its tag only where the
       bytes match, the rest is CD-specific code to trace and name.
-- [ ] Each `.SPR` mapped back to C ROM tiles (Red Blood: every tile is unique, so a hash match is
-      enough); `.FIX`, `.Z80`, `.PCM` compared with S1, M1, V.
+- [x] Each `.SPR` mapped back to C ROM tiles (`make spr-map`: all 45,595 found); `.FIX` = S1
+- [ ] `.Z80` against M1 and `.PCM` / `.PAT` against V: what changed and why (the slash sound).
 - [ ] Coverage in MAME `neocdz` (or another CD driver: check which runs the game headless).
 - [ ] L6 for the port: loading per area, CD BIOS calls, CD audio, the Cyber Lip leftovers, the
       sound differences noted by Red Blood (explain each from the code).
@@ -145,8 +127,6 @@ Written from the measured differences of Stage 4, then checked on a second game 
 
 ## Open questions for the owner
 
-- Which ROM files to use (the `neogeo.zip` upload has the BIOS only): the MAME `sengoku2` set and
-  the NGCD CUE + BIN, as for Red Blood.
 - Tooling language: the SP-S2 project is Python + GNU binutils; Red Blood is Matlab / Octave. Plan
   here: Python for the disassembly pipeline, Red Blood converters ported or called as they are.
 - Copy the SP-S2 tools into this repository (simple, diverges) or share them (submodule)? Plan: copy.

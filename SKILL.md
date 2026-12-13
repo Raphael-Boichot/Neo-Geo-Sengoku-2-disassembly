@@ -48,6 +48,15 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   number). Search them big-endian in the swapped image, little-endian in the MAME file.
 - C ROMs come in pairs (odd/even planes); S1 has the board `sfix.sfix` format.
 
+## NGCD facts (C on Sengoku 2, `docs/intake.md`)
+
+- The data track is MODE1/2352: user data at +16 of each 2,352-byte sector, ISO 9660 from sector 16.
+  `IPL.TXT` lists the boot loads (`file,bank,offset`).
+- `.PRG` is plain 68000 order (byte-swap the MAME P ROM to compare). Sengoku 2's PRG is a relinked
+  build (18 % of bytes equal at the same address): port names by aligned traces, not offsets.
+- `.SPR` = for each word i: `c_odd[2i+1], c_odd[2i], c_even[2i+1], c_even[2i]`; tiles stay 128 bytes.
+- `.FIX` can be the S1 byte for byte; `.Z80` is a reworked M1; `.PCM` mostly cut from the V ROMs.
+
 ## Pipeline (reuse the SP-S2 tools, adapted)
 
 1. `tools/romtool.py`: swap, hash, check; first L0 with no names (Capstone -> GNU as
