@@ -1,0 +1,442 @@
+command,bytes_sent,kind,channels,fm_keyon,ssg_writes,adpcma_keyon,adpcmb_start,length_s
+20,20,silence,-,0,0,0,0,0.05
+21,21,music,FM+ADPCM-A+ADPCM-B,120,0,84,30,9.45
+22,22,music,FM+ADPCM-A+ADPCM-B,142,0,116,5,9.45
+23,23,music,FM+ADPCM-A+ADPCM-B,85,0,77,11,9.45
+26,26,music,FM+ADPCM-A+ADPCM-B,115,0,95,67,9.45
+27,27,music,FM+ADPCM-A+ADPCM-B,16,0,92,11,9.45
+2A,2A,music,FM+ADPCM-A+ADPCM-B,97,0,76,29,9.45
+2B,2B,music,FM+ADPCM-A+ADPCM-B,87,0,130,10,9.45
+2C,2C,music,FM+ADPCM-A+ADPCM-B,68,0,90,9,9.45
+2D,2D,music,FM+ADPCM-A+ADPCM-B,237,0,42,7,9.45
+2E,2E,music,FM+ADPCM-A+ADPCM-B,115,0,16,11,9.45
+2F,2F,music,ADPCM-A,0,0,66,0,9.45
+30,30,jingle,FM+ADPCM-A+ADPCM-B,24,0,43,4,5.85
+31,31,jingle,FM+ADPCM-A+ADPCM-B,39,0,35,8,5.8
+32,32,music,FM+ADPCM-A+ADPCM-B,44,0,50,12,9.45
+33,33,music,FM+ADPCM-A+ADPCM-B,74,0,122,8,9.45
+34,34,music,FM+ADPCM-A+ADPCM-B,106,0,117,13,9.45
+35,35,jingle,FM,120,0,0,0,4.55
+36,36,music,FM+ADPCM-A+ADPCM-B,76,0,58,11,9.45
+38,38,music,FM+ADPCM-A+ADPCM-B,180,0,48,47,9.45
+39,39,music,FM+ADPCM-A+ADPCM-B,48,0,30,10,9.45
+3A,3A,music,FM+ADPCM-A+ADPCM-B,57,0,147,12,9.45
+3B,3B,music,FM+ADPCM-A+ADPCM-B,88,0,11,6,9.45
+3C,3C,music,FM+ADPCM-A+ADPCM-B,106,0,86,15,9.45
+3D,3D,music,ADPCM-A,0,0,74,0,9.45
+3E,3E,music,FM,312,0,0,0,9.45
+3F,3F,music,ADPCM-A+ADPCM-B,0,0,18,4,9.45
+40,40,music,ADPCM-A,0,0,3,0,9.45
+41,41,music,FM+ADPCM-A+ADPCM-B,144,0,45,36,9.45
+42,42,jingle,ADPCM-A,0,0,6,0,3.75
+43,43,music,FM+ADPCM-A+ADPCM-B,44,0,50,12,9.45
+44,44,music,FM,302,0,0,0,9.45
+47,47,music,ADPCM-A,0,0,73,0,9.45
+5F,5F,music,FM,312,0,0,0,6.75
+60,60,ssg_sfx,SSG,0,72,0,0,0.6
+61,61,ssg_sfx,SSG,0,36,0,0,0.5
+62,62,ssg_sfx,SSG,0,24,0,0,0.15
+63,63,ssg_sfx,SSG,0,48,0,0,0.5
+64,64,ssg_sfx,SSG,0,3,0,0,0.15
+65,65,ssg_sfx,SSG,0,70,0,0,0.85
+66,66,ssg_sfx,SSG,0,49,0,0,0.45
+67,67,ssg_sfx,SSG,0,57,0,0,0.7
+68,68,ssg_sfx,SSG,0,24,0,0,0.35
+7F,7F,ssg_sfx,SSG,0,43,0,0,1.05
+87,87,adpcmb_voice,ADPCM-B,0,0,0,1,3.35
+88,88,adpcmb_voice,ADPCM-B,0,0,0,1,1.3
+8A,8A,adpcmb_voice,ADPCM-B,0,0,0,1,2.25
+8B,8B,adpcmb_voice,ADPCM-B,0,0,0,1,2.1
+8C,8C,adpcmb_voice,ADPCM-B,0,0,0,1,4.45
+8D,8D,adpcmb_voice,ADPCM-B,0,0,0,1,2.4
+8F,8F,adpcmb_voice,ADPCM-B,0,0,0,1,5.85
+92,92,adpcmb_voice,ADPCM-B,0,0,0,2,4.05
+95,95,adpcmb_voice,ADPCM-B,0,0,0,1,1.2
+96,96,adpcmb_voice,ADPCM-B,0,0,0,1,4.5
+97,97,adpcmb_voice,ADPCM-B,0,0,0,1,1.6
+98,98,adpcmb_voice,ADPCM-B,0,0,0,1,2.7
+C0,C0,adpcma_sfx,ADPCM-A,0,0,1,0,0.25
+C1,C1,adpcma_sfx,ADPCM-A,0,0,1,0,0.3
+C2,C2,adpcma_sfx,ADPCM-A,0,0,1,0,0.25
+C3,C3,adpcma_sfx,ADPCM-A,0,0,1,0,0.35
+C4,C4,adpcma_sfx,ADPCM-A,0,0,1,0,0.4
+C5,C5,adpcma_sfx,ADPCM-A,0,0,1,0,0.35
+C6,C6,adpcma_sfx,ADPCM-A,0,0,1,0,0.35
+C7,C7,adpcma_sfx,ADPCM-A,0,0,1,0,0.4
+C8,C8,adpcma_sfx,ADPCM-A,0,0,1,0,0.35
+C9,C9,adpcma_sfx,ADPCM-A,0,0,1,0,0.4
+CA,CA,adpcma_sfx,ADPCM-A,0,0,1,0,0.4
+CB,CB,adpcma_sfx,ADPCM-A,0,0,1,0,0.4
+CC,CC,adpcma_sfx,ADPCM-A,0,0,1,0,0.2
+CD,CD,adpcma_sfx,ADPCM-A,0,0,1,0,0.25
+CE,CE,adpcma_sfx,ADPCM-A,0,0,1,0,0.2
+CF,CF,adpcma_sfx,ADPCM-A,0,0,1,0,0.2
+D0,D0,adpcma_sfx,ADPCM-A,0,0,1,0,0.25
+D1,D1,adpcma_sfx,ADPCM-A,0,0,1,0,0.2
+D2,D2,adpcma_sfx,ADPCM-A,0,0,1,0,0.2
+D3,D3,adpcma_sfx,ADPCM-A,0,0,1,0,0.25
+D4,D4,adpcma_sfx,ADPCM-A,0,0,1,0,0.2
+D5,D5,adpcma_sfx,ADPCM-A,0,0,1,0,0.5
+D6,D6,adpcma_sfx,ADPCM-A,0,0,1,0,0.5
+D7,D7,adpcma_sfx,ADPCM-A,0,0,1,0,0.5
+D8,D8,adpcma_sfx,ADPCM-A,0,0,1,0,0.3
+D9,D9,adpcma_sfx,ADPCM-A,0,0,1,0,0.3
+DA,DA,adpcma_sfx,ADPCM-A,0,0,1,0,0.3
+DB,DB,adpcma_sfx,ADPCM-A,0,0,1,0,0.4
+DC,DC,adpcma_sfx,ADPCM-A,0,0,1,0,0.4
+DD,DD,adpcma_sfx,ADPCM-A,0,0,1,0,0.4
+DE,DE,adpcma_sfx,ADPCM-A,0,0,1,0,0.75
+DF,DF,adpcma_sfx,ADPCM-A,0,0,1,0,0.8
+E0,E0,adpcma_sfx,ADPCM-A,0,0,1,0,0.75
+E1,E1,adpcma_sfx,ADPCM-A,0,0,1,0,4.05
+E2,E2,adpcma_sfx,ADPCM-A,0,0,1,0,3.6
+E3,E3,adpcma_sfx,ADPCM-A,0,0,4,0,3.6
+E5,E5,adpcma_sfx,ADPCM-A,0,0,1,0,0.55
+E6,E6,adpcma_sfx,ADPCM-A,0,0,1,0,0.65
+E7,E7,adpcma_sfx,ADPCM-A,0,0,1,0,0.55
+E8,E8,adpcma_sfx,ADPCM-A,0,0,6,0,4.05
+F0,F0,adpcma_sfx,ADPCM-A,0,0,1,0,2.2
+F1,F1,adpcma_sfx,ADPCM-A,0,0,1,0,1.8
+F2,F2,adpcma_sfx,ADPCM-A,0,0,1,0,5.15
+F3,F3,adpcma_sfx,ADPCM-A,0,0,1,0,2.25
+F4,F4,adpcma_sfx,ADPCM-A,0,0,1,0,1.85
+F5,F5,adpcma_sfx,ADPCM-A,0,0,3,0,6.95
+F6,F6,adpcma_sfx,ADPCM-A,0,0,2,0,5.85
+F7,F7,adpcma_sfx,ADPCM-A,0,0,3,0,5.6
+F8,F8,adpcma_sfx,ADPCM-A,0,0,1,0,2.3
+F9,F9,adpcma_sfx,ADPCM-A,0,0,1,0,4.95
+FA,FA,adpcma_sfx,ADPCM-A,0,0,1,0,1.5
+FB,FB,adpcma_sfx,ADPCM-A,0,0,1,0,1.05
+FF,FF,adpcma_sfx,ADPCM-A,0,0,1,0,3.65
+0A20,0A 20,system_0A,FM+ADPCM-A+ADPCM-B,12,0,5,1,3.4
+0A30,0A 30,system_0A,-,0,0,0,0,0
+1442,14 42,stop_sfx,-,0,0,0,0,0
+1450,14 50,stop_sfx,-,0,0,0,0,0
+146C,14 6C,stop_sfx,-,0,0,0,0,0
+183B,18 3B,sfx_bank_18,ADPCM-A,0,0,1,0,0.6
+183C,18 3C,sfx_bank_18,ADPCM-A,0,0,1,0,0.8
+183D,18 3D,sfx_bank_18,ADPCM-A,0,0,1,0,0.85
+183E,18 3E,sfx_bank_18,ADPCM-A,0,0,1,0,0.8
+1840,18 40,sfx_bank_18,ADPCM-A,0,0,1,0,1.35
+1841,18 41,sfx_bank_18,ADPCM-A,0,0,1,0,1.35
+1842,18 42,sfx_bank_18,ADPCM-A,0,0,1,0,2.5
+1845,18 45,sfx_bank_18,ADPCM-A,0,0,1,0,2.5
+1846,18 46,sfx_bank_18,ADPCM-A,0,0,1,0,3.9
+1847,18 47,sfx_bank_18,ADPCM-A,0,0,1,0,3.95
+1848,18 48,sfx_bank_18,ADPCM-A,0,0,1,0,3.9
+184A,18 4A,sfx_bank_18,ADPCM-A,0,0,1,0,0.35
+184B,18 4B,sfx_bank_18,ADPCM-A,0,0,1,0,0.45
+184C,18 4C,sfx_bank_18,ADPCM-A,0,0,1,0,0.35
+184D,18 4D,sfx_bank_18,ADPCM-A,0,0,1,0,0.9
+184E,18 4E,sfx_bank_18,ADPCM-A,0,0,1,0,1.0
+184F,18 4F,sfx_bank_18,ADPCM-A,0,0,1,0,0.9
+1850,18 50,sfx_bank_18,ADPCM-A,0,0,1,0,1.1
+1851,18 51,sfx_bank_18,ADPCM-A,0,0,1,0,2.1
+1852,18 52,sfx_bank_18,ADPCM-A,0,0,1,0,2.15
+1853,18 53,sfx_bank_18,ADPCM-A,0,0,1,0,2.1
+1854,18 54,sfx_bank_18,ADPCM-A,0,0,1,0,0.7
+1855,18 55,sfx_bank_18,ADPCM-A,0,0,1,0,0.7
+1856,18 56,sfx_bank_18,ADPCM-A,0,0,1,0,0.7
+1857,18 57,sfx_bank_18,ADPCM-A,0,0,1,0,0.75
+1858,18 58,sfx_bank_18,ADPCM-A,0,0,1,0,0.95
+1859,18 59,sfx_bank_18,ADPCM-A,0,0,1,0,0.75
+185B,18 5B,sfx_bank_18,ADPCM-A,0,0,1,0,0.7
+185C,18 5C,sfx_bank_18,ADPCM-A,0,0,1,0,0.95
+185D,18 5D,sfx_bank_18,ADPCM-A,0,0,1,0,1.6
+185E,18 5E,sfx_bank_18,ADPCM-A,0,0,1,0,0.4
+185F,18 5F,sfx_bank_18,ADPCM-A,0,0,1,0,0.45
+1860,18 60,sfx_bank_18,ADPCM-A,0,0,1,0,0.4
+1861,18 61,sfx_bank_18,ADPCM-A,0,0,1,0,1.0
+1862,18 62,sfx_bank_18,ADPCM-A,0,0,1,0,1.0
+1863,18 63,sfx_bank_18,ADPCM-A,0,0,1,0,1.75
+1864,18 64,sfx_bank_18,ADPCM-A,0,0,1,0,1.75
+1865,18 65,sfx_bank_18,ADPCM-A,0,0,1,0,0.95
+1866,18 66,sfx_bank_18,ADPCM-A,0,0,1,0,1.75
+1867,18 67,sfx_bank_18,ADPCM-A,0,0,1,0,1.75
+1868,18 68,sfx_bank_18,ADPCM-A,0,0,1,0,1.1
+1869,18 69,sfx_bank_18,ADPCM-A,0,0,1,0,0.4
+186A,18 6A,sfx_bank_18,ADPCM-A,0,0,1,0,0.45
+186B,18 6B,sfx_bank_18,ADPCM-A,0,0,1,0,0.4
+186D,18 6D,sfx_bank_18,ADPCM-A,0,0,1,0,0.95
+186E,18 6E,sfx_bank_18,ADPCM-A,0,0,1,0,0.95
+186F,18 6F,sfx_bank_18,ADPCM-A,0,0,1,0,1.15
+1870,18 70,sfx_bank_18,ADPCM-A,0,0,1,0,1.15
+1871,18 71,sfx_bank_18,ADPCM-A,0,0,1,0,0.9
+1872,18 72,sfx_bank_18,ADPCM-A,0,0,1,0,0.9
+1873,18 73,sfx_bank_18,ADPCM-A,0,0,1,0,0.9
+1874,18 74,sfx_bank_18,ADPCM-A,0,0,1,0,0.8
+1875,18 75,sfx_bank_18,ADPCM-A,0,0,1,0,0.85
+1876,18 76,sfx_bank_18,ADPCM-A,0,0,1,0,0.8
+187E,18 7E,sfx_bank_18,ADPCM-A,0,0,1,0,1.0
+187F,18 7F,sfx_bank_18,ADPCM-A,0,0,1,0,0.95
+1880,18 80,sfx_bank_18,ADPCM-A,0,0,1,0,0.55
+1881,18 81,sfx_bank_18,ADPCM-A,0,0,1,0,0.5
+1882,18 82,sfx_bank_18,ADPCM-A,0,0,1,0,0.55
+1883,18 83,sfx_bank_18,ADPCM-A,0,0,1,0,0.5
+1884,18 84,sfx_bank_18,ADPCM-A,0,0,1,0,0.4
+1885,18 85,sfx_bank_18,ADPCM-A,0,0,1,0,0.45
+1886,18 86,sfx_bank_18,ADPCM-A,0,0,1,0,0.4
+1887,18 87,sfx_bank_18,ADPCM-A,0,0,1,0,2.75
+1888,18 88,sfx_bank_18,ADPCM-A,0,0,1,0,2.75
+1889,18 89,sfx_bank_18,ADPCM-A,0,0,1,0,2.75
+188A,18 8A,sfx_bank_18,ADPCM-A,0,0,1,0,0.75
+188B,18 8B,sfx_bank_18,ADPCM-A,0,0,1,0,0.8
+188C,18 8C,sfx_bank_18,ADPCM-A,0,0,1,0,0.75
+188D,18 8D,sfx_bank_18,ADPCM-A,0,0,1,0,1.3
+188E,18 8E,sfx_bank_18,ADPCM-A,0,0,1,0,1.3
+188F,18 8F,sfx_bank_18,ADPCM-A,0,0,1,0,1.3
+1892,18 92,sfx_bank_18,ADPCM-A,0,0,1,0,0.9
+1894,18 94,sfx_bank_18,ADPCM-A,0,0,1,0,0.95
+1895,18 95,sfx_bank_18,ADPCM-A,0,0,1,0,0.95
+1896,18 96,sfx_bank_18,ADPCM-A,0,0,1,0,0.8
+1897,18 97,sfx_bank_18,ADPCM-A,0,0,1,0,0.8
+189E,18 9E,sfx_bank_18,ADPCM-A,0,0,1,0,0.65
+189F,18 9F,sfx_bank_18,ADPCM-A,0,0,1,0,0.75
+18A2,18 A2,silent,-,0,0,0,0,0
+18A3,18 A3,silent,-,0,0,0,0,0
+18A4,18 A4,silent,-,0,0,0,0,0
+18A8,18 A8,silent,-,0,0,0,0,0
+18A9,18 A9,silent,-,0,0,0,0,0
+18AA,18 AA,silent,-,0,0,0,0,0
+18AD,18 AD,sfx_bank_18,ADPCM-A,0,0,1,0,0.7
+18AE,18 AE,sfx_bank_18,ADPCM-A,0,0,1,0,0.7
+18AF,18 AF,sfx_bank_18,ADPCM-A,0,0,1,0,0.7
+18B0,18 B0,sfx_bank_18,ADPCM-A,0,0,1,0,0.7
+18B1,18 B1,sfx_bank_18,ADPCM-A,0,0,1,0,0.7
+18B2,18 B2,sfx_bank_18,ADPCM-A,0,0,1,0,0.7
+18B9,18 B9,sfx_bank_18,ADPCM-A,0,0,1,0,0.7
+18BA,18 BA,sfx_bank_18,ADPCM-A,0,0,1,0,1.75
+18BB,18 BB,sfx_bank_18,ADPCM-A,0,0,1,0,1.75
+18BC,18 BC,sfx_bank_18,ADPCM-A,0,0,1,0,2.2
+18BD,18 BD,sfx_bank_18,ADPCM-A,0,0,1,0,2.2
+18BE,18 BE,sfx_bank_18,ADPCM-A,0,0,1,0,1.75
+18BF,18 BF,sfx_bank_18,ADPCM-A,0,0,1,0,1.75
+18C0,18 C0,sfx_bank_18,ADPCM-A,0,0,1,0,0.65
+18C1,18 C1,sfx_bank_18,ADPCM-A,0,0,1,0,0.65
+18C2,18 C2,sfx_bank_18,ADPCM-A,0,0,1,0,0.6
+18C8,18 C8,sfx_bank_18,ADPCM-A,0,0,1,0,1.1
+18C9,18 C9,sfx_bank_18,ADPCM-A,0,0,1,0,1.1
+18CA,18 CA,sfx_bank_18,ADPCM-A,0,0,1,0,1.1
+18CB,18 CB,sfx_bank_18,ADPCM-A,0,0,1,0,0.65
+18CC,18 CC,silent,-,0,0,0,0,0
+18CD,18 CD,silent,-,0,0,0,0,0
+18CF,18 CF,sfx_bank_18,ADPCM-A,0,0,1,0,1.05
+18D0,18 D0,sfx_bank_18,ADPCM-A,0,0,1,0,1.8
+18D1,18 D1,sfx_bank_18,ADPCM-A,0,0,1,0,0.95
+18D5,18 D5,silent,-,0,0,0,0,0
+18D6,18 D6,silent,-,0,0,0,0,0
+18D7,18 D7,silent,-,0,0,0,0,0
+18D8,18 D8,silent,-,0,0,0,0,0
+18D9,18 D9,silent,-,0,0,0,0,0
+18DA,18 DA,silent,-,0,0,0,0,0
+18DB,18 DB,sfx_bank_18,ADPCM-A,0,0,1,0,0.85
+18DC,18 DC,sfx_bank_18,ADPCM-A,0,0,1,0,0.85
+18DD,18 DD,sfx_bank_18,ADPCM-A,0,0,1,0,0.85
+18DE,18 DE,sfx_bank_18,ADPCM-A,0,0,1,0,0.55
+18DF,18 DF,sfx_bank_18,ADPCM-A,0,0,1,0,0.5
+18E0,18 E0,sfx_bank_18,ADPCM-A,0,0,1,0,0.55
+18E1,18 E1,sfx_bank_18,ADPCM-A,0,0,1,0,0.65
+18E2,18 E2,sfx_bank_18,ADPCM-A,0,0,1,0,0.65
+18E3,18 E3,sfx_bank_18,ADPCM-A,0,0,1,0,0.65
+18E4,18 E4,sfx_bank_18,ADPCM-A,0,0,1,0,0.6
+18E5,18 E5,sfx_bank_18,ADPCM-A,0,0,1,0,0.6
+18E6,18 E6,sfx_bank_18,ADPCM-A,0,0,1,0,0.6
+18E7,18 E7,sfx_bank_18,ADPCM-A,0,0,1,0,0.95
+18E8,18 E8,sfx_bank_18,ADPCM-A,0,0,1,0,1.0
+18E9,18 E9,sfx_bank_18,ADPCM-A,0,0,1,0,0.95
+18EB,18 EB,sfx_bank_18,ADPCM-A,0,0,1,0,2.2
+18EC,18 EC,sfx_bank_18,ADPCM-A,0,0,1,0,2.4
+18ED,18 ED,sfx_bank_18,ADPCM-A,0,0,1,0,2.2
+18EE,18 EE,sfx_bank_18,ADPCM-A,0,0,1,0,1.15
+18EF,18 EF,sfx_bank_18,ADPCM-A,0,0,1,0,1.6
+1A11,1A 11,sfx_bank_1A,ADPCM-A,0,0,1,0,0.2
+1A12,1A 12,sfx_bank_1A,ADPCM-A,0,0,1,0,0.2
+1A13,1A 13,sfx_bank_1A,ADPCM-A,0,0,1,0,0.2
+1A14,1A 14,sfx_bank_1A,ADPCM-A,0,0,1,0,0.3
+1A15,1A 15,sfx_bank_1A,ADPCM-A,0,0,1,0,0.3
+1A16,1A 16,sfx_bank_1A,ADPCM-A,0,0,1,0,0.3
+1A17,1A 17,sfx_bank_1A,ADPCM-A,0,0,1,0,0.2
+1A18,1A 18,sfx_bank_1A,ADPCM-A,0,0,1,0,0.2
+1A19,1A 19,sfx_bank_1A,ADPCM-A,0,0,1,0,0.2
+1A1A,1A 1A,sfx_bank_1A,ADPCM-A,0,0,1,0,1.4
+1A1B,1A 1B,sfx_bank_1A,ADPCM-A,0,0,1,0,1.4
+1A1C,1A 1C,sfx_bank_1A,ADPCM-A,0,0,1,0,1.4
+1A1D,1A 1D,sfx_bank_1A,ADPCM-A,0,0,1,0,1.85
+1A1E,1A 1E,sfx_bank_1A,ADPCM-A,0,0,1,0,1.85
+1A1F,1A 1F,sfx_bank_1A,ADPCM-A,0,0,1,0,1.85
+1A24,1A 24,sfx_bank_1A,ADPCM-A,0,0,1,0,0.55
+1A25,1A 25,sfx_bank_1A,ADPCM-A,0,0,1,0,0.5
+1A26,1A 26,sfx_bank_1A,ADPCM-A,0,0,1,0,1.35
+1A27,1A 27,sfx_bank_1A,ADPCM-A,0,0,1,0,1.55
+1A28,1A 28,sfx_bank_1A,ADPCM-A,0,0,1,0,1.35
+1A29,1A 29,sfx_bank_1A,ADPCM-A,0,0,1,0,0.35
+1A37,1A 37,sfx_bank_1A,ADPCM-A,0,0,1,0,0.55
+1A3B,1A 3B,sfx_bank_1A,ADPCM-A,0,0,1,0,0.45
+1A3C,1A 3C,sfx_bank_1A,ADPCM-A,0,0,1,0,0.5
+1A3D,1A 3D,sfx_bank_1A,ADPCM-A,0,0,1,0,0.45
+1A3E,1A 3E,sfx_bank_1A,ADPCM-A,0,0,1,0,0.8
+1A3F,1A 3F,sfx_bank_1A,ADPCM-A,0,0,1,0,0.85
+1A40,1A 40,sfx_bank_1A,ADPCM-A,0,0,1,0,0.8
+1A41,1A 41,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A42,1A 42,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A43,1A 43,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A44,1A 44,sfx_bank_1A,ADPCM-A,0,0,1,0,1.45
+1A45,1A 45,sfx_bank_1A,ADPCM-A,0,0,1,0,1.5
+1A46,1A 46,sfx_bank_1A,ADPCM-A,0,0,1,0,1.45
+1A47,1A 47,sfx_bank_1A,ADPCM-A,0,0,1,0,1.45
+1A48,1A 48,sfx_bank_1A,ADPCM-A,0,0,1,0,1.55
+1A49,1A 49,sfx_bank_1A,ADPCM-A,0,0,1,0,1.45
+1A4A,1A 4A,sfx_bank_1A,ADPCM-A,0,0,1,0,0.6
+1A4B,1A 4B,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A4C,1A 4C,sfx_bank_1A,ADPCM-A,0,0,1,0,0.6
+1A4D,1A 4D,sfx_bank_1A,ADPCM-A,0,0,1,0,0.95
+1A4E,1A 4E,sfx_bank_1A,ADPCM-A,0,0,1,0,0.95
+1A4F,1A 4F,sfx_bank_1A,ADPCM-A,0,0,1,0,0.95
+1A50,1A 50,sfx_bank_1A,ADPCM-A,0,0,1,0,0.95
+1A51,1A 51,sfx_bank_1A,ADPCM-A,0,0,1,0,0.95
+1A52,1A 52,sfx_bank_1A,ADPCM-A,0,0,1,0,0.95
+1A53,1A 53,sfx_bank_1A,ADPCM-A,0,0,1,0,0.4
+1A54,1A 54,sfx_bank_1A,ADPCM-A,0,0,1,0,0.45
+1A55,1A 55,sfx_bank_1A,ADPCM-A,0,0,1,0,0.4
+1A56,1A 56,sfx_bank_1A,ADPCM-A,0,0,1,0,1.15
+1A57,1A 57,sfx_bank_1A,ADPCM-A,0,0,1,0,1.2
+1A58,1A 58,sfx_bank_1A,ADPCM-A,0,0,1,0,1.15
+1A59,1A 59,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A5A,1A 5A,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A5B,1A 5B,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A5C,1A 5C,sfx_bank_1A,ADPCM-A,0,0,1,0,1.0
+1A5D,1A 5D,sfx_bank_1A,ADPCM-A,0,0,1,0,1.0
+1A5E,1A 5E,sfx_bank_1A,ADPCM-A,0,0,1,0,1.0
+1A5F,1A 5F,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A60,1A 60,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A61,1A 61,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A62,1A 62,sfx_bank_1A,ADPCM-A,0,0,1,0,0.45
+1A63,1A 63,sfx_bank_1A,ADPCM-A,0,0,1,0,0.45
+1A64,1A 64,sfx_bank_1A,ADPCM-A,0,0,1,0,0.45
+1A65,1A 65,sfx_bank_1A,ADPCM-A,0,0,1,0,1.25
+1A66,1A 66,sfx_bank_1A,ADPCM-A,0,0,1,0,1.4
+1A67,1A 67,sfx_bank_1A,ADPCM-A,0,0,1,0,1.25
+1A68,1A 68,sfx_bank_1A,ADPCM-A,0,0,1,0,0.4
+1A69,1A 69,sfx_bank_1A,ADPCM-A,0,0,1,0,0.45
+1A6A,1A 6A,sfx_bank_1A,ADPCM-A,0,0,1,0,0.4
+1A6B,1A 6B,sfx_bank_1A,ADPCM-A,0,0,1,0,0.75
+1A6C,1A 6C,sfx_bank_1A,ADPCM-A,0,0,1,0,0.8
+1A6D,1A 6D,sfx_bank_1A,ADPCM-A,0,0,1,0,0.75
+1A6E,1A 6E,sfx_bank_1A,ADPCM-A,0,0,1,0,0.75
+1A6F,1A 6F,sfx_bank_1A,ADPCM-A,0,0,1,0,0.85
+1A70,1A 70,sfx_bank_1A,ADPCM-A,0,0,1,0,0.75
+1A71,1A 71,sfx_bank_1A,ADPCM-A,0,0,1,0,0.55
+1A72,1A 72,sfx_bank_1A,ADPCM-A,0,0,1,0,0.55
+1A73,1A 73,sfx_bank_1A,ADPCM-A,0,0,1,0,0.5
+1A74,1A 74,sfx_bank_1A,ADPCM-A,0,0,1,0,2.0
+1A75,1A 75,sfx_bank_1A,ADPCM-A,0,0,1,0,2.0
+1A76,1A 76,sfx_bank_1A,ADPCM-A,0,0,1,0,2.0
+1A77,1A 77,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A78,1A 78,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A79,1A 79,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A7B,1A 7B,sfx_bank_1A,ADPCM-A,0,0,1,0,0.3
+1A7C,1A 7C,sfx_bank_1A,ADPCM-A,0,0,1,0,0.3
+1A7D,1A 7D,sfx_bank_1A,ADPCM-A,0,0,1,0,0.3
+1A7F,1A 7F,sfx_bank_1A,ADPCM-A,0,0,1,0,3.75
+1A80,1A 80,sfx_bank_1A,ADPCM-A,0,0,1,0,1.5
+1A81,1A 81,sfx_bank_1A,ADPCM-A,0,0,1,0,1.5
+1A82,1A 82,sfx_bank_1A,ADPCM-A,0,0,1,0,1.5
+1A83,1A 83,sfx_bank_1A,ADPCM-A,0,0,1,0,1.55
+1A84,1A 84,sfx_bank_1A,ADPCM-A,0,0,1,0,1.6
+1A85,1A 85,sfx_bank_1A,ADPCM-A,0,0,1,0,1.55
+1A86,1A 86,sfx_bank_1A,ADPCM-A,0,0,1,0,0.7
+1A87,1A 87,sfx_bank_1A,ADPCM-A,0,0,1,0,0.75
+1A88,1A 88,sfx_bank_1A,ADPCM-A,0,0,1,0,0.7
+1A89,1A 89,sfx_bank_1A,ADPCM-A,0,0,1,0,1.7
+1A8A,1A 8A,sfx_bank_1A,ADPCM-A,0,0,1,0,1.8
+1A8B,1A 8B,sfx_bank_1A,ADPCM-A,0,0,1,0,1.7
+1A8C,1A 8C,sfx_bank_1A,ADPCM-A,0,0,1,0,1.2
+1A8D,1A 8D,sfx_bank_1A,ADPCM-A,0,0,1,0,1.35
+1A8E,1A 8E,sfx_bank_1A,ADPCM-A,0,0,1,0,1.3
+1A8F,1A 8F,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A90,1A 90,sfx_bank_1A,ADPCM-A,0,0,1,0,0.75
+1A91,1A 91,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A92,1A 92,sfx_bank_1A,ADPCM-A,0,0,1,0,0.55
+1A93,1A 93,sfx_bank_1A,ADPCM-A,0,0,1,0,0.55
+1A94,1A 94,sfx_bank_1A,ADPCM-A,0,0,1,0,0.55
+1A95,1A 95,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A96,1A 96,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A97,1A 97,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A98,1A 98,sfx_bank_1A,ADPCM-A,0,0,1,0,1.0
+1A99,1A 99,sfx_bank_1A,ADPCM-A,0,0,1,0,1.0
+1A9A,1A 9A,sfx_bank_1A,ADPCM-A,0,0,1,0,1.0
+1A9B,1A 9B,sfx_bank_1A,ADPCM-A,0,0,1,0,1.0
+1A9C,1A 9C,sfx_bank_1A,ADPCM-A,0,0,1,0,0.6
+1A9D,1A 9D,sfx_bank_1A,ADPCM-A,0,0,1,0,0.65
+1A9E,1A 9E,sfx_bank_1A,ADPCM-A,0,0,1,0,0.6
+1A9F,1A 9F,sfx_bank_1A,ADPCM-A,0,0,1,0,1.35
+1AA0,1A A0,sfx_bank_1A,ADPCM-A,0,0,1,0,1.45
+1AA1,1A A1,sfx_bank_1A,ADPCM-A,0,0,1,0,1.35
+1AA2,1A A2,sfx_bank_1A,ADPCM-A,0,0,1,0,0.4
+1AA3,1A A3,sfx_bank_1A,ADPCM-A,0,0,1,0,0.4
+1AA4,1A A4,sfx_bank_1A,ADPCM-A,0,0,1,0,0.4
+1AA5,1A A5,sfx_bank_1A,ADPCM-A,0,0,1,0,3.6
+1AA6,1A A6,sfx_bank_1A,ADPCM-A,0,0,1,0,2.5
+1AA7,1A A7,sfx_bank_1A,ADPCM-A,0,0,1,0,2.5
+1AAA,1A AA,sfx_bank_1A,ADPCM-A,0,0,1,0,0.75
+1AAB,1A AB,sfx_bank_1A,ADPCM-A,0,0,1,0,0.6
+1AAC,1A AC,sfx_bank_1A,ADPCM-A,0,0,1,0,0.6
+1AAD,1A AD,sfx_bank_1A,ADPCM-A,0,0,1,0,0.7
+1AAE,1A AE,sfx_bank_1A,ADPCM-A,0,0,1,0,0.7
+1AAF,1A AF,sfx_bank_1A,ADPCM-A,0,0,1,0,0.7
+1AB0,1A B0,sfx_bank_1A,ADPCM-A,0,0,1,0,0.45
+1AB1,1A B1,sfx_bank_1A,ADPCM-A,0,0,1,0,0.5
+1AB2,1A B2,sfx_bank_1A,ADPCM-A,0,0,1,0,0.45
+1AB3,1A B3,sfx_bank_1A,ADPCM-A,0,0,1,0,0.35
+1AB4,1A B4,sfx_bank_1A,ADPCM-A,0,0,1,0,0.4
+1AB5,1A B5,sfx_bank_1A,ADPCM-A,0,0,1,0,0.35
+1AB6,1A B6,sfx_bank_1A,ADPCM-A,0,0,1,0,1.1
+1AB7,1A B7,silent,-,0,0,0,0,0
+1AB9,1A B9,sfx_bank_1A,ADPCM-A,0,0,1,0,0.85
+1ABA,1A BA,sfx_bank_1A,ADPCM-A,0,0,1,0,1.2
+1ABB,1A BB,sfx_bank_1A,ADPCM-A,0,0,1,0,1.2
+1ABC,1A BC,sfx_bank_1A,ADPCM-A,0,0,1,0,1.2
+1ABD,1A BD,sfx_bank_1A,ADPCM-A,0,0,1,0,0.8
+1ABF,1A BF,sfx_bank_1A,ADPCM-A,0,0,1,0,0.8
+1AC0,1A C0,sfx_bank_1A,ADPCM-A,0,0,1,0,0.9
+1AC1,1A C1,sfx_bank_1A,ADPCM-A,0,0,1,0,0.8
+1AC2,1A C2,sfx_bank_1A,ADPCM-A,0,0,1,0,2.15
+1AC3,1A C3,sfx_bank_1A,ADPCM-A,0,0,1,0,2.2
+1AC4,1A C4,sfx_bank_1A,ADPCM-A,0,0,1,0,1.2
+1AC5,1A C5,sfx_bank_1A,ADPCM-A,0,0,1,0,0.45
+1AC8,1A C8,sfx_bank_1A,ADPCM-A,0,0,1,0,0.45
+1AC9,1A C9,sfx_bank_1A,ADPCM-A,0,0,1,0,1.85
+1ACA,1A CA,sfx_bank_1A,ADPCM-A,0,0,1,0,2.1
+1ACB,1A CB,sfx_bank_1A,ADPCM-A,0,0,1,0,2.45
+1ACC,1A CC,sfx_bank_1A,ADPCM-A,0,0,1,0,2.1
+1ACE,1A CE,sfx_bank_1A,ADPCM-A,0,0,1,0,0.85
+1ACF,1A CF,sfx_bank_1A,ADPCM-A,0,0,1,0,0.7
+1AD0,1A D0,sfx_bank_1A,ADPCM-A,0,0,1,0,0.7
+1AD1,1A D1,sfx_bank_1A,ADPCM-A,0,0,1,0,0.7
+1AD4,1A D4,sfx_bank_1A,ADPCM-A,0,0,1,0,0.9
+1AD5,1A D5,sfx_bank_1A,ADPCM-A,0,0,1,0,1.1
+1AD6,1A D6,sfx_bank_1A,ADPCM-A,0,0,1,0,0.9
+1AD7,1A D7,sfx_bank_1A,ADPCM-A,0,0,1,0,1.55
+1AD8,1A D8,sfx_bank_1A,ADPCM-A,0,0,1,0,0.7
+1AD9,1A D9,sfx_bank_1A,ADPCM-A,0,0,1,0,0.8
+1ADA,1A DA,sfx_bank_1A,ADPCM-A,0,0,1,0,0.7
+1ADB,1A DB,sfx_bank_1A,ADPCM-A,0,0,1,0,0.7
+1ADC,1A DC,sfx_bank_1A,ADPCM-A,0,0,1,0,0.8
+1ADD,1A DD,sfx_bank_1A,ADPCM-A,0,0,1,0,0.75
+1ADE,1A DE,sfx_bank_1A,ADPCM-A,0,0,1,0,2.4
+1ADF,1A DF,sfx_bank_1A,ADPCM-A,0,0,1,0,0.8
+1AE0,1A E0,sfx_bank_1A,ADPCM-A,0,0,1,0,0.8
+1AE1,1A E1,sfx_bank_1A,ADPCM-A,0,0,1,0,2.6
+1AE3,1A E3,sfx_bank_1A,ADPCM-A,0,0,1,0,2.2
+1AE4,1A E4,sfx_bank_1A,ADPCM-A,0,0,1,0,0.3
+1AE5,1A E5,sfx_bank_1A,ADPCM-A,0,0,1,0,0.3
+1AE6,1A E6,sfx_bank_1A,ADPCM-A,0,0,1,0,0.3
+1AE7,1A E7,sfx_bank_1A,ADPCM-A,0,0,1,0,0.5
+1AE8,1A E8,sfx_bank_1A,ADPCM-A,0,0,1,0,0.35
+1AE9,1A E9,sfx_bank_1A,ADPCM-A,0,0,1,0,0.35
+1AEA,1A EA,sfx_bank_1A,ADPCM-A,0,0,1,0,0.35
+1AEB,1A EB,sfx_bank_1A,ADPCM-A,0,0,1,0,0.35
+1AEC,1A EC,sfx_bank_1A,ADPCM-A,0,0,1,0,0.35
+1AED,1A ED,sfx_bank_1A,ADPCM-A,0,0,1,0,1.1
+1AEE,1A EE,sfx_bank_1A,ADPCM-A,0,0,1,0,1.2
+1AEF,1A EF,sfx_bank_1A,ADPCM-A,0,0,1,0,1.1

@@ -2,8 +2,8 @@
 
 Plan for the disassembly of **Sengoku 2** (SNK 1993, NGH 040, MAME set `sengoku2`): first the MVS
 cartridge, then the Neo Geo CD release, then (optional) a guide to convert any MVS game to NGCD.
-Written 2026-12-13 from the owner's reference list (below); Stage 0 (intake) is done, the rest is
-not started. Every fact about the game here is tagged. The levels L0-L6 and the working rules are in
+Written 2026-12-13 from the owner's reference list (below). Stage 0 is done, Stage 1 mostly done
+(see "Next steps, by payoff"). The practical guide is [`HOW_TO_DISASSEMBLE.md`](HOW_TO_DISASSEMBLE.md). Every fact about the game here is tagged. The levels L0-L6 and the working rules are in
 [`SKILL.md`](SKILL.md).
 
 Tags: **C** confirmed (read in code or seen in an emulator), **W** public reference (NeoGeoDev wiki,
@@ -55,20 +55,41 @@ Each stage ends with a measurable result and a status line in the README. Levels
 - [x] Layout started: the MVS work at the top level (P ROM `src/`, `symbols/`, `coverage/`, later `m1/`, `gfx/`), `ngcd/`,
       `tools/`, `docs/`, `ROADMAP.md`, `SKILL.md`, `HOWTO.md`.
 
-### Stage 1. MVS P ROM: rebuild and trace (L0-L2)
+### Stage 1. MVS P ROM: rebuild and trace (L0-L2): mostly done (2026-12-13)
 
-- [ ] L0 with no names: Capstone listing -> GNU as (`-m68000 --register-prefix-optional`), link at
-      `$000000`, swap back, SHA-1 equal. Keep the SP-S2 raw-word rule for `move.l #imm,dN` -> `moveq`.
-- [ ] Tracer seeds: the 64 vectors at `$000-$0FF` (the game's own: VBlank `$64`, timer `$68`), the
-      header entry points `$122-$134`, the soft DIP / eyecatcher pointers as data.
-- [ ] Teach the tracer Sengoku 2's dispatch idioms (object state machines, `jmp (aN)` through
-      pointer tables, `pea`-return, `jsr (d16,pc,dN)`); list every unresolved indirect jump until 0.
-- [ ] L1: every byte typed. Expect large data: palettes (16-word blocks, Red Blood lists them by
-      character), sprite maps and animations (tile numbers into the C ROMs), level layouts, text.
-- [ ] L2 observed: MAME coverage runs on the game CPU (the SP-S2 `mame_coverage.sh` pipe), first
-      attract, then the bot through all levels with states every 1,200 frames, 1 and 2 players, each
-      character form (human, dog, ninja, tengu), soft DIPs, card save / load, the three country codes.
-- [ ] Measure: instructions traced, run, never run (by routine); forced runs kept apart.
+- [x] L0: `make source` + `make check` rebuild `040-p1.p1` byte for byte (SHA-1 `e432e63f...`)
+- [x] Tracer taught the game's idioms: pointer tables, `pea` returns, the task spawner `sub_0028C2`
+      (routine in `a0`), MAME addresses as roots. 35,678 instructions, 0 unresolved computed jumps,
+      7 raw words, 6,317 labels; 145 spawned routines, 446 speculative entries kept apart.
+- [x] L2 observed, organic: attract, the SP-S2 bot, the varied bot (4 seeds, P2, no-continue), AES
+      level select, both VS modes, memory card save and load (`coverage/`, 11 runs).
+- [x] L2 observed, forced (listed apart): AES flag forced on MVS, the debug object viewer
+      (`$100001` bit 4). Hidden content: [docs/aes.md](docs/aes.md), [docs/hidden.md](docs/hidden.md).
+- [x] Maps: P ROM byte map ([docs/rom_map.png](docs/rom_map.png)), C ROM tile sheets (played /
+      never seen), sound command map ([docs/sound.md](docs/sound.md)).
+- [ ] Reach the late areas: the bot does not clear area 1 alone. Energy-orb pickup, an
+      invincibility / credit poke for the one-credit ending (forced), states every 1,200 frames.
+- [ ] Feed every run back to the tracer (`make missed`), regenerate, and measure: instructions
+      traced / run / never run by routine.
+- [ ] Stage 1 level table in the README.
+
+## Next steps, by payoff
+
+Ordered by what each step unlocks per hour of work (owner's goal: a guide the community can reuse).
+
+1. **Late areas in MAME** (unlocks coverage, tiles, ROM reads and sound for areas 2-4 and the
+   ending): poke-based invincibility or area select through `$1001F6`, then the varied bot from a
+   saved state per area. Re-run the tile log and ROM-read log on those states.
+2. **L4 early: work RAM map** from an access database (every instruction touching `$100000-$10F2FF`)
+   and the object struct (`OBJ_*` offsets from the spawner's block layout); this is what makes the
+   source readable, and what the Game Boy Camera project regretted doing late.
+3. **L3 engine names**: main loop, VBlank, sprite builder `$002B34-$0035FF`, palette loaders,
+   picture drawers `$0045B4+`, text printers, sound queue, input, collision. Each reader found by
+   the ROM-read log already names a data block.
+4. **NGCD P040.PRG**: trace it at its load address, traced runs in `neocdz` (works today), then the
+   name port by instruction alignment. Doing it early keeps the MVS -> NGCD guide honest.
+5. **M1 rebuild** (z80asm) and track names with the owner from the clips.
+6. **L5 relocation test** once L4 is in: insert NOPs early, replay attract and area 1.
 
 ### Stage 2. MVS P ROM: names, RAM, editable tree (L3-L5)
 
@@ -107,7 +128,7 @@ Each stage ends with a measurable result and a status line in the README. Levels
       bytes match, the rest is CD-specific code to trace and name.
 - [x] Each `.SPR` mapped back to C ROM tiles (`make spr-map`: all 45,595 found); `.FIX` = S1
 - [ ] `.Z80` against M1 and `.PCM` / `.PAT` against V: what changed and why (the slash sound).
-- [ ] Coverage in MAME `neocdz` (or another CD driver: check which runs the game headless).
+- [ ] Coverage in MAME `neocdz` (boots and plays headless with the CDZ BIOS: checked 2026-12-13).
 - [ ] L6 for the port: loading per area, CD BIOS calls, CD audio, the Cyber Lip leftovers, the
       sound differences noted by Red Blood (explain each from the code).
 

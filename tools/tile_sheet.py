@@ -19,7 +19,14 @@ import sys
 import numpy as np
 from PIL import Image
 
-ROMS = [('roms/mvs/040-c1.c1', 'roms/mvs/040-c2.c2'), ('roms/mvs/040-c3.c3', 'roms/mvs/040-c4.c4')]
+# Tile numbers as the hardware sees them (MAME region :cslot1:sprites, checked byte for byte against a
+# dump of the region): 0-16383 first MB of C1/C2, 16384-24575 C3/C4, 24576-32767 empty, 32768-49151
+# second MB of C1/C2. (ROM pair, start byte, length) in tile order; None = empty tiles.
+MB = 0x100000
+LAYOUT = [(('roms/mvs/040-c1.c1', 'roms/mvs/040-c2.c2'), 0, MB),
+          (('roms/mvs/040-c3.c3', 'roms/mvs/040-c4.c4'), 0, MB // 2),
+          (None, 0, MB // 2),
+          (('roms/mvs/040-c1.c1', 'roms/mvs/040-c2.c2'), MB, MB)]
 PER_ROW = 32
 
 
@@ -42,7 +49,14 @@ def sheet(tiles, per_row=PER_ROW):
 
 def main():
     prefix, logs = sys.argv[1], sys.argv[2:]
-    tiles = np.concatenate([decode(open(a, 'rb').read(), open(b, 'rb').read()) for a, b in ROMS])
+    parts = []
+    for pair, start, length in LAYOUT:
+        if pair is None:
+            parts.append(np.zeros((length // 64, 16, 16), np.uint8))
+        else:
+            parts.append(decode(open(pair[0], 'rb').read()[start:start + length],
+                                open(pair[1], 'rb').read()[start:start + length]))
+    tiles = np.concatenate(parts)
     seen = set()
     for log in logs:
         for line in open(log):

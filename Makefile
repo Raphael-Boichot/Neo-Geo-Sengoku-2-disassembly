@@ -27,7 +27,7 @@ AS := m68k-linux-gnu-as -m68000 --register-prefix-optional
 LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := e432e63feb88c71629ec96aa84650dcfe356a551
 
-.PHONY: check source stats missed
+.PHONY: check source stats missed rom-map
 
 check: build/040-p1.p1
 	$(PY) tools/romtool.py check $< $(P1_SHA1)
@@ -52,3 +52,7 @@ stats: roms/mvs/040-p1.p1
 
 missed: roms/mvs/040-p1.p1
 	$(PY) tools/missed.py $< coverage
+
+# P ROM byte map from the trace, coverage/ and build/romreads/*.csv (fast runs with ROMREADS=)
+rom-map: roms/mvs/040-p1.p1
+	$(PY) tools/rom_map.py docs/rom_map.png --csv build/rom_map.csv

@@ -5,3 +5,16 @@ The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo G
 an optional MVS to NGCD conversion guide. [SKILL.md](SKILL.md) is the working method (levels L0-L6,
 toolchain, pitfalls), adapted from the SP-S2 BIOS disassembly, the Sengoku 2 Red Blood hack and the
 Game Boy Camera disassembly.
+
+The practical guide (install, dumps, commands, MAME harness, traps) is
+[HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md). Findings so far: [AES level select, VS modes and
+memory card](docs/aes.md), [debug switches and the hidden object viewer](docs/hidden.md),
+[sound driver and command map](docs/sound.md), and the [P ROM byte map](docs/rom_map.png).
+
+## Status (2026-12-13)
+
+| Component | L0 | L1 | L2 | L3-L6 |
+|---|---|---|---|---|
+| P ROM (`040-p1.p1`) | done (`make check`) | partial: data typed by reader in the ROM map, not yet in the source | partial: trace complete (0 unresolved jumps), MAME runs reach area 1, AES menus, VS, card | not started |
+| M1, S1, C, V | not started | not started | sound commands mapped by playing | not started |
+| NGCD files | extracted, `.SPR` tiles mapped | not started | `neocdz` boots the game | not started |

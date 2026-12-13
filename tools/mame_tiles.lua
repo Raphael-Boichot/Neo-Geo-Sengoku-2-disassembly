@@ -12,14 +12,18 @@ local vaddr, vmod = 0, 1
 local scb1 = {}
 local seen = {}
 local dirty = {}
-local ntiles = tonumber(os.getenv("TILES_IN_ROM") or "40960")   -- Sengoku 2: 4 x 2 MB + 2 x 512 KB C ROMs / 128
+-- Tile numbers as the hardware sees them (MAME's sprite region, 6 MB = 49,152 tiles for Sengoku 2):
+-- 0-16383 = first MB of C1/C2, 16384-24575 = C3/C4, 24576-32767 = empty, 32768-49151 = second MB of
+-- C1/C2 (read from MAME's region :cslot1:sprites). A number in the empty part, or above, is not logged.
+local ntiles = tonumber(os.getenv("TILES_IN_ROM") or "49152")
+local hole_lo, hole_hi = tonumber(os.getenv("TILES_HOLE_LO") or "24576"), tonumber(os.getenv("TILES_HOLE_HI") or "32767")
 local outside = 0
 local function note(even_word, odd_word)
   local tile = even_word | ((odd_word & 0xF0) << 12)
   local pal = (odd_word >> 8) & 0xFF
   local n = 1
   if odd_word & 0x8 ~= 0 then tile = tile & ~7; n = 8 elseif odd_word & 0x4 ~= 0 then tile = tile & ~3; n = 4 end
-  if tile >= ntiles then outside = outside + 1; OUTS = OUTS or {}; OUTS[tile] = (OUTS[tile] or 0) + 1; return end
+  if tile >= ntiles or (tile + n - 1 >= hole_lo and tile <= hole_hi) then outside = outside + 1; OUTS = OUTS or {}; OUTS[tile] = (OUTS[tile] or 0) + 1; return end
   for k = 0, n - 1 do
     local s = seen[tile + k]
     if s then s[2] = s[2] + 1 else seen[tile + k] = {pal, 1} end

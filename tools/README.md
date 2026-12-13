@@ -16,6 +16,11 @@
 | `mame_aes_menu.lua` | AES level select with the AES flag forced and Select injected: plays the hidden sequence (`STEPS`, `MENU`; `BOT=aesmenu`, `AESBOT=1` then the varied bot) - see `docs/aes.md` |
 | `mame_tiles.lua` | `TILELOG`: sprite tiles written to the tile maps (SCB1) during a run |
 | `tile_sheet.py` | sheets of the C ROM tiles: all tiles with the logged ones tinted, and the never-logged ones 32 per row |
+| `mame_state_run.lua` | run from a saved state (`ST=`) or power-on with timed taps (`TAPS="frame:Input,..."`), `POKES`, `FORCE_AES`, snapshots |
+| `mame_viewer.lua` | `BOT=viewer` (with `POKES=100001=10`, forced): opens the debug object viewer and steps through every background, ACT CODE and ACT SUB |
+| `mame_romreads.lua` | `ROMREADS=file`: every P ROM word the 68000 read as data, with the first reader PC and a count |
+| `mame_sound_test.lua` | blocks the game's sound writes and plays a list of commands one per slot, logging the YM2610 (`SOUNDLOG`, `CMDS`, `RESETCMD`, `SLOT`); `docs/sound.md` |
+| `rom_map.py` | P ROM byte map PNG (and CSV) from the trace, `coverage/` and the ROM read logs (`make rom-map`) |
 | `ngcd_extract.py` | extracts the ISO 9660 files of a raw MODE1/2352 Neo Geo CD data track, with a listing (LBA, size, SHA-1) |
 | `spr_match.py` | converts a C ROM pair to the `.SPR` byte order, and maps every `.SPR` tile to its MVS tile number |
 

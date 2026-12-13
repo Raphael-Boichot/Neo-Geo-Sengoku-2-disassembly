@@ -5,10 +5,11 @@ description: Disassemble a Neo Geo game (MVS cartridge first, then its Neo Geo C
 
 # Neo Geo game disassembly (prototype, from Sengoku 2)
 
-Prototype written 2026-12-13, before any ROM work, from three earlier projects of the owner: the
+Prototype written 2026-12-13 from three earlier projects of the owner: the
 SP-S2 system ROM disassembly (same CPU, same toolchain, same machine), Sengoku 2 Red Blood (this
 game's file formats, MVS and NGCD) and the Game Boy Camera disassembly (levels, evidence, porting
-between builds). Update it with every pitfall hit here. The plan and status are in `ROADMAP.md`.
+between builds), then updated the same day with what Stage 1 taught. The plan and status are in
+`ROADMAP.md`; install steps, commands and traps for people are in `HOW_TO_DISASSEMBLE.md`.
 
 ## Inputs (ask for them, never commit them)
 
@@ -97,6 +98,37 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
 - Red Blood: the NGCD tiles are re-sorted per chapter and some `.SPR` overlap (`AREA2` / `TITLE`);
   the stated `.PRG` byte order disagrees with its own injector: check on the dump.
 - Never `pkill -f` a pattern that is in your own command line; long jobs in the background.
+
+## Lessons from Sengoku 2 Stage 1 (2026-12-13, all C)
+
+- **Two kinds of MAME run.** Traced runs (debugger trace, about 4 frames/s) only for coverage; fast
+  runs (about 600 %) for the bot, states, snapshots, the sprite tile log (`TILELOG`) and the ROM read
+  log (`ROMREADS`: first reader PC of every data word). Find a scenario fast, save a state, trace
+  only that stretch.
+- **Find the task spawner first.** Sengoku 2 starts routines through `sub_0028C2` with the routine
+  in `a0`; one tracer hint for it gave 145 routines. Then feed MAME addresses back (`make missed`).
+- **Type data by its reader, not its look.** The ROM read log plus the reader PC ranges (palette
+  loaders, sprite builder, picture drawers, text printers, sound table) type most data blocks in
+  one pass (`tools/rom_map.py`); whatever no run read stays "never read", not "unused".
+- **MAME's C ROM tile numbering** is its region layout, not the file order: for Sengoku 2 the 6 MB
+  region holds C1/C2 first MB, C3/C4, an empty 1 MB hole, then C1/C2 second MB. Verify any tile
+  numbering against a dump of `:cslot1:sprites` before publishing a tile sheet (one wrong sheet
+  was sent before this was checked).
+- **AES paths on an MVS driver:** force the copy of the BIOS flag (`$10019F`) from frame 400, not
+  before (BIOS RAM test fails); inject Select by a read tap on `$380000` (active low). Without an AES
+  system ROM this is the only way; tag every result "forced".
+- **Hidden content sits behind RAM switches nobody sets** (`$100001`, cleared only): list every bit
+  test on such a byte, poke it in a forced run, document what opens.
+- **Inputs:** coin at frame 700, Start at 900+; merge taps per input field (two taps on one field in
+  one frame cancel); the bot must vary moves (owner's advice: walk right, turn and slash, jump-slash,
+  charge A+B+C, D morph, idle for finishing moves, second player).
+- **Sound map by playing:** block the game's `$320000` writes, reset with `$07` (not `$03`), send one
+  command per slot, log YM2610 writes by port (FM key-on reg `$28`, SSG volumes, ADPCM-A/B starts)
+  and cut the WAV by slot. Two-byte requests (prefix + argument) need their own pass.
+- **Lua in MAME 0.264:** PC is `state["CURPC"]`; a local named `io` kills file output; frame numbers
+  jump after a state load; ROM read taps miss opcode fetches; in an I/O tap `offset & 0xFF` is the port.
+- **Long numbers:** `stats.py` on the full source took 27 minutes: quote the tracer's counts (1 s).
+- **NGCD in MAME:** `neocdz` with `neocd.bin` + `000-lo.lo`, a cue that lists only the data track.
 
 ## Discipline
 

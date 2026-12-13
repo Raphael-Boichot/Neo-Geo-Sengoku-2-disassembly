@@ -38,7 +38,8 @@ A task spawned at `$0305C8` (`$0306EE`) watches for a sequence while both player
    lines read **EASY VS / NORMAL VS / HARD VS / MVS VS / VS MODE**.
 
 Choices:
-- VS MODE (line 4): `$100090` = `$008B58`, a P1 against P2 duel (seen in MAME).
+- VS MODE (line 4): area counter `$1001F6` = 8, then the game start routine `$008B58` (the same one the
+  MVS start takes after its instruction screen): a P1 against P2 duel in its own stage (seen in MAME).
 - Lines 0-3 with `$10E1D2` = 2: the normal game (`$031186`) with bit 3 of `$100000` set (`$0306D0`).
   The same bit is set by the VS MODE setup (`$0083B0`); with it each player object calls `$005792`
   (`$0063FE`), and the start positions change (`$00EAE4`, `$00EB4C`). Reading: players can hit each
