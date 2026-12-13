@@ -85,6 +85,22 @@ The bot (`mame_bot_varied.lua`) follows the owner's advice: mostly walk right, s
 slash, jump-slash, hold A+B+C and release (charged shot), press D (change persona), stand still now
 and then (the finishing animations), and play a second player. One seed = one reproducible run.
 
+### A bot that clears the game: search from saved states
+
+Random play stalls in area 1. Sengoku 2 has no RNG (owner), so the search bot
+(`BOT=search`, `tools/mame_bot_search.lua`) plays like a person with save / reload: save a state,
+try 6 plans of 3 s, reload, keep the try that scores best (area `$1001F6`, X `$102CBC`, score
+`$1001B2`, lives `$1001AF` / `$1001B1`), repeat. The kept inputs replay the run exactly
+(`REPLAY=replay.txt`). Three seeds in parallel cleared area 1 in about 175 segments each.
+
+- Every try must start with a **load**, the first one too, and a save and a load must not be
+  asked in the same frame (MAME keeps only the last request): otherwise the replay drifts.
+- Release every key at each save / load, so that keys of a discarded try do not leak.
+- **Do not skip waiting scenes** (owner): they run code too. The bot releases a player's keys when
+  no game code (only the input handler `$0016F0-$0017FF`) read that player's input bytes in the
+  last frame. Attract mode alone (60,000 frames, no input) shows two or three demo loops.
+- Read the area counter as a **word**: its high byte is always 0.
+
 ### AES content on an MVS driver
 
 - The game copies the BIOS's AES/MVS flag to `$10019F`. Force it to 0 **from frame 400 only**:

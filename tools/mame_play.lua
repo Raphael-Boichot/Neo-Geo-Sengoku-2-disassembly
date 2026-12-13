@@ -5,7 +5,8 @@ local here = (debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "")
 local inputs = dofile(here .. "mame_inputs.lua")
 dofile(here .. "mame_tiles.lua")
 dofile(here .. "mame_romreads.lua")   -- ROMREADS: data reads of the P ROM with their reader
-if os.getenv("BOT") == "varied" then dofile(here .. "mame_bot_varied.lua")
+if os.getenv("BOT") == "search" then dofile(here .. "mame_bot_search.lua")   -- segment search from states
+elseif os.getenv("BOT") == "varied" then dofile(here .. "mame_bot_varied.lua")
 elseif os.getenv("BOT") == "viewer" then dofile(here .. "mame_viewer.lua")   -- forced: hidden object viewer
 elseif os.getenv("BOT") == "aesmenu" then                -- AES level select codes, then the varied bot
   dofile(here .. "mame_aes_menu.lua")

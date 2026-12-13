@@ -65,12 +65,14 @@ local players = {make_player("", seed)}
 if os.getenv("P2") then players[2] = make_player("2", seed + 1000) end
 local counts = players[1].counts
 local log = io.open(os.getenv("BOTLOG") or "bot.log", "w")
+local keylog = os.getenv("KEYLOG") and io.open(os.getenv("KEYLOG"), "w")   -- the move of P1 each frame
 emu.register_frame_done(function()
   local scr = manager.machine.screens[":screen"]
   local f = scr:frame_number()
   if BOT_HOLD then return end              -- set by mame_aes_menu.lua until its menu choice is made
   if f > first then
     for _, pl in ipairs(players) do pl.step() end
+    if keylog then keylog:write(string.format("%d %s\n", f, players[1].cur[1])) end
     local cont = os.getenv("NOCONT") == nil or f < first + 300   -- NOCONT: one credit at the start only
     coin:set_value((cont and f % 300 >= 10 and f % 300 < 14) and 1 or 0)
     start:set_value((cont and f % 60 < 3) and 1 or 0)
