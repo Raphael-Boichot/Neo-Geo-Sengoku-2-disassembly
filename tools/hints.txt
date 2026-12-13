@@ -1,0 +1,3 @@
+; tracer hints: entry ADDR, noreturn ADDR, longtable ADDR, number ADDR (one per line, ; reason)
+longtable $034B3C ; jsr (a0) at $034988: a0 = this table or $034CA0 (lea at $03495A / $03496A, chosen by a bit of $380000), index -$7E2C(a5) & $F
+longtable $034CA0 ; second table of the same dispatch

@@ -19,3 +19,5 @@ build/
 *.FIX
 *.Z80
 __pycache__/
+mame/
+coverage/*.log
