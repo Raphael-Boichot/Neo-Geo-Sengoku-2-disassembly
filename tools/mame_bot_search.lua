@@ -26,6 +26,8 @@ local F2 = {}
 for i, n in ipairs(NAMES) do F[i] = field("P1 " .. n); F2[i] = field("P2 " .. n) end
 local coin, start, start2 = field("Coin 1"), field("1 Player Start"), field("2 Players Start")
 local two = os.getenv("P1ONLY") == nil       -- two players by default (owner: unlocks more code)
+local nocont = os.getenv("NOCONT") ~= nil    -- one credit per player, no continue; a lost life
+local life_w = nocont and 300000 or 20000    -- then weighs more than a third of an area
 local sp = manager.machine.devices[":maincpu"].spaces["program"]
 local scr = manager.machine.screens[":screen"]
 
@@ -164,7 +166,7 @@ local function fitness()
   local score = bcd(sp:read_u32(0x1001B2))
   local lives = sp:read_u8(0x1001AF) + (two and sp:read_u8(0x1001B1) or 0)   -- P1 + P2 lives
   local power = sp:read_u8(0x102D2C)   -- P1 power level (I: 2-4 in area 1, rises in steps): orbs
-  return area * 1000000 + x * 4 + score / 50 + lives * 20000 + power * 400, area, x, score, lives
+  return area * 1000000 + x * 4 + score / 50 + lives * life_w + power * 400, area, x, score, lives
 end
 
 -- one mask per frame: bits 0-7 P1 keys, 8 coin, 9 P1 start, 10-17 P2 keys, 18 P2 start
@@ -223,10 +225,11 @@ emu.register_frame_done(function()
   if mode == "try" then
     t = t + 1
     local lives = sp:read_u8(0x1001AF)
+    if nocont then lives = 1 end           -- NOCONT: never continue (one-credit ending)
     if lives == 0 and t % 60 >= 10 and t % 60 < 14 then cur[t] = cur[t] | 256 end   -- coin
     if lives == 0 and t % 60 >= 30 and t % 60 < 33 then cur[t] = cur[t] | 512 end   -- start
-    if two and t % 60 >= 10 and t % 60 < 14 and t % 180 < 60 then cur[t] = cur[t] | 256 end   -- coins for P2
-    if two and t % 60 >= 40 and t % 60 < 43 then cur[t] = cur[t] | (1 << 18) end         -- P2 (re)joins
+    if two and not nocont and t % 60 >= 10 and t % 60 < 14 and t % 180 < 60 then cur[t] = cur[t] | 256 end   -- coins for P2
+    if two and not nocont and t % 60 >= 40 and t % 60 < 43 then cur[t] = cur[t] | (1 << 18) end         -- P2 (re)joins
     if not wants[1] then cur[t] = cur[t] & ~0xFF; masked = masked + 1 end              -- waiting scene
     if not wants[2] then cur[t] = cur[t] & ~(0xFF << 10) end
     set_keys(cur[t])
