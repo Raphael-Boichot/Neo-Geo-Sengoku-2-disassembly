@@ -1500,18 +1500,20 @@ loc_002064:
 	addi.w	#0x20,d2	| 002070
 	dbra	d0,loc_00205C	| 002074
 	rts	| 002078
-sub_00207A:
+| Math_Polar [C] (d0 length, d1 angle) to d4 = d0 x cos, d5 = -(d0 x sin)
+Math_Polar:
 	move.l	d0,d4	| 00207A
 	move.w	d1,d5	| 00207C
 loc_00207E:
-	jsr	(sub_00281E,pc)	| 00207E
+	jsr	(Math_CosMul,pc)	| 00207E
 	exg	d0,d4	| 002082
 	move.b	d5,d1	| 002084
-	jsr	(sub_002822,pc)	| 002086
+	jsr	(Math_SinMul,pc)	| 002086
 	exg	d0,d5	| 00208A
 	neg.l	d5	| 00208C
 	rts	| 00208E
-sub_002090:
+| Obj_SpeedVector [C] velocity vector of the block: length +$80 (16.16), angle +$84; result in d0 (X) and d1 (Y) after the exg; 140 calls
+Obj_SpeedVector:
 	move.w	0x84(a6),d1	| 002090
 loc_002094:
 	move.l	0x80(a6),d0	| 002094
@@ -1534,7 +1536,7 @@ loc_0020B4:
 loc_0020BC:
 	lsr.l	#0x4,d0	| 0020BC
 loc_0020BE:
-	jsr	(sub_00207A,pc)	| 0020BE
+	jsr	(Math_Polar,pc)	| 0020BE
 	exg	d0,d4	| 0020C2
 	exg	d1,d5	| 0020C4
 	rts	| 0020C6
@@ -2309,9 +2311,11 @@ loc_002800:
 	bra.b	loc_0027DA	| 00281A
 loc_00281C:
 	rts	| 00281C
-sub_00281E:
+| Math_CosMul [C] d0 = d0 x cos(d1) (angle byte, 256 per turn; adds $40 and falls into Math_SinMul)
+Math_CosMul:
 	addi.b	#0x40,d1	| 00281E
-sub_002822:
+| Math_SinMul [C] d0 = d0 x sin(d1) through AbsSineTable ($C04000), sign from bit 7 of the angle
+Math_SinMul:
 	andi.l	#0xFF,d1	| 002822
 	tst.b	d1	| 002828
 	bpl.b	loc_00282E	| 00282A
@@ -8766,7 +8770,7 @@ loc_0077D4:
 	jmp	(Task_Kill).w	| 0077E0
 loc_0077E4:
 	addq.b	#0x3,0x85(a6)	| 0077E4
-	jsr	(sub_002090).w	| 0077E8
+	jsr	(Obj_SpeedVector).w	| 0077E8
 	add.l	0xB8(a6),d0	| 0077EC
 	asr.l	#0x2,d1	| 0077F0
 	add.l	0xBC(a6),d1	| 0077F2
@@ -10736,7 +10740,7 @@ loc_009600:
 	move.l	a0,0x3C(a6)	| 009618
 	move.l	#loc_009622,(a6)	| 00961C
 loc_009622:
-	jsr	(sub_002090).l	| 009622
+	jsr	(Obj_SpeedVector).l	| 009622
 	add.l	0x5C(a6),d0	| 009628
 	add.l	0x60(a6),d1	| 00962C
 	move.l	d0,0x50(a6)	| 009630
@@ -11156,7 +11160,7 @@ loc_009C42:
 	subq.b	#0x3,0x85(a6)	| 009C42
 loc_009C46:
 	move.l	0x80(a4),0x80(a6)	| 009C46
-	jsr	(sub_002090).w	| 009C4C
+	jsr	(Obj_SpeedVector).w	| 009C4C
 	asr.l	#0x2,d1	| 009C50
 	add.l	0x50(a4),d0	| 009C52
 	add.l	0x54(a4),d1	| 009C56
@@ -12770,7 +12774,7 @@ loc_00B854:
 	move.w	0x5C(a4),d0	| 00B854
 	add.b	d0,0x85(a6)	| 00B858
 loc_00B85C:
-	jsr	(sub_002090).w	| 00B85C
+	jsr	(Obj_SpeedVector).w	| 00B85C
 	add.l	d0,0x50(a6)	| 00B860
 	add.l	d1,0x24(a6)	| 00B864
 	jsr	(Anim_SetAction).w	| 00B868
@@ -13964,7 +13968,7 @@ loc_00C938:
 	move.l	a0,0x3C(a6)	| 00C94C
 	move.l	#Obj_Draw,0x38(a6)	| 00C950
 	move.l	#0x80000,0x80(a6)	| 00C958
-	jsr	(sub_002090).w	| 00C960
+	jsr	(Obj_SpeedVector).w	| 00C960
 	move.l	d0,0x5C(a6)	| 00C964
 	move.l	#loc_00C96E,(a6)	| 00C968
 loc_00C96E:
@@ -15003,7 +15007,7 @@ loc_00D9B2:
 	add.w	d0,0x50(a6)	| 00D9B6
 	move.b	0xB8(a6),d0	| 00D9BA
 	add.b	d0,0x85(a6)	| 00D9BE
-	jsr	(sub_002090).w	| 00D9C2
+	jsr	(Obj_SpeedVector).w	| 00D9C2
 	add.l	d1,0x54(a6)	| 00D9C6
 	jsr	(Anim_SetAction).w	| 00D9CA
 	jsr	(Anim_FrameOfAction).w	| 00D9CE
@@ -15766,7 +15770,7 @@ loc_00E4D6:
 	move.l	0x54(a4),d3	| 00E4E8
 	jsr	(Math_DirectionTo).w	| 00E4EC
 	move.w	d0,0x84(a6)	| 00E4F0
-	jsr	(sub_002090).w	| 00E4F4
+	jsr	(Obj_SpeedVector).w	| 00E4F4
 	move.l	d0,0x5C(a6)	| 00E4F8
 	move.l	d1,0x60(a6)	| 00E4FC
 	add.l	d0,0x50(a6)	| 00E500
@@ -16860,7 +16864,7 @@ loc_00FB48:
 sub_00FB64:
 	move.l	0x80(a6),d0	| 00FB64
 	move.b	0x85(a6),d1	| 00FB68
-	jsr	(sub_002822).w	| 00FB6C
+	jsr	(Math_SinMul).w	| 00FB6C
 	addq.w	#0x1,0x84(a6)	| 00FB70
 	rts	| 00FB74
 loc_00FB76:
@@ -17687,7 +17691,7 @@ loc_01093E:
 	tst.b	(a4)+	| 010942
 	move.b	(a4)+,0x20(a6)	| 010944
 	movem.l	d7/a4,-(a7)	| 010948
-	jsr	(sub_002090).w	| 01094C
+	jsr	(Obj_SpeedVector).w	| 01094C
 	asr.l	#0x2,d1	| 010950
 	add.l	0xB8(a6),d0	| 010952
 	add.l	0xBC(a6),d1	| 010956
@@ -18615,7 +18619,7 @@ loc_012152:
 loc_01215C:
 	move.w	0x4C(a6),d0	| 01215C
 	add.b	d0,0x85(a6)	| 012160
-	jsr	(sub_002090).w	| 012164
+	jsr	(Obj_SpeedVector).w	| 012164
 	asr.l	#0x2,d1	| 012168
 	add.l	0x44(a6),d0	| 01216A
 	add.l	0x48(a6),d1	| 01216E
@@ -18639,7 +18643,7 @@ loc_0121AC:
 	jsr	(Obj_FaceTarget).w	| 0121B4
 	move.w	0xAC(a6),0x84(a6)	| 0121B8
 	move.l	#0x38000,0x80(a6)	| 0121BE
-	jsr	(sub_002090).w	| 0121C6
+	jsr	(Obj_SpeedVector).w	| 0121C6
 	add.l	d0,0x50(a6)	| 0121CA
 	add.l	d1,0x54(a6)	| 0121CE
 	jsr	(Obj_ClampYToCamera).w	| 0121D2
@@ -18683,7 +18687,7 @@ loc_01223A:
 loc_012260:
 	move.w	0x4C(a6),d0	| 012260
 	add.b	d0,0x85(a6)	| 012264
-	jsr	(sub_002090).w	| 012268
+	jsr	(Obj_SpeedVector).w	| 012268
 	asr.l	#0x2,d1	| 01226C
 	add.l	0x44(a6),d0	| 01226E
 	add.l	0x48(a6),d1	| 012272
@@ -18787,7 +18791,7 @@ loc_0123E2:
 	move.w	0xAC(a6),0x84(a6)	| 012414
 	jsr	(Obj_SnapDirectionH).w	| 01241A
 	jsr	(sub_004CC8).w	| 01241E
-	jsr	(sub_002090).w	| 012422
+	jsr	(Obj_SpeedVector).w	| 012422
 	move.l	d0,0x5C(a6)	| 012426
 	move.l	d1,0x60(a6)	| 01242A
 	jsr	(Obj_FaceTarget).w	| 01242E
@@ -18932,7 +18936,7 @@ loc_0126A0:
 	move.w	0xAC(a6),0x84(a6)	| 0126A8
 	jsr	(Obj_SnapDirectionH).w	| 0126AE
 	jsr	(sub_004CC8).w	| 0126B2
-	jsr	(sub_002090).w	| 0126B6
+	jsr	(Obj_SpeedVector).w	| 0126B6
 	move.l	d0,0x5C(a6)	| 0126BA
 	move.l	d1,0x60(a6)	| 0126BE
 	jsr	(Obj_FaceTarget).w	| 0126C2
@@ -19004,7 +19008,7 @@ loc_01278C:
 	bpl.b	loc_0127AA	| 0127A2
 	move.w	#0x0,0x84(a6)	| 0127A4
 loc_0127AA:
-	jsr	(sub_002090).w	| 0127AA
+	jsr	(Obj_SpeedVector).w	| 0127AA
 	move.l	d0,0x5C(a6)	| 0127AE
 	move.l	d1,0x60(a6)	| 0127B2
 	jsr	(Obj_FaceMoveDirection).w	| 0127B6
@@ -19031,7 +19035,7 @@ loc_0127E6:
 	bpl.b	loc_012804	| 0127FC
 	move.w	#0x0,0x84(a6)	| 0127FE
 loc_012804:
-	jsr	(sub_002090).w	| 012804
+	jsr	(Obj_SpeedVector).w	| 012804
 	move.l	d0,0x5C(a6)	| 012808
 	move.l	d1,0x60(a6)	| 01280C
 	jsr	(Obj_FaceMoveDirection).w	| 012810
@@ -19058,7 +19062,7 @@ loc_012840:
 	bpl.b	loc_01285E	| 012856
 	move.w	#0x0,0x84(a6)	| 012858
 loc_01285E:
-	jsr	(sub_002090).w	| 01285E
+	jsr	(Obj_SpeedVector).w	| 01285E
 	move.l	d0,0x5C(a6)	| 012862
 	move.l	d1,0x60(a6)	| 012866
 	jsr	(Obj_FaceMoveDirection).w	| 01286A
@@ -19082,7 +19086,7 @@ loc_012886:
 	move.l	0xC(a6),(a6)	| 0128A8
 	bra.w	loc_013096	| 0128AC
 loc_0128B0:
-	jsr	(sub_002090).w	| 0128B0
+	jsr	(Obj_SpeedVector).w	| 0128B0
 	move.l	d0,0x5C(a6)	| 0128B4
 	move.l	d1,0x60(a6)	| 0128B8
 	move.w	#0x1,0x74(a6)	| 0128BC
@@ -19135,7 +19139,7 @@ loc_01293C:
 	move.l	0xC(a6),(a6)	| 01296A
 	bra.w	loc_013096	| 01296E
 loc_012972:
-	jsr	(sub_002090).w	| 012972
+	jsr	(Obj_SpeedVector).w	| 012972
 	move.l	d0,0x5C(a6)	| 012976
 	move.l	d1,0x60(a6)	| 01297A
 	move.l	0x5C(a6),d0	| 01297E
@@ -19158,7 +19162,7 @@ loc_0129A6:
 	addi.b	#0x80,0x85(a6)	| 0129BE
 	jsr	(Obj_SnapDirectionH).w	| 0129C4
 	move.l	#loc_0129DE,(a6)	| 0129C8
-	jsr	(sub_002090).w	| 0129CE
+	jsr	(Obj_SpeedVector).w	| 0129CE
 	move.l	d0,0x5C(a6)	| 0129D2
 	move.l	d1,0x60(a6)	| 0129D6
 	jsr	(Obj_FaceMoveDirection).w	| 0129DA
@@ -19197,7 +19201,7 @@ loc_012A48:
 	jsr	(Obj_SnapDirectionH).w	| 012A48
 	move.l	#loc_012A62,(a6)	| 012A4C
 loc_012A52:
-	jsr	(sub_002090).w	| 012A52
+	jsr	(Obj_SpeedVector).w	| 012A52
 	move.l	d0,0x5C(a6)	| 012A56
 	move.l	d1,0x60(a6)	| 012A5A
 	jsr	(Obj_FaceMoveDirection).w	| 012A5E
@@ -19226,7 +19230,7 @@ loc_012A9C:
 	addi.b	#0x80,0x85(a6)	| 012AAA
 	jsr	(Obj_SnapDirectionH).w	| 012AB0
 	jsr	(sub_004CC8).w	| 012AB4
-	jsr	(sub_002090).w	| 012AB8
+	jsr	(Obj_SpeedVector).w	| 012AB8
 	move.l	d0,0x5C(a6)	| 012ABC
 	move.l	d1,0x60(a6)	| 012AC0
 	jsr	(Obj_FaceTarget).w	| 012AC4
@@ -19296,7 +19300,7 @@ loc_012BAE:
 	addi.b	#0x80,0x85(a6)	| 012BBC
 	jsr	(Obj_SnapDirectionH).w	| 012BC2
 	jsr	(sub_004CC8).w	| 012BC6
-	jsr	(sub_002090).w	| 012BCA
+	jsr	(Obj_SpeedVector).w	| 012BCA
 	move.l	d0,0x5C(a6)	| 012BCE
 	move.l	d1,0x60(a6)	| 012BD2
 	jsr	(Obj_FaceTarget).w	| 012BD6
@@ -21527,7 +21531,7 @@ loc_01510A:
 	jsr	(Obj_FaceTarget).w	| 015118
 	move.l	#loc_018000,0x80(a6)	| 01511C
 	move.w	0xAC(a6),0x84(a6)	| 015124
-	jsr	(sub_002090).w	| 01512A
+	jsr	(Obj_SpeedVector).w	| 01512A
 	move.l	d0,0x5C(a6)	| 01512E
 	move.l	d1,0x60(a6)	| 015132
 	move.w	#0x2,0x74(a6)	| 015136
@@ -21623,7 +21627,7 @@ loc_015260:
 loc_0152A0:
 	movea.l	0xBC(a6),a0	| 0152A0
 	move.w	(a0),0x84(a6)	| 0152A4
-	jsr	(sub_002090).w	| 0152A8
+	jsr	(Obj_SpeedVector).w	| 0152A8
 	move.l	d0,0x5C(a6)	| 0152AC
 	move.l	d1,0x60(a6)	| 0152B0
 	move.l	#loc_0152BA,(a6)	| 0152B4
@@ -21668,7 +21672,7 @@ loc_015324:
 	jsr	(Obj_FaceTarget).w	| 01533E
 	move.l	#0x40000,0x80(a6)	| 015342
 	move.w	0xAC(a6),0x84(a6)	| 01534A
-	jsr	(sub_002090).w	| 015350
+	jsr	(Obj_SpeedVector).w	| 015350
 	move.l	d0,0x5C(a6)	| 015354
 	move.l	d1,0x60(a6)	| 015358
 	andi.b	#0xDF,0xB7(a6)	| 01535C
@@ -21896,7 +21900,7 @@ loc_0156B6:
 	jsr	(sub_0051D8).w	| 0156CA
 	move.l	#loc_028000,0x80(a6)	| 0156CE
 	move.w	0xAC(a6),0x84(a6)	| 0156D6
-	jsr	(sub_002090).w	| 0156DC
+	jsr	(Obj_SpeedVector).w	| 0156DC
 	add.l	d0,0x50(a6)	| 0156E0
 	add.l	d1,0x54(a6)	| 0156E4
 	cmpi.w	#0x4,0xAE(a6)	| 0156E8
@@ -23177,7 +23181,7 @@ loc_016E30:
 	movea.l	0x94(a6),a0	| 016E30
 	btst.b	#0x7,0xB7(a0)	| 016E34
 	bne.w	loc_016E76	| 016E3A
-	jsr	(sub_002090).w	| 016E3E
+	jsr	(Obj_SpeedVector).w	| 016E3E
 	add.l	d1,0x24(a6)	| 016E42
 	addq.w	#0x3,0x84(a6)	| 016E46
 	andi.w	#0xFF,0x84(a6)	| 016E4A
@@ -23836,7 +23840,7 @@ loc_0177EC:
 loc_0177F8:
 	move.w	0x40(a6),d0	| 0177F8
 	add.b	d0,0x85(a6)	| 0177FC
-	jsr	(sub_002090).w	| 017800
+	jsr	(Obj_SpeedVector).w	| 017800
 	asr.l	#0x2,d1	| 017804
 	add.l	0x44(a6),d0	| 017806
 	add.l	0x48(a6),d1	| 01780A
@@ -23926,7 +23930,7 @@ loc_017932:
 	jsr	(sub_005188).w	| 017932
 	addq.w	#0x3,d0	| 017936
 	move.w	d0,0x74(a6)	| 017938
-	jsr	(sub_002090).w	| 01793C
+	jsr	(Obj_SpeedVector).w	| 01793C
 	add.l	d0,0x50(a6)	| 017940
 	add.l	d1,0x54(a6)	| 017944
 	jsr	(Obj_ClampYToCamera).w	| 017948
@@ -23953,7 +23957,7 @@ loc_01798A:
 	clr.b	0x79(a6)	| 017998
 	move.l	#loc_0179A2,(a6)	| 01799C
 loc_0179A2:
-	jsr	(sub_002090).w	| 0179A2
+	jsr	(Obj_SpeedVector).w	| 0179A2
 	add.l	d0,0x50(a6)	| 0179A6
 	btst.b	#0x3,0x79(a6)	| 0179AA
 	beq.b	loc_0179B8	| 0179B0
@@ -23983,7 +23987,7 @@ loc_0179F0:
 	lsr.l	#0x5,d0	| 017A0E
 	move.l	d0,0x80(a6)	| 017A10
 	move.w	0xAC(a6),0x84(a6)	| 017A14
-	jsr	(sub_002090).w	| 017A1A
+	jsr	(Obj_SpeedVector).w	| 017A1A
 	move.l	d0,0x5C(a6)	| 017A1E
 	move.l	d1,0x60(a6)	| 017A22
 	move.l	#loc_017A30,(a6)	| 017A26
@@ -24035,7 +24039,7 @@ loc_017ABE:
 	lsr.l	#0x5,d0	| 017ADC
 	move.l	d0,0x80(a6)	| 017ADE
 	move.w	0xAC(a6),0x84(a6)	| 017AE2
-	jsr	(sub_002090).w	| 017AE8
+	jsr	(Obj_SpeedVector).w	| 017AE8
 	move.l	d0,0x5C(a6)	| 017AEC
 	move.l	d1,0x60(a6)	| 017AF0
 	move.l	#loc_017AFE,(a6)	| 017AF4
@@ -24143,7 +24147,7 @@ loc_017C56:
 loc_017C64:
 	move.w	0x40(a6),d0	| 017C64
 	add.b	d0,0x85(a6)	| 017C68
-	jsr	(sub_002090).w	| 017C6C
+	jsr	(Obj_SpeedVector).w	| 017C6C
 	asr.l	#0x2,d1	| 017C70
 	add.l	0x44(a6),d0	| 017C72
 	add.l	0x48(a6),d1	| 017C76
@@ -24878,7 +24882,7 @@ loc_0186BE:
 	move.l	#loc_018B92,(a6)	| 0186E2
 	move.l	#0x1040000,0x50(a6)	| 0186E8
 loc_0186F0:
-	jsr	(sub_002090).w	| 0186F0
+	jsr	(Obj_SpeedVector).w	| 0186F0
 	add.l	d0,0x50(a6)	| 0186F4
 	add.l	d1,0x54(a6)	| 0186F8
 loc_0186FC:
@@ -25203,7 +25207,7 @@ loc_018BDA:
 	bne.w	loc_018C04	| 018BEA
 	move.w	0xAC(a6),0x84(a6)	| 018BEE
 	jsr	(sub_004E5C).w	| 018BF4
-	jsr	(sub_002090).w	| 018BF8
+	jsr	(Obj_SpeedVector).w	| 018BF8
 	move.l	d0,0x5C(a6)	| 018BFC
 	move.l	d1,0x60(a6)	| 018C00
 loc_018C04:
@@ -25357,7 +25361,7 @@ loc_018DE6:
 	move.w	#0x24,0x80(a6)	| 018E1A
 	move.l	#loc_018E26,(a6)	| 018E20
 loc_018E26:
-	jsr	(sub_002090).w	| 018E26
+	jsr	(Obj_SpeedVector).w	| 018E26
 	movea.l	0x94(a6),a0	| 018E2A
 	add.l	0x50(a0),d0	| 018E2E
 	add.l	0x24(a0),d1	| 018E32
@@ -25384,7 +25388,7 @@ loc_018E26:
 	addi.l	#0x200000,d1	| 018E8A
 	jsr	(Math_DirectionTo).w	| 018E90
 	move.w	d0,0x84(a6)	| 018E94
-	jsr	(sub_002090).w	| 018E98
+	jsr	(Obj_SpeedVector).w	| 018E98
 	move.l	d0,0x5C(a6)	| 018E9C
 	move.l	d1,0x60(a6)	| 018EA0
 	move.b	#0x2,0x1E(a6)	| 018EA4
@@ -26510,7 +26514,7 @@ loc_01A266:
 	jsr	(Obj_FaceTarget).w	| 01A274
 	move.l	#0x20000,0x80(a6)	| 01A278
 	move.w	0xAC(a6),0x84(a6)	| 01A280
-	jsr	(sub_002090).w	| 01A286
+	jsr	(Obj_SpeedVector).w	| 01A286
 	add.l	d0,0x50(a6)	| 01A28A
 	add.l	d1,0x54(a6)	| 01A28E
 	jsr	(Obj_ClampYToCamera).w	| 01A292
@@ -26567,7 +26571,7 @@ loc_01A34C:
 	jsr	(Obj_FaceTarget).w	| 01A360
 	move.l	#loc_028000,0x80(a6)	| 01A364
 	move.w	0xAC(a6),0x84(a6)	| 01A36C
-	jsr	(sub_002090).w	| 01A372
+	jsr	(Obj_SpeedVector).w	| 01A372
 	move.l	d0,0x5C(a6)	| 01A376
 	move.l	d1,0x60(a6)	| 01A37A
 	move.l	#loc_01A384,(a6)	| 01A37E
@@ -27241,7 +27245,7 @@ loc_01B11C:
 	bpl.b	loc_01B14C	| 01B146
 	jsr	(sub_004E5C).w	| 01B148
 loc_01B14C:
-	jsr	(sub_002090).w	| 01B14C
+	jsr	(Obj_SpeedVector).w	| 01B14C
 	add.l	d0,0x50(a6)	| 01B150
 	add.l	d1,0x54(a6)	| 01B154
 	jsr	(Obj_ClampYToCamera).w	| 01B158
@@ -27255,7 +27259,7 @@ loc_01B166:
 	beq.b	loc_01B17E	| 01B176
 	move.w	#0x80,0x84(a6)	| 01B178
 loc_01B17E:
-	jsr	(sub_002090).w	| 01B17E
+	jsr	(Obj_SpeedVector).w	| 01B17E
 	move.l	d0,0x5C(a6)	| 01B182
 	move.l	#loc_01B18C,(a6)	| 01B186
 loc_01B18C:
@@ -27420,7 +27424,7 @@ loc_01B3F8:
 loc_01B402:
 	move.w	0x40(a6),d0	| 01B402
 	add.b	d0,0x85(a6)	| 01B406
-	jsr	(sub_002090).w	| 01B40A
+	jsr	(Obj_SpeedVector).w	| 01B40A
 	asr.l	#0x2,d1	| 01B40E
 	add.l	0x44(a6),d0	| 01B410
 	add.l	0x48(a6),d1	| 01B414
@@ -27444,7 +27448,7 @@ loc_01B450:
 	jsr	(Obj_FaceTarget).w	| 01B458
 	move.w	0xAC(a6),0x84(a6)	| 01B45C
 	move.l	#0x2C000,0x80(a6)	| 01B462
-	jsr	(sub_002090).w	| 01B46A
+	jsr	(Obj_SpeedVector).w	| 01B46A
 	add.l	d0,0x50(a6)	| 01B46E
 	add.l	d1,0x54(a6)	| 01B472
 	jsr	(Obj_ClampYToCamera).w	| 01B476
@@ -27488,7 +27492,7 @@ loc_01B4DE:
 loc_01B504:
 	move.w	0x40(a6),d0	| 01B504
 	add.b	d0,0x85(a6)	| 01B508
-	jsr	(sub_002090).w	| 01B50C
+	jsr	(Obj_SpeedVector).w	| 01B50C
 	asr.l	#0x2,d1	| 01B510
 	add.l	0x44(a6),d0	| 01B512
 	add.l	0x48(a6),d1	| 01B516
@@ -27545,7 +27549,7 @@ loc_01B5E0:
 loc_01B5EC:
 	move.w	0xAC(a6),0x84(a6)	| 01B5EC
 	jsr	(Obj_SnapDirectionH).w	| 01B5F2
-	jsr	(sub_002090).w	| 01B5F6
+	jsr	(Obj_SpeedVector).w	| 01B5F6
 	add.l	d0,0x50(a6)	| 01B5FA
 	add.l	d1,0x54(a6)	| 01B5FE
 	jsr	(Obj_ClampYToCamera).w	| 01B602
@@ -27565,7 +27569,7 @@ loc_01B628:
 	beq.b	loc_01B640	| 01B638
 	move.w	#0x80,0x84(a6)	| 01B63A
 loc_01B640:
-	jsr	(sub_002090).w	| 01B640
+	jsr	(Obj_SpeedVector).w	| 01B640
 	move.l	d0,0x5C(a6)	| 01B644
 	move.l	#loc_01B64E,(a6)	| 01B648
 loc_01B64E:
@@ -27642,7 +27646,7 @@ loc_01B75E:
 	tst.w	d1	| 01B77E
 	beq.b	loc_01B792	| 01B780
 	jsr	(sub_004E5C).w	| 01B782
-	jsr	(sub_002090).w	| 01B786
+	jsr	(Obj_SpeedVector).w	| 01B786
 	add.l	d1,0x54(a6)	| 01B78A
 	bra.w	loc_01B2C8	| 01B78E
 loc_01B792:
@@ -27657,7 +27661,7 @@ loc_01B79C:
 	move.w	#0x6,0x74(a6)	| 01B7B0
 	cmpi.w	#0x4E,0xAE(a6)	| 01B7B6
 	bls.b	loc_01B7CA	| 01B7BC
-	jsr	(sub_002090).w	| 01B7BE
+	jsr	(Obj_SpeedVector).w	| 01B7BE
 	add.l	d0,0x50(a6)	| 01B7C2
 	bra.w	loc_01B2C8	| 01B7C6
 loc_01B7CA:
@@ -27678,7 +27682,7 @@ loc_01B7E8:
 	addi.b	#0x80,0x85(a6)	| 01B802
 	jsr	(Obj_SnapDirectionH).w	| 01B808
 	jsr	(sub_004CC8).w	| 01B80C
-	jsr	(sub_002090).w	| 01B810
+	jsr	(Obj_SpeedVector).w	| 01B810
 	move.l	d0,0x5C(a6)	| 01B814
 	move.l	#loc_01B81E,(a6)	| 01B818
 loc_01B81E:
@@ -27746,7 +27750,7 @@ loc_01B904:
 loc_01B910:
 	move.w	0xAC(a6),0x84(a6)	| 01B910
 	jsr	(Obj_SnapDirectionH).w	| 01B916
-	jsr	(sub_002090).w	| 01B91A
+	jsr	(Obj_SpeedVector).w	| 01B91A
 	add.l	d0,0x50(a6)	| 01B91E
 	add.l	d1,0x54(a6)	| 01B922
 	jsr	(Obj_ClampYToCamera).w	| 01B926
@@ -27760,7 +27764,7 @@ loc_01B934:
 	beq.b	loc_01B94C	| 01B944
 	move.w	#0x80,0x84(a6)	| 01B946
 loc_01B94C:
-	jsr	(sub_002090).w	| 01B94C
+	jsr	(Obj_SpeedVector).w	| 01B94C
 	move.l	d0,0x5C(a6)	| 01B950
 	move.l	#loc_01B95A,(a6)	| 01B954
 loc_01B95A:
@@ -28329,7 +28333,7 @@ loc_01C192:
 	move.w	d0,0x84(a6)	| 01C1A6
 	jsr	(sub_004CC8).w	| 01C1AA
 	move.l	#0x30000,0x80(a6)	| 01C1AE
-	jsr	(sub_002090).w	| 01C1B6
+	jsr	(Obj_SpeedVector).w	| 01C1B6
 	move.l	d0,0x5C(a6)	| 01C1BA
 	move.l	d1,0x60(a6)	| 01C1BE
 	move.w	#0x9,0x64(a6)	| 01C1C2
@@ -28595,7 +28599,7 @@ loc_01C590:
 loc_01C5C0:
 	jsr	(sub_004E5C).w	| 01C5C0
 loc_01C5C4:
-	jsr	(sub_002090).w	| 01C5C4
+	jsr	(Obj_SpeedVector).w	| 01C5C4
 	move.l	d0,0x5C(a6)	| 01C5C8
 	move.l	d1,0x60(a6)	| 01C5CC
 	add.l	d0,0x50(a6)	| 01C5D0
@@ -28629,7 +28633,7 @@ loc_01C614:
 	move.w	d0,0x84(a6)	| 01C63A
 	jsr	(sub_004CC8).w	| 01C63E
 	move.l	#0x30000,0x80(a6)	| 01C642
-	jsr	(sub_002090).w	| 01C64A
+	jsr	(Obj_SpeedVector).w	| 01C64A
 	move.l	d0,0x5C(a6)	| 01C64E
 	move.l	d1,0x60(a6)	| 01C652
 	move.w	#0x9,0x64(a6)	| 01C656
@@ -28658,7 +28662,7 @@ loc_01C680:
 loc_01C6C4:
 	jsr	(sub_004E5C).w	| 01C6C4
 loc_01C6C8:
-	jsr	(sub_002090).w	| 01C6C8
+	jsr	(Obj_SpeedVector).w	| 01C6C8
 	move.l	d0,0x5C(a6)	| 01C6CC
 	move.l	d1,0x60(a6)	| 01C6D0
 	add.l	d0,0x50(a6)	| 01C6D4
@@ -28698,7 +28702,7 @@ loc_01C750:
 loc_01C762:
 	jsr	(sub_004E5C).w	| 01C762
 loc_01C766:
-	jsr	(sub_002090).w	| 01C766
+	jsr	(Obj_SpeedVector).w	| 01C766
 	move.l	d0,0x5C(a6)	| 01C76A
 	move.l	d1,0x60(a6)	| 01C76E
 	add.l	d0,0x50(a6)	| 01C772
@@ -28740,7 +28744,7 @@ loc_01C7E8:
 	swap	d0	| 01C7FE
 	asr.l	#0x6,d0	| 01C800
 	move.l	d0,0x80(a6)	| 01C802
-	jsr	(sub_002090).w	| 01C806
+	jsr	(Obj_SpeedVector).w	| 01C806
 	move.l	d0,0x5C(a6)	| 01C80A
 	move.l	d1,0x60(a6)	| 01C80E
 	move.w	#0x8,0x64(a6)	| 01C812
@@ -28778,7 +28782,7 @@ loc_01C896:
 	move.w	d0,0x84(a6)	| 01C8AA
 	jsr	(sub_004CC8).w	| 01C8AE
 	move.l	#0x20000,0x80(a6)	| 01C8B2
-	jsr	(sub_002090).w	| 01C8BA
+	jsr	(Obj_SpeedVector).w	| 01C8BA
 	move.l	d0,0x5C(a6)	| 01C8BE
 	move.l	d1,0x60(a6)	| 01C8C2
 	move.w	#0x9,0x64(a6)	| 01C8C6
@@ -28816,7 +28820,7 @@ loc_01C946:
 	move.w	d0,0x84(a6)	| 01C956
 	jsr	(sub_004CC8).w	| 01C95A
 	move.l	#0x1E000,0x80(a6)	| 01C95E
-	jsr	(sub_002090).w	| 01C966
+	jsr	(Obj_SpeedVector).w	| 01C966
 	move.l	d0,0x5C(a6)	| 01C96A
 	move.l	d1,0x60(a6)	| 01C96E
 	move.w	#0x9,0x64(a6)	| 01C972
@@ -28833,7 +28837,7 @@ loc_01C99C:
 	move.w	0xAC(a6),d0	| 01C9A4
 	move.w	d0,0x84(a6)	| 01C9A8
 	move.l	#loc_028000,0x80(a6)	| 01C9AC
-	jsr	(sub_002090).w	| 01C9B4
+	jsr	(Obj_SpeedVector).w	| 01C9B4
 	move.l	d0,0x5C(a6)	| 01C9B8
 	move.l	d1,0x60(a6)	| 01C9BC
 	move.w	#0x8,0x64(a6)	| 01C9C0
@@ -28863,7 +28867,7 @@ loc_01C9FA:
 loc_01CA2A:
 	jsr	(sub_004E5C).w	| 01CA2A
 loc_01CA2E:
-	jsr	(sub_002090).w	| 01CA2E
+	jsr	(Obj_SpeedVector).w	| 01CA2E
 	move.l	d0,0x5C(a6)	| 01CA32
 	move.l	d1,0x60(a6)	| 01CA36
 	add.l	d0,0x50(a6)	| 01CA3A
@@ -28894,7 +28898,7 @@ loc_01CA8E:
 	move.w	0xAC(a6),d0	| 01CAA0
 	move.w	d0,0x84(a6)	| 01CAA4
 	move.l	#loc_028000,0x80(a6)	| 01CAA8
-	jsr	(sub_002090).w	| 01CAB0
+	jsr	(Obj_SpeedVector).w	| 01CAB0
 	move.l	d0,0x5C(a6)	| 01CAB4
 	move.l	d1,0x60(a6)	| 01CAB8
 	move.w	#0x9,0x64(a6)	| 01CABC
@@ -29042,7 +29046,7 @@ loc_01CCD4:
 	move.b	#0x8,0xE5(a6)	| 01CCDA
 	move.w	0xAC(a6),0x84(a6)	| 01CCE0
 	move.l	#loc_018000,0x80(a6)	| 01CCE6
-	jsr	(sub_002090).w	| 01CCEE
+	jsr	(Obj_SpeedVector).w	| 01CCEE
 	move.l	d0,0x5C(a6)	| 01CCF2
 	move.l	d1,0x60(a6)	| 01CCF6
 	jsr	(Obj_FaceMoveDirection).w	| 01CCFA
@@ -29102,7 +29106,7 @@ loc_01CDBA:
 	bra.w	loc_01BF34	| 01CDBE
 loc_01CDC2:
 	jsr	(sub_004E5C).w	| 01CDC2
-	jsr	(sub_002090).w	| 01CDC6
+	jsr	(Obj_SpeedVector).w	| 01CDC6
 	move.l	d0,0x5C(a6)	| 01CDCA
 	move.l	d1,0x60(a6)	| 01CDCE
 	add.l	d0,0x50(a6)	| 01CDD2
@@ -30970,7 +30974,7 @@ loc_01FB66:
 	move.w	0xAC(a6),0x84(a6)	| 01FB6A
 	jsr	(Obj_SnapDirectionH).w	| 01FB70
 	move.l	#0x38000,0x80(a6)	| 01FB74
-	jsr	(sub_002090).w	| 01FB7C
+	jsr	(Obj_SpeedVector).w	| 01FB7C
 	move.l	d0,0x5C(a6)	| 01FB80
 	jsr	(Obj_FaceMoveDirection).w	| 01FB84
 	move.l	#loc_01FB8E,(a6)	| 01FB88
@@ -31010,7 +31014,7 @@ loc_01FC04:
 	bpl.b	loc_01FC1C	| 01FC14
 	move.w	#0x0,0x84(a6)	| 01FC16
 loc_01FC1C:
-	jsr	(sub_002090).w	| 01FC1C
+	jsr	(Obj_SpeedVector).w	| 01FC1C
 	move.l	d0,0x5C(a6)	| 01FC20
 	move.l	d1,0x60(a6)	| 01FC24
 	jsr	(Obj_FaceMoveDirection).w	| 01FC28
@@ -31196,13 +31200,13 @@ loc_01FE9A:
 	bra.w	loc_01F2EA	| 01FE9A
 loc_01FE9E:
 	move.l	#loc_018000,0x80(a6)	| 01FE9E
-	bsr.w	sub_0216C6	| 01FEA6
+	bsr.w	Enemy_AddSpeedByLevel	| 01FEA6
 	move.l	#loc_01FEB0,(a6)	| 01FEAA
 loc_01FEB0:
 	jsr	(Obj_AimAtTarget).w	| 01FEB0
 	move.w	0xAC(a6),0x84(a6)	| 01FEB4
 	jsr	(sub_004E5C).w	| 01FEBA
-	jsr	(sub_002090).w	| 01FEBE
+	jsr	(Obj_SpeedVector).w	| 01FEBE
 	move.l	d1,0x60(a6)	| 01FEC2
 	add.l	d1,0x54(a6)	| 01FEC6
 	jsr	(Obj_FaceTarget).w	| 01FECA
@@ -31240,12 +31244,12 @@ loc_01FF12:
 loc_01FF32:
 	move.w	#0x4,0x74(a6)	| 01FF32
 	move.l	#0x25000,0x80(a6)	| 01FF38
-	bsr.w	sub_0216C6	| 01FF40
+	bsr.w	Enemy_AddSpeedByLevel	| 01FF40
 	move.l	#loc_01FF4A,(a6)	| 01FF44
 loc_01FF4A:
 	jsr	(Obj_AimAtTarget).w	| 01FF4A
 	move.w	0xAC(a6),0x84(a6)	| 01FF4E
-	jsr	(sub_002090).w	| 01FF54
+	jsr	(Obj_SpeedVector).w	| 01FF54
 	move.l	d0,0x5C(a6)	| 01FF58
 	move.l	d1,0x60(a6)	| 01FF5C
 	add.l	d0,0x50(a6)	| 01FF60
@@ -31288,20 +31292,20 @@ loc_01FFC2:
 loc_01FFC6:
 	move.w	#0x3,0x74(a6)	| 01FFC6
 	move.l	#0x16000,0x80(a6)	| 01FFCC
-	bsr.w	sub_0216C6	| 01FFD4
+	bsr.w	Enemy_AddSpeedByLevel	| 01FFD4
 loc_01FFD8:
 	bra.w	loc_02144A	| 01FFD8
 loc_01FFDC:
 	move.w	#0x13,0x74(a6)	| 01FFDC
 loc_01FFE2:
 	move.l	#loc_019000,0x80(a6)	| 01FFE2
-	bsr.w	sub_0216C6	| 01FFEA
+	bsr.w	Enemy_AddSpeedByLevel	| 01FFEA
 loc_01FFEE:
 	move.l	#loc_01FFF4,(a6)	| 01FFEE
 loc_01FFF4:
 	jsr	(Obj_AimAtTarget).w	| 01FFF4
 	move.w	0xAC(a6),0x84(a6)	| 01FFF8
-	jsr	(sub_002090).w	| 01FFFE
+	jsr	(Obj_SpeedVector).w	| 01FFFE
 loc_020002:
 	move.l	d0,0x5C(a6)	| 020002
 loc_020006:
@@ -31326,7 +31330,7 @@ loc_02003C:
 loc_020040:
 	move.w	#0x3,0x74(a6)	| 020040
 	move.l	#loc_017000,0x80(a6)	| 020046
-	bsr.w	sub_0216C6	| 02004E
+	bsr.w	Enemy_AddSpeedByLevel	| 02004E
 	bra.w	loc_02144A	| 020052
 loc_020056:
 	move.w	#0x9,0x74(a6)	| 020056
@@ -31356,7 +31360,7 @@ loc_0200A2:
 	move.w	#0x3,0x74(a6)	| 0200A2
 	move.l	#loc_016400,0x80(a6)	| 0200A8
 loc_0200B0:
-	bsr.w	sub_0216C6	| 0200B0
+	bsr.w	Enemy_AddSpeedByLevel	| 0200B0
 	bra.w	loc_02144A	| 0200B4
 loc_0200B8:
 	jsr	(Obj_AimAtTarget).w	| 0200B8
@@ -31365,9 +31369,9 @@ loc_0200B8:
 	jsr	(Obj_SnapDirectionH).w	| 0200C8
 	jsr	(sub_004CC8).w	| 0200CC
 	move.l	#loc_013000,0x80(a6)	| 0200D0
-	bsr.w	sub_0216C6	| 0200D8
+	bsr.w	Enemy_AddSpeedByLevel	| 0200D8
 loc_0200DC:
-	jsr	(sub_002090).w	| 0200DC
+	jsr	(Obj_SpeedVector).w	| 0200DC
 	move.l	d0,0x5C(a6)	| 0200E0
 	move.l	d1,0x60(a6)	| 0200E4
 	move.l	#0x60000,0x64(a6)	| 0200E8
@@ -31386,7 +31390,7 @@ loc_02011C:
 	bpl.w	loc_01F2EA	| 020120
 	move.w	#0x13,0x74(a6)	| 020124
 	move.l	#0x14000,0x80(a6)	| 02012A
-	bsr.w	sub_0216C6	| 020132
+	bsr.w	Enemy_AddSpeedByLevel	| 020132
 	bra.w	loc_02144A	| 020136
 loc_02013A:
 	jsr	(Rand_Byte).w	| 02013A
@@ -31407,12 +31411,12 @@ loc_020152:
 loc_020172:
 	move.w	#0x5,0x74(a6)	| 020172
 	move.l	#0x2E000,0x80(a6)	| 020178
-	bsr.w	sub_0216C6	| 020180
+	bsr.w	Enemy_AddSpeedByLevel	| 020180
 	move.l	#loc_02018A,(a6)	| 020184
 loc_02018A:
 	jsr	(Obj_AimAtTarget).w	| 02018A
 	move.w	0xAC(a6),0x84(a6)	| 02018E
-	jsr	(sub_002090).w	| 020194
+	jsr	(Obj_SpeedVector).w	| 020194
 	move.l	d0,0x5C(a6)	| 020198
 	move.l	d1,0x60(a6)	| 02019C
 	add.l	d0,0x50(a6)	| 0201A0
@@ -31456,7 +31460,7 @@ loc_020200:
 loc_020228:
 	move.w	#0x3,0x74(a6)	| 020228
 	move.l	#loc_017000,0x80(a6)	| 02022E
-	bsr.w	sub_0216C6	| 020236
+	bsr.w	Enemy_AddSpeedByLevel	| 020236
 	bra.w	loc_02144A	| 02023A
 loc_02023E:
 	jsr	(Rand_Byte).w	| 02023E
@@ -31464,12 +31468,12 @@ loc_02023E:
 	beq.w	loc_02033A	| 020246
 	move.w	#0x4,0x74(a6)	| 02024A
 	move.l	#0x24000,0x80(a6)	| 020250
-	bsr.w	sub_0216C6	| 020258
+	bsr.w	Enemy_AddSpeedByLevel	| 020258
 	move.l	#loc_020262,(a6)	| 02025C
 loc_020262:
 	jsr	(Obj_AimAtTarget).w	| 020262
 	move.w	0xAC(a6),0x84(a6)	| 020266
-	jsr	(sub_002090).w	| 02026C
+	jsr	(Obj_SpeedVector).w	| 02026C
 	move.l	d0,0x5C(a6)	| 020270
 	move.l	d1,0x60(a6)	| 020274
 	add.l	d0,0x50(a6)	| 020278
@@ -31522,19 +31526,19 @@ loc_020300:
 loc_020324:
 	move.w	#0x3,0x74(a6)	| 020324
 	move.l	#0x15000,0x80(a6)	| 02032A
-	bsr.w	sub_0216C6	| 020332
+	bsr.w	Enemy_AddSpeedByLevel	| 020332
 loc_020336:
 	bra.w	loc_02144A	| 020336
 loc_02033A:
 	move.w	#0x4,0x74(a6)	| 02033A
 loc_020340:
 	move.l	#loc_026000,0x80(a6)	| 020340
-	bsr.w	sub_0216C6	| 020348
+	bsr.w	Enemy_AddSpeedByLevel	| 020348
 	move.l	#loc_020352,(a6)	| 02034C
 loc_020352:
 	jsr	(Obj_AimAtTarget).w	| 020352
 	move.w	0xAC(a6),0x84(a6)	| 020356
-	jsr	(sub_002090).w	| 02035C
+	jsr	(Obj_SpeedVector).w	| 02035C
 	move.l	d0,0x5C(a6)	| 020360
 	move.l	d1,0x60(a6)	| 020364
 	add.l	d0,0x50(a6)	| 020368
@@ -31559,14 +31563,14 @@ loc_0203B6:
 	bpl.w	loc_01F2EA	| 0203BE
 	move.w	#0x3,0x74(a6)	| 0203C2
 	move.l	#loc_017000,0x80(a6)	| 0203C8
-	bsr.w	sub_0216C6	| 0203D0
+	bsr.w	Enemy_AddSpeedByLevel	| 0203D0
 	bra.w	loc_02144A	| 0203D4
 loc_0203D8:
 	move.l	#0x1E000,0x80(a6)	| 0203D8
-	bsr.w	sub_0216C6	| 0203E0
+	bsr.w	Enemy_AddSpeedByLevel	| 0203E0
 	jsr	(Obj_AimAtTarget).w	| 0203E4
 	move.w	0xAC(a6),0x84(a6)	| 0203E8
-	jsr	(sub_002090).w	| 0203EE
+	jsr	(Obj_SpeedVector).w	| 0203EE
 	move.l	d0,0x5C(a6)	| 0203F2
 	move.l	d1,0x60(a6)	| 0203F6
 	jsr	(Obj_FaceMoveDirection).w	| 0203FA
@@ -31594,17 +31598,17 @@ loc_020456:
 	tst.b	0x79(a6)	| 02045A
 	bpl.w	loc_01F2EA	| 02045E
 	move.w	#0x3,0x74(a6)	| 020462
-	bsr.w	sub_0216C6	| 020468
+	bsr.w	Enemy_AddSpeedByLevel	| 020468
 	move.l	#loc_016800,0x80(a6)	| 02046C
 	bra.w	loc_02144A	| 020474
 loc_020478:
 	move.w	#0x5,0x74(a6)	| 020478
 	move.l	#loc_028000,0x80(a6)	| 02047E
-	bsr.w	sub_0216C6	| 020486
+	bsr.w	Enemy_AddSpeedByLevel	| 020486
 	jsr	(Obj_AimAtTarget).w	| 02048A
 	move.w	0xAC(a6),0x84(a6)	| 02048E
 	jsr	(Obj_SnapDirectionH).w	| 020494
-	jsr	(sub_002090).w	| 020498
+	jsr	(Obj_SpeedVector).w	| 020498
 	move.l	d0,0x5C(a6)	| 02049C
 	jsr	(Obj_FaceMoveDirection).w	| 0204A0
 	move.l	#loc_0204AA,(a6)	| 0204A4
@@ -31612,7 +31616,7 @@ loc_0204AA:
 	jsr	(Obj_AimAtTarget).w	| 0204AA
 	move.w	0xAC(a6),0x84(a6)	| 0204AE
 	jsr	(Obj_SnapDirectionH).w	| 0204B4
-	jsr	(sub_002090).w	| 0204B8
+	jsr	(Obj_SpeedVector).w	| 0204B8
 	move.l	d0,0x5C(a6)	| 0204BC
 	jsr	(Obj_ScreenColumn).w	| 0204C0
 	cmpi.w	#0x2,d1	| 0204C4
@@ -31631,7 +31635,7 @@ loc_0204DA:
 	bls.b	loc_020512	| 0204EE
 loc_0204F0:
 	move.l	#0x15000,0x80(a6)	| 0204F0
-	bsr.w	sub_0216C6	| 0204F8
+	bsr.w	Enemy_AddSpeedByLevel	| 0204F8
 	jsr	(Obj_FaceTarget).w	| 0204FC
 	move.l	#loc_02051E,0xC(a6)	| 020500
 	move.w	#0x5,0x74(a6)	| 020508
@@ -31661,7 +31665,7 @@ loc_02055A:
 	bpl.w	loc_01F2EA	| 020562
 	move.w	#0x3,0x74(a6)	| 020566
 	move.l	#0x14800,0x80(a6)	| 02056C
-	bsr.w	sub_0216C6	| 020574
+	bsr.w	Enemy_AddSpeedByLevel	| 020574
 	bra.w	loc_02144A	| 020578
 loc_02057C:
 	move.w	0xAE(a6),d0	| 02057C
@@ -31675,12 +31679,12 @@ loc_02057C:
 loc_02059C:
 	move.w	#0x13,0x74(a6)	| 02059C
 	move.l	#loc_012000,0x80(a6)	| 0205A2
-	bsr.w	sub_0216C6	| 0205AA
+	bsr.w	Enemy_AddSpeedByLevel	| 0205AA
 	move.l	#loc_0205B4,(a6)	| 0205AE
 loc_0205B4:
 	jsr	(Obj_AimAtTarget).w	| 0205B4
 	move.w	0xAC(a6),0x84(a6)	| 0205B8
-	jsr	(sub_002090).w	| 0205BE
+	jsr	(Obj_SpeedVector).w	| 0205BE
 	move.l	d0,0x5C(a6)	| 0205C2
 	move.l	d1,0x60(a6)	| 0205C6
 	add.l	d0,0x50(a6)	| 0205CA
@@ -31693,7 +31697,7 @@ loc_0205B4:
 	beq.b	loc_0205FE	| 0205EA
 	move.w	#0x5,0x74(a6)	| 0205EC
 	move.l	#0x2F000,0x80(a6)	| 0205F2
-	bsr.w	sub_0216C6	| 0205FA
+	bsr.w	Enemy_AddSpeedByLevel	| 0205FA
 loc_0205FE:
 	cmpi.w	#0x50,0xAE(a6)	| 0205FE
 	bge.w	loc_01F2EA	| 020604
@@ -31731,16 +31735,16 @@ loc_020644:
 loc_020678:
 	move.w	#0x13,0x74(a6)	| 020678
 	move.l	#0x15000,0x80(a6)	| 02067E
-	bsr.w	sub_0216C6	| 020686
+	bsr.w	Enemy_AddSpeedByLevel	| 020686
 	bra.w	loc_02144A	| 02068A
 loc_02068E:
 	move.w	#0x5,0x74(a6)	| 02068E
 	move.l	#loc_028000,0x80(a6)	| 020694
-	bsr.w	sub_0216C6	| 02069C
+	bsr.w	Enemy_AddSpeedByLevel	| 02069C
 	jsr	(Obj_AimAtTarget).w	| 0206A0
 	move.w	0xAC(a6),0x84(a6)	| 0206A4
 	jsr	(Obj_SnapDirectionH).w	| 0206AA
-	jsr	(sub_002090).w	| 0206AE
+	jsr	(Obj_SpeedVector).w	| 0206AE
 	move.l	d0,0x5C(a6)	| 0206B2
 	jsr	(Obj_FaceMoveDirection).w	| 0206B6
 	move.l	#loc_0206C0,(a6)	| 0206BA
@@ -31763,7 +31767,7 @@ loc_0206DE:
 	bls.b	loc_020716	| 0206F2
 loc_0206F4:
 	move.l	#0x15000,0x80(a6)	| 0206F4
-	bsr.w	sub_0216C6	| 0206FC
+	bsr.w	Enemy_AddSpeedByLevel	| 0206FC
 	jsr	(Obj_FaceTarget).w	| 020700
 	move.l	#loc_020722,0xC(a6)	| 020704
 	move.w	#0x5,0x74(a6)	| 02070C
@@ -31784,17 +31788,17 @@ loc_02073A:
 	bpl.w	loc_01F2EA	| 020742
 	move.w	#0x3,0x74(a6)	| 020746
 	move.l	#0x18800,0x80(a6)	| 02074C
-	bsr.w	sub_0216C6	| 020754
+	bsr.w	Enemy_AddSpeedByLevel	| 020754
 	bra.w	loc_02144A	| 020758
 loc_02075C:
 	move.w	#0x13,0x74(a6)	| 02075C
 	move.l	#loc_018000,0x80(a6)	| 020762
-	bsr.w	sub_0216C6	| 02076A
+	bsr.w	Enemy_AddSpeedByLevel	| 02076A
 	move.l	#loc_020774,(a6)	| 02076E
 loc_020774:
 	jsr	(Obj_AimAtTarget).w	| 020774
 	move.w	0xAC(a6),0x84(a6)	| 020778
-	jsr	(sub_002090).w	| 02077E
+	jsr	(Obj_SpeedVector).w	| 02077E
 	move.l	d0,0x5C(a6)	| 020782
 	move.l	d1,0x60(a6)	| 020786
 	add.l	d0,0x50(a6)	| 02078A
@@ -31820,10 +31824,10 @@ loc_0207CE:
 	bpl.w	loc_01F2EA	| 0207D6
 loc_0207DA:
 	move.l	#loc_006000,0x80(a6)	| 0207DA
-	bsr.w	sub_0216C6	| 0207E2
+	bsr.w	Enemy_AddSpeedByLevel	| 0207E2
 	jsr	(Obj_AimAtTarget).w	| 0207E6
 	move.w	0xAC(a6),0x84(a6)	| 0207EA
-	jsr	(sub_002090).w	| 0207F0
+	jsr	(Obj_SpeedVector).w	| 0207F0
 	move.l	d0,0x5C(a6)	| 0207F4
 	move.l	d1,0x60(a6)	| 0207F8
 	jsr	(Obj_FaceMoveDirection).w	| 0207FC
@@ -31835,16 +31839,16 @@ loc_02081C:
 	move.w	#0x13,0x74(a6)	| 02081C
 	move.l	#loc_016800,0x80(a6)	| 020822
 loc_02082A:
-	bsr.w	sub_0216C6	| 02082A
+	bsr.w	Enemy_AddSpeedByLevel	| 02082A
 	bra.w	loc_02144A	| 02082E
 loc_020832:
 	move.w	#0x5,0x74(a6)	| 020832
 	move.l	#loc_028000,0x80(a6)	| 020838
-	bsr.w	sub_0216C6	| 020840
+	bsr.w	Enemy_AddSpeedByLevel	| 020840
 	jsr	(Obj_AimAtTarget).w	| 020844
 	move.w	0xAC(a6),0x84(a6)	| 020848
 	jsr	(Obj_SnapDirectionH).w	| 02084E
-	jsr	(sub_002090).w	| 020852
+	jsr	(Obj_SpeedVector).w	| 020852
 	move.l	d0,0x5C(a6)	| 020856
 	jsr	(Obj_FaceMoveDirection).w	| 02085A
 	move.l	#loc_020864,(a6)	| 02085E
@@ -31867,7 +31871,7 @@ loc_020882:
 	bls.b	loc_0208BA	| 020896
 loc_020898:
 	move.l	#loc_018000,0x80(a6)	| 020898
-	bsr.w	sub_0216C6	| 0208A0
+	bsr.w	Enemy_AddSpeedByLevel	| 0208A0
 	jsr	(Obj_FaceTarget).w	| 0208A4
 	move.l	#loc_0208C6,0xC(a6)	| 0208A8
 	move.w	#0x5,0x74(a6)	| 0208B0
@@ -31888,7 +31892,7 @@ loc_0208DE:
 	bpl.w	loc_01F2EA	| 0208E6
 	move.w	#0x3,0x74(a6)	| 0208EA
 	move.l	#0x19800,0x80(a6)	| 0208F0
-	bsr.w	sub_0216C6	| 0208F8
+	bsr.w	Enemy_AddSpeedByLevel	| 0208F8
 	bra.w	loc_02144A	| 0208FC
 loc_020900:
 	move.w	0xAE(a6),d0	| 020900
@@ -31902,12 +31906,12 @@ loc_020900:
 loc_020920:
 	move.w	#0x13,0x74(a6)	| 020920
 	move.l	#0x14000,0x80(a6)	| 020926
-	bsr.w	sub_0216C6	| 02092E
+	bsr.w	Enemy_AddSpeedByLevel	| 02092E
 	move.l	#loc_020938,(a6)	| 020932
 loc_020938:
 	jsr	(Obj_AimAtTarget).w	| 020938
 	move.w	0xAC(a6),0x84(a6)	| 02093C
-	jsr	(sub_002090).w	| 020942
+	jsr	(Obj_SpeedVector).w	| 020942
 	move.l	d0,0x5C(a6)	| 020946
 	move.l	d1,0x60(a6)	| 02094A
 	add.l	d0,0x50(a6)	| 02094E
@@ -31920,7 +31924,7 @@ loc_020938:
 	beq.b	loc_020982	| 02096E
 	move.w	#0x5,0x74(a6)	| 020970
 	move.l	#0x2F000,0x80(a6)	| 020976
-	bsr.w	sub_0216C6	| 02097E
+	bsr.w	Enemy_AddSpeedByLevel	| 02097E
 loc_020982:
 	cmpi.w	#0x50,0xAE(a6)	| 020982
 	bge.w	loc_01F2EA	| 020988
@@ -31948,17 +31952,17 @@ loc_0209A4:
 loc_0209D8:
 	move.w	#0x3,0x74(a6)	| 0209D8
 	move.l	#0x15000,0x80(a6)	| 0209DE
-	bsr.w	sub_0216C6	| 0209E6
+	bsr.w	Enemy_AddSpeedByLevel	| 0209E6
 	bra.w	loc_02144A	| 0209EA
 loc_0209EE:
 	move.w	#0x3,0x74(a6)	| 0209EE
 	move.l	#loc_019000,0x80(a6)	| 0209F4
-	bsr.w	sub_0216C6	| 0209FC
+	bsr.w	Enemy_AddSpeedByLevel	| 0209FC
 	move.l	#loc_020A06,(a6)	| 020A00
 loc_020A06:
 	jsr	(Obj_AimAtTarget).w	| 020A06
 	move.w	0xAC(a6),0x84(a6)	| 020A0A
-	jsr	(sub_002090).w	| 020A10
+	jsr	(Obj_SpeedVector).w	| 020A10
 	move.l	d0,0x5C(a6)	| 020A14
 	move.l	d1,0x60(a6)	| 020A18
 	add.l	d0,0x50(a6)	| 020A1C
@@ -31983,14 +31987,14 @@ loc_020A6A:
 	bpl.w	loc_01F2EA	| 020A72
 	move.w	#0x13,0x74(a6)	| 020A76
 	move.l	#loc_018000,0x80(a6)	| 020A7C
-	bsr.w	sub_0216C6	| 020A84
+	bsr.w	Enemy_AddSpeedByLevel	| 020A84
 	bra.w	loc_02144A	| 020A88
 loc_020A8C:
 	move.l	#loc_006000,0x80(a6)	| 020A8C
-	bsr.w	sub_0216C6	| 020A94
+	bsr.w	Enemy_AddSpeedByLevel	| 020A94
 	jsr	(Obj_AimAtTarget).w	| 020A98
 	move.w	0xAC(a6),0x84(a6)	| 020A9C
-	jsr	(sub_002090).w	| 020AA2
+	jsr	(Obj_SpeedVector).w	| 020AA2
 	move.l	d0,0x5C(a6)	| 020AA6
 	move.l	d1,0x60(a6)	| 020AAA
 	jsr	(Obj_FaceMoveDirection).w	| 020AAE
@@ -32001,12 +32005,12 @@ loc_020A8C:
 loc_020ACE:
 	move.w	#0x13,0x74(a6)	| 020ACE
 	move.l	#0x16000,0x80(a6)	| 020AD4
-	bsr.w	sub_0216C6	| 020ADC
+	bsr.w	Enemy_AddSpeedByLevel	| 020ADC
 	move.l	#loc_020AE6,(a6)	| 020AE0
 loc_020AE6:
 	jsr	(Obj_AimAtTarget).w	| 020AE6
 	move.w	0xAC(a6),0x84(a6)	| 020AEA
-	jsr	(sub_002090).w	| 020AF0
+	jsr	(Obj_SpeedVector).w	| 020AF0
 	move.l	d0,0x5C(a6)	| 020AF4
 	move.l	d1,0x60(a6)	| 020AF8
 	add.l	d0,0x50(a6)	| 020AFC
@@ -32033,7 +32037,7 @@ loc_020B4A:
 loc_020B52:
 	move.w	#0x3,0x74(a6)	| 020B52
 	move.l	#loc_012000,0x80(a6)	| 020B58
-	bsr.w	sub_0216C6	| 020B60
+	bsr.w	Enemy_AddSpeedByLevel	| 020B60
 	bra.w	loc_02144A	| 020B64
 loc_020B68:
 	move.w	#0x9,0x74(a6)	| 020B68
@@ -32056,7 +32060,7 @@ loc_020BA4:
 	bpl.w	loc_01F2EA	| 020BAC
 	move.w	#0x3,0x74(a6)	| 020BB0
 	move.l	#loc_016800,0x80(a6)	| 020BB6
-	bsr.w	sub_0216C6	| 020BBE
+	bsr.w	Enemy_AddSpeedByLevel	| 020BBE
 	move.l	#loc_020BC8,(a6)	| 020BC2
 loc_020BC8:
 	jsr	(Obj_AimAtTarget).w	| 020BC8
@@ -32064,7 +32068,7 @@ loc_020BC8:
 	move.w	0xAC(a6),0x84(a6)	| 020BD0
 	addi.b	#0x80,0x85(a6)	| 020BD6
 	jsr	(Obj_SnapDirectionH).w	| 020BDC
-	jsr	(sub_002090).w	| 020BE0
+	jsr	(Obj_SpeedVector).w	| 020BE0
 	add.l	d0,0x50(a6)	| 020BE4
 	jsr	(Obj_ScreenColumn).w	| 020BE8
 	cmpi.w	#0x2,d1	| 020BEC
@@ -32081,7 +32085,7 @@ loc_020C10:
 	bpl.w	loc_01F2EA	| 020C14
 	move.w	#0x3,0x74(a6)	| 020C18
 	move.l	#loc_016800,0x80(a6)	| 020C1E
-	bsr.w	sub_0216C6	| 020C26
+	bsr.w	Enemy_AddSpeedByLevel	| 020C26
 	bra.w	loc_02144A	| 020C2A
 loc_020C2E:
 	move.w	0xAE(a6),d0	| 020C2E
@@ -32096,12 +32100,12 @@ loc_020C36:
 loc_020C4E:
 	move.w	#0x4,0x74(a6)	| 020C4E
 	move.l	#0x2C000,0x80(a6)	| 020C54
-	bsr.w	sub_0216C6	| 020C5C
+	bsr.w	Enemy_AddSpeedByLevel	| 020C5C
 	move.l	#loc_020C66,(a6)	| 020C60
 loc_020C66:
 	jsr	(Obj_AimAtTarget).w	| 020C66
 	move.w	0xAC(a6),0x84(a6)	| 020C6A
-	jsr	(sub_002090).w	| 020C70
+	jsr	(Obj_SpeedVector).w	| 020C70
 	move.l	d0,0x5C(a6)	| 020C74
 	move.l	d1,0x60(a6)	| 020C78
 	add.l	d0,0x50(a6)	| 020C7C
@@ -32117,16 +32121,16 @@ loc_020C66:
 loc_020CB2:
 	move.w	#0x13,0x74(a6)	| 020CB2
 	move.l	#loc_018000,0x80(a6)	| 020CB8
-	bsr.w	sub_0216C6	| 020CC0
+	bsr.w	Enemy_AddSpeedByLevel	| 020CC0
 	bra.w	loc_02144A	| 020CC4
 loc_020CC8:
 	move.w	#0x5,0x74(a6)	| 020CC8
 	move.l	#loc_02A400,0x80(a6)	| 020CCE
-	bsr.w	sub_0216C6	| 020CD6
+	bsr.w	Enemy_AddSpeedByLevel	| 020CD6
 	jsr	(Obj_AimAtTarget).w	| 020CDA
 	move.w	0xAC(a6),0x84(a6)	| 020CDE
 	jsr	(Obj_SnapDirectionH).w	| 020CE4
-	jsr	(sub_002090).w	| 020CE8
+	jsr	(Obj_SpeedVector).w	| 020CE8
 	move.l	d0,0x5C(a6)	| 020CEC
 	jsr	(Obj_FaceMoveDirection).w	| 020CF0
 	move.l	#loc_020CFA,(a6)	| 020CF4
@@ -32167,15 +32171,15 @@ loc_020D6A:
 	bpl.w	loc_01F2EA	| 020D72
 	move.w	#0x3,0x74(a6)	| 020D76
 	move.l	#0x19800,0x80(a6)	| 020D7C
-	bsr.w	sub_0216C6	| 020D84
+	bsr.w	Enemy_AddSpeedByLevel	| 020D84
 	bra.w	loc_02144A	| 020D88
 loc_020D8C:
 	move.w	#0x5,0x74(a6)	| 020D8C
 	move.l	#0x2A000,0x80(a6)	| 020D92
-	bsr.w	sub_0216C6	| 020D9A
+	bsr.w	Enemy_AddSpeedByLevel	| 020D9A
 	jsr	(Obj_AimAtTarget).w	| 020D9E
 	move.w	0xAC(a6),0x84(a6)	| 020DA2
-	jsr	(sub_002090).w	| 020DA8
+	jsr	(Obj_SpeedVector).w	| 020DA8
 	move.l	d0,0x5C(a6)	| 020DAC
 	move.l	d1,0x60(a6)	| 020DB0
 	add.l	d0,0x50(a6)	| 020DB4
@@ -32196,16 +32200,16 @@ loc_020DF0:
 	bpl.w	loc_01F2EA	| 020DF8
 	move.w	#0x3,0x74(a6)	| 020DFC
 	move.l	#loc_018000,0x80(a6)	| 020E02
-	bsr.w	sub_0216C6	| 020E0A
+	bsr.w	Enemy_AddSpeedByLevel	| 020E0A
 	bra.w	loc_02144A	| 020E0E
 loc_020E12:
 	move.w	#0x5,0x74(a6)	| 020E12
 	move.l	#loc_02A400,0x80(a6)	| 020E18
-	bsr.w	sub_0216C6	| 020E20
+	bsr.w	Enemy_AddSpeedByLevel	| 020E20
 	jsr	(Obj_AimAtTarget).w	| 020E24
 	move.w	0xAC(a6),0x84(a6)	| 020E28
 	jsr	(Obj_SnapDirectionH).w	| 020E2E
-	jsr	(sub_002090).w	| 020E32
+	jsr	(Obj_SpeedVector).w	| 020E32
 	move.l	d0,0x5C(a6)	| 020E36
 	jsr	(Obj_FaceMoveDirection).w	| 020E3A
 	move.l	#loc_020E44,(a6)	| 020E3E
@@ -32228,7 +32232,7 @@ loc_020E62:
 	bls.b	loc_020E9A	| 020E76
 loc_020E78:
 	move.l	#0x1C000,0x80(a6)	| 020E78
-	bsr.w	sub_0216C6	| 020E80
+	bsr.w	Enemy_AddSpeedByLevel	| 020E80
 	jsr	(Obj_FaceTarget).w	| 020E84
 	move.l	#loc_020EA6,0xC(a6)	| 020E88
 	move.w	#0x5,0x74(a6)	| 020E90
@@ -32249,15 +32253,15 @@ loc_020EBE:
 	bpl.w	loc_01F2EA	| 020EC6
 	move.w	#0x3,0x74(a6)	| 020ECA
 	move.l	#loc_01E800,0x80(a6)	| 020ED0
-	bsr.w	sub_0216C6	| 020ED8
+	bsr.w	Enemy_AddSpeedByLevel	| 020ED8
 	bra.w	loc_02144A	| 020EDC
 loc_020EE0:
 	jsr	(Obj_AimAtTarget).w	| 020EE0
 	move.w	0xAC(a6),0x84(a6)	| 020EE4
 	jsr	(Obj_SnapDirectionH).w	| 020EEA
 	move.l	#0x35555,0x80(a6)	| 020EEE
-	bsr.w	sub_0216C6	| 020EF6
-	jsr	(sub_002090).w	| 020EFA
+	bsr.w	Enemy_AddSpeedByLevel	| 020EF6
+	jsr	(Obj_SpeedVector).w	| 020EFA
 	move.l	d0,0x5C(a6)	| 020EFE
 	move.l	d1,0x60(a6)	| 020F02
 	move.l	#0x90000,0x64(a6)	| 020F06
@@ -32267,11 +32271,11 @@ loc_020EE0:
 loc_020F22:
 	move.w	#0x4,0x74(a6)	| 020F22
 	move.l	#loc_02A400,0x80(a6)	| 020F28
-	bsr.w	sub_0216C6	| 020F30
+	bsr.w	Enemy_AddSpeedByLevel	| 020F30
 	jsr	(Obj_AimAtTarget).w	| 020F34
 	move.w	0xAC(a6),0x84(a6)	| 020F38
 	jsr	(Obj_SnapDirectionH).w	| 020F3E
-	jsr	(sub_002090).w	| 020F42
+	jsr	(Obj_SpeedVector).w	| 020F42
 	move.l	d0,0x5C(a6)	| 020F46
 	jsr	(Obj_FaceMoveDirection).w	| 020F4A
 	move.l	#loc_020F54,(a6)	| 020F4E
@@ -32294,7 +32298,7 @@ loc_020F72:
 	bls.b	loc_020FAA	| 020F86
 loc_020F88:
 	move.l	#loc_01A000,0x80(a6)	| 020F88
-	bsr.w	sub_0216C6	| 020F90
+	bsr.w	Enemy_AddSpeedByLevel	| 020F90
 	jsr	(Obj_FaceTarget).w	| 020F94
 	move.l	#loc_020FB4,0xC(a6)	| 020F98
 	move.w	#0x4,0x74(a6)	| 020FA0
@@ -32315,7 +32319,7 @@ loc_020FCC:
 	bpl.w	loc_01F2EA	| 020FD4
 	move.w	#0x3,0x74(a6)	| 020FD8
 	move.l	#0x19800,0x80(a6)	| 020FDE
-	bsr.w	sub_0216C6	| 020FE6
+	bsr.w	Enemy_AddSpeedByLevel	| 020FE6
 	bra.w	loc_02144A	| 020FEA
 loc_020FEE:
 	jsr	(sub_004AD0).w	| 020FEE
@@ -32335,11 +32339,11 @@ loc_02100E:
 	bra.w	loc_01F2EA	| 021020
 	move.w	#0x5,0x74(a6)	| 021024
 	move.l	#0x2C400,0x80(a6)	| 02102A
-	bsr.w	sub_0216C6	| 021032
+	bsr.w	Enemy_AddSpeedByLevel	| 021032
 	jsr	(Obj_AimAtTarget).w	| 021036
 	move.w	0xAC(a6),0x84(a6)	| 02103A
 	jsr	(Obj_SnapDirectionH).w	| 021040
-	jsr	(sub_002090).w	| 021044
+	jsr	(Obj_SpeedVector).w	| 021044
 	move.l	d0,0x5C(a6)	| 021048
 	jsr	(Obj_FaceMoveDirection).w	| 02104C
 	move.l	#loc_021056,(a6)	| 021050
@@ -32354,7 +32358,7 @@ loc_02106A:
 	cmpi.w	#0x3C,0xAE(a6)	| 02106E
 	bls.b	loc_021098	| 021074
 	move.l	#loc_01A000,0x80(a6)	| 021076
-	bsr.w	sub_0216C6	| 02107E
+	bsr.w	Enemy_AddSpeedByLevel	| 02107E
 	jsr	(Obj_FaceTarget).w	| 021082
 	move.l	#loc_0210A4,0xC(a6)	| 021086
 	move.w	#0x5,0x74(a6)	| 02108E
@@ -32375,15 +32379,15 @@ loc_0210BC:
 	bpl.w	loc_01F2EA	| 0210C4
 	move.w	#0x3,0x74(a6)	| 0210C8
 	move.l	#0x19800,0x80(a6)	| 0210CE
-	bsr.w	sub_0216C6	| 0210D6
+	bsr.w	Enemy_AddSpeedByLevel	| 0210D6
 	bra.w	loc_02144A	| 0210DA
 	move.w	#0x4,0x74(a6)	| 0210DE
 	move.l	#0x2C800,0x80(a6)	| 0210E4
-	bsr.w	sub_0216C6	| 0210EC
+	bsr.w	Enemy_AddSpeedByLevel	| 0210EC
 	jsr	(Obj_AimAtTarget).w	| 0210F0
 	move.w	0xAC(a6),0x84(a6)	| 0210F4
 	jsr	(Obj_SnapDirectionH).w	| 0210FA
-	jsr	(sub_002090).w	| 0210FE
+	jsr	(Obj_SpeedVector).w	| 0210FE
 	move.l	d0,0x5C(a6)	| 021102
 	jsr	(Obj_FaceMoveDirection).w	| 021106
 	move.l	#loc_021110,(a6)	| 02110A
@@ -32398,7 +32402,7 @@ loc_021124:
 	cmpi.w	#0x3C,0xAE(a6)	| 021128
 	bls.b	loc_021152	| 02112E
 	move.l	#loc_01A000,0x80(a6)	| 021130
-	bsr.w	sub_0216C6	| 021138
+	bsr.w	Enemy_AddSpeedByLevel	| 021138
 	jsr	(Obj_FaceTarget).w	| 02113C
 	move.l	#loc_02115E,0xC(a6)	| 021140
 	move.w	#0x4,0x74(a6)	| 021148
@@ -32419,11 +32423,11 @@ loc_021176:
 	bpl.w	loc_01F2EA	| 02117E
 	move.w	#0x3,0x74(a6)	| 021182
 	move.l	#0x19800,0x80(a6)	| 021188
-	bsr.w	sub_0216C6	| 021190
+	bsr.w	Enemy_AddSpeedByLevel	| 021190
 	bra.w	loc_02144A	| 021194
 	move.w	#0x2,0x74(a6)	| 021198
 	move.l	#loc_018000,0x80(a6)	| 02119E
-	bsr.w	sub_0216C6	| 0211A6
+	bsr.w	Enemy_AddSpeedByLevel	| 0211A6
 	move.l	#loc_0211B0,(a6)	| 0211AA
 loc_0211B0:
 	jsr	(sub_004DC8).w	| 0211B0
@@ -32437,7 +32441,7 @@ loc_0211B8:
 	bpl.b	loc_0211D0	| 0211C8
 	move.w	#0x0,0x84(a6)	| 0211CA
 loc_0211D0:
-	jsr	(sub_002090).w	| 0211D0
+	jsr	(Obj_SpeedVector).w	| 0211D0
 	move.l	d0,0x5C(a6)	| 0211D4
 	move.l	d1,0x60(a6)	| 0211D8
 	jsr	(Obj_FaceMoveDirection).w	| 0211DC
@@ -32526,14 +32530,14 @@ loc_0212E6:
 	bra.w	loc_01F2EA	| 0212F2
 loc_0212F6:
 	move.l	#0x15000,0x80(a6)	| 0212F6
-	bsr.w	sub_0216C6	| 0212FE
-	bsr.w	sub_0216C6	| 021302
+	bsr.w	Enemy_AddSpeedByLevel	| 0212FE
+	bsr.w	Enemy_AddSpeedByLevel	| 021302
 	move.l	#loc_02130C,(a6)	| 021306
 loc_02130C:
 	jsr	(Obj_AimAtTarget).w	| 02130C
 	move.w	0xAC(a6),0x84(a6)	| 021310
 	jsr	(sub_004E5C).w	| 021316
-	jsr	(sub_002090).w	| 02131A
+	jsr	(Obj_SpeedVector).w	| 02131A
 	move.l	d1,0x60(a6)	| 02131E
 	add.l	d1,0x54(a6)	| 021322
 	jsr	(Obj_FaceTarget).w	| 021326
@@ -32542,12 +32546,12 @@ loc_02130C:
 	bmi.w	loc_01F2EA	| 021332
 	move.w	#0x2,0x74(a6)	| 021336
 	move.l	#0x14000,0x80(a6)	| 02133C
-	bsr.w	sub_0216C6	| 021344
+	bsr.w	Enemy_AddSpeedByLevel	| 021344
 	move.l	#loc_02134E,(a6)	| 021348
 loc_02134E:
 	jsr	(Obj_AimAtTarget).w	| 02134E
 	move.w	0xAC(a6),0x84(a6)	| 021352
-	jsr	(sub_002090).w	| 021358
+	jsr	(Obj_SpeedVector).w	| 021358
 	move.l	d0,0x5C(a6)	| 02135C
 	move.l	d1,0x60(a6)	| 021360
 	add.l	d0,0x50(a6)	| 021364
@@ -32581,14 +32585,14 @@ loc_02138E:
 loc_0213D0:
 	move.w	#0x2,0x74(a6)	| 0213D0
 	move.l	#0x15000,0x80(a6)	| 0213D6
-	bsr.w	sub_0216C6	| 0213DE
+	bsr.w	Enemy_AddSpeedByLevel	| 0213DE
 	jsr	(sub_004C42).w	| 0213E2
 	jsr	(Obj_AimAtTarget).w	| 0213E6
 	move.w	0xAC(a6),0x84(a6)	| 0213EA
 	addi.b	#0x80,0x85(a6)	| 0213F0
 	jsr	(Obj_SnapDirectionH).w	| 0213F6
 	jsr	(sub_004CC8).w	| 0213FA
-	jsr	(sub_002090).w	| 0213FE
+	jsr	(Obj_SpeedVector).w	| 0213FE
 	move.l	d0,0x5C(a6)	| 021402
 	move.l	#loc_02140C,(a6)	| 021406
 loc_02140C:
@@ -32629,7 +32633,7 @@ loc_021466:
 	addi.b	#0x80,0x85(a6)	| 021480
 	jsr	(Obj_SnapDirectionH).w	| 021486
 	jsr	(sub_004CC8).w	| 02148A
-	jsr	(sub_002090).w	| 02148E
+	jsr	(Obj_SpeedVector).w	| 02148E
 	move.l	d0,0x5C(a6)	| 021492
 	move.l	#loc_02149C,(a6)	| 021496
 loc_02149C:
@@ -32727,12 +32731,12 @@ loc_0215D8:
 	bra.w	loc_01F2EA	| 0215E4
 loc_0215E8:
 	move.l	#loc_0215F2,(a6)	| 0215E8
-	bsr.w	sub_0216C6	| 0215EE
+	bsr.w	Enemy_AddSpeedByLevel	| 0215EE
 loc_0215F2:
 	jsr	(Obj_AimAtTarget).w	| 0215F2
 	move.w	0xAC(a6),0x84(a6)	| 0215F6
 	jsr	(sub_004E5C).w	| 0215FC
-	jsr	(sub_002090).w	| 021600
+	jsr	(Obj_SpeedVector).w	| 021600
 	move.l	d1,0x60(a6)	| 021604
 	add.l	d1,0x54(a6)	| 021608
 	jsr	(Obj_FaceTarget).w	| 02160C
@@ -32779,7 +32783,8 @@ loc_0216AA:
 loc_0216BC:
 	jsr	(sub_010D98).l	| 0216BC
 	bra.w	loc_01F310	| 0216C2
-sub_0216C6:
+| Enemy_AddSpeedByLevel [I] unless $10DF44 is set (it is 1 in the attract demos: MAME log, no change there), adds (DIFFICULTY x 2 + AREA x 18) x $400 to the speed +$80; 66 calls from enemy set-ups
+Enemy_AddSpeedByLevel:
 	tst.b	(ram_10DF44-A5_BASE,a5)	| 0216C6
 	beq.b	loc_0216CE	| 0216CA
 	rts	| 0216CC
@@ -33690,7 +33695,7 @@ loc_022694:
 	jsr	(Obj_FaceTarget).w	| 0226B2
 	move.l	#loc_028000,0x80(a6)	| 0226B6
 	move.w	0xAC(a6),0x84(a6)	| 0226BE
-	jsr	(sub_002090).w	| 0226C4
+	jsr	(Obj_SpeedVector).w	| 0226C4
 	move.l	d0,0x5C(a6)	| 0226C8
 	move.l	d1,0x60(a6)	| 0226CC
 	move.l	#loc_0226D6,(a6)	| 0226D0
@@ -33850,7 +33855,7 @@ loc_02294E:
 	jsr	(Obj_FaceTarget).w	| 02295C
 	move.l	#loc_018000,0x80(a6)	| 022960
 	move.w	0xAC(a6),0x84(a6)	| 022968
-	jsr	(sub_002090).w	| 02296E
+	jsr	(Obj_SpeedVector).w	| 02296E
 	add.l	d0,0x50(a6)	| 022972
 	add.l	d1,0x54(a6)	| 022976
 	jsr	(Obj_ClampYToCamera).w	| 02297A
@@ -33864,7 +33869,7 @@ loc_02298C:
 	jsr	(Obj_FaceTarget).w	| 02299A
 	move.l	#loc_028000,0x80(a6)	| 02299E
 	move.w	0xAC(a6),0x84(a6)	| 0229A6
-	jsr	(sub_002090).w	| 0229AC
+	jsr	(Obj_SpeedVector).w	| 0229AC
 	add.l	d0,0x50(a6)	| 0229B0
 	add.l	d1,0x54(a6)	| 0229B4
 	jsr	(Obj_ClampYToCamera).w	| 0229B8
@@ -33906,7 +33911,7 @@ loc_022A2E:
 	jsr	(sub_0051D8).w	| 022A54
 	move.l	#0x38000,0x80(a6)	| 022A58
 	move.w	0xAC(a6),0x84(a6)	| 022A60
-	jsr	(sub_002090).w	| 022A66
+	jsr	(Obj_SpeedVector).w	| 022A66
 	move.l	d0,0x5C(a6)	| 022A6A
 	move.l	d1,0x60(a6)	| 022A6E
 	move.l	#loc_022A78,(a6)	| 022A72
@@ -33975,7 +33980,7 @@ loc_022B46:
 	movea.l	0xBC(a6),a0	| 022B6C
 	clr.w	0x84(a6)	| 022B70
 	move.b	(a0),0x85(a6)	| 022B74
-	jsr	(sub_002090).w	| 022B78
+	jsr	(Obj_SpeedVector).w	| 022B78
 	move.l	d0,0x5C(a6)	| 022B7C
 	move.l	d1,0x60(a6)	| 022B80
 loc_022B84:
@@ -35447,7 +35452,7 @@ loc_024464:
 	move.l	a4,0x90(a6)	| 02447E
 	move.l	#0x20000,0x80(a6)	| 024482
 	move.w	0xAC(a6),0x84(a6)	| 02448A
-	jsr	(sub_002090).w	| 024490
+	jsr	(Obj_SpeedVector).w	| 024490
 	move.l	d0,0x5C(a6)	| 024494
 	move.l	d1,0x60(a6)	| 024498
 	jsr	(Obj_FaceMoveDirection).w	| 02449C
@@ -35794,7 +35799,7 @@ loc_024A14:
 	move.w	0xB2(a6),d0	| 024A3E
 	add.w	d0,0x84(a6)	| 024A42
 	andi.w	#0xFF,0x84(a6)	| 024A46
-	jsr	(sub_002090).w	| 024A4C
+	jsr	(Obj_SpeedVector).w	| 024A4C
 	add.l	d0,d0	| 024A50
 	move.l	d0,0x5C(a6)	| 024A52
 	move.l	d1,0x60(a6)	| 024A56
@@ -35866,7 +35871,7 @@ loc_024B50:
 	bra.w	loc_023822	| 024B62
 sub_024B66:
 	move.l	#0x40000,0x80(a6)	| 024B66
-	jsr	(sub_002090).w	| 024B6E
+	jsr	(Obj_SpeedVector).w	| 024B6E
 	add.l	d0,0x50(a6)	| 024B72
 	add.l	d1,0x54(a6)	| 024B76
 	jsr	(Obj_ClampYToCamera).w	| 024B7A
@@ -36408,7 +36413,7 @@ loc_025A1A:
 	addi.b	#0x80,0x84(a6)	| 025A3A
 	jsr	(Obj_SnapDirectionH).w	| 025A40
 	jsr	(sub_004CC8).w	| 025A44
-	jsr	(sub_002090).w	| 025A48
+	jsr	(Obj_SpeedVector).w	| 025A48
 	move.l	d0,0x5C(a6)	| 025A4C
 	move.w	#0xA,0xB0(a6)	| 025A50
 	move.l	#loc_025A5C,(a6)	| 025A56
@@ -36457,7 +36462,7 @@ loc_025ADE:
 	move.l	a4,0x90(a6)	| 025AF0
 	move.w	0xAC(a6),0x84(a6)	| 025AF4
 	jsr	(Obj_SnapDirectionH).w	| 025AFA
-	jsr	(sub_002090).w	| 025AFE
+	jsr	(Obj_SpeedVector).w	| 025AFE
 	move.l	d0,0x5C(a6)	| 025B02
 	add.l	d0,0x50(a6)	| 025B06
 	move.w	0x50(a4),d0	| 025B0A
@@ -36491,7 +36496,7 @@ loc_025B64:
 	move.l	a4,0x90(a6)	| 025B68
 	move.w	0xAC(a6),0x84(a6)	| 025B6C
 	jsr	(Obj_SnapDirectionH).w	| 025B72
-	jsr	(sub_002090).w	| 025B76
+	jsr	(Obj_SpeedVector).w	| 025B76
 	move.l	d0,0x5C(a6)	| 025B7A
 	add.l	d0,0x50(a6)	| 025B7E
 	move.w	0x50(a4),d0	| 025B82
@@ -36529,7 +36534,7 @@ loc_025BFE:
 	move.l	0x64(a6),d0	| 025BFE
 	add.l	d0,0x80(a6)	| 025C02
 	addq.b	#0x4,0x85(a6)	| 025C06
-	jsr	(sub_002090).w	| 025C0A
+	jsr	(Obj_SpeedVector).w	| 025C0A
 	asr.l	#0x2,d1	| 025C0E
 	add.l	0x5C(a6),d0	| 025C10
 	add.l	0x60(a6),d1	| 025C14
@@ -36546,7 +36551,7 @@ loc_025C40:
 	move.l	0x64(a6),d0	| 025C40
 	sub.l	d0,0x80(a6)	| 025C44
 	addq.b	#0x3,0x85(a6)	| 025C48
-	jsr	(sub_002090).w	| 025C4C
+	jsr	(Obj_SpeedVector).w	| 025C4C
 	asr.l	#0x2,d1	| 025C50
 	add.l	0x5C(a6),d0	| 025C52
 	add.l	0x60(a6),d1	| 025C56
@@ -36596,7 +36601,7 @@ loc_025CC2:
 loc_025CDE:
 	move.w	#0x13,0x74(a6)	| 025CDE
 	jsr	(sub_004E5C).w	| 025CE4
-	jsr	(sub_002090).w	| 025CE8
+	jsr	(Obj_SpeedVector).w	| 025CE8
 	move.l	d1,0x60(a6)	| 025CEC
 	add.l	d1,0x54(a6)	| 025CF0
 	jsr	(Obj_ClampYToCamera).w	| 025CF4
@@ -36890,7 +36895,7 @@ loc_0260EA:
 	lea.l	(dat_026194,pc),a0	| 02612C
 	move.b	(a0,d0.w),0x85(a6)	| 026130
 	move.l	#loc_034000,0x80(a6)	| 026136
-	jsr	(sub_002090).w	| 02613E
+	jsr	(Obj_SpeedVector).w	| 02613E
 	move.l	d0,0x5C(a6)	| 026142
 	asr.l	#0x1,d1	| 026146
 	move.l	d1,0x60(a6)	| 026148
@@ -37294,10 +37299,10 @@ loc_026C2A:
 	addi.b	#0x80,0x84(a6)	| 026C3C
 	jsr	(Obj_SnapDirectionH).w	| 026C42
 	jsr	(sub_004CC8).w	| 026C46
-	jsr	(sub_002090).w	| 026C4A
+	jsr	(Obj_SpeedVector).w	| 026C4A
 	move.l	d0,0x5C(a6)	| 026C4E
 	move.w	0xAC(a6),0x84(a6)	| 026C52
-	jsr	(sub_002090).w	| 026C58
+	jsr	(Obj_SpeedVector).w	| 026C58
 	asr.l	#0x2,d1	| 026C5C
 	move.l	d1,0x60(a6)	| 026C5E
 	move.w	#0xA,0x74(a6)	| 026C62
@@ -37369,7 +37374,7 @@ loc_026D4A:
 	swap	d0	| 026D5A
 	lsr.l	#0x5,d0	| 026D5C
 	move.l	d0,0x80(a6)	| 026D5E
-	jsr	(sub_002090).w	| 026D62
+	jsr	(Obj_SpeedVector).w	| 026D62
 	move.l	d0,0x5C(a6)	| 026D66
 	asr.l	#0x1,d1	| 026D6A
 	move.l	d1,0x60(a6)	| 026D6C
@@ -37437,10 +37442,10 @@ loc_026E56:
 	addi.b	#0x80,0x84(a6)	| 026E70
 	jsr	(Obj_SnapDirectionH).w	| 026E76
 	jsr	(sub_004CC8).w	| 026E7A
-	jsr	(sub_002090).w	| 026E7E
+	jsr	(Obj_SpeedVector).w	| 026E7E
 	move.l	d0,0x5C(a6)	| 026E82
 	move.w	0xAC(a6),0x84(a6)	| 026E86
-	jsr	(sub_002090).w	| 026E8C
+	jsr	(Obj_SpeedVector).w	| 026E8C
 	asr.l	#0x2,d1	| 026E90
 	move.l	d1,0x60(a6)	| 026E92
 	move.w	#0xA,0x74(a6)	| 026E96
@@ -37504,7 +37509,7 @@ loc_026F6E:
 	jsr	(Obj_AimAtTarget).w	| 026F6E
 	move.w	0xAC(a6),0x84(a6)	| 026F72
 	jsr	(sub_004E5C).w	| 026F78
-	jsr	(sub_002090).w	| 026F7C
+	jsr	(Obj_SpeedVector).w	| 026F7C
 	move.l	d1,0x60(a6)	| 026F80
 	add.l	d1,0x54(a6)	| 026F84
 	jsr	(Obj_FaceTarget).w	| 026F88
@@ -37572,7 +37577,7 @@ loc_027070:
 	move.l	#0x42000,0x80(a6)	| 027086
 	jsr	(Obj_AimAtP1).w	| 02708E
 	move.w	0xAC(a6),0x84(a6)	| 027092
-	jsr	(sub_002090).w	| 027098
+	jsr	(Obj_SpeedVector).w	| 027098
 	move.l	d0,0x5C(a6)	| 02709C
 	lsl.l	#0x1,d1	| 0270A0
 	move.l	d1,0x60(a6)	| 0270A2
@@ -38111,7 +38116,7 @@ loc_0278BC:
 	jsr	(Obj_AimAtTarget).w	| 0278C8
 	move.w	0xAC(a6),0x84(a6)	| 0278CC
 	jsr	(Obj_SnapDirectionH).w	| 0278D2
-	jsr	(sub_002090).w	| 0278D6
+	jsr	(Obj_SpeedVector).w	| 0278D6
 	cmpi.w	#0x10,0xAE(a6)	| 0278DA
 	bgt.b	loc_0278EA	| 0278E0
 	add.l	d0,0x50(a6)	| 0278E2
@@ -38913,7 +38918,7 @@ loc_0286E8:
 	move.l	#0xB0000,0x64(a6)	| 028732
 	move.l	#loc_005000,0x6A(a6)	| 02873A
 	move.b	#0x1,0x22(a6)	| 028742
-	jsr	(sub_002090).w	| 028748
+	jsr	(Obj_SpeedVector).w	| 028748
 	move.l	d0,0x5C(a6)	| 02874C
 	asr.l	#0x2,d1	| 028750
 	move.l	d1,0x60(a6)	| 028752
@@ -39601,7 +39606,7 @@ loc_0293AA:
 	jsr	(Obj_FaceTarget).w	| 0293B8
 	move.l	#0x20000,0x80(a6)	| 0293BC
 	move.w	0xAC(a6),0x84(a6)	| 0293C4
-	jsr	(sub_002090).w	| 0293CA
+	jsr	(Obj_SpeedVector).w	| 0293CA
 	add.l	d0,0x50(a6)	| 0293CE
 	add.l	d1,0x54(a6)	| 0293D2
 	jsr	(Obj_ClampYToCamera).w	| 0293D6
@@ -39711,7 +39716,7 @@ loc_029562:
 	move.l	a4,0x90(a6)	| 029584
 	move.l	#0x40000,0x80(a6)	| 029588
 	move.w	0xAC(a6),0x84(a6)	| 029590
-	jsr	(sub_002090).w	| 029596
+	jsr	(Obj_SpeedVector).w	| 029596
 	move.l	d0,0x5C(a6)	| 02959A
 	move.l	d1,0x60(a6)	| 02959E
 	jsr	(Obj_FaceMoveDirection).w	| 0295A2
@@ -40099,7 +40104,7 @@ sub_029B82:
 	move.w	d0,0xAC(a6)	| 029BB4
 	move.l	#loc_028000,0x80(a6)	| 029BB8
 	move.w	0xAC(a6),0x84(a6)	| 029BC0
-	jsr	(sub_002090).w	| 029BC6
+	jsr	(Obj_SpeedVector).w	| 029BC6
 	add.l	d0,0x50(a6)	| 029BCA
 	add.l	d1,0x54(a6)	| 029BCE
 	jsr	(Obj_ClampYToCamera).w	| 029BD2
@@ -40239,7 +40244,7 @@ loc_029DDE:
 	move.w	0xB2(a6),d0	| 029E08
 	add.w	d0,0x84(a6)	| 029E0C
 	andi.w	#0xFF,0x84(a6)	| 029E10
-	jsr	(sub_002090).w	| 029E16
+	jsr	(Obj_SpeedVector).w	| 029E16
 	add.l	d0,d0	| 029E1A
 	move.l	d0,0x5C(a6)	| 029E1C
 	move.l	d1,0x60(a6)	| 029E20
@@ -41640,7 +41645,7 @@ loc_02B7D2:
 	jsr	(Obj_FaceTarget).w	| 02B7E6
 	move.l	#loc_018000,0x80(a6)	| 02B7EA
 	move.w	0xAC(a6),0x84(a6)	| 02B7F2
-	jsr	(sub_002090).w	| 02B7F8
+	jsr	(Obj_SpeedVector).w	| 02B7F8
 	add.l	d0,0x50(a6)	| 02B7FC
 	add.l	d1,0x54(a6)	| 02B800
 	jsr	(Obj_ClampYToCamera).w	| 02B804
@@ -41662,7 +41667,7 @@ loc_02B82E:
 	move.l	a4,0x90(a6)	| 02B850
 	move.l	#0x20000,0x80(a6)	| 02B854
 	move.w	0xAC(a6),0x84(a6)	| 02B85C
-	jsr	(sub_002090).w	| 02B862
+	jsr	(Obj_SpeedVector).w	| 02B862
 	move.l	d0,0x5C(a6)	| 02B866
 	move.l	d1,0x60(a6)	| 02B86A
 	jsr	(Obj_FaceMoveDirection).w	| 02B86E
@@ -41920,7 +41925,7 @@ loc_02BC82:
 	nop	| 02BC94
 	add.w	d0,d0	| 02BC96
 	move.w	(a0,d0.w),0x74(a6)	| 02BC98
-	jsr	(sub_002090).w	| 02BC9E
+	jsr	(Obj_SpeedVector).w	| 02BC9E
 	add.l	d0,0x50(a6)	| 02BCA2
 	add.l	d1,0x54(a6)	| 02BCA6
 	jsr	(Obj_ClampYToCamera).w	| 02BCAA
@@ -41978,7 +41983,7 @@ loc_02BD3E:
 	move.w	0xB2(a6),d0	| 02BD66
 	add.w	d0,0x84(a6)	| 02BD6A
 	andi.w	#0xFF,0x84(a6)	| 02BD6E
-	jsr	(sub_002090).w	| 02BD74
+	jsr	(Obj_SpeedVector).w	| 02BD74
 	add.l	d0,d0	| 02BD78
 	move.l	d0,0x5C(a6)	| 02BD7A
 	move.l	d1,0x60(a6)	| 02BD7E
@@ -42097,7 +42102,7 @@ sub_02BF26:
 	move.w	d0,0xAC(a6)	| 02BF58
 	move.l	#0x30000,0x80(a6)	| 02BF5C
 	move.w	0xAC(a6),0x84(a6)	| 02BF64
-	jsr	(sub_002090).w	| 02BF6A
+	jsr	(Obj_SpeedVector).w	| 02BF6A
 	move.l	d0,0x5C(a6)	| 02BF6E
 	move.l	d1,0x60(a6)	| 02BF72
 	rts	| 02BF76
@@ -42195,7 +42200,7 @@ loc_02C0C0:
 	nop	| 02C10E
 	move.l	#0x80000,0x80(a6)	| 02C110
 	move.w	0xAC(a6),0x84(a6)	| 02C118
-	jsr	(sub_002090).w	| 02C11E
+	jsr	(Obj_SpeedVector).w	| 02C11E
 	move.l	d0,0x5C(a6)	| 02C122
 	jsr	(Obj_FaceMoveDirection).w	| 02C126
 	move.l	d1,0x64(a6)	| 02C12A
@@ -42464,7 +42469,7 @@ loc_02C534:
 	jsr	(Obj_FaceTarget).w	| 02C548
 	move.l	#0x38000,0x80(a6)	| 02C54C
 	move.w	0xAC(a6),0x84(a6)	| 02C554
-	jsr	(sub_002090).w	| 02C55A
+	jsr	(Obj_SpeedVector).w	| 02C55A
 	add.l	d0,0x50(a6)	| 02C55E
 	add.l	d1,0x54(a6)	| 02C562
 	jsr	(Obj_ClampYToCamera).w	| 02C566
@@ -42487,7 +42492,7 @@ loc_02C590:
 	jsr	(Obj_FaceTarget).w	| 02C5B6
 	move.l	#loc_028000,0x80(a6)	| 02C5BA
 	move.w	0xAC(a6),0x84(a6)	| 02C5C2
-	jsr	(sub_002090).w	| 02C5C8
+	jsr	(Obj_SpeedVector).w	| 02C5C8
 	move.l	d0,0x5C(a6)	| 02C5CC
 	move.l	d1,0x60(a6)	| 02C5D0
 	move.l	#loc_02C5DA,(a6)	| 02C5D4
@@ -42603,7 +42608,7 @@ loc_02C78C:
 	move.b	#0x1,0xF1(a6)	| 02C7AE
 	move.l	#0x38000,0x80(a6)	| 02C7B4
 	move.w	0xAC(a6),0x84(a6)	| 02C7BC
-	jsr	(sub_002090).w	| 02C7C2
+	jsr	(Obj_SpeedVector).w	| 02C7C2
 	move.l	d0,0x5C(a6)	| 02C7C6
 	move.l	d1,0x60(a6)	| 02C7CA
 	jsr	(Obj_FaceMoveDirection).w	| 02C7CE
@@ -42704,7 +42709,7 @@ loc_02C91E:
 	move.w	0xB2(a6),d0	| 02C946
 	add.w	d0,0x84(a6)	| 02C94A
 	andi.w	#0xFF,0x84(a6)	| 02C94E
-	jsr	(sub_002090).w	| 02C954
+	jsr	(Obj_SpeedVector).w	| 02C954
 	add.l	d0,d0	| 02C958
 	move.l	d0,0x5C(a6)	| 02C95A
 	move.l	d1,0x60(a6)	| 02C95E
@@ -44109,7 +44114,7 @@ loc_02F4EA:
 	jsr	(Obj_AimAtTarget).w	| 02F4EA
 	move.l	#0x48000,0x80(a6)	| 02F4EE
 	move.w	0xAC(a6),0x84(a6)	| 02F4F6
-	jsr	(sub_002090).w	| 02F4FC
+	jsr	(Obj_SpeedVector).w	| 02F4FC
 	move.l	d0,0x5C(a6)	| 02F500
 	move.l	d1,0x60(a6)	| 02F504
 	clr.l	0x64(a6)	| 02F508
@@ -45792,7 +45797,7 @@ loc_031044:
 loc_031058:
 	move.l	0x80(a6),d0	| 031058
 	move.w	0x84(a6),d1	| 03105C
-	jsr	(sub_00207A).l	| 031060
+	jsr	(Math_Polar).l	| 031060
 	add.l	d5,0x54(a6)	| 031066
 	subi.l	#0x2000,0x54(a6)	| 03106A
 	addq.w	#0x1,0x84(a6)	| 031072
@@ -45842,7 +45847,7 @@ loc_031120:
 	jsr	(sub_0051D8).w	| 031130
 	move.l	#0x20000,0x80(a6)	| 031134
 	move.w	0xAC(a6),0x84(a6)	| 03113C
-	jsr	(sub_002090).w	| 031142
+	jsr	(Obj_SpeedVector).w	| 031142
 	move.l	d0,0x5C(a6)	| 031146
 	move.l	d1,0x60(a6)	| 03114A
 	move.l	#loc_031154,(a6)	| 03114E
@@ -50149,7 +50154,7 @@ loc_0350FE:
 loc_035116:
 	move.w	d5,d1	| 035116
 	move.l	d4,d0	| 035118
-	jsr	(sub_002822).w	| 03511A
+	jsr	(Math_SinMul).w	| 03511A
 	swap	d0	| 03511E
 	move.w	d0,(a1)+	| 035120
 	neg.w	d0	| 035122
@@ -50447,7 +50452,7 @@ loc_035450:
 loc_035468:
 	move.w	d5,d1	| 035468
 	move.l	d4,d0	| 03546A
-	jsr	(sub_002822).w	| 03546C
+	jsr	(Math_SinMul).w	| 03546C
 	swap	d0	| 035470
 	move.w	d0,(a1)+	| 035472
 	neg.w	d0	| 035474
@@ -63472,7 +63477,7 @@ dat_056A30:
 	dc.b	0x19,0x6F,0x19,0x72,0x20,0x7E,0x20,0x7E,0x20,0x7E,0x00,0x00,0x00,0x00,0x20,0xD0
 	dc.b	0x20,0xD2,0x20,0xD4,0x20,0xD7,0x20,0xDA,0x19,0x6A,0x19,0x6C,0x19,0x6E,0x20,0xE4
 	dc.b	0x19,0x70,0x19,0x73,0x20,0x7E,0x20,0x7E,0x20,0x7E,0x00,0x00
-	dc.l	sub_002090
+	dc.l	Obj_SpeedVector
 	dc.b	0x20,0x96,0x20,0xD5,0x20,0xD8,0x20,0xA5,0x20,0xA9,0x20,0x8B,0x20,0xDB,0x20,0xE4
 	dc.b	0x19,0x70,0x19,0x72,0x20,0x7E,0x20,0x7E,0x20,0x7E,0x00,0x00,0x00,0x00,0x20,0x91
 	dc.b	0x20,0x97,0x20,0x9C,0x20,0xA1,0x20,0xA6,0x20,0x87,0x20,0x8C,0x20,0xDC,0x20,0xE5

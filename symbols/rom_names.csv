@@ -142,3 +142,8 @@ addr,name,tag,note
 0045B4,BgLayer_LoadPicture,C,"background picture d0 (640-byte entries at $056A30) into the layer a1; d1 rows, d2 offset; MAME log docs/screens.md"
 004DFE,Obj_ClampYToCamera,C,"keeps Y (+$54) between CAMERA_Y+($100AA2) and CAMERA_Y+($100AA0); d0 = -1 when clamped"
 032932,Obj_SetFromTable,C,"a1 block from entry d0 of the pointer table a0: X, Y, sub-action, shrink, +$68/+$69"
+00281E,Math_CosMul,C,"d0 = d0 x cos(d1) (angle byte, 256 per turn; adds $40 and falls into Math_SinMul)"
+002822,Math_SinMul,C,"d0 = d0 x sin(d1) through AbsSineTable ($C04000), sign from bit 7 of the angle"
+00207A,Math_Polar,C,"(d0 length, d1 angle) to d4 = d0 x cos, d5 = -(d0 x sin)"
+002090,Obj_SpeedVector,C,"velocity vector of the block: length +$80 (16.16), angle +$84; result in d0 (X) and d1 (Y) after the exg; 140 calls"
+0216C6,Enemy_AddSpeedByLevel,I,"unless $10DF44 is set (it is 1 in the attract demos: MAME log, no change there), adds (DIFFICULTY x 2 + AREA x 18) x $400 to the speed +$80; 66 calls from enemy set-ups"
