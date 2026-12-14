@@ -80,15 +80,17 @@ Each stage ends with a measurable result and a status line in the README. Levels
 
 Ordered by what each step unlocks per hour of work (owner's goal: a guide the community can reuse).
 
-1. **Finish the game with the search bot** (ending, final boss; then a no-continue run for the
-   one-credit ending), traced coverage of every area from its state, then the tile and ROM-read
-   logs again: 4,206 non-blank tiles and 114 KB of data still unseen (2026-12-13).
-2. **L4 early: work RAM map** from an access database (every instruction touching `$100000-$10F2FF`)
-   and the object struct (`OBJ_*` offsets from the spawner's block layout); this is what makes the
-   source readable, and what the Game Boy Camera project regretted doing late.
-3. **L3 engine names**: main loop, VBlank, sprite builder `$002B34-$0035FF`, palette loaders,
-   picture drawers `$0045B4+`, text printers, sound queue, input, collision. Each reader found by
-   the ROM-read log already names a data block.
+1. **Done (2026-12-14):** the game finished by the search bot, with continues and without losing a
+   life (1P and 2P, health held); no credit-based ending in the code ([docs/hidden.md](docs/hidden.md)).
+2. **L4 work RAM map: started** (`tools/ram_access.py`, `symbols/ram.csv`, [docs/objects.md](docs/objects.md));
+   go on naming the variables and the object fields per routine family.
+3. **L3 engine names: started** (screen flow, fades, tasks, input, palettes, sound, animation, camera,
+   player forms: [docs/screens.md](docs/screens.md)); go on with the sprite builder `$002B34-$0035FF`,
+   picture drawers `$0045B4+`, text printers, collision.
+3b. **Later: characters and enemies.** Check the names matched from the Red Blood palettes with the
+   owner ([docs/characters.md](docs/characters.md), 29 of 51 codes); locate each palette of
+   `Run_conversion_MVS.m` in the P ROM to tie a character to its code exactly; then name the state
+   chains of each enemy family from its spawn sites.
 4. **NGCD P040.PRG**: trace it at its load address, traced runs in `neocdz` (works today), then the
    name port by instruction alignment. Doing it early keeps the MVS -> NGCD guide honest.
 5. **M1 rebuild** (z80asm) and track names with the owner from the clips.
