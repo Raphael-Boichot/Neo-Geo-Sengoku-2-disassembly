@@ -33,3 +33,8 @@ addr,name,tag,note
 004D76,Obj_FaceTarget,C,"sets bit 0 of +$22 (facing left) when the target +$90 is to the left, clears it when to the right"
 004D96,Obj_ScreenColumn,I,"d0 = -2 to +2 from the object's screen X (off left, left, centre, right, off right)"
 004DDA,Obj_TargetInDepth,I,"d0 = -1 when the Y distance to the target +$90, doubled, is within the sum of both depths +$E4"
+00268C,Math_MulFixed,I,signed 16.16 value d0 times the word d1 (sign kept in the saved SR)
+004D56,Obj_FaceMoveDirection,C,"sets bit 0 of +$22 (facing left) when the X speed +$5C is negative, clears it when positive"
+004E4A,Obj_SnapDirectionH,I,"rounds the direction +$84 to the nearer horizontal one ($00 or $80)"
+005792,Collide_AddToListB,I,"adds the object to the list at $10E082 (count $10DF78) unless +$E8 is set"
+0057AC,Collide_AddToListA,I,"adds the object to the list at $10DF7E (count $10DF76) when bit 0 of +$79 is set, unless +$E8 is set"
