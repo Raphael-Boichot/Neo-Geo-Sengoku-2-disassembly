@@ -91,3 +91,13 @@ addr,name,tag,note
 00BDAA,Player_Form1,I,"main routine of form 1 (character $11, the small ninja)"
 00CD0A,Player_Form2,I,"main routine of form 2 (character $16, the warrior with a red mane)"
 00DA7C,Player_Form3,I,"main routine of form 3 (character $22, the fox)"
+007BF4,AreaSetupTable,C,"long per AREA 0-8: the area's set-up routine (0-3 the four areas, 4-5 as area 1, 6-7 the demo stages, 8 the VS stage)"
+007C18,DemoStage6_Setup,C,set-up of the attract demo stage AREA 6 (AreaSetupTable)
+007D14,DemoStage7_Setup,C,set-up of the attract demo stage AREA 7 (AreaSetupTable)
+007E28,Area1_Setup,C,"set-up of area 1 (AREA 0): background layer blocks $10AE6C-$10B56C (AreaSetupTable)"
+007F74,Area2_Setup,C,set-up of area 2 (AREA 1) (AreaSetupTable)
+00807C,Area3_Setup,C,set-up of area 3 (AREA 2) (AreaSetupTable)
+00819C,Area4_Setup,C,set-up of area 4 (AREA 3) (AreaSetupTable)
+0082B2,VsStage_Setup,C,set-up of the VS stage (AREA 8) (AreaSetupTable)
+046D50,AreaTitleText_Japan,I,"per-area list of {position, text} drawn at the area start when REGION is 0 (Japan)"
+046D68,AreaTitleText_Export,I,per-area list of text pieces drawn at the area start for the other regions

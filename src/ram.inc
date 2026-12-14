@@ -144,7 +144,7 @@
 	.equ	ram_102F6C,0x102F6C
 	.equ	ram_10306C,0x10306C
 	.equ	ram_108000,0x108000
-	.equ	ram_10AE6C,0x10AE6C
+	.equ	BG_LAYER_0,0x10AE6C
 	.equ	ram_10AE84,0x10AE84
 	.equ	ram_10AE86,0x10AE86
 	.equ	ram_10AE88,0x10AE88
@@ -153,7 +153,7 @@
 	.equ	ram_10AEC8,0x10AEC8
 	.equ	ram_10AECC,0x10AECC
 	.equ	ram_10AEDF,0x10AEDF
-	.equ	ram_10AF6C,0x10AF6C
+	.equ	BG_LAYER_1,0x10AF6C
 	.equ	ram_10AF84,0x10AF84
 	.equ	ram_10AF86,0x10AF86
 	.equ	ram_10AFBC,0x10AFBC
@@ -161,24 +161,24 @@
 	.equ	ram_10AFC8,0x10AFC8
 	.equ	ram_10AFCC,0x10AFCC
 	.equ	ram_10AFDF,0x10AFDF
-	.equ	ram_10B06C,0x10B06C
+	.equ	BG_LAYER_2,0x10B06C
 	.equ	ram_10B0C0,0x10B0C0
 	.equ	ram_10B0C8,0x10B0C8
 	.equ	ram_10B0CC,0x10B0CC
 	.equ	ram_10B0DF,0x10B0DF
-	.equ	ram_10B16C,0x10B16C
+	.equ	BG_LAYER_3,0x10B16C
 	.equ	ram_10B1C8,0x10B1C8
 	.equ	ram_10B1CC,0x10B1CC
 	.equ	ram_10B1DF,0x10B1DF
-	.equ	ram_10B26C,0x10B26C
+	.equ	BG_LAYER_4,0x10B26C
 	.equ	ram_10B2C8,0x10B2C8
 	.equ	ram_10B2CC,0x10B2CC
 	.equ	ram_10B2DF,0x10B2DF
-	.equ	ram_10B36C,0x10B36C
+	.equ	BG_LAYER_5,0x10B36C
 	.equ	ram_10B3DF,0x10B3DF
-	.equ	ram_10B46C,0x10B46C
+	.equ	BG_LAYER_6,0x10B46C
 	.equ	ram_10B4DF,0x10B4DF
-	.equ	ram_10B56C,0x10B56C
+	.equ	BG_LAYER_7,0x10B56C
 	.equ	ram_10B5DF,0x10B5DF
 	.equ	ram_10B66C,0x10B66C
 	.equ	ram_10D62C,0x10D62C

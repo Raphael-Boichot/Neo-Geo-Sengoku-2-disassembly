@@ -37,6 +37,14 @@ addr,name,tag,note
 102DBC,P2_X,I,player 2 X position (P2 block $102D80 + $3C)
 102DF3,P2_HEALTH,C,player 2 health (as P1_HEALTH; MAME)
 102E6C,TASK_LIST_HEAD,C,"head of the active task list: +4 next, +6 previous, ordered by the priority word at +8 (spawner)"
+10AE6C,BG_LAYER_0,I,background layer block 0 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10AF6C,BG_LAYER_1,I,background layer block 1 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10B06C,BG_LAYER_2,I,background layer block 2 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10B16C,BG_LAYER_3,I,background layer block 3 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10B26C,BG_LAYER_4,I,background layer block 4 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10B36C,BG_LAYER_5,I,background layer block 5 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10B46C,BG_LAYER_6,I,background layer block 6 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10B56C,BG_LAYER_7,I,background layer block 7 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
 10D78C,SOUND_QUEUE,C,ring of sound request bytes for the Z80 (sub_00263C; docs/sound.md)
 10DD76,CARD_PRESENT,C,1 when a memory card is in (set by $00609A); the SAVE screen needs it (docs/aes.md)
 10E1D2,AES_MENU_LINE,C,"AES level select: menu table index (1 VS MODE line, 2 VS difficulties; docs/aes.md)"
