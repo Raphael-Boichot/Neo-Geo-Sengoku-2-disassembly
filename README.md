@@ -11,7 +11,7 @@ The practical guide (install, dumps, commands, MAME harness, traps) is
 memory card](docs/aes.md), [debug switches and the hidden object viewer](docs/hidden.md),
 [sound driver and command map](docs/sound.md), the [screen flow](docs/screens.md), the
 [object block layout](docs/objects.md), the [character codes](docs/characters.md), and the
-[P ROM byte map](docs/rom_map.png), and the [sprite tiles never displayed](docs/Unreached_tiles.png) in any MAME run so far (2,970 non-blank tiles of 49,152, from 63 runs including the two no-death cheat runs). Sorted with the object viewer (forced, I): 618 belong to character actions never played and 629 to background pictures never shown, [in context](docs/unreached/); 1,723 are drawn by no viewer step ([sheet with row numbers](docs/unreached/unreached_no_owner_rows.png)).
+[P ROM byte map](docs/rom_map.png), and the [sprite tiles never displayed](docs/Unreached_tiles.png) in any MAME run so far (2,970 non-blank tiles of 49,152, from 63 runs including the two no-death cheat runs). Sorted with the object viewer (forced, I): 619 belong to character actions never played and 629 to background pictures never shown, [in context](docs/unreached/); 1,722 are drawn by no viewer step ([sheet with row numbers](docs/unreached/unreached_no_owner_rows.png)).
 
 ## Status (2026-12-13)
 

@@ -42,6 +42,14 @@ if os.getenv("VIEW_BG") then
     end
     if f < t0 then return end
     if pic then TILE_LABEL = string.format("BG:%02X", pic) end
+    TILE_FLUSH()
+    -- keep the viewer's character off screen, so its animation is not credited to the pictures
+    local a = sp:read_u16(0x102E6C + 4)
+    for _ = 1, 200 do
+      if a == 0 or a == 0x2E6C or a == 0xFFFF then break end
+      if sp:read_u32(0x100000 + a) == 0x0337E0 then sp:write_u16(0x100000 + a + 0x50, 0x0800); break end
+      a = sp:read_u16(0x100000 + a + 4)
+    end
     if not tnext then tnext = f + hold end
     if f >= tnext and f < tnext + 3 then A2:set_value(1) end
     if f >= tnext + 20 then
@@ -105,10 +113,11 @@ if os.getenv("VIEW_ALL") then
     end
     if not ob then return end
     cc, cs = sp:read_u16(ob + 0x72), sp:read_u16(ob + 0x74)
-    TILE_LABEL = string.format("%02X:%02X", cc, cs)
+    TILE_LABEL = string.format("%02X:%02X", cc, cs); TILE_FLUSH()
     if i > #steps then
       if bgi <= #bgs then
         A2:set_value(0)
+        sp:write_u16(ob + 0x50, 0x0800)                   -- character off screen for the pictures
         if bgpic == bgs[bgi] then
           bgt = bgt or f + 40
           if f == bgt then scr:snapshot(string.format("view_BG_%02X.png", bgs[bgi])); bgi = bgi + 1; bgt = nil end
@@ -119,6 +128,7 @@ if os.getenv("VIEW_ALL") then
     end
     local want = steps[i]
     stall = (stall or 0) + 1
+    if cc * 256 + cs ~= (lastcs or -1) then stall = 0; lastcs = cc * 256 + cs end   -- still moving
     if stall > 400 then                                  -- the viewer does not reach it: skip, logged
       local pf = io.open((os.getenv("TILELOG") or "tiles.txt") .. ".skipped", "a")
       pf:write(string.format("%02X:%02X\n", want[1], want[2])); pf:close()

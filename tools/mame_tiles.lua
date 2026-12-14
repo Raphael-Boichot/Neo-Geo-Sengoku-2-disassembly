@@ -1,6 +1,6 @@
 -- Sprite tiles sent to the video RAM during a MAME run (dofile'd by mame_trace.lua or mame_play.lua).
 -- TILELOG=<file>: one line per tile number written to the sprite tile maps (SCB1, VRAM $0000-$6FFF),
--- "tile,palette,frames[,label]" (label = global TILE_LABEL when first seen, set by a driver such as the viewer) (hex tile, hex palette of its first use, number of frames it was written in), written when MAME stops.
+-- "tile,palette,frames[,label]" (label = global TILE_LABEL at the end of the frame the tile was first seen in, set by a driver such as the viewer through TILE_FLUSH()) (hex tile, hex palette of its first use, number of frames it was written in), written when MAME stops.
 -- Write taps on REG_VRAMADDR / REG_VRAMRW / REG_VRAMMOD ($3C0000/2/4) keep a copy of SCB1; the tile is
 -- the even word (bits 0-15) plus bits 4-7 of the odd word (bits 16-19); with auto-animation (odd word
 -- bit 3 / bit 2) the 8 / 4 tiles of the group are counted. A tile written there was sent to the display
@@ -30,6 +30,14 @@ local function watch(tile)
     manager.machine.screens[":screen"]:snapshot(string.format("watch_%06d_%05X.png", f, tile))
   end
 end
+-- Labels: the tiles first seen in a frame belong to the state the driver reads at the END of that frame
+-- (a viewer step changes the action and its new tiles are written in the same frame, before the
+-- driver's frame_done callback runs): the driver sets TILE_LABEL and then calls TILE_FLUSH().
+PENDING = {}
+function TILE_FLUSH()
+  for _, s in ipairs(PENDING) do s[3] = TILE_LABEL end
+  PENDING = {}
+end
 local function note(even_word, odd_word)
   local tile = even_word | ((odd_word & 0xF0) << 12)
   local pal = (odd_word >> 8) & 0xFF
@@ -39,7 +47,7 @@ local function note(even_word, odd_word)
   if wlo and tile + n - 1 >= wlo and tile <= whi then watch(tile) end
   for k = 0, n - 1 do
     local s = seen[tile + k]
-    if s then s[2] = s[2] + 1 else seen[tile + k] = {pal, 1, TILE_LABEL} end
+    if s then s[2] = s[2] + 1 else s = {pal, 1, nil}; seen[tile + k] = s; PENDING[#PENDING + 1] = s end
   end
 end
 local function on_write(offset, data, mask)
@@ -73,6 +81,7 @@ emu.register_frame_done(function()
   install()
 end)   -- taps are dropped when the memory map is rebuilt
 TILE_STOP = emu.add_machine_stop_notifier(function()  -- keep the object: garbage collection drops it
+  TILE_FLUSH()
   local keys = {}
   for t in pairs(seen) do keys[#keys + 1] = t end
   table.sort(keys)
