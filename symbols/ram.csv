@@ -1,0 +1,32 @@
+addr,name,tag,note
+100000,GAME_FLAGS,I,bit 3 set by the VS difficulties: player objects then call $005792 (players hit each other); docs/aes.md
+100001,DEBUG_SWITCHES,C,never set by the game (only cleared); bits open the debug tools (docs/hidden.md; forced runs)
+100090,FRAME_ROUTINE,C,the game's frame routine pointer ($008680 in play; MAME RAM dumps)
+10019E,REGION,C,"region index read by the ending text table dat_04D0C0 (0 Japan, 1 USA, 2 Europe, 3 Spanish; forced runs)"
+10019F,AES_FLAG,C,copy of BIOS_MVS_FLAG (0 = AES): level select and AES paths (docs/aes.md)
+1001AF,P1_LIVES,C,lives left of player 1 (MAME: 3 per credit; extra lives by score)
+1001B1,P2_LIVES,C,lives left of player 2
+1001B2,P1_SCORE,C,player 1 score (BCD long; MAME)
+1001B6,P2_SCORE,C,player 2 score (BCD long; MAME)
+1001D4,P1_HELD,C,player 1 keys held (input handler $0016F2-$0017BC; docs/aes.md)
+1001D5,P1_PRESSED,C,player 1 keys pressed this frame (from a 4-frame queue)
+1001D6,P1_RELEASED,C,player 1 keys released this frame
+1001DF,P2_HELD,C,player 2 keys held
+1001E0,P2_PRESSED,C,player 2 keys pressed this frame
+1001E1,P2_RELEASED,C,player 2 keys released this frame
+1001EA,STATUS_HELD,C,"Start / Select bits held (0 P1 Start, 1 P1 Select, 2 P2 Start, 3 P2 Select)"
+1001EB,STATUS_PRESSED,C,Start / Select bits pressed this frame
+1001EC,STATUS_RELEASED,C,Start / Select bits released this frame
+1001F6,AREA,C,"area counter (word): 0-3 the four areas, 4 the ending, 8 the VS stage (MAME runs, docs/aes.md)"
+102B6A,TASK_FREE_LIST,C,"offsets (from $100000) of the free task blocks, taken by the spawner sub_0028C2"
+102C6A,TASK_FREE_TAKE,C,byte index of the next free block in TASK_FREE_LIST (spawner)
+102C6B,TASK_FREE_PUT,C,byte index where a released block is put back (loc_00292C)
+102CBC,P1_X,C,"player 1 X position in the level (word; P1 block $102C80 + $3C; grows when walking right)"
+102CF3,P1_HEALTH,C,"player 1 health: 6 at each life, minus 2 per hit, a life is lost at 0 (MAME)"
+102D2C,P1_POWER,I,"player 1 power level, 2-4 in area 1, changes by steps (MAME RAM dumps)"
+102DBC,P2_X,I,player 2 X position (P2 block $102D80 + $3C)
+102DF3,P2_HEALTH,C,player 2 health (as P1_HEALTH; MAME)
+102E6C,TASK_LIST_HEAD,C,"head of the active task list: +4 next, +6 previous, ordered by the priority word at +8 (spawner)"
+10D78C,SOUND_QUEUE,C,ring of sound request bytes for the Z80 (sub_00263C; docs/sound.md)
+10DD76,CARD_PRESENT,C,"1 when a memory card is in (set by $00609A); the SAVE screen needs it (docs/aes.md)"
+10E1D2,AES_MENU_LINE,C,"AES level select: menu table index (1 VS MODE line, 2 VS difficulties; docs/aes.md)"

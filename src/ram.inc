@@ -1,12 +1,12 @@
 | RAM used by the P ROM - generated; names come from symbols/ram.csv and symbols/bios/ram.csv
 
-	.equ	ram_100000,0x100000
-	.equ	ram_100001,0x100001
+	.equ	GAME_FLAGS,0x100000
+	.equ	DEBUG_SWITCHES,0x100001
 	.equ	ram_100002,0x100002
 	.equ	ram_100004,0x100004
 	.equ	ram_100084,0x100084
 	.equ	ram_10008C,0x10008C
-	.equ	ram_100090,0x100090
+	.equ	FRAME_ROUTINE,0x100090
 	.equ	ram_100190,0x100190
 	.equ	ram_100192,0x100192
 	.equ	ram_100193,0x100193
@@ -18,8 +18,8 @@
 	.equ	ram_10019A,0x10019A
 	.equ	ram_10019C,0x10019C
 	.equ	ram_10019D,0x10019D
-	.equ	ram_10019E,0x10019E
-	.equ	ram_10019F,0x10019F
+	.equ	REGION,0x10019E
+	.equ	AES_FLAG,0x10019F
 	.equ	ram_1001A0,0x1001A0
 	.equ	ram_1001A1,0x1001A1
 	.equ	ram_1001A2,0x1001A2
@@ -27,11 +27,11 @@
 	.equ	ram_1001A4,0x1001A4
 	.equ	ram_1001AA,0x1001AA
 	.equ	ram_1001AE,0x1001AE
-	.equ	ram_1001AF,0x1001AF
+	.equ	P1_LIVES,0x1001AF
 	.equ	ram_1001B0,0x1001B0
-	.equ	ram_1001B1,0x1001B1
-	.equ	ram_1001B2,0x1001B2
-	.equ	ram_1001B6,0x1001B6
+	.equ	P2_LIVES,0x1001B1
+	.equ	P1_SCORE,0x1001B2
+	.equ	P2_SCORE,0x1001B6
 	.equ	ram_1001BA,0x1001BA
 	.equ	ram_1001BE,0x1001BE
 	.equ	ram_1001C2,0x1001C2
@@ -44,23 +44,23 @@
 	.equ	ram_1001D1,0x1001D1
 	.equ	ram_1001D2,0x1001D2
 	.equ	ram_1001D3,0x1001D3
-	.equ	ram_1001D4,0x1001D4
-	.equ	ram_1001D5,0x1001D5
-	.equ	ram_1001D6,0x1001D6
+	.equ	P1_HELD,0x1001D4
+	.equ	P1_PRESSED,0x1001D5
+	.equ	P1_RELEASED,0x1001D6
 	.equ	ram_1001D7,0x1001D7
 	.equ	ram_1001D8,0x1001D8
-	.equ	ram_1001DF,0x1001DF
-	.equ	ram_1001E0,0x1001E0
-	.equ	ram_1001E1,0x1001E1
+	.equ	P2_HELD,0x1001DF
+	.equ	P2_PRESSED,0x1001E0
+	.equ	P2_RELEASED,0x1001E1
 	.equ	ram_1001E2,0x1001E2
 	.equ	ram_1001E3,0x1001E3
-	.equ	ram_1001EA,0x1001EA
-	.equ	ram_1001EB,0x1001EB
-	.equ	ram_1001EC,0x1001EC
+	.equ	STATUS_HELD,0x1001EA
+	.equ	STATUS_PRESSED,0x1001EB
+	.equ	STATUS_RELEASED,0x1001EC
 	.equ	ram_1001ED,0x1001ED
 	.equ	ram_1001EE,0x1001EE
 	.equ	ram_1001EF,0x1001EF
-	.equ	ram_1001F6,0x1001F6
+	.equ	AREA,0x1001F6
 	.equ	ram_1001F8,0x1001F8
 	.equ	ram_1001FA,0x1001FA
 	.equ	ram_1001FC,0x1001FC
@@ -107,20 +107,22 @@
 	.equ	ram_100B5A,0x100B5A
 	.equ	ram_102B5C,0x102B5C
 	.equ	ram_102B60,0x102B60
-	.equ	ram_102B6A,0x102B6A
-	.equ	ram_102C6A,0x102C6A
-	.equ	ram_102C6B,0x102C6B
+	.equ	TASK_FREE_LIST,0x102B6A
+	.equ	TASK_FREE_TAKE,0x102C6A
+	.equ	TASK_FREE_PUT,0x102C6B
 	.equ	ram_102C6C,0x102C6C
 	.equ	ram_102C80,0x102C80
 	.equ	ram_102C8E,0x102C8E
 	.equ	ram_102C90,0x102C90
-	.equ	ram_102CBC,0x102CBC
+	.equ	P1_X,0x102CBC
 	.equ	ram_102CC0,0x102CC0
 	.equ	ram_102CD0,0x102CD0
 	.equ	ram_102CD4,0x102CD4
 	.equ	ram_102CD5,0x102CD5
+	.equ	P1_HEALTH,0x102CF3
 	.equ	ram_102CFA,0x102CFA
 	.equ	ram_102D1C,0x102D1C
+	.equ	P1_POWER,0x102D2C
 	.equ	ram_102D67,0x102D67
 	.equ	ram_102D6B,0x102D6B
 	.equ	ram_102D6C,0x102D6C
@@ -128,16 +130,17 @@
 	.equ	ram_102D80,0x102D80
 	.equ	ram_102D8E,0x102D8E
 	.equ	ram_102D90,0x102D90
-	.equ	ram_102DBC,0x102DBC
+	.equ	P2_X,0x102DBC
 	.equ	ram_102DC0,0x102DC0
 	.equ	ram_102DD0,0x102DD0
 	.equ	ram_102DD4,0x102DD4
 	.equ	ram_102DD5,0x102DD5
+	.equ	P2_HEALTH,0x102DF3
 	.equ	ram_102DFA,0x102DFA
 	.equ	ram_102E1C,0x102E1C
 	.equ	ram_102E67,0x102E67
 	.equ	ram_102E6B,0x102E6B
-	.equ	ram_102E6C,0x102E6C
+	.equ	TASK_LIST_HEAD,0x102E6C
 	.equ	ram_102F6C,0x102F6C
 	.equ	ram_10306C,0x10306C
 	.equ	ram_108000,0x108000
@@ -180,7 +183,7 @@
 	.equ	ram_10B66C,0x10B66C
 	.equ	ram_10D62C,0x10D62C
 	.equ	ram_10D66C,0x10D66C
-	.equ	ram_10D78C,0x10D78C
+	.equ	SOUND_QUEUE,0x10D78C
 	.equ	ram_10D80C,0x10D80C
 	.equ	ram_10D80E,0x10D80E
 	.equ	ram_10D812,0x10D812
@@ -211,7 +214,7 @@
 	.equ	ram_10D856,0x10D856
 	.equ	ram_10DD56,0x10DD56
 	.equ	ram_10DD6A,0x10DD6A
-	.equ	ram_10DD76,0x10DD76
+	.equ	CARD_PRESENT,0x10DD76
 	.equ	ram_10DF40,0x10DF40
 	.equ	ram_10DF44,0x10DF44
 	.equ	ram_10DF45,0x10DF45
@@ -223,6 +226,7 @@
 	.equ	ram_10DF4C,0x10DF4C
 	.equ	ram_10DF4E,0x10DF4E
 	.equ	ram_10DF50,0x10DF50
+	.equ	ram_10DF51,0x10DF51
 	.equ	ram_10DF52,0x10DF52
 	.equ	ram_10DF53,0x10DF53
 	.equ	ram_10DF54,0x10DF54
@@ -254,7 +258,7 @@
 	.equ	ram_10E1CF,0x10E1CF
 	.equ	ram_10E1D0,0x10E1D0
 	.equ	ram_10E1D1,0x10E1D1
-	.equ	ram_10E1D2,0x10E1D2
+	.equ	AES_MENU_LINE,0x10E1D2
 	.equ	ram_10E1D4,0x10E1D4
 	.equ	ram_10E1D6,0x10E1D6
 	.equ	ram_10E1D9,0x10E1D9
