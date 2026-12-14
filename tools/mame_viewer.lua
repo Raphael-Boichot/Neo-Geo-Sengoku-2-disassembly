@@ -16,7 +16,8 @@ local chs = tonumber(os.getenv("VIEW_CH") or "256")
 local TAG = os.getenv("TAG") or "viewer"
 local t0
 local plan = {}
--- VIEW_GALLERY=n: one snapshot per ACT CODE 0..n-1 (sub-action 0), gallery_ACT.png, then stop
+-- VIEW_GALLERY=n: one snapshot per ACT CODE 0..n-1 (sub-action 0), gallery_ACT.png, then stop;
+-- with VIEW_CODE=hex: n sub-actions of that code instead, codeCC_subSS.png
 local gallery = tonumber(os.getenv("VIEW_GALLERY") or "0")
 if gallery > 0 then
   emu.register_frame_done(function()
@@ -29,6 +30,17 @@ if gallery > 0 then
     local k = f - t0
     if k < 0 then return end
     local a, r = k // 40, k % 40
+    local code = tonumber(os.getenv("VIEW_CODE") or "", 16)   -- VIEW_CODE=hex: step to that code, then its sub-actions
+    if code then
+      if a <= code then
+        A1:set_value((r < 2 and a > 0) and 1 or 0)
+      else
+        B1:set_value((r < 2) and 1 or 0)
+        if r == 30 then scr:snapshot(string.format("code%02X_sub%02X.png", code, a - code)) end
+      end
+      if a - code >= gallery then manager.machine:exit() end
+      return
+    end
     A1:set_value((r < 2 and a > 0) and 1 or 0)
     if r == 30 then scr:snapshot(string.format("gallery_%02X.png", a)) end
     if a >= gallery then manager.machine:exit() end

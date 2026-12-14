@@ -2,8 +2,8 @@
 
 The object viewer (debug switch bit 4, forced: `BOT=viewer POKES=100001=10 POKES_AT=300
 VIEW_GALLERY=56`) draws the first animation of each code written to +$72 (`Anim_FrameOfAction`).
-Codes `$00`-`$32` are used; from `$33` on, the viewer wraps. The flying castle is what the viewer
-shows for a code whose first animation is that picture or has none (I).
+Codes `$00`-`$32` are used; from `$33` on, the viewer wraps. The pictures of the flying castle are frames of the
+Dragon castle animation (owner, 2026-12-14).
 
 Names come from the palettes of the owner's [Sengoku 2 Red Blood](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-Red-Blood)
 hack (`Palettes/*.png`): each viewer picture is matched to the nearest of those 16-colour palettes
@@ -19,10 +19,10 @@ Contact sheet of every code: [Character_codes.png](Character_codes.png).
 
 | Code | Name (palette distance) | Picture | Direct sites | Viewer |
 |---|---|---|---|---|
-| `$00` | - | flying castle (also shown for codes with no picture) | 47 (`$004EE2`-`$033440`), 29 run | ![](characters/00_Flying_castle.png) |
-| `$01` | - | flying castle | - | ![](characters/01_Flying_castle.png) |
+| `$00` | Dragon castle (owner) | animation frame | 47 (`$004EE2`-`$033440`), 29 run | ![](characters/00_Dragon_castle.png) |
+| `$01` | Dragon castle (owner) | animation frame | - | ![](characters/01_Dragon_castle.png) |
 | `$02` | Claude Yamamoto (22) | hero in purple (player 1) | 2 (`$009A0C`-`$031E92`), 0 run | ![](characters/02_Claude_Yamamoto.png) |
-| `$03` | - | flying castle | - | ![](characters/03_Flying_castle.png) |
+| `$03` | Dragon castle (owner) | animation frame | - | ![](characters/03_Dragon_castle.png) |
 | `$04` | Jack Stone (28) | blond swordsman (player 2) | 3 (`$0069D2`-`$009A2A`), 0 run | ![](characters/04_Jack_Stone.png) |
 | `$05` | - | GO arrow | 4 (`$00520C`-`$033086`), 4 run | ![](characters/05_Go_arrow.png) |
 | `$06` | - | light pillar (effect) | 42 (`$004F9C`-`$0338D8`), 32 run | ![](characters/06_Light_pillar.png) |
@@ -47,26 +47,26 @@ Contact sheet of every code: [Character_codes.png](Character_codes.png).
 | `$19` | Dragon (20) | orange dragon head | 12 (`$012AFA`-`$02B44C`), 7 run | ![](characters/19_Dragon.png) |
 | `$1A` | Yoshitsune (19) | purple armoured warrior | 4 (`$026914`-`$027952`), 0 run | ![](characters/1A_Yoshitsune.png) |
 | `$1B` | Soldier (29) | green soldier | 4 (`$01918A`-`$01929E`), 0 run | ![](characters/1B_Soldier.png) |
-| `$1C` | - | flying castle | - | ![](characters/1C_Flying_castle.png) |
+| `$1C` | Dragon castle (owner) | animation frame | - | ![](characters/1C_Dragon_castle.png) |
 | `$1D` | - | red lion dog | 1 (`$02684E`-`$02684E`), 0 run | ![](characters/1D_Red_lion_dog.png) |
 | `$1E` | - | ghost in white | 2 (`$0260EA`-`$02680C`), 0 run | ![](characters/1E_Ghost_in_white.png) |
 | `$1F` | Claude Yamamoto (22) | kunoichi diving | 1 (`$00BD7E`-`$00BD7E`), 0 run | ![](characters/1F_Claude_Yamamoto.png) |
-| `$20` | - | flying castle | - | ![](characters/20_Flying_castle.png) |
+| `$20` | Dragon castle (owner) | animation frame | - | ![](characters/20_Dragon_castle.png) |
 | `$21` | Puppet Warrior (49) | samurai on horseback | - | ![](characters/21_Puppet_Warrior.png) |
 | `$22` | Kirimaru (20) | small fox | 2 (`$00E34C`-`$00E464`), 2 run | ![](characters/22_Kirimaru.png) |
 | `$23` | Kunoichi (23) | kunoichi with a sword | 12 (`$02C436`-`$02C98E`), 0 run | ![](characters/23_Kunoichi.png) |
 | `$24` | Kunoichi (23) | ninja diving | - | ![](characters/24_Kunoichi.png) |
-| `$25` | - | flying castle | - | ![](characters/25_Flying_castle.png) |
+| `$25` | Dragon castle (owner) | animation frame | - | ![](characters/25_Dragon_castle.png) |
 | `$26` | Jack Stone (28) | blond swordsman jumping | 1 (`$00BD96`-`$00BD96`), 0 run | ![](characters/26_Jack_Stone.png) |
 | `$27` | Giant (26) | muscular barbarian | 3 (`$0216F6`-`$0217E2`), 0 run | ![](characters/27_Giant.png) |
-| `$28` | - | flying castle | - | ![](characters/28_Flying_castle.png) |
-| `$29` | - | flying castle | - | ![](characters/29_Flying_castle.png) |
+| `$28` | Dragon castle (owner) | animation frame | - | ![](characters/28_Dragon_castle.png) |
+| `$29` | Dragon castle (owner) | animation frame | - | ![](characters/29_Dragon_castle.png) |
 | `$2A` | General (29) | green-robed sorcerer with a staff | - | ![](characters/2A_General.png) |
 | `$2B` | Puppet 1 (37) | demon woman on a snake, red | - | ![](characters/2B_Puppet_1.png) |
 | `$2C` | Puppet 2 (49) | demon woman on a snake, blue | - | ![](characters/2C_Puppet_2.png) |
 | `$2D` | - | purple demon face | 1 (`$02F75E`-`$02F75E`), 0 run | ![](characters/2D_Purple_demon_face.png) |
 | `$2E` | - | green snake | 3 (`$028018`-`$0282BA`), 3 run | ![](characters/2E_Green_snake.png) |
 | `$2F` | Dark Monarch (19) | green samurai | 2 (`$009786`-`$0097B6`), 0 run | ![](characters/2F_Dark_Monarch.png) |
-| `$30` | - | flying castle | - | ![](characters/30_Flying_castle.png) |
+| `$30` | Dragon castle (owner) | animation frame | - | ![](characters/30_Dragon_castle.png) |
 | `$31` | - | hannya mask | - | ![](characters/31_Hannya_mask.png) |
 | `$32` | - | blue dragon | 3 (`$02F88C`-`$02FE28`), 0 run | ![](characters/32_Blue_dragon.png) |
