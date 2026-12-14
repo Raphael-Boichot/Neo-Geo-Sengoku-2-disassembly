@@ -56,3 +56,21 @@ The demo stages use `AREA` values 6 and 7, which the game never uses: two demo l
 | BIOS, then `Title_Init` | | |
 
 Frame counts here are approximate: the search bot reloads states, so the log repeats some spans.
+
+## Background pictures (`BgLayer_LoadPicture`)
+
+MAME log of every call (an execution tap at `$0045B4`, d0 and a1) over 9,000 frames of attract mode,
+with a snapshot 20 frames after each call (C):
+
+| Picture (d0) | Layer (a1) | Screen |
+|---|---|---|
+| `$12` | `BG_LAYER_0` and `BG_LAYER_1` | SNK logo (black background) |
+| `$44` | `BG_LAYER_0` | title (SENGOKU 2 logo) |
+| `$30` | `BG_LAYER_0` | ranking (the General) |
+| `$10` + `$38` | `BG_LAYER_0` + `BG_LAYER_1` | demo, area 1 (city street) |
+| `$3F` + `$29` | `BG_LAYER_0` + `BG_LAYER_1` | demo, second loop (ruins) |
+| `$95` + `$92` | `BG_LAYER_1` | staff roll, green field (`StaffRoll_Start`) |
+| `$76` + `$77` | `BG_LAYER_1` | staff roll, cherry blossoms (`StaffRoll_StartBlossoms`) |
+
+The last two rows come from the forced ending runs (docs/hidden.md). Snapshots:
+`docs/screens/BgLayer_pictures_attract.png`.

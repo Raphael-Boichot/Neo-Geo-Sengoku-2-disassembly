@@ -130,6 +130,11 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
 - **Long numbers:** `stats.py` on the full source took 27 minutes: quote the tracer's counts (1 s).
 - **NGCD in MAME:** `neocdz` with `neocd.bin` + `000-lo.lo`, a cue that lists only the data track.
 
+- To confirm what a routine does, log its calls in MAME: `install_read_tap` on the routine's first
+  word also fires on the 68000 opcode fetch, so the tap callback can read `cpu.state["D0"]` etc. and
+  take a snapshot a few frames later (`BgLayer_LoadPicture`, docs/screens.md). Upgrade the tag to C
+  only after the picture matches.
+
 ## Discipline
 
 - Tags: C (code read or seen in MAME; say "forced" for a forced run), W (public reference or the

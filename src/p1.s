@@ -4560,7 +4560,7 @@ loc_0044BE:
 	add.l	d0,0x50(a1)	| 0044C2
 loc_0044C6:
 	bra.w	loc_004408	| 0044C6
-| BgLayer_Init [I] background layer block a1: +$70 = d0 (first sprite), +$72 = d1 (width), +$73 = $82, clears the scroll; 57 calls
+| BgLayer_Init [C] background layer block a1 (BG_LAYER_0/1 in the MAME log): +$70 = d0 (first sprite), +$72 = d1 (width), +$73 = $82, clears the scroll; 57 calls
 BgLayer_Init:
 	move.w	d0,0x70(a1)	| 0044CA
 	move.b	d1,0x72(a1)	| 0044CE
@@ -4639,7 +4639,7 @@ sub_00459C:
 loc_0045B0:
 	beq.b	BgLayer_LoadPicture	| 0045B0
 	moveq	#0x20,d2	| 0045B2
-| BgLayer_LoadPicture [I] background picture d0 (640-byte entries at $056A30) into the layer a1; d1 rows, d2 offset
+| BgLayer_LoadPicture [C] background picture d0 (640-byte entries at $056A30) into the layer a1; d1 rows, d2 offset; MAME log docs/screens.md
 BgLayer_LoadPicture:
 	lea.l	(dat_056A30).l,a0	| 0045B4
 	lea.l	(dat_040582).l,a2	| 0045BA
