@@ -75,7 +75,7 @@
 	.equ	ram_100290,0x100290
 	.equ	ram_100292,0x100292
 	.equ	ram_100296,0x100296
-	.equ	ram_100298,0x100298
+	.equ	DRAW_LIST,0x100298
 	.equ	ram_100898,0x100898
 	.equ	ram_100998,0x100998
 	.equ	CAMERA_X,0x100A98
@@ -182,7 +182,7 @@
 	.equ	ram_10B5DF,0x10B5DF
 	.equ	ram_10B66C,0x10B66C
 	.equ	ram_10D62C,0x10D62C
-	.equ	ram_10D66C,0x10D66C
+	.equ	SHADOW_OBJ,0x10D66C
 	.equ	SOUND_QUEUE,0x10D78C
 	.equ	ram_10D80C,0x10D80C
 	.equ	ram_10D80E,0x10D80E
@@ -232,7 +232,7 @@
 	.equ	ram_10DF54,0x10DF54
 	.equ	ram_10DF56,0x10DF56
 	.equ	ram_10DF58,0x10DF58
-	.equ	ram_10DF5A,0x10DF5A
+	.equ	DRAW_COUNT,0x10DF5A
 	.equ	ram_10DF5C,0x10DF5C
 	.equ	ram_10DF5E,0x10DF5E
 	.equ	ram_10DF60,0x10DF60

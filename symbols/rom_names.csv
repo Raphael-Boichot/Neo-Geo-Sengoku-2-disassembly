@@ -105,3 +105,23 @@ addr,name,tag,note
 0046A8,Camera_Scroll,I,"scroll step $100B36 from $100B32 / $100B34, held while SCROLL_LOCKS ($100B3C) is not 0"
 004E6E,Obj_ReleaseScrollLock,I,"on an enemy's removal: clears its +$F8 lock and decrements SCROLL_LOCKS"
 004EC8,Obj_TakeScrollLock,I,"an enemy with +$F8 > 0 increments SCROLL_LOCKS once (the value is negated)"
+002B86,Anim_Step,C,"runs the animation script of +$72/+$74 at index +$76: negative entries are commands (AnimCommandTable), a frame sets +$78 and returns -1"
+002BAE,AnimCommandTable,C,"11 animation script commands: 0 three boxes + wait, 1 wait, 2-4 one box, 5 and 9 panned sound, 6 goto, 7 end, 8 and 10 sound"
+002BDA,AnimCmd_Boxes,C,"command 0: the three boxes (AnimCmd_BoxD4, AnimCmd_BoxE0, AnimCmd_BoxC8), then the wait"
+002BE6,AnimCmd_Wait,C,command 1: frame duration into +$79
+002BF0,AnimCmd_BoxD4,C,"command 2: four bytes into +$D4-$D7 (a box: I)"
+002C06,AnimCmd_BoxE0,C,"command 3: four bytes into +$E0-$E3 (a box: I)"
+002C1C,AnimCmd_BoxC8,C,"command 4: four bytes into +$C8-$CB (a box: I)"
+002C32,AnimCmd_SoundPanned,C,"commands 5 and 9: sound by Sound_PlayPanned"
+002C48,AnimCmd_Goto,C,command 6: next index (a loop)
+002C52,AnimCmd_End,C,"command 7: stays on the last frame, sets bit 7 of +$79"
+002C5E,AnimCmd_Sound,C,"commands 8 and 10: sound by Sound_Queue"
+002C74,Anim_SubActionCount,I,"first word of the animation table of action +$72 (the number of sub-actions: I)"
+002CDE,Anim_FrameOf,C,"animation script entry for action d0, sub-action d1, index d2 from the table at dat_080004 (a0 = entry, a1 = next)"
+002D2C,Obj_ScreenPosOnLayer0,C,screen position (+$14/+$16) relative to the background layer block BG_LAYER_0
+002D56,Obj_ScreenPosOnLayer1,C,screen position (+$14/+$16) relative to BG_LAYER_1
+002F30,Obj_SetShrink,I,"+$10 / +$12 (horizontal / vertical sprite shrink) from the table dat_004148 indexed by +$68 / +$69"
+002F52,DrawList_Clear,C,"clears the draw list $100298 (48 x 32 bytes) and its count $10DF5A"
+002F84,DrawList_Run,C,"for each queued object: its shadow (every other frame, when in the air and +$1E bit 1) then its draw routine +$38"
+0030E4,Obj_Draw,C,the default draw routine (+$38) of objects
+003CF2,Shadow_Draw,I,draws the shadow object $10D66C under the object (DrawList_Run)

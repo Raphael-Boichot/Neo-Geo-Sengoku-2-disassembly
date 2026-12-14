@@ -26,6 +26,7 @@ addr,name,tag,note
 1001EC,STATUS_RELEASED,C,Start / Select bits released this frame
 1001F6,AREA,C,"area counter (word): 0-3 the four areas, 4 the ending, 8 the VS stage (MAME runs, docs/aes.md)"
 1001F8,FADE_LEVEL,I,palette brightness: Palette_LoadArea copies half of it to $1001FA-$1001FE
+100298,DRAW_LIST,C,queue of object block offsets to draw this frame (DrawList_Run)
 100A98,CAMERA_X,I,"scroll X of the playfield: object X minus this is the screen X (sound panning, sprite placement)"
 100A9A,CAMERA_Y,C,scroll Y of the playfield (Obj_UpdateScreenPos)
 100B32,SCROLL_PUSH,I,largest distance of a player past screen X $A8 this frame (Camera_NoteObjectX)
@@ -49,6 +50,8 @@ addr,name,tag,note
 10B36C,BG_LAYER_5,I,background layer block 5 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
 10B46C,BG_LAYER_6,I,background layer block 6 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
 10B56C,BG_LAYER_7,I,background layer block 7 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10D66C,SHADOW_OBJ,I,block of the shadow drawn under objects in the air (DrawList_Run)
 10D78C,SOUND_QUEUE,C,ring of sound request bytes for the Z80 (sub_00263C; docs/sound.md)
 10DD76,CARD_PRESENT,C,1 when a memory card is in (set by $00609A); the SAVE screen needs it (docs/aes.md)
+10DF5A,DRAW_COUNT,C,number of objects in DRAW_LIST
 10E1D2,AES_MENU_LINE,C,"AES level select: menu table index (1 VS MODE line, 2 VS difficulties; docs/aes.md)"
