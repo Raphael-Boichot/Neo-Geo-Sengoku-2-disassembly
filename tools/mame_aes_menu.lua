@@ -65,7 +65,7 @@ end
 emu.register_frame_done(function()
   local f = scr:frame_number()
   tap()
-  if f >= 400 then sp:write_u8(0x10FD82, 0) end
+  if f >= 400 and not os.getenv("NOFORCE") then sp:write_u8(0x10FD82, 0) end   -- NOFORCE=1: a real AES-mode system ROM
   if not t0 then
     coin:set_value(((f >= 500 and f < 504) or (f >= 530 and f < 534)) and 1 or 0)
     st[1]:set_value((f >= 700 and f < 704) and 1 or 0)

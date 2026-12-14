@@ -52,7 +52,7 @@ MAME's MVS driver has no Select buttons. `tools/mame_aes_menu.lua` clears bits 9
 to `$10FD82` every frame from frame 400 (writing it earlier stops the system ROM with WORK RAM ERROR).
 `STEPS=2 MENU=4` gives VS MODE, `STEPS=4 MENU=1` NORMAL VS; with `BOT=aesmenu AESBOT=1` the varied bot
 plays after the choice (`tools/mame_play.sh`, `tools/mame_coverage.sh`).
-These runs remain an MVS system ROM with one flag forced; a run with an AES system ROM should confirm them.
+These runs used an MVS system ROM with one flag forced. Confirmed on 2026-12-14 on MAME's `aes` driver (real Select buttons, no flag forced) with the Universe BIOS 1.3: the four steps give `$10E1D2` = 2 and VS MODE starts the duel (`tools/mame_aes_uni.lua`, guide and pictures in docs/hidden.md).
 
 ## Memory card (C, MAME with the AES flag forced)
 

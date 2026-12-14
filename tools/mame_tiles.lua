@@ -1,6 +1,6 @@
 -- Sprite tiles sent to the video RAM during a MAME run (dofile'd by mame_trace.lua or mame_play.lua).
 -- TILELOG=<file>: one line per tile number written to the sprite tile maps (SCB1, VRAM $0000-$6FFF),
--- "tile,palette,frames" (hex tile, hex palette of its first use, number of frames it was written in), written when MAME stops.
+-- "tile,palette,frames[,label]" (label = global TILE_LABEL when first seen, set by a driver such as the viewer) (hex tile, hex palette of its first use, number of frames it was written in), written when MAME stops.
 -- Write taps on REG_VRAMADDR / REG_VRAMRW / REG_VRAMMOD ($3C0000/2/4) keep a copy of SCB1; the tile is
 -- the even word (bits 0-15) plus bits 4-7 of the odd word (bits 16-19); with auto-animation (odd word
 -- bit 3 / bit 2) the 8 / 4 tiles of the group are counted. A tile written there was sent to the display
@@ -39,7 +39,7 @@ local function note(even_word, odd_word)
   if wlo and tile + n - 1 >= wlo and tile <= whi then watch(tile) end
   for k = 0, n - 1 do
     local s = seen[tile + k]
-    if s then s[2] = s[2] + 1 else seen[tile + k] = {pal, 1} end
+    if s then s[2] = s[2] + 1 else seen[tile + k] = {pal, 1, TILE_LABEL} end
   end
 end
 local function on_write(offset, data, mask)
@@ -77,7 +77,7 @@ TILE_STOP = emu.add_machine_stop_notifier(function()  -- keep the object: garbag
   for t in pairs(seen) do keys[#keys + 1] = t end
   table.sort(keys)
   local f = io.open(path, "w")
-  for _, t in ipairs(keys) do f:write(string.format("%05X,%02X,%d\n", t, seen[t][1], seen[t][2])) end
+  for _, t in ipairs(keys) do f:write(string.format("%05X,%02X,%d%s\n", t, seen[t][1], seen[t][2], seen[t][3] and ("," .. seen[t][3]) or "")) end
   f:close()
   print(string.format("tilelog: %d tiles, %d writes outside the C ROMs, %d VRAMRW writes", #keys, outside, WRITES))
   if os.getenv("TILEDEBUG") then for t, c in pairs(OUTS or {}) do if c > 500 then print(string.format("out %05X %d", t, c)) end end end

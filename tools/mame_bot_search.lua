@@ -79,12 +79,20 @@ local function ri(a, b) return a + math.floor(rnd() * (b - a + 1)) end
 
 -- bit masks in NAMES order
 local R, L, U, D, A, B, C, DD = 1, 2, 4, 8, 16, 32, 64, 128
+IDLE = tonumber(os.getenv("IDLE") or "")   -- share of plans that start with an idle stand at an edge
 
 -- player 2: its own sequence, walks up and down the field too (owner)
 function plan2()
   local p = {}
   local function add(n, fn) for i = 0, n - 1 do if #p < seg then p[#p + 1] = fn(i) end end end
   while #p < seg do
+    RNDX = rnd2
+    if IDLE and RNDX() < IDLE then          -- IDLE=p (owner): go to the top or bottom edge, then stand still
+      local v = (RNDX() < 0.5) and U or D        -- (idle stance; enemies pass in front of / behind the player)
+      if RNDX() < 0.3 then add(1, function() return DD end); add(30, function() return 0 end) end
+      add(90, function() return v end)
+      add(300, function() return 0 end)
+    end
     local r = rnd2()
     if r < 0.30 then
       local v = (rnd2() < 0.5) and U or D
@@ -115,6 +123,13 @@ function plan()
   local p = {}
   local function add(n, fn) for i = 0, n - 1 do if #p < seg then p[#p + 1] = fn(i) end end end
   while #p < seg do
+    RNDX = rnd
+    if IDLE and RNDX() < IDLE then          -- IDLE=p (owner): go to the top or bottom edge, then stand still
+      local v = (RNDX() < 0.5) and U or D        -- (idle stance; enemies pass in front of / behind the player)
+      if RNDX() < 0.3 then add(1, function() return DD end); add(30, function() return 0 end) end
+      add(90, function() return v end)
+      add(300, function() return 0 end)
+    end
     local r = rnd()
     if r < 0.35 then                       -- walk right about 2 s, a slash now and then
       local n, sl = ri(60, 130), rnd() < 0.5
@@ -181,6 +196,48 @@ local function fitness()
   local hp = sp:read_u8(0x102CF3) + (two and sp:read_u8(0x102DF3) or 0)
   local power = sp:read_u8(0x102D2C)   -- P1 power level (I: 2-4 in area 1, rises in steps): orbs
   return area * 1000000 + x * 4 + score / 50 + lives * life_w + hp * life_w / 8 + power * 400, area, x, score, lives
+end
+
+
+-- AIRHIT=1 (owner): enemies hit while in the air have their own animations. When an object of the
+-- task list (not a player) is above the ground (+$24 height > 8 px) within 160 px, P1 steers under it
+-- (depth +$54, then X +$50), faces it, jumps (B) and slashes (A) every 6 frames.
+local AIRHIT = os.getenv("AIRHIT")
+local PLAYER_CODES = {[0x02] = true, [0x04] = true, [0x11] = true, [0x16] = true, [0x22] = true}
+local function s16(v) if v >= 0x8000 then return v - 0x10000 end return v end
+local air_busy = 0
+local function airhit_keys(t)
+  -- at most 120 frames of chase, then 120 frames left to the plan (no stall on a target out of reach)
+  air_busy = (air_busy + 1) % 240
+  if air_busy >= 120 then return nil end
+  local px, py = s16(sp:read_u16(0x102C6C + 0x50)), s16(sp:read_u16(0x102C6C + 0x54))
+  local a, best, bd = sp:read_u16(0x102E6C + 4), nil, 160
+  for _ = 1, 120 do
+    if a == 0 or a == 0x2E6C or a == 0xFFFF then break end
+    local b = 0x100000 + a
+    if b ~= 0x102C6C and b ~= 0x102D6C and sp:read_u32(b) ~= 0 then
+      local h = s16(sp:read_u16(b + 0x24))
+      local code = sp:read_u16(b + 0x72)
+      if h > 8 and h < 200 and not PLAYER_CODES[code] and sp:read_u32(b + 0xD4) ~= 0 then
+        local ex, ey = s16(sp:read_u16(b + 0x50)), s16(sp:read_u16(b + 0x54))
+        local d = math.abs(ex - px) + math.abs(ey - py)
+        -- body box +$D4 (AnimCmd_BoxD4): byte 2 = half width (I); the reach grows with it
+        if d < bd then best, bd = {ex, ey, h, sp:read_u8(b + 0xD6)}, d end
+      end
+    end
+    a = sp:read_u16(b + 4)
+  end
+  if not best then return nil end
+  local dx, dy, m = best[1] - px, best[2] - py, 0
+  local reach = 28 + best[4]
+  if dy > 6 then m = m | D elseif dy < -6 then m = m | U end
+  if math.abs(dx) > reach then m = m | ((dx > 0) and R or L)
+  else
+    if t % 24 < 2 then m = m | ((dx > 0) and R or L) end      -- face it
+    if best[3] > 20 and t % 24 == 3 then m = m | B end         -- jump only for a high target
+    if t % 6 < 2 then m = m | A end                            -- slash
+  end
+  return m
 end
 
 -- one mask per frame: bits 0-7 P1 keys, 8 coin, 9 P1 start, 10-17 P2 keys, 18 P2 start
@@ -253,6 +310,7 @@ emu.register_frame_done(function()
     if lives == 0 and t % 60 >= 30 and t % 60 < 33 then cur[t] = cur[t] | 512 end   -- start
     if two and not nocont and t % 60 >= 10 and t % 60 < 14 and t % 180 < 60 then cur[t] = cur[t] | 256 end   -- coins for P2
     if two and not nocont and t % 60 >= 40 and t % 60 < 43 then cur[t] = cur[t] | (1 << 18) end         -- P2 (re)joins
+    if AIRHIT and wants[1] then local m = airhit_keys(t); if m then cur[t] = (cur[t] & ~0xFF) | m; AIRHITS = (AIRHITS or 0) + 1 end end
     if not wants[1] then cur[t] = cur[t] & ~0xFF; masked = masked + 1 end              -- waiting scene
     if not wants[2] then cur[t] = cur[t] & ~(0xFF << 10) end
     set_keys(cur[t])
@@ -305,7 +363,7 @@ emu.register_frame_done(function()
     end
     local raw = {}
     for a = 0x1001A8, 0x1001CF do raw[#raw + 1] = string.format("%02x", sp:read_u8(a)) end
-    log:write(string.format("seg %d area %d x %d score %d lives %d masked %d ram1001A8 %s\n", segno, area, x, score, lives, masked, table.concat(raw))); log:flush()
+    log:write(string.format("seg %d area %d x %d score %d lives %d masked %d airhit %d ram1001A8 %s\n", segno, area, x, score, lives, masked, AIRHITS or 0, table.concat(raw))); log:flush()
     if area ~= last_area then                -- a state for every area reached (owner)
       set_keys(0); manager.machine:save(string.format("area%02d_seg%04d", area, segno))
       scr:snapshot(string.format("%s_area%02d.png", os.getenv("TAG") or "search", area))

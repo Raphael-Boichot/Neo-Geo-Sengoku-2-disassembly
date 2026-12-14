@@ -103,3 +103,55 @@ forms are read is C; that the owner's "monks" are these objects is I (picture ma
 ![Monks under END](screens/Ending_monks.png)
 
 ![Staff roll, bit 0 clear (top) and set (bottom)](screens/StaffRoll_variants.png)
+
+## Guide: AES level select and VS mode with the Universe BIOS (MAME)
+
+Checked on 2026-12-14 with MAME 0.264, driver `aes` (a real AES: its pads have Select buttons, no
+flag forced) and the Universe BIOS 1.3 (`uni-bios_1_3.rom`, CRC `b24b44a0`, which MAME's `aes` and
+`neogeo` drivers list as `-bios unibios13`). The BIOS file is not in this repository. Script:
+`tools/mame_aes_uni.lua` (same steps, with the snapshots below).
+
+```
+mame aes -bios unibios13 -cart sengoku2
+```
+
+1. At power-on the BIOS reports a backup RAM error: an AES has no backup RAM. Press A (resume).
+   ![](guide/AES_1_Selftest_backup_RAM.png)
+2. The Universe BIOS screen shows the region and mode (here EUROPE, CONSOLE). On the `neogeo` (MVS)
+   driver, its first-run setup asks for both: A/B/C = Japan/USA/Europe, then B = CONSOLE-AES.
+   ![](guide/AES_2_Universe_BIOS_Europe_console.png)
+3. At the title, press Start on both pads (P2 then P1): the AES game opens the LEVEL SELECT.
+   ![](guide/AES_3_Level_select.png)
+4. Both players must be in. Enter the steps of the level select table above:
+   - P1 holds Start, P2 holds Select and Up, P1 presses Down;
+   - P2 presses Up: a fifth line **VS MODE** appears.
+   ![](guide/AES_4_VS_MODE_line.png)
+   - P1 and P2 hold Start, P1 presses Up and Left together;
+   - P1 and P2 hold Select, P2 presses Down and Right together: every line gets **VS**
+     (normal game where the players can hit each other, `GAME_FLAGS` bit 3).
+   ![](guide/AES_5_VS_lines.png)
+5. Move the cursor to VS MODE and press A: a P1 against P2 duel in its own stage.
+   ![](guide/AES_6_Cursor_on_VS_MODE.png) ![](guide/AES_7_VS_duel.png)
+
+On an MVS (`neogeo` driver, or a real MVS with the Universe BIOS set to CONSOLE-AES) the game takes
+the same AES paths; MAME's MVS driver has no Select buttons, which is why the earlier runs injected
+them (`tools/mame_aes_menu.lua`; `NOFORCE=1` there leaves the AES flag to the system ROM).
+
+## Guide: the hidden object viewer (MAME)
+
+The Universe BIOS 1.3 has no RAM editor in game (its MemView is only offered on the self-test error
+screen), so the viewer is reached with MAME:
+
+1. Start the game normally and let it boot past the SNK logo (setting the bit at power-on stops the
+   boot).
+2. Set bit 4 of `$100001`: in the debugger `b@100001 = b@100001 | 10`, or a cheat whose `run` action
+   is `maincpu.pb@100001=maincpu.pb@100001|10`.
+   ![](guide/Viewer_0_title.png)
+3. On the title screen press P1 C. The viewer shows CH CODE / ACT CODE / ACT SUB / CENTER / RANGE.
+   ![](guide/Viewer_1_opened.png)
+4. P1 A: next character code (`+$72`); P1 B: next sub-action (`+$74`); P1 Select with A or B steps
+   back; P2 A/B: next or previous background picture (`BgLayer_LoadPicture`); P2 stick: scrolls the
+   view (a sprite cut by the screen edge comes into view).
+   ![](guide/Viewer_2_code_02.png) ![](guide/Viewer_3_code_16.png)
+
+Scripts: `BOT=viewer` in `tools/mame_viewer.lua` (`VIEW_GALLERY`, `VIEW_CODE`, `VIEW_ALL`).

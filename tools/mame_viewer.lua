@@ -18,6 +18,57 @@ local t0
 local plan = {}
 -- VIEW_GALLERY=n: one snapshot per ACT CODE 0..n-1 (sub-action 0), gallery_ACT.png, then stop;
 -- with VIEW_CODE=hex: n sub-actions of that code instead, codeCC_subSS.png
+-- VIEW_ALL=1: every ACT CODE (0 .. count-1 from the table at dat_080004) and every sub-action of it
+-- (count = first word of the code's table), each held VIEW_HOLD frames (default 150) so the whole
+-- animation plays; sets TILE_LABEL = "code:sub" for the tile log (mame_tiles.lua). FORCED run (I).
+if os.getenv("VIEW_ALL") then
+  local hold = tonumber(os.getenv("VIEW_HOLD") or "150")
+  local tbl = sp:read_u32(0x080004)
+  local ncodes = sp:read_u16(tbl)
+  local steps = {}
+  for c = 0, ncodes - 1 do
+    local ct = sp:read_u32(tbl + 2 + 4 * c)
+    local ns = (ct >= 0x080000 and ct < 0x100000) and sp:read_u16(ct) or 0
+    if ns > 64 then ns = 64 end
+    for s2 = 0, ns - 1 do steps[#steps + 1] = {c, s2} end
+  end
+  print(string.format("viewer all: %d codes, %d sub-actions", ncodes, #steps))
+  local i, cc, cs, tnext = 1, 0, 0, nil
+  local press, pf = nil, 0
+  emu.register_frame_done(function()
+    local f = scr:frame_number()
+    for _, x in ipairs({A1, B1, C1}) do x:set_value(0) end
+    if not t0 then
+      C1:set_value((f > 450 and f % 16 < 3) and 1 or 0)
+      if sp:read_u32(0x100090) == 0x033764 then t0 = f + 30; C1:set_value(0) end
+      return
+    end
+    if f < t0 then return end
+    -- the viewer object: the block whose routine is loc_0337E0
+    local a, ob = sp:read_u16(0x102E6C + 4), nil
+    for _ = 1, 200 do
+      if a == 0 or a == 0x2E6C or a == 0xFFFF then break end
+      if sp:read_u32(0x100000 + a) == 0x0337E0 then ob = 0x100000 + a; break end
+      a = sp:read_u16(0x100000 + a + 4)
+    end
+    if not ob then return end
+    cc, cs = sp:read_u16(ob + 0x72), sp:read_u16(ob + 0x74)
+    TILE_LABEL = string.format("%02X:%02X", cc, cs)
+    if i > #steps then print("viewer all done"); manager.machine:exit(); return end
+    local want = steps[i]
+    if cc ~= want[1] then
+      if f % 4 < 2 then A1:set_value(1) end              -- A: next code (sub resets to 0)
+      tnext = nil
+    elseif cs ~= want[2] then
+      if f % 4 < 2 then B1:set_value(1) end              -- B: next sub-action
+      tnext = nil
+    else
+      if not tnext then tnext = f + hold end
+      if f >= tnext then i = i + 1; tnext = nil; if i % 100 == 0 then print("viewer all step " .. i .. " frame " .. f) end end
+    end
+  end)
+  return
+end
 local gallery = tonumber(os.getenv("VIEW_GALLERY") or "0")
 if gallery > 0 then
   emu.register_frame_done(function()
