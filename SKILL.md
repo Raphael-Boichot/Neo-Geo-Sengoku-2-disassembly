@@ -140,5 +140,5 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   README status table and `ROADMAP.md` move together. Push to `main` (owner's rule for this project).
 - Answer "how far are we?" with the level table per component and the next step with the best payoff.
 - Write the consistency checker as soon as a figure is quoted twice: tag each quoted figure
-  `<!--f:KEY-->` and let `tools/check_repo_consistency.py` recompute it (it caught 35,678 instructions
-  and 6,317 labels quoted in two files after the trace had grown to 39,421 and 6,939).
+  `<!--f:KEY-->` and let `tools/check_repo_consistency.py` recompute it (on its first run it found the
+  instruction and label counts stale in two files: the trace had grown since they were written).
