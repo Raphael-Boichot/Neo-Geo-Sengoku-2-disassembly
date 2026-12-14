@@ -1,0 +1,17 @@
+date,page (sheet of 2026-12-14 10:30),group,owner_words,status
+2026-12-14,1,BG:27,"Not background of level 2 ?",open: area 2 loads $26 beside it but not $27 (replay of the no-death run to segment 300)
+2026-12-14,1,BG:51,"no idea",see the row below
+2026-12-14,2,19:05,"Probably, let the dragon attack long enough to see all the animations",not reached: the fourth-area dragon (code $19) fought 6 min with its health (+$87) and the players' held, DIFFICULTY 7, ran sub-actions 01 02 07 08 09 0A 0D only
+2026-12-14,2,19:03,"let the dragon attack long enough, maybe in highest difficulty",not reached in the 6 min dragon fight (sub-actions 01 02 07 08 09 0A 0D only)
+2026-12-14,2,04:10,"pretty sure it is unused, looks like a B button attach dismissed",unused (owner)
+2026-12-14,3,19:0B,"let the dragon attach in highest difficulty",not reached in the 6 min dragon fight (sub-actions 01 02 07 08 09 0A 0D only)
+2026-12-14,4,08:16,"It's a regular attack, player on soil blocking ennemy sword with his own swordsword",used in play (owner): sword clash on the ground
+2026-12-14,5,19:10,"same, let the dragon unroll all its attacks",not reached in the 6 min dragon fight (sub-actions 01 02 07 08 09 0A 0D only)
+2026-12-14,6,16:18,"regular attack while jumping ?",used in play? (owner): jump attack in the Crow Tengu God form
+2026-12-14,6,19:14,"death of the dragon",used in play (owner): dragon death; to run (kill it in other ways)
+2026-12-14,7,16:1F,"regular hit",used in play (owner)
+2026-12-14,7,23:0C,"regular hit",used in play (owner)
+2026-12-14,7,11:21,"regular hit",used in play (owner)
+2026-12-14,7,17:14,"regular play",used in play (owner)
+2026-12-14,1,BG:51,"maybe an alternative screen for last cutscene ?",used in play: cutscene before the fourth area ($0098C2; any button skips it); BG:50 with it
+2026-12-14,8,00:00,"Filling tile ?",likely (tile $0AB5A: 36 pixels of colour 1 on transparent)

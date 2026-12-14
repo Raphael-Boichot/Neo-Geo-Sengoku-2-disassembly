@@ -5,6 +5,7 @@ local here = (debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "")
 local inputs = dofile(here .. "mame_inputs.lua")
 dofile(here .. "mame_tiles.lua")
 dofile(here .. "mame_romreads.lua")   -- ROMREADS: data reads of the P ROM with their reader
+dofile(here .. "mame_bglog.lua")      -- BGLOG: background picture loads
 dofile(here .. "mame_actwatch.lua")   -- ACTWATCH: writes of a character code to +$72
 if os.getenv("BOT") == "search" then dofile(here .. "mame_bot_search.lua")   -- segment search from states
 elseif os.getenv("BOT") == "varied" then dofile(here .. "mame_bot_varied.lua")
@@ -13,6 +14,7 @@ elseif os.getenv("BOT") == "aesmenu" then                -- AES level select cod
   dofile(here .. "mame_aes_menu.lua")
   if os.getenv("AESBOT") then dofile(here .. "mame_bot_varied.lua") end
 elseif os.getenv("BOT") then dofile(here .. "mame_bot_sengoku2.lua") end
+dofile(here .. "mame_hold.lua")          -- HOLD_CODE: release the inputs once a given enemy is there
 local last = tonumber(os.getenv("LAST") or "600")
 -- FRAMELOG=file: every change of the frame routine pointer $100090 (frame, old, new, area), with a snapshot
 local framelog = os.getenv("FRAMELOG") and io.open(os.getenv("FRAMELOG"), "w")

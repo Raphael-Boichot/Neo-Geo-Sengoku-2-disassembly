@@ -1,0 +1,51 @@
+-- BGLOG=file: one line per background picture load (BgLayer_LoadPicture, $0045B4):
+-- "frame area picture layer" (area = $1001F6, picture = d0, layer = a1). The word at $0045B4 is read
+-- only by the opcode fetch, so the tap sees each call.
+if not os.getenv("BGLOG") and not os.getenv("OBJLOG") and not os.getenv("OBJDUMP") then return end
+local cpu = manager.machine.devices[":maincpu"]
+local sp = cpu.spaces["program"]
+local scr = manager.machine.screens[":screen"]
+if os.getenv("BGLOG") then
+local f = io.open(os.getenv("BGLOG"), "w")
+BGLOG_TAP = sp:install_read_tap(0x0045B4, 0x0045B5, "bglog", function(off, data, mask)
+  f:write(string.format("%d %d %02X %06X\n", scr:frame_number(), sp:read_u16(0x1001F6),
+    cpu.state["D0"].value & 0xFF, cpu.state["A1"].value & 0xFFFFFF)); f:flush()
+  return data
+end)
+end
+-- OBJLOG=file: every 60 frames, "frame area code:sub ..." for every object in the task list
+if os.getenv("OBJLOG") then
+  local of = io.open(os.getenv("OBJLOG"), "w")
+  OBJLOG_CB = emu.register_frame_done(function()
+    local fr = scr:frame_number()
+    if fr % 60 ~= 0 then return end
+    local a, seen, out = sp:read_u16(0x102E6C + 4), {}, {}
+    for _ = 1, 200 do
+      if a == 0 or a == 0x2E6C or a == 0xFFFF then break end
+      local k = string.format("%02X:%02X", sp:read_u16(0x100000 + a + 0x72) & 0xFF, sp:read_u16(0x100000 + a + 0x74) & 0xFF)
+      if not seen[k] then seen[k] = true; out[#out + 1] = k end
+      a = sp:read_u16(0x100000 + a + 4)
+    end
+    of:write(fr .. " " .. sp:read_u16(0x1001F6) .. " " .. table.concat(out, " ") .. "\n"); of:flush()
+  end)
+end
+-- OBJDUMP=hex code, OBJDUMP_LOG=file: every 10 frames, "frame block hex(256 bytes)" of each object
+-- with that character code (to find its fields, e.g. its health)
+if os.getenv("OBJDUMP") then
+  local want = tonumber(os.getenv("OBJDUMP"), 16)
+  local df = io.open(os.getenv("OBJDUMP_LOG") or "objdump.txt", "w")
+  OBJDUMP_CB = emu.register_frame_done(function()
+    local fr = scr:frame_number()
+    if fr % 10 ~= 0 then return end
+    local a = sp:read_u16(0x102E6C + 4)
+    for _ = 1, 200 do
+      if a == 0 or a == 0x2E6C or a == 0xFFFF then break end
+      if sp:read_u16(0x100000 + a + 0x72) == want then
+        local t = {}
+        for i = 0, 255 do t[#t + 1] = string.format("%02X", sp:read_u8(0x100000 + a + i)) end
+        df:write(string.format("%d %06X %s\n", fr, 0x100000 + a, table.concat(t))); df:flush()
+      end
+      a = sp:read_u16(0x100000 + a + 4)
+    end
+  end)
+end
