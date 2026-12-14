@@ -202,7 +202,14 @@ it checks the original bytes first. By hand, with a hex editor: the MAME file `0
 | vs | `$0306CE` | `bne.b` → `nop` (VS on every line, `GAME_FLAGS` bit 3) | `66 06` → `4E 71` | `0x0306CE` | `06 66` → `71 4E` |
 
 MAME prints `WRONG CHECKSUMS` (its own ROM database) and runs; the European BIOS and the game ran
-normally with the patched file.
-With all three patches on the European MVS BIOS: the level select with VS on every line and the VS
-MODE line, and P1 C at the title opens the viewer.
-![](guide/Patch_1_Level_select_on_MVS.png) ![](guide/Patch_2_Viewer_from_title.png)
+normally with each patched file. Each patch alone, on the European MVS BIOS (MAME 0.264):
+
+- `levelselect`: coin and Start show the AES level select on an MVS (no VS without the codes).
+  ![](guide/Patch_levelselect_1_MVS_level_select.png)
+- `levelselect vs` (the VS lines live in the level select, so an MVS needs both): VS on every line
+  and the VS MODE line; Up twice from NORMAL puts the cursor on VS MODE, A starts the P1 against P2
+  duel.
+  ![](guide/Patch_vs_1_VS_lines.png) ![](guide/Patch_vs_2_Cursor_on_VS_MODE.png)
+  ![](guide/Patch_vs_3_VS_duel.png)
+- `viewer`: P1 C on the title screen opens the object viewer, with no RAM change.
+  ![](guide/Patch_viewer_1_Title.png) ![](guide/Patch_viewer_2_Viewer.png)
