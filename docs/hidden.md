@@ -139,7 +139,7 @@ them (`tools/mame_aes_menu.lua`; `NOFORCE=1` there leaves the AES flag to the sy
 
 ## Guide: the hidden object viewer (MAME)
 
-The Universe BIOS 1.3 has no RAM editor in game (its MemView is only offered on the self-test error
+The Universe BIOS 1.3 has no RAM editor in game (4.0 has one: see the next section) (its MemView is only offered on the self-test error
 screen), so the viewer is reached with MAME:
 
 1. Start the game normally and let it boot past the SNK logo (setting the bit at power-on stops the
@@ -155,3 +155,54 @@ screen), so the viewer is reached with MAME:
    ![](guide/Viewer_2_code_02.png) ![](guide/Viewer_3_code_16.png)
 
 Scripts: `BOT=viewer` in `tools/mame_viewer.lua` (`VIEW_GALLERY`, `VIEW_CODE`, `VIEW_ALL`).
+
+## Making the modes permanent: three routes
+
+Checked on 2026-12-14 in MAME 0.264. The VS mode is an AES level-select feature, and the viewer needs
+bit 4 of `DEBUG_SWITCHES` (`$100001`), which no code of the game sets.
+
+| | Button entries | Universe BIOS 4.0 | Hex patch of the P ROM |
+|---|---|---|---|
+| Level select | press Start on both pads at the title on an AES, or any system set to CONSOLE-AES | set the BIOS mode to CONSOLE-AES | `levelselect`: shown on MVS too |
+| VS lines and VS MODE | the 4 steps of the AES guide above | (not needed: use the button entries) | `vs`: shown without any entry |
+| Object viewer | none (needs bit 4 of `$100001`) | Patch Memory `$100001` = `$10`, then C at the title | `viewer`: C at the title, no RAM change |
+
+### Universe BIOS 4.0 (Patch Memory)
+
+`uni-bios_4_0.rom` (CRC `a7aab458`, `-bios unibios40` on MAME's `aes` and `neogeo` drivers; the
+file is not in this repository). Let the game reach its intro or title first.
+
+1. Hold Start and press A+B+C: the In Game Menu. Press Down twice to PATCH MEMORY, then A.
+   ![](guide/Unibios40_1_In_game_menu.png)
+2. The cursor is on the low digit of WR. Press Left, then A once: WR = `0x10`.
+3. Press Right twice to reach MEMORY, then A once: `0x100000`. Press Right five times to its last
+   digit, then A once: `0x100001`.
+4. Press Right twice (past the `-` separator): PATCH is highlighted and writes the value; it now shows
+   `0x10`. Press C twice to leave.
+   ![](guide/Unibios40_2_Patch_100001_10.png)
+5. On the title screen press P1 C: the object viewer opens (the guide above lists its buttons).
+   ![](guide/Unibios40_3_Viewer.png)
+
+The bit stays set until the next reset. Frames of the MAME check (`aes` driver, 60 per second):
+300 A (dismiss), 1500 Start+A+B+C, 1560 Down, 1600 Down, 1640 A, 1700 Left, 1730 A, 1760 Right,
+1790 Right, 1820 A, 1850-1970 Right x5, 2000 A, 2030 Right, 2070 Right, 2120 C, 2180 C, then C.
+
+### Hex patch (permanent)
+
+`tools/patch_p1.py IN OUT viewer levelselect vs` (any subset) writes a patched copy of `040-p1.p1`;
+it checks the original bytes first. By hand, with a hex editor: the MAME file `040-p1.p1` stores each
+68000 word with its two bytes swapped, so the bytes in the file are the reverse pair of the CPU word.
+
+| Patch | CPU address | Instruction | CPU bytes | File offset | File bytes |
+|---|---|---|---|---|---|
+| viewer | `$032F6C` | `bne.b` → `bra.b` (title C test of bit 4) | `66 02` → `60 02` | `0x032F6C` | `02 66` → `02 60` |
+| levelselect | `$00146A` | `bne.b` → `nop` (AES test before the title) | `66 08` → `4E 71` | `0x00146A` | `08 66` → `71 4E` |
+| vs | `$03060C` | `move.w AES_MENU_LINE,d0` → `moveq #2,d0; nop` | `30 2D 61 D2` → `70 02 4E 71` | `0x03060C` | `2D 30 D2 61` → `02 70 71 4E` |
+| vs | `$030668` | `bne.b` → `bra.b` (VS MODE line shown) | `66 06` → `60 06` | `0x030668` | `06 66` → `06 60` |
+| vs | `$0306CE` | `bne.b` → `nop` (VS on every line, `GAME_FLAGS` bit 3) | `66 06` → `4E 71` | `0x0306CE` | `06 66` → `71 4E` |
+
+MAME prints `WRONG CHECKSUMS` (its own ROM database) and runs; the European BIOS and the game ran
+normally with the patched file.
+With all three patches on the European MVS BIOS: the level select with VS on every line and the VS
+MODE line, and P1 C at the title opens the viewer.
+![](guide/Patch_1_Level_select_on_MVS.png) ![](guide/Patch_2_Viewer_from_title.png)

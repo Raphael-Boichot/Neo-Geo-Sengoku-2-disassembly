@@ -56,15 +56,24 @@ if os.getenv("VIEW_ALL") then
     TILE_LABEL = string.format("%02X:%02X", cc, cs)
     if i > #steps then print("viewer all done"); manager.machine:exit(); return end
     local want = steps[i]
+    stall = (stall or 0) + 1
+    if stall > 400 then                                  -- the viewer does not reach it: skip, logged
+      local pf = io.open((os.getenv("TILELOG") or "tiles.txt") .. ".skipped", "a")
+      pf:write(string.format("%02X:%02X\n", want[1], want[2])); pf:close()
+      i = i + 1; stall = 0; tnext = nil; return
+    end
     if cc ~= want[1] then
-      if f % 4 < 2 then A1:set_value(1) end              -- A: next code (sub resets to 0)
+      if f % 16 < 3 then A1:set_value(1) end             -- A: next code (sub resets to 0)
       tnext = nil
     elseif cs ~= want[2] then
-      if f % 4 < 2 then B1:set_value(1) end              -- B: next sub-action
+      if f % 16 < 3 then B1:set_value(1) end             -- B: next sub-action
       tnext = nil
     else
       if not tnext then tnext = f + hold end
-      if f >= tnext then i = i + 1; tnext = nil; if i % 100 == 0 then print("viewer all step " .. i .. " frame " .. f) end end
+      if f >= tnext then
+        i = i + 1; tnext = nil; stall = 0
+        if i % 50 == 0 then local pf = io.open((os.getenv("TILELOG") or "tiles.txt") .. ".progress", "w"); pf:write(i .. " " .. f .. "\n"); pf:close() end
+      end
     end
   end)
   return
