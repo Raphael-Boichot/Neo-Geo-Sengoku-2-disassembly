@@ -1,7 +1,7 @@
 -- BGLOG=file: one line per background picture load (BgLayer_LoadPicture, $0045B4):
 -- "frame area picture layer" (area = $1001F6, picture = d0, layer = a1). The word at $0045B4 is read
 -- only by the opcode fetch, so the tap sees each call.
-if not os.getenv("BGLOG") and not os.getenv("OBJLOG") and not os.getenv("OBJDUMP") then return end
+if not os.getenv("BGLOG") and not os.getenv("OBJLOG") and not os.getenv("OBJDUMP") and not os.getenv("PALDUMP") then return end
 local cpu = manager.machine.devices[":maincpu"]
 local sp = cpu.spaces["program"]
 local scr = manager.machine.screens[":screen"]
@@ -47,5 +47,16 @@ if os.getenv("OBJDUMP") then
       end
       a = sp:read_u16(0x100000 + a + 4)
     end
+  end)
+end
+-- PALDUMP=file, PALDUMP_AT=frame: write the 8 KB of palette RAM ($400000-$401FFF, 256 palettes of
+-- 16 colours, big-endian words) once at that frame (to colour pictures drawn outside MAME)
+if os.getenv("PALDUMP") then
+  local at = tonumber(os.getenv("PALDUMP_AT") or "3000")
+  PALDUMP_CB = emu.register_frame_done(function()
+    if scr:frame_number() ~= at then return end
+    local pf = io.open(os.getenv("PALDUMP"), "wb")
+    for a = 0x400000, 0x401FFE, 2 do local w = sp:read_u16(a); pf:write(string.char(w >> 8, w & 0xFF)) end
+    pf:close(); print("paldump at " .. at)
   end)
 end

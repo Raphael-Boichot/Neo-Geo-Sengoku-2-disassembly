@@ -144,7 +144,19 @@ if os.getenv("VIEW_ALL") then
       if not tnext then tnext = f + hold end
       if snaps then
         local k = hold - (tnext - f)
-        if k == 10 or k == hold // 2 or k == hold - 5 then
+        if os.getenv("VIEW_VRAM") and k == 60 then
+          -- sprite VRAM (SCB1-SCB4, words $0000-$85FF) and palette RAM, read back through the VRAM
+          -- address / data registers, so the whole sprite set of the action can be drawn outside
+          -- MAME, off-screen parts included (tools/render_sprites.py)
+          local vf = io.open(string.format("view_%02X_%02X.vram", cc, cs), "wb")
+          for a = 0, 0x85FF do
+            sp:write_u16(0x3C0000, a); local w = sp:read_u16(0x3C0002)
+            vf:write(string.char(w >> 8, w & 0xFF))
+          end
+          for a = 0x400000, 0x401FFE, 2 do local w = sp:read_u16(a); vf:write(string.char(w >> 8, w & 0xFF)) end
+          vf:close()
+        end
+        if k >= 2 and k % (tonumber(os.getenv("VIEW_SNAP_EVERY") or "2")) == 0 then   -- every frame pair: distinct frames kept later
           scr:snapshot(string.format("view_%02X_%02X_%d.png", cc, cs, k))
         end
       end
