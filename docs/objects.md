@@ -23,6 +23,7 @@ Uses = instructions in the source that name `N(a6)` (any object, any size).
 | +$04 | word | next block (low word of the address) | 4 | Task_Spawn (C) |
 | +$06 | word | previous block | 4 | Task_Spawn (C) |
 | +$08 | word | priority | 8 | Task_Spawn (C) |
+| +$0A | word | depth key: DRAW_LIST is kept ordered by it (`DrawList_Add`) | 48 | C |
 | +$10 / +$12 | word,word | sprite shrink, horizontal / vertical (`Obj_SetShrink`; $FF = full size) | 46 / 22 | I |
 | +$14 / +$16 | word,word | screen X, screen Y, from `Obj_UpdateScreenPos` | 122 / 42 | P1 screen X falls as the camera scrolls while +$50 rises (C) |
 | +$1E | byte | draw flags: bit 1 = shadow when in the air (`DrawList_Run`) | 143 | C (bit 1) |
