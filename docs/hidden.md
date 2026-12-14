@@ -36,3 +36,14 @@ the 1 MB program onto two large RAM cards. Not run.
 
 `$0060B6` calls the system ROM CARD with `BIOS_CRDF` = 4 after the card check `$00609A`; no
 branch, call or pointer reaches it (traced only by the speculative pass).
+
+## Ending text by region (C, forced region in MAME)
+
+The ending task at `$033D04` picks its text from the table `dat_04D0C0` indexed by `$10019E` (the
+region byte): 0 Japan (`dat_04D0D0`, Japanese text drawn as tiles), 1 USA and 2 Europe (the same
+English text, `dat_04D0E4` / `dat_04D0F8`), 3 a Spanish text (`dat_04D10C`: "GRACIAS, GUERREROS!").
+Seen by replaying the search bot's ending from its state with `POKES=10019E=0/1/3` (forced). After
+the texts sits a build date, `TUE DEC 01 09:17:49 1992` (`dat_04D816`), printed on the fix layer
+only by `$0334F0`, next to the hex monitor (`$0334E6`, debug switch bit 7): never shown in normal play.
+No branch on a continue count was found in the ending task itself (?): the owner's "no credit lost"
+ending is still being looked for with no-continue bot runs.

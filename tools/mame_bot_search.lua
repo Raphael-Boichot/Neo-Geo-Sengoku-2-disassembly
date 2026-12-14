@@ -32,7 +32,7 @@ local life_w = nocont and 300000 or 20000    -- then weighs more than a third of
 local max_tries = tonumber(os.getenv("MAX_TRIES") or "40")
 local base_lives, best_lives = 0, 0
 -- NOCONT backtracking: a base state per segment for the last HIST segments (hist_N states)
-HIST = 8
+HIST = tonumber(os.getenv("HIST") or "8")
 local back_depth = tonumber(os.getenv("BACK_DEPTH") or "3")
 local max_backs = tonumber(os.getenv("MAX_BACKS") or "4")
 local backs, pending, hist_floor, base_name = {}, {}, 1, "hist_0"
@@ -194,6 +194,7 @@ local mode, t, k, segno, cur, best, bestfit, wait = "boot", 0, 0, 0, nil, nil, n
 local tick, last_area = 0, -1
 START_STATE = os.getenv("START_STATE")      -- a state name in the state directory (no extension)
 local ckpt = tonumber(os.getenv("CKPT_EVERY") or "20")
+local snap_segs = tonumber(os.getenv("SNAP_SEGS") or "10")
 local masked = 0
 emu.register_frame_done(function()
   tick = tick + 1
@@ -291,6 +292,12 @@ emu.register_frame_done(function()
     end
     hist_floor = math.max(hist_floor, segno - HIST + 2)
     local _, area, x, score, lives = fitness()
+    local dead = sp:read_u8(0x1001AF) == 0 or (two and sp:read_u8(0x1001B1) == 0)
+    if nocont and dead then                   -- NOCONT: a player's game over ends the run
+      for _, pl in ipairs(pending) do out:write(pl[2], "\n") end
+      log:write(string.format("game over at seg %d area %d x %d\n", segno, area, x))
+      out:close(); log:close(); manager.machine:exit(); return
+    end
     local raw = {}
     for a = 0x1001A8, 0x1001CF do raw[#raw + 1] = string.format("%02x", sp:read_u8(a)) end
     log:write(string.format("seg %d area %d x %d score %d lives %d masked %d ram1001A8 %s\n", segno, area, x, score, lives, masked, table.concat(raw))); log:flush()
@@ -299,7 +306,7 @@ emu.register_frame_done(function()
       scr:snapshot(string.format("%s_area%02d.png", os.getenv("TAG") or "search", area))
       last_area = area; wait = 2
     end
-    if segno % 10 == 0 then scr:snapshot(string.format("%s_seg%04d.png", os.getenv("TAG") or "search", segno)) end
+    if segno % snap_segs == 0 then scr:snapshot(string.format("%s_seg%04d.png", os.getenv("TAG") or "search", segno)) end
     if segno >= nseg then
       for _, pl in ipairs(pending) do out:write(pl[2], "\n") end
       out:close(); log:close(); manager.machine:exit(); return
