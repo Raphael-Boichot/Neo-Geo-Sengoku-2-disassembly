@@ -101,3 +101,7 @@ addr,name,tag,note
 0082B2,VsStage_Setup,C,set-up of the VS stage (AREA 8) (AreaSetupTable)
 046D50,AreaTitleText_Japan,I,"per-area list of {position, text} drawn at the area start when REGION is 0 (Japan)"
 046D68,AreaTitleText_Export,I,per-area list of text pieces drawn at the area start for the other regions
+00465A,Camera_NoteObjectX,I,"per player each frame (not in VS): how far the object is right of screen X $A8 (max in $100B32) and its room to the left edge (min in $100B34)"
+0046A8,Camera_Scroll,I,"scroll step $100B36 from $100B32 / $100B34, held while SCROLL_LOCKS ($100B3C) is not 0"
+004E6E,Obj_ReleaseScrollLock,I,"on an enemy's removal: clears its +$F8 lock and decrements SCROLL_LOCKS"
+004EC8,Obj_TakeScrollLock,I,"an enemy with +$F8 > 0 increments SCROLL_LOCKS once (the value is negated)"

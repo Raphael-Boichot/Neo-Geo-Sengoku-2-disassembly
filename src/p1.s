@@ -4440,7 +4440,7 @@ dat_004370:
 	dc.b	0x00,0x06,0x00,0x07,0x00,0x0A,0x00,0x05,0x00,0x07,0x00,0x0A,0x00,0x0D,0x00,0x08
 loc_0043EE:
 	moveq	#0x0,d0	| 0043EE
-	move.w	(ram_100B36-A5_BASE,a5),d0	| 0043F0
+	move.w	(SCROLL_STEP-A5_BASE,a5),d0	| 0043F0
 	swap	d0	| 0043F4
 	moveq	#0x0,d1	| 0043F6
 	move.b	0x82(a1),d1	| 0043F8
@@ -4479,7 +4479,7 @@ loc_004432:
 	jsr	(sub_004708,pc)	| 004442
 	jmp	(loc_0046EA,pc)	| 004446
 	moveq	#0x0,d0	| 00444A
-	move.w	(ram_100B36-A5_BASE,a5),d0	| 00444C
+	move.w	(SCROLL_STEP-A5_BASE,a5),d0	| 00444C
 	swap	d0	| 004450
 	moveq	#0x0,d1	| 004452
 	move.b	0x82(a1),d1	| 004454
@@ -4507,7 +4507,7 @@ loc_00447E:
 	bra.b	loc_00442E	| 004482
 loc_004484:
 	moveq	#0x0,d0	| 004484
-	move.w	(ram_100B36-A5_BASE,a5),d0	| 004486
+	move.w	(SCROLL_STEP-A5_BASE,a5),d0	| 004486
 	swap	d0	| 00448A
 	moveq	#0x0,d1	| 00448C
 	moveq	#0x0,d1	| 00448E
@@ -4679,7 +4679,8 @@ loc_00464A:
 	swap	d3	| 004652
 	dbra	d6,loc_004612	| 004654
 	rts	| 004658
-sub_00465A:
+| Camera_NoteObjectX [I] per player each frame (not in VS): how far the object is right of screen X $A8 (max in $100B32) and its room to the left edge (min in $100B34)
+Camera_NoteObjectX:
 	cmpi.w	#0x8,(AREA-A5_BASE,a5)	| 00465A
 	bne.b	loc_004664	| 004660
 	rts	| 004662
@@ -4690,9 +4691,9 @@ loc_004668:
 	sub.w	0x50(a6),d0	| 00466C
 	bpl.b	loc_004682	| 004670
 	neg.w	d0	| 004672
-	cmp.w	(ram_100B32-A5_BASE,a5),d0	| 004674
+	cmp.w	(SCROLL_PUSH-A5_BASE,a5),d0	| 004674
 	bls.w	loc_0046A6	| 004678
-	move.w	d0,(ram_100B32-A5_BASE,a5)	| 00467C
+	move.w	d0,(SCROLL_PUSH-A5_BASE,a5)	| 00467C
 	bra.b	loc_0046A6	| 004680
 loc_004682:
 	move.l	0x50(a6),d0	| 004682
@@ -4702,41 +4703,42 @@ loc_00468C:
 	sub.w	(CAMERA_X-A5_BASE,a5),d0	| 00468E
 	subi.w	#0x38,d0	| 004692
 loc_004696:
-	cmp.w	(ram_100B34-A5_BASE,a5),d0	| 004696
+	cmp.w	(SCROLL_ROOM-A5_BASE,a5),d0	| 004696
 	bhi.b	loc_0046A6	| 00469A
-	move.w	d0,(ram_100B34-A5_BASE,a5)	| 00469C
+	move.w	d0,(SCROLL_ROOM-A5_BASE,a5)	| 00469C
 	bne.b	loc_0046A6	| 0046A0
-	clr.w	(ram_100B34-A5_BASE,a5)	| 0046A2
+	clr.w	(SCROLL_ROOM-A5_BASE,a5)	| 0046A2
 loc_0046A6:
 	rts	| 0046A6
-sub_0046A8:
-	clr.w	(ram_100B36-A5_BASE,a5)	| 0046A8
+| Camera_Scroll [I] scroll step $100B36 from $100B32 / $100B34, held while SCROLL_LOCKS ($100B3C) is not 0
+Camera_Scroll:
+	clr.w	(SCROLL_STEP-A5_BASE,a5)	| 0046A8
 	move.b	(ram_100B3E-A5_BASE,a5),d0	| 0046AC
 	move.w	d0,ccr	| 0046B0
 loc_0046B2:
 	bcs.w	loc_0046E8	| 0046B2
-	move.b	(ram_100B3C-A5_BASE,a5),d0	| 0046B6
+	move.b	(SCROLL_LOCKS-A5_BASE,a5),d0	| 0046B6
 	or.b	(ram_100B3D-A5_BASE,a5),d0	| 0046BA
-	move.b	(ram_100B3C-A5_BASE,a5),(ram_100B3D-A5_BASE,a5)	| 0046BE
+	move.b	(SCROLL_LOCKS-A5_BASE,a5),(ram_100B3D-A5_BASE,a5)	| 0046BE
 loc_0046C4:
 	tst.b	d0	| 0046C4
 	beq.w	loc_0046D6	| 0046C6
 	bpl.b	loc_0046D2	| 0046CA
-	clr.b	(ram_100B3C-A5_BASE,a5)	| 0046CC
+	clr.b	(SCROLL_LOCKS-A5_BASE,a5)	| 0046CC
 loc_0046D0:
 	bra.b	loc_0046D6	| 0046D0
 loc_0046D2:
 	bra.w	loc_0046E8	| 0046D2
 loc_0046D6:
-	move.w	(ram_100B32-A5_BASE,a5),d0	| 0046D6
+	move.w	(SCROLL_PUSH-A5_BASE,a5),d0	| 0046D6
 loc_0046DA:
-	move.w	(ram_100B34-A5_BASE,a5),d1	| 0046DA
+	move.w	(SCROLL_ROOM-A5_BASE,a5),d1	| 0046DA
 	cmp.w	d0,d1	| 0046DE
 	bgt.b	loc_0046E4	| 0046E0
 loc_0046E2:
 	move.w	d1,d0	| 0046E2
 loc_0046E4:
-	move.w	d0,(ram_100B36-A5_BASE,a5)	| 0046E4
+	move.w	d0,(SCROLL_STEP-A5_BASE,a5)	| 0046E4
 loc_0046E8:
 	rts	| 0046E8
 loc_0046EA:
@@ -5486,7 +5488,8 @@ sub_004E5C:
 	ori.w	#0x40,d0	| 004E64
 	move.w	d0,0x84(a6)	| 004E68
 	rts	| 004E6C
-sub_004E6E:
+| Obj_ReleaseScrollLock [I] on an enemy's removal: clears its +$F8 lock and decrements SCROLL_LOCKS
+Obj_ReleaseScrollLock:
 	moveq	#0x0,d0	| 004E6E
 	move.b	0xB9(a6),d0	| 004E70
 	jsr	(sub_004F80,pc)	| 004E74
@@ -5497,7 +5500,7 @@ loc_004E78:
 	tst.b	0xF8(a6)	| 004E84
 	beq.b	loc_004EA0	| 004E88
 	clr.b	0xF8(a6)	| 004E8A
-	subq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 004E8E
+	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 004E8E
 	bmi.b	loc_004EC4	| 004E92
 	bne.b	loc_004EA0	| 004E94
 	addq.w	#0x1,(ram_100B4A-A5_BASE,a5)	| 004E96
@@ -5509,7 +5512,7 @@ sub_004EA2:
 	tst.b	0xF8(a6)	| 004EA6
 	beq.b	loc_004EC2	| 004EAA
 	clr.b	0xF8(a6)	| 004EAC
-	subq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 004EB0
+	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 004EB0
 	bmi.b	loc_004EC4	| 004EB4
 	bne.b	loc_004EC2	| 004EB6
 	addq.w	#0x1,(ram_100B4A-A5_BASE,a5)	| 004EB8
@@ -5518,12 +5521,13 @@ loc_004EC2:
 	rts	| 004EC2
 loc_004EC4:
 	tst.w	(0x0001).w	| 004EC4
-sub_004EC8:
+| Obj_TakeScrollLock [I] an enemy with +$F8 > 0 increments SCROLL_LOCKS once (the value is negated)
+Obj_TakeScrollLock:
 	tst.b	0xF8(a6)	| 004EC8
 	beq.b	loc_004ED8	| 004ECC
 	bmi.b	loc_004ED8	| 004ECE
 loc_004ED0:
-	addq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 004ED0
+	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 004ED0
 	neg.b	0xF8(a6)	| 004ED4
 loc_004ED8:
 	rts	| 004ED8
@@ -5836,7 +5840,7 @@ loc_005268:
 	beq.b	loc_005270	| 00526C
 	rts	| 00526E
 loc_005270:
-	tst.w	(ram_100B3C-A5_BASE,a5)	| 005270
+	tst.w	(SCROLL_LOCKS-A5_BASE,a5)	| 005270
 	beq.w	loc_005288	| 005274
 	move.w	#0xB4,0xB0(a6)	| 005278
 	move.w	#0x258,0xB2(a6)	| 00527E
@@ -5901,7 +5905,7 @@ loc_00532E:
 	add.w	d0,d0	| 00532E
 	move.l	(a0,d0.w),(ram_100B44-A5_BASE,a5)	| 005330
 	clr.l	(ram_100B40-A5_BASE,a5)	| 005336
-	clr.b	(ram_100B3C-A5_BASE,a5)	| 00533A
+	clr.b	(SCROLL_LOCKS-A5_BASE,a5)	| 00533A
 	clr.w	(ram_1001CC-A5_BASE,a5)	| 00533E
 	jsr	(sub_00539C,pc)	| 005342
 	move.w	#0x1000,d0	| 005346
@@ -5929,7 +5933,7 @@ loc_005368:
 	lea.l	(0x706A).w,a0	| 005384
 	jsr	(sub_002110).w	| 005388
 	moveq	#0x0,d0	| 00538C
-	move.b	(ram_100B3C-A5_BASE,a5),d0	| 00538E
+	move.b	(SCROLL_LOCKS-A5_BASE,a5),d0	| 00538E
 	lea.l	(loc_00700A).w,a0	| 005392
 	jsr	(sub_002110).w	| 005396
 loc_00539A:
@@ -7254,7 +7258,7 @@ loc_0063DC:
 	jsr	(a0)	| 0063E0
 	tst.b	(a6)	| 0063E2
 	bmi.b	loc_00640A	| 0063E4
-	jsr	(sub_00465A).w	| 0063E6
+	jsr	(Camera_NoteObjectX).w	| 0063E6
 	jsr	(sub_0057CE).w	| 0063EA
 	tst.w	0xB0(a6)	| 0063EE
 	bne.b	loc_00640A	| 0063F2
@@ -9507,7 +9511,7 @@ loc_008452:
 	jsr	(sub_00633C).l	| 008462
 	movea.l	(a7)+,a6	| 008468
 loc_00846A:
-	clr.w	(ram_100B36-A5_BASE,a5)	| 00846A
+	clr.w	(SCROLL_STEP-A5_BASE,a5)	| 00846A
 	move.l	(P1_X-A5_BASE,a5),d0	| 00846E
 	add.l	(P2_X-A5_BASE,a5),d0	| 008472
 	asr.l	#0x1,d0	| 008476
@@ -9518,10 +9522,10 @@ loc_00846A:
 	bge.b	loc_00849C	| 008484
 	sub.w	d0,d1	| 008486
 	neg.w	d1	| 008488
-	move.w	#0xFFFC,(ram_100B36-A5_BASE,a5)	| 00848A
+	move.w	#0xFFFC,(SCROLL_STEP-A5_BASE,a5)	| 00848A
 	cmpi.w	#0xFFFC,d1	| 008490
 	ble.b	loc_0084B8	| 008494
-	move.w	d1,(ram_100B36-A5_BASE,a5)	| 008496
+	move.w	d1,(SCROLL_STEP-A5_BASE,a5)	| 008496
 	bra.b	loc_0084B8	| 00849A
 loc_00849C:
 	addi.w	#0xA,d1	| 00849C
@@ -9529,12 +9533,12 @@ loc_00849C:
 	ble.b	loc_0084B8	| 0084A2
 	sub.w	d0,d1	| 0084A4
 	neg.w	d1	| 0084A6
-	move.w	#0x4,(ram_100B36-A5_BASE,a5)	| 0084A8
+	move.w	#0x4,(SCROLL_STEP-A5_BASE,a5)	| 0084A8
 	cmpi.w	#0x4,d1	| 0084AE
 	bge.b	loc_0084B8	| 0084B2
-	move.w	d1,(ram_100B36-A5_BASE,a5)	| 0084B4
+	move.w	d1,(SCROLL_STEP-A5_BASE,a5)	| 0084B4
 loc_0084B8:
-	move.w	(ram_100B36-A5_BASE,a5),d0	| 0084B8
+	move.w	(SCROLL_STEP-A5_BASE,a5),d0	| 0084B8
 	add.w	d0,(CAMERA_X-A5_BASE,a5)	| 0084BC
 	sub.w	d0,(ram_102C80-A5_BASE,a5)	| 0084C0
 	sub.w	d0,(ram_102D80-A5_BASE,a5)	| 0084C4
@@ -9663,8 +9667,8 @@ loc_008678:
 	ori.b	#0x16,(a5)	| 00867C
 | Game_Frame [C] the in-game frame routine (play and attract demo); MAME frame log
 Game_Frame:
-	clr.w	(ram_100B32-A5_BASE,a5)	| 008680
-	move.w	#0x2,(ram_100B34-A5_BASE,a5)	| 008684
+	clr.w	(SCROLL_PUSH-A5_BASE,a5)	| 008680
+	move.w	#0x2,(SCROLL_ROOM-A5_BASE,a5)	| 008684
 	lea.l	(ram_10D66C-A5_BASE,a5),a0	| 00868A
 	move.w	(CAMERA_X-A5_BASE,a5),0x50(a0)	| 00868E
 	move.w	(CAMERA_Y-A5_BASE,a5),0x54(a0)	| 008694
@@ -9682,11 +9686,11 @@ Game_Frame:
 	cmpi.w	#0xD,(ram_1001CC-A5_BASE,a5)	| 0086CC
 	bne.b	loc_0086E0	| 0086D2
 loc_0086D4:
-	move.w	(ram_100B3A-A5_BASE,a5),(ram_100B32-A5_BASE,a5)	| 0086D4
-	move.w	#0x2,(ram_100B34-A5_BASE,a5)	| 0086DA
+	move.w	(ram_100B3A-A5_BASE,a5),(SCROLL_PUSH-A5_BASE,a5)	| 0086D4
+	move.w	#0x2,(SCROLL_ROOM-A5_BASE,a5)	| 0086DA
 loc_0086E0:
-	jsr	(sub_0046A8).w	| 0086E0
-	move.w	(ram_100B36-A5_BASE,a5),d0	| 0086E4
+	jsr	(Camera_Scroll).w	| 0086E0
+	move.w	(SCROLL_STEP-A5_BASE,a5),d0	| 0086E4
 	add.w	d0,(CAMERA_X-A5_BASE,a5)	| 0086E8
 	sub.w	d0,(ram_102C80-A5_BASE,a5)	| 0086EC
 	sub.w	d0,(ram_102D80-A5_BASE,a5)	| 0086F0
@@ -10052,7 +10056,7 @@ GameStart_Init:
 GameStart_Show:
 	ori.b	#0x80,(DISPLAY_FLAGS-A5_BASE,a5)	| 008BB2
 	clr.w	(ram_100B38-A5_BASE,a5)	| 008BB8
-	clr.w	(ram_100B36-A5_BASE,a5)	| 008BBC
+	clr.w	(SCROLL_STEP-A5_BASE,a5)	| 008BBC
 	clr.w	(ram_10E1CE-A5_BASE,a5)	| 008BC0
 	jsr	(Task_ListInit).w	| 008BC4
 	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 008BC8
@@ -11311,7 +11315,7 @@ loc_009F14:
 	nop	| 009F14
 	jsr	(Palette_LoadArea).w	| 009F16
 	clr.w	(ram_100B38-A5_BASE,a5)	| 009F1A
-	clr.w	(ram_100B36-A5_BASE,a5)	| 009F1E
+	clr.w	(SCROLL_STEP-A5_BASE,a5)	| 009F1E
 loc_009F22:
 	move.w	#0x41,d0	| 009F22
 	jsr	(Sound_Queue).w	| 009F26
@@ -16209,7 +16213,7 @@ loc_00EC66:
 	beq.b	loc_00EC76	| 00EC72
 	rts	| 00EC74
 loc_00EC76:
-	addq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 00EC76
+	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00EC76
 	move.w	#0x3,(ram_1001CC-A5_BASE,a5)	| 00EC7A
 	move.w	#0x3C,0xB0(a6)	| 00EC80
 	move.l	#loc_00EC8C,(a6)	| 00EC86
@@ -16348,9 +16352,9 @@ loc_00EE72:
 loc_00EE7A:
 	move.l	#loc_00EE8A,(a6)	| 00EE7A
 	move.w	#0x1,0xB8(a6)	| 00EE80
-	subq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 00EE86
+	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00EE86
 loc_00EE8A:
-	tst.w	(ram_100B3C-A5_BASE,a5)	| 00EE8A
+	tst.w	(SCROLL_LOCKS-A5_BASE,a5)	| 00EE8A
 	beq.b	loc_00EE92	| 00EE8E
 	rts	| 00EE90
 loc_00EE92:
@@ -16359,7 +16363,7 @@ loc_00EE92:
 	rts	| 00EE98
 loc_00EE9A:
 	move.w	#0x3,(ram_1001CC-A5_BASE,a5)	| 00EE9A
-	addq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 00EEA0
+	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00EEA0
 	move.w	#0x3C,0xB0(a6)	| 00EEA4
 	move.l	#loc_00EEB0,(a6)	| 00EEAA
 loc_00EEB0:
@@ -16483,7 +16487,7 @@ loc_00F054:
 loc_00F05C:
 	move.w	#0x1,0xB8(a6)	| 00F05C
 	clr.w	(ram_1001CC-A5_BASE,a5)	| 00F062
-	subq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 00F066
+	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00F066
 	jsr	(sub_00539C).w	| 00F06A
 	jmp	(loc_00292C).w	| 00F06E
 	dc.b	0x4E,0x75,0x00,0x01,0x11,0xCE,0x18,0x40,0x00,0x21,0x00,0x40,0x00,0x22,0x00,0x01
@@ -17040,7 +17044,7 @@ loc_00FF40:
 	bge.b	loc_00FF52	| 00FF4A
 	move.l	#loc_00FF52,(a6)	| 00FF4C
 loc_00FF52:
-	move.w	(ram_100B36-A5_BASE,a5),d0	| 00FF52
+	move.w	(SCROLL_STEP-A5_BASE,a5),d0	| 00FF52
 	sub.w	d0,0x14(a6)	| 00FF56
 	jsr	(sub_010D98,pc)	| 00FF5A
 	jsr	(Anim_SetAction).w	| 00FF5E
@@ -17051,7 +17055,7 @@ loc_00FF52:
 loc_00FF74:
 	rts	| 00FF74
 loc_00FF76:
-	addq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 00FF76
+	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00FF76
 	move.w	#0x0,0x72(a6)	| 00FF7A
 	move.w	#0x3,0x74(a6)	| 00FF80
 	clr.b	0x1E(a6)	| 00FF86
@@ -17128,7 +17132,7 @@ loc_01005E:
 	subq.w	#0x1,0xB0(a6)	| 010062
 	bne.b	loc_010072	| 010066
 	jsr	(loc_00292C).w	| 010068
-	subq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 01006C
+	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 01006C
 	rts	| 010070
 loc_010072:
 	jsr	(sub_002D2C).w	| 010072
@@ -17200,7 +17204,7 @@ dat_010172:
 	dc.l	loc_012000
 	dc.l	loc_035000
 loc_010192:
-	addq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 010192
+	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 010192
 	move.w	#0x0,0x72(a6)	| 010196
 	move.w	#0xA,0x74(a6)	| 01019C
 	move.b	#0x1,0x1E(a6)	| 0101A2
@@ -17239,7 +17243,7 @@ loc_010200:
 loc_01023C:
 	subq.w	#0x1,0xB0(a6)	| 01023C
 	bne.b	loc_01028E	| 010240
-	subq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 010242
+	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 010242
 	lea.l	(loc_0055BA).l,a0	| 010246
 	move.w	#0x1000,d0	| 01024C
 	jsr	(Task_Spawn).w	| 010250
@@ -17264,7 +17268,7 @@ loc_01028E:
 	jsr	(sub_010D98,pc)	| 0102A2
 	jmp	(loc_003034).w	| 0102A6
 loc_0102AA:
-	addq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 0102AA
+	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 0102AA
 	move.w	#0x0,0x72(a6)	| 0102AE
 	move.w	#0x7,0x74(a6)	| 0102B4
 	clr.w	0x76(a6)	| 0102BA
@@ -17507,7 +17511,7 @@ loc_0106EE:
 	jsr	(Sound_Queue).w	| 0106F2
 	jmp	(loc_00292C).w	| 0106F6
 loc_0106FA:
-	addq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 0106FA
+	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 0106FA
 	move.w	#0x2,(ram_1001CC-A5_BASE,a5)	| 0106FE
 	move.b	#0x1,0x22(a6)	| 010704
 	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 01070A
@@ -17597,7 +17601,7 @@ loc_010846:
 	moveq	#0x4,d1	| 010886
 	move.w	#0x320,d3	| 010888
 	jsr	(sub_002056).w	| 01088C
-	clr.b	(ram_100B3C-A5_BASE,a5)	| 010890
+	clr.b	(SCROLL_LOCKS-A5_BASE,a5)	| 010890
 	move.w	#0x6,(ram_1001CC-A5_BASE,a5)	| 010894
 	move.w	#0x2,(ram_100B3A-A5_BASE,a5)	| 01089A
 	move.l	#loc_0108A6,(a6)	| 0108A0
@@ -18541,7 +18545,7 @@ loc_0120E6:
 	beq.b	loc_0120EE	| 0120EA
 	rts	| 0120EC
 loc_0120EE:
-	jsr	(sub_004EC8).w	| 0120EE
+	jsr	(Obj_TakeScrollLock).w	| 0120EE
 	move.l	#loc_0120F8,(a6)	| 0120F2
 loc_0120F8:
 	subq.w	#0x1,0xB2(a6)	| 0120F8
@@ -18956,7 +18960,7 @@ loc_012784:
 	beq.b	loc_01278C	| 012788
 	rts	| 01278A
 loc_01278C:
-	jsr	(sub_004EC8).w	| 01278C
+	jsr	(Obj_TakeScrollLock).w	| 01278C
 	move.w	#0x23,0x74(a6)	| 012790
 	move.w	#0x80,0x84(a6)	| 012796
 	jsr	(Obj_ScreenColumn).w	| 01279C
@@ -18983,7 +18987,7 @@ loc_0127DE:
 	beq.b	loc_0127E6	| 0127E2
 	rts	| 0127E4
 loc_0127E6:
-	jsr	(sub_004EC8).w	| 0127E6
+	jsr	(Obj_TakeScrollLock).w	| 0127E6
 	move.w	#0x1,0x74(a6)	| 0127EA
 	move.w	#0x80,0x84(a6)	| 0127F0
 	jsr	(Obj_ScreenColumn).w	| 0127F6
@@ -19010,7 +19014,7 @@ loc_012838:
 	beq.b	loc_012840	| 01283C
 	rts	| 01283E
 loc_012840:
-	jsr	(sub_004EC8).w	| 012840
+	jsr	(Obj_TakeScrollLock).w	| 012840
 	move.w	#0x1,0x74(a6)	| 012844
 	move.w	#0x80,0x84(a6)	| 01284A
 	jsr	(Obj_ScreenColumn).w	| 012850
@@ -19378,11 +19382,11 @@ loc_012D80:
 loc_012D88:
 	move.l	#loc_012D8E,(a6)	| 012D88
 loc_012D8E:
-	cmpi.b	#0x3,(ram_100B3C-A5_BASE,a5)	| 012D8E
+	cmpi.b	#0x3,(SCROLL_LOCKS-A5_BASE,a5)	| 012D8E
 	bls.b	loc_012D98	| 012D94
 	rts	| 012D96
 loc_012D98:
-	jsr	(sub_004EC8).w	| 012D98
+	jsr	(Obj_TakeScrollLock).w	| 012D98
 	move.b	#0x53,0x20(a6)	| 012D9C
 	move.w	#0x19,0x72(a6)	| 012DA2
 	move.w	#0xF,0x74(a6)	| 012DA8
@@ -19399,7 +19403,7 @@ loc_012DD6:
 	move.w	#0x2,0x74(a6)	| 012DD6
 	jsr	(sub_004DC8).w	| 012DDC
 	bne.w	loc_0130BC	| 012DE0
-	jsr	(sub_004EC8).w	| 012DE4
+	jsr	(Obj_TakeScrollLock).w	| 012DE4
 	move.b	0xBA(a6),0xB1(a6)	| 012DE8
 	move.l	#loc_012DF4,(a6)	| 012DEE
 loc_012DF4:
@@ -19429,12 +19433,12 @@ loc_012E3E:
 loc_012E46:
 	move.l	#loc_012E4C,(a6)	| 012E46
 loc_012E4C:
-	cmpi.b	#0x3,(ram_100B3C-A5_BASE,a5)	| 012E4C
+	cmpi.b	#0x3,(SCROLL_LOCKS-A5_BASE,a5)	| 012E4C
 	bls.b	loc_012E56	| 012E52
 	rts	| 012E54
 loc_012E56:
 	move.w	#0xF1F1,0x68(a6)	| 012E56
-	jsr	(sub_004EC8).w	| 012E5C
+	jsr	(Obj_TakeScrollLock).w	| 012E5C
 	move.b	0xBA(a6),0xB1(a6)	| 012E60
 	move.l	#loc_012E6C,(a6)	| 012E66
 loc_012E6C:
@@ -19504,12 +19508,12 @@ loc_012F60:
 	move.l	#loc_012F6C,(a6)	| 012F60
 	move.w	#0x2,0x74(a6)	| 012F66
 loc_012F6C:
-	cmpi.b	#0x3,(ram_100B3C-A5_BASE,a5)	| 012F6C
+	cmpi.b	#0x3,(SCROLL_LOCKS-A5_BASE,a5)	| 012F6C
 	bls.b	loc_012F76	| 012F72
 	rts	| 012F74
 loc_012F76:
 	move.b	#0x0,0x69(a6)	| 012F76
-	jsr	(sub_004EC8).w	| 012F7C
+	jsr	(Obj_TakeScrollLock).w	| 012F7C
 	move.b	0xBA(a6),0xB1(a6)	| 012F80
 	move.l	#loc_012F8C,(a6)	| 012F86
 loc_012F8C:
@@ -19859,7 +19863,7 @@ loc_01348E:
 	bpl.b	loc_0134B2	| 01349A
 loc_01349C:
 	move.l	#loc_0134A6,(a6)	| 01349C
-	jsr	(sub_004E6E).w	| 0134A2
+	jsr	(Obj_ReleaseScrollLock).w	| 0134A2
 loc_0134A6:
 	subq.b	#0x4,0x69(a6)	| 0134A6
 	bcc.w	loc_0134B2	| 0134AA
@@ -19990,7 +19994,7 @@ loc_013694:
 	jsr	(Obj_ScreenColumn).w	| 0136A4
 	cmpi.b	#0x2,d1	| 0136A8
 	bne.w	loc_0130BC	| 0136AC
-	jsr	(sub_004E6E).w	| 0136B0
+	jsr	(Obj_ReleaseScrollLock).w	| 0136B0
 	jmp	(loc_00292C).w	| 0136B4
 	move.w	#0x13,0x72(a6)	| 0136B8
 	move.l	#loc_013D68,0xEA(a6)	| 0136BE
@@ -20010,7 +20014,7 @@ loc_013708:
 	rts	| 013710
 loc_013712:
 	move.b	#0x1,0xF8(a6)	| 013712
-	jsr	(sub_004EC8).w	| 013718
+	jsr	(Obj_TakeScrollLock).w	| 013718
 	clr.w	0xB0(a6)	| 01371C
 	move.b	0xBA(a6),0xB1(a6)	| 013720
 	move.l	#loc_01372C,(a6)	| 013726
@@ -20037,7 +20041,7 @@ loc_01378E:
 	rts	| 013796
 loc_013798:
 	move.b	#0x1,0xF8(a6)	| 013798
-	jsr	(sub_004EC8).w	| 01379E
+	jsr	(Obj_TakeScrollLock).w	| 01379E
 	clr.w	0xB0(a6)	| 0137A2
 	move.b	0xBA(a6),0xB1(a6)	| 0137A6
 	move.l	#loc_0137B2,(a6)	| 0137AC
@@ -20066,7 +20070,7 @@ loc_01381E:
 	rts	| 013826
 loc_013828:
 	move.b	#0x1,0xF8(a6)	| 013828
-	jsr	(sub_004EC8).w	| 01382E
+	jsr	(Obj_TakeScrollLock).w	| 01382E
 	clr.w	0xB0(a6)	| 013832
 	move.b	0xBA(a6),0xB1(a6)	| 013836
 	move.l	#loc_013842,(a6)	| 01383C
@@ -20095,7 +20099,7 @@ loc_0138AE:
 	rts	| 0138B6
 loc_0138B8:
 	move.b	#0x1,0xF8(a6)	| 0138B8
-	jsr	(sub_004EC8).w	| 0138BE
+	jsr	(Obj_TakeScrollLock).w	| 0138BE
 	clr.w	0xB0(a6)	| 0138C2
 	move.b	0xBA(a6),0xB1(a6)	| 0138C6
 	move.l	#loc_0138D2,(a6)	| 0138CC
@@ -20122,7 +20126,7 @@ loc_013934:
 	rts	| 01393C
 loc_01393E:
 	move.b	#0x1,0xF8(a6)	| 01393E
-	jsr	(sub_004EC8).w	| 013944
+	jsr	(Obj_TakeScrollLock).w	| 013944
 	clr.w	0xB0(a6)	| 013948
 	move.b	0xBA(a6),0xB1(a6)	| 01394C
 	move.l	#loc_013958,(a6)	| 013952
@@ -20149,7 +20153,7 @@ loc_0139BA:
 	rts	| 0139C2
 loc_0139C4:
 	move.b	#0x1,0xF8(a6)	| 0139C4
-	jsr	(sub_004EC8).w	| 0139CA
+	jsr	(Obj_TakeScrollLock).w	| 0139CA
 	clr.w	0xB0(a6)	| 0139CE
 	move.b	0xBA(a6),0xB1(a6)	| 0139D2
 	move.l	#loc_0139DE,(a6)	| 0139D8
@@ -20175,7 +20179,7 @@ loc_013A40:
 	beq.w	loc_013A4A	| 013A44
 	rts	| 013A48
 loc_013A4A:
-	jsr	(sub_004EC8).w	| 013A4A
+	jsr	(Obj_TakeScrollLock).w	| 013A4A
 	clr.w	0xB0(a6)	| 013A4E
 	move.b	0xBA(a6),0xB1(a6)	| 013A52
 	move.l	#loc_013A5E,(a6)	| 013A58
@@ -20203,7 +20207,7 @@ loc_013AC6:
 	beq.w	loc_013AD0	| 013ACA
 	rts	| 013ACE
 loc_013AD0:
-	jsr	(sub_004EC8).w	| 013AD0
+	jsr	(Obj_TakeScrollLock).w	| 013AD0
 	move.l	#loc_014592,(a6)	| 013AD4
 	bra.w	loc_014592	| 013ADA
 loc_013ADE:
@@ -20395,7 +20399,7 @@ loc_013EB4:
 	eori.b	#0x1,0x20(a6)	| 013EB4
 	subq.w	#0x1,0xB0(a6)	| 013EBA
 	bpl.w	loc_013D4A	| 013EBE
-	jsr	(sub_004E6E).w	| 013EC2
+	jsr	(Obj_ReleaseScrollLock).w	| 013EC2
 	jmp	(loc_00292C).l	| 013EC6
 loc_013ECC:
 	move.w	#0x3C,0xB0(a6)	| 013ECC
@@ -20451,7 +20455,7 @@ loc_013F9C:
 	eori.b	#0x1,0x20(a6)	| 013F9C
 	subq.w	#0x1,0xB0(a6)	| 013FA2
 	bpl.w	loc_013D4A	| 013FA6
-	jsr	(sub_004E6E).w	| 013FAA
+	jsr	(Obj_ReleaseScrollLock).w	| 013FAA
 	jmp	(loc_00292C).l	| 013FAE
 loc_013FB4:
 	move.w	#0xD,0x74(a6)	| 013FB4
@@ -20473,7 +20477,7 @@ loc_013FE8:
 	jsr	(Obj_ScreenColumn).w	| 013FFE
 	cmpi.w	#0x2,d1	| 014002
 	bne.w	loc_013D4A	| 014006
-	jsr	(sub_004E6E).w	| 01400A
+	jsr	(Obj_ReleaseScrollLock).w	| 01400A
 	jmp	(loc_00292C).l	| 01400E
 dat_014014:
 	dc.l	loc_013E00
@@ -21278,7 +21282,7 @@ loc_014DB6:
 	move.l	#loc_014DD0,0xA4(a6)	| 014DC4
 	bra.w	loc_014D24	| 014DCC
 loc_014DD0:
-	jsr	(sub_004E6E).w	| 014DD0
+	jsr	(Obj_ReleaseScrollLock).w	| 014DD0
 	jmp	(loc_00292C).l	| 014DD4
 loc_014DDA:
 	move.w	#0x75,d0	| 014DDA
@@ -21318,7 +21322,7 @@ loc_014E58:
 	move.l	#loc_014E7C,0xA4(a6)	| 014E70
 	bra.w	loc_014D24	| 014E78
 loc_014E7C:
-	jsr	(sub_004E6E).w	| 014E7C
+	jsr	(Obj_ReleaseScrollLock).w	| 014E7C
 	jmp	(loc_00292C).l	| 014E80
 loc_014E86:
 	move.b	#0x0,0x1E(a6)	| 014E86
@@ -21371,7 +21375,7 @@ loc_014F4C:
 	rts	| 014F54
 loc_014F56:
 	move.b	#0x1,0xF8(a6)	| 014F56
-	jsr	(sub_004EC8).w	| 014F5C
+	jsr	(Obj_TakeScrollLock).w	| 014F5C
 	clr.b	0xB7(a6)	| 014F60
 	move.w	#0x1,0x74(a6)	| 014F64
 	move.l	#loc_028000,0x5C(a6)	| 014F6A
@@ -22344,7 +22348,7 @@ loc_015F0A:
 loc_015F32:
 	btst.b	#0x6,0xB7(a6)	| 015F32
 	beq.w	loc_015BC4	| 015F38
-	jsr	(sub_004E6E).w	| 015F3C
+	jsr	(Obj_ReleaseScrollLock).w	| 015F3C
 	jmp	(loc_00292C).w	| 015F40
 loc_015F44:
 	move.w	#0x18BA,d0	| 015F44
@@ -22574,7 +22578,7 @@ loc_016226:
 	dc.b	0x00,0x74,0x1D,0x7C,0x00,0x6A,0x00,0x20,0x02,0x2E,0x00,0x7F,0x00,0x79,0x2C,0xBC
 	dc.b	0x00,0x01,0x63,0xF8,0x4A,0x2E,0x00,0x79,0x6A,0x00,0xF7,0xEE
 loc_016400:
-	jsr	(sub_004E6E).w	| 016400
+	jsr	(Obj_ReleaseScrollLock).w	| 016400
 	jmp	(loc_00292C).l	| 016404
 loc_01640A:
 	move.w	#0x52,d0	| 01640A
@@ -22614,7 +22618,7 @@ loc_016490:
 	rts	| 016498
 loc_01649A:
 	move.b	#0x1,0xF8(a6)	| 01649A
-	jsr	(sub_004EC8).w	| 0164A0
+	jsr	(Obj_TakeScrollLock).w	| 0164A0
 	move.w	#0x4,0x74(a6)	| 0164A4
 	move.w	#0x1,0x24(a6)	| 0164AA
 	clr.b	0xB7(a6)	| 0164B0
@@ -23117,7 +23121,7 @@ loc_016DCE:
 	rts	| 016DD6
 loc_016DD8:
 	move.b	#0x1,0xF8(a6)	| 016DD8
-	jsr	(sub_004EC8).w	| 016DDE
+	jsr	(Obj_TakeScrollLock).w	| 016DDE
 	move.w	#0xD,0x74(a6)	| 016DE2
 	move.l	#0x1636C,0xEA(a6)	| 016DE8
 	move.b	#0x0,0xE5(a6)	| 016DF0
@@ -23746,7 +23750,7 @@ loc_017746:
 loc_017756:
 	moveq	#0x3,d0	| 017756
 loc_017758:
-	cmp.b	(ram_100B3C-A5_BASE,a5),d0	| 017758
+	cmp.b	(SCROLL_LOCKS-A5_BASE,a5),d0	| 017758
 	ble.b	loc_017764	| 01775C
 	move.l	#loc_017830,(a6)	| 01775E
 loc_017764:
@@ -23760,7 +23764,7 @@ loc_017764:
 	beq.b	loc_017784	| 017780
 	rts	| 017782
 loc_017784:
-	jsr	(sub_004EC8).w	| 017784
+	jsr	(Obj_TakeScrollLock).w	| 017784
 	move.l	#loc_0177C2,(a6)	| 017788
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 01778E
 	addi.w	#0xA0,d0	| 017792
@@ -23790,7 +23794,7 @@ loc_0177DA:
 loc_0177EA:
 	moveq	#0x3,d0	| 0177EA
 loc_0177EC:
-	cmp.b	(ram_100B3C-A5_BASE,a5),d0	| 0177EC
+	cmp.b	(SCROLL_LOCKS-A5_BASE,a5),d0	| 0177EC
 	ble.b	loc_0177F8	| 0177F0
 	move.l	#loc_017830,(a6)	| 0177F2
 loc_0177F8:
@@ -24319,7 +24323,7 @@ loc_017F66:
 	bne.w	loc_017FC6	| 017F6C
 	move.w	#0x1E,d0	| 017F70
 	jsr	(Sound_PlayPanned).w	| 017F74
-	jsr	(sub_004E6E).w	| 017F78
+	jsr	(Obj_ReleaseScrollLock).w	| 017F78
 	move.l	#loc_017F82,(a6)	| 017F7C
 loc_017F82:
 	move.b	0x21(a6),0x20(a6)	| 017F82
@@ -24386,7 +24390,7 @@ loc_018056:
 	subq.b	#0x3,0x68(a6)	| 018056
 	subq.b	#0x4,0x69(a6)	| 01805A
 	bcc.w	loc_017CEC	| 01805E
-	jsr	(sub_004E6E).w	| 018062
+	jsr	(Obj_ReleaseScrollLock).w	| 018062
 	jmp	(loc_00292C).w	| 018066
 loc_01806A:
 	move.b	0x21(a6),0x20(a6)	| 01806A
@@ -24778,7 +24782,7 @@ loc_0185DA:
 loc_0185E2:
 	move.w	#0x1AA5,d0	| 0185E2
 	jsr	(Sound_Queue).w	| 0185E6
-	jsr	(sub_004EC8).w	| 0185EA
+	jsr	(Obj_TakeScrollLock).w	| 0185EA
 	move.l	#loc_018604,(a6)	| 0185EE
 	move.w	#0x3000,d0	| 0185F4
 	lea.l	(loc_018FE0,pc),a0	| 0185F8
@@ -25051,7 +25055,7 @@ loc_0189CE:
 	subi.w	#0x30,0x50(a1)	| 018A20
 	move.w	#0x1E,0x24(a1)	| 018A26
 	move.w	#0x22,0xB0(a1)	| 018A2C
-	jsr	(sub_004E6E).w	| 018A32
+	jsr	(Obj_ReleaseScrollLock).w	| 018A32
 	move.w	#0x28,0xB2(a6)	| 018A36
 	move.l	#loc_018A42,(a6)	| 018A3C
 loc_018A42:
@@ -25514,7 +25518,7 @@ loc_01916C:
 	rts	| 019174
 loc_019176:
 	move.b	#0x1,0xF8(a6)	| 019176
-	jsr	(sub_004EC8).w	| 01917C
+	jsr	(Obj_TakeScrollLock).w	| 01917C
 	move.l	#loc_019B32,(a6)	| 019180
 	bra.w	loc_019B32	| 019186
 	move.w	#0x1B,0x72(a6)	| 01918A
@@ -25872,7 +25876,7 @@ loc_0198A6:
 	jsr	(Obj_ScreenColumn).w	| 0198BC
 	cmpi.w	#0x2,d1	| 0198C0
 	bne.w	loc_019618	| 0198C4
-	jsr	(sub_004E6E).w	| 0198C8
+	jsr	(Obj_ReleaseScrollLock).w	| 0198C8
 	jmp	(loc_00292C).l	| 0198CC
 loc_0198D2:
 	move.w	#0x34,d0	| 0198D2
@@ -25904,7 +25908,7 @@ loc_01992A:
 	move.l	#loc_019A5A,(a6)	| 019940
 	bra.w	loc_019A5A	| 019946
 loc_01994A:
-	jsr	(sub_004E6E).w	| 01994A
+	jsr	(Obj_ReleaseScrollLock).w	| 01994A
 	jmp	(loc_00292C).l	| 01994E
 sub_019954:
 	lea.l	(loc_019988,pc),a0	| 019954
@@ -25954,7 +25958,7 @@ loc_019A04:
 	move.l	#loc_019A5A,(a6)	| 019A1A
 	bra.w	loc_019A5A	| 019A20
 loc_019A24:
-	jsr	(sub_004E6E).w	| 019A24
+	jsr	(Obj_ReleaseScrollLock).w	| 019A24
 	jmp	(loc_00292C).l	| 019A28
 loc_019A2E:
 	clr.b	0x71(a6)	| 019A2E
@@ -26350,7 +26354,7 @@ loc_01A076:
 	bra.w	loc_019618	| 01A07E
 loc_01A082:
 	move.b	#0x1,0xF8(a6)	| 01A082
-	jsr	(sub_004EC8).w	| 01A088
+	jsr	(Obj_TakeScrollLock).w	| 01A088
 	move.w	#0x78,0xB0(a6)	| 01A08C
 	move.l	#loc_01A098,(a6)	| 01A092
 loc_01A098:
@@ -26574,7 +26578,7 @@ loc_01A414:
 	bra.w	loc_019618	| 01A41C
 loc_01A420:
 	move.b	#0x1,0xF8(a6)	| 01A420
-	jsr	(sub_004EC8).w	| 01A426
+	jsr	(Obj_TakeScrollLock).w	| 01A426
 	move.w	#0x78,0xB0(a6)	| 01A42A
 	move.l	#loc_01A436,(a6)	| 01A430
 loc_01A436:
@@ -26597,7 +26601,7 @@ loc_01A466:
 	rts	| 01A46E
 loc_01A470:
 	move.b	#0x1,0xF8(a6)	| 01A470
-	jsr	(sub_004EC8).w	| 01A476
+	jsr	(Obj_TakeScrollLock).w	| 01A476
 	clr.w	0xB0(a6)	| 01A47A
 	move.b	0xBA(a6),0xB1(a6)	| 01A47E
 	move.l	#loc_01A48A,(a6)	| 01A484
@@ -26703,7 +26707,7 @@ loc_01A638:
 	rts	| 01A640
 loc_01A642:
 	move.b	#0x1,0xF8(a6)	| 01A642
-	jsr	(sub_004EC8).w	| 01A648
+	jsr	(Obj_TakeScrollLock).w	| 01A648
 	clr.w	0xB0(a6)	| 01A64C
 	move.b	0xBA(a6),0xB1(a6)	| 01A650
 	move.l	#loc_01A65C,(a6)	| 01A656
@@ -27047,7 +27051,7 @@ sub_01ABC4:
 	tst.b	0xF8(a1)	| 01ABC4
 	beq.b	loc_01ABD4	| 01ABC8
 	bmi.b	loc_01ABD4	| 01ABCA
-	addq.b	#0x1,(ram_100B3C-A5_BASE,a5)	| 01ABCC
+	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 01ABCC
 	neg.b	0xF8(a1)	| 01ABD0
 loc_01ABD4:
 	rts	| 01ABD4
@@ -27173,7 +27177,7 @@ loc_01B0D6:
 	beq.b	loc_01B0DE	| 01B0DA
 	rts	| 01B0DC
 loc_01B0DE:
-	jsr	(sub_004EC8).w	| 01B0DE
+	jsr	(Obj_TakeScrollLock).w	| 01B0DE
 	move.l	#loc_01B0E8,(a6)	| 01B0E2
 loc_01B0E8:
 	subq.w	#0x1,0xB0(a6)	| 01B0E8
@@ -27252,7 +27256,7 @@ loc_01B1B6:
 loc_01B206:
 	tst.b	0x79(a6)	| 01B206
 	bpl.w	loc_01B216	| 01B20A
-	jsr	(sub_004E6E).w	| 01B20E
+	jsr	(Obj_ReleaseScrollLock).w	| 01B20E
 	jmp	(loc_00292C).w	| 01B212
 loc_01B216:
 	jsr	(Anim_SetAction).w	| 01B216
@@ -27299,7 +27303,7 @@ loc_01B2A4:
 	jsr	(Obj_ScreenColumn).w	| 01B2B4
 	cmpi.b	#0x2,d1	| 01B2B8
 	bne.w	loc_01AC7A	| 01B2BC
-	jsr	(sub_004E6E).w	| 01B2C0
+	jsr	(Obj_ReleaseScrollLock).w	| 01B2C0
 	jmp	(loc_00292C).w	| 01B2C4
 loc_01B2C8:
 	jsr	(Anim_SetAction).w	| 01B2C8
@@ -27346,7 +27350,7 @@ loc_01B38C:
 	beq.b	loc_01B394	| 01B390
 	rts	| 01B392
 loc_01B394:
-	jsr	(sub_004EC8).w	| 01B394
+	jsr	(Obj_TakeScrollLock).w	| 01B394
 	move.l	#loc_01B39E,(a6)	| 01B398
 loc_01B39E:
 	subq.w	#0x1,0xB2(a6)	| 01B39E
@@ -27478,7 +27482,7 @@ loc_01B590:
 	beq.b	loc_01B598	| 01B594
 	rts	| 01B596
 loc_01B598:
-	jsr	(sub_004EC8).w	| 01B598
+	jsr	(Obj_TakeScrollLock).w	| 01B598
 	move.l	#loc_01B5A2,(a6)	| 01B59C
 loc_01B5A2:
 	subq.w	#0x1,0xB0(a6)	| 01B5A2
@@ -27556,7 +27560,7 @@ loc_01B6CA:
 	beq.b	loc_01B6D2	| 01B6CE
 	rts	| 01B6D0
 loc_01B6D2:
-	jsr	(sub_004EC8).w	| 01B6D2
+	jsr	(Obj_TakeScrollLock).w	| 01B6D2
 	move.l	#loc_01B700,(a6)	| 01B6D6
 	move.w	#0x6,0x74(a6)	| 01B6DC
 	move.l	#0x30000,0x5C(a6)	| 01B6E2
@@ -27679,7 +27683,7 @@ loc_01B8B4:
 	beq.b	loc_01B8BC	| 01B8B8
 	rts	| 01B8BA
 loc_01B8BC:
-	jsr	(sub_004EC8).w	| 01B8BC
+	jsr	(Obj_TakeScrollLock).w	| 01B8BC
 	move.l	#loc_01B8C6,(a6)	| 01B8C0
 loc_01B8C6:
 	subq.w	#0x1,0xB0(a6)	| 01B8C6
@@ -27843,7 +27847,7 @@ loc_01BAEC:
 loc_01BB0C:
 	tst.b	0x79(a6)	| 01BB0C
 	bpl.w	loc_01B2EE	| 01BB10
-	jsr	(sub_004E6E).w	| 01BB14
+	jsr	(Obj_ReleaseScrollLock).w	| 01BB14
 	move.l	#loc_01BB1E,(a6)	| 01BB18
 loc_01BB1E:
 	move.b	0x21(a6),0x20(a6)	| 01BB1E
@@ -27889,7 +27893,7 @@ loc_01BB9E:
 	subq.b	#0x3,0x68(a6)	| 01BB9E
 	subq.b	#0x4,0x69(a6)	| 01BBA2
 	bcc.w	loc_01B2EE	| 01BBA6
-	jsr	(sub_004E6E).w	| 01BBAA
+	jsr	(Obj_ReleaseScrollLock).w	| 01BBAA
 	jmp	(loc_00292C).w	| 01BBAE
 loc_01BBB2:
 	move.b	0x21(a6),0x20(a6)	| 01BBB2
@@ -27954,7 +27958,7 @@ loc_01BC94:
 	jsr	(Obj_ScreenColumn).w	| 01BCA4
 	cmpi.b	#0x2,d1	| 01BCA8
 	bne.w	loc_01B2EE	| 01BCAC
-	jsr	(sub_004E6E).w	| 01BCB0
+	jsr	(Obj_ReleaseScrollLock).w	| 01BCB0
 	jmp	(loc_00292C).w	| 01BCB4
 loc_01BCB8:
 	move.w	#0xC,0x72(a6)	| 01BCB8
@@ -27997,7 +28001,7 @@ loc_01BCB8:
 loc_01BD8A:
 	jsr	(sub_004DC8).w	| 01BD8A
 	bne.w	loc_01BF5A	| 01BD8E
-	jsr	(sub_004EC8).w	| 01BD92
+	jsr	(Obj_TakeScrollLock).w	| 01BD92
 	move.l	#loc_01BEA0,(a6)	| 01BD96
 	bra.w	loc_01BF5A	| 01BD9C
 loc_01BDA0:
@@ -28415,7 +28419,7 @@ loc_01C38C:
 	tst.w	0xBE(a6)	| 01C3A2
 	bne.w	loc_01C480	| 01C3A6
 	clr.b	0xB9(a6)	| 01C3AA
-	jsr	(sub_004E6E).w	| 01C3AE
+	jsr	(Obj_ReleaseScrollLock).w	| 01C3AE
 	move.l	#loc_01C3D6,(a6)	| 01C3B2
 	btst.b	#0x3,0xF0(a6)	| 01C3B8
 	bne.b	loc_01C3D6	| 01C3BE
@@ -28497,7 +28501,7 @@ loc_01C4DA:
 	tst.w	d0	| 01C4E2
 	bpl.b	loc_01C4F2	| 01C4E4
 	clr.b	0xB9(a6)	| 01C4E6
-	jsr	(sub_004E6E).w	| 01C4EA
+	jsr	(Obj_ReleaseScrollLock).w	| 01C4EA
 	jmp	(loc_00292C).w	| 01C4EE
 loc_01C4F2:
 	jsr	(Anim_SetAction).w	| 01C4F2
@@ -30102,7 +30106,7 @@ loc_01E974:
 	rts	| 01E97C
 loc_01E97E:
 	move.b	#0x1,0xF8(a6)	| 01E97E
-	jsr	(sub_004EC8).w	| 01E984
+	jsr	(Obj_TakeScrollLock).w	| 01E984
 	movea.l	0x98(a6),a0	| 01E988
 	ori.b	#0x20,0xB7(a0)	| 01E98C
 	andi.b	#0xDF,0xB7(a6)	| 01E992
@@ -30517,7 +30521,7 @@ loc_01F57A:
 	btst.b	#0x1,0xF0(a6)	| 01F582
 	bne.w	loc_01F5DE	| 01F588
 	jsr	(sub_004C42).w	| 01F58C
-	jsr	(sub_004E6E).w	| 01F590
+	jsr	(Obj_ReleaseScrollLock).w	| 01F590
 	move.l	#loc_01F59A,(a6)	| 01F594
 loc_01F59A:
 	move.b	0x21(a6),0x20(a6)	| 01F59A
@@ -30572,7 +30576,7 @@ loc_01F63C:
 	subq.b	#0x4,0x68(a6)	| 01F63C
 	subq.b	#0x4,0x69(a6)	| 01F640
 	bcc.w	loc_01F310	| 01F644
-	jsr	(sub_004E6E).w	| 01F648
+	jsr	(Obj_ReleaseScrollLock).w	| 01F648
 	jmp	(loc_00292C).w	| 01F64C
 loc_01F650:
 	move.b	0x21(a6),0x20(a6)	| 01F650
@@ -30963,7 +30967,7 @@ loc_01FBFC:
 	beq.b	loc_01FC04	| 01FC00
 	rts	| 01FC02
 loc_01FC04:
-	jsr	(sub_004EC8).w	| 01FC04
+	jsr	(Obj_TakeScrollLock).w	| 01FC04
 	move.w	#0x80,0x84(a6)	| 01FC08
 	jsr	(Obj_ScreenColumn).w	| 01FC0E
 	tst.w	d0	| 01FC12
@@ -32390,7 +32394,7 @@ loc_0211B0:
 	beq.b	loc_0211B8	| 0211B4
 	rts	| 0211B6
 loc_0211B8:
-	jsr	(sub_004EC8).w	| 0211B8
+	jsr	(Obj_TakeScrollLock).w	| 0211B8
 	move.w	#0x80,0x84(a6)	| 0211BC
 	jsr	(Obj_ScreenColumn).w	| 0211C2
 	tst.w	d0	| 0211C6
@@ -33073,7 +33077,7 @@ loc_021D2E:
 loc_021D4A:
 	tst.b	0x79(a6)	| 021D4A
 	bpl.w	loc_021B88	| 021D4E
-	jsr	(sub_004E6E).w	| 021D52
+	jsr	(Obj_ReleaseScrollLock).w	| 021D52
 	jmp	(loc_00292C).l	| 021D56
 loc_021D5C:
 	move.w	#0x28,d0	| 021D5C
@@ -33135,7 +33139,7 @@ loc_021E36:
 loc_021E52:
 	tst.b	0x79(a6)	| 021E52
 	bpl.w	loc_021B88	| 021E56
-	jsr	(sub_004E6E).w	| 021E5A
+	jsr	(Obj_ReleaseScrollLock).w	| 021E5A
 	jmp	(loc_00292C).l	| 021E5E
 loc_021E64:
 	move.w	#0x28,d0	| 021E64
@@ -33199,7 +33203,7 @@ loc_021F50:
 	jsr	(Obj_ScreenColumn).w	| 021F56
 	cmpi.w	#0x2,d1	| 021F5A
 	bne.w	loc_021B88	| 021F5E
-	jsr	(sub_004E6E).w	| 021F62
+	jsr	(Obj_ReleaseScrollLock).w	| 021F62
 	jmp	(loc_00292C).l	| 021F66
 loc_021F6C:
 	lea.l	(dat_022276,pc),a0	| 021F6C
@@ -33257,7 +33261,7 @@ loc_022028:
 loc_022044:
 	tst.b	0x79(a6)	| 022044
 	bpl.w	loc_021B88	| 022048
-	jsr	(sub_004E6E).w	| 02204C
+	jsr	(Obj_ReleaseScrollLock).w	| 02204C
 	jmp	(loc_00292C).l	| 022050
 loc_022056:
 	move.w	#0x28,d0	| 022056
@@ -33307,7 +33311,7 @@ loc_0220FE:
 loc_02211A:
 	tst.b	0x79(a6)	| 02211A
 	bpl.w	loc_021B88	| 02211E
-	jsr	(sub_004E6E).w	| 022122
+	jsr	(Obj_ReleaseScrollLock).w	| 022122
 	jmp	(loc_00292C).l	| 022126
 loc_02212C:
 	move.w	#0x28,d0	| 02212C
@@ -33387,7 +33391,7 @@ loc_02224E:
 	jsr	(Obj_ScreenColumn).w	| 022254
 	cmpi.w	#0x2,d1	| 022258
 	bne.w	loc_021B88	| 02225C
-	jsr	(sub_004E6E).w	| 022260
+	jsr	(Obj_ReleaseScrollLock).w	| 022260
 	jmp	(loc_00292C).l	| 022264
 dat_02226A:
 	dc.l	loc_021C78
@@ -33414,7 +33418,7 @@ loc_0222B0:
 	rts	| 0222B8
 loc_0222BA:
 	move.b	#0x1,0xF8(a6)	| 0222BA
-	jsr	(sub_004EC8).w	| 0222C0
+	jsr	(Obj_TakeScrollLock).w	| 0222C0
 	move.w	#0x16,0x74(a6)	| 0222C4
 	jsr	(Obj_AimAtP1).w	| 0222CA
 	move.l	a4,0x90(a6)	| 0222CE
@@ -33735,7 +33739,7 @@ loc_02280E:
 	rts	| 022816
 loc_022818:
 	move.b	#0x1,0xF8(a6)	| 022818
-	jsr	(sub_004EC8).w	| 02281E
+	jsr	(Obj_TakeScrollLock).w	| 02281E
 	andi.b	#0x7F,0x79(a6)	| 022822
 	move.w	#0x3,0x74(a6)	| 022828
 	jsr	(Obj_AimAtP1).w	| 02282E
@@ -33974,7 +33978,7 @@ loc_022BEA:
 	rts	| 022BF2
 loc_022BF4:
 	move.b	#0x1,0xF8(a6)	| 022BF4
-	jsr	(sub_004EC8).w	| 022BFA
+	jsr	(Obj_TakeScrollLock).w	| 022BFA
 	move.w	#0x14,0x74(a6)	| 022BFE
 	clr.b	0x68(a6)	| 022C04
 	clr.b	0x69(a6)	| 022C08
@@ -34038,7 +34042,7 @@ loc_022D00:
 	rts	| 022D08
 loc_022D0A:
 	move.b	#0x1,0xF8(a6)	| 022D0A
-	jsr	(sub_004EC8).w	| 022D10
+	jsr	(Obj_TakeScrollLock).w	| 022D10
 	move.b	#0x0,0x1E(a6)	| 022D14
 	clr.b	0xB7(a6)	| 022D1A
 	clr.b	0x22(a6)	| 022D1E
@@ -34779,7 +34783,7 @@ loc_023A22:
 	move.l	#loc_023FFC,(a6)	| 023A52
 	bra.w	loc_023FFC	| 023A58
 loc_023A5C:
-	jsr	(sub_004E6E).w	| 023A5C
+	jsr	(Obj_ReleaseScrollLock).w	| 023A5C
 	jmp	(loc_00292C).l	| 023A60
 loc_023A66:
 	move.w	#0x28,d0	| 023A66
@@ -34897,7 +34901,7 @@ loc_023C46:
 	cmpi.w	#0x2,d1	| 023C4A
 	bne.w	loc_023848	| 023C4E
 	move.w	0xB0(a6),0x20(a6)	| 023C52
-	jsr	(sub_004E6E).w	| 023C58
+	jsr	(Obj_ReleaseScrollLock).w	| 023C58
 	jmp	(loc_00292C).l	| 023C5C
 loc_023C62:
 	lea.l	(dat_02424A,pc),a0	| 023C62
@@ -34979,7 +34983,7 @@ loc_023D7C:
 	move.l	#loc_023FFC,(a6)	| 023D98
 	bra.w	loc_023FFC	| 023D9E
 loc_023DA2:
-	jsr	(sub_004E6E).w	| 023DA2
+	jsr	(Obj_ReleaseScrollLock).w	| 023DA2
 	jmp	(loc_00292C).l	| 023DA6
 loc_023DAC:
 	move.w	#0x28,d0	| 023DAC
@@ -35109,7 +35113,7 @@ loc_023FB4:
 	jsr	(Obj_ScreenColumn).w	| 023FBA
 	cmpi.w	#0x2,d1	| 023FBE
 	bne.w	loc_023848	| 023FC2
-	jsr	(sub_004E6E).w	| 023FC6
+	jsr	(Obj_ReleaseScrollLock).w	| 023FC6
 	jmp	(loc_00292C).l	| 023FCA
 loc_023FD0:
 	move.w	#0x2A,d0	| 023FD0
@@ -35166,7 +35170,7 @@ loc_02409E:
 	add.l	d0,0x24(a6)	| 0240AA
 	cmpi.w	#0xFF60,0x24(a6)	| 0240AE
 	bgt.w	loc_023848	| 0240B4
-	jsr	(sub_004E6E).w	| 0240B8
+	jsr	(Obj_ReleaseScrollLock).w	| 0240B8
 	jmp	(loc_00292C).l	| 0240BC
 loc_0240C2:
 	move.w	#0x18,0x74(a6)	| 0240C2
@@ -35216,7 +35220,7 @@ loc_02416A:
 	move.l	#loc_023FFC,(a6)	| 02418A
 	bra.w	loc_023FFC	| 024190
 loc_024194:
-	jsr	(sub_004E6E).w	| 024194
+	jsr	(Obj_ReleaseScrollLock).w	| 024194
 	jmp	(loc_00292C).l	| 024198
 loc_02419E:
 	move.b	#0x0,0x1E(a6)	| 02419E
@@ -35577,7 +35581,7 @@ loc_02473C:
 	rts	| 024744
 loc_024746:
 	move.b	#0x1,0xF8(a6)	| 024746
-	jsr	(sub_004EC8).w	| 02474C
+	jsr	(Obj_TakeScrollLock).w	| 02474C
 	jsr	(Obj_AimAtP1).w	| 024750
 	move.l	a4,0x90(a6)	| 024754
 	jsr	(Obj_FaceTarget).w	| 024758
@@ -35713,7 +35717,7 @@ loc_02498A:
 	rts	| 024992
 loc_024994:
 	move.b	#0x1,0xF8(a6)	| 024994
-	jsr	(sub_004EC8).w	| 02499A
+	jsr	(Obj_TakeScrollLock).w	| 02499A
 	move.w	#0x6,0x74(a6)	| 02499E
 	move.w	#0x100,0x24(a6)	| 0249A4
 	move.l	#0x0,0x64(a6)	| 0249AA
@@ -35840,7 +35844,7 @@ loc_024B8E:
 	rts	| 024B96
 loc_024B98:
 	move.b	#0x1,0xF8(a6)	| 024B98
-	jsr	(sub_004EC8).w	| 024B9E
+	jsr	(Obj_TakeScrollLock).w	| 024B9E
 	clr.b	0xB7(a6)	| 024BA2
 	move.w	#0x1,0x74(a6)	| 024BA6
 	move.l	#loc_018000,0x5C(a6)	| 024BAC
@@ -36792,7 +36796,7 @@ loc_026044:
 	move.l	#loc_02605E,(a6)	| 02604C
 	move.w	#0x1A7F,d0	| 026052
 	jsr	(Sound_Queue).w	| 026056
-	jsr	(sub_004E6E).w	| 02605A
+	jsr	(Obj_ReleaseScrollLock).w	| 02605A
 loc_02605E:
 	subq.b	#0x3,0x69(a6)	| 02605E
 	subq.b	#0x3,0x68(a6)	| 026062
@@ -37907,7 +37911,7 @@ loc_027626:
 	bls.w	loc_026B0E	| 027636
 	clr.w	0xBE(a6)	| 02763A
 	clr.b	0xB9(a6)	| 02763E
-	jsr	(sub_004E6E).w	| 027642
+	jsr	(Obj_ReleaseScrollLock).w	| 027642
 	move.l	#0x2766A,(a6)	| 027646
 	move.w	#0x0,(ram_1001CC-A5_BASE,a5)	| 02764C
 	move.w	#0xD8,(ram_100A9E-A5_BASE,a5)	| 027652
@@ -38728,7 +38732,7 @@ loc_0284D6:
 	rts	| 0284DC
 loc_0284DE:
 	move.l	#loc_009D66,(a6)	| 0284DE
-	jsr	(sub_004E6E).w	| 0284E4
+	jsr	(Obj_ReleaseScrollLock).w	| 0284E4
 	rts	| 0284E8
 loc_0284EA:
 	jsr	(Anim_SetAction).w	| 0284EA
@@ -39487,7 +39491,7 @@ loc_02925E:
 	move.l	#loc_02916E,(a6)	| 02927C
 	bra.w	loc_02916E	| 029282
 loc_029286:
-	jsr	(sub_004E6E).w	| 029286
+	jsr	(Obj_ReleaseScrollLock).w	| 029286
 	jmp	(loc_00292C).l	| 02928A
 loc_029290:
 	move.b	#0x0,0x1E(a6)	| 029290
@@ -39546,7 +39550,7 @@ loc_02936E:
 	move.l	#loc_02916E,(a6)	| 029382
 	bra.w	loc_02916E	| 029388
 loc_02938C:
-	jsr	(sub_004E6E).w	| 02938C
+	jsr	(Obj_ReleaseScrollLock).w	| 02938C
 	jmp	(loc_00292C).l	| 029390
 loc_029396:
 	clr.b	0xE8(a6)	| 029396
@@ -39838,7 +39842,7 @@ loc_02981E:
 	rts	| 029826
 loc_029828:
 	move.b	#0x1,0xF8(a6)	| 029828
-	jsr	(sub_004EC8).w	| 02982E
+	jsr	(Obj_TakeScrollLock).w	| 02982E
 	move.w	#0x0,0x74(a6)	| 029832
 	clr.b	0x22(a6)	| 029838
 	ori.b	#0x1,0x22(a6)	| 02983C
@@ -40223,7 +40227,7 @@ loc_029E56:
 	rts	| 029E5E
 loc_029E60:
 	move.b	#0x1,0xF8(a6)	| 029E60
-	jsr	(sub_004EC8).w	| 029E66
+	jsr	(Obj_TakeScrollLock).w	| 029E66
 	move.w	#0x3,0x74(a6)	| 029E6A
 	jsr	(Obj_AimAtP1).w	| 029E70
 	move.l	a4,0x90(a6)	| 029E74
@@ -40253,7 +40257,7 @@ loc_029ECA:
 	rts	| 029ED2
 loc_029ED4:
 	move.b	#0x1,0xF8(a6)	| 029ED4
-	jsr	(sub_004EC8).w	| 029EDA
+	jsr	(Obj_TakeScrollLock).w	| 029EDA
 	move.w	#0x6,0x74(a6)	| 029EDE
 	andi.b	#0x7F,0x79(a6)	| 029EE4
 	jsr	(Obj_AimAtP1).w	| 029EEA
@@ -40982,7 +40986,7 @@ loc_02ADC4:
 	move.l	#loc_02B424,(a6)	| 02ADDA
 	bra.w	loc_02B424	| 02ADE0
 loc_02ADE4:
-	jsr	(sub_004E6E).w	| 02ADE4
+	jsr	(Obj_ReleaseScrollLock).w	| 02ADE4
 	jmp	(loc_00292C).l	| 02ADE8
 loc_02ADEE:
 	move.w	#0x2E,d0	| 02ADEE
@@ -41090,7 +41094,7 @@ loc_02AF6C:
 	jsr	(Range_Above).l	| 02AF8C
 	tst.w	d0	| 02AF92
 	beq.w	loc_02AC22	| 02AF94
-	jsr	(sub_004E6E).w	| 02AF98
+	jsr	(Obj_ReleaseScrollLock).w	| 02AF98
 	jmp	(loc_00292C).l	| 02AF9C
 loc_02AFA2:
 	lea.l	(dat_02B3FE,pc),a0	| 02AFA2
@@ -41155,7 +41159,7 @@ loc_02B07E:
 	move.l	#loc_02B424,(a6)	| 02B094
 	bra.w	loc_02B424	| 02B09A
 loc_02B09E:
-	jsr	(sub_004E6E).w	| 02B09E
+	jsr	(Obj_ReleaseScrollLock).w	| 02B09E
 	jmp	(loc_00292C).l	| 02B0A2
 loc_02B0A8:
 	move.w	#0x2E,d0	| 02B0A8
@@ -41246,7 +41250,7 @@ loc_02B1E6:
 	jsr	(Range_Above).l	| 02B206
 	tst.w	d0	| 02B20C
 	beq.w	loc_02AC22	| 02B20E
-	jsr	(sub_004E6E).w	| 02B212
+	jsr	(Obj_ReleaseScrollLock).w	| 02B212
 	jmp	(loc_00292C).l	| 02B216
 loc_02B21C:
 	move.w	#0xF,0x74(a6)	| 02B21C
@@ -41296,7 +41300,7 @@ loc_02B2C4:
 	move.l	#loc_02B424,(a6)	| 02B2E4
 	bra.w	loc_02B424	| 02B2EA
 loc_02B2EE:
-	jsr	(sub_004E6E).w	| 02B2EE
+	jsr	(Obj_ReleaseScrollLock).w	| 02B2EE
 	jmp	(loc_00292C).l	| 02B2F2
 loc_02B2F8:
 	move.b	#0x0,0x1E(a6)	| 02B2F8
@@ -41430,7 +41434,7 @@ loc_02B50A:
 	bra.w	loc_02AC26	| 02B512
 loc_02B516:
 	move.b	#0x1,0xF8(a6)	| 02B516
-	jsr	(sub_004EC8).w	| 02B51C
+	jsr	(Obj_TakeScrollLock).w	| 02B51C
 	move.l	#loc_02B526,(a6)	| 02B520
 loc_02B526:
 	btst.b	#0x3,0x79(a6)	| 02B526
@@ -41697,7 +41701,7 @@ loc_02B97A:
 	rts	| 02B982
 loc_02B984:
 	move.b	#0x1,0xF8(a6)	| 02B984
-	jsr	(sub_004EC8).w	| 02B98A
+	jsr	(Obj_TakeScrollLock).w	| 02B98A
 	move.w	#0x10,0x72(a6)	| 02B98E
 	andi.b	#0x7F,0x79(a6)	| 02B994
 	move.w	#0x7,0x74(a6)	| 02B99A
@@ -41826,7 +41830,7 @@ loc_02BBAA:
 	rts	| 02BBB2
 loc_02BBB4:
 	move.b	#0x1,0xF8(a6)	| 02BBB4
-	jsr	(sub_004EC8).w	| 02BBBA
+	jsr	(Obj_TakeScrollLock).w	| 02BBBA
 	move.w	#0x10,0x72(a6)	| 02BBBE
 	move.w	#0x6,0x74(a6)	| 02BBC4
 	andi.b	#0x7F,0x79(a6)	| 02BBCA
@@ -42388,7 +42392,7 @@ loc_02C4AE:
 	rts	| 02C4B6
 loc_02C4B8:
 	move.b	#0x1,0xF8(a6)	| 02C4B8
-	jsr	(sub_004EC8).w	| 02C4BE
+	jsr	(Obj_TakeScrollLock).w	| 02C4BE
 	move.w	#0x23,0x72(a6)	| 02C4C2
 	move.w	#0x1,0x74(a6)	| 02C4C8
 	jsr	(Obj_AimAtP1).w	| 02C4CE
@@ -42474,7 +42478,7 @@ loc_02C61E:
 	rts	| 02C626
 loc_02C628:
 	move.b	#0x1,0xF8(a6)	| 02C628
-	jsr	(sub_004EC8).w	| 02C62E
+	jsr	(Obj_TakeScrollLock).w	| 02C62E
 	move.w	#0x23,0x72(a6)	| 02C632
 	andi.b	#0x7F,0x79(a6)	| 02C638
 	move.w	#0x7,0x74(a6)	| 02C63E
@@ -44041,7 +44045,7 @@ loc_02F474:
 	move.b	0xBC(a6),d0	| 02F482
 	addi.w	#0xBC,d0	| 02F486
 	move.b	#0xFF,(a0,d0.w)	| 02F48A
-	jsr	(sub_004E6E).w	| 02F490
+	jsr	(Obj_ReleaseScrollLock).w	| 02F490
 	jmp	(loc_00292C).w	| 02F494
 	dc.b	0x60,0x00,0xFD,0x56
 loc_02F49C:
@@ -44767,7 +44771,7 @@ loc_030074:
 	move.l	a6,0x94(a1)	| 030088
 loc_03008C:
 	addq.w	#0x1,0x74(a6)	| 03008C
-	jsr	(sub_004E6E).w	| 030090
+	jsr	(Obj_ReleaseScrollLock).w	| 030090
 	clr.b	0x79(a6)	| 030094
 	move.l	#loc_03009E,(a6)	| 030098
 loc_03009E:
@@ -44928,7 +44932,7 @@ loc_03029E:
 loc_030304:
 	tst.w	0xBC(a6)	| 030304
 	bne.w	loc_03031C	| 030308
-	tst.w	(ram_100B3C-A5_BASE,a5)	| 03030C
+	tst.w	(SCROLL_LOCKS-A5_BASE,a5)	| 03030C
 	bne.w	loc_030372	| 030310
 	tst.w	(ram_1001CC-A5_BASE,a5)	| 030314
 	bne.w	loc_030372	| 030318
