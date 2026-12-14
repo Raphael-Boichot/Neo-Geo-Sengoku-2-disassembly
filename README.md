@@ -20,3 +20,18 @@ memory card](docs/aes.md), [debug switches and the hidden object viewer](docs/hi
 | P ROM (`040-p1.p1`) | done (`make check`) | partial: data typed by reader in the ROM map, not yet in the source | partial: trace complete (0<!--f:unresolved--> unresolved jumps), 24,705<!--f:covered--> addresses run in 16<!--f:coverage_runs--> MAME runs: whole game to the ending, AES menus, VS, card | L3 partial: 155<!--f:rom_names--> routines named; L4 partial: 66<!--f:ram_names--> RAM names, object layout ([docs/objects.md](docs/objects.md)) |
 | M1, S1, C, V | not started | not started | sound commands mapped by playing | not started |
 | NGCD files | extracted, `.SPR` tiles mapped | not started | `neocdz` boots the game | not started |
+
+### Levels by version (2026-12-14)
+
+The MVS cartridge and the AES home system run the same P ROM (the BIOS mode flag selects the AES
+paths: level select, limited continues, memory card), so they share one column.
+
+| Level | MVS / AES cartridge (P ROM `040-p1.p1`) | NGCD (`P040.PRG` and files) |
+|---|---|---|
+| L0 identical rebuild | done: `make check` gives the ROM's SHA-1 | not started (files extracted from track 1) |
+| L1 every byte typed | partial: data typed by reader in the ROM map, not yet in the source | not started |
+| L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 24,705<!--f:covered--> addresses run in 16<!--f:coverage_runs--> MAME runs (whole game to the ending, AES menus, VS, card) | not started (`neocdz` boots the game in MAME) |
+| L3 names | partial: 155<!--f:rom_names--> routines named, tagged C / I / ? | not started (names to carry over from MVS by trace alignment) |
+| L4 RAM names applied | partial: 66<!--f:ram_names--> RAM names, object block layout | not started |
+| L5 editable tree | not started (single `src/p1.s`) | not started |
+| L6 understanding | partial: hidden content (area select, VS, ending variants by form), sound command map, characters, screen flow | not started |
