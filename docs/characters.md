@@ -43,7 +43,7 @@ Contact sheet of every code: [Character_codes.png](Character_codes.png).
 | `$15` | - | blue spirit lantern | - | ![](characters/15_Blue_spirit_lantern.png) |
 | `$16` | Crow Tengu God (21) | warrior with a red mane and a spear | - | ![](characters/16_Crow_Tengu_God.png) |
 | `$17` | Crow Tengu God (21) | warrior with a red mane | - | ![](characters/17_Crow_Tengu_God.png) |
-| `$18` | - | pieces of other sprites drawn as unrelated 16x16 blocks: the area 2 soldier and the monks of the start or end of the game (owner, 2026-12-14, from the viewer pictures); no object took this code in the ACTWATCH runs: likely a broken or unused entry (I) | - | ![](characters/18_Swarm_of_small_figures.png) |
+| `$18` | - | pieces of other sprites drawn as unrelated 16x16 blocks: the area 2 soldier and the monks of the start or end of the game (owner, 2026-12-14, from the viewer pictures); no object took this code in the ACTWATCH runs. Owner verdict: "broken entry targetting unrelated tiles" | - | ![](characters/18_Swarm_of_small_figures.png) |
 | `$19` | Dragon (20) | orange dragon head | 12 (`$012AFA`-`$02B44C`), 7 run | ![](characters/19_Dragon.png) |
 | `$1A` | Yoshitsune (19) | purple armoured warrior | 4 (`$026914`-`$027952`), 0 run | ![](characters/1A_Yoshitsune.png) |
 | `$1B` | Soldier (29) | green soldier | 4 (`$01918A`-`$01929E`), 0 run | ![](characters/1B_Soldier.png) |
