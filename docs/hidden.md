@@ -83,8 +83,14 @@ branch in `StaffRoll_End` (C, code read and forced run):
 - `StaffRoll_End` (`$00A294`) tests bit 1: if set, `EndMonks_Spawn` (`$00A2BC`) adds two objects
   (`EndMonks_Obj54` / `EndMonks_Obj53`, sub-actions `$54` / `$53`, X `$38`, Y `$E0`) that draw the
   row of monks under END.
-- `StaffRoll_Start` tests bit 0: if set, the staff roll takes another path (`loc_00A136`, not yet
-  looked at).
+- `StaffRoll_Start` tests bit 0: if set, `StaffRoll_StartBlossoms` (`$00A136`) draws the staff roll
+  over a dark sky with falling cherry blossoms (background pictures `$76` / `$77`) instead of the
+  scrolling green field (pictures `$95` / `$92`). Same text, same length (3,333 frames from
+  `StaffRoll_Start` to END in both forced runs). Picture: top row bit 0 clear, bottom row bit 0 set,
+  `docs/screens/StaffRoll_variants.png`.
+
+So both bits give an ending variant: an odd sum of forms (1 or 3) gives the blossom staff roll, a sum
+of 2 or 3 gives the monks. A sum of 3 (for one player: finish as Kirimaru) gives both.
 - `End_Fade` ends on any button press, so a player (or a bot) who presses a button right after END
   sees the monks for about one second only.
 
@@ -95,3 +101,5 @@ saved state in the staff roll, no input) shows them: `docs/screens/Ending_monks.
 forms are read is C; that the owner's "monks" are these objects is I (picture match).
 
 ![Monks under END](screens/Ending_monks.png)
+
+![Staff roll, bit 0 clear (top) and set (bottom)](screens/StaffRoll_variants.png)

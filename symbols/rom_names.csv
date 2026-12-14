@@ -134,3 +134,4 @@ addr,name,tag,note
 00A2BC,EndMonks_Spawn,C,"bit 1 of ENDING_FORMS: two objects, the row of monks under END; forced run"
 00A378,EndMonks_Obj53,C,"monk row object, sub-action $53"
 00A380,EndMonks_Obj54,C,"monk row object, sub-action $54"
+00A136,StaffRoll_StartBlossoms,C,"bit 0 of ENDING_FORMS: staff roll over cherry blossoms (pictures $76/$77); forced run"

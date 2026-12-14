@@ -11380,7 +11380,7 @@ loc_009F9E:
 StaffRoll_Start:
 	ori.b	#0x80,(DISPLAY_FLAGS-A5_BASE,a5)	| 009FBE
 	btst.b	#0x0,(ram_10E1D1-A5_BASE,a5)	| 009FC4
-	bne.w	loc_00A136	| 009FCA
+	bne.w	StaffRoll_StartBlossoms	| 009FCA
 	move.b	#0x0,(ram_100282-A5_BASE,a5)	| 009FCE
 	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 009FD4
 	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 009FDA
@@ -11467,7 +11467,8 @@ loc_00A124:
 	move.w	(a7)+,d7	| 00A12E
 	dbra	d7,loc_00A124	| 00A130
 	rts	| 00A134
-loc_00A136:
+| StaffRoll_StartBlossoms [C] bit 0 of ENDING_FORMS: staff roll over cherry blossoms (pictures $76/$77); forced run
+StaffRoll_StartBlossoms:
 	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 00A136
 	jsr	(sub_0353DE).l	| 00A13C
 	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 00A142
