@@ -299,7 +299,7 @@ emu.register_frame_done(function()
     return
   end
   if mode == "try_start" then
-    k = k + 1; cur = plan(); t = 0; mode = "try"
+    k = k + 1; cur = plan(); t = 0; mode = "try"; try_area = sp:read_u16(0x1001F6)
     if two and plan2 then local q = plan2(); for i = 1, seg do cur[i] = cur[i] | (q[i] << 10) end end
   end
   if mode == "try" then
@@ -313,6 +313,9 @@ emu.register_frame_done(function()
     if AIRHIT and wants[1] then local m = airhit_keys(t); if m then cur[t] = (cur[t] & ~0xFF) | m; AIRHITS = (AIRHITS or 0) + 1 end end
     if not wants[1] then cur[t] = cur[t] & ~0xFF; masked = masked + 1 end              -- waiting scene
     if not wants[2] then cur[t] = cur[t] & ~(0xFF << 10) end
+    -- the area changed inside this try: no key until the segment ends (then REST), so the scenes
+    -- between areas are not skipped (any button skips the cutscene at $0098C2, C in MAME)
+    if sp:read_u16(0x1001F6) ~= try_area then cur[t] = 0 end
     set_keys(cur[t])
     if t >= seg then
       local fit = fitness()

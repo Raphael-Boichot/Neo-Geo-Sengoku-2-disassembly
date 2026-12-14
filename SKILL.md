@@ -134,6 +134,16 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   word also fires on the 68000 opcode fetch, so the tap callback can read `cpu.state["D0"]` etc. and
   take a snapshot a few frames later (`BgLayer_LoadPicture`, docs/screens.md). Upgrade the tag to C
   only after the picture matches.
+- In such a tap `CURPC` is not the tapped address yet (prefetch): test nothing on it, the fetch of
+  that word is the only read anyway (tools/mame_bglog.lua).
+- **Tile labels in a driver script:** the game writes the sprites of a new step in the same frame as
+  the step change, before the driver's `frame_done` runs: label the tiles of a frame at its end
+  (`TILE_FLUSH()` in tools/mame_tiles.lua), or every group gets the next step's tiles. A forced
+  viewer pass over pictures must move the viewer's own character off screen.
+- **Cutscenes are skipped by any button** (`$0098C2`, before the fourth area): a search bot whose
+  tries press keys skips them inside a try, before any rest that starts at the segment end. Zero the
+  keys from the frame AREA changes (tools/mame_bot_search.lua). Areas count from 0: "Fourth Area" is
+  AREA 3, AREA 4 is the ending.
 
 ## Discipline
 
