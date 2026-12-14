@@ -297,7 +297,7 @@ loc_0011E4:
 	clr.b	0x8D(a6)	| 0011EE
 	move.w	#0x7,(REG_IRQACK).l	| 0011F2
 loc_0011FA:
-	jsr	(sub_002300).w	| 0011FA
+	jsr	(Fix_Clear).w	| 0011FA
 	jsr	(sub_002340).w	| 0011FE
 	move.b	#0x1,(ram_100193-A5_BASE,a5)	| 001202
 loc_001208:
@@ -1476,7 +1476,8 @@ dat_001FC3:
 	dc.b	0xFF,0x70,0x78,0x03
 	.ascii	" MUSIC STOP  "
 	dc.b	0xFF,0xFF
-sub_00203C:
+| VRAM_Fill [C] d0+1 VRAM words from address d2 set to d1 (address and data as one long to REG_VRAMADDR, +1 each)
+VRAM_Fill:
 	lea.l	(REG_VRAMADDR).l,a0	| 00203C
 	swap	d2	| 002042
 	move.w	d1,d2	| 002044
@@ -1720,18 +1721,20 @@ dat_0022C0:
 	dc.b	0x0E,0x6A,0x0E,0x6B,0x0E,0x6C,0x0E,0x6D,0x0E,0x6E,0x0E,0x6F,0x0E,0x70,0x0E,0x71
 	dc.b	0x0E,0x72,0x0E,0x6F,0x0E,0x73,0x0E,0x74,0x03,0x20,0x03,0x20,0x03,0x20,0x03,0x20
 	dc.b	0x03,0x20,0x03,0x20,0x03,0x20,0x03,0x20,0x03,0x20,0x03,0x20,0x03,0x20,0x03,0x20
-sub_002300:
+| Fix_Clear [C] whole fix map ($7000-$77FF) set to tile $320, then Fix_MaskBorders
+Fix_Clear:
 	move.w	#0x320,d1	| 002300
 	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 002304
 	move.w	#0x7000,d2	| 002308
 	move.w	#0x7FF,d0	| 00230C
-	bsr.w	sub_00203C	| 002310
+	bsr.w	VRAM_Fill	| 002310
 loc_002314:
-	bsr.w	sub_00231E	| 002314
+	bsr.w	Fix_MaskBorders	| 002314
 loc_002318:
 	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 002318
 	rts	| 00231C
-sub_00231E:
+| Fix_MaskBorders [C] fix rows at $7000 and $701E (top and bottom of every column) set to $5020 through sub_002056
+Fix_MaskBorders:
 	move.w	#0x7000,d2	| 00231E
 	moveq	#0x27,d0	| 002322
 	moveq	#0x1,d1	| 002324
@@ -1749,17 +1752,17 @@ sub_002340:
 	move.w	#0x54,d2	| 002344
 	move.w	#0x17B,d0	| 002348
 	move.w	#0x0,d1	| 00234C
-	bsr.w	sub_00203C	| 002350
+	bsr.w	VRAM_Fill	| 002350
 	move.w	#0x40,d2	| 002354
 loc_002358:
 	move.w	#0x5EFF,d0	| 002358
 	move.w	#0x0,d1	| 00235C
-	bsr.w	sub_00203C	| 002360
+	bsr.w	VRAM_Fill	| 002360
 	move.w	#0x8000,d2	| 002364
 	move.w	#0x17B,d0	| 002368
 loc_00236C:
 	move.w	#0xFFF,d1	| 00236C
-	bsr.w	sub_00203C	| 002370
+	bsr.w	VRAM_Fill	| 002370
 	move.l	#0x8400C800,(REG_VRAMADDR).l	| 002374
 	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 00237E
 	rts	| 002382
@@ -4630,7 +4633,8 @@ loc_00458C:
 	beq.b	BgLayer_LoadPicture	| 004592
 	addi.w	#0x20,d2	| 004594
 	bra.b	BgLayer_LoadPicture	| 004598
-sub_00459A:
+| BgLayer_LoadNextPicture [I] picture number from the list +$74 of layer a1 at index +$54, then BgLayer_LoadPicture (d2 = 0 or $20 by index parity)
+BgLayer_LoadNextPicture:
 	moveq	#0x14,d1	| 00459A
 sub_00459C:
 	movea.l	0x74(a1),a0	| 00459C
@@ -7532,7 +7536,8 @@ loc_0066E0:
 loc_0066E4:
 	move.b	(a4),d0	| 0066E4
 	bra.w	loc_006686	| 0066E6
-sub_0066EA:
+| Obj_ClampXToCamera [C] keeps X (d0, 16.16) between CAMERA_X+($100A9C) and CAMERA_X+($100A9E); X twin of Obj_ClampYToCamera
+Obj_ClampXToCamera:
 	swap	d0	| 0066EA
 	swap	d1	| 0066EC
 	moveq	#0x0,d2	| 0066EE
@@ -7784,7 +7789,7 @@ PlayerFormRun:
 	dc.l	Player_CrowTenguGod
 	dc.l	Player_Kirimaru
 loc_006AA2:
-	bsr.w	sub_0066EA	| 006AA2
+	bsr.w	Obj_ClampXToCamera	| 006AA2
 	clr.b	(a4)	| 006AA6
 	clr.b	0x1(a4)	| 006AA8
 	clr.b	0x2(a4)	| 006AAC
@@ -7930,7 +7935,7 @@ loc_006C78:
 	andi.b	#0xFE,0x22(a6)	| 006CCE
 	addq.w	#0x1,0x50(a6)	| 006CD4
 	move.l	0x50(a6),d0	| 006CD8
-	jsr	(sub_0066EA,pc)	| 006CDC
+	jsr	(Obj_ClampXToCamera,pc)	| 006CDC
 	move.l	d0,0x50(a6)	| 006CE0
 	jsr	(Anim_SetAction).w	| 006CE4
 	jsr	(Anim_FrameOfAction).w	| 006CE8
@@ -8715,7 +8720,7 @@ loc_00770A:
 loc_00770E:
 	move.w	#0x2000,d0	| 00770E
 	lea.l	(loc_00779C,pc),a0	| 007712
-	bsr.w	sub_007844	| 007716
+	bsr.w	Task_SpawnChild	| 007716
 	move.l	0x50(a6),0xB8(a1)	| 00771A
 	move.l	0x54(a6),0xBC(a1)	| 007720
 	move.l	0x94(a6),0x94(a1)	| 007726
@@ -8775,7 +8780,7 @@ loc_0077E4:
 	asr.l	#0x2,d1	| 0077F0
 	add.l	0xBC(a6),d1	| 0077F2
 	move.l	d0,0x50(a6)	| 0077F6
-	jsr	(sub_0066EA,pc)	| 0077FA
+	jsr	(Obj_ClampXToCamera,pc)	| 0077FA
 	move.l	d1,0x54(a6)	| 0077FE
 	jsr	(sub_0057CE).w	| 007802
 	move.w	a6,-(a7)	| 007806
@@ -8796,7 +8801,8 @@ loc_007830:
 	move.l	0xEA(a6),(a6)	| 007834
 	move.l	#loc_007830,0xEA(a6)	| 007838
 	bra.w	loc_0077D4	| 007840
-sub_007844:
+| Task_SpawnChild [C] Task_Spawn, then the child copies the player index +$8D and gets +$8F = $FF
+Task_SpawnChild:
 	jsr	(Task_Spawn).w	| 007844
 	move.b	0x8D(a6),0x8D(a1)	| 007848
 	move.b	#0xFF,0x8F(a1)	| 00784E
@@ -9004,7 +9010,7 @@ DemoArea_Init:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007A72
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007A78
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007A7E
-	jsr	(sub_002300).w	| 007A84
+	jsr	(Fix_Clear).w	| 007A84
 	jsr	(sub_002340).w	| 007A88
 	move.l	#DemoArea_Show,0xC(a6)	| 007A8C
 	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 007A94
@@ -9044,7 +9050,7 @@ Area_Init:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007B20
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007B26
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007B2C
-	jsr	(sub_002300).w	| 007B32
+	jsr	(Fix_Clear).w	| 007B32
 	jsr	(sub_002340).w	| 007B36
 	move.l	#Area_Show,0xC(a6)	| 007B3A
 	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 007B42
@@ -9123,13 +9129,13 @@ DemoStage6_Setup:
 	move.b	#0x20,d1	| 007C84
 	move.w	#0x9,d2	| 007C88
 	jsr	(BgLayer_Init).w	| 007C8C
-	jsr	(sub_00459A).w	| 007C90
+	jsr	(BgLayer_LoadNextPicture).w	| 007C90
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 007C94
 	move.w	#0x40,d0	| 007C98
 	move.b	#0x20,d1	| 007C9C
 	move.w	#0xA,d2	| 007CA0
 	jsr	(BgLayer_Init).w	| 007CA4
-	jsr	(sub_00459A).w	| 007CA8
+	jsr	(BgLayer_LoadNextPicture).w	| 007CA8
 	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 007CAC
 	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 007CB2
 	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 007CB8
@@ -9172,13 +9178,13 @@ DemoStage7_Setup:
 	move.b	#0x20,d1	| 007D80
 	move.w	#0xB,d2	| 007D84
 	jsr	(BgLayer_Init).w	| 007D88
-	jsr	(sub_00459A).w	| 007D8C
+	jsr	(BgLayer_LoadNextPicture).w	| 007D8C
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 007D90
 	move.w	#0x40,d0	| 007D94
 	move.b	#0x20,d1	| 007D98
 	move.w	#0xC,d2	| 007D9C
 	jsr	(BgLayer_Init).w	| 007DA0
-	jsr	(sub_00459A).w	| 007DA4
+	jsr	(BgLayer_LoadNextPicture).w	| 007DA4
 	move.w	#0xE667,0x5C(a1)	| 007DA8
 	move.w	#0x0,0x60(a1)	| 007DAE
 	move.b	#0x52,(ram_10AEDF-A5_BASE,a5)	| 007DB4
@@ -9248,13 +9254,13 @@ Area_FirstStart2:
 	move.w	#0x0,d2	| 007EF8
 	jsr	(BgLayer_Init).w	| 007EFC
 loc_007F00:
-	jsr	(sub_00459A).w	| 007F00
+	jsr	(BgLayer_LoadNextPicture).w	| 007F00
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 007F04
 	move.w	#0x40,d0	| 007F08
 	move.b	#0x20,d1	| 007F0C
 	move.w	#0x1,d2	| 007F10
 	jsr	(BgLayer_Init).w	| 007F14
-	jsr	(sub_00459A).w	| 007F18
+	jsr	(BgLayer_LoadNextPicture).w	| 007F18
 	jsr	(sub_008AFA,pc)	| 007F1C
 	nop	| 007F20
 	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 007F22
@@ -9295,14 +9301,14 @@ Area2_Setup:
 	move.b	#0x20,d1	| 007FE0
 	move.w	#0x3,d2	| 007FE4
 	jsr	(BgLayer_Init).w	| 007FE8
-	jsr	(sub_00459A).w	| 007FEC
+	jsr	(BgLayer_LoadNextPicture).w	| 007FEC
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 007FF0
 	move.w	#0x40,d0	| 007FF4
 	move.b	#0x20,d1	| 007FF8
 	move.w	#0x4,d2	| 007FFC
 loc_008000:
 	jsr	(BgLayer_Init).w	| 008000
-	jsr	(sub_00459A).w	| 008004
+	jsr	(BgLayer_LoadNextPicture).w	| 008004
 loc_008008:
 	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 008008
 loc_00800E:
@@ -9356,14 +9362,14 @@ loc_0080E0:
 	move.w	#0xB,d2	| 0080EC
 	jsr	(BgLayer_Init).w	| 0080F0
 loc_0080F4:
-	jsr	(sub_00459A).w	| 0080F4
+	jsr	(BgLayer_LoadNextPicture).w	| 0080F4
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 0080F8
 	move.w	#0x40,d0	| 0080FC
 	move.b	#0x20,d1	| 008100
 loc_008104:
 	move.w	#0xC,d2	| 008104
 	jsr	(BgLayer_Init).w	| 008108
-	jsr	(sub_00459A).w	| 00810C
+	jsr	(BgLayer_LoadNextPicture).w	| 00810C
 	move.w	#0xE667,0x5C(a1)	| 008110
 	move.w	#0x0,0x60(a1)	| 008116
 	move.b	#0x52,(ram_10AEDF-A5_BASE,a5)	| 00811C
@@ -9427,13 +9433,13 @@ loc_0081EA:
 	move.b	#0x20,d1	| 008226
 	move.w	#0x16,d2	| 00822A
 	jsr	(BgLayer_Init).w	| 00822E
-	jsr	(sub_00459A).w	| 008232
+	jsr	(BgLayer_LoadNextPicture).w	| 008232
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 008236
 	move.w	#0x40,d0	| 00823A
 	move.b	#0x20,d1	| 00823E
 	move.w	#0x17,d2	| 008242
 	jsr	(BgLayer_Init).w	| 008246
-	jsr	(sub_00459A).w	| 00824A
+	jsr	(BgLayer_LoadNextPicture).w	| 00824A
 	lea.l	(BG_LAYER_2-A5_BASE,a5),a1	| 00824E
 	move.w	#0x2040,d0	| 008252
 	move.b	#0x20,d1	| 008256
@@ -9766,7 +9772,7 @@ GameOver_Init:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 00874C
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 008752
 	clr.b	(ram_100282-A5_BASE,a5)	| 008758
-	jsr	(sub_002300).w	| 00875C
+	jsr	(Fix_Clear).w	| 00875C
 	jsr	(sub_002340).w	| 008760
 	jsr	(sub_00609A).l	| 008764
 	tst.b	(CARD_PRESENT-A5_BASE,a5)	| 00876A
@@ -9779,7 +9785,7 @@ GameOver_Init:
 	move.l	#loc_0314BA,(FRAME_ROUTINE-A5_BASE,a5)	| 008786
 	rts	| 00878E
 loc_008790:
-	jsr	(sub_002300).w	| 008790
+	jsr	(Fix_Clear).w	| 008790
 	tst.w	0xB0(a6)	| 008794
 	beq.b	loc_0087A4	| 008798
 	move.l	a6,-(a7)	| 00879A
@@ -10082,7 +10088,7 @@ GameStart_Init:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 008B86
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 008B8C
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 008B92
-	jsr	(sub_002300).w	| 008B98
+	jsr	(Fix_Clear).w	| 008B98
 	jsr	(sub_002340).w	| 008B9C
 	move.l	#GameStart_Show,0xC(a6)	| 008BA0
 	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 008BA8
@@ -10244,7 +10250,7 @@ loc_008E20:
 	move.w	#0x34,d1	| 008E36
 	move.w	(a4),d2	| 008E3A
 	jsr	(BgLayer_Init).w	| 008E3C
-	jsr	(sub_00459A).w	| 008E40
+	jsr	(BgLayer_LoadNextPicture).w	| 008E40
 	move.b	#0x86,(ram_10AEDF-A5_BASE,a5)	| 008E44
 	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 008E4A
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 008E52
@@ -10252,7 +10258,7 @@ loc_008E20:
 	move.w	#0x14,d1	| 008E5A
 	move.w	0x2(a4),d2	| 008E5E
 	jsr	(BgLayer_Init).w	| 008E62
-	jsr	(sub_00459A).w	| 008E66
+	jsr	(BgLayer_LoadNextPicture).w	| 008E66
 	clr.b	(ram_10AFDF-A5_BASE,a5)	| 008E6A
 	move.l	#loc_0043EE,(BG_LAYER_1-A5_BASE,a5)	| 008E6E
 	lea.l	(BG_LAYER_2-A5_BASE,a5),a1	| 008E76
@@ -10579,7 +10585,7 @@ loc_0093AC:
 loc_0093D2:
 	movea.l	0x94(a6),a0	| 0093D2
 	move.b	#0xFF,0x14(a0)	| 0093D6
-	jsr	(sub_002300).w	| 0093DC
+	jsr	(Fix_Clear).w	| 0093DC
 	jmp	(Task_Kill).w	| 0093E0
 loc_0093E4:
 	rts	| 0093E4
@@ -10627,7 +10633,7 @@ loc_009462:
 	bne.b	loc_00947A	| 009466
 	movea.l	0x94(a6),a0	| 009468
 	move.b	#0xFF,0x14(a0)	| 00946C
-	jsr	(sub_002300).w	| 009472
+	jsr	(Fix_Clear).w	| 009472
 	jmp	(Task_Kill).w	| 009476
 loc_00947A:
 	rts	| 00947A
@@ -11330,7 +11336,7 @@ StaffRoll_Init:
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 009ECA
 loc_009ED0:
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 009ED0
-	jsr	(sub_002300).w	| 009ED6
+	jsr	(Fix_Clear).w	| 009ED6
 	jsr	(sub_002340).w	| 009EDA
 	move.l	#StaffRoll_Show,0xC(a6)	| 009EDE
 	move.l	#Fade_Fast,(FRAME_ROUTINE-A5_BASE,a5)	| 009EE6
@@ -11983,7 +11989,7 @@ loc_00AD74:
 loc_00AD8C:
 	add.l	0x50(a6),d0	| 00AD8C
 	add.l	0x54(a6),d1	| 00AD90
-	jsr	(sub_0066EA,pc)	| 00AD94
+	jsr	(Obj_ClampXToCamera,pc)	| 00AD94
 	move.l	d0,0x50(a6)	| 00AD98
 loc_00AD9C:
 	move.l	d1,0x54(a6)	| 00AD9C
@@ -12009,7 +12015,7 @@ loc_00ADD8:
 	rts	| 00ADE0
 loc_00ADE2:
 	move.w	#0x1300,d0	| 00ADE2
-	jsr	(sub_007844).w	| 00ADE6
+	jsr	(Task_SpawnChild).w	| 00ADE6
 	move.l	a6,0x94(a1)	| 00ADEA
 	rts	| 00ADEE
 loc_00ADF0:
@@ -12101,7 +12107,7 @@ loc_00AF10:
 	clr.b	0x79(a6)	| 00AF1A
 	move.w	#0x1300,d0	| 00AF1E
 	lea.l	(loc_00B6FA,pc),a0	| 00AF22
-	jsr	(sub_007844).w	| 00AF26
+	jsr	(Task_SpawnChild).w	| 00AF26
 	move.l	a6,0x94(a1)	| 00AF2A
 	move.l	#loc_00AF34,(a6)	| 00AF2E
 loc_00AF34:
@@ -12189,7 +12195,7 @@ loc_00B054:
 	move.l	0x5C(a6),d0	| 00B054
 	add.l	0x50(a6),d0	| 00B058
 loc_00B05C:
-	jsr	(sub_0066EA,pc)	| 00B05C
+	jsr	(Obj_ClampXToCamera,pc)	| 00B05C
 	move.l	d0,0x50(a6)	| 00B060
 	jsr	(Obj_ApplyGravity).w	| 00B064
 	bne.w	loc_00ADA0	| 00B068
@@ -12215,7 +12221,7 @@ loc_00B098:
 loc_00B09C:
 	move.l	0x5C(a6),d0	| 00B09C
 	add.l	0x50(a6),d0	| 00B0A0
-	jsr	(sub_0066EA,pc)	| 00B0A4
+	jsr	(Obj_ClampXToCamera,pc)	| 00B0A4
 loc_00B0A8:
 	move.l	d0,0x50(a6)	| 00B0A8
 	jsr	(Obj_ApplyGravity).w	| 00B0AC
@@ -12429,7 +12435,7 @@ loc_00B368:
 	move.w	#0x1300,d0	| 00B374
 loc_00B378:
 	lea.l	(loc_00769C).l,a0	| 00B378
-	jsr	(sub_007844).w	| 00B37E
+	jsr	(Task_SpawnChild).w	| 00B37E
 loc_00B382:
 	move.l	a6,0x94(a1)	| 00B382
 	move.l	a1,0x98(a6)	| 00B386
@@ -12481,7 +12487,7 @@ loc_00B41C:
 loc_00B41E:
 	add.w	d1,d0	| 00B41E
 	swap	d0	| 00B420
-	jsr	(sub_0066EA,pc)	| 00B422
+	jsr	(Obj_ClampXToCamera,pc)	| 00B422
 loc_00B426:
 	move.l	d0,0x50(a6)	| 00B426
 	tst.w	d4	| 00B42A
@@ -12559,7 +12565,7 @@ loc_00B556:
 	jsr	(Math_MulFixed).w	| 00B55E
 	move.l	d0,0x5C(a6)	| 00B562
 	add.l	0x50(a6),d0	| 00B566
-	jsr	(sub_0066EA,pc)	| 00B56A
+	jsr	(Obj_ClampXToCamera,pc)	| 00B56A
 	move.l	d0,0x50(a6)	| 00B56E
 	tst.b	0x7A(a6)	| 00B572
 	bne.w	loc_00ADA0	| 00B576
@@ -12601,7 +12607,7 @@ loc_00B5EA:
 loc_00B5FE:
 	move.l	0x5C(a6),d0	| 00B5FE
 	add.l	0x50(a6),d0	| 00B602
-	jsr	(sub_0066EA,pc)	| 00B606
+	jsr	(Obj_ClampXToCamera,pc)	| 00B606
 loc_00B60A:
 	move.l	d0,0x50(a6)	| 00B60A
 	jsr	(Obj_ApplyGravity).w	| 00B60E
@@ -12656,7 +12662,7 @@ loc_00B69A:
 	move.l	a0,0x3C(a6)	| 00B6A6
 loc_00B6AA:
 	jsr	(Obj_UpdateScreenPos).w	| 00B6AA
-	jsr	(sub_010D98).l	| 00B6AE
+	jsr	(Obj_KillIfOffscreen).l	| 00B6AE
 loc_00B6B4:
 	move.w	0x54(a6),0xA(a6)	| 00B6B4
 	jsr	(sub_0057CE).w	| 00B6BA
@@ -12697,26 +12703,26 @@ loc_00B714:
 	move.w	#0x1300,d0	| 00B738
 	lea.l	(loc_00B8DC,pc),a0	| 00B73C
 loc_00B740:
-	jsr	(sub_007844).w	| 00B740
+	jsr	(Task_SpawnChild).w	| 00B740
 	move.l	a6,0x94(a1)	| 00B744
 	move.w	#0xFFF8,0x5C(a1)	| 00B748
 	move.b	#0x1,0x22(a1)	| 00B74E
 	move.w	#0x1300,d0	| 00B754
 	lea.l	(loc_00B8DC,pc),a0	| 00B758
-	jsr	(sub_007844).w	| 00B75C
+	jsr	(Task_SpawnChild).w	| 00B75C
 	move.l	a6,0x94(a1)	| 00B760
 	move.w	#0x8,0x5C(a1)	| 00B764
 	jmp	(Task_Kill).w	| 00B76A
 loc_00B76E:
 	move.w	#0x1300,d0	| 00B76E
 	lea.l	(loc_00B7CE,pc),a0	| 00B772
-	jsr	(sub_007844).w	| 00B776
+	jsr	(Task_SpawnChild).w	| 00B776
 	move.l	a6,0x94(a1)	| 00B77A
 	move.w	#0x0,0x84(a1)	| 00B77E
 loc_00B784:
 	move.w	#0x1300,d0	| 00B784
 	lea.l	(loc_00B7CE,pc),a0	| 00B788
-	jsr	(sub_007844).w	| 00B78C
+	jsr	(Task_SpawnChild).w	| 00B78C
 	move.l	a6,0x94(a1)	| 00B790
 loc_00B794:
 	move.w	#0x80,0x84(a1)	| 00B794
@@ -12731,7 +12737,7 @@ loc_00B7B0:
 	move.w	0x5C(a6),d0	| 00B7B0
 	add.w	d0,0x50(a6)	| 00B7B4
 	jsr	(Obj_UpdateScreenPos).w	| 00B7B8
-	jsr	(sub_010D98).l	| 00B7BC
+	jsr	(Obj_KillIfOffscreen).l	| 00B7BC
 	bmi.b	loc_00B7C6	| 00B7C2
 	rts	| 00B7C4
 loc_00B7C6:
@@ -12782,7 +12788,7 @@ loc_00B86C:
 	jsr	(Anim_FrameOfAction).w	| 00B86C
 	move.l	a0,0x3C(a6)	| 00B870
 	jsr	(Obj_UpdateScreenPos).w	| 00B874
-	jsr	(sub_010D98).l	| 00B878
+	jsr	(Obj_KillIfOffscreen).l	| 00B878
 	move.w	0x54(a6),0xA(a6)	| 00B87E
 	jsr	(sub_0057CE).w	| 00B884
 	jmp	(DrawList_Add).w	| 00B888
@@ -12877,7 +12883,7 @@ loc_00B9B8:
 	move.l	a0,0x3C(a6)	| 00B9B8
 	jsr	(Obj_UpdateScreenPos).w	| 00B9BC
 loc_00B9C0:
-	jsr	(sub_010D98).l	| 00B9C0
+	jsr	(Obj_KillIfOffscreen).l	| 00B9C0
 loc_00B9C6:
 	move.w	0x54(a6),0xA(a6)	| 00B9C6
 	jsr	(sub_0057CE).w	| 00B9CC
@@ -12956,7 +12962,7 @@ loc_00BAAC:
 	bvs.w	loc_00BB9A	| 00BAC0
 	move.w	#0x0,0x74(a6)	| 00BAC4
 	add.l	0x50(a6),d0	| 00BACA
-	jsr	(sub_0066EA,pc)	| 00BACE
+	jsr	(Obj_ClampXToCamera,pc)	| 00BACE
 	move.l	d0,0x50(a6)	| 00BAD2
 loc_00BAD6:
 	jsr	(Anim_SetAction).w	| 00BAD6
@@ -12978,7 +12984,7 @@ loc_00BB12:
 	jsr	(Table_ByteOfNibble).w	| 00BB12
 	move.l	d0,0x5C(a6)	| 00BB16
 	add.l	0x50(a6),d0	| 00BB1A
-	jsr	(sub_0066EA,pc)	| 00BB1E
+	jsr	(Obj_ClampXToCamera,pc)	| 00BB1E
 	tst.b	0x79(a6)	| 00BB22
 	bmi.b	loc_00BB44	| 00BB26
 	move.l	d0,0x50(a6)	| 00BB28
@@ -13066,7 +13072,7 @@ loc_00BC20:
 	jsr	(Table_ByteOfNibble).w	| 00BC22
 	move.l	d0,0x5C(a6)	| 00BC26
 	add.l	0x50(a6),d0	| 00BC2A
-	jsr	(sub_0066EA,pc)	| 00BC2E
+	jsr	(Obj_ClampXToCamera,pc)	| 00BC2E
 	move.l	d0,0x50(a6)	| 00BC32
 	bra.w	loc_00BAD6	| 00BC36
 loc_00BC3A:
@@ -13292,7 +13298,7 @@ loc_00BF2C:
 	add.l	0x50(a6),d0	| 00BF2C
 	add.l	0x54(a6),d1	| 00BF30
 loc_00BF34:
-	jsr	(sub_0066EA,pc)	| 00BF34
+	jsr	(Obj_ClampXToCamera,pc)	| 00BF34
 loc_00BF38:
 	move.l	d0,0x50(a6)	| 00BF38
 	move.l	d1,0x54(a6)	| 00BF3C
@@ -13418,7 +13424,7 @@ loc_00C0F0:
 	clr.b	0x79(a6)	| 00C0FA
 	move.w	#0x1300,d0	| 00C0FE
 	lea.l	(loc_00C818,pc),a0	| 00C102
-	jsr	(sub_007844).w	| 00C106
+	jsr	(Task_SpawnChild).w	| 00C106
 	move.l	a6,0x94(a1)	| 00C10A
 	move.l	#loc_00C114,(a6)	| 00C10E
 loc_00C114:
@@ -13441,7 +13447,7 @@ loc_00C14C:
 	clr.b	0x79(a6)	| 00C156
 	move.w	#0x1300,d0	| 00C15A
 	lea.l	(loc_00C818,pc),a0	| 00C15E
-	jsr	(sub_007844).w	| 00C162
+	jsr	(Task_SpawnChild).w	| 00C162
 	move.l	a6,0x94(a1)	| 00C166
 	move.l	#loc_00C170,(a6)	| 00C16A
 loc_00C170:
@@ -13573,7 +13579,7 @@ loc_00C328:
 loc_00C330:
 	move.l	0x5C(a6),d0	| 00C330
 	add.l	0x50(a6),d0	| 00C334
-	jsr	(sub_0066EA,pc)	| 00C338
+	jsr	(Obj_ClampXToCamera,pc)	| 00C338
 	move.l	d0,0x50(a6)	| 00C33C
 	jsr	(Obj_ApplyGravity).w	| 00C340
 	bne.b	loc_00C352	| 00C344
@@ -13606,7 +13612,7 @@ loc_00C38E:
 loc_00C3A8:
 	move.l	0x5C(a6),d0	| 00C3A8
 	add.l	0x50(a6),d0	| 00C3AC
-	jsr	(sub_0066EA,pc)	| 00C3B0
+	jsr	(Obj_ClampXToCamera,pc)	| 00C3B0
 	move.l	d0,0x50(a6)	| 00C3B4
 	jsr	(Obj_ApplyGravity).w	| 00C3B8
 	bne.w	loc_00BF40	| 00C3BC
@@ -13652,7 +13658,7 @@ loc_00C426:
 loc_00C44C:
 	add.w	d1,d0	| 00C44C
 	swap	d0	| 00C44E
-	jsr	(sub_0066EA,pc)	| 00C450
+	jsr	(Obj_ClampXToCamera,pc)	| 00C450
 	move.l	d0,0x50(a6)	| 00C454
 	tst.w	d4	| 00C458
 	bra.w	loc_00BF44	| 00C45A
@@ -13685,7 +13691,7 @@ loc_00C4BC:
 loc_00C4E0:
 	move.w	#0x1300,d0	| 00C4E0
 	lea.l	(loc_00C8DC,pc),a0	| 00C4E4
-	jsr	(sub_007844).w	| 00C4E8
+	jsr	(Task_SpawnChild).w	| 00C4E8
 	move.l	a6,0x94(a1)	| 00C4EC
 	move.l	a1,0x98(a6)	| 00C4F0
 	move.w	#0x16,0x74(a6)	| 00C4F4
@@ -13706,7 +13712,7 @@ loc_00C518:
 	jsr	(Sound_Queue).w	| 00C536
 	move.w	#0x1300,d0	| 00C53A
 	lea.l	(loc_00CA5E,pc),a0	| 00C53E
-	jsr	(sub_007844).w	| 00C542
+	jsr	(Task_SpawnChild).w	| 00C542
 	move.l	a6,0x94(a1)	| 00C546
 	move.l	a1,0x98(a6)	| 00C54A
 	move.w	#0x13,0x74(a6)	| 00C54E
@@ -13736,7 +13742,7 @@ loc_00C5A4:
 	move.b	#0xFF,0xBF(a6)	| 00C5AA
 	move.w	#0x1300,d0	| 00C5B0
 	lea.l	(loc_00769C).l,a0	| 00C5B4
-	jsr	(sub_007844).w	| 00C5BA
+	jsr	(Task_SpawnChild).w	| 00C5BA
 	move.l	a6,0x94(a1)	| 00C5BE
 	move.l	a1,0x98(a6)	| 00C5C2
 	move.l	#loc_00C5D0,(a6)	| 00C5C6
@@ -13830,7 +13836,7 @@ loc_00C718:
 	jsr	(Math_MulFixed).w	| 00C720
 	move.l	d0,0x5C(a6)	| 00C724
 	add.l	0x50(a6),d0	| 00C728
-	jsr	(sub_0066EA,pc)	| 00C72C
+	jsr	(Obj_ClampXToCamera,pc)	| 00C72C
 	move.l	d0,0x50(a6)	| 00C730
 	tst.b	0x7A(a6)	| 00C734
 	bne.w	loc_00BF40	| 00C738
@@ -13860,7 +13866,7 @@ loc_00C782:
 loc_00C7A2:
 	move.l	0x5C(a6),d0	| 00C7A2
 	add.l	0x50(a6),d0	| 00C7A6
-	jsr	(sub_0066EA,pc)	| 00C7AA
+	jsr	(Obj_ClampXToCamera,pc)	| 00C7AA
 	move.l	d0,0x50(a6)	| 00C7AE
 	jsr	(Obj_ApplyGravity).w	| 00C7B2
 	bne.w	loc_00BF40	| 00C7B6
@@ -14071,7 +14077,7 @@ loc_00CAD4:
 loc_00CAEC:
 	move.w	#0x1300,d0	| 00CAEC
 	lea.l	(dat_00CB76,pc),a0	| 00CAF0
-	jsr	(sub_007844).w	| 00CAF4
+	jsr	(Task_SpawnChild).w	| 00CAF4
 	move.l	a6,0x94(a1)	| 00CAF8
 	move.w	d2,0xB8(a1)	| 00CAFC
 	dbra	d2,loc_00CAEC	| 00CB00
@@ -14249,7 +14255,7 @@ loc_00CE54:
 loc_00CE72:
 	add.l	0x50(a6),d0	| 00CE72
 	add.l	0x54(a6),d1	| 00CE76
-	jsr	(sub_0066EA,pc)	| 00CE7A
+	jsr	(Obj_ClampXToCamera,pc)	| 00CE7A
 	move.l	d0,0x50(a6)	| 00CE7E
 	move.l	d1,0x54(a6)	| 00CE82
 loc_00CE86:
@@ -14353,7 +14359,7 @@ loc_00CFE8:
 	bpl.w	loc_00CE86	| 00CFEE
 	move.w	#0x1300,d0	| 00CFF2
 	lea.l	(loc_00D634,pc),a0	| 00CFF6
-	jsr	(sub_007844).w	| 00CFFA
+	jsr	(Task_SpawnChild).w	| 00CFFA
 	move.l	a6,0x94(a1)	| 00CFFE
 	move.l	#loc_00D008,(a6)	| 00D002
 loc_00D008:
@@ -14414,7 +14420,7 @@ loc_00D0C8:
 	move.l	#loc_00D0FA,(a6)	| 00D0DC
 	move.w	#0x1300,d0	| 00D0E2
 	lea.l	(loc_00D9F6,pc),a0	| 00D0E6
-	jsr	(sub_007844).w	| 00D0EA
+	jsr	(Task_SpawnChild).w	| 00D0EA
 	move.l	a6,0x94(a1)	| 00D0EE
 loc_00D0F2:
 	move.w	#0x11,d0	| 00D0F2
@@ -14427,7 +14433,7 @@ loc_00D0FA:
 	bpl.w	loc_00D122	| 00D108
 	move.w	#0x1300,d0	| 00D10C
 	lea.l	(loc_00D634,pc),a0	| 00D110
-	jsr	(sub_007844).w	| 00D114
+	jsr	(Task_SpawnChild).w	| 00D114
 	move.l	a6,0x94(a1)	| 00D118
 	move.l	#loc_00D122,(a6)	| 00D11C
 loc_00D122:
@@ -14451,7 +14457,7 @@ loc_00D14C:
 loc_00D154:
 	move.l	0x5C(a6),d0	| 00D154
 	add.l	0x50(a6),d0	| 00D158
-	jsr	(sub_0066EA,pc)	| 00D15C
+	jsr	(Obj_ClampXToCamera,pc)	| 00D15C
 	move.l	d0,0x50(a6)	| 00D160
 	jsr	(Obj_ApplyGravity).w	| 00D164
 	bne.b	loc_00D176	| 00D168
@@ -14500,7 +14506,7 @@ loc_00D1D8:
 loc_00D1FE:
 	add.w	d1,d0	| 00D1FE
 	swap	d0	| 00D200
-	jsr	(sub_0066EA,pc)	| 00D202
+	jsr	(Obj_ClampXToCamera,pc)	| 00D202
 	move.l	d0,0x50(a6)	| 00D206
 	tst.w	d4	| 00D20A
 	bra.w	loc_00CE8A	| 00D20C
@@ -14577,7 +14583,7 @@ loc_00D322:
 	jsr	(Sound_PlayPanned).w	| 00D338
 	move.w	#0x1300,d0	| 00D33C
 	lea.l	(loc_00D746,pc),a0	| 00D340
-	jsr	(sub_007844).w	| 00D344
+	jsr	(Task_SpawnChild).w	| 00D344
 	move.l	a6,0x94(a1)	| 00D348
 	bra.w	loc_00CE86	| 00D34C
 loc_00D350:
@@ -14594,7 +14600,7 @@ loc_00D36E:
 	bpl.w	loc_00CE86	| 00D374
 	move.w	#0x1300,d0	| 00D378
 	lea.l	(loc_00D862,pc),a0	| 00D37C
-	jsr	(sub_007844).w	| 00D380
+	jsr	(Task_SpawnChild).w	| 00D380
 	move.l	a6,0x94(a1)	| 00D384
 	move.b	#0x80,0xBF(a6)	| 00D388
 	move.l	#loc_00D394,(a6)	| 00D38E
@@ -14619,7 +14625,7 @@ loc_00D3D2:
 	move.b	#0xFF,0xBF(a6)	| 00D3D8
 	move.w	#0x1300,d0	| 00D3DE
 	lea.l	(loc_00769C).l,a0	| 00D3E2
-	jsr	(sub_007844).w	| 00D3E8
+	jsr	(Task_SpawnChild).w	| 00D3E8
 	move.l	a6,0x94(a1)	| 00D3EC
 	move.l	a1,0x98(a6)	| 00D3F0
 	move.l	#loc_00D3FE,(a6)	| 00D3F4
@@ -14696,7 +14702,7 @@ loc_00D4FA:
 	jsr	(Math_MulFixed).w	| 00D502
 	move.l	d0,0x5C(a6)	| 00D506
 	add.l	0x50(a6),d0	| 00D50A
-	jsr	(sub_0066EA,pc)	| 00D50E
+	jsr	(Obj_ClampXToCamera,pc)	| 00D50E
 	move.l	d0,0x50(a6)	| 00D512
 	tst.b	0x7A(a6)	| 00D516
 	bne.w	loc_00CE86	| 00D51A
@@ -14726,7 +14732,7 @@ loc_00D564:
 loc_00D584:
 	move.l	0x5C(a6),d0	| 00D584
 	add.l	0x50(a6),d0	| 00D588
-	jsr	(sub_0066EA,pc)	| 00D58C
+	jsr	(Obj_ClampXToCamera,pc)	| 00D58C
 	move.l	d0,0x50(a6)	| 00D590
 	jsr	(Obj_ApplyGravity).w	| 00D594
 	bne.w	loc_00CE86	| 00D598
@@ -14776,12 +14782,12 @@ loc_00D632:
 loc_00D634:
 	move.w	#0x1300,d0	| 00D634
 	lea.l	(loc_00D944,pc),a0	| 00D638
-	jsr	(sub_007844).w	| 00D63C
+	jsr	(Task_SpawnChild).w	| 00D63C
 	move.l	a6,0x94(a1)	| 00D640
 	move.b	#0xFC,0xB8(a1)	| 00D644
 	move.w	#0x1300,d0	| 00D64A
 	lea.l	(loc_00D944,pc),a0	| 00D64E
-	jsr	(sub_007844).w	| 00D652
+	jsr	(Task_SpawnChild).w	| 00D652
 	move.l	a6,0x94(a1)	| 00D656
 	move.b	#0x8,0xB8(a1)	| 00D65A
 	move.w	#0x80,0x84(a1)	| 00D660
@@ -15047,7 +15053,7 @@ loc_00DA5E:
 	jsr	(Anim_FrameOfAction).w	| 00DA62
 	move.l	a0,0x3C(a6)	| 00DA66
 	jsr	(Obj_UpdateScreenPos).w	| 00DA6A
-	jsr	(sub_010D98).l	| 00DA6E
+	jsr	(Obj_KillIfOffscreen).l	| 00DA6E
 	jsr	(sub_0057CE).w	| 00DA74
 	jmp	(DrawList_Add).w	| 00DA78
 | Player_Kirimaru [I] main routine of form 3, Kirimaru (character $22)
@@ -15166,7 +15172,7 @@ loc_00DBD0:
 loc_00DBEE:
 	add.l	0x50(a6),d0	| 00DBEE
 	add.l	0x54(a6),d1	| 00DBF2
-	jsr	(sub_0066EA,pc)	| 00DBF6
+	jsr	(Obj_ClampXToCamera,pc)	| 00DBF6
 	move.l	d0,0x50(a6)	| 00DBFA
 	move.l	d1,0x54(a6)	| 00DBFE
 loc_00DC02:
@@ -15258,7 +15264,7 @@ loc_00DD36:
 	clr.b	0x79(a6)	| 00DD40
 	move.w	#0x4000,d0	| 00DD44
 	lea.l	(loc_00E44A,pc),a0	| 00DD48
-	jsr	(sub_007844).w	| 00DD4C
+	jsr	(Task_SpawnChild).w	| 00DD4C
 	move.l	a6,0x94(a1)	| 00DD50
 	move.l	#loc_00DD5A,(a6)	| 00DD54
 loc_00DD5A:
@@ -15277,7 +15283,7 @@ loc_00DD7C:
 	clr.b	0x79(a6)	| 00DD86
 	move.w	#0x1300,d0	| 00DD8A
 	lea.l	(loc_00E672,pc),a0	| 00DD8E
-	jsr	(sub_007844).w	| 00DD92
+	jsr	(Task_SpawnChild).w	| 00DD92
 	move.l	a6,0x94(a1)	| 00DD96
 	move.l	#loc_00DDA0,(a6)	| 00DD9A
 loc_00DDA0:
@@ -15363,7 +15369,7 @@ loc_00DEBE:
 loc_00DEC6:
 	move.l	0x5C(a6),d0	| 00DEC6
 	add.l	0x50(a6),d0	| 00DECA
-	jsr	(sub_0066EA,pc)	| 00DECE
+	jsr	(Obj_ClampXToCamera,pc)	| 00DECE
 	move.l	d0,0x50(a6)	| 00DED2
 	jsr	(Obj_ApplyGravity).w	| 00DED6
 	bne.b	loc_00DEE8	| 00DEDA
@@ -15436,7 +15442,7 @@ loc_00DFD0:
 	move.l	0x5C(a6),d0	| 00DFD6
 	add.l	0x50(a6),d0	| 00DFDA
 	move.l	d0,d3	| 00DFDE
-	jsr	(sub_0066EA,pc)	| 00DFE0
+	jsr	(Obj_ClampXToCamera,pc)	| 00DFE0
 	cmp.l	d0,d3	| 00DFE4
 	beq.b	loc_00DFF6	| 00DFE6
 loc_00DFE8:
@@ -15518,7 +15524,7 @@ loc_00E102:
 	bne.b	loc_00E11C	| 00E10A
 	move.w	#0x1300,d0	| 00E10C
 	lea.l	(loc_00E372,pc),a0	| 00E110
-	jsr	(sub_007844).w	| 00E114
+	jsr	(Task_SpawnChild).w	| 00E114
 	move.l	a6,0x94(a1)	| 00E118
 loc_00E11C:
 	subq.w	#0x1,0xB6(a6)	| 00E11C
@@ -15530,7 +15536,7 @@ loc_00E12E:
 	move.b	#0xFF,0xBF(a6)	| 00E134
 	move.w	#0x1300,d0	| 00E13A
 	lea.l	(loc_00769C).l,a0	| 00E13E
-	jsr	(sub_007844).w	| 00E144
+	jsr	(Task_SpawnChild).w	| 00E144
 loc_00E148:
 	move.l	a6,0x94(a1)	| 00E148
 	move.l	a1,0x98(a6)	| 00E14C
@@ -15598,7 +15604,7 @@ loc_00E230:
 	jsr	(Math_MulFixed).w	| 00E238
 	move.l	d0,0x5C(a6)	| 00E23C
 	add.l	0x50(a6),d0	| 00E240
-	jsr	(sub_0066EA,pc)	| 00E244
+	jsr	(Obj_ClampXToCamera,pc)	| 00E244
 	move.l	d0,0x50(a6)	| 00E248
 	tst.b	0x7A(a6)	| 00E24C
 	bne.w	loc_00DC02	| 00E250
@@ -15636,7 +15642,7 @@ loc_00E2B8:
 loc_00E2D8:
 	move.l	0x5C(a6),d0	| 00E2D8
 	add.l	0x50(a6),d0	| 00E2DC
-	jsr	(sub_0066EA,pc)	| 00E2E0
+	jsr	(Obj_ClampXToCamera,pc)	| 00E2E0
 	move.l	d0,0x50(a6)	| 00E2E4
 	jsr	(Obj_ApplyGravity).w	| 00E2E8
 	bne.w	loc_00DC02	| 00E2EC
@@ -15711,7 +15717,7 @@ loc_00E3EE:
 	jsr	(Anim_FrameOfAction).w	| 00E3FE
 	move.l	a0,0x3C(a6)	| 00E402
 	jsr	(Obj_UpdateScreenPos).w	| 00E406
-	jsr	(sub_010D98).l	| 00E40A
+	jsr	(Obj_KillIfOffscreen).l	| 00E40A
 	move.w	0x54(a6),0xA(a6)	| 00E410
 	jsr	(sub_0057CE).w	| 00E416
 	jmp	(DrawList_Add).w	| 00E41A
@@ -15826,7 +15832,7 @@ loc_00E5B6:
 	jsr	(Anim_FrameOfAction).w	| 00E5C6
 	move.l	a0,0x3C(a6)	| 00E5CA
 	jsr	(Obj_UpdateScreenPos).w	| 00E5CE
-	jsr	(sub_010D98).l	| 00E5D2
+	jsr	(Obj_KillIfOffscreen).l	| 00E5D2
 	move.w	0x54(a6),0xA(a6)	| 00E5D8
 	jsr	(sub_0057CE).w	| 00E5DE
 	jmp	(DrawList_Add).w	| 00E5E2
@@ -15874,7 +15880,7 @@ loc_00E672:
 loc_00E67C:
 	lea.l	(loc_00E6CE,pc),a0	| 00E67C
 	move.w	#0x1300,d0	| 00E680
-	jsr	(sub_007844).w	| 00E684
+	jsr	(Task_SpawnChild).w	| 00E684
 	move.l	0x50(a4),0x50(a1)	| 00E688
 	move.l	0x54(a4),0x54(a1)	| 00E68E
 	move.w	(a3)+,d0	| 00E694
@@ -16034,7 +16040,7 @@ loc_00E8BE:
 	move.w	#0xE0,0x24(a6)	| 00E904
 	move.w	0x54(a6),0xA(a6)	| 00E90A
 	clr.l	0x64(a6)	| 00E910
-	move.l	#sub_002300,0x6A(a6)	| 00E914
+	move.l	#Fix_Clear,0x6A(a6)	| 00E914
 	move.l	#loc_018000,0x5C(a6)	| 00E91C
 	moveq	#0x0,d0	| 00E924
 	move.w	0x54(a6),d0	| 00E926
@@ -16175,7 +16181,7 @@ loc_00EAFE:
 	jsr	(Obj_SetShrink).w	| 00EB12
 	move.w	0x54(a6),0xA(a6)	| 00EB16
 	jsr	(Obj_UpdateScreenPos).w	| 00EB1C
-	jsr	(sub_010D98,pc)	| 00EB20
+	jsr	(Obj_KillIfOffscreen,pc)	| 00EB20
 	jmp	(DrawList_Add).w	| 00EB24
 loc_00EB28:
 	move.w	#0x6,0x74(a6)	| 00EB28
@@ -17052,7 +17058,7 @@ loc_00FEB6:
 	addq.w	#0x1,0x50(a6)	| 00FEBE
 	move.w	0x50(a6),0x14(a6)	| 00FEC2
 	move.w	0x54(a6),0x16(a6)	| 00FEC8
-	jsr	(sub_010D98,pc)	| 00FECE
+	jsr	(Obj_KillIfOffscreen,pc)	| 00FECE
 	jsr	(Anim_SetAction).w	| 00FED2
 	jsr	(Anim_FrameOfAction).w	| 00FED6
 	move.l	a0,0x3C(a6)	| 00FEDA
@@ -17086,7 +17092,7 @@ loc_00FF40:
 loc_00FF52:
 	move.w	(SCROLL_STEP-A5_BASE,a5),d0	| 00FF52
 	sub.w	d0,0x14(a6)	| 00FF56
-	jsr	(sub_010D98,pc)	| 00FF5A
+	jsr	(Obj_KillIfOffscreen,pc)	| 00FF5A
 	jsr	(Anim_SetAction).w	| 00FF5E
 	jsr	(Anim_FrameOfAction).w	| 00FF62
 	move.l	a0,0x3C(a6)	| 00FF66
@@ -17236,7 +17242,7 @@ loc_010146:
 	addi.l	#0x3F80,0x60(a6)	| 010156
 	move.w	0x50(a6),0x14(a6)	| 01015E
 	move.w	0x54(a6),0x16(a6)	| 010164
-	jsr	(sub_010D98,pc)	| 01016A
+	jsr	(Obj_KillIfOffscreen,pc)	| 01016A
 	jmp	(DrawList_Add).w	| 01016E
 dat_010172:
 	dc.b	0xFF,0xFE,0x80,0x00,0xFF,0xFC,0x00,0x00,0xFF,0xFD,0xA0,0x00,0xFF,0xFF,0xC0,0x00
@@ -17305,7 +17311,7 @@ loc_01028E:
 	sub.l	d0,0x54(a6)	| 010292
 	addi.l	#loc_001000,0x60(a6)	| 010296
 	jsr	(Obj_ScreenPosOnLayer0).w	| 01029E
-	jsr	(sub_010D98,pc)	| 0102A2
+	jsr	(Obj_KillIfOffscreen,pc)	| 0102A2
 	jmp	(DrawList_Add).w	| 0102A6
 loc_0102AA:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 0102AA
@@ -17350,7 +17356,7 @@ loc_010320:
 	move.b	#0x20,d1	| 01034C
 	move.w	#0x2,d2	| 010350
 	jsr	(BgLayer_Init).w	| 010354
-	jsr	(sub_00459A).w	| 010358
+	jsr	(BgLayer_LoadNextPicture).w	| 010358
 	move.l	#loc_00442E,(BG_LAYER_1-A5_BASE,a5)	| 01035C
 	move.l	#0x2000,(ram_10AFC8-A5_BASE,a5)	| 010364
 	clr.l	(ram_10AFCC-A5_BASE,a5)	| 01036C
@@ -17811,7 +17817,7 @@ loc_010D0C:
 	jsr	(Anim_FrameOfAction).w	| 010D10
 	move.l	a0,0x3C(a6)	| 010D14
 	jsr	(Obj_ScreenPosOnLayer0).w	| 010D18
-	jsr	(sub_010D98,pc)	| 010D1C
+	jsr	(Obj_KillIfOffscreen,pc)	| 010D1C
 	jmp	(DrawList_Add).w	| 010D20
 loc_010D24:
 	jsr	(Anim_FrameOfAction).w	| 010D24
@@ -17821,7 +17827,7 @@ loc_010D24:
 	move.l	#loc_010D3C,(a6)	| 010D36
 loc_010D3C:
 	jsr	(Obj_ScreenPosOnLayer0).w	| 010D3C
-	jsr	(sub_010D98,pc)	| 010D40
+	jsr	(Obj_KillIfOffscreen,pc)	| 010D40
 	jmp	(DrawList_Add).w	| 010D44
 	jsr	(Obj_SetShrink).w	| 010D48
 	move.w	0x54(a6),0xA(a6)	| 010D4C
@@ -17831,7 +17837,7 @@ loc_010D58:
 	jsr	(Anim_FrameOfAction).w	| 010D5C
 	move.l	a0,0x3C(a6)	| 010D60
 	jsr	(Obj_ScreenPosOnLayer1).w	| 010D64
-	jsr	(sub_010D98,pc)	| 010D68
+	jsr	(Obj_KillIfOffscreen,pc)	| 010D68
 	jmp	(DrawList_Add).w	| 010D6C
 loc_010D70:
 	jsr	(Obj_SetShrink).w	| 010D70
@@ -17842,9 +17848,10 @@ loc_010D70:
 	move.l	#loc_010D8C,(a6)	| 010D86
 loc_010D8C:
 	jsr	(Obj_ScreenPosOnLayer1).w	| 010D8C
-	jsr	(sub_010D98,pc)	| 010D90
+	jsr	(Obj_KillIfOffscreen,pc)	| 010D90
 	jmp	(DrawList_Add).w	| 010D94
-sub_010D98:
+| Obj_KillIfOffscreen [C] screen X +$14 outside -$80..$1C0 or Y +$16 outside -$80..$140: Task_Kill, d0 = -1
+Obj_KillIfOffscreen:
 	move.w	0x14(a6),d0	| 010D98
 	addi.w	#0x80,d0	| 010D9C
 	cmpi.w	#0x240,d0	| 010DA0
@@ -18277,7 +18284,7 @@ loc_011BA0:
 loc_011BB8:
 	move.w	0x5C(a6),d4	| 011BB8
 	add.w	d4,0x50(a6)	| 011BBC
-	jsr	(sub_010D98).l	| 011BC0
+	jsr	(Obj_KillIfOffscreen).l	| 011BC0
 	bra.w	loc_011DFC	| 011BC6
 loc_011BCA:
 	move.w	#0x0,0x72(a6)	| 011BCA
@@ -18320,7 +18327,7 @@ loc_011C3C:
 loc_011C54:
 	move.w	0x5C(a6),d4	| 011C54
 	add.w	d4,0x50(a6)	| 011C58
-	jsr	(sub_010D98).l	| 011C5C
+	jsr	(Obj_KillIfOffscreen).l	| 011C5C
 	bra.w	loc_011DFC	| 011C62
 loc_011C66:
 	move.w	#0x0,0x72(a6)	| 011C66
@@ -18363,7 +18370,7 @@ loc_011CF8:
 loc_011D00:
 	move.l	#loc_011D06,(a6)	| 011D00
 loc_011D06:
-	jsr	(sub_010D98).l	| 011D06
+	jsr	(Obj_KillIfOffscreen).l	| 011D06
 loc_011D0C:
 	move.l	0x60(a6),d0	| 011D0C
 	add.l	d0,0x5C(a6)	| 011D10
@@ -18418,7 +18425,7 @@ loc_011DBA:
 	bne.b	loc_011DCE	| 011DC0
 	move.l	#loc_011DC8,(a6)	| 011DC2
 loc_011DC8:
-	jsr	(sub_010D98).l	| 011DC8
+	jsr	(Obj_KillIfOffscreen).l	| 011DC8
 loc_011DCE:
 	move.l	0x60(a6),d0	| 011DCE
 	add.l	d0,0x5C(a6)	| 011DD2
@@ -25419,7 +25426,7 @@ loc_018EF0:
 	jsr	(Anim_FrameOfAction).w	| 018EFE
 	move.l	a0,0x3C(a6)	| 018F02
 	jsr	(Obj_UpdateScreenPos).w	| 018F06
-	jsr	(sub_010D98).l	| 018F0A
+	jsr	(Obj_KillIfOffscreen).l	| 018F0A
 	jmp	(DrawList_Add).w	| 018F10
 loc_018F14:
 	move.b	0xE8(a6),d0	| 018F14
@@ -25456,7 +25463,7 @@ loc_018F84:
 	jsr	(Anim_FrameOfAction).w	| 018F8E
 	move.l	a0,0x3C(a6)	| 018F92
 	jsr	(Obj_UpdateScreenPos).w	| 018F96
-	jsr	(sub_010D98).l	| 018F9A
+	jsr	(Obj_KillIfOffscreen).l	| 018F9A
 	jsr	(sub_0057CE).w	| 018FA0
 	jmp	(DrawList_Add).w	| 018FA4
 loc_018FA8:
@@ -29149,7 +29156,7 @@ loc_01CE5C:
 	jsr	(Anim_FrameOfAction).w	| 01CE68
 	move.l	a0,0x3C(a6)	| 01CE6C
 	jsr	(Obj_UpdateScreenPos).w	| 01CE70
-	jsr	(sub_010D98).l	| 01CE74
+	jsr	(Obj_KillIfOffscreen).l	| 01CE74
 	move.w	0x54(a6),0xA(a6)	| 01CE7A
 	jsr	(Collide_AddToListA).w	| 01CE80
 	jmp	(DrawList_Add).w	| 01CE84
@@ -32781,7 +32788,7 @@ loc_0216AA:
 	bne.b	loc_0216BC	| 0216B6
 	neg.l	0x64(a6)	| 0216B8
 loc_0216BC:
-	jsr	(sub_010D98).l	| 0216BC
+	jsr	(Obj_KillIfOffscreen).l	| 0216BC
 	bra.w	loc_01F310	| 0216C2
 | Enemy_AddSpeedByLevel [I] unless $10DF44 is set (it is 1 in the attract demos: MAME log, no change there), adds (DIFFICULTY x 2 + AREA x 18) x $400 to the speed +$80; 66 calls from enemy set-ups
 Enemy_AddSpeedByLevel:
@@ -37076,7 +37083,7 @@ loc_0268B0:
 	jsr	(Anim_FrameOfAction).w	| 0268BC
 	move.l	a0,0x3C(a6)	| 0268C0
 	jsr	(Obj_UpdateScreenPos).w	| 0268C4
-	jsr	(sub_010D98).l	| 0268C8
+	jsr	(Obj_KillIfOffscreen).l	| 0268C8
 	move.w	0x54(a6),0xA(a6)	| 0268CE
 	jsr	(Collide_AddToListA).w	| 0268D4
 	jmp	(DrawList_Add).w	| 0268D8
@@ -38011,7 +38018,7 @@ loc_027720:
 	move.b	#0x20,d1	| 02772C
 	move.w	#0x1C,d2	| 027730
 	jsr	(BgLayer_Init).w	| 027734
-	jsr	(sub_00459A).w	| 027738
+	jsr	(BgLayer_LoadNextPicture).w	| 027738
 	move.l	#loc_00442E,(BG_LAYER_1-A5_BASE,a5)	| 02773C
 	move.b	#0x83,(ram_10AFDF-A5_BASE,a5)	| 027744
 	clr.l	(ram_10AFC8-A5_BASE,a5)	| 02774A
@@ -38058,7 +38065,7 @@ loc_0277DE:
 	move.b	#0x20,d1	| 0277E6
 	move.w	#0x1B,d2	| 0277EA
 	jsr	(BgLayer_Init).w	| 0277EE
-	jsr	(sub_00459A).w	| 0277F2
+	jsr	(BgLayer_LoadNextPicture).w	| 0277F2
 	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 0277F6
 	clr.l	(ram_10AEC8-A5_BASE,a5)	| 0277FE
 	clr.l	(ram_10AECC-A5_BASE,a5)	| 027802
@@ -38196,7 +38203,7 @@ loc_027A16:
 	jsr	(Anim_FrameOfAction).w	| 027A22
 	move.l	a0,0x3C(a6)	| 027A26
 	jsr	(Obj_UpdateScreenPos).w	| 027A2A
-	jsr	(sub_010D98).l	| 027A2E
+	jsr	(Obj_KillIfOffscreen).l	| 027A2E
 	move.w	0x54(a6),0xA(a6)	| 027A34
 	jsr	(Collide_AddToListA).w	| 027A3A
 	jmp	(DrawList_Add).w	| 027A3E
@@ -38222,7 +38229,7 @@ loc_027A76:
 	move.l	a0,0x3C(a6)	| 027A7E
 	jsr	(Obj_SetShrink).w	| 027A82
 	jsr	(Obj_UpdateScreenPos).w	| 027A86
-	jsr	(sub_010D98).l	| 027A8A
+	jsr	(Obj_KillIfOffscreen).l	| 027A8A
 	move.w	0x54(a6),0xA(a6)	| 027A90
 	jmp	(DrawList_Add).w	| 027A96
 loc_027A9A:
@@ -38650,7 +38657,7 @@ loc_028304:
 	jsr	(Anim_FrameOfAction).w	| 02830C
 	move.l	a0,0x3C(a6)	| 028310
 	jsr	(Obj_UpdateScreenPos).w	| 028314
-	jsr	(sub_010D98).l	| 028318
+	jsr	(Obj_KillIfOffscreen).l	| 028318
 	move.w	0x54(a6),0xA(a6)	| 02831E
 	jsr	(Collide_AddToListA).w	| 028324
 	jmp	(DrawList_Add).w	| 028328
@@ -38942,7 +38949,7 @@ loc_02878E:
 	jsr	(Anim_FrameOfAction).w	| 028792
 	move.l	a0,0x3C(a6)	| 028796
 	jsr	(Obj_UpdateScreenPos).w	| 02879A
-	jsr	(sub_010D98).l	| 02879E
+	jsr	(Obj_KillIfOffscreen).l	| 02879E
 	move.w	0x54(a6),0xA(a6)	| 0287A4
 	jsr	(Collide_AddToListA).w	| 0287AA
 	jmp	(DrawList_Add).w	| 0287AE
@@ -44716,7 +44723,7 @@ loc_02FEEE:
 	jsr	(Anim_FrameOfAction).w	| 02FEF2
 	move.l	a0,0x3C(a6)	| 02FEF6
 	jsr	(Obj_UpdateScreenPos).w	| 02FEFA
-	jsr	(sub_010D98).l	| 02FEFE
+	jsr	(Obj_KillIfOffscreen).l	| 02FEFE
 	jsr	(Collide_AddToListA).w	| 02FF04
 	jmp	(DrawList_Add).w	| 02FF08
 loc_02FF0C:
@@ -45096,7 +45103,7 @@ loc_030466:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 030494
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 03049A
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0304A0
-	jsr	(sub_002300).w	| 0304A6
+	jsr	(Fix_Clear).w	| 0304A6
 	jsr	(sub_002340).w	| 0304AA
 	move.l	#loc_0304C0,0xC(a6)	| 0304AE
 	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 0304B6
@@ -45562,7 +45569,7 @@ loc_030C64:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 030C94
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 030C9A
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 030CA0
-	jsr	(sub_002300).w	| 030CA6
+	jsr	(Fix_Clear).w	| 030CA6
 	jsr	(sub_002340).w	| 030CAA
 	move.l	#loc_030CC0,0xC(a6)	| 030CAE
 	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 030CB6
@@ -45637,7 +45644,7 @@ loc_030D88:
 	move.w	#0x0,0x72(a1)	| 030DCC
 	move.l	a6,0x94(a1)	| 030DD2
 	move.l	a1,0x98(a6)	| 030DD6
-	jsr	(sub_002300).l	| 030DDA
+	jsr	(Fix_Clear).l	| 030DDA
 	moveq	#0x0,d0	| 030DE0
 	move.b	(REGION-A5_BASE,a5),d0	| 030DE2
 	add.w	d0,d0	| 030DE6
@@ -45696,7 +45703,7 @@ loc_030E90:
 	moveq	#0x14,d1	| 030EAC
 	moveq	#0x0,d2	| 030EAE
 	jsr	(BgLayer_LoadPicture).l	| 030EB0
-	jsr	(sub_002300).l	| 030EB6
+	jsr	(Fix_Clear).l	| 030EB6
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 030EBC
 	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 030EC0
 	lea.l	(dat_04A542).l,a0	| 030EC6
@@ -45734,7 +45741,7 @@ loc_030F48:
 	lea.l	(dat_04A53E).l,a0	| 030F48
 	bra.w	loc_032960	| 030F4E
 loc_030F52:
-	jsr	(sub_002300).l	| 030F52
+	jsr	(Fix_Clear).l	| 030F52
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 030F58
 	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 030F5C
 	lea.l	(dat_04A542).l,a0	| 030F62
@@ -45784,7 +45791,7 @@ loc_031004:
 	move.l	#loc_032924,(a6)	| 03100C
 	bra.w	loc_032924	| 031012
 loc_031016:
-	jsr	(sub_002300).l	| 031016
+	jsr	(Fix_Clear).l	| 031016
 	move.l	#loc_032D4C,(FRAME_ROUTINE-A5_BASE,a5)	| 03101C
 	rts	| 031024
 dat_031026:
@@ -45877,7 +45884,7 @@ HowToPlay_Init:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 0311B4
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 0311BA
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0311C0
-	jsr	(sub_002300).w	| 0311C6
+	jsr	(Fix_Clear).w	| 0311C6
 	jsr	(sub_002340).w	| 0311CA
 	move.l	#HowToPlay_Show,0xC(a6)	| 0311CE
 	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 0311D6
@@ -46109,7 +46116,7 @@ loc_03151C:
 	move.l	0xC(a6),(a6)	| 03151C
 	rts	| 031520
 loc_031522:
-	jsr	(sub_002300).l	| 031522
+	jsr	(Fix_Clear).l	| 031522
 	tst.b	(SOFTDIP_HOW_TO_PLAY-A5_BASE,a5)	| 031528
 	bne.w	loc_031FFE	| 03152C
 	lea.l	(loc_031286,pc),a0	| 031530
@@ -46260,7 +46267,7 @@ loc_031774:
 loc_031786:
 	move.l	#loc_03178C,(a6)	| 031786
 loc_03178C:
-	jsr	(sub_002300).l	| 03178C
+	jsr	(Fix_Clear).l	| 03178C
 	clr.b	(ram_10AEDF-A5_BASE,a5)	| 031792
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 031796
 	move.w	#0x840,d0	| 03179A
@@ -47094,7 +47101,7 @@ Ranking_Init:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 03251C
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 032522
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 032528
-	jsr	(sub_002300).w	| 03252E
+	jsr	(Fix_Clear).w	| 03252E
 	jsr	(sub_002340).w	| 032532
 	move.l	#Ranking_Show,0xC(a6)	| 032536
 	move.l	#Fade_Fast,(FRAME_ROUTINE-A5_BASE,a5)	| 03253E
@@ -47666,7 +47673,7 @@ loc_032D4C:
 	lea.l	(dat_04CA52).l,a0	| 032D58
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 032D5E
 	jsr	(Palette_LoadArea).w	| 032D62
-	jsr	(sub_002300).w	| 032D66
+	jsr	(Fix_Clear).w	| 032D66
 	jsr	(sub_002340).w	| 032D6A
 	bra.b	loc_032DCA	| 032D6E
 | SnkLogo_Init [C] attract: SNK logo; MAME frame log
@@ -47681,7 +47688,7 @@ SnkLogo_Init:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 032D98
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 032D9E
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 032DA4
-	jsr	(sub_002300).w	| 032DAA
+	jsr	(Fix_Clear).w	| 032DAA
 	jsr	(sub_002340).w	| 032DAE
 	move.l	#SnkLogo_Show,0xC(a6)	| 032DB2
 	move.l	#Fade_Fast,(FRAME_ROUTINE-A5_BASE,a5)	| 032DBA
@@ -47731,7 +47738,7 @@ loc_032E74:
 	jsr	(BgLayer_Init).w	| 032E82
 	move.b	#0x86,0x73(a1)	| 032E86
 	move.l	#loc_00442E,(a1)	| 032E8C
-	jsr	(sub_00459A).w	| 032E92
+	jsr	(BgLayer_LoadNextPicture).w	| 032E92
 	move.w	#0xFFFC,0x60(a1)	| 032E96
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 032E9C
 	move.w	#0x1840,d0	| 032EA0
@@ -47741,7 +47748,7 @@ loc_032E74:
 	jsr	(BgLayer_Init).w	| 032EAA
 	move.b	#0x86,0x73(a1)	| 032EAE
 	move.l	#loc_00442E,(a1)	| 032EB4
-	jsr	(sub_00459A).w	| 032EBA
+	jsr	(BgLayer_LoadNextPicture).w	| 032EBA
 	move.w	#0x4,0x60(a1)	| 032EBE
 	clr.w	0x1C(a1)	| 032EC4
 	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 032EC8
@@ -48018,7 +48025,7 @@ Title_Init:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 0332CA
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 0332D0
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0332D6
-	jsr	(sub_002300).w	| 0332DC
+	jsr	(Fix_Clear).w	| 0332DC
 	jsr	(sub_002340).w	| 0332E0
 	move.l	#Title_Show,0xC(a6)	| 0332E4
 	move.l	#Fade_Fast,(FRAME_ROUTINE-A5_BASE,a5)	| 0332EC
@@ -48158,7 +48165,7 @@ loc_033508:
 	dbra	d2,loc_033508	| 033512
 	rts	| 033516
 loc_033518:
-	jsr	(sub_002300).w	| 033518
+	jsr	(Fix_Clear).w	| 033518
 	clr.b	(ram_1001A2-A5_BASE,a5)	| 03351C
 	clr.b	(ram_10D854-A5_BASE,a5)	| 033520
 	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 033524
@@ -48271,7 +48278,7 @@ loc_0336A6:
 	rts	| 0336AE
 loc_0336B0:
 	ori.b	#0x80,(DISPLAY_FLAGS-A5_BASE,a5)	| 0336B0
-	jsr	(sub_002300).w	| 0336B6
+	jsr	(Fix_Clear).w	| 0336B6
 	jsr	(sub_002340).w	| 0336BA
 	jsr	(Task_ListInit).w	| 0336BE
 	clr.b	(ram_10AEDF-A5_BASE,a5)	| 0336C2
@@ -48562,7 +48569,7 @@ Ending_Init:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 033AE4
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 033AEA
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 033AF0
-	jsr	(sub_002300).w	| 033AF6
+	jsr	(Fix_Clear).w	| 033AF6
 	jsr	(sub_002340).w	| 033AFA
 	move.l	#Ending_Show,0xC(a6)	| 033AFE
 	move.l	#Fade_Fast,(FRAME_ROUTINE-A5_BASE,a5)	| 033B06
@@ -48729,7 +48736,7 @@ loc_033D8A:
 	move.l	#loc_032924,(a6)	| 033D92
 	bra.w	loc_032924	| 033D98
 loc_033D9C:
-	jsr	(sub_002300).l	| 033D9C
+	jsr	(Fix_Clear).l	| 033D9C
 	move.l	#loc_033DBA,0xC(a6)	| 033DA2
 	move.l	#loc_033DB0,(a6)	| 033DAA
 loc_033DB0:
@@ -48848,7 +48855,7 @@ loc_033F46:
 	move.l	#loc_033BB6,(a6)	| 033F76
 	rts	| 033F7C
 loc_033F7E:
-	jsr	(sub_002300).l	| 033F7E
+	jsr	(Fix_Clear).l	| 033F7E
 	moveq	#0x0,d0	| 033F84
 	move.b	(REGION-A5_BASE,a5),d0	| 033F86
 	add.w	d0,d0	| 033F8A
@@ -48875,7 +48882,7 @@ loc_033FD0:
 	move.l	#loc_032924,(a6)	| 033FD8
 	bra.w	loc_032924	| 033FDE
 loc_033FE2:
-	jsr	(sub_002300).l	| 033FE2
+	jsr	(Fix_Clear).l	| 033FE2
 	move.l	#loc_034000,0xC(a6)	| 033FE8
 	move.l	#loc_033FF6,(a6)	| 033FF0
 loc_033FF6:
@@ -76511,7 +76518,7 @@ dat_080004:
 	dc.b	0x49,0x00,0x23,0x3D,0x49,0x00,0x23,0x41,0x49,0x00,0x00,0x04,0x00,0x06,0x00,0x20
 	dc.b	0x00,0x20,0x00,0x00,0x00,0x00,0x23,0x42,0x49,0x00,0x23,0x46,0x49,0x00,0x23,0x4A
 	dc.b	0x49,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	sub_002300
+	dc.l	Fix_Clear
 	dc.b	0x49,0x00,0x23,0x43,0x49,0x00,0x23,0x47,0x49,0x00,0x23,0x4B,0x49,0x00,0x23,0x4E
 	dc.b	0x49,0x00,0x23,0x51,0x49,0x00,0x23,0x01,0x49,0x00,0x23,0x44,0x49,0x00,0x23,0x48
 	dc.b	0x49,0x00,0x23,0x4C,0x49,0x00,0x23,0x4F,0x49,0x00,0x23,0x52,0x49,0x00,0x00,0x00
@@ -76519,7 +76526,7 @@ dat_080004:
 	dc.b	0x49,0x00,0x23,0x53,0x49,0x00,0x00,0x04,0x00,0x07,0x00,0x20,0x00,0x10,0x23,0x54
 	dc.b	0x49,0x00,0x23,0x55,0x49,0x00,0x23,0x59,0x49,0x00,0x23,0x5D,0x49,0x00,0x23,0x61
 	dc.b	0x49,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	sub_002300
+	dc.l	Fix_Clear
 	dc.b	0x49,0x00,0x23,0x56,0x49,0x00,0x23,0x5A,0x49,0x00,0x23,0x5E,0x49,0x00,0x23,0x62
 	dc.b	0x49,0x00,0x23,0x65,0x49,0x00,0x00,0x00,0x00,0x00,0x23,0x01,0x49,0x00,0x23,0x57
 	dc.b	0x49,0x00,0x23,0x5B,0x49,0x00,0x23,0x5F,0x49,0x00,0x23,0x63,0x49,0x00,0x23,0x66
@@ -77049,7 +77056,7 @@ dat_080004:
 	dc.b	0x4A,0x00,0x2B,0xF9,0x4A,0x00,0x2B,0xFD,0x4A,0x00,0x2B,0xFE,0x4A,0x00,0x00,0x04
 	dc.b	0x00,0x07,0x00,0x20,0x00,0x10,0x00,0x00,0x00,0x00,0x2A,0xA2,0x49,0x00,0x2A,0xA6
 	dc.b	0x49,0x00,0x23,0x5D,0x49,0x00,0x23,0x61,0x49,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	sub_002300
+	dc.l	Fix_Clear
 	dc.b	0x49,0x00,0x2A,0xA3,0x49,0x00,0x3A,0xC6,0x49,0x00,0x23,0x5E,0x49,0x00,0x23,0x62
 	dc.b	0x49,0x00,0x23,0x65,0x49,0x00,0x00,0x00,0x00,0x00,0x23,0x01,0x49,0x00,0x2A,0xA4
 	dc.b	0x49,0x00,0x3A,0xC7,0x49,0x00,0x3A,0xC9,0x49,0x00,0x23,0x63,0x49,0x00,0x23,0x66
