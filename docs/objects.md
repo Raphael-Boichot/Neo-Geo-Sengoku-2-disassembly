@@ -1,0 +1,43 @@
+# Objects (task blocks)
+
+Every object of the game (players, enemies, shots, effects, screen tasks) is a
+256-byte block in work RAM, run once per frame from a linked list.
+Tags: C = read in the code or seen in MAME RAM dumps, I = inferred.
+
+## The list
+
+- Blocks start at `$100000 + offset` with offsets ending in `$6C`
+  (P1 `$102C6C`, P2 `$102D6C`, list head `$102E6C`). C
+- `Task_Spawn` (`$0028C2`) takes a free block offset from `TASK_FREE_LIST`
+  (`$102B6A`, ring indexes `TASK_FREE_TAKE` / `TASK_FREE_PUT`), writes the
+  routine (a0) and the priority (d0), and inserts it before the first block of
+  higher or equal priority. It returns d7 = -1 when no block is free. C
+
+## Fields
+
+Uses = instructions in the source that name `N(a6)` (any object, any size).
+
+| Offset | Size | Field | Uses | Evidence |
+|---|---|---|---|---|
+| +$00 | long | routine run each frame | 3 | written by Task_Spawn; P1 holds `$00AC66`-`$00AFC0` in play (C) |
+| +$04 | word | next block (low word of the address) | 4 | Task_Spawn (C) |
+| +$06 | word | previous block | 4 | Task_Spawn (C) |
+| +$08 | word | priority | 8 | Task_Spawn (C) |
+| +$14 | word,word | screen X, screen Y | 122 | P1 screen X falls as the camera scrolls while +$50 rises (C) |
+| +$50 | long 16.16 | world X | 818 | `P1_X` = `$102CBC`; compared with `CAMERA_X` (C) |
+| +$54 | long 16.16 | world Y (ground at 200) | 583 | P1 stays at `$00C8` when standing, falls when jumping (C) |
+| +$5C | long 16.16 | X speed | 959 | non-zero while P1 walks (C) |
+| +$64 | long 16.16 | Y speed | 326 | negative at the start of a jump (C) |
+| +$70 / +$71 | byte,byte | current action, sub-action | 27 / 58 | `Anim_SetAction` copies +$72/+$74 here (C) |
+| +$72 | word | requested action | 232 | `Anim_SetAction`; the object viewer's ACT CODE (C) |
+| +$74 | word | requested sub-action | 1132 | `Anim_SetAction`; the viewer's ACT SUB (C) |
+| +$76 | word | animation frame index | 27 | cleared on an action change (C) |
+| +$78 / +$79 | byte | animation timer / flags | 6 / 803 | cleared on an action change (C, use I) |
+| +$87 | byte | player health (6 per life, -2 per hit) | - | `P1_HEALTH` `$102CF3`, `P2_HEALTH` `$102DF3` (C) |
+| +$C0 | byte | player power | - | `P1_POWER` `$102D2C` (I) |
+
+Fields with many uses and no meaning yet: +$0C (379), +$1E (143), +$20-$24
+(209/85/272/315), +$38 (168), +$3C (190), +$60 (333), +$79 (803), +$90 (294),
++$B0 (807), +$B7 (225), +$E8 (222), +$EA (272), +$F9 (321).
+They differ per object kind (the block is shared by unrelated routines), so
+each needs reading per routine family before it gets a name.

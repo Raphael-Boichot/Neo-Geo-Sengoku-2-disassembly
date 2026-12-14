@@ -1,0 +1,23 @@
+addr,name,tag,note
+000F72,PLAYER_START,C,cartridge header jump at $128: BIOS calls it when a player presses Start
+001048,DEMO_END,C,cartridge header jump at $12E: clears $10019C and the debug bit 1
+001054,COIN_SOUND,C,cartridge header jump at $134: counts coins in $10D812 for the sound
+00105C,USER,C,cartridge header jump at $122: dispatches BIOS_USER_REQUEST through UserRequestTable
+001082,UserRequestTable,C,"four USER entries: 0 init, 1 eye catcher, 2 demo/game, 3 title"
+001092,User_Init,C,USER request 0: clears the game RAM and returns to the BIOS
+001108,User_EyeCatcher,C,USER request 1: nothing to do (the BIOS draws the eye catcher)
+001112,User_Title,C,"USER request 3: title screen, frame routine $0332A2"
+001138,User_Demo,C,"USER request 2: attract demo and game, frame routine $030C2A"
+001528,VBlankHandler,C,vector $64: BIOS VBlank when the BIOS owns the display; else saves registers and runs the game's VBlank work
+0016F2,Input_UpdatePlayer,C,"shifts a player's 4-frame input history at (a0): held (OR of the history), pressed, released"
+0023D8,Palette_LoadArea,I,loads the palette set of the area from dat_050000 indexed by $100200
+002580,Palette_Copy,C,"copies a list of 16-colour palettes {index; 16 words} to palette RAM $400000, bank 0 or 1 by bit 8 of the index"
+00260C,Sound_PlayPanned,I,"sound command d0 chosen left, centre or right from the object X (a6)+$50 minus the camera $100A98"
+00263C,Sound_Queue,C,queues sound command d0 in SOUND_QUEUE for the Z80 (441 commands: docs/sound.md)
+0028C2,Task_Spawn,C,"takes a free 256-byte block from TASK_FREE_LIST, sets routine a0 and priority d0, inserts it in the task list by priority"
+002B34,Anim_SetAction,C,"object animation: when the action (a6)+$72/$74 changed, copies it to +$70/+$71 and restarts the animation"
+0051AE,Range_Above,I,returns d0 = 1 when d0 - d1 - d2 is positive
+0051BC,Obj_PlayersOnBothSides,C,returns d0 = 1 when P1 and P2 stand on opposite sides of the object (a6)
+0334E6,Debug_HexMonitor,C,runs only with debug switch bit 7 ($100001); docs/hidden.md
+0334F0,Debug_PrintBuildDate,C,"prints the build date string at dat_04D816 (TUE DEC 01 09:17:49 1992)"
+033D04,Ending_Text,C,ending task: prints the region's ending text from dat_04D0C0 indexed by REGION

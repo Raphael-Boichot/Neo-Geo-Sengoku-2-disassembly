@@ -5,7 +5,7 @@
 	.equ	ram_100002,0x100002
 	.equ	ram_100004,0x100004
 	.equ	ram_100084,0x100084
-	.equ	ram_10008C,0x10008C
+	.equ	USER_CALLS,0x10008C
 	.equ	FRAME_ROUTINE,0x100090
 	.equ	ram_100190,0x100190
 	.equ	ram_100192,0x100192
@@ -78,7 +78,7 @@
 	.equ	ram_100298,0x100298
 	.equ	ram_100898,0x100898
 	.equ	ram_100998,0x100998
-	.equ	ram_100A98,0x100A98
+	.equ	CAMERA_X,0x100A98
 	.equ	ram_100A9A,0x100A9A
 	.equ	ram_100A9C,0x100A9C
 	.equ	ram_100A9E,0x100A9E
