@@ -1,4 +1,4 @@
-# Neo Geo Sengoku 2 disassembly, MVS and NGCD version
+# Neo Geo Sengoku 2 disassembly, MVS and NGCD versions
 Disassembly of Sengoku 2 Neo Geo game
 
 The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo Geo CD release, then
