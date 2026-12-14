@@ -16,6 +16,25 @@ local chs = tonumber(os.getenv("VIEW_CH") or "256")
 local TAG = os.getenv("TAG") or "viewer"
 local t0
 local plan = {}
+-- VIEW_GALLERY=n: one snapshot per ACT CODE 0..n-1 (sub-action 0), gallery_ACT.png, then stop
+local gallery = tonumber(os.getenv("VIEW_GALLERY") or "0")
+if gallery > 0 then
+  emu.register_frame_done(function()
+    local f = scr:frame_number()
+    if not t0 then
+      C1:set_value((f > 450 and f % 16 < 3) and 1 or 0)
+      if sp:read_u32(0x100090) == 0x033764 then t0 = f + 30; C1:set_value(0) end
+      return
+    end
+    local k = f - t0
+    if k < 0 then return end
+    local a, r = k // 40, k % 40
+    A1:set_value((r < 2 and a > 0) and 1 or 0)
+    if r == 30 then scr:snapshot(string.format("gallery_%02X.png", a)) end
+    if a >= gallery then manager.machine:exit() end
+  end)
+  return
+end
 for i = 1, chs do plan[#plan + 1] = A2 end
 for a = 1, acts do
   for s = 1, subs do plan[#plan + 1] = B1 end

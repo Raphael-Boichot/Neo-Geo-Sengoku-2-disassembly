@@ -81,3 +81,13 @@ addr,name,tag,note
 033AB6,Ending_Init,C,"GameStart_Run with AREA 4: the ending, fades; MAME frame log"
 033B10,Ending_Show,C,first frame after the fade; MAME frame log
 033B7E,Ending_Scene,C,"the ending scene (flying castle, region text by Ending_Text), about 3,000 frames; MAME frame log"
+0064D0,Player_ChangeForm,C,"form change after D: marks the old form +$8E in +$F9, takes the chosen form +$FC, plays its sound (PlayerFormSounds) and jumps to its routine (PlayerFormRun)"
+006574,PlayerFormSubActions,C,word per form: sub-action +$74 kept when the change is cancelled
+006584,PlayerFormSounds,C,word per form: sound command of the change ($18CF x3; $18CE for form 3)
+0069FA,PlayerFormStart,C,"long per form (x2): routine at the start of an area, indexed by +$8E"
+006A1A,PlayerFormActions,C,"word per form: sub-action, then character code +$72 (forms 0-3: $02, $11, $16, $22)"
+006A92,PlayerFormRun,C,long per form: the form's main routine
+00AC66,Player_Form0,I,"main routine of form 0, the hero (character $02; P1 routine $00AC66-$00AFC0 in MAME)"
+00BDAA,Player_Form1,I,"main routine of form 1 (character $11, the small ninja)"
+00CD0A,Player_Form2,I,"main routine of form 2 (character $16, the warrior with a red mane)"
+00DA7C,Player_Form3,I,"main routine of form 3 (character $22, the fox)"

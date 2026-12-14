@@ -36,10 +36,14 @@ Uses = instructions in the source that name `N(a6)` (any object, any size).
 | +$74 | word | requested sub-action | 1132 | `Anim_SetAction`; the viewer's ACT SUB (C) |
 | +$76 | word | animation frame index | 27 | cleared on an action change (C) |
 | +$78 / +$79 | byte | animation timer / flags | 6 / 803 | cleared on an action change (C, use I) |
+| +$8D | byte | player index (0 P1, 1 P2): start X $5A or $9A | - | C |
+| +$8E | byte | player form (0 hero, 1-3 the forms that D cycles: characters $11, $16, $22; `PlayerFormActions`) | 32 | C (pictures I) |
 | +$90 | long | target object (`Obj_FaceTarget`, `Obj_AimAtTarget`) | 294 | C |
 | +$AC / +$AE | word,word | aim angle and distance to the target or P1 (`Obj_AimAtP1`) | 133 / 179 | C (meaning of each word I) |
 | +$E4 | byte | depth half-size for the Y overlap test (`Obj_TargetInDepth`) | 76 | I |
-| +$87 | byte | player health (6 per life, -2 per hit) | - | `P1_HEALTH` `$102CF3`, `P2_HEALTH` `$102DF3` (C) |
+| +$86 | word | player health (6 per life, -2 per hit; low byte +$87) | - | `P1_HEALTH` `$102CF3`, `P2_HEALTH` `$102DF3` (C) |
+| +$F9 | byte | player: forms already used (bit per form, `Player_ChangeForm`) | 321 | C for players |
+| +$FC | byte | player: form chosen by D (0-3, wraps) | 9 | C |
 | +$C0 | byte | player power | - | `P1_POWER` `$102D2C` (I) |
 
 Fields with many uses and no meaning yet: +$0C (379), +$1E (143), +$20-$21

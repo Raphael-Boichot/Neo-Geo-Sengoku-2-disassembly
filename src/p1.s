@@ -7317,10 +7317,11 @@ loc_0064AA:
 loc_0064B6:
 	move.w	#0x1F,0xB0(a6)	| 0064B6
 	ori.b	#0x3,0xFB(a6)	| 0064BC
-	move.l	#loc_0064D0,(a6)	| 0064C2
+	move.l	#Player_ChangeForm,(a6)	| 0064C2
 	move.w	#0x185B,d0	| 0064C8
 	jsr	(Sound_Queue).w	| 0064CC
-loc_0064D0:
+| Player_ChangeForm [C] form change after D: marks the old form +$8E in +$F9, takes the chosen form +$FC, plays its sound (PlayerFormSounds) and jumps to its routine (PlayerFormRun)
+Player_ChangeForm:
 	move.w	0xFA(a6),ccr	| 0064D0
 	bvs.b	loc_006520	| 0064D4
 	clr.b	0xFB(a6)	| 0064D6
@@ -7329,14 +7330,14 @@ loc_0064D0:
 	move.b	0xFC(a6),d0	| 0064E2
 	bclr.b	d0,0xF9(a6)	| 0064E6
 	move.b	d0,0x8E(a6)	| 0064EA
-	lea.l	(dat_006584,pc),a0	| 0064EE
+	lea.l	(PlayerFormSounds,pc),a0	| 0064EE
 	moveq	#0x0,d0	| 0064F2
 	move.b	0x8E(a6),d0	| 0064F4
 	add.w	d0,d0	| 0064F8
 	move.w	(a0,d0.w),d0	| 0064FA
 	jsr	(Sound_Queue).w	| 0064FE
 loc_006502:
-	lea.l	(dat_006A92,pc),a0	| 006502
+	lea.l	(PlayerFormRun,pc),a0	| 006502
 	moveq	#0x0,d0	| 006506
 	move.b	0x8E(a6),d0	| 006508
 	add.w	d0,d0	| 00650C
@@ -7347,7 +7348,7 @@ loc_006502:
 	bra.b	loc_006536	| 00651E
 loc_006520:
 	jsr	(sub_002F30).w	| 006520
-	lea.l	(dat_006574,pc),a0	| 006524
+	lea.l	(PlayerFormSubActions,pc),a0	| 006524
 	moveq	#0x0,d0	| 006528
 	move.b	0x8E(a6),d0	| 00652A
 	add.w	d0,d0	| 00652E
@@ -7370,11 +7371,13 @@ sub_006558:
 	bra.b	sub_006558	| 006570
 loc_006572:
 	rts	| 006572
-dat_006574:
+| PlayerFormSubActions [C] word per form: sub-action +$74 kept when the change is cancelled
+PlayerFormSubActions:
 	dc.b	0x00,0x2D,0x00,0x2C,0x00,0x23,0x00,0x29
 dat_00657C:
 	dc.b	0x70,0xE6,0x73,0x66,0x34,0x35,0x39,0x39
-dat_006584:
+| PlayerFormSounds [C] word per form: sound command of the change ($18CF x3; $18CE for form 3)
+PlayerFormSounds:
 	dc.b	0x18,0xCF,0x18,0xCF,0x18,0xCF,0x18,0xCE
 loc_00658C:
 	ori.b	#0x1,0xFB(a6)	| 00658C
@@ -7386,8 +7389,8 @@ loc_00659E:
 	ori.b	#0x3,0xFB(a6)	| 0065A4
 	move.w	#0x185B,d0	| 0065AA
 	jsr	(Sound_Queue).w	| 0065AE
-	move.l	#loc_0064D0,(a6)	| 0065B2
-	bra.w	loc_0064D0	| 0065B8
+	move.l	#Player_ChangeForm,(a6)	| 0065B2
+	bra.w	Player_ChangeForm	| 0065B8
 loc_0065BC:
 	andi.b	#0x7F,0x7B(a6)	| 0065BC
 	andi.b	#0xFE,0x79(a6)	| 0065C2
@@ -7656,7 +7659,7 @@ loc_00692C:
 	move.b	0x8E(a6),d0	| 006942
 	add.w	d0,d0	| 006946
 	add.w	d0,d0	| 006948
-	lea.l	(dat_0069FA,pc),a0	| 00694A
+	lea.l	(PlayerFormStart,pc),a0	| 00694A
 	move.l	(a0,d0.w),(a6)	| 00694E
 	move.l	#loc_0065BC,0xEA(a6)	| 006952
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 00695A
@@ -7669,7 +7672,7 @@ loc_00696C:
 	moveq	#0x0,d0	| 006970
 	move.b	0x8E(a6),d0	| 006972
 	add.w	d0,d0	| 006976
-	lea.l	(dat_006A1A,pc),a0	| 006978
+	lea.l	(PlayerFormActions,pc),a0	| 006978
 	move.w	(a0,d0.w),0x74(a6)	| 00697C
 	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 006982
 	bne.b	loc_0069D8	| 006988
@@ -7699,7 +7702,8 @@ loc_0069D8:
 	jsr	(Obj_UpdateScreenPos).w	| 0069EC
 	move.w	0x54(a6),0xA(a6)	| 0069F0
 	jmp	(loc_003034).w	| 0069F6
-dat_0069FA:
+| PlayerFormStart [C] long per form (x2): routine at the start of an area, indexed by +$8E
+PlayerFormStart:
 	dc.l	loc_00AFA4
 	dc.l	loc_00C20C
 	dc.l	loc_00D078
@@ -7708,7 +7712,8 @@ dat_0069FA:
 	dc.l	loc_00C20C
 	dc.l	loc_00D078
 	dc.l	loc_00DE26
-dat_006A1A:
+| PlayerFormActions [C] word per form: sub-action, then character code +$72 (forms 0-3: $02, $11, $16, $22)
+PlayerFormActions:
 	dc.b	0x00,0x08,0x00,0x08,0x00,0x11,0x00,0x08,0x00,0x02,0x00,0x11,0x00,0x16,0x00,0x22
 	dc.b	0x00,0x00,0x15,0x15,0x16,0x16,0x17,0x17
 loc_006A32:
@@ -7717,7 +7722,7 @@ loc_006A32:
 	clr.l	0x64(a6)	| 006A3C
 	move.l	#loc_008000,0x6A(a6)	| 006A40
 	clr.w	0xBA(a6)	| 006A48
-	lea.l	(dat_006A92,pc),a0	| 006A4C
+	lea.l	(PlayerFormRun,pc),a0	| 006A4C
 	moveq	#0x0,d0	| 006A50
 	move.b	0x8E(a6),d0	| 006A52
 	add.w	d0,d0	| 006A56
@@ -7733,11 +7738,12 @@ loc_006A32:
 	jsr	(Obj_UpdateScreenPos).w	| 006A84
 	move.w	0x54(a6),0xA(a6)	| 006A88
 	jmp	(loc_003034).w	| 006A8E
-dat_006A92:
-	dc.l	loc_00AC66
-	dc.l	loc_00BDAA
-	dc.l	loc_00CD0A
-	dc.l	loc_00DA7C
+| PlayerFormRun [C] long per form: the form's main routine
+PlayerFormRun:
+	dc.l	Player_Form0
+	dc.l	Player_Form1
+	dc.l	Player_Form2
+	dc.l	Player_Form3
 loc_006AA2:
 	bsr.w	sub_0066EA	| 006AA2
 	clr.b	(a4)	| 006AA6
@@ -7751,7 +7757,7 @@ loc_006AA2:
 	clr.l	0x64(a6)	| 006AC4
 	move.l	#loc_008000,0x6A(a6)	| 006AC8
 	clr.w	0xBA(a6)	| 006AD0
-	lea.l	(dat_006A92,pc),a0	| 006AD4
+	lea.l	(PlayerFormRun,pc),a0	| 006AD4
 loc_006AD8:
 	moveq	#0x0,d0	| 006AD8
 loc_006ADA:
@@ -7797,7 +7803,7 @@ loc_006B74:
 	clr.l	0x64(a6)	| 006B78
 	move.l	#loc_008000,0x6A(a6)	| 006B7C
 	clr.w	0xBA(a6)	| 006B84
-	lea.l	(dat_006A92,pc),a0	| 006B88
+	lea.l	(PlayerFormRun,pc),a0	| 006B88
 	moveq	#0x0,d0	| 006B8C
 	move.b	0x8E(a6),d0	| 006B8E
 	add.w	d0,d0	| 006B92
@@ -7837,7 +7843,7 @@ loc_006BE2:
 	move.l	#loc_008000,0x6A(a6)	| 006C08
 	clr.w	0xBA(a6)	| 006C10
 loc_006C14:
-	lea.l	(dat_006A92,pc),a0	| 006C14
+	lea.l	(PlayerFormRun,pc),a0	| 006C14
 	moveq	#0x0,d0	| 006C18
 	move.b	0x8E(a6),d0	| 006C1A
 	add.w	d0,d0	| 006C1E
@@ -7873,7 +7879,7 @@ loc_006C78:
 	clr.l	0x64(a6)	| 006C9A
 	move.l	#loc_008000,0x6A(a6)	| 006C9E
 	clr.w	0xBA(a6)	| 006CA6
-	lea.l	(dat_006A92,pc),a0	| 006CAA
+	lea.l	(PlayerFormRun,pc),a0	| 006CAA
 	moveq	#0x0,d0	| 006CAE
 	move.b	0x8E(a6),d0	| 006CB0
 	add.w	d0,d0	| 006CB4
@@ -7938,7 +7944,7 @@ loc_006DB8:
 	clr.l	0x64(a6)	| 006DBC
 	move.l	#loc_008000,0x6A(a6)	| 006DC0
 	clr.w	0xBA(a6)	| 006DC8
-	lea.l	(dat_006A92,pc),a0	| 006DCC
+	lea.l	(PlayerFormRun,pc),a0	| 006DCC
 	moveq	#0x0,d0	| 006DD0
 	move.b	0x8E(a6),d0	| 006DD2
 	add.w	d0,d0	| 006DD6
@@ -7970,7 +7976,7 @@ loc_006E18:
 	jsr	(Obj_ScreenColumn).w	| 006E44
 	neg.w	d0	| 006E48
 	add.w	d0,0x50(a6)	| 006E4A
-	lea.l	(dat_006A92,pc),a0	| 006E4E
+	lea.l	(PlayerFormRun,pc),a0	| 006E4E
 	moveq	#0x0,d0	| 006E52
 	move.b	0x8E(a6),d0	| 006E54
 	add.w	d0,d0	| 006E58
@@ -7998,14 +8004,14 @@ loc_006EA4:
 	move.b	0x8E(a6),d0	| 006EAE
 	add.w	d0,d0	| 006EB2
 	add.w	d0,d0	| 006EB4
-	lea.l	(dat_0069FA,pc),a0	| 006EB6
+	lea.l	(PlayerFormStart,pc),a0	| 006EB6
 	move.l	(a0,d0.w),(a6)	| 006EBA
 	move.l	#loc_0065BC,0xEA(a6)	| 006EBE
 	jsr	(sub_002F30).w	| 006EC6
 	moveq	#0x0,d0	| 006ECA
 	move.b	0x8E(a6),d0	| 006ECC
 	add.w	d0,d0	| 006ED0
-	lea.l	(dat_006A1A,pc),a0	| 006ED2
+	lea.l	(PlayerFormActions,pc),a0	| 006ED2
 	move.w	(a0,d0.w),0x74(a6)	| 006ED6
 loc_006EDC:
 	jsr	(Anim_SetAction).w	| 006EDC
@@ -8020,7 +8026,7 @@ loc_006EFE:
 loc_006F00:
 	move.b	0x8E(a6),d0	| 006F00
 	add.w	d0,d0	| 006F04
-	lea.l	(dat_006A1A,pc),a0	| 006F06
+	lea.l	(PlayerFormActions,pc),a0	| 006F06
 	move.w	(a0,d0.w),0x74(a6)	| 006F0A
 	move.w	0x8(a0,d0.w),0x72(a6)	| 006F10
 	move.w	#0x30,0x24(a6)	| 006F16
@@ -11829,7 +11835,8 @@ dat_00ABF0:
 	dc.b	0xA7,0x73,0xA7,0x74,0xA7,0x75,0xA7,0x76,0xA7,0x77,0xA7,0x78,0xA7,0x79,0xA7,0x7A
 	dc.b	0xA7,0x7B,0xA7,0x7C,0xA7,0x7D,0xA7,0x7E,0xA7,0x7F,0xA7,0x80,0xA7,0x81,0xA7,0x82
 	dc.b	0xA7,0x83,0xA7,0x84,0xA7,0x85
-loc_00AC66:
+| Player_Form0 [I] main routine of form 0, the hero (character $02; P1 routine $00AC66-$00AFC0 in MAME)
+Player_Form0:
 	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 00AC66
 	beq.w	loc_00BA4A	| 00AC6C
 	move.b	#0x10,0xE4(a6)	| 00AC70
@@ -12015,7 +12022,7 @@ loc_00AEA0:
 	move.w	d2,ccr	| 00AEB8
 	bcs.w	loc_00ADF0	| 00AEBA
 	bvs.w	loc_00AE22	| 00AEBE
-	move.l	#loc_00AC66,(a6)	| 00AEC2
+	move.l	#Player_Form0,(a6)	| 00AEC2
 	bra.w	loc_00ADA0	| 00AEC8
 loc_00AECC:
 	tst.b	0x7A(a6)	| 00AECC
@@ -12048,7 +12055,7 @@ loc_00AF10:
 loc_00AF34:
 	tst.b	0x79(a6)	| 00AF34
 	bpl.w	loc_00ADA0	| 00AF38
-	move.l	#loc_00AC66,(a6)	| 00AF3C
+	move.l	#Player_Form0,(a6)	| 00AF3C
 	bra.w	loc_00ADA0	| 00AF42
 loc_00AF46:
 	move.w	#0x7,0x74(a6)	| 00AF46
@@ -12174,7 +12181,7 @@ loc_00B0C2:
 	bpl.b	loc_00B0EE	| 00B0D8
 	move.w	#0x0,0x74(a6)	| 00B0DA
 	clr.l	0x64(a6)	| 00B0E0
-	move.l	#loc_00AC66,(a6)	| 00B0E4
+	move.l	#Player_Form0,(a6)	| 00B0E4
 	bra.w	loc_00ADA0	| 00B0EA
 loc_00B0EE:
 	bra.w	loc_00ADA0	| 00B0EE
@@ -12197,7 +12204,7 @@ loc_00B120:
 	move.w	#0x0,0x74(a6)	| 00B120
 loc_00B126:
 	clr.l	0x64(a6)	| 00B126
-	move.l	#loc_00AC66,(a6)	| 00B12A
+	move.l	#Player_Form0,(a6)	| 00B12A
 loc_00B130:
 	bra.w	loc_00ADA0	| 00B130
 	move.w	#0x22,0x74(a6)	| 00B134
@@ -12210,7 +12217,7 @@ loc_00B152:
 	tst.b	0x79(a6)	| 00B152
 	bpl.w	loc_00ADA0	| 00B156
 loc_00B15A:
-	move.l	#loc_00AC66,(a6)	| 00B15A
+	move.l	#Player_Form0,(a6)	| 00B15A
 	jsr	(sub_00B65C,pc)	| 00B160
 loc_00B164:
 	bra.w	loc_00ADA0	| 00B164
@@ -12252,7 +12259,7 @@ loc_00B1DA:
 	andi.b	#0x30,d2	| 00B1E0
 	cmpi.b	#0x30,d2	| 00B1E4
 	beq.w	loc_00ADA0	| 00B1E8
-	move.l	#loc_00AC66,(a6)	| 00B1EC
+	move.l	#Player_Form0,(a6)	| 00B1EC
 	bra.w	loc_00ADA0	| 00B1F2
 loc_00B1F6:
 	move.b	#0xC,0x7A(a6)	| 00B1F6
@@ -12262,7 +12269,7 @@ loc_00B206:
 	tst.b	0x7A(a6)	| 00B206
 	bne.w	loc_00ADA0	| 00B20A
 loc_00B20E:
-	move.l	#loc_00AC66,(a6)	| 00B20E
+	move.l	#Player_Form0,(a6)	| 00B20E
 	bra.w	loc_00ADA0	| 00B214
 loc_00B218:
 	btst.b	#0x2,0x7B(a6)	| 00B218
@@ -12311,7 +12318,7 @@ loc_00B2A6:
 	clr.b	0x7B(a0)	| 00B2AE
 loc_00B2B2:
 	clr.b	0xE8(a6)	| 00B2B2
-	move.l	#loc_00AC66,(a6)	| 00B2B6
+	move.l	#Player_Form0,(a6)	| 00B2B6
 	bra.w	loc_00ADA0	| 00B2BC
 loc_00B2C0:
 	andi.w	#0x30,d0	| 00B2C0
@@ -12362,7 +12369,7 @@ loc_00B34E:
 	clr.b	0x7B(a0)	| 00B356
 	clr.b	0xE8(a6)	| 00B35A
 loc_00B35E:
-	move.l	#loc_00AC66,(a6)	| 00B35E
+	move.l	#Player_Form0,(a6)	| 00B35E
 	bra.w	loc_00ADA0	| 00B364
 loc_00B368:
 	move.w	#0x0,0x74(a6)	| 00B368
@@ -12384,7 +12391,7 @@ loc_00B39C:
 loc_00B3A0:
 	movea.l	0x98(a6),a1	| 00B3A0
 	move.b	#0x1,0xB8(a1)	| 00B3A4
-	move.l	#loc_00AC66,(a6)	| 00B3AA
+	move.l	#Player_Form0,(a6)	| 00B3AA
 	bra.w	loc_00ADA0	| 00B3B0
 loc_00B3B4:
 	move.w	#0x25,0x74(a6)	| 00B3B4
@@ -12403,7 +12410,7 @@ loc_00B3DE:
 	clr.b	0x7B(a0)	| 00B3E6
 	clr.b	0xE8(a6)	| 00B3EA
 loc_00B3EE:
-	move.l	#loc_00AC66,(a6)	| 00B3EE
+	move.l	#Player_Form0,(a6)	| 00B3EE
 	bra.w	loc_00ADA0	| 00B3F4
 loc_00B3F8:
 	jsr	(Anim_SetAction).w	| 00B3F8
@@ -12518,7 +12525,7 @@ loc_00B59C:
 	clr.b	0xE8(a6)	| 00B5A0
 	tst.w	0x86(a6)	| 00B5A4
 	beq.w	loc_00B168	| 00B5A8
-	move.l	#loc_00AC66,(a6)	| 00B5AC
+	move.l	#Player_Form0,(a6)	| 00B5AC
 	bra.w	loc_00ADA0	| 00B5B2
 loc_00B5B6:
 	move.w	#0x1C,0x74(a6)	| 00B5B6
@@ -12565,7 +12572,7 @@ loc_00B63C:
 	move.w	#0x0,0x74(a6)	| 00B644
 	clr.l	0x64(a6)	| 00B64A
 	clr.b	0xE8(a6)	| 00B64E
-	move.l	#loc_00AC66,(a6)	| 00B652
+	move.l	#Player_Form0,(a6)	| 00B652
 	bra.w	loc_00ADA0	| 00B658
 sub_00B65C:
 	tst.b	0xBC(a6)	| 00B65C
@@ -13111,7 +13118,8 @@ sub_00BD7E:
 	move.b	#0x1,0xE4(a6)	| 00BDA2
 loc_00BDA8:
 	rts	| 00BDA8
-loc_00BDAA:
+| Player_Form1 [I] main routine of form 1 (character $11, the small ninja)
+Player_Form1:
 	move.b	#0x10,0xE4(a6)	| 00BDAA
 	move.w	#0x11,0x72(a6)	| 00BDB0
 	move.w	#0x18,0x80(a6)	| 00BDB6
@@ -13263,7 +13271,7 @@ loc_00BF7E:
 	cmpi.b	#0x30,d2	| 00BF8C
 	beq.w	loc_00BF40	| 00BF90
 loc_00BF94:
-	move.l	#loc_00BDAA,(a6)	| 00BF94
+	move.l	#Player_Form1,(a6)	| 00BF94
 	bra.w	loc_00BF40	| 00BF9A
 loc_00BF9E:
 	cmpi.b	#0x3,0xBD(a6)	| 00BF9E
@@ -13324,7 +13332,7 @@ loc_00C058:
 	move.w	d2,ccr	| 00C070
 	bcs.w	loc_00BF9E	| 00C072
 	bvs.w	loc_00BFD8	| 00C076
-	move.l	#loc_00BDAA,(a6)	| 00C07A
+	move.l	#Player_Form1,(a6)	| 00C07A
 	bra.w	loc_00BF40	| 00C080
 loc_00C084:
 	tst.b	0x7A(a6)	| 00C084
@@ -13387,7 +13395,7 @@ loc_00C14C:
 loc_00C170:
 	tst.b	0x79(a6)	| 00C170
 	bpl.w	loc_00BF40	| 00C174
-	move.l	#loc_00BDAA,(a6)	| 00C178
+	move.l	#Player_Form1,(a6)	| 00C178
 	bra.w	loc_00BF40	| 00C17E
 loc_00C182:
 	eori.w	#0x1,0xB6(a6)	| 00C182
@@ -13529,7 +13537,7 @@ loc_00C356:
 	bpl.b	loc_00C37E	| 00C368
 	move.w	#0x0,0x74(a6)	| 00C36A
 	clr.l	0x64(a6)	| 00C370
-	move.l	#loc_00BDAA,(a6)	| 00C374
+	move.l	#Player_Form1,(a6)	| 00C374
 	bra.w	loc_00BF40	| 00C37A
 loc_00C37E:
 	bra.w	loc_00BF40	| 00C37E
@@ -13560,7 +13568,7 @@ loc_00C3D4:
 	clr.b	0x7B(a6)	| 00C3DA
 	move.w	#0x0,0x74(a6)	| 00C3DE
 	clr.l	0x64(a6)	| 00C3E4
-	move.l	#loc_00BDAA,(a6)	| 00C3E8
+	move.l	#Player_Form1,(a6)	| 00C3E8
 loc_00C3EE:
 	bra.w	loc_00BF40	| 00C3EE
 loc_00C3F2:
@@ -13574,7 +13582,7 @@ loc_00C3F2:
 loc_00C416:
 	tst.b	0x79(a6)	| 00C416
 	bpl.b	loc_00C426	| 00C41A
-	move.l	#loc_00BDAA,(a6)	| 00C41C
+	move.l	#Player_Form1,(a6)	| 00C41C
 	bra.w	loc_00BF40	| 00C422
 loc_00C426:
 	jsr	(Anim_SetAction).w	| 00C426
@@ -13634,7 +13642,7 @@ loc_00C4E0:
 loc_00C506:
 	subq.w	#0x1,0xB6(a6)	| 00C506
 	bpl.w	loc_00BF40	| 00C50A
-	move.l	#loc_00BDAA,(a6)	| 00C50E
+	move.l	#Player_Form1,(a6)	| 00C50E
 	bra.w	loc_00BF40	| 00C514
 loc_00C518:
 	move.b	#0x7,0xF0(a6)	| 00C518
@@ -13669,7 +13677,7 @@ loc_00C592:
 	subq.w	#0x1,0xB6(a6)	| 00C592
 	bpl.w	loc_00BF40	| 00C596
 loc_00C59A:
-	move.l	#loc_00BDAA,(a6)	| 00C59A
+	move.l	#Player_Form1,(a6)	| 00C59A
 	bra.w	loc_00BF40	| 00C5A0
 loc_00C5A4:
 	move.w	#0x0,0x74(a6)	| 00C5A4
@@ -13687,7 +13695,7 @@ loc_00C5D0:
 	beq.w	loc_00BF40	| 00C5D8
 	movea.l	0x98(a6),a1	| 00C5DC
 	move.b	#0x1,0xB8(a1)	| 00C5E0
-	move.l	#loc_00BDAA,(a6)	| 00C5E6
+	move.l	#Player_Form1,(a6)	| 00C5E6
 	bra.w	loc_00BF40	| 00C5EC
 loc_00C5F0:
 	move.w	#0xF,0x74(a6)	| 00C5F0
@@ -13751,7 +13759,7 @@ loc_00C6CC:
 	clr.b	0xE8(a6)	| 00C6D4
 	tst.w	0x86(a6)	| 00C6D8
 	beq.w	loc_00C482	| 00C6DC
-	move.l	#loc_00BDAA,(a6)	| 00C6E0
+	move.l	#Player_Form1,(a6)	| 00C6E0
 	bra.w	loc_00BF40	| 00C6E6
 loc_00C6EA:
 	move.l	#loc_00C718,(a6)	| 00C6EA
@@ -13820,7 +13828,7 @@ loc_00C7E0:
 	move.w	#0x0,0x74(a6)	| 00C7E8
 	clr.l	0x64(a6)	| 00C7EE
 	clr.b	0xE8(a6)	| 00C7F2
-	move.l	#loc_00BDAA,(a6)	| 00C7F6
+	move.l	#Player_Form1,(a6)	| 00C7F6
 	bra.w	loc_00BF40	| 00C7FC
 sub_00C800:
 	tst.b	0xBC(a6)	| 00C800
@@ -14079,7 +14087,8 @@ dat_00CB76:
 	dc.b	0x2D,0x02,0x3D,0x6E,0x00,0x54,0x00,0x0A,0x4E,0xF8,0x30,0x34,0x4E,0x75,0x2C,0xAE
 	dc.b	0x00,0xEA,0x2D,0x7C,0x00,0x00,0xCC,0xEC,0x00,0xEA,0x42,0x2E,0x00,0xE8,0x42,0x2E
 	dc.b	0x00,0x7A,0x20,0x56,0x4E,0xD0,0x00,0x40,0x80,0xC0,0x80,0xAA
-loc_00CD0A:
+| Player_Form2 [I] main routine of form 2 (character $16, the warrior with a red mane)
+Player_Form2:
 	move.b	#0x10,0xE4(a6)	| 00CD0A
 	bsr.w	sub_00D5E2	| 00CD10
 	move.w	#0xF,0x80(a6)	| 00CD14
@@ -14264,7 +14273,7 @@ loc_00CF6C:
 	move.w	d2,ccr	| 00CF84
 	bcs.w	loc_00CEAE	| 00CF86
 	bvs.w	loc_00CEF0	| 00CF8A
-	move.l	#loc_00CD0A,(a6)	| 00CF8E
+	move.l	#Player_Form2,(a6)	| 00CF8E
 	bra.w	loc_00CE86	| 00CF94
 loc_00CF98:
 	tst.b	0x7A(a6)	| 00CF98
@@ -14298,7 +14307,7 @@ loc_00CFE8:
 loc_00D008:
 	tst.b	0x79(a6)	| 00D008
 	bpl.w	loc_00CE86	| 00D00C
-	move.l	#loc_00CD0A,(a6)	| 00D010
+	move.l	#Player_Form2,(a6)	| 00D010
 	bra.w	loc_00CE86	| 00D016
 loc_00D01A:
 	move.w	#0x10,0x74(a6)	| 00D01A
@@ -14406,7 +14415,7 @@ loc_00D17A:
 	bpl.b	loc_00D1A2	| 00D18C
 	move.w	#0x0,0x74(a6)	| 00D18E
 	clr.l	0x64(a6)	| 00D194
-	move.l	#loc_00CD0A,(a6)	| 00D198
+	move.l	#Player_Form2,(a6)	| 00D198
 	bra.w	loc_00CE86	| 00D19E
 loc_00D1A2:
 	bra.w	loc_00CE86	| 00D1A2
@@ -14420,7 +14429,7 @@ loc_00D1A6:
 loc_00D1C4:
 	tst.b	0x79(a6)	| 00D1C4
 	bpl.b	loc_00D1D8	| 00D1C8
-	move.l	#loc_00CD0A,(a6)	| 00D1CA
+	move.l	#Player_Form2,(a6)	| 00D1CA
 	clr.b	0x7B(a6)	| 00D1D0
 	bra.w	loc_00CE86	| 00D1D4
 loc_00D1D8:
@@ -14455,7 +14464,7 @@ loc_00D232:
 loc_00D248:
 	tst.b	0x79(a6)	| 00D248
 	bpl.w	loc_00CE86	| 00D24C
-	move.l	#loc_00CD0A,(a6)	| 00D250
+	move.l	#Player_Form2,(a6)	| 00D250
 	bra.w	loc_00CE86	| 00D256
 loc_00D25A:
 	move.b	#0x4,0xF0(a6)	| 00D25A
@@ -14470,7 +14479,7 @@ loc_00D26C:
 	cmpi.b	#0x30,d2	| 00D27E
 	beq.w	loc_00CE86	| 00D282
 loc_00D286:
-	move.l	#loc_00CD0A,(a6)	| 00D286
+	move.l	#Player_Form2,(a6)	| 00D286
 	bra.w	loc_00CE86	| 00D28C
 loc_00D290:
 	move.l	#loc_00D296,(a6)	| 00D290
@@ -14520,7 +14529,7 @@ loc_00D322:
 	move.l	a6,0x94(a1)	| 00D348
 	bra.w	loc_00CE86	| 00D34C
 loc_00D350:
-	move.l	#loc_00CD0A,(a6)	| 00D350
+	move.l	#Player_Form2,(a6)	| 00D350
 	bra.w	loc_00CE86	| 00D356
 loc_00D35A:
 	move.w	#0x13,d0	| 00D35A
@@ -14551,7 +14560,7 @@ loc_00D3A8:
 loc_00D3C0:
 	tst.b	0x79(a6)	| 00D3C0
 	bpl.w	loc_00CE86	| 00D3C4
-	move.l	#loc_00CD0A,(a6)	| 00D3C8
+	move.l	#Player_Form2,(a6)	| 00D3C8
 	bra.w	loc_00CE86	| 00D3CE
 loc_00D3D2:
 	move.w	#0x0,0x74(a6)	| 00D3D2
@@ -14569,7 +14578,7 @@ loc_00D3FE:
 	beq.w	loc_00CE86	| 00D406
 	movea.l	0x98(a6),a1	| 00D40A
 	move.b	#0x1,0xB8(a1)	| 00D40E
-	move.l	#loc_00CD0A,(a6)	| 00D414
+	move.l	#Player_Form2,(a6)	| 00D414
 	bra.w	loc_00CE86	| 00D41A
 loc_00D41E:
 	move.b	0xE8(a6),d7	| 00D41E
@@ -14616,7 +14625,7 @@ loc_00D4AE:
 	clr.b	0xE8(a6)	| 00D4B6
 	tst.w	0x86(a6)	| 00D4BA
 	beq.w	loc_00D290	| 00D4BE
-	move.l	#loc_00CD0A,(a6)	| 00D4C2
+	move.l	#Player_Form2,(a6)	| 00D4C2
 	bra.w	loc_00CE86	| 00D4C8
 loc_00D4CC:
 	move.l	#loc_00D4FA,(a6)	| 00D4CC
@@ -14685,7 +14694,7 @@ loc_00D5C2:
 	move.w	#0x0,0x74(a6)	| 00D5CA
 	clr.l	0x64(a6)	| 00D5D0
 	clr.b	0xE8(a6)	| 00D5D4
-	move.l	#loc_00CD0A,(a6)	| 00D5D8
+	move.l	#Player_Form2,(a6)	| 00D5D8
 	bra.w	loc_00CE86	| 00D5DE
 sub_00D5E2:
 	tst.b	0xBC(a6)	| 00D5E2
@@ -14989,7 +14998,8 @@ loc_00DA5E:
 	jsr	(sub_010D98).l	| 00DA6E
 	jsr	(sub_0057CE).w	| 00DA74
 	jmp	(loc_003034).w	| 00DA78
-loc_00DA7C:
+| Player_Form3 [I] main routine of form 3 (character $22, the fox)
+Player_Form3:
 	bsr.w	sub_00E336	| 00DA7C
 	tst.w	0x86(a6)	| 00DA80
 	beq.w	loc_00DF1C	| 00DA84
@@ -15167,7 +15177,7 @@ loc_00DCB8:
 	move.w	d2,ccr	| 00DCD0
 	bcs.w	loc_00DC36	| 00DCD2
 	bvs.w	loc_00DC2A	| 00DCD6
-	move.l	#loc_00DA7C,(a6)	| 00DCDA
+	move.l	#Player_Form3,(a6)	| 00DCDA
 	bra.w	loc_00DC02	| 00DCE0
 loc_00DCE4:
 	tst.b	0x7A(a6)	| 00DCE4
@@ -15202,7 +15212,7 @@ loc_00DD36:
 loc_00DD5A:
 	tst.b	0x79(a6)	| 00DD5A
 	bpl.w	loc_00DC02	| 00DD5E
-	move.l	#loc_00DA7C,(a6)	| 00DD62
+	move.l	#Player_Form3,(a6)	| 00DD62
 	bra.w	loc_00DC02	| 00DD68
 loc_00DD6C:
 	move.w	#0x13,0x74(a6)	| 00DD6C
@@ -15221,7 +15231,7 @@ loc_00DD7C:
 loc_00DDA0:
 	tst.b	0x79(a6)	| 00DDA0
 	bpl.w	loc_00DC02	| 00DDA4
-	move.l	#loc_00DA7C,(a6)	| 00DDA8
+	move.l	#Player_Form3,(a6)	| 00DDA8
 	bra.w	loc_00DC02	| 00DDAE
 loc_00DDB2:
 	eori.w	#0x1,0xB6(a6)	| 00DDB2
@@ -15318,7 +15328,7 @@ loc_00DEEC:
 	bpl.b	loc_00DF18	| 00DF02
 	move.w	#0x0,0x74(a6)	| 00DF04
 	clr.l	0x64(a6)	| 00DF0A
-	move.l	#loc_00DA7C,(a6)	| 00DF0E
+	move.l	#Player_Form3,(a6)	| 00DF0E
 	bra.w	loc_00DC02	| 00DF14
 loc_00DF18:
 	bra.w	loc_00DC02	| 00DF18
@@ -15379,7 +15389,7 @@ loc_00DFD0:
 	beq.b	loc_00DFF6	| 00DFE6
 loc_00DFE8:
 	clr.w	0x24(a6)	| 00DFE8
-	move.l	#loc_00DA7C,(a6)	| 00DFEC
+	move.l	#Player_Form3,(a6)	| 00DFEC
 	bra.w	loc_00DC02	| 00DFF2
 loc_00DFF6:
 	move.l	d0,0x50(a6)	| 00DFF6
@@ -15399,7 +15409,7 @@ loc_00E01A:
 	cmpi.b	#0x30,d2	| 00E02C
 	beq.w	loc_00DC02	| 00E030
 loc_00E034:
-	move.l	#loc_00DA7C,(a6)	| 00E034
+	move.l	#Player_Form3,(a6)	| 00E034
 	move.b	#0x0,0xE6(a6)	| 00E03A
 	bra.w	loc_00DC02	| 00E040
 loc_00E044:
@@ -15461,7 +15471,7 @@ loc_00E102:
 loc_00E11C:
 	subq.w	#0x1,0xB6(a6)	| 00E11C
 	bpl.w	loc_00DC02	| 00E120
-	move.l	#loc_00DA7C,(a6)	| 00E124
+	move.l	#Player_Form3,(a6)	| 00E124
 	bra.w	loc_00DC02	| 00E12A
 loc_00E12E:
 	move.w	#0x0,0x74(a6)	| 00E12E
@@ -15480,7 +15490,7 @@ loc_00E15A:
 	beq.w	loc_00DC02	| 00E162
 	movea.l	0x98(a6),a1	| 00E166
 	move.b	#0x1,0xB8(a1)	| 00E16A
-	move.l	#loc_00DA7C,(a6)	| 00E170
+	move.l	#Player_Form3,(a6)	| 00E170
 	bra.w	loc_00DC02	| 00E176
 loc_00E17A:
 	move.b	0xE8(a6),d7	| 00E17A
@@ -15552,7 +15562,7 @@ loc_00E272:
 	tst.w	0x86(a6)	| 00E27A
 	beq.w	loc_00DF1C	| 00E27E
 	clr.b	0xE8(a6)	| 00E282
-	move.l	#loc_00DA7C,(a6)	| 00E286
+	move.l	#Player_Form3,(a6)	| 00E286
 	bra.w	loc_00DC02	| 00E28C
 loc_00E290:
 	move.w	#0x19,0x74(a6)	| 00E290
@@ -15594,7 +15604,7 @@ loc_00E316:
 	move.w	#0x0,0x74(a6)	| 00E31E
 	clr.l	0x64(a6)	| 00E324
 	clr.b	0xE8(a6)	| 00E328
-	move.l	#loc_00DA7C,(a6)	| 00E32C
+	move.l	#Player_Form3,(a6)	| 00E32C
 	bra.w	loc_00DC02	| 00E332
 sub_00E336:
 	tst.b	0xBC(a6)	| 00E336
