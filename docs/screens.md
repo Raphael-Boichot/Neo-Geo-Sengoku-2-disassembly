@@ -5,7 +5,8 @@ The screen task is the block at `$100090` (`FRAME_ROUTINE`): +$00 is the routine
 `Fade_Slow` (16 steps) or `Fade_Fast` (8 steps) and `Fade_Step`, which then jumps to +$0C.
 
 Logged with `FRAMELOG=file tools/mame_play.sh NAME` (each change of `$100090`, with a snapshot):
-an attract run of 60,000 frames with no input, and the replay of a whole game (search bot, seed 3).
+an attract run of 60,000 frames with no input, the start of a game, and the search bot from the
+state at the start of area 3 to the next game (health held, `POKES=102CF3=6,102DF3=6`).
 Frame counts are from those runs (C).
 
 ## Attract (USER request 2)
@@ -34,3 +35,18 @@ The demo stages use `AREA` values 6 and 7, which the game never uses: two demo l
 | `Area_Init` / `Area_Show` | area set-up, fade in | 21 |
 | `Area_FirstStart` / `Area_FirstStart2` (area 1 only) | two frames | 2 |
 | `Game_Frame` | play | |
+
+## Ending (after the area 4 boss)
+
+| Routine | Screen | Frames |
+|---|---|---|
+| `GameStart_Init` / `GameStart_Show` / `GameStart_Run` | `AREA` becomes 4 | 3 |
+| `Ending_Init` / `Ending_Show` / `Ending_Scene` | ending scene, region text (`Ending_Text`) | about 3,000 |
+| `StaffRoll_Init` / `StaffRoll_Show` / `StaffRoll_Start` | | 2 |
+| `StaffRoll_Scroll` | staff roll, first part | about 2,000 |
+| `StaffRoll_Crew` | THE CREW over the clouds | about 1,300 |
+| `StaffRoll_End` / `End_Show` / `End_Fade` | END | 61 |
+| `GameOver_Init` / `GameOver_Show` / `GameOver_Wait` | GAME OVER | 35 |
+| BIOS, then `Title_Init` | | |
+
+Frame counts here are approximate: the search bot reloads states, so the log repeats some spans.

@@ -67,3 +67,17 @@ addr,name,tag,note
 0332A2,Title_Init,C,USER request 3: title screen; MAME frame log
 0332F6,Title_Show,C,first frame after the fade; MAME frame log
 033420,Title_Wait,C,"title screen with the moon and castle, until Start; MAME frame log"
+008748,GameOver_Init,C,"after END (and at a game over): GAME OVER text; MAME frame log"
+0087CA,GameOver_Show,C,first frame of GAME OVER; MAME frame log
+0087DE,GameOver_Wait,C,"GAME OVER held 30 frames, then back to the BIOS; MAME frame log"
+009E96,StaffRoll_Init,C,"after the ending scene: staff roll, fades; MAME frame log"
+009EF0,StaffRoll_Show,C,first frame after the fade; MAME frame log
+009FBE,StaffRoll_Start,C,one frame before the scroll; MAME frame log
+00A0B4,StaffRoll_Scroll,C,"staff roll, first part (about 2,000 frames in the logged run); MAME frame log"
+00A0FA,StaffRoll_Crew,C,"staff roll over the clouds (THE CREW, about 1,300 frames); MAME frame log"
+00A294,StaffRoll_End,C,end of the staff roll; MAME frame log
+00A2D6,End_Show,C,"the END title, 61 frames; MAME frame log"
+00A2F2,End_Fade,C,"END fades, then GameOver_Init; MAME frame log"
+033AB6,Ending_Init,C,"GameStart_Run with AREA 4: the ending, fades; MAME frame log"
+033B10,Ending_Show,C,first frame after the fade; MAME frame log
+033B7E,Ending_Scene,C,"the ending scene (flying castle, region text by Ending_Text), about 3,000 frames; MAME frame log"

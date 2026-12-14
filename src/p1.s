@@ -9707,7 +9707,8 @@ loc_008736:
 loc_00873E:
 	move.l	#SYSTEM_RETURN,(FRAME_ROUTINE-A5_BASE,a5)	| 00873E
 	rts	| 008746
-loc_008748:
+| GameOver_Init [C] after END (and at a game over): GAME OVER text; MAME frame log
+GameOver_Init:
 	clr.b	(ram_1001A2-A5_BASE,a5)	| 008748
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 00874C
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 008752
@@ -9739,16 +9740,18 @@ loc_0087A4:
 	jsr	(Sound_Queue).w	| 0087B2
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 0087B6
 	move.w	#0x1E,0xB0(a6)	| 0087BC
-	move.l	#loc_0087CA,(FRAME_ROUTINE-A5_BASE,a5)	| 0087C2
-loc_0087CA:
+	move.l	#GameOver_Show,(FRAME_ROUTINE-A5_BASE,a5)	| 0087C2
+| GameOver_Show [C] first frame of GAME OVER; MAME frame log
+GameOver_Show:
 	subq.w	#0x1,0xB0(a6)	| 0087CA
 	bmi.b	loc_0087D2	| 0087CE
 loc_0087D0:
 	rts	| 0087D0
 loc_0087D2:
 	move.w	#0x120,0xB0(a6)	| 0087D2
-	move.l	#loc_0087DE,(a6)	| 0087D8
-loc_0087DE:
+	move.l	#GameOver_Wait,(a6)	| 0087D8
+| GameOver_Wait [C] GAME OVER held 30 frames, then back to the BIOS; MAME frame log
+GameOver_Wait:
 	move.b	(P1_PRESSED-A5_BASE,a5),d0	| 0087DE
 	or.b	(P2_PRESSED-A5_BASE,a5),d0	| 0087E2
 loc_0087E6:
@@ -9793,7 +9796,7 @@ loc_008856:
 	clr.b	(ram_1001A2-A5_BASE,a5)	| 008856
 	move.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 00885A
 	move.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 008860
-	move.l	#loc_008748,(FRAME_ROUTINE-A5_BASE,a5)	| 008866
+	move.l	#GameOver_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 008866
 	rts	| 00886E
 loc_008870:
 	rts	| 008870
@@ -9821,7 +9824,7 @@ loc_0088AE:
 loc_0088B6:
 	move.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 0088B6
 	move.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 0088BC
-	move.l	#loc_008748,(FRAME_ROUTINE-A5_BASE,a5)	| 0088C2
+	move.l	#GameOver_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 0088C2
 	rts	| 0088CA
 loc_0088CC:
 	subq.w	#0x1,0xB0(a6)	| 0088CC
@@ -10087,11 +10090,11 @@ GameStart_Run:
 	rts	| 008CAA
 loc_008CAC:
 	clr.b	(ram_1001A2-A5_BASE,a5)	| 008CAC
-	move.l	#loc_033AB6,(FRAME_ROUTINE-A5_BASE,a5)	| 008CB0
+	move.l	#Ending_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 008CB0
 	rts	| 008CB8
 loc_008CBA:
 	clr.b	(ram_1001A2-A5_BASE,a5)	| 008CBA
-	move.l	#loc_009E96,(FRAME_ROUTINE-A5_BASE,a5)	| 008CBE
+	move.l	#StaffRoll_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 008CBE
 	rts	| 008CC6
 loc_008CC8:
 	move.w	#0x1280,(ram_100284-A5_BASE,a5)	| 008CC8
@@ -11259,7 +11262,8 @@ loc_009E80:
 	move.l	#GameStart_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 009E84
 	bclr.b	#0x6,(DISPLAY_FLAGS-A5_BASE,a5)	| 009E8C
 	jmp	(loc_00292C).w	| 009E92
-loc_009E96:
+| StaffRoll_Init [C] after the ending scene: staff roll, fades; MAME frame log
+StaffRoll_Init:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 009E96
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 009E9C
 	clr.b	(ram_100282-A5_BASE,a5)	| 009EA2
@@ -11274,10 +11278,11 @@ loc_009ED0:
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 009ED0
 	jsr	(sub_002300).w	| 009ED6
 	jsr	(sub_002340).w	| 009EDA
-	move.l	#loc_009EF0,0xC(a6)	| 009EDE
+	move.l	#StaffRoll_Show,0xC(a6)	| 009EDE
 	move.l	#Fade_Fast,(FRAME_ROUTINE-A5_BASE,a5)	| 009EE6
 	rts	| 009EEE
-loc_009EF0:
+| StaffRoll_Show [C] first frame after the fade; MAME frame log
+StaffRoll_Show:
 	ori.b	#0x80,(DISPLAY_FLAGS-A5_BASE,a5)	| 009EF0
 	lea.l	(dat_00A536,pc),a0	| 009EF6
 loc_009EFA:
@@ -11325,9 +11330,10 @@ loc_009F9E:
 	clr.l	(ram_100AA4-A5_BASE,a5)	| 009FA6
 	clr.l	(ram_100AA8-A5_BASE,a5)	| 009FAA
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 009FAE
-	move.l	#loc_009FBE,(FRAME_ROUTINE-A5_BASE,a5)	| 009FB4
+	move.l	#StaffRoll_Start,(FRAME_ROUTINE-A5_BASE,a5)	| 009FB4
 	rts	| 009FBC
-loc_009FBE:
+| StaffRoll_Start [C] one frame before the scroll; MAME frame log
+StaffRoll_Start:
 	ori.b	#0x80,(DISPLAY_FLAGS-A5_BASE,a5)	| 009FBE
 	btst.b	#0x0,(ram_10E1D1-A5_BASE,a5)	| 009FC4
 	bne.w	loc_00A136	| 009FCA
@@ -11378,9 +11384,10 @@ loc_00A03E:
 	jsr	(sub_0351DE).l	| 00A098
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 00A09E
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 00A0A4
-	move.l	#loc_00A0B4,(FRAME_ROUTINE-A5_BASE,a5)	| 00A0AA
+	move.l	#StaffRoll_Scroll,(FRAME_ROUTINE-A5_BASE,a5)	| 00A0AA
 	rts	| 00A0B2
-loc_00A0B4:
+| StaffRoll_Scroll [C] staff roll, first part (about 2,000 frames in the logged run); MAME frame log
+StaffRoll_Scroll:
 	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 00A0B4
 	move.l	0x54(a1),d0	| 00A0B8
 	andi.l	#0xFF000,d0	| 00A0BC
@@ -11393,14 +11400,15 @@ loc_00A0B4:
 	move.l	a0,0x26(a6)	| 00A0DA
 	cmpi.b	#0xFF,d4	| 00A0DE
 	bne.b	loc_00A11E	| 00A0E2
-	move.l	#loc_00A0FA,(FRAME_ROUTINE-A5_BASE,a5)	| 00A0E4
+	move.l	#StaffRoll_Crew,(FRAME_ROUTINE-A5_BASE,a5)	| 00A0E4
 	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 00A0EC
 	clr.l	0x54(a1)	| 00A0F0
 	move.b	#0x86,0x73(a1)	| 00A0F4
-loc_00A0FA:
+| StaffRoll_Crew [C] staff roll over the clouds (THE CREW, about 1,300 frames); MAME frame log
+StaffRoll_Crew:
 	cmpi.w	#0x280,(ram_10AEC0-A5_BASE,a5)	| 00A0FA
 	bls.b	loc_00A11E	| 00A100
-	move.l	#loc_00A294,(FRAME_ROUTINE-A5_BASE,a5)	| 00A102
+	move.l	#StaffRoll_End,(FRAME_ROUTINE-A5_BASE,a5)	| 00A102
 	move.b	#0x81,(ram_10AEDF-A5_BASE,a5)	| 00A10A
 	move.b	#0x81,(ram_10AFDF-A5_BASE,a5)	| 00A110
 	move.l	#0xA65A,0x26(a6)	| 00A116
@@ -11485,20 +11493,21 @@ loc_00A220:
 loc_00A266:
 	cmpi.w	#0x280,(ram_10AEC0-A5_BASE,a5)	| 00A266
 	bls.b	loc_00A28A	| 00A26C
-	move.l	#loc_00A294,(FRAME_ROUTINE-A5_BASE,a5)	| 00A26E
+	move.l	#StaffRoll_End,(FRAME_ROUTINE-A5_BASE,a5)	| 00A26E
 	move.b	#0x81,(ram_10AEDF-A5_BASE,a5)	| 00A276
 	move.b	#0x81,(ram_10AFDF-A5_BASE,a5)	| 00A27C
 	move.l	#0xA65A,0x26(a6)	| 00A282
 loc_00A28A:
 	jsr	(sub_0353FC).l	| 00A28A
 	bra.w	loc_00A11E	| 00A290
-loc_00A294:
+| StaffRoll_End [C] end of the staff roll; MAME frame log
+StaffRoll_End:
 	clr.b	(ram_10D854-A5_BASE,a5)	| 00A294
 	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 00A298
 	moveq	#0x3B,d0	| 00A29E
 	jsr	(sub_00277A).w	| 00A2A0
 	move.w	#0x3C,0xB0(a6)	| 00A2A4
-	move.l	#loc_00A2D6,(FRAME_ROUTINE-A5_BASE,a5)	| 00A2AA
+	move.l	#End_Show,(FRAME_ROUTINE-A5_BASE,a5)	| 00A2AA
 	btst.b	#0x1,(ram_10E1D1-A5_BASE,a5)	| 00A2B2
 	bne.b	loc_00A2BC	| 00A2B8
 	rts	| 00A2BA
@@ -11510,7 +11519,8 @@ loc_00A2BC:
 	lea.l	(loc_00A378,pc),a0	| 00A2CC
 	jsr	(Task_Spawn).w	| 00A2D0
 	rts	| 00A2D4
-loc_00A2D6:
+| End_Show [C] the END title, 61 frames; MAME frame log
+End_Show:
 	subq.w	#0x1,0xB0(a6)	| 00A2D6
 	bmi.b	loc_00A2DE	| 00A2DA
 	rts	| 00A2DC
@@ -11518,8 +11528,9 @@ loc_00A2DE:
 	move.w	#0xA20,d0	| 00A2DE
 	jsr	(Sound_Queue).w	| 00A2E2
 	move.w	#0x120,0xB0(a6)	| 00A2E6
-	move.l	#loc_00A2F2,(a6)	| 00A2EC
-loc_00A2F2:
+	move.l	#End_Fade,(a6)	| 00A2EC
+| End_Fade [C] END fades, then GameOver_Init; MAME frame log
+End_Fade:
 	move.b	(P1_PRESSED-A5_BASE,a5),d0	| 00A2F2
 	or.b	(P2_PRESSED-A5_BASE,a5),d0	| 00A2F6
 	andi.w	#0xF0,d0	| 00A2FA
@@ -11530,7 +11541,7 @@ loc_00A2F2:
 loc_00A308:
 	move.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 00A308
 	move.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 00A30E
-	move.l	#loc_008748,(FRAME_ROUTINE-A5_BASE,a5)	| 00A314
+	move.l	#GameOver_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 00A314
 	rts	| 00A31C
 sub_00A31E:
 	moveq	#0x0,d2	| 00A31E
@@ -48474,7 +48485,8 @@ loc_0339E2:
 	move.w	0x98(a6),0x50(a6)	| 033AA8
 	move.w	0x9A(a6),0x54(a6)	| 033AAE
 	rts	| 033AB4
-loc_033AB6:
+| Ending_Init [C] GameStart_Run with AREA 4: the ending, fades; MAME frame log
+Ending_Init:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 033AB6
 	clr.b	(ram_100282-A5_BASE,a5)	| 033ABC
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 033AC0
@@ -48488,10 +48500,11 @@ loc_033AB6:
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 033AF0
 	jsr	(sub_002300).w	| 033AF6
 	jsr	(sub_002340).w	| 033AFA
-	move.l	#loc_033B10,0xC(a6)	| 033AFE
+	move.l	#Ending_Show,0xC(a6)	| 033AFE
 	move.l	#Fade_Fast,(FRAME_ROUTINE-A5_BASE,a5)	| 033B06
 	rts	| 033B0E
-loc_033B10:
+| Ending_Show [C] first frame after the fade; MAME frame log
+Ending_Show:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 033B10
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 033B14
 	clr.l	(ram_100AA4-A5_BASE,a5)	| 033B18
@@ -48512,8 +48525,9 @@ loc_033B10:
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 033B6A
 	jsr	(sub_033B80,pc)	| 033B70
 	nop	| 033B74
-	move.l	#loc_033B7E,(FRAME_ROUTINE-A5_BASE,a5)	| 033B76
-loc_033B7E:
+	move.l	#Ending_Scene,(FRAME_ROUTINE-A5_BASE,a5)	| 033B76
+| Ending_Scene [C] the ending scene (flying castle, region text by Ending_Text), about 3,000 frames; MAME frame log
+Ending_Scene:
 	rts	| 033B7E
 sub_033B80:
 	clr.w	(0x401FFE).l	| 033B80
@@ -48805,7 +48819,7 @@ loc_033FF6:
 	bra.w	loc_032960	| 033FFC
 loc_034000:
 	move.l	#loc_033BB6,(a6)	| 034000
-	move.l	#loc_009E96,(FRAME_ROUTINE-A5_BASE,a5)	| 034006
+	move.l	#StaffRoll_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 034006
 	rts	| 03400E
 loc_034010:
 	move.w	#0x47,d0	| 034010
@@ -78614,7 +78628,7 @@ dat_080004:
 	dc.b	0x9E,0x00,0x9F,0x00,0x9E,0x00,0x9F,0x05,0x9E,0x00,0x9F,0x0A,0x9E,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x9E,0xF4,0x9E,0x00,0x9E,0xFB
 	dc.b	0x9E,0x00,0x9F,0x01,0x9E,0x00,0x9F,0x06,0x9E,0x00,0x9F,0x0B,0x9E,0x00,0x00,0x00
-	dc.l	loc_009EF0
+	dc.l	StaffRoll_Show
 	dc.b	0x9E,0x00,0x9E,0xF2,0x9E,0x00,0x9E,0xF5,0x9E,0x00,0x9E,0xFC,0x9E,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x9E,0xF1
 	dc.b	0x9E,0x00,0x9E,0xF3,0x9E,0x00,0x9E,0xF6,0x9E,0x00,0x00,0x00,0x00,0x00,0x00,0x00
@@ -92523,7 +92537,7 @@ dat_080004:
 	dc.b	0xDE,0x01,0xA2,0x99,0xDE,0x01,0xA2,0x96,0xDE,0x01,0xA2,0x98,0xDE,0x00,0xA2,0x95
 	dc.b	0xDE,0x00,0xA2,0x98,0xDE,0x01,0xA2,0x95,0xDE,0x01,0xA2,0x97,0xDE,0x01,0xA2,0x94
 	dc.b	0xDE,0x01,0x00,0x0A,0x00,0x01,0x00,0x00
-	dc.l	loc_00A294
+	dc.l	StaffRoll_End
 	dc.b	0xDE,0x00,0xA2,0x95,0xDE,0x00,0xA2,0x95,0xDE,0x01,0xA2,0x96,0xDE,0x00,0xA2,0x95
 	dc.b	0xDE,0x00,0xA2,0x95,0xDE,0x01,0xA2,0x96,0xDE,0x01,0xA2,0x95,0xDE,0x00,0xA2,0x95
 	dc.b	0xDE,0x01,0xA2,0x94,0xDE,0x01,0x00,0x04,0x00,0x05,0x00,0x50,0x00,0x40,0x4A,0x4B

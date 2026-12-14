@@ -18,12 +18,25 @@ local dirty = {}
 local ntiles = tonumber(os.getenv("TILES_IN_ROM") or "49152")
 local hole_lo, hole_hi = tonumber(os.getenv("TILES_HOLE_LO") or "24576"), tonumber(os.getenv("TILES_HOLE_HI") or "32767")
 local outside = 0
+-- TILEWATCH=lo-hi (hex): log the frames that write a tile of that range, with a snapshot (at most 40 frames)
+local wlo, whi = (os.getenv("TILEWATCH") or ""):match("^(%x+)-(%x+)$")
+wlo, whi = wlo and tonumber(wlo, 16), whi and tonumber(whi, 16)
+local wlast, wcount, wlog = -1, 0, wlo and io.open(os.getenv("TILEWATCH_LOG") or "tilewatch.txt", "w")
+local function watch(tile)
+  local f = manager.machine.screens[":screen"]:frame_number()
+  if f ~= wlast and wcount < 40 then
+    wlast = f; wcount = wcount + 1
+    wlog:write(string.format("%d %05X\n", f, tile)); wlog:flush()
+    manager.machine.screens[":screen"]:snapshot(string.format("watch_%06d_%05X.png", f, tile))
+  end
+end
 local function note(even_word, odd_word)
   local tile = even_word | ((odd_word & 0xF0) << 12)
   local pal = (odd_word >> 8) & 0xFF
   local n = 1
   if odd_word & 0x8 ~= 0 then tile = tile & ~7; n = 8 elseif odd_word & 0x4 ~= 0 then tile = tile & ~3; n = 4 end
   if tile >= ntiles or (tile + n - 1 >= hole_lo and tile <= hole_hi) then outside = outside + 1; OUTS = OUTS or {}; OUTS[tile] = (OUTS[tile] or 0) + 1; return end
+  if wlo and tile + n - 1 >= wlo and tile <= whi then watch(tile) end
   for k = 0, n - 1 do
     local s = seen[tile + k]
     if s then s[2] = s[2] + 1 else seen[tile + k] = {pal, 1} end

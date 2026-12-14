@@ -15,6 +15,6 @@ memory card](docs/aes.md), [debug switches and the hidden object viewer](docs/hi
 
 | Component | L0 | L1 | L2 | L3-L6 |
 |---|---|---|---|---|
-| P ROM (`040-p1.p1`) | done (`make check`) | partial: data typed by reader in the ROM map, not yet in the source | partial: trace complete (0<!--f:unresolved--> unresolved jumps), 24,705<!--f:covered--> addresses run in 16<!--f:coverage_runs--> MAME runs: whole game to the ending, AES menus, VS, card | L3 partial: 68<!--f:rom_names--> routines named; L4 partial: 39<!--f:ram_names--> RAM names, object layout ([docs/objects.md](docs/objects.md)) |
+| P ROM (`040-p1.p1`) | done (`make check`) | partial: data typed by reader in the ROM map, not yet in the source | partial: trace complete (0<!--f:unresolved--> unresolved jumps), 24,705<!--f:covered--> addresses run in 16<!--f:coverage_runs--> MAME runs: whole game to the ending, AES menus, VS, card | L3 partial: 82<!--f:rom_names--> routines named; L4 partial: 39<!--f:ram_names--> RAM names, object layout ([docs/objects.md](docs/objects.md)) |
 | M1, S1, C, V | not started | not started | sound commands mapped by playing | not started |
 | NGCD files | extracted, `.SPR` tiles mapped | not started | `neocdz` boots the game | not started |
