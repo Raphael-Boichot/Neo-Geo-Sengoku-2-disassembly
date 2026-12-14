@@ -21,6 +21,37 @@ local plan = {}
 -- VIEW_ALL=1: every ACT CODE (0 .. count-1 from the table at dat_080004) and every sub-action of it
 -- (count = first word of the code's table), each held VIEW_HOLD frames (default 150) so the whole
 -- animation plays; sets TILE_LABEL = "code:sub" for the tile log (mame_tiles.lua). FORCED run (I).
+-- VIEW_BG=1: in the viewer, P2 A steps the background picture (BgLayer_LoadPicture, d0 = picture);
+-- each picture is held VIEW_HOLD frames (default 60) and labelled "BG:nn" in the tile log; stops when
+-- the picture number wraps to the first one again. FORCED run (I).
+if os.getenv("VIEW_BG") then
+  local hold = tonumber(os.getenv("VIEW_HOLD") or "60")
+  local cpu = manager.machine.devices[":maincpu"]
+  local pic, first, seen, tnext = nil, nil, 0, nil
+  BG_TAP = sp:install_read_tap(0x0045B4, 0x0045B5, "viewbg", function(off, data, mask)
+    pic = cpu.state["D0"].value & 0xFF   -- only the opcode fetch reads this word
+    return data
+  end)
+  emu.register_frame_done(function()
+    local f = scr:frame_number()
+    C1:set_value(0); A2:set_value(0)
+    if not t0 then
+      C1:set_value((f > 450 and f % 16 < 3) and 1 or 0)
+      if sp:read_u32(0x100090) == 0x033764 then t0 = f + 30; C1:set_value(0) end
+      return
+    end
+    if f < t0 then return end
+    if pic then TILE_LABEL = string.format("BG:%02X", pic) end
+    if not tnext then tnext = f + hold end
+    if f >= tnext and f < tnext + 3 then A2:set_value(1) end
+    if f >= tnext + 20 then
+      tnext = nil; seen = seen + 1
+      if not first then first = pic
+      elseif pic == first or seen > 400 then print("viewer bg done", seen); manager.machine:exit() end
+    end
+  end)
+  return
+end
 if os.getenv("VIEW_ALL") then
   local hold = tonumber(os.getenv("VIEW_HOLD") or "150")
   local tbl = sp:read_u32(0x080004)
@@ -31,6 +62,27 @@ if os.getenv("VIEW_ALL") then
     local ns = (ct >= 0x080000 and ct < 0x100000) and sp:read_u16(ct) or 0
     if ns > 64 then ns = 64 end
     for s2 = 0, ns - 1 do steps[#steps + 1] = {c, s2} end
+  end
+  -- VIEW_LIST="CC:SS,...,BG:nn,...": only these steps, with 3 snapshots each (view_CC_SS_k.png);
+  -- BG:nn entries are shown afterwards with P2 A (view_BG_nn.png)
+  local snaps, bgs = false, {}
+  if os.getenv("VIEW_LIST") then
+    local keep = {}
+    for it in string.gmatch(os.getenv("VIEW_LIST"), "[^,]+") do
+      local a, b = it:match("(%w+):(%x+)")
+      if a == "BG" then bgs[#bgs + 1] = tonumber(b, 16) else keep[tonumber(a, 16) * 256 + tonumber(b, 16)] = true end
+    end
+    local st2 = {}
+    for _, x in ipairs(steps) do if keep[x[1] * 256 + x[2]] then st2[#st2 + 1] = x end end
+    steps = st2; snaps = true
+  end
+  local bgi, bgpic, bgt = 1, nil, nil
+  local cpu = manager.machine.devices[":maincpu"]
+  if #bgs > 0 then
+    BG_TAP2 = sp:install_read_tap(0x0045B4, 0x0045B5, "viewlist", function(off, data, mask)
+      bgpic = cpu.state["D0"].value & 0xFF   -- only the opcode fetch reads this word
+      return data
+    end)
   end
   print(string.format("viewer all: %d codes, %d sub-actions", ncodes, #steps))
   local i, cc, cs, tnext = 1, 0, 0, nil
@@ -54,7 +106,17 @@ if os.getenv("VIEW_ALL") then
     if not ob then return end
     cc, cs = sp:read_u16(ob + 0x72), sp:read_u16(ob + 0x74)
     TILE_LABEL = string.format("%02X:%02X", cc, cs)
-    if i > #steps then print("viewer all done"); manager.machine:exit(); return end
+    if i > #steps then
+      if bgi <= #bgs then
+        A2:set_value(0)
+        if bgpic == bgs[bgi] then
+          bgt = bgt or f + 40
+          if f == bgt then scr:snapshot(string.format("view_BG_%02X.png", bgs[bgi])); bgi = bgi + 1; bgt = nil end
+        elseif f % 24 < 3 then A2:set_value(1) end
+        return
+      end
+      print("viewer all done"); manager.machine:exit(); return
+    end
     local want = steps[i]
     stall = (stall or 0) + 1
     if stall > 400 then                                  -- the viewer does not reach it: skip, logged
@@ -70,6 +132,12 @@ if os.getenv("VIEW_ALL") then
       tnext = nil
     else
       if not tnext then tnext = f + hold end
+      if snaps then
+        local k = hold - (tnext - f)
+        if k == 10 or k == hold // 2 or k == hold - 5 then
+          scr:snapshot(string.format("view_%02X_%02X_%d.png", cc, cs, k))
+        end
+      end
       if f >= tnext then
         i = i + 1; tnext = nil; stall = 0
         if i % 50 == 0 then local pf = io.open((os.getenv("TILELOG") or "tiles.txt") .. ".progress", "w"); pf:write(i .. " " .. f .. "\n"); pf:close() end
