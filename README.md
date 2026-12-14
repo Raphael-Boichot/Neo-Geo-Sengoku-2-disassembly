@@ -11,7 +11,7 @@ The practical guide (install, dumps, commands, MAME harness, traps) is
 memory card](docs/aes.md), [debug switches and the hidden object viewer](docs/hidden.md),
 [sound driver and command map](docs/sound.md), the [screen flow](docs/screens.md), the
 [object block layout](docs/objects.md), the [character codes](docs/characters.md), and the
-[P ROM byte map](docs/rom_map.png), and the [sprite tiles never displayed](docs/Unreached_tiles.png) in any MAME run so far (2,759 non-blank tiles of 49,152, from 79 runs including the no-death cheat runs, the cutscene before the fourth area and a long dragon fight). Sorted with the object viewer (forced, I): 607 belong to character actions never played and 465 to background pictures never shown, [in context](docs/unreached/); 1,687 are drawn by no viewer step ([sheet with row numbers](docs/unreached/unreached_no_owner_rows.png)); the owner's verdicts are in [owner_verdicts.csv](docs/unreached/owner_verdicts.csv).
+[P ROM byte map](docs/rom_map.png), and the [sprite tiles never displayed](docs/Unreached_tiles.png) in any MAME run so far (2,110 non-blank tiles of 49,152, from 80 runs including the no-death cheat runs, the cutscenes before the second and fourth areas and a long dragon fight). Sorted with the object viewer (forced, I): 397 belong to character actions never played and 63 to background pictures never shown, [in context](docs/unreached/); 1,650 are drawn by no viewer step ([sheet with row numbers](docs/unreached/unreached_no_owner_rows.png)); [who can show them](docs/unreached/callers.md); the owner's verdicts are in [owner_verdicts.csv](docs/unreached/owner_verdicts.csv).
 
 ## Status (2026-12-13)
 

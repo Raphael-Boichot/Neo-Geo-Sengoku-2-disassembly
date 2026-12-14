@@ -1,7 +1,8 @@
 -- BGLOG=file: one line per background picture load (BgLayer_LoadPicture, $0045B4):
 -- "frame area picture layer" (area = $1001F6, picture = d0, layer = a1). The word at $0045B4 is read
 -- only by the opcode fetch, so the tap sees each call.
-if not os.getenv("BGLOG") and not os.getenv("OBJLOG") and not os.getenv("OBJDUMP") and not os.getenv("PALDUMP") then return end
+if not os.getenv("BGLOG") and not os.getenv("OBJLOG") and not os.getenv("OBJDUMP") and not os.getenv("PALDUMP")
+  and not os.getenv("EXECLOG") then return end
 local cpu = manager.machine.devices[":maincpu"]
 local sp = cpu.spaces["program"]
 local scr = manager.machine.screens[":screen"]
@@ -12,6 +13,20 @@ BGLOG_TAP = sp:install_read_tap(0x0045B4, 0x0045B5, "bglog", function(off, data,
     cpu.state["D0"].value & 0xFF, cpu.state["A1"].value & 0xFFFFFF)); f:flush()
   return data
 end)
+end
+-- EXECLOG=file with EXECAT=addr,addr,... (hex, even): "frame area addr d0" each time one of those
+-- instructions is fetched (opcode read tap; an address must not be read as data elsewhere).
+if os.getenv("EXECLOG") then
+  local ef = io.open(os.getenv("EXECLOG"), "w")
+  EXEC_TAPS = {}
+  for a in string.gmatch(os.getenv("EXECAT") or "", "(%x+)") do
+    local ad = tonumber(a, 16)
+    EXEC_TAPS[#EXEC_TAPS + 1] = sp:install_read_tap(ad, ad + 1, "exec" .. a, function(off, data, mask)
+      ef:write(string.format("%d %d %06X %08X\n", scr:frame_number(), sp:read_u16(0x1001F6), ad,
+        cpu.state["D0"].value)); ef:flush()
+      return data
+    end)
+  end
 end
 -- OBJLOG=file: every 60 frames, "frame area code:sub ..." for every object in the task list
 if os.getenv("OBJLOG") then

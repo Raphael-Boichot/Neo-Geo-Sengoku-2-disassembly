@@ -15,3 +15,4 @@ date,page (sheet of 2026-12-14 10:30),group,owner_words,status
 2026-12-14,7,17:14,"regular play",used in play (owner)
 2026-12-14,1,BG:51,"maybe an alternative screen for last cutscene ?",used in play: cutscene before the fourth area ($0098C2; any button skips it); BG:50 with it
 2026-12-14,8,00:00,"Filling tile ?",likely (tile $0AB5A: 36 pixels of colour 1 on transparent)
+2026-12-14,1,BG:27,"Not background of level 2 ?",used in play: screen before the second area (1941 / 194X / the general; AreaChange_Run $008CFC, pictures from dat_009334 for AREA 1); any button skips it. One input-free MAME run reached 649 unreached tiles (BG:27 28 45 17 4C 47 48 46 and 00:29 0D 0E)
