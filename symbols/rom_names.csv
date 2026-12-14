@@ -130,3 +130,7 @@ addr,name,tag,note
 003118,ObjDrawPieceTable,C,"Obj_Draw: word after each sprite piece: 0 = end (loc_0036A8), 1 = next piece"
 00315C,Obj_DrawAlt,I,"second draw routine, same loop as Obj_Draw with sub_003B20 / sub_0036C2 (another sprite format)"
 003198,Sprite_BuildPiece,I,"Obj_Draw: one piece of the frame at a0 into sprite VRAM (REG_VRAMRW in a3)"
+009D66,Ending_SetForms,C,"last fight won: ENDING_FORMS = (P1 form + P2 form) & 3; docs/hidden.md"
+00A2BC,EndMonks_Spawn,C,"bit 1 of ENDING_FORMS: two objects, the row of monks under END; forced run"
+00A378,EndMonks_Obj53,C,"monk row object, sub-action $53"
+00A380,EndMonks_Obj54,C,"monk row object, sub-action $54"

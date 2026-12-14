@@ -65,9 +65,33 @@ runs finished the game without losing a life (two players, then one player, MVS,
 - `GameStart_Run` chooses the ending only from `AREA` (4: `Ending_Init`, 5: `StaffRoll_Init`).
 - The ending (`$033AB6`-`$034800`) and the staff roll (`$009E96`-`$00A320`) read `REGION` (the text,
   `Ending_Text`), `PAL_TIMING` (shorter waits on a 50 Hz system), `PLAYERS_JOINED` bits 0 and 1 (which
-  heroes appear) and `$10E1D1`; nothing that counts lives, continues or credits.
+  heroes appear) and `ENDING_FORMS` (next section); nothing that counts lives, continues or credits.
 
 So the ending differs by region and by which players took part, not by credits (C for this build).
 The 2P run drew 29 tiles never seen before (`$3893`-`$38AF`, palette `$67`, 12 frames), and a tile
 watch (`TILEWATCH=3893-38AF`) from the start of area 4 to the next game did not see them: they come
 from a fight earlier in the run, not from the ending.
+
+## Row of monks under END: set by the players' forms
+
+The owner remembered a row of monks bowing ("thank you") just before the last GAME OVER. It is a
+branch in `StaffRoll_End` (C, code read and forced run):
+
+- `Ending_SetForms` (`$009D66`) runs when the last fight is won. It stores
+  `(P1 form + P2 form) & 3` (block field +$8E: 0 hero, 1 Mike Walsh, 2 Crow Tengu God, 3 Kirimaru;
+  a player who is not playing counts 0) in `ENDING_FORMS` (`$10E1D0`, word; the low byte is `$10E1D1`).
+- `StaffRoll_End` (`$00A294`) tests bit 1: if set, `EndMonks_Spawn` (`$00A2BC`) adds two objects
+  (`EndMonks_Obj54` / `EndMonks_Obj53`, sub-actions `$54` / `$53`, X `$38`, Y `$E0`) that draw the
+  row of monks under END.
+- `StaffRoll_Start` tests bit 0: if set, the staff roll takes another path (`loc_00A136`, not yet
+  looked at).
+- `End_Fade` ends on any button press, so a player (or a bot) who presses a button right after END
+  sees the monks for about one second only.
+
+So the monks appear when the forms add up to 2 or 3 (modulo 4) at the end: for one player, finish
+in the Crow Tengu God or Kirimaru form; for two players, for example Mike Walsh + Mike Walsh, Mike
+Walsh + Crow Tengu God, or hero + Kirimaru. Not a score. The forced run (`$10E1D1` held at 2 from a
+saved state in the staff roll, no input) shows them: `docs/screens/Ending_monks.png`. The way the
+forms are read is C; that the owner's "monks" are these objects is I (picture match).
+
+![Monks under END](screens/Ending_monks.png)

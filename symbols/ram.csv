@@ -55,3 +55,4 @@ addr,name,tag,note
 10DD76,CARD_PRESENT,C,1 when a memory card is in (set by $00609A); the SAVE screen needs it (docs/aes.md)
 10DF5A,DRAW_COUNT,C,number of objects in DRAW_LIST
 10E1D2,AES_MENU_LINE,C,"AES level select: menu table index (1 VS MODE line, 2 VS difficulties; docs/aes.md)"
+10E1D0,ENDING_FORMS,C,"(P1 form + P2 form) & 3 at the end (Ending_SetForms; debug area select also writes it); bit 0 other staff roll path, bit 1 monks under END"

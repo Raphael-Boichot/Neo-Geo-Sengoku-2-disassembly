@@ -10534,7 +10534,7 @@ loc_009348:
 	beq.w	loc_0093D2	| 009356
 	move.w	(ram_100198-A5_BASE,a5),d0	| 00935A
 	andi.w	#0x3,d0	| 00935E
-	move.w	d0,(ram_10E1D0-A5_BASE,a5)	| 009362
+	move.w	d0,(ENDING_FORMS-A5_BASE,a5)	| 009362
 	lea.l	(dat_0497EC).l,a0	| 009366
 	jsr	(sub_002706).w	| 00936C
 	clr.w	0xB8(a6)	| 009370
@@ -11222,14 +11222,15 @@ loc_009D56:
 	tst.b	0x14(a0)	| 009D5A
 	beq.w	loc_009716	| 009D5E
 	jmp	(loc_00292C).w	| 009D62
-loc_009D66:
+| Ending_SetForms [C] last fight won: ENDING_FORMS = (P1 form + P2 form) & 3; docs/hidden.md
+Ending_SetForms:
 	move.w	#0x3,(ram_1001CC-A5_BASE,a5)	| 009D66
 	move.w	#0x3C,0xB0(a6)	| 009D6C
 	move.l	#loc_009D88,(a6)	| 009D72
 	move.b	(ram_102CFA-A5_BASE,a5),d0	| 009D78
 	add.b	(ram_102DFA-A5_BASE,a5),d0	| 009D7C
 	andi.w	#0x3,d0	| 009D80
-	move.w	d0,(ram_10E1D0-A5_BASE,a5)	| 009D84
+	move.w	d0,(ENDING_FORMS-A5_BASE,a5)	| 009D84
 loc_009D88:
 	move.w	#0x6,(ram_102D1C-A5_BASE,a5)	| 009D88
 	move.w	#0x6,(ram_102E1C-A5_BASE,a5)	| 009D8E
@@ -11552,14 +11553,15 @@ StaffRoll_End:
 	move.w	#0x3C,0xB0(a6)	| 00A2A4
 	move.l	#End_Show,(FRAME_ROUTINE-A5_BASE,a5)	| 00A2AA
 	btst.b	#0x1,(ram_10E1D1-A5_BASE,a5)	| 00A2B2
-	bne.b	loc_00A2BC	| 00A2B8
+	bne.b	EndMonks_Spawn	| 00A2B8
 	rts	| 00A2BA
-loc_00A2BC:
+| EndMonks_Spawn [C] bit 1 of ENDING_FORMS: two objects, the row of monks under END; forced run
+EndMonks_Spawn:
 	move.w	#0x1000,d0	| 00A2BC
-	lea.l	(loc_00A380,pc),a0	| 00A2C0
+	lea.l	(EndMonks_Obj54,pc),a0	| 00A2C0
 	jsr	(Task_Spawn).w	| 00A2C4
 	move.w	#0x1000,d0	| 00A2C8
-	lea.l	(loc_00A378,pc),a0	| 00A2CC
+	lea.l	(EndMonks_Obj53,pc),a0	| 00A2CC
 	jsr	(Task_Spawn).w	| 00A2D0
 	rts	| 00A2D4
 | End_Show [C] the END title, 61 frames; MAME frame log
@@ -11620,10 +11622,12 @@ loc_00A370:
 	addq.w	#0x1,d1	| 00A370
 	andi.w	#0x1F,d1	| 00A372
 	rts	| 00A376
-loc_00A378:
+| EndMonks_Obj53 [C] monk row object, sub-action $53
+EndMonks_Obj53:
 	move.w	#0x53,0x74(a6)	| 00A378
 	bra.b	loc_00A386	| 00A37E
-loc_00A380:
+| EndMonks_Obj54 [C] monk row object, sub-action $54
+EndMonks_Obj54:
 	move.w	#0x54,0x74(a6)	| 00A380
 loc_00A386:
 	clr.b	0x1E(a6)	| 00A386
@@ -25158,7 +25162,7 @@ loc_018B24:
 loc_018B74:
 	tst.b	0x79(a6)	| 018B74
 	bpl.w	loc_018748	| 018B78
-	move.l	#loc_009D66,(a6)	| 018B7C
+	move.l	#Ending_SetForms,(a6)	| 018B7C
 	rts	| 018B82
 loc_018B84:
 	tst.b	0x79(a6)	| 018B84
@@ -36851,7 +36855,7 @@ loc_0260B8:
 	beq.b	loc_0260C0	| 0260BC
 	rts	| 0260BE
 loc_0260C0:
-	move.l	#loc_009D66,(a6)	| 0260C0
+	move.l	#Ending_SetForms,(a6)	| 0260C0
 	rts	| 0260C6
 loc_0260C8:
 	btst.b	#0x0,0x69(a6)	| 0260C8
@@ -38756,7 +38760,7 @@ loc_0284D6:
 	beq.b	loc_0284DE	| 0284DA
 	rts	| 0284DC
 loc_0284DE:
-	move.l	#loc_009D66,(a6)	| 0284DE
+	move.l	#Ending_SetForms,(a6)	| 0284DE
 	jsr	(Obj_ReleaseScrollLock).w	| 0284E4
 	rts	| 0284E8
 loc_0284EA:
@@ -44572,7 +44576,7 @@ loc_02FAFA:
 	dc.b	0x00,0x02,0xFC,0xC0,0x58,0x6E,0x00,0x50,0x55,0x6E,0x00,0x24,0x0C,0x6E,0x01,0xA4
 	dc.b	0x00,0x50,0x63,0x00,0xFC,0x56,0x2C,0xBC,0x00,0x02,0xFC,0xDE,0x3D,0x7C,0x00,0x5A
 	dc.b	0x00,0xB0,0x53,0x6E,0x00,0xB0,0x6B,0x02,0x4E,0x75,0x2C,0xBC
-	dc.l	loc_009D66
+	dc.l	Ending_SetForms
 	dc.b	0x4E,0x75
 loc_02FCEE:
 	move.w	#0x32,0x72(a6)	| 02FCEE
