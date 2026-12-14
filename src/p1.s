@@ -120,14 +120,14 @@ loc_000FF2:
 loc_000FF6:
 	move.w	d1,ccr	| 000FF6
 	bvc.b	loc_001028	| 000FF8
-	cmpi.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 000FFA
+	cmpi.b	#0x3,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 000FFA
 loc_001000:
 	beq.b	loc_001016	| 001000
 loc_001002:
 	tst.b	(AES_FLAG-A5_BASE,a5)	| 001002
 	beq.b	loc_001010	| 001006
 loc_001008:
-	cmpi.b	#0x2,(ram_10FDB7-A5_BASE,a5)	| 001008
+	cmpi.b	#0x2,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 001008
 	bne.b	loc_001028	| 00100E
 loc_001010:
 	tst.b	(ram_1001A1-A5_BASE,a5)	| 001010
@@ -216,7 +216,7 @@ loc_0010EE:
 	beq.b	loc_0010F8	| 0010F4
 	rts	| 0010F6
 loc_0010F8:
-	tst.b	(ram_10FD92-A5_BASE,a5)	| 0010F8
+	tst.b	(SOFTDIP_LANGUAGE-A5_BASE,a5)	| 0010F8
 	bne.b	loc_001100	| 0010FC
 	rts	| 0010FE
 loc_001100:
@@ -274,14 +274,14 @@ loc_0011A0:
 loc_0011A6:
 	bsr.w	sub_0010E8	| 0011A6
 loc_0011AA:
-	move.b	(ram_10FD91-A5_BASE,a5),d0	| 0011AA
+	move.b	(SOFTDIP_CONTINUE-A5_BASE,a5),d0	| 0011AA
 	beq.b	loc_0011B4	| 0011AE
 	move.b	#0x64,d0	| 0011B0
 loc_0011B4:
 	move.b	d0,(ram_1001A0-A5_BASE,a5)	| 0011B4
 	move.b	d0,(ram_1001A1-A5_BASE,a5)	| 0011B8
 loc_0011BC:
-	move.b	(ram_10FD8A-A5_BASE,a5),(DIFFICULTY-A5_BASE,a5)	| 0011BC
+	move.b	(SOFTDIP_DIFFICULTY-A5_BASE,a5),(DIFFICULTY-A5_BASE,a5)	| 0011BC
 loc_0011C2:
 	move.b	(BIOS_MVS_FLAG-A5_BASE,a5),(AES_FLAG-A5_BASE,a5)	| 0011C2
 	bne.b	loc_0011D6	| 0011C8
@@ -481,7 +481,7 @@ sub_00140E:
 loc_001450:
 	clr.b	(ram_10019C-A5_BASE,a5)	| 001450
 loc_001454:
-	move.b	(ram_10FD8A-A5_BASE,a5),(DIFFICULTY-A5_BASE,a5)	| 001454
+	move.b	(SOFTDIP_DIFFICULTY-A5_BASE,a5),(DIFFICULTY-A5_BASE,a5)	| 001454
 	clr.w	(AREA-A5_BASE,a5)	| 00145A
 loc_00145E:
 	move.l	#HowToPlay_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 00145E
@@ -504,18 +504,18 @@ loc_001484:
 loc_001486:
 	clr.w	(ram_1001AE-A5_BASE,a5)	| 001486
 loc_00148A:
-	move.b	(ram_10FD88-A5_BASE,a5),(P1_LIVES-A5_BASE,a5)	| 00148A
+	move.b	(SOFTDIP_HERO-A5_BASE,a5),(P1_LIVES-A5_BASE,a5)	| 00148A
 	move.b	#0x3,(ram_1001A0-A5_BASE,a5)	| 001490
 loc_001496:
-	move.b	d1,(ram_10FDB7-A5_BASE,a5)	| 001496
+	move.b	d1,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 001496
 	beq.b	loc_0014AC	| 00149A
 	clr.w	(ram_1001B0-A5_BASE,a5)	| 00149C
-	move.b	(ram_10FD88-A5_BASE,a5),(P2_LIVES-A5_BASE,a5)	| 0014A0
+	move.b	(SOFTDIP_HERO-A5_BASE,a5),(P2_LIVES-A5_BASE,a5)	| 0014A0
 	move.b	#0x3,(ram_1001A1-A5_BASE,a5)	| 0014A6
 loc_0014AC:
 	tst.b	(AES_FLAG-A5_BASE,a5)	| 0014AC
 	beq.b	loc_0014C4	| 0014B0
-	move.b	(ram_10FD91-A5_BASE,a5),d0	| 0014B2
+	move.b	(SOFTDIP_CONTINUE-A5_BASE,a5),d0	| 0014B2
 	beq.b	loc_0014BC	| 0014B6
 	move.b	#0x64,d0	| 0014B8
 loc_0014BC:
@@ -533,7 +533,7 @@ loc_0014C6:
 loc_0014DE:
 	clr.l	(P1_SCORE-A5_BASE,a5)	| 0014DE
 	clr.w	(ram_1001AE-A5_BASE,a5)	| 0014E2
-	move.b	(ram_10FD88-A5_BASE,a5),(P1_LIVES-A5_BASE,a5)	| 0014E6
+	move.b	(SOFTDIP_HERO-A5_BASE,a5),(P1_LIVES-A5_BASE,a5)	| 0014E6
 	move.b	#0x1,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 0014EC
 	rts	| 0014F2
 loc_0014F4:
@@ -547,8 +547,8 @@ loc_0014F6:
 	andi.b	#0xFD,(ram_10019C-A5_BASE,a5)	| 00150C
 	clr.l	(P2_SCORE-A5_BASE,a5)	| 001512
 	clr.w	(ram_1001B0-A5_BASE,a5)	| 001516
-	move.b	(ram_10FD88-A5_BASE,a5),(P2_LIVES-A5_BASE,a5)	| 00151A
-	move.b	#0x1,(ram_10FDB7-A5_BASE,a5)	| 001520
+	move.b	(SOFTDIP_HERO-A5_BASE,a5),(P2_LIVES-A5_BASE,a5)	| 00151A
+	move.b	#0x1,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 001520
 loc_001526:
 	rts	| 001526
 | VBlankHandler [C] vector $64: BIOS VBlank when the BIOS owns the display; else saves registers and runs the game's VBlank work
@@ -2316,7 +2316,7 @@ sub_002822:
 	neg.l	d0	| 00282C
 loc_00282E:
 	add.w	d1,d1	| 00282E
-	lea.l	(0xC04000).l,a0	| 002830
+	lea.l	(AbsSineTable).l,a0	| 002830
 	move.w	(a0,d1.w),d1	| 002836
 	cmpi.w	#0x1,d1	| 00283A
 	beq.b	loc_002844	| 00283E
@@ -2327,7 +2327,7 @@ loc_002844:
 Rand_Byte:
 	move.w	(RAND_INDEX-A5_BASE,a5),d0	| 002846
 	addq.w	#0x1,(RAND_INDEX-A5_BASE,a5)	| 00284A
-	lea.l	(0xC04200).l,a0	| 00284E
+	lea.l	(RandomTable).l,a0	| 00284E
 	andi.w	#0xFF,d0	| 002854
 loc_002858:
 	move.b	(a0,d0.w),d0	| 002858
@@ -2562,10 +2562,10 @@ loc_002AE4:
 loc_002AEA:
 	lsl.w	#0x6,d3	| 002AEA
 	or.w	d2,d3	| 002AEC
-	lea.l	(0xC03000).l,a0	| 002AEE
+	lea.l	(ScaleTableB).l,a0	| 002AEE
 	moveq	#0x0,d1	| 002AF4
 	move.b	(a0,d3.w),d1	| 002AF6
-	lea.l	(0xC02000).l,a0	| 002AFA
+	lea.l	(ScaleTableA).l,a0	| 002AFA
 loc_002B00:
 	tst.w	d0	| 002B00
 	beq.b	loc_002B06	| 002B02
@@ -8840,7 +8840,7 @@ loc_0078BE:
 	rts	| 0078E6
 sub_0078E8:
 	moveq	#0x0,d0	| 0078E8
-	move.b	(ram_10FD8C-A5_BASE,a5),d0	| 0078EA
+	move.b	(SOFTDIP_BONUS_RATE-A5_BASE,a5),d0	| 0078EA
 	add.w	d0,d0	| 0078EE
 	add.w	d0,d0	| 0078F0
 	move.l	(tbl_007910,pc,d0.w),d0	| 0078F2
@@ -8870,7 +8870,7 @@ sub_007932:
 	lea.l	(ram_1001C6-A5_BASE,a5),a2	| 007934
 	move.b	0x8D(a6),d0	| 007938
 	adda.w	d0,a2	| 00793C
-	move.b	(ram_10FD8B-A5_BASE,a5),d0	| 00793E
+	move.b	(SOFTDIP_BONUS-A5_BASE,a5),d0	| 00793E
 	beq.w	loc_007998	| 007942
 	cmpi.b	#0x1,d0	| 007946
 	bne.b	loc_007954	| 00794A
@@ -8891,7 +8891,7 @@ loc_007954:
 	cmp.l	(a1),d1	| 00796E
 	bls.b	loc_007998	| 007970
 	moveq	#0x0,d0	| 007972
-	move.b	(ram_10FD8C-A5_BASE,a5),d0	| 007974
+	move.b	(SOFTDIP_BONUS_RATE-A5_BASE,a5),d0	| 007974
 	add.w	d0,d0	| 007978
 	add.w	d0,d0	| 00797A
 	lea.l	(loc_00799E,pc),a0	| 00797C
@@ -8949,10 +8949,10 @@ loc_0079D8:
 loc_0079EA:
 	lsl.w	#0x6,d3	| 0079EA
 	or.w	d2,d3	| 0079EC
-	lea.l	(0xC03000).l,a0	| 0079EE
+	lea.l	(ScaleTableB).l,a0	| 0079EE
 	moveq	#0x0,d1	| 0079F4
 	move.b	(a0,d3.w),d1	| 0079F6
-	lea.l	(0xC02000).l,a0	| 0079FA
+	lea.l	(ScaleTableA).l,a0	| 0079FA
 	tst.w	d0	| 007A00
 	beq.b	loc_007A06	| 007A02
 	lsl.l	d0,d1	| 007A04
@@ -9830,7 +9830,7 @@ loc_008832:
 	bhi.b	loc_008848	| 008844
 	rts	| 008846
 loc_008848:
-	move.b	(ram_10FDB7-A5_BASE,a5),d0	| 008848
+	move.b	(BIOS_PLAYER_MOD2-A5_BASE,a5),d0	| 008848
 	subq.b	#0x1,d0	| 00884C
 	cmpi.b	#0x1,d0	| 00884E
 	bhi.b	loc_008856	| 008852
@@ -9838,7 +9838,7 @@ loc_008848:
 loc_008856:
 	clr.b	(ram_1001A2-A5_BASE,a5)	| 008856
 	move.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 00885A
-	move.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 008860
+	move.b	#0x3,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 008860
 	move.l	#GameOver_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 008866
 	rts	| 00886E
 loc_008870:
@@ -9848,7 +9848,7 @@ loc_008872:
 	cmpi.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 008874
 	beq.b	loc_008888	| 00887A
 	moveq	#0x0,d0	| 00887C
-	cmpi.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 00887E
+	cmpi.b	#0x3,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 00887E
 	beq.b	loc_008888	| 008884
 	rts	| 008886
 loc_008888:
@@ -9866,7 +9866,7 @@ loc_0088AE:
 	rts	| 0088B4
 loc_0088B6:
 	move.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 0088B6
-	move.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 0088BC
+	move.b	#0x3,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 0088BC
 	move.l	#GameOver_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 0088C2
 	rts	| 0088CA
 loc_0088CC:
@@ -11298,7 +11298,7 @@ loc_009E6C:
 	bne.b	loc_009E76	| 009E72
 	rts	| 009E74
 loc_009E76:
-	cmpi.b	#0x2,(ram_10FDB7-A5_BASE,a5)	| 009E76
+	cmpi.b	#0x2,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 009E76
 	bne.b	loc_009E80	| 009E7C
 	rts	| 009E7E
 loc_009E80:
@@ -11586,7 +11586,7 @@ End_Fade:
 	rts	| 00A306
 loc_00A308:
 	move.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 00A308
-	move.b	#0x3,(ram_10FDB7-A5_BASE,a5)	| 00A30E
+	move.b	#0x3,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 00A30E
 	move.l	#GameOver_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 00A314
 	rts	| 00A31C
 sub_00A31E:
@@ -18118,7 +18118,7 @@ dat_011908:
 sub_01194A:
 	tst.b	(BIOS_MVS_FLAG).l	| 01194A
 	beq.w	loc_0119DE	| 011950
-	tst.b	(ram_10FD8E).l	| 011954
+	tst.b	(SOFTDIP_CREDIT).l	| 011954
 	bne.w	loc_0119DE	| 01195A
 	lea.l	(ram_10FE00).l,a1	| 01195E
 	tst.w	(BIOS_DEVMODE).l	| 011964
@@ -45225,7 +45225,7 @@ loc_0306DC:
 loc_0306EE:
 	clr.w	(AES_MENU_LINE-A5_BASE,a5)	| 0306EE
 	move.b	(BIOS_PLAYER_MOD1-A5_BASE,a5),d0	| 0306F2
-	and.b	(ram_10FDB7-A5_BASE,a5),d0	| 0306F6
+	and.b	(BIOS_PLAYER_MOD2-A5_BASE,a5),d0	| 0306F6
 	bne.b	loc_0306FE	| 0306FA
 	rts	| 0306FC
 loc_0306FE:
@@ -45527,7 +45527,7 @@ Demo_Start:
 	move.w	#0x101,d0	| 030C32
 	jsr	(Sound_Queue).w	| 030C36
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 030C3A
-	tst.b	(ram_10FD8D-A5_BASE,a5)	| 030C40
+	tst.b	(SOFTDIP_DEMO_SOUND-A5_BASE,a5)	| 030C40
 	bne.b	loc_030C64	| 030C44
 	tst.b	(AES_FLAG-A5_BASE,a5)	| 030C46
 	beq.b	loc_030C54	| 030C4A
@@ -46099,7 +46099,7 @@ loc_03151C:
 	rts	| 031520
 loc_031522:
 	jsr	(sub_002300).l	| 031522
-	tst.b	(ram_10FD8F-A5_BASE,a5)	| 031528
+	tst.b	(SOFTDIP_HOW_TO_PLAY-A5_BASE,a5)	| 031528
 	bne.w	loc_031FFE	| 03152C
 	lea.l	(loc_031286,pc),a0	| 031530
 	move.w	#0x2FFF,d0	| 031534
@@ -48018,7 +48018,7 @@ Title_Show:
 	jsr	(Sound_Queue).w	| 033300
 	move.w	#0x101,d0	| 033304
 	jsr	(Sound_Queue).w	| 033308
-	tst.b	(ram_10FD8D-A5_BASE,a5)	| 03330C
+	tst.b	(SOFTDIP_DEMO_SOUND-A5_BASE,a5)	| 03330C
 	bne.b	loc_033330	| 033310
 	tst.b	(AES_FLAG-A5_BASE,a5)	| 033312
 	beq.b	loc_033320	| 033316

@@ -16,3 +16,7 @@ C004C2,FIX_CLEAR,W,BIOS call table slot (NeoGeoDev wiki BIOS calls)
 C004C8,LSP_1ST,W,BIOS call table slot (NeoGeoDev wiki BIOS calls)
 C004CE,MESS_OUT,W,BIOS call table slot (NeoGeoDev wiki BIOS calls)
 C004D4,CONTROLLER_SETUP,W,BIOS call table slot (NeoGeoDev wiki BIOS calls)
+C02000,ScaleTableA,W,"system ROM table, 64 rows x 64 bytes (name from the SP-S2 disassembly); Sprite shrink maths at $002AFA"
+C03000,ScaleTableB,W,"system ROM table, 64 rows x 64 byte ramps (name from the SP-S2 disassembly)"
+C04000,AbsSineTable,W,"system ROM table, |sin| words (name from the SP-S2 disassembly); read by Math_ at $002830"
+C04200,RandomTable,W,"system ROM 256-byte table read by Rand_Byte (no name on the NeoGeoDev wiki; SP-S2 disassembly)"

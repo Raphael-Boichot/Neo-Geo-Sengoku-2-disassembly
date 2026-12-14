@@ -59,3 +59,4 @@ addr,name,tag,note
 10FEC5,BIOS_TITLE_MODE,W,NeoGeoDev wiki BIOS RAM locations: set to 1 by newer games in their USER title command; CheckSettingMode and DemoEndCheck test it
 10FEDC,BIOS_STATCURNT_RAW,W,NeoGeoDev wiki BIOS RAM locations: START and SELECT bits of every player (positive logic); ReadControllers writes it
 10FEE1,BIOS_FRAME_SKIP,W,NeoGeoDev wiki BIOS RAM locations: frames to skip in the demo-end / start check; decremented by SystemIo
+10FDB7,BIOS_PLAYER_MOD2,W,"NeoGeoDev wiki BIOS RAM locations: player 2 status set by the game"

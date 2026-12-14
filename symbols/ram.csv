@@ -56,3 +56,12 @@ addr,name,tag,note
 10DF5A,DRAW_COUNT,C,number of objects in DRAW_LIST
 10E1D2,AES_MENU_LINE,C,"AES level select: menu table index (1 VS MODE line, 2 VS difficulties; docs/aes.md)"
 10E1D0,ENDING_FORMS,C,"(P1 form + P2 form) & 3 at the end (Ending_SetForms; debug area select also writes it); bit 0 other staff roll path, bit 1 monks under END"
+10FD88,SOFTDIP_HERO,C,"soft DIP count setting 1 (BIOS_GAME_DIP+4, NeoGeoDev layout): HERO = lives per credit; header text"
+10FD8A,SOFTDIP_DIFFICULTY,C,"soft DIP list 1: DIFFICULTY, LEVEL 1-8; copied to DIFFICULTY"
+10FD8B,SOFTDIP_BONUS,C,"soft DIP list 2: NO BONUS / SECOND BONUS / EVERY BONUS (extra life by score)"
+10FD8C,SOFTDIP_BONUS_RATE,C,"soft DIP list 3: 50000/100000, 60000/130000, 120000/190000"
+10FD8D,SOFTDIP_DEMO_SOUND,C,"soft DIP list 4: DEMO SOUND with / without"
+10FD8E,SOFTDIP_CREDIT,C,"soft DIP list 5: CREDIT display with / without"
+10FD8F,SOFTDIP_HOW_TO_PLAY,C,"soft DIP list 6: HOW TO PLAY with / without"
+10FD91,SOFTDIP_CONTINUE,C,"soft DIP list 8 (list 7 is the blank NEXT PAGE): CONTINUE without / with"
+10FD92,SOFTDIP_LANGUAGE,C,"soft DIP list 9, European header only: ENGLISH / SPANISH"

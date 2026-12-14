@@ -69,6 +69,10 @@
 	.equ	LSP_1ST,0xC004C8
 	.equ	MESS_OUT,0xC004CE
 	.equ	CONTROLLER_SETUP,0xC004D4
+	.equ	ScaleTableA,0xC02000
+	.equ	ScaleTableB,0xC03000
+	.equ	AbsSineTable,0xC04000
+	.equ	RandomTable,0xC04200
 
 | Cartridge program header (symbols/cart_header.csv)
 
