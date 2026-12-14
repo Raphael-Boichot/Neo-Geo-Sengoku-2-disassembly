@@ -87,10 +87,10 @@ addr,name,tag,note
 0069FA,PlayerFormStart,C,"long per form (x2): routine at the start of an area, indexed by +$8E"
 006A1A,PlayerFormActions,C,"word per form: sub-action, then character code +$72 (forms 0-3: $02, $11, $16, $22)"
 006A92,PlayerFormRun,C,long per form: the form's main routine
-00AC66,Player_Form0,I,"main routine of form 0, the hero (character $02; P1 routine $00AC66-$00AFC0 in MAME)"
-00BDAA,Player_Form1,I,"main routine of form 1 (character $11, the small ninja)"
-00CD0A,Player_Form2,I,"main routine of form 2 (character $16, the warrior with a red mane)"
-00DA7C,Player_Form3,I,"main routine of form 3 (character $22, the fox)"
+00AC66,Player_Hero,I,"main routine of form 0, the hero (Claude Yamamoto for P1, Jack Stone for P2 (character $02; P1 routine $00AC66-$00AFC0 in MAME)"
+00BDAA,Player_MikeWalsh,I,"main routine of form 1, Mike Walsh (character $11; docs/characters.md)"
+00CD0A,Player_CrowTenguGod,I,"main routine of form 2, Crow Tengu God (character $16)"
+00DA7C,Player_Kirimaru,I,"main routine of form 3, Kirimaru (character $22)"
 007BF4,AreaSetupTable,C,"long per AREA 0-8: the area's set-up routine (0-3 the four areas, 4-5 as area 1, 6-7 the demo stages, 8 the VS stage)"
 007C18,DemoStage6_Setup,C,set-up of the attract demo stage AREA 6 (AreaSetupTable)
 007D14,DemoStage7_Setup,C,set-up of the attract demo stage AREA 7 (AreaSetupTable)

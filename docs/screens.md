@@ -9,6 +9,12 @@ an attract run of 60,000 frames with no input, the start of a game, and the sear
 state at the start of area 3 to the next game (health held, `POKES=102CF3=6,102DF3=6`).
 Frame counts are from those runs (C).
 
+Snapshots at each change: [attract](screens/Attract_flow.png), [game start](screens/Game_start_flow.png),
+[ending](screens/Ending_flow.png) (each picture is the last frame of the routine before the change).
+Other screens: [ending](screens/Ending.png), [ending texts by region](screens/Ending_regions.png),
+[Japanese attract](screens/Attract_japan.png), [AES intro](screens/AES_intro.png),
+[AES continues](screens/AES_continues.png).
+
 ## Attract (USER request 2)
 
 | Routine | Screen | Frames |

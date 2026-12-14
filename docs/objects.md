@@ -37,7 +37,7 @@ Uses = instructions in the source that name `N(a6)` (any object, any size).
 | +$76 | word | animation frame index | 27 | cleared on an action change (C) |
 | +$78 / +$79 | byte | animation timer / flags | 6 / 803 | cleared on an action change (C, use I) |
 | +$8D | byte | player index (0 P1, 1 P2): start X $5A or $9A | - | C |
-| +$8E | byte | player form (0 hero, 1-3 the forms that D cycles: characters $11, $16, $22; `PlayerFormActions`) | 32 | C (pictures I) |
+| +$8E | byte | player form (0 hero, 1-3 the forms that D cycles: Mike Walsh $11, Crow Tengu God $16, Kirimaru $22; `PlayerFormActions`) | 32 | C (pictures I) |
 | +$90 | long | target object (`Obj_FaceTarget`, `Obj_AimAtTarget`) | 294 | C |
 | +$AC / +$AE | word,word | aim angle and distance to the target or P1 (`Obj_AimAtP1`) | 133 / 179 | C (meaning of each word I) |
 | +$E4 | byte | depth half-size for the Y overlap test (`Obj_TargetInDepth`) | 76 | I |

@@ -5,61 +5,68 @@ VIEW_GALLERY=56`) draws the first animation of each code written to +$72 (`Anim_
 Codes `$00`-`$32` are used; from `$33` on, the viewer wraps. The flying castle is what the viewer
 shows for a code whose first animation is that picture or has none (I).
 
-Descriptions are what the picture shows (I): names from the game itself are to be added from its
-texts or from the owner. Sites = instructions `move.w #code,$72(a6)` in the source (direct writes;
+Names come from the palettes of the owner's [Sengoku 2 Red Blood](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-Red-Blood)
+hack (`Palettes/*.png`): each viewer picture is matched to the nearest of those 16-colour palettes
+(mean RGB distance both ways, in brackets; under 30 is a clear match, 30-50 a likely one; I).
+The three forms that D cycles are Mike Walsh (`$11`), Crow Tengu God (`$16`) and Kirimaru (`$22`), as
+the Red Blood README lists them with a P1 and a P2 palette. The General is called Adolfo Ramirez in the Red Blood
+conversion scripts: a pun, the game's own name is the General (owner, 2026-12-14). Pictures: `docs/characters/CODE_Name.png`
+(viewer screenshots, forced run). Descriptions are what the picture shows (I). Sites = instructions `move.w #code,$72(a6)` in the source (direct writes;
 many objects take their code from spawn tables instead, so a code with few or no sites can still be
 common), and how many of them ran in the 16 traced runs.
 
-| Code | Picture | Direct sites |
-|---|---|---|
-| `$00` | flying castle (also shown for codes with no picture) | 47 (`$004EE2`-`$033440`), 29 run |
-| `$01` | flying castle | - |
-| `$02` | small kunoichi in purple | 2 (`$009A0C`-`$031E92`), 0 run |
-| `$03` | flying castle | - |
-| `$04` | blond swordsman (player hero) | 3 (`$0069D2`-`$009A2A`), 0 run |
-| `$05` | GO arrow | 4 (`$00520C`-`$033086`), 4 run |
-| `$06` | light pillar (effect) | 42 (`$004F9C`-`$0338D8`), 32 run |
-| `$07` | red-haired samurai | 4 (`$011E2A`-`$012FC0`), 3 run |
-| `$08` | armoured samurai with sword | 1 (`$017D58`-`$017D58`), 1 run |
-| `$09` | yellow lion beast | - |
-| `$0A` | blue armoured soldier | - |
-| `$0B` | swordsman in white | 2 (`$00EB2E`-`$01B348`), 1 run |
-| `$0C` | green dragon rider | 5 (`$01BCB8`-`$0285AA`), 3 run |
-| `$0D` | modern soldier with an axe | 1 (`$023FD8`-`$023FD8`), 1 run |
-| `$0E` | giant skull face | - |
-| `$0F` | skeleton spearman | 3 (`$0287EC`-`$0288A0`), 0 run |
-| `$10` | kunoichi in purple | 23 (`$02B4D2`-`$02C30A`), 9 run |
-| `$11` | small green ninja | 2 (`$00BDB0`-`$031E44`), 1 run |
-| `$12` | blond warrior in armour | 1 (`$018448`-`$018448`), 1 run |
-| `$13` | red fish creature | 8 (`$0136B8`-`$013A70`), 0 run |
-| `$14` | golden demon | 7 (`$01856C`-`$0286F8`), 2 run |
-| `$15` | blue spirit lantern | - |
-| `$16` | warrior with a red mane and a spear | - |
-| `$17` | warrior with a red mane | - |
-| `$18` | swarm of small figures | - |
-| `$19` | orange dragon head | 12 (`$012AFA`-`$02B44C`), 7 run |
-| `$1A` | purple armoured warrior | 4 (`$026914`-`$027952`), 0 run |
-| `$1B` | green soldier | 4 (`$01918A`-`$01929E`), 0 run |
-| `$1C` | flying castle | - |
-| `$1D` | red lion dog | 1 (`$02684E`-`$02684E`), 0 run |
-| `$1E` | ghost in white | 2 (`$0260EA`-`$02680C`), 0 run |
-| `$1F` | kunoichi diving | 1 (`$00BD7E`-`$00BD7E`), 0 run |
-| `$20` | flying castle | - |
-| `$21` | samurai on horseback | - |
-| `$22` | small fox | 2 (`$00E34C`-`$00E464`), 2 run |
-| `$23` | kunoichi with a sword | 12 (`$02C436`-`$02C98E`), 0 run |
-| `$24` | ninja diving | - |
-| `$25` | flying castle | - |
-| `$26` | blond swordsman jumping | 1 (`$00BD96`-`$00BD96`), 0 run |
-| `$27` | muscular barbarian | 3 (`$0216F6`-`$0217E2`), 0 run |
-| `$28` | flying castle | - |
-| `$29` | flying castle | - |
-| `$2A` | green-robed sorcerer with a staff | - |
-| `$2B` | demon woman on a snake, red | - |
-| `$2C` | demon woman on a snake, blue | - |
-| `$2D` | purple demon face | 1 (`$02F75E`-`$02F75E`), 0 run |
-| `$2E` | green snake | 3 (`$028018`-`$0282BA`), 3 run |
-| `$2F` | green samurai | 2 (`$009786`-`$0097B6`), 0 run |
-| `$30` | flying castle | - |
-| `$31` | hannya mask | - |
-| `$32` | blue dragon | 3 (`$02F88C`-`$02FE28`), 0 run |
+Contact sheet of every code: [Character_codes.png](Character_codes.png).
+
+| Code | Name (palette distance) | Picture | Direct sites | Viewer |
+|---|---|---|---|---|
+| `$00` | - | flying castle (also shown for codes with no picture) | 47 (`$004EE2`-`$033440`), 29 run | ![](characters/00_Flying_castle.png) |
+| `$01` | - | flying castle | - | ![](characters/01_Flying_castle.png) |
+| `$02` | Claude Yamamoto (22) | hero in purple (player 1) | 2 (`$009A0C`-`$031E92`), 0 run | ![](characters/02_Claude_Yamamoto.png) |
+| `$03` | - | flying castle | - | ![](characters/03_Flying_castle.png) |
+| `$04` | Jack Stone (28) | blond swordsman (player 2) | 3 (`$0069D2`-`$009A2A`), 0 run | ![](characters/04_Jack_Stone.png) |
+| `$05` | - | GO arrow | 4 (`$00520C`-`$033086`), 4 run | ![](characters/05_Go_arrow.png) |
+| `$06` | - | light pillar (effect) | 42 (`$004F9C`-`$0338D8`), 32 run | ![](characters/06_Light_pillar.png) |
+| `$07` | Ninka Monk (19) | red-haired samurai | 4 (`$011E2A`-`$012FC0`), 3 run | ![](characters/07_Ninka_Monk.png) |
+| `$08` | Puppet Warrior (18) | armoured samurai with sword | 1 (`$017D58`-`$017D58`), 1 run | ![](characters/08_Puppet_Warrior.png) |
+| `$09` | Big fish (24) | yellow lion beast | - | ![](characters/09_Big_fish.png) |
+| `$0A` | Puppet Warrior (18) | blue armoured soldier | - | ![](characters/0A_Puppet_Warrior.png) |
+| `$0B` | Sword Guard (18) | swordsman in white | 2 (`$00EB2E`-`$01B348`), 1 run | ![](characters/0B_Sword_Guard.png) |
+| `$0C` | Kojiro (18) | green dragon rider | 5 (`$01BCB8`-`$0285AA`), 3 run | ![](characters/0C_Kojiro.png) |
+| `$0D` | Axeman (17) | modern soldier with an axe | 1 (`$023FD8`-`$023FD8`), 1 run | ![](characters/0D_Axeman.png) |
+| `$0E` | - | giant skull face | - | ![](characters/0E_Giant_skull_face.png) |
+| `$0F` | - | skeleton spearman | 3 (`$0287EC`-`$0288A0`), 0 run | ![](characters/0F_Skeleton_spearman.png) |
+| `$10` | Kunoichi (41) | kunoichi in purple | 23 (`$02B4D2`-`$02C30A`), 9 run | ![](characters/10_Kunoichi.png) |
+| `$11` | Mike Walsh (26) | small green ninja | 2 (`$00BDB0`-`$031E44`), 1 run | ![](characters/11_Mike_Walsh.png) |
+| `$12` | Puppet Warrior (41) | blond warrior in armour | 1 (`$018448`-`$018448`), 1 run | ![](characters/12_Puppet_Warrior.png) |
+| `$13` | Small fish (25) | red fish creature | 8 (`$0136B8`-`$013A70`), 0 run | ![](characters/13_Small_fish.png) |
+| `$14` | - | golden demon | 7 (`$01856C`-`$0286F8`), 2 run | ![](characters/14_Golden_demon.png) |
+| `$15` | - | blue spirit lantern | - | ![](characters/15_Blue_spirit_lantern.png) |
+| `$16` | Crow Tengu God (21) | warrior with a red mane and a spear | - | ![](characters/16_Crow_Tengu_God.png) |
+| `$17` | Crow Tengu God (21) | warrior with a red mane | - | ![](characters/17_Crow_Tengu_God.png) |
+| `$18` | - | swarm of small figures | - | ![](characters/18_Swarm_of_small_figures.png) |
+| `$19` | Dragon (20) | orange dragon head | 12 (`$012AFA`-`$02B44C`), 7 run | ![](characters/19_Dragon.png) |
+| `$1A` | Yoshitsune (19) | purple armoured warrior | 4 (`$026914`-`$027952`), 0 run | ![](characters/1A_Yoshitsune.png) |
+| `$1B` | Soldier (29) | green soldier | 4 (`$01918A`-`$01929E`), 0 run | ![](characters/1B_Soldier.png) |
+| `$1C` | - | flying castle | - | ![](characters/1C_Flying_castle.png) |
+| `$1D` | - | red lion dog | 1 (`$02684E`-`$02684E`), 0 run | ![](characters/1D_Red_lion_dog.png) |
+| `$1E` | - | ghost in white | 2 (`$0260EA`-`$02680C`), 0 run | ![](characters/1E_Ghost_in_white.png) |
+| `$1F` | Claude Yamamoto (22) | kunoichi diving | 1 (`$00BD7E`-`$00BD7E`), 0 run | ![](characters/1F_Claude_Yamamoto.png) |
+| `$20` | - | flying castle | - | ![](characters/20_Flying_castle.png) |
+| `$21` | Puppet Warrior (49) | samurai on horseback | - | ![](characters/21_Puppet_Warrior.png) |
+| `$22` | Kirimaru (20) | small fox | 2 (`$00E34C`-`$00E464`), 2 run | ![](characters/22_Kirimaru.png) |
+| `$23` | Kunoichi (23) | kunoichi with a sword | 12 (`$02C436`-`$02C98E`), 0 run | ![](characters/23_Kunoichi.png) |
+| `$24` | Kunoichi (23) | ninja diving | - | ![](characters/24_Kunoichi.png) |
+| `$25` | - | flying castle | - | ![](characters/25_Flying_castle.png) |
+| `$26` | Jack Stone (28) | blond swordsman jumping | 1 (`$00BD96`-`$00BD96`), 0 run | ![](characters/26_Jack_Stone.png) |
+| `$27` | Giant (26) | muscular barbarian | 3 (`$0216F6`-`$0217E2`), 0 run | ![](characters/27_Giant.png) |
+| `$28` | - | flying castle | - | ![](characters/28_Flying_castle.png) |
+| `$29` | - | flying castle | - | ![](characters/29_Flying_castle.png) |
+| `$2A` | General (29) | green-robed sorcerer with a staff | - | ![](characters/2A_General.png) |
+| `$2B` | Puppet 1 (37) | demon woman on a snake, red | - | ![](characters/2B_Puppet_1.png) |
+| `$2C` | Puppet 2 (49) | demon woman on a snake, blue | - | ![](characters/2C_Puppet_2.png) |
+| `$2D` | - | purple demon face | 1 (`$02F75E`-`$02F75E`), 0 run | ![](characters/2D_Purple_demon_face.png) |
+| `$2E` | - | green snake | 3 (`$028018`-`$0282BA`), 3 run | ![](characters/2E_Green_snake.png) |
+| `$2F` | Dark Monarch (19) | green samurai | 2 (`$009786`-`$0097B6`), 0 run | ![](characters/2F_Dark_Monarch.png) |
+| `$30` | - | flying castle | - | ![](characters/30_Flying_castle.png) |
+| `$31` | - | hannya mask | - | ![](characters/31_Hannya_mask.png) |
+| `$32` | - | blue dragon | 3 (`$02F88C`-`$02FE28`), 0 run | ![](characters/32_Blue_dragon.png) |
