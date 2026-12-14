@@ -236,7 +236,7 @@ loc_001124:
 	jsr	(sub_001E58,pc)	| 001124
 loc_001128:
 	move.b	#0x88,(ram_100192-A5_BASE,a5)	| 001128
-	move.l	#loc_0332A2,(FRAME_ROUTINE-A5_BASE,a5)	| 00112E
+	move.l	#Title_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 00112E
 	bra.b	loc_001168	| 001136
 | User_Demo [C] USER request 2: attract demo and game, frame routine $030C2A
 User_Demo:
@@ -250,7 +250,7 @@ loc_001156:
 	addq.w	#0x1,(ram_100002-A5_BASE,a5)	| 001156
 loc_00115A:
 	andi.w	#0x1,(ram_100002-A5_BASE,a5)	| 00115A
-	move.l	#loc_030C2A,(FRAME_ROUTINE-A5_BASE,a5)	| 001160
+	move.l	#Demo_Start,(FRAME_ROUTINE-A5_BASE,a5)	| 001160
 loc_001168:
 	lea.l	(ram_10019C-A5_BASE,a5),a0	| 001168
 loc_00116C:
@@ -484,7 +484,7 @@ loc_001454:
 	move.b	(ram_10FD8A-A5_BASE,a5),(ram_1001A3-A5_BASE,a5)	| 001454
 	clr.w	(AREA-A5_BASE,a5)	| 00145A
 loc_00145E:
-	move.l	#loc_031186,(FRAME_ROUTINE-A5_BASE,a5)	| 00145E
+	move.l	#HowToPlay_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 00145E
 	tst.b	(AES_FLAG-A5_BASE,a5)	| 001466
 loc_00146A:
 	bne.b	loc_001474	| 00146A
@@ -1940,15 +1940,18 @@ sub_00251E:
 	rts	| 002538
 loc_00253A:
 	dc.w	0x0405,0x06FF	| 00253A: subi.b #$ff, d5
-loc_00253E:
+| Fade_Slow [C] screen task: 16-step palette fade (dat_050000 levels), then the routine at +$0C
+Fade_Slow:
 	move.w	#0xF,0xB8(a6)	| 00253E
 loc_002544:
 	bra.b	loc_00254C	| 002544
-loc_002546:
+| Fade_Fast [C] screen task: 8-step palette fade, then the routine at +$0C
+Fade_Fast:
 	move.w	#0x7,0xB8(a6)	| 002546
 loc_00254C:
-	move.l	#loc_002552,(a6)	| 00254C
-loc_002552:
+	move.l	#Fade_Step,(a6)	| 00254C
+| Fade_Step [C] one fade step per frame: palette level +$B8 from dat_050000; at the end runs the routine at +$0C
+Fade_Step:
 	move.w	0xB8(a6),d0	| 002552
 	add.w	d0,d0	| 002556
 	add.w	d0,d0	| 002558
@@ -8943,7 +8946,8 @@ loc_007A34:
 	move.w	#0x2080,(0x65F00000).l	| 007A34
 	move.w	#0x0,(ram_100196-A5_BASE,a5)	| 007A3C
 	rts	| 007A42
-loc_007A44:
+| DemoArea_Init [C] attract: sets up a demo stage (AREA 6 or 7), then fades in; MAME frame log
+DemoArea_Init:
 	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 007A44
 	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 007A4A
 	clr.b	(ram_100282-A5_BASE,a5)	| 007A50
@@ -8957,10 +8961,11 @@ loc_007A44:
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007A7E
 	jsr	(sub_002300).w	| 007A84
 	jsr	(sub_002340).w	| 007A88
-	move.l	#loc_007A9E,0xC(a6)	| 007A8C
-	move.l	#loc_00253E,(FRAME_ROUTINE-A5_BASE,a5)	| 007A94
+	move.l	#DemoArea_Show,0xC(a6)	| 007A8C
+	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 007A94
 	rts	| 007A9C
-loc_007A9E:
+| DemoArea_Show [C] attract: first frame of the demo stage, then Game_Frame; MAME frame log
+DemoArea_Show:
 	ori.b	#0x80,(ram_100192-A5_BASE,a5)	| 007A9E
 	lea.l	(dat_046E14).l,a0	| 007AA4
 	tst.b	(REGION-A5_BASE,a5)	| 007AAA
@@ -8980,8 +8985,9 @@ loc_007ADA:
 	clr.w	(ram_100190-A5_BASE,a5)	| 007AE0
 	move.b	#0x0,(ram_1001A3-A5_BASE,a5)	| 007AE4
 	bclr.b	#0x5,(DEBUG_SWITCHES-A5_BASE,a5)	| 007AEA
-	bra.b	loc_007B4C	| 007AF0
-loc_007AF2:
+	bra.b	Area_Show	| 007AF0
+| Area_Init [C] game: sets up the area, then fades in; MAME frame log
+Area_Init:
 	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 007AF2
 	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 007AF8
 	clr.b	(ram_100282-A5_BASE,a5)	| 007AFE
@@ -8995,10 +9001,11 @@ loc_007AF2:
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007B2C
 	jsr	(sub_002300).w	| 007B32
 	jsr	(sub_002340).w	| 007B36
-	move.l	#loc_007B4C,0xC(a6)	| 007B3A
-	move.l	#loc_00253E,(FRAME_ROUTINE-A5_BASE,a5)	| 007B42
+	move.l	#Area_Show,0xC(a6)	| 007B3A
+	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 007B42
 	rts	| 007B4A
-loc_007B4C:
+| Area_Show [C] game: first frame after the fade-in; MAME frame log
+Area_Show:
 	ori.b	#0x80,(ram_100192-A5_BASE,a5)	| 007B4C
 	cmpi.w	#0x8,(AREA-A5_BASE,a5)	| 007B52
 	beq.b	loc_007B62	| 007B58
@@ -9095,7 +9102,7 @@ loc_007C18:
 	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 007CF8
 	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 007CFE
 	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 007D04
-	move.l	#loc_008680,(FRAME_ROUTINE-A5_BASE,a5)	| 007D0A
+	move.l	#Game_Frame,(FRAME_ROUTINE-A5_BASE,a5)	| 007D0A
 	rts	| 007D12
 loc_007D14:
 	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 007D14
@@ -9147,7 +9154,7 @@ loc_007D14:
 	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 007E0C
 	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 007E12
 	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 007E18
-	move.l	#loc_008680,(FRAME_ROUTINE-A5_BASE,a5)	| 007E1E
+	move.l	#Game_Frame,(FRAME_ROUTINE-A5_BASE,a5)	| 007E1E
 	rts	| 007E26
 loc_007E28:
 	movea.l	(a7)+,a0	| 007E28
@@ -9171,19 +9178,21 @@ loc_007E28:
 	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 007EA0
 	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 007EA6
 	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 007EAC
-	move.l	#loc_007EC2,(FRAME_ROUTINE-A5_BASE,a5)	| 007EB2
+	move.l	#Area_FirstStart,(FRAME_ROUTINE-A5_BASE,a5)	| 007EB2
 	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 007EBA
 	rts	| 007EC0
-loc_007EC2:
+| Area_FirstStart [I] game, area 1 only: one frame between Area_Show and Game_Frame; MAME frame log
+Area_FirstStart:
 	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 007EC2
 	lea.l	(dat_011068).l,a0	| 007EC8
 	move.w	#0x3F,(ram_1001F8-A5_BASE,a5)	| 007ECE
 	jsr	(Palette_LoadArea).w	| 007ED4
 	lea.l	(dat_011908).l,a0	| 007ED8
 	jsr	(Palette_LoadArea).w	| 007EDE
-	move.l	#loc_007EEC,(FRAME_ROUTINE-A5_BASE,a5)	| 007EE2
+	move.l	#Area_FirstStart2,(FRAME_ROUTINE-A5_BASE,a5)	| 007EE2
 	rts	| 007EEA
-loc_007EEC:
+| Area_FirstStart2 [I] game, area 1 only: second frame before Game_Frame; MAME frame log
+Area_FirstStart2:
 	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 007EEC
 	move.w	#0x1840,d0	| 007EF0
 	move.b	#0x20,d1	| 007EF4
@@ -9214,7 +9223,7 @@ loc_007F00:
 	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 007F56
 	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 007F5C
 	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 007F62
-	move.l	#loc_008680,(FRAME_ROUTINE-A5_BASE,a5)	| 007F68
+	move.l	#Game_Frame,(FRAME_ROUTINE-A5_BASE,a5)	| 007F68
 	bra.w	loc_007BBC	| 007F70
 loc_007F74:
 	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 007F74
@@ -9272,7 +9281,7 @@ loc_008030:
 	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 008060
 	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 008066
 	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 00806C
-	move.l	#loc_008680,(FRAME_ROUTINE-A5_BASE,a5)	| 008072
+	move.l	#Game_Frame,(FRAME_ROUTINE-A5_BASE,a5)	| 008072
 	rts	| 00807A
 loc_00807C:
 	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 00807C
@@ -9335,7 +9344,7 @@ loc_008166:
 	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 008180
 	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 008186
 	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 00818C
-	move.l	#loc_008680,(FRAME_ROUTINE-A5_BASE,a5)	| 008192
+	move.l	#Game_Frame,(FRAME_ROUTINE-A5_BASE,a5)	| 008192
 	rts	| 00819A
 loc_00819C:
 	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 00819C
@@ -9394,7 +9403,7 @@ loc_0081EA:
 	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 008296
 	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 00829C
 	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 0082A2
-	move.l	#loc_008680,(FRAME_ROUTINE-A5_BASE,a5)	| 0082A8
+	move.l	#Game_Frame,(FRAME_ROUTINE-A5_BASE,a5)	| 0082A8
 	rts	| 0082B0
 loc_0082B2:
 	move.l	#loc_0043EE,(ram_10AE6C-A5_BASE,a5)	| 0082B2
@@ -9638,7 +9647,8 @@ loc_008674:
 loc_008678:
 	ori.b	#0x16,(a5)	| 008678
 	ori.b	#0x16,(a5)	| 00867C
-loc_008680:
+| Game_Frame [C] the in-game frame routine (play and attract demo); MAME frame log
+Game_Frame:
 	clr.w	(ram_100B32-A5_BASE,a5)	| 008680
 	move.w	#0x2,(ram_100B34-A5_BASE,a5)	| 008684
 	lea.l	(ram_10D66C-A5_BASE,a5),a0	| 00868A
@@ -10003,7 +10013,8 @@ sub_008AFA:
 	move.l	a6,0x94(a1)	| 008B50
 	movea.l	(a7)+,a6	| 008B54
 	rts	| 008B56
-loc_008B58:
+| GameStart_Init [C] game start and each area change: fades, then GameStart_Show; MAME frame log
+GameStart_Init:
 	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 008B58
 	clr.b	(ram_100282-A5_BASE,a5)	| 008B5E
 	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 008B62
@@ -10017,10 +10028,11 @@ loc_008B58:
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 008B92
 	jsr	(sub_002300).w	| 008B98
 	jsr	(sub_002340).w	| 008B9C
-	move.l	#loc_008BB2,0xC(a6)	| 008BA0
-	move.l	#loc_00253E,(FRAME_ROUTINE-A5_BASE,a5)	| 008BA8
+	move.l	#GameStart_Show,0xC(a6)	| 008BA0
+	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 008BA8
 	rts	| 008BB0
-loc_008BB2:
+| GameStart_Show [C] first frame after the fade; MAME frame log
+GameStart_Show:
 	ori.b	#0x80,(ram_100192-A5_BASE,a5)	| 008BB2
 	clr.w	(ram_100B38-A5_BASE,a5)	| 008BB8
 	clr.w	(ram_100B36-A5_BASE,a5)	| 008BBC
@@ -10056,9 +10068,10 @@ loc_008C60:
 	jsr	(Task_Spawn).w	| 008C60
 	move.l	a6,0x94(a1)	| 008C64
 	clr.b	0x14(a6)	| 008C68
-	move.l	#loc_008C76,(FRAME_ROUTINE-A5_BASE,a5)	| 008C6C
+	move.l	#GameStart_Run,(FRAME_ROUTINE-A5_BASE,a5)	| 008C6C
 	rts	| 008C74
-loc_008C76:
+| GameStart_Run [C] chooses the next step: Area_Init at the start, else AreaChange_Run; MAME frame log
+GameStart_Run:
 	tst.b	0x14(a6)	| 008C76
 	beq.w	loc_009316	| 008C7A
 	tst.w	(AREA-A5_BASE,a5)	| 008C7E
@@ -10090,8 +10103,9 @@ loc_008CC8:
 	jsr	(Task_Spawn).w	| 008CE8
 	move.l	a6,0x94(a1)	| 008CEC
 	clr.b	0x14(a6)	| 008CF0
-	move.l	#loc_008CFC,(FRAME_ROUTINE-A5_BASE,a5)	| 008CF4
-loc_008CFC:
+	move.l	#AreaChange_Run,(FRAME_ROUTINE-A5_BASE,a5)	| 008CF4
+| AreaChange_Run [I] between areas (AREA 1 and up), before Area_Init; MAME frame log
+AreaChange_Run:
 	tst.b	0x14(a6)	| 008CFC
 	beq.w	loc_00930C	| 008D00
 	move.w	#0x33,d0	| 008D04
@@ -10433,7 +10447,7 @@ loc_0092C6:
 	tst.b	0x14(a6)	| 0092C6
 	beq.b	loc_0092F6	| 0092CA
 loc_0092CC:
-	move.l	#loc_007AF2,(FRAME_ROUTINE-A5_BASE,a5)	| 0092CC
+	move.l	#Area_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 0092CC
 	move.w	#0x401,d0	| 0092D4
 	jsr	(Sound_Queue).w	| 0092D8
 	move.w	#0x101,d0	| 0092DC
@@ -10939,7 +10953,7 @@ loc_00999C:
 loc_0099FA:
 	tst.b	0x14(a6)	| 0099FA
 	bpl.w	loc_0092F6	| 0099FE
-	move.l	#loc_007AF2,(FRAME_ROUTINE-A5_BASE,a5)	| 009A02
+	move.l	#Area_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 009A02
 loc_009A0A:
 	rts	| 009A0A
 loc_009A0C:
@@ -11242,7 +11256,7 @@ loc_009E76:
 	rts	| 009E7E
 loc_009E80:
 	addq.w	#0x1,(AREA-A5_BASE,a5)	| 009E80
-	move.l	#loc_008B58,(FRAME_ROUTINE-A5_BASE,a5)	| 009E84
+	move.l	#GameStart_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 009E84
 	bclr.b	#0x6,(ram_100192-A5_BASE,a5)	| 009E8C
 	jmp	(loc_00292C).w	| 009E92
 loc_009E96:
@@ -11261,7 +11275,7 @@ loc_009ED0:
 	jsr	(sub_002300).w	| 009ED6
 	jsr	(sub_002340).w	| 009EDA
 	move.l	#loc_009EF0,0xC(a6)	| 009EDE
-	move.l	#loc_002546,(FRAME_ROUTINE-A5_BASE,a5)	| 009EE6
+	move.l	#Fade_Fast,(FRAME_ROUTINE-A5_BASE,a5)	| 009EE6
 	rts	| 009EEE
 loc_009EF0:
 	ori.b	#0x80,(ram_100192-A5_BASE,a5)	| 009EF0
@@ -45011,7 +45025,7 @@ loc_030466:
 	jsr	(sub_002300).w	| 0304A6
 	jsr	(sub_002340).w	| 0304AA
 	move.l	#loc_0304C0,0xC(a6)	| 0304AE
-	move.l	#loc_00253E,(FRAME_ROUTINE-A5_BASE,a5)	| 0304B6
+	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 0304B6
 	rts	| 0304BE
 loc_0304C0:
 	ori.b	#0x82,(ram_100192-A5_BASE,a5)	| 0304C0
@@ -45127,10 +45141,10 @@ loc_030670:
 	cmpi.w	#0x4,0x10(a6)	| 0306A8
 	bne.b	loc_0306C0	| 0306AE
 	move.w	#0x8,(AREA-A5_BASE,a5)	| 0306B0
-	move.l	#loc_008B58,(FRAME_ROUTINE-A5_BASE,a5)	| 0306B6
+	move.l	#GameStart_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 0306B6
 	bra.b	loc_0306D6	| 0306BE
 loc_0306C0:
-	move.l	#loc_031186,(FRAME_ROUTINE-A5_BASE,a5)	| 0306C0
+	move.l	#HowToPlay_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 0306C0
 	cmpi.w	#0x2,(AES_MENU_LINE-A5_BASE,a5)	| 0306C8
 	bne.b	loc_0306D6	| 0306CE
 	bset.b	#0x3,(GAME_FLAGS-A5_BASE,a5)	| 0306D0
@@ -45443,7 +45457,8 @@ dat_030B84:
 	dc.b	0x33,0xC1,0x00,0x10,0xE1,0xDE,0x4C,0xDF,0x00,0x03,0x4E,0x75
 loc_030C28:
 	rts	| 030C28
-loc_030C2A:
+| Demo_Start [C] attract loop entry (User_Demo): SNK logo, title flash, ranking, demo stage
+Demo_Start:
 	move.w	#0x401,d0	| 030C2A
 	jsr	(Sound_Queue).w	| 030C2E
 	move.w	#0x101,d0	| 030C32
@@ -45476,7 +45491,7 @@ loc_030C64:
 	jsr	(sub_002300).w	| 030CA6
 	jsr	(sub_002340).w	| 030CAA
 	move.l	#loc_030CC0,0xC(a6)	| 030CAE
-	move.l	#loc_00253E,(FRAME_ROUTINE-A5_BASE,a5)	| 030CB6
+	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 030CB6
 	rts	| 030CBE
 loc_030CC0:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 030CC0
@@ -45511,7 +45526,7 @@ loc_030D3C:
 loc_030D3E:
 	move.w	#0x3C,d0	| 030D3E
 	jsr	(Sound_Queue).w	| 030D42
-	move.l	#loc_032D70,(FRAME_ROUTINE-A5_BASE,a5)	| 030D46
+	move.l	#SnkLogo_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 030D46
 	rts	| 030D4E
 sub_030D50:
 	clr.w	(0x401FFE).l	| 030D50
@@ -45775,7 +45790,8 @@ loc_031154:
 	cmpi.w	#0x4,0xAE(a6)	| 031178
 	bhi.w	loc_0328BC	| 03117E
 	jmp	(loc_00292C).w	| 031182
-loc_031186:
+| HowToPlay_Init [C] how-to-play screen after the credit (joystick and buttons A-D), fades in; MAME frame log
+HowToPlay_Init:
 	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 031186
 	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 03118C
 	clr.b	(ram_100282-A5_BASE,a5)	| 031192
@@ -45789,10 +45805,11 @@ loc_031186:
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0311C0
 	jsr	(sub_002300).w	| 0311C6
 	jsr	(sub_002340).w	| 0311CA
-	move.l	#loc_0311E0,0xC(a6)	| 0311CE
-	move.l	#loc_00253E,(FRAME_ROUTINE-A5_BASE,a5)	| 0311D6
+	move.l	#HowToPlay_Show,0xC(a6)	| 0311CE
+	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 0311D6
 	rts	| 0311DE
-loc_0311E0:
+| HowToPlay_Show [C] first frame after the fade; MAME frame log
+HowToPlay_Show:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 0311E0
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 0311E4
 	clr.l	(ram_100AA4-A5_BASE,a5)	| 0311E8
@@ -45813,8 +45830,9 @@ loc_0311E0:
 	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 03123A
 	jsr	(sub_031250,pc)	| 031240
 	nop	| 031244
-	move.l	#loc_03124E,(FRAME_ROUTINE-A5_BASE,a5)	| 031246
-loc_03124E:
+	move.l	#HowToPlay_Run,(FRAME_ROUTINE-A5_BASE,a5)	| 031246
+| HowToPlay_Run [C] the how-to-play animation (889 frames in the logged run), then GameStart_Init; MAME frame log
+HowToPlay_Run:
 	rts	| 03124E
 sub_031250:
 	clr.w	(0x401FFE).l	| 031250
@@ -45832,7 +45850,7 @@ loc_031286:
 	move.b	(ram_1001EE-A5_BASE,a5),d0	| 031286
 	andi.b	#0xF0,d0	| 03128A
 	beq.w	loc_03129A	| 03128E
-	move.l	#loc_008B58,(FRAME_ROUTINE-A5_BASE,a5)	| 031292
+	move.l	#GameStart_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 031292
 loc_03129A:
 	rts	| 03129A
 loc_03129C:
@@ -45903,7 +45921,7 @@ loc_031356:
 	clr.b	(ram_1001EE-A5_BASE,a5)	| 031362
 	tst.b	(CARD_PRESENT-A5_BASE,a5)	| 031366
 	beq.w	loc_031522	| 03136A
-	move.l	#loc_008B58,(FRAME_ROUTINE-A5_BASE,a5)	| 03136E
+	move.l	#GameStart_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 03136E
 	rts	| 031376
 sub_031378:
 	lea.l	(dat_046E14).l,a0	| 031378
@@ -46252,7 +46270,7 @@ loc_0318BA:
 	move.l	#loc_032924,(a6)	| 0318C2
 	bra.w	loc_032924	| 0318C8
 loc_0318CC:
-	move.l	#loc_008B58,(FRAME_ROUTINE-A5_BASE,a5)	| 0318CC
+	move.l	#GameStart_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 0318CC
 	rts	| 0318D4
 dat_0318D6:
 	dc.b	0x00,0x98
@@ -46989,7 +47007,8 @@ sub_0324D0:
 	jsr	(Sound_PlayPanned).w	| 0324E2
 	move.l	0xBC(a6),0x50(a6)	| 0324E6
 	rts	| 0324EC
-loc_0324EE:
+| Ranking_Init [C] attract: ranking screen; MAME frame log
+Ranking_Init:
 	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 0324EE
 	clr.b	(ram_100282-A5_BASE,a5)	| 0324F4
 	ori.b	#0x2,(ram_100192-A5_BASE,a5)	| 0324F8
@@ -47003,10 +47022,11 @@ loc_0324EE:
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 032528
 	jsr	(sub_002300).w	| 03252E
 	jsr	(sub_002340).w	| 032532
-	move.l	#loc_032548,0xC(a6)	| 032536
-	move.l	#loc_002546,(FRAME_ROUTINE-A5_BASE,a5)	| 03253E
+	move.l	#Ranking_Show,0xC(a6)	| 032536
+	move.l	#Fade_Fast,(FRAME_ROUTINE-A5_BASE,a5)	| 03253E
 	rts	| 032546
-loc_032548:
+| Ranking_Show [C] first frame after the fade; MAME frame log
+Ranking_Show:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 032548
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 03254C
 	clr.l	(ram_100AA4-A5_BASE,a5)	| 032550
@@ -47030,18 +47050,20 @@ loc_032548:
 	jsr	(sub_0325EA,pc)	| 0325B0
 	nop	| 0325B4
 	clr.b	0x10(a6)	| 0325B6
-	move.l	#loc_0325C2,(FRAME_ROUTINE-A5_BASE,a5)	| 0325BA
-loc_0325C2:
+	move.l	#Ranking_Scroll,(FRAME_ROUTINE-A5_BASE,a5)	| 0325BA
+| Ranking_Scroll [C] attract: RANKING table over the boss picture, 361 frames; MAME frame log
+Ranking_Scroll:
 	tst.b	0x10(a6)	| 0325C2
 	bmi.w	loc_0325CC	| 0325C6
 	rts	| 0325CA
 loc_0325CC:
 	jsr	(Task_ListInit).w	| 0325CC
-	move.l	#loc_0325DA,(FRAME_ROUTINE-A5_BASE,a5)	| 0325D0
+	move.l	#Ranking_End,(FRAME_ROUTINE-A5_BASE,a5)	| 0325D0
 	rts	| 0325D8
-loc_0325DA:
+| Ranking_End [C] attract: fades out to DemoArea_Init; MAME frame log
+Ranking_End:
 	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 0325DA
-	move.l	#loc_007A44,(FRAME_ROUTINE-A5_BASE,a5)	| 0325E0
+	move.l	#DemoArea_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 0325E0
 	rts	| 0325E8
 sub_0325EA:
 	clr.w	(0x401FFE).l	| 0325EA
@@ -47572,7 +47594,8 @@ loc_032D4C:
 	jsr	(sub_002300).w	| 032D66
 	jsr	(sub_002340).w	| 032D6A
 	bra.b	loc_032DCA	| 032D6E
-loc_032D70:
+| SnkLogo_Init [C] attract: SNK logo; MAME frame log
+SnkLogo_Init:
 	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 032D70
 	clr.b	(ram_100282-A5_BASE,a5)	| 032D76
 	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 032D7A
@@ -47585,10 +47608,11 @@ loc_032D70:
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 032DA4
 	jsr	(sub_002300).w	| 032DAA
 	jsr	(sub_002340).w	| 032DAE
-	move.l	#loc_032DC4,0xC(a6)	| 032DB2
-	move.l	#loc_002546,(FRAME_ROUTINE-A5_BASE,a5)	| 032DBA
+	move.l	#SnkLogo_Show,0xC(a6)	| 032DB2
+	move.l	#Fade_Fast,(FRAME_ROUTINE-A5_BASE,a5)	| 032DBA
 	rts	| 032DC2
-loc_032DC4:
+| SnkLogo_Show [C] first frame after the fade; MAME frame log
+SnkLogo_Show:
 	ori.b	#0x82,(ram_100192-A5_BASE,a5)	| 032DC4
 loc_032DCA:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 032DCA
@@ -47652,7 +47676,7 @@ loc_032E74:
 	move.l	#0x3C000,(ram_10D84C-A5_BASE,a5)	| 032EE0
 	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 032EE8
 	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 032EEE
-	move.l	#loc_032F22,(FRAME_ROUTINE-A5_BASE,a5)	| 032EF4
+	move.l	#SnkLogo_Wait,(FRAME_ROUTINE-A5_BASE,a5)	| 032EF4
 	move.w	#0x100,0x10(a6)	| 032EFC
 	tst.l	(ram_1001AA-A5_BASE,a5)	| 032F02
 	bne.b	loc_032F0A	| 032F06
@@ -47662,11 +47686,12 @@ loc_032F0A:
 	move.l	#0x4CCCD,(ram_10AFCC-A5_BASE,a5)	| 032F12
 	move.w	#0xD5,0x10(a6)	| 032F1A
 	rts	| 032F20
-loc_032F22:
+| SnkLogo_Wait [C] attract: SNK CORPORATION (c)1993 shown 256 frames; MAME frame log
+SnkLogo_Wait:
 	subq.w	#0x1,0x10(a6)	| 032F22
-	bne.b	loc_032F50	| 032F26
+	bne.b	TitleFlash_Run	| 032F26
 	clr.b	(ram_10D854-A5_BASE,a5)	| 032F28
-	move.l	#loc_032F50,(a6)	| 032F2C
+	move.l	#TitleFlash_Run,(a6)	| 032F2C
 	lea.l	(loc_032F9A,pc),a0	| 032F32
 	move.w	#0x2000,d0	| 032F36
 	jsr	(Task_Spawn).w	| 032F3A
@@ -47674,7 +47699,8 @@ loc_032F22:
 	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 032F42
 	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 032F48
 	rts	| 032F4E
-loc_032F50:
+| TitleFlash_Run [C] attract: SENGOKU 2 logo flashing in white, 206 frames; MAME frame log
+TitleFlash_Run:
 	lea.l	(ram_10AE6C-A5_BASE,a5),a1	| 032F50
 	moveq	#0x7,d7	| 032F54
 loc_032F56:
@@ -47868,7 +47894,7 @@ loc_033204:
 	jsr	(Palette_LoadArea).w	| 03320E
 	subq.w	#0x1,0xB0(a6)	| 033212
 	bne.b	loc_033222	| 033216
-	move.l	#loc_0324EE,(FRAME_ROUTINE-A5_BASE,a5)	| 033218
+	move.l	#Ranking_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 033218
 	rts	| 033220
 loc_033222:
 	subq.w	#0x8,0xB8(a6)	| 033222
@@ -47905,7 +47931,8 @@ loc_033276:
 	clr.l	0x5C(a1)	| 033296
 	clr.l	0x60(a1)	| 03329A
 	jmp	(loc_00292C).w	| 03329E
-loc_0332A2:
+| Title_Init [C] USER request 3: title screen; MAME frame log
+Title_Init:
 	andi.b	#0xFB,(ram_100192-A5_BASE,a5)	| 0332A2
 	clr.b	(ram_100282-A5_BASE,a5)	| 0332A8
 	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 0332AC
@@ -47918,10 +47945,11 @@ loc_0332A2:
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0332D6
 	jsr	(sub_002300).w	| 0332DC
 	jsr	(sub_002340).w	| 0332E0
-	move.l	#loc_0332F6,0xC(a6)	| 0332E4
-	move.l	#loc_002546,(FRAME_ROUTINE-A5_BASE,a5)	| 0332EC
+	move.l	#Title_Show,0xC(a6)	| 0332E4
+	move.l	#Fade_Fast,(FRAME_ROUTINE-A5_BASE,a5)	| 0332EC
 	rts	| 0332F4
-loc_0332F6:
+| Title_Show [C] first frame after the fade; MAME frame log
+Title_Show:
 	ori.b	#0x82,(ram_100192-A5_BASE,a5)	| 0332F6
 	move.w	#0x401,d0	| 0332FC
 	jsr	(Sound_Queue).w	| 033300
@@ -47980,13 +48008,14 @@ loc_033330:
 	move.w	#0xFFFF,0xBC(a1)	| 0333F6
 	jsr	(sub_0334B4,pc)	| 0333FC
 	nop	| 033400
-	move.l	#loc_033420,(FRAME_ROUTINE-A5_BASE,a5)	| 033402
+	move.l	#Title_Wait,(FRAME_ROUTINE-A5_BASE,a5)	| 033402
 	move.w	#0x32,d0	| 03340A
 	jsr	(Sound_Queue).w	| 03340E
 	andi.b	#0x7F,(ram_100192-A5_BASE,a5)	| 033412
 	ori.b	#0x4,(ram_100192-A5_BASE,a5)	| 033418
 	rts	| 03341E
-loc_033420:
+| Title_Wait [C] title screen with the moon and castle, until Start; MAME frame log
+Title_Wait:
 	lea.l	(dat_04CB7E).l,a0	| 033420
 	jsr	(sub_002706).w	| 033426
 	moveq	#0x0,d1	| 03342A
@@ -48460,7 +48489,7 @@ loc_033AB6:
 	jsr	(sub_002300).w	| 033AF6
 	jsr	(sub_002340).w	| 033AFA
 	move.l	#loc_033B10,0xC(a6)	| 033AFE
-	move.l	#loc_002546,(FRAME_ROUTINE-A5_BASE,a5)	| 033B06
+	move.l	#Fade_Fast,(FRAME_ROUTINE-A5_BASE,a5)	| 033B06
 	rts	| 033B0E
 loc_033B10:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 033B10
@@ -94297,7 +94326,7 @@ dat_080004:
 	dc.b	0x36,0x00,0xB2,0x35,0x36,0x00,0xB2,0xCB,0x36,0x00,0xB2,0xD1,0x36,0x00,0xB2,0xD7
 	dc.b	0x36,0x00,0xB2,0xD9,0x36,0x00,0xB2,0x7B,0x36,0x00,0xB2,0x59,0x36,0x00,0xB2,0x5D
 	dc.b	0x36,0x00,0xB2,0x61,0x36,0x00,0x00,0x05,0x00,0x09,0x00,0x10
-	dc.l	loc_008C76
+	dc.l	GameStart_Run
 	dc.b	0x64,0x00,0x8C,0xB2,0x64,0x00,0x8C,0xB8,0x64,0x00,0x8C,0xC2,0x64,0x00,0x8C,0xC7
 	dc.b	0x64,0x00,0x8C,0xCC,0x64,0x00,0x8C,0xD3,0x64,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x8C,0x77,0x64,0x00,0x8C,0xB3,0x64,0x00,0x8C,0xB9,0x64,0x00,0x8C,0xC3
@@ -94310,7 +94339,7 @@ dat_080004:
 	dc.b	0x64,0x00,0x8C,0xB7,0x64,0x00,0x8C,0xC1,0x64,0x00,0x8C,0xC6,0x64,0x00,0x8C,0xCB
 	dc.b	0x64,0x00,0x8C,0xD1,0x64,0x00,0x8C,0xD7,0x64,0x00,0x8C,0xDC,0x64,0x00,0x8C,0xE0
 	dc.b	0x64,0x00,0x00,0x05,0x00,0x09,0x00,0x10
-	dc.l	loc_008C76
+	dc.l	GameStart_Run
 	dc.b	0x64,0x00,0x8C,0xB2,0x64,0x00,0x8C,0xB8,0x64,0x00,0x8C,0xC2,0x64,0x00,0x8C,0xC7
 	dc.b	0x64,0x00,0x8C,0xCC,0x64,0x00,0x8C,0xD3,0x64,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x8C,0x77,0x64,0x00,0x8C,0xB3,0x64,0x00,0x8C,0xB9,0x64,0x00,0x8C,0xC3

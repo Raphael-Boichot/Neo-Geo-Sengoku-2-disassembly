@@ -1,0 +1,36 @@
+# Screen flow (frame routine `$100090`)
+
+The screen task is the block at `$100090` (`FRAME_ROUTINE`): +$00 is the routine run each frame,
++$0C the routine to run after a fade, +$B8 the fade step. Every screen change goes through
+`Fade_Slow` (16 steps) or `Fade_Fast` (8 steps) and `Fade_Step`, which then jumps to +$0C.
+
+Logged with `FRAMELOG=file tools/mame_play.sh NAME` (each change of `$100090`, with a snapshot):
+an attract run of 60,000 frames with no input, and the replay of a whole game (search bot, seed 3).
+Frame counts are from those runs (C).
+
+## Attract (USER request 2)
+
+| Routine | Screen | Frames |
+|---|---|---|
+| `Demo_Start` | entry | 7 |
+| `SnkLogo_Init` / `SnkLogo_Show` / `SnkLogo_Wait` | SNK CORPORATION (c)1993 | 256 |
+| `TitleFlash_Run` | SENGOKU 2 logo flashing white | 206 |
+| `Ranking_Init` / `Ranking_Show` / `Ranking_Scroll` | RANKING over the boss picture | 361 |
+| `Ranking_End` | fade out | 1 |
+| `DemoArea_Init` / `DemoArea_Show` | demo stage set-up (`AREA` = 7, then 6, alternately) | 21 |
+| `Game_Frame` | demo play | 2,041 |
+| BIOS `$C00444` | the BIOS's own attract screens, then back to `Demo_Start` | 470 |
+
+The demo stages use `AREA` values 6 and 7, which the game never uses: two demo loops alternate (C).
+
+## Game (USER request 3, then Start)
+
+| Routine | Screen | Frames |
+|---|---|---|
+| `Title_Init` / `Title_Show` / `Title_Wait` | title (moon and castle) until Start | 569 in the run |
+| `HowToPlay_Init` / `HowToPlay_Show` / `HowToPlay_Run` | how-to-play animation (joystick, A-D) | 889 |
+| `GameStart_Init` / `GameStart_Show` / `GameStart_Run` | start of the game and of each area | 3 |
+| `AreaChange_Run` (areas 2-4 only) | between areas | 5 |
+| `Area_Init` / `Area_Show` | area set-up, fade in | 21 |
+| `Area_FirstStart` / `Area_FirstStart2` (area 1 only) | two frames | 2 |
+| `Game_Frame` | play | |

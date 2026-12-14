@@ -38,3 +38,32 @@ addr,name,tag,note
 004E4A,Obj_SnapDirectionH,I,"rounds the direction +$84 to the nearer horizontal one ($00 or $80)"
 005792,Collide_AddToListB,I,"adds the object to the list at $10E082 (count $10DF78) unless +$E8 is set"
 0057AC,Collide_AddToListA,I,"adds the object to the list at $10DF7E (count $10DF76) when bit 0 of +$79 is set, unless +$E8 is set"
+00253E,Fade_Slow,C,"screen task: 16-step palette fade (dat_050000 levels), then the routine at +$0C"
+002546,Fade_Fast,C,"screen task: 8-step palette fade, then the routine at +$0C"
+002552,Fade_Step,C,one fade step per frame: palette level +$B8 from dat_050000; at the end runs the routine at +$0C
+007A44,DemoArea_Init,C,"attract: sets up a demo stage (AREA 6 or 7), then fades in; MAME frame log"
+007A9E,DemoArea_Show,C,"attract: first frame of the demo stage, then Game_Frame; MAME frame log"
+007AF2,Area_Init,C,"game: sets up the area, then fades in; MAME frame log"
+007B4C,Area_Show,C,"game: first frame after the fade-in; MAME frame log"
+007EC2,Area_FirstStart,I,"game, area 1 only: one frame between Area_Show and Game_Frame; MAME frame log"
+007EEC,Area_FirstStart2,I,"game, area 1 only: second frame before Game_Frame; MAME frame log"
+008680,Game_Frame,C,"the in-game frame routine (play and attract demo); MAME frame log"
+008B58,GameStart_Init,C,"game start and each area change: fades, then GameStart_Show; MAME frame log"
+008BB2,GameStart_Show,C,first frame after the fade; MAME frame log
+008C76,GameStart_Run,C,"chooses the next step: Area_Init at the start, else AreaChange_Run; MAME frame log"
+008CFC,AreaChange_Run,I,"between areas (AREA 1 and up), before Area_Init; MAME frame log"
+030C2A,Demo_Start,C,"attract loop entry (User_Demo): SNK logo, title flash, ranking, demo stage"
+031186,HowToPlay_Init,C,"how-to-play screen after the credit (joystick and buttons A-D), fades in; MAME frame log"
+0311E0,HowToPlay_Show,C,first frame after the fade; MAME frame log
+03124E,HowToPlay_Run,C,"the how-to-play animation (889 frames in the logged run), then GameStart_Init; MAME frame log"
+032D70,SnkLogo_Init,C,attract: SNK logo; MAME frame log
+032DC4,SnkLogo_Show,C,first frame after the fade; MAME frame log
+032F22,SnkLogo_Wait,C,attract: SNK CORPORATION (c)1993 shown 256 frames; MAME frame log
+032F50,TitleFlash_Run,C,"attract: SENGOKU 2 logo flashing in white, 206 frames; MAME frame log"
+0324EE,Ranking_Init,C,attract: ranking screen; MAME frame log
+032548,Ranking_Show,C,first frame after the fade; MAME frame log
+0325C2,Ranking_Scroll,C,"attract: RANKING table over the boss picture, 361 frames; MAME frame log"
+0325DA,Ranking_End,C,"attract: fades out to DemoArea_Init; MAME frame log"
+0332A2,Title_Init,C,USER request 3: title screen; MAME frame log
+0332F6,Title_Show,C,first frame after the fade; MAME frame log
+033420,Title_Wait,C,"title screen with the moon and castle, until Start; MAME frame log"

@@ -13,12 +13,24 @@ elseif os.getenv("BOT") == "aesmenu" then                -- AES level select cod
   if os.getenv("AESBOT") then dofile(here .. "mame_bot_varied.lua") end
 elseif os.getenv("BOT") then dofile(here .. "mame_bot_sengoku2.lua") end
 local last = tonumber(os.getenv("LAST") or "600")
+-- FRAMELOG=file: every change of the frame routine pointer $100090 (frame, old, new, area), with a snapshot
+local framelog = os.getenv("FRAMELOG") and io.open(os.getenv("FRAMELOG"), "w")
+local fr_prev = nil
 emu.register_frame_done(function()
   local f = manager.machine.screens[":screen"]:frame_number()
   inputs(f)
   local se = tonumber(os.getenv("SNAPS_EVERY") or "0")   -- snapshots without a bot (attract runs)
   if se > 0 and f % se == 0 then
     manager.machine.screens[":screen"]:snapshot(string.format("%s_%06d.png", os.getenv("TAG") or "play", f))
+  end
+  if framelog then
+    local sp = manager.machine.devices[":maincpu"].spaces["program"]
+    local v = sp:read_u32(0x100090)
+    if v ~= fr_prev then
+      framelog:write(string.format("%d %06X %06X %d\n", f, fr_prev or 0, v, sp:read_u16(0x1001F6))); framelog:flush()
+      manager.machine.screens[":screen"]:snapshot(string.format("fr_%06d_%06X.png", f, v))
+      fr_prev = v
+    end
   end
   if f >= last then manager.machine:exit() end
 end)
