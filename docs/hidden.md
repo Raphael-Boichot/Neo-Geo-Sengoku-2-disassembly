@@ -163,7 +163,6 @@ bit 4 of `DEBUG_SWITCHES` (`$100001`), which no code of the game sets.
 
 | | Button entries | Universe BIOS 4.0 | Hex patch of the P ROM |
 |---|---|---|---|
-| Level select | press Start on both pads at the title on an AES, or any system set to CONSOLE-AES | set the BIOS mode to CONSOLE-AES | `levelselect`: shown on MVS too |
 | VS lines and VS MODE | the 4 steps of the AES guide above | (not needed: use the button entries) | `vs`: shown without any entry |
 | Object viewer | none (needs bit 4 of `$100001`) | Patch Memory `$100001` = `$10`, then C at the title | `viewer`: C at the title, no RAM change |
 
@@ -189,26 +188,23 @@ The bit stays set until the next reset. Frames of the MAME check (`aes` driver, 
 
 ### Hex patch (permanent)
 
-`tools/patch_p1.py IN OUT viewer levelselect vs` (any subset) writes a patched copy of `040-p1.p1`;
+`tools/patch_p1.py IN OUT viewer vs` (either or both) writes a patched copy of `040-p1.p1`;
 it checks the original bytes first. By hand, with a hex editor: the MAME file `040-p1.p1` stores each
 68000 word with its two bytes swapped, so the bytes in the file are the reverse pair of the CPU word.
 
 | Patch | CPU address | Instruction | CPU bytes | File offset | File bytes |
 |---|---|---|---|---|---|
 | viewer | `$032F6C` | `bne.b` → `bra.b` (title C test of bit 4) | `66 02` → `60 02` | `0x032F6C` | `02 66` → `02 60` |
-| levelselect | `$00146A` | `bne.b` → `nop` (AES test before the title) | `66 08` → `4E 71` | `0x00146A` | `08 66` → `71 4E` |
 | vs | `$03060C` | `move.w AES_MENU_LINE,d0` → `moveq #2,d0; nop` | `30 2D 61 D2` → `70 02 4E 71` | `0x03060C` | `2D 30 D2 61` → `02 70 71 4E` |
 | vs | `$030668` | `bne.b` → `bra.b` (VS MODE line shown) | `66 06` → `60 06` | `0x030668` | `06 66` → `06 60` |
 | vs | `$0306CE` | `bne.b` → `nop` (VS on every line, `GAME_FLAGS` bit 3) | `66 06` → `4E 71` | `0x0306CE` | `06 66` → `71 4E` |
 
 MAME prints `WRONG CHECKSUMS` (its own ROM database) and runs; the European BIOS and the game ran
-normally with each patched file. Each patch alone, on the European MVS BIOS (MAME 0.264):
+normally with each patched file (European MVS BIOS, MAME 0.264):
 
-- `levelselect`: coin and Start show the AES level select on an MVS (no VS without the codes).
-  ![](guide/Patch_levelselect_1_MVS_level_select.png)
-- `levelselect vs` (the VS lines live in the level select, so an MVS needs both): VS on every line
-  and the VS MODE line; Up twice from NORMAL puts the cursor on VS MODE, A starts the P1 against P2
-  duel.
+- `vs`: the level select (the normal AES start screen) shows VS on every line and the VS MODE line
+  without the codes; Up twice from NORMAL puts the cursor on VS MODE, A starts the P1 against P2 duel.
+  These pictures come from the MVS driver, where the level select was let through for the test.
   ![](guide/Patch_vs_1_VS_lines.png) ![](guide/Patch_vs_2_Cursor_on_VS_MODE.png)
   ![](guide/Patch_vs_3_VS_duel.png)
 - `viewer`: P1 C on the title screen opens the object viewer, with no RAM change.

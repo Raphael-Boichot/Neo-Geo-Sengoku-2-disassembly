@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Hex patches for the MVS P ROM (040-p1.p1, MAME byte order: every 16-bit word byte-swapped).
-Usage: patch_p1.py IN.p1 OUT.p1 PATCH [PATCH ...]   (PATCH = viewer, levelselect, vs)
+Usage: patch_p1.py IN.p1 OUT.p1 PATCH [PATCH ...]   (PATCH = viewer, vs)
        patch_p1.py --list
 Each patch lists (CPU address, original bytes, new bytes) in 68000 order; the tool checks the
 original bytes, swaps each word for the file, and prints the file offsets and bytes as a hex editor
@@ -11,8 +11,6 @@ import sys
 PATCHES = {
     # title screen: open the debug keys (C = object viewer, D = program card copy) without DEBUG_SWITCHES bit 4
     'viewer': [(0x032F6C, '6602', '6002')],              # bne.b loc_032F70 -> bra.b
-    # every system (MVS too) shows the AES LEVEL SELECT after Start
-    'levelselect': [(0x00146A, '6608', '4E71')],         # bne.b loc_001474 -> nop
     # the level select shows the VS lines and VS MODE without the button codes
     'vs': [(0x03060C, '302D', '7002'), (0x03060E, '61D2', '4E71'),   # move.w (AES_MENU_LINE),d0 -> moveq #2,d0; nop
            (0x030668, '6606', '6006'),                   # bne.b loc_030670 -> bra.b (cursor reaches VS MODE)
