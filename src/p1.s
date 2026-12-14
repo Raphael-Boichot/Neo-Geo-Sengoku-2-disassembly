@@ -89,7 +89,7 @@ loc_000FAA:
 	move.b	#0x2,(BIOS_USER_MODE-A5_BASE,a5)	| 000FAA
 	bra.w	loc_001034	| 000FB0
 loc_000FB4:
-	move.b	(ram_10019D-A5_BASE,a5),d1	| 000FB4
+	move.b	(PLAYERS_JOINED-A5_BASE,a5),d1	| 000FB4
 	eori.b	#0x3,d1	| 000FB8
 	andi.w	#0x3,d1	| 000FBC
 	and.w	d0,d1	| 000FC0
@@ -264,11 +264,11 @@ loc_001178:
 	move.b	#0x1,(BIOS_CREDIT_DEC1-A5_BASE,a5)	| 001178
 	move.b	#0x1,(BIOS_CREDIT_DEC2-A5_BASE,a5)	| 00117E
 	jsr	(sub_001E04,pc)	| 001184
-	clr.l	(ram_1001AA-A5_BASE,a5)	| 001188
+	clr.l	(PAL_TIMING-A5_BASE,a5)	| 001188
 	move.w	(REG_LSPCMODE).l,d0	| 00118C
 	andi.w	#0x8,d0	| 001192
 	beq.b	loc_0011A0	| 001196
-	move.l	#loc_003000,(ram_1001AA-A5_BASE,a5)	| 001198
+	move.l	#loc_003000,(PAL_TIMING-A5_BASE,a5)	| 001198
 loc_0011A0:
 	clr.w	(REG_TIMERSTOP).l	| 0011A0
 loc_0011A6:
@@ -307,7 +307,7 @@ loc_001210:
 loc_001218:
 	move.l	#0x3AE7,d0	| 001218
 loc_00121E:
-	add.l	(ram_1001AA-A5_BASE,a5),d0	| 00121E
+	add.l	(PAL_TIMING-A5_BASE,a5),d0	| 00121E
 loc_001222:
 	move.l	d0,(REG_TIMERHIGH).l	| 001222
 loc_001228:
@@ -477,7 +477,7 @@ sub_00140E:
 	clr.b	(ram_10DF44-A5_BASE,a5)	| 00143E
 	move.b	(ram_10019C-A5_BASE,a5),d0	| 001442
 	ori.b	#0x80,(ram_100190-A5_BASE,a5)	| 001446
-	move.b	d0,(ram_10019D-A5_BASE,a5)	| 00144C
+	move.b	d0,(PLAYERS_JOINED-A5_BASE,a5)	| 00144C
 loc_001450:
 	clr.b	(ram_10019C-A5_BASE,a5)	| 001450
 loc_001454:
@@ -526,7 +526,7 @@ loc_0014C4:
 loc_0014C6:
 	move.w	d0,ccr	| 0014C6
 	bcc.b	loc_0014F4	| 0014C8
-	ori.b	#0x1,(ram_10019D-A5_BASE,a5)	| 0014CA
+	ori.b	#0x1,(PLAYERS_JOINED-A5_BASE,a5)	| 0014CA
 	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 0014D0
 	jsr	(sub_0078E8).w	| 0014D4
 	andi.b	#0xFE,(ram_10019C-A5_BASE,a5)	| 0014D8
@@ -540,7 +540,7 @@ loc_0014F4:
 	move.w	d0,ccr	| 0014F4
 loc_0014F6:
 	bvc.b	loc_001526	| 0014F6
-	ori.b	#0x2,(ram_10019D-A5_BASE,a5)	| 0014F8
+	ori.b	#0x2,(PLAYERS_JOINED-A5_BASE,a5)	| 0014F8
 	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 0014FE
 	move.b	#0x1,0x8D(a6)	| 001502
 	jsr	(sub_0078E8).w	| 001508
@@ -572,7 +572,7 @@ loc_00155A:
 	add.l	d1,d0	| 00155C
 	move.w	#0x820,(REG_LSPCMODE).l	| 00155E
 	addi.l	#0x3AE7,d0	| 001566
-	add.l	(ram_1001AA-A5_BASE,a5),d0	| 00156C
+	add.l	(PAL_TIMING-A5_BASE,a5),d0	| 00156C
 	move.l	d0,(REG_TIMERHIGH).l	| 001570
 	addq.l	#0x1,(ram_100084-A5_BASE,a5)	| 001576
 loc_00157A:
@@ -759,7 +759,7 @@ loc_001774:
 	clr.b	(ram_1001ED-A5_BASE,a5)	| 00179A
 	clr.b	(ram_1001EE-A5_BASE,a5)	| 00179E
 	clr.b	(ram_1001EF-A5_BASE,a5)	| 0017A2
-	move.b	(ram_10019D-A5_BASE,a5),d0	| 0017A6
+	move.b	(PLAYERS_JOINED-A5_BASE,a5),d0	| 0017A6
 	beq.b	loc_0017E0	| 0017AA
 	move.w	d0,ccr	| 0017AC
 loc_0017AE:
@@ -6034,14 +6034,14 @@ loc_0054B6:
 	bne.b	loc_0054DC	| 0054C8
 	tst.w	(ram_100190-A5_BASE,a5)	| 0054CA
 	beq.b	loc_0054EC	| 0054CE
-	cmpi.b	#0x3,(ram_10019D-A5_BASE,a5)	| 0054D0
+	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 0054D0
 loc_0054D6:
 	bne.b	loc_0054EC	| 0054D6
 	bra.w	loc_005566	| 0054D8
 loc_0054DC:
 	tst.b	(ram_10DF44-A5_BASE,a5)	| 0054DC
 	bne.b	loc_0054EC	| 0054E0
-	cmpi.b	#0x3,(ram_10019D-A5_BASE,a5)	| 0054E2
+	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 0054E2
 	bne.w	loc_005566	| 0054E8
 loc_0054EC:
 	move.b	0x1(a4),d0	| 0054EC
@@ -7604,7 +7604,7 @@ loc_00688A:
 	moveq	#0x0,d0	| 006890
 	move.b	0x8D(a6),d0	| 006892
 	addq.w	#0x1,d0	| 006896
-	and.b	(ram_10019D-A5_BASE,a5),d0	| 006898
+	and.b	(PLAYERS_JOINED-A5_BASE,a5),d0	| 006898
 	beq.b	loc_0068A4	| 00689C
 loc_00689E:
 	move.l	#loc_0067B8,(a6)	| 00689E
@@ -8148,7 +8148,7 @@ loc_007068:
 loc_007088:
 	move.b	d2,(a0,d1.w)	| 007088
 	move.b	#0xFF,(a6)	| 00708C
-	bclr.b	d1,(ram_10019D-A5_BASE,a5)	| 007090
+	bclr.b	d1,(PLAYERS_JOINED-A5_BASE,a5)	| 007090
 loc_007094:
 	bra.w	sub_007204	| 007094
 loc_007098:
@@ -8198,7 +8198,7 @@ loc_007126:
 	moveq	#0x0,d0	| 007126
 	move.b	0x8D(a6),d0	| 007128
 	addq.w	#0x1,d0	| 00712C
-	and.b	(ram_10019D-A5_BASE,a5),d0	| 00712E
+	and.b	(PLAYERS_JOINED-A5_BASE,a5),d0	| 00712E
 	bne.w	loc_00717A	| 007132
 	jsr	(sub_007204,pc)	| 007136
 	move.l	#loc_0071A4,(a6)	| 00713A
@@ -8219,7 +8219,7 @@ loc_007162:
 	moveq	#0x0,d0	| 00716C
 	move.b	0x8D(a6),d0	| 00716E
 	addq.w	#0x1,d0	| 007172
-	and.b	(ram_10019D-A5_BASE,a5),d0	| 007174
+	and.b	(PLAYERS_JOINED-A5_BASE,a5),d0	| 007174
 	beq.b	loc_007182	| 007178
 loc_00717A:
 	move.b	0x8D(a6),d1	| 00717A
@@ -8259,7 +8259,7 @@ loc_0071DC:
 	lea.l	(BIOS_PLAYER_MOD1-A5_BASE,a5),a0	| 0071DE
 	move.b	0x8D(a6),d1	| 0071E2
 	move.b	#0x0,(a0,d1.w)	| 0071E6
-	bclr.b	d1,(ram_10019D-A5_BASE,a5)	| 0071EC
+	bclr.b	d1,(PLAYERS_JOINED-A5_BASE,a5)	| 0071EC
 	jsr	(sub_00672A,pc)	| 0071F0
 	move.b	#0xFF,(a6)	| 0071F4
 	rts	| 0071F8
@@ -8632,7 +8632,7 @@ loc_00767E:
 	move.w	#0x53,d0	| 00767E
 	jsr	(Sound_PlayPanned).w	| 007682
 	move.w	#0x5D,0xB0(a6)	| 007686
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 00768C
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 00768C
 	bne.b	loc_007694	| 007690
 	rts	| 007692
 loc_007694:
@@ -10587,7 +10587,7 @@ loc_00947C:
 	move.l	#loc_0030E4,0x38(a6)	| 00949A
 	move.l	#loc_0094BA,(a6)	| 0094A2
 	move.w	#0x1E,0xB0(a6)	| 0094A8
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 0094AE
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0094AE
 	beq.b	loc_0094BA	| 0094B2
 	move.w	#0x19,0xB0(a6)	| 0094B4
 loc_0094BA:
@@ -10597,7 +10597,7 @@ loc_0094BA:
 loc_0094C6:
 	subq.b	#0x2,0x68(a6)	| 0094C6
 	subq.b	#0x2,0x69(a6)	| 0094CA
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 0094CE
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0094CE
 	beq.b	loc_0094DC	| 0094D2
 	cmpi.b	#0x5D,0x69(a6)	| 0094D4
 	bls.b	loc_0094E4	| 0094DA
@@ -10637,7 +10637,7 @@ loc_009534:
 	move.l	#loc_0030E4,0x38(a6)	| 00954C
 	move.l	#loc_00956E,(a6)	| 009554
 	move.w	#0xFFFF,0x60(a6)	| 00955A
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 009560
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 009560
 	beq.b	loc_00956E	| 009564
 	move.l	#0xFFFED000,0x60(a6)	| 009566
 loc_00956E:
@@ -10648,7 +10648,7 @@ loc_00956E:
 	bge.b	loc_0095C0	| 009582
 	move.l	#loc_00959C,(a6)	| 009584
 	move.w	#0x78,0xB0(a6)	| 00958A
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 009590
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 009590
 	beq.b	loc_00959C	| 009594
 	move.w	#0x64,0xB0(a6)	| 009596
 loc_00959C:
@@ -10701,7 +10701,7 @@ loc_009638:
 	bge.b	loc_00968A	| 00964C
 	move.w	#0x8C,0xB0(a6)	| 00964E
 	move.l	#loc_009666,(a6)	| 009654
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 00965A
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 00965A
 	beq.b	loc_009666	| 00965E
 	move.w	#0x5A,0xB0(a6)	| 009660
 loc_009666:
@@ -10849,7 +10849,7 @@ loc_009866:
 	clr.w	0xB0(a6)	| 009866
 	moveq	#0x0,d0	| 00986A
 	move.b	(a4)+,d0	| 00986C
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 00986E
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 00986E
 	beq.b	loc_009876	| 009872
 	move.b	(a4),d0	| 009874
 loc_009876:
@@ -11003,7 +11003,7 @@ loc_009A8C:
 	jsr	(Obj_UpdateScreenPos).w	| 009AA0
 	move.w	0x54(a6),0xA(a6)	| 009AA4
 	move.b	0x8D(a6),d0	| 009AAA
-	btst.l	d0,(ram_10019D-A5_BASE,a5)	| 009AAE
+	btst.l	d0,(PLAYERS_JOINED-A5_BASE,a5)	| 009AAE
 	bne.b	loc_009AB6	| 009AB2
 	rts	| 009AB4
 loc_009AB6:
@@ -11021,7 +11021,7 @@ loc_009ABC:
 	move.l	#loc_0030E4,0x38(a6)	| 009AF2
 	move.l	#loc_009B12,(a6)	| 009AFA
 	move.w	#0x1E,0xB0(a6)	| 009B00
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 009B06
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 009B06
 	beq.b	loc_009B12	| 009B0A
 	move.w	#0x19,0xB0(a6)	| 009B0C
 loc_009B12:
@@ -11029,7 +11029,7 @@ loc_009B12:
 	bne.w	loc_009BEC	| 009B16
 	moveq	#0x3,d6	| 009B1A
 	move.w	#0x3C,0xB0(a6)	| 009B1C
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 009B22
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 009B22
 	beq.b	loc_009B2E	| 009B26
 	move.w	#0x32,0xB0(a6)	| 009B28
 loc_009B2E:
@@ -11053,7 +11053,7 @@ loc_009B50:
 	jsr	(Sound_Queue).w	| 009B74
 	move.l	#loc_009B90,(a6)	| 009B78
 	move.w	#0x78,0xB0(a6)	| 009B7E
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 009B84
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 009B84
 	beq.b	loc_009B90	| 009B88
 	move.w	#0x64,0xB0(a6)	| 009B8A
 loc_009B90:
@@ -11068,7 +11068,7 @@ loc_009B90:
 	move.w	#0xE3,d0	| 009BB2
 	jsr	(Sound_Queue).w	| 009BB6
 	move.w	#0x78,0xB0(a6)	| 009BBA
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 009BC0
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 009BC0
 	beq.b	loc_009BCC	| 009BC4
 	move.w	#0x64,0xB0(a6)	| 009BC6
 loc_009BCC:
@@ -16034,7 +16034,7 @@ loc_00E9E6:
 	move.w	#0x5,(ram_1001CC-A5_BASE,a5)	| 00E9E6
 	move.l	#loc_00E9F2,(a6)	| 00E9EC
 loc_00E9F2:
-	move.b	(ram_10019D-A5_BASE,a5),d0	| 00E9F2
+	move.b	(PLAYERS_JOINED-A5_BASE,a5),d0	| 00E9F2
 	move.w	d0,ccr	| 00E9F6
 	bcc.b	loc_00EA04	| 00E9F8
 	cmpi.w	#0x50,(ram_102C80-A5_BASE,a5)	| 00E9FA
@@ -17477,7 +17477,7 @@ loc_0106C4:
 	move.w	#0xFB,d0	| 0106CA
 	jsr	(Sound_Queue).w	| 0106CE
 	move.w	#0x32,0xB0(a6)	| 0106D2
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 0106D8
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0106D8
 	beq.b	loc_0106E4	| 0106DC
 	move.w	#0x2A,0xB0(a6)	| 0106DE
 loc_0106E4:
@@ -23723,7 +23723,7 @@ loc_017746:
 	moveq	#0x2,d0	| 017746
 	tst.b	(ram_10DF44-A5_BASE,a5)	| 017748
 	bne.b	loc_017756	| 01774C
-	cmpi.b	#0x3,(ram_10019D-A5_BASE,a5)	| 01774E
+	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 01774E
 	bne.b	loc_017758	| 017754
 loc_017756:
 	moveq	#0x3,d0	| 017756
@@ -23767,7 +23767,7 @@ loc_0177DA:
 	moveq	#0x2,d0	| 0177DA
 	tst.b	(ram_10DF44-A5_BASE,a5)	| 0177DC
 	bne.b	loc_0177EA	| 0177E0
-	cmpi.b	#0x3,(ram_10019D-A5_BASE,a5)	| 0177E2
+	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 0177E2
 	bne.b	loc_0177EC	| 0177E8
 loc_0177EA:
 	moveq	#0x3,d0	| 0177EA
@@ -24995,7 +24995,7 @@ loc_018952:
 	move.l	a6,0x94(a1)	| 018980
 	move.w	#0xA,0x74(a6)	| 018984
 	move.w	#0x3C,0xB2(a6)	| 01898A
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 018990
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 018990
 	beq.b	loc_01899C	| 018994
 	move.w	#0x32,0xB2(a6)	| 018996
 loc_01899C:
@@ -28028,7 +28028,7 @@ loc_01BE3E:
 	jsr	(Sound_Queue).w	| 01BE56
 	move.l	#loc_01BE72,(a6)	| 01BE5A
 	move.w	#0xB4,0xB0(a6)	| 01BE60
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 01BE66
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 01BE66
 	beq.b	loc_01BE72	| 01BE6A
 	move.w	#0x96,0xB0(a6)	| 01BE6C
 loc_01BE72:
@@ -37067,7 +37067,7 @@ loc_026992:
 	jsr	(Sound_Queue).w	| 0269AA
 	move.l	#loc_0269C6,(a6)	| 0269AE
 	move.w	#0x5A,0xB0(a6)	| 0269B4
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 0269BA
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0269BA
 	beq.b	loc_0269C6	| 0269BE
 	move.w	#0x4B,0xB0(a6)	| 0269C0
 loc_0269C6:
@@ -37128,7 +37128,7 @@ loc_026A90:
 	move.w	#0x2,0xBC(a6)	| 026AAC
 	move.l	#loc_026ACA,(a6)	| 026AB2
 	move.w	#0x96,0xB0(a6)	| 026AB8
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 026ABE
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 026ABE
 	beq.b	loc_026ACA	| 026AC2
 	move.w	#0x7D,0xB0(a6)	| 026AC4
 loc_026ACA:
@@ -37859,7 +37859,7 @@ loc_02759E:
 	move.w	#0xFFFE,0x24(a6)	| 0275B4
 	move.l	#loc_0275D2,(a6)	| 0275BA
 	move.w	#0xC8,0xB0(a6)	| 0275C0
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 0275C6
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0275C6
 	beq.b	loc_0275D2	| 0275CA
 	move.w	#0xA7,0xB0(a6)	| 0275CC
 loc_0275D2:
@@ -38274,7 +38274,7 @@ loc_027E58:
 	move.w	#0x1ABE,d0	| 027E58
 	jsr	(Sound_Queue).w	| 027E5C
 	move.w	#0x37,0xB4(a6)	| 027E60
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 027E66
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 027E66
 	bne.b	loc_027E6E	| 027E6A
 	rts	| 027E6C
 loc_027E6E:
@@ -40280,7 +40280,7 @@ loc_029F84:
 	move.l	0xC(a6),(a6)	| 029F92
 	bra.w	loc_028C9A	| 029F96
 loc_029F9A:
-	cmpi.b	#0x3,(ram_10019D-A5_BASE,a5)	| 029F9A
+	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 029F9A
 	bne.w	loc_029FB0	| 029FA0
 	jsr	(Obj_PlayersOnBothSides).l	| 029FA4
 	tst.w	d0	| 029FAA
@@ -44965,7 +44965,7 @@ loc_0303B0:
 	move.w	#0x1850,d0	| 0303B8
 	jsr	(Sound_Queue).w	| 0303BC
 	move.w	#0x3C,0xB0(a6)	| 0303C0
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 0303C6
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0303C6
 	bne.b	loc_0303CE	| 0303CA
 	rts	| 0303CC
 loc_0303CE:
@@ -45713,7 +45713,7 @@ loc_030FE2:
 	tst.b	(REGION-A5_BASE,a5)	| 030FE8
 	beq.w	loc_031004	| 030FEC
 	move.w	#0x78,0xB0(a6)	| 030FF0
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 030FF6
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 030FF6
 	beq.w	loc_031004	| 030FFA
 	move.w	#0x64,0xB0(a6)	| 030FFE
 loc_031004:
@@ -46129,7 +46129,7 @@ loc_031660:
 	bra.w	loc_032984	| 031666
 loc_03166A:
 	move.w	#0x1E,0xB0(a6)	| 03166A
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 031670
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 031670
 	beq.w	loc_03167E	| 031674
 	move.w	#0x19,0xB0(a6)	| 031678
 loc_03167E:
@@ -46143,7 +46143,7 @@ loc_031690:
 	ori.b	#0x4,(ram_10AEDF-A5_BASE,a5)	| 0316A2
 	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 0316A8
 	move.w	#0xF0,0xB0(a6)	| 0316AE
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 0316B4
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0316B4
 	beq.w	loc_0316C2	| 0316B8
 	move.w	#0xC8,0xB0(a6)	| 0316BC
 loc_0316C2:
@@ -46167,7 +46167,7 @@ loc_0316DE:
 	move.w	#0x1,0xB2(a1)	| 031704
 	move.l	a6,0x94(a1)	| 03170A
 	move.w	#0x1E,0xB0(a6)	| 03170E
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 031714
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 031714
 	beq.w	loc_031722	| 031718
 	move.w	#0x19,0xB0(a6)	| 03171C
 loc_031722:
@@ -46187,7 +46187,7 @@ loc_031750:
 	lea.l	(dat_04B10C).l,a0	| 031754
 	jsr	(sub_002796).l	| 03175A
 	move.w	#0x78,0xB0(a6)	| 031760
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 031766
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 031766
 	beq.w	loc_031774	| 03176A
 	move.w	#0x64,0xB0(a6)	| 03176E
 loc_031774:
@@ -46243,7 +46243,7 @@ loc_03178C:
 	rts	| 031836
 loc_031838:
 	move.w	#0x96,0xB0(a6)	| 031838
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 03183E
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 03183E
 	beq.w	loc_03184C	| 031842
 	move.w	#0x7D,0xB0(a6)	| 031846
 loc_03184C:
@@ -46273,7 +46273,7 @@ loc_03189E:
 	move.w	#0xA20,d0	| 03189E
 	jsr	(Sound_Queue).w	| 0318A2
 	move.w	#0x78,0xB0(a6)	| 0318A6
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 0318AC
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0318AC
 	beq.w	loc_0318BA	| 0318B0
 	move.w	#0x64,0xB0(a6)	| 0318B4
 loc_0318BA:
@@ -47523,7 +47523,7 @@ loc_032BA0:
 loc_032BB6:
 	rts	| 032BB6
 sub_032BB8:
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 032BB8
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 032BB8
 	beq.w	loc_032BD2	| 032BBC
 	subq.w	#0x1,0xB6(a6)	| 032BC0
 	bne.w	loc_032BD2	| 032BC4
@@ -47689,7 +47689,7 @@ loc_032E74:
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 032EEE
 	move.l	#SnkLogo_Wait,(FRAME_ROUTINE-A5_BASE,a5)	| 032EF4
 	move.w	#0x100,0x10(a6)	| 032EFC
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 032F02
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 032F02
 	bne.b	loc_032F0A	| 032F06
 	rts	| 032F08
 loc_032F0A:
@@ -47770,7 +47770,7 @@ loc_032FF2:
 	move.w	(a4)+,0x50(a1)	| 033006
 	move.w	(a4)+,0x54(a1)	| 03300A
 	move.w	(a4)+,d0	| 03300E
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 033010
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 033010
 	beq.b	loc_03301A	| 033014
 	move.w	d0,0xB0(a1)	| 033016
 loc_03301A:
@@ -47820,7 +47820,7 @@ loc_0330A6:
 	move.l	#loc_0330D2,(a6)	| 0330AE
 	move.l	#0x0,0x98(a6)	| 0330B4
 	move.l	#0x40000,0xBC(a6)	| 0330BC
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 0330C4
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0330C4
 	beq.b	loc_0330D2	| 0330C8
 	move.l	#0x4CCCD,0xBC(a6)	| 0330CA
 loc_0330D2:
@@ -47843,7 +47843,7 @@ loc_0330D2:
 	jsr	(Task_Spawn).w	| 033110
 	move.l	#loc_03312C,(a6)	| 033114
 	move.w	#0x1E,0xB0(a6)	| 03311A
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 033120
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 033120
 	beq.b	loc_03312C	| 033124
 	move.w	#0x19,0xB0(a6)	| 033126
 loc_03312C:
@@ -47872,7 +47872,7 @@ loc_033150:
 	move.w	#0x2C,0xBE(a6)	| 033188
 	move.l	#loc_0331A6,(a6)	| 03318E
 	move.w	#0x3C,0xB0(a6)	| 033194
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 03319A
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 03319A
 	beq.b	loc_0331A6	| 03319E
 	move.w	#0x32,0xB0(a6)	| 0331A0
 loc_0331A6:
@@ -47880,7 +47880,7 @@ loc_0331A6:
 	bne.w	loc_033274	| 0331AA
 	move.l	#loc_0331C6,(a6)	| 0331AE
 	move.w	#0xA,0xB0(a6)	| 0331B4
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 0331BA
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0331BA
 	beq.b	loc_0331C6	| 0331BE
 	move.w	#0x8,0xB0(a6)	| 0331C0
 loc_0331C6:
@@ -47889,14 +47889,14 @@ loc_0331C6:
 	move.w	#0x10,0xB0(a6)	| 0331CC
 	move.w	#0x0,(FADE_LEVEL-A5_BASE,a5)	| 0331D2
 	move.l	#loc_0331EA,(a6)	| 0331D8
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 0331DE
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0331DE
 	beq.b	loc_0331EA	| 0331E2
 	move.w	#0xD,0xB0(a6)	| 0331E4
 loc_0331EA:
 	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 0331EA
 	lea.l	(dat_04CA52).l,a0	| 0331F0
 	subq.w	#0x4,(FADE_LEVEL-A5_BASE,a5)	| 0331F6
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 0331FA
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0331FA
 	beq.b	loc_033204	| 0331FE
 	subq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 033200
 loc_033204:
@@ -47910,7 +47910,7 @@ loc_033204:
 loc_033222:
 	subq.w	#0x8,0xB8(a6)	| 033222
 	addq.w	#0x8,0xBA(a6)	| 033226
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 03322A
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 03322A
 	beq.b	loc_033238	| 03322E
 	subq.w	#0x1,0xB8(a6)	| 033230
 	addq.w	#0x1,0xBA(a6)	| 033234
@@ -48044,7 +48044,7 @@ loc_033440:
 	move.l	#loc_03346C,(a6)	| 033466
 loc_03346C:
 	subq.w	#0x2,0x54(a6)	| 03346C
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 033470
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 033470
 	beq.b	loc_03347E	| 033474
 	subi.l	#0x6666,0x54(a6)	| 033476
 loc_03347E:
@@ -48646,7 +48646,7 @@ loc_033D40:
 	move.w	#0xF7,d0	| 033D40
 	jsr	(Sound_Queue).w	| 033D44
 	move.w	#0x1A4,0xB0(a6)	| 033D48
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 033D4E
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 033D4E
 	beq.w	loc_033D5C	| 033D52
 	move.w	#0x15E,0xB0(a6)	| 033D56
 loc_033D5C:
@@ -48657,7 +48657,7 @@ loc_033D6E:
 	move.w	#0xF8,d0	| 033D6E
 	jsr	(Sound_Queue).w	| 033D72
 	move.w	#0xC8,0xB0(a6)	| 033D76
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 033D7C
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 033D7C
 	beq.w	loc_033D8A	| 033D80
 	move.w	#0xA6,0xB0(a6)	| 033D84
 loc_033D8A:
@@ -48704,7 +48704,7 @@ loc_033DE0:
 	moveq	#0x0,d2	| 033E26
 	jsr	(loc_0045B4).l	| 033E28
 	clr.w	0xB0(a6)	| 033E2E
-	btst.b	#0x0,(ram_10019D-A5_BASE,a5)	| 033E32
+	btst.b	#0x0,(PLAYERS_JOINED-A5_BASE,a5)	| 033E32
 	beq.w	loc_033E70	| 033E38
 	lea.l	(loc_034288,pc),a0	| 033E3C
 	nop	| 033E40
@@ -48718,7 +48718,7 @@ loc_033DE0:
 	move.l	a6,0x94(a1)	| 033E68
 	addq.w	#0x1,0xB0(a6)	| 033E6C
 loc_033E70:
-	btst.b	#0x1,(ram_10019D-A5_BASE,a5)	| 033E70
+	btst.b	#0x1,(PLAYERS_JOINED-A5_BASE,a5)	| 033E70
 	beq.w	loc_033EAE	| 033E76
 	lea.l	(loc_034288,pc),a0	| 033E7A
 	nop	| 033E7E
@@ -48738,7 +48738,7 @@ loc_033EAE:
 	ori.b	#0x4,(ram_10AFDF-A5_BASE,a5)	| 033EC0
 	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 033EC6
 	move.l	#0x40000,0xB8(a6)	| 033ECC
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 033ED4
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 033ED4
 	beq.w	loc_033EE4	| 033ED8
 	move.l	#0x4CCCC,0xB8(a6)	| 033EDC
 loc_033EE4:
@@ -48750,7 +48750,7 @@ loc_033EF2:
 	lea.l	(dat_04CF64).l,a0	| 033EFA
 	bra.w	loc_032984	| 033F00
 	move.l	#0x20000,0xB8(a6)	| 033F04
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 033F0C
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 033F0C
 	beq.w	loc_033F1C	| 033F10
 	move.l	#0x26666,0xB8(a6)	| 033F14
 loc_033F1C:
@@ -48803,7 +48803,7 @@ loc_033F7E:
 	rts	| 033FBA
 loc_033FBC:
 	move.w	#0x13B,0xB0(a6)	| 033FBC
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 033FC2
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 033FC2
 	beq.w	loc_033FD0	| 033FC6
 	move.w	#0x78,0xB0(a6)	| 033FCA
 loc_033FD0:
@@ -48825,7 +48825,7 @@ loc_034010:
 	move.w	#0x47,d0	| 034010
 	jsr	(Sound_Queue).w	| 034014
 	move.w	#0x78,0xB0(a6)	| 034018
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 03401E
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 03401E
 	beq.w	loc_03402C	| 034022
 	move.w	#0x50,0xB0(a6)	| 034026
 loc_03402C:
@@ -49041,7 +49041,7 @@ loc_034386:
 	move.w	0xB2(a6),0x74(a6)	| 034386
 	ori.b	#0x1,0x22(a6)	| 03438C
 	move.l	#0x10000,0x5C(a6)	| 034392
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 03439A
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 03439A
 	beq.w	loc_0343AA	| 03439E
 	move.l	#0x13333,0x5C(a6)	| 0343A2
 loc_0343AA:
@@ -49067,7 +49067,7 @@ loc_0343E0:
 	move.l	#0x40000,0x5C(a6)	| 0343F0
 	move.l	#0x40000,0xB8(a6)	| 0343F8
 	move.l	#loc_001000,0xBC(a6)	| 034400
-	tst.l	(ram_1001AA-A5_BASE,a5)	| 034408
+	tst.l	(PAL_TIMING-A5_BASE,a5)	| 034408
 	beq.w	loc_034428	| 03440C
 	move.l	#0x4CCCC,0x5C(a6)	| 034410
 	move.l	#0x4CCCC,0xB8(a6)	| 034418

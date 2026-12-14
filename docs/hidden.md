@@ -11,7 +11,7 @@ stays 0 from frame 25 on through the attract loop and play (C). The bits look li
 | 1 | `$00134E`, `$00159E`, `$034902` | branches to `$00129A` instead of the pause handling; another path in `$034902` |
 | 2 | `$001F3E` | draws the values of `$10D78C`- on the fix layer (a RAM monitor) |
 | 3 | `$005256` | the task routine `$005256` returns at once |
-| 4 | `$009350`, `$032F66` | title screen: C opens the object viewer `$0336B0`, D the program card copy `$033518` |
+| 4 | `$009350`, `$032F66` | area select at the start of a game (below); title screen: C opens the object viewer `$0336B0`, D the program card copy `$033518` |
 | 5 | `$007B74` | the attract demo with the input recording at `$046F1C` |
 | 6 | `$0063B8` | copies the byte at (a4) to (a4)+1, +3 and +7 |
 | 7 | `$0334E6`, `$030792` | writes a column of hex digits to the fix layer (`$04D816`), a value monitor (`$0307A0`) |
@@ -47,3 +47,27 @@ the texts sits a build date, `TUE DEC 01 09:17:49 1992` (`dat_04D816`), printed 
 only by `$0334F0`, next to the hex monitor (`$0334E6`, debug switch bit 7): never shown in normal play.
 No branch on a continue count was found in the ending task itself (?): the owner's "no credit lost"
 ending is still being looked for with no-continue bot runs.
+
+## Area select (`$009348`, read only)
+
+With bit 4 set and `AREA` 0, the routine at `$009348` (reached from `GameStart_Run`) lets the
+merged inputs `$1001EE` step `AREA` up (mask `$09`) or down (mask `$06`) through 0-8, wrapping, and
+shows the stage picked from `dat_048F92` (C, read in the code; not run). `GameStart_Run` then sends
+`AREA` 4 to `Ending_Init`, 5 straight to `StaffRoll_Init` (the staff roll without the ending scene),
+6 and 7 are the attract demo stages, 8 the VS stage (C).
+
+## Ending without losing a credit: not found
+
+The owner remembered an alternative ending for a game finished without losing a credit. Both cheat
+runs finished the game without losing a life (two players, then one player, MVS, health held at 6 by
+`POKES=102CF3=6,102DF3=6`, no continue). Read in the code (C):
+
+- `GameStart_Run` chooses the ending only from `AREA` (4: `Ending_Init`, 5: `StaffRoll_Init`).
+- The ending (`$033AB6`-`$034800`) and the staff roll (`$009E96`-`$00A320`) read `REGION` (the text,
+  `Ending_Text`), `PAL_TIMING` (shorter waits on a 50 Hz system), `PLAYERS_JOINED` bits 0 and 1 (which
+  heroes appear) and `$10E1D1`; nothing that counts lives, continues or credits.
+
+So the ending differs by region and by which players took part, not by credits (C for this build).
+The 2P run drew 29 tiles never seen before (`$3893`-`$38AF`, palette `$67`, 12 frames), and a tile
+watch (`TILEWATCH=3893-38AF`) from the start of area 4 to the next game did not see them: they come
+from a fight earlier in the run, not from the ending.
