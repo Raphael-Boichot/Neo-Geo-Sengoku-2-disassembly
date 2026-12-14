@@ -21,3 +21,15 @@ addr,name,tag,note
 0334E6,Debug_HexMonitor,C,runs only with debug switch bit 7 ($100001); docs/hidden.md
 0334F0,Debug_PrintBuildDate,C,"prints the build date string at dat_04D816 (TUE DEC 01 09:17:49 1992)"
 033D04,Ending_Text,C,ending task: prints the region's ending text from dat_04D0C0 indexed by REGION
+0020A0,Table_ByteOfNibble,?,reads dat_0020CE[d0 & 15]; purpose not read yet
+0024E6,Obj_ApplyGravity,I,subtracts the gravity +$6A from the vertical speed +$64 and adds the speed to the height +$24
+002846,Rand_Byte,C,"next byte of the BIOS random table at $C04200, indexed by RAND_INDEX ($10019A, +1 per call): replays are deterministic"
+002860,Task_ListInit,C,"makes the task list empty: head $102E6C, then queues every block in TASK_FREE_LIST"
+002AA8,Math_DirectionTo,I,"direction from (d0,d1) to (d2,d3) (16.16 world positions): quadrant bits in d4, then the angle; used for aiming"
+002CD2,Anim_FrameOfAction,C,"looks up the animation frame of action +$72, sub-action +$74, frame +$76 in the table at dat_080004"
+002D02,Obj_UpdateScreenPos,C,"screen X +$14 = world X +$50 - CAMERA_X + $100AA4; screen Y +$16 = Y +$54 - height +$24 - CAMERA_Y + $100AA8 + 16"
+004A64,Obj_AimAtP1,C,"angle and distance from the object to player 1 ($102C6C) into +$AC / +$AE (+$AE = -1 when P1 is not active)"
+004BEA,Obj_AimAtTarget,C,"angle and distance from the object to its target +$90 into +$AC / +$AE; returns the target in a4"
+004D76,Obj_FaceTarget,C,"sets bit 0 of +$22 (facing left) when the target +$90 is to the left, clears it when to the right"
+004D96,Obj_ScreenColumn,I,"d0 = -2 to +2 from the object's screen X (off left, left, centre, right, off right)"
+004DDA,Obj_TargetInDepth,I,"d0 = -1 when the Y distance to the target +$90, doubled, is within the sum of both depths +$E4"

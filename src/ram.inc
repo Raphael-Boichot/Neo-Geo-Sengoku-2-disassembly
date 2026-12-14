@@ -15,7 +15,7 @@
 	.equ	ram_100196,0x100196
 	.equ	ram_100198,0x100198
 	.equ	ram_100199,0x100199
-	.equ	ram_10019A,0x10019A
+	.equ	RAND_INDEX,0x10019A
 	.equ	ram_10019C,0x10019C
 	.equ	ram_10019D,0x10019D
 	.equ	REGION,0x10019E
@@ -79,7 +79,7 @@
 	.equ	ram_100898,0x100898
 	.equ	ram_100998,0x100998
 	.equ	CAMERA_X,0x100A98
-	.equ	ram_100A9A,0x100A9A
+	.equ	CAMERA_Y,0x100A9A
 	.equ	ram_100A9C,0x100A9C
 	.equ	ram_100A9E,0x100A9E
 	.equ	ram_100AA0,0x100AA0

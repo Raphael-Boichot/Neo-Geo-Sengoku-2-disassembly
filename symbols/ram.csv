@@ -3,6 +3,7 @@ addr,name,tag,note
 100001,DEBUG_SWITCHES,C,never set by the game (only cleared); bits open the debug tools (docs/hidden.md; forced runs)
 10008C,USER_CALLS,C,counts calls of the USER entry
 100090,FRAME_ROUTINE,C,the game's frame routine pointer ($008680 in play; MAME RAM dumps)
+10019A,RAND_INDEX,C,"index into the BIOS random table $C04200, +1 per Rand_Byte call"
 10019E,REGION,C,"region index read by the ending text table dat_04D0C0 (0 Japan, 1 USA, 2 Europe, 3 Spanish; forced runs)"
 10019F,AES_FLAG,C,copy of BIOS_MVS_FLAG (0 = AES): level select and AES paths (docs/aes.md)
 1001AF,P1_LIVES,C,lives left of player 1 (MAME: 3 per credit; extra lives by score)
@@ -20,6 +21,7 @@ addr,name,tag,note
 1001EC,STATUS_RELEASED,C,Start / Select bits released this frame
 1001F6,AREA,C,"area counter (word): 0-3 the four areas, 4 the ending, 8 the VS stage (MAME runs, docs/aes.md)"
 100A98,CAMERA_X,I,"scroll X of the playfield: object X minus this is the screen X (sound panning, sprite placement)"
+100A9A,CAMERA_Y,C,scroll Y of the playfield (Obj_UpdateScreenPos)
 102B6A,TASK_FREE_LIST,C,"offsets (from $100000) of the free task blocks, taken by the spawner sub_0028C2"
 102C6A,TASK_FREE_TAKE,C,byte index of the next free block in TASK_FREE_LIST (spawner)
 102C6B,TASK_FREE_PUT,C,byte index where a released block is put back (loc_00292C)
