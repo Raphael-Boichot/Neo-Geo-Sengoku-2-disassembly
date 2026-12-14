@@ -59,10 +59,11 @@ Each stage ends with a measurable result and a status line in the README. Levels
 
 - [x] L0: `make source` + `make check` rebuild `040-p1.p1` byte for byte (SHA-1 `e432e63f...`)
 - [x] Tracer taught the game's idioms: pointer tables, `pea` returns, the task spawner `sub_0028C2`
-      (routine in `a0`), MAME addresses as roots. 35,678 instructions, 0 unresolved computed jumps,
-      7 raw words, 6,317 labels; 145 spawned routines, 446 speculative entries kept apart.
+      (routine in `a0`), MAME addresses as roots. 39,421<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved
+      computed jumps, 8<!--f:raw_words--> raw words, 6,939<!--f:labels--> labels; 145 spawned routines,
+      285<!--f:speculative--> speculative entries kept apart.
 - [x] L2 observed, organic: attract, the SP-S2 bot, the varied bot (4 seeds, P2, no-continue), AES
-      level select, both VS modes, memory card save and load (`coverage/`, 11 runs).
+      level select, both VS modes, memory card save and load (`coverage/`, 16<!--f:coverage_runs--> runs, 24,705<!--f:covered--> addresses, 62.7<!--f:coverage_pct--> % of the traced instructions).
 - [x] L2 observed, forced (listed apart): AES flag forced on MVS, the debug object viewer
       (`$100001` bit 4). Hidden content: [docs/aes.md](docs/aes.md), [docs/hidden.md](docs/hidden.md).
 - [x] Maps: P ROM byte map ([docs/rom_map.png](docs/rom_map.png)), C ROM tile sheets (played /

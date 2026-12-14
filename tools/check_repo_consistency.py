@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Repository consistency check: the figures and names that the docs repeat must agree with the files
+they come from, and the generated source must be fresh.
+
+usage: tools/check_repo_consistency.py [--rom roms/mvs/040-p1.p1] [--roundtrip] [-q]
+  Run it from anywhere; it works on the repository that holds it. Exit status 1 when a check fails.
+  The ROM defaults to roms/mvs/040-p1.p1; without it, the checks that need it are skipped and said so.
+  Model: tools/check_repo_consistency.py of the Game-Boy-Camera-disassembly repository.
+
+Checks (one report line each)
+  symbols   symbols/*.csv and symbols/bios/*.csv: columns addr,name,tag,note; hex addresses; tags W / C / I / ?;
+            no address or name twice in a file; no name used both for ROM and for RAM
+  facts     every figure tagged <!--f:KEY--> in the Markdown files equals what facts() computes
+            (the tag goes right after the figure: `39,421<!--f:instructions--> instructions`)
+  untagged  figures that the facts know, quoted without a tag next to a word that names them
+            (warning only: tag them or reword)
+  docnames  every `Name_Like_This` / `UPPER_NAME` in backticks that looks like a symbol is a symbol
+            (ROM name, RAM name, BIOS name) or is listed in NOT_SYMBOLS
+  links     every relative Markdown link and image points to a file that exists
+  private   no tracked file is a ROM, a CD file, a card image or audio (extension, a binary over 1 MB,
+            or SHA-1 of a dump listed in roms.sha1): SNK's data never goes in the repository
+  makefile  the P ROM SHA-1 that the Makefile checks is the one the docs quote
+  source    (--roundtrip) tools/gen_source.py regenerates src/ identically into a temporary folder,
+            and `make check` rebuilds 040-p1.p1 byte for byte
+
+Add a tag when a doc starts quoting a new figure, and a fact here when the figure is new: the point is
+that a changed count fails here instead of staying stale in three files.
+"""
+import argparse
+import csv
+import filecmp
+import glob
+import hashlib
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+ap = argparse.ArgumentParser()
+ap.add_argument('--rom', default=os.path.join(ROOT, 'roms', 'mvs', '040-p1.p1'))
+ap.add_argument('--roundtrip', action='store_true')
+ap.add_argument('-q', action='store_true')
+A = ap.parse_args()
+os.chdir(ROOT)
+FAIL, WARN = [], []
+
+
+def ok(name, msg=''):
+    if not A.q:
+        print('ok    %-9s %s' % (name, msg))
+
+
+def bad(name, msg):
+    FAIL.append(f'{name}: {msg}')
+    print('FAIL  %-9s %s' % (name, msg))
+
+
+def warn(name, msg):
+    WARN.append(f'{name}: {msg}')
+    print('warn  %-9s %s' % (name, msg))
+
+
+def fmt(n):
+    return '{:,}'.format(n) if isinstance(n, int) else str(n)
+
+
+def tracked():
+    out = subprocess.run(['git', 'ls-files', '-z'], capture_output=True, text=True).stdout
+    return [p for p in out.split('\0') if p]
+
+
+DOCS = sorted(p for p in tracked() if p.endswith('.md'))
+HAVE_ROM = os.path.exists(A.rom)
+
+# ------------------------------------------------------------------ symbols
+SYMS = {}          # file -> {name: addr}
+for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv')):
+    rows = list(csv.DictReader(open(path, newline='')))
+    names, addrs, errs = {}, set(), []
+    for i, r in enumerate(rows, 2):
+        if None in r or not {'addr', 'name', 'tag'} <= set(r):
+            errs.append(f'line {i}: columns'); continue
+        if not re.fullmatch(r'[0-9A-Fa-f]+', r['addr'] or ''):
+            errs.append(f'line {i}: address {r["addr"]!r}')
+        elif r['addr'].upper() in addrs:
+            errs.append(f'line {i}: address {r["addr"]} twice')
+        if r['name'] in names:
+            errs.append(f'line {i}: name {r["name"]} twice')
+        if r['tag'] not in ('W', 'C', 'I', '?'):
+            errs.append(f'line {i}: tag {r["tag"]!r}')
+        addrs.add((r['addr'] or '').upper())
+        names[r['name']] = r['addr']
+    SYMS[path] = names
+    if errs:
+        bad('symbols', f'{path}: ' + '; '.join(errs[:5]) + (f' (+{len(errs) - 5})' if len(errs) > 5 else ''))
+rom_n = set(SYMS.get('symbols/rom_names.csv', {}))
+ram_n = set(SYMS.get('symbols/ram.csv', {})) | set(SYMS.get('symbols/bios/ram.csv', {}))
+clash = rom_n & ram_n
+if clash:
+    bad('symbols', 'names used for ROM and RAM: ' + ', '.join(sorted(clash)))
+if not any(f.startswith('symbols:') for f in FAIL):
+    ok('symbols', ', '.join(f'{os.path.relpath(p, "symbols")} {len(n)}' for p, n in SYMS.items()))
+ALL_NAMES = set().union(*SYMS.values()) if SYMS else set()
+
+
+# ------------------------------------------------------------------ facts
+def facts():
+    F = {}
+    F['rom_names'] = len(SYMS.get('symbols/rom_names.csv', {}))
+    F['ram_names'] = len(SYMS.get('symbols/ram.csv', {}))
+    F['sound_commands'] = sum(1 for _ in csv.DictReader(open('docs/sound_commands.csv', newline='')))
+    covs = sorted(glob.glob('coverage/*.txt'))
+    seen = set()
+    for c in covs:
+        seen |= {ln.strip() for ln in open(c) if ln.strip()}
+    F['coverage_runs'] = len(covs)
+    F['covered'] = len(seen)
+    m = re.search(r'^P1_SHA1\s*:=\s*([0-9a-f]{40})', open('Makefile').read(), re.M)
+    F['p1_sha1'] = m.group(1)[:8] if m else None
+    if HAVE_ROM:
+        out = subprocess.run([sys.executable, 'tools/stats.py', A.rom], capture_output=True, text=True).stdout
+        pats = {'instructions': r'instructions (\d+), tables',
+                'speculative': r'speculative entries (\d+)',
+                'labels': r'L3 labels (\d+)',
+                'labels_named': r'L3 labels \d+: named (\d+)',
+                'labels_auto': r'automatic (\d+)',
+                'raw_words': r'raw words: (\d+)',
+                'computed_jumps': r'computed jmp/jsr (\d+)',
+                'bytes_code': r'code (\d+), data',
+                'bytes_data': r'data (\d+), free',
+                'bytes_free': r'free (\d+)\n'}
+        for k, p in pats.items():
+            m = re.search(p, out)
+            F[k] = int(m.group(1)) if m else None
+        m = re.search(r'unresolved: *(.*)', out)
+        F['unresolved'] = len(m.group(1).split()) if m else None
+        m = re.search(r'\(([\d.]+) %\)', out)
+        F['coverage_pct'] = m.group(1) if m else None
+    return F
+
+
+FACTS = facts()
+TAG = re.compile(r'([0-9][0-9,.]*|[0-9a-f]{8})(?:\s*%)?\s*<!--f:([a-z_0-9]+)-->')
+n_tags = 0
+for doc in DOCS:
+    text = open(doc, encoding='utf-8').read()
+    for m in TAG.finditer(text):
+        n_tags += 1
+        val, key = m.group(1), m.group(2)
+        line = text.count('\n', 0, m.start()) + 1
+        if key not in FACTS:
+            bad('facts', f'{doc}:{line}: unknown fact {key}'); continue
+        want = FACTS[key]
+        if want is None:
+            continue                     # needs the ROM
+        if val.replace(',', '') != str(want) and val != fmt(want):
+            bad('facts', f'{doc}:{line}: {key} says {val}, the files say {fmt(want)}')
+if not any(f.startswith('facts:') for f in FAIL):
+    ok('facts', f'{n_tags} tagged figures' + ('' if HAVE_ROM else ' (ROM figures skipped: no ROM)'))
+
+# figures the facts know, quoted untagged next to their word
+WORDS = {'instructions': 'instructions', 'labels': 'labels', 'covered': 'addresses|of .* traced',
+         'sound_commands': 'commands', 'coverage_runs': 'runs'}
+for doc in DOCS:
+    text = TAG.sub('', open(doc, encoding='utf-8').read())
+    for key, w in WORDS.items():
+        v = FACTS.get(key)
+        if not isinstance(v, int):
+            continue
+        for m in re.finditer(r'\b([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+) (' + w + r')\b', text):
+            n = int(m.group(1).replace(',', ''))
+            if n != v and v / 2 < n < v * 2:      # same order of magnitude: a stale copy, probably
+                line = text.count('\n', 0, m.start()) + 1
+                warn('untagged', f'{doc}:{line}: "{m.group(0)}" (the files say {fmt(v)} {key})')
+
+# ------------------------------------------------------------------ docnames
+# names that are not symbols: tool parameters (any word that tools/ itself uses) and file names of other repositories
+TOOL_WORDS = set()
+for t in glob.glob('tools/*.lua') + glob.glob('tools/*.sh') + glob.glob('tools/*.py') + ['Makefile']:
+    TOOL_WORDS |= set(re.findall(r'[A-Za-z][A-Za-z0-9_]+', open(t, encoding='utf-8', errors='replace').read()))
+NOT_SYMBOLS = {'Crom_to_png',          # MATLAB tool of the Neo-Geo-Sengoku-2-Red-Blood repository
+               'OBJ_X'}                # planned name in the roadmap
+cand = re.compile(r'`([A-Z][A-Za-z0-9]*_[A-Za-z0-9_]+)`')
+missing = {}
+for doc in DOCS:
+    for m in cand.finditer(open(doc, encoding='utf-8').read()):
+        n = m.group(1)
+        if re.match(r'(sub|loc|dat|tbl|jt|ram)_[0-9A-F]{6}$', n) or n in ALL_NAMES or n in NOT_SYMBOLS or n in TOOL_WORDS:
+            continue
+        if n.startswith(('REG_', 'BIOS_', 'SYSTEM_')):
+            continue                          # hardware and BIOS names from neogeo.inc
+        missing.setdefault(n, doc)
+if missing:
+    bad('docnames', ', '.join(f'{n} ({d})' for n, d in sorted(missing.items())))
+else:
+    ok('docnames', 'every symbol quoted in the docs exists')
+
+# ------------------------------------------------------------------ links
+dead = []
+for doc in DOCS:
+    text = open(doc, encoding='utf-8').read()
+    for m in re.finditer(r'!?\[[^\]]*\]\(([^)\s]+)\)', text):
+        t = m.group(1).split('#')[0]
+        if not t or re.match(r'[a-z]+:', t):
+            continue
+        if not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(doc), t))):
+            dead.append(f'{doc} -> {t}')
+if dead:
+    bad('links', '; '.join(dead))
+else:
+    ok('links', f'{len(DOCS)} Markdown files')
+
+# ------------------------------------------------------------------ private
+dump_sha1 = set()
+if os.path.exists('roms.sha1'):
+    dump_sha1 = {ln.split()[0] for ln in open('roms.sha1') if ln.strip()}
+BAD_EXT = ('.p1', '.s1', '.m1', '.v1', '.v2', '.c1', '.c2', '.c3', '.c4', '.bin', '.cue', '.iso', '.prg', '.spr',
+           '.fix', '.z80', '.pcm', '.pat', '.wav', '.ogg', '.mp3', '.zip', '.rom', '.sta', '.nv')
+leaks = []
+for p in tracked():
+    if not os.path.isfile(p):
+        continue
+    low = p.lower()
+    size = os.path.getsize(p)
+    text_kind = low.endswith(('.s', '.inc', '.md', '.csv', '.txt', '.py', '.lua', '.sh', '.png'))
+    if low.endswith(BAD_EXT) or (size > 1 << 20 and not text_kind):
+        leaks.append(f'{p} ({size} bytes)')
+    elif dump_sha1 and size >= 4096 and hashlib.sha1(open(p, 'rb').read()).hexdigest() in dump_sha1:
+        leaks.append(f'{p} (a dump)')
+if leaks:
+    bad('private', 'tracked files that look like SNK data: ' + ', '.join(leaks))
+else:
+    ok('private', 'no ROM, CD, card or audio file is tracked')
+
+# ------------------------------------------------------------------ makefile
+quoted = set()
+for doc in DOCS:
+    quoted |= set(re.findall(r'SHA-1 `([0-9a-f]{8})', open(doc, encoding='utf-8').read()))
+if FACTS['p1_sha1'] and quoted and quoted != {FACTS['p1_sha1']}:
+    bad('makefile', f'docs quote SHA-1 {sorted(quoted)}, the Makefile checks {FACTS["p1_sha1"]}')
+else:
+    ok('makefile', f'P ROM SHA-1 {FACTS["p1_sha1"]}...')
+
+# ------------------------------------------------------------------ source
+if A.roundtrip:
+    if not HAVE_ROM:
+        bad('source', f'--roundtrip needs the ROM ({A.rom})')
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            r = subprocess.run([sys.executable, 'tools/gen_source.py', A.rom, tmp, 'tools/hints.txt'],
+                               capture_output=True, text=True)
+            diff = [os.path.basename(p) for p in glob.glob('src/*')
+                    if not os.path.exists(os.path.join(tmp, os.path.basename(p)))
+                    or not filecmp.cmp(p, os.path.join(tmp, os.path.basename(p)), shallow=False)]
+            if r.returncode:
+                bad('source', 'gen_source.py failed: ' + r.stderr[-300:])
+            elif diff:
+                bad('source', 'src/ is not what gen_source.py writes: ' + ', '.join(sorted(diff)))
+            else:
+                ok('source', 'src/ is fresh')
+        r = subprocess.run(['make', '-s', 'check'], capture_output=True, text=True)
+        if r.returncode or 'OK' not in r.stdout:
+            bad('source', 'make check: ' + (r.stdout + r.stderr)[-300:])
+        else:
+            ok('source', r.stdout.strip().splitlines()[-1])
+
+print(f'\n{len(FAIL)} failed, {len(WARN)} warnings' + ('' if HAVE_ROM else ' (no ROM: ROM checks skipped)'))
+sys.exit(1 if FAIL else 0)

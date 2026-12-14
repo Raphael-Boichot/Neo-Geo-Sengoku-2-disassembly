@@ -4,7 +4,7 @@ The 68000 talks to the Z80 through one byte at `$320000`. Everything below was m
 2026-12-13 with MAME 0.264: the game's own writes to `$320000` were blocked, each command was sent
 alone after the reset command `$07`, and every YM2610 register write was logged
 (`tools/mame_sound_test.lua`). The full table is [`sound_commands.csv`](sound_commands.csv)
-(441 commands, with the channels used and the length heard). Audio clips are not in the repository
+(441<!--f:sound_commands--> commands, with the channels used and the length heard). Audio clips are not in the repository
 (SNK's sound); they are made again by the same script.
 
 ## The 68000 side (C)

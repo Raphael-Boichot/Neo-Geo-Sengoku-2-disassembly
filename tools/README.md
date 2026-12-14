@@ -7,6 +7,8 @@
 | `gen_source.py` | writes `src/p1.s`, `neogeo.inc`, `ram.inc` and loops assemble-compare until the image is identical (`make source`) |
 | `symbols.py` | loads the names: `symbols/*.csv` (game) and `symbols/bios/*.csv` (registers, BIOS RAM, BIOS calls, header) |
 | `stats.py` | the counts behind the level table (`make stats`) |
+| `check_repo_consistency.py` | figures tagged `<!--f:KEY-->` in the docs against the files, symbol tables, quoted names, links, no SNK file tracked; `--roundtrip`: `src/` fresh and identical rebuild (`make consistency`) |
+| `ram_access.py` | every instruction that names work RAM, and a per-address map (`build/ram_access.csv`, `build/ram_map.csv`) |
 | `missed.py` | code that ran in MAME but is not in the static trace (`make missed`): candidates for `entry` hints |
 | `hints.txt` | hand corrections for the tracer, each with its reason |
 | `mame_coverage.sh` | traced MAME run: unique executed P ROM addresses to `coverage/NAME.txt` (`BOT=1` plays with the bot) |

@@ -61,7 +61,12 @@ make check      # assemble, link at $000000, swap to MAME order, compare the SHA
   traced: each one is a hint to explain);
 - speculative passes (orphan code, pointer-looking longs), kept apart and counted.
 
-Sengoku 2 today: 35,678 instructions, 0 unresolved computed jumps, 7 raw words, 6,317 labels.
+Sengoku 2 today: 39,421<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved computed jumps,
+8<!--f:raw_words--> raw words, 6,939<!--f:labels--> labels.
+
+Run `tools/check_repo_consistency.py` before every commit: it recomputes every figure tagged
+`<!--f:KEY-->` in the Markdown files, checks the symbol tables, the links, the names quoted in the
+docs, that no SNK file is tracked, and with `--roundtrip` that `src/` is fresh and rebuilds byte for byte.
 
 ## 5. MAME harness (L2 observed)
 

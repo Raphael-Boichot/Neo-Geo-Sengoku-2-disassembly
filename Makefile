@@ -27,7 +27,11 @@ AS := m68k-linux-gnu-as -m68000 --register-prefix-optional
 LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := e432e63feb88c71629ec96aa84650dcfe356a551
 
-.PHONY: check source stats missed rom-map
+.PHONY: check source stats missed rom-map consistency
+
+# figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
+consistency:
+	$(PY) tools/check_repo_consistency.py --roundtrip
 
 check: build/040-p1.p1
 	$(PY) tools/romtool.py check $< $(P1_SHA1)
