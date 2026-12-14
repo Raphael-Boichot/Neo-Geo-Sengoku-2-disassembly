@@ -16,5 +16,9 @@ local last = tonumber(os.getenv("LAST") or "600")
 emu.register_frame_done(function()
   local f = manager.machine.screens[":screen"]:frame_number()
   inputs(f)
+  local se = tonumber(os.getenv("SNAPS_EVERY") or "0")   -- snapshots without a bot (attract runs)
+  if se > 0 and f % se == 0 then
+    manager.machine.screens[":screen"]:snapshot(string.format("%s_%06d.png", os.getenv("TAG") or "play", f))
+  end
   if f >= last then manager.machine:exit() end
 end)

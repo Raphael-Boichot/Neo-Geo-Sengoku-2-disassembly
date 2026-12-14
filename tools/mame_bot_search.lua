@@ -127,6 +127,10 @@ function plan()
     elseif r < 0.70 then                   -- face right and slash about once a second
       local k = ri(2, 4)
       add(k * 45, function(i) return (i % 45 < 4) and A or 0 end)
+    elseif r < 0.72 then                   -- boss 1 (owner): go left, face right, mash A
+      add(45, function() return L end)
+      add(3, function() return R end)
+      add(120, function(i) return (i % 4 < 2) and A or 0 end)
     elseif r < 0.75 then                   -- boss tactic (owner): back off left, turn, charged shots
       add(40, function() return L end)
       add(3, function() return R end)
@@ -195,6 +199,7 @@ local tick, last_area = 0, -1
 START_STATE = os.getenv("START_STATE")      -- a state name in the state directory (no extension)
 local ckpt = tonumber(os.getenv("CKPT_EVERY") or "20")
 local snap_segs = tonumber(os.getenv("SNAP_SEGS") or "10")
+local rest_frames, rest = tonumber(os.getenv("REST") or "1200"), 0
 local masked = 0
 emu.register_frame_done(function()
   tick = tick + 1
@@ -305,6 +310,7 @@ emu.register_frame_done(function()
       set_keys(0); manager.machine:save(string.format("area%02d_seg%04d", area, segno))
       scr:snapshot(string.format("%s_area%02d.png", os.getenv("TAG") or "search", area))
       last_area = area; wait = 2
+      if segno > 1 then rest = rest_frames end   -- owner: let the screens between areas play
     end
     if segno % snap_segs == 0 then scr:snapshot(string.format("%s_seg%04d.png", os.getenv("TAG") or "search", segno)) end
     if segno >= nseg then
@@ -314,6 +320,10 @@ emu.register_frame_done(function()
     if segno % ckpt == 0 and wait == 0 then   -- checkpoints to go on from (START_STATE)
       set_keys(0); manager.machine:save(string.format("ckpt_seg%04d", segno)); wait = 2
     end
-    mode = "save"
+    mode = (rest > 0) and "rest" or "save"
+  end
+  if mode == "rest" then                    -- REST frames (1200) with no key at all
+    set_keys(0); rest = rest - 1
+    if rest <= 0 then mode = "save" end
   end
 end)
