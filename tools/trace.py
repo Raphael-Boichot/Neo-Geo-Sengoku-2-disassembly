@@ -49,6 +49,7 @@ class Tracer:
         self.speculative = []
         self.resolved = {}        # computed jmp/jsr address -> how it was resolved
         self.state_ptrs = set()
+        self.state_machines = set()   # move.l #X,$F2(aN): Obj_NextState scripts (see state_machine)
         self.spawned = set()      # routines handed to a task spawner   # move.l #routine,(a6): object state routines
 
     # ---------------------------------------------------------------
@@ -131,6 +132,8 @@ class Tracer:
                         if mn == 'move.l' and re.match(r'^#\$[0-9a-f]+, (\$[0-9a-f]+)?\(a6\)$', ins.op_str) \
                                 and v >= 0x200:
                             self.state_ptrs.add(v)
+                        if mn == 'move.l' and re.match(r'^#\$[0-9a-f]+, \$f2\(a[0-6]\)$', ins.op_str):
+                            self.state_machines.add(v)
 
                 if mn in ('bra', 'bra.s', 'bra.b', 'bra.w'):
                     self.push(self.branch_target(ins), addr, 'code')
@@ -239,6 +242,46 @@ class Tracer:
             self.tables[tbl] = (size, n, 'branch')
             self.add_ref(tbl, src, 'table')
 
+    def state_machine(self, sm):
+        """Obj_NextState script at sm (pointer stored at +$F2): a long to the transition table (16 bytes
+        per state, each byte the next state's index), then one routine pointer per state. The number
+        of states is the closure of the indices reachable from state 0."""
+        def long(a):
+            return struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0]
+        if not in_rom(sm) or sm % 2 or (sm - BASE) + 8 > SIZE:
+            return
+        tt = long(sm)
+        if not in_rom(tt):
+            return
+        n, rows = 1, 0
+        while rows < n and n <= 64:
+            row = self.rom[tt - BASE + 16 * rows:tt - BASE + 16 * rows + 16]
+            n = max(n, max(row) + 1)
+            rows += 1
+        if n > 64:
+            return
+        ptrs = [long(sm + 4 + 4 * i) for i in range(n)]
+        if not all(in_rom(v) and v % 2 == 0 and v >= 0x200 for v in ptrs):
+            return
+        for i, v in enumerate(ptrs):
+            self.push(v, sm + 4 + 4 * i, 'code')
+        self.tables[sm + 4] = (4, n, 'code_ptr')
+        self.add_ref(sm + 4, sm, 'table')
+
+    def long_table24(self, tbl, src):
+        """Table of longs whose top byte is a tag and whose low 24 bits are a routine (the 68000 ignores
+        the top address byte): the enemy spawn table at $0435FA (tag -> +$FA, routine -> Task_Spawn).
+        The bytes stay data in the listing; only the routines are traced."""
+        a = tbl
+        while (a - BASE) + 4 <= SIZE:
+            if a != tbl and a in self.refs:
+                break
+            v = struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0] & 0xFFFFFF
+            if not in_rom(v) or v % 2 or v < 0x200:
+                break
+            self.push(v, a, 'code')
+            a += 4
+
     def long_table(self, tbl, src):
         n = 0
         a = tbl
@@ -273,7 +316,7 @@ def free_mask(rom, minrun=32):
 
 
 def load_hints(path):
-    hints = {'entry': [], 'noreturn': set(), 'longtable': [], 'number': set(), 'a4': set(), 'spawner': set()}
+    hints = {'entry': [], 'noreturn': set(), 'longtable': [], 'longtable24': [], 'number': set(), 'a4': set(), 'spawner': set()}
     if not path:
         return hints
     for line in open(path):
@@ -288,6 +331,8 @@ def load_hints(path):
             hints['noreturn'].add(val)
         elif key == 'longtable':
             hints['longtable'].append(val)
+        elif key == 'longtable24':
+            hints['longtable24'].append(val)
         elif key == 'number':
             hints['number'].add(val)
         elif key == 'a4':
@@ -318,10 +363,15 @@ def trace(rom, hints):
             t.run()
     for tbl in hints['longtable']:
         t.long_table(tbl, None)
+    for tbl in hints['longtable24']:
+        t.long_table24(tbl, None)
     t.run()
     # object state routines: every move.l #routine,(a6) found so far, until no new one appears
-    done = set()
-    while t.state_ptrs - done:
+    done, sm_done = set(), set()
+    while t.state_ptrs - done or t.state_machines - sm_done:
+        for v in sorted(t.state_machines - sm_done):
+            sm_done.add(v)
+            t.state_machine(v)
         for v in sorted(t.state_ptrs - done):
             done.add(v)
             if t.owner[v - BASE] is None and speculative_ok(t, v):
