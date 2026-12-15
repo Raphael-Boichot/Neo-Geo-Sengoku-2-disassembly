@@ -5181,7 +5181,8 @@ loc_004AC0:
 	beq.w	loc_004B2A	| 004AC6
 	move.w	0xAE(a6),d1	| 004ACA
 	rts	| 004ACE
-sub_004AD0:
+| Obj_AimNearestInList [I] aims at the nearest object of the $FFFF-ended word list at $10E1AA (second entry $004ADC: list $10E186) into +$AC / +$AE and returns it in a4, the distance in d1; empty list: aims at SHADOW_OBJ, d1 = -1
+Obj_AimNearestInList:
 	move.w	#0xFFFF,0xAE(a6)	| 004AD0
 	lea.l	(ram_10E1AA-A5_BASE,a5),a2	| 004AD6
 	bra.b	loc_004AE6	| 004ADA
@@ -5452,8 +5453,9 @@ loc_004DC0:
 	neg.w	d1	| 004DC4
 loc_004DC6:
 	rts	| 004DC6
-sub_004DC8:
-	move.w	(ram_100B4A-A5_BASE,a5),d0	| 004DC8
+| Obj_IsCurrentWave [I] d0 = 0 when the object's wave +$B8 is SCROLL_WAVE, else -1 (entry $004DCC compares d0 instead); 55 calls
+Obj_IsCurrentWave:
+	move.w	(SCROLL_WAVE-A5_BASE,a5),d0	| 004DC8
 loc_004DCC:
 	cmp.b	0xB8(a6),d0	| 004DCC
 	beq.b	loc_004DD6	| 004DD0
@@ -5542,11 +5544,12 @@ loc_004E78:
 	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 004E8E
 	bmi.b	loc_004EC4	| 004E92
 	bne.b	loc_004EA0	| 004E94
-	addq.w	#0x1,(ram_100B4A-A5_BASE,a5)	| 004E96
+	addq.w	#0x1,(SCROLL_WAVE-A5_BASE,a5)	| 004E96
 	move.b	#0x1,(ram_10DF74-A5_BASE,a5)	| 004E9A
 loc_004EA0:
 	rts	| 004EA0
-sub_004EA2:
+| Obj_DropScrollLock [I] same as the end of Obj_ReleaseScrollLock without the removal: clears +$86; when the object held a scroll lock (+$F8), clears it and decrements SCROLL_LOCKS; at 0 the next wave starts (SCROLL_WAVE + 1, $10DF74 = 1)
+Obj_DropScrollLock:
 	clr.w	0x86(a6)	| 004EA2
 	tst.b	0xF8(a6)	| 004EA6
 	beq.b	loc_004EC2	| 004EAA
@@ -5554,7 +5557,7 @@ sub_004EA2:
 	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 004EB0
 	bmi.b	loc_004EC4	| 004EB4
 	bne.b	loc_004EC2	| 004EB6
-	addq.w	#0x1,(ram_100B4A-A5_BASE,a5)	| 004EB8
+	addq.w	#0x1,(SCROLL_WAVE-A5_BASE,a5)	| 004EB8
 	move.b	#0x1,(ram_10DF74-A5_BASE,a5)	| 004EBC
 loc_004EC2:
 	rts	| 004EC2
@@ -5788,7 +5791,8 @@ sub_005146:
 	move.w	#0x0,d0	| 005182
 loc_005186:
 	rts	| 005186
-sub_005188:
+| Obj_TargetDepthSide [I] faces the target, then d0 = 0 when it is out of depth range (Obj_TargetInDepth), 1 when the object's Y +$54 is greater than the target's, 2 otherwise
+Obj_TargetDepthSide:
 	jsr	(Obj_FaceTarget,pc)	| 005188
 loc_00518C:
 	jsr	(Obj_TargetInDepth,pc)	| 00518C
@@ -5804,7 +5808,8 @@ loc_0051A2:
 	moveq	#0x1,d0	| 0051A2
 loc_0051A4:
 	rts	| 0051A4
-sub_0051A6:
+| Math_Abs [C] d0 = absolute value of the word d0
+Math_Abs:
 	tst.w	d0	| 0051A6
 	bpl.b	loc_0051AC	| 0051A8
 	neg.w	d0	| 0051AA
@@ -5968,7 +5973,7 @@ loc_005368:
 	lea.l	(0x7009).w,a0	| 005376
 	jsr	(sub_002110).w	| 00537A
 	moveq	#0x0,d0	| 00537E
-	move.w	(ram_100B4A-A5_BASE,a5),d0	| 005380
+	move.w	(SCROLL_WAVE-A5_BASE,a5),d0	| 005380
 	lea.l	(0x706A).w,a0	| 005384
 	jsr	(sub_002110).w	| 005388
 	moveq	#0x0,d0	| 00538C
@@ -5979,7 +5984,7 @@ loc_00539A:
 	rts	| 00539A
 sub_00539C:
 	movea.l	(ram_100B44-A5_BASE,a5),a4	| 00539C
-	clr.w	(ram_100B4A-A5_BASE,a5)	| 0053A0
+	clr.w	(SCROLL_WAVE-A5_BASE,a5)	| 0053A0
 loc_0053A4:
 	moveq	#0x0,d0	| 0053A4
 loc_0053A6:
@@ -6329,7 +6334,8 @@ Collide_AddToListA:
 	exg	d0,a0	| 0057C8
 	move.w	a6,(a0)	| 0057CA
 	rts	| 0057CC
-sub_0057CE:
+| Collide_AddToListC [I] adds the object to the ring of 16 words at $10E1AA (index $10DF7C) when bit 0 of +$79 is set, unless +$E8 or +$7A is set
+Collide_AddToListC:
 	move.b	0x79(a6),d0	| 0057CE
 	move.w	d0,ccr	| 0057D2
 	bcc.b	loc_005802	| 0057D4
@@ -7298,7 +7304,7 @@ loc_0063DC:
 	tst.b	(a6)	| 0063E2
 	bmi.b	loc_00640A	| 0063E4
 	jsr	(Camera_NoteObjectX).w	| 0063E6
-	jsr	(sub_0057CE).w	| 0063EA
+	jsr	(Collide_AddToListC).w	| 0063EA
 	tst.w	0xB0(a6)	| 0063EE
 	bne.b	loc_00640A	| 0063F2
 	tst.w	(ram_1001CC-A5_BASE,a5)	| 0063F4
@@ -8782,7 +8788,7 @@ loc_0077E4:
 	move.l	d0,0x50(a6)	| 0077F6
 	jsr	(Obj_ClampXToCamera,pc)	| 0077FA
 	move.l	d1,0x54(a6)	| 0077FE
-	jsr	(sub_0057CE).w	| 007802
+	jsr	(Collide_AddToListC).w	| 007802
 	move.w	a6,-(a7)	| 007806
 	move.b	(a7)+,d0	| 007808
 	add.w	(ram_100198-A5_BASE,a5),d0	| 00780A
@@ -12665,7 +12671,7 @@ loc_00B6AA:
 	jsr	(Obj_KillIfOffscreen).l	| 00B6AE
 loc_00B6B4:
 	move.w	0x54(a6),0xA(a6)	| 00B6B4
-	jsr	(sub_0057CE).w	| 00B6BA
+	jsr	(Collide_AddToListC).w	| 00B6BA
 	jmp	(DrawList_Add).w	| 00B6BE
 loc_00B6C2:
 	tst.b	0xE8(a6)	| 00B6C2
@@ -12790,7 +12796,7 @@ loc_00B86C:
 	jsr	(Obj_UpdateScreenPos).w	| 00B874
 	jsr	(Obj_KillIfOffscreen).l	| 00B878
 	move.w	0x54(a6),0xA(a6)	| 00B87E
-	jsr	(sub_0057CE).w	| 00B884
+	jsr	(Collide_AddToListC).w	| 00B884
 	jmp	(DrawList_Add).w	| 00B888
 loc_00B88C:
 	tst.b	0xE8(a6)	| 00B88C
@@ -12886,7 +12892,7 @@ loc_00B9C0:
 	jsr	(Obj_KillIfOffscreen).l	| 00B9C0
 loc_00B9C6:
 	move.w	0x54(a6),0xA(a6)	| 00B9C6
-	jsr	(sub_0057CE).w	| 00B9CC
+	jsr	(Collide_AddToListC).w	| 00B9CC
 loc_00B9D0:
 	jmp	(DrawList_Add).w	| 00B9D0
 loc_00B9D4:
@@ -13931,7 +13937,7 @@ loc_00C87A:
 	jmp	(Task_Kill).w	| 00C89C
 loc_00C8A0:
 	move.w	0x54(a6),0xA(a6)	| 00C8A0
-	jsr	(sub_0057CE).w	| 00C8A6
+	jsr	(Collide_AddToListC).w	| 00C8A6
 	jmp	(DrawList_Add).w	| 00C8AA
 loc_00C8AE:
 	btst.b	#0x5,0xE8(a6)	| 00C8AE
@@ -13985,7 +13991,7 @@ loc_00C96E:
 	bne.b	loc_00C984	| 00C97E
 	jmp	(Task_Kill).w	| 00C980
 loc_00C984:
-	jsr	(sub_0057CE).w	| 00C984
+	jsr	(Collide_AddToListC).w	| 00C984
 	jsr	(Obj_UpdateScreenPos).w	| 00C988
 	move.w	0x54(a6),0xA(a6)	| 00C98C
 	move.w	(ram_100198-A5_BASE,a5),d0	| 00C992
@@ -14031,7 +14037,7 @@ loc_00CA24:
 	jsr	(Task_Kill).w	| 00CA36
 loc_00CA3A:
 	jsr	(Obj_UpdateScreenPos).w	| 00CA3A
-	jsr	(sub_0057CE).w	| 00CA3E
+	jsr	(Collide_AddToListC).w	| 00CA3E
 	jmp	(DrawList_Add).w	| 00CA42
 loc_00CA46:
 	move.l	0xEA(a6),(a6)	| 00CA46
@@ -14828,7 +14834,7 @@ loc_00D6DA:
 	jmp	(Task_Kill).w	| 00D6FC
 loc_00D700:
 	move.w	0x54(a6),0xA(a6)	| 00D700
-	jsr	(sub_0057CE).w	| 00D706
+	jsr	(Collide_AddToListC).w	| 00D706
 	jmp	(DrawList_Add).w	| 00D70A
 loc_00D70E:
 	move.w	#0x45,0x74(a6)	| 00D70E
@@ -14918,7 +14924,7 @@ loc_00D804:
 loc_00D840:
 	move.w	(a7)+,d6	| 00D840
 	dbra	d6,loc_00D804	| 00D842
-	jsr	(sub_0057CE).w	| 00D846
+	jsr	(Collide_AddToListC).w	| 00D846
 	jsr	(Obj_ScreenColumn).w	| 00D84A
 	cmpi.w	#0x2,d1	| 00D84E
 	beq.b	loc_00D856	| 00D852
@@ -14977,7 +14983,7 @@ loc_00D906:
 	move.l	a0,0x3C(a6)	| 00D916
 	jsr	(Obj_UpdateScreenPos).w	| 00D91A
 	move.w	0x54(a6),0xA(a6)	| 00D91E
-	jsr	(sub_0057CE).w	| 00D924
+	jsr	(Collide_AddToListC).w	| 00D924
 	jmp	(DrawList_Add).w	| 00D928
 loc_00D92C:
 	move.l	0xEA(a6),(a6)	| 00D92C
@@ -15025,7 +15031,7 @@ loc_00D9B2:
 	jmp	(Task_Kill).w	| 00D9E4
 loc_00D9E8:
 	move.w	0x54(a6),0xA(a6)	| 00D9E8
-	jsr	(sub_0057CE).w	| 00D9EE
+	jsr	(Collide_AddToListC).w	| 00D9EE
 	jmp	(DrawList_Add).w	| 00D9F2
 loc_00D9F6:
 	move.w	#0x6,0x72(a6)	| 00D9F6
@@ -15054,7 +15060,7 @@ loc_00DA5E:
 	move.l	a0,0x3C(a6)	| 00DA66
 	jsr	(Obj_UpdateScreenPos).w	| 00DA6A
 	jsr	(Obj_KillIfOffscreen).l	| 00DA6E
-	jsr	(sub_0057CE).w	| 00DA74
+	jsr	(Collide_AddToListC).w	| 00DA74
 	jmp	(DrawList_Add).w	| 00DA78
 | Player_Kirimaru [I] main routine of form 3, Kirimaru (character $22)
 Player_Kirimaru:
@@ -15719,7 +15725,7 @@ loc_00E3EE:
 	jsr	(Obj_UpdateScreenPos).w	| 00E406
 	jsr	(Obj_KillIfOffscreen).l	| 00E40A
 	move.w	0x54(a6),0xA(a6)	| 00E410
-	jsr	(sub_0057CE).w	| 00E416
+	jsr	(Collide_AddToListC).w	| 00E416
 	jmp	(DrawList_Add).w	| 00E41A
 loc_00E41E:
 	tst.b	0xE8(a6)	| 00E41E
@@ -15834,7 +15840,7 @@ loc_00E5B6:
 	jsr	(Obj_UpdateScreenPos).w	| 00E5CE
 	jsr	(Obj_KillIfOffscreen).l	| 00E5D2
 	move.w	0x54(a6),0xA(a6)	| 00E5D8
-	jsr	(sub_0057CE).w	| 00E5DE
+	jsr	(Collide_AddToListC).w	| 00E5DE
 	jmp	(DrawList_Add).w	| 00E5E2
 loc_00E5E6:
 	move.w	#0x6,0x72(a6)	| 00E5E6
@@ -15918,7 +15924,7 @@ loc_00E71C:
 	jmp	(Task_Kill).w	| 00E722
 loc_00E726:
 	jsr	(Anim_SetAction).w	| 00E726
-	jsr	(sub_0057CE).w	| 00E72A
+	jsr	(Collide_AddToListC).w	| 00E72A
 	move.w	a6,-(a7)	| 00E72E
 	move.b	(a7)+,d0	| 00E730
 	add.w	(ram_100198-A5_BASE,a5),d0	| 00E732
@@ -16117,7 +16123,7 @@ loc_00EA0E:
 	move.w	#0x2,(ram_100B3A-A5_BASE,a5)	| 00EA14
 	move.l	#loc_00EA20,(a6)	| 00EA1A
 loc_00EA20:
-	cmpi.w	#0x1,(ram_100B4A-A5_BASE,a5)	| 00EA20
+	cmpi.w	#0x1,(SCROLL_WAVE-A5_BASE,a5)	| 00EA20
 	bne.b	loc_00EA52	| 00EA26
 	move.w	#0xD,(ram_1001CC-A5_BASE,a5)	| 00EA28
 	move.l	#loc_00EA34,(a6)	| 00EA2E
@@ -16150,7 +16156,7 @@ loc_00EA8E:
 	move.w	#0x0,0x72(a6)	| 00EA94
 	clr.b	0x1E(a6)	| 00EA9A
 	move.w	0x50(a6),d0	| 00EA9E
-	cmp.w	(ram_100B4A-A5_BASE,a5),d0	| 00EAA2
+	cmp.w	(SCROLL_WAVE-A5_BASE,a5),d0	| 00EAA2
 	beq.b	loc_00EAAA	| 00EAA6
 	rts	| 00EAA8
 loc_00EAAA:
@@ -16255,7 +16261,7 @@ loc_00EC5E:
 loc_00EC66:
 	clr.w	0xBA(a6)	| 00EC66
 	move.w	0x50(a6),d0	| 00EC6A
-	cmp.w	(ram_100B4A-A5_BASE,a5),d0	| 00EC6E
+	cmp.w	(SCROLL_WAVE-A5_BASE,a5),d0	| 00EC6E
 	beq.b	loc_00EC76	| 00EC72
 	rts	| 00EC74
 loc_00EC76:
@@ -17652,7 +17658,7 @@ loc_010846:
 	move.w	#0x2,(ram_100B3A-A5_BASE,a5)	| 01089A
 	move.l	#loc_0108A6,(a6)	| 0108A0
 loc_0108A6:
-	cmpi.w	#0x1,(ram_100B4A-A5_BASE,a5)	| 0108A6
+	cmpi.w	#0x1,(SCROLL_WAVE-A5_BASE,a5)	| 0108A6
 	bne.b	loc_0108DE	| 0108AC
 	move.w	#0x1,(ram_100B3A-A5_BASE,a5)	| 0108AE
 	move.w	#0xD,(ram_1001CC-A5_BASE,a5)	| 0108B4
@@ -18206,7 +18212,7 @@ loc_011A7C:
 	lea.l	(dat_011E1A,pc),a0	| 011AA6
 	move.w	(a0,d0.w),0x20(a6)	| 011AAA
 loc_011AB0:
-	jsr	(sub_004DC8).w	| 011AB0
+	jsr	(Obj_IsCurrentWave).w	| 011AB0
 	bne.w	loc_011E00	| 011AB4
 	move.l	#loc_011ABE,(a6)	| 011AB8
 loc_011ABE:
@@ -18261,7 +18267,7 @@ loc_011B10:
 	move.b	#0x1,0x22(a6)	| 011B6A
 	move.w	#0xFFFE,0x5C(a6)	| 011B70
 loc_011B76:
-	jsr	(sub_004DC8).w	| 011B76
+	jsr	(Obj_IsCurrentWave).w	| 011B76
 	beq.b	loc_011B7E	| 011B7A
 	rts	| 011B7C
 loc_011B7E:
@@ -18305,7 +18311,7 @@ loc_011BCA:
 	move.b	#0x1,0x22(a6)	| 011C0C
 	move.w	#0xFFFD,0x5C(a6)	| 011C12
 loc_011C18:
-	jsr	(sub_004DC8).w	| 011C18
+	jsr	(Obj_IsCurrentWave).w	| 011C18
 	beq.b	loc_011C20	| 011C1C
 	rts	| 011C1E
 loc_011C20:
@@ -18348,7 +18354,7 @@ loc_011C66:
 	beq.b	loc_011CC2	| 011CB8
 	move.l	#0xFFFFE800,0x60(a6)	| 011CBA
 loc_011CC2:
-	jsr	(sub_004DC8).w	| 011CC2
+	jsr	(Obj_IsCurrentWave).w	| 011CC2
 	bne.w	loc_011E00	| 011CC6
 	move.l	#loc_011CD0,(a6)	| 011CCA
 loc_011CD0:
@@ -18405,7 +18411,7 @@ loc_011D40:
 	move.b	#0x1,0x22(a6)	| 011D88
 	move.l	#0xFFFFE800,0x60(a6)	| 011D8E
 loc_011D96:
-	jsr	(sub_004DC8).w	| 011D96
+	jsr	(Obj_IsCurrentWave).w	| 011D96
 	beq.b	loc_011D9E	| 011D9A
 	rts	| 011D9C
 loc_011D9E:
@@ -18588,7 +18594,7 @@ loc_012000:
 	dc.l	loc_012210
 	dc.b	0x00,0x0C
 loc_0120E6:
-	jsr	(sub_004DC8).w	| 0120E6
+	jsr	(Obj_IsCurrentWave).w	| 0120E6
 	beq.b	loc_0120EE	| 0120EA
 	rts	| 0120EC
 loc_0120EE:
@@ -18635,7 +18641,7 @@ loc_01215C:
 	jsr	(Obj_ClampYToCamera).w	| 01217A
 	jsr	(Obj_AimAtP1).w	| 01217E
 	move.l	a4,0x90(a6)	| 012182
-	jsr	(sub_005188).w	| 012186
+	jsr	(Obj_TargetDepthSide).w	| 012186
 	move.w	d0,d1	| 01218A
 	addi.w	#0x23,d0	| 01218C
 	move.w	d0,0x74(a6)	| 012190
@@ -18703,7 +18709,7 @@ loc_012260:
 	jsr	(Obj_ClampYToCamera).w	| 01227E
 	jsr	(Obj_AimAtP1).w	| 012282
 	move.l	a4,0x90(a6)	| 012286
-	jsr	(sub_005188).w	| 01228A
+	jsr	(Obj_TargetDepthSide).w	| 01228A
 	addi.w	#0x23,d0	| 01228E
 	move.w	d0,0x74(a6)	| 012292
 	bra.w	loc_013096	| 012296
@@ -18983,7 +18989,7 @@ sub_012738:
 	add.w	(AREA-A5_BASE,a5),d0	| 012748
 	cmpi.w	#0xB,d0	| 01274C
 	bls.b	loc_01277C	| 012750
-	jsr	(sub_004AD0).w	| 012752
+	jsr	(Obj_AimNearestInList).w	| 012752
 	bmi.b	loc_01277C	| 012756
 	move.l	a4,0x90(a6)	| 012758
 	jsr	(Obj_TargetInDepth).w	| 01275C
@@ -19003,7 +19009,7 @@ loc_012780:
 	moveq	#0x0,d0	| 012780
 	rts	| 012782
 loc_012784:
-	jsr	(sub_004DC8).w	| 012784
+	jsr	(Obj_IsCurrentWave).w	| 012784
 	beq.b	loc_01278C	| 012788
 	rts	| 01278A
 loc_01278C:
@@ -19030,7 +19036,7 @@ loc_0127C0:
 	move.l	0xC(a6),(a6)	| 0127D6
 	bra.w	loc_0130BC	| 0127DA
 loc_0127DE:
-	jsr	(sub_004DC8).w	| 0127DE
+	jsr	(Obj_IsCurrentWave).w	| 0127DE
 	beq.b	loc_0127E6	| 0127E2
 	rts	| 0127E4
 loc_0127E6:
@@ -19057,7 +19063,7 @@ loc_01281A:
 	move.l	0xC(a6),(a6)	| 012830
 	bra.w	loc_0130BC	| 012834
 loc_012838:
-	jsr	(sub_004DC8).w	| 012838
+	jsr	(Obj_IsCurrentWave).w	| 012838
 	beq.b	loc_012840	| 01283C
 	rts	| 01283E
 loc_012840:
@@ -19097,7 +19103,7 @@ loc_0128B0:
 	move.l	d0,0x5C(a6)	| 0128B4
 	move.l	d1,0x60(a6)	| 0128B8
 	move.w	#0x1,0x74(a6)	| 0128BC
-	jsr	(sub_005188).w	| 0128C2
+	jsr	(Obj_TargetDepthSide).w	| 0128C2
 	tst.b	0xBE(a6)	| 0128C6
 	bmi.b	loc_0128D4	| 0128CA
 	addi.w	#0x23,d0	| 0128CC
@@ -19137,7 +19143,7 @@ loc_01293C:
 	move.w	0xAC(a6),0x84(a6)	| 012944
 	addi.b	#0x80,0x85(a6)	| 01294A
 	jsr	(Obj_SnapDirectionH).w	| 012950
-	jsr	(sub_005188).w	| 012954
+	jsr	(Obj_TargetDepthSide).w	| 012954
 	addi.w	#0x23,d0	| 012958
 	move.w	d0,0x74(a6)	| 01295C
 	move.w	0xAE(a6),d0	| 012960
@@ -19178,7 +19184,7 @@ loc_0129DE:
 	jsr	(Obj_ScreenColumn).w	| 0129E2
 	cmpi.w	#0x2,d1	| 0129E6
 	bne.b	loc_0129F4	| 0129EA
-	jsr	(sub_004EA2).w	| 0129EC
+	jsr	(Obj_DropScrollLock).w	| 0129EC
 	jmp	(Task_Kill).w	| 0129F0
 loc_0129F4:
 	move.l	0x5C(a6),d0	| 0129F4
@@ -19217,7 +19223,7 @@ loc_012A62:
 	jsr	(Obj_ScreenColumn).w	| 012A66
 	cmpi.w	#0x2,d1	| 012A6A
 	bne.b	loc_012A78	| 012A6E
-	jsr	(sub_004EA2).w	| 012A70
+	jsr	(Obj_DropScrollLock).w	| 012A70
 	jmp	(Task_Kill).w	| 012A74
 loc_012A78:
 	move.l	0x5C(a6),d0	| 012A78
@@ -19423,7 +19429,7 @@ loc_012D70:
 	move.l	0xC(a6),(a6)	| 012D78
 	bra.w	loc_013096	| 012D7C
 loc_012D80:
-	jsr	(sub_004DC8).w	| 012D80
+	jsr	(Obj_IsCurrentWave).w	| 012D80
 	beq.b	loc_012D88	| 012D84
 	rts	| 012D86
 loc_012D88:
@@ -19448,7 +19454,7 @@ loc_012DB4:
 	bra.w	loc_0130BC	| 012DD2
 loc_012DD6:
 	move.w	#0x2,0x74(a6)	| 012DD6
-	jsr	(sub_004DC8).w	| 012DDC
+	jsr	(Obj_IsCurrentWave).w	| 012DDC
 	bne.w	loc_0130BC	| 012DE0
 	jsr	(Obj_TakeScrollLock).w	| 012DE4
 	move.b	0xBA(a6),0xB1(a6)	| 012DE8
@@ -19474,7 +19480,7 @@ loc_012E32:
 	bpl.w	loc_0130BC	| 012E36
 	bra.w	loc_01229A	| 012E3A
 loc_012E3E:
-	jsr	(sub_004DC8).w	| 012E3E
+	jsr	(Obj_IsCurrentWave).w	| 012E3E
 	beq.b	loc_012E46	| 012E42
 	rts	| 012E44
 loc_012E46:
@@ -19548,7 +19554,7 @@ loc_012F4C:
 	bpl.w	loc_0130BC	| 012F50
 	bra.w	loc_01229A	| 012F54
 loc_012F58:
-	jsr	(sub_004DC8).w	| 012F58
+	jsr	(Obj_IsCurrentWave).w	| 012F58
 	beq.b	loc_012F60	| 012F5C
 	rts	| 012F5E
 loc_012F60:
@@ -20056,7 +20062,7 @@ loc_013694:
 	move.b	#0x10,0xE4(a6)	| 0136FC
 	move.l	#loc_013708,(a6)	| 013702
 loc_013708:
-	jsr	(sub_004DC8).w	| 013708
+	jsr	(Obj_IsCurrentWave).w	| 013708
 	beq.w	loc_013712	| 01370C
 	rts	| 013710
 loc_013712:
@@ -20083,7 +20089,7 @@ loc_01372C:
 	move.b	#0x10,0xE4(a6)	| 013782
 	move.l	#loc_01378E,(a6)	| 013788
 loc_01378E:
-	jsr	(sub_004DC8).w	| 01378E
+	jsr	(Obj_IsCurrentWave).w	| 01378E
 	beq.w	loc_013798	| 013792
 	rts	| 013796
 loc_013798:
@@ -20112,7 +20118,7 @@ loc_0137B2:
 	jsr	(sub_004CE8).w	| 013814
 	move.l	#loc_01381E,(a6)	| 013818
 loc_01381E:
-	jsr	(sub_004DC8).w	| 01381E
+	jsr	(Obj_IsCurrentWave).w	| 01381E
 	beq.w	loc_013828	| 013822
 	rts	| 013826
 loc_013828:
@@ -20141,7 +20147,7 @@ loc_013842:
 	jsr	(sub_004CE8).w	| 0138A4
 	move.l	#loc_0138AE,(a6)	| 0138A8
 loc_0138AE:
-	jsr	(sub_004DC8).w	| 0138AE
+	jsr	(Obj_IsCurrentWave).w	| 0138AE
 	beq.w	loc_0138B8	| 0138B2
 	rts	| 0138B6
 loc_0138B8:
@@ -20168,7 +20174,7 @@ loc_0138D2:
 	move.b	#0x10,0xE4(a6)	| 013928
 	move.l	#loc_013934,(a6)	| 01392E
 loc_013934:
-	jsr	(sub_004DC8).w	| 013934
+	jsr	(Obj_IsCurrentWave).w	| 013934
 	beq.w	loc_01393E	| 013938
 	rts	| 01393C
 loc_01393E:
@@ -20195,7 +20201,7 @@ loc_013958:
 	move.b	#0x10,0xE4(a6)	| 0139AE
 	move.l	#loc_0139BA,(a6)	| 0139B4
 loc_0139BA:
-	jsr	(sub_004DC8).w	| 0139BA
+	jsr	(Obj_IsCurrentWave).w	| 0139BA
 	beq.w	loc_0139C4	| 0139BE
 	rts	| 0139C2
 loc_0139C4:
@@ -20222,7 +20228,7 @@ loc_0139DE:
 	move.b	#0x10,0xE4(a6)	| 013A34
 	move.l	#loc_013A40,(a6)	| 013A3A
 loc_013A40:
-	jsr	(sub_004DC8).w	| 013A40
+	jsr	(Obj_IsCurrentWave).w	| 013A40
 	beq.w	loc_013A4A	| 013A44
 	rts	| 013A48
 loc_013A4A:
@@ -20250,7 +20256,7 @@ loc_013A70:
 	move.b	#0x87,0x20(a6)	| 013ABA
 	move.l	#loc_013AC6,(a6)	| 013AC0
 loc_013AC6:
-	jsr	(sub_004DC8).w	| 013AC6
+	jsr	(Obj_IsCurrentWave).w	| 013AC6
 	beq.w	loc_013AD0	| 013ACA
 	rts	| 013ACE
 loc_013AD0:
@@ -20612,7 +20618,7 @@ loc_014130:
 	jsr	(Range_Above).l	| 014148
 	tst.w	d0	| 01414E
 	beq.w	loc_013D24	| 014150
-	jsr	(sub_004EA2).w	| 014154
+	jsr	(Obj_DropScrollLock).w	| 014154
 	jmp	(Task_Kill).l	| 014158
 loc_01415E:
 	move.w	#0x1,0x74(a6)	| 01415E
@@ -20868,7 +20874,7 @@ loc_014564:
 	jsr	(Range_Above).l	| 01457C
 	tst.w	d0	| 014582
 	beq.w	loc_013D4A	| 014584
-	jsr	(sub_004EA2).w	| 014588
+	jsr	(Obj_DropScrollLock).w	| 014588
 	jmp	(Task_Kill).l	| 01458C
 loc_014592:
 	move.w	#0x2,0x74(a6)	| 014592
@@ -20903,7 +20909,7 @@ loc_0145F2:
 	jsr	(Range_Above).l	| 01460A
 	tst.w	d0	| 014610
 	beq.w	loc_013D24	| 014612
-	jsr	(sub_004EA2).w	| 014616
+	jsr	(Obj_DropScrollLock).w	| 014616
 	jmp	(Task_Kill).l	| 01461A
 loc_014620:
 	jsr	(Obj_ScreenColumn).w	| 014620
@@ -21417,7 +21423,7 @@ loc_014F38:
 	movea.l	(a6),a0	| 014F48
 	jmp	(a0)	| 014F4A
 loc_014F4C:
-	jsr	(sub_004DC8).w	| 014F4C
+	jsr	(Obj_IsCurrentWave).w	| 014F4C
 	beq.w	loc_014F56	| 014F50
 	rts	| 014F54
 loc_014F56:
@@ -21707,7 +21713,7 @@ loc_015398:
 	jsr	(Obj_AimAtP1).w	| 0153AE
 	move.w	0x50(a6),d0	| 0153B2
 	sub.w	0x50(a4),d0	| 0153B6
-	jsr	(sub_0051A6).l	| 0153BA
+	jsr	(Math_Abs).l	| 0153BA
 	cmpi.w	#0x78,d0	| 0153C0
 	bhi.w	loc_0153E4	| 0153C4
 loc_0153C8:
@@ -21736,7 +21742,7 @@ sub_015416:
 	jsr	(Obj_AimAtP1).w	| 015416
 	move.w	0x50(a6),d0	| 01541A
 	sub.w	0x50(a4),d0	| 01541E
-	jsr	(sub_0051A6).l	| 015422
+	jsr	(Math_Abs).l	| 015422
 	cmpi.w	#0x20,d0	| 015428
 	bhi.w	loc_015436	| 01542C
 	ori.b	#0x20,0xB7(a6)	| 015430
@@ -22056,7 +22062,7 @@ sub_0158DC:
 	bpl.w	loc_015908	| 0158E6
 	move.w	0x50(a6),d0	| 0158EA
 	sub.w	0x50(a4),d0	| 0158EE
-	jsr	(sub_0051A6).l	| 0158F2
+	jsr	(Math_Abs).l	| 0158F2
 	moveq	#0x0,d1	| 0158F8
 	cmpi.w	#0x70,d0	| 0158FA
 	bcs.w	loc_015936	| 0158FE
@@ -22065,7 +22071,7 @@ sub_0158DC:
 loc_015908:
 	move.w	0x50(a6),d0	| 015908
 	sub.w	0x50(a4),d0	| 01590C
-	jsr	(sub_0051A6).l	| 015910
+	jsr	(Math_Abs).l	| 015910
 	moveq	#0x2,d1	| 015916
 	cmpi.w	#0x50,d0	| 015918
 	bcs.w	loc_015936	| 01591C
@@ -22638,7 +22644,7 @@ loc_01640A:
 loc_016430:
 	tst.b	0x79(a6)	| 016430
 	bpl.w	loc_015BEC	| 016434
-	jsr	(sub_004EA2).w	| 016438
+	jsr	(Obj_DropScrollLock).w	| 016438
 	jmp	(Task_Kill).l	| 01643C
 	move.w	0x64(a6),0xB0(a6)	| 016442
 	move.l	0x6A(a6),0xA4(a6)	| 016448
@@ -22660,7 +22666,7 @@ loc_016476:
 	move.l	0xA4(a6),(a6)	| 016488
 	bra.w	loc_015BEC	| 01648C
 loc_016490:
-	jsr	(sub_004DC8).w	| 016490
+	jsr	(Obj_IsCurrentWave).w	| 016490
 	beq.w	loc_01649A	| 016494
 	rts	| 016498
 loc_01649A:
@@ -23163,7 +23169,7 @@ loc_016DC0:
 	move.l	0xC(a6),(a6)	| 016DC6
 	bra.w	loc_015BC6	| 016DCA
 loc_016DCE:
-	jsr	(sub_004DC8).w	| 016DCE
+	jsr	(Obj_IsCurrentWave).w	| 016DCE
 	beq.w	loc_016DD8	| 016DD2
 	rts	| 016DD6
 loc_016DD8:
@@ -23675,7 +23681,7 @@ sub_01748A:
 	movea.l	0x90(a6),a4	| 01748A
 	move.w	0x50(a6),d0	| 01748E
 	sub.w	0x50(a4),d0	| 017492
-	jsr	(sub_0051A6).l	| 017496
+	jsr	(Math_Abs).l	| 017496
 	moveq	#0x0,d1	| 01749C
 	cmpi.w	#0x60,d0	| 01749E
 	bcs.w	loc_0174BC	| 0174A2
@@ -23696,7 +23702,7 @@ sub_0174C0:
 	moveq	#0x0,d1	| 0174CC
 	move.w	0x50(a6),d0	| 0174CE
 	sub.w	0x50(a4),d0	| 0174D2
-	jsr	(sub_0051A6).l	| 0174D6
+	jsr	(Math_Abs).l	| 0174D6
 	cmpi.w	#0x40,d0	| 0174DC
 	bcs.w	loc_0174E6	| 0174E0
 	moveq	#0x1,d1	| 0174E4
@@ -23803,11 +23809,11 @@ loc_017758:
 loc_017764:
 	jsr	(Obj_AimAtP1).w	| 017764
 	move.l	a4,0x90(a6)	| 017768
-	jsr	(sub_005188).w	| 01776C
+	jsr	(Obj_TargetDepthSide).w	| 01776C
 	addi.w	#0x0,d0	| 017770
 	move.w	d0,0x74(a6)	| 017774
 	bra.w	loc_017CEC	| 017778
-	jsr	(sub_004DC8).w	| 01777C
+	jsr	(Obj_IsCurrentWave).w	| 01777C
 	beq.b	loc_017784	| 017780
 	rts	| 017782
 loc_017784:
@@ -23856,7 +23862,7 @@ loc_0177F8:
 	jsr	(Obj_ClampYToCamera).w	| 017816
 	jsr	(Obj_AimAtP1).w	| 01781A
 	move.l	a4,0x90(a6)	| 01781E
-	jsr	(sub_005188).w	| 017822
+	jsr	(Obj_TargetDepthSide).w	| 017822
 	addq.w	#0x3,d0	| 017826
 	move.w	d0,0x74(a6)	| 017828
 	bra.w	loc_017CEC	| 01782C
@@ -23864,7 +23870,7 @@ loc_017830:
 	clr.b	0xE8(a6)	| 017830
 	tst.b	0xB6(a6)	| 017834
 	bne.w	loc_0178BE	| 017838
-	jsr	(sub_004AD0).w	| 01783C
+	jsr	(Obj_AimNearestInList).w	| 01783C
 	bmi.b	loc_0178BE	| 017840
 	move.l	a4,0x90(a6)	| 017842
 	jsr	(Obj_TargetInDepth).w	| 017846
@@ -23934,7 +23940,7 @@ loc_017928:
 	cmpi.w	#0x64,0xAE(a6)	| 017928
 	bls.w	loc_017950	| 01792E
 loc_017932:
-	jsr	(sub_005188).w	| 017932
+	jsr	(Obj_TargetDepthSide).w	| 017932
 	addq.w	#0x3,d0	| 017936
 	move.w	d0,0x74(a6)	| 017938
 	jsr	(Obj_SpeedVector).w	| 01793C
@@ -24011,7 +24017,7 @@ loc_017A44:
 	move.w	#0xD,0x74(a6)	| 017A50
 	move.l	#loc_017A5C,(a6)	| 017A56
 loc_017A5C:
-	jsr	(sub_004AD0).w	| 017A5C
+	jsr	(Obj_AimNearestInList).w	| 017A5C
 	bmi.b	loc_017A78	| 017A60
 	move.l	a4,0x90(a6)	| 017A62
 	jsr	(Obj_TargetInDepth).w	| 017A66
@@ -24063,7 +24069,7 @@ loc_017B12:
 	move.w	#0x10,0x74(a6)	| 017B1E
 	move.l	#loc_017B46,(a6)	| 017B24
 loc_017B2A:
-	jsr	(sub_004AD0).w	| 017B2A
+	jsr	(Obj_AimNearestInList).w	| 017B2A
 	bmi.b	loc_017B46	| 017B2E
 	move.l	a4,0x90(a6)	| 017B30
 	jsr	(Obj_TargetInDepth).w	| 017B34
@@ -24147,7 +24153,7 @@ loc_017C46:
 	cmpi.w	#0x64,0xAE(a6)	| 017C4E
 	bls.b	loc_017C64	| 017C54
 loc_017C56:
-	jsr	(sub_005188).w	| 017C56
+	jsr	(Obj_TargetDepthSide).w	| 017C56
 	tst.w	d0	| 017C5A
 	beq.b	loc_017C64	| 017C5C
 	move.l	#loc_017830,(a6)	| 017C5E
@@ -24163,7 +24169,7 @@ loc_017C64:
 	jsr	(Obj_ClampYToCamera).w	| 017C82
 	tst.b	0xB6(a6)	| 017C86
 	bne.b	loc_017CB0	| 017C8A
-	jsr	(sub_004AD0).w	| 017C8C
+	jsr	(Obj_AimNearestInList).w	| 017C8C
 	bmi.b	loc_017CB0	| 017C90
 	move.l	a4,0x90(a6)	| 017C92
 	jsr	(Obj_TargetInDepth).w	| 017C96
@@ -24176,7 +24182,7 @@ loc_017C64:
 loc_017CB0:
 	jsr	(Obj_AimAtP1).w	| 017CB0
 	move.l	a4,0x90(a6)	| 017CB4
-	jsr	(sub_005188).w	| 017CB8
+	jsr	(Obj_TargetDepthSide).w	| 017CB8
 	addq.w	#0x3,d0	| 017CBC
 	move.w	d0,0x74(a6)	| 017CBE
 	bra.w	loc_017CC6	| 017CC2
@@ -24744,7 +24750,7 @@ sub_0184A0:
 	bls.w	loc_01853C	| 0184B2
 	tst.b	0xB6(a6)	| 0184B6
 	bne.w	loc_01853C	| 0184BA
-	jsr	(sub_004AD0).w	| 0184BE
+	jsr	(Obj_AimNearestInList).w	| 0184BE
 	bmi.b	loc_01853C	| 0184C2
 	move.l	a4,0x90(a6)	| 0184C4
 	jsr	(Obj_TargetInDepth).w	| 0184C8
@@ -24823,7 +24829,7 @@ loc_018548:
 	clr.w	0xBE(a6)	| 0185D0
 	move.l	#loc_0185DA,(a6)	| 0185D4
 loc_0185DA:
-	jsr	(sub_004DC8).w	| 0185DA
+	jsr	(Obj_IsCurrentWave).w	| 0185DA
 	beq.b	loc_0185E2	| 0185DE
 	rts	| 0185E0
 loc_0185E2:
@@ -25252,7 +25258,7 @@ loc_018C50:
 	add.w	d1,d0	| 018C66
 	cmpi.w	#0x3C,d0	| 018C68
 	bls.w	loc_018CCC	| 018C6C
-	jsr	(sub_004AD0).w	| 018C70
+	jsr	(Obj_AimNearestInList).w	| 018C70
 	tst.w	d1	| 018C74
 	bmi.b	loc_018CCC	| 018C76
 	move.l	a4,0x90(a6)	| 018C78
@@ -25270,7 +25276,7 @@ loc_018C84:
 	add.w	d1,d0	| 018C9A
 	cmpi.w	#0x3C,d0	| 018C9C
 	bls.w	loc_018CB8	| 018CA0
-	jsr	(sub_004AD0).w	| 018CA4
+	jsr	(Obj_AimNearestInList).w	| 018CA4
 	tst.w	d1	| 018CA8
 	bmi.b	loc_018CB8	| 018CAA
 	move.l	a4,0x90(a6)	| 018CAC
@@ -25464,7 +25470,7 @@ loc_018F84:
 	move.l	a0,0x3C(a6)	| 018F92
 	jsr	(Obj_UpdateScreenPos).w	| 018F96
 	jsr	(Obj_KillIfOffscreen).l	| 018F9A
-	jsr	(sub_0057CE).w	| 018FA0
+	jsr	(Collide_AddToListC).w	| 018FA0
 	jmp	(DrawList_Add).w	| 018FA4
 loc_018FA8:
 	btst.b	#0x5,0xE8(a6)	| 018FA8
@@ -25560,7 +25566,7 @@ dat_0190D2:
 	dc.b	0x00,0x40,0x2C,0xBC
 	dc.l	loc_01916C
 loc_01916C:
-	jsr	(sub_004DC8).w	| 01916C
+	jsr	(Obj_IsCurrentWave).w	| 01916C
 	beq.w	loc_019176	| 019170
 	rts	| 019174
 loc_019176:
@@ -25766,7 +25772,7 @@ loc_01966E:
 	move.l	a0,0x3C(a6)	| 01967A
 	jsr	(Obj_UpdateScreenPos).w	| 01967E
 	move.w	0x54(a6),0xA(a6)	| 019682
-	jsr	(sub_0057CE).w	| 019688
+	jsr	(Collide_AddToListC).w	| 019688
 	jmp	(DrawList_Add).w	| 01968C
 loc_019690:
 	andi.b	#0xF7,0xB7(a6)	| 019690
@@ -26126,7 +26132,7 @@ loc_019BCE:
 	jsr	(Range_Above).l	| 019BE6
 	tst.w	d0	| 019BEC
 	beq.w	loc_0195F2	| 019BEE
-	jsr	(sub_004EA2).w	| 019BF2
+	jsr	(Obj_DropScrollLock).w	| 019BF2
 	jmp	(Task_Kill).l	| 019BF6
 	clr.b	0x71(a6)	| 019BFC
 	move.w	#0xA,0x74(a6)	| 019C00
@@ -26167,7 +26173,7 @@ loc_019C7A:
 	jsr	(Obj_AimAtP1).w	| 019C94
 	move.w	0x50(a6),d0	| 019C98
 	sub.w	0x50(a4),d0	| 019C9C
-	jsr	(sub_0051A6).l	| 019CA0
+	jsr	(Math_Abs).l	| 019CA0
 	cmpi.w	#0x80,d0	| 019CA6
 	bcs.w	loc_019CB4	| 019CAA
 	move.b	#0x1,0xF9(a6)	| 019CAE
@@ -26396,7 +26402,7 @@ loc_01A04E:
 	move.b	#0xF9,0x69(a6)	| 01A06A
 	move.l	#loc_01A076,(a6)	| 01A070
 loc_01A076:
-	jsr	(sub_004DC8).w	| 01A076
+	jsr	(Obj_IsCurrentWave).w	| 01A076
 	beq.w	loc_01A082	| 01A07A
 	bra.w	loc_019618	| 01A07E
 loc_01A082:
@@ -26608,7 +26614,7 @@ loc_01A3C6:
 	jsr	(Range_Above).l	| 01A3D6
 	tst.w	d0	| 01A3DC
 	beq.w	loc_0195F2	| 01A3DE
-	jsr	(sub_004EA2).w	| 01A3E2
+	jsr	(Obj_DropScrollLock).w	| 01A3E2
 	jmp	(Task_Kill).l	| 01A3E6
 loc_01A3EC:
 	clr.b	0x71(a6)	| 01A3EC
@@ -26620,7 +26626,7 @@ loc_01A3EC:
 	move.b	#0xF9,0x69(a6)	| 01A408
 	move.l	#loc_01A414,(a6)	| 01A40E
 loc_01A414:
-	jsr	(sub_004DC8).w	| 01A414
+	jsr	(Obj_IsCurrentWave).w	| 01A414
 	beq.w	loc_01A420	| 01A418
 	bra.w	loc_019618	| 01A41C
 loc_01A420:
@@ -26643,7 +26649,7 @@ loc_01A458:
 	move.l	0xC(a6),(a6)	| 01A45E
 	bra.w	loc_019618	| 01A462
 loc_01A466:
-	jsr	(sub_004DC8).w	| 01A466
+	jsr	(Obj_IsCurrentWave).w	| 01A466
 	beq.w	loc_01A470	| 01A46A
 	rts	| 01A46E
 loc_01A470:
@@ -26749,7 +26755,7 @@ loc_01A620:
 	bcs.w	loc_019618	| 01A62E
 	jmp	(Task_Kill).l	| 01A632
 loc_01A638:
-	jsr	(sub_004DC8).w	| 01A638
+	jsr	(Obj_IsCurrentWave).w	| 01A638
 	beq.w	loc_01A642	| 01A63C
 	rts	| 01A640
 loc_01A642:
@@ -27220,7 +27226,7 @@ loc_01AC7A:
 	dc.l	loc_01B166
 	dc.b	0x00,0x0C
 loc_01B0D6:
-	jsr	(sub_004DC8).w	| 01B0D6
+	jsr	(Obj_IsCurrentWave).w	| 01B0D6
 	beq.b	loc_01B0DE	| 01B0DA
 	rts	| 01B0DC
 loc_01B0DE:
@@ -27279,7 +27285,7 @@ loc_01B18C:
 	eor.w	d1,d0	| 01B1A4
 	andi.w	#0x8000,d0	| 01B1A6
 	bne.w	loc_01AC54	| 01B1AA
-	jsr	(sub_004EA2).w	| 01B1AE
+	jsr	(Obj_DropScrollLock).w	| 01B1AE
 	jmp	(Task_Kill).w	| 01B1B2
 loc_01B1B6:
 	jsr	(sub_004A2A).w	| 01B1B6
@@ -27393,7 +27399,7 @@ loc_01B348:
 	move.l	#loc_01B38C,(a6)	| 01B37E
 	move.l	#loc_01B4B4,0xC(a6)	| 01B384
 loc_01B38C:
-	jsr	(sub_004DC8).w	| 01B38C
+	jsr	(Obj_IsCurrentWave).w	| 01B38C
 	beq.b	loc_01B394	| 01B390
 	rts	| 01B392
 loc_01B394:
@@ -27440,7 +27446,7 @@ loc_01B402:
 	jsr	(Obj_ClampYToCamera).w	| 01B420
 	jsr	(Obj_AimAtP1).w	| 01B424
 	move.l	a4,0x90(a6)	| 01B428
-	jsr	(sub_005188).w	| 01B42C
+	jsr	(Obj_TargetDepthSide).w	| 01B42C
 	move.w	d0,d1	| 01B430
 	addq.w	#0x3,d0	| 01B432
 	move.w	d0,0x74(a6)	| 01B434
@@ -27508,7 +27514,7 @@ loc_01B504:
 	jsr	(Obj_ClampYToCamera).w	| 01B522
 	jsr	(Obj_AimAtP1).w	| 01B526
 	move.l	a4,0x90(a6)	| 01B52A
-	jsr	(sub_005188).w	| 01B52E
+	jsr	(Obj_TargetDepthSide).w	| 01B52E
 	addq.w	#0x3,d0	| 01B532
 	move.w	d0,0x74(a6)	| 01B534
 	bra.w	loc_01B2C8	| 01B538
@@ -27525,7 +27531,7 @@ loc_01B504:
 	dc.l	loc_01B628
 	dc.b	0x00,0x0C
 loc_01B590:
-	jsr	(sub_004DC8).w	| 01B590
+	jsr	(Obj_IsCurrentWave).w	| 01B590
 	beq.b	loc_01B598	| 01B594
 	rts	| 01B596
 loc_01B598:
@@ -27589,7 +27595,7 @@ loc_01B64E:
 	eor.w	d1,d0	| 01B666
 	andi.w	#0x8000,d0	| 01B668
 	bne.w	loc_01B2C8	| 01B66C
-	jsr	(sub_004EA2).w	| 01B670
+	jsr	(Obj_DropScrollLock).w	| 01B670
 	jmp	(Task_Kill).w	| 01B674
 	dc.b	0x3D,0x7C,0x56,0x56,0x00,0x20,0x60,0x0C,0x1D,0x7C,0x00,0x08,0x00,0xE5,0x1D,0x7C
 	dc.b	0x00,0x08,0x00,0xE6,0x3D,0x7C,0x00,0x0B,0x00,0x72,0x2D,0x7C
@@ -27603,7 +27609,7 @@ loc_01B64E:
 	dc.l	loc_01B7E8
 	dc.b	0x00,0x0C
 loc_01B6CA:
-	jsr	(sub_004DC8).w	| 01B6CA
+	jsr	(Obj_IsCurrentWave).w	| 01B6CA
 	beq.b	loc_01B6D2	| 01B6CE
 	rts	| 01B6D0
 loc_01B6D2:
@@ -27627,7 +27633,7 @@ loc_01B700:
 loc_01B720:
 	jsr	(Obj_AimAtP1).w	| 01B720
 	move.l	a4,0x90(a6)	| 01B724
-	jsr	(sub_005188).w	| 01B728
+	jsr	(Obj_TargetDepthSide).w	| 01B728
 	addi.w	#0x0,d0	| 01B72C
 	move.w	d0,0x74(a6)	| 01B730
 	subq.w	#0x1,0xB2(a6)	| 01B734
@@ -27645,7 +27651,7 @@ loc_01B75E:
 	jsr	(Obj_AimAtP1).w	| 01B75E
 	move.l	a4,0x90(a6)	| 01B762
 	move.w	0xAC(a6),0x84(a6)	| 01B766
-	jsr	(sub_005188).w	| 01B76C
+	jsr	(Obj_TargetDepthSide).w	| 01B76C
 	move.w	0xAC(a6),0x84(a6)	| 01B770
 	move.w	d0,d1	| 01B776
 	addq.w	#0x3,d0	| 01B778
@@ -27663,7 +27669,7 @@ loc_01B79C:
 	jsr	(Obj_AimAtP1).w	| 01B79C
 	move.l	a4,0x90(a6)	| 01B7A0
 	move.w	0xAC(a6),0x84(a6)	| 01B7A4
-	jsr	(sub_005188).w	| 01B7AA
+	jsr	(Obj_TargetDepthSide).w	| 01B7AA
 	move.w	d0,d1	| 01B7AE
 	move.w	#0x6,0x74(a6)	| 01B7B0
 	cmpi.w	#0x4E,0xAE(a6)	| 01B7B6
@@ -27709,7 +27715,7 @@ loc_01B82A:
 	bne.b	loc_01B852	| 01B84A
 	move.l	#loc_01B720,(a6)	| 01B84C
 loc_01B852:
-	jsr	(sub_005188).w	| 01B852
+	jsr	(Obj_TargetDepthSide).w	| 01B852
 	addq.w	#0x3,d0	| 01B856
 	move.w	d0,0x74(a6)	| 01B858
 	bra.w	loc_01B2C8	| 01B85C
@@ -27726,7 +27732,7 @@ loc_01B852:
 	dc.l	loc_01B934
 	dc.b	0x00,0x0C
 loc_01B8B4:
-	jsr	(sub_004DC8).w	| 01B8B4
+	jsr	(Obj_IsCurrentWave).w	| 01B8B4
 	beq.b	loc_01B8BC	| 01B8B8
 	rts	| 01B8BA
 loc_01B8BC:
@@ -27784,7 +27790,7 @@ loc_01B95A:
 	eor.w	d1,d0	| 01B972
 	andi.w	#0x8000,d0	| 01B974
 	bne.w	loc_01B2C8	| 01B978
-	jsr	(sub_004EA2).w	| 01B97C
+	jsr	(Obj_DropScrollLock).w	| 01B97C
 	jmp	(Task_Kill).w	| 01B980
 loc_01B984:
 	jsr	(sub_004A2A).w	| 01B984
@@ -28046,7 +28052,7 @@ loc_01BCB8:
 	jsr	(sub_0025C6).w	| 01BD80
 	move.l	#loc_01BD8A,(a6)	| 01BD84
 loc_01BD8A:
-	jsr	(sub_004DC8).w	| 01BD8A
+	jsr	(Obj_IsCurrentWave).w	| 01BD8A
 	bne.w	loc_01BF5A	| 01BD8E
 	jsr	(Obj_TakeScrollLock).w	| 01BD92
 	move.l	#loc_01BEA0,(a6)	| 01BD96
@@ -28613,7 +28619,7 @@ loc_01C5C4:
 	add.l	d1,0x54(a6)	| 01C5D4
 	jsr	(Obj_ClampYToCamera).w	| 01C5D8
 	jsr	(Obj_FaceMoveDirection).w	| 01C5DC
-	jsr	(sub_004AD0).w	| 01C5E0
+	jsr	(Obj_AimNearestInList).w	| 01C5E0
 	tst.w	d1	| 01C5E4
 	bmi.w	loc_01BF34	| 01C5E6
 	move.l	a4,0x90(a6)	| 01C5EA
@@ -28716,7 +28722,7 @@ loc_01C766:
 	add.l	d1,0x54(a6)	| 01C776
 	jsr	(Obj_ClampYToCamera).w	| 01C77A
 	jsr	(Obj_FaceMoveDirection).w	| 01C77E
-	jsr	(sub_004AD0).w	| 01C782
+	jsr	(Obj_AimNearestInList).w	| 01C782
 	tst.w	d1	| 01C786
 	bmi.w	loc_01BF34	| 01C788
 	move.l	a4,0x90(a6)	| 01C78C
@@ -28973,7 +28979,7 @@ loc_01CBB6:
 	move.l	0x60(a6),d0	| 01CBBE
 	add.l	d0,0x54(a6)	| 01CBC2
 	jsr	(Obj_ClampYToCamera).w	| 01CBC6
-	jsr	(sub_004AD0).w	| 01CBCA
+	jsr	(Obj_AimNearestInList).w	| 01CBCA
 	tst.w	d1	| 01CBCE
 	bmi.b	loc_01CBE2	| 01CBD0
 	move.l	a4,0x90(a6)	| 01CBD2
@@ -29120,7 +29126,7 @@ loc_01CDC2:
 	add.l	d1,0x54(a6)	| 01CDD6
 	jsr	(Obj_ClampYToCamera).w	| 01CDDA
 	jsr	(Obj_FaceMoveDirection).w	| 01CDDE
-	jsr	(sub_004AD0).w	| 01CDE2
+	jsr	(Obj_AimNearestInList).w	| 01CDE2
 	tst.w	d1	| 01CDE6
 	bmi.w	loc_01BF34	| 01CDE8
 	move.l	a4,0x90(a6)	| 01CDEC
@@ -29478,7 +29484,7 @@ dat_01CF50:
 	dc.b	0x4E,0xB9
 	dc.l	Obj_AimAtP1
 	dc.b	0x30,0x2E,0x00,0x54,0x90,0x6C,0x00,0x54,0x4E,0xB9
-	dc.l	sub_0051A6
+	dc.l	Math_Abs
 	dc.b	0x0C,0x40,0x00,0x10,0x62,0x00,0x00,0x0C,0x0C,0x6E,0x00,0x3C,0x00,0xAE,0x65,0x00
 	dc.b	0x00,0x34,0x2D,0x4C,0x00,0x90,0x2D,0x7C
 	dc.l	loc_028000
@@ -29506,7 +29512,7 @@ dat_01CF50:
 	.ascii	"jNqJ@f"
 	dc.b	0x00,0x00,0x2C,0x4E,0xB8,0x4A,0x64,0x30,0x2E,0x00,0x50,0x90,0x6C,0x00,0x50,0x4E
 	dc.b	0xB9
-	dc.l	sub_0051A6
+	dc.l	Math_Abs
 	dc.b	0x0C,0x40,0x00,0x90,0x62,0x00,0x00,0x12,0x20,0x2E,0x00,0x5C,0xD1,0xAE,0x00,0x50
 	dc.b	0x53,0x6E,0x00,0xB0,0x6A,0x00,0xF4,0x1C,0x4E,0xB8,0x4A,0x64,0x2D,0x4C,0x00,0x90
 	dc.b	0x4E,0xB8,0x4D,0x76,0x1D,0x7C,0x00,0x00,0x00,0xF9,0x2C,0xAE,0x00,0x0C,0x60,0x00
@@ -30148,7 +30154,7 @@ loc_01E938:
 	move.l	a1,0x98(a6)	| 01E96A
 	move.l	#loc_01E974,(a6)	| 01E96E
 loc_01E974:
-	jsr	(sub_004DC8).w	| 01E974
+	jsr	(Obj_IsCurrentWave).w	| 01E974
 	beq.w	loc_01E97E	| 01E978
 	rts	| 01E97C
 loc_01E97E:
@@ -30278,7 +30284,7 @@ loc_01EA76:
 	dc.b	0x00,0xDF,0x00,0xB7,0x2C,0xBC,0x00,0x01,0xEE,0x00,0x08,0x2E,0x00,0x05,0x00,0xB7
 	dc.b	0x67,0x00,0xF2,0xA2,0x1D,0x7C,0x00,0x00,0x00,0xF9,0x4E,0xB8,0x4A,0x64,0x2D,0x4C
 	dc.b	0x00,0x90,0x30,0x2E,0x00,0x50,0x90,0x6C,0x00,0x50,0x4E,0xB9
-	dc.l	sub_0051A6
+	dc.l	Math_Abs
 	dc.b	0x0C,0x40,0x00,0x40,0x65,0x00,0x00,0x24,0x1D,0x7C,0x00,0x01,0x00,0xF9,0x0C,0x40
 	dc.b	0x00,0x60,0x65,0x00,0x00,0x16,0x1D,0x7C,0x00,0x02,0x00,0xF9,0x0C,0x40,0x00,0x80
 	dc.b	0x65,0x00,0x00,0x08,0x1D,0x7C,0x00,0x03,0x00,0xF9,0x2C,0xAE,0x00,0x0C,0x60,0x00
@@ -30308,7 +30314,7 @@ loc_01EA76:
 	dc.b	0x4D,0x76,0x2C,0xBC,0x00,0x01,0xEF,0x74,0x4A,0x2E,0x00,0x79,0x6A,0x00,0xF1,0x30
 	dc.b	0x1D,0x7C,0x00,0x00,0x00,0xF9,0x4E,0xB8,0x4A,0x64,0x2D,0x4C,0x00,0x90,0x30,0x2E
 	dc.b	0x00,0x50,0x90,0x6C,0x00,0x50,0x4E,0xB9
-	dc.l	sub_0051A6
+	dc.l	Math_Abs
 	dc.b	0x0C,0x40,0x00,0x40,0x65,0x00,0x00,0x24,0x1D,0x7C,0x00,0x01,0x00,0xF9,0x0C,0x40
 	dc.b	0x00,0x60,0x65,0x00,0x00,0x16,0x1D,0x7C,0x00,0x02,0x00,0xF9,0x0C,0x40,0x00,0x80
 	dc.b	0x65,0x00,0x00,0x08,0x1D,0x7C,0x00,0x03,0x00,0xF9,0x2C,0xAE,0x00,0x0C,0x60,0x00
@@ -30996,7 +31002,7 @@ loc_01FB8E:
 	andi.w	#0x8000,d0	| 01FBA8
 	bne.w	loc_01F2EA	| 01FBAC
 	jsr	(sub_004C42).w	| 01FBB0
-	jsr	(sub_004EA2).w	| 01FBB4
+	jsr	(Obj_DropScrollLock).w	| 01FBB4
 	jmp	(Task_Kill).w	| 01FBB8
 	move.w	#0x3,0x74(a6)	| 01FBBC
 	move.l	#loc_018000,0x80(a6)	| 01FBC2
@@ -31010,7 +31016,7 @@ loc_01FB8E:
 	move.l	#0x31000,0x80(a6)	| 01FBEE
 	move.l	#loc_01FBFC,(a6)	| 01FBF6
 loc_01FBFC:
-	jsr	(sub_004DC8).w	| 01FBFC
+	jsr	(Obj_IsCurrentWave).w	| 01FBFC
 	beq.b	loc_01FC04	| 01FC00
 	rts	| 01FC02
 loc_01FC04:
@@ -31062,7 +31068,7 @@ loc_01FC94:
 	move.w	#0x13,0x74(a6)	| 01FCA2
 	bra.w	loc_01F2EA	| 01FCA8
 loc_01FCAC:
-	jsr	(sub_004AD0).w	| 01FCAC
+	jsr	(Obj_AimNearestInList).w	| 01FCAC
 	bmi.b	loc_01FCEA	| 01FCB0
 	move.l	a4,0x90(a6)	| 01FCB2
 	jsr	(Obj_FaceTarget).w	| 01FCB6
@@ -31127,7 +31133,7 @@ loc_01FD6A:
 	move.l	#loc_01FE9E,(a6)	| 01FD80
 	bra.w	loc_01F2EA	| 01FD86
 loc_01FD8A:
-	jsr	(sub_004AD0).w	| 01FD8A
+	jsr	(Obj_AimNearestInList).w	| 01FD8A
 	bmi.b	loc_01FDC8	| 01FD8E
 	move.l	a4,0x90(a6)	| 01FD90
 	jsr	(Obj_FaceTarget).w	| 01FD94
@@ -31147,7 +31153,7 @@ loc_01FDC8:
 	jsr	(Obj_AimAtP1).w	| 01FDC8
 	move.l	a4,0x90(a6)	| 01FDCC
 	move.w	#0x3,0x74(a6)	| 01FDD0
-	jsr	(sub_005188).w	| 01FDD6
+	jsr	(Obj_TargetDepthSide).w	| 01FDD6
 	tst.w	d0	| 01FDDA
 	beq.b	loc_01FDE6	| 01FDDC
 	addi.w	#0x22,d0	| 01FDDE
@@ -31178,7 +31184,7 @@ loc_01FE26:
 	move.l	#loc_01FE9E,(a6)	| 01FE34
 	bra.w	loc_01F2EA	| 01FE3A
 loc_01FE3E:
-	jsr	(sub_004AD0).w	| 01FE3E
+	jsr	(Obj_AimNearestInList).w	| 01FE3E
 	bmi.b	loc_01FE7C	| 01FE42
 	move.l	a4,0x90(a6)	| 01FE44
 	jsr	(Obj_FaceTarget).w	| 01FE48
@@ -31198,7 +31204,7 @@ loc_01FE7C:
 	jsr	(Obj_AimAtP1).w	| 01FE7C
 	move.l	a4,0x90(a6)	| 01FE80
 	move.w	#0x3,0x74(a6)	| 01FE84
-	jsr	(sub_005188).w	| 01FE8A
+	jsr	(Obj_TargetDepthSide).w	| 01FE8A
 	tst.w	d0	| 01FE8E
 	beq.b	loc_01FE9A	| 01FE90
 	addi.w	#0x22,d0	| 01FE92
@@ -32329,7 +32335,7 @@ loc_020FCC:
 	bsr.w	Enemy_AddSpeedByLevel	| 020FE6
 	bra.w	loc_02144A	| 020FEA
 loc_020FEE:
-	jsr	(sub_004AD0).w	| 020FEE
+	jsr	(Obj_AimNearestInList).w	| 020FEE
 	bmi.w	loc_01F2EA	| 020FF2
 	move.w	#0x9,0x74(a6)	| 020FF6
 	move.w	#0x19,d0	| 020FFC
@@ -32437,7 +32443,7 @@ loc_021176:
 	bsr.w	Enemy_AddSpeedByLevel	| 0211A6
 	move.l	#loc_0211B0,(a6)	| 0211AA
 loc_0211B0:
-	jsr	(sub_004DC8).w	| 0211B0
+	jsr	(Obj_IsCurrentWave).w	| 0211B0
 	beq.b	loc_0211B8	| 0211B4
 	rts	| 0211B6
 loc_0211B8:
@@ -32618,7 +32624,7 @@ loc_02141C:
 	andi.w	#0x8000,d0	| 021434
 	bne.b	loc_021446	| 021438
 	jsr	(sub_004C42).w	| 02143A
-	jsr	(sub_004EA2).w	| 02143E
+	jsr	(Obj_DropScrollLock).w	| 02143E
 	jmp	(Task_Kill).w	| 021442
 loc_021446:
 	bra.w	loc_01F2EA	| 021446
@@ -32661,7 +32667,7 @@ loc_0214CE:
 	move.l	0x5C(a6),d0	| 0214CE
 	add.l	d0,0x50(a6)	| 0214D2
 	jsr	(Obj_FaceTarget).w	| 0214D6
-	jsr	(sub_004AD0).w	| 0214DA
+	jsr	(Obj_AimNearestInList).w	| 0214DA
 	bmi.b	loc_02152A	| 0214DE
 	move.l	a4,0x90(a6)	| 0214E0
 	jsr	(Obj_TargetInDepth).w	| 0214E4
@@ -32698,7 +32704,7 @@ loc_02154A:
 	cmpi.w	#0x14,0x74(a6)	| 02154A
 	beq.w	loc_01F2EA	| 021550
 	move.w	#0x3,0x74(a6)	| 021554
-	jsr	(sub_005188).w	| 02155A
+	jsr	(Obj_TargetDepthSide).w	| 02155A
 	tst.w	d0	| 02155E
 	beq.w	loc_01F2EA	| 021560
 	addi.w	#0x22,d0	| 021564
@@ -33461,7 +33467,7 @@ loc_02229C:
 	move.l	#loc_021BDE,0xEA(a6)	| 0222A4
 	bra.w	loc_021B62	| 0222AC
 loc_0222B0:
-	jsr	(sub_004DC8).w	| 0222B0
+	jsr	(Obj_IsCurrentWave).w	| 0222B0
 	beq.w	loc_0222BA	| 0222B4
 	rts	| 0222B8
 loc_0222BA:
@@ -33782,7 +33788,7 @@ loc_0227F8:
 	move.l	0xC(a6),(a6)	| 022806
 	bra.w	loc_021B62	| 02280A
 loc_02280E:
-	jsr	(sub_004DC8).w	| 02280E
+	jsr	(Obj_IsCurrentWave).w	| 02280E
 	beq.w	loc_022818	| 022812
 	rts	| 022816
 loc_022818:
@@ -33853,7 +33859,7 @@ loc_022910:
 	jsr	(Range_Above).l	| 022938
 	tst.w	d0	| 02293E
 	beq.w	loc_021B62	| 022940
-	jsr	(sub_004EA2).w	| 022944
+	jsr	(Obj_DropScrollLock).w	| 022944
 	jmp	(Task_Kill).l	| 022948
 loc_02294E:
 	move.w	#0x0,0x74(a6)	| 02294E
@@ -34021,7 +34027,7 @@ loc_022BE6:
 	bra.b	loc_022B84+4	| 022BE6
 	dc.b	0xA0,0x60
 loc_022BEA:
-	jsr	(sub_004DC8).w	| 022BEA
+	jsr	(Obj_IsCurrentWave).w	| 022BEA
 	beq.w	loc_022BF4	| 022BEE
 	rts	| 022BF2
 loc_022BF4:
@@ -34085,7 +34091,7 @@ loc_022CEA:
 	move.l	0xC(a6),(a6)	| 022CF8
 	bra.w	loc_021B62	| 022CFC
 loc_022D00:
-	jsr	(sub_004DC8).w	| 022D00
+	jsr	(Obj_IsCurrentWave).w	| 022D00
 	beq.w	loc_022D0A	| 022D04
 	rts	| 022D08
 loc_022D0A:
@@ -34308,7 +34314,7 @@ sub_022FF0:
 loc_023000:
 	move.w	0x50(a6),d0	| 023000
 	sub.w	0x50(a4),d0	| 023004
-	jsr	(sub_0051A6).l	| 023008
+	jsr	(Math_Abs).l	| 023008
 	moveq	#0x1,d1	| 02300E
 	cmpi.w	#0x30,d0	| 023010
 	bcs.w	loc_023038	| 023014
@@ -35481,7 +35487,7 @@ loc_0244A6:
 	move.l	a4,0x90(a6)	| 0244E2
 	move.w	0x50(a6),d0	| 0244E6
 	sub.w	0x50(a4),d0	| 0244EA
-	jsr	(sub_0051A6).l	| 0244EE
+	jsr	(Math_Abs).l	| 0244EE
 	cmpi.w	#0x78,d0	| 0244F4
 	bhi.w	loc_024520	| 0244F8
 	jsr	(Obj_TargetInDepth).w	| 0244FC
@@ -35624,7 +35630,7 @@ loc_024726:
 	move.l	0xC(a6),(a6)	| 024734
 	bra.w	loc_023822	| 024738
 loc_02473C:
-	jsr	(sub_004DC8).w	| 02473C
+	jsr	(Obj_IsCurrentWave).w	| 02473C
 	beq.w	loc_024746	| 024740
 	rts	| 024744
 loc_024746:
@@ -35704,7 +35710,7 @@ loc_024866:
 	jsr	(Range_Above).l	| 02488E
 	tst.w	d0	| 024894
 	beq.w	loc_023822	| 024896
-	jsr	(sub_004EA2).w	| 02489A
+	jsr	(Obj_DropScrollLock).w	| 02489A
 	jmp	(Task_Kill).w	| 02489E
 	move.l	#0xFFFE0000,0x5C(a6)	| 0248A2
 	jsr	(Obj_AimAtP1).w	| 0248AA
@@ -35760,7 +35766,7 @@ loc_02494C:
 	move.l	0xC(a6),(a6)	| 024982
 	bra.w	loc_023822	| 024986
 loc_02498A:
-	jsr	(sub_004DC8).w	| 02498A
+	jsr	(Obj_IsCurrentWave).w	| 02498A
 	beq.w	loc_024994	| 02498E
 	rts	| 024992
 loc_024994:
@@ -35887,7 +35893,7 @@ sub_024B66:
 	andi.w	#0xFF,0x84(a6)	| 024B86
 	rts	| 024B8C
 loc_024B8E:
-	jsr	(sub_004DC8).w	| 024B8E
+	jsr	(Obj_IsCurrentWave).w	| 024B8E
 	beq.w	loc_024B98	| 024B92
 	rts	| 024B96
 loc_024B98:
@@ -37253,7 +37259,7 @@ loc_026B66:
 	jsr	(Obj_AimAtTarget).w	| 026B7E
 	cmpi.w	#0x50,0xAE(a6)	| 026B82
 	bls.w	loc_026C08	| 026B88
-	jsr	(sub_004AD0).w	| 026B8C
+	jsr	(Obj_AimNearestInList).w	| 026B8C
 	tst.w	d1	| 026B90
 	bmi.w	loc_026BB2	| 026B92
 	move.l	a4,0x90(a6)	| 026B96
@@ -37500,7 +37506,7 @@ loc_026F30:
 	move.l	#0x30000,0x80(a6)	| 026F36
 	move.w	#0x19,0x74(a6)	| 026F3E
 loc_026F44:
-	jsr	(sub_004AD0).w	| 026F44
+	jsr	(Obj_AimNearestInList).w	| 026F44
 	tst.w	d1	| 026F48
 	bmi.b	loc_026F6E	| 026F4A
 	movea.l	0x90(a6),a2	| 026F4C
@@ -37658,7 +37664,7 @@ loc_0271AC:
 	move.l	#loc_0271B2,(a6)	| 0271AC
 loc_0271B2:
 	jsr	(Obj_FaceTarget).w	| 0271B2
-	jsr	(sub_004AD0).w	| 0271B6
+	jsr	(Obj_AimNearestInList).w	| 0271B6
 	bmi.b	loc_0271DE	| 0271BA
 	movea.l	0x90(a6),a2	| 0271BC
 	move.l	a4,0x90(a6)	| 0271C0
@@ -39885,7 +39891,7 @@ loc_029810:
 	move.l	0xC(a6),(a6)	| 029816
 	bra.w	loc_028C9A	| 02981A
 loc_02981E:
-	jsr	(sub_004DC8).w	| 02981E
+	jsr	(Obj_IsCurrentWave).w	| 02981E
 	beq.w	loc_029828	| 029822
 	rts	| 029826
 loc_029828:
@@ -40270,7 +40276,7 @@ dat_029E50:
 	dc.l	loc_030014
 	dc.b	0x00,0x13
 loc_029E56:
-	jsr	(sub_004DC8).w	| 029E56
+	jsr	(Obj_IsCurrentWave).w	| 029E56
 	beq.w	loc_029E60	| 029E5A
 	rts	| 029E5E
 loc_029E60:
@@ -40300,7 +40306,7 @@ loc_029E98:
 	move.l	0xC(a6),(a6)	| 029EC2
 	bra.w	loc_028C9A	| 029EC6
 loc_029ECA:
-	jsr	(sub_004DC8).w	| 029ECA
+	jsr	(Obj_IsCurrentWave).w	| 029ECA
 	beq.w	loc_029ED4	| 029ECE
 	rts	| 029ED2
 loc_029ED4:
@@ -41477,7 +41483,7 @@ loc_02B500:
 	jsr	(sub_004CE8).w	| 02B500
 	move.l	#loc_02B50A,(a6)	| 02B504
 loc_02B50A:
-	jsr	(sub_004DC8).w	| 02B50A
+	jsr	(Obj_IsCurrentWave).w	| 02B50A
 	beq.w	loc_02B516	| 02B50E
 	bra.w	loc_02AC26	| 02B512
 loc_02B516:
@@ -41744,7 +41750,7 @@ loc_02B964:
 	move.l	0xC(a6),(a6)	| 02B972
 	bra.w	loc_02ABFC	| 02B976
 loc_02B97A:
-	jsr	(sub_004DC8).w	| 02B97A
+	jsr	(Obj_IsCurrentWave).w	| 02B97A
 	beq.w	loc_02B984	| 02B97E
 	rts	| 02B982
 loc_02B984:
@@ -41873,7 +41879,7 @@ loc_02BB94:
 	move.l	0xC(a6),(a6)	| 02BBA2
 	bra.w	loc_02ABFC	| 02BBA6
 loc_02BBAA:
-	jsr	(sub_004DC8).w	| 02BBAA
+	jsr	(Obj_IsCurrentWave).w	| 02BBAA
 	beq.w	loc_02BBB4	| 02BBAE
 	rts	| 02BBB2
 loc_02BBB4:
@@ -42435,7 +42441,7 @@ loc_02C48C:
 	move.l	0xC(a6),(a6)	| 02C4A6
 	bra.w	loc_02ABFC	| 02C4AA
 loc_02C4AE:
-	jsr	(sub_004DC8).w	| 02C4AE
+	jsr	(Obj_IsCurrentWave).w	| 02C4AE
 	beq.w	loc_02C4B8	| 02C4B2
 	rts	| 02C4B6
 loc_02C4B8:
@@ -42521,7 +42527,7 @@ loc_02C608:
 	move.l	0xC(a6),(a6)	| 02C616
 	bra.w	loc_02ABFC	| 02C61A
 loc_02C61E:
-	jsr	(sub_004DC8).w	| 02C61E
+	jsr	(Obj_IsCurrentWave).w	| 02C61E
 	beq.w	loc_02C628	| 02C622
 	rts	| 02C626
 loc_02C628:
@@ -42643,7 +42649,7 @@ loc_02C808:
 	jsr	(Range_Above).l	| 02C81E
 	tst.w	d0	| 02C824
 	beq.w	loc_02ABFC	| 02C826
-	jsr	(sub_004EA2).w	| 02C82A
+	jsr	(Obj_DropScrollLock).w	| 02C82A
 	jmp	(Task_Kill).w	| 02C82E
 sub_02C832:
 	move.l	0x5C(a6),d0	| 02C832
@@ -42923,7 +42929,7 @@ sub_02CC0A:
 	bmi.w	loc_02CC52	| 02CC16
 	move.w	0x50(a6),d0	| 02CC1A
 	sub.w	0x50(a4),d0	| 02CC1E
-	jsr	(sub_0051A6).l	| 02CC22
+	jsr	(Math_Abs).l	| 02CC22
 	moveq	#0x5,d1	| 02CC28
 	cmpi.w	#0x10,d0	| 02CC2A
 	bcs.w	loc_02CC52	| 02CC2E
@@ -43090,7 +43096,7 @@ sub_02CE16:
 	bmi.w	loc_02CE54	| 02CE22
 	move.w	0x50(a6),d0	| 02CE26
 	sub.w	0x50(a4),d0	| 02CE2A
-	jsr	(sub_0051A6).l	| 02CE2E
+	jsr	(Math_Abs).l	| 02CE2E
 	moveq	#0x1,d1	| 02CE34
 	cmpi.w	#0x20,d0	| 02CE36
 	bcs.w	loc_02CE54	| 02CE3A
@@ -43239,7 +43245,7 @@ sub_02CFFE:
 	bmi.w	loc_02D046	| 02D00A
 	move.w	0x50(a6),d0	| 02D00E
 	sub.w	0x50(a4),d0	| 02D012
-	jsr	(sub_0051A6).l	| 02D016
+	jsr	(Math_Abs).l	| 02D016
 	moveq	#0x1,d1	| 02D01C
 	cmpi.w	#0x20,d0	| 02D01E
 	bcs.w	loc_02D046	| 02D022
@@ -44752,7 +44758,7 @@ dat_02FF20:
 	dc.b	0x00,0x38,0x1D,0x7C,0x00,0x02,0x00,0x7C,0x3D,0x7C,0xFF,0xFF,0x00,0xBC,0x2C,0xBC
 	dc.l	loc_02FFD2
 loc_02FFD2:
-	move.w	(ram_100B4A-A5_BASE,a5),d0	| 02FFD2
+	move.w	(SCROLL_WAVE-A5_BASE,a5),d0	| 02FFD2
 	cmp.b	0xB8(a6),d0	| 02FFD6
 	bne.b	loc_02FFE0	| 02FFDA
 	clr.w	0xBC(a6)	| 02FFDC
@@ -81074,7 +81080,7 @@ dat_080004:
 	dc.b	0x4C,0x00,0x51,0xA2,0x4C,0x00,0x51,0xA4,0x4C,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x51,0xA1,0x4C,0x00,0x51,0xA3,0x4C,0x00,0x51,0xA5,0x4C,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	sub_0051A6
+	dc.l	Math_Abs
 	dc.b	0x4C,0x00,0x00,0x04,0x00,0x05,0x00,0x00,0x00,0x10,0x51,0xA7,0x4C,0x00,0x51,0xAA
 	dc.b	0x4C,0x00,0x00,0x00,0x00,0x00,0x51,0xAF,0x4C,0x00,0x33,0x2E,0x4C,0x00,0x51,0xA8
 	dc.b	0x4C,0x00,0x51,0xAB,0x4C,0x00,0x51,0xAD,0x4C,0x00,0x51,0xB0,0x4C,0x00,0x33,0x2F

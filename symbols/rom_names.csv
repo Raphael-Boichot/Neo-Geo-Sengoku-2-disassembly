@@ -154,3 +154,9 @@ addr,name,tag,note
 0066EA,Obj_ClampXToCamera,C,"keeps X (d0, 16.16) between CAMERA_X+($100A9C) and CAMERA_X+($100A9E); X twin of Obj_ClampYToCamera"
 00459A,BgLayer_LoadNextPicture,I,"picture number from the list +$74 of layer a1 at index +$54, then BgLayer_LoadPicture (d2 = 0 or $20 by index parity)"
 010D98,Obj_KillIfOffscreen,C,"screen X +$14 outside -$80..$1C0 or Y +$16 outside -$80..$140: Task_Kill, d0 = -1"
+004DC8,Obj_IsCurrentWave,I,"d0 = 0 when the object's wave +$B8 is SCROLL_WAVE, else -1 (entry $004DCC compares d0 instead); 55 calls"
+004AD0,Obj_AimNearestInList,I,"aims at the nearest object of the $FFFF-ended word list at $10E1AA (second entry $004ADC: list $10E186) into +$AC / +$AE and returns it in a4, the distance in d1; empty list: aims at SHADOW_OBJ, d1 = -1"
+0057CE,Collide_AddToListC,I,"adds the object to the ring of 16 words at $10E1AA (index $10DF7C) when bit 0 of +$79 is set, unless +$E8 or +$7A is set"
+005188,Obj_TargetDepthSide,I,"faces the target, then d0 = 0 when it is out of depth range (Obj_TargetInDepth), 1 when the object's Y +$54 is greater than the target's, 2 otherwise"
+0051A6,Math_Abs,C,d0 = absolute value of the word d0
+004EA2,Obj_DropScrollLock,I,"same as the end of Obj_ReleaseScrollLock without the removal: clears +$86; when the object held a scroll lock (+$F8), clears it and decrements SCROLL_LOCKS; at 0 the next wave starts (SCROLL_WAVE + 1, $10DF74 = 1)"

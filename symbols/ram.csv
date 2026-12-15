@@ -1,5 +1,5 @@
 addr,name,tag,note
-100000,GAME_FLAGS,I,bit 3 set by the VS difficulties: player objects then call $005792 (players hit each other); docs/aes.md
+100000,GAME_FLAGS,I,bit 3 set by the VS difficulties: player objects then call $005792 (players hit each other); docs/undocumented.md
 100001,DEBUG_SWITCHES,C,never set by the game (only cleared); bits open the debug tools (docs/undocumented.md; forced runs)
 10008C,USER_CALLS,C,counts calls of the USER entry
 100090,FRAME_ROUTINE,C,the game's frame routine pointer ($008680 in play; MAME RAM dumps)
@@ -65,3 +65,4 @@ addr,name,tag,note
 10FD8F,SOFTDIP_HOW_TO_PLAY,C,"soft DIP list 6: HOW TO PLAY with / without"
 10FD91,SOFTDIP_CONTINUE,C,"soft DIP list 8 (list 7 is the blank NEXT PAGE): CONTINUE without / with"
 10FD92,SOFTDIP_LANGUAGE,C,"soft DIP list 9, European header only: ENGLISH / SPANISH"
+100B4A,SCROLL_WAVE,I,"wave of the area: + 1 each time SCROLL_LOCKS falls to 0 (Obj_ReleaseScrollLock), cleared at $0053A0, compared with the object field +$B8 (Obj_IsCurrentWave)"

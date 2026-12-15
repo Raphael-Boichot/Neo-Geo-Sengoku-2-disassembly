@@ -99,7 +99,7 @@
 	.equ	ram_100B3E,0x100B3E
 	.equ	ram_100B40,0x100B40
 	.equ	ram_100B44,0x100B44
-	.equ	ram_100B4A,0x100B4A
+	.equ	SCROLL_WAVE,0x100B4A
 	.equ	ram_100B4B,0x100B4B
 	.equ	ram_100B50,0x100B50
 	.equ	ram_100B51,0x100B51
