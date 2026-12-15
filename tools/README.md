@@ -10,6 +10,7 @@
 | `check_repo_consistency.py` | figures tagged `<!--f:KEY-->` in the docs against the files, symbol tables, quoted names, links, no SNK file tracked, picture rules (full 320x224 frames, 3 per row at most, none black); `--roundtrip`: `src/` fresh and identical rebuild (`make consistency`). Run before every push by `hooks/pre-push` (enable once: `git config core.hooksPath tools/hooks`) |
 | `merge_shots.py` | merges MAME frames at full size, 3 per row by default, step numbers in the corner (`--nonum` without) |
 | `mame_wwatch.lua` | `WWATCH=addr,...`: every CPU write to those RAM addresses with frame and pc, into `WWATCH_OUT` (loaded by `mame_play.lua`) |
+| `char_sheets.py` | one contact sheet per character code from the viewer snapshots (`docs/characters/sheets/`) |
 | `best_frames.py` | picks the N frames with the most distinct tiles and colours from MAME snapshots, none black, and merges them |
 | `mame_uni40_patch.lua` | Universe BIOS 4.0 Patch Memory driven from a saved state, snapshot of each step (`VAL`, `ADDR`, `STATE`) |
 | `ram_access.py` | every instruction that names work RAM, and a per-address map (`build/ram_access.csv`, `build/ram_map.csv`) |

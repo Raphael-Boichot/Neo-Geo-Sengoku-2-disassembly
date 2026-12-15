@@ -187,6 +187,7 @@ if gallery > 0 then
     if code then
       if a <= code then
         A1:set_value((r < 2 and a > 0) and 1 or 0)
+        if a == code and snaps == 1 and r == 30 then scr:snapshot(string.format("code%02X_sub00.png", code)) end
       else
         B1:set_value((r < 2) and 1 or 0)
         if snaps == 1 and r == 30 then scr:snapshot(string.format("code%02X_sub%02X.png", code, a - code)) end

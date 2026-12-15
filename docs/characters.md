@@ -15,10 +15,11 @@ conversion scripts: a pun, the game's own name is the General (owner, 2026-12-14
 many objects take their code from spawn tables instead, so a code with few or no sites can still be
 common), and how many of them ran in the 16 traced runs.
 
-Contact sheet of every code: [Character_codes.png](Character_codes.png). Per character, every sub-action
-in the viewer (one still frame each, ACT SUB printed on it): `characters/sheets/CODE_Name.png`, so far
-[07 Ninka Monk](characters/sheets/07_Ninka_Monk.png) (`BOT=viewer POKES=100001=10 POKES_AT=300
-VIEW_GALLERY=48 VIEW_CODE=07 VIEW_SNAPS=4 VIEW_STEP=120`, then `tools/merge_shots.py --nonum`).
+Contact sheet of every code: [Character_codes.png](Character_codes.png). Per character, every sub-action in the viewer (one still frame each, ACT SUB printed on it), in
+`characters/sheets/CODE_Name.png`: [02](characters/sheets/02_Claude_Yamamoto.png), [04](characters/sheets/04_Jack_Stone.png), [05](characters/sheets/05_Go_arrow.png), [06](characters/sheets/06_Light_pillar.png), [07](characters/sheets/07_Ninka_Monk.png), [08](characters/sheets/08_Puppet_Warrior.png), [09](characters/sheets/09_Big_fish.png), [0A](characters/sheets/0A_Puppet_Warrior.png), [0B](characters/sheets/0B_Sword_Guard.png), [0C](characters/sheets/0C_Kojiro.png), [0D](characters/sheets/0D_Axeman.png), [0E](characters/sheets/0E_Giant_skull_face.png), [0F](characters/sheets/0F_Skeleton_spearman.png), [10](characters/sheets/10_Kunoichi.png), [11](characters/sheets/11_Mike_Walsh.png), [12](characters/sheets/12_Puppet_Warrior.png), [13](characters/sheets/13_Small_fish.png), [14](characters/sheets/14_Golden_demon.png), [15](characters/sheets/15_Blue_spirit_lantern.png), [16](characters/sheets/16_Crow_Tengu_God.png), [17](characters/sheets/17_Crow_Tengu_God.png), [18](characters/sheets/18_Swarm_of_small_figures.png), [19](characters/sheets/19_Dragon.png), [1A](characters/sheets/1A_Yoshitsune.png), [1B](characters/sheets/1B_Soldier.png), [1D](characters/sheets/1D_Red_lion_dog.png), [1E](characters/sheets/1E_Ghost_in_white.png), [1F](characters/sheets/1F_Claude_Yamamoto.png), [21](characters/sheets/21_Puppet_Warrior.png), [22](characters/sheets/22_Kirimaru.png), [23](characters/sheets/23_Kunoichi.png), [24](characters/sheets/24_Kunoichi.png), [26](characters/sheets/26_Jack_Stone.png), [27](characters/sheets/27_Giant.png), [2A](characters/sheets/2A_General.png), [2B](characters/sheets/2B_Puppet_1.png), [2C](characters/sheets/2C_Puppet_2.png), [2D](characters/sheets/2D_Purple_demon_face.png), [2E](characters/sheets/2E_Green_snake.png), [2F](characters/sheets/2F_Dark_Monarch.png), [31](characters/sheets/31_Hannya_mask.png). Made by one viewer run per code (`BOT=viewer
+POKES=100001=10 POKES_AT=300 VIEW_CODE=CC VIEW_GALLERY=n`, n = first word of the code's table) and
+`tools/char_sheets.py build/play`. The nine Dragon castle codes have no sheet: their table entry does
+not point to a sub-action table (the viewer wraps).
 
 | Code | Name (palette distance) | Picture | Direct sites | Viewer |
 |---|---|---|---|---|
