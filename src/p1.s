@@ -5353,8 +5353,8 @@ tbl_004CA8:
 	dc.b	0x00,0x00,0x00,0x01,0x00,0x01,0x01,0x01,0x00,0x01,0x01,0x01,0x00,0x01,0x01,0x01
 tbl_004CB8:
 	dc.b	0x01,0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-| Obj_SideFromScreen [I] +$84 = $0080 when Obj_ScreenColumn says right of centre (1, 2), 0 on the left (-1, -2), unchanged at the centre
-Obj_SideFromScreen:
+| Obj_HeadToCentre [I] direction +$84 (Obj_SpeedVector angle) = $0080 (left) when Obj_ScreenColumn says right of centre (1, 2), $0000 (right) on the left (-1, -2), unchanged at the centre; ran in area 1 (MAME exec log, 2026-12-15)
+Obj_HeadToCentre:
 	jsr	(Obj_ScreenColumn,pc)	| 004CC8
 	tst.w	d0	| 004CCC
 	beq.b	loc_004CDC	| 004CCE
@@ -5534,7 +5534,8 @@ Obj_SnapDirectionH:
 	move.w	d0,0x84(a6)	| 004E56
 loc_004E5A:
 	rts	| 004E5A
-sub_004E5C:
+| Obj_TurnVertical [I] direction +$84 = $40 with its left / right bit 7 kept (a vertical heading for Obj_SpeedVector); ran in area 1 (MAME exec log, 2026-12-15)
+Obj_TurnVertical:
 	move.w	0x84(a6),d0	| 004E5C
 	andi.w	#0x80,d0	| 004E60
 	ori.w	#0x40,d0	| 004E64
@@ -18475,9 +18476,10 @@ dat_011E1A:
 	dc.b	0x00,0x00
 dat_011E22:
 	dc.b	0x3C,0x3C,0x3B,0x3B,0x3A,0x3A,0x3A,0x3A
-sub_011E2A:
+| Monk_SetDefaults [C] Ninka Monk (code $07): +$72 = $07, hit routine +$EA = Monk_OnHit, depth +$E4 = $10, holds a scroll lock (+$F8), shadow in the air (+$1E), drawn by Obj_Draw
+Monk_SetDefaults:
 	move.w	#0x7,0x72(a6)	| 011E2A
-	move.l	#loc_0130DA,0xEA(a6)	| 011E30
+	move.l	#Monk_OnHit,0xEA(a6)	| 011E30
 	move.b	#0x0,0xE5(a6)	| 011E38
 	move.b	#0x8,0xE6(a6)	| 011E3E
 	move.b	#0x1,0x7C(a6)	| 011E44
@@ -18486,7 +18488,7 @@ sub_011E2A:
 	move.b	#0x1,0xF8(a6)	| 011E58
 	move.b	#0x2,0x1E(a6)	| 011E5E
 	rts	| 011E64
-	bsr.b	sub_011E2A	| 011E66
+	bsr.b	Monk_SetDefaults	| 011E66
 	move.w	#0x2B2B,0x20(a6)	| 011E68
 	move.l	#loc_0127DE,(a6)	| 011E6E
 	move.l	#loc_011E88,0xC(a6)	| 011E74
@@ -18513,7 +18515,7 @@ loc_011ED8:
 	move.l	#loc_012996,0xC(a6)	| 011EE0
 	move.l	#loc_012996,(a6)	| 011EE8
 	bra.w	loc_012996	| 011EEE
-	bsr.w	sub_011E2A	| 011EF2
+	bsr.w	Monk_SetDefaults	| 011EF2
 	move.l	#loc_012D80,(a6)	| 011EF6
 	move.l	#loc_011F08,0xC(a6)	| 011EFC
 	bra.w	loc_012D80	| 011F04
@@ -18535,7 +18537,7 @@ loc_011F46:
 	move.l	#loc_012A14,0xC(a6)	| 011F4E
 	move.l	#loc_012A14,(a6)	| 011F56
 	bra.w	loc_012A14	| 011F5C
-	bsr.w	sub_011E2A	| 011F60
+	bsr.w	Monk_SetDefaults	| 011F60
 	move.w	#0x2B2B,0x20(a6)	| 011F64
 	move.l	#loc_012784,(a6)	| 011F6A
 	move.l	#loc_011F84,0xC(a6)	| 011F70
@@ -18562,42 +18564,42 @@ loc_011FD4:
 	move.l	#loc_012996,0xC(a6)	| 011FDC
 	move.l	#loc_012996,(a6)	| 011FE4
 	bra.w	loc_012996	| 011FEA
-	bsr.w	sub_011E2A	| 011FEE
+	bsr.w	Monk_SetDefaults	| 011FEE
 	move.l	#loc_0127DE,(a6)	| 011FF2
-	move.l	#loc_01229A,0xC(a6)	| 011FF8
+	move.l	#Monk_Think,0xC(a6)	| 011FF8
 loc_012000:
 	move.l	#0x32000,0x80(a6)	| 012000
 	bra.w	loc_0127DE	| 012008
-	bsr.w	sub_011E2A	| 01200C
-	move.l	#loc_01229A,0xC(a6)	| 012010
+	bsr.w	Monk_SetDefaults	| 01200C
+	move.l	#Monk_Think,0xC(a6)	| 012010
 	move.l	#0x38000,0x80(a6)	| 012018
 	move.l	#0x70000,0x64(a6)	| 012020
 	move.l	#0x4000,0x6A(a6)	| 012028
 	bra.w	loc_012838	| 012030
-	bsr.w	sub_011E2A	| 012034
+	bsr.w	Monk_SetDefaults	| 012034
 	move.l	#loc_012D80,(a6)	| 012038
-	move.l	#loc_01229A,0xC(a6)	| 01203E
+	move.l	#Monk_Think,0xC(a6)	| 01203E
 	bra.w	loc_012D80	| 012046
-	bsr.w	sub_011E2A	| 01204A
+	bsr.w	Monk_SetDefaults	| 01204A
 	jsr	(Rand_Byte).w	| 01204E
 	andi.w	#0x1,d0	| 012052
 	move.b	d0,0x22(a6)	| 012056
 	move.l	#loc_012DD6,(a6)	| 01205A
-	move.l	#loc_01229A,0xC(a6)	| 012060
+	move.l	#Monk_Think,0xC(a6)	| 012060
 	bra.w	loc_012DD6	| 012068
-	bsr.w	sub_011E2A	| 01206C
+	bsr.w	Monk_SetDefaults	| 01206C
 	jsr	(Rand_Byte).w	| 012070
 	andi.w	#0x1,d0	| 012074
 	move.b	d0,0x22(a6)	| 012078
 	move.l	#loc_012E3E,(a6)	| 01207C
-	move.l	#loc_01229A,0xC(a6)	| 012082
+	move.l	#Monk_Think,0xC(a6)	| 012082
 	bra.w	loc_012E3E	| 01208A
-	bsr.w	sub_011E2A	| 01208E
+	bsr.w	Monk_SetDefaults	| 01208E
 	jsr	(Rand_Byte).w	| 012092
 	andi.w	#0x1,d0	| 012096
 	move.b	d0,0x22(a6)	| 01209A
 	move.l	#loc_012F58,(a6)	| 01209E
-	move.l	#loc_01229A,0xC(a6)	| 0120A4
+	move.l	#Monk_Think,0xC(a6)	| 0120A4
 	bra.w	loc_012F58	| 0120AC
 	dc.b	0x3D,0x7C
 	dc.l	loc_01004C
@@ -18661,10 +18663,10 @@ loc_01215C:
 	addi.w	#0x23,d0	| 01218C
 	move.w	d0,0x74(a6)	| 012190
 	or.w	0xB0(a6),d1	| 012194
-	bne.w	loc_013096	| 012198
+	bne.w	Monk_FrameAndCollide	| 012198
 	move.l	#loc_0121AC,(a6)	| 01219C
 	move.w	#0x1,0x74(a6)	| 0121A2
-	bra.w	loc_013096	| 0121A8
+	bra.w	Monk_FrameAndCollide	| 0121A8
 loc_0121AC:
 	jsr	(Obj_AimAtP1).w	| 0121AC
 	move.l	a4,0x90(a6)	| 0121B0
@@ -18676,17 +18678,17 @@ loc_0121AC:
 	add.l	d1,0x54(a6)	| 0121CE
 	jsr	(Obj_ClampYToCamera).w	| 0121D2
 	cmpi.w	#0x58,0xAE(a6)	| 0121D6
-	bgt.w	loc_013096	| 0121DC
+	bgt.w	Monk_FrameAndCollide	| 0121DC
 	move.w	#0x11,0x74(a6)	| 0121E0
 	move.l	#loc_0121EC,(a6)	| 0121E6
 loc_0121EC:
 	jsr	(Obj_FaceTarget).w	| 0121EC
 	tst.b	0x79(a6)	| 0121F0
-	bpl.w	loc_013096	| 0121F4
+	bpl.w	Monk_FrameAndCollide	| 0121F4
 	cmpi.w	#0x12,0x74(a6)	| 0121F8
 	beq.b	loc_01220A	| 0121FE
 	move.w	#0x12,0x74(a6)	| 012200
-	bra.w	loc_013096	| 012206
+	bra.w	Monk_FrameAndCollide	| 012206
 loc_01220A:
 	move.l	#loc_012210,(a6)	| 01220A
 loc_012210:
@@ -18711,7 +18713,7 @@ loc_01223A:
 	addi.w	#0x3C,d0	| 01224E
 	move.w	d0,0xB0(a6)	| 012252
 	move.l	#loc_01213A,(a6)	| 012256
-	bra.w	loc_013096	| 01225C
+	bra.w	Monk_FrameAndCollide	| 01225C
 loc_012260:
 	move.w	0x4C(a6),d0	| 012260
 	add.b	d0,0x85(a6)	| 012264
@@ -18727,15 +18729,16 @@ loc_012260:
 	jsr	(Obj_TargetDepthSide).w	| 01228A
 	addi.w	#0x23,d0	| 01228E
 	move.w	d0,0x74(a6)	| 012292
-	bra.w	loc_013096	| 012296
-loc_01229A:
+	bra.w	Monk_FrameAndCollide	| 012296
+| Monk_Think [I] Ninka Monk decision state (23 references): off the right edge it walks in (loc_012AD2), else Monk_AttackChance chooses between attacking the nearest player and the other moves; ran in area 1 (MAME exec log, 2026-12-15)
+Monk_Think:
 	jsr	(Obj_ScreenColumn).w	| 01229A
 	cmpi.b	#0x2,d1	| 01229E
 	bne.b	loc_0122B0	| 0122A2
-	move.l	#loc_01229A,0xC(a6)	| 0122A4
+	move.l	#Monk_Think,0xC(a6)	| 0122A4
 	bra.w	loc_012AD2	| 0122AC
 loc_0122B0:
-	bsr.w	sub_012738	| 0122B0
+	bsr.w	Monk_AttackChance	| 0122B0
 	bmi.b	loc_0122E8	| 0122B4
 	beq.b	loc_0122C4	| 0122B6
 loc_0122B8:
@@ -18745,7 +18748,7 @@ loc_0122C4:
 	move.l	#0x38000,0x80(a6)	| 0122C4
 	move.l	#0x70000,0x64(a6)	| 0122CC
 	move.l	#0x6400,0x6A(a6)	| 0122D4
-	move.l	#loc_01229A,0xC(a6)	| 0122DC
+	move.l	#Monk_Think,0xC(a6)	| 0122DC
 	bra.w	loc_012A94	| 0122E4
 loc_0122E8:
 	jsr	(Obj_AimAtP1).w	| 0122E8
@@ -18766,19 +18769,19 @@ loc_0122E8:
 	add.b	(DIFFICULTY-A5_BASE,a5),d0	| 012322
 	sub.w	d0,0xB6(a6)	| 012326
 	move.l	#loc_012334,(a6)	| 01232A
-	bra.w	loc_013096	| 012330
+	bra.w	Monk_FrameAndCollide	| 012330
 loc_012334:
 	move.w	#0x0,0x74(a6)	| 012334
-	bsr.w	sub_012738	| 01233A
+	bsr.w	Monk_AttackChance	| 01233A
 	bmi.b	loc_012350	| 01233E
 	bne.w	loc_0122B8	| 012340
-	move.l	#loc_01229A,0xC(a6)	| 012344
+	move.l	#Monk_Think,0xC(a6)	| 012344
 	bra.w	loc_012AD2	| 01234C
 loc_012350:
 	jsr	(Obj_ScreenColumn).w	| 012350
 	cmpi.b	#0x2,d1	| 012354
 	bne.b	loc_012366	| 012358
-	move.l	#loc_01229A,0xC(a6)	| 01235A
+	move.l	#Monk_Think,0xC(a6)	| 01235A
 	bra.w	loc_012AD2	| 012362
 loc_012366:
 	jsr	(Obj_AimAtP1).w	| 012366
@@ -18787,7 +18790,7 @@ loc_012366:
 	cmpi.w	#0x5A,0xAE(a6)	| 012372
 	bls.w	loc_0123DA	| 012378
 	subq.w	#0x1,0xB6(a6)	| 01237C
-	bpl.w	loc_013096	| 012380
+	bpl.w	Monk_FrameAndCollide	| 012380
 	jsr	(Rand_Byte).w	| 012384
 	andi.w	#0x1,d0	| 012388
 	beq.b	loc_0123B4	| 01238C
@@ -18818,20 +18821,20 @@ loc_0123E2:
 	move.l	a4,0x90(a6)	| 012410
 	move.w	0xAC(a6),0x84(a6)	| 012414
 	jsr	(Obj_SnapDirectionH).w	| 01241A
-	jsr	(Obj_SideFromScreen).w	| 01241E
+	jsr	(Obj_HeadToCentre).w	| 01241E
 	jsr	(Obj_SpeedVector).w	| 012422
 	move.l	d0,0x5C(a6)	| 012426
 	move.l	d1,0x60(a6)	| 01242A
 	jsr	(Obj_FaceTarget).w	| 01242E
 	clr.b	0xBC(a6)	| 012432
 	move.b	#0x1,0xBD(a6)	| 012436
-	bra.w	loc_013096	| 01243C
+	bra.w	Monk_FrameAndCollide	| 01243C
 loc_012440:
 	jsr	(Obj_AimAtP1).w	| 012440
 	move.l	a4,0x90(a6)	| 012444
 	cmpi.w	#0x28,0xAE(a6)	| 012448
 	bgt.b	loc_01245C	| 01244E
-	move.l	#loc_01229A,0xC(a6)	| 012450
+	move.l	#Monk_Think,0xC(a6)	| 012450
 	bra.w	loc_012AD2	| 012458
 loc_01245C:
 	cmpi.w	#0x46,0xAE(a6)	| 01245C
@@ -18858,20 +18861,20 @@ loc_012498:
 	beq.w	loc_0128FA	| 0124BA
 	bra.w	loc_012908	| 0124BE
 loc_0124C2:
-	move.l	#loc_01229A,0xC(a6)	| 0124C2
+	move.l	#Monk_Think,0xC(a6)	| 0124C2
 	move.l	#0x30000,0x80(a6)	| 0124CA
 	move.l	#0x50000,0x64(a6)	| 0124D2
 	move.l	#loc_004800,0x6A(a6)	| 0124DA
 	bra.w	loc_012A94	| 0124E2
 loc_0124E6:
-	move.l	#loc_01229A,0xC(a6)	| 0124E6
+	move.l	#Monk_Think,0xC(a6)	| 0124E6
 	move.l	#0x40000,0x80(a6)	| 0124EE
 	move.l	#0x50000,0x64(a6)	| 0124F6
 	move.l	#0x4000,0x6A(a6)	| 0124FE
 	bra.w	loc_012BA0	| 012506
 loc_01250A:
-	move.l	#loc_01229A,(a6)	| 01250A
-	bra.w	loc_013096	| 012510
+	move.l	#Monk_Think,(a6)	| 01250A
+	bra.w	Monk_FrameAndCollide	| 012510
 loc_012514:
 	move.l	#loc_012520,0xC(a6)	| 012514
 	bra.w	loc_01303E	| 01251C
@@ -18879,7 +18882,7 @@ loc_012520:
 	move.l	#0x30000,0x80(a6)	| 012520
 	move.l	#0x80000,0x64(a6)	| 012528
 	move.l	#loc_007400,0x6A(a6)	| 012530
-	move.l	#loc_01229A,0xC(a6)	| 012538
+	move.l	#Monk_Think,0xC(a6)	| 012538
 	bra.w	loc_012BAE	| 012540
 loc_012544:
 	move.l	#0x36000,0x80(a6)	| 012544
@@ -18901,10 +18904,10 @@ loc_01257A:
 	move.l	#loc_01259E,0xC(a6)	| 012592
 	bra.w	loc_01303E	| 01259A
 loc_01259E:
-	move.l	#loc_01229A,0xC(a6)	| 01259E
+	move.l	#Monk_Think,0xC(a6)	| 01259E
 	bra.w	loc_012BA0	| 0125A6
 loc_0125AA:
-	move.l	#loc_01229A,0xC(a6)	| 0125AA
+	move.l	#Monk_Think,0xC(a6)	| 0125AA
 	bra.w	loc_012AD2	| 0125B2
 loc_0125B6:
 	cmpi.w	#0x82,0xAE(a6)	| 0125B6
@@ -18933,14 +18936,14 @@ loc_012600:
 	beq.w	loc_0128FA	| 012610
 	bra.w	loc_012908	| 012614
 loc_012618:
-	move.l	#loc_01229A,0xC(a6)	| 012618
+	move.l	#Monk_Think,0xC(a6)	| 012618
 	move.l	#0x20000,0x80(a6)	| 012620
 	move.l	#0x60000,0x64(a6)	| 012628
 	move.l	#loc_005800,0x6A(a6)	| 012630
 	bra.w	loc_012A94	| 012638
 loc_01263C:
-	move.l	#loc_01229A,(a6)	| 01263C
-	bra.w	loc_013096	| 012642
+	move.l	#Monk_Think,(a6)	| 01263C
+	bra.w	Monk_FrameAndCollide	| 012642
 loc_012646:
 	jsr	(Rand_Byte).w	| 012646
 	andi.w	#0x1,d0	| 01264A
@@ -18963,13 +18966,13 @@ loc_0126A0:
 	move.l	a4,0x90(a6)	| 0126A4
 	move.w	0xAC(a6),0x84(a6)	| 0126A8
 	jsr	(Obj_SnapDirectionH).w	| 0126AE
-	jsr	(Obj_SideFromScreen).w	| 0126B2
+	jsr	(Obj_HeadToCentre).w	| 0126B2
 	jsr	(Obj_SpeedVector).w	| 0126B6
 	move.l	d0,0x5C(a6)	| 0126BA
 	move.l	d1,0x60(a6)	| 0126BE
 	jsr	(Obj_FaceTarget).w	| 0126C2
 	move.l	#loc_012BE4,(a6)	| 0126C6
-	bra.w	loc_013096	| 0126CC
+	bra.w	Monk_FrameAndCollide	| 0126CC
 loc_0126D0:
 	clr.b	0x71(a6)	| 0126D0
 	move.l	#loc_0126EC,0xC(a6)	| 0126D4
@@ -18991,12 +18994,13 @@ loc_0126EC:
 	move.l	#loc_012722,0xC(a6)	| 012716
 	bra.w	loc_0128FA	| 01271E
 loc_012722:
-	move.l	#loc_01229A,0xC(a6)	| 012722
+	move.l	#Monk_Think,0xC(a6)	| 012722
 	bra.w	loc_012908	| 01272A
 loc_01272E:
-	move.l	#loc_01229A,(a6)	| 01272E
-	bra.w	loc_013096	| 012734
-sub_012738:
+	move.l	#Monk_Think,(a6)	| 01272E
+	bra.w	Monk_FrameAndCollide	| 012734
+| Monk_AttackChance [I] d0 = random 0-15 + DIFFICULTY + 2 x AREA; at 11 or less -1; else aims at the nearest object of the list (Obj_AimNearestInList): -1 out of depth, 0 when it is busy (+$94 set, or status +$F0 3 or above 6), 1 to attack; ran in area 1 (MAME exec log, 2026-12-15)
+Monk_AttackChance:
 	jsr	(Rand_Byte).w	| 012738
 	andi.w	#0xF,d0	| 01273C
 	add.b	(DIFFICULTY-A5_BASE,a5),d0	| 012740
@@ -19047,9 +19051,9 @@ loc_0127C0:
 	add.l	d0,0x50(a6)	| 0127C8
 	jsr	(Obj_ScreenColumn).w	| 0127CC
 	tst.w	d1	| 0127D0
-	bne.w	loc_0130BC	| 0127D2
+	bne.w	Monk_FrameNoCollide	| 0127D2
 	move.l	0xC(a6),(a6)	| 0127D6
-	bra.w	loc_0130BC	| 0127DA
+	bra.w	Monk_FrameNoCollide	| 0127DA
 loc_0127DE:
 	jsr	(Obj_IsCurrentWave).w	| 0127DE
 	beq.b	loc_0127E6	| 0127E2
@@ -19074,9 +19078,9 @@ loc_01281A:
 	add.l	d0,0x50(a6)	| 012822
 	jsr	(Obj_ScreenColumn).w	| 012826
 	tst.w	d1	| 01282A
-	bne.w	loc_0130BC	| 01282C
+	bne.w	Monk_FrameNoCollide	| 01282C
 	move.l	0xC(a6),(a6)	| 012830
-	bra.w	loc_0130BC	| 012834
+	bra.w	Monk_FrameNoCollide	| 012834
 loc_012838:
 	jsr	(Obj_IsCurrentWave).w	| 012838
 	beq.b	loc_012840	| 01283C
@@ -19098,7 +19102,7 @@ loc_01285E:
 	clr.b	0xBD(a6)	| 012872
 	bra.w	loc_012BE4	| 012876
 loc_01287A:
-	bsr.w	sub_012738	| 01287A
+	bsr.w	Monk_AttackChance	| 01287A
 	beq.w	loc_0122C4	| 01287E
 	bpl.w	loc_0122B8	| 012882
 loc_012886:
@@ -19108,11 +19112,11 @@ loc_012886:
 	move.w	0xAE(a6),d0	| 012894
 	cmp.w	0xBC(a6),d0	| 012898
 	bgt.b	loc_0128B0	| 01289C
-	jsr	(sub_004E5C).w	| 01289E
+	jsr	(Obj_TurnVertical).w	| 01289E
 	jsr	(Obj_TargetInDepth).w	| 0128A2
 	bmi.b	loc_0128B0	| 0128A6
 	move.l	0xC(a6),(a6)	| 0128A8
-	bra.w	loc_013096	| 0128AC
+	bra.w	Monk_FrameAndCollide	| 0128AC
 loc_0128B0:
 	jsr	(Obj_SpeedVector).w	| 0128B0
 	move.l	d0,0x5C(a6)	| 0128B4
@@ -19129,7 +19133,7 @@ loc_0128D4:
 	move.l	0x60(a6),d0	| 0128DC
 	add.l	d0,0x54(a6)	| 0128E0
 	jsr	(Obj_ClampYToCamera).w	| 0128E4
-	bra.w	loc_013096	| 0128E8
+	bra.w	Monk_FrameAndCollide	| 0128E8
 loc_0128EC:
 	move.w	#0xD,0x74(a6)	| 0128EC
 	move.b	#0x8,0xE5(a6)	| 0128F2
@@ -19146,12 +19150,12 @@ loc_012914:
 	clr.b	0x40(a6)	| 01291A
 	jsr	(Obj_FaceTarget).w	| 01291E
 	move.l	#loc_01292C,(a6)	| 012922
-	bra.w	loc_013096	| 012928
+	bra.w	Monk_FrameAndCollide	| 012928
 loc_01292C:
 	tst.b	0x79(a6)	| 01292C
-	bpl.w	loc_013096	| 012930
+	bpl.w	Monk_FrameAndCollide	| 012930
 	move.l	0xC(a6),(a6)	| 012934
-	bra.w	loc_013096	| 012938
+	bra.w	Monk_FrameAndCollide	| 012938
 loc_01293C:
 	jsr	(Obj_AimAtP1).w	| 01293C
 	move.l	a4,0x90(a6)	| 012940
@@ -19165,7 +19169,7 @@ loc_01293C:
 	cmp.w	0xBC(a6),d0	| 012964
 	bls.b	loc_012972	| 012968
 	move.l	0xC(a6),(a6)	| 01296A
-	bra.w	loc_013096	| 01296E
+	bra.w	Monk_FrameAndCollide	| 01296E
 loc_012972:
 	jsr	(Obj_SpeedVector).w	| 012972
 	move.l	d0,0x5C(a6)	| 012976
@@ -19175,7 +19179,7 @@ loc_012972:
 	move.l	0x60(a6),d0	| 012986
 	add.l	d0,0x54(a6)	| 01298A
 	jsr	(Obj_ClampYToCamera).w	| 01298E
-	bra.w	loc_013096	| 012992
+	bra.w	Monk_FrameAndCollide	| 012992
 loc_012996:
 	move.w	#0x1,0x74(a6)	| 012996
 	clr.w	0xB0(a6)	| 01299C
@@ -19209,7 +19213,7 @@ loc_0129F4:
 	addq.w	#0x1,0xB0(a6)	| 012A04
 	jsr	(Obj_ClampYToCamera).w	| 012A08
 	jsr	(Obj_FaceMoveDirection).w	| 012A0C
-	bra.w	loc_013096	| 012A10
+	bra.w	Monk_FrameAndCollide	| 012A10
 loc_012A14:
 	move.w	#0x1,0x74(a6)	| 012A14
 	clr.w	0xB0(a6)	| 012A1A
@@ -19223,7 +19227,7 @@ loc_012A24:
 	move.w	0xAC(a6),0x84(a6)	| 012A36
 	jsr	(Obj_TargetInDepth).w	| 012A3C
 	bpl.b	loc_012A48	| 012A40
-	jsr	(sub_004E5C).w	| 012A42
+	jsr	(Obj_TurnVertical).w	| 012A42
 	bra.b	loc_012A52	| 012A46
 loc_012A48:
 	jsr	(Obj_SnapDirectionH).w	| 012A48
@@ -19247,7 +19251,7 @@ loc_012A78:
 	add.l	d0,0x54(a6)	| 012A84
 	addq.w	#0x1,0xB0(a6)	| 012A88
 	jsr	(Obj_ClampYToCamera).w	| 012A8C
-	bra.w	loc_013096	| 012A90
+	bra.w	Monk_FrameAndCollide	| 012A90
 loc_012A94:
 	clr.b	0xBC(a6)	| 012A94
 	clr.b	0xBD(a6)	| 012A98
@@ -19257,13 +19261,13 @@ loc_012A9C:
 	move.w	0xAC(a6),0x84(a6)	| 012AA4
 	addi.b	#0x80,0x85(a6)	| 012AAA
 	jsr	(Obj_SnapDirectionH).w	| 012AB0
-	jsr	(Obj_SideFromScreen).w	| 012AB4
+	jsr	(Obj_HeadToCentre).w	| 012AB4
 	jsr	(Obj_SpeedVector).w	| 012AB8
 	move.l	d0,0x5C(a6)	| 012ABC
 	move.l	d1,0x60(a6)	| 012AC0
 	jsr	(Obj_FaceTarget).w	| 012AC4
 	move.l	#loc_012BE4,(a6)	| 012AC8
-	bra.w	loc_013096	| 012ACE
+	bra.w	Monk_FrameAndCollide	| 012ACE
 loc_012AD2:
 	jsr	(Obj_ScreenColumn).w	| 012AD2
 	cmpi.b	#0x2,d1	| 012AD6
@@ -19273,7 +19277,7 @@ loc_012AD2:
 	move.l	#loc_012AEC,(a6)	| 012AE6
 loc_012AEC:
 	tst.b	0x79(a6)	| 012AEC
-	bpl.w	loc_013096	| 012AF0
+	bpl.w	Monk_FrameAndCollide	| 012AF0
 	move.b	#0x53,0x20(a6)	| 012AF4
 	move.w	#0x19,0x72(a6)	| 012AFA
 	move.w	#0xF,0x74(a6)	| 012B00
@@ -19288,7 +19292,7 @@ loc_012B26:
 	jsr	(Anim_SetAction).w	| 012B26
 loc_012B2A:
 	tst.b	0x79(a6)	| 012B2A
-	bpl.w	loc_0130BC	| 012B2E
+	bpl.w	Monk_FrameNoCollide	| 012B2E
 loc_012B32:
 	moveq	#0x1E,d1	| 012B32
 	jsr	(Rand_Byte).w	| 012B34
@@ -19311,12 +19315,12 @@ loc_012B42:
 	move.l	#loc_012B7E,(a6)	| 012B78
 loc_012B7E:
 	tst.b	0x79(a6)	| 012B7E
-	bpl.w	loc_0130BC	| 012B82
+	bpl.w	Monk_FrameNoCollide	| 012B82
 	move.w	#0x7,0x72(a6)	| 012B86
 	move.w	#0x0,0x74(a6)	| 012B8C
 	move.b	0x21(a6),0x20(a6)	| 012B92
 	move.l	0xC(a6),(a6)	| 012B98
-	bra.w	loc_0130BC	| 012B9C
+	bra.w	Monk_FrameNoCollide	| 012B9C
 loc_012BA0:
 	move.b	#0x1,0xBC(a6)	| 012BA0
 	clr.b	0xBD(a6)	| 012BA6
@@ -19327,13 +19331,13 @@ loc_012BAE:
 	move.w	0xAC(a6),0x84(a6)	| 012BB6
 	addi.b	#0x80,0x85(a6)	| 012BBC
 	jsr	(Obj_SnapDirectionH).w	| 012BC2
-	jsr	(Obj_SideFromScreen).w	| 012BC6
+	jsr	(Obj_HeadToCentre).w	| 012BC6
 	jsr	(Obj_SpeedVector).w	| 012BCA
 	move.l	d0,0x5C(a6)	| 012BCE
 	move.l	d1,0x60(a6)	| 012BD2
 	jsr	(Obj_FaceTarget).w	| 012BD6
 	move.l	#loc_012C8C,(a6)	| 012BDA
-	bra.w	loc_013096	| 012BE0
+	bra.w	Monk_FrameAndCollide	| 012BE0
 loc_012BE4:
 	move.w	#0x9,0x74(a6)	| 012BE4
 	move.b	#0x0,0xE5(a6)	| 012BEA
@@ -19341,7 +19345,7 @@ loc_012BE4:
 	move.l	#loc_012BFA,(a6)	| 012BF4
 loc_012BFA:
 	tst.b	0x79(a6)	| 012BFA
-	bpl.w	loc_013096	| 012BFE
+	bpl.w	Monk_FrameAndCollide	| 012BFE
 	move.w	#0x6,0x74(a6)	| 012C02
 	tst.b	0xBC(a6)	| 012C08
 	bne.b	loc_012C26	| 012C0C
@@ -19380,14 +19384,14 @@ loc_012C7E:
 	bpl.b	loc_012C88	| 012C82
 	move.l	0xC(a6),(a6)	| 012C84
 loc_012C88:
-	bra.w	loc_013096	| 012C88
+	bra.w	Monk_FrameAndCollide	| 012C88
 loc_012C8C:
 	move.w	#0x18,0x74(a6)	| 012C8C
 	clr.b	0x40(a6)	| 012C92
 	move.l	#loc_012C9C,(a6)	| 012C96
 loc_012C9C:
 	tst.b	0x79(a6)	| 012C9C
-	bpl.w	loc_013096	| 012CA0
+	bpl.w	Monk_FrameAndCollide	| 012CA0
 	move.w	#0x19,0x74(a6)	| 012CA4
 	move.l	#loc_012CB0,(a6)	| 012CAA
 loc_012CB0:
@@ -19406,7 +19410,7 @@ loc_012CDA:
 	bpl.b	loc_012CE4	| 012CDE
 	move.l	0xC(a6),(a6)	| 012CE0
 loc_012CE4:
-	bra.w	loc_013096	| 012CE4
+	bra.w	Monk_FrameAndCollide	| 012CE4
 loc_012CE8:
 	move.w	#0xE,0x74(a6)	| 012CE8
 	move.b	#0x8,0xE5(a6)	| 012CEE
@@ -19417,7 +19421,7 @@ loc_012CE8:
 loc_012D0E:
 	jsr	(Obj_FaceTarget).w	| 012D0E
 	tst.b	0x79(a6)	| 012D12
-	bpl.w	loc_013096	| 012D16
+	bpl.w	Monk_FrameAndCollide	| 012D16
 	move.w	#0xF,0x74(a6)	| 012D1A
 	move.l	#loc_012D26,(a6)	| 012D20
 loc_012D26:
@@ -19434,15 +19438,15 @@ loc_012D44:
 	move.l	#loc_012D58,(a6)	| 012D52
 loc_012D58:
 	jsr	(Obj_ApplyGravity).w	| 012D58
-	bne.w	loc_013096	| 012D5C
+	bne.w	Monk_FrameAndCollide	| 012D5C
 	move.w	#0xB,0x74(a6)	| 012D60
 	clr.b	0x79(a6)	| 012D66
 	move.l	#loc_012D70,(a6)	| 012D6A
 loc_012D70:
 	tst.b	0x79(a6)	| 012D70
-	bpl.w	loc_013096	| 012D74
+	bpl.w	Monk_FrameAndCollide	| 012D74
 	move.l	0xC(a6),(a6)	| 012D78
-	bra.w	loc_013096	| 012D7C
+	bra.w	Monk_FrameAndCollide	| 012D7C
 loc_012D80:
 	jsr	(Obj_IsCurrentWave).w	| 012D80
 	beq.b	loc_012D88	| 012D84
@@ -19461,22 +19465,22 @@ loc_012D98:
 	move.l	#loc_012DB4,(a6)	| 012DAE
 loc_012DB4:
 	tst.b	0x79(a6)	| 012DB4
-	bpl.w	loc_0130BC	| 012DB8
+	bpl.w	Monk_FrameNoCollide	| 012DB8
 	move.w	#0x7,0x72(a6)	| 012DBC
 	move.w	#0x0,0x74(a6)	| 012DC2
 	move.b	0x21(a6),0x20(a6)	| 012DC8
 	move.l	0xC(a6),(a6)	| 012DCE
-	bra.w	loc_0130BC	| 012DD2
+	bra.w	Monk_FrameNoCollide	| 012DD2
 loc_012DD6:
 	move.w	#0x2,0x74(a6)	| 012DD6
 	jsr	(Obj_IsCurrentWave).w	| 012DDC
-	bne.w	loc_0130BC	| 012DE0
+	bne.w	Monk_FrameNoCollide	| 012DE0
 	jsr	(Obj_TakeScrollLock).w	| 012DE4
 	move.b	0xBA(a6),0xB1(a6)	| 012DE8
 	move.l	#loc_012DF4,(a6)	| 012DEE
 loc_012DF4:
 	subq.w	#0x1,0xB0(a6)	| 012DF4
-	bpl.w	loc_0130BC	| 012DF8
+	bpl.w	Monk_FrameNoCollide	| 012DF8
 	move.l	#loc_012E02,(a6)	| 012DFC
 loc_012E02:
 	move.w	#0x7,0x74(a6)	| 012E02
@@ -19484,7 +19488,7 @@ loc_012E02:
 	move.l	#loc_012E12,(a6)	| 012E0C
 loc_012E12:
 	bclr.b	#0x3,0x79(a6)	| 012E12
-	beq.w	loc_0130BC	| 012E18
+	beq.w	Monk_FrameNoCollide	| 012E18
 	move.w	#0x3500,d0	| 012E1C
 	lea.l	(loc_012FB8,pc),a0	| 012E20
 	jsr	(Task_Spawn).w	| 012E24
@@ -19492,8 +19496,8 @@ loc_012E12:
 	move.l	#loc_012E32,(a6)	| 012E2C
 loc_012E32:
 	tst.b	0x79(a6)	| 012E32
-	bpl.w	loc_0130BC	| 012E36
-	bra.w	loc_01229A	| 012E3A
+	bpl.w	Monk_FrameNoCollide	| 012E36
+	bra.w	Monk_Think	| 012E3A
 loc_012E3E:
 	jsr	(Obj_IsCurrentWave).w	| 012E3E
 	beq.b	loc_012E46	| 012E42
@@ -19521,19 +19525,19 @@ loc_012E74:
 	move.l	#loc_012E92,(a6)	| 012E8C
 loc_012E92:
 	jsr	(Obj_ApplyGravity).w	| 012E92
-	bne.w	loc_0130BC	| 012E96
+	bne.w	Monk_FrameNoCollide	| 012E96
 	move.w	#0x2D,0x74(a6)	| 012E9A
 	clr.b	0x79(a6)	| 012EA0
 	move.l	#loc_012EAA,(a6)	| 012EA4
 loc_012EAA:
 	tst.b	0x79(a6)	| 012EAA
-	bpl.w	loc_0130BC	| 012EAE
+	bpl.w	Monk_FrameNoCollide	| 012EAE
 	move.w	#0x2C,0x74(a6)	| 012EB2
 	clr.b	0x79(a6)	| 012EB8
 	move.l	#loc_012EC2,(a6)	| 012EBC
 loc_012EC2:
 	tst.b	0x79(a6)	| 012EC2
-	bpl.w	loc_0130BC	| 012EC6
+	bpl.w	Monk_FrameNoCollide	| 012EC6
 	move.w	#0x2E,0x74(a6)	| 012ECA
 	move.l	#0x10000,0x60(a6)	| 012ED0
 	move.l	#0x80000,0x64(a6)	| 012ED8
@@ -19561,13 +19565,13 @@ loc_012F14:
 	move.l	a6,0x94(a1)	| 012F34
 loc_012F38:
 	jsr	(Obj_ApplyGravity).w	| 012F38
-	bne.w	loc_0130BC	| 012F3C
+	bne.w	Monk_FrameNoCollide	| 012F3C
 	move.w	#0x5,0x74(a6)	| 012F40
 	move.l	#loc_012F4C,(a6)	| 012F46
 loc_012F4C:
 	tst.b	0x79(a6)	| 012F4C
-	bpl.w	loc_0130BC	| 012F50
-	bra.w	loc_01229A	| 012F54
+	bpl.w	Monk_FrameNoCollide	| 012F50
+	bra.w	Monk_Think	| 012F54
 loc_012F58:
 	jsr	(Obj_IsCurrentWave).w	| 012F58
 	beq.b	loc_012F60	| 012F5C
@@ -19600,7 +19604,7 @@ loc_012FAA:
 	beq.b	loc_012FB4	| 012FB0
 	rts	| 012FB2
 loc_012FB4:
-	bra.w	loc_0130BC	| 012FB4
+	bra.w	Monk_FrameNoCollide	| 012FB4
 loc_012FB8:
 	move.w	#0x78,d0	| 012FB8
 	jsr	(Sound_PlayPanned).w	| 012FBC
@@ -19628,7 +19632,7 @@ loc_013020:
 	move.l	0x5C(a6),d0	| 01302A
 	add.l	d0,0x50(a6)	| 01302E
 	jsr	(Obj_ApplyGravity).w	| 013032
-	bra.w	loc_0130BC	| 013036
+	bra.w	Monk_FrameNoCollide	| 013036
 loc_01303A:
 	jmp	(Task_Kill).w	| 01303A
 loc_01303E:
@@ -19653,11 +19657,12 @@ loc_01307C:
 	clr.b	0x7A(a6)	| 01307C
 	andi.b	#0x7F,0x79(a6)	| 013080
 	subq.w	#0x1,0xB0(a6)	| 013086
-	bne.w	loc_013096	| 01308A
+	bne.w	Monk_FrameAndCollide	| 01308A
 loc_01308E:
 	move.l	0xC(a6),(a6)	| 01308E
-	bra.w	loc_013096	| 013092
-loc_013096:
+	bra.w	Monk_FrameAndCollide	| 013092
+| Monk_FrameAndCollide [C] end of a Ninka Monk state: Anim_SetAction, Obj_SetShrink, Anim_FrameOfAction, Obj_UpdateScreenPos, both collision lists, DrawList_Add (37 references)
+Monk_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 013096
 	jsr	(Obj_SetShrink).w	| 01309A
 	jsr	(Anim_FrameOfAction).w	| 01309E
@@ -19667,7 +19672,8 @@ loc_013096:
 	jsr	(Collide_AddToListB).w	| 0130B0
 	jsr	(Collide_AddToListA).w	| 0130B4
 	jmp	(DrawList_Add).w	| 0130B8
-loc_0130BC:
+| Monk_FrameNoCollide [C] as Monk_FrameAndCollide without the collision lists (29 references)
+Monk_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 0130BC
 	jsr	(Obj_SetShrink).w	| 0130C0
 	jsr	(Anim_FrameOfAction).w	| 0130C4
@@ -19675,7 +19681,8 @@ loc_0130BC:
 	jsr	(Obj_UpdateScreenPos).w	| 0130CC
 	move.w	0x54(a6),0xA(a6)	| 0130D0
 	jmp	(DrawList_Add).w	| 0130D6
-loc_0130DA:
+| Monk_OnHit [I] Ninka Monk hit routine (+$EA): Obj_PackStatus, reaction by the hit bits of +$E8 (bit 5, bit 7), sound $26, one of two hit actions at random; ran in area 1 (MAME exec log, 2026-12-15)
+Monk_OnHit:
 	clr.b	0x40(a6)	| 0130DA
 	jsr	(Obj_PackStatus).w	| 0130DE
 	movea.l	0xA8(a6),a0	| 0130E2
@@ -19689,7 +19696,7 @@ loc_0130DA:
 	move.w	#0x26,d0	| 013102
 	jsr	(Sound_PlayPanned).w	| 013106
 	move.b	0xE8(a6),d0	| 01310A
-	move.l	#loc_0130DA,0xEA(a6)	| 01310E
+	move.l	#Monk_OnHit,0xEA(a6)	| 01310E
 	move.l	#0x1C0013,d1	| 013116
 	andi.w	#0x40,d0	| 01311C
 	beq.w	loc_01312A	| 013120
@@ -19762,12 +19769,12 @@ loc_013202:
 loc_013224:
 	move.b	d0,0x20(a6)	| 013224
 	subq.w	#0x1,0xB0(a6)	| 013228
-	bne.w	loc_0130BC	| 01322C
+	bne.w	Monk_FrameNoCollide	| 01322C
 	move.b	0x21(a6),0x20(a6)	| 013230
 	move.l	#loc_01323C,(a6)	| 013236
 loc_01323C:
 	jsr	(Obj_ApplyGravity).w	| 01323C
-	bne.w	loc_0130BC	| 013240
+	bne.w	Monk_FrameNoCollide	| 013240
 	tst.w	0x86(a6)	| 013244
 	beq.w	loc_013454	| 013248
 	bra.w	loc_013576	| 01324C
@@ -19779,7 +19786,7 @@ loc_013250:
 loc_01325E:
 	move.b	d0,0x20(a6)	| 01325E
 	eori.w	#0x1,0xB0(a6)	| 013262
-	bra.w	loc_0130BC	| 013268
+	bra.w	Monk_FrameNoCollide	| 013268
 loc_01326C:
 	move.w	#0x8,0xB0(a6)	| 01326C
 	move.l	#0x40000,0x64(a6)	| 013272
@@ -19848,7 +19855,7 @@ loc_01334A:
 	move.b	0x21(a6),d0	| 01335C
 loc_013360:
 	move.b	d0,0x20(a6)	| 013360
-	bra.w	loc_0130BC	| 013364
+	bra.w	Monk_FrameNoCollide	| 013364
 loc_013368:
 	jsr	(Obj_ApplyGravity).w	| 013368
 	bne.b	loc_0133A8	| 01336C
@@ -19864,18 +19871,18 @@ loc_013386:
 	move.l	d0,0x5C(a6)	| 013392
 	tst.b	0x79(a6)	| 013396
 	bpl.b	loc_0133A8	| 01339A
-	move.l	#loc_0130DA,0xEA(a6)	| 01339C
+	move.l	#Monk_OnHit,0xEA(a6)	| 01339C
 	bra.w	loc_013576	| 0133A4
 loc_0133A8:
 	move.l	0x5C(a6),d0	| 0133A8
 	add.l	d0,0x50(a6)	| 0133AC
 	move.b	0x21(a6),0x20(a6)	| 0133B0
-	bra.w	loc_013096	| 0133B6
+	bra.w	Monk_FrameAndCollide	| 0133B6
 loc_0133BA:
 	jsr	(Obj_PackStatus).w	| 0133BA
 	move.b	0x21(a6),0x20(a6)	| 0133BE
 	move.w	#0x21,0x74(a6)	| 0133C4
-	move.l	#loc_0130DA,0xEA(a6)	| 0133CA
+	move.l	#Monk_OnHit,0xEA(a6)	| 0133CA
 	clr.b	0xE8(a6)	| 0133D2
 	subq.w	#0x1,0x86(a6)	| 0133D6
 	move.w	#0x1E,0xB0(a6)	| 0133DA
@@ -19910,7 +19917,7 @@ loc_01343E:
 	beq.w	loc_013454	| 013448
 	bra.w	loc_013576	| 01344C
 loc_013450:
-	bra.w	loc_0130BC	| 013450
+	bra.w	Monk_FrameNoCollide	| 013450
 loc_013454:
 	move.w	#0x25,d0	| 013454
 	jsr	(Sound_PlayPanned).w	| 013458
@@ -19985,19 +19992,19 @@ loc_01356A:
 	bra.w	loc_01349C	| 013572
 loc_013576:
 	move.b	0x21(a6),0x20(a6)	| 013576
-	move.l	#loc_0130DA,0xEA(a6)	| 01357C
+	move.l	#Monk_OnHit,0xEA(a6)	| 01357C
 	move.w	#0x26,0x74(a6)	| 013584
 	move.l	#loc_013594,(a6)	| 01358A
 	clr.b	0x79(a6)	| 013590
 loc_013594:
 	tst.b	0x79(a6)	| 013594
-	bne.w	loc_0130BC	| 013598
+	bne.w	Monk_FrameNoCollide	| 013598
 	clr.b	0xE8(a6)	| 01359C
 	move.l	0xC(a6),(a6)	| 0135A0
-	bra.w	loc_0130BC	| 0135A4
+	bra.w	Monk_FrameNoCollide	| 0135A4
 loc_0135A8:
 	move.l	0xEA(a6),(a6)	| 0135A8
-	move.l	#loc_0130DA,0xEA(a6)	| 0135AC
+	move.l	#Monk_OnHit,0xEA(a6)	| 0135AC
 	movea.l	(a6),a0	| 0135B4
 	clr.b	0xE8(a6)	| 0135B6
 	move.b	#0xFF,0x40(a6)	| 0135BA
@@ -20022,11 +20029,11 @@ loc_0135F6:
 	add.l	0x50(a6),d0	| 013606
 	move.l	d0,0x50(a6)	| 01360A
 	tst.b	0x7A(a6)	| 01360E
-	bne.w	loc_0130BC	| 013612
+	bne.w	Monk_FrameNoCollide	| 013612
 	clr.b	0xE8(a6)	| 013616
 	move.b	#0x80,0x79(a6)	| 01361A
 	move.l	0xEA(a6),(a6)	| 013620
-	move.l	#loc_0130DA,0xEA(a6)	| 013624
+	move.l	#Monk_OnHit,0xEA(a6)	| 013624
 	move.l	0x40(a6),0x5C(a6)	| 01362C
 	clr.b	0x40(a6)	| 013632
 	movea.l	(a6),a0	| 013636
@@ -20061,7 +20068,7 @@ loc_013694:
 	add.l	d0,0x50(a6)	| 0136A0
 	jsr	(Obj_ScreenColumn).w	| 0136A4
 	cmpi.b	#0x2,d1	| 0136A8
-	bne.w	loc_0130BC	| 0136AC
+	bne.w	Monk_FrameNoCollide	| 0136AC
 	jsr	(Obj_ReleaseScrollLock).w	| 0136B0
 	jmp	(Task_Kill).w	| 0136B4
 	move.w	#0x13,0x72(a6)	| 0136B8
@@ -23950,7 +23957,7 @@ loc_0178E8:
 	bgt.w	loc_0179F0	| 01791A
 	bra.w	loc_017ABE	| 01791E
 loc_017922:
-	jsr	(sub_004E5C).w	| 017922
+	jsr	(Obj_TurnVertical).w	| 017922
 	bra.b	loc_017932	| 017926
 loc_017928:
 	cmpi.w	#0x64,0xAE(a6)	| 017928
@@ -25235,7 +25242,7 @@ loc_018BDA:
 	andi.w	#0x7,d0	| 018BE6
 	bne.w	loc_018C04	| 018BEA
 	move.w	0xAC(a6),0x84(a6)	| 018BEE
-	jsr	(sub_004E5C).w	| 018BF4
+	jsr	(Obj_TurnVertical).w	| 018BF4
 	jsr	(Obj_SpeedVector).w	| 018BF8
 	move.l	d0,0x5C(a6)	| 018BFC
 	move.l	d1,0x60(a6)	| 018C00
@@ -27272,7 +27279,7 @@ loc_01B11C:
 	move.w	0xAC(a6),0x84(a6)	| 01B13C
 	jsr	(Obj_TargetInDepth).w	| 01B142
 	bpl.b	loc_01B14C	| 01B146
-	jsr	(sub_004E5C).w	| 01B148
+	jsr	(Obj_TurnVertical).w	| 01B148
 loc_01B14C:
 	jsr	(Obj_SpeedVector).w	| 01B14C
 	add.l	d0,0x50(a6)	| 01B150
@@ -27674,7 +27681,7 @@ loc_01B75E:
 	move.w	d0,0x74(a6)	| 01B77A
 	tst.w	d1	| 01B77E
 	beq.b	loc_01B792	| 01B780
-	jsr	(sub_004E5C).w	| 01B782
+	jsr	(Obj_TurnVertical).w	| 01B782
 	jsr	(Obj_SpeedVector).w	| 01B786
 	add.l	d1,0x54(a6)	| 01B78A
 	bra.w	loc_01B2C8	| 01B78E
@@ -27710,7 +27717,7 @@ loc_01B7E8:
 	move.w	0xAC(a6),0x84(a6)	| 01B7FC
 	addi.b	#0x80,0x85(a6)	| 01B802
 	jsr	(Obj_SnapDirectionH).w	| 01B808
-	jsr	(Obj_SideFromScreen).w	| 01B80C
+	jsr	(Obj_HeadToCentre).w	| 01B80C
 	jsr	(Obj_SpeedVector).w	| 01B810
 	move.l	d0,0x5C(a6)	| 01B814
 	move.l	#loc_01B81E,(a6)	| 01B818
@@ -28360,7 +28367,7 @@ loc_01C192:
 	move.w	0xAC(a6),d0	| 01C19E
 	addi.b	#0x80,d0	| 01C1A2
 	move.w	d0,0x84(a6)	| 01C1A6
-	jsr	(Obj_SideFromScreen).w	| 01C1AA
+	jsr	(Obj_HeadToCentre).w	| 01C1AA
 	move.l	#0x30000,0x80(a6)	| 01C1AE
 	jsr	(Obj_SpeedVector).w	| 01C1B6
 	move.l	d0,0x5C(a6)	| 01C1BA
@@ -28626,7 +28633,7 @@ loc_01C590:
 	move.l	#loc_01C602,0xC(a6)	| 01C5B6
 	bra.b	loc_01C5C4	| 01C5BE
 loc_01C5C0:
-	jsr	(sub_004E5C).w	| 01C5C0
+	jsr	(Obj_TurnVertical).w	| 01C5C0
 loc_01C5C4:
 	jsr	(Obj_SpeedVector).w	| 01C5C4
 	move.l	d0,0x5C(a6)	| 01C5C8
@@ -28660,7 +28667,7 @@ loc_01C614:
 	move.w	0xAC(a6),d0	| 01C632
 	addi.b	#0x80,d0	| 01C636
 	move.w	d0,0x84(a6)	| 01C63A
-	jsr	(Obj_SideFromScreen).w	| 01C63E
+	jsr	(Obj_HeadToCentre).w	| 01C63E
 	move.l	#0x30000,0x80(a6)	| 01C642
 	jsr	(Obj_SpeedVector).w	| 01C64A
 	move.l	d0,0x5C(a6)	| 01C64E
@@ -28689,7 +28696,7 @@ loc_01C680:
 	move.l	#loc_01C614,0xC(a6)	| 01C6BA
 	bra.b	loc_01C6C8	| 01C6C2
 loc_01C6C4:
-	jsr	(sub_004E5C).w	| 01C6C4
+	jsr	(Obj_TurnVertical).w	| 01C6C4
 loc_01C6C8:
 	jsr	(Obj_SpeedVector).w	| 01C6C8
 	move.l	d0,0x5C(a6)	| 01C6CC
@@ -28729,7 +28736,7 @@ loc_01C750:
 	move.l	#loc_01C7BA,0xC(a6)	| 01C756
 	bra.w	loc_01BF34	| 01C75E
 loc_01C762:
-	jsr	(sub_004E5C).w	| 01C762
+	jsr	(Obj_TurnVertical).w	| 01C762
 loc_01C766:
 	jsr	(Obj_SpeedVector).w	| 01C766
 	move.l	d0,0x5C(a6)	| 01C76A
@@ -28809,7 +28816,7 @@ loc_01C896:
 	move.w	0xAC(a6),d0	| 01C8A2
 	addi.b	#0x80,d0	| 01C8A6
 	move.w	d0,0x84(a6)	| 01C8AA
-	jsr	(Obj_SideFromScreen).w	| 01C8AE
+	jsr	(Obj_HeadToCentre).w	| 01C8AE
 	move.l	#0x20000,0x80(a6)	| 01C8B2
 	jsr	(Obj_SpeedVector).w	| 01C8BA
 	move.l	d0,0x5C(a6)	| 01C8BE
@@ -28847,7 +28854,7 @@ loc_01C946:
 	move.w	0xAC(a6),d0	| 01C94E
 	addi.b	#0x80,d0	| 01C952
 	move.w	d0,0x84(a6)	| 01C956
-	jsr	(Obj_SideFromScreen).w	| 01C95A
+	jsr	(Obj_HeadToCentre).w	| 01C95A
 	move.l	#0x1E000,0x80(a6)	| 01C95E
 	jsr	(Obj_SpeedVector).w	| 01C966
 	move.l	d0,0x5C(a6)	| 01C96A
@@ -28894,7 +28901,7 @@ loc_01C9FA:
 	move.l	#loc_01CA4E,0xC(a6)	| 01CA20
 	bra.b	loc_01CA2E	| 01CA28
 loc_01CA2A:
-	jsr	(sub_004E5C).w	| 01CA2A
+	jsr	(Obj_TurnVertical).w	| 01CA2A
 loc_01CA2E:
 	jsr	(Obj_SpeedVector).w	| 01CA2E
 	move.l	d0,0x5C(a6)	| 01CA32
@@ -29134,7 +29141,7 @@ loc_01CDBA:
 	move.l	0xC(a6),(a6)	| 01CDBA
 	bra.w	loc_01BF34	| 01CDBE
 loc_01CDC2:
-	jsr	(sub_004E5C).w	| 01CDC2
+	jsr	(Obj_TurnVertical).w	| 01CDC2
 	jsr	(Obj_SpeedVector).w	| 01CDC6
 	move.l	d0,0x5C(a6)	| 01CDCA
 	move.l	d1,0x60(a6)	| 01CDCE
@@ -31234,7 +31241,7 @@ loc_01FE9E:
 loc_01FEB0:
 	jsr	(Obj_AimAtTarget).w	| 01FEB0
 	move.w	0xAC(a6),0x84(a6)	| 01FEB4
-	jsr	(sub_004E5C).w	| 01FEBA
+	jsr	(Obj_TurnVertical).w	| 01FEBA
 	jsr	(Obj_SpeedVector).w	| 01FEBE
 	move.l	d1,0x60(a6)	| 01FEC2
 	add.l	d1,0x54(a6)	| 01FEC6
@@ -31396,7 +31403,7 @@ loc_0200B8:
 	move.w	0xAC(a6),0x84(a6)	| 0200BC
 	addi.b	#0x80,0x85(a6)	| 0200C2
 	jsr	(Obj_SnapDirectionH).w	| 0200C8
-	jsr	(Obj_SideFromScreen).w	| 0200CC
+	jsr	(Obj_HeadToCentre).w	| 0200CC
 	move.l	#loc_013000,0x80(a6)	| 0200D0
 	bsr.w	Enemy_AddSpeedByLevel	| 0200D8
 loc_0200DC:
@@ -32565,7 +32572,7 @@ loc_0212F6:
 loc_02130C:
 	jsr	(Obj_AimAtTarget).w	| 02130C
 	move.w	0xAC(a6),0x84(a6)	| 021310
-	jsr	(sub_004E5C).w	| 021316
+	jsr	(Obj_TurnVertical).w	| 021316
 	jsr	(Obj_SpeedVector).w	| 02131A
 	move.l	d1,0x60(a6)	| 02131E
 	add.l	d1,0x54(a6)	| 021322
@@ -32620,7 +32627,7 @@ loc_0213D0:
 	move.w	0xAC(a6),0x84(a6)	| 0213EA
 	addi.b	#0x80,0x85(a6)	| 0213F0
 	jsr	(Obj_SnapDirectionH).w	| 0213F6
-	jsr	(Obj_SideFromScreen).w	| 0213FA
+	jsr	(Obj_HeadToCentre).w	| 0213FA
 	jsr	(Obj_SpeedVector).w	| 0213FE
 	move.l	d0,0x5C(a6)	| 021402
 	move.l	#loc_02140C,(a6)	| 021406
@@ -32661,7 +32668,7 @@ loc_021466:
 	move.w	0xAC(a6),0x84(a6)	| 02147A
 	addi.b	#0x80,0x85(a6)	| 021480
 	jsr	(Obj_SnapDirectionH).w	| 021486
-	jsr	(Obj_SideFromScreen).w	| 02148A
+	jsr	(Obj_HeadToCentre).w	| 02148A
 	jsr	(Obj_SpeedVector).w	| 02148E
 	move.l	d0,0x5C(a6)	| 021492
 	move.l	#loc_02149C,(a6)	| 021496
@@ -32764,7 +32771,7 @@ loc_0215E8:
 loc_0215F2:
 	jsr	(Obj_AimAtTarget).w	| 0215F2
 	move.w	0xAC(a6),0x84(a6)	| 0215F6
-	jsr	(sub_004E5C).w	| 0215FC
+	jsr	(Obj_TurnVertical).w	| 0215FC
 	jsr	(Obj_SpeedVector).w	| 021600
 	move.l	d1,0x60(a6)	| 021604
 	add.l	d1,0x54(a6)	| 021608
@@ -36443,7 +36450,7 @@ loc_025A1A:
 	move.w	0xAC(a6),0x84(a6)	| 025A34
 	addi.b	#0x80,0x84(a6)	| 025A3A
 	jsr	(Obj_SnapDirectionH).w	| 025A40
-	jsr	(Obj_SideFromScreen).w	| 025A44
+	jsr	(Obj_HeadToCentre).w	| 025A44
 	jsr	(Obj_SpeedVector).w	| 025A48
 	move.l	d0,0x5C(a6)	| 025A4C
 	move.w	#0xA,0xB0(a6)	| 025A50
@@ -36631,7 +36638,7 @@ loc_025CC2:
 	jmp	(a0)	| 025CDC
 loc_025CDE:
 	move.w	#0x13,0x74(a6)	| 025CDE
-	jsr	(sub_004E5C).w	| 025CE4
+	jsr	(Obj_TurnVertical).w	| 025CE4
 	jsr	(Obj_SpeedVector).w	| 025CE8
 	move.l	d1,0x60(a6)	| 025CEC
 	add.l	d1,0x54(a6)	| 025CF0
@@ -37329,7 +37336,7 @@ loc_026C2A:
 	move.w	0xAC(a6),0x84(a6)	| 026C36
 	addi.b	#0x80,0x84(a6)	| 026C3C
 	jsr	(Obj_SnapDirectionH).w	| 026C42
-	jsr	(Obj_SideFromScreen).w	| 026C46
+	jsr	(Obj_HeadToCentre).w	| 026C46
 	jsr	(Obj_SpeedVector).w	| 026C4A
 	move.l	d0,0x5C(a6)	| 026C4E
 	move.w	0xAC(a6),0x84(a6)	| 026C52
@@ -37472,7 +37479,7 @@ loc_026E56:
 	move.w	0xAC(a6),0x84(a6)	| 026E6A
 	addi.b	#0x80,0x84(a6)	| 026E70
 	jsr	(Obj_SnapDirectionH).w	| 026E76
-	jsr	(Obj_SideFromScreen).w	| 026E7A
+	jsr	(Obj_HeadToCentre).w	| 026E7A
 	jsr	(Obj_SpeedVector).w	| 026E7E
 	move.l	d0,0x5C(a6)	| 026E82
 	move.w	0xAC(a6),0x84(a6)	| 026E86
@@ -37539,7 +37546,7 @@ loc_026F6A:
 loc_026F6E:
 	jsr	(Obj_AimAtTarget).w	| 026F6E
 	move.w	0xAC(a6),0x84(a6)	| 026F72
-	jsr	(sub_004E5C).w	| 026F78
+	jsr	(Obj_TurnVertical).w	| 026F78
 	jsr	(Obj_SpeedVector).w	| 026F7C
 	move.l	d1,0x60(a6)	| 026F80
 	add.l	d1,0x54(a6)	| 026F84

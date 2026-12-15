@@ -55,6 +55,6 @@ Uses = instructions in the source that name `N(a6)` (any object, any size).
 
 Fields with many uses and no meaning yet: +$0C (379, the screen task: routine after a fade),
 +$60 (333), +$79 (803),
-+$B0 (807), +$B7 (225), +$E8 (222), +$EA (272), +$F9 (321).
++$B0 (807), +$B7 (225), +$E8 (222), +$F9 (321). +$EA (272) is the routine run when the object is hit (`Monk_OnHit`, I).
 They differ per object kind (the block is shared by unrelated routines), so
 each needs reading per routine family before it gets a name.
