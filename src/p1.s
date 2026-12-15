@@ -19343,8 +19343,9 @@ loc_012BE4:
 	move.w	#0x9,0x74(a6)	| 012BE4
 	move.b	#0x0,0xE5(a6)	| 012BEA
 	clr.b	0x40(a6)	| 012BF0
-	move.l	#loc_012BFA,(a6)	| 012BF4
-loc_012BFA:
+	move.l	#Monk_KnockedDown,(a6)	| 012BF4
+| Monk_KnockedDown [I] Ninka Monk sub-actions $06 (lying) or $0A (thrown up): knocked down (viewer poses)
+Monk_KnockedDown:
 	tst.b	0x79(a6)	| 012BFA
 	bpl.w	Monk_FrameAndCollide	| 012BFE
 	move.w	#0x6,0x74(a6)	| 012C02
@@ -19354,11 +19355,12 @@ loc_012BFA:
 	move.l	#loc_012C1A,(a6)	| 012C14
 loc_012C1A:
 	tst.w	0x64(a6)	| 012C1A
-	bpl.b	loc_012C2C	| 012C1E
+	bpl.b	Monk_SlideKick	| 012C1E
 	move.w	#0x8,0x74(a6)	| 012C20
 loc_012C26:
-	move.l	#loc_012C2C,(a6)	| 012C26
-loc_012C2C:
+	move.l	#Monk_SlideKick,(a6)	| 012C26
+| Monk_SlideKick [I] Ninka Monk sub-action $0C: low sliding kick (viewer pose, 2026-12-15), then $0B crouch
+Monk_SlideKick:
 	tst.b	0xBD(a6)	| 012C2C
 	beq.b	loc_012C54	| 012C30
 	jsr	(Obj_AimAtP1).w	| 012C32
@@ -19389,13 +19391,15 @@ loc_012C88:
 loc_012C8C:
 	move.w	#0x18,0x74(a6)	| 012C8C
 	clr.b	0x40(a6)	| 012C92
-	move.l	#loc_012C9C,(a6)	| 012C96
-loc_012C9C:
+	move.l	#Monk_FallBack,(a6)	| 012C96
+| Monk_FallBack [I] Ninka Monk sub-action $19: falls backwards (viewer pose)
+Monk_FallBack:
 	tst.b	0x79(a6)	| 012C9C
 	bpl.w	Monk_FrameAndCollide	| 012CA0
 	move.w	#0x19,0x74(a6)	| 012CA4
-	move.l	#loc_012CB0,(a6)	| 012CAA
-loc_012CB0:
+	move.l	#Monk_Down,(a6)	| 012CAA
+| Monk_Down [I] Ninka Monk sub-action $1A: on the ground (viewer pose)
+Monk_Down:
 	move.l	0x5C(a6),d0	| 012CB0
 	add.l	d0,0x50(a6)	| 012CB4
 	move.l	0x60(a6),d0	| 012CB8
@@ -19424,8 +19428,9 @@ loc_012D0E:
 	tst.b	0x79(a6)	| 012D12
 	bpl.w	Monk_FrameAndCollide	| 012D16
 	move.w	#0xF,0x74(a6)	| 012D1A
-	move.l	#loc_012D26,(a6)	| 012D20
-loc_012D26:
+	move.l	#Monk_TubeShot,(a6)	| 012D20
+| Monk_TubeShot [I] Ninka Monk sub-action $10: holds a tube forward (viewer pose; a shakuhachi or a blowpipe)
+Monk_TubeShot:
 	tst.w	0x64(a6)	| 012D26
 	bpl.b	loc_012D58	| 012D2A
 	move.w	#0x10,0x74(a6)	| 012D2C
@@ -19492,7 +19497,7 @@ loc_012E12:
 	bclr.b	#0x3,0x79(a6)	| 012E12
 	beq.w	Monk_FrameNoCollide	| 012E18
 	move.w	#0x3500,d0	| 012E1C
-	lea.l	(loc_012FB8,pc),a0	| 012E20
+	lea.l	(Monk_CloakFlies,pc),a0	| 012E20
 	jsr	(Task_Spawn).w	| 012E24
 	move.l	a6,0x94(a1)	| 012E28
 	move.l	#loc_012E32,(a6)	| 012E2C
@@ -19517,9 +19522,10 @@ loc_012E56:
 	move.l	#loc_012E6C,(a6)	| 012E66
 loc_012E6C:
 	subq.w	#0x1,0xB0(a6)	| 012E6C
-	bmi.b	loc_012E74	| 012E70
+	bmi.b	Monk_Cloak	| 012E70
 	rts	| 012E72
-loc_012E74:
+| Monk_Cloak [I] Ninka Monk sub-actions $2F, $2D, $2C, $2E, $30: hidden under the orange cloak (viewer poses)
+Monk_Cloak:
 	move.w	#0x2F,0x74(a6)	| 012E74
 	move.w	#0xE0,0x24(a6)	| 012E7A
 	clr.l	0x64(a6)	| 012E80
@@ -19562,7 +19568,7 @@ loc_012F14:
 	bclr.b	#0x3,0x79(a6)	| 012F20
 	beq.b	loc_012F38	| 012F26
 	move.w	#0x3500,d0	| 012F28
-	lea.l	(loc_012FB8,pc),a0	| 012F2C
+	lea.l	(Monk_CloakFlies,pc),a0	| 012F2C
 	jsr	(Task_Spawn).w	| 012F30
 	move.l	a6,0x94(a1)	| 012F34
 loc_012F38:
@@ -19607,7 +19613,8 @@ loc_012FAA:
 	rts	| 012FB2
 loc_012FB4:
 	bra.w	Monk_FrameNoCollide	| 012FB4
-loc_012FB8:
+| Monk_CloakFlies [I] Ninka Monk sub-action $17: only the orange cloak, flying (viewer pose)
+Monk_CloakFlies:
 	move.w	#0x78,d0	| 012FB8
 	jsr	(Sound_PlayPanned).w	| 012FBC
 	move.w	#0x7,0x72(a6)	| 012FC0

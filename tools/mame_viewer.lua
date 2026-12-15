@@ -17,7 +17,8 @@ local TAG = os.getenv("TAG") or "viewer"
 local t0
 local plan = {}
 -- VIEW_GALLERY=n: one snapshot per ACT CODE 0..n-1 (sub-action 0), gallery_ACT.png, then stop;
--- with VIEW_CODE=hex: n sub-actions of that code instead, codeCC_subSS.png
+-- with VIEW_CODE=hex: n sub-actions of that code instead, codeCC_subSS.png; VIEW_SNAPS=k (default 1) takes k
+-- snapshots VIEW_GAP frames apart (default 20) of each sub-action, codeCC_subSS_i.png, each step VIEW_STEP frames (default 40)
 -- VIEW_ALL=1: every ACT CODE (0 .. count-1 from the table at dat_080004) and every sub-action of it
 -- (count = first word of the code's table), each held VIEW_HOLD frames (default 150) so the whole
 -- animation plays; sets TILE_LABEL = "code:sub" for the tile log (mame_tiles.lua). FORCED run (I).
@@ -179,14 +180,19 @@ if gallery > 0 then
     end
     local k = f - t0
     if k < 0 then return end
-    local a, r = k // 40, k % 40
+    local snaps, gap = tonumber(os.getenv("VIEW_SNAPS") or "1"), tonumber(os.getenv("VIEW_GAP") or "20")
+    local step = tonumber(os.getenv("VIEW_STEP") or "40")
+    local a, r = k // step, k % step
     local code = tonumber(os.getenv("VIEW_CODE") or "", 16)   -- VIEW_CODE=hex: step to that code, then its sub-actions
     if code then
       if a <= code then
         A1:set_value((r < 2 and a > 0) and 1 or 0)
       else
         B1:set_value((r < 2) and 1 or 0)
-        if r == 30 then scr:snapshot(string.format("code%02X_sub%02X.png", code, a - code)) end
+        if snaps == 1 and r == 30 then scr:snapshot(string.format("code%02X_sub%02X.png", code, a - code)) end
+        if snaps > 1 and r >= 30 and (r - 30) % gap == 0 and (r - 30) // gap < snaps then
+          scr:snapshot(string.format("code%02X_sub%02X_%d.png", code, a - code, (r - 30) // gap))
+        end
       end
       if a - code >= gallery then manager.machine:exit() end
       return
