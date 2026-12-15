@@ -1,17 +1,17 @@
 # Neo Geo Sengoku 2 disassembly, MVS and (maybe) NGCD versions
-## Work in progress, will be a long task...
+## Work in progress.
 
-## Because if it's not public, it does not exist...
-I like this game and I just wanted to assess publically that:
-- Recently (2026) leaked "hidden" features can be found in about 5 minutes by Claude (that was the case) and documented honestly for what they are: pure A.I. discoveries
-- Other undocumented features exist like an object viewer because I want to win the pissing contest
-- Unused material is still present in the ROM as I like finding this kind of crypted thing
+## Because if it's not public, it does not exist
+I [like this game](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-Red-Blood) and I just wanted to verify that:
+- Recently (2026) leaked "hidden" features can be found in about 5 minutes by Claude
+- Other undocumented features exist like an object viewer or an alternative credit staff roll (which took me also 5 minutes to find)
+- Unused material is still present in the ROM as I like finding this kind of cryptic thing
 
-Other secondary (and optional) targets are:
-- Finding key differences between the MVS and NGCD versions
-- Restoring the sound effects of the MVS versions in the NGCD version because it is crap, maybe
-- Elaborating an universal automatic workflow to convert any MVS games to NGCD and the inverse, maybe
-- Learning enough to port other arcade games to the Neo Geo (In The Hunt 💕), maybe
+Other secondary (and optional) goals, apart from a full disassembly, are:
+- Finding key differences between the MVS and NGCD versions (some bugs introduced during code porting in particular)
+- Restoring the sound effects of the MVS versions in the NGCD version because they are crap (maybe one day)
+- Elaborating an universal automatic workflow to convert any MVS games to NGCD and the inverse (maybe one day)
+- Learning enough to port other arcade games to the Neo Geo (In The Hunt my love for example 💕, maybe one day)
 
 As I work on it on my free time on rest of tokens and as it is a very huge work, It will maybe never be finished and I don't care. I started Neo Geo disassembly by this game for a simple reason: the gameplay is poor enough to be played from the begining to the end by bots.
 
