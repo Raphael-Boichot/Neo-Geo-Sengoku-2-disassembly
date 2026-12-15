@@ -5390,7 +5390,8 @@ loc_004D22:
 	move.w	#0xFFFF,0x68(a6)	| 004D22
 	moveq	#0x0,d0	| 004D28
 	rts	| 004D2A
-sub_004D2C:
+| Obj_NextState [I] state machine step: table +$F2 = {transition table, routines}; new state +$F6 = transition[+$F6 x 16 + event +$F9] (event cleared), its routine goes into the object's routine (a6)
+Obj_NextState:
 	movea.l	0xF2(a6),a0	| 004D2C
 	movea.l	(a0)+,a1	| 004D30
 	move.w	0xF6(a6),d0	| 004D32
@@ -7126,7 +7127,7 @@ loc_0060B4:
 	move.w	#0x40,(BIOS_CRDNGH).l	| 0060C4
 	lea.l	(ram_10DD56).l,a6	| 0060CC
 	move.l	a6,(BIOS_CRDPTR).l	| 0060D2
-	jsr	(sub_006310,pc)	| 0060D8
+	jsr	(Card_SetSaveHeader,pc)	| 0060D8
 	move.b	#0x4,(BIOS_CRDF).l	| 0060DC
 	jsr	(CARD).l	| 0060E4
 	tst.b	(BIOS_CRDRESULT).l	| 0060EA
@@ -7142,7 +7143,7 @@ sub_0060FC:
 	move.w	#0x40,(BIOS_CRDNGH).l	| 006110
 	lea.l	(ram_10DD56).l,a6	| 006118
 	move.l	a6,(BIOS_CRDPTR).l	| 00611E
-	jsr	(sub_006310,pc)	| 006124
+	jsr	(Card_SetSaveHeader,pc)	| 006124
 	move.w	(AREA).l,(a6)+	| 006128
 	move.w	(AREA).l,d0	| 00612E
 	eori.w	#0x57,d0	| 006134
@@ -7155,13 +7156,13 @@ sub_0060FC:
 	cmpi.b	#0x84,(BIOS_CRDRESULT).l	| 00615A
 	bne.w	loc_0062FC	| 006162
 	move.w	#0x40,(BIOS_CRDNGH).l	| 006166
-	jsr	(sub_006310,pc)	| 00616E
+	jsr	(Card_SetSaveHeader,pc)	| 00616E
 	move.b	#0x4,(BIOS_CRDF).l	| 006172
 	jsr	(CARD).l	| 00617A
 	move.w	#0x40,(BIOS_CRDNGH).l	| 006180
 	lea.l	(ram_10DD56).l,a6	| 006188
 	move.l	a6,(BIOS_CRDPTR).l	| 00618E
-	jsr	(sub_006310,pc)	| 006194
+	jsr	(Card_SetSaveHeader,pc)	| 006194
 	move.w	#0x18,(BIOS_CRDSIZE).l	| 006198
 	move.b	#0x3,(BIOS_CRDF).l	| 0061A0
 	jsr	(CARD).l	| 0061A8
@@ -7180,7 +7181,7 @@ sub_0061C8:
 	clr.b	(CARD_PRESENT).l	| 0061DC
 	move.w	#0x40,(BIOS_CRDNGH).l	| 0061E2
 	lea.l	(ram_10DD56).l,a6	| 0061EA
-	jsr	(sub_006310,pc)	| 0061F0
+	jsr	(Card_SetSaveHeader,pc)	| 0061F0
 	moveq	#0x0,d0	| 0061F4
 	move.b	(BIOS_CRDFILE).l,d0	| 0061F6
 	move.l	d0,-(a7)	| 0061FC
@@ -7196,7 +7197,7 @@ loc_006218:
 	move.w	#0x40,(BIOS_CRDNGH).l	| 006224
 	lea.l	(ram_10DD56).l,a6	| 00622C
 	move.l	a6,(BIOS_CRDPTR).l	| 006232
-	jsr	(sub_006310,pc)	| 006238
+	jsr	(Card_SetSaveHeader,pc)	| 006238
 	move.w	#0x18,(BIOS_CRDSIZE).l	| 00623C
 	move.b	#0x2,(BIOS_CRDF).l	| 006244
 	jsr	(CARD).l	| 00624C
@@ -7223,7 +7224,7 @@ sub_006284:
 	lea.l	(ram_10DD56).l,a6	| 0062A4
 loc_0062AA:
 	move.l	a6,(BIOS_CRDPTR).l	| 0062AA
-	jsr	(sub_006310,pc)	| 0062B0
+	jsr	(Card_SetSaveHeader,pc)	| 0062B0
 	move.w	#0x18,(BIOS_CRDSIZE).l	| 0062B4
 	move.b	#0x2,(BIOS_CRDF).l	| 0062BC
 	jsr	(CARD).l	| 0062C4
@@ -7244,7 +7245,8 @@ loc_0062FC:
 	tst.b	(BIOS_CRDRESULT).l	| 006302
 	lea.l	(ram_108000).l,a5	| 006308
 	rts	| 00630E
-sub_006310:
+| Card_SetSaveHeader [C] clears BIOS_CRDFILE and copies the 20-byte file name ' SENGOKU2 SAVE DATA ' to a6
+Card_SetSaveHeader:
 	moveq	#0x0,d0	| 006310
 	move.b	d0,(BIOS_CRDFILE).l	| 006312
 	lea.l	(dat_006328,pc),a0	| 006318
@@ -9160,7 +9162,7 @@ DemoStage6_Setup:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007CBE
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007CC4
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007CCA
-	jsr	(sub_008AFA,pc)	| 007CD0
+	jsr	(Players_SpawnBoth,pc)	| 007CD0
 	nop	| 007CD4
 	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 007CD6
 	moveq	#0x7,d0	| 007CDC
@@ -9213,7 +9215,7 @@ DemoStage7_Setup:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007DD2
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007DD8
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007DDE
-	jsr	(sub_008AFA,pc)	| 007DE4
+	jsr	(Players_SpawnBoth,pc)	| 007DE4
 	nop	| 007DE8
 	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 007DEA
 	moveq	#0x8,d0	| 007DF0
@@ -9279,7 +9281,7 @@ loc_007F00:
 	move.w	#0x1,d2	| 007F10
 	jsr	(BgLayer_Init).w	| 007F14
 	jsr	(BgLayer_LoadNextPicture).w	| 007F18
-	jsr	(sub_008AFA,pc)	| 007F1C
+	jsr	(Players_SpawnBoth,pc)	| 007F1C
 	nop	| 007F20
 	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 007F22
 	lea.l	(loc_0088CC,pc),a0	| 007F28
@@ -9338,7 +9340,7 @@ loc_008020:
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 008020
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 008026
 loc_00802C:
-	jsr	(sub_008AFA,pc)	| 00802C
+	jsr	(Players_SpawnBoth,pc)	| 00802C
 loc_008030:
 	nop	| 008030
 	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 008032
@@ -9399,7 +9401,7 @@ loc_008104:
 loc_008140:
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 008140
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 008146
-	jsr	(sub_008AFA,pc)	| 00814C
+	jsr	(Players_SpawnBoth,pc)	| 00814C
 loc_008150:
 	nop	| 008150
 	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 008152
@@ -9463,7 +9465,7 @@ loc_0081EA:
 	move.b	#0x20,d1	| 008256
 	move.w	#0x15,d2	| 00825A
 	jsr	(BgLayer_Init).w	| 00825E
-	jsr	(sub_008AFA,pc)	| 008262
+	jsr	(Players_SpawnBoth,pc)	| 008262
 	nop	| 008266
 	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 008268
 	lea.l	(loc_0088CC,pc),a0	| 00826E
@@ -9512,7 +9514,7 @@ VsStage_Setup:
 	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 008352
 	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 008358
 	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 00835E
-	jsr	(sub_008AFA,pc)	| 008364
+	jsr	(Players_SpawnBoth,pc)	| 008364
 	nop	| 008368
 	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 00836A
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 008370
@@ -10067,7 +10069,8 @@ loc_008AE8:
 	jsr	(Fix_PrintText).w	| 008AEE
 	move.l	#loc_00897C,(a6)	| 008AF2
 	rts	| 008AF8
-sub_008AFA:
+| Players_SpawnBoth [C] Player_Spawn for P1 ($102C6C) and P2 ($102D6C), each with its two helper tasks (loc_007220, loc_00749A) pointing back at it in +$94
+Players_SpawnBoth:
 	move.l	a6,-(a7)	| 008AFA
 	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 008AFC
 	moveq	#0x0,d1	| 008B00
@@ -20276,7 +20279,7 @@ loc_013AD0:
 	move.l	#loc_014592,(a6)	| 013AD4
 	bra.w	loc_014592	| 013ADA
 loc_013ADE:
-	jsr	(sub_004D2C).w	| 013ADE
+	jsr	(Obj_NextState).w	| 013ADE
 	movea.l	(a6),a0	| 013AE2
 	jmp	(a0)	| 013AE4
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
@@ -20955,7 +20958,7 @@ dat_014650:
 	dc.l	loc_014F4C
 	dc.b	0x60,0x00,0x08,0x68
 loc_0146E6:
-	jsr	(sub_004D2C).w	| 0146E6
+	jsr	(Obj_NextState).w	| 0146E6
 	movea.l	(a6),a0	| 0146EA
 	jmp	(a0)	| 0146EC
 	dc.b	0x00,0x01,0x47,0x48
@@ -21099,7 +21102,7 @@ loc_0149E2:
 	movea.l	0xA8(a6),a0	| 0149E2
 	tst.b	0x7B(a0)	| 0149E6
 	bpl.w	loc_0149F8	| 0149EA
-	jsr	(sub_01593A,pc)	| 0149EE
+	jsr	(Obj_SwapPalettes_01593A,pc)	| 0149EE
 	nop	| 0149F2
 	bra.w	loc_0148FA	| 0149F4
 loc_0149F8:
@@ -21125,7 +21128,7 @@ loc_014A42:
 loc_014A4E:
 	move.l	0x5C(a6),d0	| 014A4E
 	add.l	d0,0x50(a6)	| 014A52
-	jsr	(sub_01593A,pc)	| 014A56
+	jsr	(Obj_SwapPalettes_01593A,pc)	| 014A56
 	nop	| 014A5A
 	jsr	(Obj_ApplyGravity).w	| 014A5C
 	bne.w	loc_0148FA	| 014A60
@@ -21152,7 +21155,7 @@ loc_014AB6:
 loc_014AC2:
 	move.l	0x5C(a6),d0	| 014AC2
 	add.l	d0,0x50(a6)	| 014AC6
-	jsr	(sub_01593A,pc)	| 014ACA
+	jsr	(Obj_SwapPalettes_01593A,pc)	| 014ACA
 	nop	| 014ACE
 	jsr	(Obj_ApplyGravity).w	| 014AD0
 	bne.w	loc_0148FA	| 014AD4
@@ -21179,7 +21182,7 @@ loc_014B2A:
 loc_014B36:
 	move.l	0x5C(a6),d0	| 014B36
 	add.l	d0,0x50(a6)	| 014B3A
-	jsr	(sub_01593A,pc)	| 014B3E
+	jsr	(Obj_SwapPalettes_01593A,pc)	| 014B3E
 	nop	| 014B42
 	jsr	(Obj_ApplyGravity).w	| 014B44
 	bne.w	loc_0148FA	| 014B48
@@ -21214,7 +21217,7 @@ loc_014BAE:
 loc_014BBA:
 	move.l	0x5C(a6),d0	| 014BBA
 	add.l	d0,0x50(a6)	| 014BBE
-	jsr	(sub_01593A,pc)	| 014BC2
+	jsr	(Obj_SwapPalettes_01593A,pc)	| 014BC2
 	nop	| 014BC6
 	move.l	0x60(a6),d0	| 014BC8
 	add.l	d0,0x5C(a6)	| 014BCC
@@ -21242,7 +21245,7 @@ loc_014C22:
 loc_014C2E:
 	move.l	0x5C(a6),d0	| 014C2E
 	add.l	d0,0x50(a6)	| 014C32
-	jsr	(sub_01593A,pc)	| 014C36
+	jsr	(Obj_SwapPalettes_01593A,pc)	| 014C36
 	nop	| 014C3A
 	move.l	0x60(a6),d0	| 014C3C
 	add.l	d0,0x5C(a6)	| 014C40
@@ -21273,7 +21276,7 @@ loc_014CA2:
 loc_014CAE:
 	move.l	0x5C(a6),d0	| 014CAE
 	add.l	d0,0x50(a6)	| 014CB2
-	jsr	(sub_01593A,pc)	| 014CB6
+	jsr	(Obj_SwapPalettes_01593A,pc)	| 014CB6
 	nop	| 014CBA
 	move.l	0x60(a6),d0	| 014CBC
 	add.l	d0,0x5C(a6)	| 014CC0
@@ -21307,7 +21310,7 @@ loc_014D24:
 	move.w	0x20(a6),0xB2(a6)	| 014D24
 	move.l	#loc_014D30,(a6)	| 014D2A
 loc_014D30:
-	jsr	(sub_01593A,pc)	| 014D30
+	jsr	(Obj_SwapPalettes_01593A,pc)	| 014D30
 	nop	| 014D34
 	subq.w	#0x1,0xB0(a6)	| 014D36
 	bpl.w	loc_0148FA	| 014D3A
@@ -22097,7 +22100,8 @@ loc_015908:
 loc_015936:
 	move.l	d1,d0	| 015936
 	rts	| 015938
-sub_01593A:
+| Obj_SwapPalettes_01593A [I] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family
+Obj_SwapPalettes_01593A:
 	move.w	0x20(a6),d0	| 01593A
 	ror.w	#0x8,d0	| 01593E
 	move.w	d0,0x20(a6)	| 015940
@@ -22131,7 +22135,7 @@ dat_015974:
 	dc.l	loc_016490
 	dc.b	0x60,0x00,0x0A,0x8C
 loc_015A06:
-	jsr	(sub_004D2C).w	| 015A06
+	jsr	(Obj_NextState).w	| 015A06
 	movea.l	(a6),a0	| 015A0A
 	jmp	(a0)	| 015A0C
 	dc.b	0x00,0x01,0x5A,0x64
@@ -25643,7 +25647,7 @@ loc_019176:
 	move.l	#loc_01A638,(a6)	| 0192F0
 	bra.w	loc_01A638	| 0192F6
 loc_0192FA:
-	jsr	(sub_004D2C).w	| 0192FA
+	jsr	(Obj_NextState).w	| 0192FA
 	movea.l	(a6),a0	| 0192FE
 	jmp	(a0)	| 019300
 loc_019302:
@@ -29547,7 +29551,7 @@ dat_01CF50:
 	dc.l	loc_01E938
 	dc.b	0x60,0x00,0x0A,0x7C
 loc_01DEBE:
-	jsr	(sub_004D2C).w	| 01DEBE
+	jsr	(Obj_NextState).w	| 01DEBE
 	movea.l	(a6),a0	| 01DEC2
 	jmp	(a0)	| 01DEC4
 loc_01DEC6:
@@ -32896,7 +32900,7 @@ loc_0216CE:
 	move.l	#loc_022BEA,(a6)	| 02184E
 	bra.w	loc_022BEA	| 021854
 loc_021858:
-	jsr	(sub_004D2C).w	| 021858
+	jsr	(Obj_NextState).w	| 021858
 	movea.l	(a6),a0	| 02185C
 	jmp	(a0)	| 02185E
 dat_021860:
@@ -33084,7 +33088,7 @@ loc_021C56:
 	movea.l	0xA8(a6),a0	| 021C56
 	tst.b	0x7B(a0)	| 021C5A
 	bpl.w	loc_021C6C	| 021C5E
-	jsr	(sub_023200,pc)	| 021C62
+	jsr	(Obj_SwapPalettes_023200,pc)	| 021C62
 	nop	| 021C66
 	bra.w	loc_021B88	| 021C68
 loc_021C6C:
@@ -33115,7 +33119,7 @@ loc_021CC2:
 	beq.w	loc_021CDA	| 021CD0
 	move.l	#loc_021CDA,(a6)	| 021CD4
 loc_021CDA:
-	jsr	(sub_023200,pc)	| 021CDA
+	jsr	(Obj_SwapPalettes_023200,pc)	| 021CDA
 	nop	| 021CDE
 	jsr	(Obj_ApplyGravity).w	| 021CE0
 	bne.w	loc_021B88	| 021CE4
@@ -33157,7 +33161,7 @@ loc_021D76:
 	move.w	0x20(a6),0xB0(a6)	| 021D86
 	move.l	#loc_021D92,(a6)	| 021D8C
 loc_021D92:
-	jsr	(sub_023200,pc)	| 021D92
+	jsr	(Obj_SwapPalettes_023200,pc)	| 021D92
 	nop	| 021D96
 	jsr	(Obj_ApplyGravity).w	| 021D98
 	bne.w	loc_021B88	| 021D9C
@@ -33233,7 +33237,7 @@ loc_021EB8:
 	bne.w	loc_021ED2	| 021EC8
 	move.l	#loc_021ED2,(a6)	| 021ECC
 loc_021ED2:
-	jsr	(sub_023200,pc)	| 021ED2
+	jsr	(Obj_SwapPalettes_023200,pc)	| 021ED2
 	nop	| 021ED6
 	jsr	(Obj_ApplyGravity).w	| 021ED8
 	bne.w	loc_021B88	| 021EDC
@@ -33254,7 +33258,7 @@ loc_021F18:
 loc_021F24:
 	move.l	0x5C(a6),d0	| 021F24
 	add.l	d0,0x50(a6)	| 021F28
-	jsr	(sub_023200,pc)	| 021F2C
+	jsr	(Obj_SwapPalettes_023200,pc)	| 021F2C
 	nop	| 021F30
 	movea.l	0xA4(a6),a0	| 021F32
 	jmp	(a0)	| 021F36
@@ -33298,7 +33302,7 @@ loc_021FBC:
 loc_021FC8:
 	move.l	0x5C(a6),d0	| 021FC8
 	add.l	d0,0x50(a6)	| 021FCC
-	jsr	(sub_023200,pc)	| 021FD0
+	jsr	(Obj_SwapPalettes_023200,pc)	| 021FD0
 	nop	| 021FD4
 	move.l	0x60(a6),d0	| 021FD6
 	add.l	d0,0x5C(a6)	| 021FDA
@@ -33348,7 +33352,7 @@ loc_022092:
 loc_02209E:
 	move.l	0x5C(a6),d0	| 02209E
 	add.l	d0,0x50(a6)	| 0220A2
-	jsr	(sub_023200,pc)	| 0220A6
+	jsr	(Obj_SwapPalettes_023200,pc)	| 0220A6
 	nop	| 0220AA
 	move.l	0x60(a6),d0	| 0220AC
 	add.l	d0,0x5C(a6)	| 0220B0
@@ -33414,7 +33418,7 @@ loc_0221AC:
 	move.l	0x5C(a6),d0	| 0221AC
 	add.l	d0,0x50(a6)	| 0221B0
 loc_0221B4:
-	jsr	(sub_023200,pc)	| 0221B4
+	jsr	(Obj_SwapPalettes_023200,pc)	| 0221B4
 	nop	| 0221B8
 	move.l	0x60(a6),d0	| 0221BA
 	add.l	d0,0x5C(a6)	| 0221BE
@@ -33442,7 +33446,7 @@ loc_022216:
 loc_022222:
 	move.l	0x5C(a6),d0	| 022222
 	add.l	d0,0x50(a6)	| 022226
-	jsr	(sub_023200,pc)	| 02222A
+	jsr	(Obj_SwapPalettes_023200,pc)	| 02222A
 	nop	| 02222E
 	movea.l	0xA4(a6),a0	| 022230
 	jmp	(a0)	| 022234
@@ -34481,7 +34485,8 @@ loc_0231E0:
 	bra.w	loc_021874	| 0231F2
 dat_0231F6:
 	dc.b	0x08,0x09,0x0C,0x09,0x0C,0x07,0x06,0x0C,0x0C,0xFF
-sub_023200:
+| Obj_SwapPalettes_023200 [I] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family
+Obj_SwapPalettes_023200:
 	move.w	0x20(a6),d0	| 023200
 	ror.w	#0x8,d0	| 023204
 	move.w	d0,0x20(a6)	| 023206
@@ -34545,7 +34550,7 @@ dat_02323A:
 	dc.b	0x4E,0xF9
 	dc.l	Task_Kill
 loc_0233C0:
-	jsr	(sub_004D2C).w	| 0233C0
+	jsr	(Obj_NextState).w	| 0233C0
 	movea.l	(a6),a0	| 0233C4
 	jmp	(a0)	| 0233C6
 loc_0233C8:
@@ -34777,7 +34782,7 @@ loc_023920:
 	movea.l	0xA8(a6),a0	| 023920
 	tst.b	0x7B(a0)	| 023924
 	bpl.w	loc_023936	| 023928
-	jsr	(sub_024C98,pc)	| 02392C
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 02392C
 	nop	| 023930
 	bra.w	loc_023848	| 023932
 loc_023936:
@@ -34810,7 +34815,7 @@ loc_023994:
 	beq.w	loc_0239AC	| 0239A2
 	move.l	#loc_0239AC,(a6)	| 0239A6
 loc_0239AC:
-	jsr	(sub_024C98,pc)	| 0239AC
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 0239AC
 	nop	| 0239B0
 	jsr	(Obj_ApplyGravity).w	| 0239B2
 	bne.w	loc_023848	| 0239B6
@@ -34836,7 +34841,7 @@ loc_023A16:
 	move.w	0x20(a6),0xB0(a6)	| 023A16
 	move.l	#loc_023A22,(a6)	| 023A1C
 loc_023A22:
-	jsr	(sub_024C98,pc)	| 023A22
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 023A22
 	nop	| 023A26
 	move.l	0x5C(a6),d0	| 023A28
 	add.l	d0,0x50(a6)	| 023A2C
@@ -34863,7 +34868,7 @@ loc_023A80:
 	move.w	0x20(a6),0xB0(a6)	| 023A90
 	move.l	#loc_023A9C,(a6)	| 023A96
 loc_023A9C:
-	jsr	(sub_024C98,pc)	| 023A9C
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 023A9C
 	nop	| 023AA0
 	jsr	(Obj_ApplyGravity).w	| 023AA2
 	bne.w	loc_023848	| 023AA6
@@ -34891,7 +34896,7 @@ loc_023B0A:
 	move.w	0x20(a6),0xB0(a6)	| 023B0A
 	move.l	#loc_023B16,(a6)	| 023B10
 loc_023B16:
-	jsr	(sub_024C98,pc)	| 023B16
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 023B16
 	nop	| 023B1A
 	move.l	0x5C(a6),d0	| 023B1C
 	add.l	d0,0x50(a6)	| 023B20
@@ -34931,7 +34936,7 @@ loc_023BAE:
 	bne.w	loc_023BC8	| 023BBE
 	move.l	#loc_023BC8,(a6)	| 023BC2
 loc_023BC8:
-	jsr	(sub_024C98,pc)	| 023BC8
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 023BC8
 	nop	| 023BCC
 	jsr	(Obj_ApplyGravity).w	| 023BCE
 	bne.w	loc_023848	| 023BD2
@@ -34952,7 +34957,7 @@ loc_023C0E:
 loc_023C1A:
 	move.l	0x5C(a6),d0	| 023C1A
 	add.l	d0,0x50(a6)	| 023C1E
-	jsr	(sub_024C98,pc)	| 023C22
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 023C22
 	nop	| 023C26
 	movea.l	0xA4(a6),a0	| 023C28
 	jmp	(a0)	| 023C2C
@@ -34998,7 +35003,7 @@ loc_023CBA:
 loc_023CC6:
 	move.l	0x5C(a6),d0	| 023CC6
 	add.l	d0,0x50(a6)	| 023CCA
-	jsr	(sub_024C98,pc)	| 023CCE
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 023CCE
 	nop	| 023CD2
 	move.l	0x60(a6),d0	| 023CD4
 	add.l	d0,0x5C(a6)	| 023CD8
@@ -35025,7 +35030,7 @@ loc_023D3C:
 	move.w	0x20(a6),0xB0(a6)	| 023D3C
 	move.l	#loc_023D48,(a6)	| 023D42
 loc_023D48:
-	jsr	(sub_024C98,pc)	| 023D48
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 023D48
 	nop	| 023D4C
 	move.l	0x5C(a6),d0	| 023D4E
 	add.l	d0,0x50(a6)	| 023D52
@@ -35034,7 +35039,7 @@ loc_023D48:
 	move.w	#0x14,0x74(a6)	| 023D5E
 	move.l	#loc_023D6A,(a6)	| 023D64
 loc_023D6A:
-	jsr	(sub_024C98,pc)	| 023D6A
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 023D6A
 loc_023D6E:
 	nop	| 023D6E
 	move.l	0x5C(a6),d0	| 023D70
@@ -35070,7 +35075,7 @@ loc_023DE8:
 loc_023DF4:
 	move.l	0x5C(a6),d0	| 023DF4
 	add.l	d0,0x50(a6)	| 023DF8
-	jsr	(sub_024C98,pc)	| 023DFC
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 023DFC
 	nop	| 023E00
 	move.l	0x60(a6),d0	| 023E02
 	add.l	d0,0x5C(a6)	| 023E06
@@ -35095,7 +35100,7 @@ loc_023E5A:
 	move.w	0x20(a6),0xB0(a6)	| 023E5A
 	move.l	#loc_023E66,(a6)	| 023E60
 loc_023E66:
-	jsr	(sub_024C98,pc)	| 023E66
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 023E66
 	nop	| 023E6A
 	move.l	0x5C(a6),d0	| 023E6C
 	add.l	d0,0x50(a6)	| 023E70
@@ -35135,7 +35140,7 @@ loc_023EFC:
 	bne.w	loc_023F16	| 023F0C
 	move.l	#loc_023F16,(a6)	| 023F10
 loc_023F16:
-	jsr	(sub_024C98,pc)	| 023F16
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 023F16
 	nop	| 023F1A
 	movea.l	0xA4(a6),a0	| 023F1C
 	jmp	(a0)	| 023F20
@@ -35164,7 +35169,7 @@ loc_023F7C:
 loc_023F88:
 	move.l	0x5C(a6),d0	| 023F88
 	add.l	d0,0x50(a6)	| 023F8C
-	jsr	(sub_024C98,pc)	| 023F90
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 023F90
 	nop	| 023F94
 	movea.l	0xA4(a6),a0	| 023F96
 	jmp	(a0)	| 023F9A
@@ -35196,7 +35201,7 @@ loc_023FFC:
 	move.w	0x20(a6),0xB2(a6)	| 023FFC
 	move.l	#loc_024008,(a6)	| 024002
 loc_024008:
-	jsr	(sub_024C98,pc)	| 024008
+	jsr	(Obj_SwapPalettes_024C98,pc)	| 024008
 	nop	| 02400C
 	subq.w	#0x1,0xB0(a6)	| 02400E
 	bpl.w	loc_023848	| 024012
@@ -35975,7 +35980,8 @@ dat_024C84:
 	dc.b	0x04,0x0B,0x06,0x0B,0x07,0x08,0x09,0x05,0x05,0xFF
 dat_024C8E:
 	dc.b	0x02,0x02,0x02,0x02,0x04,0x04,0x04,0x02,0x02,0xFF
-sub_024C98:
+| Obj_SwapPalettes_024C98 [I] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family
+Obj_SwapPalettes_024C98:
 	move.w	0x20(a6),d0	| 024C98
 	ror.w	#0x8,d0	| 024C9C
 	move.w	d0,0x20(a6)	| 024C9E
@@ -39031,7 +39037,7 @@ loc_0287D4:
 	move.l	#loc_029ECA,(a6)	| 0288F0
 	bra.w	loc_029ECA	| 0288F6
 loc_0288FA:
-	jsr	(sub_004D2C).w	| 0288FA
+	jsr	(Obj_NextState).w	| 0288FA
 	movea.l	(a6),a0	| 0288FE
 	jmp	(a0)	| 028900
 loc_028902:
@@ -39264,7 +39270,7 @@ loc_028DD4:
 	movea.l	0xA8(a6),a0	| 028DD4
 	tst.b	0x7B(a0)	| 028DD8
 	bpl.w	loc_028DEA	| 028DDC
-	jsr	(sub_02A17E,pc)	| 028DE0
+	jsr	(Obj_SwapPalettes_02A17E,pc)	| 028DE0
 	nop	| 028DE4
 	bra.w	loc_028CC0	| 028DE6
 loc_028DEA:
@@ -39290,7 +39296,7 @@ loc_028E34:
 loc_028E40:
 	move.l	0x5C(a6),d0	| 028E40
 	add.l	d0,0x50(a6)	| 028E44
-	jsr	(sub_02A17E,pc)	| 028E48
+	jsr	(Obj_SwapPalettes_02A17E,pc)	| 028E48
 	nop	| 028E4C
 	jsr	(Obj_ApplyGravity).w	| 028E4E
 	bne.w	loc_028CC0	| 028E52
@@ -39319,7 +39325,7 @@ loc_028EB0:
 loc_028EBC:
 	move.l	0x5C(a6),d0	| 028EBC
 	add.l	d0,0x50(a6)	| 028EC0
-	jsr	(sub_02A17E,pc)	| 028EC4
+	jsr	(Obj_SwapPalettes_02A17E,pc)	| 028EC4
 	nop	| 028EC8
 	jsr	(Obj_ApplyGravity).w	| 028ECA
 	bne.w	loc_028CC0	| 028ECE
@@ -39348,7 +39354,7 @@ loc_028F2C:
 loc_028F38:
 	move.l	0x5C(a6),d0	| 028F38
 	add.l	d0,0x50(a6)	| 028F3C
-	jsr	(sub_02A17E,pc)	| 028F40
+	jsr	(Obj_SwapPalettes_02A17E,pc)	| 028F40
 	nop	| 028F44
 	jsr	(Obj_ApplyGravity).w	| 028F46
 	bne.w	loc_028CC0	| 028F4A
@@ -39385,7 +39391,7 @@ loc_028FB8:
 loc_028FC4:
 	move.l	0x5C(a6),d0	| 028FC4
 	add.l	d0,0x50(a6)	| 028FC8
-	jsr	(sub_02A17E,pc)	| 028FCC
+	jsr	(Obj_SwapPalettes_02A17E,pc)	| 028FCC
 	nop	| 028FD0
 	move.l	0x60(a6),d0	| 028FD2
 	add.l	d0,0x5C(a6)	| 028FD6
@@ -39415,7 +39421,7 @@ loc_029034:
 loc_029040:
 	move.l	0x5C(a6),d0	| 029040
 	add.l	d0,0x50(a6)	| 029044
-	jsr	(sub_02A17E,pc)	| 029048
+	jsr	(Obj_SwapPalettes_02A17E,pc)	| 029048
 	nop	| 02904C
 	move.l	0x60(a6),d0	| 02904E
 	add.l	d0,0x5C(a6)	| 029052
@@ -39448,7 +39454,7 @@ loc_0290BC:
 loc_0290C8:
 	move.l	0x5C(a6),d0	| 0290C8
 	add.l	d0,0x50(a6)	| 0290CC
-	jsr	(sub_02A17E,pc)	| 0290D0
+	jsr	(Obj_SwapPalettes_02A17E,pc)	| 0290D0
 	nop	| 0290D4
 	move.l	0x60(a6),d0	| 0290D6
 	add.l	d0,0x5C(a6)	| 0290DA
@@ -39483,7 +39489,7 @@ loc_02912C:
 	move.w	0x20(a6),0xB2(a6)	| 029146
 	move.l	#loc_029152,(a6)	| 02914C
 loc_029152:
-	jsr	(sub_02A17E,pc)	| 029152
+	jsr	(Obj_SwapPalettes_02A17E,pc)	| 029152
 	nop	| 029156
 	subq.w	#0x1,0xB0(a6)	| 029158
 	bpl.w	loc_028CC0	| 02915C
@@ -40524,7 +40530,8 @@ sub_02A14A:
 	moveq	#0x3,d0	| 02A17A
 loc_02A17C:
 	rts	| 02A17C
-sub_02A17E:
+| Obj_SwapPalettes_02A17E [I] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family
+Obj_SwapPalettes_02A17E:
 	move.w	0x20(a6),d0	| 02A17E
 	ror.w	#0x8,d0	| 02A182
 	move.w	d0,0x20(a6)	| 02A184
@@ -40674,7 +40681,7 @@ loc_02A4B8:
 	move.l	#loc_02CE58,(a6)	| 02A50A
 	bra.w	loc_02CE58	| 02A510
 loc_02A514:
-	jsr	(sub_004D2C).w	| 02A514
+	jsr	(Obj_NextState).w	| 02A514
 	movea.l	(a6),a0	| 02A518
 	jmp	(a0)	| 02A51A
 loc_02A51C:
@@ -40997,7 +41004,7 @@ loc_02ACFA:
 	movea.l	0xA8(a6),a0	| 02ACFA
 	tst.b	0x7B(a0)	| 02ACFE
 	bpl.w	loc_02AD10	| 02AD02
-	jsr	(sub_02D04A,pc)	| 02AD06
+	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02AD06
 	nop	| 02AD0A
 	bra.w	loc_02AC22	| 02AD0C
 loc_02AD10:
@@ -41033,7 +41040,7 @@ loc_02AD88:
 	move.l	0x5C(a6),d0	| 02AD88
 	add.l	d0,0x50(a6)	| 02AD8C
 loc_02AD90:
-	jsr	(sub_02D04A,pc)	| 02AD90
+	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02AD90
 	nop	| 02AD94
 	jsr	(Obj_ApplyGravity).w	| 02AD96
 	bne.w	loc_02AC22	| 02AD9A
@@ -41083,7 +41090,7 @@ loc_02AE5C:
 	move.l	0x5C(a6),d0	| 02AE5C
 	add.l	d0,0x50(a6)	| 02AE60
 loc_02AE64:
-	jsr	(sub_02D04A,pc)	| 02AE64
+	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02AE64
 	nop	| 02AE68
 	jsr	(Obj_ApplyGravity).w	| 02AE6A
 	bne.w	loc_02AC22	| 02AE6E
@@ -41189,7 +41196,7 @@ loc_02AFF2:
 loc_02AFFE:
 	move.l	0x5C(a6),d0	| 02AFFE
 	add.l	d0,0x50(a6)	| 02B002
-	jsr	(sub_02D04A,pc)	| 02B006
+	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02B006
 	nop	| 02B00A
 	move.l	0x60(a6),d0	| 02B00C
 	add.l	d0,0x5C(a6)	| 02B010
@@ -41246,7 +41253,7 @@ loc_02B0E4:
 loc_02B0F0:
 	move.l	0x5C(a6),d0	| 02B0F0
 	add.l	d0,0x50(a6)	| 02B0F4
-	jsr	(sub_02D04A,pc)	| 02B0F8
+	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02B0F8
 	nop	| 02B0FC
 	move.l	0x60(a6),d0	| 02B0FE
 	add.l	d0,0x5C(a6)	| 02B102
@@ -41440,7 +41447,7 @@ loc_02B424:
 	move.w	0x20(a6),0xB2(a6)	| 02B424
 	move.l	#loc_02B430,(a6)	| 02B42A
 loc_02B430:
-	jsr	(sub_02D04A,pc)	| 02B430
+	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02B430
 	nop	| 02B434
 	subq.w	#0x1,0xB0(a6)	| 02B436
 	bpl.w	loc_02AC22	| 02B43A
@@ -43274,7 +43281,8 @@ sub_02CFFE:
 loc_02D046:
 	move.l	d1,d0	| 02D046
 	rts	| 02D048
-sub_02D04A:
+| Obj_SwapPalettes_02D04A [I] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family
+Obj_SwapPalettes_02D04A:
 	move.w	0x20(a6),d0	| 02D04A
 	ror.w	#0x8,d0	| 02D04E
 	move.w	d0,0x20(a6)	| 02D050
@@ -49674,7 +49682,7 @@ loc_034B04:
 loc_034B14:
 	rts	| 034B14
 loc_034B16:
-	jsr	(sub_03503A,pc)	| 034B16
+	jsr	(Fix_ClearBox,pc)	| 034B16
 	nop	| 034B1A
 	clr.b	(ram_10E258-A5_BASE,a5)	| 034B1C
 loc_034B20:
@@ -49822,45 +49830,45 @@ dat_034CA0:
 	dc.l	loc_034B7C
 	dc.l	loc_034B7C
 loc_034CE0:
-	jsr	(sub_03503A,pc)	| 034CE0
+	jsr	(Fix_ClearBox,pc)	| 034CE0
 	nop	| 034CE4
 	addq.w	#0x1,d6	| 034CE6
 	bra.w	loc_034D48	| 034CE8
 loc_034CEC:
-	jsr	(sub_03503A,pc)	| 034CEC
+	jsr	(Fix_ClearBox,pc)	| 034CEC
 	nop	| 034CF0
 	subq.w	#0x1,d6	| 034CF2
 	bra.w	loc_034D48	| 034CF4
 loc_034CF8:
-	jsr	(sub_03503A,pc)	| 034CF8
+	jsr	(Fix_ClearBox,pc)	| 034CF8
 	nop	| 034CFC
 	addq.w	#0x1,d7	| 034CFE
 	bra.w	loc_034D48	| 034D00
 loc_034D04:
-	jsr	(sub_03503A,pc)	| 034D04
+	jsr	(Fix_ClearBox,pc)	| 034D04
 	nop	| 034D08
 	subq.w	#0x1,d7	| 034D0A
 	bra.w	loc_034D48	| 034D0C
 loc_034D10:
-	jsr	(sub_03503A,pc)	| 034D10
+	jsr	(Fix_ClearBox,pc)	| 034D10
 	nop	| 034D14
 	subq.w	#0x1,d6	| 034D16
 	subq.w	#0x1,d7	| 034D18
 	bra.w	loc_034D48	| 034D1A
 loc_034D1E:
-	jsr	(sub_03503A,pc)	| 034D1E
+	jsr	(Fix_ClearBox,pc)	| 034D1E
 	nop	| 034D22
 	addq.w	#0x1,d6	| 034D24
 	subq.w	#0x1,d7	| 034D26
 	bra.w	loc_034D48	| 034D28
 loc_034D2C:
-	jsr	(sub_03503A,pc)	| 034D2C
+	jsr	(Fix_ClearBox,pc)	| 034D2C
 	nop	| 034D30
 	subq.w	#0x1,d6	| 034D32
 	addq.w	#0x1,d7	| 034D34
 	bra.w	loc_034D48	| 034D36
 loc_034D3A:
-	jsr	(sub_03503A,pc)	| 034D3A
+	jsr	(Fix_ClearBox,pc)	| 034D3A
 	nop	| 034D3E
 	addq.w	#0x1,d6	| 034D40
 	addq.w	#0x1,d7	| 034D42
@@ -50116,7 +50124,8 @@ loc_03502A:
 	bra.b	loc_035010	| 035036
 loc_035038:
 	rts	| 035038
-sub_03503A:
+| Fix_ClearBox [I] fills 18 columns of 10 fix tiles with tile $0320 (VRAM step $20) from the address computed by sub_034F8A, after copying $10E22C/$10E22E to $10E228/$10E22A
+Fix_ClearBox:
 	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 03503A
 	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 035040
 	jsr	(sub_034F8A,pc)	| 035046
@@ -91777,7 +91786,7 @@ dat_080004:
 	dc.b	0x6B,0x00,0x4D,0x2D,0x6B,0x00,0x4D,0x25,0x6B,0x00,0x4D,0x29,0x6B,0x00,0x4D,0x2E
 	dc.b	0x6B,0x00,0x4D,0x26,0x6B,0x00,0x4D,0x2A,0x6B,0x00,0x4D,0x2F,0x6B,0x00,0x4D,0x27
 	dc.b	0x6B,0x00,0x4D,0x2B,0x6B,0x00,0x4D,0x30,0x6B,0x00,0x00,0x00
-	dc.l	sub_004D2C
+	dc.l	Obj_NextState
 	dc.b	0x6B,0x00,0x00,0x00,0x00,0x00,0x00,0x04,0x00,0x03,0x00,0x00,0x00,0x10,0x4D,0x31
 	dc.b	0x6B,0x00,0x4D,0x35,0x6B,0x00,0x4D,0x39,0x6B,0x00,0x4D,0x32,0x6B,0x00,0x4D,0x36
 	dc.b	0x6B,0x00,0x4D,0x3A,0x6B,0x00,0x4D,0x33,0x6B,0x00,0x4D,0x37,0x6B,0x00,0x4D,0x3B

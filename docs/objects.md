@@ -27,6 +27,7 @@ Uses = instructions in the source that name `N(a6)` (any object, any size).
 | +$10 / +$12 | word,word | sprite shrink, horizontal / vertical (`Obj_SetShrink`; $FF = full size) | 46 / 22 | I |
 | +$14 / +$16 | word,word | screen X, screen Y, from `Obj_UpdateScreenPos` | 122 / 42 | P1 screen X falls as the camera scrolls while +$50 rises (C) |
 | +$1E | byte | draw flags: bit 1 = shadow when in the air (`DrawList_Run`) | 143 | C (bit 1) |
+| +$20 / +$21 | byte,byte | palette of the sprite pieces (high byte of the SCB1 attribute word, `Sprite_BuildPiece`) / second palette; the `Obj_SwapPalettes_*` copies swap them (flash) | 209 / 85 | C (palette), I (flash) |
 | +$22 | byte | flags: bit 0 = facing left (`Obj_FaceTarget`) | 272 | C |
 | +$24 | long 16.16 | height above the ground (`Obj_ApplyGravity`, subtracted from Y on screen) | 315 | I |
 | +$38 | long | draw routine (`Obj_Draw` by default; `DrawList_Run`) | 168 | C |
@@ -52,8 +53,8 @@ Uses = instructions in the source that name `N(a6)` (any object, any size).
 | +$FC | byte | player: form chosen by D (0-3, wraps) | 9 | C |
 | +$C0 | byte | player power | - | `P1_POWER` `$102D2C` (I) |
 
-Fields with many uses and no meaning yet: +$0C (379, the screen task: routine after a fade), +$20-$21
-(209/85), +$60 (333), +$79 (803),
+Fields with many uses and no meaning yet: +$0C (379, the screen task: routine after a fade),
++$60 (333), +$79 (803),
 +$B0 (807), +$B7 (225), +$E8 (222), +$EA (272), +$F9 (321).
 They differ per object kind (the block is shared by unrelated routines), so
 each needs reading per routine family before it gets a name.
