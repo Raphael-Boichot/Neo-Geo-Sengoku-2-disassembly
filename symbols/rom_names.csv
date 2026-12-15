@@ -160,3 +160,9 @@ addr,name,tag,note
 005188,Obj_TargetDepthSide,I,"faces the target, then d0 = 0 when it is out of depth range (Obj_TargetInDepth), 1 when the object's Y +$54 is greater than the target's, 2 otherwise"
 0051A6,Math_Abs,C,d0 = absolute value of the word d0
 004EA2,Obj_DropScrollLock,I,"same as the end of Obj_ReleaseScrollLock without the removal: clears +$86; when the object held a scroll lock (+$F8), clears it and decrements SCROLL_LOCKS; at 0 the next wave starts (SCROLL_WAVE + 1, $10DF74 = 1)"
+004C76,Obj_TargetFormInfo,I,"for the target +$90 (in a4): d2 / d3 from tbl_004CA8 / tbl_004CB8 at (form +$8E x 4 + +$BD), d4 / d5 = its status bytes +$F0 / +$F1"
+04BFD4,Fix_DrawRegionText,C,"draws text block d0 of the current REGION (pointer table dat_04BED4 per region) with Fix_DrawBlock"
+006682,Obj_FaceFromSign,I,"faces by the sign of byte 3 of a4: negative clears bit 0 of +$22 (right), positive sets it (left), zero leaves it; d0 = 0"
+002340,Sprite_ClearAll,I,"VRAM_Fill: SCB1 from $0040 cleared, then SCB2 ($8000) of 380 sprites set to $0FFF (full size); $100194 busy count around it"
+004CC8,Obj_SideFromScreen,I,"+$84 = $0080 when Obj_ScreenColumn says right of centre (1, 2), 0 on the left (-1, -2), unchanged at the centre"
+004A2A,Obj_PackStatus,I,"+$F0 = bit 0 airborne (+$24 not 0), bit 1 = bit 6 of +$E8, bit 2 = bit 5 of +$E8, bit 3 = owner +$A8 form $FF (read by Obj_TargetFormInfo)"

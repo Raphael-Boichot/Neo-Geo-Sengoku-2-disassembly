@@ -65,4 +65,4 @@ addr,name,tag,note
 10FD8F,SOFTDIP_HOW_TO_PLAY,C,"soft DIP list 6: HOW TO PLAY with / without"
 10FD91,SOFTDIP_CONTINUE,C,"soft DIP list 8 (list 7 is the blank NEXT PAGE): CONTINUE without / with"
 10FD92,SOFTDIP_LANGUAGE,C,"soft DIP list 9, European header only: ENGLISH / SPANISH"
-100B4A,SCROLL_WAVE,I,"wave of the area: + 1 each time SCROLL_LOCKS falls to 0 (Obj_ReleaseScrollLock), cleared at $0053A0, compared with the object field +$B8 (Obj_IsCurrentWave)"
+100B4A,SCROLL_WAVE,C,"wave of the area: + 1 each time SCROLL_LOCKS falls to 0 (pc $004E96, seen in MAME 2026-12-15, WWATCH), cleared at $0053A0, low byte also loaded from the area data at $00556E; compared with the object field +$B8 (Obj_IsCurrentWave, I)"
