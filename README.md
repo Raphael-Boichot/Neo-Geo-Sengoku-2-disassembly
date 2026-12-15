@@ -3,7 +3,7 @@
 
 ## Why me, why now, why Claude
 I like this game and I just wanted to assess publically that:
-- Recently (2026) leaked "hidden" features can be found in about 5 minutes by Claude (that was the case) and documented honestly
+- Recently (2026) leaked "hidden" features can be found in about 5 minutes by Claude (that was the case) and documented honestly for what they are: pure A.I. discoveries
 - Other undocumented features exist like an object viewer because I want to win the pissing contest
 - Unused material is still present in the ROM as I like finding this kind of crypted thing
 
