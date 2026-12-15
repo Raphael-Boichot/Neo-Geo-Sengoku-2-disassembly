@@ -1,5 +1,5 @@
--- AES level select codes on MAME's AES driver with the Universe BIOS 1.3 (owner request, 2026-12-14).
--- Run: mame aes -bios unibios13 -cart sengoku2 -autoboot_script tools/mame_aes_uni.lua
+-- AES level select codes on MAME's AES driver with the Universe BIOS 4.0 (owner request, 2026-12-15; 1.3 also works).
+-- Run: mame aes -bios unibios40 -cart sengoku2 -autoboot_script tools/mame_aes_uni.lua
 -- No flag is forced: the AES driver is an AES, and its pads have Select buttons (ports :ctrlN:joy).
 -- Steps: Universe BIOS first-run setup (A, then C = Europe, then B = console-AES if asked), title,
 -- P2 Start then P1 Start (both players in), level select ($100090 = $030604), the four code steps of
@@ -18,10 +18,11 @@ local LAST = tonumber(os.getenv("LAST") or "900")
 local all = {}
 for p = 1, 2 do for _, n in ipairs({"Up", "Down", "Left", "Right", "A", "B", "C", "D", "Start", "Select"}) do all[#all + 1] = k(p, n) end end
 local function hold(list) for _, x in ipairs(all) do x:set_value(0) end; for _, x in ipairs(list) do x:set_value(1) end end
-local script, pos, left, t0, AF, n = nil, 1, 0, nil, nil, 0
+local script, pos, left, t0, AF, n, p2in = nil, 1, 0, nil, nil, 0, false
 local function build()
   local s = {}
-  local function add(c, l, snap) s[#s + 1] = {c, l, snap} end
+  local slow = tonumber(os.getenv("SLOW") or "1")   -- SLOW=n: every step n times longer
+  local function add(c, l, snap) s[#s + 1] = {c * slow, l, snap} end
   add(30, {}, "guide_6_level_select")
   if STEPS >= 1 then
     add(10, {k(1, "Start"), k(2, "Select"), k(2, "Up")})
@@ -42,10 +43,10 @@ emu.register_frame_done(function()
     if n >= 300 and n < 306 then l = {k(1, "A")} end
     if n >= 420 and n < 426 then l = {k(1, "C")} end
     if n >= 560 and n < 566 then l = {k(1, "B")} end
-    if n > 900 and n % 120 < 4 then l = {k(2, "Start")} end
-    if n > 900 and n % 120 >= 60 and n % 120 < 64 then l = {k(1, "Start")} end
+    if n > 900 and n % 120 < 4 then l = {k(2, "Start")}; p2in = true end   -- P2 first, then P1
+    if p2in and n % 120 >= 60 and n % 120 < 64 then l = {k(1, "Start")} end
     hold(l)
-    if n == 298 or n == 418 or n == 558 then scr:snapshot(string.format("guide_boot_%04d.png", n)) end
+    if n == 298 or n == 418 or n == 558 or (os.getenv("BOOTSNAP") and n < 900 and n % 30 == 0) then scr:snapshot(string.format("guide_boot_%04d.png", n)) end
     if n > 600 and n % 300 == 0 then scr:snapshot(string.format("guide_wait_%05d.png", n)) end
     if sp:read_u32(0x100090) == 0x030604 then t0 = n; script = build(); left = script[1][1]; hold(script[1][2]); print("level select at " .. n) end
     if n > 12000 then print("no level select"); manager.machine:exit() end

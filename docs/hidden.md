@@ -106,32 +106,28 @@ forms are read is C; that the owner's "monks" are these objects is I (picture ma
 
 ## Guide: AES level select and VS mode with the Universe BIOS (MAME)
 
-Checked on 2026-12-14 with MAME 0.264, driver `aes` (a real AES: its pads have Select buttons, no
-flag forced) and the Universe BIOS 1.3 (`uni-bios_1_3.rom`, CRC `b24b44a0`, which MAME's `aes` and
-`neogeo` drivers list as `-bios unibios13`). The BIOS file is not in this repository. Script:
+Checked on 2026-12-15 with MAME 0.264, driver `aes` (a real AES: its pads have Select buttons, no
+flag forced) and the Universe BIOS 4.0 (`uni-bios_4_0.rom`, CRC `a7aab458`, `-bios unibios40` on
+MAME's `aes` and `neogeo` drivers). The BIOS file is not in this repository. Script:
 `tools/mame_aes_uni.lua` (same steps, with the snapshots below).
 
 ```
-mame aes -bios unibios13 -cart sengoku2
+mame aes -bios unibios40 -cart sengoku2
 ```
 
-1. At power-on the BIOS reports a backup RAM error: an AES has no backup RAM. Press A (resume).
-   ![](guide/AES_1_Selftest_backup_RAM.png)
-2. The Universe BIOS screen shows the region and mode (here EUROPE, CONSOLE). On the `neogeo` (MVS)
-   driver, its first-run setup asks for both: A/B/C = Japan/USA/Europe, then B = CONSOLE-AES.
-   ![](guide/AES_2_Universe_BIOS_Europe_console.png)
-3. At the title, press Start on both pads (P2 then P1): the AES game opens the LEVEL SELECT.
-   ![](guide/AES_3_Level_select.png)
-4. Both players must be in. Enter the steps of the level select table above:
-   - P1 holds Start, P2 holds Select and Up, P1 presses Down;
-   - P2 presses Up: a fifth line **VS MODE** appears.
-   ![](guide/AES_4_VS_MODE_line.png)
-   - P1 and P2 hold Start, P1 presses Up and Left together;
-   - P1 and P2 hold Select, P2 presses Down and Right together: every line gets **VS**
-     (normal game where the players can hit each other, `GAME_FLAGS` bit 3).
-   ![](guide/AES_5_VS_lines.png)
-5. Move the cursor to VS MODE and press A: a P1 against P2 duel in its own stage.
-   ![](guide/AES_6_Cursor_on_VS_MODE.png) ![](guide/AES_7_VS_duel.png)
+1. The Universe BIOS splash shows the region and mode (here EUROPE, CONSOLE). On the `neogeo` (MVS)
+   driver, set the mode to CONSOLE-AES in its setup first.
+2. At the title, press Start on P2, then on P1 (both players must be in): the AES game opens the
+   LEVEL SELECT.
+3. P1 holds Start, P2 holds Select and Up, P1 presses Down; then P2 presses Up: a fifth line
+   **VS MODE** appears.
+4. P1 and P2 hold Start, P1 presses Up and Left together; then P1 and P2 hold Select, P2 presses Down
+   and Right together: every line gets **VS** (normal game where the players can hit each other,
+   `GAME_FLAGS` bit 3).
+5. Move the cursor to VS MODE.
+6. Press A: a P1 against P2 duel in its own stage.
+
+![AES VS mode with the Universe BIOS 4.0, steps 1 to 6](guide/AES_VS_mode_Unibios40.png)
 
 On an MVS (`neogeo` driver, or a real MVS with the Universe BIOS set to CONSOLE-AES) the game takes
 the same AES paths; MAME's MVS driver has no Select buttons, which is why the earlier runs injected
@@ -139,20 +135,18 @@ them (`tools/mame_aes_menu.lua`; `NOFORCE=1` there leaves the AES flag to the sy
 
 ## Guide: the hidden object viewer (MAME)
 
-The Universe BIOS 1.3 has no RAM editor in game (4.0 has one: see the next section) (its MemView is only offered on the self-test error
-screen), so the viewer is reached with MAME:
+With the Universe BIOS 4.0, use its Patch Memory (next section). Without it, use MAME:
 
 1. Start the game normally and let it boot past the SNK logo (setting the bit at power-on stops the
    boot).
 2. Set bit 4 of `$100001`: in the debugger `b@100001 = b@100001 | 10`, or a cheat whose `run` action
-   is `maincpu.pb@100001=maincpu.pb@100001|10`.
-   ![](guide/Viewer_0_title.png)
+   is `maincpu.pb@100001=maincpu.pb@100001|10`. The title looks the same.
 3. On the title screen press P1 C. The viewer shows CH CODE / ACT CODE / ACT SUB / CENTER / RANGE.
-   ![](guide/Viewer_1_opened.png)
 4. P1 A: next character code (`+$72`); P1 B: next sub-action (`+$74`); P1 Select with A or B steps
    back; P2 A/B: next or previous background picture (`BgLayer_LoadPicture`); P2 stick: scrolls the
    view (a sprite cut by the screen edge comes into view).
-   ![](guide/Viewer_2_code_02.png) ![](guide/Viewer_3_code_16.png)
+
+![Object viewer: title, viewer opened, codes $02 and $16](guide/Viewer_MAME_steps.png)
 
 Scripts: `BOT=viewer` in `tools/mame_viewer.lua` (`VIEW_GALLERY`, `VIEW_CODE`, `VIEW_ALL`).
 
@@ -172,15 +166,14 @@ bit 4 of `DEBUG_SWITCHES` (`$100001`), which no code of the game sets.
 file is not in this repository). Let the game reach its intro or title first.
 
 1. Hold Start and press A+B+C: the In Game Menu. Press Down twice to PATCH MEMORY, then A.
-   ![](guide/Unibios40_1_In_game_menu.png)
 2. The cursor is on the low digit of WR. Press Left, then A once: WR = `0x10`.
 3. Press Right twice to reach MEMORY, then A once: `0x100000`. Press Right five times to its last
    digit, then A once: `0x100001`.
 4. Press Right twice (past the `-` separator): PATCH is highlighted and writes the value; it now shows
    `0x10`. Press C twice to leave.
-   ![](guide/Unibios40_2_Patch_100001_10.png)
 5. On the title screen press P1 C: the object viewer opens (the guide above lists its buttons).
-   ![](guide/Unibios40_3_Viewer.png)
+
+![Universe BIOS 4.0: In Game Menu, Patch Memory $100001 = $10, the viewer](guide/Viewer_Unibios40_steps.png)
 
 The bit stays set until the next reset. Frames of the MAME check (`aes` driver, 60 per second):
 300 A (dismiss), 1500 Start+A+B+C, 1560 Down, 1600 Down, 1640 A, 1700 Left, 1730 A, 1760 Right,
@@ -205,7 +198,8 @@ normally with each patched file (European MVS BIOS, MAME 0.264):
 - `vs`: the level select (the normal AES start screen) shows VS on every line and the VS MODE line
   without the codes; Up twice from NORMAL puts the cursor on VS MODE, A starts the P1 against P2 duel.
   These pictures come from the MVS driver, where the level select was let through for the test.
-  ![](guide/Patch_vs_1_VS_lines.png) ![](guide/Patch_vs_2_Cursor_on_VS_MODE.png)
-  ![](guide/Patch_vs_3_VS_duel.png)
 - `viewer`: P1 C on the title screen opens the object viewer, with no RAM change.
-  ![](guide/Patch_viewer_1_Title.png) ![](guide/Patch_viewer_2_Viewer.png)
+
+![Patch vs: VS lines, cursor on VS MODE, duel](guide/Patch_vs.png)
+
+![Patch viewer: title, viewer](guide/Patch_viewer.png)
