@@ -6136,7 +6136,7 @@ loc_0054EC:
 	add.w	d0,d0	| 005502
 	add.w	d0,d0	| 005504
 loc_005506:
-	lea.l	(dat_0435FA).l,a0	| 005506
+	lea.l	(EnemySpawnTable).l,a0	| 005506
 	move.b	(a0,d0.w),d6	| 00550C
 	movea.l	(a0,d0.w),a0	| 005510
 	move.w	#0x3000,d0	| 005514
@@ -30490,18 +30490,19 @@ loc_01DE60:
 dat_01DE62:
 	dc.b	0x00,0x01,0xDE,0x66,0x00,0x00,0x00,0x00,0x00,0x0C,0x00,0x00,0x00,0x00,0xFF,0xFF
 	move.w	#0x19,0x72(a6)	| 01DE72
-	move.l	#loc_01E126,0xEA(a6)	| 01DE78
+	move.l	#Dragon_OnHit,0xEA(a6)	| 01DE78
 	move.b	#0x0,0xE5(a6)	| 01DE80
 	move.b	#0x0,0xE6(a6)	| 01DE86
 	move.b	#0x2,0x1E(a6)	| 01DE8C
-	move.l	#loc_01DEBE,0xC(a6)	| 01DE92
+	move.l	#Dragon_NextState,0xC(a6)	| 01DE92
 	move.l	#Obj_Draw,0x38(a6)	| 01DE9A
 	move.w	#0x0,0xF6(a6)	| 01DEA2
 	move.b	#0x0,0xF9(a6)	| 01DEA8
 	move.b	#0x20,0xE4(a6)	| 01DEAE
-	move.l	#loc_01E938,(a6)	| 01DEB4
-	bra.w	loc_01E938	| 01DEBA
-loc_01DEBE:
+	move.l	#Dragon_Start,(a6)	| 01DEB4
+	bra.w	Dragon_Start	| 01DEBA
+| Dragon_NextState [I] Dragon: Obj_NextState then jumps to the new state routine
+Dragon_NextState:
 	jsr	(Obj_NextState).w	| 01DEBE
 	movea.l	(a6),a0	| 01DEC2
 	jmp	(a0)	| 01DEC4
@@ -30515,7 +30516,7 @@ loc_01DEC6:
 	move.l	(a0,d4.w),0xF2(a6)	| 01DED6
 	move.w	#0x0,0xF6(a6)	| 01DEDC
 	move.b	#0x8,0xF9(a6)	| 01DEE2
-	jmp	(loc_01DEBE,pc)	| 01DEE8
+	jmp	(Dragon_NextState,pc)	| 01DEE8
 dat_01DEEC:
 	dc.b	0x00,0x01,0xE0,0x98,0x00,0x01,0xDF,0x60,0x00,0x01,0xDF,0xCC,0x00,0x01,0xDF,0xCC
 	dc.b	0x00,0x01,0xE0,0x38,0x00,0x01,0xE0,0x68,0x00,0x01,0xE0,0x98,0x00,0x01,0xDF,0x60
@@ -30573,7 +30574,8 @@ dat_01DEEC:
 	dc.l	loc_01DEC6
 loc_01E0A8:
 	rts	| 01E0A8
-loc_01E0AA:
+| Dragon_FrameAndCollide [I] Dragon frame end: action, shrink, frame, screen position, both collision lists, draw list
+Dragon_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 01E0AA
 	jsr	(Obj_SetShrink).w	| 01E0AE
 	jsr	(Anim_FrameOfAction).w	| 01E0B2
@@ -30583,7 +30585,8 @@ loc_01E0AA:
 	jsr	(Collide_AddToListB).w	| 01E0C4
 	jsr	(Collide_AddToListA).w	| 01E0C8
 	jmp	(DrawList_Add).w	| 01E0CC
-loc_01E0D0:
+| Dragon_FrameNoCollide [I] Dragon frame end without collision
+Dragon_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 01E0D0
 loc_01E0D4:
 	jsr	(Obj_SetShrink).w	| 01E0D4
@@ -30606,7 +30609,8 @@ loc_01E0D4:
 	move.l	a0,0x3C(a6)	| 01E11A
 	jsr	(Obj_UpdateScreenPos).w	| 01E11E
 	jmp	(DrawList_Add).w	| 01E122
-loc_01E126:
+| Dragon_OnHit [C] Dragon hit routine (+$EA; MAME object dump, 2026-12-15): side of the hit from the attacker's facing, kills the part when the dragon dies
+Dragon_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 01E126
 	movea.l	0xA8(a6),a0	| 01E12C
 	btst.b	#0x0,0x22(a0)	| 01E130
@@ -30657,7 +30661,7 @@ loc_01E1C4:
 	tst.b	0x7B(a0)	| 01E1C8
 	bpl.w	loc_01E1DA	| 01E1CC
 	eori.b	#0x1,0x20(a6)	| 01E1D0
-	bra.w	loc_01E0D0	| 01E1D6
+	bra.w	Dragon_FrameNoCollide	| 01E1D6
 loc_01E1DA:
 	movea.l	0xA4(a6),a0	| 01E1DA
 	jmp	(a0)	| 01E1DE
@@ -30686,7 +30690,7 @@ loc_01E224:
 loc_01E23C:
 	eori.b	#0x1,0x20(a6)	| 01E23C
 	jsr	(Obj_ApplyGravity).w	| 01E242
-	bne.w	loc_01E0D0	| 01E246
+	bne.w	Dragon_FrameNoCollide	| 01E246
 	clr.b	0x20(a6)	| 01E24A
 	tst.w	0x86(a6)	| 01E24E
 	beq.w	loc_01E27C	| 01E252
@@ -30697,7 +30701,7 @@ loc_01E23C:
 	move.l	#loc_01E270,(a6)	| 01E26A
 loc_01E270:
 	subq.w	#0x1,0xB0(a6)	| 01E270
-	bpl.w	loc_01E0D0	| 01E274
+	bpl.w	Dragon_FrameNoCollide	| 01E274
 	bra.w	loc_01E8F6	| 01E278
 loc_01E27C:
 	move.w	#0xD,0x74(a6)	| 01E27C
@@ -30714,7 +30718,7 @@ loc_01E2A2:
 	move.l	#loc_01E2B4,(a6)	| 01E2AE
 loc_01E2B4:
 	subq.w	#0x1,0xB0(a6)	| 01E2B4
-	bpl.w	loc_01E0D0	| 01E2B8
+	bpl.w	Dragon_FrameNoCollide	| 01E2B8
 	move.l	#loc_01E2C8,0xA0(a6)	| 01E2BC
 	bra.w	loc_01E72A	| 01E2C4
 loc_01E2C8:
@@ -30733,7 +30737,7 @@ loc_01E2EC:
 loc_01E302:
 	eori.b	#0x1,0x20(a6)	| 01E302
 	jsr	(Obj_ApplyGravity).w	| 01E308
-	bne.w	loc_01E0D0	| 01E30C
+	bne.w	Dragon_FrameNoCollide	| 01E30C
 	clr.b	0x20(a6)	| 01E310
 	tst.w	0x86(a6)	| 01E314
 	beq.w	loc_01E332	| 01E318
@@ -30771,14 +30775,14 @@ loc_01E38E:
 	tst.w	d0	| 01E39E
 	beq.w	loc_01E3AE	| 01E3A0
 	move.l	#loc_01E3B6,(a6)	| 01E3A4
-	bra.w	loc_01E0D0	| 01E3AA
+	bra.w	Dragon_FrameNoCollide	| 01E3AA
 loc_01E3AE:
 	move.l	0x5C(a6),d0	| 01E3AE
 	add.l	d0,0x50(a6)	| 01E3B2
 loc_01E3B6:
 	eori.b	#0x1,0x20(a6)	| 01E3B6
 	jsr	(Obj_ApplyGravity).w	| 01E3BC
-	bne.w	loc_01E0D0	| 01E3C0
+	bne.w	Dragon_FrameNoCollide	| 01E3C0
 	clr.b	0x20(a6)	| 01E3C4
 	tst.w	0x86(a6)	| 01E3C8
 	beq.w	loc_01E43C	| 01E3CC
@@ -30800,7 +30804,7 @@ loc_01E3FE:
 	tst.w	d0	| 01E40E
 	beq.w	loc_01E41E	| 01E410
 	move.l	#loc_01E426,(a6)	| 01E414
-	bra.w	loc_01E0D0	| 01E41A
+	bra.w	Dragon_FrameNoCollide	| 01E41A
 loc_01E41E:
 	move.l	0x5C(a6),d0	| 01E41E
 	add.l	d0,0x50(a6)	| 01E422
@@ -30808,7 +30812,7 @@ loc_01E426:
 	movea.l	0xA8(a6),a0	| 01E426
 	movea.l	0x94(a0),a0	| 01E42A
 	cmpi.b	#0x7,0xF0(a0)	| 01E42E
-	beq.w	loc_01E0D0	| 01E434
+	beq.w	Dragon_FrameNoCollide	| 01E434
 	bra.w	loc_01E8F6	| 01E438
 loc_01E43C:
 	move.w	#0xD,0x74(a6)	| 01E43C
@@ -30825,7 +30829,7 @@ loc_01E462:
 	move.l	#loc_01E474,(a6)	| 01E46E
 loc_01E474:
 	subq.w	#0x1,0xB0(a6)	| 01E474
-	bpl.w	loc_01E0D0	| 01E478
+	bpl.w	Dragon_FrameNoCollide	| 01E478
 	move.l	#loc_01E488,0xA0(a6)	| 01E47C
 	bra.w	loc_01E72A	| 01E484
 loc_01E488:
@@ -30851,7 +30855,7 @@ loc_01E4C0:
 loc_01E4CC:
 	eori.b	#0x1,0x20(a6)	| 01E4CC
 	subq.w	#0x1,0xB0(a6)	| 01E4D2
-	bpl.w	loc_01E0D0	| 01E4D6
+	bpl.w	Dragon_FrameNoCollide	| 01E4D6
 	clr.b	0x20(a6)	| 01E4DA
 	tst.w	0x86(a6)	| 01E4DE
 	beq.w	loc_01E50C	| 01E4E2
@@ -30862,7 +30866,7 @@ loc_01E4CC:
 	move.l	#loc_01E500,(a6)	| 01E4FA
 loc_01E500:
 	subq.w	#0x1,0xB0(a6)	| 01E500
-	bpl.w	loc_01E0D0	| 01E504
+	bpl.w	Dragon_FrameNoCollide	| 01E504
 	bra.w	loc_01E8F6	| 01E508
 loc_01E50C:
 	move.w	#0xD,0x74(a6)	| 01E50C
@@ -30879,7 +30883,7 @@ loc_01E532:
 	move.l	#loc_01E544,(a6)	| 01E53E
 loc_01E544:
 	subq.w	#0x1,0xB0(a6)	| 01E544
-	bpl.w	loc_01E0D0	| 01E548
+	bpl.w	Dragon_FrameNoCollide	| 01E548
 	move.l	#loc_01E558,0xA0(a6)	| 01E54C
 	bra.w	loc_01E72A	| 01E554
 loc_01E558:
@@ -30897,7 +30901,7 @@ loc_01E57C:
 loc_01E588:
 	eori.b	#0x1,0x20(a6)	| 01E588
 	subq.w	#0x1,0xB0(a6)	| 01E58E
-	bpl.w	loc_01E0D0	| 01E592
+	bpl.w	Dragon_FrameNoCollide	| 01E592
 	clr.b	0x20(a6)	| 01E596
 	tst.w	0x86(a6)	| 01E59A
 	beq.w	loc_01E5B8	| 01E59E
@@ -30943,10 +30947,10 @@ loc_01E612:
 	jmp	(a0)	| 01E642
 loc_01E644:
 	addi.l	#loc_008000,0x5C(a6)	| 01E644
-	bra.w	loc_01E0D0	| 01E64C
+	bra.w	Dragon_FrameNoCollide	| 01E64C
 loc_01E650:
 	subi.l	#loc_008000,0x5C(a6)	| 01E650
-	bra.w	loc_01E0D0	| 01E658
+	bra.w	Dragon_FrameNoCollide	| 01E658
 loc_01E65C:
 	clr.b	0x20(a6)	| 01E65C
 	tst.w	0x86(a6)	| 01E660
@@ -30969,7 +30973,7 @@ loc_01E696:
 	tst.w	d0	| 01E6A6
 	beq.w	loc_01E6B6	| 01E6A8
 	move.l	#loc_01E6BE,(a6)	| 01E6AC
-	bra.w	loc_01E0D0	| 01E6B2
+	bra.w	Dragon_FrameNoCollide	| 01E6B2
 loc_01E6B6:
 	move.l	0x5C(a6),d0	| 01E6B6
 	add.l	d0,0x50(a6)	| 01E6BA
@@ -30977,7 +30981,7 @@ loc_01E6BE:
 	movea.l	0xA8(a6),a0	| 01E6BE
 	movea.l	0x94(a0),a0	| 01E6C2
 	cmpi.b	#0x7,0xF0(a0)	| 01E6C6
-	beq.w	loc_01E0D0	| 01E6CC
+	beq.w	Dragon_FrameNoCollide	| 01E6CC
 	bra.w	loc_01E8F6	| 01E6D0
 loc_01E6D4:
 	move.w	#0xD,0x74(a6)	| 01E6D4
@@ -30994,7 +30998,7 @@ loc_01E6FA:
 	move.l	#loc_01E70C,(a6)	| 01E706
 loc_01E70C:
 	subq.w	#0x1,0xB0(a6)	| 01E70C
-	bpl.w	loc_01E0D0	| 01E710
+	bpl.w	Dragon_FrameNoCollide	| 01E710
 	move.l	#loc_01E720,0xA0(a6)	| 01E714
 	bra.w	loc_01E72A	| 01E71C
 loc_01E720:
@@ -31007,9 +31011,9 @@ loc_01E72A:
 	move.l	#loc_01E742,(a6)	| 01E73C
 loc_01E742:
 	tst.b	0x79(a6)	| 01E742
-	bpl.w	loc_01E0D0	| 01E746
+	bpl.w	Dragon_FrameNoCollide	| 01E746
 	move.l	0xA0(a6),(a6)	| 01E74A
-	bra.w	loc_01E0D0	| 01E74E
+	bra.w	Dragon_FrameNoCollide	| 01E74E
 loc_01E752:
 	move.w	#0x78,0xB0(a6)	| 01E752
 	move.l	#0xFFFE8000,0x5C(a6)	| 01E758
@@ -31032,19 +31036,19 @@ loc_01E780:
 	bmi.w	loc_01E7AA	| 01E79A
 	move.l	0x5C(a6),d0	| 01E79E
 	add.l	d0,0x50(a6)	| 01E7A2
-	bra.w	loc_01E0D0	| 01E7A6
+	bra.w	Dragon_FrameNoCollide	| 01E7A6
 loc_01E7AA:
 	jsr	(Obj_AimAtP1).w	| 01E7AA
 	move.l	a4,0x90(a6)	| 01E7AE
 	jsr	(Obj_FaceTarget).w	| 01E7B2
 	move.l	0xA0(a6),(a6)	| 01E7B6
-	bra.w	loc_01E0D0	| 01E7BA
+	bra.w	Dragon_FrameNoCollide	| 01E7BA
 loc_01E7BE:
 	lea.l	(loc_01E83C,pc),a0	| 01E7BE
 	nop	| 01E7C2
 	move.w	#0x3010,d0	| 01E7C4
 	jsr	(Task_Spawn).l	| 01E7C8
-	lea.l	(dat_01F162,pc),a0	| 01E7CE
+	lea.l	(Dragon_PartPlacement,pc),a0	| 01E7CE
 	nop	| 01E7D2
 	move.w	#0x3,d0	| 01E7D4
 	jsr	(Obj_SetFromTable).l	| 01E7D8
@@ -31069,7 +31073,7 @@ loc_01E824:
 	movea.l	0x98(a6),a0	| 01E82A
 	ori.b	#0x20,0xB7(a0)	| 01E82E
 	move.l	0xA0(a6),(a6)	| 01E834
-	bra.w	loc_01E0D0	| 01E838
+	bra.w	Dragon_FrameNoCollide	| 01E838
 loc_01E83C:
 	move.b	#0x2,0x1E(a6)	| 01E83C
 	movea.l	0x94(a6),a0	| 01E842
@@ -31089,18 +31093,18 @@ loc_01E87E:
 	move.l	#loc_01E894,(a6)	| 01E88E
 loc_01E894:
 	jsr	(Obj_ApplyGravity).w	| 01E894
-	bne.w	loc_01E0D0	| 01E898
+	bne.w	Dragon_FrameNoCollide	| 01E898
 	move.w	#0x13,0x74(a6)	| 01E89C
 	move.l	#loc_01E8A8,(a6)	| 01E8A2
 loc_01E8A8:
 	btst.b	#0x5,0xB7(a6)	| 01E8A8
-	beq.w	loc_01E0D0	| 01E8AE
+	beq.w	Dragon_FrameNoCollide	| 01E8AE
 	move.w	#0x15,0x74(a6)	| 01E8B2
 	move.w	#0x3C,0xB0(a6)	| 01E8B8
 	move.l	#loc_01E8C4,(a6)	| 01E8BE
 loc_01E8C4:
 	subq.w	#0x1,0xB0(a6)	| 01E8C4
-	bpl.w	loc_01E0D0	| 01E8C8
+	bpl.w	Dragon_FrameNoCollide	| 01E8C8
 	move.l	#loc_01E8D8,0xA0(a6)	| 01E8CC
 	bra.w	loc_01E72A	| 01E8D4
 loc_01E8D8:
@@ -31115,14 +31119,14 @@ dat_01E8EA:
 	dc.l	loc_01E5CE
 loc_01E8F6:
 	clr.b	0xE8(a6)	| 01E8F6
-	move.l	#loc_01E126,0xEA(a6)	| 01E8FA
+	move.l	#Dragon_OnHit,0xEA(a6)	| 01E8FA
 	move.b	#0xF,0xF9(a6)	| 01E902
 	move.l	0xC(a6),(a6)	| 01E908
-	bra.w	loc_01E0AA	| 01E90C
+	bra.w	Dragon_FrameAndCollide	| 01E90C
 loc_01E910:
 	clr.b	0xE8(a6)	| 01E910
 	move.l	0xEA(a6),(a6)	| 01E914
-	move.l	#loc_01E126,0xEA(a6)	| 01E918
+	move.l	#Dragon_OnHit,0xEA(a6)	| 01E918
 	movea.l	(a6),a0	| 01E920
 	jmp	(a0)	| 01E922
 loc_01E924:
@@ -31131,12 +31135,13 @@ loc_01E924:
 	move.l	#loc_01E924,0xEA(a6)	| 01E92C
 	movea.l	(a6),a0	| 01E934
 	jmp	(a0)	| 01E936
-loc_01E938:
+| Dragon_Start [I] Dragon: spawns its helper task $01EA0A and a part object (code $00) placed by Obj_SetFromTable from Dragon_PartPlacement, then waits for its wave
+Dragon_Start:
 	lea.l	(loc_01EA0A,pc),a0	| 01E938
 	nop	| 01E93C
 	move.w	#0x3010,d0	| 01E93E
 	jsr	(Task_Spawn).l	| 01E942
-	lea.l	(dat_01F162,pc),a0	| 01E948
+	lea.l	(Dragon_PartPlacement,pc),a0	| 01E948
 	nop	| 01E94C
 	move.w	#0x0,d0	| 01E94E
 	jsr	(Obj_SetFromTable).l	| 01E952
@@ -31144,8 +31149,9 @@ loc_01E938:
 	move.l	#Obj_Draw,0x38(a1)	| 01E95E
 	move.l	a6,0x94(a1)	| 01E966
 	move.l	a1,0x98(a6)	| 01E96A
-	move.l	#loc_01E974,(a6)	| 01E96E
-loc_01E974:
+	move.l	#Dragon_WaitWave,(a6)	| 01E96E
+| Dragon_WaitWave [I] Dragon: waits until its wave is current (Obj_IsCurrentWave), then takes a scroll lock and wakes the part
+Dragon_WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01E974
 	beq.w	loc_01E97E	| 01E978
 	rts	| 01E97C
@@ -31155,15 +31161,16 @@ loc_01E97E:
 	movea.l	0x98(a6),a0	| 01E988
 	ori.b	#0x20,0xB7(a0)	| 01E98C
 	andi.b	#0xDF,0xB7(a6)	| 01E992
-	move.l	#loc_01E99E,(a6)	| 01E998
-loc_01E99E:
+	move.l	#Dragon_Appear,(a6)	| 01E998
+| Dragon_Appear [I] Dragon: when bit 5 of +$B7 is set, sub-action $16, fade level $3F, loads Dragon_Palette and spawns task $01EA68
+Dragon_Appear:
 	btst.b	#0x5,0xB7(a6)	| 01E99E
 	beq.w	loc_01E0A8	| 01E9A4
 	clr.l	0x98(a6)	| 01E9A8
 	move.w	#0x16,0x74(a6)	| 01E9AC
 	move.w	#0x3F,(FADE_LEVEL-A5_BASE,a5)	| 01E9B2
 	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 01E9B8
-	lea.l	(dat_01F1A6,pc),a0	| 01E9BE
+	lea.l	(Dragon_Palette,pc),a0	| 01E9BE
 	nop	| 01E9C2
 	jsr	(Palette_LoadArea).w	| 01E9C4
 	lea.l	(loc_01EA68,pc),a0	| 01E9C8
@@ -31176,7 +31183,7 @@ loc_01E9E6:
 	move.l	0x60(a6),d0	| 01E9E6
 	add.l	d0,0x54(a6)	| 01E9EA
 	cmpi.w	#0xC8,0x54(a6)	| 01E9EE
-	bcs.w	loc_01E0D0	| 01E9F4
+	bcs.w	Dragon_FrameNoCollide	| 01E9F4
 	moveq	#0x0,d0	| 01E9F8
 	jsr	(Rand_Byte).w	| 01E9FA
 	andi.b	#0x7,d0	| 01E9FE
@@ -31200,7 +31207,7 @@ loc_01EA40:
 	move.l	#loc_01EA50,(a6)	| 01EA4A
 loc_01EA50:
 	tst.b	0x79(a6)	| 01EA50
-	bpl.w	loc_01E0D0	| 01EA54
+	bpl.w	Dragon_FrameNoCollide	| 01EA54
 	movea.l	0x94(a6),a0	| 01EA58
 	ori.b	#0x20,0xB7(a0)	| 01EA5C
 	jmp	(Task_Kill).l	| 01EA62
@@ -31225,7 +31232,7 @@ loc_01EA98:
 	move.b	d4,0xB6(a6)	| 01EAA8
 	bpl.w	loc_01EAD4	| 01EAAC
 	subq.w	#0x1,0xB0(a6)	| 01EAB0
-	bpl.w	loc_01E0AA	| 01EAB4
+	bpl.w	Dragon_FrameAndCollide	| 01EAB4
 	jsr	(Rand_Byte).w	| 01EAB8
 	andi.b	#0x1,d0	| 01EABC
 	move.b	d0,0xB6(a6)	| 01EAC0
@@ -31235,7 +31242,7 @@ loc_01EA98:
 	addq.b	#0x1,0xB6(a6)	| 01EAD0
 loc_01EAD4:
 	move.l	0xC(a6),(a6)	| 01EAD4
-	bra.w	loc_01E0AA	| 01EAD8
+	bra.w	Dragon_FrameAndCollide	| 01EAD8
 loc_01EADC:
 	move.w	#0x1,0x74(a6)	| 01EADC
 	move.b	#0x1,0xF1(a6)	| 01EAE2
@@ -31279,11 +31286,11 @@ loc_01EB78:
 	jmp	(a0)	| 01EB80
 loc_01EB82:
 	cmpi.w	#0xE8,0x14(a6)	| 01EB82
-	bcs.w	loc_01E0AA	| 01EB88
+	bcs.w	Dragon_FrameAndCollide	| 01EB88
 	bra.w	loc_01EB9E	| 01EB8C
 loc_01EB90:
 	cmpi.w	#0x60,0x14(a6)	| 01EB90
-	bhi.w	loc_01E0AA	| 01EB96
+	bhi.w	Dragon_FrameAndCollide	| 01EB96
 	bra.w	loc_01EB9E	| 01EB9A
 loc_01EB9E:
 	move.w	#0xC,0x74(a6)	| 01EB9E
@@ -31300,11 +31307,11 @@ loc_01EBC4:
 	jmp	(a0)	| 01EBD0
 loc_01EBD2:
 	subi.l	#0x4000,0x5C(a6)	| 01EBD2
-	bpl.w	loc_01E0AA	| 01EBDA
+	bpl.w	Dragon_FrameAndCollide	| 01EBDA
 	bra.w	loc_01EBF2	| 01EBDE
 loc_01EBE2:
 	addi.l	#0x4000,0x5C(a6)	| 01EBE2
-	bmi.w	loc_01E0AA	| 01EBEA
+	bmi.w	Dragon_FrameAndCollide	| 01EBEA
 	bra.w	loc_01EBF2	| 01EBEE
 loc_01EBF2:
 	jsr	(Obj_AimAtP1).w	| 01EBF2
@@ -31312,7 +31319,7 @@ loc_01EBF2:
 	jsr	(Obj_FaceTarget).w	| 01EBFA
 	move.b	#0x0,0xF9(a6)	| 01EBFE
 	move.l	0xC(a6),(a6)	| 01EC04
-	bra.w	loc_01E0AA	| 01EC08
+	bra.w	Dragon_FrameAndCollide	| 01EC08
 	move.w	#0x1,0x74(a6)	| 01EC0C
 	move.w	#0x78,0xB0(a6)	| 01EC12
 	move.l	#0x40000,0x5C(a6)	| 01EC18
@@ -31336,21 +31343,21 @@ loc_01EC46:
 	bmi.w	loc_01EC70	| 01EC60
 	move.l	0x5C(a6),d0	| 01EC64
 	add.l	d0,0x50(a6)	| 01EC68
-	bra.w	loc_01E0AA	| 01EC6C
+	bra.w	Dragon_FrameAndCollide	| 01EC6C
 loc_01EC70:
 	jsr	(Obj_AimAtP1).w	| 01EC70
 	move.l	a4,0x90(a6)	| 01EC74
 	jsr	(Obj_FaceTarget).w	| 01EC78
 	move.b	#0x0,0xF9(a6)	| 01EC7C
 	move.l	0xC(a6),(a6)	| 01EC82
-	bra.w	loc_01E0AA	| 01EC86
+	bra.w	Dragon_FrameAndCollide	| 01EC86
 loc_01EC8A:
 	move.w	#0x4,0x74(a6)	| 01EC8A
 	andi.b	#0x7F,0x79(a6)	| 01EC90
 	move.l	#loc_01EC9C,(a6)	| 01EC96
 loc_01EC9C:
 	tst.b	0x79(a6)	| 01EC9C
-	bpl.w	loc_01E0AA	| 01ECA0
+	bpl.w	Dragon_FrameAndCollide	| 01ECA0
 	move.w	#0x5,0x74(a6)	| 01ECA4
 	move.l	#0x100000,0x64(a6)	| 01ECAA
 	jsr	(Obj_AimAtP1).w	| 01ECB2
@@ -31372,23 +31379,23 @@ loc_01ECE2:
 	move.l	0x64(a6),d0	| 01ECF6
 	subi.l	#0x10000,0x64(a6)	| 01ECFA
 	add.l	d0,0x24(a6)	| 01ED02
-	bne.w	loc_01E0AA	| 01ED06
+	bne.w	Dragon_FrameAndCollide	| 01ED06
 	jsr	(sub_00251E).w	| 01ED0A
 	move.w	#0x6,0x74(a6)	| 01ED0E
 	andi.b	#0x7F,0x79(a6)	| 01ED14
 	move.l	#loc_01ED20,(a6)	| 01ED1A
 loc_01ED20:
 	tst.b	0x79(a6)	| 01ED20
-	bpl.w	loc_01E0AA	| 01ED24
+	bpl.w	Dragon_FrameAndCollide	| 01ED24
 	move.b	#0x0,0xF9(a6)	| 01ED28
 	move.l	0xC(a6),(a6)	| 01ED2E
-	bra.w	loc_01E0AA	| 01ED32
+	bra.w	Dragon_FrameAndCollide	| 01ED32
 	move.w	#0x4,0x74(a6)	| 01ED36
 	andi.b	#0x7F,0x79(a6)	| 01ED3C
 	move.l	#loc_01ED48,(a6)	| 01ED42
 loc_01ED48:
 	tst.b	0x79(a6)	| 01ED48
-	bpl.w	loc_01E0AA	| 01ED4C
+	bpl.w	Dragon_FrameAndCollide	| 01ED4C
 	move.w	#0x5,0x74(a6)	| 01ED50
 	move.l	#0x100000,0x64(a6)	| 01ED56
 	move.l	#loc_01ED64,(a6)	| 01ED5E
@@ -31396,17 +31403,17 @@ loc_01ED64:
 	move.l	0x64(a6),d0	| 01ED64
 	subi.l	#0x10000,0x64(a6)	| 01ED68
 	add.l	d0,0x24(a6)	| 01ED70
-	bne.w	loc_01E0AA	| 01ED74
+	bne.w	Dragon_FrameAndCollide	| 01ED74
 	jsr	(sub_00251E).w	| 01ED78
 	move.w	#0x6,0x74(a6)	| 01ED7C
 	andi.b	#0x7F,0x79(a6)	| 01ED82
 	move.l	#loc_01ED8E,(a6)	| 01ED88
 loc_01ED8E:
 	tst.b	0x79(a6)	| 01ED8E
-	bpl.w	loc_01E0AA	| 01ED92
+	bpl.w	Dragon_FrameAndCollide	| 01ED92
 	move.b	#0x0,0xF9(a6)	| 01ED96
 	move.l	0xC(a6),(a6)	| 01ED9C
-	bra.w	loc_01E0AA	| 01EDA0
+	bra.w	Dragon_FrameAndCollide	| 01EDA0
 loc_01EDA4:
 	clr.b	0x71(a6)	| 01EDA4
 	move.w	#0x9,0x74(a6)	| 01EDA8
@@ -31417,7 +31424,7 @@ loc_01EDA4:
 	nop	| 01EDBE
 	move.w	#0x3010,d0	| 01EDC0
 	jsr	(Task_Spawn).l	| 01EDC4
-	lea.l	(dat_01F162,pc),a0	| 01EDCA
+	lea.l	(Dragon_PartPlacement,pc),a0	| 01EDCA
 	nop	| 01EDCE
 	move.w	#0x2,d0	| 01EDD0
 	jsr	(Obj_SetFromTable).l	| 01EDD4
@@ -31427,10 +31434,11 @@ loc_01EDA4:
 	move.l	a6,0x94(a1)	| 01EDEC
 	move.l	a1,0x98(a6)	| 01EDF0
 	andi.b	#0xDF,0xB7(a6)	| 01EDF4
-	move.l	#loc_01EE00,(a6)	| 01EDFA
-loc_01EE00:
+	move.l	#Dragon_ChooseByDistance,(a6)	| 01EDFA
+| Dragon_ChooseByDistance [C] Dragon: next state 0-3 from the X distance to player 1 (under $40, $60, $80, farther), so the moves change with distance; it was the dragon's routine in the MAME dump (2026-12-15)
+Dragon_ChooseByDistance:
 	btst.b	#0x5,0xB7(a6)	| 01EE00
-	beq.w	loc_01E0AA	| 01EE06
+	beq.w	Dragon_FrameAndCollide	| 01EE06
 	move.b	#0x0,0xF9(a6)	| 01EE0A
 	jsr	(Obj_AimAtP1).w	| 01EE10
 	move.l	a4,0x90(a6)	| 01EE14
@@ -31448,7 +31456,7 @@ loc_01EE00:
 	move.b	#0x3,0xF9(a6)	| 01EE4A
 loc_01EE50:
 	move.l	0xC(a6),(a6)	| 01EE50
-	bra.w	loc_01E0AA	| 01EE54
+	bra.w	Dragon_FrameAndCollide	| 01EE54
 loc_01EE58:
 	move.l	#loc_01E924,0xEA(a6)	| 01EE58
 	move.b	#0x1,0xE5(a6)	| 01EE60
@@ -31480,13 +31488,13 @@ loc_01EEAA:
 	move.l	#loc_01EEEE,(a6)	| 01EEE8
 loc_01EEEE:
 	tst.b	0x79(a6)	| 01EEEE
-	bpl.w	loc_01E0AA	| 01EEF2
+	bpl.w	Dragon_FrameAndCollide	| 01EEF2
 	move.w	#0x2A,0x74(a6)	| 01EEF6
 	move.w	#0x5A,0xB2(a6)	| 01EEFC
 	move.l	#loc_01EF08,(a6)	| 01EF02
 loc_01EF08:
 	subq.w	#0x1,0xB2(a6)	| 01EF08
-	bpl.w	loc_01E0AA	| 01EF0C
+	bpl.w	Dragon_FrameAndCollide	| 01EF0C
 	movea.l	0x98(a6),a0	| 01EF10
 	ori.b	#0x20,0xB7(a0)	| 01EF14
 	clr.l	0x98(a6)	| 01EF1A
@@ -31495,7 +31503,7 @@ loc_01EF08:
 	move.l	#loc_01EF30,(a6)	| 01EF2A
 loc_01EF30:
 	tst.b	0x79(a6)	| 01EF30
-	bpl.w	loc_01E0AA	| 01EF34
+	bpl.w	Dragon_FrameAndCollide	| 01EF34
 	movea.l	0x94(a6),a0	| 01EF38
 	ori.b	#0x20,0xB7(a0)	| 01EF3C
 	clr.l	0x98(a0)	| 01EF42
@@ -31511,7 +31519,7 @@ loc_01EF4C:
 	move.l	#loc_01EF74,(a6)	| 01EF6E
 loc_01EF74:
 	tst.b	0x79(a6)	| 01EF74
-	bpl.w	loc_01E0AA	| 01EF78
+	bpl.w	Dragon_FrameAndCollide	| 01EF78
 	move.b	#0x0,0xF9(a6)	| 01EF7C
 	jsr	(Obj_AimAtP1).w	| 01EF82
 	move.l	a4,0x90(a6)	| 01EF86
@@ -31529,7 +31537,7 @@ loc_01EF74:
 	move.b	#0x3,0xF9(a6)	| 01EFBC
 loc_01EFC2:
 	move.l	0xC(a6),(a6)	| 01EFC2
-	bra.w	loc_01E0AA	| 01EFC6
+	bra.w	Dragon_FrameAndCollide	| 01EFC6
 	move.w	#0x30,d0	| 01EFCA
 	jsr	(Sound_PlayPanned).w	| 01EFCE
 	move.w	#0xB,0x74(a6)	| 01EFD2
@@ -31537,7 +31545,7 @@ loc_01EFC2:
 	move.l	#loc_01EFE4,(a6)	| 01EFDE
 loc_01EFE4:
 	subq.w	#0x1,0xB0(a6)	| 01EFE4
-	bpl.w	loc_01E0AA	| 01EFE8
+	bpl.w	Dragon_FrameAndCollide	| 01EFE8
 	move.b	#0x0,0xF9(a6)	| 01EFEC
 	jsr	(Rand_Byte).w	| 01EFF2
 	andi.b	#0x1,d0	| 01EFF6
@@ -31545,7 +31553,7 @@ loc_01EFE4:
 	move.b	#0x1,0xF9(a6)	| 01EFFE
 loc_01F004:
 	move.l	0xC(a6),(a6)	| 01F004
-	bra.w	loc_01E0AA	| 01F008
+	bra.w	Dragon_FrameAndCollide	| 01F008
 loc_01F00C:
 	move.w	#0xD,0x74(a6)	| 01F00C
 	move.w	#0xB4,0xB0(a6)	| 01F012
@@ -31569,14 +31577,14 @@ loc_01F040:
 	bmi.w	loc_01F06A	| 01F05A
 	move.l	0x5C(a6),d0	| 01F05E
 	add.l	d0,0x50(a6)	| 01F062
-	bra.w	loc_01E0AA	| 01F066
+	bra.w	Dragon_FrameAndCollide	| 01F066
 loc_01F06A:
 	jsr	(Obj_AimAtP1).w	| 01F06A
 	move.l	a4,0x90(a6)	| 01F06E
 	jsr	(Obj_FaceTarget).w	| 01F072
 	move.b	#0x0,0xF9(a6)	| 01F076
 	move.l	0xC(a6),(a6)	| 01F07C
-	bra.w	loc_01E0AA	| 01F080
+	bra.w	Dragon_FrameAndCollide	| 01F080
 	move.w	#0x2,0xB2(a6)	| 01F084
 loc_01F08A:
 	move.w	#0x0,0x74(a6)	| 01F08A
@@ -31591,12 +31599,12 @@ loc_01F096:
 	move.l	#loc_01F0B8,(a6)	| 01F0B2
 loc_01F0B8:
 	tst.b	0x79(a6)	| 01F0B8
-	bpl.w	loc_01E0AA	| 01F0BC
+	bpl.w	Dragon_FrameAndCollide	| 01F0BC
 	subq.w	#0x1,0xB2(a6)	| 01F0C0
 	bne.b	loc_01F08A	| 01F0C4
 	move.b	#0x0,0xF9(a6)	| 01F0C6
 	move.l	0xC(a6),(a6)	| 01F0CC
-	bra.w	loc_01E0AA	| 01F0D0
+	bra.w	Dragon_FrameAndCollide	| 01F0D0
 	move.w	#0x2F,d0	| 01F0D4
 	jsr	(Sound_PlayPanned).w	| 01F0D8
 	move.w	#0x2,0x74(a6)	| 01F0DC
@@ -31604,10 +31612,10 @@ loc_01F0B8:
 	move.l	#loc_01F0EE,(a6)	| 01F0E8
 loc_01F0EE:
 	subq.w	#0x1,0xB0(a6)	| 01F0EE
-	bpl.w	loc_01E0AA	| 01F0F2
+	bpl.w	Dragon_FrameAndCollide	| 01F0F2
 	move.b	#0x0,0xF9(a6)	| 01F0F6
 	move.l	0xC(a6),(a6)	| 01F0FC
-	bra.w	loc_01E0AA	| 01F100
+	bra.w	Dragon_FrameAndCollide	| 01F100
 	move.w	#0x2F,d0	| 01F104
 	jsr	(Sound_PlayPanned).w	| 01F108
 	move.w	#0x3,0x74(a6)	| 01F10C
@@ -31615,10 +31623,10 @@ loc_01F0EE:
 	move.l	#loc_01F11E,(a6)	| 01F118
 loc_01F11E:
 	subq.w	#0x1,0xB0(a6)	| 01F11E
-	bpl.w	loc_01E0AA	| 01F122
+	bpl.w	Dragon_FrameAndCollide	| 01F122
 	move.b	#0x0,0xF9(a6)	| 01F126
 	move.l	0xC(a6),(a6)	| 01F12C
-	bra.w	loc_01E0AA	| 01F130
+	bra.w	Dragon_FrameAndCollide	| 01F130
 	jsr	(Obj_ScreenColumn).w	| 01F134
 	cmpi.w	#0x2,d1	| 01F138
 	beq.w	loc_01F160	| 01F13C
@@ -31631,14 +31639,16 @@ loc_01F14E:
 	ori.b	#0x1,0xB7(a6)	| 01F15A
 loc_01F160:
 	rts	| 01F160
-dat_01F162:
+| Dragon_PartPlacement [I] Obj_SetFromTable entry for the dragon's part object (X, Y, sub-action, shrink, +$68/+$69)
+Dragon_PartPlacement:
 	dc.b	0x00,0x01,0xF1,0x72,0x00,0x01,0xF1,0x7E,0x00,0x01,0xF1,0x8A,0x00,0x01,0xF1,0x96
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x3F,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x29,0x00,0x00
 	dc.b	0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x12,0x00,0x00,0x00,0x00,0xFF,0xFF
 dat_01F1A2:
 	dc.b	0x00,0x02,0x00,0x00
-dat_01F1A6:
+| Dragon_Palette [I] Palette_LoadArea list loaded when the dragon appears
+Dragon_Palette:
 	dc.b	0x00
 	.ascii	"g(@KpM"
 	dc.b	0x90,0x03,0x44,0x72,0x88,0x39,0xCC,0x08,0x00,0x0C,0x00,0x4F,0x00,0x25,0x20,0x7F
@@ -56434,7 +56444,8 @@ dat_043582:
 	dc.b	0x00,0x30,0x00,0x00,0x00,0x40,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x04,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00
-dat_0435FA:
+| EnemySpawnTable [C] 110 longs read at $005506: top byte -> +$FA, low 24 bits = routine handed to Task_Spawn (code read)
+EnemySpawnTable:
 	dc.l	loc_0119F8
 	dc.l	loc_0119F8
 	dc.l	loc_011A62
