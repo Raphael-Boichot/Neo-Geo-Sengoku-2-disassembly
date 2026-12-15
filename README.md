@@ -34,10 +34,12 @@ Findings so far:
   - 1,650 are drawn by no viewer step ([sheet with row numbers](docs/unreached/unreached_no_owner_rows.png));
   - [who can show them](docs/unreached/callers.md), and the owner's verdicts in [owner_verdicts.csv](docs/unreached/owner_verdicts.csv).
 
+## P ROM byte map
 ![P ROM byte map: code, data, palettes, tile maps, text and never-run code](docs/rom_map.png)
 
-## Status (2026-12-15)
+There is plenty of room for adding additional code ^_^
 
+## Status (2026-12-15)
 The MVS cartridge and the AES home system run the same P ROM (the BIOS mode flag selects the AES
 paths: level select, limited continues, memory card), so they share one column.
 
