@@ -19,6 +19,10 @@ Checks (one report line each)
   links     every relative Markdown link and image points to a file that exists
   private   no tracked file is a ROM, a CD file, a card image or audio (extension, a binary over 1 MB,
             or SHA-1 of a dump listed in roms.sha1): SNK's data never goes in the repository
+  pictures  owner rules for the screenshots (docs/screens/, docs/guide/): MAME frames at full 320x224,
+            merged with 4-pixel gaps (tools/merge_shots.py), at most 3 side by side, and no frame
+            black or blank (under 1 % of pixels brighter than 40, or fewer than 20 distinct 8x8 tiles).
+            Choosing between captures: take the one with the most tiles and colours (tools/best_frames.py).
   makefile  the P ROM SHA-1 that the Makefile checks is the one the docs quote
   source    (--roundtrip) tools/gen_source.py regenerates src/ identically into a temporary folder,
             and `make check` rebuilds 040-p1.p1 byte for byte
@@ -234,6 +238,43 @@ if leaks:
     bad('private', 'tracked files that look like SNK data: ' + ', '.join(leaks))
 else:
     ok('private', 'no ROM, CD, card or audio file is tracked')
+
+# ------------------------------------------------------------------ pictures
+def pictures():
+    try:
+        import numpy as np
+        from PIL import Image
+    except ImportError:
+        warn('pictures', 'skipped: numpy and Pillow are needed')
+        return
+    errs, n = [], 0
+    for p in tracked():
+        if not (p.startswith(('docs/screens/', 'docs/guide/')) and p.endswith('.png') and os.path.isfile(p)):
+            continue
+        n += 1
+        a = np.asarray(Image.open(p).convert('RGB'))
+        h, w = a.shape[:2]
+        if (w + 4) % 324 or (h + 4) % 228:
+            errs.append(f'{p} is {w}x{h}: not whole 320x224 frames (scaled or cropped)')
+            continue
+        cols, rows = (w + 4) // 324, (h + 4) // 228
+        if cols > 3:
+            errs.append(f'{p}: {cols} frames side by side (3 at most)')
+        for r in range(rows):
+            for c in range(cols):
+                f = a[r * 228:r * 228 + 224, c * 324:c * 324 + 320]
+                lit = (f.max(2) > 40).mean()
+                t = f.reshape(28, 8, 40, 8, 3).transpose(0, 2, 1, 3, 4).reshape(-1, 192)
+                tiles = len({b.tobytes() for b in t})
+                if lit < 0.01 or tiles < 20:
+                    errs.append(f'{p}: frame row {r + 1} column {c + 1} is black or blank ({lit:.0%} lit, {tiles} tiles)')
+    if errs:
+        bad('pictures', '; '.join(errs))
+    else:
+        ok('pictures', f'{n} pictures: full-size frames, 3 per row at most, none black')
+
+
+pictures()
 
 # ------------------------------------------------------------------ makefile
 quoted = set()

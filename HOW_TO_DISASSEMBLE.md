@@ -166,3 +166,9 @@ $MAME neocdz -rompath mame/roms -cdrom data.cue -video none -sound none -nothrot
 
 No ROM, no extracted CD file, no card image, no audio: they are SNK's. Commit the tools, the
 symbols, the coverage lists, the documents and pictures made from them (maps, tables).
+
+Pictures in the docs (owner rules, enforced by the `pictures` check of
+`tools/check_repo_consistency.py`): MAME frames at full 320x224, never scaled; at most 3 side by side
+(`tools/merge_shots.py`); never a black or blank frame; between candidate captures, the one with the
+most tiles and colours (`tools/best_frames.py`); a Universe BIOS procedure always comes with a
+screenshot of each step. The checker runs before every push (`git config core.hooksPath tools/hooks`).

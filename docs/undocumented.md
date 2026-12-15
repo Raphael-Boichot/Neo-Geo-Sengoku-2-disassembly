@@ -56,7 +56,8 @@ scrolls the view (a sprite cut by the screen edge comes into view); P1 D toggles
 Let the game reach its intro or title first.
 
 1. Hold Start and press A+B+C: the In Game Menu. Press Down twice to PATCH MEMORY, then A.
-2. The cursor is on the low digit of WR. Press Left, then A once: WR = `0x10`.
+2. The cursor starts on the high digit of WR (A adds 1, B takes 1, Right moves to the low digit).
+   Press A once: WR = `0x10`.
 3. Press Right twice to reach MEMORY, then A once: `0x100000`. Press Right five times to its last
    digit, then A once: `0x100001`.
 4. Press Right twice (past the `-` separator): PATCH is highlighted and writes the value; it now shows
@@ -245,9 +246,7 @@ Walsh + Crow Tengu God, or hero + Kirimaru. Not a score. The forced run (`$10E1D
 saved state in the staff roll, no input) shows the monks. How the forms are read is C; that the
 owner's "monks" are these objects is I (picture match).
 
-![Monks under END](screens/Ending_monks.png)
-
-![Staff roll, bit 0 clear (top row) and set (bottom row)](screens/StaffRoll_variants.png)
+![Staff roll and END: `$10E1D1` = 0 (top row) and 3 (bottom row)](screens/StaffRoll_variants.png)
 
 ### Forcing both variants
 
@@ -257,12 +256,15 @@ write during the ending scene is enough.
 
 - **Universe BIOS 4.0:** once the last boss is beaten, during the ending scene (the princess's
   speech), open the In Game Menu (hold Start, press A+B+C), PATCH MEMORY, and write `0x03` (both
-  variants; `0x01` blossoms only, `0x02` monks only) to `0x10E1D1`, with the same keys as for the
-  object viewer above. Then let the ending run without pressing a button: the staff roll comes over the
-  cherry blossoms and the monks bow under END.
+  variants; `0x01` blossoms only, `0x02` monks only) to `0x10E1D1`. Keys on the Patch Memory screen:
+  WR high digit stays 0, Right, A three times (WR `0x03`); Right (MEMORY, first digit); then for the
+  digits 1, 0, E, 1, D, 1 press A that many times, with Right between digits (`0x10E1D1`); Right twice
+  (PATCH writes, it shows `0x03`); C twice to leave. Then let the ending run without pressing a button:
+  the staff roll comes over the cherry blossoms and the monks bow under END. MAME script:
+  `tools/mame_uni40_patch.lua` (from a saved state in the ending scene; `VAL`, `ADDR`).
 - **Hex patch:** `endings` ([Hex patches](#hex-patches-of-the-p-rom)) makes `Ending_SetForms` store 3 whatever the forms; checked by replaying the last fight with the patched ROM (staff roll pictures `$76`/`$77`, `EndMonks_Spawn` run).
 
-![Ending with $10E1D1 = 3: the princess, the blossom staff roll, the monks under END](guide/Ending_forced_Unibios40.png)
+![Universe BIOS 4.0: In Game Menu, Patch Memory, $10E1D1 = $03; then the princess, the blossom staff roll, the monks under END](guide/Ending_forced_Unibios40.png)
 
 ## Development code never run
 

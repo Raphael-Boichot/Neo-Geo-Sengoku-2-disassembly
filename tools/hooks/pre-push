@@ -1,0 +1,4 @@
+#!/bin/sh
+# Owner rule: the consistency checker runs before each push, and a failure stops the push.
+# Enable once per clone: git config core.hooksPath tools/hooks
+exec python3 "$(git rev-parse --show-toplevel)/tools/check_repo_consistency.py" --roundtrip -q
