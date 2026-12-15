@@ -13,7 +13,7 @@ Other secondary (and optional) goals, apart from a full disassembly, are:
 - Elaborating an universal automatic workflow to convert any MVS games to NGCD and the inverse (maybe one day)
 - Learning enough to port other arcade games to the Neo Geo (In The Hunt my love for example 💕, maybe one day)
 
-As I work on it on my free time on rest of tokens and as it is a very huge work, It will maybe never be finished and I don't care. I started Neo Geo disassembly by this game for two simple reason: the gameplay is poor enough to be played from the begining to the end by bots and I know very well the game following my blood hack.
+As I work on it on my free time on rest of tokens and as it is a very huge work, It will maybe never be finished and I don't care. I started Neo Geo disassembly by this game for two simple reason: the gameplay is poor enough to be played from the begining to the end by stupid A.I. bots and I know very well the game following my blood hack.
 
 This ends my human contribution, everything else is machine generated.
 
