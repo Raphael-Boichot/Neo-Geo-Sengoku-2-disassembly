@@ -86,7 +86,7 @@ branch in `StaffRoll_End` (C, code read and forced run):
 - `StaffRoll_Start` tests bit 0: if set, `StaffRoll_StartBlossoms` (`$00A136`) draws the staff roll
   over a dark sky with falling cherry blossoms (background pictures `$76` / `$77`) instead of the
   scrolling green field (pictures `$95` / `$92`). Same text, same length (3,333 frames from
-  `StaffRoll_Start` to END in both forced runs). Picture: top row bit 0 clear, bottom row bit 0 set,
+  `StaffRoll_Start` to END in both forced runs). Picture: first block bit 0 clear, second block bit 0 set,
   `docs/screens/StaffRoll_variants.png`.
 
 So both bits give an ending variant: an odd sum of forms (1 or 3) gives the blossom staff roll, a sum
@@ -102,7 +102,7 @@ forms are read is C; that the owner's "monks" are these objects is I (picture ma
 
 ![Monks under END](screens/Ending_monks.png)
 
-![Staff roll, bit 0 clear (top) and set (bottom)](screens/StaffRoll_variants.png)
+![Staff roll, bit 0 clear (first block) and set (second block)](screens/StaffRoll_variants.png)
 
 ## Guide: AES level select and VS mode with the Universe BIOS (MAME)
 
