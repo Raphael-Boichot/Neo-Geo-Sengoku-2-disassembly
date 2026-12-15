@@ -3,7 +3,7 @@
 -- No flag is forced: the AES driver is an AES, and its pads have Select buttons (ports :ctrlN:joy).
 -- Steps: Universe BIOS first-run setup (A, then C = Europe, then B = console-AES if asked), title,
 -- P2 Start then P1 Start (both players in), level select ($100090 = $030604), the four code steps of
--- docs/aes.md, cursor to line MENU (default 4 = VS MODE), A. Snapshots guide_*.png for docs/hidden.md.
+-- docs/hidden.md, cursor to line MENU (default 4 = VS MODE), A. Snapshots guide_*.png for docs/hidden.md.
 -- Env: MENU (0-4), STEPS (0-4), LAST (frames after the choice, default 900).
 local sp = manager.machine.devices[":maincpu"].spaces["program"]
 local scr = manager.machine.screens[":screen"]

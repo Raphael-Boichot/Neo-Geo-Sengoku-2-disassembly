@@ -11,8 +11,7 @@ The practical guide (install, dumps, commands, MAME harness, traps) is
 
 Findings so far:
 
-- [AES level select, VS modes and memory card](docs/aes.md)
-- [Debug switches and the hidden object viewer](docs/hidden.md)
+- [Hidden content and AES paths](docs/hidden.md): debug switches, object viewer, VS mode, memory card, ending variants
 - [Sound driver and command map](docs/sound.md)
 - [Screen flow](docs/screens.md)
 - [Object block layout](docs/objects.md)
