@@ -211,7 +211,7 @@ scene), 6 and 7 are the attract demo stages, 8 the VS stage.
 
 ## Ending variants
 
-The ending depends on the region and on the players' forms at the last fight, not on credits.
+The ending depends on the region and on the players' forms at the last fight.
 
 ### Text by region (C, forced region in MAME)
 
@@ -247,18 +247,6 @@ owner's "monks" are these objects is I (picture match).
 ![Monks under END](screens/Ending_monks.png)
 
 ![Staff roll, bit 0 clear (top row) and set (bottom row)](screens/StaffRoll_variants.png)
-
-### Ending without losing a credit: not found
-
-The owner remembered an alternative ending for a game finished without losing a credit. Both cheat
-runs finished the game without losing a life (two players, then one player, MVS, health held at 6 by
-`POKES=102CF3=6,102DF3=6`, no continue). Read in the code (C): `GameStart_Run` chooses the ending
-only from `AREA` (4: `Ending_Init`, 5: `StaffRoll_Init`); the ending (`$033AB6`-`$034800`) and the
-staff roll (`$009E96`-`$00A320`) read `REGION` (the text), `PAL_TIMING` (shorter waits on a 50 Hz
-system), `PLAYERS_JOINED` bits 0 and 1 (which heroes appear) and `ENDING_FORMS`; nothing counts lives,
-continues or credits. The 29 tiles first seen in the 2P run (`$3893`-`$38AF`, palette `$67`) come from
-a fight earlier in the run, not from the ending (a tile watch from the start of area 4 did not see
-them).
 
 ## Development code never run
 
