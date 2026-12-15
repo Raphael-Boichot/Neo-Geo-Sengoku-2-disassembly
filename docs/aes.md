@@ -45,6 +45,8 @@ Choices:
   (`$0063FE`), and the start positions change (`$00EAE4`, `$00EB4C`). Reading: players can hit each
   other (I).
 
+![Level select: plain, VS MODE line, VS lines, cursor on VS MODE, the duel (Universe BIOS 4.0, MAME aes driver)](guide/AES_VS_mode_Unibios40.png)
+
 ## Running it in MAME
 
 MAME's MVS driver has no Select buttons. `tools/mame_aes_menu.lua` clears bits 9 and 11 of the word read at
