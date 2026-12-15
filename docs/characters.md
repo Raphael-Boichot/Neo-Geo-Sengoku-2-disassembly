@@ -44,7 +44,7 @@ Contact sheet of every code: [Character_codes.png](Character_codes.png).
 | `$16` | Crow Tengu God (21) | warrior with a red mane and a spear | - | ![](characters/16_Crow_Tengu_God.png) |
 | `$17` | Crow Tengu God (21) | warrior with a red mane | - | ![](characters/17_Crow_Tengu_God.png) |
 | `$18` | - | pieces of other sprites drawn as unrelated 16x16 blocks: the area 2 soldier and the monks of the start or end of the game (owner, 2026-12-14, from the viewer pictures); no object took this code in the ACTWATCH runs. Owner verdict: "broken entry targeting unrelated tiles" | - | ![](characters/18_Swarm_of_small_figures.png) |
-| `$19` | Dragon (20) | orange dragon head | 12 (`$012AFA`-`$02B44C`), 7 run | ![](characters/19_Dragon.png) |
+| `$19` | Dragon (20) | orange dragon head; the same code also holds the puff of smoke (sub-action `$0F`, palette `$53`) that the Ninka Monk vanishes and reappears in (`Monk_Teleport`, MAME 2026-12-15) | 12 (`$012AFA`-`$02B44C`), 7 run | ![](characters/19_Dragon.png) |
 | `$1A` | Yoshitsune (19) | purple armoured warrior | 4 (`$026914`-`$027952`), 0 run | ![](characters/1A_Yoshitsune.png) |
 | `$1B` | Soldier (29) | green soldier | 4 (`$01918A`-`$01929E`), 0 run | ![](characters/1B_Soldier.png) |
 | `$1C` | Dragon castle (owner) | animation frame | - | ![](characters/1C_Dragon_castle.png) |

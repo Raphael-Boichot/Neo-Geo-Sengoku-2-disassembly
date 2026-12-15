@@ -18516,9 +18516,9 @@ loc_011ED8:
 	move.l	#loc_012996,(a6)	| 011EE8
 	bra.w	loc_012996	| 011EEE
 	bsr.w	Monk_SetDefaults	| 011EF2
-	move.l	#loc_012D80,(a6)	| 011EF6
+	move.l	#Monk_AppearInSmoke,(a6)	| 011EF6
 	move.l	#loc_011F08,0xC(a6)	| 011EFC
-	bra.w	loc_012D80	| 011F04
+	bra.w	Monk_AppearInSmoke	| 011F04
 loc_011F08:
 	move.w	#0x50,0xBC(a6)	| 011F08
 	move.b	#0x0,0xBE(a6)	| 011F0E
@@ -18577,9 +18577,9 @@ loc_012000:
 	move.l	#0x4000,0x6A(a6)	| 012028
 	bra.w	loc_012838	| 012030
 	bsr.w	Monk_SetDefaults	| 012034
-	move.l	#loc_012D80,(a6)	| 012038
+	move.l	#Monk_AppearInSmoke,(a6)	| 012038
 	move.l	#Monk_Think,0xC(a6)	| 01203E
-	bra.w	loc_012D80	| 012046
+	bra.w	Monk_AppearInSmoke	| 012046
 	bsr.w	Monk_SetDefaults	| 01204A
 	jsr	(Rand_Byte).w	| 01204E
 	andi.w	#0x1,d0	| 012052
@@ -18736,7 +18736,7 @@ Monk_Think:
 	cmpi.b	#0x2,d1	| 01229E
 	bne.b	loc_0122B0	| 0122A2
 	move.l	#Monk_Think,0xC(a6)	| 0122A4
-	bra.w	loc_012AD2	| 0122AC
+	bra.w	Monk_Teleport	| 0122AC
 loc_0122B0:
 	bsr.w	Monk_AttackChance	| 0122B0
 	bmi.b	loc_0122E8	| 0122B4
@@ -18776,13 +18776,13 @@ loc_012334:
 	bmi.b	loc_012350	| 01233E
 	bne.w	loc_0122B8	| 012340
 	move.l	#Monk_Think,0xC(a6)	| 012344
-	bra.w	loc_012AD2	| 01234C
+	bra.w	Monk_Teleport	| 01234C
 loc_012350:
 	jsr	(Obj_ScreenColumn).w	| 012350
 	cmpi.b	#0x2,d1	| 012354
 	bne.b	loc_012366	| 012358
 	move.l	#Monk_Think,0xC(a6)	| 01235A
-	bra.w	loc_012AD2	| 012362
+	bra.w	Monk_Teleport	| 012362
 loc_012366:
 	jsr	(Obj_AimAtP1).w	| 012366
 	move.l	a4,0x90(a6)	| 01236A
@@ -18835,7 +18835,7 @@ loc_012440:
 	cmpi.w	#0x28,0xAE(a6)	| 012448
 	bgt.b	loc_01245C	| 01244E
 	move.l	#Monk_Think,0xC(a6)	| 012450
-	bra.w	loc_012AD2	| 012458
+	bra.w	Monk_Teleport	| 012458
 loc_01245C:
 	cmpi.w	#0x46,0xAE(a6)	| 01245C
 	bls.w	loc_012514	| 012462
@@ -18908,7 +18908,7 @@ loc_01259E:
 	bra.w	loc_012BA0	| 0125A6
 loc_0125AA:
 	move.l	#Monk_Think,0xC(a6)	| 0125AA
-	bra.w	loc_012AD2	| 0125B2
+	bra.w	Monk_Teleport	| 0125B2
 loc_0125B6:
 	cmpi.w	#0x82,0xAE(a6)	| 0125B6
 	bgt.w	loc_012544	| 0125BC
@@ -19268,7 +19268,8 @@ loc_012A9C:
 	jsr	(Obj_FaceTarget).w	| 012AC4
 	move.l	#loc_012BE4,(a6)	| 012AC8
 	bra.w	Monk_FrameAndCollide	| 012ACE
-loc_012AD2:
+| Monk_Teleport [C] Ninka Monk vanishes and comes back: sub-action $2B, then a puff of smoke (code $19 sub-action $0F, palette $53, seen in MAME 2026-12-15), then it reappears at a random screen edge (CAMERA_X + $1E or + $122, Y +/- random) in smoke and turns back into code $07; from Monk_Think when off the right edge
+Monk_Teleport:
 	jsr	(Obj_ScreenColumn).w	| 012AD2
 	cmpi.b	#0x2,d1	| 012AD6
 	beq.b	loc_012B32	| 012ADA
@@ -19447,7 +19448,8 @@ loc_012D70:
 	bpl.w	Monk_FrameAndCollide	| 012D74
 	move.l	0xC(a6),(a6)	| 012D78
 	bra.w	Monk_FrameAndCollide	| 012D7C
-loc_012D80:
+| Monk_AppearInSmoke [I] waits for its wave (Obj_IsCurrentWave) and for SCROLL_LOCKS at 3 or less, takes a scroll lock and appears in a puff of smoke (code $19 sub-action $0F)
+Monk_AppearInSmoke:
 	jsr	(Obj_IsCurrentWave).w	| 012D80
 	beq.b	loc_012D88	| 012D84
 	rts	| 012D86

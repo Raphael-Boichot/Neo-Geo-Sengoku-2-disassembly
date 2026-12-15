@@ -191,3 +191,5 @@ addr,name,tag,note
 013096,Monk_FrameAndCollide,C,"end of a Ninka Monk state: Anim_SetAction, Obj_SetShrink, Anim_FrameOfAction, Obj_UpdateScreenPos, both collision lists, DrawList_Add (37 references)"
 0130BC,Monk_FrameNoCollide,C,"as Monk_FrameAndCollide without the collision lists (29 references)"
 0130DA,Monk_OnHit,I,"Ninka Monk hit routine (+$EA): Obj_PackStatus, reaction by the hit bits of +$E8 (bit 5, bit 7), sound $26, one of two hit actions at random; ran in area 1 (MAME exec log, 2026-12-15)"
+012AD2,Monk_Teleport,C,"Ninka Monk vanishes and comes back: sub-action $2B, then a puff of smoke (code $19 sub-action $0F, palette $53, seen in MAME 2026-12-15), then it reappears at a random screen edge (CAMERA_X + $1E or + $122, Y +/- random) in smoke and turns back into code $07; from Monk_Think when off the right edge"
+012D80,Monk_AppearInSmoke,I,"waits for its wave (Obj_IsCurrentWave) and for SCROLL_LOCKS at 3 or less, takes a scroll lock and appears in a puff of smoke (code $19 sub-action $0F)"
