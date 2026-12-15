@@ -1,5 +1,5 @@
 # Neo Geo Sengoku 2 disassembly, MVS and (maybe) NGCD versions
-## Work in progress.
+## Work in progress
 
 ## Because if it's not public, it does not exist
 I [like this game](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-Red-Blood) and I just wanted to verify that:
