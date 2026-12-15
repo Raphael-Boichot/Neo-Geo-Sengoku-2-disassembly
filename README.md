@@ -9,8 +9,9 @@ I like this game and I just wanted to assess publically that:
 
 Other secondary (and optional) targets are:
 - Finding key differences between the MVS and NGCD versions
-- Restoring the sound effects of the MVS versions in the NGCD version because it is crap
-- Finding (maybe) an universal automatic workflow to convert any MVS games to NGCD and the inverse
+- Restoring the sound effects of the MVS versions in the NGCD version because it is crap, maybe
+- Elaborating an universal automatic workflow to convert any MVS games to NGCD and the inverse, maybe
+- Learning enough to port other arcade games to the Neo Geo (In The Hunt 💕), maybe
 
 As I work on it on my free time on rest of tokens and as it is a very huge work, It will maybe never be finished and I don't care. I started Neo Geo disassembly by this game for a simple reason: the gameplay is poor enough to be played from the begining to the end by bots.
 
