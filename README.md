@@ -17,11 +17,14 @@ Findings so far:
 - [Screen flow](docs/screens.md)
 - [Object block layout](docs/objects.md)
 - [Character codes](docs/characters.md)
-- [P ROM byte map](docs/rom_map.png)
+- [P ROM byte map](docs/rom_map.png) (shown below)
+- Unreached tiles in context: [page 1](docs/unreached/unreached_in_context_1.png), [page 2](docs/unreached/unreached_in_context_2.png), [page 3](docs/unreached/unreached_in_context_3.png), [page 4](docs/unreached/unreached_in_context_4.png), [page 5](docs/unreached/unreached_in_context_5.png)
 - [Sprite tiles never displayed](docs/Unreached_tiles.png) in any MAME run so far: 2,110 non-blank tiles of 49,152, from 80 runs (including the no-death cheat runs, the cutscenes before the second and fourth areas, and a long dragon fight). Sorted with the object viewer (forced, I):
   - 397 belong to character actions never played, and 63 to background pictures never shown ([in context](docs/unreached/));
   - 1,650 are drawn by no viewer step ([sheet with row numbers](docs/unreached/unreached_no_owner_rows.png));
   - [who can show them](docs/unreached/callers.md), and the owner's verdicts in [owner_verdicts.csv](docs/unreached/owner_verdicts.csv).
+
+![P ROM byte map: code, data, palettes, tile maps, text and never-run code](docs/rom_map.png)
 
 ## Status (2026-12-15)
 
