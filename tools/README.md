@@ -16,7 +16,7 @@
 | `mame_play.sh`, `mame_play.lua` | fast MAME run without the trace (about 600 % speed): bot, inputs, sprite tile log, snapshots and states to `build/play/NAME/` |
 | `mame_bot_varied.lua` | seeded bot: walk, slash both ways, jump-slash, charge (A+B+C held then released), morph (D), crouch, waits; `P2=1`, `NOCONT=1`, `SNAP_EVERY` |
 | `mame_bot_search.lua` | `BOT=search`: plays in segments from saved states (save, try `TRIES` calm plans of `SEG` frames, reload, keep the best by area / X / score / lives / power), two players by default, keys released in waiting scenes; writes `replay.txt` (`REPLAY=` replays it frame for frame), `areaNN_*` and `ckpt_*` states (`START_STATE=` goes on from one) |
-| `mame_aes_menu.lua` | AES level select with the AES flag forced and Select injected: plays the hidden sequence (`STEPS`, `MENU`; `BOT=aesmenu`, `AESBOT=1` then the varied bot) - see `docs/hidden.md` |
+| `mame_aes_menu.lua` | AES level select with the AES flag forced and Select injected: plays the hidden sequence (`STEPS`, `MENU`; `BOT=aesmenu`, `AESBOT=1` then the varied bot) - see `docs/undocumented.md` |
 | `mame_tiles.lua` | `TILELOG`: sprite tiles written to the tile maps (SCB1) during a run |
 | `tile_sheet.py` | sheets of the C ROM tiles: all tiles with the logged ones tinted, and the never-logged ones 32 per row |
 | `mame_state_run.lua` | run from a saved state (`ST=`) or power-on with timed taps (`TAPS="frame:Input,..."`), `POKES`, `FORCE_AES`, snapshots |

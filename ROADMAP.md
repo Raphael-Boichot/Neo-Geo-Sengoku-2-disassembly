@@ -65,7 +65,7 @@ Each stage ends with a measurable result and a status line in the README. Levels
 - [x] L2 observed, organic: attract, the SP-S2 bot, the varied bot (4 seeds, P2, no-continue), AES
       level select, both VS modes, memory card save and load (`coverage/`, 16<!--f:coverage_runs--> runs, 24,705<!--f:covered--> addresses, 62.7<!--f:coverage_pct--> % of the traced instructions).
 - [x] L2 observed, forced (listed apart): AES flag forced on MVS, the debug object viewer
-      (`$100001` bit 4). Hidden content: [docs/hidden.md](docs/hidden.md).
+      (`$100001` bit 4). Hidden content: [docs/undocumented.md](docs/undocumented.md).
 - [x] Maps: P ROM byte map ([docs/rom_map.png](docs/rom_map.png)), C ROM tile sheets (played /
       never seen), sound command map ([docs/sound.md](docs/sound.md)).
 - [x] Reach the late areas: the search bot (`BOT=search`, save / reload segments, two players)
@@ -81,7 +81,7 @@ Each stage ends with a measurable result and a status line in the README. Levels
 Ordered by what each step unlocks per hour of work (owner's goal: a guide the community can reuse).
 
 1. **Done (2026-12-14):** the game finished by the search bot, with continues and without losing a
-   life (1P and 2P, health held); no credit-based ending in the code ([docs/hidden.md](docs/hidden.md)).
+   life (1P and 2P, health held); no credit-based ending in the code ([docs/undocumented.md](docs/undocumented.md)).
 2. **L4 work RAM map: started** (`tools/ram_access.py`, `symbols/ram.csv`, [docs/objects.md](docs/objects.md));
    go on naming the variables and the object fields per routine family.
 3. **L3 engine names: started** (screen flow, fades, tasks, input, palettes, sound, animation, camera,

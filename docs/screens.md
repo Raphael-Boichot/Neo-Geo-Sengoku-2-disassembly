@@ -72,5 +72,5 @@ with a snapshot 20 frames after each call (C):
 | `$95` + `$92` | `BG_LAYER_1` | staff roll, green field (`StaffRoll_Start`) |
 | `$76` + `$77` | `BG_LAYER_1` | staff roll, cherry blossoms (`StaffRoll_StartBlossoms`) |
 
-The last two rows come from the forced ending runs (docs/hidden.md). Snapshots:
+The last two rows come from the forced ending runs (docs/undocumented.md). Snapshots:
 `docs/screens/BgLayer_pictures_attract.png`.

@@ -1,6 +1,6 @@
 addr,name,tag,note
 100000,GAME_FLAGS,I,bit 3 set by the VS difficulties: player objects then call $005792 (players hit each other); docs/aes.md
-100001,DEBUG_SWITCHES,C,never set by the game (only cleared); bits open the debug tools (docs/hidden.md; forced runs)
+100001,DEBUG_SWITCHES,C,never set by the game (only cleared); bits open the debug tools (docs/undocumented.md; forced runs)
 10008C,USER_CALLS,C,counts calls of the USER entry
 100090,FRAME_ROUTINE,C,the game's frame routine pointer ($008680 in play; MAME RAM dumps)
 100192,DISPLAY_FLAGS,I,bit 0 set by Palette_LoadArea; bit 1 forbids the pause; $88 at the title and the demo
@@ -9,7 +9,7 @@ addr,name,tag,note
 10019E,REGION,C,"region index read by the ending text table dat_04D0C0 (0 Japan, 1 USA, 2 Europe, 3 Spanish; forced runs)"
 10019F,AES_FLAG,C,copy of BIOS_MVS_FLAG (0 = AES): level select and AES paths (docs/aes.md)
 1001A3,DIFFICULTY,C,copied from the soft DIP byte $10FD8A at the start (MVS) or set by the AES level select (docs/aes.md); scales enemy values
-1001A4,PAUSED,C,pause flag (docs/hidden.md)
+1001A4,PAUSED,C,pause flag (docs/undocumented.md)
 1001AA,PAL_TIMING,C,0 on a 60 Hz system; $3000 when REG_LSPCMODE bit 3 says 50 Hz (PAL): added to the timer reload and tested to shorten waits
 1001AF,P1_LIVES,C,lives left of player 1 (MAME: 3 per credit; extra lives by score)
 1001B1,P2_LIVES,C,lives left of player 2

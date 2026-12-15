@@ -1,4 +1,4 @@
-# Hidden content and AES paths: debug switches, object viewer, VS mode, memory card, ending variants
+# Undocumented content and AES paths: debug switches, object viewer, VS mode, memory card, ending variants
 
 1. [Debug switches](#debug-switches)
 2. [Object viewer](#object-viewer)
@@ -185,7 +185,7 @@ C, MAME with the AES flag forced.
 
 ## Hex patches of the P ROM
 
-`tools/patch_p1.py IN OUT viewer vs` (either or both) writes a patched copy of `040-p1.p1`; it checks
+`tools/patch_p1.py IN OUT viewer vs endings` (any of them) writes a patched copy of `040-p1.p1`; it checks
 the original bytes first. By hand, with a hex editor: the MAME file `040-p1.p1` stores each 68000 word
 with its two bytes swapped, so the bytes in the file are the reverse pair of the CPU word.
 
@@ -195,6 +195,7 @@ with its two bytes swapped, so the bytes in the file are the reverse pair of the
 | vs | `$03060C` | `move.w AES_MENU_LINE,d0` → `moveq #2,d0; nop` | `30 2D 61 D2` → `70 02 4E 71` | `0x03060C` | `2D 30 D2 61` → `02 70 71 4E` |
 | vs | `$030668` | `bne.b` → `bra.b` (VS MODE line shown) | `66 06` → `60 06` | `0x030668` | `06 66` → `06 60` |
 | vs | `$0306CE` | `bne.b` → `nop` (VS on every line, `GAME_FLAGS` bit 3) | `66 06` → `4E 71` | `0x0306CE` | `06 66` → `71 4E` |
+| endings | `$009D78` | `move.b P1 form,d0; add.b P2 form,d0` → `moveq #3,d0; nop; nop; nop` | `10 2D AC FA D0 2D AD FA` → `70 03 4E 71 4E 71 4E 71` | `0x009D78` | `2D 10 FA AC 2D D0 FA AD` → `03 70 71 4E 71 4E 71 4E` |
 
 MAME prints `WRONG CHECKSUMS` (its own ROM database) and runs; the European MVS BIOS and the game ran
 normally with each patched file.
@@ -247,6 +248,21 @@ owner's "monks" are these objects is I (picture match).
 ![Monks under END](screens/Ending_monks.png)
 
 ![Staff roll, bit 0 clear (top row) and set (bottom row)](screens/StaffRoll_variants.png)
+
+### Forcing both variants
+
+Checked on 2026-12-15 in MAME. `ENDING_FORMS` has only two writers: `Ending_SetForms` at the last
+clear, and the area select (debug switch bit 4). After the last fight, nothing writes it again, so one
+write during the ending scene is enough.
+
+- **Universe BIOS 4.0:** once the last boss is beaten, during the ending scene (the princess's
+  speech), open the In Game Menu (hold Start, press A+B+C), PATCH MEMORY, and write `0x03` (both
+  variants; `0x01` blossoms only, `0x02` monks only) to `0x10E1D1`, with the same keys as for the
+  object viewer above. Then let the ending run without pressing a button: the staff roll comes over the
+  cherry blossoms and the monks bow under END.
+- **Hex patch:** `endings` ([Hex patches](#hex-patches-of-the-p-rom)) makes `Ending_SetForms` store 3 whatever the forms; checked by replaying the last fight with the patched ROM (staff roll pictures `$76`/`$77`, `EndMonks_Spawn` run).
+
+![Ending with $10E1D1 = 3: the princess, the blossom staff roll, the monks under END](guide/Ending_forced_Unibios40.png)
 
 ## Development code never run
 

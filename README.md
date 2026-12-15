@@ -11,7 +11,7 @@ The practical guide (install, dumps, commands, MAME harness, traps) is
 
 Findings so far:
 
-- [Hidden content and AES paths](docs/hidden.md): debug switches, object viewer, VS mode, memory card, ending variants
+- [Undocumented content and AES paths](docs/undocumented.md): debug switches, object viewer, VS mode, memory card, ending variants
 - Unreached tiles in context (to be updated during disassembly): [page 1](docs/unreached/unreached_in_context_1.png), [page 2](docs/unreached/unreached_in_context_2.png), [page 3](docs/unreached/unreached_in_context_3.png), [page 4](docs/unreached/unreached_in_context_4.png), [page 5](docs/unreached/unreached_in_context_5.png)
 - [Sprite tiles never displayed](docs/Unreached_tiles.png) in any MAME run so far: 2,110 non-blank tiles of 49,152, from 80 runs (including the no-death cheat runs, the cutscenes before the second and fourth areas, and a long dragon fight). Sorted with the object viewer (forced, I):
   - 397 belong to character actions never played, and 63 to background pictures never shown ([in context](docs/unreached/));

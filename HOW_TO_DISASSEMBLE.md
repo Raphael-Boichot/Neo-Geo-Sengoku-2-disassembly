@@ -112,14 +112,14 @@ try 6 plans of 3 s, reload, keep the try that scores best (area `$1001F6`, X `$1
   earlier, the BIOS RAM test fails (WORK RAM ERROR).
 - AES start leads to the level select (`$030466`); its hidden VS modes need Select, which the
   MVS input ports do not have. Inject it with a read tap on `$380000` (REG_STATUS_B, active low:
-  clear bits 9 / 11). Full sequence: [`docs/hidden.md`](docs/hidden.md#vs-mode-aes-level-select).
+  clear bits 9 / 11). Full sequence: [`docs/undocumented.md`](docs/undocumented.md#vs-mode-aes-level-select).
 - Memory card: MAME creates a blank card; the BIOS asks to format it first (A = yes). Lose in
   areas 1-3 to reach the SAVE screen, restart with the card to reach LOAD.
 
 ### Hidden content
 
 Debug switches in `$100001` (never set by the game) open an object viewer and a card copy tool:
-[`docs/hidden.md`](docs/hidden.md). Set them with `POKES=100001=10`; a run made this way is
+[`docs/undocumented.md`](docs/undocumented.md). Set them with `POKES=100001=10`; a run made this way is
 "forced" and listed apart.
 
 ## 6. Maps for people

@@ -18,7 +18,7 @@ addr,name,tag,note
 002B34,Anim_SetAction,C,"object animation: when the action (a6)+$72/$74 changed, copies it to +$70/+$71 and restarts the animation"
 0051AE,Range_Above,I,returns d0 = 1 when d0 - d1 - d2 is positive
 0051BC,Obj_PlayersOnBothSides,C,returns d0 = 1 when P1 and P2 stand on opposite sides of the object (a6)
-0334E6,Debug_HexMonitor,C,runs only with debug switch bit 7 ($100001); docs/hidden.md
+0334E6,Debug_HexMonitor,C,runs only with debug switch bit 7 ($100001); docs/undocumented.md
 0334F0,Debug_PrintBuildDate,C,"prints the build date string at dat_04D816 (TUE DEC 01 09:17:49 1992)"
 033D04,Ending_Text,C,ending task: prints the region's ending text from dat_04D0C0 indexed by REGION
 0020A0,Table_ByteOfNibble,?,reads dat_0020CE[d0 & 15]; purpose not read yet
@@ -130,7 +130,7 @@ addr,name,tag,note
 003118,ObjDrawPieceTable,C,"Obj_Draw: word after each sprite piece: 0 = end (loc_0036A8), 1 = next piece"
 00315C,Obj_DrawAlt,I,"second draw routine, same loop as Obj_Draw with sub_003B20 / sub_0036C2 (another sprite format)"
 003198,Sprite_BuildPiece,I,"Obj_Draw: one piece of the frame at a0 into sprite VRAM (REG_VRAMRW in a3)"
-009D66,Ending_SetForms,C,"last fight won: ENDING_FORMS = (P1 form + P2 form) & 3; docs/hidden.md"
+009D66,Ending_SetForms,C,"last fight won: ENDING_FORMS = (P1 form + P2 form) & 3; docs/undocumented.md"
 00A2BC,EndMonks_Spawn,C,"bit 1 of ENDING_FORMS: two objects, the row of monks under END; forced run"
 00A378,EndMonks_Obj53,C,"monk row object, sub-action $53"
 00A380,EndMonks_Obj54,C,"monk row object, sub-action $54"

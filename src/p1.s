@@ -11238,7 +11238,7 @@ loc_009D56:
 	tst.b	0x14(a0)	| 009D5A
 	beq.w	loc_009716	| 009D5E
 	jmp	(Task_Kill).w	| 009D62
-| Ending_SetForms [C] last fight won: ENDING_FORMS = (P1 form + P2 form) & 3; docs/hidden.md
+| Ending_SetForms [C] last fight won: ENDING_FORMS = (P1 form + P2 form) & 3; docs/undocumented.md
 Ending_SetForms:
 	move.w	#0x3,(ram_1001CC-A5_BASE,a5)	| 009D66
 	move.w	#0x3C,0xB0(a6)	| 009D6C
@@ -48145,7 +48145,7 @@ sub_0334B4:
 loc_0334E0:
 	jsr	(Fix_PrintText).w	| 0334E0
 	rts	| 0334E4
-| Debug_HexMonitor [C] runs only with debug switch bit 7 ($100001); docs/hidden.md
+| Debug_HexMonitor [C] runs only with debug switch bit 7 ($100001); docs/undocumented.md
 Debug_HexMonitor:
 	btst.b	#0x7,(DEBUG_SWITCHES-A5_BASE,a5)	| 0334E6
 	bne.b	Debug_PrintBuildDate	| 0334EC
