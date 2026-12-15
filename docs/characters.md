@@ -15,7 +15,10 @@ conversion scripts: a pun, the game's own name is the General (owner, 2026-12-14
 many objects take their code from spawn tables instead, so a code with few or no sites can still be
 common), and how many of them ran in the 16 traced runs.
 
-Contact sheet of every code: [Character_codes.png](Character_codes.png).
+Contact sheet of every code: [Character_codes.png](Character_codes.png). Per character, every sub-action
+in the viewer (one still frame each, ACT SUB printed on it): `characters/sheets/CODE_Name.png`, so far
+[07 Ninka Monk](characters/sheets/07_Ninka_Monk.png) (`BOT=viewer POKES=100001=10 POKES_AT=300
+VIEW_GALLERY=48 VIEW_CODE=07 VIEW_SNAPS=4 VIEW_STEP=120`, then `tools/merge_shots.py --nonum`).
 
 | Code | Name (palette distance) | Picture | Direct sites | Viewer |
 |---|---|---|---|---|

@@ -19,7 +19,7 @@ Checks (one report line each)
   links     every relative Markdown link and image points to a file that exists
   private   no tracked file is a ROM, a CD file, a card image or audio (extension, a binary over 1 MB,
             or SHA-1 of a dump listed in roms.sha1): SNK's data never goes in the repository
-  pictures  owner rules for the screenshots (docs/screens/, docs/guide/): MAME frames at full 320x224,
+  pictures  owner rules for the screenshots (docs/screens/, docs/guide/, docs/characters/sheets/): MAME frames at full 320x224,
             merged with 4-pixel gaps (tools/merge_shots.py), at most 3 side by side, and no frame
             black or blank (under 1 % of pixels brighter than 40, or fewer than 20 distinct 8x8 tiles).
             Choosing between captures: take the one with the most tiles and colours (tools/best_frames.py).
@@ -249,7 +249,7 @@ def pictures():
         return
     errs, n = [], 0
     for p in tracked():
-        if not (p.startswith(('docs/screens/', 'docs/guide/')) and p.endswith('.png') and os.path.isfile(p)):
+        if not (p.startswith(('docs/screens/', 'docs/guide/', 'docs/characters/sheets/')) and p.endswith('.png') and os.path.isfile(p)):
             continue
         n += 1
         a = np.asarray(Image.open(p).convert('RGB'))
