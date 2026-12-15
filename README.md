@@ -1,4 +1,4 @@
-# Neo Geo Sengoku 2 disassembly, MVS and NGCD versions
+# Neo Geo Sengoku 2 disassembly, MVS and (maybe) NGCD versions
 ## Work in progress, will be a long task...
 
 ## Why me, why now, why Claude
