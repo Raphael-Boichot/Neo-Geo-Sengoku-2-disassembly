@@ -13,7 +13,6 @@ Findings so far:
 
 - [Hidden content and AES paths](docs/hidden.md): debug switches, object viewer, VS mode, memory card, ending variants
 - [Sound driver and command map](docs/sound.md)
-- [Screen flow](docs/screens.md)
 - [Object block layout](docs/objects.md)
 - [Character codes](docs/characters.md)
 - [P ROM byte map](docs/rom_map.png) (shown below)
