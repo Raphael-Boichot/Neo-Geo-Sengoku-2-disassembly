@@ -12,6 +12,8 @@ Other secondary (and optional) targets are:
 - Restoring the sound effects of the MVS versions in the NGCD version because it is crap
 - Finding (maybe) an universal automatic workflow to convert any MVS games to NGCD and the inverse
 
+As I work on it on my free time on rest of tokens and as it is a very huge work, It will maybe never be finished and I don't care.
+
 The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo Geo CD release, then
 an optional MVS to NGCD conversion guide. [SKILL.md](SKILL.md) is the working method (levels L0-L6,
 toolchain, pitfalls), adapted from the SP-S2 BIOS disassembly, the Sengoku 2 Red Blood hack and the
