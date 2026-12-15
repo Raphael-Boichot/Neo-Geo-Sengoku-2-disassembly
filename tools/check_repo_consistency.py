@@ -263,6 +263,9 @@ def pictures():
         for r in range(rows):
             for c in range(cols):
                 f = a[r * 228:r * 228 + 224, c * 324:c * 324 + 320]
+                if r == rows - 1 and c > 0 and (f == f[0, 0]).all() \
+                        and (a[r * 228:, c * 324:] == f[0, 0]).all():
+                    continue   # empty filler after the last frame of the last row
                 lit = (f.max(2) > 40).mean()
                 t = f.reshape(28, 8, 40, 8, 3).transpose(0, 2, 1, 3, 4).reshape(-1, 192)
                 tiles = len({b.tobytes() for b in t})
