@@ -36,5 +36,3 @@ except where marked C (seen in MAME).
 | `$055AD2` | `ECHAR ABAGO NUESTRO PLAN` | ABAJO |
 | `$055CDA` | `NO PERMITIRE QUE ME DEROTES` | DERROTES |
 | `$055D13` | `SIN HABER CONSEGUIPO TOPO` | CONSEGUIDO TODO |
-
-`NO ES POSIBLE` (`$04C6F9`, the horse riding help) is correct Spanish, not a mistake.
