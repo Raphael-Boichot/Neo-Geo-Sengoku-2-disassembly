@@ -1,6 +1,17 @@
 # Neo Geo Sengoku 2 disassembly, MVS and NGCD versions
 ## Work in progress, will be a long task...
 
+## Why me, why now, why Claude
+I like this game and I just wanted to assess publically that:
+- recently leaked "hidden" features can be found in about 5 minutes by Claude (that was the case) and documented
+- other undocumented features exist like an object viewer because I want to win the pissing contest
+- Unused material is still present in the ROM as I like finding this kind of crypted thing
+
+Other secondary (and optional) targets are:
+- findings differences between the MVS and NGCD versions
+- restoring the sound effects of the MVS versions
+- Find an universal workflow to convert MVS games to NGCD and the inverse
+
 The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo Geo CD release, then
 an optional MVS to NGCD conversion guide. [SKILL.md](SKILL.md) is the working method (levels L0-L6,
 toolchain, pitfalls), adapted from the SP-S2 BIOS disassembly, the Sengoku 2 Red Blood hack and the
