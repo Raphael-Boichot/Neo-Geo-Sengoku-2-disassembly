@@ -19428,9 +19428,9 @@ loc_012D0E:
 	tst.b	0x79(a6)	| 012D12
 	bpl.w	Monk_FrameAndCollide	| 012D16
 	move.w	#0xF,0x74(a6)	| 012D1A
-	move.l	#Monk_TubeShot,(a6)	| 012D20
-| Monk_TubeShot [I] Ninka Monk sub-action $10: holds a tube forward (viewer pose; a shakuhachi or a blowpipe)
-Monk_TubeShot:
+	move.l	#Monk_LoadWeapon,(a6)	| 012D20
+| Monk_LoadWeapon [C] Ninka Monk sub-action $10: loads its weapon (owner, 2026-12-15, from the viewer pose)
+Monk_LoadWeapon:
 	tst.w	0x64(a6)	| 012D26
 	bpl.b	loc_012D58	| 012D2A
 	move.w	#0x10,0x74(a6)	| 012D2C
@@ -19522,10 +19522,10 @@ loc_012E56:
 	move.l	#loc_012E6C,(a6)	| 012E66
 loc_012E6C:
 	subq.w	#0x1,0xB0(a6)	| 012E6C
-	bmi.b	Monk_Cloak	| 012E70
+	bmi.b	Monk_Cloaked	| 012E70
 	rts	| 012E72
-| Monk_Cloak [I] Ninka Monk sub-actions $2F, $2D, $2C, $2E, $30: hidden under the orange cloak (viewer poses)
-Monk_Cloak:
+| Monk_Cloaked [C] Ninka Monk sub-actions $2F, $2D, $2C, $2E, $30: the monk cloaked (owner, 2026-12-15, from the viewer poses)
+Monk_Cloaked:
 	move.w	#0x2F,0x74(a6)	| 012E74
 	move.w	#0xE0,0x24(a6)	| 012E7A
 	clr.l	0x64(a6)	| 012E80
@@ -19613,7 +19613,7 @@ loc_012FAA:
 	rts	| 012FB2
 loc_012FB4:
 	bra.w	Monk_FrameNoCollide	| 012FB4
-| Monk_CloakFlies [I] Ninka Monk sub-action $17: only the orange cloak, flying (viewer pose)
+| Monk_CloakFlies [C] Ninka Monk sub-action $17: the free flying cloak (owner, 2026-12-15, from the viewer pose)
 Monk_CloakFlies:
 	move.w	#0x78,d0	| 012FB8
 	jsr	(Sound_PlayPanned).w	| 012FBC
