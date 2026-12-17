@@ -1,15 +1,14 @@
-# Undocumented content: debug switches, object viewer, VS mode, memory card, ending variants
+# Undocumented content: debug switches, object viewer, VS mode, ending variants
 
 1. [Debug switches](#debug-switches)
 2. [Object viewer](#object-viewer)
 3. [VS mode (AES level select)](#vs-mode-aes-level-select)
-4. [Memory card (AES)](#memory-card-aes)
-5. [Hex patches of the P ROM](#hex-patches-of-the-p-rom)
-6. [Area select](#area-select)
-7. [Ending variants](#ending-variants)
-8. [Development code never run](#development-code-never-run)
+4. [Hex patches of the P ROM](#hex-patches-of-the-p-rom)
+5. [Area select](#area-select)
+6. [Ending variants](#ending-variants)
+7. [Development code never run](#development-code-never-run)
 
-How the same P ROM switches between MVS and AES is in [mvs_aes.md](mvs_aes.md).
+How the same P ROM switches between MVS and AES, and the AES memory card save, are in [mvs_aes.md](mvs_aes.md).
 
 Read from the disassembly (`src/p1.s`) and checked in MAME 0.264. Tags: C = code read and seen in
 MAME, I = inferred, ? = doubt. The Universe BIOS 4.0 (`uni-bios_4_0.rom`, CRC `a7aab458`, `-bios unibios40`
@@ -144,24 +143,6 @@ codes; Up twice from NORMAL puts the cursor on VS MODE, A starts the duel. These
 MVS driver, where the level select was let through for the test.
 
 ![Patch vs: VS lines, cursor on VS MODE, duel](guide/Patch_vs.png)
-
-## Memory card (AES)
-
-C, MAME with the AES flag forced.
-
-- Game over: `$008832` waits until neither player is playing or on the continue screen, then the frame
-  routine `$008748` checks the card (`$00609A`: REG_STATUS_B bits 4-5 clear, `$10DD76` = 1) and the
-  area counter `$1001F6` (1-3: from the second area on). Then the SAVE screen `$0314BA` (YES / NO,
-  cursor on NO, 9-second count; YES when the count ends with the cursor moved) and `$0060FC` writes
-  through the system ROM call CARD (function 3, `BIOS_CRDF`).
-- With a blank card the system ROM first shows MEMORY CARD NOT FORMATTED (A = YES); the card then holds
-  "SENGOKU2 SAVE DATA" (NGH $0040). After the save the system ROM shows YOUR CARD IS STILL INSERTED.
-- New game with that card: the LOAD screen (`$03124E`, `$0061C8` reads the directory) after the level
-  select; YES resumes in the saved area (seen: the 1938 time warp, then the city of area 2, `$1001F6` = 1).
-- Losing in the first area (`$1001F6` = 0) gives no SAVE screen (seen).
-- Runs: a forced-AES bot run with the lives cheat until frame 35,000 (`POKES=1001AF=3 POKES_UNTIL=35000`)
-  reaches the city; `tools/mame_state_run.lua` then answers the prompts from a state
-  (`TAPS="200:P1 Left,800:P1 A"`).
 
 ## Hex patches of the P ROM
 
