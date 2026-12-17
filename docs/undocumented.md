@@ -1,14 +1,15 @@
-# Undocumented content and AES paths: debug switches, object viewer, VS mode, memory card, ending variants
+# Undocumented content: debug switches, object viewer, VS mode, memory card, ending variants
 
 1. [Debug switches](#debug-switches)
 2. [Object viewer](#object-viewer)
-3. [AES paths](#aes-paths)
-4. [VS mode (AES level select)](#vs-mode-aes-level-select)
-5. [Memory card (AES)](#memory-card-aes)
-6. [Hex patches of the P ROM](#hex-patches-of-the-p-rom)
-7. [Area select](#area-select)
-8. [Ending variants](#ending-variants)
-9. [Development code never run](#development-code-never-run)
+3. [VS mode (AES level select)](#vs-mode-aes-level-select)
+4. [Memory card (AES)](#memory-card-aes)
+5. [Hex patches of the P ROM](#hex-patches-of-the-p-rom)
+6. [Area select](#area-select)
+7. [Ending variants](#ending-variants)
+8. [Development code never run](#development-code-never-run)
+
+How the same P ROM switches between MVS and AES is in [mvs_aes.md](mvs_aes.md).
 
 Read from the disassembly (`src/p1.s`) and checked in MAME 0.264. Tags: C = code read and seen in
 MAME, I = inferred, ? = doubt. The Universe BIOS 4.0 (`uni-bios_4_0.rom`, CRC `a7aab458`, `-bios unibios40`
@@ -79,28 +80,6 @@ The `viewer` hex patch below: P1 C on the title opens it, with no RAM change.
 `BOT=viewer` in `tools/mame_viewer.lua` (`VIEW_GALLERY`, `VIEW_CODE`, `VIEW_ALL`) steps through 256
 backgrounds and 160 x 24 animation codes; the tiles it shows are counted apart from the played runs in
 the tile sheets because the entry is forced.
-
-## AES paths
-
-The same P ROM runs on the MVS and the AES; a flag copied from the system ROM selects the AES paths.
-
-| Address | What | Tag |
-|---|---|---|
-| `$10019F` | copy of `BIOS_MVS_FLAG` ($10FD82) made at `$0010CE` and `$0011C2`; 0 = AES | C |
-| `$001466` | game start: `$100090` (the frame routine) = `$031186` on MVS, `$030466` on AES (level select) | C |
-| `$0014AC` | MVS: per-player credits `$1001A0/1` = 100 or 0 from `$10FD91`; AES keeps 3 continues | C |
-| `$0070D0`, `$0071B6` | continue screen: the AES branch counts the per-player continues | C |
-| `$0012F4` | AES only: a Select press (status bits 1 or 3) toggles `$1001A4` (pause) | I |
-
-Inputs as the game keeps them (`$0016CC`-`$0017FA`, C):
-
-| P1 | P2 | Start/Select | Meaning |
-|---|---|---|---|
-| `$1001D4` | `$1001DF` | `$1001EA` | held (bits: 0 Up, 1 Down, 2 Left, 3 Right, 4-7 A-D; status: 0 P1 Start, 1 P1 Select, 2 P2 Start, 3 P2 Select) |
-| `$1001D5` | `$1001E0` | `$1001EB` | new press, taken from the end of a 4-entry queue |
-| `$1001D6` | `$1001E1` | `$1001EC` | released |
-| `$1001D7` | `$1001E2` |  | OR of the 4 queued presses; queue at `$1001D8`-`DB` / `$1001E3`-`E6` |
-| `$1001ED`-`EF` |  |  | P1 and P2 merged (held, pressed, released) for the players in the game |
 
 ## VS mode (AES level select)
 
