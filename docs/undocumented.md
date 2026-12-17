@@ -148,11 +148,38 @@ normally with each patched file.
 
 ## Area select
 
-Read in the code (C), not run. With debug switch bit 4 set and `AREA` 0, the routine at `$009348`
-(reached from `GameStart_Run`) lets the merged inputs `$1001EE` step `AREA` up (mask `$09`) or down
-(mask `$06`) through 0-8, wrapping, and shows the stage picked from `dat_048F92`. `GameStart_Run` then
-sends `AREA` 4 to `Ending_Init`, 5 straight to `StaffRoll_Init` (the staff roll without the ending
-scene), 6 and 7 are the attract demo stages, 8 the VS stage.
+A menu that starts a game in any area, or straight on the ending, the staff roll or the VS stage. It is
+gated by bit 4 of the debug byte `$100001` ([debug_switches.md](debug_switches.md)), which nothing in the
+game sets. Seen in MAME 0.264 (`neogeo` driver, Universe BIOS 4.0, MVS mode), C.
+
+The game clears `$100001` when the title screen opens (`User_Title`, `$00111A`) and when the attract demo
+starts, so the bit must be set **after the coin is inserted** and before Start.
+
+1. Insert a coin: the title screen.
+2. Hold Start and press A+B+C: the In Game Menu. Press Down twice to PATCH MEMORY, then A.
+3. Write `0x10` to `0x100001` as for the object viewer: A once (WR = `0x10`), Right twice, A once
+   (`0x100000`), Right five times, A once (`0x100001`), Right twice (PATCH). Press C twice to leave.
+4. Press Start. After the opening scene (about 45 seconds, let it run) the AREA SELECT screen shows `1`.
+5. Up or Right adds 1, Down or Left takes 1 (1 to 9, wrapping); A, B, C or D starts.
+
+| Shown | `AREA` | Starts |
+|---|---|---|
+| 1-4 | 0-3 | that area (4, the dragon's area, seen; 1-3 read in the code) |
+| 5 | 4 | the ending: the dragon's castle falls, the princess's speech |
+| 6 | 5 | the staff roll alone (here over the cherry blossoms) |
+| 7-8 | 6-7 | the attract demo stages (read in the code, not run) |
+| 9 | 8 | the VS stage |
+
+![Universe BIOS 4.0 area select: In Game Menu, Patch Memory $100001 = $10, AREA SELECT 1 and 4, area 4, ending (5), staff roll (6), VS stage (9)](guide/Area_select_Unibios40.png)
+
+In the code: `$009348` (a task spawned at `$008C58` when the game starts) runs only when `AREA` is 0 and
+bit 4 is set; it also copies the low two bits of `$100198` to `ENDING_FORMS`. The digit comes from
+`dat_048F92`; `$1001EE` masks `$09` (Up, Right) and `$06` (Down, Left) step `AREA`, `$F0` (A-D) leaves.
+`GameStart_Run` then sends `AREA` 4 to `Ending_Init` and 5 to `StaffRoll_Init`.
+
+MAME run (`tools/mame_sched.lua`, frames at 60 per second): 1900 Coin 1, 1960 Start+A+B+C, 1990 Down,
+2020 Down, 2050 A, 2110 A, 2140 Right, 2170 Right, 2200 A, 2230-2350 Right x5, 2380 A, 2410 Right,
+2440 Right, 2470 C, 2500 C, 2560 Start; the menu appears at frame 5327, then Up every 30 frames and A.
 
 ## Ending variants
 

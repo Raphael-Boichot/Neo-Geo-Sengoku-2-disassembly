@@ -13,6 +13,7 @@
 | `char_sheets.py` | one contact sheet per character code from the viewer snapshots (`docs/characters/sheets/`) |
 | `best_frames.py` | picks the N frames with the most distinct tiles and colours from MAME snapshots, none black, and merges them |
 | `mame_uni40_patch.lua` | Universe BIOS 4.0 Patch Memory driven from a saved state, snapshot of each step (`VAL`, `ADDR`, `STATE`) |
+| `mame_sched.lua` | key presses and snapshots at set frames from boot (`SCHED`, `SNAPS`, `EVERY`, `LAST`, `POKE`, `WATCH`, `EXTRA`): the area select guide |
 | `ram_access.py` | every instruction that names work RAM, and a per-address map (`build/ram_access.csv`, `build/ram_map.csv`) |
 | `missed.py` | code that ran in MAME but is not in the static trace (`make missed`): candidates for `entry` hints |
 | `hints.txt` | hand corrections for the tracer, each with its reason |
