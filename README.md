@@ -4,7 +4,7 @@
 ## Because if it's not public, it does not exist
 I [like this game](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-Red-Blood) and I just wanted to verify that:
 - Recently (2026) leaked "hidden" features can be found in about 5 minutes by Claude
-- Other undocumented features exist like object viewer, level select or alternative credit staff roll (which took me also 5 minutes to find)
+- Other undocumented features exist like object viewer, level select or alternative credit staff roll (which took me about 5 more minutes to find)
 - Unused material is still present in the ROM as I like finding this kind of cryptic thing
 
 Other secondary (and optional) goals, apart from a full disassembly, are:
