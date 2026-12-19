@@ -43,7 +43,7 @@ not point to a sub-action table (the viewer wraps).
 | `$11` | Mike Walsh (26) | small green ninja | 2 (`$00BDB0`-`$031E44`), 1 run | ![](characters/11_Mike_Walsh.png) |
 | `$12` | Puppet Warrior (41) | blond warrior in armour | 1 (`$018448`-`$018448`), 1 run | ![](characters/12_Puppet_Warrior.png) |
 | `$13` | Small fish (25) | red fish creature | 8 (`$0136B8`-`$013A70`), 0 run | ![](characters/13_Small_fish.png) |
-| `$14` | - | golden demon | 7 (`$01856C`-`$0286F8`), 2 run | ![](characters/14_Golden_demon.png) |
+| `$14` | - | golden demon; Kojiro's second form in area 1 (`GoldenDemon_SetDefaults`, 10 hits), also a wave enemy in area 3 (`GoldenDemon_SetDefaultsWave`); floats, swipes, and launches rings of orbs that can be struck back (`GoldenDemonOrb_Reflected`). Every routine seen in MAME, two forced (2026-12-19) | 7 (`$01856C`-`$0286F8`), 2 run | ![](characters/14_Golden_demon.png) |
 | `$15` | - | blue spirit lantern | - | ![](characters/15_Blue_spirit_lantern.png) |
 | `$16` | Crow Tengu God (21) | warrior with a red mane and a spear | - | ![](characters/16_Crow_Tengu_God.png) |
 | `$17` | Crow Tengu God (21) | warrior with a red mane | - | ![](characters/17_Crow_Tengu_God.png) |

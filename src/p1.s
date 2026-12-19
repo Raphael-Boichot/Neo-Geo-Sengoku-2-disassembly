@@ -24979,10 +24979,12 @@ loc_018548:
 	add.l	d0,d0	| 018564
 	add.l	d0,0x80(a6)	| 018566
 	rts	| 01856A
+| GoldenDemon_SetDefaultsWave [C] Golden demon as a wave enemy (code $14, EnemySpawnTable entry 33, area 3 enemy script record $0454F5): appears small at camera X+$104, Y+$78, waits for its wave, then GoldenDemon_Arrive. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_SetDefaultsWave:
 	move.w	#0x14,0x72(a6)	| 01856C
 	move.w	#0x6666,0x20(a6)	| 018572
 	move.w	#0x7,0x74(a6)	| 018578
-	move.l	#loc_018766,0xEA(a6)	| 01857E
+	move.l	#GoldenDemon_OnHit,0xEA(a6)	| 01857E
 	move.b	#0x8,0xE5(a6)	| 018586
 	move.b	#0x8,0xE6(a6)	| 01858C
 	move.l	#Obj_Draw,0x38(a6)	| 018592
@@ -25001,15 +25003,16 @@ loc_018548:
 	move.l	#loc_0185DA,(a6)	| 0185D4
 loc_0185DA:
 	jsr	(Obj_IsCurrentWave).w	| 0185DA
-	beq.b	loc_0185E2	| 0185DE
+	beq.b	GoldenDemon_Arrive	| 0185DE
 	rts	| 0185E0
-loc_0185E2:
+| GoldenDemon_Arrive [C] Golden demon (wave): sound $1AA5, takes a scroll lock, spawns GoldenDemonSummon_Start, grows to full size and comes down to camera Y+$C0, then GoldenDemon_Float. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_Arrive:
 	move.w	#0x1AA5,d0	| 0185E2
 	jsr	(Sound_Queue).w	| 0185E6
 	jsr	(Obj_TakeScrollLock).w	| 0185EA
 	move.l	#loc_018604,(a6)	| 0185EE
 	move.w	#0x3000,d0	| 0185F4
-	lea.l	(loc_018FE0,pc),a0	| 0185F8
+	lea.l	(GoldenDemonSummon_Start,pc),a0	| 0185F8
 	jsr	(Task_Spawn).w	| 0185FC
 	move.l	a6,0x94(a1)	| 018600
 loc_018604:
@@ -25023,13 +25026,14 @@ loc_01861A:
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 01861E
 	addi.w	#0xC0,d0	| 018622
 	cmp.w	0x54(a6),d0	| 018626
-	bgt.w	loc_018748	| 01862A
-	move.l	#loc_018B92,(a6)	| 01862E
-	bra.w	loc_018748	| 018634
-loc_018638:
+	bgt.w	GoldenDemon_FrameNoCollide	| 01862A
+	move.l	#GoldenDemon_Float,(a6)	| 01862E
+	bra.w	GoldenDemon_FrameNoCollide	| 018634
+| GoldenDemon_SetDefaults [C] Golden demon, Kojiro's second form (spawned by Kojiro_BecomeDemon; also EnemySpawnTable entry 32): 10 hits, +$BE = $FF (boss), fades in where Kojiro stood (sub_002DC4 / sub_002DEE), then GoldenDemon_FlyIn. Executed in coverage/bot_area1_s3 (MAME trace)
+GoldenDemon_SetDefaults:
 	move.w	#0x14,0x72(a6)	| 018638
 	move.w	#0xA,0x86(a6)	| 01863E
-	move.l	#loc_018766,0xEA(a6)	| 018644
+	move.l	#GoldenDemon_OnHit,0xEA(a6)	| 018644
 	move.b	#0x8,0xE5(a6)	| 01864C
 	move.b	#0x8,0xE6(a6)	| 018652
 	move.l	#Obj_DrawAlt,0x38(a6)	| 018658
@@ -25049,11 +25053,12 @@ loc_01869C:
 	moveq	#0xA,d1	| 01869E
 	jsr	(sub_002DEE).w	| 0186A0
 	tst.w	d0	| 0186A4
-	bpl.b	loc_0186FC	| 0186A6
+	bpl.b	GoldenDemon_FadeFrame	| 0186A6
 	move.l	#Obj_Draw,0x38(a6)	| 0186A8
-	move.l	#loc_0186BE,(a6)	| 0186B0
+	move.l	#GoldenDemon_FlyIn,(a6)	| 0186B0
 	move.l	#0x20000,0x80(a6)	| 0186B6
-loc_0186BE:
+| GoldenDemon_FlyIn [C] Golden demon: flies at speed 2 to X $104, Y $B4, then GoldenDemon_Float. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_FlyIn:
 	move.l	0x50(a6),d0	| 0186BE
 	move.l	0x54(a6),d1	| 0186C2
 	move.l	#0x1040000,d2	| 0186C6
@@ -25063,13 +25068,14 @@ loc_0186BE:
 	swap	d1	| 0186DA
 	cmpi.w	#0x10,d1	| 0186DC
 	bgt.b	loc_0186F0	| 0186E0
-	move.l	#loc_018B92,(a6)	| 0186E2
+	move.l	#GoldenDemon_Float,(a6)	| 0186E2
 	move.l	#0x1040000,0x50(a6)	| 0186E8
 loc_0186F0:
 	jsr	(Obj_SpeedVector).w	| 0186F0
 	add.l	d0,0x50(a6)	| 0186F4
 	add.l	d1,0x54(a6)	| 0186F8
-loc_0186FC:
+| GoldenDemon_FadeFrame [C] Golden demon frame end while fading in: drawn every other frame. Executed in coverage/bot_area1_s3 (MAME trace)
+GoldenDemon_FadeFrame:
 	move.w	(ram_100198-A5_BASE,a5),d0	| 0186FC
 	andi.w	#0x1,d0	| 018700
 	bne.b	loc_018708	| 018704
@@ -25081,7 +25087,8 @@ loc_018708:
 	move.w	0x54(a6),0xA(a6)	| 018714
 	jsr	(Obj_UpdateScreenPos).w	| 01871A
 	jmp	(DrawList_Add).w	| 01871E
-loc_018722:
+| GoldenDemon_FrameAndCollide [C] Golden demon frame end: action, shrink, frame, screen position, both collision lists, draw list. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 018722
 	jsr	(Obj_SetShrink).w	| 018726
 	jsr	(Anim_FrameOfAction).w	| 01872A
@@ -25091,7 +25098,8 @@ loc_018722:
 	jsr	(Collide_AddToListB).w	| 01873C
 	jsr	(Collide_AddToListA).w	| 018740
 	jmp	(DrawList_Add).w	| 018744
-loc_018748:
+| GoldenDemon_FrameNoCollide [C] Golden demon frame end without collision. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 018748
 	jsr	(Obj_SetShrink).w	| 01874C
 	jsr	(Anim_FrameOfAction).w	| 018750
@@ -25099,18 +25107,19 @@ loc_018748:
 	jsr	(Obj_UpdateScreenPos).w	| 018758
 	move.w	0x54(a6),0xA(a6)	| 01875C
 	jmp	(DrawList_Add).w	| 018762
-loc_018766:
+| GoldenDemon_OnHit [C] Golden demon hit routine (+$EA): Obj_PackStatus picks GoldenDemon_IgnoreHit, GoldenDemon_Pushed, GoldenDemon_Blocked or a damaging hit (sound $1C, sub-action 7, GoldenDemon_Recoil). Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_OnHit:
 	tst.b	0xE8(a6)	| 018766
-	bpl.w	loc_01886E	| 01876A
+	bpl.w	GoldenDemon_IgnoreHit	| 01876A
 	jsr	(Obj_PackStatus).w	| 01876E
 	move.w	d0,ccr	| 018772
-	bmi.w	loc_018904	| 018774
-	beq.w	loc_018882	| 018778
+	bmi.w	GoldenDemon_Pushed	| 018774
+	beq.w	GoldenDemon_Blocked	| 018778
 	move.w	#0x1C,d0	| 01877C
 	jsr	(Sound_PlayPanned).w	| 018780
 	move.w	#0x7,0x74(a6)	| 018784
-	move.l	#loc_018766,0xEA(a6)	| 01878A
-	move.l	#loc_0187BA,(a6)	| 018792
+	move.l	#GoldenDemon_OnHit,0xEA(a6)	| 01878A
+	move.l	#GoldenDemon_Recoil,(a6)	| 018792
 	clr.b	0xE8(a6)	| 018798
 	movea.l	0xA8(a6),a4	| 01879C
 	move.b	0x22(a4),d0	| 0187A0
@@ -25121,12 +25130,13 @@ loc_018766:
 loc_0187B6:
 	movea.l	(a6),a0	| 0187B6
 	jmp	(a0)	| 0187B8
-loc_0187BA:
+| GoldenDemon_Recoil [C] Golden demon hit: one hit less (+$86), shakes 25 frames flickering, then GoldenDemon_Recover or GoldenDemon_Die. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_Recoil:
 	move.w	#0x19,0xB0(a6)	| 0187BA
 	clr.l	0x64(a6)	| 0187C0
 	move.l	#loc_0187D2,(a6)	| 0187C4
 	subq.w	#0x1,0x86(a6)	| 0187CA
-	bmi.w	loc_018940	| 0187CE
+	bmi.w	GoldenDemon_Die	| 0187CE
 loc_0187D2:
 	movea.l	0xA8(a6),a0	| 0187D2
 	tst.b	0x7B(a0)	| 0187D6
@@ -25146,11 +25156,11 @@ loc_0187E4:
 loc_018808:
 	move.b	d0,0x20(a6)	| 018808
 	subq.w	#0x1,0xB0(a6)	| 01880C
-	bne.w	loc_018748	| 018810
+	bne.w	GoldenDemon_FrameNoCollide	| 018810
 	move.b	0x21(a6),0x20(a6)	| 018814
 	tst.w	0x86(a6)	| 01881A
-	beq.w	loc_018940	| 01881E
-	bra.w	loc_018842	| 018822
+	beq.w	GoldenDemon_Die	| 01881E
+	bra.w	GoldenDemon_Recover	| 018822
 loc_018826:
 	move.w	0xB0(a6),d0	| 018826
 	andi.w	#0x1,d0	| 01882A
@@ -25159,24 +25169,27 @@ loc_018826:
 loc_018834:
 	move.b	d0,0x20(a6)	| 018834
 	eori.w	#0x1,0xB0(a6)	| 018838
-	bra.w	loc_018748	| 01883E
-loc_018842:
+	bra.w	GoldenDemon_FrameNoCollide	| 01883E
+| GoldenDemon_Recover [C] Golden demon after a hit: back to camera X+$104, rearms GoldenDemon_OnHit, GoldenDemon_Float. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_Recover:
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 018842
 	addi.w	#0x104,d0	| 018846
 	move.w	d0,0x50(a6)	| 01884A
 	move.b	0x21(a6),0x20(a6)	| 01884E
-	move.l	#loc_018766,0xEA(a6)	| 018854
+	move.l	#GoldenDemon_OnHit,0xEA(a6)	| 018854
 	clr.b	0xE8(a6)	| 01885C
 	clr.b	0x79(a6)	| 018860
-	move.l	#loc_018B92,(a6)	| 018864
-	bra.w	loc_018B92	| 01886A
-loc_01886E:
+	move.l	#GoldenDemon_Float,(a6)	| 018864
+	bra.w	GoldenDemon_Float	| 01886A
+| GoldenDemon_IgnoreHit [C] GoldenDemon_OnHit when +$E8 bit 7 is clear: resumes the routine saved in +$EA. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 01886E
 	clr.b	0xE8(a6)	| 018872
-	move.l	#loc_018766,0xEA(a6)	| 018876
+	move.l	#GoldenDemon_OnHit,0xEA(a6)	| 018876
 	movea.l	(a6),a0	| 01887E
 	jmp	(a0)	| 018880
-loc_018882:
+| GoldenDemon_Blocked [C] Golden demon hit with no damage (Obj_PackStatus 0): pushed back 10 frames, then resumes. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_Blocked:
 	move.l	#loc_0188B6,(a6)	| 018882
 	move.l	0x5C(a6),0x40(a6)	| 018888
 	clr.b	0x71(a6)	| 01888E
@@ -25197,18 +25210,19 @@ loc_0188B6:
 	neg.l	d0	| 0188CA
 	move.l	d0,0x5C(a6)	| 0188CC
 	tst.b	0x7A(a6)	| 0188D0
-	bne.w	loc_018748	| 0188D4
+	bne.w	GoldenDemon_FrameNoCollide	| 0188D4
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 0188D8
 	addi.w	#0x104,d0	| 0188DC
 	move.w	d0,0x50(a6)	| 0188E0
 	clr.b	0xE8(a6)	| 0188E4
 	move.b	#0x80,0x79(a6)	| 0188E8
 	move.l	0xEA(a6),(a6)	| 0188EE
-	move.l	#loc_018766,0xEA(a6)	| 0188F2
+	move.l	#GoldenDemon_OnHit,0xEA(a6)	| 0188F2
 	move.l	0x40(a6),0x5C(a6)	| 0188FA
 	movea.l	(a6),a0	| 018900
 	jmp	(a0)	| 018902
-loc_018904:
+| GoldenDemon_Pushed [C] Golden demon hit with Obj_PackStatus negative: the attacker's parent becomes its target, sub-action 7 until the attacker's +$F0 is no longer 7, then GoldenDemon_Float. Forced in MAME 2026-12-19 from a saved state: Obj_PackStatus result negative at $018772
+GoldenDemon_Pushed:
 	movea.l	0xA8(a6),a0	| 018904
 	movea.l	0x94(a0),a0	| 018908
 	move.l	a0,0xA8(a6)	| 01890C
@@ -25217,26 +25231,27 @@ loc_018916:
 	movea.l	0xA8(a6),a0	| 018916
 	move.w	#0x7,0x74(a6)	| 01891A
 	cmpi.b	#0x7,0xF0(a0)	| 018920
-	beq.w	loc_018748	| 018926
+	beq.w	GoldenDemon_FrameNoCollide	| 018926
 	clr.b	0xE8(a6)	| 01892A
-	move.l	#loc_018766,0xEA(a6)	| 01892E
-	move.l	#loc_018B92,(a6)	| 018936
-	bra.w	loc_018748	| 01893C
-loc_018940:
+	move.l	#GoldenDemon_OnHit,0xEA(a6)	| 01892E
+	move.l	#GoldenDemon_Float,(a6)	| 018936
+	bra.w	GoldenDemon_FrameNoCollide	| 01893C
+| GoldenDemon_Die [C] Golden demon at 0 hits: drifts 60 frames, splits into GoldenDemonShell_Start and GoldenDemonCore_Start (sub-actions 9, $0A, sounds $18BA $18BB); the boss also gets fix block $14, sounds $88 and $0A30; two GoldenDemonBlast_Start, scroll lock released, slides away and ends (+$B8 = $FFFF). Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_Die:
 	move.b	0x21(a6),0x20(a6)	| 018940
 	move.w	#0x3C,0xB0(a6)	| 018946
 	move.l	#loc_018952,(a6)	| 01894C
 loc_018952:
 	subq.w	#0x1,0x50(a6)	| 018952
 	subq.w	#0x1,0xB0(a6)	| 018956
-	bne.w	loc_018A5A	| 01895A
+	bne.w	GoldenDemon_DyingFrame	| 01895A
 	move.w	#0x9,0x74(a6)	| 01895E
 	move.w	#0x3500,d0	| 018964
-	lea.l	(loc_018A8A,pc),a0	| 018968
+	lea.l	(GoldenDemonShell_Start,pc),a0	| 018968
 	jsr	(Task_Spawn).w	| 01896C
 	move.l	a6,0x94(a1)	| 018970
 	move.w	#0x3500,d0	| 018974
-	lea.l	(loc_018AF0,pc),a0	| 018978
+	lea.l	(GoldenDemonCore_Start,pc),a0	| 018978
 	jsr	(Task_Spawn).w	| 01897C
 	move.l	a6,0x94(a1)	| 018980
 	move.w	#0xA,0x74(a6)	| 018984
@@ -25260,9 +25275,9 @@ loc_01899C:
 	jsr	(Sound_Queue).w	| 0189CA
 loc_0189CE:
 	subq.w	#0x1,0xB2(a6)	| 0189CE
-	bne.w	loc_018A5A	| 0189D2
+	bne.w	GoldenDemon_DyingFrame	| 0189D2
 	move.w	#0x3500,d0	| 0189D6
-	lea.l	(loc_018CD0,pc),a0	| 0189DA
+	lea.l	(GoldenDemonBlast_Start,pc),a0	| 0189DA
 	jsr	(Task_Spawn).w	| 0189DE
 	move.l	0x50(a6),0x50(a1)	| 0189E2
 	move.l	0x54(a6),0x54(a1)	| 0189E8
@@ -25271,7 +25286,7 @@ loc_0189CE:
 	move.w	#0xA,0x24(a1)	| 0189F8
 	move.w	#0x1C,0xB0(a1)	| 0189FE
 	move.w	#0x3500,d0	| 018A04
-	lea.l	(loc_018CD0,pc),a0	| 018A08
+	lea.l	(GoldenDemonBlast_Start,pc),a0	| 018A08
 	jsr	(Task_Spawn).w	| 018A0C
 	move.l	0x50(a6),0x50(a1)	| 018A10
 	move.l	0x54(a6),0x54(a1)	| 018A16
@@ -25285,10 +25300,11 @@ loc_0189CE:
 loc_018A42:
 	addi.l	#loc_008000,0x50(a6)	| 018A42
 	subq.w	#0x1,0xB2(a6)	| 018A4A
-	bne.b	loc_018A5A	| 018A4E
+	bne.b	GoldenDemon_DyingFrame	| 018A4E
 	move.w	#0xFFFF,0xB8(a6)	| 018A50
 	jmp	(Task_Kill).w	| 018A56
-loc_018A5A:
+| GoldenDemon_DyingFrame [C] Golden demon frame end while dying (flicker). Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_DyingFrame:
 	move.b	0x21(a6),0x20(a6)	| 018A5A
 	move.b	0xB1(a6),d0	| 018A60
 	andi.b	#0x1,d0	| 018A64
@@ -25301,7 +25317,8 @@ loc_018A70:
 	jsr	(Obj_UpdateScreenPos).w	| 018A7C
 	move.w	0x54(a6),0xA(a6)	| 018A80
 	jmp	(DrawList_Add).w	| 018A86
-loc_018A8A:
+| GoldenDemonShell_Start [C] Dying golden demon: shell part (code $14 sub-action 9) that slides left after 60 frames and ends. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemonShell_Start:
 	move.l	#Obj_Draw,0x38(a6)	| 018A8A
 	move.w	#0x14,0x72(a6)	| 018A92
 	move.w	#0x9,0x74(a6)	| 018A98
@@ -25315,15 +25332,16 @@ loc_018A8A:
 	move.l	#loc_018ACA,(a6)	| 018AC4
 loc_018ACA:
 	subq.w	#0x1,0xB2(a6)	| 018ACA
-	bne.b	loc_018A5A	| 018ACE
+	bne.b	GoldenDemon_DyingFrame	| 018ACE
 	move.w	#0x28,0xB2(a6)	| 018AD0
 	move.l	#loc_018ADC,(a6)	| 018AD6
 loc_018ADC:
 	subi.l	#loc_008000,0x50(a6)	| 018ADC
 	subq.w	#0x1,0xB2(a6)	| 018AE4
-	bne.w	loc_018A5A	| 018AE8
+	bne.w	GoldenDemon_DyingFrame	| 018AE8
 	jmp	(Task_Kill).w	| 018AEC
-loc_018AF0:
+| GoldenDemonCore_Start [C] Dying golden demon: core part (code $14 sub-action 8); when the demon ends, becomes an explosion (code $06 sub-action $3F, sounds $18BC $18BD); for the boss it then runs Ending_SetForms (ENDING_FORMS), for the wave demon it ends. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemonCore_Start:
 	move.l	#Obj_Draw,0x38(a6)	| 018AF0
 	move.w	#0x14,0x72(a6)	| 018AF8
 	move.w	#0x8,0x74(a6)	| 018AFE
@@ -25336,7 +25354,7 @@ loc_018AF0:
 loc_018B24:
 	movea.l	0x94(a6),a0	| 018B24
 	tst.w	0xB8(a0)	| 018B28
-	bpl.w	loc_018748	| 018B2C
+	bpl.w	GoldenDemon_FrameNoCollide	| 018B2C
 	move.w	#0x7016,d2	| 018B30
 	moveq	#0x27,d0	| 018B34
 	moveq	#0x4,d1	| 018B36
@@ -25356,15 +25374,16 @@ loc_018B24:
 	bra.b	loc_018B84	| 018B72
 loc_018B74:
 	tst.b	0x79(a6)	| 018B74
-	bpl.w	loc_018748	| 018B78
+	bpl.w	GoldenDemon_FrameNoCollide	| 018B78
 	move.l	#Ending_SetForms,(a6)	| 018B7C
 	rts	| 018B82
 loc_018B84:
 	tst.b	0x79(a6)	| 018B84
-	bpl.w	loc_018748	| 018B88
+	bpl.w	GoldenDemon_FrameNoCollide	| 018B88
 	jmp	(Task_Kill).w	| 018B8C
 	dc.b	0x4E,0x75
-loc_018B92:
+| GoldenDemon_Float [C] Golden demon main loop: sub-action 0; spawns an orb ring (GoldenDemonRing_Start) when it has none and a random 0-31 plus DIFFICULTY is over $0C; drifts toward player 1; GoldenDemon_Swipe when a target is level and near. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_Float:
 	move.w	#0x0,0x74(a6)	| 018B92
 	move.l	#loc_018000,0x80(a6)	| 018B98
 	clr.l	0x5C(a6)	| 018BA0
@@ -25379,7 +25398,7 @@ loc_018BAE:
 	cmpi.w	#0xC,d0	| 018BC0
 	bls.b	loc_018BDA	| 018BC4
 	move.w	#0x3600,d0	| 018BC6
-	lea.l	(loc_018D04,pc),a0	| 018BCA
+	lea.l	(GoldenDemonRing_Start,pc),a0	| 018BCA
 	jsr	(Task_Spawn).w	| 018BCE
 	move.l	a6,0x94(a1)	| 018BD2
 	move.l	a1,0x98(a6)	| 018BD6
@@ -25407,7 +25426,8 @@ loc_018C1E:
 	jsr	(Rand_Byte).w	| 018C1E
 	and.w	d1,d0	| 018C22
 	bne.b	loc_018C50	| 018C24
-loc_018C26:
+| GoldenDemon_Swipe [C] Golden demon: sub-action 1 (swipe, sound $1D) until the animation ends, then GoldenDemon_Float. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemon_Swipe:
 	move.l	#loc_018C3E,(a6)	| 018C26
 	clr.b	0x71(a6)	| 018C2C
 	move.w	#0x1,0x74(a6)	| 018C30
@@ -25415,9 +25435,9 @@ loc_018C26:
 	jsr	(Sound_PlayPanned).w	| 018C3A
 loc_018C3E:
 	tst.b	0x79(a6)	| 018C3E
-	bpl.w	loc_018722	| 018C42
-	move.l	#loc_018B92,(a6)	| 018C46
-	bra.w	loc_018722	| 018C4C
+	bpl.w	GoldenDemon_FrameAndCollide	| 018C42
+	move.l	#GoldenDemon_Float,(a6)	| 018C46
+	bra.w	GoldenDemon_FrameAndCollide	| 018C4C
 loc_018C50:
 	jsr	(Rand_Byte).w	| 018C50
 	andi.w	#0x3F,d0	| 018C54
@@ -25434,7 +25454,7 @@ loc_018C50:
 	bmi.b	loc_018CCC	| 018C76
 	move.l	a4,0x90(a6)	| 018C78
 	jsr	(Obj_TargetInDepth).w	| 018C7C
-	bpl.b	loc_018C26	| 018C80
+	bpl.b	GoldenDemon_Swipe	| 018C80
 	bra.b	loc_018CCC	| 018C82
 loc_018C84:
 	jsr	(Rand_Byte).w	| 018C84
@@ -25452,7 +25472,7 @@ loc_018C84:
 	bmi.b	loc_018CB8	| 018CAA
 	move.l	a4,0x90(a6)	| 018CAC
 	jsr	(Obj_TargetInDepth).w	| 018CB0
-	bpl.w	loc_018C26	| 018CB4
+	bpl.w	GoldenDemon_Swipe	| 018CB4
 loc_018CB8:
 	move.l	0x5C(a6),d0	| 018CB8
 	move.l	0x60(a6),d1	| 018CBC
@@ -25460,8 +25480,9 @@ loc_018CB8:
 	add.l	d1,0x54(a6)	| 018CC4
 	jsr	(Obj_ClampYToCamera).w	| 018CC8
 loc_018CCC:
-	bra.w	loc_018722	| 018CCC
-loc_018CD0:
+	bra.w	GoldenDemon_FrameAndCollide	| 018CCC
+| GoldenDemonBlast_Start [C] Explosion (code $06 sub-action $3F) after a delay (+$B0), at the dying golden demon. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemonBlast_Start:
 	move.l	#Obj_Draw,0x38(a6)	| 018CD0
 	move.w	#0x6,0x72(a6)	| 018CD8
 	move.w	#0x3F,0x74(a6)	| 018CDE
@@ -25474,9 +25495,10 @@ loc_018CF2:
 	move.l	#loc_018CF8,(a6)	| 018CF2
 loc_018CF8:
 	tst.b	0x79(a6)	| 018CF8
-	bpl.w	loc_018748	| 018CFC
+	bpl.w	GoldenDemon_FrameNoCollide	| 018CFC
 	jmp	(Task_Kill).w	| 018D00
-loc_018D04:
+| GoldenDemonRing_Start [C] Golden demon's orb ring (code $14 sub-action 4): spawns 1 + N orbs (GoldenDemonRing_Counts by DIFFICULTY) around the demon, rises to height $AA, lets them go one by one, comes down and ends. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemonRing_Start:
 	move.w	#0x14,0x72(a6)	| 018D04
 	move.w	#0x4,0x74(a6)	| 018D0A
 	move.l	#Obj_Draw,0x38(a6)	| 018D10
@@ -25486,7 +25508,7 @@ loc_018D04:
 	moveq	#0x0,d3	| 018D1E
 	move.b	(DIFFICULTY-A5_BASE,a5),d0	| 018D20
 	add.w	d0,d0	| 018D24
-	lea.l	(dat_018DD6,pc),a0	| 018D26
+	lea.l	(GoldenDemonRing_Counts,pc),a0	| 018D26
 	move.w	#0x20,0x24(a6)	| 018D2A
 	move.b	(a0,d0.w),d1	| 018D30
 	move.b	0x1(a0,d0.w),d2	| 018D34
@@ -25494,7 +25516,7 @@ loc_018D04:
 	addq.w	#0x1,0xBA(a6)	| 018D3C
 loc_018D40:
 	move.w	#0x3700,d0	| 018D40
-	lea.l	(loc_018DE6,pc),a0	| 018D44
+	lea.l	(GoldenDemonOrb_Start,pc),a0	| 018D44
 	jsr	(Task_Spawn).w	| 018D48
 	move.l	a6,0x94(a1)	| 018D4C
 	move.w	d3,0x84(a1)	| 018D50
@@ -25531,12 +25553,14 @@ loc_018DA2:
 	move.l	a0,0x3C(a6)	| 018DCA
 	jsr	(Obj_UpdateScreenPos).w	| 018DCE
 	jmp	(DrawList_Add).w	| 018DD2
-dat_018DD6:
+| GoldenDemonRing_Counts [C] GoldenDemonRing_Start: by DIFFICULTY, number of orbs - 1 and the angle step between them. Read in every ring of the MAME fights
+GoldenDemonRing_Counts:
 	dc.b	0x00,0x00,0x00,0x00,0x01,0x80,0x02,0x55,0x03,0x40,0x05,0x2A,0x06,0x24,0x07,0x20
-loc_018DE6:
+| GoldenDemonOrb_Start [C] Golden demon orb (code $14 sub-action 5): circles the ring; once released, dives at player 1 (sound $18B9), sub-action 6 on the ground, ends. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemonOrb_Start:
 	move.w	#0x14,0x72(a6)	| 018DE6
 	move.w	#0x5,0x74(a6)	| 018DEC
-	move.l	#loc_018F14,0xEA(a6)	| 018DF2
+	move.l	#GoldenDemonOrb_OnHit,0xEA(a6)	| 018DF2
 	move.l	#Obj_Draw,0x38(a6)	| 018DFA
 	move.b	#0x1,0xE5(a6)	| 018E02
 	move.b	#0x1,0xE6(a6)	| 018E08
@@ -25605,16 +25629,18 @@ loc_018EF0:
 	jsr	(Obj_UpdateScreenPos).w	| 018F06
 	jsr	(Obj_KillIfOffscreen).l	| 018F0A
 	jmp	(DrawList_Add).w	| 018F10
-loc_018F14:
+| GoldenDemonOrb_OnHit [C] Orb hit routine: if the hit has +$E8 bit 5, GoldenDemonOrb_Reflected; else resumes. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemonOrb_OnHit:
 	move.b	0xE8(a6),d0	| 018F14
 	btst.b	#0x5,d0	| 018F18
-	bne.b	loc_018F32	| 018F1C
+	bne.b	GoldenDemonOrb_Reflected	| 018F1C
 	movea.l	0xEA(a6),a0	| 018F1E
 	move.l	a0,(a6)	| 018F22
-	move.l	#loc_018F14,0xEA(a6)	| 018F24
+	move.l	#GoldenDemonOrb_OnHit,0xEA(a6)	| 018F24
 	clr.b	0xE8(a6)	| 018F2C
 	jmp	(a0)	| 018F30
-loc_018F32:
+| GoldenDemonOrb_Reflected [C] Orb struck back: flies at 7 px/frame in the attacker's facing, as a player-side attack (collision list C). Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemonOrb_Reflected:
 	movea.l	0xA8(a6),a0	| 018F32
 	move.b	0x8D(a0),0x8D(a6)	| 018F36
 	move.b	#0xFF,0x8F(a6)	| 018F3C
@@ -25626,7 +25652,7 @@ loc_018F56:
 	clr.l	0x60(a6)	| 018F56
 	clr.b	0xE8(a6)	| 018F5A
 	eori.b	#0x1,0x22(a6)	| 018F5E
-	move.l	#loc_018FA8,0xEA(a6)	| 018F64
+	move.l	#GoldenDemonOrb_Rebound,0xEA(a6)	| 018F64
 	move.l	#loc_018F72,(a6)	| 018F6C
 loc_018F72:
 	move.l	0x5C(a6),d0	| 018F72
@@ -25643,11 +25669,12 @@ loc_018F84:
 	jsr	(Obj_KillIfOffscreen).l	| 018F9A
 	jsr	(Collide_AddToListC).w	| 018FA0
 	jmp	(DrawList_Add).w	| 018FA4
-loc_018FA8:
+| GoldenDemonOrb_Rebound [C] Reflected orb hit again (+$E8 bit 5): turns round and falls (GoldenDemonOrb_Start's dive). Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemonOrb_Rebound:
 	btst.b	#0x5,0xE8(a6)	| 018FA8
 	beq.b	loc_018FDC	| 018FAE
 	eori.b	#0x1,0x22(a6)	| 018FB0
-	move.l	#loc_018F14,0xEA(a6)	| 018FB6
+	move.l	#GoldenDemonOrb_OnHit,0xEA(a6)	| 018FB6
 	clr.b	0xE8(a6)	| 018FBE
 	move.w	#0xFFFD,0x5C(a6)	| 018FC2
 	move.w	#0x6,0x60(a6)	| 018FC8
@@ -25656,7 +25683,8 @@ loc_018FA8:
 	bra.w	loc_018EB2	| 018FD8
 loc_018FDC:
 	jmp	(Task_Kill).w	| 018FDC
-loc_018FE0:
+| GoldenDemonSummon_Start [C] Task of the wave golden demon's arrival: code $00 animations from GoldenDemonSummon_Table, each spawning effect task $0303D6, every 60 frames until the demon's wave ends. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemonSummon_Start:
 	move.w	#0x0,0x72(a6)	| 018FE0
 	move.l	#Obj_Draw,0x38(a6)	| 018FE6
 	clr.w	0xB8(a6)	| 018FEE
@@ -25666,7 +25694,7 @@ loc_018FFC:
 	lea.l	(dat_0190D2,pc),a0	| 018FFC
 loc_019000:
 	jsr	(sub_0025C6).w	| 019000
-	lea.l	(dat_0190C2,pc),a4	| 019004
+	lea.l	(GoldenDemonSummon_Table,pc),a4	| 019004
 	move.w	0xB8(a6),d0	| 019008
 	move.w	(a4,d0.w),0x74(a6)	| 01900C
 	move.w	0x2(a4,d0.w),0x14(a6)	| 019012
@@ -25716,7 +25744,8 @@ loc_0190BA:
 	jmp	(DrawList_Add).w	| 0190BA
 loc_0190BE:
 	jmp	(Task_Kill).w	| 0190BE
-dat_0190C2:
+| GoldenDemonSummon_Table [C] GoldenDemonSummon_Start: two entries of sub-action, screen X, Y and effect parameter. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+GoldenDemonSummon_Table:
 	dc.b	0x00,0x0F,0x00,0xD0,0x00,0x70,0x00,0x00,0x00,0x10,0x00,0x70,0x00,0x70,0x00,0x01
 dat_0190D2:
 	dc.b	0x00,0xBC,0x54,0x20,0x36,0x30,0x58,0x40,0x3B,0x60,0x7D,0x82,0x3E,0xB4,0x1F,0xE6
@@ -28954,7 +28983,7 @@ loc_01C4B4:
 	move.l	#Obj_DrawAlt,0x38(a6)	| 01C4BA
 	move.l	#loc_01C4DA,(a6)	| 01C4C2
 	move.w	#0x1500,d0	| 01C4C8
-	lea.l	(loc_018638).l,a0	| 01C4CC
+	lea.l	(GoldenDemon_SetDefaults).l,a0	| 01C4CC
 	jsr	(Task_Spawn).w	| 01C4D2
 	move.l	a6,0x94(a1)	| 01C4D6
 loc_01C4DA:
