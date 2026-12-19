@@ -27,6 +27,7 @@
 | `tile_sheet.py` | sheets of the C ROM tiles: all tiles with the logged ones tinted, and the never-logged ones 32 per row |
 | `mame_state_run.lua` | run from a saved state (`ST=`) or power-on with timed taps (`TAPS="frame:Input,..."`), `POKES`, `FORCE_AES`, snapshots |
 | `mame_viewer.lua` | `BOT=viewer` (with `POKES=100001=10`, forced): opens the debug object viewer and steps through every background, ACT CODE and ACT SUB |
+| `mame_force.lua` | needs `-debug -debugger none`: `SAVE=1` saves a state before a fight (area select route); then from that state `FORCE` (debugger commands, `\|\|`-separated, e.g. `bpset 1EA06,1,{b@(a6+b6)=3;g}`) forces a path and `WATCH` (hex addresses) logs which routines ran, with a snapshot at the first hit of each (`seen.txt`) |
 | `mame_romreads.lua` | `ROMREADS=file`: every P ROM word the 68000 read as data, with the first reader PC and a count |
 | `mame_sound_test.lua` | blocks the game's sound writes and plays a list of commands one per slot, logging the YM2610 (`SOUNDLOG`, `CMDS`, `RESETCMD`, `SLOT`); `docs/sound.md` |
 | `rom_map.py` | P ROM byte map PNG (and CSV) from the trace, `coverage/` and the ROM read logs (`make rom-map`) |
