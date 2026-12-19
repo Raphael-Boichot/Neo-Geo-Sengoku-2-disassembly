@@ -52,8 +52,8 @@ not point to a sub-action table (the viewer wraps).
 | `$1A` | Yoshitsune (19) | purple armoured warrior | 4 (`$026914`-`$027952`), 0 run | ![](characters/1A_Yoshitsune.png) |
 | `$1B` | Soldier (29) | green soldier | 4 (`$01918A`-`$01929E`), 0 run | ![](characters/1B_Soldier.png) |
 | `$1C` | Dragon castle (owner) | animation frame | - | ![](characters/1C_Dragon_castle.png) |
-| `$1D` | - | red lion dog | 1 (`$02684E`-`$02684E`), 0 run | ![](characters/1D_Red_lion_dog.png) |
-| `$1E` | - | ghost in white | 2 (`$0260EA`-`$02680C`), 0 run | ![](characters/1E_Ghost_in_white.png) |
+| `$1D` | - | red lion dog; area 2 boss, the ghost in white's mount (`LionDog_Start`, 10 hits): bites, pounces, growls and spits fireballs (`LionDog_Breath`); when it dies the ghost dismounts (`LionDog_Die`). Every routine seen in MAME, three forced (2026-12-19) | 1 (`$02684E`-`$02684E`), 0 run | ![](characters/1D_Red_lion_dog.png) |
+| `$1E` | - | ghost in white; area 2 boss (`WhiteGhost_Start`, 10 hits, spawned by the area event task `$010AC0`), rides the red lion dog, then fights on foot: its move is picked from the player's action (`WhiteGhost_PickByPlayer`): slashes, sword wave, spin and guard, dash, hop, glide, orbit; bursts into 9 pieces when it dies, then `Ending_SetForms`. Every routine seen in MAME, ten forced (2026-12-19) | 2 (`$0260EA`-`$02680C`), 0 run | ![](characters/1E_Ghost_in_white.png) |
 | `$1F` | Claude Yamamoto (22) | kunoichi diving | 1 (`$00BD7E`-`$00BD7E`), 0 run | ![](characters/1F_Claude_Yamamoto.png) |
 | `$20` | Dragon castle (owner) | animation frame | - | ![](characters/20_Dragon_castle.png) |
 | `$21` | Puppet Warrior (49) | samurai on horseback | - | ![](characters/21_Puppet_Warrior.png) |

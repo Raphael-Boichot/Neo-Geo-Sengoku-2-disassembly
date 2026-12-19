@@ -14180,7 +14180,7 @@ dat_00CB76:
 	dc.b	0x00,0x60,0xD1,0xAE,0x00,0x54,0x4E,0xB8,0x24,0xE6,0x66,0x04,0x44,0xAE,0x00,0x64
 	dc.b	0x4E,0xB8,0x4D,0xFE,0x4A,0x40,0x67,0x04,0x44,0xAE,0x00,0x60,0x4E,0xB8,0x4D,0x96
 	dc.b	0x0C,0x41
-	dc.l	loc_026610
+	dc.l	LionDog_Recover
 	dc.b	0x32,0x2E,0x00,0x5C,0xB1,0x41,0x02,0x41,0x80,0x00,0x66,0x04,0x44,0xAE,0x00,0x5C
 	dc.b	0x53,0x6E,0x00,0xB0,0x66,0x04,0x4E,0xF8,0x29,0x2C,0x4E,0xB8,0x57,0xCE,0x3F,0x0E
 	dc.b	0x10,0x1F,0xD0,0x6D,0x81,0x98,0x02,0x40,0x00,0x01,0x67,0x1A,0x4E,0xB8,0x2B,0x34
@@ -18182,7 +18182,7 @@ loc_010ABA:
 	jsr	(Palette_LoadArea).w	| 010ABA
 	rts	| 010ABE
 loc_010AC0:
-	lea.l	(loc_0253F0).l,a0	| 010AC0
+	lea.l	(WhiteGhost_Start).l,a0	| 010AC0
 	move.w	#0x1500,d0	| 010AC6
 	jsr	(Task_Spawn).w	| 010ACA
 	jmp	(Task_Kill).w	| 010ACE
@@ -38412,12 +38412,13 @@ loc_0253D2:
 loc_0253E8:
 	move.w	#0x4D,0xB4(a6)	| 0253E8
 	rts	| 0253EE
-loc_0253F0:
+| WhiteGhost_Start [C] Ghost in white, area 2 boss: spawned by the area event task $010AC0 (enemy-script op 3, index $16, at the end of area 2's script). Code $1E, 10 hits; spawns LionDog_Start as its mount. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Start:
 	move.w	#0x1E,0x72(a6)	| 0253F0
 	move.w	#0x0,0x74(a6)	| 0253F6
 	move.w	#0xA,0x86(a6)	| 0253FC
 	move.b	#0xE,0xFA(a6)	| 025402
-	move.l	#loc_025F1C,0xEA(a6)	| 025408
+	move.l	#WhiteGhost_IgnoreHit,0xEA(a6)	| 025408
 	move.b	#0x8,0xE5(a6)	| 025410
 	move.b	#0x8,0xE6(a6)	| 025416
 	move.b	#0x2,0x1E(a6)	| 02541C
@@ -38431,7 +38432,7 @@ loc_0253F0:
 	addi.w	#0xAE,d0	| 025448
 	move.w	d0,0x54(a6)	| 02544C
 	move.b	#0x1,0x22(a6)	| 025450
-	lea.l	(loc_02619E,pc),a0	| 025456
+	lea.l	(LionDog_Start,pc),a0	| 025456
 	move.w	#0x1500,d0	| 02545A
 	jsr	(Task_Spawn).w	| 02545E
 	move.l	a6,0x94(a1)	| 025462
@@ -38440,24 +38441,26 @@ loc_0253F0:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 025470
 	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 025474
 	move.w	#0x4C,0xB0(a6)	| 02547A
-	move.l	#loc_025486,(a6)	| 025480
-loc_025486:
+	move.l	#WhiteGhost_Intro,(a6)	| 025480
+| WhiteGhost_Intro [C] Ghost in white: fix block $17 and music $95, then 90 frames (75 PAL). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Intro:
 	subq.w	#0x2,0x50(a6)	| 025486
 	subq.w	#0x1,0xB0(a6)	| 02548A
-	bpl.w	loc_02563E	| 02548E
+	bpl.w	WhiteGhost_Draw	| 02548E
 	move.w	#0x0,0xBC(a6)	| 025492
 	moveq	#0x17,d0	| 025498
 	jsr	(Fix_DrawRegionBlock).w	| 02549A
 	move.w	#0x95,d0	| 02549E
 	jsr	(Sound_Queue).w	| 0254A2
-	move.l	#loc_0254BE,(a6)	| 0254A6
+	move.l	#WhiteGhost_IntroTitle,(a6)	| 0254A6
 	move.w	#0x5A,0xB0(a6)	| 0254AC
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0254B2
-	beq.b	loc_0254BE	| 0254B6
+	beq.b	WhiteGhost_IntroTitle	| 0254B6
 	move.w	#0x4B,0xB0(a6)	| 0254B8
-loc_0254BE:
+| WhiteGhost_IntroTitle [C] Ghost in white: fix blocks $18 and $19, sound $96, sub-action 1. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_IntroTitle:
 	subq.w	#0x1,0xB0(a6)	| 0254BE
-	bne.w	loc_02563E	| 0254C2
+	bne.w	WhiteGhost_Draw	| 0254C2
 	bsr.w	sub_025660	| 0254C6
 	moveq	#0x18,d0	| 0254CA
 	jsr	(Fix_DrawRegionBlock).w	| 0254CC
@@ -38467,43 +38470,47 @@ loc_0254BE:
 	jsr	(Sound_Queue).w	| 0254DA
 	move.w	#0x1,0x74(a6)	| 0254DE
 	clr.b	0x79(a6)	| 0254E4
-	move.l	#loc_0254EE,(a6)	| 0254E8
-loc_0254EE:
+	move.l	#WhiteGhost_IntroWait,(a6)	| 0254E8
+| WhiteGhost_IntroWait [C] Ghost in white: waits for the end of sub-action 1, then sub-action 2. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_IntroWait:
 	tst.b	0x79(a6)	| 0254EE
-	bpl.w	loc_02563E	| 0254F2
+	bpl.w	WhiteGhost_Draw	| 0254F2
 	move.w	#0x2,0x74(a6)	| 0254F6
-	move.l	#loc_025502,(a6)	| 0254FC
-loc_025502:
+	move.l	#WhiteGhost_Rise,(a6)	| 0254FC
+| WhiteGhost_Rise [C] Ghost in white: rises (+$24) to $44, then fix block $1A and sound $97. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Rise:
 	addi.l	#0x4000,0x24(a6)	| 025502
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 02550A
 	beq.b	loc_025518	| 02550E
 	addi.l	#0xCCD,0x24(a6)	| 025510
 loc_025518:
 	cmpi.w	#0x44,0x24(a6)	| 025518
-	bls.w	loc_02563E	| 02551E
+	bls.w	WhiteGhost_Draw	| 02551E
 	bsr.w	sub_025660	| 025522
 	moveq	#0x1A,d0	| 025526
 	jsr	(Fix_DrawRegionBlock).w	| 025528
 	move.w	#0x97,d0	| 02552C
 	jsr	(Sound_Queue).w	| 025530
-	move.l	#loc_02554C,(a6)	| 025534
+	move.l	#WhiteGhost_IntroEnd,(a6)	| 025534
 	move.w	#0x50,0xB0(a6)	| 02553A
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 025540
-	beq.b	loc_02554C	| 025544
+	beq.b	WhiteGhost_IntroEnd	| 025544
 	move.w	#0x43,0xB0(a6)	| 025546
-loc_02554C:
+| WhiteGhost_IntroEnd [C] Ghost in white: after 80 frames sets its +$BC to 1, which starts the lion dog, and plays sound $2A. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_IntroEnd:
 	subq.w	#0x1,0xB0(a6)	| 02554C
-	bne.w	loc_025570	| 025550
+	bne.w	WhiteGhost_Ride	| 025550
 	move.w	#0x1,0xBC(a6)	| 025554
 	bsr.w	sub_025660	| 02555A
 	clr.w	(ram_1001CC-A5_BASE,a5)	| 02555E
 	move.w	#0x2A,d0	| 025562
 	jsr	(Sound_Queue).w	| 025566
-	move.l	#loc_025570,(a6)	| 02556A
-loc_025570:
+	move.l	#WhiteGhost_Ride,(a6)	| 02556A
+| WhiteGhost_Ride [C] Ghost in white: rides the lion dog until LionDog_Die sets its +$BC negative, then fix block $1B and sound $1849. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Ride:
 	tst.w	0xBC(a6)	| 025570
 	bpl.b	loc_0255D8	| 025574
-	move.l	#loc_0255A2,(a6)	| 025576
+	move.l	#WhiteGhost_Dismount,(a6)	| 025576
 	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 02557C
 	moveq	#0x1B,d0	| 025582
 	jsr	(Fix_DrawRegionBlock).w	| 025584
@@ -38511,14 +38518,15 @@ loc_025570:
 	jsr	(Sound_Queue).w	| 02558C
 	move.w	#0x78,0xB0(a6)	| 025590
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 025596
-	beq.b	loc_0255A2	| 02559A
+	beq.b	WhiteGhost_Dismount	| 02559A
 	move.w	#0x64,0xB0(a6)	| 02559C
-loc_0255A2:
+| WhiteGhost_Dismount [C] Ghost in white: blinks for 120 frames (100 PAL) after the lion dog dies. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Dismount:
 	subq.w	#0x1,0xB0(a6)	| 0255A2
 	bne.b	loc_0255B6	| 0255A6
 	clr.w	(ram_1001CC-A5_BASE,a5)	| 0255A8
 	bsr.w	sub_025660	| 0255AC
-	move.l	#loc_0255E8,(a6)	| 0255B0
+	move.l	#WhiteGhost_Drop,(a6)	| 0255B0
 loc_0255B6:
 	move.w	#0x3,0x74(a6)	| 0255B6
 	andi.b	#0xEF,(DISPLAY_FLAGS-A5_BASE,a5)	| 0255BC
@@ -38530,18 +38538,20 @@ loc_0255D8:
 	addq.w	#0x1,0x84(a6)	| 0255D8
 	jsr	(Obj_SpeedVector).w	| 0255DC
 	add.l	d1,0x24(a6)	| 0255E0
-	bra.w	loc_02563E	| 0255E4
-loc_0255E8:
+	bra.w	WhiteGhost_Draw	| 0255E4
+| WhiteGhost_Drop [C] Ghost in white: sub-action $0D, falls to the ground, then WhiteGhost_Think. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Drop:
 	move.w	#0xD,0x74(a6)	| 0255E8
 	move.l	#loc_005000,0x6A(a6)	| 0255EE
 	move.l	#loc_0255FC,(a6)	| 0255F6
 loc_0255FC:
 	jsr	(Obj_ApplyGravity).w	| 0255FC
-	bne.w	loc_02563E	| 025600
-	move.l	#loc_025670,(a6)	| 025604
+	bne.w	WhiteGhost_Draw	| 025600
+	move.l	#WhiteGhost_Think,(a6)	| 025604
 	move.w	#0x4,0x74(a6)	| 02560A
-	bra.w	loc_02563E	| 025610
-loc_025614:
+	bra.w	WhiteGhost_Draw	| 025610
+| WhiteGhost_DrawHit [C] Ghost in white and lion dog: draw and add to both collision lists. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_DrawHit:
 	jsr	(Anim_SetAction).w	| 025614
 	jsr	(Obj_SetShrink).w	| 025618
 	jsr	(Anim_FrameOfAction).w	| 02561C
@@ -38550,16 +38560,17 @@ loc_025614:
 	move.w	0x54(a6),0xA(a6)	| 025628
 	jsr	(Collide_AddToListB).w	| 02562E
 	jsr	(Collide_AddToListA).w	| 025632
-	bsr.w	sub_025C8A	| 025636
+	bsr.w	WhiteGhost_FlySound	| 025636
 	jmp	(DrawList_Add).w	| 02563A
-loc_02563E:
+| WhiteGhost_Draw [C] Ghost in white and lion dog: draw without collision. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Draw:
 	jsr	(Anim_SetAction).w	| 02563E
 	jsr	(Obj_SetShrink).w	| 025642
 	jsr	(Anim_FrameOfAction).w	| 025646
 	move.l	a0,0x3C(a6)	| 02564A
 	jsr	(Obj_UpdateScreenPos).w	| 02564E
 	move.w	0x54(a6),0xA(a6)	| 025652
-	bsr.w	sub_025C8A	| 025658
+	bsr.w	WhiteGhost_FlySound	| 025658
 	jmp	(DrawList_Add).w	| 02565C
 sub_025660:
 	move.w	#0x7016,d2	| 025660
@@ -38567,170 +38578,186 @@ sub_025660:
 	moveq	#0x4,d1	| 025666
 	move.w	#0x320,d3	| 025668
 	jmp	(sub_002056).w	| 02566C
-loc_025670:
+| WhiteGhost_Think [C] Ghost in white: back on screen if off it (WhiteGhost_Reenter), waits 60-187 frames (Rand_Byte) while approaching. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Think:
 	jsr	(Obj_ScreenColumn).w	| 025670
 	cmpi.w	#0x2,d1	| 025674
-	beq.w	loc_025D18	| 025678
+	beq.w	WhiteGhost_Reenter	| 025678
 	move.l	#0x10000,0x80(a6)	| 02567C
 	move.w	#0x4,0x74(a6)	| 025684
 	jsr	(Rand_Byte).w	| 02568A
 	andi.w	#0x7F,d0	| 02568E
 	addi.w	#0x3C,d0	| 025692
 	move.w	d0,0xB0(a6)	| 025696
-	move.l	#loc_0256A6,0xC(a6)	| 02569A
-	bra.w	loc_025CB4	| 0256A2
-loc_0256A6:
+	move.l	#WhiteGhost_Approach,0xC(a6)	| 02569A
+	bra.w	WhiteGhost_GetInDepth	| 0256A2
+| WhiteGhost_Approach [C] Ghost in white: if the player's +$F0 is $FF it walks in (WhiteGhost_Melee within $50 px, WhiteGhost_RandomPick when the wait ends), else WhiteGhost_PickByPlayer. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Approach:
 	move.w	#0x4,0x74(a6)	| 0256A6
 	movea.l	0x90(a6),a4	| 0256AC
 	jsr	(Obj_FaceTarget).w	| 0256B0
 	cmpi.b	#0xFF,0xF0(a4)	| 0256B4
-	bne.w	loc_0256FA	| 0256BA
+	bne.w	WhiteGhost_PickByPlayer	| 0256BA
 	jsr	(Obj_ScreenColumn).w	| 0256BE
 	sub.w	d0,0x50(a6)	| 0256C2
 	jsr	(Obj_AimAtTarget).w	| 0256C6
 	cmpi.w	#0x50,0xAE(a6)	| 0256CA
-	bls.w	loc_02575E	| 0256D0
+	bls.w	WhiteGhost_Melee	| 0256D0
 	subq.w	#0x1,0xB0(a6)	| 0256D4
-	beq.w	loc_0256F0	| 0256D8
+	beq.w	WhiteGhost_RandomPick	| 0256D8
 	cmpi.w	#0x78,0xAE(a6)	| 0256DC
-	bls.w	loc_025614	| 0256E2
+	bls.w	WhiteGhost_DrawHit	| 0256E2
 	move.w	#0x5,0x74(a6)	| 0256E6
-	bra.w	loc_025614	| 0256EC
-loc_0256F0:
+	bra.w	WhiteGhost_DrawHit	| 0256EC
+| WhiteGhost_RandomPick [C] Ghost in white: random move index 0-7. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): Z flag set at $0256BA, so the player's +$F0 reads as $FF.
+WhiteGhost_RandomPick:
 	jsr	(Rand_Byte).w	| 0256F0
 	andi.w	#0x7,d0	| 0256F4
 	bra.b	loc_025704	| 0256F8
-loc_0256FA:
+| WhiteGhost_PickByPlayer [C] Ghost in white: move index = the player's +$F0; jumps through WhiteGhost_MoveTable, or WhiteGhost_MoveTable2 when bit 0 of $100199 is set. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_PickByPlayer:
 	moveq	#0x0,d0	| 0256FA
 	movea.l	0x90(a6),a4	| 0256FC
 	move.b	0xF0(a4),d0	| 025700
 loc_025704:
 	add.w	d0,d0	| 025704
 	add.w	d0,d0	| 025706
-	lea.l	(dat_02571E,pc),a0	| 025708
+	lea.l	(WhiteGhost_MoveTable,pc),a0	| 025708
 	btst.b	#0x0,(ram_100199-A5_BASE,a5)	| 02570C
 	beq.b	loc_025718	| 025712
-	lea.l	(dat_02573E,pc),a0	| 025714
+	lea.l	(WhiteGhost_MoveTable2,pc),a0	| 025714
 loc_025718:
 	movea.l	(a0,d0.w),a0	| 025718
 	jmp	(a0)	| 02571C
-dat_02571E:
-	dc.l	loc_02575E
-	dc.l	loc_025798
-	dc.l	loc_0257E4
-	dc.l	loc_025830
-	dc.l	loc_025862
-	dc.l	loc_0258A0
-	dc.l	loc_025830
-	dc.l	loc_025830
-dat_02573E:
-	dc.l	loc_025862
-	dc.l	loc_0257E4
-	dc.l	loc_025862
-	dc.l	loc_02575E
-	dc.l	loc_02575E
-	dc.l	loc_02575E
-	dc.l	loc_025830
-	dc.l	loc_0258A0
-loc_02575E:
+| WhiteGhost_MoveTable [C] Ghost in white: 8 moves by index. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_MoveTable:
+	dc.l	WhiteGhost_Melee
+	dc.l	WhiteGhost_DashSwing
+	dc.l	WhiteGhost_HopSlash
+	dc.l	WhiteGhost_SpinDash
+	dc.l	WhiteGhost_GlideSlash
+	dc.l	WhiteGhost_OrbitMove
+	dc.l	WhiteGhost_SpinDash
+	dc.l	WhiteGhost_SpinDash
+| WhiteGhost_MoveTable2 [C] Ghost in white: 8 moves by index, used when bit 0 of $100199 is set. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_MoveTable2:
+	dc.l	WhiteGhost_GlideSlash
+	dc.l	WhiteGhost_HopSlash
+	dc.l	WhiteGhost_GlideSlash
+	dc.l	WhiteGhost_Melee
+	dc.l	WhiteGhost_Melee
+	dc.l	WhiteGhost_Melee
+	dc.l	WhiteGhost_SpinDash
+	dc.l	WhiteGhost_OrbitMove
+| WhiteGhost_Melee [C] Ghost in white: closes in, then by distance WhiteGhost_Swing (over $78), WhiteGhost_SlashHigh (over $64) or WhiteGhost_SlashLow. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = 0 at $025708.
+WhiteGhost_Melee:
 	jsr	(Obj_AimAtP1).w	| 02575E
 	move.l	a4,0x90(a6)	| 025762
 	move.l	#loc_025778,0xC(a6)	| 025766
 	move.w	#0x5,0x74(a6)	| 02576E
-	bra.w	loc_025CB4	| 025774
+	bra.w	WhiteGhost_GetInDepth	| 025774
 loc_025778:
-	move.l	#loc_025670,0xC(a6)	| 025778
+	move.l	#WhiteGhost_Think,0xC(a6)	| 025778
 	cmpi.w	#0x78,0xAE(a6)	| 025780
-	bgt.w	loc_0258FE	| 025786
+	bgt.w	WhiteGhost_Swing	| 025786
 	cmpi.w	#0x64,0xAE(a6)	| 02578A
-	bgt.w	loc_0258B4	| 025790
-	bra.w	loc_0258D0	| 025794
-loc_025798:
+	bgt.w	WhiteGhost_SlashHigh	| 025790
+	bra.w	WhiteGhost_SlashLow	| 025794
+| WhiteGhost_DashSwing [C] Ghost in white: closes in; within $5A px WhiteGhost_Spin, past $64 WhiteGhost_Dash then WhiteGhost_Swing. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_DashSwing:
 	jsr	(Obj_AimAtP1).w	| 025798
 	move.l	a4,0x90(a6)	| 02579C
 	move.l	#loc_0257B2,0xC(a6)	| 0257A0
 	move.w	#0x5,0x74(a6)	| 0257A8
-	bra.w	loc_025CB4	| 0257AE
+	bra.w	WhiteGhost_GetInDepth	| 0257AE
 loc_0257B2:
-	move.l	#loc_025670,0xC(a6)	| 0257B2
+	move.l	#WhiteGhost_Think,0xC(a6)	| 0257B2
 	cmpi.w	#0x5A,0xAE(a6)	| 0257BA
-	bls.w	loc_025946	| 0257C0
+	bls.w	WhiteGhost_Spin	| 0257C0
 	cmpi.w	#0x64,0xAE(a6)	| 0257C4
 	bls.b	loc_0257D8	| 0257CA
 	move.l	#loc_0257D8,0xC(a6)	| 0257CC
-	bra.w	loc_025A06	| 0257D4
+	bra.w	WhiteGhost_Dash	| 0257D4
 loc_0257D8:
-	move.l	#loc_025670,0xC(a6)	| 0257D8
-	bra.w	loc_0258FE	| 0257E0
-loc_0257E4:
+	move.l	#WhiteGhost_Think,0xC(a6)	| 0257D8
+	bra.w	WhiteGhost_Swing	| 0257E0
+| WhiteGhost_HopSlash [C] Ghost in white: closes in; within $5A px WhiteGhost_SlashHigh, past $64 WhiteGhost_Hop then WhiteGhost_SlashLow. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_HopSlash:
 	jsr	(Obj_AimAtP1).w	| 0257E4
 	move.l	a4,0x90(a6)	| 0257E8
 	move.l	#loc_0257FE,0xC(a6)	| 0257EC
 	move.w	#0x5,0x74(a6)	| 0257F4
-	bra.w	loc_025CB4	| 0257FA
+	bra.w	WhiteGhost_GetInDepth	| 0257FA
 loc_0257FE:
-	move.l	#loc_025670,0xC(a6)	| 0257FE
+	move.l	#WhiteGhost_Think,0xC(a6)	| 0257FE
 	cmpi.w	#0x5A,0xAE(a6)	| 025806
-	bls.w	loc_0258B4	| 02580C
+	bls.w	WhiteGhost_SlashHigh	| 02580C
 	cmpi.w	#0x64,0xAE(a6)	| 025810
 	bls.b	loc_025824	| 025816
 	move.l	#loc_025824,0xC(a6)	| 025818
-	bra.w	loc_025AAE	| 025820
+	bra.w	WhiteGhost_Hop	| 025820
 loc_025824:
-	move.l	#loc_025670,0xC(a6)	| 025824
-	bra.w	loc_0258D0	| 02582C
-loc_025830:
+	move.l	#WhiteGhost_Think,0xC(a6)	| 025824
+	bra.w	WhiteGhost_SlashLow	| 02582C
+| WhiteGhost_SpinDash [C] Ghost in white: WhiteGhost_Spin, closes in, then WhiteGhost_Dash. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
+WhiteGhost_SpinDash:
 	jsr	(Obj_AimAtP1).w	| 025830
 	move.l	a4,0x90(a6)	| 025834
 	move.l	#loc_025844,0xC(a6)	| 025838
-	bra.w	loc_025946	| 025840
+	bra.w	WhiteGhost_Spin	| 025840
 loc_025844:
 	move.l	#loc_025856,0xC(a6)	| 025844
 	move.w	#0x5,0x74(a6)	| 02584C
-	bra.w	loc_025CB4	| 025852
+	bra.w	WhiteGhost_GetInDepth	| 025852
 loc_025856:
-	move.l	#loc_025670,0xC(a6)	| 025856
-	bra.w	loc_025A06	| 02585E
-loc_025862:
+	move.l	#WhiteGhost_Think,0xC(a6)	| 025856
+	bra.w	WhiteGhost_Dash	| 02585E
+| WhiteGhost_GlideSlash [C] Ghost in white: within $64 px WhiteGhost_SlashHigh, else WhiteGhost_Glide then WhiteGhost_SlashHigh. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = 0 or $10 at $025708 (entry of WhiteGhost_MoveTable2).
+WhiteGhost_GlideSlash:
 	jsr	(Obj_AimAtP1).w	| 025862
 	move.l	a4,0x90(a6)	| 025866
-	move.l	#loc_025670,0xC(a6)	| 02586A
+	move.l	#WhiteGhost_Think,0xC(a6)	| 02586A
 	cmpi.w	#0x64,0xAE(a6)	| 025872
-	bls.w	loc_0258B4	| 025878
+	bls.w	WhiteGhost_SlashHigh	| 025878
 	move.l	#loc_025888,0xC(a6)	| 02587C
-	bra.w	loc_025B34	| 025884
+	bra.w	WhiteGhost_Glide	| 025884
 loc_025888:
 	move.l	#loc_025894,0xC(a6)	| 025888
-	bra.w	loc_025CB4	| 025890
+	bra.w	WhiteGhost_GetInDepth	| 025890
 loc_025894:
-	move.l	#loc_025670,0xC(a6)	| 025894
-	bra.w	loc_0258B4	| 02589C
-loc_0258A0:
+	move.l	#WhiteGhost_Think,0xC(a6)	| 025894
+	bra.w	WhiteGhost_SlashHigh	| 02589C
+| WhiteGhost_OrbitMove [C] Ghost in white: WhiteGhost_Orbit. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $14 at $025708.
+WhiteGhost_OrbitMove:
 	jsr	(Obj_AimAtP1).w	| 0258A0
 	move.l	a4,0x90(a6)	| 0258A4
-	move.l	#loc_025670,0xC(a6)	| 0258A8
-	bra.w	loc_025B9A	| 0258B0
-loc_0258B4:
+	move.l	#WhiteGhost_Think,0xC(a6)	| 0258A8
+	bra.w	WhiteGhost_Orbit	| 0258B0
+| WhiteGhost_SlashHigh [C] Ghost in white: sub-action 8, attack kind +$F1 = 2. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_SlashHigh:
 	move.w	#0x8,0x74(a6)	| 0258B4
 	move.b	#0x2,0xF1(a6)	| 0258BA
 	clr.b	0x79(a6)	| 0258C0
 	clr.b	0x70(a6)	| 0258C4
-	move.l	#loc_0258EA,(a6)	| 0258C8
-	bra.b	loc_0258EA	| 0258CE
-loc_0258D0:
+	move.l	#WhiteGhost_SlashWait,(a6)	| 0258C8
+	bra.b	WhiteGhost_SlashWait	| 0258CE
+| WhiteGhost_SlashLow [C] Ghost in white: sub-action 6, attack kind +$F1 = 1. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_SlashLow:
 	move.w	#0x6,0x74(a6)	| 0258D0
 	move.b	#0x1,0xF1(a6)	| 0258D6
 	clr.b	0x79(a6)	| 0258DC
 	clr.b	0x70(a6)	| 0258E0
-	move.l	#loc_0258EA,(a6)	| 0258E4
-loc_0258EA:
+	move.l	#WhiteGhost_SlashWait,(a6)	| 0258E4
+| WhiteGhost_SlashWait [C] Ghost in white: faces the player until the animation ends, then the move's next step (+$0C). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_SlashWait:
 	jsr	(Obj_FaceTarget).w	| 0258EA
 	tst.b	0x79(a6)	| 0258EE
-	bpl.w	loc_025614	| 0258F2
+	bpl.w	WhiteGhost_DrawHit	| 0258F2
 	move.l	0xC(a6),(a6)	| 0258F6
 	movea.l	(a6),a0	| 0258FA
 	jmp	(a0)	| 0258FC
-loc_0258FE:
+| WhiteGhost_Swing [C] Ghost in white: sub-action 7; at animation flag bit 3 spawns WhiteGhost_Wave. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Swing:
 	move.w	#0x7,0x74(a6)	| 0258FE
 	clr.b	0x79(a6)	| 025904
 	clr.b	0x70(a6)	| 025908
@@ -38738,19 +38765,20 @@ loc_0258FE:
 loc_025912:
 	jsr	(Obj_FaceTarget).w	| 025912
 	btst.b	#0x3,0x79(a6)	| 025916
-	beq.w	loc_025614	| 02591C
+	beq.w	WhiteGhost_DrawHit	| 02591C
 	move.w	#0x3000,d0	| 025920
-	lea.l	(loc_02680C,pc),a0	| 025924
+	lea.l	(WhiteGhost_Wave,pc),a0	| 025924
 	jsr	(Task_Spawn).w	| 025928
 	move.l	a6,0x94(a1)	| 02592C
 	move.l	#loc_025936,(a6)	| 025930
 loc_025936:
 	tst.b	0x79(a6)	| 025936
-	bpl.w	loc_025614	| 02593A
+	bpl.w	WhiteGhost_DrawHit	| 02593A
 	move.l	0xC(a6),(a6)	| 02593E
 	movea.l	(a6),a0	| 025942
 	jmp	(a0)	| 025944
-loc_025946:
+| WhiteGhost_Spin [C] Ghost in white: sub-action 9, copies the player's +$F0 to +$BC, then WhiteGhost_Guard. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
+WhiteGhost_Spin:
 	movea.l	0x90(a6),a4	| 025946
 	move.b	0xF0(a4),0xBC(a6)	| 02594A
 	move.w	#0x9,0x74(a6)	| 025950
@@ -38759,8 +38787,9 @@ loc_025946:
 loc_025960:
 	jsr	(Obj_FaceTarget).w	| 025960
 	tst.b	0x79(a6)	| 025964
-	bpl.w	loc_025614	| 025968
-loc_02596C:
+	bpl.w	WhiteGhost_DrawHit	| 025968
+| WhiteGhost_Guard [C] Ghost in white: sub-action $0A for 10-73 frames. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
+WhiteGhost_Guard:
 	move.w	#0xA,0x74(a6)	| 02596C
 	clr.b	0x79(a6)	| 025972
 	move.w	#0xA,0xB0(a6)	| 025976
@@ -38775,16 +38804,17 @@ loc_02598E:
 	bne.b	loc_0259B2	| 02599C
 	jsr	(Obj_ScreenColumn).w	| 02599E
 	cmpi.w	#0x2,d1	| 0259A2
-	beq.w	loc_025D18	| 0259A6
+	beq.w	WhiteGhost_Reenter	| 0259A6
 	subq.w	#0x1,0xB0(a6)	| 0259AA
 	bpl.b	loc_0259B2	| 0259AE
-	bra.b	loc_0259C0	| 0259B0
+	bra.b	WhiteGhost_GuardEnd	| 0259B0
 loc_0259B2:
 	subq.w	#0x1,0xB0(a6)	| 0259B2
-	bmi.b	loc_0259C0	| 0259B6
+	bmi.b	WhiteGhost_GuardEnd	| 0259B6
 	tst.b	0x79(a6)	| 0259B8
-	bpl.w	loc_025614	| 0259BC
-loc_0259C0:
+	bpl.w	WhiteGhost_DrawHit	| 0259BC
+| WhiteGhost_GuardEnd [C] Ghost in white: sub-action $0B; 1 time in 8 guards again. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
+WhiteGhost_GuardEnd:
 	move.w	#0xB,0x74(a6)	| 0259C0
 	clr.b	0x79(a6)	| 0259C6
 	move.l	#loc_0259D0,(a6)	| 0259CA
@@ -38798,21 +38828,23 @@ loc_0259D0:
 	cmpi.b	#0x4,0xF0(a4)	| 0259E4
 	beq.b	loc_0259F6	| 0259EA
 	cmpi.b	#0xFF,0xF0(a4)	| 0259EC
-	bne.w	loc_02596C	| 0259F2
+	bne.w	WhiteGhost_Guard	| 0259F2
 loc_0259F6:
 	tst.b	0x79(a6)	| 0259F6
-	bpl.w	loc_025614	| 0259FA
-loc_0259FE:
+	bpl.w	WhiteGhost_DrawHit	| 0259FA
+| WhiteGhost_Resume [C] Ghost in white: continues with the move's next step (+$0C). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Resume:
 	move.l	0xC(a6),(a6)	| 0259FE
-	bra.w	loc_025614	| 025A02
-loc_025A06:
+	bra.w	WhiteGhost_DrawHit	| 025A02
+| WhiteGhost_Dash [C] Ghost in white: sub-actions $0C then $0D, flies at speed 6.5 away from the player toward the screen centre for at least 10 frames, until $6E px away. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Dash:
 	jsr	(Obj_FaceTarget).w	| 025A06
 	move.w	#0xC,0x74(a6)	| 025A0A
 	clr.b	0x79(a6)	| 025A10
 	move.l	#loc_025A1A,(a6)	| 025A14
 loc_025A1A:
 	tst.b	0x79(a6)	| 025A1A
-	bpl.w	loc_025614	| 025A1E
+	bpl.w	WhiteGhost_DrawHit	| 025A1E
 	move.w	#0xD,0x74(a6)	| 025A22
 	move.l	#0x68000,0x80(a6)	| 025A28
 	jsr	(Obj_AimAtTarget).w	| 025A30
@@ -38840,24 +38872,25 @@ loc_025A70:
 	neg.w	d0	| 025A86
 loc_025A88:
 	cmpi.w	#0x6E,d0	| 025A88
-	bhi.w	loc_0259FE	| 025A8C
+	bhi.w	WhiteGhost_Resume	| 025A8C
 loc_025A90:
 	jsr	(Obj_ScreenColumn).w	| 025A90
 	cmpi.w	#0x2,d1	| 025A94
-	bne.w	loc_025614	| 025A98
+	bne.w	WhiteGhost_DrawHit	| 025A98
 	move.w	0x5C(a6),d1	| 025A9C
 	eor.w	d0,d1	| 025AA0
 	andi.w	#0x8000,d1	| 025AA2
-	beq.w	loc_0259FE	| 025AA6
-	bra.w	loc_025614	| 025AAA
-loc_025AAE:
+	beq.w	WhiteGhost_Resume	| 025AA6
+	bra.w	WhiteGhost_DrawHit	| 025AAA
+| WhiteGhost_Hop [C] Ghost in white: sub-actions $0C then $0D, rises 32 px and flies at the player until $5A px away, then lands. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Hop:
 	jsr	(Obj_FaceTarget).w	| 025AAE
 	move.w	#0xC,0x74(a6)	| 025AB2
 	clr.b	0x79(a6)	| 025AB8
 	move.l	#loc_025AC2,(a6)	| 025ABC
 loc_025AC2:
 	tst.b	0x79(a6)	| 025AC2
-	bpl.w	loc_025614	| 025AC6
+	bpl.w	WhiteGhost_DrawHit	| 025AC6
 	move.w	#0xD,0x74(a6)	| 025ACA
 	move.l	#0x68000,0x80(a6)	| 025AD0
 	move.l	#loc_025ADE,(a6)	| 025AD8
@@ -38883,18 +38916,19 @@ loc_025B16:
 loc_025B22:
 	subq.w	#0x1,0x24(a6)	| 025B22
 	bpl.b	loc_025B2C	| 025B26
-	bra.w	loc_0259FE	| 025B28
+	bra.w	WhiteGhost_Resume	| 025B28
 loc_025B2C:
 	jsr	(Anim_SetAction).w	| 025B2C
-	bra.w	loc_025614	| 025B30
-loc_025B34:
+	bra.w	WhiteGhost_DrawHit	| 025B30
+| WhiteGhost_Glide [C] Ghost in white: sub-actions $0C then $0D, flies at the player until $64 px away. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = 0 or $10 at $025708.
+WhiteGhost_Glide:
 	jsr	(Obj_FaceTarget).w	| 025B34
 	move.w	#0xC,0x74(a6)	| 025B38
 	clr.b	0x79(a6)	| 025B3E
 	move.l	#loc_025B48,(a6)	| 025B42
 loc_025B48:
 	tst.b	0x79(a6)	| 025B48
-	bpl.w	loc_025614	| 025B4C
+	bpl.w	WhiteGhost_DrawHit	| 025B4C
 	move.w	#0xD,0x74(a6)	| 025B50
 	move.l	#0x68000,0x80(a6)	| 025B56
 	move.l	#loc_025B64,(a6)	| 025B5E
@@ -38912,16 +38946,17 @@ loc_025B64:
 	neg.w	d0	| 025B8C
 loc_025B8E:
 	cmpi.w	#0x64,d0	| 025B8E
-	bhi.w	loc_025614	| 025B92
-	bra.w	loc_0259FE	| 025B96
-loc_025B9A:
+	bhi.w	WhiteGhost_DrawHit	| 025B92
+	bra.w	WhiteGhost_Resume	| 025B96
+| WhiteGhost_Orbit [C] Ghost in white: sub-actions $0C then $0D, rises 40 px and circles its start point for 180 frames out and 180 back, then lands. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $14 at $025708.
+WhiteGhost_Orbit:
 	jsr	(Obj_FaceTarget).w	| 025B9A
 	move.w	#0xC,0x74(a6)	| 025B9E
 	clr.b	0x79(a6)	| 025BA4
 	move.l	#loc_025BAE,(a6)	| 025BA8
 loc_025BAE:
 	tst.b	0x79(a6)	| 025BAE
-	bpl.w	loc_025614	| 025BB2
+	bpl.w	WhiteGhost_DrawHit	| 025BB2
 	move.w	#0xD,0x74(a6)	| 025BB6
 	clr.l	0x80(a6)	| 025BBC
 	clr.w	0x84(a6)	| 025BC0
@@ -38972,11 +39007,12 @@ loc_025C74:
 	subq.w	#0x2,0x24(a6)	| 025C74
 	bpl.b	loc_025C82	| 025C78
 	clr.l	0x24(a6)	| 025C7A
-	bra.w	loc_0259FE	| 025C7E
+	bra.w	WhiteGhost_Resume	| 025C7E
 loc_025C82:
 	jsr	(Anim_SetAction).w	| 025C82
-	bra.w	loc_025614	| 025C86
-sub_025C8A:
+	bra.w	WhiteGhost_DrawHit	| 025C86
+| WhiteGhost_FlySound [C] Ghost in white: sound $58 every 16 frames while flying (sub-action $0D, code $1E). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_FlySound:
 	cmpi.w	#0xD,0x74(a6)	| 025C8A
 	beq.b	loc_025C94	| 025C90
 	rts	| 025C92
@@ -38993,7 +39029,8 @@ loc_025CAA:
 	move.w	#0x58,d0	| 025CAA
 	jsr	(Sound_PlayPanned).w	| 025CAE
 	rts	| 025CB2
-loc_025CB4:
+| WhiteGhost_GetInDepth [C] Ghost in white: moves up or down to the player's depth (sub-action $13), then the next step (+$0C); reacts at once if the player's +$F0 is 3. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_GetInDepth:
 	move.l	#loc_025CC2,(a6)	| 025CB4
 	move.l	#loc_009000,0x80(a6)	| 025CBA
 loc_025CC2:
@@ -39019,9 +39056,10 @@ loc_025CDE:
 	sub.w	d0,0x50(a6)	| 025D06
 loc_025D0A:
 	cmpi.b	#0x3,0xF0(a4)	| 025D0A
-	beq.w	loc_0256FA	| 025D10
-	bra.w	loc_025614	| 025D14
-loc_025D18:
+	beq.w	WhiteGhost_PickByPlayer	| 025D10
+	bra.w	WhiteGhost_DrawHit	| 025D14
+| WhiteGhost_Reenter [C] Ghost in white: when off screen, drops back in from above the screen centre. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Reenter:
 	move.w	#0xD,0x74(a6)	| 025D18
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 025D1E
 	addi.w	#0xA0,d0	| 025D22
@@ -39038,27 +39076,28 @@ loc_025D18:
 	move.l	#loc_025D58,(a6)	| 025D52
 loc_025D58:
 	jsr	(Obj_ApplyGravity).w	| 025D58
-	bne.w	loc_025614	| 025D5C
-	move.l	#loc_025670,(a6)	| 025D60
-	bra.w	loc_025614	| 025D66
-loc_025D6A:
+	bne.w	WhiteGhost_DrawHit	| 025D5C
+	move.l	#WhiteGhost_Think,(a6)	| 025D60
+	bra.w	WhiteGhost_DrawHit	| 025D66
+| WhiteGhost_OnHit [C] Ghost in white hit routine (+$EA): Obj_PackStatus picks WhiteGhost_IgnoreHit, WhiteGhost_Pushed, WhiteGhost_Blocked or a damaging hit (WhiteGhost_HitGround, WhiteGhost_HitAir). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_OnHit:
 	tst.b	0xE8(a6)	| 025D6A
-	bpl.w	loc_025F1C	| 025D6E
+	bpl.w	WhiteGhost_IgnoreHit	| 025D6E
 	jsr	(Obj_PackStatus).w	| 025D72
 	move.w	d0,ccr	| 025D76
-	bmi.w	loc_025FBC	| 025D78
-	beq.w	loc_025F30	| 025D7C
-	move.l	#loc_025D6A,0xEA(a6)	| 025D80
+	bmi.w	WhiteGhost_Pushed	| 025D78
+	beq.w	WhiteGhost_Blocked	| 025D7C
+	move.l	#WhiteGhost_OnHit,0xEA(a6)	| 025D80
 	move.w	#0xE,d1	| 025D88
 	move.w	d0,ccr	| 025D8C
 	bvc.b	loc_025D94	| 025D8E
 	move.w	#0xF,d1	| 025D90
 loc_025D94:
-	move.l	#loc_025DDC,(a6)	| 025D94
+	move.l	#WhiteGhost_HitGround,(a6)	| 025D94
 	move.w	d0,ccr	| 025D9A
 	bcc.b	loc_025DA8	| 025D9C
 	move.w	#0xD,d1	| 025D9E
-	move.l	#loc_025E68,(a6)	| 025DA2
+	move.l	#WhiteGhost_HitAir,(a6)	| 025DA2
 loc_025DA8:
 	move.w	d1,0x74(a6)	| 025DA8
 	clr.b	0xE8(a6)	| 025DAC
@@ -39074,17 +39113,18 @@ loc_025DCA:
 	move.b	d0,0x22(a6)	| 025DD4
 	movea.l	(a6),a0	| 025DD8
 	jmp	(a0)	| 025DDA
-loc_025DDC:
+| WhiteGhost_HitGround [C] Ghost in white: damaging hit on the ground, sub-action $0E or $0F, pushed back 25 frames, one hit less. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_HitGround:
 	move.w	#0x19,0xB0(a6)	| 025DDC
 	clr.l	0x64(a6)	| 025DE2
 	move.b	0x20(a6),0x21(a6)	| 025DE6
 	move.l	#loc_025DFA,(a6)	| 025DEC
 	subq.w	#0x1,0x86(a6)	| 025DF2
-	bmi.w	loc_026044	| 025DF6
+	bmi.w	WhiteGhost_Die	| 025DF6
 loc_025DFA:
 	movea.l	0xA8(a6),a0	| 025DFA
 	tst.b	0x7B(a0)	| 025DFE
-	bmi.w	loc_025E4C	| 025E02
+	bmi.w	WhiteGhost_HitStop	| 025E02
 	move.l	#loc_025E0C,(a6)	| 025E06
 loc_025E0C:
 	move.l	0x5C(a6),d0	| 025E0C
@@ -39099,12 +39139,13 @@ loc_025E0C:
 loc_025E2E:
 	move.b	d0,0x20(a6)	| 025E2E
 	subq.w	#0x1,0xB0(a6)	| 025E32
-	bne.w	loc_02563E	| 025E36
+	bne.w	WhiteGhost_Draw	| 025E36
 	move.b	0x21(a6),0x20(a6)	| 025E3A
 	tst.w	0x86(a6)	| 025E40
-	beq.w	loc_026044	| 025E44
-	bra.w	loc_025EEA	| 025E48
-loc_025E4C:
+	beq.w	WhiteGhost_Die	| 025E44
+	bra.w	WhiteGhost_Recover	| 025E48
+| WhiteGhost_HitStop [C] Ghost in white: blinks while the attacker's +$7B is negative (hit stop). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_HitStop:
 	move.w	0xB0(a6),d0	| 025E4C
 	andi.w	#0x1,d0	| 025E50
 	bne.b	loc_025E5A	| 025E54
@@ -39112,8 +39153,9 @@ loc_025E4C:
 loc_025E5A:
 	move.b	d0,0x20(a6)	| 025E5A
 	eori.w	#0x1,0xB0(a6)	| 025E5E
-	bra.w	loc_02563E	| 025E64
-loc_025E68:
+	bra.w	WhiteGhost_Draw	| 025E64
+| WhiteGhost_HitAir [C] Ghost in white: damaging hit in the air, sub-action $0D, 8 frames then falls. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_HitAir:
 	move.w	0x5C(a6),d0	| 025E68
 	asr.w	#0x1,d0	| 025E6C
 	move.w	d0,0x5C(a6)	| 025E6E
@@ -39122,11 +39164,11 @@ loc_025E68:
 	move.b	0x20(a6),0x21(a6)	| 025E7E
 	move.l	#loc_025E92,(a6)	| 025E84
 	subq.w	#0x1,0x86(a6)	| 025E8A
-	bmi.w	loc_026044	| 025E8E
+	bmi.w	WhiteGhost_Die	| 025E8E
 loc_025E92:
 	movea.l	0xA8(a6),a0	| 025E92
 	tst.b	0x7B(a0)	| 025E96
-	bmi.w	loc_025E4C	| 025E9A
+	bmi.w	WhiteGhost_HitStop	| 025E9A
 	move.l	#loc_025EA4,(a6)	| 025E9E
 loc_025EA4:
 	subq.w	#0x1,0xB0(a6)	| 025EA4
@@ -39138,8 +39180,8 @@ loc_025EB6:
 	bpl.b	loc_025ECC	| 025EBA
 	clr.l	0x24(a6)	| 025EBC
 	tst.w	0x86(a6)	| 025EC0
-	beq.w	loc_026044	| 025EC4
-	bra.w	loc_025EEA	| 025EC8
+	beq.w	WhiteGhost_Die	| 025EC4
+	bra.w	WhiteGhost_Recover	| 025EC8
 loc_025ECC:
 	move.l	0x5C(a6),d0	| 025ECC
 	add.l	d0,0x50(a6)	| 025ED0
@@ -39149,25 +39191,28 @@ loc_025ECC:
 	move.b	0x21(a6),d0	| 025EDE
 loc_025EE2:
 	move.b	d0,0x20(a6)	| 025EE2
-	bra.w	loc_02563E	| 025EE6
-loc_025EEA:
+	bra.w	WhiteGhost_Draw	| 025EE6
+| WhiteGhost_Recover [C] Ghost in white: hit routine reset, back to WhiteGhost_Think (or WhiteGhost_Reenter off screen). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Recover:
 	move.b	0x21(a6),0x20(a6)	| 025EEA
-	move.l	#loc_025D6A,0xEA(a6)	| 025EF0
+	move.l	#WhiteGhost_OnHit,0xEA(a6)	| 025EF0
 	clr.b	0xE8(a6)	| 025EF8
 	clr.b	0x79(a6)	| 025EFC
 	jsr	(Obj_ScreenColumn).w	| 025F00
 	cmpi.w	#0x2,d1	| 025F04
-	beq.w	loc_025D18	| 025F08
+	beq.w	WhiteGhost_Reenter	| 025F08
 	move.w	#0x4,0x74(a6)	| 025F0C
-	move.l	#loc_025670,(a6)	| 025F12
-	bra.w	loc_02563E	| 025F18
-loc_025F1C:
+	move.l	#WhiteGhost_Think,(a6)	| 025F12
+	bra.w	WhiteGhost_Draw	| 025F18
+| WhiteGhost_IgnoreHit [C] Ghost in white: hit flag clear, resumes the saved routine. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 025F1C
 	clr.b	0xE8(a6)	| 025F20
-	move.l	#loc_025D6A,0xEA(a6)	| 025F24
+	move.l	#WhiteGhost_OnHit,0xEA(a6)	| 025F24
 	movea.l	(a6),a0	| 025F2C
 	jmp	(a0)	| 025F2E
-loc_025F30:
+| WhiteGhost_Blocked [C] Ghost in white: hit with no damage (Obj_PackStatus 0), pushed back, then resumes. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Blocked:
 	move.l	#loc_025F70,(a6)	| 025F30
 	move.l	0x5C(a6),0x40(a6)	| 025F36
 	clr.b	0x71(a6)	| 025F3C
@@ -39192,7 +39237,7 @@ loc_025F70:
 	add.l	0x50(a6),d0	| 025F80
 	move.l	d0,0x50(a6)	| 025F84
 	tst.b	0x7A(a6)	| 025F88
-	bne.w	loc_02563E	| 025F8C
+	bne.w	WhiteGhost_Draw	| 025F8C
 	clr.b	0xE8(a6)	| 025F90
 	ori.b	#0x80,0x79(a6)	| 025F94
 	tst.l	0x24(a6)	| 025F9A
@@ -39200,11 +39245,12 @@ loc_025F70:
 	andi.b	#0x7F,0x79(a6)	| 025FA0
 loc_025FA6:
 	move.l	0xEA(a6),(a6)	| 025FA6
-	move.l	#loc_025D6A,0xEA(a6)	| 025FAA
+	move.l	#WhiteGhost_OnHit,0xEA(a6)	| 025FAA
 	move.l	0x40(a6),0x5C(a6)	| 025FB2
 	movea.l	(a6),a0	| 025FB8
 	jmp	(a0)	| 025FBA
-loc_025FBC:
+| WhiteGhost_Pushed [C] Ghost in white: hit with Obj_PackStatus negative, pushed along to the screen edge, falls, waits while the attacker's parent +$F0 is 7. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): N flag set at $025D78.
+WhiteGhost_Pushed:
 	movea.l	0xA8(a6),a0	| 025FBC
 	move.l	#0x2000,0x60(a6)	| 025FC0
 	btst.b	#0x0,0x22(a0)	| 025FC8
@@ -39227,31 +39273,33 @@ loc_026000:
 	add.l	d0,0x50(a6)	| 026008
 	jsr	(Obj_ScreenColumn).w	| 02600C
 	cmpi.b	#0x0,d1	| 026010
-	beq.w	loc_02563E	| 026014
+	beq.w	WhiteGhost_Draw	| 026014
 	move.l	#loc_02601E,(a6)	| 026018
 loc_02601E:
 	jsr	(Obj_ApplyGravity).w	| 02601E
 	movea.l	0xA8(a6),a0	| 026022
 	movea.l	0x94(a0),a0	| 026026
 	cmpi.b	#0x7,0xF0(a0)	| 02602A
-	beq.w	loc_02563E	| 026030
-	move.l	#loc_025D6A,0xEA(a6)	| 026034
+	beq.w	WhiteGhost_Draw	| 026030
+	move.l	#WhiteGhost_OnHit,0xEA(a6)	| 026034
 	clr.b	0xE8(a6)	| 02603C
-	bra.w	loc_025EEA	| 026040
-loc_026044:
+	bra.w	WhiteGhost_Recover	| 026040
+| WhiteGhost_Die [C] Ghost in white: sound $1A7F, releases the scroll lock, fades out. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Die:
 	clr.b	0x79(a6)	| 026044
 	clr.b	0x20(a6)	| 026048
-	move.l	#loc_02605E,(a6)	| 02604C
+	move.l	#WhiteGhost_Fade,(a6)	| 02604C
 	move.w	#0x1A7F,d0	| 026052
 	jsr	(Sound_Queue).w	| 026056
 	jsr	(Obj_ReleaseScrollLock).w	| 02605A
-loc_02605E:
+| WhiteGhost_Fade [C] Ghost in white: fades, then bursts into 9 WhiteGhost_Piece tasks and becomes code $19 sub-action $0F. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Fade:
 	subq.b	#0x3,0x69(a6)	| 02605E
 	subq.b	#0x3,0x68(a6)	| 026062
 	bcc.b	loc_0260C8	| 026066
 	moveq	#0x8,d6	| 026068
 loc_02606A:
-	lea.l	(loc_0260EA,pc),a0	| 02606A
+	lea.l	(WhiteGhost_Piece,pc),a0	| 02606A
 	move.w	#0x1500,d0	| 02606E
 	jsr	(Task_Spawn).w	| 026072
 	move.w	d6,0xB8(a1)	| 026076
@@ -39261,8 +39309,9 @@ loc_02606A:
 	move.w	#0xF,0x74(a6)	| 026088
 	move.w	#0xFFFF,0x68(a6)	| 02608E
 	clr.b	0x79(a6)	| 026094
-	move.l	#loc_02609E,(a6)	| 026098
-loc_02609E:
+	move.l	#WhiteGhost_DeathCry,(a6)	| 026098
+| WhiteGhost_DeathCry [C] Ghost in white: sound $A30, 70 frames, then Ending_SetForms. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_DeathCry:
 	tst.b	0x79(a6)	| 02609E
 	bpl.b	loc_0260D2	| 0260A2
 	move.w	#0xA30,d0	| 0260A4
@@ -39287,7 +39336,8 @@ loc_0260D2:
 	jsr	(Obj_SetShrink).w	| 0260DE
 	jsr	(Obj_UpdateScreenPos).w	| 0260E2
 	jmp	(DrawList_Add).w	| 0260E6
-loc_0260EA:
+| WhiteGhost_Piece [C] Ghost in white death piece: code $1E sub-action $10, flies out in the direction from WhiteGhost_PieceDirs, lands as sub-action $11. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Piece:
 	move.w	#0x1E,0x72(a6)	| 0260EA
 	move.w	#0x10,0x74(a6)	| 0260F0
 	movea.l	0x94(a6),a0	| 0260F6
@@ -39299,7 +39349,7 @@ loc_0260EA:
 	move.l	#loc_003000,0x6A(a6)	| 02611A
 	move.b	#0x2,0x1E(a6)	| 026122
 	move.w	0xB8(a6),d0	| 026128
-	lea.l	(dat_026194,pc),a0	| 02612C
+	lea.l	(WhiteGhost_PieceDirs,pc),a0	| 02612C
 	move.b	(a0,d0.w),0x85(a6)	| 026130
 	move.l	#loc_034000,0x80(a6)	| 026136
 	jsr	(Obj_SpeedVector).w	| 02613E
@@ -39324,14 +39374,16 @@ loc_02617C:
 	move.l	0x60(a6),d0	| 026184
 	add.l	d0,0x54(a6)	| 026188
 	jsr	(Obj_ClampYToCamera).w	| 02618C
-	bra.w	loc_02563E	| 026190
-dat_026194:
+	bra.w	WhiteGhost_Draw	| 026190
+| WhiteGhost_PieceDirs [C] WhiteGhost_Piece: direction of each of the 9 pieces. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_PieceDirs:
 	dc.b	0x00,0x1C,0x38,0x54,0x70,0x8C,0xA8,0xC4,0xE0,0xFC
-loc_02619E:
+| LionDog_Start [C] Red lion dog, the ghost in white's mount (spawned by WhiteGhost_Start): code $1D, 10 hits, 16 px behind its rider (+$94). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Start:
 	move.w	#0x1D,0x72(a6)	| 02619E
 	move.w	#0xA,0x86(a6)	| 0261A4
 	move.b	#0xD,0xFA(a6)	| 0261AA
-	move.l	#loc_026492,0xEA(a6)	| 0261B0
+	move.l	#LionDog_OnHit,0xEA(a6)	| 0261B0
 	move.b	#0x0,0xE5(a6)	| 0261B8
 	move.b	#0x0,0xE6(a6)	| 0261BE
 	move.b	#0x2,0x1E(a6)	| 0261C4
@@ -39344,9 +39396,10 @@ loc_02619E:
 	move.l	0x54(a0),0x54(a6)	| 0261F0
 	subq.w	#0x1,0x54(a6)	| 0261F6
 	move.b	0x22(a0),0x22(a6)	| 0261FA
-	move.l	#loc_02620A,(a6)	| 026200
-	bra.w	loc_02563E	| 026206
-loc_02620A:
+	move.l	#LionDog_WaitRider,(a6)	| 026200
+	bra.w	WhiteGhost_Draw	| 026206
+| LionDog_WaitRider [C] Red lion dog: follows the ghost, sub-action $11 while the ghost's +$BC is 0; when it turns positive, roar (sound $72) and LionDog_Think. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_WaitRider:
 	movea.l	0x94(a6),a0	| 02620A
 	move.l	0x50(a0),0x50(a6)	| 02620E
 	subi.w	#0x10,0x50(a6)	| 026214
@@ -39355,59 +39408,65 @@ loc_02620A:
 	move.b	0x22(a0),0x22(a6)	| 026224
 	move.w	#0x11,0x74(a6)	| 02622A
 	tst.w	0xBC(a0)	| 026230
-	beq.w	loc_02563E	| 026234
+	beq.w	WhiteGhost_Draw	| 026234
 	move.w	#0x10,0x74(a6)	| 026238
 	tst.w	0xBC(a0)	| 02623E
-	bmi.w	loc_02563E	| 026242
+	bmi.w	WhiteGhost_Draw	| 026242
 	move.w	#0x72,d0	| 026246
 	jsr	(Sound_PlayPanned).w	| 02624A
-	move.l	#loc_026254,(a6)	| 02624E
-loc_026254:
+	move.l	#LionDog_Think,(a6)	| 02624E
+| LionDog_Think [C] Red lion dog: sub-action $0F, gets to the player's depth (LionDog_GetInDepth), then LionDog_Choose. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Think:
 	move.w	#0xF,0x74(a6)	| 026254
 	move.l	#0x10000,0x80(a6)	| 02625A
-	move.l	#loc_02626E,0xC(a6)	| 026262
-	bra.w	loc_0267C0	| 02626A
-loc_02626E:
+	move.l	#LionDog_Choose,0xC(a6)	| 026262
+	bra.w	LionDog_GetInDepth	| 02626A
+| LionDog_Choose [C] Red lion dog: within $5A px LionDog_Bite; otherwise sometimes (Rand_Byte + DIFFICULTY up to $0A) waits 30-93 frames in LionDog_Stalk. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Choose:
 	move.w	#0xF,0x74(a6)	| 02626E
 	cmpi.w	#0x5A,0xAE(a6)	| 026274
-	bls.w	loc_0263F0	| 02627A
+	bls.w	LionDog_Bite	| 02627A
 	move.w	0xAE(a6),0xBC(a6)	| 02627E
 	jsr	(Rand_Byte).w	| 026284
 	andi.w	#0x1F,d0	| 026288
 	add.b	(DIFFICULTY-A5_BASE,a5),d0	| 02628C
 	cmpi.w	#0xA,d0	| 026290
-	bhi.b	loc_0262B0	| 026294
+	bhi.b	LionDog_Stalk	| 026294
 	jsr	(Rand_Byte).w	| 026296
 	andi.w	#0x3F,d0	| 02629A
 	addi.w	#0x1E,d0	| 02629E
 	move.w	d0,0xB0(a6)	| 0262A2
-	move.l	#loc_0262B0,(a6)	| 0262A6
-	bra.w	loc_025614	| 0262AC
-loc_0262B0:
+	move.l	#LionDog_Stalk,(a6)	| 0262A6
+	bra.w	WhiteGhost_DrawHit	| 0262AC
+| LionDog_Stalk [C] Red lion dog: compares the player's distance with the last one: LionDog_Breath, LionDog_Pounce or LionDog_Growl. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Stalk:
 	jsr	(Obj_AimAtP1).w	| 0262B0
 	cmp.w	0xBC(a6),d1	| 0262B4
-	beq.b	loc_0262C2	| 0262B8
-	bls.w	loc_026434	| 0262BA
-	bra.w	loc_0262EC	| 0262BE
-loc_0262C2:
+	beq.b	LionDog_Growl	| 0262B8
+	bls.w	LionDog_Breath	| 0262BA
+	bra.w	LionDog_Pounce	| 0262BE
+| LionDog_Growl [C] Red lion dog: sub-action $11 for 30 frames, sound $72. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Growl:
 	subq.w	#0x1,0xB0(a6)	| 0262C2
-	bne.w	loc_025614	| 0262C6
+	bne.w	WhiteGhost_DrawHit	| 0262C6
 	cmpi.w	#0x11,0x74(a6)	| 0262CA
-	beq.w	loc_0262EC	| 0262D0
+	beq.w	LionDog_Pounce	| 0262D0
 	move.w	#0x11,0x74(a6)	| 0262D4
 	move.w	#0x1E,0xB0(a6)	| 0262DA
 	move.w	#0x72,d0	| 0262E0
 	jsr	(Sound_PlayPanned).w	| 0262E4
-	bra.w	loc_025614	| 0262E8
-loc_0262EC:
+	bra.w	WhiteGhost_DrawHit	| 0262E8
+| LionDog_Pounce [C] Red lion dog: sub-action $12, then jumps at the player at speed 4. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Pounce:
 	move.l	#0x40000,0x80(a6)	| 0262EC
 	move.w	#0x12,0x74(a6)	| 0262F4
 	clr.b	0x79(a6)	| 0262FA
-	move.l	#loc_026304,(a6)	| 0262FE
-loc_026304:
+	move.l	#LionDog_PounceStart,(a6)	| 0262FE
+| LionDog_PounceStart [C] Red lion dog: at the end of sub-action $12, aims and jumps (sub-action $13). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_PounceStart:
 	jsr	(Obj_FaceTarget).w	| 026304
 	tst.b	0x79(a6)	| 026308
-	bpl.w	loc_025614	| 02630C
+	bpl.w	WhiteGhost_DrawHit	| 02630C
 	jsr	(Obj_AimAtP1).w	| 026310
 	move.l	a4,0x90(a6)	| 026314
 	move.w	0xAC(a6),0x84(a6)	| 026318
@@ -39417,8 +39476,9 @@ loc_026304:
 	move.w	#0x6,0x64(a6)	| 02632A
 	move.l	#loc_005800,0x6A(a6)	| 026330
 	move.w	#0x13,0x74(a6)	| 026338
-	move.l	#loc_026344,(a6)	| 02633E
-loc_026344:
+	move.l	#LionDog_Jump,(a6)	| 02633E
+| LionDog_Jump [C] Red lion dog: moves in the air until it lands, then sub-action $14. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Jump:
 	move.l	0x5C(a6),d0	| 026344
 	add.l	d0,0x50(a6)	| 026348
 	move.l	0x60(a6),d0	| 02634C
@@ -39426,16 +39486,18 @@ loc_026344:
 	jsr	(Obj_ClampYToCamera).w	| 026354
 	jsr	(Obj_FaceTarget).w	| 026358
 	jsr	(Obj_ApplyGravity).w	| 02635C
-	bne.w	loc_025614	| 026360
+	bne.w	WhiteGhost_DrawHit	| 026360
 	move.w	#0x14,0x74(a6)	| 026364
 	clr.b	0x79(a6)	| 02636A
-	move.l	#loc_026374,(a6)	| 02636E
-loc_026374:
+	move.l	#LionDog_Land,(a6)	| 02636E
+| LionDog_Land [C] Red lion dog: waits for the landing animation, then LionDog_Think. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Land:
 	tst.b	0x79(a6)	| 026374
-	bpl.w	loc_025614	| 026378
-	move.l	#loc_026254,(a6)	| 02637C
-	bra.w	loc_025614	| 026382
-loc_026386:
+	bpl.w	WhiteGhost_DrawHit	| 026378
+	move.l	#LionDog_Think,(a6)	| 02637C
+	bra.w	WhiteGhost_DrawHit	| 026382
+| LionDog_LeapBack [C] Red lion dog: after a hit, leaps away from the player toward the screen centre (speed 5). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_LeapBack:
 	move.l	#0x50000,0x80(a6)	| 026386
 	move.w	#0x12,0x74(a6)	| 02638E
 	clr.b	0x79(a6)	| 026394
@@ -39443,7 +39505,7 @@ loc_026386:
 loc_02639E:
 	jsr	(Obj_FaceTarget).w	| 02639E
 	tst.b	0x79(a6)	| 0263A2
-	bpl.w	loc_02563E	| 0263A6
+	bpl.w	WhiteGhost_Draw	| 0263A6
 	jsr	(Obj_AimAtP1).w	| 0263AA
 	move.l	a4,0x90(a6)	| 0263AE
 	move.w	0xAC(a6),0x84(a6)	| 0263B2
@@ -39456,28 +39518,32 @@ loc_02639E:
 	move.w	#0x7,0x64(a6)	| 0263D2
 	move.l	#0x7800,0x6A(a6)	| 0263D8
 	move.w	#0x13,0x74(a6)	| 0263E0
-	move.l	#loc_026344,(a6)	| 0263E6
-	bra.w	loc_026344	| 0263EC
-loc_0263F0:
+	move.l	#LionDog_Jump,(a6)	| 0263E6
+	bra.w	LionDog_Jump	| 0263EC
+| LionDog_Bite [C] Red lion dog: sub-action $15, attack kind +$F1 = 1. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Bite:
 	move.w	#0x15,0x74(a6)	| 0263F0
 	move.b	#0x1,0xF1(a6)	| 0263F6
 	clr.b	0x79(a6)	| 0263FC
 	clr.b	0x71(a6)	| 026400
-	move.l	#loc_02640A,(a6)	| 026404
-loc_02640A:
+	move.l	#LionDog_BiteEnd,(a6)	| 026404
+| LionDog_BiteEnd [C] Red lion dog: if the player's +$F0 is not negative, gets in depth and bites again (LionDog_BiteAgain), else LionDog_Think. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_BiteEnd:
 	jsr	(Obj_FaceTarget).w	| 02640A
 	tst.b	0x79(a6)	| 02640E
-	bpl.w	loc_025614	| 026412
+	bpl.w	WhiteGhost_DrawHit	| 026412
 	movea.l	0x90(a6),a4	| 026416
 	tst.b	0xF0(a4)	| 02641A
 	bmi.b	loc_026430	| 02641E
-	move.l	#loc_02642C,0xC(a6)	| 026420
-	bra.w	loc_0267C0	| 026428
-loc_02642C:
-	bra.w	loc_0263F0	| 02642C
+	move.l	#LionDog_BiteAgain,0xC(a6)	| 026420
+	bra.w	LionDog_GetInDepth	| 026428
+| LionDog_BiteAgain [C] Red lion dog: back to LionDog_Bite. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): N flag cleared at $02641E.
+LionDog_BiteAgain:
+	bra.w	LionDog_Bite	| 02642C
 loc_026430:
-	bra.w	loc_026254	| 026430
-loc_026434:
+	bra.w	LionDog_Think	| 026430
+| LionDog_Breath [C] Red lion dog: sub-action $16 for 20-83 frames, then sub-action $17 spits LionDog_Fireball (sound $57). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Breath:
 	move.w	#0x16,0x74(a6)	| 026434
 	jsr	(Rand_Byte).w	| 02643A
 	andi.w	#0x3F,d0	| 02643E
@@ -39487,10 +39553,10 @@ loc_026434:
 loc_026450:
 	jsr	(Obj_FaceTarget).w	| 026450
 	subq.w	#0x1,0xB0(a6)	| 026454
-	bne.w	loc_025614	| 026458
+	bne.w	WhiteGhost_DrawHit	| 026458
 	move.w	#0x17,0x74(a6)	| 02645C
 	move.w	#0x3000,d0	| 026462
-	lea.l	(loc_02684E,pc),a0	| 026466
+	lea.l	(LionDog_Fireball,pc),a0	| 026466
 	jsr	(Task_Spawn).w	| 02646A
 	move.l	a6,0x94(a1)	| 02646E
 	move.w	#0x57,d0	| 026472
@@ -39498,27 +39564,28 @@ loc_026450:
 	move.l	#loc_026480,(a6)	| 02647A
 loc_026480:
 	tst.b	0x79(a6)	| 026480
-	bpl.w	loc_025614	| 026484
-	move.l	#loc_026254,(a6)	| 026488
-	bra.w	loc_025614	| 02648E
-loc_026492:
+	bpl.w	WhiteGhost_DrawHit	| 026484
+	move.l	#LionDog_Think,(a6)	| 026488
+	bra.w	WhiteGhost_DrawHit	| 02648E
+| LionDog_OnHit [C] Red lion dog hit routine (+$EA): Obj_PackStatus picks LionDog_IgnoreHit, LionDog_Pushed, LionDog_Blocked or a damaging hit (LionDog_HitGround, LionDog_HitAir). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_OnHit:
 	tst.b	0xE8(a6)	| 026492
-	bpl.w	loc_02662C	| 026496
+	bpl.w	LionDog_IgnoreHit	| 026496
 	jsr	(Obj_PackStatus).w	| 02649A
 	move.w	d0,ccr	| 02649E
-	bmi.w	loc_0266B4	| 0264A0
-	beq.w	loc_026640	| 0264A4
-	move.l	#loc_026492,0xEA(a6)	| 0264A8
+	bmi.w	LionDog_Pushed	| 0264A0
+	beq.w	LionDog_Blocked	| 0264A4
+	move.l	#LionDog_OnHit,0xEA(a6)	| 0264A8
 	move.l	#0x1C0018,d1	| 0264B0
 	move.w	d0,ccr	| 0264B6
 	bvc.b	loc_0264C0	| 0264B8
 	move.l	#0x1D0019,d1	| 0264BA
 loc_0264C0:
-	move.l	#loc_026506,(a6)	| 0264C0
+	move.l	#LionDog_HitGround,(a6)	| 0264C0
 	move.w	d0,ccr	| 0264C6
 	bcc.b	loc_0264D2	| 0264C8
 	swap	d1	| 0264CA
-	move.l	#loc_026592,(a6)	| 0264CC
+	move.l	#LionDog_HitAir,(a6)	| 0264CC
 loc_0264D2:
 	move.w	d1,0x74(a6)	| 0264D2
 	clr.b	0xE8(a6)	| 0264D6
@@ -39534,17 +39601,18 @@ loc_0264F4:
 	move.b	d0,0x22(a6)	| 0264FE
 	movea.l	(a6),a0	| 026502
 	jmp	(a0)	| 026504
-loc_026506:
+| LionDog_HitGround [C] Red lion dog: damaging hit on the ground, sub-action $18 or $19, pushed back 25 frames, one hit less. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_HitGround:
 	move.w	#0x19,0xB0(a6)	| 026506
 	clr.l	0x64(a6)	| 02650C
 	move.b	0x20(a6),0x21(a6)	| 026510
 	move.l	#loc_026524,(a6)	| 026516
 	subq.w	#0x1,0x86(a6)	| 02651C
-	bmi.w	loc_02672A	| 026520
+	bmi.w	LionDog_Die	| 026520
 loc_026524:
 	movea.l	0xA8(a6),a0	| 026524
 	tst.b	0x7B(a0)	| 026528
-	bmi.w	loc_026576	| 02652C
+	bmi.w	LionDog_HitStop	| 02652C
 	move.l	#loc_026536,(a6)	| 026530
 loc_026536:
 	move.l	0x5C(a6),d0	| 026536
@@ -39559,12 +39627,13 @@ loc_026536:
 loc_026558:
 	move.b	d0,0x20(a6)	| 026558
 	subq.w	#0x1,0xB0(a6)	| 02655C
-	bne.w	loc_02563E	| 026560
+	bne.w	WhiteGhost_Draw	| 026560
 	move.b	0x21(a6),0x20(a6)	| 026564
 	tst.w	0x86(a6)	| 02656A
-	beq.w	loc_02672A	| 02656E
-	bra.w	loc_026610	| 026572
-loc_026576:
+	beq.w	LionDog_Die	| 02656E
+	bra.w	LionDog_Recover	| 026572
+| LionDog_HitStop [C] Red lion dog: blinks while the attacker's +$7B is negative (hit stop). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_HitStop:
 	move.w	0xB0(a6),d0	| 026576
 	andi.w	#0x1,d0	| 02657A
 	bne.b	loc_026584	| 02657E
@@ -39572,8 +39641,9 @@ loc_026576:
 loc_026584:
 	move.b	d0,0x20(a6)	| 026584
 	eori.w	#0x1,0xB0(a6)	| 026588
-	bra.w	loc_02563E	| 02658E
-loc_026592:
+	bra.w	WhiteGhost_Draw	| 02658E
+| LionDog_HitAir [C] Red lion dog: damaging hit in the air, sub-action $1C or $1D, falls. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_HitAir:
 	move.w	0x5C(a6),d0	| 026592
 	asr.w	#0x1,d0	| 026596
 	move.w	d0,0x5C(a6)	| 026598
@@ -39582,11 +39652,11 @@ loc_026592:
 	move.b	0x20(a6),0x21(a6)	| 0265A8
 	move.l	#loc_0265BC,(a6)	| 0265AE
 	subq.w	#0x1,0x86(a6)	| 0265B4
-	bmi.w	loc_02672A	| 0265B8
+	bmi.w	LionDog_Die	| 0265B8
 loc_0265BC:
 	movea.l	0xA8(a6),a0	| 0265BC
 	tst.b	0x7B(a0)	| 0265C0
-	bmi.w	loc_026576	| 0265C4
+	bmi.w	LionDog_HitStop	| 0265C4
 	move.l	#loc_0265CE,(a6)	| 0265C8
 loc_0265CE:
 	subq.w	#0x1,0xB0(a6)	| 0265CE
@@ -39597,8 +39667,8 @@ loc_0265E0:
 	jsr	(Obj_ApplyGravity).w	| 0265E0
 	bne.b	loc_0265F2	| 0265E4
 	tst.w	0x86(a6)	| 0265E6
-	beq.w	loc_02672A	| 0265EA
-	bra.w	loc_026610	| 0265EE
+	beq.w	LionDog_Die	| 0265EA
+	bra.w	LionDog_Recover	| 0265EE
 loc_0265F2:
 	move.l	0x5C(a6),d0	| 0265F2
 	add.l	d0,0x50(a6)	| 0265F6
@@ -39608,20 +39678,23 @@ loc_0265F2:
 	move.b	0x21(a6),d0	| 026604
 loc_026608:
 	move.b	d0,0x20(a6)	| 026608
-	bra.w	loc_02563E	| 02660C
-loc_026610:
+	bra.w	WhiteGhost_Draw	| 02660C
+| LionDog_Recover [C] Red lion dog: hit routine reset, then LionDog_LeapBack. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Recover:
 	move.b	0x21(a6),0x20(a6)	| 026610
-	move.l	#loc_026492,0xEA(a6)	| 026616
+	move.l	#LionDog_OnHit,0xEA(a6)	| 026616
 	clr.b	0xE8(a6)	| 02661E
-	move.l	#loc_026386,(a6)	| 026622
-	bra.w	loc_02563E	| 026628
-loc_02662C:
+	move.l	#LionDog_LeapBack,(a6)	| 026622
+	bra.w	WhiteGhost_Draw	| 026628
+| LionDog_IgnoreHit [C] Red lion dog: hit flag clear, resumes the saved routine. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 02662C
 	clr.b	0xE8(a6)	| 026630
-	move.l	#loc_026492,0xEA(a6)	| 026634
+	move.l	#LionDog_OnHit,0xEA(a6)	| 026634
 	movea.l	(a6),a0	| 02663C
 	jmp	(a0)	| 02663E
-loc_026640:
+| LionDog_Blocked [C] Red lion dog: hit with no damage (Obj_PackStatus 0), pushed back, then resumes. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): N flag cleared at $0264A0 and Z flag set at $0264A4.
+LionDog_Blocked:
 	move.l	#loc_026674,(a6)	| 026640
 	move.l	0x5C(a6),0x40(a6)	| 026646
 	clr.b	0x71(a6)	| 02664C
@@ -39641,15 +39714,16 @@ loc_026674:
 	add.l	0x50(a6),d0	| 026684
 	move.l	d0,0x50(a6)	| 026688
 	tst.b	0x7A(a6)	| 02668C
-	bne.w	loc_02563E	| 026690
+	bne.w	WhiteGhost_Draw	| 026690
 	clr.b	0xE8(a6)	| 026694
 	move.b	#0x80,0x79(a6)	| 026698
 	move.l	0xEA(a6),(a6)	| 02669E
-	move.l	#loc_026492,0xEA(a6)	| 0266A2
+	move.l	#LionDog_OnHit,0xEA(a6)	| 0266A2
 	move.l	0x40(a6),0x5C(a6)	| 0266AA
 	movea.l	(a6),a0	| 0266B0
 	jmp	(a0)	| 0266B2
-loc_0266B4:
+| LionDog_Pushed [C] Red lion dog: hit with Obj_PackStatus negative, pushed along to the screen edge, waits while the attacker's parent +$F0 is 7. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): N flag set at $0264A0.
+LionDog_Pushed:
 	movea.l	0xA8(a6),a0	| 0266B4
 	move.l	#0x2000,0x60(a6)	| 0266B8
 	btst.b	#0x0,0x22(a0)	| 0266C0
@@ -39668,18 +39742,19 @@ loc_0266E2:
 	jsr	(Obj_ApplyGravity).w	| 0266F2
 	jsr	(Obj_ScreenColumn).w	| 0266F6
 	cmpi.b	#0x0,d1	| 0266FA
-	beq.w	loc_02563E	| 0266FE
+	beq.w	WhiteGhost_Draw	| 0266FE
 	move.l	#loc_026708,(a6)	| 026702
 loc_026708:
 	movea.l	0xA8(a6),a0	| 026708
 loc_02670C:
 	movea.l	0x94(a0),a0	| 02670C
 	cmpi.b	#0x7,0xF0(a0)	| 026710
-	beq.w	loc_02563E	| 026716
-	move.l	#loc_026492,0xEA(a6)	| 02671A
+	beq.w	WhiteGhost_Draw	| 026716
+	move.l	#LionDog_OnHit,0xEA(a6)	| 02671A
 	clr.b	0xE8(a6)	| 026722
-	bra.w	loc_026610	| 026726
-loc_02672A:
+	bra.w	LionDog_Recover	| 026726
+| LionDog_Die [C] Red lion dog: sound $1A7E, releases the scroll lock, fades, sub-action $1A for 60 frames, becomes code $19 sub-action $0F, sets the ghost's +$BC to -1 so it dismounts, then Task_Kill. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Die:
 	move.w	#0xF,0x74(a6)	| 02672A
 	clr.b	0x79(a6)	| 026730
 	clr.b	0x20(a6)	| 026734
@@ -39717,7 +39792,8 @@ loc_0267A8:
 	jsr	(Obj_SetShrink).w	| 0267B4
 	jsr	(Obj_UpdateScreenPos).w	| 0267B8
 	jmp	(DrawList_Add).w	| 0267BC
-loc_0267C0:
+| LionDog_GetInDepth [C] Red lion dog: walks (sub-action $10) up or down to the player's depth, then the next step (+$0C). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_GetInDepth:
 	jsr	(Obj_AimAtP1).w	| 0267C0
 	move.l	a4,0x90(a6)	| 0267C4
 	move.w	0xAC(a6),0x84(a6)	| 0267C8
@@ -39727,7 +39803,7 @@ loc_0267C0:
 	movea.l	(a6),a0	| 0267D8
 	jmp	(a0)	| 0267DA
 loc_0267DC:
-	move.l	#loc_0267C0,(a6)	| 0267DC
+	move.l	#LionDog_GetInDepth,(a6)	| 0267DC
 	jsr	(Obj_TurnVertical).w	| 0267E2
 	jsr	(Obj_SpeedVector).w	| 0267E6
 	move.l	d0,0x5C(a6)	| 0267EA
@@ -39737,8 +39813,9 @@ loc_0267DC:
 	jsr	(Obj_ClampYToCamera).w	| 0267FA
 	jsr	(Obj_FaceMoveDirection).w	| 0267FE
 	move.w	#0x10,0x74(a6)	| 026802
-	bra.w	loc_025614	| 026808
-loc_02680C:
+	bra.w	WhiteGhost_DrawHit	| 026808
+| WhiteGhost_Wave [C] Ghost in white's sword wave (WhiteGhost_Swing): code $1E sub-action $12, 48 px in front at height 48, then LionDog_ShotInit. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+WhiteGhost_Wave:
 	move.w	#0x1E,0x72(a6)	| 02680C
 	move.w	#0x12,0x74(a6)	| 026812
 	move.b	#0x2,0x1E(a6)	| 026818
@@ -39753,8 +39830,9 @@ loc_02680C:
 	neg.w	d0	| 026846
 loc_026848:
 	add.w	d0,0x50(a6)	| 026848
-	bra.b	loc_026878	| 02684C
-loc_02684E:
+	bra.b	LionDog_ShotInit	| 02684C
+| LionDog_Fireball [C] Red lion dog's fireball (LionDog_Breath): code $1D sub-action $1B. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_Fireball:
 	move.w	#0x1D,0x72(a6)	| 02684E
 	move.w	#0x1B,0x74(a6)	| 026854
 	move.b	#0x2,0x1E(a6)	| 02685A
@@ -39762,11 +39840,12 @@ loc_02684E:
 	movea.l	0x94(a6),a4	| 026868
 	move.l	0x50(a4),0x50(a6)	| 02686C
 	move.l	0x54(a4),0x54(a6)	| 026872
-loc_026878:
+| LionDog_ShotInit [C] Shared by WhiteGhost_Wave and LionDog_Fireball: hit routine LionDog_ShotOnHit, speed 8 px per frame in the facing direction. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_ShotInit:
 	move.b	#0x9,0xE5(a6)	| 026878
 	move.b	#0x9,0xE6(a6)	| 02687E
 	moveq	#0x8,d0	| 026884
-	move.l	#loc_0268DC,0xEA(a6)	| 026886
+	move.l	#LionDog_ShotOnHit,0xEA(a6)	| 026886
 	move.b	0x22(a4),0x22(a6)	| 02688E
 	beq.b	loc_026898	| 026894
 	moveq	#-0x8,d0	| 026896
@@ -39776,8 +39855,9 @@ loc_026898:
 	add.w	d0,d0	| 02689E
 	add.w	d0,0x50(a6)	| 0268A0
 	move.b	#0x10,0xE4(a6)	| 0268A4
-	move.l	#loc_0268B0,(a6)	| 0268AA
-loc_0268B0:
+	move.l	#LionDog_ShotMove,(a6)	| 0268AA
+| LionDog_ShotMove [C] Shot of the area 2 boss: moves, killed off screen. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_ShotMove:
 	move.w	0x5C(a6),d0	| 0268B0
 	add.w	d0,0x50(a6)	| 0268B4
 	jsr	(Anim_SetAction).w	| 0268B8
@@ -39788,12 +39868,14 @@ loc_0268B0:
 	move.w	0x54(a6),0xA(a6)	| 0268CE
 	jsr	(Collide_AddToListA).w	| 0268D4
 	jmp	(DrawList_Add).w	| 0268D8
-loc_0268DC:
-	move.l	#loc_0268EC,(a6)	| 0268DC
+| LionDog_ShotOnHit [C] Shot of the area 2 boss: when struck (+$E8 bit 7) fades out (LionDog_ShotFade), else vanishes. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+LionDog_ShotOnHit:
+	move.l	#LionDog_ShotFade,(a6)	| 0268DC
 	tst.b	0xE8(a6)	| 0268E2
-	bmi.b	loc_0268EC	| 0268E6
+	bmi.b	LionDog_ShotFade	| 0268E6
 	jmp	(Task_Kill).w	| 0268E8
-loc_0268EC:
+| LionDog_ShotFade [C] Shot of the area 2 boss: fades out, then Task_Kill. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): +$E8 = $80 written at $0268E2.
+LionDog_ShotFade:
 	addq.b	#0x4,0x11(a6)	| 0268EC
 	addq.b	#0x4,0x13(a6)	| 0268F0
 	bcc.b	loc_0268FA	| 0268F4
