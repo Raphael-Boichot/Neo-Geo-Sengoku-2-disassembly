@@ -127,7 +127,7 @@ class Tracer:
                         self.add_ref(t, addr, 'data')
                 for mm in re.finditer(r'#\$([0-9a-f]+)', ins.op_str):
                     v = int(mm.group(1), 16)
-                    if in_rom(v) and v % 2 == 0 and mn.endswith('.l'):
+                    if in_rom(v) and v % 2 == 0 and mn.endswith('.l') and addr not in self.hints.get('number', ()):
                         self.add_ref(v, addr, 'imm')
                         if mn == 'move.l' and re.match(r'^#\$[0-9a-f]+, (\$[0-9a-f]+)?\(a6\)$', ins.op_str) \
                                 and v >= 0x200:

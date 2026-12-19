@@ -1,5 +1,6 @@
-; tracer hints: entry ADDR, noreturn ADDR, longtable ADDR, number ADDR (one per line, ; reason)
+; tracer hints: entry ADDR, noreturn ADDR, longtable ADDR, number ADDR (a data long, or the instruction whose #immediate is a number) (one per line, ; reason)
 longtable $034B3C ; jsr (a0) at $034988: a0 = this table or $034CA0 (lea at $03495A / $03496A, chosen by a bit of $380000), index -$7E2C(a5) & $F
 longtable $034CA0 ; second table of the same dispatch
 longtable24 $0435FA ; enemy spawn table (110 entries) read at $005506: top byte -> +$FA, low 24 bits = routine given to Task_Spawn (code read)
 spawner $0028C2 ; creates a task: stores a0 (the routine) at offset 0 of a free task block, d0 = priority (code read: move.l a0,(a1) at $0028F0)
+number $020ED0 ; move.l #$1E800,$80(a6) is a speed (1.9 px/frame), not a routine: taken as one, it cut the dragon death code at $01E7FC (code read)

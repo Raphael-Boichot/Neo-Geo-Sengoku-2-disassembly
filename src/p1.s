@@ -30506,18 +30506,20 @@ Dragon_NextState:
 	jsr	(Obj_NextState).w	| 01DEBE
 	movea.l	(a6),a0	| 01DEC2
 	jmp	(a0)	| 01DEC4
-loc_01DEC6:
+| Dragon_PickScript [I] Dragon: state script +$F2 from Dragon_ScriptTable by +$B6 (random 0-7 after Dragon_Descend, else set by Dragon_Idle), script index 8
+Dragon_PickScript:
 	moveq	#0x0,d4	| 01DEC6
 	move.b	0xB6(a6),d4	| 01DEC8
 	addq.b	#0x1,d4	| 01DECC
 	add.w	d4,d4	| 01DECE
 	add.w	d4,d4	| 01DED0
-	lea.l	(dat_01DEEC,pc),a0	| 01DED2
+	lea.l	(Dragon_ScriptTable,pc),a0	| 01DED2
 	move.l	(a0,d4.w),0xF2(a6)	| 01DED6
 	move.w	#0x0,0xF6(a6)	| 01DEDC
 	move.b	#0x8,0xF9(a6)	| 01DEE2
 	jmp	(Dragon_NextState,pc)	| 01DEE8
-dat_01DEEC:
+| Dragon_ScriptTable [I] Dragon: 9 Obj_NextState scripts by +$B6+1; their routine lists hold Dragon_Claw, Dragon_Rush, Dragon_Walk, Dragon_Leap, Dragon_LightPillar, Dragon_Idle
+Dragon_ScriptTable:
 	dc.b	0x00,0x01,0xE0,0x98,0x00,0x01,0xDF,0x60,0x00,0x01,0xDF,0xCC,0x00,0x01,0xDF,0xCC
 	dc.b	0x00,0x01,0xE0,0x38,0x00,0x01,0xE0,0x68,0x00,0x01,0xE0,0x98,0x00,0x01,0xDF,0x60
 	dc.b	0x00,0x01,0xDF,0xCC,0x00,0x03,0x02,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
@@ -30526,52 +30528,52 @@ dat_01DEEC:
 	dc.b	0x00,0x00,0x00,0x04,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x04,0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x04,0x00,0x01,0xDF,0x10
-	dc.l	loc_01EF4C
-	dc.l	loc_01EADC
-	dc.l	loc_01F00C
-	dc.l	loc_01EC8A
-	dc.l	loc_01EA86
-	dc.l	loc_01DEC6
+	dc.l	Dragon_Claw
+	dc.l	Dragon_Rush
+	dc.l	Dragon_Walk
+	dc.l	Dragon_Leap
+	dc.l	Dragon_Idle
+	dc.l	Dragon_PickScript
 	dc.b	0x03,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x04,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x00,0x01,0xDF,0x7C
-	dc.l	loc_01EDA4
-	dc.l	loc_01EADC
-	dc.l	loc_01EC8A
-	dc.l	loc_01F00C
-	dc.l	loc_01EA86
-	dc.l	loc_01DEC6
+	dc.l	Dragon_LightPillar
+	dc.l	Dragon_Rush
+	dc.l	Dragon_Leap
+	dc.l	Dragon_Walk
+	dc.l	Dragon_Idle
+	dc.l	Dragon_PickScript
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x01
 	dc.b	0xDF,0xE8
-	dc.l	loc_01EC8A
-	dc.l	loc_01EA86
-	dc.l	loc_01DEC6
+	dc.l	Dragon_Leap
+	dc.l	Dragon_Idle
+	dc.l	Dragon_PickScript
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x01
 	dc.b	0xE0,0x18
-	dc.l	loc_01F00C
-	dc.l	loc_01EA86
-	dc.l	loc_01DEC6
+	dc.l	Dragon_Walk
+	dc.l	Dragon_Idle
+	dc.l	Dragon_PickScript
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x01
 	dc.b	0xE0,0x48
-	dc.l	loc_01EC8A
-	dc.l	loc_01EA86
-	dc.l	loc_01DEC6
+	dc.l	Dragon_Leap
+	dc.l	Dragon_Idle
+	dc.l	Dragon_PickScript
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x01
 	dc.b	0xE0,0x78
-	dc.l	loc_01EADC
-	dc.l	loc_01EA86
-	dc.l	loc_01DEC6
+	dc.l	Dragon_Rush
+	dc.l	Dragon_Idle
+	dc.l	Dragon_PickScript
 loc_01E0A8:
 	rts	| 01E0A8
 | Dragon_FrameAndCollide [I] Dragon frame end: action, shrink, frame, screen position, both collision lists, draw list
@@ -30618,7 +30620,7 @@ Dragon_OnHit:
 	ori.b	#0x8,0xB7(a6)	| 01E13A
 loc_01E140:
 	tst.b	0xE8(a6)	| 01E140
-	bpl.w	loc_01E910	| 01E144
+	bpl.w	Dragon_IgnoreHit	| 01E144
 	movea.l	0x98(a6),a1	| 01E148
 	movea.l	0x98(a1),a2	| 01E14C
 	move.l	a1,d0	| 01E150
@@ -30647,14 +30649,15 @@ loc_01E18E:
 loc_01E1A2:
 	tst.l	0x24(a6)	| 01E1A2
 	beq.w	loc_01E492	| 01E1A6
-	lea.l	(dat_01E8DE,pc),a0	| 01E1AA
+	lea.l	(Dragon_HitAirTable,pc),a0	| 01E1AA
 	nop	| 01E1AE
 	move.w	0xB0(a6),d0	| 01E1B0
 	add.w	d0,d0	| 01E1B4
 	add.w	d0,d0	| 01E1B6
 	movea.l	(a0,d0.w),a0	| 01E1B8
 	jmp	(a0)	| 01E1BC
-loc_01E1BE:
+| Dragon_HitStop [I] Dragon: frozen and flickering while the attacker's +$7B is negative (hit stop), then jumps to +$A4
+Dragon_HitStop:
 	move.l	#loc_01E1C4,(a6)	| 01E1BE
 loc_01E1C4:
 	movea.l	0xA8(a6),a0	| 01E1C4
@@ -30665,12 +30668,13 @@ loc_01E1C4:
 loc_01E1DA:
 	movea.l	0xA4(a6),a0	| 01E1DA
 	jmp	(a0)	| 01E1DE
-loc_01E1E0:
+| Dragon_HitAirPush [I] Dragon hit in the air, kind 0: sound $31, sub-action $10, thrown back ($18000) and falls; recovers (sound $2F, sub-action 2) or, at 0 hits left (+$86), dies: Dragon_Retreat, sound $32, Dragon_Smoke, sub-action $15, Dragon_Smoke, scroll lock released
+Dragon_HitAirPush:
 	move.w	#0x31,d0	| 01E1E0
 	jsr	(Sound_PlayPanned).w	| 01E1E4
 	move.w	#0x10,0x74(a6)	| 01E1E8
 	move.l	#loc_01E1F8,0xA4(a6)	| 01E1EE
-	bra.b	loc_01E1BE	| 01E1F6
+	bra.b	Dragon_HitStop	| 01E1F6
 loc_01E1F8:
 	move.l	#0x0,0x64(a6)	| 01E1F8
 	move.l	#loc_008000,0x6A(a6)	| 01E200
@@ -30702,16 +30706,16 @@ loc_01E23C:
 loc_01E270:
 	subq.w	#0x1,0xB0(a6)	| 01E270
 	bpl.w	Dragon_FrameNoCollide	| 01E274
-	bra.w	loc_01E8F6	| 01E278
+	bra.w	Dragon_Recover	| 01E278
 loc_01E27C:
 	move.w	#0xD,0x74(a6)	| 01E27C
 	move.l	#loc_01E28E,0xA0(a6)	| 01E282
-	bra.w	loc_01E752	| 01E28A
+	bra.w	Dragon_Retreat	| 01E28A
 loc_01E28E:
 	move.w	#0x32,d0	| 01E28E
 	jsr	(Sound_PlayPanned).w	| 01E292
 	move.l	#loc_01E2A2,0xA0(a6)	| 01E296
-	bra.w	loc_01E72A	| 01E29E
+	bra.w	Dragon_Smoke	| 01E29E
 loc_01E2A2:
 	move.w	#0x15,0x74(a6)	| 01E2A2
 	move.w	#0x3C,0xB0(a6)	| 01E2A8
@@ -30720,16 +30724,17 @@ loc_01E2B4:
 	subq.w	#0x1,0xB0(a6)	| 01E2B4
 	bpl.w	Dragon_FrameNoCollide	| 01E2B8
 	move.l	#loc_01E2C8,0xA0(a6)	| 01E2BC
-	bra.w	loc_01E72A	| 01E2C4
+	bra.w	Dragon_Smoke	| 01E2C4
 loc_01E2C8:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E2C8
 	jmp	(Task_Kill).l	| 01E2CC
-loc_01E2D2:
+| Dragon_HitAirFall [I] Dragon hit in the air, kind 1 (+$E8 bit 6): sound $31, sub-action $10, falls straight; recovers or Dragon_DropHead
+Dragon_HitAirFall:
 	move.w	#0x31,d0	| 01E2D2
 	jsr	(Sound_PlayPanned).w	| 01E2D6
 	move.w	#0x10,0x74(a6)	| 01E2DA
 	move.l	#loc_01E2EC,0xA4(a6)	| 01E2E0
-	bra.w	loc_01E1BE	| 01E2E8
+	bra.w	Dragon_HitStop	| 01E2E8
 loc_01E2EC:
 	move.l	#0x0,0x64(a6)	| 01E2EC
 	move.l	#loc_008000,0x6A(a6)	| 01E2F4
@@ -30743,21 +30748,22 @@ loc_01E302:
 	beq.w	loc_01E332	| 01E318
 	move.w	#0xD,0x74(a6)	| 01E31C
 	move.l	#loc_01E32E,0xA0(a6)	| 01E322
-	bra.w	loc_01E752	| 01E32A
+	bra.w	Dragon_Retreat	| 01E32A
 loc_01E32E:
-	bra.w	loc_01E8F6	| 01E32E
+	bra.w	Dragon_Recover	| 01E32E
 loc_01E332:
 	move.l	#loc_01E33E,0xA0(a6)	| 01E332
-	bra.w	loc_01E7BE	| 01E33A
+	bra.w	Dragon_DropHead	| 01E33A
 loc_01E33E:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E33E
 	jmp	(Task_Kill).l	| 01E342
-loc_01E348:
+| Dragon_HitAirThrow [I] Dragon hit in the air, kind 2 (attacker +$8E = $FF): sound $31, sub-action $10, thrown back faster ($28000) and falls
+Dragon_HitAirThrow:
 	move.w	#0x31,d0	| 01E348
 	jsr	(Sound_PlayPanned).w	| 01E34C
 	move.w	#0x10,0x74(a6)	| 01E350
 	move.l	#loc_01E362,0xA4(a6)	| 01E356
-	bra.w	loc_01E1BE	| 01E35E
+	bra.w	Dragon_HitStop	| 01E35E
 loc_01E362:
 	move.l	#0x0,0x64(a6)	| 01E362
 	move.l	#loc_008000,0x6A(a6)	| 01E36A
@@ -30813,16 +30819,16 @@ loc_01E426:
 	movea.l	0x94(a0),a0	| 01E42A
 	cmpi.b	#0x7,0xF0(a0)	| 01E42E
 	beq.w	Dragon_FrameNoCollide	| 01E434
-	bra.w	loc_01E8F6	| 01E438
+	bra.w	Dragon_Recover	| 01E438
 loc_01E43C:
 	move.w	#0xD,0x74(a6)	| 01E43C
 	move.l	#loc_01E44E,0xA0(a6)	| 01E442
-	bra.w	loc_01E752	| 01E44A
+	bra.w	Dragon_Retreat	| 01E44A
 loc_01E44E:
 	move.w	#0x32,d0	| 01E44E
 	jsr	(Sound_PlayPanned).w	| 01E452
 	move.l	#loc_01E462,0xA0(a6)	| 01E456
-	bra.w	loc_01E72A	| 01E45E
+	bra.w	Dragon_Smoke	| 01E45E
 loc_01E462:
 	move.w	#0x15,0x74(a6)	| 01E462
 	move.w	#0x3C,0xB0(a6)	| 01E468
@@ -30831,24 +30837,25 @@ loc_01E474:
 	subq.w	#0x1,0xB0(a6)	| 01E474
 	bpl.w	Dragon_FrameNoCollide	| 01E478
 	move.l	#loc_01E488,0xA0(a6)	| 01E47C
-	bra.w	loc_01E72A	| 01E484
+	bra.w	Dragon_Smoke	| 01E484
 loc_01E488:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E488
 	jmp	(Task_Kill).l	| 01E48C
 loc_01E492:
-	lea.l	(dat_01E8EA,pc),a0	| 01E492
+	lea.l	(Dragon_HitGroundTable,pc),a0	| 01E492
 	nop	| 01E496
 	move.w	0xB0(a6),d0	| 01E498
 	add.w	d0,d0	| 01E49C
 	add.w	d0,d0	| 01E49E
 	movea.l	(a0,d0.w),a0	| 01E4A0
 	jmp	(a0)	| 01E4A4
-loc_01E4A6:
+| Dragon_HitGround [I] Dragon hit on the ground, kind 0: sound $31, sub-action 7, flickers 16 frames, then recovers (sound $2F, sub-action 2) or dies
+Dragon_HitGround:
 	move.w	#0x31,d0	| 01E4A6
 	jsr	(Sound_PlayPanned).w	| 01E4AA
 	move.w	#0x7,0x74(a6)	| 01E4AE
 	move.l	#loc_01E4C0,0xA4(a6)	| 01E4B4
-	bra.w	loc_01E1BE	| 01E4BC
+	bra.w	Dragon_HitStop	| 01E4BC
 loc_01E4C0:
 	move.w	#0x10,0xB0(a6)	| 01E4C0
 	move.l	#loc_01E4CC,(a6)	| 01E4C6
@@ -30867,16 +30874,16 @@ loc_01E4CC:
 loc_01E500:
 	subq.w	#0x1,0xB0(a6)	| 01E500
 	bpl.w	Dragon_FrameNoCollide	| 01E504
-	bra.w	loc_01E8F6	| 01E508
+	bra.w	Dragon_Recover	| 01E508
 loc_01E50C:
 	move.w	#0xD,0x74(a6)	| 01E50C
 	move.l	#loc_01E51E,0xA0(a6)	| 01E512
-	bra.w	loc_01E752	| 01E51A
+	bra.w	Dragon_Retreat	| 01E51A
 loc_01E51E:
 	move.w	#0x32,d0	| 01E51E
 	jsr	(Sound_PlayPanned).w	| 01E522
 	move.l	#loc_01E532,0xA0(a6)	| 01E526
-	bra.w	loc_01E72A	| 01E52E
+	bra.w	Dragon_Smoke	| 01E52E
 loc_01E532:
 	move.w	#0x15,0x74(a6)	| 01E532
 	move.w	#0x3C,0xB0(a6)	| 01E538
@@ -30885,16 +30892,17 @@ loc_01E544:
 	subq.w	#0x1,0xB0(a6)	| 01E544
 	bpl.w	Dragon_FrameNoCollide	| 01E548
 	move.l	#loc_01E558,0xA0(a6)	| 01E54C
-	bra.w	loc_01E72A	| 01E554
+	bra.w	Dragon_Smoke	| 01E554
 loc_01E558:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E558
 	jmp	(Task_Kill).l	| 01E55C
-loc_01E562:
+| Dragon_HitGroundShock [I] Dragon hit on the ground, kind 1: sound $31, sub-action 8 (white sparks in the viewer)
+Dragon_HitGroundShock:
 	move.w	#0x31,d0	| 01E562
 	jsr	(Sound_PlayPanned).w	| 01E566
 	move.w	#0x8,0x74(a6)	| 01E56A
 	move.l	#loc_01E57C,0xA4(a6)	| 01E570
-	bra.w	loc_01E1BE	| 01E578
+	bra.w	Dragon_HitStop	| 01E578
 loc_01E57C:
 	move.w	#0x10,0xB0(a6)	| 01E57C
 	move.l	#loc_01E588,(a6)	| 01E582
@@ -30907,21 +30915,22 @@ loc_01E588:
 	beq.w	loc_01E5B8	| 01E59E
 	move.w	#0xD,0x74(a6)	| 01E5A2
 	move.l	#loc_01E5B4,0xA0(a6)	| 01E5A8
-	bra.w	loc_01E752	| 01E5B0
+	bra.w	Dragon_Retreat	| 01E5B0
 loc_01E5B4:
-	bra.w	loc_01E8F6	| 01E5B4
+	bra.w	Dragon_Recover	| 01E5B4
 loc_01E5B8:
 	move.l	#loc_01E5C4,0xA0(a6)	| 01E5B8
-	bra.w	loc_01E7BE	| 01E5C0
+	bra.w	Dragon_DropHead	| 01E5C0
 loc_01E5C4:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E5C4
 	jmp	(Task_Kill).l	| 01E5C8
-loc_01E5CE:
+| Dragon_HitGroundSlide [I] Dragon hit on the ground, kind 2: sound $31, sub-action 7, pushed back 16 frames
+Dragon_HitGroundSlide:
 	move.w	#0x31,d0	| 01E5CE
 	jsr	(Sound_PlayPanned).w	| 01E5D2
 	move.w	#0x7,0x74(a6)	| 01E5D6
 	move.l	#loc_01E5E8,0xA4(a6)	| 01E5DC
-	bra.w	loc_01E1BE	| 01E5E4
+	bra.w	Dragon_HitStop	| 01E5E4
 loc_01E5E8:
 	move.w	#0x10,0xB0(a6)	| 01E5E8
 	clr.l	0x5C(a6)	| 01E5EE
@@ -30982,16 +30991,16 @@ loc_01E6BE:
 	movea.l	0x94(a0),a0	| 01E6C2
 	cmpi.b	#0x7,0xF0(a0)	| 01E6C6
 	beq.w	Dragon_FrameNoCollide	| 01E6CC
-	bra.w	loc_01E8F6	| 01E6D0
+	bra.w	Dragon_Recover	| 01E6D0
 loc_01E6D4:
 	move.w	#0xD,0x74(a6)	| 01E6D4
 	move.l	#loc_01E6E6,0xA0(a6)	| 01E6DA
-	bra.w	loc_01E752	| 01E6E2
+	bra.w	Dragon_Retreat	| 01E6E2
 loc_01E6E6:
 	move.w	#0x32,d0	| 01E6E6
 	jsr	(Sound_PlayPanned).w	| 01E6EA
 	move.l	#loc_01E6FA,0xA0(a6)	| 01E6EE
-	bra.w	loc_01E72A	| 01E6F6
+	bra.w	Dragon_Smoke	| 01E6F6
 loc_01E6FA:
 	move.w	#0x15,0x74(a6)	| 01E6FA
 	move.w	#0x3C,0xB0(a6)	| 01E700
@@ -31000,11 +31009,12 @@ loc_01E70C:
 	subq.w	#0x1,0xB0(a6)	| 01E70C
 	bpl.w	Dragon_FrameNoCollide	| 01E710
 	move.l	#loc_01E720,0xA0(a6)	| 01E714
-	bra.w	loc_01E72A	| 01E71C
+	bra.w	Dragon_Smoke	| 01E71C
 loc_01E720:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E720
 	jmp	(Task_Kill).l	| 01E724
-loc_01E72A:
+| Dragon_Smoke [I] Dragon: code $19 sub-action $0F (puff of smoke) until the animation ends, then jumps to +$A0
+Dragon_Smoke:
 	move.w	#0x19,0x72(a6)	| 01E72A
 	move.w	#0xF,0x74(a6)	| 01E730
 	andi.b	#0x7F,0x79(a6)	| 01E736
@@ -31014,7 +31024,8 @@ loc_01E742:
 	bpl.w	Dragon_FrameNoCollide	| 01E746
 	move.l	0xA0(a6),(a6)	| 01E74A
 	bra.w	Dragon_FrameNoCollide	| 01E74E
-loc_01E752:
+| Dragon_Retreat [I] Dragon: walks away from player 1 for up to 120 frames (as Dragon_Walk), faces player 1, then jumps to +$A0
+Dragon_Retreat:
 	move.w	#0x78,0xB0(a6)	| 01E752
 	move.l	#0xFFFE8000,0x5C(a6)	| 01E758
 	jsr	(Obj_AimAtP1).w	| 01E760
@@ -31043,8 +31054,9 @@ loc_01E7AA:
 	jsr	(Obj_FaceTarget).w	| 01E7B2
 	move.l	0xA0(a6),(a6)	| 01E7B6
 	bra.w	Dragon_FrameNoCollide	| 01E7BA
-loc_01E7BE:
-	lea.l	(loc_01E83C,pc),a0	| 01E7BE
+| Dragon_DropHead [I] Dragon death: spawns a code $19 part (Dragon_PartPlacement entry 3, DragonHead_Fall), sub-action $11 (body with a dark head), Dragon_Retreat, sound $32, Dragon_Smoke, then wakes the head
+Dragon_DropHead:
+	lea.l	(DragonHead_Fall,pc),a0	| 01E7BE
 	nop	| 01E7C2
 	move.w	#0x3010,d0	| 01E7C4
 	jsr	(Task_Spawn).l	| 01E7C8
@@ -31058,23 +31070,22 @@ loc_01E7BE:
 	move.l	a1,0x98(a6)	| 01E7F0
 	clr.b	0xB7(a1)	| 01E7F4
 	move.l	0xA0(a6),0xBC(a6)	| 01E7F8
-	dc.b	0x3D,0x7C
-loc_01E800:
-	ori.b	#0x74,(a1)	| 01E800
+	move.w	#0x11,0x74(a6)	| 01E7FE
 	move.l	#loc_01E810,0xA0(a6)	| 01E804
-	bra.w	loc_01E752	| 01E80C
+	bra.w	Dragon_Retreat	| 01E80C
 loc_01E810:
 	move.w	#0x32,d0	| 01E810
 	jsr	(Sound_PlayPanned).w	| 01E814
 	move.l	#loc_01E824,0xA0(a6)	| 01E818
-	bra.w	loc_01E72A	| 01E820
+	bra.w	Dragon_Smoke	| 01E820
 loc_01E824:
 	move.l	0xBC(a6),0xA0(a6)	| 01E824
 	movea.l	0x98(a6),a0	| 01E82A
 	ori.b	#0x20,0xB7(a0)	| 01E82E
 	move.l	0xA0(a6),(a6)	| 01E834
 	bra.w	Dragon_FrameNoCollide	| 01E838
-loc_01E83C:
+| DragonHead_Fall [I] The dragon's falling head: $20 pixels in front at height $40, falls, sub-action $13; when woken, sub-action $15 (purple head) for 60 frames, Dragon_Smoke, ends
+DragonHead_Fall:
 	move.b	#0x2,0x1E(a6)	| 01E83C
 	movea.l	0x94(a6),a0	| 01E842
 	move.l	0x50(a0),0x50(a6)	| 01E846
@@ -31106,38 +31117,43 @@ loc_01E8C4:
 	subq.w	#0x1,0xB0(a6)	| 01E8C4
 	bpl.w	Dragon_FrameNoCollide	| 01E8C8
 	move.l	#loc_01E8D8,0xA0(a6)	| 01E8CC
-	bra.w	loc_01E72A	| 01E8D4
+	bra.w	Dragon_Smoke	| 01E8D4
 loc_01E8D8:
 	jmp	(Task_Kill).l	| 01E8D8
-dat_01E8DE:
-	dc.l	loc_01E1E0
-	dc.l	loc_01E2D2
-	dc.l	loc_01E348
-dat_01E8EA:
-	dc.l	loc_01E4A6
-	dc.l	loc_01E562
-	dc.l	loc_01E5CE
-loc_01E8F6:
+| Dragon_HitAirTable [I] Dragon_OnHit: reaction by hit kind (+$B0 0-2) when the dragon is off the ground (+$24)
+Dragon_HitAirTable:
+	dc.l	Dragon_HitAirPush
+	dc.l	Dragon_HitAirFall
+	dc.l	Dragon_HitAirThrow
+| Dragon_HitGroundTable [I] Dragon_OnHit: reaction by hit kind (+$B0 0-2) on the ground
+Dragon_HitGroundTable:
+	dc.l	Dragon_HitGround
+	dc.l	Dragon_HitGroundShock
+	dc.l	Dragon_HitGroundSlide
+| Dragon_Recover [I] Dragon after a hit: clears +$E8, rearms Dragon_OnHit, script index $0F, back to the state runner +$0C
+Dragon_Recover:
 	clr.b	0xE8(a6)	| 01E8F6
 	move.l	#Dragon_OnHit,0xEA(a6)	| 01E8FA
 	move.b	#0xF,0xF9(a6)	| 01E902
 	move.l	0xC(a6),(a6)	| 01E908
 	bra.w	Dragon_FrameAndCollide	| 01E90C
-loc_01E910:
+| Dragon_IgnoreHit [I] Dragon_OnHit when +$E8 bit 7 is clear: resumes the routine saved in +$EA
+Dragon_IgnoreHit:
 	clr.b	0xE8(a6)	| 01E910
 	move.l	0xEA(a6),(a6)	| 01E914
 	move.l	#Dragon_OnHit,0xEA(a6)	| 01E918
 	movea.l	(a6),a0	| 01E920
 	jmp	(a0)	| 01E922
-loc_01E924:
+| DragonPart_IgnoreHit [I] Hit routine of the dragon's light pillar: always resumes
+DragonPart_IgnoreHit:
 	clr.b	0xE8(a6)	| 01E924
 	move.l	0xEA(a6),(a6)	| 01E928
-	move.l	#loc_01E924,0xEA(a6)	| 01E92C
+	move.l	#DragonPart_IgnoreHit,0xEA(a6)	| 01E92C
 	movea.l	(a6),a0	| 01E934
 	jmp	(a0)	| 01E936
 | Dragon_Start [I] Dragon: spawns its helper task $01EA0A and a part object (code $00) placed by Obj_SetFromTable from Dragon_PartPlacement, then waits for its wave
 Dragon_Start:
-	lea.l	(loc_01EA0A,pc),a0	| 01E938
+	lea.l	(DragonPart_Follow,pc),a0	| 01E938
 	nop	| 01E93C
 	move.w	#0x3010,d0	| 01E93E
 	jsr	(Task_Spawn).l	| 01E942
@@ -31173,13 +31189,14 @@ Dragon_Appear:
 	lea.l	(Dragon_Palette,pc),a0	| 01E9BE
 	nop	| 01E9C2
 	jsr	(Palette_LoadArea).w	| 01E9C4
-	lea.l	(loc_01EA68,pc),a0	| 01E9C8
+	lea.l	(Dragon_PaletteTask,pc),a0	| 01E9C8
 	nop	| 01E9CC
 	move.w	#0x3020,d0	| 01E9CE
 	jsr	(Task_Spawn).l	| 01E9D2
 	move.l	#loc_008000,0x60(a6)	| 01E9D8
-	move.l	#loc_01E9E6,(a6)	| 01E9E0
-loc_01E9E6:
+	move.l	#Dragon_Descend,(a6)	| 01E9E0
+| Dragon_Descend [I] Dragon: adds +$60 to Y until Y = $C8, then picks a random script (+$B6 = 0-7)
+Dragon_Descend:
 	move.l	0x60(a6),d0	| 01E9E6
 	add.l	d0,0x54(a6)	| 01E9EA
 	cmpi.w	#0xC8,0x54(a6)	| 01E9EE
@@ -31188,8 +31205,9 @@ loc_01E9E6:
 	jsr	(Rand_Byte).w	| 01E9FA
 	andi.b	#0x7,d0	| 01E9FE
 	move.b	d0,0xB6(a6)	| 01EA02
-	bra.w	loc_01DEC6	| 01EA06
-loc_01EA0A:
+	bra.w	Dragon_PickScript	| 01EA06
+| DragonPart_Follow [I] Task from Dragon_Start for its code $00 part: sits on the dragon (1 lower, 5 higher), waits for bit 5 of +$B7 and its animation end, then wakes the dragon and ends
+DragonPart_Follow:
 	move.b	#0x0,0x1E(a6)	| 01EA0A
 	clr.b	0xB7(a6)	| 01EA10
 	clr.b	0x22(a6)	| 01EA14
@@ -31211,7 +31229,8 @@ loc_01EA50:
 	movea.l	0x94(a6),a0	| 01EA58
 	ori.b	#0x20,0xB7(a0)	| 01EA5C
 	jmp	(Task_Kill).l	| 01EA62
-loc_01EA68:
+| Dragon_PaletteTask [I] Task from Dragon_Appear: runs $032984 with the list at $01F1A2 each frame, ends at the next state
+Dragon_PaletteTask:
 	move.l	#loc_01EA82,0xC(a6)	| 01EA68
 	move.l	#loc_01EA76,(a6)	| 01EA70
 loc_01EA76:
@@ -31220,7 +31239,8 @@ loc_01EA76:
 	jmp	(loc_032984).l	| 01EA7C
 loc_01EA82:
 	jmp	(Task_Kill).w	| 01EA82
-loc_01EA86:
+| Dragon_Idle [I] Dragon: sub-action 0 for up to 60 frames facing player 1; Obj_TargetFormInfo, else a random 0-2, gives the next script (+$B6)
+Dragon_Idle:
 	move.w	#0x0,0x74(a6)	| 01EA86
 	move.w	#0x3C,0xB0(a6)	| 01EA8C
 	move.l	#loc_01EA98,(a6)	| 01EA92
@@ -31243,7 +31263,8 @@ loc_01EA98:
 loc_01EAD4:
 	move.l	0xC(a6),(a6)	| 01EAD4
 	bra.w	Dragon_FrameAndCollide	| 01EAD8
-loc_01EADC:
+| Dragon_Rush [I] Dragon: sub-action 1, dashes at player 1 (speed 6) to the screen edge (X $E8 or $60), then sub-action $0C (sparks at its feet) while it brakes
+Dragon_Rush:
 	move.w	#0x1,0x74(a6)	| 01EADC
 	move.b	#0x1,0xF1(a6)	| 01EAE2
 	jsr	(Obj_AimAtP1).w	| 01EAE8
@@ -31351,7 +31372,8 @@ loc_01EC70:
 	move.b	#0x0,0xF9(a6)	| 01EC7C
 	move.l	0xC(a6),(a6)	| 01EC82
 	bra.w	Dragon_FrameAndCollide	| 01EC86
-loc_01EC8A:
+| Dragon_Leap [I] Dragon: sub-action 4 (crouch), then 5: leaps at player 1 (speed 3, height speed $10), lands with sub_00251E, sub-action 6
+Dragon_Leap:
 	move.w	#0x4,0x74(a6)	| 01EC8A
 	andi.b	#0x7F,0x79(a6)	| 01EC90
 	move.l	#loc_01EC9C,(a6)	| 01EC96
@@ -31414,13 +31436,14 @@ loc_01ED8E:
 	move.b	#0x0,0xF9(a6)	| 01ED96
 	move.l	0xC(a6),(a6)	| 01ED9C
 	bra.w	Dragon_FrameAndCollide	| 01EDA0
-loc_01EDA4:
+| Dragon_LightPillar [I] Dragon: sub-action 9, spawns a Light pillar (code $06) $50 pixels in front of it (DragonPillar_Start), waits for it, then Dragon_ChooseByDistance
+Dragon_LightPillar:
 	clr.b	0x71(a6)	| 01EDA4
 	move.w	#0x9,0x74(a6)	| 01EDA8
 	jsr	(Obj_AimAtP1).w	| 01EDAE
 	move.l	a4,0x90(a6)	| 01EDB2
 	jsr	(Obj_FaceTarget).w	| 01EDB6
-	lea.l	(loc_01EE58,pc),a0	| 01EDBA
+	lea.l	(DragonPillar_Start,pc),a0	| 01EDBA
 	nop	| 01EDBE
 	move.w	#0x3010,d0	| 01EDC0
 	jsr	(Task_Spawn).l	| 01EDC4
@@ -31457,8 +31480,9 @@ Dragon_ChooseByDistance:
 loc_01EE50:
 	move.l	0xC(a6),(a6)	| 01EE50
 	bra.w	Dragon_FrameAndCollide	| 01EE54
-loc_01EE58:
-	move.l	#loc_01E924,0xEA(a6)	| 01EE58
+| DragonPillar_Start [I] Light pillar of the dragon: hit routine DragonPart_IgnoreHit, effect task $032BD4, sub-action $2A for 90 frames, $2B, then wakes the dragon and ends
+DragonPillar_Start:
+	move.l	#DragonPart_IgnoreHit,0xEA(a6)	| 01EE58
 	move.b	#0x1,0xE5(a6)	| 01EE60
 	move.b	#0x1,0xE6(a6)	| 01EE66
 	move.b	#0x2,0x1E(a6)	| 01EE6C
@@ -31508,7 +31532,8 @@ loc_01EF30:
 	ori.b	#0x20,0xB7(a0)	| 01EF3C
 	clr.l	0x98(a0)	| 01EF42
 	jmp	(Task_Kill).l	| 01EF46
-loc_01EF4C:
+| Dragon_Claw [I] Dragon: sub-action $0A (claw swipe in the viewer), then the next state from the X distance to player 1, as Dragon_ChooseByDistance
+Dragon_Claw:
 	clr.b	0x71(a6)	| 01EF4C
 	move.w	#0xA,0x74(a6)	| 01EF50
 	andi.b	#0x7F,0x79(a6)	| 01EF56
@@ -31554,7 +31579,8 @@ loc_01EFE4:
 loc_01F004:
 	move.l	0xC(a6),(a6)	| 01F004
 	bra.w	Dragon_FrameAndCollide	| 01F008
-loc_01F00C:
+| Dragon_Walk [I] Dragon: sub-action $0D, walks away from player 1 (1.5 px/frame) for up to 180 frames while screen X stays in $30-$E0, then faces player 1
+Dragon_Walk:
 	move.w	#0xD,0x74(a6)	| 01F00C
 	move.w	#0xB4,0xB0(a6)	| 01F012
 	move.l	#0xFFFE8000,0x5C(a6)	| 01F018
@@ -33580,7 +33606,7 @@ loc_020EBE:
 	tst.b	0x79(a6)	| 020EC2
 	bpl.w	loc_01F2EA	| 020EC6
 	move.w	#0x3,0x74(a6)	| 020ECA
-	move.l	#loc_01E800,0x80(a6)	| 020ED0
+	move.l	#0x1E800,0x80(a6)	| 020ED0
 	bsr.w	Enemy_AddSpeedByLevel	| 020ED8
 	bra.w	loc_02144A	| 020EDC
 loc_020EE0:
