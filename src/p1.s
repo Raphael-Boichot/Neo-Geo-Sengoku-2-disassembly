@@ -31239,7 +31239,7 @@ loc_01EA76:
 	jmp	(loc_032984).l	| 01EA7C
 loc_01EA82:
 	jmp	(Task_Kill).w	| 01EA82
-| Dragon_Idle [I] Dragon: sub-action 0 for up to 60 frames facing player 1; Obj_TargetFormInfo, else a random 0-2, gives the next script (+$B6)
+| Dragon_Idle [C] Dragon: sub-action 0 for up to 60 frames facing player 1; Obj_TargetFormInfo, else a random 0-2, gives the next script (+$B6) Seen in MAME 2026-12-19 (5 dragon fights from the area select, bots with seeds 1-5).
 Dragon_Idle:
 	move.w	#0x0,0x74(a6)	| 01EA86
 	move.w	#0x3C,0xB0(a6)	| 01EA8C
@@ -31372,7 +31372,7 @@ loc_01EC70:
 	move.b	#0x0,0xF9(a6)	| 01EC7C
 	move.l	0xC(a6),(a6)	| 01EC82
 	bra.w	Dragon_FrameAndCollide	| 01EC86
-| Dragon_Leap [I] Dragon: sub-action 4 (crouch), then 5: leaps at player 1 (speed 3, height speed $10), lands with sub_00251E, sub-action 6
+| Dragon_Leap [C] Dragon: sub-action 4 (crouch), then 5: leaps at player 1 (speed 3, height speed $10), lands with sub_00251E, sub-action 6 Seen in MAME 2026-12-19 (5 dragon fights from the area select, bots with seeds 1-5).
 Dragon_Leap:
 	move.w	#0x4,0x74(a6)	| 01EC8A
 	andi.b	#0x7F,0x79(a6)	| 01EC90
@@ -31532,7 +31532,7 @@ loc_01EF30:
 	ori.b	#0x20,0xB7(a0)	| 01EF3C
 	clr.l	0x98(a0)	| 01EF42
 	jmp	(Task_Kill).l	| 01EF46
-| Dragon_Claw [I] Dragon: sub-action $0A (claw swipe in the viewer), then the next state from the X distance to player 1, as Dragon_ChooseByDistance
+| Dragon_Claw [C] Dragon: sub-action $0A (claw swipe in the viewer), then the next state from the X distance to player 1, as Dragon_ChooseByDistance Seen in MAME 2026-12-19 (5 dragon fights from the area select, bots with seeds 1-5).
 Dragon_Claw:
 	clr.b	0x71(a6)	| 01EF4C
 	move.w	#0xA,0x74(a6)	| 01EF50
