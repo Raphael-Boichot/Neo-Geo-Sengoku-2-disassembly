@@ -1,5 +1,6 @@
 -- Force a code path and confirm it ran, from a saved state (owner method, 2026-12-19: poke, do not grind).
 -- SAVE=1: plays the area 4 area-select route to frame SAVEAT and saves state "pre". Else: loads "pre",
+-- applies the debugger commands FORCE ("||"-separated), logs the breakpoints WATCH (hex list); slash bot, invincible.
 local scr = manager.machine.screens[":screen"]
 local sp = manager.machine.devices[":maincpu"].spaces["program"]
 local dbg = manager.machine.debugger
