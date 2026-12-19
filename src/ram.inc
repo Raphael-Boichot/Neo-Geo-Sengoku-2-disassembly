@@ -156,6 +156,7 @@
 	.equ	BG_LAYER_1,0x10AF6C
 	.equ	ram_10AF84,0x10AF84
 	.equ	ram_10AF86,0x10AF86
+	.equ	ram_10AF88,0x10AF88
 	.equ	ram_10AFBC,0x10AFBC
 	.equ	ram_10AFC0,0x10AFC0
 	.equ	ram_10AFC8,0x10AFC8
