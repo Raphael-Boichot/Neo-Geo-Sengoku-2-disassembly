@@ -35,7 +35,7 @@ not point to a sub-action table (the viewer wraps).
 | `$09` | Big fish (24) | yellow lion beast | - | ![](characters/09_Big_fish.png) |
 | `$0A` | Puppet Warrior (18) | blue armoured soldier | - | ![](characters/0A_Puppet_Warrior.png) |
 | `$0B` | Sword Guard (18) | swordsman in white | 2 (`$00EB2E`-`$01B348`), 1 run | ![](characters/0B_Sword_Guard.png) |
-| `$0C` | Kojiro (18) | green dragon rider | 5 (`$01BCB8`-`$0285AA`), 3 run | ![](characters/0C_Kojiro.png) |
+| `$0C` | Kojiro (18) | green dragon rider; area 1 boss (`Kojiro_SetDefaults`, 10 hits), turns into the golden demon (`Kojiro_BecomeDemon`); also a wave enemy in areas 2 and 4 (`Kojiro_SetDefaultsWave`). Every routine seen in MAME, most forced from a saved state (2026-12-19) | 5 (`$01BCB8`-`$0285AA`), 3 run | ![](characters/0C_Kojiro.png) |
 | `$0D` | Axeman (17) | modern soldier with an axe | 1 (`$023FD8`-`$023FD8`), 1 run | ![](characters/0D_Axeman.png) |
 | `$0E` | - | giant skull face | - | ![](characters/0E_Giant_skull_face.png) |
 | `$0F` | - | skeleton spearman | 3 (`$0287EC`-`$0288A0`), 0 run | ![](characters/0F_Skeleton_spearman.png) |

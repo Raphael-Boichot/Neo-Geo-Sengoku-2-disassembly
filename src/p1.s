@@ -17456,7 +17456,7 @@ loc_010438:
 	addq.w	#0x1,(CAMERA_Y-A5_BASE,a5)	| 01043E
 	bne.b	loc_010458	| 010442
 	move.l	#loc_010458,(a6)	| 010444
-	lea.l	(loc_01BCB8).l,a0	| 01044A
+	lea.l	(Kojiro_SetDefaults).l,a0	| 01044A
 	move.w	#0x1500,d0	| 010450
 	jsr	(Task_Spawn).w	| 010454
 loc_010458:
@@ -28399,10 +28399,11 @@ loc_01BC94:
 	bne.w	loc_01B2EE	| 01BCAC
 	jsr	(Obj_ReleaseScrollLock).w	| 01BCB0
 	jmp	(Task_Kill).w	| 01BCB4
-loc_01BCB8:
+| Kojiro_SetDefaults [C] Area 1 boss Kojiro (code $0C, spawned at $01044A): 10 hits (+$86), hit routine Kojiro_OnHit, +$BE = $FFFF (dies into the golden demon), spawns his mount (KojiroMount_Start), then Kojiro_IntroRise. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_SetDefaults:
 	move.w	#0xC,0x72(a6)	| 01BCB8
 	move.w	#0xA,0x86(a6)	| 01BCBE
-	move.l	#loc_01BF80,0xEA(a6)	| 01BCC4
+	move.l	#Kojiro_OnHit,0xEA(a6)	| 01BCC4
 	move.b	#0x8,0xE5(a6)	| 01BCCC
 	move.b	#0x8,0xE6(a6)	| 01BCD2
 	move.b	#0x0,0x1E(a6)	| 01BCD8
@@ -28416,15 +28417,17 @@ loc_01BCB8:
 	move.b	#0x1,0x22(a6)	| 01BD0A
 	clr.w	0xBC(a6)	| 01BD10
 	move.w	#0xFFFF,0xBE(a6)	| 01BD14
-	lea.l	(loc_01CEC0,pc),a0	| 01BD1A
+	lea.l	(KojiroMount_Start,pc),a0	| 01BD1A
 	move.w	#0x2500,d0	| 01BD1E
 	jsr	(Task_Spawn).w	| 01BD22
 	move.l	a6,0x94(a1)	| 01BD26
 	move.w	#0x30,0xA(a6)	| 01BD2A
-	move.l	#loc_01BDA0,(a6)	| 01BD30
-	bra.w	loc_01BDA0	| 01BD36
+	move.l	#Kojiro_IntroRise,(a6)	| 01BD30
+	bra.w	Kojiro_IntroRise	| 01BD36
+| Kojiro_SetDefaultsWave [C] Kojiro as a wave enemy (EnemySpawnTable entry 50, in the enemy scripts of areas 2 and 4): hits from the spawn record, +$BE = 0 (no demon), waits for its wave (Kojiro_WaitWave). Forced in MAME 2026-12-19 from a saved state: area 2 enemy script started at its Kojiro record ($044CC3) with SCROLL_WAVE = 4
+Kojiro_SetDefaultsWave:
 	move.w	#0xC,0x72(a6)	| 01BD3A
-	move.l	#loc_01BF80,0xEA(a6)	| 01BD40
+	move.l	#Kojiro_OnHit,0xEA(a6)	| 01BD40
 	move.b	#0x8,0xE5(a6)	| 01BD48
 	move.b	#0x8,0xE6(a6)	| 01BD4E
 	move.b	#0x2,0x1E(a6)	| 01BD54
@@ -28436,23 +28439,25 @@ loc_01BCB8:
 	clr.w	0xBE(a6)	| 01BD78
 	lea.l	(dat_01CF50,pc),a0	| 01BD7C
 	jsr	(sub_0025C6).w	| 01BD80
-	move.l	#loc_01BD8A,(a6)	| 01BD84
-loc_01BD8A:
+	move.l	#Kojiro_WaitWave,(a6)	| 01BD84
+| Kojiro_WaitWave [C] Kojiro (wave): waits until its wave is current, takes a scroll lock, then Kojiro_Think. Forced in MAME 2026-12-19 from a saved state: area 2 enemy script started at its Kojiro record ($044CC3) with SCROLL_WAVE = 4
+Kojiro_WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01BD8A
-	bne.w	loc_01BF5A	| 01BD8E
+	bne.w	Kojiro_FrameNoCollide	| 01BD8E
 	jsr	(Obj_TakeScrollLock).w	| 01BD92
-	move.l	#loc_01BEA0,(a6)	| 01BD96
-	bra.w	loc_01BF5A	| 01BD9C
-loc_01BDA0:
+	move.l	#Kojiro_Think,(a6)	| 01BD96
+	bra.w	Kojiro_FrameNoCollide	| 01BD9C
+| Kojiro_IntroRise [C] Kojiro intro: rises 2 px per frame to Y $40, sub-action 7, then 8: jumps off his mount, grows (+$68 shrink up to full size) and lands (sub-action 9). Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_IntroRise:
 	subq.w	#0x2,0x54(a6)	| 01BDA0
 	cmpi.w	#0x40,0x54(a6)	| 01BDA4
-	bgt.w	loc_01BF5A	| 01BDAA
+	bgt.w	Kojiro_FrameNoCollide	| 01BDAA
 	move.b	#0x1,0xBC(a6)	| 01BDAE
 	move.w	#0x7,0x74(a6)	| 01BDB4
 	move.l	#loc_01BDC0,(a6)	| 01BDBA
 loc_01BDC0:
 	tst.b	0x79(a6)	| 01BDC0
-	bpl.w	loc_01BF5A	| 01BDC4
+	bpl.w	Kojiro_FrameNoCollide	| 01BDC4
 	move.w	#0x8,0x74(a6)	| 01BDC8
 	move.w	#0x2,0x60(a6)	| 01BDCE
 	move.w	#0x6,0x64(a6)	| 01BDD4
@@ -28476,12 +28481,13 @@ loc_01BE1A:
 	move.l	0x60(a6),d0	| 01BE22
 	add.l	d0,0x54(a6)	| 01BE26
 	jsr	(Obj_ApplyGravity).w	| 01BE2A
-	bne.w	loc_01BF5A	| 01BE2E
+	bne.w	Kojiro_FrameNoCollide	| 01BE2E
 	move.w	#0x9,0x74(a6)	| 01BE32
-	move.l	#loc_01BE3E,(a6)	| 01BE38
-loc_01BE3E:
+	move.l	#Kojiro_IntroLand,(a6)	| 01BE38
+| Kojiro_IntroLand [C] Kojiro intro: after landing, fix block $12, sub-action 0, sound $87 (boss music), waits 180 frames (150 on PAL), sound $23, then Kojiro_Think. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_IntroLand:
 	tst.b	0x79(a6)	| 01BE3E
-	bpl.w	loc_01BF5A	| 01BE42
+	bpl.w	Kojiro_FrameNoCollide	| 01BE42
 	moveq	#0x12,d0	| 01BE46
 	jsr	(Fix_DrawRegionBlock).w	| 01BE48
 	move.w	#0x0,0x74(a6)	| 01BE4C
@@ -28494,9 +28500,9 @@ loc_01BE3E:
 	move.w	#0x96,0xB0(a6)	| 01BE6C
 loc_01BE72:
 	subq.w	#0x1,0xB0(a6)	| 01BE72
-	bne.w	loc_01BF5A	| 01BE76
+	bne.w	Kojiro_FrameNoCollide	| 01BE76
 	clr.w	(ram_1001CC-A5_BASE,a5)	| 01BE7A
-	move.l	#loc_01BEA0,(a6)	| 01BE7E
+	move.l	#Kojiro_Think,(a6)	| 01BE7E
 	move.w	#0x23,d0	| 01BE84
 	jsr	(Sound_Queue).w	| 01BE88
 	move.w	#0x7016,d2	| 01BE8C
@@ -28504,15 +28510,17 @@ loc_01BE72:
 	moveq	#0x5,d1	| 01BE92
 	move.w	#0x320,d3	| 01BE94
 	jsr	(sub_002056).w	| 01BE98
-	jmp	(loc_01BF5A,pc)	| 01BE9C
-loc_01BEA0:
+	jmp	(Kojiro_FrameNoCollide,pc)	| 01BE9C
+| Kojiro_Think [C] Kojiro: waits 60-123 frames (random); then a move from Kojiro_MoveTable chosen by player 1's form (Obj_TargetFormInfo), or at random 0-7 when player 1 is far (over $96). Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_Think:
 	move.b	#0x0,0xE5(a6)	| 01BEA0
 	jsr	(Rand_Byte).w	| 01BEA6
 	andi.w	#0x3F,d0	| 01BEAA
 	addi.w	#0x3C,d0	| 01BEAE
 	move.w	d0,0xB0(a6)	| 01BEB2
-	move.l	#loc_01BEBC,(a6)	| 01BEB6
-loc_01BEBC:
+	move.l	#Kojiro_Wait,(a6)	| 01BEB6
+| Kojiro_Wait [C] Kojiro: sub-action 0 facing player 1 until a move is chosen (sub-action 2, walking, when pushed at the screen edge). Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_Wait:
 	move.w	#0x0,0x74(a6)	| 01BEBC
 	jsr	(Obj_AimAtP1).w	| 01BEC2
 	move.l	a4,0x90(a6)	| 01BEC6
@@ -28523,7 +28531,7 @@ loc_01BEBC:
 loc_01BED6:
 	add.w	d4,d4	| 01BED6
 	add.w	d4,d4	| 01BED8
-	lea.l	(dat_01BF14,pc),a0	| 01BEDA
+	lea.l	(Kojiro_MoveTable,pc),a0	| 01BEDA
 	movea.l	(a0,d4.w),a0	| 01BEDE
 	jmp	(a0)	| 01BEE2
 loc_01BEE4:
@@ -28536,22 +28544,24 @@ loc_01BEF8:
 	cmpi.w	#0x96,0xAE(a6)	| 01BEF8
 	bls.b	loc_01BF08	| 01BEFE
 	subq.w	#0x1,0xB0(a6)	| 01BF00
-	bpl.w	loc_01BF34	| 01BF04
+	bpl.w	Kojiro_FrameAndCollide	| 01BF04
 loc_01BF08:
 	jsr	(Rand_Byte).w	| 01BF08
 	andi.w	#0x7,d0	| 01BF0C
 	move.w	d0,d4	| 01BF10
 	bra.b	loc_01BED6	| 01BF12
-dat_01BF14:
-	dc.l	loc_01C576
-	dc.l	loc_01C6E8
-	dc.l	loc_01C832
-	dc.l	loc_01C906
-	dc.l	loc_01C99C
-	dc.l	loc_01CA8E
-	dc.l	loc_01CA8E
-	dc.l	loc_01C6E8
-loc_01BF34:
+| Kojiro_MoveTable [C] Kojiro: 8 moves: Kojiro_Approach, Kojiro_GuardRush (twice), Kojiro_AlignThenSlash, Kojiro_AlignThenLeap, Kojiro_LeapAtP1, Kojiro_JumpSlash (twice); every entry ran in MAME 2026-12-19 (Kojiro_Think d4 forced 0-5)
+Kojiro_MoveTable:
+	dc.l	Kojiro_Approach
+	dc.l	Kojiro_GuardRush
+	dc.l	Kojiro_AlignThenSlash
+	dc.l	Kojiro_AlignThenLeap
+	dc.l	Kojiro_LeapAtP1
+	dc.l	Kojiro_JumpSlash
+	dc.l	Kojiro_JumpSlash
+	dc.l	Kojiro_GuardRush
+| Kojiro_FrameAndCollide [C] Kojiro frame end: action, shrink, frame, screen position, both collision lists, draw list. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 01BF34
 	jsr	(Obj_SetShrink).w	| 01BF38
 	jsr	(Anim_FrameOfAction).w	| 01BF3C
@@ -28561,7 +28571,8 @@ loc_01BF34:
 	jsr	(Collide_AddToListB).w	| 01BF4E
 	jsr	(Collide_AddToListA).w	| 01BF52
 	jmp	(DrawList_Add).w	| 01BF56
-loc_01BF5A:
+| Kojiro_FrameNoCollide [C] Kojiro frame end without collision. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_FrameNoCollide:
 	btst.b	#0x1,0x1E(a6)	| 01BF5A
 	beq.b	loc_01BF68	| 01BF60
 	move.w	0x54(a6),0xA(a6)	| 01BF62
@@ -28572,14 +28583,15 @@ loc_01BF68:
 	move.l	a0,0x3C(a6)	| 01BF74
 	jsr	(Obj_UpdateScreenPos).w	| 01BF78
 	jmp	(DrawList_Add).w	| 01BF7C
-loc_01BF80:
+| Kojiro_OnHit [C] Kojiro hit routine (+$EA): Obj_PackStatus picks Kojiro_IgnoreHit, Kojiro_Pushed, Kojiro_Blocked or a damaging hit (sound $1C, sub-actions $0C-$0F; Kojiro_HitStagger on the ground, Kojiro_HitAir in the air). Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_OnHit:
 	tst.b	0xE8(a6)	| 01BF80
-	bpl.w	loc_01C262	| 01BF84
+	bpl.w	Kojiro_IgnoreHit	| 01BF84
 	jsr	(Obj_PackStatus).w	| 01BF88
 	move.w	d0,ccr	| 01BF8C
-	bmi.w	loc_01C2EA	| 01BF8E
-	beq.w	loc_01C276	| 01BF92
-	move.l	#loc_01BF80,0xEA(a6)	| 01BF96
+	bmi.w	Kojiro_Pushed	| 01BF8E
+	beq.w	Kojiro_Blocked	| 01BF92
+	move.l	#Kojiro_OnHit,0xEA(a6)	| 01BF96
 	move.w	#0x1C,d0	| 01BF9E
 	jsr	(Sound_PlayPanned).w	| 01BFA2
 	move.b	0xF0(a6),d0	| 01BFA6
@@ -28590,7 +28602,7 @@ loc_01BF80:
 	move.l	#0xD000D,d1	| 01BFBA
 	move.l	#0xF000F,d2	| 01BFC0
 loc_01BFC6:
-	move.l	#loc_01C04A,(a6)	| 01BFC6
+	move.l	#Kojiro_HitStagger,(a6)	| 01BFC6
 	tst.b	0xE5(a6)	| 01BFCC
 	beq.b	loc_01BFD4	| 01BFD0
 	move.l	d2,d1	| 01BFD2
@@ -28598,7 +28610,7 @@ loc_01BFD4:
 	move.w	d0,ccr	| 01BFD4
 	bcc.b	loc_01BFE0	| 01BFD6
 	swap	d1	| 01BFD8
-	move.l	#loc_01C0D6,(a6)	| 01BFDA
+	move.l	#Kojiro_HitAir,(a6)	| 01BFDA
 loc_01BFE0:
 	move.w	d1,0x74(a6)	| 01BFE0
 	move.w	#0x1C,d0	| 01BFE4
@@ -28631,13 +28643,14 @@ loc_01C00A:
 loc_01C046:
 	movea.l	(a6),a0	| 01C046
 	jmp	(a0)	| 01C048
-loc_01C04A:
+| Kojiro_HitStagger [C] Kojiro hit on the ground: one hit less (+$86), slides back 25 frames flickering, then Kojiro_Recover or Kojiro_Die. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_HitStagger:
 	move.w	#0x19,0xB0(a6)	| 01C04A
 	clr.l	0x64(a6)	| 01C050
 	move.b	0x20(a6),0x21(a6)	| 01C054
 	move.l	#loc_01C068,(a6)	| 01C05A
 	subq.w	#0x1,0x86(a6)	| 01C060
-	bmi.w	loc_01C38C	| 01C064
+	bmi.w	Kojiro_Die	| 01C064
 loc_01C068:
 	movea.l	0xA8(a6),a0	| 01C068
 	tst.b	0x7B(a0)	| 01C06C
@@ -28656,11 +28669,11 @@ loc_01C07A:
 loc_01C09C:
 	move.b	d0,0x20(a6)	| 01C09C
 	subq.w	#0x1,0xB0(a6)	| 01C0A0
-	bne.w	loc_01BF5A	| 01C0A4
+	bne.w	Kojiro_FrameNoCollide	| 01C0A4
 	move.b	0x21(a6),0x20(a6)	| 01C0A8
 	tst.w	0x86(a6)	| 01C0AE
-	beq.w	loc_01C38C	| 01C0B2
-	bra.w	loc_01C154	| 01C0B6
+	beq.w	Kojiro_Die	| 01C0B2
+	bra.w	Kojiro_Recover	| 01C0B6
 loc_01C0BA:
 	move.w	0xB0(a6),d0	| 01C0BA
 	andi.w	#0x1,d0	| 01C0BE
@@ -28669,8 +28682,9 @@ loc_01C0BA:
 loc_01C0C8:
 	move.b	d0,0x20(a6)	| 01C0C8
 	eori.w	#0x1,0xB0(a6)	| 01C0CC
-	bra.w	loc_01BF5A	| 01C0D2
-loc_01C0D6:
+	bra.w	Kojiro_FrameNoCollide	| 01C0D2
+| Kojiro_HitAir [C] Kojiro hit in the air: one hit less, knocked up and back, falls, then Kojiro_Recover or Kojiro_Die. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_HitAir:
 	move.w	0x5C(a6),d0	| 01C0D6
 	asr.w	#0x1,d0	| 01C0DA
 	move.w	d0,0x5C(a6)	| 01C0DC
@@ -28679,7 +28693,7 @@ loc_01C0D6:
 	move.b	0x20(a6),0x21(a6)	| 01C0EC
 	move.l	#loc_01C100,(a6)	| 01C0F2
 	subq.w	#0x1,0x86(a6)	| 01C0F8
-	bmi.w	loc_01C38C	| 01C0FC
+	bmi.w	Kojiro_Die	| 01C0FC
 loc_01C100:
 	movea.l	0xA8(a6),a0	| 01C100
 	tst.b	0x7B(a0)	| 01C104
@@ -28694,8 +28708,8 @@ loc_01C124:
 	jsr	(Obj_ApplyGravity).w	| 01C124
 	bne.b	loc_01C136	| 01C128
 	tst.w	0x86(a6)	| 01C12A
-	beq.w	loc_01C38C	| 01C12E
-	bra.w	loc_01C154	| 01C132
+	beq.w	Kojiro_Die	| 01C12E
+	bra.w	Kojiro_Recover	| 01C132
 loc_01C136:
 	move.l	0x5C(a6),d0	| 01C136
 	add.l	d0,0x50(a6)	| 01C13A
@@ -28705,10 +28719,11 @@ loc_01C136:
 	move.b	0x21(a6),d0	| 01C148
 loc_01C14C:
 	move.b	d0,0x20(a6)	| 01C14C
-	bra.w	loc_01BF5A	| 01C150
-loc_01C154:
+	bra.w	Kojiro_FrameNoCollide	| 01C150
+| Kojiro_Recover [C] Kojiro after a hit: rearms Kojiro_OnHit, sub-action 0 or 1, then by the attacker's +$F0 & 3: Kojiro_JumpAway or Kojiro_Counter. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_Recover:
 	move.b	0x21(a6),0x20(a6)	| 01C154
-	move.l	#loc_01BF80,0xEA(a6)	| 01C15A
+	move.l	#Kojiro_OnHit,0xEA(a6)	| 01C15A
 	clr.b	0xE8(a6)	| 01C162
 	clr.b	0x79(a6)	| 01C166
 	move.w	#0x0,0x74(a6)	| 01C16A
@@ -28720,10 +28735,11 @@ loc_01C17C:
 	andi.w	#0x3,d0	| 01C180
 	add.w	d0,d0	| 01C184
 	add.w	d0,d0	| 01C186
-	lea.l	(dat_01C252,pc),a0	| 01C188
+	lea.l	(Kojiro_RecoverTable,pc),a0	| 01C188
 	movea.l	(a0,d0.w),a0	| 01C18C
 	jmp	(a0)	| 01C190
-loc_01C192:
+| Kojiro_JumpAway [C] Kojiro: jumps away from player 1 toward the screen centre (speed 3), then Kojiro_Think. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_JumpAway:
 	jsr	(Obj_AimAtP1).w	| 01C192
 	move.l	a4,0x90(a6)	| 01C196
 	jsr	(Obj_FaceTarget).w	| 01C19A
@@ -28737,10 +28753,11 @@ loc_01C192:
 	move.l	d1,0x60(a6)	| 01C1BE
 	move.w	#0x9,0x64(a6)	| 01C1C2
 	move.l	#loc_006000,0x6A(a6)	| 01C1C8
-	move.l	#loc_01CC14,(a6)	| 01C1D0
-	move.l	#loc_01BEA0,0xC(a6)	| 01C1D6
-	bra.w	loc_01BF5A	| 01C1DE
-loc_01C1E2:
+	move.l	#Kojiro_JumpAwayArc,(a6)	| 01C1D0
+	move.l	#Kojiro_Think,0xC(a6)	| 01C1D6
+	bra.w	Kojiro_FrameNoCollide	| 01C1DE
+| Kojiro_Counter [C] Kojiro: when player 1 is within $96 and a random 0-31 plus DIFFICULTY is over $10, sub-action 4 then 5 (slash, sound $1D); else Kojiro_Think. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_Counter:
 	jsr	(Obj_AimAtP1).w	| 01C1E2
 	move.l	a4,0x90(a6)	| 01C1E6
 	cmpi.w	#0x96,0xAE(a6)	| 01C1EA
@@ -28756,7 +28773,7 @@ loc_01C1E2:
 	bne.b	loc_01C222	| 01C218
 loc_01C21A:
 	tst.b	0x79(a6)	| 01C21A
-	bpl.w	loc_01BF34	| 01C21E
+	bpl.w	Kojiro_FrameAndCollide	| 01C21E
 loc_01C222:
 	move.w	#0x5,0x74(a6)	| 01C222
 	clr.b	0x79(a6)	| 01C228
@@ -28766,22 +28783,25 @@ loc_01C222:
 	move.l	#loc_01C240,(a6)	| 01C23A
 loc_01C240:
 	tst.b	0x79(a6)	| 01C240
-	bpl.w	loc_01BF34	| 01C244
+	bpl.w	Kojiro_FrameAndCollide	| 01C244
 loc_01C248:
-	move.l	#loc_01BEA0,(a6)	| 01C248
-	bra.w	loc_01BF34	| 01C24E
-dat_01C252:
-	dc.l	loc_01C1E2
-	dc.l	loc_01C1E2
-	dc.l	loc_01C192
-	dc.l	loc_01C1E2
-loc_01C262:
+	move.l	#Kojiro_Think,(a6)	| 01C248
+	bra.w	Kojiro_FrameAndCollide	| 01C24E
+| Kojiro_RecoverTable [C] Kojiro_Recover: Kojiro_Counter, Kojiro_Counter, Kojiro_JumpAway, Kojiro_Counter by the attacker's +$F0 & 3; both targets ran in MAME
+Kojiro_RecoverTable:
+	dc.l	Kojiro_Counter
+	dc.l	Kojiro_Counter
+	dc.l	Kojiro_JumpAway
+	dc.l	Kojiro_Counter
+| Kojiro_IgnoreHit [C] Kojiro_OnHit when +$E8 bit 7 is clear: resumes the routine saved in +$EA. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 01C262
 	clr.b	0xE8(a6)	| 01C266
-	move.l	#loc_01BF80,0xEA(a6)	| 01C26A
+	move.l	#Kojiro_OnHit,0xEA(a6)	| 01C26A
 	movea.l	(a6),a0	| 01C272
 	jmp	(a0)	| 01C274
-loc_01C276:
+| Kojiro_Blocked [C] Kojiro hit with no damage (Obj_PackStatus 0): pushed back 10 frames, then resumes. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_Blocked:
 	move.l	#loc_01C2AA,(a6)	| 01C276
 	move.l	0x5C(a6),0x40(a6)	| 01C27C
 	clr.b	0x71(a6)	| 01C282
@@ -28801,15 +28821,16 @@ loc_01C2AA:
 	add.l	0x50(a6),d0	| 01C2BA
 	move.l	d0,0x50(a6)	| 01C2BE
 	tst.b	0x7A(a6)	| 01C2C2
-	bne.w	loc_01BF5A	| 01C2C6
+	bne.w	Kojiro_FrameNoCollide	| 01C2C6
 	clr.b	0xE8(a6)	| 01C2CA
 	move.b	#0x80,0x79(a6)	| 01C2CE
 	move.l	0xEA(a6),(a6)	| 01C2D4
-	move.l	#loc_01BF80,0xEA(a6)	| 01C2D8
+	move.l	#Kojiro_OnHit,0xEA(a6)	| 01C2D8
 	move.l	0x40(a6),0x5C(a6)	| 01C2E0
 	movea.l	(a6),a0	| 01C2E6
 	jmp	(a0)	| 01C2E8
-loc_01C2EA:
+| Kojiro_Pushed [C] Kojiro hit with Obj_PackStatus negative: the attacker becomes its parent (+$94), Kojiro is pushed along (sub-action $12, $13 in the air) to the screen edge, falls, then Kojiro_Counter. Forced in MAME 2026-12-19 from a saved state: Obj_PackStatus result negative at $01BF8C
+Kojiro_Pushed:
 	movea.l	0xA8(a6),a0	| 01C2EA
 	movea.l	0x94(a0),a0	| 01C2EE
 	move.l	a0,0xA8(a6)	| 01C2F2
@@ -28833,30 +28854,31 @@ loc_01C332:
 	add.l	d0,0x50(a6)	| 01C33E
 	jsr	(Obj_ScreenColumn).w	| 01C342
 	cmpi.b	#0x0,d1	| 01C346
-	beq.w	loc_01BF5A	| 01C34A
+	beq.w	Kojiro_FrameNoCollide	| 01C34A
 	move.l	#loc_01C354,(a6)	| 01C34E
 loc_01C354:
 	jsr	(Obj_ApplyGravity).w	| 01C354
 	movea.l	0xA8(a6),a0	| 01C358
 	cmpi.b	#0x7,0xF0(a0)	| 01C35C
-	beq.w	loc_01BF5A	| 01C362
+	beq.w	Kojiro_FrameNoCollide	| 01C362
 	move.l	#loc_01C370,(a6)	| 01C366
-	bra.w	loc_01BF5A	| 01C36C
+	bra.w	Kojiro_FrameNoCollide	| 01C36C
 loc_01C370:
 	jsr	(Obj_ApplyGravity).w	| 01C370
 	tst.l	0x24(a6)	| 01C374
-	bne.w	loc_01BF5A	| 01C378
-	move.l	#loc_01BF80,0xEA(a6)	| 01C37C
+	bne.w	Kojiro_FrameNoCollide	| 01C378
+	move.l	#Kojiro_OnHit,0xEA(a6)	| 01C37C
 	clr.b	0xE8(a6)	| 01C384
-	bra.w	loc_01C1E2	| 01C388
-loc_01C38C:
+	bra.w	Kojiro_Counter	| 01C388
+| Kojiro_Die [C] Kojiro at 0 hits: sub-action $10, sound $1E; the boss (+$BE set) goes to Kojiro_BecomeDemon; the wave Kojiro releases its scroll lock, shows sub-action $15 with an afterimage (KojiroGhost_Start) unless +$F0 bit 3, and fades out. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_Die:
 	move.w	#0x10,0x74(a6)	| 01C38C
 	clr.b	0x79(a6)	| 01C392
 	clr.b	0x20(a6)	| 01C396
 	move.w	#0x1E,d0	| 01C39A
 	jsr	(Sound_PlayPanned).w	| 01C39E
 	tst.w	0xBE(a6)	| 01C3A2
-	bne.w	loc_01C480	| 01C3A6
+	bne.w	Kojiro_BecomeDemon	| 01C3A6
 	clr.b	0xB9(a6)	| 01C3AA
 	jsr	(Obj_ReleaseScrollLock).w	| 01C3AE
 	move.l	#loc_01C3D6,(a6)	| 01C3B2
@@ -28864,7 +28886,7 @@ loc_01C38C:
 	bne.b	loc_01C3D6	| 01C3BE
 	move.w	#0x15,0x74(a6)	| 01C3C0
 	move.w	#0x3500,d0	| 01C3C6
-	lea.l	(loc_01C414,pc),a0	| 01C3CA
+	lea.l	(KojiroGhost_Start,pc),a0	| 01C3CA
 	jsr	(Task_Spawn).w	| 01C3CE
 	move.l	a6,0x94(a1)	| 01C3D2
 loc_01C3D6:
@@ -28886,7 +28908,8 @@ loc_01C3FC:
 	jsr	(Obj_SetShrink).w	| 01C408
 	jsr	(Obj_UpdateScreenPos).w	| 01C40C
 	jmp	(DrawList_Add).w	| 01C410
-loc_01C414:
+| KojiroGhost_Start [C] Afterimage of the dying wave Kojiro (code $0C sub-action $16) that fades out. Forced in MAME 2026-12-19 from a saved state: +$BE = 0 at $01C3A2
+KojiroGhost_Start:
 	move.l	#Obj_Draw,0x38(a6)	| 01C414
 	move.w	#0xC,0x72(a6)	| 01C41C
 	move.w	#0x16,0x74(a6)	| 01C422
@@ -28901,24 +28924,25 @@ loc_01C414:
 	move.l	#loc_01C458,(a6)	| 01C452
 loc_01C458:
 	tst.b	0x79(a6)	| 01C458
-	bpl.w	loc_01BF5A	| 01C45C
+	bpl.w	Kojiro_FrameNoCollide	| 01C45C
 	move.l	#loc_01C466,(a6)	| 01C460
 loc_01C466:
 	subq.w	#0x1,0xB0(a6)	| 01C466
-	bpl.w	loc_01BF5A	| 01C46A
+	bpl.w	Kojiro_FrameNoCollide	| 01C46A
 	move.l	#loc_01C474,(a6)	| 01C46E
 loc_01C474:
 	subq.b	#0x4,0x69(a6)	| 01C474
-	bcc.w	loc_01BF5A	| 01C478
+	bcc.w	Kojiro_FrameNoCollide	| 01C478
 	jmp	(Task_Kill).w	| 01C47C
-loc_01C480:
+| Kojiro_BecomeDemon [C] Kojiro boss death: sub-action $11, spawns the flame (KojiroFlame_Start), 60 frames later spawns the golden demon ($018638, code $14) and fades out; releases the scroll lock. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_BecomeDemon:
 	move.l	#loc_01C486,(a6)	| 01C480
 loc_01C486:
 	tst.b	0x79(a6)	| 01C486
 	bpl.w	loc_01C3FC	| 01C48A
 	move.w	#0x11,0x74(a6)	| 01C48E
 	move.w	#0x1500,d0	| 01C494
-	lea.l	(loc_01C506,pc),a0	| 01C498
+	lea.l	(KojiroFlame_Start,pc),a0	| 01C498
 	jsr	(Task_Spawn).w	| 01C49C
 	move.l	a6,0x94(a1)	| 01C4A0
 	move.w	#0x3C,0xB0(a6)	| 01C4A4
@@ -28948,7 +28972,8 @@ loc_01C4F2:
 	move.l	a0,0x3C(a6)	| 01C4FA
 	jsr	(Obj_UpdateScreenPos).w	| 01C4FE
 	jmp	(DrawList_Add).w	| 01C502
-loc_01C506:
+| KojiroFlame_Start [C] Flame around the dying Kojiro (code $0C sub-action $14, sounds $E1 and $E2), flickers 90 frames and shrinks away. Executed in coverage/bot_area1_s3 (MAME trace)
+KojiroFlame_Start:
 	move.l	#Obj_Draw,0x38(a6)	| 01C506
 	move.w	#0xC,0x72(a6)	| 01C50E
 	move.w	#0x14,0x74(a6)	| 01C514
@@ -28970,7 +28995,7 @@ loc_01C54E:
 	beq.b	loc_01C55E	| 01C55A
 	rts	| 01C55C
 loc_01C55E:
-	bra.w	loc_01BF5A	| 01C55E
+	bra.w	Kojiro_FrameNoCollide	| 01C55E
 loc_01C562:
 	move.l	#loc_01C568,(a6)	| 01C562
 loc_01C568:
@@ -28978,7 +29003,8 @@ loc_01C568:
 	subq.b	#0x2,0x69(a6)	| 01C56C
 	bcc.b	loc_01C54E	| 01C570
 	jmp	(Task_Kill).w	| 01C572
-loc_01C576:
+| Kojiro_Approach [C] Kojiro move: walks to player 1 (sub-action 2, speed 2.25); within $50: Kojiro_Guard, Kojiro_Slash, then Kojiro_AfterSlash. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_Approach:
 	move.w	#0x2,0x74(a6)	| 01C576
 	move.l	#0x24000,0x80(a6)	| 01C57C
 	move.b	#0x0,0xE5(a6)	| 01C584
@@ -28992,7 +29018,7 @@ loc_01C590:
 	jsr	(Obj_SnapDirectionH).w	| 01C5A4
 	cmpi.w	#0x50,0xAE(a6)	| 01C5A8
 	bgt.b	loc_01C5C4	| 01C5AE
-	move.l	#loc_01CC8E,(a6)	| 01C5B0
+	move.l	#Kojiro_Guard,(a6)	| 01C5B0
 	move.l	#loc_01C602,0xC(a6)	| 01C5B6
 	bra.b	loc_01C5C4	| 01C5BE
 loc_01C5C0:
@@ -29007,24 +29033,25 @@ loc_01C5C4:
 	jsr	(Obj_FaceMoveDirection).w	| 01C5DC
 	jsr	(Obj_AimNearestInList).w	| 01C5E0
 	tst.w	d1	| 01C5E4
-	bmi.w	loc_01BF34	| 01C5E6
+	bmi.w	Kojiro_FrameAndCollide	| 01C5E6
 	move.l	a4,0x90(a6)	| 01C5EA
 	jsr	(Obj_TargetInDepth).w	| 01C5EE
-	bmi.w	loc_01BF34	| 01C5F2
+	bmi.w	Kojiro_FrameAndCollide	| 01C5F2
 	cmpi.w	#0xB4,0xAE(a6)	| 01C5F6
 	bls.b	loc_01C602	| 01C5FC
-	bra.w	loc_01BF34	| 01C5FE
+	bra.w	Kojiro_FrameAndCollide	| 01C5FE
 loc_01C602:
-	move.l	#loc_01CCD4,(a6)	| 01C602
-	move.l	#loc_01C614,0xC(a6)	| 01C608
-	bra.w	loc_01BF34	| 01C610
-loc_01C614:
+	move.l	#Kojiro_Slash,(a6)	| 01C602
+	move.l	#Kojiro_AfterSlash,0xC(a6)	| 01C608
+	bra.w	Kojiro_FrameAndCollide	| 01C610
+| Kojiro_AfterSlash [C] Kojiro: random 0-31 plus DIFFICULTY up to $10: jumps away (Kojiro_Jump), else Kojiro_Chase. Forced in MAME 2026-12-19 from a saved state: d4 = 0
+Kojiro_AfterSlash:
 	clr.b	0xE8(a6)	| 01C614
 	jsr	(Rand_Byte).w	| 01C618
 	andi.w	#0x1F,d0	| 01C61C
 	add.b	(DIFFICULTY-A5_BASE,a5),d0	| 01C620
 	cmpi.w	#0x10,d0	| 01C624
-	bgt.b	loc_01C680	| 01C628
+	bgt.b	Kojiro_Chase	| 01C628
 	jsr	(Obj_AimAtP1).w	| 01C62A
 	move.l	a4,0x90(a6)	| 01C62E
 	move.w	0xAC(a6),d0	| 01C632
@@ -29037,13 +29064,14 @@ loc_01C614:
 	move.l	d1,0x60(a6)	| 01C652
 	move.w	#0x9,0x64(a6)	| 01C656
 	move.l	#loc_008000,0x6A(a6)	| 01C65C
-	move.l	#loc_01CB8C,(a6)	| 01C664
+	move.l	#Kojiro_Jump,(a6)	| 01C664
 	move.l	#loc_01C676,0xC(a6)	| 01C66A
-	bra.w	loc_01BF34	| 01C672
+	bra.w	Kojiro_FrameAndCollide	| 01C672
 loc_01C676:
-	move.l	#loc_01BEA0,(a6)	| 01C676
-	bra.w	loc_01BF34	| 01C67C
-loc_01C680:
+	move.l	#Kojiro_Think,(a6)	| 01C676
+	bra.w	Kojiro_FrameAndCollide	| 01C67C
+| Kojiro_Chase [C] Kojiro: runs at player 1 (sub-action 3, speed 2.5), then Kojiro_Slash again. Forced in MAME 2026-12-19 from a saved state: d4 = 0
+Kojiro_Chase:
 	move.w	#0x3,0x74(a6)	| 01C680
 	move.b	#0x8,0xE5(a6)	| 01C686
 	move.l	#loc_028000,0x80(a6)	| 01C68C
@@ -29055,8 +29083,8 @@ loc_01C680:
 	jsr	(Obj_SnapDirectionH).w	| 01C6A8
 	cmpi.w	#0x50,0xAE(a6)	| 01C6AC
 	bgt.b	loc_01C6C8	| 01C6B2
-	move.l	#loc_01CCD4,(a6)	| 01C6B4
-	move.l	#loc_01C614,0xC(a6)	| 01C6BA
+	move.l	#Kojiro_Slash,(a6)	| 01C6B4
+	move.l	#Kojiro_AfterSlash,0xC(a6)	| 01C6BA
 	bra.b	loc_01C6C8	| 01C6C2
 loc_01C6C4:
 	jsr	(Obj_TurnVertical).w	| 01C6C4
@@ -29068,14 +29096,15 @@ loc_01C6C8:
 	add.l	d1,0x54(a6)	| 01C6D8
 	jsr	(Obj_ClampYToCamera).w	| 01C6DC
 	jsr	(Obj_FaceMoveDirection).w	| 01C6E0
-	bra.w	loc_01BF34	| 01C6E4
-loc_01C6E8:
+	bra.w	Kojiro_FrameAndCollide	| 01C6E4
+| Kojiro_GuardRush [C] Kojiro move: Kojiro_Guard, then runs at player 1 (sub-action 3); if player 1's form has a ranged attack (Obj_TargetFormInfo d2), Kojiro_WaveThenLeap; near: Kojiro_Slash or Kojiro_Stance. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_GuardRush:
 	jsr	(Obj_AimAtP1).w	| 01C6E8
 	move.l	a4,0x90(a6)	| 01C6EC
 	move.w	0xAC(a6),0x84(a6)	| 01C6F0
 	move.l	#loc_01C708,0xC(a6)	| 01C6F6
-	move.l	#loc_01CC8E,(a6)	| 01C6FE
-	bra.w	loc_01BF34	| 01C704
+	move.l	#Kojiro_Guard,(a6)	| 01C6FE
+	bra.w	Kojiro_FrameAndCollide	| 01C704
 loc_01C708:
 	move.w	#0x3,0x74(a6)	| 01C708
 	move.b	#0x8,0xE5(a6)	| 01C70E
@@ -29088,16 +29117,16 @@ loc_01C708:
 	jsr	(Obj_TargetFormInfo).w	| 01C730
 	tst.w	d2	| 01C734
 	beq.w	loc_01C744	| 01C736
-	move.l	#loc_01C7D6,(a6)	| 01C73A
-	bra.w	loc_01BF34	| 01C740
+	move.l	#Kojiro_WaveThenLeap,(a6)	| 01C73A
+	bra.w	Kojiro_FrameAndCollide	| 01C740
 loc_01C744:
 	jsr	(Obj_SnapDirectionH).w	| 01C744
 	cmpi.w	#0x54,0xAE(a6)	| 01C748
 	bgt.b	loc_01C766	| 01C74E
 loc_01C750:
-	move.l	#loc_01CCD4,(a6)	| 01C750
-	move.l	#loc_01C7BA,0xC(a6)	| 01C756
-	bra.w	loc_01BF34	| 01C75E
+	move.l	#Kojiro_Slash,(a6)	| 01C750
+	move.l	#Kojiro_AfterRush,0xC(a6)	| 01C756
+	bra.w	Kojiro_FrameAndCollide	| 01C75E
 loc_01C762:
 	jsr	(Obj_TurnVertical).w	| 01C762
 loc_01C766:
@@ -29110,29 +29139,31 @@ loc_01C766:
 	jsr	(Obj_FaceMoveDirection).w	| 01C77E
 	jsr	(Obj_AimNearestInList).w	| 01C782
 	tst.w	d1	| 01C786
-	bmi.w	loc_01BF34	| 01C788
+	bmi.w	Kojiro_FrameAndCollide	| 01C788
 	move.l	a4,0x90(a6)	| 01C78C
 	jsr	(Obj_TargetInDepth).w	| 01C790
-	bmi.w	loc_01BF34	| 01C794
+	bmi.w	Kojiro_FrameAndCollide	| 01C794
 	jsr	(Obj_FaceTarget).w	| 01C798
 	cmpi.w	#0xB4,0xAE(a6)	| 01C79C
-	bgt.w	loc_01BF34	| 01C7A2
+	bgt.w	Kojiro_FrameAndCollide	| 01C7A2
 	jsr	(Rand_Byte).w	| 01C7A6
 	andi.w	#0x3,d0	| 01C7AA
 	beq.b	loc_01C750	| 01C7AE
-	move.l	#loc_01CD08,(a6)	| 01C7B0
-	bra.w	loc_01CD08	| 01C7B6
-loc_01C7BA:
-	move.l	#loc_01C6E8,(a6)	| 01C7BA
+	move.l	#Kojiro_Stance,(a6)	| 01C7B0
+	bra.w	Kojiro_Stance	| 01C7B6
+| Kojiro_AfterRush [C] Kojiro: rushes again (5 in 8) or Kojiro_Think. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_AfterRush:
+	move.l	#Kojiro_GuardRush,(a6)	| 01C7BA
 	jsr	(Rand_Byte).w	| 01C7C0
 	cmpi.b	#0xA0,d0	| 01C7C4
-	bhi.w	loc_01BF34	| 01C7C8
-	move.l	#loc_01BEA0,(a6)	| 01C7CC
-	bra.w	loc_01BF34	| 01C7D2
-loc_01C7D6:
-	move.l	#loc_01CD54,(a6)	| 01C7D6
+	bhi.w	Kojiro_FrameAndCollide	| 01C7C8
+	move.l	#Kojiro_Think,(a6)	| 01C7CC
+	bra.w	Kojiro_FrameAndCollide	| 01C7D2
+| Kojiro_WaveThenLeap [C] Kojiro: Kojiro_SwordWave, then leaps at player 1 (Kojiro_Jump). Forced in MAME 2026-12-19 from a saved state: d4 = 1, player form with d2 set at $01C734
+Kojiro_WaveThenLeap:
+	move.l	#Kojiro_SwordWave,(a6)	| 01C7D6
 	move.l	#loc_01C7E8,0xC(a6)	| 01C7DC
-	bra.w	loc_01CD54	| 01C7E4
+	bra.w	Kojiro_SwordWave	| 01C7E4
 loc_01C7E8:
 	jsr	(Obj_AimAtP1).w	| 01C7E8
 	move.l	a4,0x90(a6)	| 01C7EC
@@ -29148,30 +29179,31 @@ loc_01C7E8:
 	move.l	d1,0x60(a6)	| 01C80E
 	move.w	#0x8,0x64(a6)	| 01C812
 	move.l	#loc_009000,0x6A(a6)	| 01C818
-	move.l	#loc_01CB8C,(a6)	| 01C820
-	move.l	#loc_01BEA0,0xC(a6)	| 01C826
-	bra.w	loc_01BF34	| 01C82E
-loc_01C832:
+	move.l	#Kojiro_Jump,(a6)	| 01C820
+	move.l	#Kojiro_Think,0xC(a6)	| 01C826
+	bra.w	Kojiro_FrameAndCollide	| 01C82E
+| Kojiro_AlignThenSlash [C] Kojiro move: Kojiro_AlignDepth; within $5A: guard, slash, jump away; farther: Kojiro_SwordWave. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_AlignThenSlash:
 	move.w	#0x2,0x74(a6)	| 01C832
 	move.b	#0x0,0xE5(a6)	| 01C838
 	move.l	#0x24000,0x80(a6)	| 01C83E
-	move.l	#loc_01CDA6,(a6)	| 01C846
+	move.l	#Kojiro_AlignDepth,(a6)	| 01C846
 	move.l	#loc_01C858,0xC(a6)	| 01C84C
-	bra.w	loc_01CDA6	| 01C854
+	bra.w	Kojiro_AlignDepth	| 01C854
 loc_01C858:
 	cmpi.w	#0x5A,0xAE(a6)	| 01C858
 	bgt.b	loc_01C872	| 01C85E
-	move.l	#loc_01CC8E,(a6)	| 01C860
+	move.l	#Kojiro_Guard,(a6)	| 01C860
 	move.l	#loc_01C884,0xC(a6)	| 01C866
-	bra.w	loc_01CC8E	| 01C86E
+	bra.w	Kojiro_Guard	| 01C86E
 loc_01C872:
-	move.l	#loc_01CD54,(a6)	| 01C872
+	move.l	#Kojiro_SwordWave,(a6)	| 01C872
 	move.l	#loc_01C8E6,0xC(a6)	| 01C878
-	bra.w	loc_01CD54	| 01C880
+	bra.w	Kojiro_SwordWave	| 01C880
 loc_01C884:
-	move.l	#loc_01CCD4,(a6)	| 01C884
+	move.l	#Kojiro_Slash,(a6)	| 01C884
 	move.l	#loc_01C896,0xC(a6)	| 01C88A
-	bra.w	loc_01BF34	| 01C892
+	bra.w	Kojiro_FrameAndCollide	| 01C892
 loc_01C896:
 	clr.b	0xE8(a6)	| 01C896
 	jsr	(Obj_AimAtP1).w	| 01C89A
@@ -29186,31 +29218,32 @@ loc_01C896:
 	move.l	d1,0x60(a6)	| 01C8C2
 	move.w	#0x9,0x64(a6)	| 01C8C6
 	move.l	#loc_008000,0x6A(a6)	| 01C8CC
-	move.l	#loc_01CB8C,(a6)	| 01C8D4
+	move.l	#Kojiro_Jump,(a6)	| 01C8D4
 	move.l	#loc_01C8E6,0xC(a6)	| 01C8DA
-	bra.w	loc_01BF34	| 01C8E2
+	bra.w	Kojiro_FrameAndCollide	| 01C8E2
 loc_01C8E6:
-	move.l	#loc_01BEA0,(a6)	| 01C8E6
+	move.l	#Kojiro_Think,(a6)	| 01C8E6
 	jsr	(Rand_Byte).w	| 01C8EC
 	andi.w	#0x1F,d0	| 01C8F0
 	cmpi.w	#0x10,d0	| 01C8F4
-	bls.w	loc_01BF34	| 01C8F8
-	move.l	#loc_01C832,(a6)	| 01C8FC
-	bra.w	loc_01BF34	| 01C902
-loc_01C906:
+	bls.w	Kojiro_FrameAndCollide	| 01C8F8
+	move.l	#Kojiro_AlignThenSlash,(a6)	| 01C8FC
+	bra.w	Kojiro_FrameAndCollide	| 01C902
+| Kojiro_AlignThenLeap [C] Kojiro move: Kojiro_AlignDepth; within $5A: Kojiro_SwordWave; farther: jumps toward the centre, then the wave. Forced in MAME 2026-12-19 from a saved state: d4 = 3
+Kojiro_AlignThenLeap:
 	move.w	#0x2,0x74(a6)	| 01C906
 	move.b	#0x0,0xE5(a6)	| 01C90C
 	move.l	#0x24000,0x80(a6)	| 01C912
-	move.l	#loc_01CDA6,(a6)	| 01C91A
+	move.l	#Kojiro_AlignDepth,(a6)	| 01C91A
 	move.l	#loc_01C92C,0xC(a6)	| 01C920
-	bra.w	loc_01CDA6	| 01C928
+	bra.w	Kojiro_AlignDepth	| 01C928
 loc_01C92C:
 	cmpi.w	#0x5A,0xAE(a6)	| 01C92C
 	bgt.b	loc_01C946	| 01C932
 loc_01C934:
-	move.l	#loc_01CD54,(a6)	| 01C934
+	move.l	#Kojiro_SwordWave,(a6)	| 01C934
 	move.l	#loc_01C992,0xC(a6)	| 01C93A
-	bra.w	loc_01CD54	| 01C942
+	bra.w	Kojiro_SwordWave	| 01C942
 loc_01C946:
 	jsr	(Obj_AimAtP1).w	| 01C946
 	move.l	a4,0x90(a6)	| 01C94A
@@ -29224,13 +29257,14 @@ loc_01C946:
 	move.l	d1,0x60(a6)	| 01C96E
 	move.w	#0x9,0x64(a6)	| 01C972
 	move.l	#loc_009000,0x6A(a6)	| 01C978
-	move.l	#loc_01CB8C,(a6)	| 01C980
+	move.l	#Kojiro_Jump,(a6)	| 01C980
 	move.l	#loc_01C934,0xC(a6)	| 01C986
-	bra.w	loc_01BF34	| 01C98E
+	bra.w	Kojiro_FrameAndCollide	| 01C98E
 loc_01C992:
-	move.l	#loc_01BEA0,(a6)	| 01C992
-	bra.w	loc_01BF34	| 01C998
-loc_01C99C:
+	move.l	#Kojiro_Think,(a6)	| 01C992
+	bra.w	Kojiro_FrameAndCollide	| 01C998
+| Kojiro_LeapAtP1 [C] Kojiro move: leaps at player 1 (Kojiro_Jump, speed 2.5); then if player 1's form is 4, approach and slash, else align and Kojiro_SwordWave. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_LeapAtP1:
 	jsr	(Obj_AimAtP1).w	| 01C99C
 	move.l	a4,0x90(a6)	| 01C9A0
 	move.w	0xAC(a6),d0	| 01C9A4
@@ -29241,9 +29275,9 @@ loc_01C99C:
 	move.l	d1,0x60(a6)	| 01C9BC
 	move.w	#0x8,0x64(a6)	| 01C9C0
 	move.l	#loc_009800,0x6A(a6)	| 01C9C6
-	move.l	#loc_01CB8C,(a6)	| 01C9CE
+	move.l	#Kojiro_Jump,(a6)	| 01C9CE
 	move.l	#loc_01C9E0,0xC(a6)	| 01C9D4
-	bra.w	loc_01BF34	| 01C9DC
+	bra.w	Kojiro_FrameAndCollide	| 01C9DC
 loc_01C9E0:
 	jsr	(Obj_AimAtP1).w	| 01C9E0
 	move.l	a4,0x90(a6)	| 01C9E4
@@ -29260,7 +29294,7 @@ loc_01C9FA:
 	jsr	(Obj_SnapDirectionH).w	| 01CA0E
 	cmpi.w	#0x50,0xAE(a6)	| 01CA12
 	bgt.b	loc_01CA2E	| 01CA18
-	move.l	#loc_01CC8E,(a6)	| 01CA1A
+	move.l	#Kojiro_Guard,(a6)	| 01CA1A
 	move.l	#loc_01CA4E,0xC(a6)	| 01CA20
 	bra.b	loc_01CA2E	| 01CA28
 loc_01CA2A:
@@ -29273,23 +29307,24 @@ loc_01CA2E:
 	add.l	d1,0x54(a6)	| 01CA3E
 	jsr	(Obj_ClampYToCamera).w	| 01CA42
 	jsr	(Obj_FaceMoveDirection).w	| 01CA46
-	bra.w	loc_01BF34	| 01CA4A
+	bra.w	Kojiro_FrameAndCollide	| 01CA4A
 loc_01CA4E:
-	move.l	#loc_01CCD4,(a6)	| 01CA4E
+	move.l	#Kojiro_Slash,(a6)	| 01CA4E
 	move.l	#loc_01CA84,0xC(a6)	| 01CA54
-	bra.w	loc_01BF34	| 01CA5C
+	bra.w	Kojiro_FrameAndCollide	| 01CA5C
 loc_01CA60:
-	move.l	#loc_01CDA6,(a6)	| 01CA60
+	move.l	#Kojiro_AlignDepth,(a6)	| 01CA60
 	move.l	#loc_01CA72,0xC(a6)	| 01CA66
-	bra.w	loc_01CDA6	| 01CA6E
+	bra.w	Kojiro_AlignDepth	| 01CA6E
 loc_01CA72:
-	move.l	#loc_01CD54,(a6)	| 01CA72
+	move.l	#Kojiro_SwordWave,(a6)	| 01CA72
 	move.l	#loc_01CA84,0xC(a6)	| 01CA78
-	bra.w	loc_01CD54	| 01CA80
+	bra.w	Kojiro_SwordWave	| 01CA80
 loc_01CA84:
-	move.l	#loc_01BEA0,(a6)	| 01CA84
-	bra.w	loc_01BF34	| 01CA8A
-loc_01CA8E:
+	move.l	#Kojiro_Think,(a6)	| 01CA84
+	bra.w	Kojiro_FrameAndCollide	| 01CA8A
+| Kojiro_JumpSlash [C] Kojiro move: sub-actions 7, 8, jumps at player 1, slashes in the air (sub-action $0A, sound $1D) when level with him, lands (sub-action 9); repeats while player 1 is in the air. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_JumpSlash:
 	move.b	#0x0,0xE5(a6)	| 01CA8E
 	jsr	(Obj_AimAtP1).w	| 01CA94
 	move.l	a4,0x90(a6)	| 01CA98
@@ -29307,7 +29342,7 @@ loc_01CA8E:
 	move.l	#loc_01CADA,(a6)	| 01CAD4
 loc_01CADA:
 	tst.b	0x79(a6)	| 01CADA
-	bpl.w	loc_01BF34	| 01CADE
+	bpl.w	Kojiro_FrameAndCollide	| 01CADE
 	move.w	#0x8,0x74(a6)	| 01CAE2
 	move.l	#loc_01CAEE,(a6)	| 01CAE8
 loc_01CAEE:
@@ -29328,35 +29363,36 @@ loc_01CB1A:
 	add.l	d0,0x54(a6)	| 01CB26
 	jsr	(Obj_ClampYToCamera).w	| 01CB2A
 	jsr	(Obj_ApplyGravity).w	| 01CB2E
-	bne.w	loc_01BF34	| 01CB32
+	bne.w	Kojiro_FrameAndCollide	| 01CB32
 	move.b	#0x0,0xE5(a6)	| 01CB36
 	move.w	#0x9,0x74(a6)	| 01CB3C
 	move.l	#loc_01CB48,(a6)	| 01CB42
 loc_01CB48:
 	tst.b	0x79(a6)	| 01CB48
-	bpl.w	loc_01BF34	| 01CB4C
+	bpl.w	Kojiro_FrameAndCollide	| 01CB4C
 	jsr	(Obj_AimAtP1).w	| 01CB50
 	move.l	a4,0x90(a6)	| 01CB54
 	tst.w	0x24(a4)	| 01CB58
 	beq.b	loc_01CB82	| 01CB5C
-	move.l	#loc_01CA8E,(a6)	| 01CB5E
+	move.l	#Kojiro_JumpSlash,(a6)	| 01CB5E
 	jsr	(Rand_Byte).w	| 01CB64
 	andi.w	#0x3,d0	| 01CB68
-	bne.w	loc_01BF34	| 01CB6C
-	move.l	#loc_01CD54,(a6)	| 01CB70
+	bne.w	Kojiro_FrameAndCollide	| 01CB6C
+	move.l	#Kojiro_SwordWave,(a6)	| 01CB70
 	move.l	#loc_01CB82,0xC(a6)	| 01CB76
-	bra.w	loc_01CD54	| 01CB7E
+	bra.w	Kojiro_SwordWave	| 01CB7E
 loc_01CB82:
-	move.l	#loc_01BEA0,(a6)	| 01CB82
-	bra.w	loc_01BF34	| 01CB88
-loc_01CB8C:
+	move.l	#Kojiro_Think,(a6)	| 01CB82
+	bra.w	Kojiro_FrameAndCollide	| 01CB88
+| Kojiro_Jump [C] Kojiro: crouch (7), jump (8, $13 when level with a target), land (9), then +$0C. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_Jump:
 	move.w	#0x7,0x74(a6)	| 01CB8C
 	move.b	#0x0,0xE5(a6)	| 01CB92
 	clr.b	0x79(a6)	| 01CB98
 	move.l	#loc_01CBA2,(a6)	| 01CB9C
 loc_01CBA2:
 	tst.b	0x79(a6)	| 01CBA2
-	bpl.w	loc_01BF34	| 01CBA6
+	bpl.w	Kojiro_FrameAndCollide	| 01CBA6
 	move.w	#0x8,0x74(a6)	| 01CBAA
 	move.l	#loc_01CBB6,(a6)	| 01CBB0
 loc_01CBB6:
@@ -29379,22 +29415,23 @@ loc_01CBE2:
 	sub.w	d0,0x50(a6)	| 01CBEC
 loc_01CBF0:
 	jsr	(Obj_ApplyGravity).w	| 01CBF0
-	bne.w	loc_01BF34	| 01CBF4
+	bne.w	Kojiro_FrameAndCollide	| 01CBF4
 	move.w	#0x9,0x74(a6)	| 01CBF8
 	move.l	#loc_01CC04,(a6)	| 01CBFE
 loc_01CC04:
 	tst.b	0x79(a6)	| 01CC04
-	bpl.w	loc_01BF34	| 01CC08
+	bpl.w	Kojiro_FrameAndCollide	| 01CC08
 	move.l	0xC(a6),(a6)	| 01CC0C
-	bra.w	loc_01BF34	| 01CC10
-loc_01CC14:
+	bra.w	Kojiro_FrameAndCollide	| 01CC10
+| Kojiro_JumpAwayArc [C] Kojiro: jump of Kojiro_JumpAway, turning back at the screen edges, then +$0C. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_JumpAwayArc:
 	move.w	#0x7,0x74(a6)	| 01CC14
 	move.b	#0x0,0xE5(a6)	| 01CC1A
 	clr.b	0x79(a6)	| 01CC20
 	move.l	#loc_01CC2A,(a6)	| 01CC24
 loc_01CC2A:
 	tst.b	0x79(a6)	| 01CC2A
-	bpl.w	loc_01BF34	| 01CC2E
+	bpl.w	Kojiro_FrameAndCollide	| 01CC2E
 	move.w	#0x8,0x74(a6)	| 01CC32
 	move.l	#loc_01CC3E,(a6)	| 01CC38
 loc_01CC3E:
@@ -29413,15 +29450,16 @@ loc_01CC62:
 	move.l	0x5C(a6),d0	| 01CC62
 	add.l	d0,0x50(a6)	| 01CC66
 	jsr	(Obj_ApplyGravity).w	| 01CC6A
-	bne.w	loc_01BF5A	| 01CC6E
+	bne.w	Kojiro_FrameNoCollide	| 01CC6E
 	move.w	#0x9,0x74(a6)	| 01CC72
 	move.l	#loc_01CC7E,(a6)	| 01CC78
 loc_01CC7E:
 	tst.b	0x79(a6)	| 01CC7E
-	bpl.w	loc_01BF5A	| 01CC82
+	bpl.w	Kojiro_FrameNoCollide	| 01CC82
 	move.l	0xC(a6),(a6)	| 01CC86
-	bra.w	loc_01BF5A	| 01CC8A
-loc_01CC8E:
+	bra.w	Kojiro_FrameNoCollide	| 01CC8A
+| Kojiro_Guard [C] Kojiro: sub-action 4 (sword raised) facing the target until the animation ends, then +$0C. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_Guard:
 	move.w	#0x4,0x74(a6)	| 01CC8E
 	move.b	#0x8,0xE5(a6)	| 01CC94
 	clr.l	0x5C(a6)	| 01CC9A
@@ -29437,10 +29475,11 @@ loc_01CCAC:
 	jsr	(Obj_FaceTarget).w	| 01CCBC
 	jsr	(Obj_ClampYToCamera).w	| 01CCC0
 	tst.b	0x79(a6)	| 01CCC4
-	bpl.w	loc_01BF34	| 01CCC8
+	bpl.w	Kojiro_FrameAndCollide	| 01CCC8
 	move.l	0xC(a6),(a6)	| 01CCCC
-	bra.w	loc_01BF34	| 01CCD0
-loc_01CCD4:
+	bra.w	Kojiro_FrameAndCollide	| 01CCD0
+| Kojiro_Slash [C] Kojiro: sub-action 5, dashing slash at speed 1.5 (sound $1D), then +$0C. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_Slash:
 	move.w	#0x5,0x74(a6)	| 01CCD4
 	move.b	#0x8,0xE5(a6)	| 01CCDA
 	move.w	0xAC(a6),0x84(a6)	| 01CCE0
@@ -29452,7 +29491,8 @@ loc_01CCD4:
 	move.w	#0x1D,d0	| 01CCFE
 	jsr	(Sound_PlayPanned).w	| 01CD02
 	bra.b	loc_01CCA2	| 01CD06
-loc_01CD08:
+| Kojiro_Stance [C] Kojiro: sub-action $12, faces the target 30-93 frames, then Kojiro_Think. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_Stance:
 	move.w	#0x12,0x74(a6)	| 01CD08
 	move.b	#0x8,0xE5(a6)	| 01CD0E
 	jsr	(Obj_AimAtTarget).w	| 01CD14
@@ -29468,11 +29508,12 @@ loc_01CD38:
 	tst.b	0x79(a6)	| 01CD3C
 	bmi.b	loc_01CD4A	| 01CD40
 	subq.w	#0x1,0xB2(a6)	| 01CD42
-	bpl.w	loc_01BF34	| 01CD46
+	bpl.w	Kojiro_FrameAndCollide	| 01CD46
 loc_01CD4A:
-	move.l	#loc_01BEA0,(a6)	| 01CD4A
-	bra.w	loc_01BF34	| 01CD50
-loc_01CD54:
+	move.l	#Kojiro_Think,(a6)	| 01CD4A
+	bra.w	Kojiro_FrameAndCollide	| 01CD50
+| Kojiro_SwordWave [C] Kojiro: sub-action 6; at the animation's flag, spawns a sword wave (KojiroWave_Start, sound $1AB6), then +$0C. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_SwordWave:
 	jsr	(Obj_FaceTarget).w	| 01CD54
 	move.b	#0x8,0xE5(a6)	| 01CD58
 	move.w	#0x6,0x74(a6)	| 01CD5E
@@ -29484,17 +29525,18 @@ loc_01CD76:
 	bclr.b	#0x3,0x79(a6)	| 01CD76
 	beq.b	loc_01CD96	| 01CD7C
 	move.w	#0x3000,d0	| 01CD7E
-	lea.l	(loc_01CDFA,pc),a0	| 01CD82
+	lea.l	(KojiroWave_Start,pc),a0	| 01CD82
 	jsr	(Task_Spawn).w	| 01CD86
 	move.l	a6,0x94(a1)	| 01CD8A
 	move.w	#0x1AB6,d0	| 01CD8E
 	jsr	(Sound_Queue).w	| 01CD92
 loc_01CD96:
 	tst.b	0x79(a6)	| 01CD96
-	bpl.w	loc_01BF34	| 01CD9A
+	bpl.w	Kojiro_FrameAndCollide	| 01CD9A
 	move.l	0xC(a6),(a6)	| 01CD9E
-	bra.w	loc_01BF34	| 01CDA2
-loc_01CDA6:
+	bra.w	Kojiro_FrameAndCollide	| 01CDA2
+| Kojiro_AlignDepth [C] Kojiro: moves until level with player 1 in depth (Obj_TargetInDepth), then +$0C. Executed in coverage/bot_area1_s3 (MAME trace)
+Kojiro_AlignDepth:
 	jsr	(Obj_AimAtP1).w	| 01CDA6
 	move.l	a4,0x90(a6)	| 01CDAA
 	move.w	0xAC(a6),0x84(a6)	| 01CDAE
@@ -29502,7 +29544,7 @@ loc_01CDA6:
 	bmi.b	loc_01CDC2	| 01CDB8
 loc_01CDBA:
 	move.l	0xC(a6),(a6)	| 01CDBA
-	bra.w	loc_01BF34	| 01CDBE
+	bra.w	Kojiro_FrameAndCollide	| 01CDBE
 loc_01CDC2:
 	jsr	(Obj_TurnVertical).w	| 01CDC2
 	jsr	(Obj_SpeedVector).w	| 01CDC6
@@ -29514,12 +29556,13 @@ loc_01CDC2:
 	jsr	(Obj_FaceMoveDirection).w	| 01CDDE
 	jsr	(Obj_AimNearestInList).w	| 01CDE2
 	tst.w	d1	| 01CDE6
-	bmi.w	loc_01BF34	| 01CDE8
+	bmi.w	Kojiro_FrameAndCollide	| 01CDE8
 	move.l	a4,0x90(a6)	| 01CDEC
 	jsr	(Obj_TargetInDepth).w	| 01CDF0
-	bmi.w	loc_01BF34	| 01CDF4
+	bmi.w	Kojiro_FrameAndCollide	| 01CDF4
 	bra.b	loc_01CDBA	| 01CDF8
-loc_01CDFA:
+| KojiroWave_Start [C] Kojiro's sword wave: code $06 sub-action $14, flies at 6 px/frame until off screen; hit routine KojiroWave_OnHit. Executed in coverage/bot_area1_s3 (MAME trace)
+KojiroWave_Start:
 	move.w	#0x6,0x72(a6)	| 01CDFA
 	move.w	#0x14,0x74(a6)	| 01CE00
 	move.b	#0x2,0x1E(a6)	| 01CE06
@@ -29530,7 +29573,7 @@ loc_01CDFA:
 	move.b	#0x9,0xE5(a6)	| 01CE24
 	move.b	#0x9,0xE6(a6)	| 01CE2A
 	moveq	#0x6,d0	| 01CE30
-	move.l	#loc_01CE88,0xEA(a6)	| 01CE32
+	move.l	#KojiroWave_OnHit,0xEA(a6)	| 01CE32
 	move.b	0x22(a4),0x22(a6)	| 01CE3A
 	beq.b	loc_01CE44	| 01CE40
 	moveq	#-0x6,d0	| 01CE42
@@ -29552,7 +29595,8 @@ loc_01CE5C:
 	move.w	0x54(a6),0xA(a6)	| 01CE7A
 	jsr	(Collide_AddToListA).w	| 01CE80
 	jmp	(DrawList_Add).w	| 01CE84
-loc_01CE88:
+| KojiroWave_OnHit [C] Kojiro's sword wave when hit: shrinks away (if +$E8 bit 7) or vanishes. Executed in coverage/bot_area1_s3 (MAME trace)
+KojiroWave_OnHit:
 	move.l	#loc_01CE98,(a6)	| 01CE88
 	tst.b	0xE8(a6)	| 01CE8E
 	bmi.b	loc_01CE98	| 01CE92
@@ -29569,7 +29613,8 @@ loc_01CEA6:
 	jsr	(Obj_UpdateScreenPos).w	| 01CEB2
 	move.w	0x54(a6),0xA(a6)	| 01CEB6
 	jmp	(DrawList_Add).w	| 01CEBC
-loc_01CEC0:
+| KojiroMount_Start [C] Kojiro's mount (code $00 sub-action $0A): follows him ($30 left, $26 lower) during the intro, then flies off and shrinks away. Executed in coverage/bot_area1_s3 (MAME trace)
+KojiroMount_Start:
 	move.w	#0x0,0x72(a6)	| 01CEC0
 	move.w	#0xA,0x74(a6)	| 01CEC6
 	move.b	#0x0,0x1E(a6)	| 01CECC

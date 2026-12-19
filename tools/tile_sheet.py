@@ -2,6 +2,9 @@
 """Sheets of the C ROM sprite tiles, marking the tiles a set of MAME runs sent to the display.
 
 Usage: tile_sheet.py OUT_PREFIX TILELOG [TILELOG ...]
+       tile_sheet.py OUT_PREFIX --unreached LABELS_CSV [TILELOG ...]
+  (--unreached: every tile is taken as logged except those of LABELS_CSV, first column, e.g.
+  docs/unreached/unreached_labels.csv: updates the sheets from new runs without the old tile logs)
   ROMs from roms/mvs/040-c1.c1 .. c4.c4. Writes:
     OUT_PREFIX_unreached.png  only the tiles never logged, in ROM order, 32 tiles per row; every row
                               starts with a 4-pixel strip whose colour cycles every 8 rows; the tile
@@ -58,6 +61,11 @@ def main():
                                 open(pair[1], 'rb').read()[start:start + length]))
     tiles = np.concatenate(parts)
     seen = set()
+    n = len(tiles)
+    if logs and logs[0] == '--unreached':
+        keep = {int(r[0], 16) for r in list(csv.reader(open(logs[1])))[1:]}
+        seen = set(range(n)) - keep
+        logs = logs[2:]
     for log in logs:
         for line in open(log):
             seen.add(int(line.split(',')[0], 16))

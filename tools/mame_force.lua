@@ -1,7 +1,8 @@
--- Force a code path and confirm it ran, from a saved state (owner method, 2026-12-19: poke, do not grind).
--- SAVE=1: plays the area 4 area-select route to frame SAVEAT and saves state "pre". Else: loads "pre",
--- applies the debugger commands FORCE ("||"-separated), logs the breakpoints WATCH (hex list); slash bot, invincible.
+-- Force a code path and confirm it ran, from a saved state (owner method, 2026-12-19: poke, do not grind). Needs -debug -debugger none.
+-- SAVE=1: play the area select route to frame SAVEAT and save state "pre". Else: load "pre",
+-- apply debugger commands FORCE ("||"-separated), log breakpoints WATCH (hex list), slash bot, invincible.
 local scr = manager.machine.screens[":screen"]
+dofile((debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "") .. "mame_tiles.lua")   -- TILELOG
 local sp = manager.machine.devices[":maincpu"].spaces["program"]
 local dbg = manager.machine.debugger
 local fields = {}
@@ -10,7 +11,11 @@ local OUT = os.getenv("OUT") or "."
 local LAST = tonumber(os.getenv("LAST") or "3000")
 local SAVE = os.getenv("SAVE")
 local SAVEAT = tonumber(os.getenv("SAVEAT") or "25150")
-local sched = {[1900]={"Coin 1"},[2560]={"1 Player Start"},[5360]={"P1 Up"},[5390]={"P1 Up"},[5420]={"P1 Up"},[5450]={"P1 A"}}
+local sched = {[1900]={"Coin 1"},[2560]={"1 Player Start"},[5450]={"P1 A"}}
+local UPS = tonumber(os.getenv("UPS") or "3")
+for i = 1, UPS do sched[5330 + 30 * i - 60 + 30] = {"P1 Up"} end
+local SAVEON = os.getenv("SAVEON")
+local saved_at = nil
 local held, until_, n = {}, 0, 0
 local started = false
 local seen, nlog = {}, 0
@@ -22,16 +27,25 @@ emu.register_frame_done(function()
     if sched[n] then held = {}; for _, k in ipairs(sched[n]) do held[#held+1] = fields[k] end; until_ = n + 4 end
     if n < until_ then for _, f in ipairs(held) do f:set_value(1) end end
     if n == 2470 then sp:write_u8(0x100001, 0x10) end
+    if os.getenv("SCRIPTPTR") and n == tonumber(os.getenv("SCRIPTAT") or "6500") then sp:write_u32(0x100B44, tonumber(os.getenv("SCRIPTPTR"), 16)) end
+    if os.getenv("WAVEPOKE") and n >= tonumber(os.getenv("SCRIPTAT") or "6500") and n < tonumber(os.getenv("SCRIPTAT") or "6500") + 600 then sp:write_u16(0x100B4A, tonumber(os.getenv("WAVEPOKE"))) end
     if n > 6000 then sp:write_u8(0x102CF3, 6)
       if (n // 90) % 8 < 6 then fields["P1 Right"]:set_value(1) elseif (n // 90) % 8 == 6 then fields["P1 Left"]:set_value(1) end
       if n % 10 < 3 then fields["P1 A"]:set_value(1) end
       if n % 150 < 4 then fields["P1 B"]:set_value(1) end
     end
-    if n == SAVEAT then manager.machine:save("pre") end
-    if n == SAVEAT + 5 then manager.machine:exit() end
+    if n == 10 and SAVEON then dbg:command("bpset " .. SAVEON .. ",1,{printf \"SAVEON\";g}"); dbg:command("go") end
+    if SAVEON and not saved_at then
+      local cl = dbg.consolelog
+      for i = nlog + 1, #cl do if cl[i]:match("^SAVEON") then saved_at = n end end
+      nlog = #cl
+      if saved_at then manager.machine:save(os.getenv("STNAME") or "pre"); print("saved at " .. n) end
+    end
+    if (not SAVEON) and n == SAVEAT then manager.machine:save(os.getenv("STNAME") or "pre") end
+    if (saved_at and n == saved_at + 5) or ((not SAVEON) and n == SAVEAT + 5) or n >= LAST then manager.machine:exit() end
     return
   end
-  if n == 2 then manager.machine:load("pre") return end
+  if n == 2 then manager.machine:load(os.getenv("STNAME") or "pre") return end
   if n == 4 and not started then
     started = true
     for c in (os.getenv("FORCE") or ""):gmatch("[^|]+") do dbg:command(c) end
