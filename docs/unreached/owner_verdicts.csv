@@ -1,12 +1,12 @@
 date,page (sheet of 2026-12-14 10:30),group,owner_words,status
 2026-12-14,1,BG:27,"Not background of level 2 ?",open: area 2 loads $26 beside it but not $27 (replay of the no-death run to segment 300)
 2026-12-14,1,BG:51,"no idea",see the row below
-2026-12-14,2,19:05,"Probably, let the dragon attack long enough to see all the animations",reached 2026-12-19: Dragon_Leap (sub-action 5) forced in MAME (+$B6 = 4 from a saved state); all 38 tiles logged
+2026-12-14,2,19:05,"Probably, let the dragon attack long enough to see all the animations",reached 2026-12-19 without forcing: a varied-bot dragon fight (seed 2) chose Dragon_Leap (sub-action 5); all 38 tiles logged
 2026-12-14,2,19:03,"let the dragon attack long enough, maybe in highest difficulty",dead code (2026-12-19): in the dragon's code only Dragon_UnusedPose3 ($01F104) sets sub-action 3, and nothing reaches it
 2026-12-14,2,04:10,"pretty sure it is unused, looks like a B button attach dismissed",unused (owner)
 2026-12-14,3,19:0B,"let the dragon attach in highest difficulty",dead code (2026-12-19): in the dragon's code only Dragon_UnusedRoar ($01EFCA) sets sub-action $0B, and nothing reaches it
 2026-12-14,4,08:16,"It's a regular attack, player on soil blocking ennemy sword with his own swordsword",used in play (owner): sword clash on the ground
-2026-12-14,5,19:10,"same, let the dragon unroll all its attacks",reached 2026-12-19: the three air hit reactions (sub-action $10) forced in MAME (+$B0 and height at $01E1A2); all 9 tiles logged
+2026-12-14,5,19:10,"same, let the dragon unroll all its attacks",reached only in forced runs (docs/unreached/forced_only.csv), 2026-12-19: the three air hit reactions (sub-action $10) forced in MAME (+$B0 and height at $01E1A2); all 9 tiles logged
 2026-12-14,6,16:18,"regular attack while jumping ?",used in play? (owner): jump attack in the Crow Tengu God form
 2026-12-14,6,19:14,"death of the dragon",used in play (owner): dragon death; to run (kill it in other ways)
 2026-12-14,7,16:1F,"regular hit",used in play (owner)
