@@ -30475,6 +30475,8 @@ sub_01DE24:
 loc_01DE30:
 	moveq	#0x1,d0	| 01DE30
 	rts	| 01DE32
+| Unused_ScreenColumnFlags [I] Dead code: sets +$B7 bit 1, then bit 0 once Obj_ScreenColumn gives 2; no pointer, branch, table or fall-through reaches it (ROM searched for its address, 2026-12-19); same code as Dragon_UnusedScreenFlags
+Unused_ScreenColumnFlags:
 	jsr	(Obj_ScreenColumn).w	| 01DE34
 	cmpi.w	#0x2,d1	| 01DE38
 	beq.w	loc_01DE60	| 01DE3C
@@ -30489,6 +30491,8 @@ loc_01DE60:
 	rts	| 01DE60
 dat_01DE62:
 	dc.b	0x00,0x01,0xDE,0x66,0x00,0x00,0x00,0x00,0x00,0x0C,0x00,0x00,0x00,0x00,0xFF,0xFF
+| Dragon_SetDefaults [C] Area 4 dragon boss (code $19): +$72 = $19, hit routine +$EA = Dragon_OnHit, state script runner +$0C = Dragon_NextState, drawn by Obj_Draw, then Dragon_Start (MAME object dump, 2026-12-15)
+Dragon_SetDefaults:
 	move.w	#0x19,0x72(a6)	| 01DE72
 	move.l	#Dragon_OnHit,0xEA(a6)	| 01DE78
 	move.b	#0x0,0xE5(a6)	| 01DE80
@@ -30501,12 +30505,12 @@ dat_01DE62:
 	move.b	#0x20,0xE4(a6)	| 01DEAE
 	move.l	#Dragon_Start,(a6)	| 01DEB4
 	bra.w	Dragon_Start	| 01DEBA
-| Dragon_NextState [C] Dragon: Obj_NextState then jumps to the new state routine Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_NextState [C] Dragon: Obj_NextState then jumps to the new state routine. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_NextState:
 	jsr	(Obj_NextState).w	| 01DEBE
 	movea.l	(a6),a0	| 01DEC2
 	jmp	(a0)	| 01DEC4
-| Dragon_PickScript [I] Dragon: state script +$F2 from Dragon_ScriptTable by +$B6 (random 0-7 after Dragon_Descend, else set by Dragon_Idle), script index 8
+| Dragon_PickScript [C] Dragon: state script +$F2 from Dragon_ScriptTable by +$B6 (random 0-7 after Dragon_Descend, else set by Dragon_Idle), script index 8. Seen in MAME 2026-12-19 (debugger breakpoint, fight from a saved state).
 Dragon_PickScript:
 	moveq	#0x0,d4	| 01DEC6
 	move.b	0xB6(a6),d4	| 01DEC8
@@ -30597,6 +30601,8 @@ loc_01E0D4:
 	jsr	(Obj_UpdateScreenPos).w	| 01E0E0
 	move.w	0x54(a6),0xA(a6)	| 01E0E4
 	jmp	(DrawList_Add).w	| 01E0EA
+| Dragon_UnusedFrameCollide [I] Dead code: Dragon_FrameAndCollide without the +$0A copy; nothing reaches it (ROM searched, 2026-12-19)
+Dragon_UnusedFrameCollide:
 	jsr	(Anim_SetAction).w	| 01E0EE
 	jsr	(Obj_SetShrink).w	| 01E0F2
 	jsr	(Anim_FrameOfAction).w	| 01E0F6
@@ -30605,13 +30611,15 @@ loc_01E0D4:
 	jsr	(Collide_AddToListB).w	| 01E102
 	jsr	(Collide_AddToListA).w	| 01E106
 	jmp	(DrawList_Add).w	| 01E10A
+| Dragon_UnusedFrame [I] Dead code: Dragon_FrameNoCollide without the +$0A copy; nothing reaches it (ROM searched, 2026-12-19)
+Dragon_UnusedFrame:
 	jsr	(Anim_SetAction).w	| 01E10E
 	jsr	(Obj_SetShrink).w	| 01E112
 	jsr	(Anim_FrameOfAction).w	| 01E116
 	move.l	a0,0x3C(a6)	| 01E11A
 	jsr	(Obj_UpdateScreenPos).w	| 01E11E
 	jmp	(DrawList_Add).w	| 01E122
-| Dragon_OnHit [C] Dragon hit routine (+$EA; MAME object dump, 2026-12-15): side of the hit from the attacker's facing, kills the part when the dragon dies Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_OnHit [C] Dragon hit routine (+$EA; MAME object dump, 2026-12-15): side of the hit from the attacker's facing, kills the part when the dragon dies. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 01E126
 	movea.l	0xA8(a6),a0	| 01E12C
@@ -30656,7 +30664,7 @@ loc_01E1A2:
 	add.w	d0,d0	| 01E1B6
 	movea.l	(a0,d0.w),a0	| 01E1B8
 	jmp	(a0)	| 01E1BC
-| Dragon_HitStop [C] Dragon: frozen and flickering while the attacker's +$7B is negative (hit stop), then jumps to +$A4 Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_HitStop [C] Dragon: frozen and flickering while the attacker's +$7B is negative (hit stop), then jumps to +$A4. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_HitStop:
 	move.l	#loc_01E1C4,(a6)	| 01E1BE
 loc_01E1C4:
@@ -30668,7 +30676,7 @@ loc_01E1C4:
 loc_01E1DA:
 	movea.l	0xA4(a6),a0	| 01E1DA
 	jmp	(a0)	| 01E1DE
-| Dragon_HitAirPush [I] Dragon hit in the air, kind 0: sound $31, sub-action $10, thrown back ($18000) and falls; recovers (sound $2F, sub-action 2) or, at 0 hits left (+$86), dies: Dragon_Retreat, sound $32, Dragon_Smoke, sub-action $15, Dragon_Smoke, scroll lock released
+| Dragon_HitAirPush [C] Dragon hit in the air, kind 0: sound $31, sub-action $10, thrown back ($18000) and falls; recovers (sound $2F, sub-action 2) or, at 0 hits left (+$86), dies: Dragon_Retreat, sound $32, Dragon_Smoke, sub-action $15, Dragon_Smoke, scroll lock released. Forced in MAME 2026-12-19: breakpoint at $01E1A2 sets +$B0 = 0 and the height +$24 on a sword hit, from a saved state; in play it needs another attack type (+$E8 bit 6 clear, while the dragon is off the ground).
 Dragon_HitAirPush:
 	move.w	#0x31,d0	| 01E1E0
 	jsr	(Sound_PlayPanned).w	| 01E1E4
@@ -30728,7 +30736,7 @@ loc_01E2B4:
 loc_01E2C8:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E2C8
 	jmp	(Task_Kill).l	| 01E2CC
-| Dragon_HitAirFall [I] Dragon hit in the air, kind 1 (+$E8 bit 6): sound $31, sub-action $10, falls straight; recovers or Dragon_DropHead
+| Dragon_HitAirFall [C] Dragon hit in the air, kind 1 (+$E8 bit 6): sound $31, sub-action $10, falls straight; recovers or Dragon_DropHead. Forced in MAME 2026-12-19: breakpoint at $01E1A2 sets +$B0 = 1 and the height +$24 on a sword hit, from a saved state; in play a sword hit while the dragon is off the ground (during Dragon_Leap).
 Dragon_HitAirFall:
 	move.w	#0x31,d0	| 01E2D2
 	jsr	(Sound_PlayPanned).w	| 01E2D6
@@ -30757,7 +30765,7 @@ loc_01E332:
 loc_01E33E:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E33E
 	jmp	(Task_Kill).l	| 01E342
-| Dragon_HitAirThrow [I] Dragon hit in the air, kind 2 (attacker +$8E = $FF): sound $31, sub-action $10, thrown back faster ($28000) and falls
+| Dragon_HitAirThrow [C] Dragon hit in the air, kind 2 (attacker +$8E = $FF): sound $31, sub-action $10, thrown back faster ($28000) and falls. Forced in MAME 2026-12-19: breakpoint at $01E1A2 sets +$B0 = 2 and the height +$24 on a sword hit, from a saved state; in play it needs another attack type (attacker +$8E = $FF, while the dragon is off the ground).
 Dragon_HitAirThrow:
 	move.w	#0x31,d0	| 01E348
 	jsr	(Sound_PlayPanned).w	| 01E34C
@@ -30849,7 +30857,7 @@ loc_01E492:
 	add.w	d0,d0	| 01E49E
 	movea.l	(a0,d0.w),a0	| 01E4A0
 	jmp	(a0)	| 01E4A4
-| Dragon_HitGround [I] Dragon hit on the ground, kind 0: sound $31, sub-action 7, flickers 16 frames, then recovers (sound $2F, sub-action 2) or dies
+| Dragon_HitGround [C] Dragon hit on the ground, kind 0: sound $31, sub-action 7, flickers 16 frames, then recovers (sound $2F, sub-action 2) or dies. Forced in MAME 2026-12-19: breakpoint at $01E1A2 sets +$B0 = 0, height 0 on a sword hit, from a saved state; in play it needs another attack type (+$E8 bit 6 clear).
 Dragon_HitGround:
 	move.w	#0x31,d0	| 01E4A6
 	jsr	(Sound_PlayPanned).w	| 01E4AA
@@ -30896,7 +30904,7 @@ loc_01E544:
 loc_01E558:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E558
 	jmp	(Task_Kill).l	| 01E55C
-| Dragon_HitGroundFlash [C] Dragon hit on the ground, kind 1: sound $31, sub-action 8 (white hit flash), Dragon_Retreat, then recovers or Dragon_DropHead; the reaction to every sword hit in MAME Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_HitGroundFlash [C] Dragon hit on the ground, kind 1: sound $31, sub-action 8 (white hit flash), Dragon_Retreat, then recovers or Dragon_DropHead; the reaction to every sword hit in MAME. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_HitGroundFlash:
 	move.w	#0x31,d0	| 01E562
 	jsr	(Sound_PlayPanned).w	| 01E566
@@ -30924,7 +30932,7 @@ loc_01E5B8:
 loc_01E5C4:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E5C4
 	jmp	(Task_Kill).l	| 01E5C8
-| Dragon_HitGroundSlide [I] Dragon hit on the ground, kind 2: sound $31, sub-action 7, pushed back 16 frames
+| Dragon_HitGroundSlide [C] Dragon hit on the ground, kind 2: sound $31, sub-action 7, pushed back 16 frames. Forced in MAME 2026-12-19: breakpoint at $01E1A2 sets +$B0 = 2, height 0 on a sword hit, from a saved state; in play it needs another attack type (attacker +$8E = $FF).
 Dragon_HitGroundSlide:
 	move.w	#0x31,d0	| 01E5CE
 	jsr	(Sound_PlayPanned).w	| 01E5D2
@@ -31013,7 +31021,7 @@ loc_01E70C:
 loc_01E720:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E720
 	jmp	(Task_Kill).l	| 01E724
-| Dragon_Smoke [C] Dragon: code $19 sub-action $0F (puff of smoke) until the animation ends, then jumps to +$A0 Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_Smoke [C] Dragon: code $19 sub-action $0F (puff of smoke) until the animation ends, then jumps to +$A0. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_Smoke:
 	move.w	#0x19,0x72(a6)	| 01E72A
 	move.w	#0xF,0x74(a6)	| 01E730
@@ -31024,7 +31032,7 @@ loc_01E742:
 	bpl.w	Dragon_FrameNoCollide	| 01E746
 	move.l	0xA0(a6),(a6)	| 01E74A
 	bra.w	Dragon_FrameNoCollide	| 01E74E
-| Dragon_Retreat [C] Dragon: walks away from player 1 for up to 120 frames (as Dragon_Walk), faces player 1, then jumps to +$A0 Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_Retreat [C] Dragon: walks away from player 1 for up to 120 frames (as Dragon_Walk), faces player 1, then jumps to +$A0. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_Retreat:
 	move.w	#0x78,0xB0(a6)	| 01E752
 	move.l	#0xFFFE8000,0x5C(a6)	| 01E758
@@ -31054,7 +31062,7 @@ loc_01E7AA:
 	jsr	(Obj_FaceTarget).w	| 01E7B2
 	move.l	0xA0(a6),(a6)	| 01E7B6
 	bra.w	Dragon_FrameNoCollide	| 01E7BA
-| Dragon_DropHead [C] Dragon death: spawns a code $19 part (Dragon_PartPlacement entry 3, DragonHead_Fall), sub-action $11 (body with a dark head), Dragon_Retreat, sound $32, Dragon_Smoke, then wakes the head Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_DropHead [C] Dragon death: spawns a code $19 part (Dragon_PartPlacement entry 3, DragonHead_Fall), sub-action $11 (body with a dark head), Dragon_Retreat, sound $32, Dragon_Smoke, then wakes the head. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_DropHead:
 	lea.l	(DragonHead_Fall,pc),a0	| 01E7BE
 	nop	| 01E7C2
@@ -31084,7 +31092,7 @@ loc_01E824:
 	ori.b	#0x20,0xB7(a0)	| 01E82E
 	move.l	0xA0(a6),(a6)	| 01E834
 	bra.w	Dragon_FrameNoCollide	| 01E838
-| DragonHead_Fall [C] The dragon's falling head: $20 pixels in front at height $40, falls, sub-actions $12 and $13; when woken, sub-action $15 (purple head) for 60 frames, Dragon_Smoke, ends Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| DragonHead_Fall [C] The dragon's falling head: $20 pixels in front at height $40, falls, sub-actions $12 and $13; when woken, sub-action $15 (purple head) for 60 frames, Dragon_Smoke, ends. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 DragonHead_Fall:
 	move.b	#0x2,0x1E(a6)	| 01E83C
 	movea.l	0x94(a6),a0	| 01E842
@@ -31130,28 +31138,28 @@ Dragon_HitGroundTable:
 	dc.l	Dragon_HitGround
 	dc.l	Dragon_HitGroundFlash
 	dc.l	Dragon_HitGroundSlide
-| Dragon_Recover [C] Dragon after a hit: clears +$E8, rearms Dragon_OnHit, script index $0F, back to the state runner +$0C Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_Recover [C] Dragon after a hit: clears +$E8, rearms Dragon_OnHit, script index $0F, back to the state runner +$0C. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_Recover:
 	clr.b	0xE8(a6)	| 01E8F6
 	move.l	#Dragon_OnHit,0xEA(a6)	| 01E8FA
 	move.b	#0xF,0xF9(a6)	| 01E902
 	move.l	0xC(a6),(a6)	| 01E908
 	bra.w	Dragon_FrameAndCollide	| 01E90C
-| Dragon_IgnoreHit [I] Dragon_OnHit when +$E8 bit 7 is clear: resumes the routine saved in +$EA
+| Dragon_IgnoreHit [C] Dragon_OnHit when +$E8 bit 7 is clear: resumes the routine saved in +$EA. Seen in MAME 2026-12-19 (debugger breakpoint, fight from a saved state).
 Dragon_IgnoreHit:
 	clr.b	0xE8(a6)	| 01E910
 	move.l	0xEA(a6),(a6)	| 01E914
 	move.l	#Dragon_OnHit,0xEA(a6)	| 01E918
 	movea.l	(a6),a0	| 01E920
 	jmp	(a0)	| 01E922
-| DragonPart_IgnoreHit [C] Hit routine of the dragon's fire breath: always resumes (the flame cannot be hit) Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| DragonPart_IgnoreHit [C] Hit routine of the dragon's fire breath: always resumes (the flame cannot be hit). Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 DragonPart_IgnoreHit:
 	clr.b	0xE8(a6)	| 01E924
 	move.l	0xEA(a6),(a6)	| 01E928
 	move.l	#DragonPart_IgnoreHit,0xEA(a6)	| 01E92C
 	movea.l	(a6),a0	| 01E934
 	jmp	(a0)	| 01E936
-| Dragon_Start [C] Dragon: spawns its helper task $01EA0A and a part object (code $00) placed by Obj_SetFromTable from Dragon_PartPlacement, then waits for its wave Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_Start [C] Dragon: spawns its helper task $01EA0A and a part object (code $00) placed by Obj_SetFromTable from Dragon_PartPlacement, then waits for its wave. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_Start:
 	lea.l	(DragonPart_Follow,pc),a0	| 01E938
 	nop	| 01E93C
@@ -31166,7 +31174,7 @@ Dragon_Start:
 	move.l	a6,0x94(a1)	| 01E966
 	move.l	a1,0x98(a6)	| 01E96A
 	move.l	#Dragon_WaitWave,(a6)	| 01E96E
-| Dragon_WaitWave [C] Dragon: waits until its wave is current (Obj_IsCurrentWave), then takes a scroll lock and wakes the part Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_WaitWave [C] Dragon: waits until its wave is current (Obj_IsCurrentWave), then takes a scroll lock and wakes the part. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01E974
 	beq.w	loc_01E97E	| 01E978
@@ -31178,7 +31186,7 @@ loc_01E97E:
 	ori.b	#0x20,0xB7(a0)	| 01E98C
 	andi.b	#0xDF,0xB7(a6)	| 01E992
 	move.l	#Dragon_Appear,(a6)	| 01E998
-| Dragon_Appear [C] Dragon: when bit 5 of +$B7 is set, sub-action $16, fade level $3F, loads Dragon_Palette and spawns task $01EA68 Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_Appear [C] Dragon: when bit 5 of +$B7 is set, sub-action $16, fade level $3F, loads Dragon_Palette and spawns task $01EA68. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_Appear:
 	btst.b	#0x5,0xB7(a6)	| 01E99E
 	beq.w	loc_01E0A8	| 01E9A4
@@ -31195,7 +31203,7 @@ Dragon_Appear:
 	jsr	(Task_Spawn).l	| 01E9D2
 	move.l	#loc_008000,0x60(a6)	| 01E9D8
 	move.l	#Dragon_Descend,(a6)	| 01E9E0
-| Dragon_Descend [C] Dragon: rises out of the floor (+$60 added to Y until Y = $C8), then picks a random script (+$B6 = 0-7) Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_Descend [C] Dragon: rises out of the floor (+$60 added to Y until Y = $C8), then picks a random script (+$B6 = 0-7). Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_Descend:
 	move.l	0x60(a6),d0	| 01E9E6
 	add.l	d0,0x54(a6)	| 01E9EA
@@ -31206,7 +31214,7 @@ Dragon_Descend:
 	andi.b	#0x7,d0	| 01E9FE
 	move.b	d0,0xB6(a6)	| 01EA02
 	bra.w	Dragon_PickScript	| 01EA06
-| DragonPart_Follow [C] Task from Dragon_Start for its code $00 part: sits on the dragon (1 lower, 5 higher), waits for bit 5 of +$B7 and its animation end, then wakes the dragon and ends Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| DragonPart_Follow [C] Task from Dragon_Start for its code $00 part: sits on the dragon (1 lower, 5 higher), waits for bit 5 of +$B7 and its animation end, then wakes the dragon and ends. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 DragonPart_Follow:
 	move.b	#0x0,0x1E(a6)	| 01EA0A
 	clr.b	0xB7(a6)	| 01EA10
@@ -31229,7 +31237,7 @@ loc_01EA50:
 	movea.l	0x94(a6),a0	| 01EA58
 	ori.b	#0x20,0xB7(a0)	| 01EA5C
 	jmp	(Task_Kill).l	| 01EA62
-| Dragon_PaletteTask [C] Task from Dragon_Appear: runs $032984 with the list at $01F1A2 each frame, ends at the next state Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_PaletteTask [C] Task from Dragon_Appear: runs $032984 with the list at $01F1A2 each frame, ends at the next state. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_PaletteTask:
 	move.l	#loc_01EA82,0xC(a6)	| 01EA68
 	move.l	#loc_01EA76,(a6)	| 01EA70
@@ -31239,7 +31247,7 @@ loc_01EA76:
 	jmp	(loc_032984).l	| 01EA7C
 loc_01EA82:
 	jmp	(Task_Kill).w	| 01EA82
-| Dragon_Idle [C] Dragon: sub-action 0 for up to 60 frames facing player 1; Obj_TargetFormInfo, else a random 0-2, gives the next script (+$B6) Seen in MAME 2026-12-19 (5 dragon fights from the area select, bots with seeds 1-5).
+| Dragon_Idle [C] Dragon: sub-action 0 for up to 60 frames facing player 1; Obj_TargetFormInfo, else a random 0-2, gives the next script (+$B6). Seen in MAME 2026-12-19 (5 dragon fights from the area select, bots with seeds 1-5).
 Dragon_Idle:
 	move.w	#0x0,0x74(a6)	| 01EA86
 	move.w	#0x3C,0xB0(a6)	| 01EA8C
@@ -31263,7 +31271,7 @@ loc_01EA98:
 loc_01EAD4:
 	move.l	0xC(a6),(a6)	| 01EAD4
 	bra.w	Dragon_FrameAndCollide	| 01EAD8
-| Dragon_Rush [C] Dragon: sub-action 1, dashes at player 1 (speed 6) to the screen edge (X $E8 or $60), then sub-action $0C (sparks at its feet) while it brakes Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_Rush [C] Dragon: sub-action 1, dashes at player 1 (speed 6) to the screen edge (X $E8 or $60), then sub-action $0C (sparks at its feet) while it brakes. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_Rush:
 	move.w	#0x1,0x74(a6)	| 01EADC
 	move.b	#0x1,0xF1(a6)	| 01EAE2
@@ -31341,6 +31349,8 @@ loc_01EBF2:
 	move.b	#0x0,0xF9(a6)	| 01EBFE
 	move.l	0xC(a6),(a6)	| 01EC04
 	bra.w	Dragon_FrameAndCollide	| 01EC08
+| Dragon_UnusedBackAway [I] Dead code: sub-action 1, walks away from player 1 at speed 4 for up to 120 frames; in no routine list of Dragon_ScriptTable, nothing reaches it (ROM searched, 2026-12-19)
+Dragon_UnusedBackAway:
 	move.w	#0x1,0x74(a6)	| 01EC0C
 	move.w	#0x78,0xB0(a6)	| 01EC12
 	move.l	#0x40000,0x5C(a6)	| 01EC18
@@ -31372,7 +31382,7 @@ loc_01EC70:
 	move.b	#0x0,0xF9(a6)	| 01EC7C
 	move.l	0xC(a6),(a6)	| 01EC82
 	bra.w	Dragon_FrameAndCollide	| 01EC86
-| Dragon_Leap [C] Dragon: sub-action 4 (crouch), then 5: leaps at player 1 (speed 3, height speed $10), lands with sub_00251E, sub-action 6 Seen in MAME 2026-12-19 (5 dragon fights from the area select, bots with seeds 1-5).
+| Dragon_Leap [C] Dragon: sub-action 4 (crouch), then 5: leaps at player 1 (speed 3, height speed $10), lands with sub_00251E, sub-action 6. Seen in MAME 2026-12-19 (5 dragon fights from the area select, bots with seeds 1-5).
 Dragon_Leap:
 	move.w	#0x4,0x74(a6)	| 01EC8A
 	andi.b	#0x7F,0x79(a6)	| 01EC90
@@ -31412,6 +31422,8 @@ loc_01ED20:
 	move.b	#0x0,0xF9(a6)	| 01ED28
 	move.l	0xC(a6),(a6)	| 01ED2E
 	bra.w	Dragon_FrameAndCollide	| 01ED32
+| Dragon_UnusedHop [I] Dead code: Dragon_Leap without the move toward player 1 (a hop in place, sub-actions 4-6); nothing reaches it (ROM searched, 2026-12-19)
+Dragon_UnusedHop:
 	move.w	#0x4,0x74(a6)	| 01ED36
 	andi.b	#0x7F,0x79(a6)	| 01ED3C
 	move.l	#loc_01ED48,(a6)	| 01ED42
@@ -31436,7 +31448,7 @@ loc_01ED8E:
 	move.b	#0x0,0xF9(a6)	| 01ED96
 	move.l	0xC(a6),(a6)	| 01ED9C
 	bra.w	Dragon_FrameAndCollide	| 01EDA0
-| Dragon_FireBreath [C] Dragon: sub-action 9, spawns its fire breath (code $06, sub-actions $29-$2B, a flame jet in MAME) $50 pixels in front (DragonFire_Start), waits for it, then Dragon_ChooseByDistance Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_FireBreath [C] Dragon: sub-action 9, spawns its fire breath (code $06, sub-actions $29-$2B, a flame jet in MAME) $50 pixels in front (DragonFire_Start), waits for it, then Dragon_ChooseByDistance. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_FireBreath:
 	clr.b	0x71(a6)	| 01EDA4
 	move.w	#0x9,0x74(a6)	| 01EDA8
@@ -31458,7 +31470,7 @@ Dragon_FireBreath:
 	move.l	a1,0x98(a6)	| 01EDF0
 	andi.b	#0xDF,0xB7(a6)	| 01EDF4
 	move.l	#Dragon_ChooseByDistance,(a6)	| 01EDFA
-| Dragon_ChooseByDistance [C] Dragon: next state 0-3 from the X distance to player 1 (under $40, $60, $80, farther), so the moves change with distance; it was the dragon's routine in the MAME dump (2026-12-15) Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| Dragon_ChooseByDistance [C] Dragon: next state 0-3 from the X distance to player 1 (under $40, $60, $80, farther), so the moves change with distance; it was the dragon's routine in the MAME dump (2026-12-15). Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_ChooseByDistance:
 	btst.b	#0x5,0xB7(a6)	| 01EE00
 	beq.w	Dragon_FrameAndCollide	| 01EE06
@@ -31480,7 +31492,7 @@ Dragon_ChooseByDistance:
 loc_01EE50:
 	move.l	0xC(a6),(a6)	| 01EE50
 	bra.w	Dragon_FrameAndCollide	| 01EE54
-| DragonFire_Start [C] The dragon's fire breath (code $06): hit routine DragonPart_IgnoreHit, effect task $032BD4, sub-action $29, then $2A for 90 frames, $2B, then wakes the dragon and ends Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
+| DragonFire_Start [C] The dragon's fire breath (code $06): hit routine DragonPart_IgnoreHit, effect task $032BD4, sub-action $29, then $2A for 90 frames, $2B, then wakes the dragon and ends. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 DragonFire_Start:
 	move.l	#DragonPart_IgnoreHit,0xEA(a6)	| 01EE58
 	move.b	#0x1,0xE5(a6)	| 01EE60
@@ -31532,7 +31544,7 @@ loc_01EF30:
 	ori.b	#0x20,0xB7(a0)	| 01EF3C
 	clr.l	0x98(a0)	| 01EF42
 	jmp	(Task_Kill).l	| 01EF46
-| Dragon_Claw [C] Dragon: sub-action $0A (claw swipe in the viewer), then the next state from the X distance to player 1, as Dragon_ChooseByDistance Seen in MAME 2026-12-19 (5 dragon fights from the area select, bots with seeds 1-5).
+| Dragon_Claw [C] Dragon: sub-action $0A (claw swipe in the viewer), then the next state from the X distance to player 1, as Dragon_ChooseByDistance. Seen in MAME 2026-12-19 (5 dragon fights from the area select, bots with seeds 1-5).
 Dragon_Claw:
 	clr.b	0x71(a6)	| 01EF4C
 	move.w	#0xA,0x74(a6)	| 01EF50
@@ -31563,6 +31575,8 @@ loc_01EF74:
 loc_01EFC2:
 	move.l	0xC(a6),(a6)	| 01EFC2
 	bra.w	Dragon_FrameAndCollide	| 01EFC6
+| Dragon_UnusedRoar [I] Dead code: sound $30, sub-action $0B for 60 frames, then a random event 0/1; nothing reaches it (ROM searched, 2026-12-19)
+Dragon_UnusedRoar:
 	move.w	#0x30,d0	| 01EFCA
 	jsr	(Sound_PlayPanned).w	| 01EFCE
 	move.w	#0xB,0x74(a6)	| 01EFD2
@@ -31579,7 +31593,7 @@ loc_01EFE4:
 loc_01F004:
 	move.l	0xC(a6),(a6)	| 01F004
 	bra.w	Dragon_FrameAndCollide	| 01F008
-| Dragon_Walk [I] Dragon: sub-action $0D, walks away from player 1 (1.5 px/frame) for up to 180 frames while screen X stays in $30-$E0, then faces player 1
+| Dragon_Walk [C] Dragon: sub-action $0D, walks away from player 1 (1.5 px/frame) for up to 180 frames while screen X stays in $30-$E0, then faces player 1. In play: after Dragon_FireBreath with player 1 within $40 pixels, or after Dragon_Claw at $60-$80, or script +$B6 = 3. Seen in MAME 2026-12-19 by forcing +$B6 = 3 at $01EA06 (script $01E038, Walk only) from a state saved before the fight.
 Dragon_Walk:
 	move.w	#0xD,0x74(a6)	| 01F00C
 	move.w	#0xB4,0xB0(a6)	| 01F012
@@ -31611,6 +31625,8 @@ loc_01F06A:
 	move.b	#0x0,0xF9(a6)	| 01F076
 	move.l	0xC(a6),(a6)	| 01F07C
 	bra.w	Dragon_FrameAndCollide	| 01F080
+| Dragon_UnusedDoubleSwipe [I] Dead code: sub-action $0E twice, facing player 1 each time; nothing reaches it (ROM searched, 2026-12-19)
+Dragon_UnusedDoubleSwipe:
 	move.w	#0x2,0xB2(a6)	| 01F084
 loc_01F08A:
 	move.w	#0x0,0x74(a6)	| 01F08A
@@ -31631,6 +31647,8 @@ loc_01F0B8:
 	move.b	#0x0,0xF9(a6)	| 01F0C6
 	move.l	0xC(a6),(a6)	| 01F0CC
 	bra.w	Dragon_FrameAndCollide	| 01F0D0
+| Dragon_UnusedPose2 [I] Dead code: sound $2F, sub-action 2 for 60 frames; nothing reaches it (ROM searched, 2026-12-19)
+Dragon_UnusedPose2:
 	move.w	#0x2F,d0	| 01F0D4
 	jsr	(Sound_PlayPanned).w	| 01F0D8
 	move.w	#0x2,0x74(a6)	| 01F0DC
@@ -31642,6 +31660,8 @@ loc_01F0EE:
 	move.b	#0x0,0xF9(a6)	| 01F0F6
 	move.l	0xC(a6),(a6)	| 01F0FC
 	bra.w	Dragon_FrameAndCollide	| 01F100
+| Dragon_UnusedPose3 [I] Dead code: sound $2F, sub-action 3 for 60 frames; nothing reaches it (ROM searched, 2026-12-19)
+Dragon_UnusedPose3:
 	move.w	#0x2F,d0	| 01F104
 	jsr	(Sound_PlayPanned).w	| 01F108
 	move.w	#0x3,0x74(a6)	| 01F10C
@@ -31653,6 +31673,8 @@ loc_01F11E:
 	move.b	#0x0,0xF9(a6)	| 01F126
 	move.l	0xC(a6),(a6)	| 01F12C
 	bra.w	Dragon_FrameAndCollide	| 01F130
+| Dragon_UnusedScreenFlags [I] Dead code: same as Unused_ScreenColumnFlags; nothing reaches it (ROM searched, 2026-12-19)
+Dragon_UnusedScreenFlags:
 	jsr	(Obj_ScreenColumn).w	| 01F134
 	cmpi.w	#0x2,d1	| 01F138
 	beq.w	loc_01F160	| 01F13C

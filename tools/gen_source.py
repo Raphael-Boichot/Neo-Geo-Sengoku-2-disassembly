@@ -178,6 +178,10 @@ class Gen:
             if code_ptr(t, v) and (off - 2) not in self.ptr_longs:
                 self.ptr_longs.add(off)
                 self.want(v, 'code')
+        # named instructions that nothing references (dead code, entries reached only from tables) still get their label
+        for a in S.ROM_NAMES:
+            if T.in_rom(a) and a in self.t.insn and self.t.owner[a - BASE] == a:
+                self.want(a, 'code')
         self.ptr_sorted = sorted(self.ptr_longs)
 
     def ram(self, v):
