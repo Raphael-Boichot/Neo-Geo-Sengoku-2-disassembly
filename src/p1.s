@@ -47748,7 +47748,7 @@ General_FloatToCentre:
 	movea.l	0x94(a6),a0	| 02E7F6
 	move.b	#0xFF,0xBC(a0)	| 02E7FA
 	move.l	#General_WaitMonarch,(a6)	| 02E800
-| General_WaitMonarch [C] General: waits until the Dark Monarch clears the controller's +$BC, then spawns $02F082 (code $2B), fades out and sets +$BC to -1 again. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+| General_WaitMonarch [C] General: waits until the Dark Monarch clears the controller's +$BC, then spawns his puppet form $02F082 (code $2B, puppet of the final boss, owner), fades out and sets +$BC to -1 again. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
 General_WaitMonarch:
 	movea.l	0x94(a6),a0	| 02E806
 	tst.b	0xBC(a0)	| 02E80A
