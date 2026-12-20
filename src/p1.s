@@ -41186,10 +41186,10 @@ Area4Boss_HeadArrive:
 	move.w	#0xA0,0xB0(a6)	| 027C7E
 | Area4Boss_HeadSlideIn [C] Giant head: slides in from the right for 160 frames; in a 2-player game then sets +$BC = -1 to start the General (Area4Boss_Wait2P). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
 Area4Boss_HeadSlideIn:
-	bsr.w	sub_027E50	| 027C84
+	bsr.w	Area4Boss_HeadSound	| 027C84
 	subq.w	#0x1,0x50(a6)	| 027C88
 	subq.w	#0x1,0xB0(a6)	| 027C8C
-	bne.w	loc_027E30	| 027C90
+	bne.w	Area4Boss_DrawNoDepth	| 027C90
 	tst.b	0xBC(a6)	| 027C94
 	bmi.b	Area4Boss_SignalMonarch	| 027C98
 	move.b	#0xFF,0xBC(a6)	| 027C9A
@@ -41197,7 +41197,7 @@ Area4Boss_HeadSlideIn:
 | Area4Boss_Wait2P [C] Giant head (2-player game): waits for the General's intro to clear +$BC. Forced in MAME 2026-12-20 (mame_force.lua): N flag cleared at $027C98.
 Area4Boss_Wait2P:
 	tst.b	0xBC(a6)	| 027CA6
-	bne.w	loc_027E30	| 027CAA
+	bne.w	Area4Boss_DrawNoDepth	| 027CAA
 | Area4Boss_SignalMonarch [C] Giant head: sets +$BD = -1, which starts the Dark Monarch's intro (Monarch_Intro). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
 Area4Boss_SignalMonarch:
 	move.b	#0xFF,0xBD(a6)	| 027CAE
@@ -41205,7 +41205,7 @@ Area4Boss_SignalMonarch:
 | Area4Boss_WaitMonarch [C] Giant head: waits for the Dark Monarch to clear +$BD, then +$BD = 1 (2-player: sound $2D, +$BC = 1). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
 Area4Boss_WaitMonarch:
 	tst.b	0xBD(a6)	| 027CBA
-	bne.w	loc_027E30	| 027CBE
+	bne.w	Area4Boss_DrawNoDepth	| 027CBE
 	move.b	#0x1,0xBD(a6)	| 027CC2
 	tst.b	0xBC(a6)	| 027CC8
 	bmi.b	loc_027CDC	| 027CCC
@@ -41217,10 +41217,10 @@ loc_027CDC:
 	move.w	#0x50,0xB0(a6)	| 027CE2
 | Area4Boss_HeadSlideOut [C] Giant head: slides back off to the right for 80 frames, leaving the Dark Monarch on the ground. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
 Area4Boss_HeadSlideOut:
-	bsr.w	sub_027E50	| 027CE8
+	bsr.w	Area4Boss_HeadSound	| 027CE8
 	addq.w	#0x2,0x50(a6)	| 027CEC
 	subq.w	#0x1,0xB0(a6)	| 027CF0
-	bne.w	loc_027E30	| 027CF4
+	bne.w	Area4Boss_DrawNoDepth	| 027CF4
 	move.l	#Area4Boss_WaitDefeat,(a6)	| 027CF8
 | Area4Boss_WaitDefeat [C] Area 4 boss controller: waits until +$BC/+$BD read $FFFF (the General and the Dark Monarch both beaten), then sound $A30. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
 Area4Boss_WaitDefeat:
@@ -41247,6 +41247,8 @@ Area4Boss_FinalStart:
 	jsr	(Fix_DrawRegionBlock).w	| 027D34
 	move.w	#0x8F,d0	| 027D38
 	jsr	(Sound_Queue).w	| 027D3C
+| FinalHead_Start [C] Final boss, the giant purple head (the area 4 boss controller, code $2D sub-action 0) at camera X+$168, after the text I WON'T DIE UNTIL I HAVE IT ALL! (fix blocks $26, $27) and music $8F. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_Start:
 	move.w	#0x2D,0x72(a6)	| 027D40
 	move.w	#0x0,0x74(a6)	| 027D46
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 027D4C
@@ -41257,19 +41259,21 @@ Area4Boss_FinalStart:
 	move.w	d0,0x54(a6)	| 027D60
 	move.w	#0x44,0xB0(a6)	| 027D64
 	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 027D6A
-	move.l	#loc_027D76,(a6)	| 027D70
-loc_027D76:
+	move.l	#FinalHead_SlideIn,(a6)	| 027D70
+| FinalHead_SlideIn [C] Giant head: slides in for 68 frames, sets $100A9E = $BE. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_SlideIn:
 	subq.w	#0x1,0x50(a6)	| 027D76
 	subq.w	#0x1,0xB0(a6)	| 027D7A
-	bpl.w	loc_027E36	| 027D7E
+	bpl.w	Area4Boss_Draw	| 027D7E
 	move.b	#0x8,0xE5(a6)	| 027D82
 	move.b	#0x8,0xE6(a6)	| 027D88
 	move.w	#0xBE,(ram_100A9E-A5_BASE,a5)	| 027D8E
-	move.l	#loc_027D9E,(a6)	| 027D94
+	move.l	#FinalHead_WaitPuppets,(a6)	| 027D94
 	clr.w	0xBC(a6)	| 027D9A
-loc_027D9E:
+| FinalHead_WaitPuppets [C] Giant head: waits for +$BC, then the puppet fight: the two puppets share its 10 hits (+$86). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_WaitPuppets:
 	tst.w	0xBC(a6)	| 027D9E
-	beq.w	loc_027E36	| 027DA2
+	beq.w	Area4Boss_Draw	| 027DA2
 	move.w	#0x7016,d2	| 027DA6
 	moveq	#0x27,d0	| 027DAA
 	moveq	#0x4,d1	| 027DAC
@@ -41277,34 +41281,38 @@ loc_027D9E:
 	jsr	(sub_002056).w	| 027DB2
 	move.w	#0xA,0x86(a6)	| 027DB6
 	clr.w	(ram_1001CC-A5_BASE,a5)	| 027DBC
-	move.l	#loc_027DC6,(a6)	| 027DC0
-loc_027DC6:
+	move.l	#FinalHead_WaitBothDead,(a6)	| 027DC0
+| FinalHead_WaitBothDead [C] Giant head: waits until both puppets have set their byte (+$BC, +$BD) to $FF, then sub-action 2. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_WaitBothDead:
 	cmpi.w	#0xFFFF,0xBC(a6)	| 027DC6
-	bne.w	loc_027E36	| 027DCC
+	bne.w	Area4Boss_Draw	| 027DCC
 	move.w	#0x2,0x74(a6)	| 027DD0
 	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 027DD6
-	move.l	#loc_027DE2,(a6)	| 027DDC
-loc_027DE2:
+	move.l	#FinalHead_Awaken,(a6)	| 027DDC
+| FinalHead_Awaken [C] Giant head, second form: 10 new hits, spawns FinalSnake_Start (the green snake in its mouth), hit routine FinalHead_OnHit. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_Awaken:
 	tst.b	0x79(a6)	| 027DE2
-	bpl.w	loc_027FF8	| 027DE6
+	bpl.w	FinalHead_Draw	| 027DE6
 	move.w	#0xA,0x86(a6)	| 027DEA
 	move.b	#0x11,0xFA(a6)	| 027DF0
 	clr.w	(ram_1001CC-A5_BASE,a5)	| 027DF6
 	move.w	#0x1,0x74(a6)	| 027DFA
-	move.l	#loc_027E76,(a6)	| 027E00
+	move.l	#FinalHead_Think,(a6)	| 027E00
 	move.w	#0x1500,d0	| 027E06
-	lea.l	(loc_028018,pc),a0	| 027E0A
+	lea.l	(FinalSnake_Start,pc),a0	| 027E0A
 	jsr	(Task_Spawn).w	| 027E0E
 	move.l	a6,0x94(a1)	| 027E12
 	move.l	a1,0xA0(a6)	| 027E16
-	move.l	#loc_028348,0xEA(a6)	| 027E1A
+	move.l	#FinalHead_OnHit,0xEA(a6)	| 027E1A
 	move.b	#0x60,0xE4(a6)	| 027E22
 	clr.b	0xBE(a6)	| 027E28
-	bra.w	loc_027FF8	| 027E2C
-loc_027E30:
+	bra.w	FinalHead_Draw	| 027E2C
+| Area4Boss_DrawNoDepth [C] Area 4 boss controller: draw with depth 0. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Area4Boss_DrawNoDepth:
 	clr.w	0xA(a6)	| 027E30
 	bra.b	loc_027E3C	| 027E34
-loc_027E36:
+| Area4Boss_Draw [C] Area 4 boss controller: draw. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Area4Boss_Draw:
 	move.w	0x54(a6),0xA(a6)	| 027E36
 loc_027E3C:
 	jsr	(Anim_SetAction).w	| 027E3C
@@ -41312,7 +41320,8 @@ loc_027E3C:
 	move.l	a0,0x3C(a6)	| 027E44
 	jsr	(Obj_UpdateScreenPos).w	| 027E48
 	jmp	(DrawList_Add).w	| 027E4C
-sub_027E50:
+| Area4Boss_HeadSound [C] Giant head: sound $1ABE every 56 frames (47 PAL) while it slides. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Area4Boss_HeadSound:
 	subq.w	#0x1,0xB4(a6)	| 027E50
 	bmi.b	loc_027E58	| 027E54
 	rts	| 027E56
@@ -41321,62 +41330,66 @@ loc_027E58:
 	jsr	(Sound_Queue).w	| 027E5C
 	move.w	#0x37,0xB4(a6)	| 027E60
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 027E66
-	bne.b	loc_027E6E	| 027E6A
+	bne.b	Area4Boss_HeadSoundPAL	| 027E6A
 	rts	| 027E6C
-loc_027E6E:
+| Area4Boss_HeadSoundPAL [C] Area4Boss_HeadSound: the PAL delay. Forced in MAME 2026-12-20 (mame_force.lua): Z flag cleared at $027E6A (PAL_TIMING).
+Area4Boss_HeadSoundPAL:
 	move.w	#0x2E,0xB4(a6)	| 027E6E
 	rts	| 027E74
-loc_027E76:
+| FinalHead_Think [C] Giant head: player within $80 px: FinalHead_AttackNear, else FinalHead_AttackFar. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_Think:
 	jsr	(Obj_AimAtP1).w	| 027E76
 	move.l	a4,0x90(a6)	| 027E7A
 	move.w	0x50(a6),d0	| 027E7E
 	sub.w	0x50(a4),d0	| 027E82
 	cmpi.w	#0x80,d0	| 027E86
-	bls.w	loc_027E92	| 027E8A
-	bra.w	loc_027F24	| 027E8E
-loc_027E92:
+	bls.w	FinalHead_AttackNear	| 027E8A
+	bra.w	FinalHead_AttackFar	| 027E8E
+| FinalHead_AttackNear [C] Giant head: opens its mouth (sub-actions 2, 3), the snake comes out, shoots twice, goes back in, then 60 frames (sub-action 4). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_AttackNear:
 	move.w	#0x2,0x74(a6)	| 027E92
 	clr.b	0x79(a6)	| 027E98
 	move.l	#loc_027EA2,(a6)	| 027E9C
 loc_027EA2:
 	tst.b	0x79(a6)	| 027EA2
-	bpl.w	loc_027FD2	| 027EA6
+	bpl.w	FinalHead_DrawHit	| 027EA6
 	move.w	#0x3,0x74(a6)	| 027EAA
 	move.b	#0x1,0xBE(a6)	| 027EB0
 	move.l	#loc_027EBC,(a6)	| 027EB6
 loc_027EBC:
 	tst.b	0xBE(a6)	| 027EBC
-	bne.w	loc_027FD2	| 027EC0
+	bne.w	FinalHead_DrawHit	| 027EC0
 	move.b	#0x2,0xBE(a6)	| 027EC4
 	move.l	#loc_027ED0,(a6)	| 027ECA
 loc_027ED0:
 	tst.b	0xBE(a6)	| 027ED0
-	bne.w	loc_027FD2	| 027ED4
+	bne.w	FinalHead_DrawHit	| 027ED4
 	move.b	#0x2,0xBE(a6)	| 027ED8
 	move.l	#loc_027EE4,(a6)	| 027EDE
 loc_027EE4:
 	tst.b	0xBE(a6)	| 027EE4
-	bne.w	loc_027FD2	| 027EE8
+	bne.w	FinalHead_DrawHit	| 027EE8
 	move.b	#0x4,0xBE(a6)	| 027EEC
 	move.l	#loc_027EF8,(a6)	| 027EF2
 loc_027EF8:
 	tst.b	0xBE(a6)	| 027EF8
-	bne.w	loc_027FD2	| 027EFC
+	bne.w	FinalHead_DrawHit	| 027EFC
 	move.w	#0x3C,0xB0(a6)	| 027F00
 	move.w	#0x4,0x74(a6)	| 027F06
 	move.l	#loc_027F12,(a6)	| 027F0C
 loc_027F12:
 	subq.w	#0x1,0xB0(a6)	| 027F12
-	bne.w	loc_027FD2	| 027F16
-	move.l	#loc_027E76,(a6)	| 027F1A
-	bra.w	loc_027E76	| 027F20
-loc_027F24:
+	bne.w	FinalHead_DrawHit	| 027F16
+	move.l	#FinalHead_Think,(a6)	| 027F1A
+	bra.w	FinalHead_Think	| 027F20
+| FinalHead_AttackFar [C] Giant head: same, shooting 1 to 4 + DIFFICULTY times, then waits 30-93 frames. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_AttackFar:
 	move.w	#0x2,0x74(a6)	| 027F24
 	clr.b	0x79(a6)	| 027F2A
 	move.l	#loc_027F34,(a6)	| 027F2E
 loc_027F34:
 	tst.b	0x79(a6)	| 027F34
-	bpl.w	loc_027FD2	| 027F38
+	bpl.w	FinalHead_DrawHit	| 027F38
 	move.w	#0x3,0x74(a6)	| 027F3C
 	move.b	#0x1,0xBE(a6)	| 027F42
 	jsr	(Rand_Byte).w	| 027F48
@@ -41386,22 +41399,22 @@ loc_027F34:
 	move.l	#loc_027F5E,(a6)	| 027F58
 loc_027F5E:
 	tst.b	0xBE(a6)	| 027F5E
-	bne.w	loc_027FD2	| 027F62
+	bne.w	FinalHead_DrawHit	| 027F62
 	move.b	#0x2,0xBE(a6)	| 027F66
 	move.l	#loc_027F72,(a6)	| 027F6C
 loc_027F72:
 	tst.b	0xBE(a6)	| 027F72
-	bne.w	loc_027FD2	| 027F76
+	bne.w	FinalHead_DrawHit	| 027F76
 	subq.w	#0x1,0xB0(a6)	| 027F7A
 	bmi.b	loc_027F8A	| 027F7E
 	move.b	#0x2,0xBE(a6)	| 027F80
-	bra.w	loc_027FD2	| 027F86
+	bra.w	FinalHead_DrawHit	| 027F86
 loc_027F8A:
 	move.b	#0x4,0xBE(a6)	| 027F8A
 	move.l	#loc_027F96,(a6)	| 027F90
 loc_027F96:
 	tst.b	0xBE(a6)	| 027F96
-	bne.w	loc_027FD2	| 027F9A
+	bne.w	FinalHead_DrawHit	| 027F9A
 	jsr	(Rand_Byte).w	| 027F9E
 	andi.w	#0x3F,d0	| 027FA2
 	addi.w	#0x1E,d0	| 027FA6
@@ -41412,10 +41425,11 @@ loc_027F96:
 	move.l	#loc_027FC0,(a6)	| 027FBA
 loc_027FC0:
 	subq.w	#0x1,0xB0(a6)	| 027FC0
-	bne.w	loc_027FD2	| 027FC4
-	move.l	#loc_027E76,(a6)	| 027FC8
-	bra.w	loc_027E76	| 027FCE
-loc_027FD2:
+	bne.w	FinalHead_DrawHit	| 027FC4
+	move.l	#FinalHead_Think,(a6)	| 027FC8
+	bra.w	FinalHead_Think	| 027FCE
+| FinalHead_DrawHit [C] Giant head and snake: draw and add to both collision lists. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_DrawHit:
 	jsr	(Anim_SetAction).w	| 027FD2
 	jsr	(Obj_SetShrink).w	| 027FD6
 	jsr	(Anim_FrameOfAction).w	| 027FDA
@@ -41425,7 +41439,8 @@ loc_027FD2:
 	jsr	(Collide_AddToListB).w	| 027FEC
 	jsr	(Collide_AddToListA).w	| 027FF0
 	jmp	(DrawList_Add).w	| 027FF4
-loc_027FF8:
+| FinalHead_Draw [C] Giant head and snake: draw without collision. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_Draw:
 	jsr	(Anim_SetAction).w	| 027FF8
 	jsr	(Obj_SetShrink).w	| 027FFC
 loc_028000:
@@ -41435,7 +41450,8 @@ loc_028000:
 	move.w	0x54(a6),0xA(a6)	| 02800C
 	jmp	(DrawList_Add).w	| 028012
 	dc.b	0x4E,0x75
-loc_028018:
+| FinalSnake_Start [C] Green snake in the giant head's mouth (code $2E): follows the head's command byte +$BE through FinalSnake_Table. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_Start:
 	move.w	#0x2E,0x72(a6)	| 028018
 	move.l	#Obj_Draw,0x38(a6)	| 02801E
 	move.b	#0x1,0x22(a6)	| 028026
@@ -41447,33 +41463,35 @@ loc_028018:
 	addi.w	#0x168,d0	| 028042
 	move.w	d0,0x50(a6)	| 028046
 	move.w	#0x10,0x24(a6)	| 02804A
-	move.l	#loc_028056,(a6)	| 028050
-loc_028056:
+	move.l	#FinalSnake_Command,(a6)	| 028050
+| FinalSnake_Command [C] Green snake: runs the routine for the head's +$BE (1 out, 2 shoot, 3 unused, 4 back, 5 die). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_Command:
 	movea.l	0x94(a6),a0	| 028056
 	moveq	#0x0,d0	| 02805A
 	move.b	0xBE(a0),d0	| 02805C
 	move.b	d0,0xBE(a6)	| 028060
-	beq.w	loc_027FF8	| 028064
+	beq.w	FinalHead_Draw	| 028064
 	subq.w	#0x1,d0	| 028068
 	add.w	d0,d0	| 02806A
 	add.w	d0,d0	| 02806C
-	lea.l	(dat_02807A,pc),a0	| 02806E
+	lea.l	(FinalSnake_Table,pc),a0	| 02806E
 	movea.l	(a0,d0.w),a0	| 028072
 	move.l	a0,(a6)	| 028076
 	jmp	(a0)	| 028078
-dat_02807A:
-	dc.l	loc_0280C2
-	dc.l	loc_0280E0
-	dc.l	loc_028160
-	dc.l	loc_028178
-	dc.l	loc_028196
+| FinalSnake_Table [C] FinalSnake_Command: 5 routines. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_Table:
+	dc.l	FinalSnake_Out
+	dc.l	FinalSnake_Shoot
+	dc.l	FinalSnake_UnusedWait
+	dc.l	FinalSnake_Back
+	dc.l	FinalSnake_Die
 loc_02808E:
 	movea.l	0x94(a6),a0	| 02808E
 	move.b	0xBE(a0),d0	| 028092
 	cmp.b	0xBE(a6),d0	| 028096
 	beq.b	loc_0280A4	| 02809A
-	move.l	#loc_028056,(a6)	| 02809C
-	bra.b	loc_028056	| 0280A2
+	move.l	#FinalSnake_Command,(a6)	| 02809C
+	bra.b	FinalSnake_Command	| 0280A2
 loc_0280A4:
 	jsr	(Anim_SetAction).w	| 0280A4
 	jsr	(Obj_SetShrink).w	| 0280A8
@@ -41482,15 +41500,17 @@ loc_0280A4:
 	jsr	(Obj_UpdateScreenPos).w	| 0280B4
 	move.w	0x54(a6),0xA(a6)	| 0280B8
 	jmp	(DrawList_Add).w	| 0280BE
-loc_0280C2:
+| FinalSnake_Out [C] Green snake: comes out of the mouth to camera X+$104 (sub-action 0). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_Out:
 	move.w	#0x0,0x74(a6)	| 0280C2
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 0280C8
 	addi.w	#0x104,d0	| 0280CC
 	cmp.w	0x50(a6),d0	| 0280D0
-	bgt.w	loc_0281B8	| 0280D4
+	bgt.w	FinalSnake_Done	| 0280D4
 	subq.w	#0x2,0x50(a6)	| 0280D8
 	bra.w	loc_02808E	| 0280DC
-loc_0280E0:
+| FinalSnake_Shoot [C] Green snake: sub-action 2; at animation flag bit 3 spits FinalSnake_Fireball (Rand_Byte + DIFFICULTY over $10, sound $18B9) or FinalSnake_Orb (sound $1AC6). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_Shoot:
 	move.w	#0x2,0x74(a6)	| 0280E0
 	clr.b	0x79(a6)	| 0280E6
 	clr.b	0x70(a6)	| 0280EA
@@ -41504,7 +41524,7 @@ loc_0280F4:
 	cmpi.w	#0x10,d0	| 02810A
 	bls.b	loc_02812A	| 02810E
 	move.w	#0x3000,d0	| 028110
-	lea.l	(loc_028626,pc),a0	| 028114
+	lea.l	(FinalSnake_Fireball,pc),a0	| 028114
 	jsr	(Task_Spawn).w	| 028118
 	move.l	a6,0x94(a1)	| 02811C
 	move.w	#0x18B9,d0	| 028120
@@ -41512,7 +41532,7 @@ loc_0280F4:
 	bra.b	loc_02814E	| 028128
 loc_02812A:
 	move.w	#0x3000,d0	| 02812A
-	lea.l	(loc_0281CE,pc),a0	| 02812E
+	lea.l	(FinalSnake_Orb,pc),a0	| 02812E
 	jsr	(Task_Spawn).w	| 028132
 	move.l	a6,0x94(a1)	| 028136
 	move.w	0xB4(a6),0xB4(a1)	| 02813A
@@ -41524,38 +41544,43 @@ loc_02814E:
 loc_028154:
 	tst.b	0x79(a6)	| 028154
 	bpl.w	loc_02808E	| 028158
-	bra.w	loc_0281B8	| 02815C
-loc_028160:
+	bra.w	FinalSnake_Done	| 02815C
+| FinalSnake_UnusedWait [I] Green snake: command 3, sub-action 1 for +$B0 frames; dead code: the head never sets +$BE = 3 (ROM searched).
+FinalSnake_UnusedWait:
 	move.w	#0x1,0x74(a6)	| 028160
 	move.l	#loc_02816C,(a6)	| 028166
 loc_02816C:
 	subq.w	#0x1,0xB0(a6)	| 02816C
 	bne.w	loc_02808E	| 028170
-	bra.w	loc_0281B8	| 028174
-loc_028178:
+	bra.w	FinalSnake_Done	| 028174
+| FinalSnake_Back [C] Green snake: goes back into the mouth (camera X+$168). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_Back:
 	move.w	#0x1,0x74(a6)	| 028178
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 02817E
 	addi.w	#0x168,d0	| 028182
 	cmp.w	0x50(a6),d0	| 028186
-	bls.w	loc_0281B8	| 02818A
+	bls.w	FinalSnake_Done	| 02818A
 	addq.w	#0x2,0x50(a6)	| 02818E
 	bra.w	loc_02808E	| 028192
-loc_028196:
+| FinalSnake_Die [C] Green snake: command 5, explodes (code $06 sub-action $1C), then Task_Kill. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_Die:
 	move.w	#0x6,0x72(a6)	| 028196
 	move.w	#0x1C,0x74(a6)	| 02819C
 	clr.b	0x79(a6)	| 0281A2
 	move.l	#loc_0281AC,(a6)	| 0281A6
 loc_0281AC:
 	tst.b	0x79(a6)	| 0281AC
-	bpl.w	loc_027FF8	| 0281B0
+	bpl.w	FinalHead_Draw	| 0281B0
 	jmp	(Task_Kill).w	| 0281B4
-loc_0281B8:
-	move.l	#loc_028056,(a6)	| 0281B8
+| FinalSnake_Done [C] Green snake: clears the command byte of the head and its own. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_Done:
+	move.l	#FinalSnake_Command,(a6)	| 0281B8
 	movea.l	0x94(a6),a0	| 0281BE
 	clr.b	0xBE(a0)	| 0281C2
 	clr.b	0xBE(a6)	| 0281C6
-	bra.w	loc_027FF8	| 0281CA
-loc_0281CE:
+	bra.w	FinalHead_Draw	| 0281CA
+| FinalSnake_Orb [C] Green orb spat by the snake (code $2E sub-action 3): rises, then drops a column of 2 FinalSnake_Whirl pieces per call, 3 frames apart (sound $1AC7). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_Orb:
 	move.l	#Obj_Draw,0x38(a6)	| 0281CE
 	move.w	#0x2E,0x72(a6)	| 0281D6
 	move.w	#0x3,0x74(a6)	| 0281DC
@@ -41588,7 +41613,7 @@ loc_02824E:
 	bra.w	loc_028294	| 028258
 loc_02825C:
 	move.w	#0x3000,d0	| 02825C
-	lea.l	(loc_0282AA,pc),a0	| 028260
+	lea.l	(FinalSnake_Whirl,pc),a0	| 028260
 	jsr	(Task_Spawn).w	| 028264
 	move.l	a6,0x94(a1)	| 028268
 	move.w	0xB0(a6),d0	| 02826C
@@ -41606,10 +41631,11 @@ loc_028290:
 loc_028294:
 	addq.b	#0x2,0x68(a6)	| 028294
 	addq.b	#0x2,0x69(a6)	| 028298
-	bcc.w	loc_027FF8	| 02829C
+	bcc.w	FinalHead_Draw	| 02829C
 	move.w	#0xFFFF,0x68(a6)	| 0282A0
-	bra.w	loc_027FF8	| 0282A6
-loc_0282AA:
+	bra.w	FinalHead_Draw	| 0282A6
+| FinalSnake_Whirl [C] Piece of the cyan whirlwind (code $2E sub-action 4) at a height from FinalSnake_WhirlHeights, moving left 3 px per frame. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_Whirl:
 	move.l	#Obj_Draw,0x38(a6)	| 0282AA
 	move.l	#loc_02832C,0xEA(a6)	| 0282B2
 	move.w	#0x2E,0x72(a6)	| 0282BA
@@ -41620,7 +41646,7 @@ loc_0282AA:
 	move.b	#0x1,0xE6(a6)	| 0282D8
 	move.w	0xB8(a6),d0	| 0282DE
 	add.w	d0,d0	| 0282E2
-	lea.l	(dat_028340,pc),a0	| 0282E4
+	lea.l	(FinalSnake_WhirlHeights,pc),a0	| 0282E4
 	move.w	(a0,d0.w),d0	| 0282E8
 	add.w	(CAMERA_Y-A5_BASE,a5),d0	| 0282EC
 	move.w	d0,0x54(a6)	| 0282F0
@@ -41643,31 +41669,34 @@ loc_02832C:
 	move.l	#loc_02832C,0xEA(a6)	| 028334
 	movea.l	(a6),a0	| 02833C
 	jmp	(a0)	| 02833E
-dat_028340:
+| FinalSnake_WhirlHeights [C] FinalSnake_Whirl: heights. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_WhirlHeights:
 	dc.b	0x00,0xD8,0x00,0xC8,0x00,0xB8,0x00,0xA8
-loc_028348:
+| FinalHead_OnHit [C] Giant head hit routine (second form): Obj_PackStatus picks FinalHead_IgnoreHit, FinalHead_Pushed or a damaging hit (sub-action 4). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_OnHit:
 	jsr	(Obj_PackStatus).w	| 028348
 	move.w	d0,ccr	| 02834C
-	bmi.w	loc_028420	| 02834E
-	beq.w	loc_02840C	| 028352
+	bmi.w	FinalHead_Pushed	| 02834E
+	beq.w	FinalHead_IgnoreHit	| 028352
 	tst.b	0xE8(a6)	| 028356
-	bpl.w	loc_02840C	| 02835A
-	move.l	#loc_028348,0xEA(a6)	| 02835E
+	bpl.w	FinalHead_IgnoreHit	| 02835A
+	move.l	#FinalHead_OnHit,0xEA(a6)	| 02835E
 	move.w	#0x4,0x74(a6)	| 028366
-	move.l	#loc_02837A,(a6)	| 02836C
+	move.l	#FinalHead_Hit,(a6)	| 02836C
 	clr.b	0xE8(a6)	| 028372
 	movea.l	(a6),a0	| 028376
 	jmp	(a0)	| 028378
-loc_02837A:
+| FinalHead_Hit [C] Giant head: damaging hit, blinks 25 frames, one hit less; FinalHead_Die at 0. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_Hit:
 	move.w	#0x19,0xB0(a6)	| 02837A
 	move.l	#loc_028392,(a6)	| 028380
 	subq.w	#0x1,0x86(a6)	| 028386
-	beq.w	loc_028452	| 02838A
-	bmi.w	loc_028452	| 02838E
+	beq.w	FinalHead_Die	| 02838A
+	bmi.w	FinalHead_Die	| 02838E
 loc_028392:
 	movea.l	0xA8(a6),a0	| 028392
 	tst.b	0x7B(a0)	| 028396
-	bmi.w	loc_0283D0	| 02839A
+	bmi.w	FinalHead_HitStop	| 02839A
 	move.l	#loc_0283A4,(a6)	| 02839E
 loc_0283A4:
 	move.w	0xB0(a6),d0	| 0283A4
@@ -41677,12 +41706,13 @@ loc_0283A4:
 loc_0283B2:
 	move.b	d0,0x20(a6)	| 0283B2
 	subq.w	#0x1,0xB0(a6)	| 0283B6
-	bne.w	loc_027FF8	| 0283BA
+	bne.w	FinalHead_Draw	| 0283BA
 	move.b	0x21(a6),0x20(a6)	| 0283BE
 	tst.w	0x86(a6)	| 0283C4
-	beq.w	loc_028452	| 0283C8
+	beq.w	FinalHead_Die	| 0283C8
 	bra.w	loc_0283EC	| 0283CC
-loc_0283D0:
+| FinalHead_HitStop [C] Giant head: blinks while the attacker's +$7B is negative. Forced in MAME 2026-12-20 (mame_force.lua): N flag set at $02839A.
+FinalHead_HitStop:
 	move.w	0xB0(a6),d0	| 0283D0
 	andi.w	#0x1,d0	| 0283D4
 	bne.b	loc_0283DE	| 0283D8
@@ -41690,21 +41720,23 @@ loc_0283D0:
 loc_0283DE:
 	move.b	d0,0x20(a6)	| 0283DE
 	eori.w	#0x1,0xB0(a6)	| 0283E2
-	bra.w	loc_027FF8	| 0283E8
+	bra.w	FinalHead_Draw	| 0283E8
 loc_0283EC:
 	move.b	0x21(a6),0x20(a6)	| 0283EC
-	move.l	#loc_028348,0xEA(a6)	| 0283F2
+	move.l	#FinalHead_OnHit,0xEA(a6)	| 0283F2
 	clr.b	0xE8(a6)	| 0283FA
 	clr.b	0x79(a6)	| 0283FE
-	move.l	#loc_027E76,(a6)	| 028402
-	bra.w	loc_027FF8	| 028408
-loc_02840C:
+	move.l	#FinalHead_Think,(a6)	| 028402
+	bra.w	FinalHead_Draw	| 028408
+| FinalHead_IgnoreHit [C] Giant head: resumes the saved routine. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 02840C
 	clr.b	0xE8(a6)	| 028410
-	move.l	#loc_028348,0xEA(a6)	| 028414
+	move.l	#FinalHead_OnHit,0xEA(a6)	| 028414
 	movea.l	(a6),a0	| 02841C
 	jmp	(a0)	| 02841E
-loc_028420:
+| FinalHead_Pushed [C] Giant head: hit with Obj_PackStatus negative, waits while the attacker's parent +$F0 is 7. Forced in MAME 2026-12-20 (mame_force.lua): N flag set at $02834E.
+FinalHead_Pushed:
 	movea.l	0xA8(a6),a0	| 028420
 	move.w	#0x4,0x74(a6)	| 028424
 	move.l	#loc_028430,(a6)	| 02842A
@@ -41712,11 +41744,12 @@ loc_028430:
 	movea.l	0xA8(a6),a0	| 028430
 	movea.l	0x94(a0),a0	| 028434
 	cmpi.b	#0x7,0xF0(a0)	| 028438
-	beq.w	loc_027FF8	| 02843E
-	move.l	#loc_028348,0xEA(a6)	| 028442
+	beq.w	FinalHead_Draw	| 02843E
+	move.l	#FinalHead_OnHit,0xEA(a6)	| 028442
 	clr.b	0xE8(a6)	| 02844A
 	bra.w	loc_0283EC	| 02844E
-loc_028452:
+| FinalHead_Die [C] Giant head at 0 hits: sub-action 3, the snake dies (+$BE = 5), sound $E8, 8 FinalHead_Blast tasks and FinalHead_FireFace. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_Die:
 	move.w	#0x3,0x74(a6)	| 028452
 	move.b	#0x5,0xBE(a6)	| 028458
 	clr.b	(ram_1001A2-A5_BASE,a5)	| 02845E
@@ -41726,17 +41759,18 @@ loc_028452:
 	moveq	#0x7,d6	| 028470
 loc_028472:
 	move.w	#0x3000,d0	| 028472
-	lea.l	(loc_028504,pc),a0	| 028476
+	lea.l	(FinalHead_Blast,pc),a0	| 028476
 	jsr	(Task_Spawn).w	| 02847A
 	move.l	a6,0x94(a1)	| 02847E
 	dbra	d6,loc_028472	| 028482
 	move.w	#0x3000,d0	| 028486
-	lea.l	(loc_0285A2,pc),a0	| 02848A
+	lea.l	(FinalHead_FireFace,pc),a0	| 02848A
 	jsr	(Task_Spawn).w	| 02848E
 	move.l	a6,0x94(a1)	| 028492
 	clr.w	0xBC(a6)	| 028496
-	move.l	#loc_0284A0,(a6)	| 02849A
-loc_0284A0:
+	move.l	#FinalHead_Burn,(a6)	| 02849A
+| FinalHead_Burn [C] Giant head: shrinks every other frame (+$13), sound $A20 at $C0; when done stops the blasts, waits 30 frames, Ending_SetForms. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_Burn:
 	move.b	#0x5,0xBE(a6)	| 0284A0
 	btst.b	#0x0,(ram_100199-A5_BASE,a5)	| 0284A6
 	beq.b	loc_0284EA	| 0284AC
@@ -41765,7 +41799,8 @@ loc_0284EA:
 	jsr	(Obj_UpdateScreenPos).w	| 0284F6
 	move.w	0x54(a6),0xA(a6)	| 0284FA
 	jmp	(DrawList_Add).w	| 028500
-loc_028504:
+| FinalHead_Blast [C] Explosion on the dying head (code $06 sub-action $1C, sound $3E), repeated until the head's +$BC is negative. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_Blast:
 	move.l	#Obj_Draw,0x38(a6)	| 028504
 	move.w	#0x6,0x72(a6)	| 02850C
 	move.w	#0x1C,0x74(a6)	| 028512
@@ -41801,12 +41836,13 @@ loc_02853C:
 	move.l	#loc_02858A,(a6)	| 028584
 loc_02858A:
 	tst.b	0x79(a6)	| 02858A
-	bpl.w	loc_027FF8	| 02858E
+	bpl.w	FinalHead_Draw	| 02858E
 	movea.l	0x94(a6),a4	| 028592
 	tst.w	0xBC(a4)	| 028596
-	bpl.w	loc_028504	| 02859A
+	bpl.w	FinalHead_Blast	| 02859A
 	jmp	(Task_Kill).w	| 02859E
-loc_0285A2:
+| FinalHead_FireFace [C] Flaming face rising out of the dying head (code $0C sub-action $14), 3 times. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalHead_FireFace:
 	move.l	#Obj_Draw,0x38(a6)	| 0285A2
 	move.w	#0xC,0x72(a6)	| 0285AA
 	move.w	#0x14,0x74(a6)	| 0285B0
@@ -41839,8 +41875,9 @@ loc_028618:
 	bne.b	loc_028622	| 02861E
 	rts	| 028620
 loc_028622:
-	bra.w	loc_027FF8	| 028622
-loc_028626:
+	bra.w	FinalHead_Draw	| 028622
+| FinalSnake_Fireball [C] Fireball spat by the snake (code $06 sub-action $3E): falls, then bursts into a ring of 16 FinalSnake_Spark. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_Fireball:
 	move.l	#Obj_Draw,0x38(a6)	| 028626
 	move.w	#0x6,0x72(a6)	| 02862E
 	move.w	#0x3E,0x74(a6)	| 028634
@@ -41860,7 +41897,7 @@ loc_028686:
 	move.l	0x5C(a6),d0	| 028686
 	add.l	d0,0x50(a6)	| 02868A
 	jsr	(Obj_ApplyGravity).w	| 02868E
-	bne.w	loc_027FF8	| 028692
+	bne.w	FinalHead_Draw	| 028692
 	jsr	(Rand_Byte).w	| 028696
 	andi.w	#0x3,d0	| 02869A
 	add.w	d0,d0	| 02869E
@@ -41870,7 +41907,7 @@ loc_028686:
 	moveq	#0xF,d6	| 0286AA
 loc_0286AC:
 	move.w	#0x3000,d0	| 0286AC
-	lea.l	(loc_0286E8,pc),a0	| 0286B0
+	lea.l	(FinalSnake_Spark,pc),a0	| 0286B0
 	jsr	(Task_Spawn).w	| 0286B4
 	move.l	a6,0x94(a1)	| 0286B8
 	move.w	d6,d0	| 0286BC
@@ -41885,9 +41922,10 @@ dat_0286D8:
 	dc.b	0x00,0x01,0x00,0x00,0x00,0x02,0x00,0x00
 	dc.l	loc_018000
 	dc.l	loc_00C000
-loc_0286E8:
+| FinalSnake_Spark [C] Fireball of the ring (code $14 sub-action 5): flies outward, ends with sub-action 6. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_Spark:
 	move.l	#Obj_Draw,0x38(a6)	| 0286E8
-	move.l	#loc_0287B2,0xEA(a6)	| 0286F0
+	move.l	#FinalSnake_SparkOnHit,0xEA(a6)	| 0286F0
 	move.w	#0x14,0x72(a6)	| 0286F8
 	move.w	#0x5,0x74(a6)	| 0286FE
 	move.w	#0x1,0x24(a6)	| 028704
@@ -41918,7 +41956,7 @@ loc_02875C:
 	move.l	#loc_028782,(a6)	| 02877C
 loc_028782:
 	tst.b	0x79(a6)	| 028782
-	bpl.w	loc_027FF8	| 028786
+	bpl.w	FinalHead_Draw	| 028786
 	jmp	(Task_Kill).w	| 02878A
 loc_02878E:
 	jsr	(Anim_SetAction).w	| 02878E
@@ -41929,7 +41967,8 @@ loc_02878E:
 	move.w	0x54(a6),0xA(a6)	| 0287A4
 	jsr	(Collide_AddToListA).w	| 0287AA
 	jmp	(DrawList_Add).w	| 0287AE
-loc_0287B2:
+| FinalSnake_SparkOnHit [C] FinalSnake_Spark: struck, it bounces up. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+FinalSnake_SparkOnHit:
 	jsr	(Obj_PackStatus).w	| 0287B2
 	move.w	d0,ccr	| 0287B6
 	beq.b	loc_0287D4	| 0287B8
@@ -41943,7 +41982,7 @@ loc_0287B2:
 loc_0287D4:
 	move.l	#0x90000,0x64(a6)	| 0287D4
 	move.l	0xEA(a6),(a6)	| 0287DC
-	move.l	#loc_0287B2,0xEA(a6)	| 0287E0
+	move.l	#FinalSnake_SparkOnHit,0xEA(a6)	| 0287E0
 	movea.l	(a6),a0	| 0287E8
 	jmp	(a0)	| 0287EA
 	move.w	#0xF,0x72(a6)	| 0287EC
@@ -47762,7 +47801,7 @@ General_WaitMonarch:
 	movea.l	0x94(a6),a0	| 02E806
 	tst.b	0xBC(a0)	| 02E80A
 	bmi.w	loc_02E2BC	| 02E80E
-	lea.l	(loc_02F082).l,a0	| 02E812
+	lea.l	(Puppet_GeneralStart).l,a0	| 02E812
 	move.w	#0x1500,d0	| 02E818
 	jsr	(Task_Spawn).w	| 02E81C
 	move.l	a6,0x94(a1)	| 02E820
@@ -48284,7 +48323,7 @@ Monarch_BecomePuppet:
 	movea.l	0x94(a6),a0	| 02EF9C
 	tst.b	0xBD(a0)	| 02EFA0
 	bmi.w	loc_02E9FC	| 02EFA4
-	lea.l	(loc_02F0C0).l,a0	| 02EFA8
+	lea.l	(Puppet_MonarchStart).l,a0	| 02EFA8
 	move.w	#0x1500,d0	| 02EFAE
 	jsr	(Task_Spawn).w	| 02EFB2
 	move.l	a6,0x94(a1)	| 02EFB6
@@ -48342,7 +48381,8 @@ loc_02F064:
 Monarch_HumSoundPAL:
 	move.w	#0x64,0xB0(a6)	| 02F07A
 	rts	| 02F080
-loc_02F082:
+| Puppet_GeneralStart [C] The General's puppet (code $2B, red, +$BC = 0) on a neck coming out of the giant head, upper lane, home at camera X+$E2. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_GeneralStart:
 	move.w	#0x2B,0x72(a6)	| 02F082
 	move.b	#0x0,0xBC(a6)	| 02F088
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 02F08E
@@ -48357,8 +48397,9 @@ loc_02F082:
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 02F0B2
 	addi.w	#0xC4,d0	| 02F0B6
 	move.w	d0,0x44(a6)	| 02F0BA
-	bra.b	loc_02F102	| 02F0BE
-loc_02F0C0:
+	bra.b	Puppet_Init	| 02F0BE
+| Puppet_MonarchStart [C] The Dark Monarch's puppet (code $2C, blue, +$BC = 1) on a neck coming out of the giant head, lower lane, home at camera X+$EC; sets DISPLAY_FLAGS bit 6. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_MonarchStart:
 	move.w	#0x2C,0x72(a6)	| 02F0C0
 	move.b	#0x1,0xBC(a6)	| 02F0C6
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 02F0CC
@@ -48374,7 +48415,8 @@ loc_02F0C0:
 	addi.w	#0xDD,d0	| 02F0F4
 	move.w	d0,0x44(a6)	| 02F0F8
 	bset.b	#0x6,(DISPLAY_FLAGS-A5_BASE,a5)	| 02F0FC
-loc_02F102:
+| Puppet_Init [C] Puppet: hit routine Puppet_OnHit, then fades in (+$69). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_Init:
 	movea.l	0x94(a6),a0	| 02F102
 	move.b	#0x2,0x1E(a6)	| 02F106
 	move.l	#Obj_Draw,0x38(a6)	| 02F10C
@@ -48382,7 +48424,7 @@ loc_02F102:
 	move.b	#0x3,0x22(a6)	| 02F11A
 	move.b	#0x8,0xE5(a6)	| 02F120
 	move.b	#0x8,0xE6(a6)	| 02F126
-	move.l	#loc_02F238,0xEA(a6)	| 02F12C
+	move.l	#Puppet_OnHit,0xEA(a6)	| 02F12C
 	move.w	#0x0,0x74(a6)	| 02F134
 	move.b	#0x10,0xE4(a6)	| 02F13A
 	move.w	#0x3,0x86(a6)	| 02F140
@@ -48397,20 +48439,21 @@ loc_02F162:
 	addq.b	#0x2,0x69(a6)	| 02F162
 	bcc.b	loc_02F1A6	| 02F166
 	move.b	#0xFF,0x69(a6)	| 02F168
-	move.l	#loc_02F18A,(a6)	| 02F16E
+	move.l	#Puppet_Rise,(a6)	| 02F16E
 	move.l	#0x20000,0x5C(a6)	| 02F174
 	clr.l	0x60(a6)	| 02F17C
 	clr.l	0x64(a6)	| 02F180
 	move.w	#0x29,0xB0(a6)	| 02F184
-loc_02F18A:
+| Puppet_Rise [C] Puppet: moves right 41 frames, then grows its neck (Puppet_SpawnNeck). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_Rise:
 	subq.w	#0x1,0xB0(a6)	| 02F18A
 	bne.b	loc_02F19E	| 02F18E
 	clr.l	0x5C(a6)	| 02F190
-	bsr.w	sub_02F72A	| 02F194
-	move.l	#loc_02F49C,(a6)	| 02F198
+	bsr.w	Puppet_SpawnNeck	| 02F194
+	move.l	#Puppet_Think,(a6)	| 02F198
 loc_02F19E:
-	bsr.w	sub_02F20E	| 02F19E
-	bra.w	loc_02F1F0	| 02F1A2
+	bsr.w	Puppet_Move	| 02F19E
+	bra.w	Puppet_Draw	| 02F1A2
 loc_02F1A6:
 	move.w	(ram_100198-A5_BASE,a5),d0	| 02F1A6
 	add.b	0xBC(a6),d0	| 02F1AA
@@ -48418,12 +48461,13 @@ loc_02F1A6:
 	beq.b	loc_02F1B6	| 02F1B2
 	rts	| 02F1B4
 loc_02F1B6:
-	bra.w	loc_02F1F0	| 02F1B6
-loc_02F1BA:
+	bra.w	Puppet_Draw	| 02F1B6
+| Puppet_DrawHit [C] Puppet: dies when the head's hits are gone; draw and collision. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_DrawHit:
 	movea.l	0x94(a6),a0	| 02F1BA
 	tst.w	0x86(a0)	| 02F1BE
-	beq.w	loc_02F402	| 02F1C2
-	bmi.w	loc_02F402	| 02F1C6
+	beq.w	Puppet_Die	| 02F1C2
+	bmi.w	Puppet_Die	| 02F1C6
 	jsr	(Anim_SetAction).w	| 02F1CA
 	jsr	(Obj_SetShrink).w	| 02F1CE
 	jsr	(Anim_FrameOfAction).w	| 02F1D2
@@ -48433,7 +48477,8 @@ loc_02F1BA:
 	jsr	(Collide_AddToListB).w	| 02F1E4
 	jsr	(Collide_AddToListA).w	| 02F1E8
 	jmp	(DrawList_Add).w	| 02F1EC
-loc_02F1F0:
+| Puppet_Draw [C] Puppet: draw. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_Draw:
 	jsr	(Anim_SetAction).w	| 02F1F0
 	jsr	(Obj_SetShrink).w	| 02F1F4
 	jsr	(Anim_FrameOfAction).w	| 02F1F8
@@ -48441,12 +48486,13 @@ loc_02F1F0:
 	jsr	(Obj_UpdateScreenPos).w	| 02F200
 	move.w	0x54(a6),0xA(a6)	| 02F204
 	jmp	(DrawList_Add).w	| 02F20A
-sub_02F20E:
+| Puppet_Move [C] Puppet: applies speed and keeps it in its lane (Puppet_ClampLane). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_Move:
 	move.l	0x5C(a6),d0	| 02F20E
 	add.l	d0,0x50(a6)	| 02F212
 	move.l	0x60(a6),d0	| 02F216
 	add.l	d0,0x54(a6)	| 02F21A
-	bsr.w	sub_02F614	| 02F21E
+	bsr.w	Puppet_ClampLane	| 02F21E
 	move.l	0x64(a6),d0	| 02F222
 	add.l	d0,0x24(a6)	| 02F226
 	bmi.b	loc_02F22E	| 02F22A
@@ -48455,7 +48501,8 @@ loc_02F22E:
 	clr.l	0x24(a6)	| 02F22E
 	clr.l	0x64(a6)	| 02F232
 	rts	| 02F236
-loc_02F238:
+| Puppet_OnHit [C] Puppet hit routine: Obj_PackStatus picks Puppet_IgnoreHit, Puppet_Pushed, Puppet_Blocked or a damaging hit (sub-action 4 or 5, sound $1C) that takes one of the head's hits. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_OnHit:
 	tst.b	0xE8(a6)	| 02F238
 	bpl.w	loc_02F37E	| 02F23C
 	clr.l	0x5C(a6)	| 02F240
@@ -48463,9 +48510,9 @@ loc_02F238:
 	clr.l	0x64(a6)	| 02F248
 	jsr	(Obj_PackStatus).w	| 02F24C
 	move.w	d0,ccr	| 02F250
-	bmi.w	loc_02F3CE	| 02F252
+	bmi.w	Puppet_Pushed	| 02F252
 	beq.w	loc_02F392	| 02F256
-	move.l	#loc_02F238,0xEA(a6)	| 02F25A
+	move.l	#Puppet_OnHit,0xEA(a6)	| 02F25A
 	move.w	#0x4,d1	| 02F262
 	move.w	d0,ccr	| 02F266
 	bvc.b	loc_02F26E	| 02F268
@@ -48491,11 +48538,11 @@ loc_02F2A6:
 	movea.l	0x94(a6),a0	| 02F2B2
 	subq.w	#0x1,0x86(a0)	| 02F2B6
 	beq.w	loc_02F3FC	| 02F2BA
-	bmi.w	loc_02F402	| 02F2BE
+	bmi.w	Puppet_Die	| 02F2BE
 loc_02F2C2:
 	movea.l	0xA8(a6),a0	| 02F2C2
 	tst.b	0x7B(a0)	| 02F2C6
-	bmi.w	loc_02F322	| 02F2CA
+	bmi.w	Puppet_HitStop	| 02F2CA
 	move.l	0x48(a6),0x5C(a6)	| 02F2CE
 	move.l	#loc_02F2DA,(a6)	| 02F2D4
 loc_02F2DA:
@@ -48511,14 +48558,15 @@ loc_02F2DA:
 loc_02F2FC:
 	move.b	d0,0x20(a6)	| 02F2FC
 	subq.w	#0x1,0xB0(a6)	| 02F300
-	bne.w	loc_02F1F0	| 02F304
+	bne.w	Puppet_Draw	| 02F304
 	move.b	0x21(a6),0x20(a6)	| 02F308
 	clr.l	0x5C(a6)	| 02F30E
 	movea.l	0x94(a6),a0	| 02F312
 	tst.w	0x86(a0)	| 02F316
-	beq.w	loc_02F402	| 02F31A
+	beq.w	Puppet_Die	| 02F31A
 	bra.w	loc_02F33E	| 02F31E
-loc_02F322:
+| Puppet_HitStop [C] Puppet: blinks while the attacker's +$7B is negative. Forced in MAME 2026-12-20 (mame_force.lua): N flag set at $02F2CA.
+Puppet_HitStop:
 	move.w	0xB0(a6),d0	| 02F322
 	andi.w	#0x1,d0	| 02F326
 	bne.b	loc_02F330	| 02F32A
@@ -48526,26 +48574,26 @@ loc_02F322:
 loc_02F330:
 	move.b	d0,0x20(a6)	| 02F330
 	eori.w	#0x1,0xB0(a6)	| 02F334
-	bra.w	loc_02F1F0	| 02F33A
+	bra.w	Puppet_Draw	| 02F33A
 loc_02F33E:
 	move.b	0x21(a6),0x20(a6)	| 02F33E
-	move.l	#loc_02F238,0xEA(a6)	| 02F344
+	move.l	#Puppet_OnHit,0xEA(a6)	| 02F344
 	clr.b	0xE8(a6)	| 02F34C
 	clr.b	0x79(a6)	| 02F350
 	move.w	#0x0,0x74(a6)	| 02F354
 	movea.l	0xA8(a6),a0	| 02F35A
 	tst.l	0x94(a0)	| 02F35E
 	beq.b	loc_02F36E	| 02F362
-	move.l	#loc_02F49C,(a6)	| 02F364
-	bra.w	loc_02F1F0	| 02F36A
+	move.l	#Puppet_Think,(a6)	| 02F364
+	bra.w	Puppet_Draw	| 02F36A
 loc_02F36E:
-	move.l	#loc_02F5BC,(a6)	| 02F36E
+	move.l	#Puppet_GoHome,(a6)	| 02F36E
 	move.w	#0x5A,0xB0(a6)	| 02F374
-	bra.w	loc_02F1F0	| 02F37A
+	bra.w	Puppet_Draw	| 02F37A
 loc_02F37E:
 	move.l	0xEA(a6),(a6)	| 02F37E
 	clr.b	0xE8(a6)	| 02F382
-	move.l	#loc_02F238,0xEA(a6)	| 02F386
+	move.l	#Puppet_OnHit,0xEA(a6)	| 02F386
 	movea.l	(a6),a0	| 02F38E
 	jmp	(a0)	| 02F390
 loc_02F392:
@@ -48556,28 +48604,30 @@ loc_02F392:
 	clr.b	0x7A(a6)	| 02F3A4
 loc_02F3A8:
 	tst.b	0x7A(a6)	| 02F3A8
-	bne.w	loc_02F1F0	| 02F3AC
+	bne.w	Puppet_Draw	| 02F3AC
 	clr.b	0xE8(a6)	| 02F3B0
 	ori.b	#0x80,0x79(a6)	| 02F3B4
 	clr.l	0x5C(a6)	| 02F3BA
 	move.l	0xEA(a6),(a6)	| 02F3BE
-	move.l	#loc_02F238,0xEA(a6)	| 02F3C2
+	move.l	#Puppet_OnHit,0xEA(a6)	| 02F3C2
 	movea.l	(a6),a0	| 02F3CA
 	jmp	(a0)	| 02F3CC
-loc_02F3CE:
+| Puppet_Pushed [C] Puppet: hit with Obj_PackStatus negative, sub-action 3 while the attacker's parent +$F0 is 7. Forced in MAME 2026-12-20 (mame_force.lua): N flag set at $02F252.
+Puppet_Pushed:
 	move.w	#0x3,0x74(a6)	| 02F3CE
 	move.l	#loc_02F3DA,(a6)	| 02F3D4
 loc_02F3DA:
 	movea.l	0xA8(a6),a0	| 02F3DA
 	movea.l	0x94(a0),a0	| 02F3DE
 	cmpi.b	#0x7,0xF0(a0)	| 02F3E2
-	beq.w	loc_02F1F0	| 02F3E8
-	move.l	#loc_02F238,0xEA(a6)	| 02F3EC
+	beq.w	Puppet_Draw	| 02F3E8
+	move.l	#Puppet_OnHit,0xEA(a6)	| 02F3EC
 	clr.b	0xE8(a6)	| 02F3F4
 	bra.w	loc_02F33E	| 02F3F8
 loc_02F3FC:
 	move.b	#0x18,0xFA(a6)	| 02F3FC
-loc_02F402:
+| Puppet_Die [C] Puppet: sub-action 4, falls, turns into green smoke (code $06 sub-action $3F, sound $52), sets its byte of the head to $FF, releases the scroll lock, Task_Kill. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_Die:
 	clr.b	0x79(a6)	| 02F402
 	clr.b	0x20(a6)	| 02F406
 	move.w	#0x4,0x74(a6)	| 02F40A
@@ -48587,13 +48637,13 @@ loc_02F402:
 	move.l	#loc_02F422,(a6)	| 02F41C
 loc_02F422:
 	tst.b	0x79(a6)	| 02F422
-	bpl.w	loc_02F1F0	| 02F426
+	bpl.w	Puppet_Draw	| 02F426
 	move.w	#0x1,0x64(a6)	| 02F42A
 	move.l	#0x2000,0x6A(a6)	| 02F430
 	move.l	#loc_02F43E,(a6)	| 02F438
 loc_02F43E:
 	jsr	(Obj_ApplyGravity).w	| 02F43E
-	bne.w	loc_02F1F0	| 02F442
+	bne.w	Puppet_Draw	| 02F442
 	move.w	#0x6,0x72(a6)	| 02F446
 	move.w	#0x3F,0x74(a6)	| 02F44C
 	clr.b	0x79(a6)	| 02F452
@@ -48605,7 +48655,7 @@ loc_02F43E:
 	jsr	(Sound_PlayPanned).w	| 02F470
 loc_02F474:
 	tst.b	0x79(a6)	| 02F474
-	bpl.w	loc_02F1F0	| 02F478
+	bpl.w	Puppet_Draw	| 02F478
 	movea.l	0x94(a6),a0	| 02F47C
 	moveq	#0x0,d0	| 02F480
 	move.b	0xBC(a6),d0	| 02F482
@@ -48614,27 +48664,29 @@ loc_02F474:
 	jsr	(Obj_ReleaseScrollLock).w	| 02F490
 	jmp	(Task_Kill).w	| 02F494
 	dc.b	0x60,0x00,0xFD,0x56
-loc_02F49C:
+| Puppet_Think [C] Puppet: picks the nearest player in its lane (Puppet_FindTarget), else goes home (Puppet_GoHome). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_Think:
 	movea.l	0x94(a6),a0	| 02F49C
 	tst.w	0x86(a0)	| 02F4A0
-	beq.w	loc_02F402	| 02F4A4
-	bmi.w	loc_02F402	| 02F4A8
+	beq.w	Puppet_Die	| 02F4A4
+	bmi.w	Puppet_Die	| 02F4A8
 	move.w	#0x0,0xB0(a6)	| 02F4AC
-	bsr.w	sub_02F650	| 02F4B2
-	bmi.w	loc_02F5BC	| 02F4B6
+	bsr.w	Puppet_FindTarget	| 02F4B2
+	bmi.w	Puppet_GoHome	| 02F4B6
 	move.l	a4,0x90(a6)	| 02F4BA
 	move.l	#loc_02F4C8,(a6)	| 02F4BE
-	bra.w	loc_02F1BA	| 02F4C4
+	bra.w	Puppet_DrawHit	| 02F4C4
 loc_02F4C8:
 	move.w	#0x1E,0xB0(a6)	| 02F4C8
-	move.l	#loc_02F4D4,(a6)	| 02F4CE
-loc_02F4D4:
+	move.l	#Puppet_Chase,(a6)	| 02F4CE
+| Puppet_Chase [C] Puppet: flies at the target (speed 4.5) and to its height until $64 px away. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_Chase:
 	subq.w	#0x1,0xB0(a6)	| 02F4D4
 	bpl.b	loc_02F4EA	| 02F4D8
 	clr.w	0xB0(a6)	| 02F4DA
-	bsr.w	sub_02F650	| 02F4DE
+	bsr.w	Puppet_FindTarget	| 02F4DE
 	bpl.b	loc_02F4EA	| 02F4E2
-	move.l	#loc_02F49C,(a6)	| 02F4E4
+	move.l	#Puppet_Think,(a6)	| 02F4E4
 loc_02F4EA:
 	jsr	(Obj_AimAtTarget).w	| 02F4EA
 	move.l	#0x48000,0x80(a6)	| 02F4EE
@@ -48647,24 +48699,26 @@ loc_02F4EA:
 	move.w	0x24(a4),d3	| 02F512
 	cmp.w	0x24(a6),d3	| 02F516
 	beq.b	loc_02F524	| 02F51A
-	bgt.b	loc_02F520	| 02F51C
+	bgt.b	Puppet_ChaseUp	| 02F51C
 	neg.l	d2	| 02F51E
-loc_02F520:
+| Puppet_ChaseUp [C] Puppet_Chase: target lower or higher than the puppet. Forced in MAME 2026-12-20 (mame_force.lua): Z flag cleared at $02F51A.
+Puppet_ChaseUp:
 	move.l	d2,0x64(a6)	| 02F520
 loc_02F524:
-	bsr.w	sub_02F20E	| 02F524
+	bsr.w	Puppet_Move	| 02F524
 	cmpi.w	#0x64,0xAE(a6)	| 02F528
-	bgt.w	loc_02F1BA	| 02F52E
+	bgt.w	Puppet_DrawHit	| 02F52E
 	move.l	0x50(a6),d0	| 02F532
 	cmp.l	0x50(a4),d0	| 02F536
 	bgt.b	loc_02F54C	| 02F53A
 	move.w	#0x3C,0xB0(a6)	| 02F53C
-	move.l	#loc_02F5BC,(a6)	| 02F542
-	bra.w	loc_02F1BA	| 02F548
+	move.l	#Puppet_GoHome,(a6)	| 02F542
+	bra.w	Puppet_DrawHit	| 02F548
 loc_02F54C:
-	move.l	#loc_02F556,(a6)	| 02F54C
-	bra.w	loc_02F1BA	| 02F552
-loc_02F556:
+	move.l	#Puppet_Strike,(a6)	| 02F54C
+	bra.w	Puppet_DrawHit	| 02F552
+| Puppet_Strike [C] Puppet: matches the target's height, then attacks (sub-action 1 or 2 at random). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_Strike:
 	clr.l	0x5C(a6)	| 02F556
 	clr.l	0x60(a6)	| 02F55A
 	clr.l	0x64(a6)	| 02F55E
@@ -48680,8 +48734,8 @@ loc_02F57A:
 	bls.b	loc_02F592	| 02F57E
 	move.w	#0x3,0x74(a6)	| 02F580
 	move.l	d1,0x64(a6)	| 02F586
-	bsr.w	sub_02F20E	| 02F58A
-	bra.w	loc_02F1BA	| 02F58E
+	bsr.w	Puppet_Move	| 02F58A
+	bra.w	Puppet_DrawHit	| 02F58E
 loc_02F592:
 	jsr	(Rand_Byte).w	| 02F592
 	andi.w	#0x1,d0	| 02F596
@@ -48691,16 +48745,17 @@ loc_02F592:
 	move.l	#loc_02F5AA,(a6)	| 02F5A4
 loc_02F5AA:
 	tst.b	0x79(a6)	| 02F5AA
-	bpl.w	loc_02F1BA	| 02F5AE
-	move.l	#loc_02F49C,(a6)	| 02F5B2
-	bra.w	loc_02F49C	| 02F5B8
-loc_02F5BC:
+	bpl.w	Puppet_DrawHit	| 02F5AE
+	move.l	#Puppet_Think,(a6)	| 02F5B2
+	bra.w	Puppet_Think	| 02F5B8
+| Puppet_GoHome [C] Puppet: drifts back right to its home X (sub-action 3). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_GoHome:
 	subq.w	#0x1,0xB0(a6)	| 02F5BC
 	bpl.b	loc_02F5D2	| 02F5C0
 	clr.w	0xB0(a6)	| 02F5C2
-	bsr.w	sub_02F650	| 02F5C6
+	bsr.w	Puppet_FindTarget	| 02F5C6
 	bmi.b	loc_02F5D2	| 02F5CA
-	move.l	#loc_02F49C,(a6)	| 02F5CC
+	move.l	#Puppet_Think,(a6)	| 02F5CC
 loc_02F5D2:
 	move.w	#0x3,0x74(a6)	| 02F5D2
 	move.l	#0x40000,0x5C(a6)	| 02F5D8
@@ -48712,11 +48767,12 @@ loc_02F5D2:
 	clr.l	0x5C(a6)	| 02F5FA
 	clr.l	0x60(a6)	| 02F5FE
 	clr.l	0x64(a6)	| 02F602
-	move.l	#loc_02F49C,(a6)	| 02F606
+	move.l	#Puppet_Think,(a6)	| 02F606
 loc_02F60C:
-	bsr.w	sub_02F20E	| 02F60C
-	bra.w	loc_02F1BA	| 02F610
-sub_02F614:
+	bsr.w	Puppet_Move	| 02F60C
+	bra.w	Puppet_DrawHit	| 02F610
+| Puppet_ClampLane [C] Puppet: keeps Y between its lane's limits (General's $A6-$D0, Monarch's $C0-$E8 from the camera). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_ClampLane:
 	moveq	#0x0,d0	| 02F614
 	move.l	0x54(a6),d1	| 02F616
 	swap	d1	| 02F61A
@@ -48741,12 +48797,13 @@ loc_02F648:
 	swap	d1	| 02F648
 	move.l	d1,0x54(a6)	| 02F64A
 	rts	| 02F64E
-sub_02F650:
+| Puppet_FindTarget [C] Puppet: nearest of the two players inside its lane, else the shadow object. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_FindTarget:
 	move.w	#0xFFFF,0xAE(a6)	| 02F650
 	lea.l	(ram_102C6C-A5_BASE,a5),a1	| 02F656
 	tst.b	(a1)	| 02F65A
 	bmi.b	loc_02F684	| 02F65C
-	bsr.w	sub_02F6F2	| 02F65E
+	bsr.w	Puppet_InLane	| 02F65E
 	bmi.b	loc_02F684	| 02F662
 	move.l	0x50(a6),d0	| 02F664
 	move.l	0x54(a6),d1	| 02F668
@@ -48761,7 +48818,7 @@ loc_02F684:
 	lea.l	(ram_102D6C-A5_BASE,a5),a1	| 02F684
 	tst.b	(a1)	| 02F688
 	bmi.b	loc_02F6B8	| 02F68A
-	bsr.w	sub_02F6F2	| 02F68C
+	bsr.w	Puppet_InLane	| 02F68C
 	bmi.b	loc_02F6B8	| 02F690
 	move.l	0x50(a6),d0	| 02F692
 	move.l	0x54(a6),d1	| 02F696
@@ -48792,7 +48849,8 @@ loc_02F6C8:
 	lea.l	(SHADOW_OBJ-A5_BASE,a5),a4	| 02F6EA
 	moveq	#-0x1,d1	| 02F6EE
 	rts	| 02F6F0
-sub_02F6F2:
+| Puppet_InLane [C] Puppet_FindTarget: is the player inside the lane. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_InLane:
 	moveq	#0x0,d0	| 02F6F2
 	move.l	0x54(a1),d1	| 02F6F4
 	swap	d1	| 02F6F8
@@ -48816,13 +48874,14 @@ loc_02F722:
 loc_02F726:
 	tst.w	d0	| 02F726
 	rts	| 02F728
-sub_02F72A:
+| Puppet_SpawnNeck [C] Puppet: spawns the 7 segments of its green neck (PuppetNeck_Start). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+Puppet_SpawnNeck:
 	moveq	#0x0,d0	| 02F72A
 	moveq	#0x6,d6	| 02F72C
 	lea.l	(a6),a3	| 02F72E
 loc_02F730:
 	move.w	#0x1600,d0	| 02F730
-	lea.l	(loc_02F756,pc),a0	| 02F734
+	lea.l	(PuppetNeck_Start,pc),a0	| 02F734
 	jsr	(Task_Spawn).w	| 02F738
 	move.l	a6,0x94(a1)	| 02F73C
 	move.l	a3,0x98(a1)	| 02F740
@@ -48831,7 +48890,8 @@ loc_02F730:
 	lea.l	(a1),a3	| 02F74E
 	dbra	d6,loc_02F730	| 02F750
 	rts	| 02F754
-loc_02F756:
+| PuppetNeck_Start [C] Segment of a puppet's neck (code $2D sub-action 5): follows the segment before it. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+PuppetNeck_Start:
 	move.l	#Obj_Draw,0x38(a6)	| 02F756
 	move.w	#0x2D,0x72(a6)	| 02F75E
 	move.w	#0x5,0x74(a6)	| 02F764
@@ -48876,10 +48936,10 @@ loc_02F7E4:
 	bls.b	loc_02F80C	| 02F806
 	clr.w	0x20(a6)	| 02F808
 loc_02F80C:
-	bsr.w	sub_02F614	| 02F80C
+	bsr.w	Puppet_ClampLane	| 02F80C
 	movea.l	0x98(a6),a0	| 02F810
 	tst.w	0x86(a0)	| 02F814
-	bmi.b	loc_02F83C	| 02F818
+	bmi.b	PuppetNeck_Burst	| 02F818
 	jsr	(Anim_SetAction).w	| 02F81A
 	jsr	(Anim_FrameOfAction).w	| 02F81E
 	move.l	a0,0x3C(a6)	| 02F822
@@ -48888,7 +48948,8 @@ loc_02F80C:
 	move.w	0xA(a0),0xA(a6)	| 02F82E
 	subq.w	#0x1,0xA(a6)	| 02F834
 	jmp	(DrawList_Add).w	| 02F838
-loc_02F83C:
+| PuppetNeck_Burst [C] Neck segment when its puppet dies: bursts (code $06 sub-action $1B, sound $38). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
+PuppetNeck_Burst:
 	move.l	#loc_02F842,(a6)	| 02F83C
 loc_02F842:
 	move.w	#0x6,0x72(a6)	| 02F842
@@ -48900,12 +48961,12 @@ loc_02F842:
 	move.l	#loc_02F866,(a6)	| 02F860
 loc_02F866:
 	btst.b	#0x3,0x79(a6)	| 02F866
-	beq.w	loc_02F1F0	| 02F86C
+	beq.w	Puppet_Draw	| 02F86C
 	move.w	#0xFFFF,0x86(a6)	| 02F870
 	move.l	#loc_02F87C,(a6)	| 02F876
 loc_02F87C:
 	tst.b	0x79(a6)	| 02F87C
-	bpl.w	loc_02F1F0	| 02F880
+	bpl.w	Puppet_Draw	| 02F880
 	jmp	(Task_Kill).w	| 02F884
 	dc.b	0x60,0x00,0xF9,0x66
 | BlueDragon_Start [C] Blue dragon (sea dragon), Yoshitsune's second form: spawned by Yoshitsune_Transform. Code $32, 15 hits; enters from the right at X $1A4, sound $1AE1. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
