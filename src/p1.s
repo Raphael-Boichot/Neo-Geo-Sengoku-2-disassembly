@@ -18259,7 +18259,7 @@ loc_010BF6:
 	jsr	(Palette_LoadArea).w	| 010C00
 	rts	| 010C04
 loc_010C06:
-	lea.l	(loc_026914).l,a0	| 010C06
+	lea.l	(Yoshitsune_Start).l,a0	| 010C06
 	move.w	#0x1500,d0	| 010C0C
 	jsr	(Task_Spawn).w	| 010C10
 	jmp	(Task_Kill).w	| 010C14
@@ -39887,12 +39887,13 @@ loc_0268FA:
 	jsr	(Obj_UpdateScreenPos).w	| 026906
 	move.w	0x54(a6),0xA(a6)	| 02690A
 	jmp	(DrawList_Add).w	| 026910
-loc_026914:
+| Yoshitsune_Start [C] Yoshitsune, area 3 boss: spawned by the area event task $010C06 (enemy-script op 3, index $17, at the end of area 3's script). Code $1A, 9 hits; enters from the right at X $190; spawns his shadow Yoshitsune_Shadow. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Start:
 	move.w	#0x1A,0x72(a6)	| 026914
 	move.w	#0x1,0x74(a6)	| 02691A
 	move.w	#0x9,0x86(a6)	| 026920
 	move.b	#0xE,0xFA(a6)	| 026926
-	move.l	#loc_0271EE,0xEA(a6)	| 02692C
+	move.l	#Yoshitsune_OnHit,0xEA(a6)	| 02692C
 	move.b	#0x8,0xE5(a6)	| 026934
 	move.b	#0x8,0xE6(a6)	| 02693A
 	move.b	#0x2,0x1E(a6)	| 026940
@@ -39903,96 +39904,105 @@ loc_026914:
 	move.w	#0xA0,0x54(a6)	| 026962
 	move.b	#0x1,0x22(a6)	| 026968
 	move.b	#0x3,0x1E(a6)	| 02696E
-	lea.l	(loc_027854,pc),a0	| 026974
+	lea.l	(Yoshitsune_Shadow,pc),a0	| 026974
 	move.w	#0x1500,d0	| 026978
 	jsr	(Task_Spawn).w	| 02697C
 	move.l	a6,0x94(a1)	| 026980
 	move.l	a1,0x98(a6)	| 026984
 	clr.w	0xBC(a6)	| 026988
-	move.l	#loc_026992,(a6)	| 02698C
-loc_026992:
+	move.l	#Yoshitsune_Enter,(a6)	| 02698C
+| Yoshitsune_Enter [C] Yoshitsune: walks in to X $C8, then fix block $1C and music $8A, 90 frames (75 PAL). Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Enter:
 	subq.w	#0x1,0x50(a6)	| 026992
 	cmpi.w	#0xC8,0x50(a6)	| 026996
-	bgt.w	loc_026B0E	| 02699C
+	bgt.w	Yoshitsune_Draw	| 02699C
 	moveq	#0x1C,d0	| 0269A0
 	jsr	(Fix_DrawRegionBlock).w	| 0269A2
 	move.w	#0x8A,d0	| 0269A6
 	jsr	(Sound_Queue).w	| 0269AA
-	move.l	#loc_0269C6,(a6)	| 0269AE
+	move.l	#Yoshitsune_IntroPose,(a6)	| 0269AE
 	move.w	#0x5A,0xB0(a6)	| 0269B4
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0269BA
-	beq.b	loc_0269C6	| 0269BE
+	beq.b	Yoshitsune_IntroPose	| 0269BE
 	move.w	#0x4B,0xB0(a6)	| 0269C0
-loc_0269C6:
+| Yoshitsune_IntroPose [C] Yoshitsune: sub-action 2 and the effect Yoshitsune_IntroFlash (code $06). Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_IntroPose:
 	subq.w	#0x1,0xB0(a6)	| 0269C6
-	bne.w	loc_026B0E	| 0269CA
+	bne.w	Yoshitsune_Draw	| 0269CA
 	bsr.w	sub_026B2C	| 0269CE
 	move.w	#0x2,0x74(a6)	| 0269D2
 	clr.b	0x79(a6)	| 0269D8
-	lea.l	(loc_02790C,pc),a0	| 0269DC
+	lea.l	(Yoshitsune_IntroFlash,pc),a0	| 0269DC
 	move.w	#0x1600,d0	| 0269E0
 	jsr	(Task_Spawn).w	| 0269E4
 	move.l	a6,0x94(a1)	| 0269E8
-	move.l	#loc_0269F2,(a6)	| 0269EC
-loc_0269F2:
+	move.l	#Yoshitsune_IntroPose2,(a6)	| 0269EC
+| Yoshitsune_IntroPose2 [C] Yoshitsune: sub-action 3. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_IntroPose2:
 	tst.b	0x79(a6)	| 0269F2
-	bpl.w	loc_026B0E	| 0269F6
+	bpl.w	Yoshitsune_Draw	| 0269F6
 	clr.b	0x79(a6)	| 0269FA
 	move.w	#0x3,0x74(a6)	| 0269FE
-	move.l	#loc_026A0A,(a6)	| 026A04
-loc_026A0A:
+	move.l	#Yoshitsune_IntroJump,(a6)	| 026A04
+| Yoshitsune_IntroJump [C] Yoshitsune: jumps up (sub-action 4). Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_IntroJump:
 	tst.b	0x79(a6)	| 026A0A
-	bpl.w	loc_026B0E	| 026A0E
+	bpl.w	Yoshitsune_Draw	| 026A0E
 	move.l	#0x80000,0x64(a6)	| 026A12
 	move.l	#loc_006000,0x6A(a6)	| 026A1A
 	move.l	#loc_018000,0x60(a6)	| 026A22
 	move.w	#0x4,0x74(a6)	| 026A2A
-	move.l	#loc_026A36,(a6)	| 026A30
-loc_026A36:
+	move.l	#Yoshitsune_IntroFall,(a6)	| 026A30
+| Yoshitsune_IntroFall [C] Yoshitsune: falls back, then sub-action 5. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_IntroFall:
 	move.l	0x60(a6),d0	| 026A36
 	add.l	d0,0x54(a6)	| 026A3A
 	jsr	(Obj_ApplyGravity).w	| 026A3E
 	tst.w	0x64(a6)	| 026A42
-	bpl.w	loc_026B0E	| 026A46
+	bpl.w	Yoshitsune_Draw	| 026A46
 	move.b	#0x2,0x1E(a6)	| 026A4A
 	tst.l	0x24(a6)	| 026A50
-	bne.w	loc_026B0E	| 026A54
+	bne.w	Yoshitsune_Draw	| 026A54
 	move.w	#0x5,0x74(a6)	| 026A58
 	clr.b	0x79(a6)	| 026A5E
-	move.l	#loc_026A68,(a6)	| 026A62
-loc_026A68:
+	move.l	#Yoshitsune_IntroLand,(a6)	| 026A62
+| Yoshitsune_IntroLand [C] Yoshitsune: spawns Yoshitsune_IntroGhost, sub-action 7. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_IntroLand:
 	tst.b	0x79(a6)	| 026A68
-	bpl.w	loc_026B0E	| 026A6C
-	lea.l	(loc_027952,pc),a0	| 026A70
+	bpl.w	Yoshitsune_Draw	| 026A6C
+	lea.l	(Yoshitsune_IntroGhost,pc),a0	| 026A70
 	move.w	#0x1600,d0	| 026A74
 	jsr	(Task_Spawn).w	| 026A78
 	move.l	a6,0x94(a1)	| 026A7C
 	move.w	#0x7,0x74(a6)	| 026A80
 	clr.b	0x79(a6)	| 026A86
-	move.l	#loc_026A90,(a6)	| 026A8A
-loc_026A90:
+	move.l	#Yoshitsune_IntroTitle,(a6)	| 026A8A
+| Yoshitsune_IntroTitle [C] Yoshitsune: fix block $1D, sound $8B, 150 frames (125 PAL). Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_IntroTitle:
 	tst.b	0x79(a6)	| 026A90
-	bpl.w	loc_026B0E	| 026A94
+	bpl.w	Yoshitsune_Draw	| 026A94
 	move.w	#0x0,0x74(a6)	| 026A98
 	moveq	#0x1D,d0	| 026A9E
 	jsr	(Fix_DrawRegionBlock).w	| 026AA0
 	move.w	#0x8B,d0	| 026AA4
 	jsr	(Sound_Queue).w	| 026AA8
 	move.w	#0x2,0xBC(a6)	| 026AAC
-	move.l	#loc_026ACA,(a6)	| 026AB2
+	move.l	#Yoshitsune_IntroEnd,(a6)	| 026AB2
 	move.w	#0x96,0xB0(a6)	| 026AB8
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 026ABE
-	beq.b	loc_026ACA	| 026AC2
+	beq.b	Yoshitsune_IntroEnd	| 026AC2
 	move.w	#0x7D,0xB0(a6)	| 026AC4
-loc_026ACA:
+| Yoshitsune_IntroEnd [C] Yoshitsune: sound $2B, then Yoshitsune_Think. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_IntroEnd:
 	subq.w	#0x1,0xB0(a6)	| 026ACA
-	bpl.w	loc_026B0E	| 026ACE
+	bpl.w	Yoshitsune_Draw	| 026ACE
 	bsr.w	sub_026B2C	| 026AD2
 	clr.w	(ram_1001CC-A5_BASE,a5)	| 026AD6
 	move.w	#0x2B,d0	| 026ADA
 	jsr	(Sound_Queue).w	| 026ADE
-	move.l	#loc_026B3C,(a6)	| 026AE2
-loc_026AE8:
+	move.l	#Yoshitsune_Think,(a6)	| 026AE2
+| Yoshitsune_DrawHit [C] Yoshitsune: draw and add to both collision lists. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_DrawHit:
 	jsr	(Anim_SetAction).w	| 026AE8
 	jsr	(Obj_SetShrink).w	| 026AEC
 	jsr	(Anim_FrameOfAction).w	| 026AF0
@@ -40002,7 +40012,8 @@ loc_026AE8:
 	jsr	(Collide_AddToListB).w	| 026B02
 	jsr	(Collide_AddToListA).w	| 026B06
 	jmp	(DrawList_Add).w	| 026B0A
-loc_026B0E:
+| Yoshitsune_Draw [C] Yoshitsune: draw without collision. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Draw:
 	jsr	(Anim_SetAction).w	| 026B0E
 	jsr	(Obj_SetShrink).w	| 026B12
 	jsr	(Anim_FrameOfAction).w	| 026B16
@@ -40016,71 +40027,79 @@ sub_026B2C:
 	moveq	#0x5,d1	| 026B32
 	move.w	#0x320,d3	| 026B34
 	jmp	(sub_002056).w	| 026B38
-loc_026B3C:
+| Yoshitsune_Think [C] Yoshitsune: back on screen if off it; waits 20-51 frames aiming at player 1. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Think:
 	jsr	(Obj_ScreenColumn).w	| 026B3C
 	cmpi.w	#0x2,d1	| 026B40
-	beq.w	loc_026D20	| 026B44
+	beq.w	Yoshitsune_Reenter	| 026B44
 	jsr	(Rand_Byte).w	| 026B48
 	andi.w	#0x1F,d0	| 026B4C
 	addi.w	#0x14,d0	| 026B50
 	move.w	d0,0xB0(a6)	| 026B54
 	jsr	(Obj_AimAtP1).w	| 026B58
 	move.l	a4,0x90(a6)	| 026B5C
-	move.l	#loc_026B66,(a6)	| 026B60
-loc_026B66:
+	move.l	#Yoshitsune_Watch,(a6)	| 026B60
+| Yoshitsune_Watch [C] Yoshitsune: if the player's +$F0 is $FF: within $50 px Yoshitsune_PickJumpSlash, else gets to the depth of the nearest target; when the wait ends a random move; else Yoshitsune_PickByPlayer. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Watch:
 	move.w	#0x0,0x74(a6)	| 026B66
 	movea.l	0x90(a6),a4	| 026B6C
 	jsr	(Obj_FaceTarget).w	| 026B70
 	cmpi.b	#0xFF,0xF0(a4)	| 026B74
-	bne.w	loc_026BD0	| 026B7A
+	bne.w	Yoshitsune_PickByPlayer	| 026B7A
 	jsr	(Obj_AimAtTarget).w	| 026B7E
 	cmpi.w	#0x50,0xAE(a6)	| 026B82
-	bls.w	loc_026C08	| 026B88
+	bls.w	Yoshitsune_PickJumpSlash	| 026B88
 	jsr	(Obj_AimNearestInList).w	| 026B8C
 	tst.w	d1	| 026B90
-	bmi.w	loc_026BB2	| 026B92
+	bmi.w	Yoshitsune_WatchEnd	| 026B92
 	move.l	a4,0x90(a6)	| 026B96
 	jsr	(Obj_TargetInDepth).w	| 026B9A
-	bmi.w	loc_026BB2	| 026B9E
+	bmi.w	Yoshitsune_WatchEnd	| 026B9E
 	jsr	(Obj_FaceTarget).w	| 026BA2
-	move.l	#loc_026B3C,0xC(a6)	| 026BA6
-	bra.w	loc_027116	| 026BAE
-loc_026BB2:
+	move.l	#Yoshitsune_Think,0xC(a6)	| 026BA6
+	bra.w	Yoshitsune_Guard	| 026BAE
+| Yoshitsune_WatchEnd [C] Yoshitsune: wait over, gets in depth then Yoshitsune_RandomPick. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_WatchEnd:
 	subq.w	#0x1,0xB0(a6)	| 026BB2
-	bne.w	loc_026AE8	| 026BB6
-	move.l	#loc_026BC6,0xC(a6)	| 026BBA
-	bra.w	loc_026F30	| 026BC2
-loc_026BC6:
+	bne.w	Yoshitsune_DrawHit	| 026BB6
+	move.l	#Yoshitsune_RandomPick,0xC(a6)	| 026BBA
+	bra.w	Yoshitsune_GetInDepth	| 026BC2
+| Yoshitsune_RandomPick [C] Yoshitsune: random move index 0-7. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_RandomPick:
 	jsr	(Rand_Byte).w	| 026BC6
 	andi.w	#0x7,d0	| 026BCA
 	bra.b	loc_026BDA	| 026BCE
-loc_026BD0:
+| Yoshitsune_PickByPlayer [C] Yoshitsune: move index = the player's +$F0, through Yoshitsune_MoveTable. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_PickByPlayer:
 	moveq	#0x0,d0	| 026BD0
 	movea.l	0x90(a6),a4	| 026BD2
 	move.b	0xF0(a4),d0	| 026BD6
 loc_026BDA:
 	add.w	d0,d0	| 026BDA
 	add.w	d0,d0	| 026BDC
-	lea.l	(dat_026BE8,pc),a0	| 026BDE
+	lea.l	(Yoshitsune_MoveTable,pc),a0	| 026BDE
 	movea.l	(a0,d0.w),a0	| 026BE2
 	jmp	(a0)	| 026BE6
-dat_026BE8:
-	dc.l	loc_026C08
-	dc.l	loc_026DF6
-	dc.l	loc_026E40
-	dc.l	loc_026E56
+| Yoshitsune_MoveTable [C] Yoshitsune: 8 moves by index. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_MoveTable:
+	dc.l	Yoshitsune_PickJumpSlash
+	dc.l	Yoshitsune_PickNear
+	dc.l	Yoshitsune_PickFar
+	dc.l	Yoshitsune_JumpAway
 	dc.l	loc_026F28
 	dc.l	loc_026F2C
-	dc.l	loc_026E56
-	dc.l	loc_026E56
-loc_026C08:
+	dc.l	Yoshitsune_JumpAway
+	dc.l	Yoshitsune_JumpAway
+| Yoshitsune_PickJumpSlash [C] Yoshitsune: past $5A px Yoshitsune_LeapAt, past $46 Yoshitsune_ApproachSlash, else Yoshitsune_HopBack. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): d0 = 0 at $026BDA.
+Yoshitsune_PickJumpSlash:
 	jsr	(Obj_AimAtP1).w	| 026C08
 	move.l	a4,0x90(a6)	| 026C0C
 	cmpi.w	#0x5A,0xAE(a6)	| 026C10
-	bgt.w	loc_026D28	| 026C16
+	bgt.w	Yoshitsune_LeapAt	| 026C16
 	cmpi.w	#0x46,0xAE(a6)	| 026C1A
-	bgt.w	loc_026D08	| 026C20
-loc_026C24:
+	bgt.w	Yoshitsune_ApproachSlash	| 026C20
+| Yoshitsune_HopBack [C] Yoshitsune: up to 2 hops away from the player toward the centre (sub-actions $0A-$0C). Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_HopBack:
 	move.w	#0x2,0xB2(a6)	| 026C24
 loc_026C2A:
 	move.l	#0x48000,0x80(a6)	| 026C2A
@@ -40100,7 +40119,7 @@ loc_026C2A:
 	move.l	#loc_026C72,(a6)	| 026C6C
 loc_026C72:
 	tst.b	0x79(a6)	| 026C72
-	bpl.w	loc_026AE8	| 026C76
+	bpl.w	Yoshitsune_DrawHit	| 026C76
 	move.w	#0xB,0x74(a6)	| 026C7A
 	move.l	#0x98000,0x64(a6)	| 026C80
 	move.l	#loc_009000,0x6A(a6)	| 026C88
@@ -40112,13 +40131,13 @@ loc_026C96:
 	add.l	d0,0x54(a6)	| 026CA2
 	jsr	(Obj_ClampYToCamera).w	| 026CA6
 	jsr	(Obj_ApplyGravity).w	| 026CAA
-	bne.w	loc_026AE8	| 026CAE
+	bne.w	Yoshitsune_DrawHit	| 026CAE
 	move.l	#loc_026CC2,(a6)	| 026CB2
 	move.w	#0xC,0x74(a6)	| 026CB8
 	clr.b	0x79(a6)	| 026CBE
 loc_026CC2:
 	tst.b	0x79(a6)	| 026CC2
-	bpl.w	loc_026AE8	| 026CC6
+	bpl.w	Yoshitsune_DrawHit	| 026CC6
 	jsr	(Obj_FaceTarget).w	| 026CCA
 	movea.l	0x90(a6),a4	| 026CCE
 	move.w	0x50(a4),d0	| 026CD2
@@ -40133,29 +40152,32 @@ loc_026CDE:
 loc_026CEC:
 	jsr	(Obj_ScreenColumn).w	| 026CEC
 	cmpi.w	#0x2,d1	| 026CF0
-	beq.w	loc_026D20	| 026CF4
-	bra.w	loc_026E16	| 026CF8
+	beq.w	Yoshitsune_Reenter	| 026CF4
+	bra.w	Yoshitsune_Waves	| 026CF8
 	dc.b	0x2D,0x7C
-	dc.l	loc_026B3C
+	dc.l	Yoshitsune_Think
 	dc.b	0x00,0x0C,0x60,0x00,0x04,0x76
-loc_026D08:
+| Yoshitsune_ApproachSlash [C] Yoshitsune: gets in depth, then Yoshitsune_SlashLow. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): d0 = 0 at $026BDA and distance +$AE = $50 at $026C10.
+Yoshitsune_ApproachSlash:
 	move.l	#loc_026D14,0xC(a6)	| 026D08
-	bra.w	loc_026F30	| 026D10
+	bra.w	Yoshitsune_GetInDepth	| 026D10
 loc_026D14:
-	move.l	#loc_026B3C,0xC(a6)	| 026D14
-	bra.w	loc_02716A	| 026D1C
-loc_026D20:
+	move.l	#Yoshitsune_Think,0xC(a6)	| 026D14
+	bra.w	Yoshitsune_SlashLow	| 026D1C
+| Yoshitsune_Reenter [C] Yoshitsune: when off screen, aims at player 1 and leaps at the player. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Reenter:
 	jsr	(Obj_AimAtP1).w	| 026D20
 	move.l	a4,0x90(a6)	| 026D24
-loc_026D28:
+| Yoshitsune_LeapAt [C] Yoshitsune: gets in depth, then leaps at the player (speed from the distance), then low slash and high slash. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_LeapAt:
 	move.l	#loc_026D34,0xC(a6)	| 026D28
-	bra.w	loc_026F30	| 026D30
+	bra.w	Yoshitsune_GetInDepth	| 026D30
 loc_026D34:
 	movea.l	0x90(a6),a0	| 026D34
 	cmpi.w	#0xFFFF,0x6(a0)	| 026D38
 	bne.b	loc_026D4A	| 026D3E
-	move.l	#loc_026B3C,(a6)	| 026D40
-	bra.w	loc_026AE8	| 026D46
+	move.l	#Yoshitsune_Think,(a6)	| 026D40
+	bra.w	Yoshitsune_DrawHit	| 026D46
 loc_026D4A:
 	jsr	(Obj_AimAtTarget).w	| 026D4A
 	move.w	0xAC(a6),0x84(a6)	| 026D4E
@@ -40173,7 +40195,7 @@ loc_026D4A:
 	move.l	#loc_026D80,(a6)	| 026D7A
 loc_026D80:
 	tst.b	0x79(a6)	| 026D80
-	bpl.w	loc_026AE8	| 026D84
+	bpl.w	Yoshitsune_DrawHit	| 026D84
 	move.l	#0x99000,0x64(a6)	| 026D88
 	move.l	#loc_009000,0x6A(a6)	| 026D90
 	move.l	#loc_026D9E,(a6)	| 026D98
@@ -40184,30 +40206,32 @@ loc_026D9E:
 	add.l	d0,0x54(a6)	| 026DAA
 	jsr	(Obj_ClampYToCamera).w	| 026DAE
 	jsr	(Obj_ApplyGravity).w	| 026DB2
-	bne.w	loc_026AE8	| 026DB6
+	bne.w	Yoshitsune_DrawHit	| 026DB6
 	move.l	#loc_026DCA,(a6)	| 026DBA
 	move.w	#0xC,0x74(a6)	| 026DC0
 	clr.b	0x79(a6)	| 026DC6
 loc_026DCA:
 	tst.b	0x79(a6)	| 026DCA
-	bpl.w	loc_026AE8	| 026DCE
+	bpl.w	Yoshitsune_DrawHit	| 026DCE
 	move.l	#loc_026DDE,0xC(a6)	| 026DD2
-	bra.w	loc_026F30	| 026DDA
+	bra.w	Yoshitsune_GetInDepth	| 026DDA
 loc_026DDE:
 	move.l	#loc_026DEA,0xC(a6)	| 026DDE
-	bra.w	loc_02716A	| 026DE6
+	bra.w	Yoshitsune_SlashLow	| 026DE6
 loc_026DEA:
-	move.l	#loc_026B3C,0xC(a6)	| 026DEA
-	bra.w	loc_027158	| 026DF2
-loc_026DF6:
+	move.l	#Yoshitsune_Think,0xC(a6)	| 026DEA
+	bra.w	Yoshitsune_SlashHigh	| 026DF2
+| Yoshitsune_PickNear [C] Yoshitsune: like Yoshitsune_PickJumpSlash but past $5A px Yoshitsune_Waves. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_PickNear:
 	jsr	(Obj_AimAtP1).w	| 026DF6
 	move.l	a4,0x90(a6)	| 026DFA
 	cmpi.w	#0x5A,0xAE(a6)	| 026DFE
-	bgt.w	loc_026E16	| 026E04
+	bgt.w	Yoshitsune_Waves	| 026E04
 	cmpi.w	#0x46,0xAE(a6)	| 026E08
-	bgt.w	loc_026D08	| 026E0E
-	bra.w	loc_026C24	| 026E12
-loc_026E16:
+	bgt.w	Yoshitsune_ApproachSlash	| 026E0E
+	bra.w	Yoshitsune_HopBack	| 026E12
+| Yoshitsune_Waves [C] Yoshitsune: 2-5 sword swings, each throwing a Yoshitsune_Wave. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Waves:
 	jsr	(Rand_Byte).w	| 026E16
 	andi.w	#0x3,d0	| 026E1A
 	addq.w	#0x3,d0	| 026E1E
@@ -40216,17 +40240,19 @@ loc_026E16:
 loc_026E2C:
 	subq.w	#0x1,0xB8(a6)	| 026E2C
 	beq.b	loc_026E36	| 026E30
-	bra.w	loc_02717C	| 026E32
+	bra.w	Yoshitsune_Swing	| 026E32
 loc_026E36:
-	move.l	#loc_026B3C,(a6)	| 026E36
-	bra.w	loc_026AE8	| 026E3C
-loc_026E40:
+	move.l	#Yoshitsune_Think,(a6)	| 026E36
+	bra.w	Yoshitsune_DrawHit	| 026E3C
+| Yoshitsune_PickFar [C] Yoshitsune: past $5A px Yoshitsune_LeapAt, else Yoshitsune_HopBack. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_PickFar:
 	jsr	(Obj_AimAtP1).w	| 026E40
 	move.l	a4,0x90(a6)	| 026E44
 	cmpi.w	#0x5A,0xAE(a6)	| 026E48
-	bgt.w	loc_026D28	| 026E4E
-	bra.w	loc_026C24	| 026E52
-loc_026E56:
+	bgt.w	Yoshitsune_LeapAt	| 026E4E
+	bra.w	Yoshitsune_HopBack	| 026E52
+| Yoshitsune_JumpAway [C] Yoshitsune: one long jump away from the player toward the centre. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_JumpAway:
 	jsr	(Obj_AimAtP1).w	| 026E56
 	move.l	a4,0x90(a6)	| 026E5A
 	move.l	#0x88000,0x80(a6)	| 026E5E
@@ -40246,7 +40272,7 @@ loc_026E56:
 	move.l	#loc_026EA6,(a6)	| 026EA0
 loc_026EA6:
 	tst.b	0x79(a6)	| 026EA6
-	bpl.w	loc_026AE8	| 026EAA
+	bpl.w	Yoshitsune_DrawHit	| 026EAA
 	move.w	#0xB,0x74(a6)	| 026EAE
 	move.l	#0x99000,0x64(a6)	| 026EB4
 	move.l	#loc_009000,0x6A(a6)	| 026EBC
@@ -40267,21 +40293,22 @@ loc_026ECA:
 	clr.l	0x5C(a6)	| 026EF4
 loc_026EF8:
 	jsr	(Obj_ApplyGravity).w	| 026EF8
-	bne.w	loc_026AE8	| 026EFC
+	bne.w	Yoshitsune_DrawHit	| 026EFC
 	move.l	#loc_026F10,(a6)	| 026F00
 	move.w	#0xC,0x74(a6)	| 026F06
 	clr.b	0x79(a6)	| 026F0C
 loc_026F10:
 	tst.b	0x79(a6)	| 026F10
-	bpl.w	loc_026AE8	| 026F14
+	bpl.w	Yoshitsune_DrawHit	| 026F14
 	jsr	(Obj_FaceTarget).w	| 026F18
-	move.l	#loc_026B3C,0xC(a6)	| 026F1C
-	bra.w	loc_027116	| 026F24
+	move.l	#Yoshitsune_Think,0xC(a6)	| 026F1C
+	bra.w	Yoshitsune_Guard	| 026F24
 loc_026F28:
-	bra.w	loc_026D28	| 026F28
+	bra.w	Yoshitsune_LeapAt	| 026F28
 loc_026F2C:
-	bra.w	loc_026E56	| 026F2C
-loc_026F30:
+	bra.w	Yoshitsune_JumpAway	| 026F2C
+| Yoshitsune_GetInDepth [C] Yoshitsune: moves up or down (sub-action $19) to the target's depth, then the next step (+$0C); turns to the nearest target in its depth. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_GetInDepth:
 	move.l	#loc_026F44,(a6)	| 026F30
 	move.l	#0x30000,0x80(a6)	| 026F36
 	move.w	#0x19,0x74(a6)	| 026F3E
@@ -40292,11 +40319,12 @@ loc_026F44:
 	movea.l	0x90(a6),a2	| 026F4C
 	move.l	a4,0x90(a6)	| 026F50
 	jsr	(Obj_TargetInDepth).w	| 026F54
-	bmi.b	loc_026F6A	| 026F58
+	bmi.b	Yoshitsune_GetInDepthKeep	| 026F58
 	jsr	(Obj_FaceTarget).w	| 026F5A
-	move.l	#loc_026B3C,0xC(a6)	| 026F5E
-	bra.w	loc_027116	| 026F66
-loc_026F6A:
+	move.l	#Yoshitsune_Think,0xC(a6)	| 026F5E
+	bra.w	Yoshitsune_Guard	| 026F66
+| Yoshitsune_GetInDepthKeep [C] Yoshitsune: the nearest target is not in depth, keeps the old target. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): N flags at $026F4A and $026F58 (idle bot).
+Yoshitsune_GetInDepthKeep:
 	move.l	a2,0x90(a6)	| 026F6A
 loc_026F6E:
 	jsr	(Obj_AimAtTarget).w	| 026F6E
@@ -40308,26 +40336,28 @@ loc_026F6E:
 	jsr	(Obj_FaceTarget).w	| 026F88
 	jsr	(Obj_ClampYToCamera).w	| 026F8C
 	jsr	(Obj_TargetInDepth).w	| 026F90
-	bmi.w	loc_026AE8	| 026F94
+	bmi.w	Yoshitsune_DrawHit	| 026F94
 	move.l	0xC(a6),(a6)	| 026F98
-	bra.w	loc_026AE8	| 026F9C
-loc_026FA0:
+	bra.w	Yoshitsune_DrawHit	| 026F9C
+| Yoshitsune_Vanish [C] Yoshitsune: every 4th hit (+$B6 = 0), jumps off the top of the screen (sub-actions $0A, $0B) while the shadow chases the player (+$BC = 1). Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits (flags at $0271F4-$027200).
+Yoshitsune_Vanish:
 	move.w	#0x1,0xBC(a6)	| 026FA0
 	move.w	#0xA,0x74(a6)	| 026FA6
 	clr.b	0x79(a6)	| 026FAC
 	move.l	#loc_026FB6,(a6)	| 026FB0
 loc_026FB6:
 	tst.b	0x79(a6)	| 026FB6
-	bpl.w	loc_026B0E	| 026FBA
+	bpl.w	Yoshitsune_Draw	| 026FBA
 	move.w	#0xB,0x74(a6)	| 026FBE
 	move.l	#0xC0000,0x64(a6)	| 026FC4
 	move.l	#0x4000,0x6A(a6)	| 026FCC
 	clr.b	0x1E(a6)	| 026FD4
-	move.l	#loc_026FDE,(a6)	| 026FD8
-loc_026FDE:
+	move.l	#Yoshitsune_Drop,(a6)	| 026FD8
+| Yoshitsune_Drop [C] Yoshitsune: above $FA px drops onto his shadow (+$BC = 2). Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits (flags at $0271F4-$027200).
+Yoshitsune_Drop:
 	jsr	(Obj_ApplyGravity).w	| 026FDE
 	cmpi.w	#0xFA,0x24(a6)	| 026FE2
-	bls.w	loc_026B0E	| 026FE8
+	bls.w	Yoshitsune_Draw	| 026FE8
 	move.w	#0x2,0xBC(a6)	| 026FEC
 	movea.l	0x98(a6),a0	| 026FF2
 	move.l	0x50(a0),0x50(a6)	| 026FF6
@@ -40336,13 +40366,14 @@ loc_026FDE:
 loc_027008:
 	move.b	#0x2,0x1E(a6)	| 027008
 	jsr	(Obj_ApplyGravity).w	| 02700E
-	bne.w	loc_026B0E	| 027012
+	bne.w	Yoshitsune_Draw	| 027012
 	move.w	#0xC,0x74(a6)	| 027016
 	clr.b	0x79(a6)	| 02701C
-	move.l	#loc_027026,(a6)	| 027020
-loc_027026:
+	move.l	#Yoshitsune_Dash,(a6)	| 027020
+| Yoshitsune_Dash [C] Yoshitsune: sub-action $18, runs to the screen edge for 60-123 frames, then leaps at player 1 (sub-action $0A, high jump). Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits (flags at $0271F4-$027200).
+Yoshitsune_Dash:
 	tst.b	0x79(a6)	| 027026
-	bpl.w	loc_026B0E	| 02702A
+	bpl.w	Yoshitsune_Draw	| 02702A
 	move.w	#0x18,0x74(a6)	| 02702E
 	move.w	#0x0,0xBC(a6)	| 027034
 	jsr	(Rand_Byte).w	| 02703A
@@ -40365,7 +40396,7 @@ loc_027070:
 	move.w	0x5C(a6),d0	| 027070
 	add.w	d0,0x50(a6)	| 027074
 	subq.w	#0x1,0xB0(a6)	| 027078
-	bne.w	loc_026B0E	| 02707C
+	bne.w	Yoshitsune_Draw	| 02707C
 	move.w	#0x2,0xBC(a6)	| 027080
 	move.l	#0x42000,0x80(a6)	| 027086
 	jsr	(Obj_AimAtP1).w	| 02708E
@@ -40380,27 +40411,29 @@ loc_027070:
 	move.l	#loc_0270BA,(a6)	| 0270B4
 loc_0270BA:
 	tst.b	0x79(a6)	| 0270BA
-	bpl.w	loc_026B0E	| 0270BE
+	bpl.w	Yoshitsune_Draw	| 0270BE
 	move.l	#0x98000,0x64(a6)	| 0270C2
 	move.l	#loc_008000,0x6A(a6)	| 0270CA
-	move.l	#loc_0270D8,(a6)	| 0270D2
-loc_0270D8:
+	move.l	#Yoshitsune_DashLeap,(a6)	| 0270D2
+| Yoshitsune_DashLeap [C] Yoshitsune: the leap of Yoshitsune_Dash, then lands (sub-action $0C). Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits (flags at $0271F4-$027200).
+Yoshitsune_DashLeap:
 	move.l	0x5C(a6),d0	| 0270D8
 	add.l	d0,0x50(a6)	| 0270DC
 	move.l	0x60(a6),d0	| 0270E0
 	add.l	d0,0x54(a6)	| 0270E4
 	jsr	(sub_004E2A).w	| 0270E8
 	jsr	(Obj_ApplyGravity).w	| 0270EC
-	bne.w	loc_026B0E	| 0270F0
+	bne.w	Yoshitsune_Draw	| 0270F0
 	move.l	#loc_027104,(a6)	| 0270F4
 	move.w	#0xC,0x74(a6)	| 0270FA
 	clr.b	0x79(a6)	| 027100
 loc_027104:
 	tst.b	0x79(a6)	| 027104
-	bpl.w	loc_026AE8	| 027108
-	move.l	#loc_026B3C,(a6)	| 02710C
-	bra.w	loc_026AE8	| 027112
-loc_027116:
+	bpl.w	Yoshitsune_DrawHit	| 027108
+	move.l	#Yoshitsune_Think,(a6)	| 02710C
+	bra.w	Yoshitsune_DrawHit	| 027112
+| Yoshitsune_Guard [C] Yoshitsune: sub-action $11 for 30-93 frames, or until the target is gone. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Guard:
 	move.w	#0x11,0x74(a6)	| 027116
 	jsr	(Rand_Byte).w	| 02711C
 	andi.w	#0x3F,d0	| 027120
@@ -40415,21 +40448,24 @@ loc_027136:
 	jsr	(Obj_FaceTarget).w	| 027142
 	subq.w	#0x1,0xB2(a6)	| 027146
 	bmi.b	loc_027150	| 02714A
-	bra.w	loc_026AE8	| 02714C
+	bra.w	Yoshitsune_DrawHit	| 02714C
 loc_027150:
 	move.l	0xC(a6),(a6)	| 027150
-	bra.w	loc_026AE8	| 027154
-loc_027158:
+	bra.w	Yoshitsune_DrawHit	| 027154
+| Yoshitsune_SlashHigh [C] Yoshitsune: sub-action 9. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_SlashHigh:
 	move.w	#0x9,0x74(a6)	| 027158
 	clr.b	0x79(a6)	| 02715E
 	clr.b	0x70(a6)	| 027162
 	bra.w	loc_0271AC	| 027166
-loc_02716A:
+| Yoshitsune_SlashLow [C] Yoshitsune: sub-action 8. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_SlashLow:
 	move.w	#0x8,0x74(a6)	| 02716A
 	clr.b	0x79(a6)	| 027170
 	clr.b	0x70(a6)	| 027174
 	bra.w	loc_0271AC	| 027178
-loc_02717C:
+| Yoshitsune_Swing [C] Yoshitsune: sub-action $0D; at animation flag bit 3 spawns Yoshitsune_Wave. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Swing:
 	move.w	#0xD,0x74(a6)	| 02717C
 	clr.b	0x79(a6)	| 027182
 	clr.b	0x70(a6)	| 027186
@@ -40437,14 +40473,15 @@ loc_02717C:
 loc_027190:
 	jsr	(Obj_FaceTarget).w	| 027190
 	btst.b	#0x3,0x79(a6)	| 027194
-	beq.b	loc_0271B2	| 02719A
+	beq.b	Yoshitsune_AttackWait	| 02719A
 	move.w	#0x3000,d0	| 02719C
-	lea.l	(loc_0279A6,pc),a0	| 0271A0
+	lea.l	(Yoshitsune_Wave,pc),a0	| 0271A0
 	jsr	(Task_Spawn).w	| 0271A4
 	move.l	a6,0x94(a1)	| 0271A8
 loc_0271AC:
-	move.l	#loc_0271B2,(a6)	| 0271AC
-loc_0271B2:
+	move.l	#Yoshitsune_AttackWait,(a6)	| 0271AC
+| Yoshitsune_AttackWait [C] Yoshitsune: faces the target until the attack ends; turns to another target in his depth. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_AttackWait:
 	jsr	(Obj_FaceTarget).w	| 0271B2
 	jsr	(Obj_AimNearestInList).w	| 0271B6
 	bmi.b	loc_0271DE	| 0271BA
@@ -40453,23 +40490,24 @@ loc_0271B2:
 	jsr	(Obj_TargetInDepth).w	| 0271C4
 	bmi.b	loc_0271DA	| 0271C8
 	jsr	(Obj_FaceTarget).w	| 0271CA
-	move.l	#loc_026B3C,0xC(a6)	| 0271CE
-	bra.w	loc_027116	| 0271D6
+	move.l	#Yoshitsune_Think,0xC(a6)	| 0271CE
+	bra.w	Yoshitsune_Guard	| 0271D6
 loc_0271DA:
 	move.l	a2,0x90(a6)	| 0271DA
 loc_0271DE:
 	tst.b	0x79(a6)	| 0271DE
-	bpl.w	loc_026AE8	| 0271E2
+	bpl.w	Yoshitsune_DrawHit	| 0271E2
 	move.l	0xC(a6),(a6)	| 0271E6
-	bra.w	loc_026AE8	| 0271EA
-loc_0271EE:
+	bra.w	Yoshitsune_DrawHit	| 0271EA
+| Yoshitsune_OnHit [C] Yoshitsune hit routine (+$EA): Obj_PackStatus picks Yoshitsune_Pushed, Yoshitsune_Blocked, Yoshitsune_IgnoreHit or a damaging hit (sub-actions $0E-$10 on the ground, $12-$13 in the air, one of two at random); +$B6 counts hits modulo 4. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_OnHit:
 	jsr	(Obj_PackStatus).w	| 0271EE
 	move.w	d0,ccr	| 0271F2
-	bmi.w	loc_027446	| 0271F4
-	beq.w	loc_0273E0	| 0271F8
+	bmi.w	Yoshitsune_Pushed	| 0271F4
+	beq.w	Yoshitsune_Blocked	| 0271F8
 	tst.b	0xE8(a6)	| 0271FC
-	bpl.w	loc_0273CC	| 027200
-	move.l	#loc_0271EE,0xEA(a6)	| 027204
+	bpl.w	Yoshitsune_IgnoreHit	| 027200
+	move.l	#Yoshitsune_OnHit,0xEA(a6)	| 027204
 	move.l	#0xE000F,d1	| 02720C
 	move.l	#0x120012,d2	| 027212
 	move.w	d0,ccr	| 027218
@@ -40477,11 +40515,11 @@ loc_0271EE:
 	move.l	#0x100010,d1	| 02721C
 	move.l	#0x130013,d2	| 027222
 loc_027228:
-	move.l	#loc_02727E,(a6)	| 027228
+	move.l	#Yoshitsune_HitGround,(a6)	| 027228
 	move.w	d0,ccr	| 02722E
 	bcc.b	loc_02723A	| 027230
 	move.l	d2,d1	| 027232
-	move.l	#loc_02730E,(a6)	| 027234
+	move.l	#Yoshitsune_HitAir,(a6)	| 027234
 loc_02723A:
 	jsr	(Rand_Byte).w	| 02723A
 	andi.w	#0x1,d0	| 02723E
@@ -40503,18 +40541,19 @@ loc_027268:
 	addq.w	#0x1,0xB6(a6)	| 027272
 	andi.w	#0x3,0xB6(a6)	| 027276
 	jmp	(a0)	| 02727C
-loc_02727E:
+| Yoshitsune_HitGround [C] Yoshitsune: damaging hit on the ground, pushed back 25 frames, one hit less; Yoshitsune_Die at 0. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits (flags at $0271F4-$027200).
+Yoshitsune_HitGround:
 	move.w	#0x19,0xB0(a6)	| 02727E
 	clr.l	0x64(a6)	| 027284
 	move.b	0x20(a6),0x21(a6)	| 027288
 	move.l	#loc_0272A0,(a6)	| 02728E
 	subq.w	#0x1,0x86(a6)	| 027294
-	beq.w	loc_0274CE	| 027298
-	bmi.w	loc_0274CE	| 02729C
+	beq.w	Yoshitsune_Die	| 027298
+	bmi.w	Yoshitsune_Die	| 02729C
 loc_0272A0:
 	movea.l	0xA8(a6),a0	| 0272A0
 	tst.b	0x7B(a0)	| 0272A4
-	bmi.w	loc_0272F2	| 0272A8
+	bmi.w	Yoshitsune_HitStop	| 0272A8
 	move.l	#loc_0272B2,(a6)	| 0272AC
 loc_0272B2:
 	move.l	0x5C(a6),d0	| 0272B2
@@ -40529,12 +40568,13 @@ loc_0272B2:
 loc_0272D4:
 	move.b	d0,0x20(a6)	| 0272D4
 	subq.w	#0x1,0xB0(a6)	| 0272D8
-	bne.w	loc_026B0E	| 0272DC
+	bne.w	Yoshitsune_Draw	| 0272DC
 	move.b	0x21(a6),0x20(a6)	| 0272E0
 	tst.w	0x86(a6)	| 0272E6
-	beq.w	loc_0274CE	| 0272EA
-	bra.w	loc_02738C	| 0272EE
-loc_0272F2:
+	beq.w	Yoshitsune_Die	| 0272EA
+	bra.w	Yoshitsune_Recover	| 0272EE
+| Yoshitsune_HitStop [C] Yoshitsune: blinks while the attacker's +$7B is negative (hit stop). Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): N flag set at $0272A8 and $027340.
+Yoshitsune_HitStop:
 	move.w	0xB0(a6),d0	| 0272F2
 	andi.w	#0x1,d0	| 0272F6
 	bne.b	loc_027300	| 0272FA
@@ -40542,8 +40582,9 @@ loc_0272F2:
 loc_027300:
 	move.b	d0,0x20(a6)	| 027300
 	eori.w	#0x1,0xB0(a6)	| 027304
-	bra.w	loc_026B0E	| 02730A
-loc_02730E:
+	bra.w	Yoshitsune_Draw	| 02730A
+| Yoshitsune_HitAir [C] Yoshitsune: damaging hit in the air, 8 frames then falls. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_HitAir:
 	move.w	0x5C(a6),d0	| 02730E
 	asr.w	#0x1,d0	| 027312
 	move.w	d0,0x5C(a6)	| 027314
@@ -40552,11 +40593,11 @@ loc_02730E:
 	move.w	#0x8,0xB0(a6)	| 027324
 	move.l	#loc_027338,(a6)	| 02732A
 	subq.w	#0x1,0x86(a6)	| 027330
-	bmi.w	loc_0274CE	| 027334
+	bmi.w	Yoshitsune_Die	| 027334
 loc_027338:
 	movea.l	0xA8(a6),a0	| 027338
 	tst.b	0x7B(a0)	| 02733C
-	bmi.w	loc_0272F2	| 027340
+	bmi.w	Yoshitsune_HitStop	| 027340
 	move.l	#loc_02734A,(a6)	| 027344
 loc_02734A:
 	subq.w	#0x1,0xB0(a6)	| 02734A
@@ -40568,7 +40609,7 @@ loc_02735C:
 	bne.b	loc_02736E	| 027360
 	clr.l	0x24(a6)	| 027362
 	tst.w	0x86(a6)	| 027366
-	bra.w	loc_02738C	| 02736A
+	bra.w	Yoshitsune_Recover	| 02736A
 loc_02736E:
 	move.l	0x5C(a6),d0	| 02736E
 	add.l	d0,0x50(a6)	| 027372
@@ -40578,29 +40619,32 @@ loc_02736E:
 	move.b	0x21(a6),d0	| 027380
 loc_027384:
 	move.b	d0,0x20(a6)	| 027384
-	bra.w	loc_026B0E	| 027388
-loc_02738C:
+	bra.w	Yoshitsune_Draw	| 027388
+| Yoshitsune_Recover [C] Yoshitsune: after a hit, Yoshitsune_Vanish on every 4th hit, else Yoshitsune_HopBack. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Recover:
 	move.b	0x21(a6),0x20(a6)	| 02738C
-	move.l	#loc_0271EE,0xEA(a6)	| 027392
+	move.l	#Yoshitsune_OnHit,0xEA(a6)	| 027392
 	clr.b	0xE8(a6)	| 02739A
 	clr.b	0x79(a6)	| 02739E
 	tst.w	0xB6(a6)	| 0273A2
 	bne.b	loc_0273B2	| 0273A6
-	move.l	#loc_026FA0,(a6)	| 0273A8
-	bra.w	loc_026B0E	| 0273AE
+	move.l	#Yoshitsune_Vanish,(a6)	| 0273A8
+	bra.w	Yoshitsune_Draw	| 0273AE
 loc_0273B2:
 	jsr	(Obj_AimAtP1).w	| 0273B2
 	move.l	a4,0x90(a6)	| 0273B6
-	move.l	#loc_026C24,(a6)	| 0273BA
-	move.l	#loc_026B3C,0xC(a6)	| 0273C0
-	bra.w	loc_026B0E	| 0273C8
-loc_0273CC:
+	move.l	#Yoshitsune_HopBack,(a6)	| 0273BA
+	move.l	#Yoshitsune_Think,0xC(a6)	| 0273C0
+	bra.w	Yoshitsune_Draw	| 0273C8
+| Yoshitsune_IgnoreHit [C] Yoshitsune: hit flag clear, resumes the saved routine. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 0273CC
 	clr.b	0xE8(a6)	| 0273D0
-	move.l	#loc_0271EE,0xEA(a6)	| 0273D4
+	move.l	#Yoshitsune_OnHit,0xEA(a6)	| 0273D4
 	movea.l	(a6),a0	| 0273DC
 	jmp	(a0)	| 0273DE
-loc_0273E0:
+| Yoshitsune_Blocked [C] Yoshitsune: hit with no damage (Obj_PackStatus 0), pushed back, then resumes. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Blocked:
 	move.l	#loc_02740C,(a6)	| 0273E0
 	clr.b	0x71(a6)	| 0273E6
 	jsr	(Anim_SetAction).w	| 0273EA
@@ -40619,14 +40663,15 @@ loc_02740C:
 	add.l	0x50(a6),d0	| 02741C
 	move.l	d0,0x50(a6)	| 027420
 	tst.b	0x7A(a6)	| 027424
-	bne.w	loc_026B0E	| 027428
+	bne.w	Yoshitsune_Draw	| 027428
 	clr.b	0xE8(a6)	| 02742C
 	ori.b	#0x80,0x79(a6)	| 027430
 	move.l	0xEA(a6),(a6)	| 027436
-	move.l	#loc_0271EE,0xEA(a6)	| 02743A
+	move.l	#Yoshitsune_OnHit,0xEA(a6)	| 02743A
 	movea.l	(a6),a0	| 027442
 	jmp	(a0)	| 027444
-loc_027446:
+| Yoshitsune_Pushed [C] Yoshitsune: hit with Obj_PackStatus negative, pushed along to the screen edge, waits while the attacker's parent +$F0 is 7. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): N flag set at $0271F4.
+Yoshitsune_Pushed:
 	movea.l	0xA8(a6),a0	| 027446
 	move.l	#0x2000,0x60(a6)	| 02744A
 	btst.b	#0x0,0x22(a0)	| 027452
@@ -40648,25 +40693,26 @@ loc_027486:
 	add.l	d0,0x50(a6)	| 027492
 	jsr	(Obj_ScreenColumn).w	| 027496
 	cmpi.b	#0x0,d1	| 02749A
-	beq.w	loc_026B0E	| 02749E
+	beq.w	Yoshitsune_Draw	| 02749E
 	move.l	#loc_0274A8,(a6)	| 0274A2
 loc_0274A8:
 	jsr	(Obj_ApplyGravity).w	| 0274A8
 	movea.l	0xA8(a6),a0	| 0274AC
 	movea.l	0x94(a0),a0	| 0274B0
 	cmpi.b	#0x7,0xF0(a0)	| 0274B4
-	beq.w	loc_026B0E	| 0274BA
-	move.l	#loc_0271EE,0xEA(a6)	| 0274BE
+	beq.w	Yoshitsune_Draw	| 0274BA
+	move.l	#Yoshitsune_OnHit,0xEA(a6)	| 0274BE
 	clr.b	0xE8(a6)	| 0274C6
-	bra.w	loc_02738C	| 0274CA
-loc_0274CE:
+	bra.w	Yoshitsune_Recover	| 0274CA
+| Yoshitsune_Die [C] Yoshitsune: last hit: jumps off the top of the screen (+$BC = 3, the shadow leaves), lands at the right of the screen. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+Yoshitsune_Die:
 	move.w	#0xA,0x74(a6)	| 0274CE
 	clr.b	0x79(a6)	| 0274D4
 	move.w	#0x3,0xBC(a6)	| 0274D8
 	move.l	#loc_0274E4,(a6)	| 0274DE
 loc_0274E4:
 	tst.b	0x79(a6)	| 0274E4
-	bpl.w	loc_026B0E	| 0274E8
+	bpl.w	Yoshitsune_Draw	| 0274E8
 	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 0274EC
 	clr.b	0x1E(a6)	| 0274F2
 	move.w	#0xB,0x74(a6)	| 0274F6
@@ -40676,7 +40722,7 @@ loc_0274E4:
 loc_027512:
 	jsr	(Obj_ApplyGravity).w	| 027512
 	cmpi.w	#0xFA,0x24(a6)	| 027516
-	bls.w	loc_026B0E	| 02751C
+	bls.w	Yoshitsune_Draw	| 02751C
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 027520
 	addi.w	#0x118,d0	| 027524
 	move.w	d0,0x50(a6)	| 027528
@@ -40687,29 +40733,31 @@ loc_027512:
 	move.l	#loc_027544,(a6)	| 02753E
 loc_027544:
 	jsr	(Obj_ApplyGravity).w	| 027544
-	bne.w	loc_026B0E	| 027548
+	bne.w	Yoshitsune_Draw	| 027548
 	move.w	#0xC,0x74(a6)	| 02754C
 	clr.b	0x79(a6)	| 027552
-	move.l	#loc_02755C,(a6)	| 027556
-loc_02755C:
+	move.l	#Yoshitsune_DeathPose,(a6)	| 027556
+| Yoshitsune_DeathPose [C] Yoshitsune: sub-action $14; spawns Yoshitsune_Rift and waits for it. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+Yoshitsune_DeathPose:
 	tst.b	0x79(a6)	| 02755C
-	bpl.w	loc_026B0E	| 027560
+	bpl.w	Yoshitsune_Draw	| 027560
 	move.b	#0x1,0x22(a6)	| 027564
 	move.w	#0x14,0x74(a6)	| 02756A
 	clr.b	0x79(a6)	| 027570
 	move.l	#loc_02757A,(a6)	| 027574
 loc_02757A:
 	btst.b	#0x3,0x79(a6)	| 02757A
-	beq.w	loc_026B0E	| 027580
+	beq.w	Yoshitsune_Draw	| 027580
 	move.w	#0x3000,d0	| 027584
-	lea.l	(loc_0277AA,pc),a0	| 027588
+	lea.l	(Yoshitsune_Rift,pc),a0	| 027588
 	jsr	(Task_Spawn).w	| 02758C
 	move.l	a6,0x94(a1)	| 027590
 	clr.w	0xBE(a6)	| 027594
-	move.l	#loc_02759E,(a6)	| 027598
-loc_02759E:
+	move.l	#Yoshitsune_Quake,(a6)	| 027598
+| Yoshitsune_Quake [C] Yoshitsune: fix block $1E, sound $FF, the screen shakes for 200 frames (167 PAL). Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+Yoshitsune_Quake:
 	tst.w	0xBE(a6)	| 02759E
-	bpl.w	loc_026B0E	| 0275A2
+	bpl.w	Yoshitsune_Draw	| 0275A2
 	moveq	#0x1E,d0	| 0275A6
 	jsr	(Fix_DrawRegionBlock).w	| 0275A8
 	move.w	#0xFF,d0	| 0275AC
@@ -40724,19 +40772,20 @@ loc_0275D2:
 	addi.w	#0x40,(ram_10D84C-A5_BASE,a5)	| 0275D2
 	addi.l	#loc_001000,(ram_10AFC8-A5_BASE,a5)	| 0275D8
 	subq.w	#0x1,0xB0(a6)	| 0275E0
-	bne.w	loc_026B0E	| 0275E4
+	bne.w	Yoshitsune_Draw	| 0275E4
 	bsr.w	sub_026B2C	| 0275E8
 	move.w	#0x15,0x74(a6)	| 0275EC
 	clr.b	0x79(a6)	| 0275F2
-	move.l	#loc_0275FC,(a6)	| 0275F6
-loc_0275FC:
+	move.l	#Yoshitsune_Transform,(a6)	| 0275F6
+| Yoshitsune_Transform [C] Yoshitsune: spawns Yoshitsune_SceneFade and Yoshitsune_Rise, follows it up, then releases the scroll lock, sets $100A9E = $D8, spawns the blue dragon (BlueDragon start $02F88C) and Task_Kill. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+Yoshitsune_Transform:
 	tst.b	0x79(a6)	| 0275FC
-	bpl.w	loc_026B0E	| 027600
+	bpl.w	Yoshitsune_Draw	| 027600
 	move.w	#0x3010,d0	| 027604
-	lea.l	(loc_0276F2,pc),a0	| 027608
+	lea.l	(Yoshitsune_SceneFade,pc),a0	| 027608
 	jsr	(Task_Spawn).w	| 02760C
 	move.w	#0x1400,d0	| 027610
-	lea.l	(loc_02766C,pc),a0	| 027614
+	lea.l	(Yoshitsune_Rise,pc),a0	| 027614
 	jsr	(Task_Spawn).w	| 027618
 	move.l	a1,0x9C(a6)	| 02761C
 	move.l	#loc_027626,(a6)	| 027620
@@ -40744,20 +40793,22 @@ loc_027626:
 	movea.l	0x9C(a6),a1	| 027626
 	move.l	0x24(a1),0x24(a6)	| 02762A
 	cmpi.w	#0xE6,0x24(a6)	| 027630
-	bls.w	loc_026B0E	| 027636
+	bls.w	Yoshitsune_Draw	| 027636
 	clr.w	0xBE(a6)	| 02763A
 	clr.b	0xB9(a6)	| 02763E
 	jsr	(Obj_ReleaseScrollLock).w	| 027642
-	move.l	#loc_02766A,(a6)	| 027646
+	move.l	#Yoshitsune_EndNop,(a6)	| 027646
 	move.w	#0x0,(ram_1001CC-A5_BASE,a5)	| 02764C
 	move.w	#0xD8,(ram_100A9E-A5_BASE,a5)	| 027652
 	move.w	#0x1500,d0	| 027658
 	lea.l	(loc_02F88C).l,a0	| 02765C
 	jsr	(Task_Spawn).w	| 027662
 	jmp	(Task_Kill).w	| 027666
-loc_02766A:
+| Yoshitsune_EndNop [I] Yoshitsune: rts stored as the routine just before Task_Kill, so it never runs.
+Yoshitsune_EndNop:
 	rts	| 02766A
-loc_02766C:
+| Yoshitsune_Rise [C] Yoshitsune: code $1A sub-action $17 at the right of the screen, sounds $1AC2 and $1AC3, rises to $F0 then Task_Kill. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+Yoshitsune_Rise:
 	move.w	#0x1A,0x72(a6)	| 02766C
 	move.b	#0x1,0x7C(a6)	| 027672
 	move.w	#0x17,0x74(a6)	| 027678
@@ -40780,20 +40831,21 @@ loc_0276C6:
 	jsr	(Obj_ApplyGravity).w	| 0276C6
 	beq.w	loc_0276EE	| 0276CA
 	cmpi.w	#0xF0,0x24(a6)	| 0276CE
-	bls.w	loc_026B0E	| 0276D4
+	bls.w	Yoshitsune_Draw	| 0276D4
 	move.w	#0xF0,0x24(a6)	| 0276D8
 	clr.l	0x64(a6)	| 0276DE
 	move.l	#loc_001000,0x6A(a6)	| 0276E2
-	bra.w	loc_026B0E	| 0276EA
+	bra.w	Yoshitsune_Draw	| 0276EA
 loc_0276EE:
 	jmp	(Task_Kill).w	| 0276EE
-loc_0276F2:
+| Yoshitsune_SceneFade [C] Task: fades out, loads background picture $1C on layer 1, fades in, then spawns 3 effect tasks (Yoshitsune_Fx5-7). Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+Yoshitsune_SceneFade:
 	move.w	#0x8,0xB0(a6)	| 0276F2
 	move.w	#0x0,(FADE_LEVEL-A5_BASE,a5)	| 0276F8
 	move.l	#loc_027704,(a6)	| 0276FE
 loc_027704:
 	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 027704
-	lea.l	(dat_027ACA,pc),a0	| 02770A
+	lea.l	(Yoshitsune_ScenePalette,pc),a0	| 02770A
 	nop	| 02770E
 	subq.w	#0x8,(FADE_LEVEL-A5_BASE,a5)	| 027710
 	jsr	(Palette_LoadArea).w	| 027714
@@ -40817,7 +40869,7 @@ loc_027720:
 	move.l	#loc_027764,(a6)	| 02775E
 loc_027764:
 	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 027764
-	lea.l	(dat_027ACA,pc),a0	| 02776A
+	lea.l	(Yoshitsune_ScenePalette,pc),a0	| 02776A
 	nop	| 02776E
 	addq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 027770
 	bne.b	loc_02777C	| 027774
@@ -40827,16 +40879,17 @@ loc_02777C:
 	rts	| 027780
 loc_027782:
 	move.w	#0x2000,d0	| 027782
-	lea.l	(loc_027A9A,pc),a0	| 027786
+	lea.l	(Yoshitsune_Fx5,pc),a0	| 027786
 	jsr	(Task_Spawn).w	| 02778A
 	move.w	#0x2000,d0	| 02778E
-	lea.l	(loc_027AA2,pc),a0	| 027792
+	lea.l	(Yoshitsune_Fx6,pc),a0	| 027792
 	jsr	(Task_Spawn).w	| 027796
 	move.w	#0x2000,d0	| 02779A
-	lea.l	(loc_027AAA,pc),a0	| 02779E
+	lea.l	(Yoshitsune_Fx7,pc),a0	| 02779E
 	jsr	(Task_Spawn).w	| 0277A2
 	jmp	(Task_Kill).w	| 0277A6
-loc_0277AA:
+| Yoshitsune_Rift [C] Yoshitsune death: code $1A sub-action $16; loads background picture $1B on layer 0, then sets the boss's +$BE to -1 and follows his height. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+Yoshitsune_Rift:
 	move.w	#0x1A,0x72(a6)	| 0277AA
 	move.w	#0x16,0x74(a6)	| 0277B0
 	move.l	#Obj_Draw,0x38(a6)	| 0277B6
@@ -40879,7 +40932,8 @@ loc_02783C:
 	jsr	(Obj_UpdateScreenPos).w	| 027848
 	clr.w	0xA(a6)	| 02784C
 	jmp	(DrawList_Add).w	| 027850
-loc_027854:
+| Yoshitsune_Shadow [C] Yoshitsune's shadow: code $00 sub-action $24, follows him (+$BC 0), chases the player (1), stays (2) or leaves to the left (3). Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Shadow:
 	move.w	#0x0,0x72(a6)	| 027854
 	move.w	#0x24,0x74(a6)	| 02785A
 	move.b	#0x1,0x1E(a6)	| 027860
@@ -40892,21 +40946,23 @@ loc_027854:
 loc_027888:
 	movea.l	0x94(a6),a4	| 027888
 	move.w	0xBC(a4),d0	| 02788C
-	lea.l	(dat_02789E,pc),a0	| 027890
+	lea.l	(Yoshitsune_ShadowTable,pc),a0	| 027890
 	add.w	d0,d0	| 027894
 	add.w	d0,d0	| 027896
 	movea.l	(a0,d0.w),a0	| 027898
 	jmp	(a0)	| 02789C
-dat_02789E:
+| Yoshitsune_ShadowTable [C] Yoshitsune_Shadow: routine by the boss's +$BC. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_ShadowTable:
 	dc.l	loc_0278AE
-	dc.l	loc_0278BC
+	dc.l	Yoshitsune_ShadowChase
 	dc.l	loc_0278F2
-	dc.l	loc_0278F6
+	dc.l	Yoshitsune_ShadowLeave
 loc_0278AE:
 	move.l	0x50(a4),0x50(a6)	| 0278AE
 	clr.l	0x80(a6)	| 0278B4
-	bra.w	loc_026B0E	| 0278B8
-loc_0278BC:
+	bra.w	Yoshitsune_Draw	| 0278B8
+| Yoshitsune_ShadowChase [C] Yoshitsune_Shadow: moves to the player at speed 4. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits (flags at $0271F4-$027200).
+Yoshitsune_ShadowChase:
 	move.l	a4,0x90(a6)	| 0278BC
 	move.l	#0x40000,0x80(a6)	| 0278C0
 	jsr	(Obj_AimAtTarget).w	| 0278C8
@@ -40916,18 +40972,20 @@ loc_0278BC:
 	cmpi.w	#0x10,0xAE(a6)	| 0278DA
 	bgt.b	loc_0278EA	| 0278E0
 	add.l	d0,0x50(a6)	| 0278E2
-	bra.w	loc_026B0E	| 0278E6
+	bra.w	Yoshitsune_Draw	| 0278E6
 loc_0278EA:
 	clr.l	0x80(a6)	| 0278EA
-	bra.w	loc_026B0E	| 0278EE
+	bra.w	Yoshitsune_Draw	| 0278EE
 loc_0278F2:
-	bra.w	loc_026B0E	| 0278F2
-loc_0278F6:
+	bra.w	Yoshitsune_Draw	| 0278F2
+| Yoshitsune_ShadowLeave [C] Yoshitsune_Shadow: slides off to the left, then Task_Kill. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+Yoshitsune_ShadowLeave:
 	subi.l	#loc_028000,0x50(a6)	| 0278F6
 	cmpi.w	#0xFF60,0x50(a6)	| 0278FE
-	bge.w	loc_026B0E	| 027904
+	bge.w	Yoshitsune_Draw	| 027904
 	jmp	(Task_Kill).w	| 027908
-loc_02790C:
+| Yoshitsune_IntroFlash [C] Yoshitsune intro effect: code $06 sub-action $3D at his feet. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_IntroFlash:
 	move.w	#0x6,0x72(a6)	| 02790C
 	move.w	#0x3D,0x74(a6)	| 027912
 	move.b	#0x1,0x1E(a6)	| 027918
@@ -40940,9 +40998,10 @@ loc_02790C:
 	move.b	0x22(a0),0x22(a6)	| 027940
 loc_027946:
 	tst.b	0x79(a6)	| 027946
-	bpl.w	loc_026B0E	| 02794A
+	bpl.w	Yoshitsune_Draw	| 02794A
 	jmp	(Task_Kill).w	| 02794E
-loc_027952:
+| Yoshitsune_IntroGhost [C] Yoshitsune intro: code $1A sub-action $1A, sinks 3 px per frame, then sound $1A7C. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_IntroGhost:
 	move.w	#0x1A,0x72(a6)	| 027952
 	move.w	#0x1A,0x74(a6)	| 027958
 	move.b	#0x0,0x1E(a6)	| 02795E
@@ -40956,11 +41015,12 @@ loc_027952:
 	move.b	0x22(a0),0x22(a6)	| 02798C
 loc_027992:
 	subq.w	#0x3,0x24(a6)	| 027992
-	bpl.w	loc_026B0E	| 027996
+	bpl.w	Yoshitsune_Draw	| 027996
 	move.w	#0x1A7C,d0	| 02799A
 	jsr	(Sound_Queue).w	| 02799E
 	jmp	(Task_Kill).w	| 0279A2
-loc_0279A6:
+| Yoshitsune_Wave [C] Yoshitsune's sword wave: code $06 sub-action $3E, sound $18B9, 56 px in front, 8 px per frame. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_Wave:
 	move.w	#0x6,0x72(a6)	| 0279A6
 	move.w	#0x3E,0x74(a6)	| 0279AC
 	move.w	#0x18B9,d0	| 0279B2
@@ -40974,7 +41034,7 @@ loc_0279A6:
 	move.b	#0x9,0xE6(a6)	| 0279DE
 	moveq	#0x8,d0	| 0279E4
 	moveq	#0x38,d1	| 0279E6
-	move.l	#loc_027A42,0xEA(a6)	| 0279E8
+	move.l	#Yoshitsune_WaveOnHit,0xEA(a6)	| 0279E8
 	move.b	0x22(a4),0x22(a6)	| 0279F0
 	beq.b	loc_0279FC	| 0279F6
 	neg.w	d0	| 0279F8
@@ -40996,15 +41056,17 @@ loc_027A16:
 	move.w	0x54(a6),0xA(a6)	| 027A34
 	jsr	(Collide_AddToListA).w	| 027A3A
 	jmp	(DrawList_Add).w	| 027A3E
-loc_027A42:
-	move.l	#loc_027A5C,(a6)	| 027A42
+| Yoshitsune_WaveOnHit [C] Yoshitsune_Wave: struck (+$E8 bit 5 or 7) it flies back fading (Yoshitsune_WaveBack), else vanishes. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+Yoshitsune_WaveOnHit:
+	move.l	#Yoshitsune_WaveBack,(a6)	| 027A42
 	move.b	0xE8(a6),d0	| 027A48
 	btst.b	#0x5,d0	| 027A4C
-	bne.b	loc_027A5C	| 027A50
+	bne.b	Yoshitsune_WaveBack	| 027A50
 	tst.b	0xE8(a6)	| 027A52
-	bmi.b	loc_027A5C	| 027A56
+	bmi.b	Yoshitsune_WaveBack	| 027A56
 	jmp	(Task_Kill).w	| 027A58
-loc_027A5C:
+| Yoshitsune_WaveBack [C] Yoshitsune_Wave: flies back and fades out. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): +$E8 = $80 written at $027A42.
+Yoshitsune_WaveBack:
 	move.w	0x5C(a6),d0	| 027A5C
 	sub.w	d0,0x50(a6)	| 027A60
 	addq.w	#0x1,0x24(a6)	| 027A64
@@ -41021,13 +41083,16 @@ loc_027A76:
 	jsr	(Obj_KillIfOffscreen).l	| 027A8A
 	move.w	0x54(a6),0xA(a6)	| 027A90
 	jmp	(DrawList_Add).w	| 027A96
-loc_027A9A:
+| Yoshitsune_Fx5 [C] Effect task (type 5, $0303D6) spawned by Yoshitsune_SceneFade. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+Yoshitsune_Fx5:
 	move.w	#0x5,0xB8(a6)	| 027A9A
 	bra.b	loc_027AB0	| 027AA0
-loc_027AA2:
+| Yoshitsune_Fx6 [C] Effect task (type 6, $0303D6) spawned by Yoshitsune_SceneFade. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+Yoshitsune_Fx6:
 	move.w	#0x6,0xB8(a6)	| 027AA2
 	bra.b	loc_027AB0	| 027AA8
-loc_027AAA:
+| Yoshitsune_Fx7 [C] Effect task (type 7, $0303D6) spawned by Yoshitsune_SceneFade. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+Yoshitsune_Fx7:
 	move.w	#0x7,0xB8(a6)	| 027AAA
 loc_027AB0:
 	move.b	#0x8,0xBC(a6)	| 027AB0
@@ -41035,7 +41100,8 @@ loc_027AB0:
 	move.b	#0x1,0xBF(a6)	| 027ABC
 	move.l	#loc_0303D6,(a6)	| 027AC2
 	rts	| 027AC8
-dat_027ACA:
+| Yoshitsune_ScenePalette [C] Yoshitsune_SceneFade: palette of the new scene. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+Yoshitsune_ScenePalette:
 	dc.b	0x00,0xBE,0x01,0x25,0x01
 	.ascii	"6AGSG4H"
 	dc.b	0x05
@@ -49040,7 +49106,7 @@ loc_02FC70:
 	bra.w	loc_02FC12	| 02FC8E
 loc_02FC92:
 	move.w	#0x3000,d0	| 02FC92
-	lea.l	(loc_02766C).l,a0	| 02FC96
+	lea.l	(Yoshitsune_Rise).l,a0	| 02FC96
 	jsr	(Task_Spawn).w	| 02FC9C
 	jsr	(Obj_ReleaseScrollLock).w	| 02FCA0
 	move.w	#0x1AE1,d0	| 02FCA4
