@@ -66,11 +66,11 @@ not point to a sub-action table (the viewer wraps).
 | `$28` | Dragon castle (owner) | animation frame | - | ![](characters/28_Dragon_castle.png) |
 | `$29` | Dragon castle (owner) | animation frame | - | ![](characters/29_Dragon_castle.png) |
 | `$2A` | General (29) | green-robed sorcerer with a staff; area 4 boss, fought before the Dark Monarch in a 1-player game and together with him in a 2-player game (`General_Start`, 15 hits, spawned by the boss controller `Area4Boss_Start`): walks in, backs off, casts spell sequences (`General_SpellTable`); when beaten in a 1-player game he floats to the centre and the controller becomes the Dark Monarch. Also a wave enemy in area 2 (`General_SetDefaultsWave`). Every routine seen in MAME, five forced (2026-12-20) | - | ![](characters/2A_General.png) |
-| `$2B` | Puppet 1 (37) | demon woman on a snake, red | - | ![](characters/2B_Puppet_1.png) |
-| `$2C` | Puppet 2 (49) | demon woman on a snake, blue | - | ![](characters/2C_Puppet_2.png) |
+| `$2B` | Puppet 1 (37) | demon woman on a snake, red; the General's puppet form on an arm of the final boss (spawned by `General_WaitMonarch`; owner) | - | ![](characters/2B_Puppet_1.png) |
+| `$2C` | Puppet 2 (49) | demon woman on a snake, blue; the Dark Monarch's puppet form on an arm of the final boss (spawned by `Monarch_BecomePuppet`) | - | ![](characters/2C_Puppet_2.png) |
 | `$2D` | - | purple demon face | 1 (`$02F75E`-`$02F75E`), 0 run | ![](characters/2D_Purple_demon_face.png) |
 | `$2E` | - | green snake | 3 (`$028018`-`$0282BA`), 3 run | ![](characters/2E_Green_snake.png) |
-| `$2F` | Dark Monarch (19) | green samurai | 2 (`$009786`-`$0097B6`), 0 run | ![](characters/2F_Dark_Monarch.png) |
+| `$2F` | Dark Monarch (19) | green samurai; area 4 boss after the General in a 1-player game, with him in a 2-player game (`Monarch_Start`, 15 hits): rides in on a horse (the boss controller, `Area4Boss_MonarchArrive`), jumps off, then approaches, leaps, slashes and backs off; when beaten he floats to the centre and becomes his puppet form (`$2C`) on an arm of the final boss. Every routine seen in MAME, three forced (2026-12-20) | 2 (`$009786`-`$0097B6`), 0 run | ![](characters/2F_Dark_Monarch.png) |
 | `$30` | Dragon castle (owner) | animation frame | - | ![](characters/30_Dragon_castle.png) |
 | `$31` | - | hannya mask | - | ![](characters/31_Hannya_mask.png) |
 | `$32` | - | blue dragon (sea dragon); Yoshitsune's second form at the end of area 3 (`BlueDragon_Start`, 15 hits, spawned by `Yoshitsune_Transform`): spits a water wave that sweeps the ground (`BlueDragon_Breath`) and throws flying fish that can be struck back (`BlueDragon_Rain`). A descent with a rain of fish (`BlueDragon_UnusedDescend`) is dead code. Every other routine seen in MAME, three forced (2026-12-20) | 3 (`$02F88C`-`$02FE28`), 0 run | ![](characters/32_Blue_dragon.png) |

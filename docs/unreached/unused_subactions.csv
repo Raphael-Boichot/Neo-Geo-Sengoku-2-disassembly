@@ -1,0 +1,7 @@
+code,sub_action,owner,note
+0C,0B,Kojiro,"in the action table (max $16) but written by none of Kojiro's routines and not logged in MAME (2026-12-20)"
+14,02,golden demon,"in the action table (max $0A), written by none of its routines, not logged in MAME"
+14,03,golden demon,"in the action table (max $0A), written by none of its routines, not logged in MAME"
+19,14,dragon,"in the action table (max $16), written by none of its routines, not logged in MAME"
+1A,06,Yoshitsune,"in the action table (max $1A), written by none of his routines, not logged in MAME"
+1D,00-0E,red lion dog,"15 entries before the ones the lion uses ($0F-$1D); written by no routine, not logged in MAME; 4 of them share their script with another entry"
