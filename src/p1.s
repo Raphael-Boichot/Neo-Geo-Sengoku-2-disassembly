@@ -46380,113 +46380,127 @@ dat_02D084:
 	dc.b	0x00,0x02,0xD0,0x90,0x00,0x02,0xD0,0x9C,0x00,0x02,0xD0,0xA8,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x20,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x11,0x00,0x00
 	dc.b	0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x25,0x00,0x00,0x00,0x00,0xFF,0xFF
+| HannyaMask_Setup87 [C] EnemySpawnTable entry 87 (area 3 record $045790, 2-player games only: record condition 2): code $31 flying hannya mask, starts with HannyaMask_Start87. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)
+HannyaMask_Setup87:
 	move.w	#0x31,0x72(a6)	| 02D0B4
-	move.l	#loc_02D3E4,0xEA(a6)	| 02D0BA
+	move.l	#HannyaMask_OnHit,0xEA(a6)	| 02D0BA
 	move.b	#0x0,0xE5(a6)	| 02D0C2
 	move.b	#0x0,0xE6(a6)	| 02D0C8
 	move.b	#0x2,0x1E(a6)	| 02D0CE
 	move.l	#0x2D2E8,0xF2(a6)	| 02D0D4
-	move.l	#loc_02D2D0,0xC(a6)	| 02D0DC
+	move.l	#HannyaMask_UnusedNextState,0xC(a6)	| 02D0DC
 	move.l	#Obj_Draw,0x38(a6)	| 02D0E4
 	move.w	#0x0,0xF6(a6)	| 02D0EC
 	move.b	#0x0,0xF9(a6)	| 02D0F2
 	move.b	0xBB(a6),0xE4(a6)	| 02D0F8
 	ori.b	#0x2,0x7C(a6)	| 02D0FE
-	move.l	#loc_02D754,(a6)	| 02D104
-	bra.w	loc_02D754	| 02D10A
+	move.l	#HannyaMask_Start87,(a6)	| 02D104
+	bra.w	HannyaMask_Start87	| 02D10A
+| HannyaMask_Setup88 [C] EnemySpawnTable entry 88: no enemy-script record uses it, so it never runs in play. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)
+HannyaMask_Setup88:
 	move.w	#0x31,0x72(a6)	| 02D10E
-	move.l	#loc_02D3E4,0xEA(a6)	| 02D114
+	move.l	#HannyaMask_OnHit,0xEA(a6)	| 02D114
 	move.b	#0x0,0xE5(a6)	| 02D11C
 	move.b	#0x0,0xE6(a6)	| 02D122
 	move.b	#0x2,0x1E(a6)	| 02D128
 	move.l	#0x2D300,0xF2(a6)	| 02D12E
-	move.l	#loc_02D2D0,0xC(a6)	| 02D136
+	move.l	#HannyaMask_UnusedNextState,0xC(a6)	| 02D136
 	move.l	#Obj_Draw,0x38(a6)	| 02D13E
 	move.w	#0x0,0xF6(a6)	| 02D146
 	move.b	#0x0,0xF9(a6)	| 02D14C
 	move.b	0xBB(a6),0xE4(a6)	| 02D152
 	ori.b	#0x2,0x7C(a6)	| 02D158
-	move.l	#loc_02D924,(a6)	| 02D15E
-	bra.w	loc_02D924	| 02D164
+	move.l	#HannyaMask_Start88,(a6)	| 02D15E
+	bra.w	HannyaMask_Start88	| 02D164
+| HannyaMask_Setup89 [C] EnemySpawnTable entry 89 (area 3, 5 records from $045776). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_Setup89:
 	move.w	#0x31,0x72(a6)	| 02D168
-	move.l	#loc_02D3E4,0xEA(a6)	| 02D16E
+	move.l	#HannyaMask_OnHit,0xEA(a6)	| 02D16E
 	move.b	#0x0,0xE5(a6)	| 02D176
 	move.b	#0x0,0xE6(a6)	| 02D17C
 	move.b	#0x2,0x1E(a6)	| 02D182
 	move.l	#0x2D318,0xF2(a6)	| 02D188
-	move.l	#loc_02D2D0,0xC(a6)	| 02D190
+	move.l	#HannyaMask_UnusedNextState,0xC(a6)	| 02D190
 	move.l	#Obj_Draw,0x38(a6)	| 02D198
 	move.w	#0x0,0xF6(a6)	| 02D1A0
 	move.b	#0x0,0xF9(a6)	| 02D1A6
 	move.b	0xBB(a6),0xE4(a6)	| 02D1AC
 	ori.b	#0x2,0x7C(a6)	| 02D1B2
-	move.l	#loc_02DAE4,(a6)	| 02D1B8
-	bra.w	loc_02DAE4	| 02D1BE
+	move.l	#HannyaMask_Start89,(a6)	| 02D1B8
+	bra.w	HannyaMask_Start89	| 02D1BE
+| HannyaMask_Setup90 [C] EnemySpawnTable entry 90 (area 3 $04579D; $0457C4 in 2-player games). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_Setup90:
 	move.w	#0x31,0x72(a6)	| 02D1C2
-	move.l	#loc_02D3E4,0xEA(a6)	| 02D1C8
+	move.l	#HannyaMask_OnHit,0xEA(a6)	| 02D1C8
 	move.b	#0x0,0xE5(a6)	| 02D1D0
 	move.b	#0x0,0xE6(a6)	| 02D1D6
 	move.b	#0x2,0x1E(a6)	| 02D1DC
 	move.l	#0x2D330,0xF2(a6)	| 02D1E2
-	move.l	#loc_02D2D0,0xC(a6)	| 02D1EA
+	move.l	#HannyaMask_UnusedNextState,0xC(a6)	| 02D1EA
 	move.l	#Obj_Draw,0x38(a6)	| 02D1F2
 	move.w	#0x0,0xF6(a6)	| 02D1FA
 	move.b	#0x0,0xF9(a6)	| 02D200
 	move.b	0xBB(a6),0xE4(a6)	| 02D206
 	ori.b	#0x2,0x7C(a6)	| 02D20C
-	move.l	#loc_02DC14,(a6)	| 02D212
-	bra.w	loc_02DC14	| 02D218
+	move.l	#HannyaMask_Start90,(a6)	| 02D212
+	bra.w	HannyaMask_Start90	| 02D218
+| HannyaMask_Setup91 [C] EnemySpawnTable entry 91 (area 3 $045783, $0457D1). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_Setup91:
 	move.w	#0x31,0x72(a6)	| 02D21C
-	move.l	#loc_02D3E4,0xEA(a6)	| 02D222
+	move.l	#HannyaMask_OnHit,0xEA(a6)	| 02D222
 	move.b	#0x0,0xE5(a6)	| 02D22A
 	move.b	#0x0,0xE6(a6)	| 02D230
 	move.b	#0x2,0x1E(a6)	| 02D236
 	move.l	#0x2D348,0xF2(a6)	| 02D23C
-	move.l	#loc_02D2D0,0xC(a6)	| 02D244
+	move.l	#HannyaMask_UnusedNextState,0xC(a6)	| 02D244
 	move.l	#Obj_Draw,0x38(a6)	| 02D24C
 	move.w	#0x0,0xF6(a6)	| 02D254
 	move.b	#0x0,0xF9(a6)	| 02D25A
 	move.b	0xBB(a6),0xE4(a6)	| 02D260
 	ori.b	#0x2,0x7C(a6)	| 02D266
-	move.l	#loc_02DCCC,(a6)	| 02D26C
-	bra.w	loc_02DCCC	| 02D272
+	move.l	#HannyaMask_Start91,(a6)	| 02D26C
+	bra.w	HannyaMask_Start91	| 02D272
+| HannyaMask_Setup92 [C] EnemySpawnTable entry 92: no enemy-script record uses it, so it never runs in play. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)
+HannyaMask_Setup92:
 	move.w	#0x31,0x72(a6)	| 02D276
-	move.l	#loc_02D3E4,0xEA(a6)	| 02D27C
+	move.l	#HannyaMask_OnHit,0xEA(a6)	| 02D27C
 	move.b	#0x0,0xE5(a6)	| 02D284
 	move.b	#0x0,0xE6(a6)	| 02D28A
 	move.b	#0x2,0x1E(a6)	| 02D290
 	move.l	#0x2D360,0xF2(a6)	| 02D296
-	move.l	#loc_02D2D0,0xC(a6)	| 02D29E
+	move.l	#HannyaMask_UnusedNextState,0xC(a6)	| 02D29E
 	move.l	#Obj_Draw,0x38(a6)	| 02D2A6
 	move.w	#0x0,0xF6(a6)	| 02D2AE
 	move.b	#0x0,0xF9(a6)	| 02D2B4
 	move.b	0xBB(a6),0xE4(a6)	| 02D2BA
 	ori.b	#0x2,0x7C(a6)	| 02D2C0
-	move.l	#loc_02DE06,(a6)	| 02D2C6
-	bra.w	loc_02DE06	| 02D2CC
-loc_02D2D0:
+	move.l	#HannyaMask_Start92,(a6)	| 02D2C6
+	bra.w	HannyaMask_Start92	| 02D2CC
+| HannyaMask_UnusedNextState [I] +$0C of all six setups (Obj_NextState), but no routine of the mask engine jumps through +$0C and the state tables +$F2 ($02D2E8-$02D360) are never read: never runs
+HannyaMask_UnusedNextState:
 	jsr	(Obj_NextState).w	| 02D2D0
 	movea.l	(a6),a0	| 02D2D4
 	jmp	(a0)	| 02D2D6
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 	dc.b	0x00,0x02,0xD2,0xD8
-	dc.l	loc_02D754
+	dc.l	HannyaMask_Start87
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 	dc.b	0x00,0x02,0xD2,0xF0
-	dc.l	loc_02D924
+	dc.l	HannyaMask_Start88
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 	dc.b	0x00,0x02,0xD3,0x08
-	dc.l	loc_02DAE4
+	dc.l	HannyaMask_Start89
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 	dc.b	0x00,0x02,0xD3,0x20
-	dc.l	loc_02DC14
+	dc.l	HannyaMask_Start90
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 	dc.b	0x00,0x02,0xD3,0x38
-	dc.l	loc_02DCCC
+	dc.l	HannyaMask_Start91
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 	dc.b	0x00,0x02,0xD3,0x50
-	dc.l	loc_02DE06
-loc_02D368:
+	dc.l	HannyaMask_Start92
+| HannyaMask_FrameAndCollide [C] end of a mask state: animation, screen position, both collision lists, draw. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 02D368
 	jsr	(Obj_SetShrink).w	| 02D36C
 	jsr	(Anim_FrameOfAction).w	| 02D370
@@ -46496,7 +46510,8 @@ loc_02D368:
 	jsr	(Collide_AddToListB).w	| 02D382
 	jsr	(Collide_AddToListA).w	| 02D386
 	jmp	(DrawList_Add).w	| 02D38A
-loc_02D38E:
+| HannyaMask_FrameNoCollide [C] same without collision. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 02D38E
 	jsr	(Obj_SetShrink).w	| 02D392
 	jsr	(Anim_FrameOfAction).w	| 02D396
@@ -46518,7 +46533,8 @@ loc_02D38E:
 	move.l	a0,0x3C(a6)	| 02D3D8
 	jsr	(Obj_UpdateScreenPos).w	| 02D3DC
 	jmp	(DrawList_Add).w	| 02D3E0
-loc_02D3E4:
+| HannyaMask_OnHit [C] hit routine: hits -1, +$B0 = 0, 1 (+$E8 bit 6) or 2 (attacker +$8E = $FF); in the air reaction from dat_02D668, on the ground dat_02D674 (three rts: no reaction). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_OnHit:
 	move.w	0xB0(a6),0x40(a6)	| 02D3E4
 	move.b	0xB7(a6),0x42(a6)	| 02D3EA
 	move.l	0xA4(a6),0x44(a6)	| 02D3F0
@@ -46529,7 +46545,7 @@ loc_02D3E4:
 	ori.b	#0x8,0xB7(a6)	| 02D40A
 loc_02D410:
 	tst.b	0xE8(a6)	| 02D410
-	bpl.w	loc_02D70A	| 02D414
+	bpl.w	HannyaMask_HitNoDamage	| 02D414
 	subq.w	#0x1,0x86(a6)	| 02D418
 	clr.w	0xB0(a6)	| 02D41C
 	move.b	0xE8(a6),d0	| 02D420
@@ -46543,7 +46559,7 @@ loc_02D432:
 	move.w	#0x2,0xB0(a6)	| 02D440
 loc_02D446:
 	tst.l	0x24(a6)	| 02D446
-	beq.w	loc_02D514	| 02D44A
+	beq.w	HannyaMask_HitOnGround	| 02D44A
 	lea.l	(dat_02D668,pc),a0	| 02D44E
 	nop	| 02D452
 	move.w	0xB0(a6),d0	| 02D454
@@ -46558,48 +46574,52 @@ loc_02D468:
 	tst.b	0x7B(a0)	| 02D46C
 	bpl.w	loc_02D47E	| 02D470
 	eori.b	#0x1,0x20(a6)	| 02D474
-	bra.w	loc_02D38E	| 02D47A
+	bra.w	HannyaMask_FrameNoCollide	| 02D47A
 loc_02D47E:
 	clr.b	0x20(a6)	| 02D47E
 	movea.l	0xA4(a6),a0	| 02D482
 	jmp	(a0)	| 02D486
-loc_02D488:
+| HannyaMask_HitKind0 [C] hit kind 0 in the air: hit stop, 16 flashing frames, then HannyaMask_Defeated or HannyaMask_HitResume. Forced in MAME 2026-12-20 from a saved state (+$B0 = 0 at $02D446)
+HannyaMask_HitKind0:
 	move.l	#loc_02D492,0xA4(a6)	| 02D488
 	bra.b	loc_02D462	| 02D490
 loc_02D492:
 	move.w	#0x10,0xB0(a6)	| 02D492
 	move.l	#loc_02D4AA,0xA4(a6)	| 02D498
-	move.l	#loc_02D6A6,(a6)	| 02D4A0
-	bra.w	loc_02D6A6	| 02D4A6
+	move.l	#HannyaMask_Flash,(a6)	| 02D4A0
+	bra.w	HannyaMask_Flash	| 02D4A6
 loc_02D4AA:
 	tst.w	0x86(a6)	| 02D4AA
-	bne.w	loc_02D680	| 02D4AE
-	bra.w	loc_02D52E	| 02D4B2
-loc_02D4B6:
+	bne.w	HannyaMask_HitResume	| 02D4AE
+	bra.w	HannyaMask_Defeated	| 02D4B2
+| HannyaMask_HitKind1 [C] hit kind 1 in the air: same. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_HitKind1:
 	move.l	#loc_02D4C0,0xA4(a6)	| 02D4B6
 	bra.b	loc_02D462	| 02D4BE
 loc_02D4C0:
 	move.w	#0x10,0xB0(a6)	| 02D4C0
 	move.l	#loc_02D4D8,0xA4(a6)	| 02D4C6
-	move.l	#loc_02D6A6,(a6)	| 02D4CE
-	bra.w	loc_02D6A6	| 02D4D4
+	move.l	#HannyaMask_Flash,(a6)	| 02D4CE
+	bra.w	HannyaMask_Flash	| 02D4D4
 loc_02D4D8:
 	tst.w	0x86(a6)	| 02D4D8
-	bne.w	loc_02D680	| 02D4DC
-	bra.w	loc_02D52E	| 02D4E0
-loc_02D4E4:
+	bne.w	HannyaMask_HitResume	| 02D4DC
+	bra.w	HannyaMask_Defeated	| 02D4E0
+| HannyaMask_HitKind2 [C] hit kind 2 in the air: same. Forced in MAME 2026-12-20 from a saved state (+$B0 = 2 at $02D446)
+HannyaMask_HitKind2:
 	move.l	#loc_02D4F0,0xA4(a6)	| 02D4E4
 	bra.w	loc_02D462	| 02D4EC
 loc_02D4F0:
 	move.w	#0x10,0xB0(a6)	| 02D4F0
 	move.l	#loc_02D508,0xA4(a6)	| 02D4F6
-	move.l	#loc_02D6A6,(a6)	| 02D4FE
-	bra.w	loc_02D6A6	| 02D504
+	move.l	#HannyaMask_Flash,(a6)	| 02D4FE
+	bra.w	HannyaMask_Flash	| 02D504
 loc_02D508:
 	tst.w	0x86(a6)	| 02D508
-	bne.w	loc_02D680	| 02D50C
-	bra.w	loc_02D52E	| 02D510
-loc_02D514:
+	bne.w	HannyaMask_HitResume	| 02D50C
+	bra.w	HannyaMask_Defeated	| 02D510
+| HannyaMask_HitOnGround [C] hit with height +$24 = 0: dat_02D674 points to three rts, so nothing happens. Forced in MAME 2026-12-20 from a saved state (+$24 = 0 at $02D446)
+HannyaMask_HitOnGround:
 	lea.l	(dat_02D674,pc),a0	| 02D514
 	nop	| 02D518
 	move.w	0xB0(a6),d0	| 02D51A
@@ -46613,16 +46633,17 @@ loc_02D52A:
 	rts	| 02D52A
 loc_02D52C:
 	rts	| 02D52C
-loc_02D52E:
+| HannyaMask_Defeated [C] last hit: sound $55, spawns a second code $31 piece (HannyaMaskPiece_Start), both rise and leave the screen, Obj_ReleaseScrollLock. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_Defeated:
 	move.w	#0x55,d0	| 02D52E
 	jsr	(Sound_PlayPanned).w	| 02D532
-	jsr	(sub_02DFAC,pc)	| 02D536
+	jsr	(HannyaMask_PickColour,pc)	| 02D536
 	nop	| 02D53A
 	move.w	#0x4,d0	| 02D53C
-	jsr	(sub_02DFC4,pc)	| 02D540
+	jsr	(HannyaMask_SetAction,pc)	| 02D540
 	nop	| 02D544
 	andi.b	#0xFE,0x22(a6)	| 02D546
-	lea.l	(loc_02D60E,pc),a0	| 02D54C
+	lea.l	(HannyaMaskPiece_Start,pc),a0	| 02D54C
 	nop	| 02D550
 	move.w	#0x3010,d0	| 02D552
 	jsr	(Task_Spawn).l	| 02D556
@@ -46632,7 +46653,7 @@ loc_02D52E:
 	jsr	(Obj_SetFromTable).l	| 02D566
 	move.w	#0x31,0x72(a1)	| 02D56C
 	move.w	#0x6,d0	| 02D572
-	jsr	(sub_02DFD0,pc)	| 02D576
+	jsr	(HannyaMask_SetChildAction,pc)	| 02D576
 	nop	| 02D57A
 	move.l	#Obj_Draw,0x38(a1)	| 02D57C
 	move.l	a6,0x94(a1)	| 02D584
@@ -46640,7 +46661,7 @@ loc_02D52E:
 	move.l	#0xFFFE0000,0x5C(a6)	| 02D58C
 	move.w	#0x2,0xB0(a6)	| 02D594
 	move.l	#loc_02D5A4,(a6)	| 02D59A
-	bra.w	loc_02D38E	| 02D5A0
+	bra.w	HannyaMask_FrameNoCollide	| 02D5A0
 loc_02D5A4:
 	move.l	0x5C(a6),d0	| 02D5A4
 	add.l	d0,0x50(a6)	| 02D5A8
@@ -46648,7 +46669,7 @@ loc_02D5A4:
 	movea.l	0x98(a6),a0	| 02D5AE
 	add.l	d0,0x50(a0)	| 02D5B2
 	subq.w	#0x1,0xB0(a6)	| 02D5B6
-	bpl.w	loc_02D38E	| 02D5BA
+	bpl.w	HannyaMask_FrameNoCollide	| 02D5BA
 	move.l	#0xA0000,0x64(a6)	| 02D5BE
 	move.w	#0x6,0xB0(a6)	| 02D5C6
 	move.l	#loc_02D5D2,(a6)	| 02D5CC
@@ -46656,7 +46677,7 @@ loc_02D5D2:
 	move.l	0x64(a6),d0	| 02D5D2
 	add.l	d0,0x24(a6)	| 02D5D6
 	subq.w	#0x1,0xB0(a6)	| 02D5DA
-	bpl.w	loc_02D38E	| 02D5DE
+	bpl.w	HannyaMask_FrameNoCollide	| 02D5DE
 	movea.l	0x98(a6),a0	| 02D5E2
 	ori.b	#0x20,0xB7(a0)	| 02D5E6
 	move.l	#loc_02D5F2,(a6)	| 02D5EC
@@ -46664,10 +46685,11 @@ loc_02D5F2:
 	move.l	0x64(a6),d0	| 02D5F2
 	add.l	d0,0x24(a6)	| 02D5F6
 	cmpi.w	#0x100,0x24(a6)	| 02D5FA
-	blt.w	loc_02D38E	| 02D600
+	blt.w	HannyaMask_FrameNoCollide	| 02D600
 	jsr	(Obj_ReleaseScrollLock).w	| 02D604
 	jmp	(Task_Kill).l	| 02D608
-loc_02D60E:
+| HannyaMaskPiece_Start [C] second piece of a defeated mask: follows the mask until its +$B7 bit 5, then rises off screen. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMaskPiece_Start:
 	move.b	#0x0,0x1E(a6)	| 02D60E
 	clr.b	0xB7(a6)	| 02D614
 	clr.b	0x22(a6)	| 02D618
@@ -46678,62 +46700,69 @@ loc_02D60E:
 	move.l	#loc_02D638,(a6)	| 02D632
 loc_02D638:
 	btst.b	#0x5,0xB7(a6)	| 02D638
-	beq.w	loc_02D38E	| 02D63E
+	beq.w	HannyaMask_FrameNoCollide	| 02D63E
 	move.l	#0xA0000,0x64(a6)	| 02D642
 	move.l	#loc_02D650,(a6)	| 02D64A
 loc_02D650:
 	move.l	0x64(a6),d0	| 02D650
 	add.l	d0,0x24(a6)	| 02D654
 	cmpi.w	#0x100,0x24(a6)	| 02D658
-	blt.w	loc_02D38E	| 02D65E
+	blt.w	HannyaMask_FrameNoCollide	| 02D65E
 	jmp	(Task_Kill).l	| 02D662
 dat_02D668:
-	dc.l	loc_02D488
-	dc.l	loc_02D4B6
-	dc.l	loc_02D4E4
+	dc.l	HannyaMask_HitKind0
+	dc.l	HannyaMask_HitKind1
+	dc.l	HannyaMask_HitKind2
 dat_02D674:
 	dc.l	loc_02D528
 	dc.l	loc_02D52A
 	dc.l	loc_02D52C
-loc_02D680:
+| HannyaMask_HitResume [C] not the last hit: restores +$B0 / +$B7 / +$A4 and the routine of the moment. Forced in MAME 2026-12-20 from a saved state (hits kept above 0 at $02D446)
+HannyaMask_HitResume:
 	move.w	0x40(a6),0xB0(a6)	| 02D680
 	move.b	0x42(a6),0xB7(a6)	| 02D686
 	move.l	0x44(a6),0xA4(a6)	| 02D68C
 	clr.b	0xE8(a6)	| 02D692
 	move.l	0xEA(a6),(a6)	| 02D696
-	move.l	#loc_02D3E4,0xEA(a6)	| 02D69A
+	move.l	#HannyaMask_OnHit,0xEA(a6)	| 02D69A
 	movea.l	(a6),a0	| 02D6A2
 	jmp	(a0)	| 02D6A4
-loc_02D6A6:
+| HannyaMask_Flash [C] flashes the palette for +$B0 frames, then +$A4. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_Flash:
 	eori.b	#0x1,0x20(a6)	| 02D6A6
 	subq.w	#0x1,0xB0(a6)	| 02D6AC
-	bpl.w	loc_02D38E	| 02D6B0
+	bpl.w	HannyaMask_FrameNoCollide	| 02D6B0
 	clr.b	0x20(a6)	| 02D6B4
 	move.l	0xA4(a6),(a6)	| 02D6B8
-	bra.w	loc_02D38E	| 02D6BC
+	bra.w	HannyaMask_FrameNoCollide	| 02D6BC
+| HannyaMask_UnusedSmokePuff [I] code $19 sub-action $0F (the puff of smoke), then +$A4. Nothing reaches it (ROM searched)
+HannyaMask_UnusedSmokePuff:
 	move.w	#0x19,0x72(a6)	| 02D6C0
 	move.w	#0xF,0x74(a6)	| 02D6C6
 	andi.b	#0x7F,0x79(a6)	| 02D6CC
 	move.l	#loc_02D6D8,(a6)	| 02D6D2
 loc_02D6D8:
 	tst.b	0x79(a6)	| 02D6D8
-	bpl.w	loc_02D38E	| 02D6DC
+	bpl.w	HannyaMask_FrameNoCollide	| 02D6DC
 	move.l	0xA4(a6),(a6)	| 02D6E0
-	bra.w	loc_02D38E	| 02D6E4
+	bra.w	HannyaMask_FrameNoCollide	| 02D6E4
+| HannyaMask_UnusedIgnoreHit [I] restarts the animation and keeps the state (like Kunoichi_IgnoreHit); the hit routine never branches here. Nothing reaches it (ROM searched)
+HannyaMask_UnusedIgnoreHit:
 	clr.b	0x71(a6)	| 02D6E8
 	jsr	(Anim_SetAction).w	| 02D6EC
 	ori.b	#0x80,0x79(a6)	| 02D6F0
 	clr.b	0xE8(a6)	| 02D6F6
 	move.l	0xEA(a6),(a6)	| 02D6FA
-	move.l	#loc_02D3E4,0xEA(a6)	| 02D6FE
-	bra.w	loc_02D368	| 02D706
-loc_02D70A:
+	move.l	#HannyaMask_OnHit,0xEA(a6)	| 02D6FE
+	bra.w	HannyaMask_FrameAndCollide	| 02D706
+| HannyaMask_HitNoDamage [C] +$E8 positive: back to the routine of the moment. Forced in MAME 2026-12-20 from a saved state (+$E8 = 0 at $02D410)
+HannyaMask_HitNoDamage:
 	move.w	0x40(a6),0xB0(a6)	| 02D70A
 	move.b	0x42(a6),0xB7(a6)	| 02D710
 	move.l	0x44(a6),0xA4(a6)	| 02D716
 	clr.b	0xE8(a6)	| 02D71C
 	move.l	0xEA(a6),(a6)	| 02D720
-	move.l	#loc_02D3E4,0xEA(a6)	| 02D724
+	move.l	#HannyaMask_OnHit,0xEA(a6)	| 02D724
 	movea.l	(a6),a0	| 02D72C
 	jmp	(a0)	| 02D72E
 	dc.b	0x00,0x00
@@ -46742,11 +46771,12 @@ loc_02D70A:
 	dc.b	0x00,0x0B
 dat_02D748:
 	dc.b	0x00,0x02,0xD7,0x30,0x00,0x02,0xD7,0x38,0x00,0x02,0xD7,0x40
-loc_02D754:
-	jsr	(sub_02DFAC,pc)	| 02D754
+| HannyaMask_Start87 [C] entry 87: waits for its wave, sound $56, drops from the top to height $78, circles (HannyaMask_Circle), dashes across, then flies off. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)
+HannyaMask_Start87:
+	jsr	(HannyaMask_PickColour,pc)	| 02D754
 	nop	| 02D758
 	move.w	#0x2,d0	| 02D75A
-	jsr	(sub_02DFC4,pc)	| 02D75E
+	jsr	(HannyaMask_SetAction,pc)	| 02D75E
 	nop	| 02D762
 	ori.b	#0x1,0x22(a6)	| 02D764
 	move.l	#loc_02D770,(a6)	| 02D76A
@@ -46771,31 +46801,31 @@ loc_02D7B8:
 	move.w	#0x100,0x24(a6)	| 02D7B8
 	move.l	#loc_02D7C4,(a6)	| 02D7BE
 loc_02D7C4:
-	jsr	(sub_02DFDC,pc)	| 02D7C4
+	jsr	(HannyaMask_Blink,pc)	| 02D7C4
 	nop	| 02D7C8
 	subq.w	#0x6,0x24(a6)	| 02D7CA
 	cmpi.w	#0x78,0x24(a6)	| 02D7CE
-	bhi.w	loc_02D368	| 02D7D4
+	bhi.w	HannyaMask_FrameAndCollide	| 02D7D4
 	move.l	#loc_02D7DE,(a6)	| 02D7D8
 loc_02D7DE:
-	jsr	(sub_02DFDC,pc)	| 02D7DE
+	jsr	(HannyaMask_Blink,pc)	| 02D7DE
 	nop	| 02D7E2
-	jsr	(sub_02D908,pc)	| 02D7E4
+	jsr	(HannyaMask_Circle,pc)	| 02D7E4
 	nop	| 02D7E8
 	tst.l	d1	| 02D7EA
-	bmi.w	loc_02D368	| 02D7EC
+	bmi.w	HannyaMask_FrameAndCollide	| 02D7EC
 	move.w	#0x0,d0	| 02D7F0
-	jsr	(sub_02DFC4,pc)	| 02D7F4
+	jsr	(HannyaMask_SetAction,pc)	| 02D7F4
 	nop	| 02D7F8
 	move.w	#0x20,0xB0(a6)	| 02D7FA
 	move.l	#loc_02D806,(a6)	| 02D800
 loc_02D806:
-	jsr	(sub_02DFDC,pc)	| 02D806
+	jsr	(HannyaMask_Blink,pc)	| 02D806
 	nop	| 02D80A
-	jsr	(sub_02D908,pc)	| 02D80C
+	jsr	(HannyaMask_Circle,pc)	| 02D80C
 	nop	| 02D810
 	subq.w	#0x1,0xB0(a6)	| 02D812
-	bne.w	loc_02D368	| 02D816
+	bne.w	HannyaMask_FrameAndCollide	| 02D816
 	move.w	#0x8,0xAC(a6)	| 02D81A
 	btst.b	#0x0,0x22(a6)	| 02D820
 	bne.w	loc_02D82E	| 02D826
@@ -46805,12 +46835,12 @@ loc_02D82E:
 	move.w	#0x8,0xB0(a6)	| 02D836
 	move.l	#loc_02D842,(a6)	| 02D83C
 loc_02D842:
-	jsr	(sub_02DFDC,pc)	| 02D842
+	jsr	(HannyaMask_Blink,pc)	| 02D842
 	nop	| 02D846
-	jsr	(sub_02D908,pc)	| 02D848
+	jsr	(HannyaMask_Circle,pc)	| 02D848
 	nop	| 02D84C
 	subq.w	#0x1,0xB0(a6)	| 02D84E
-	bne.w	loc_02D368	| 02D852
+	bne.w	HannyaMask_FrameAndCollide	| 02D852
 	move.l	#0x40000,0x5C(a6)	| 02D856
 	tst.w	0xAC(a6)	| 02D85E
 	bpl.w	loc_02D86A	| 02D862
@@ -46818,7 +46848,7 @@ loc_02D842:
 loc_02D86A:
 	move.l	#loc_02D870,(a6)	| 02D86A
 loc_02D870:
-	jsr	(sub_02DFDC,pc)	| 02D870
+	jsr	(HannyaMask_Blink,pc)	| 02D870
 	nop	| 02D874
 	move.l	0x5C(a6),d0	| 02D876
 	add.l	d0,0x50(a6)	| 02D87A
@@ -46826,19 +46856,19 @@ loc_02D870:
 	move.w	0x14(a6),d0	| 02D882
 	move.w	#0x10,d1	| 02D886
 	move.w	#0x120,d2	| 02D88A
-	jsr	(sub_02E024,pc)	| 02D88E
+	jsr	(HannyaMask_OutsideRange,pc)	| 02D88E
 	nop	| 02D892
 	tst.w	d0	| 02D894
-	beq.w	loc_02D368	| 02D896
+	beq.w	HannyaMask_FrameAndCollide	| 02D896
 	move.w	#0x10,0xB0(a6)	| 02D89A
 	move.l	#loc_02D8A6,(a6)	| 02D8A0
 loc_02D8A6:
-	jsr	(sub_02DFDC,pc)	| 02D8A6
+	jsr	(HannyaMask_Blink,pc)	| 02D8A6
 	nop	| 02D8AA
-	jsr	(sub_02D908,pc)	| 02D8AC
+	jsr	(HannyaMask_Circle,pc)	| 02D8AC
 	nop	| 02D8B0
 	subq.w	#0x1,0xB0(a6)	| 02D8B2
-	bne.w	loc_02D368	| 02D8B6
+	bne.w	HannyaMask_FrameAndCollide	| 02D8B6
 	move.l	#0xFFFC0000,0x5C(a6)	| 02D8BA
 	tst.w	0xAC(a6)	| 02D8C2
 	bpl.w	loc_02D8CE	| 02D8C6
@@ -46846,7 +46876,7 @@ loc_02D8A6:
 loc_02D8CE:
 	move.l	#loc_02D8D4,(a6)	| 02D8CE
 loc_02D8D4:
-	jsr	(sub_02DFDC,pc)	| 02D8D4
+	jsr	(HannyaMask_Blink,pc)	| 02D8D4
 	nop	| 02D8D8
 	move.l	0x5C(a6),d0	| 02D8DA
 	add.l	d0,0x50(a6)	| 02D8DE
@@ -46854,13 +46884,14 @@ loc_02D8D4:
 	move.w	0x14(a6),d0	| 02D8E6
 	move.w	#0xFFC0,d1	| 02D8EA
 	move.w	#0x1C0,d2	| 02D8EE
-	jsr	(sub_02E024,pc)	| 02D8F2
+	jsr	(HannyaMask_OutsideRange,pc)	| 02D8F2
 	nop	| 02D8F6
 	tst.w	d0	| 02D8F8
-	beq.w	loc_02D368	| 02D8FA
+	beq.w	HannyaMask_FrameAndCollide	| 02D8FA
 	jsr	(Obj_DropScrollLock).w	| 02D8FE
 	jmp	(Task_Kill).l	| 02D902
-sub_02D908:
+| HannyaMask_Circle [C] one step on a circle (Obj_SpeedVector of +$84, +$AC added to the angle) in X and height. Forced in MAME 2026-12-20 from a saved state
+HannyaMask_Circle:
 	jsr	(Obj_SpeedVector).w	| 02D908
 	add.l	d0,0x50(a6)	| 02D90C
 	add.l	d1,0x24(a6)	| 02D910
@@ -46868,11 +46899,12 @@ sub_02D908:
 	add.w	d0,0x84(a6)	| 02D918
 	andi.w	#0xFF,0x84(a6)	| 02D91C
 	rts	| 02D922
-loc_02D924:
-	jsr	(sub_02DFAC,pc)	| 02D924
+| HannyaMask_Start88 [C] entry 88: enters at height $60, stops near the screen centre, then HannyaMask_Loop. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)
+HannyaMask_Start88:
+	jsr	(HannyaMask_PickColour,pc)	| 02D924
 	nop	| 02D928
 	move.w	#0x2,d0	| 02D92A
-	jsr	(sub_02DFC4,pc)	| 02D92E
+	jsr	(HannyaMask_SetAction,pc)	| 02D92E
 	nop	| 02D932
 	ori.b	#0x1,0x22(a6)	| 02D934
 	move.l	#loc_02D940,(a6)	| 02D93A
@@ -46898,7 +46930,7 @@ loc_02D94A:
 loc_02D994:
 	move.l	#loc_02D99A,(a6)	| 02D994
 loc_02D99A:
-	jsr	(sub_02DFDC,pc)	| 02D99A
+	jsr	(HannyaMask_Blink,pc)	| 02D99A
 	nop	| 02D99E
 	move.l	0x5C(a6),d0	| 02D9A0
 	add.l	d0,0x50(a6)	| 02D9A4
@@ -46906,11 +46938,12 @@ loc_02D99A:
 	move.w	0x14(a6),d0	| 02D9AC
 	move.w	#0x50,d1	| 02D9B0
 	move.w	#0xA0,d2	| 02D9B4
-	jsr	(sub_02E024,pc)	| 02D9B8
+	jsr	(HannyaMask_OutsideRange,pc)	| 02D9B8
 	nop	| 02D9BC
 	tst.w	d0	| 02D9BE
-	bne.w	loc_02D368	| 02D9C0
-loc_02D9C4:
+	bne.w	HannyaMask_FrameAndCollide	| 02D9C0
+| HannyaMask_Loop [C] entry 88: 32 frames on a circle in X / depth one way, 32 frames back the other way, repeated while near the centre. Forced in MAME 2026-12-20 from a saved state
+HannyaMask_Loop:
 	move.w	#0x80,0x84(a6)	| 02D9C4
 	jsr	(Obj_UpdateScreenPos).w	| 02D9CA
 	btst.b	#0x0,0x22(a6)	| 02D9CE
@@ -46920,9 +46953,9 @@ loc_02D9DE:
 	move.b	#0xFF,0x68(a6)	| 02D9DE
 	move.b	#0xFF,0x69(a6)	| 02D9E4
 	move.l	#loc_02D9F4,(a6)	| 02D9EA
-	bra.w	loc_02D368	| 02D9F0
+	bra.w	HannyaMask_FrameAndCollide	| 02D9F0
 loc_02D9F4:
-	jsr	(sub_02DFDC,pc)	| 02D9F4
+	jsr	(HannyaMask_Blink,pc)	| 02D9F4
 	nop	| 02D9F8
 	move.l	0x5C(a6),d0	| 02D9FA
 	add.l	d0,0x50(a6)	| 02D9FE
@@ -46930,28 +46963,28 @@ loc_02D9F4:
 	move.w	0x14(a6),d0	| 02DA06
 	move.w	#0x40,d1	| 02DA0A
 	move.w	#0xC0,d2	| 02DA0E
-	jsr	(sub_02E024,pc)	| 02DA12
+	jsr	(HannyaMask_OutsideRange,pc)	| 02DA12
 	nop	| 02DA16
 	tst.w	d0	| 02DA18
-	beq.w	loc_02D368	| 02DA1A
+	beq.w	HannyaMask_FrameAndCollide	| 02DA1A
 	move.w	#0x0,d0	| 02DA1E
-	jsr	(sub_02DFC4,pc)	| 02DA22
+	jsr	(HannyaMask_SetAction,pc)	| 02DA22
 	nop	| 02DA26
 	move.w	#0x20,0xB0(a6)	| 02DA28
 	move.l	#loc_02DA38,(a6)	| 02DA2E
-	bra.w	loc_02D368	| 02DA34
+	bra.w	HannyaMask_FrameAndCollide	| 02DA34
 loc_02DA38:
-	jsr	(sub_02DAC8,pc)	| 02DA38
+	jsr	(HannyaMask_CircleDepth,pc)	| 02DA38
 	nop	| 02DA3C
 	subq.b	#0x1,0x68(a6)	| 02DA3E
 	subq.b	#0x1,0x69(a6)	| 02DA42
 	subq.w	#0x1,0xB0(a6)	| 02DA46
-	bne.w	loc_02D38E	| 02DA4A
+	bne.w	HannyaMask_FrameNoCollide	| 02DA4A
 	neg.l	0x5C(a6)	| 02DA4E
 	add.l	d0,0x50(a6)	| 02DA52
 	add.l	d0,0x50(a6)	| 02DA56
 	move.l	#loc_02DA64,(a6)	| 02DA5A
-	bra.w	loc_02D38E	| 02DA60
+	bra.w	HannyaMask_FrameNoCollide	| 02DA60
 loc_02DA64:
 	move.l	0x5C(a6),d0	| 02DA64
 	add.l	d0,0x50(a6)	| 02DA68
@@ -46959,28 +46992,29 @@ loc_02DA64:
 	move.w	0x14(a6),d0	| 02DA70
 	move.w	#0x40,d1	| 02DA74
 	move.w	#0xC0,d2	| 02DA78
-	jsr	(sub_02E024,pc)	| 02DA7C
+	jsr	(HannyaMask_OutsideRange,pc)	| 02DA7C
 	nop	| 02DA80
 	tst.w	d0	| 02DA82
-	beq.w	loc_02D38E	| 02DA84
+	beq.w	HannyaMask_FrameNoCollide	| 02DA84
 	move.w	#0x20,0xB0(a6)	| 02DA88
 	move.l	#loc_02DA98,(a6)	| 02DA8E
-	bra.w	loc_02D38E	| 02DA94
+	bra.w	HannyaMask_FrameNoCollide	| 02DA94
 loc_02DA98:
-	jsr	(sub_02DAC8,pc)	| 02DA98
+	jsr	(HannyaMask_CircleDepth,pc)	| 02DA98
 	nop	| 02DA9C
 	addq.b	#0x1,0x68(a6)	| 02DA9E
 	addq.b	#0x1,0x69(a6)	| 02DAA2
 	subq.w	#0x1,0xB0(a6)	| 02DAA6
-	bne.w	loc_02D38E	| 02DAAA
+	bne.w	HannyaMask_FrameNoCollide	| 02DAAA
 	move.w	#0x2,d0	| 02DAAE
-	jsr	(sub_02DFC4,pc)	| 02DAB2
+	jsr	(HannyaMask_SetAction,pc)	| 02DAB2
 	nop	| 02DAB6
 	neg.l	0x5C(a6)	| 02DAB8
 	add.l	d0,0x50(a6)	| 02DABC
 	add.l	d0,0x50(a6)	| 02DAC0
-	bra.w	loc_02D9C4	| 02DAC4
-sub_02DAC8:
+	bra.w	HannyaMask_Loop	| 02DAC4
+| HannyaMask_CircleDepth [C] one step on a circle in X and depth +$54. Forced in MAME 2026-12-20 from a saved state
+HannyaMask_CircleDepth:
 	jsr	(Obj_SpeedVector).w	| 02DAC8
 	add.l	d0,0x50(a6)	| 02DACC
 	add.l	d1,0x54(a6)	| 02DAD0
@@ -46988,11 +47022,12 @@ sub_02DAC8:
 	add.w	d0,0x84(a6)	| 02DAD8
 	andi.w	#0xFF,0x84(a6)	| 02DADC
 	rts	| 02DAE2
-loc_02DAE4:
-	jsr	(sub_02DFAC,pc)	| 02DAE4
+| HannyaMask_Start89 [C] entry 89: waits for its wave, sound $56, drops from height $100 to $10, circles 16 frames, rises to $80, then arcs off sideways. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_Start89:
+	jsr	(HannyaMask_PickColour,pc)	| 02DAE4
 	nop	| 02DAE8
 	move.w	#0x0,d0	| 02DAEA
-	jsr	(sub_02DFC4,pc)	| 02DAEE
+	jsr	(HannyaMask_SetAction,pc)	| 02DAEE
 	nop	| 02DAF2
 	ori.b	#0x1,0x22(a6)	| 02DAF4
 	move.l	#loc_02DB00,(a6)	| 02DAFA
@@ -47008,32 +47043,32 @@ loc_02DB0A:
 	move.w	#0x100,0x24(a6)	| 02DB1C
 	move.l	#loc_02DB28,(a6)	| 02DB22
 loc_02DB28:
-	jsr	(sub_02DFDC,pc)	| 02DB28
+	jsr	(HannyaMask_Blink,pc)	| 02DB28
 	nop	| 02DB2C
 	subq.w	#0x4,0x24(a6)	| 02DB2E
 	cmpi.w	#0x10,0x24(a6)	| 02DB32
-	bhi.w	loc_02D368	| 02DB38
+	bhi.w	HannyaMask_FrameAndCollide	| 02DB38
 	move.l	#0x40000,0x80(a6)	| 02DB3C
 	move.w	#0x40,0x84(a6)	| 02DB44
 	move.w	#0xFFF8,0xAC(a6)	| 02DB4A
 	move.w	#0x10,0xB0(a6)	| 02DB50
 	move.l	#loc_02DB5C,(a6)	| 02DB56
 loc_02DB5C:
-	jsr	(sub_02DFDC,pc)	| 02DB5C
+	jsr	(HannyaMask_Blink,pc)	| 02DB5C
 	nop	| 02DB60
-	jsr	(sub_02DBF8,pc)	| 02DB62
+	jsr	(HannyaMask_Circle89,pc)	| 02DB62
 	nop	| 02DB66
 	subq.w	#0x1,0xB0(a6)	| 02DB68
-	bne.w	loc_02D368	| 02DB6C
+	bne.w	HannyaMask_FrameAndCollide	| 02DB6C
 	move.l	#loc_02DB76,(a6)	| 02DB70
 loc_02DB76:
-	jsr	(sub_02DFDC,pc)	| 02DB76
+	jsr	(HannyaMask_Blink,pc)	| 02DB76
 	nop	| 02DB7A
 	addq.w	#0x4,0x24(a6)	| 02DB7C
 	cmpi.w	#0x80,0x24(a6)	| 02DB80
-	bcs.w	loc_02D368	| 02DB86
+	bcs.w	HannyaMask_FrameAndCollide	| 02DB86
 	move.w	#0x2,d0	| 02DB8A
-	jsr	(sub_02DFC4,pc)	| 02DB8E
+	jsr	(HannyaMask_SetAction,pc)	| 02DB8E
 	nop	| 02DB92
 	move.l	#0xFFFC0000,0x5C(a6)	| 02DB94
 	move.l	#0x20000,0x64(a6)	| 02DB9C
@@ -47045,7 +47080,7 @@ loc_02DBAA:
 	bpl.w	loc_02DBC4	| 02DBBA
 	move.l	#loc_02DBC4,(a6)	| 02DBBE
 loc_02DBC4:
-	jsr	(sub_02DFDC,pc)	| 02DBC4
+	jsr	(HannyaMask_Blink,pc)	| 02DBC4
 	nop	| 02DBC8
 	move.l	0x5C(a6),d0	| 02DBCA
 	add.l	d0,0x50(a6)	| 02DBCE
@@ -47053,13 +47088,14 @@ loc_02DBC4:
 	move.w	0x14(a6),d0	| 02DBD6
 	move.w	#0xFFC0,d1	| 02DBDA
 	move.w	#0x1C0,d2	| 02DBDE
-	jsr	(sub_02E024,pc)	| 02DBE2
+	jsr	(HannyaMask_OutsideRange,pc)	| 02DBE2
 	nop	| 02DBE6
 	tst.w	d0	| 02DBE8
-	beq.w	loc_02D368	| 02DBEA
+	beq.w	HannyaMask_FrameAndCollide	| 02DBEA
 	jsr	(Obj_DropScrollLock).w	| 02DBEE
 	jmp	(Task_Kill).l	| 02DBF2
-sub_02DBF8:
+| HannyaMask_Circle89 [C] one step on a circle in X and height. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_Circle89:
 	jsr	(Obj_SpeedVector).w	| 02DBF8
 	add.l	d0,0x50(a6)	| 02DBFC
 	add.l	d1,0x24(a6)	| 02DC00
@@ -47067,11 +47103,12 @@ sub_02DBF8:
 	add.w	d0,0x84(a6)	| 02DC08
 	andi.w	#0xFF,0x84(a6)	| 02DC0C
 	rts	| 02DC12
-loc_02DC14:
-	jsr	(sub_02DFAC,pc)	| 02DC14
+| HannyaMask_Start90 [C] entry 90: waits for its wave, sound $56, crosses the screen while its height follows a turning vector (wave), then leaves. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_Start90:
+	jsr	(HannyaMask_PickColour,pc)	| 02DC14
 	nop	| 02DC18
 	move.w	#0x0,d0	| 02DC1A
-	jsr	(sub_02DFC4,pc)	| 02DC1E
+	jsr	(HannyaMask_SetAction,pc)	| 02DC1E
 	nop	| 02DC22
 	move.l	#loc_02DC2A,(a6)	| 02DC24
 loc_02DC2A:
@@ -47096,7 +47133,7 @@ loc_02DC6C:
 	move.w	#0x40,0x84(a6)	| 02DC7A
 	move.l	#loc_02DC86,(a6)	| 02DC80
 loc_02DC86:
-	jsr	(sub_02DFDC,pc)	| 02DC86
+	jsr	(HannyaMask_Blink,pc)	| 02DC86
 	nop	| 02DC8A
 	jsr	(Obj_SpeedVector).w	| 02DC8C
 	add.l	d1,0x24(a6)	| 02DC90
@@ -47108,17 +47145,18 @@ loc_02DC86:
 	move.w	0x14(a6),d0	| 02DCAA
 	move.w	#0xFFC0,d1	| 02DCAE
 	move.w	#0x1C0,d2	| 02DCB2
-	jsr	(sub_02E024,pc)	| 02DCB6
+	jsr	(HannyaMask_OutsideRange,pc)	| 02DCB6
 	nop	| 02DCBA
 	tst.w	d0	| 02DCBC
-	beq.w	loc_02D368	| 02DCBE
+	beq.w	HannyaMask_FrameAndCollide	| 02DCBE
 	jsr	(Obj_DropScrollLock).w	| 02DCC2
 	jmp	(Task_Kill).l	| 02DCC6
-loc_02DCCC:
-	jsr	(sub_02DFAC,pc)	| 02DCCC
+| HannyaMask_Start91 [C] entry 91: waits for its wave, sound $56, bounces across the screen (gravity arcs), turns back once near the centre, then leaves. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_Start91:
+	jsr	(HannyaMask_PickColour,pc)	| 02DCCC
 	nop	| 02DCD0
 	move.w	#0x0,d0	| 02DCD2
-	jsr	(sub_02DFC4,pc)	| 02DCD6
+	jsr	(HannyaMask_SetAction,pc)	| 02DCD6
 	nop	| 02DCDA
 	move.l	#loc_02DCE2,(a6)	| 02DCDC
 loc_02DCE2:
@@ -47141,51 +47179,52 @@ loc_02DD24:
 	move.w	#0x10,0x24(a6)	| 02DD24
 	move.l	#0x0,0x64(a6)	| 02DD2A
 	move.l	#loc_02DD44,0xA4(a6)	| 02DD32
-	move.l	#loc_02DDE2,(a6)	| 02DD3A
-	bra.w	loc_02DDE2	| 02DD40
+	move.l	#HannyaMask_Bounce,(a6)	| 02DD3A
+	bra.w	HannyaMask_Bounce	| 02DD40
 loc_02DD44:
 	jsr	(Obj_UpdateScreenPos).w	| 02DD44
 	move.w	0x14(a6),d0	| 02DD48
 	move.w	#0x40,d1	| 02DD4C
 	move.w	#0xC0,d2	| 02DD50
-	jsr	(sub_02E024,pc)	| 02DD54
+	jsr	(HannyaMask_OutsideRange,pc)	| 02DD54
 	nop	| 02DD58
 	tst.w	d0	| 02DD5A
-	bne.w	loc_02D368	| 02DD5C
+	bne.w	HannyaMask_FrameAndCollide	| 02DD5C
 	move.l	#loc_02DD72,0xA4(a6)	| 02DD60
-	move.l	#loc_02DDE2,(a6)	| 02DD68
-	bra.w	loc_02DDE2	| 02DD6E
+	move.l	#HannyaMask_Bounce,(a6)	| 02DD68
+	bra.w	HannyaMask_Bounce	| 02DD6E
 loc_02DD72:
 	jsr	(Obj_UpdateScreenPos).w	| 02DD72
 	move.w	0x14(a6),d0	| 02DD76
 	move.w	#0x30,d1	| 02DD7A
 	move.w	#0xE0,d2	| 02DD7E
-	jsr	(sub_02E024,pc)	| 02DD82
+	jsr	(HannyaMask_OutsideRange,pc)	| 02DD82
 	nop	| 02DD86
 	tst.w	d0	| 02DD88
-	beq.w	loc_02D368	| 02DD8A
+	beq.w	HannyaMask_FrameAndCollide	| 02DD8A
 	move.w	#0x2,d0	| 02DD8E
-	jsr	(sub_02DFC4,pc)	| 02DD92
+	jsr	(HannyaMask_SetAction,pc)	| 02DD92
 	nop	| 02DD96
 	neg.l	0x5C(a6)	| 02DD98
 	eori.b	#0x1,0x22(a6)	| 02DD9C
 	move.l	#0x0,0x64(a6)	| 02DDA2
 	move.l	#loc_02DDBC,0xA4(a6)	| 02DDAA
-	move.l	#loc_02DDE2,(a6)	| 02DDB2
-	bra.w	loc_02DDE2	| 02DDB8
+	move.l	#HannyaMask_Bounce,(a6)	| 02DDB2
+	bra.w	HannyaMask_Bounce	| 02DDB8
 loc_02DDBC:
 	jsr	(Obj_UpdateScreenPos).w	| 02DDBC
 	move.w	0x14(a6),d0	| 02DDC0
 	move.w	#0xFFC0,d1	| 02DDC4
 	move.w	#0x1C0,d2	| 02DDC8
-	jsr	(sub_02E024,pc)	| 02DDCC
+	jsr	(HannyaMask_OutsideRange,pc)	| 02DDCC
 	nop	| 02DDD0
 	tst.w	d0	| 02DDD2
-	beq.w	loc_02D368	| 02DDD4
+	beq.w	HannyaMask_FrameAndCollide	| 02DDD4
 	jsr	(Obj_DropScrollLock).w	| 02DDD8
 	jmp	(Task_Kill).l	| 02DDDC
-loc_02DDE2:
-	jsr	(sub_02DFDC,pc)	| 02DDE2
+| HannyaMask_Bounce [C] entry 91: one step of the bounce, then the check in +$A4. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_Bounce:
+	jsr	(HannyaMask_Blink,pc)	| 02DDE2
 	nop	| 02DDE6
 	move.l	0x64(a6),d0	| 02DDE8
 	add.l	d0,0x24(a6)	| 02DDEC
@@ -47194,11 +47233,12 @@ loc_02DDE2:
 	add.l	d0,0x50(a6)	| 02DDFC
 	movea.l	0xA4(a6),a0	| 02DE00
 	jmp	(a0)	| 02DE04
-loc_02DE06:
-	jsr	(sub_02DFAC,pc)	| 02DE06
+| HannyaMask_Start92 [C] entry 92: enters from the side, circles 32 frames near the centre, rises to $A0, then falls off sideways. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506; the centre check forced at $02DE8A)
+HannyaMask_Start92:
+	jsr	(HannyaMask_PickColour,pc)	| 02DE06
 	nop	| 02DE0A
 	move.w	#0x2,d0	| 02DE0C
-	jsr	(sub_02DFC4,pc)	| 02DE10
+	jsr	(HannyaMask_SetAction,pc)	| 02DE10
 	nop	| 02DE14
 	move.l	#loc_02DE1C,(a6)	| 02DE16
 loc_02DE1C:
@@ -47225,12 +47265,12 @@ loc_02DE6C:
 	move.w	0x14(a6),d0	| 02DE78
 	move.w	#0x50,d1	| 02DE7C
 	move.w	#0xA0,d2	| 02DE80
-	jsr	(sub_02E024,pc)	| 02DE84
+	jsr	(HannyaMask_OutsideRange,pc)	| 02DE84
 	nop	| 02DE88
 	tst.w	d0	| 02DE8A
-	bne.w	loc_02D38E	| 02DE8C
+	bne.w	HannyaMask_FrameNoCollide	| 02DE8C
 	move.l	#loc_02DE9A,(a6)	| 02DE90
-	bra.w	loc_02D38E	| 02DE96
+	bra.w	HannyaMask_FrameNoCollide	| 02DE96
 loc_02DE9A:
 	move.l	0x5C(a6),d0	| 02DE9A
 	add.l	d0,0x50(a6)	| 02DE9E
@@ -47238,13 +47278,13 @@ loc_02DE9A:
 	move.w	0x14(a6),d0	| 02DEA6
 	move.w	#0x40,d1	| 02DEAA
 	move.w	#0xC0,d2	| 02DEAE
-	jsr	(sub_02E024,pc)	| 02DEB2
+	jsr	(HannyaMask_OutsideRange,pc)	| 02DEB2
 	nop	| 02DEB6
 	tst.w	d0	| 02DEB8
-	beq.w	loc_02D38E	| 02DEBA
+	beq.w	HannyaMask_FrameNoCollide	| 02DEBA
 	move.w	#0x20,0xB0(a6)	| 02DEBE
 	move.l	#loc_02DECE,(a6)	| 02DEC4
-	bra.w	loc_02D38E	| 02DECA
+	bra.w	HannyaMask_FrameNoCollide	| 02DECA
 loc_02DECE:
 	addq.b	#0x1,0x68(a6)	| 02DECE
 	addq.b	#0x1,0x69(a6)	| 02DED2
@@ -47253,24 +47293,24 @@ loc_02DECE:
 	move.b	#0xFF,0x69(a6)	| 02DEE0
 	move.l	#loc_02DEEC,(a6)	| 02DEE6
 loc_02DEEC:
-	jsr	(sub_02DF88,pc)	| 02DEEC
+	jsr	(HannyaMask_CircleFacing,pc)	| 02DEEC
 	nop	| 02DEF0
 	subq.w	#0x1,0xB0(a6)	| 02DEF2
-	bne.w	loc_02D38E	| 02DEF6
+	bne.w	HannyaMask_FrameNoCollide	| 02DEF6
 	move.l	#0xFFFC0000,0x5C(a6)	| 02DEFA
 	add.l	d0,0x50(a6)	| 02DF02
 	add.l	d0,0x50(a6)	| 02DF06
 	move.l	#loc_02DF14,(a6)	| 02DF0A
-	bra.w	loc_02D38E	| 02DF10
+	bra.w	HannyaMask_FrameNoCollide	| 02DF10
 loc_02DF14:
-	jsr	(sub_02DFDC,pc)	| 02DF14
+	jsr	(HannyaMask_Blink,pc)	| 02DF14
 	nop	| 02DF18
 	addq.w	#0x4,0x24(a6)	| 02DF1A
 	cmpi.w	#0xA0,0x24(a6)	| 02DF1E
-	bcs.w	loc_02D368	| 02DF24
+	bcs.w	HannyaMask_FrameAndCollide	| 02DF24
 	move.l	#loc_028000,0x64(a6)	| 02DF28
 	move.l	#loc_02DF3A,(a6)	| 02DF30
-	bra.w	loc_02D368	| 02DF36
+	bra.w	HannyaMask_FrameAndCollide	| 02DF36
 loc_02DF3A:
 	move.l	0x64(a6),d0	| 02DF3A
 	sub.l	d0,0x24(a6)	| 02DF3E
@@ -47278,7 +47318,7 @@ loc_02DF3A:
 	bpl.w	loc_02DF54	| 02DF4A
 	move.l	#loc_02DF54,(a6)	| 02DF4E
 loc_02DF54:
-	jsr	(sub_02DFDC,pc)	| 02DF54
+	jsr	(HannyaMask_Blink,pc)	| 02DF54
 	nop	| 02DF58
 	move.l	0x5C(a6),d0	| 02DF5A
 	add.l	d0,0x50(a6)	| 02DF5E
@@ -47286,13 +47326,14 @@ loc_02DF54:
 	move.w	0x14(a6),d0	| 02DF66
 	move.w	#0xFFC0,d1	| 02DF6A
 	move.w	#0x1C0,d2	| 02DF6E
-	jsr	(sub_02E024,pc)	| 02DF72
+	jsr	(HannyaMask_OutsideRange,pc)	| 02DF72
 	nop	| 02DF76
 	tst.w	d0	| 02DF78
-	beq.w	loc_02D368	| 02DF7A
+	beq.w	HannyaMask_FrameAndCollide	| 02DF7A
 	jsr	(Obj_DropScrollLock).w	| 02DF7E
 	jmp	(Task_Kill).l	| 02DF82
-sub_02DF88:
+| HannyaMask_CircleFacing [C] one step on a circle in X and depth, facing the way it moves. Forced in MAME 2026-12-20 from a saved state
+HannyaMask_CircleFacing:
 	jsr	(Obj_SpeedVector).w	| 02DF88
 	add.l	d0,0x50(a6)	| 02DF8C
 	add.l	d1,0x54(a6)	| 02DF90
@@ -47302,7 +47343,8 @@ sub_02DF88:
 	add.w	d0,0x84(a6)	| 02DFA0
 	andi.w	#0xFF,0x84(a6)	| 02DFA4
 	rts	| 02DFAA
-sub_02DFAC:
+| HannyaMask_PickColour [C] +$BC = sub-action set dat_02D748[+$BA]: 0-3, 4-7 or 8-$0B (+$BA comes from the spawn record). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_PickColour:
 	moveq	#0x0,d0	| 02DFAC
 	move.b	0xBA(a6),d0	| 02DFAE
 	lea.l	(dat_02D748,pc),a0	| 02DFB2
@@ -47311,15 +47353,18 @@ sub_02DFAC:
 	movea.l	(a0,d0.w),a0	| 02DFBA
 	move.l	a0,0xBC(a6)	| 02DFBE
 	rts	| 02DFC2
-sub_02DFC4:
+| HannyaMask_SetAction [C] sub-action = set +$BC entry d0. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_SetAction:
 	movea.l	0xBC(a6),a0	| 02DFC4
 	move.w	(a0,d0.w),0x74(a6)	| 02DFC8
 	rts	| 02DFCE
-sub_02DFD0:
+| HannyaMask_SetChildAction [C] same for the object in a1. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_SetChildAction:
 	movea.l	0xBC(a6),a0	| 02DFD0
 	move.w	(a0,d0.w),0x74(a1)	| 02DFD4
 	rts	| 02DFDA
-sub_02DFDC:
+| HannyaMask_Blink [C] toggles +$E4 bit 5 every frame when +$E4 low nibble is 2. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_Blink:
 	moveq	#0x0,d0	| 02DFDC
 	move.b	0xE4(a6),d0	| 02DFDE
 	andi.b	#0xF,d0	| 02DFE2
@@ -47328,6 +47373,8 @@ sub_02DFDC:
 	eori.b	#0x20,0xE4(a6)	| 02DFEE
 loc_02DFF4:
 	rts	| 02DFF4
+| HannyaMask_UnusedScreenEdge [I] Obj_ScreenColumn check setting +$B7 bits 1 and 0 (same as Kunoichi_UnusedScreenEdge). Nothing reaches it (ROM searched)
+HannyaMask_UnusedScreenEdge:
 	jsr	(Obj_ScreenColumn).w	| 02DFF6
 	cmpi.w	#0x2,d1	| 02DFFA
 	beq.w	loc_02E022	| 02DFFE
@@ -47340,7 +47387,8 @@ loc_02E010:
 	ori.b	#0x1,0xB7(a6)	| 02E01C
 loc_02E022:
 	rts	| 02E022
-sub_02E024:
+| HannyaMask_OutsideRange [C] d0 = 1 when the screen X in d0 is outside [d1, d1 + d2). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+HannyaMask_OutsideRange:
 	sub.w	d1,d0	| 02E024
 	sub.w	d2,d0	| 02E026
 	bhi.w	loc_02E030	| 02E028
