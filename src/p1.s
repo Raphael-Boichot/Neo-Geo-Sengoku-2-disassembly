@@ -34044,7 +34044,7 @@ loc_020CB2:
 	bra.w	loc_02144A	| 020CC4
 loc_020CC8:
 	move.w	#0x5,0x74(a6)	| 020CC8
-	move.l	#loc_02A400,0x80(a6)	| 020CCE
+	move.l	#Kunoichi_Setup84,0x80(a6)	| 020CCE
 	bsr.w	Enemy_AddSpeedByLevel	| 020CD6
 	jsr	(Obj_AimAtTarget).w	| 020CDA
 	move.w	0xAC(a6),0x84(a6)	| 020CDE
@@ -34123,7 +34123,7 @@ loc_020DF0:
 	bra.w	loc_02144A	| 020E0E
 loc_020E12:
 	move.w	#0x5,0x74(a6)	| 020E12
-	move.l	#loc_02A400,0x80(a6)	| 020E18
+	move.l	#Kunoichi_Setup84,0x80(a6)	| 020E18
 	bsr.w	Enemy_AddSpeedByLevel	| 020E20
 	jsr	(Obj_AimAtTarget).w	| 020E24
 	move.w	0xAC(a6),0x84(a6)	| 020E28
@@ -34189,7 +34189,7 @@ loc_020EE0:
 	bra.w	loc_021570	| 020F1E
 loc_020F22:
 	move.w	#0x4,0x74(a6)	| 020F22
-	move.l	#loc_02A400,0x80(a6)	| 020F28
+	move.l	#Kunoichi_Setup84,0x80(a6)	| 020F28
 	bsr.w	Enemy_AddSpeedByLevel	| 020F30
 	jsr	(Obj_AimAtTarget).w	| 020F34
 	move.w	0xAC(a6),0x84(a6)	| 020F38
@@ -36044,7 +36044,7 @@ loc_022DA4:
 loc_022DC6:
 	tst.b	0x79(a6)	| 022DC6
 	bpl.w	loc_021B88	| 022DCA
-	jmp	(loc_02A4B8).l	| 022DCE
+	jmp	(Kunoichi_Setup86).l	| 022DCE
 loc_022DD4:
 	jsr	(Obj_UpdateScreenPos).w	| 022DD4
 	move.w	0x14(a6),d0	| 022DD8
@@ -43542,143 +43542,162 @@ loc_02A1B6:
 dat_02A1B8:
 	dc.b	0x00,0x02,0xA1,0xC0,0x00,0x02,0xA1,0xCC,0x00,0x00,0x00,0x00,0x00,0x11,0x00,0x00
 	dc.b	0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x0F,0x00,0x00,0x00,0x00,0xFF,0xFF
-	move.l	#loc_02AC78,0xEA(a6)	| 02A1D8
+| Kunoichi_Setup78 [I] EnemySpawnTable entry 78: code $10 kunoichi, state table $02A5BE (Kunoichi_Start81 then Kunoichi_UnusedStart), idle Kunoichi_IdleA. Never used: no enemy-script record has entry 78 and nothing else spawns by table index (ROM searched)
+Kunoichi_Setup78:
+	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02A1D8
 	move.b	#0x0,0xE5(a6)	| 02A1E0
 	move.b	#0x0,0xE6(a6)	| 02A1E6
 	move.b	#0x2,0x1E(a6)	| 02A1EC
 	move.l	#0x2A5BE,0xF2(a6)	| 02A1F2
-	move.l	#loc_02A514,0xC(a6)	| 02A1FA
+	move.l	#Kunoichi_NextState,0xC(a6)	| 02A1FA
 	move.l	#Obj_Draw,0x38(a6)	| 02A202
 	move.w	#0x0,0xF6(a6)	| 02A20A
 	move.b	#0x0,0xF9(a6)	| 02A210
 	move.b	#0x10,0xE4(a6)	| 02A216
 	move.w	#0x1,0x20(a6)	| 02A21C
-	move.l	#loc_02CA36,0x40(a6)	| 02A222
-	move.l	#loc_02B4D2,(a6)	| 02A22A
-	bra.w	loc_02B4D2	| 02A230
-	move.l	#loc_02AC78,0xEA(a6)	| 02A234
+	move.l	#Kunoichi_IdleA,0x40(a6)	| 02A222
+	move.l	#Kunoichi_Start81,(a6)	| 02A22A
+	bra.w	Kunoichi_Start81	| 02A230
+| Kunoichi_Setup79 [C] EnemySpawnTable entry 79 (area 2 records $044E65/$044E72): code $10 kunoichi, starts with Kunoichi_Start79, idle Kunoichi_IdleA. Seen in MAME 2026-12-20
+Kunoichi_Setup79:
+	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02A234
 	move.b	#0x0,0xE5(a6)	| 02A23C
 	move.b	#0x0,0xE6(a6)	| 02A242
 	move.b	#0x2,0x1E(a6)	| 02A248
 	move.l	#0x2A5EE,0xF2(a6)	| 02A24E
-	move.l	#loc_02A514,0xC(a6)	| 02A256
+	move.l	#Kunoichi_NextState,0xC(a6)	| 02A256
 	move.l	#Obj_Draw,0x38(a6)	| 02A25E
 	move.w	#0x0,0xF6(a6)	| 02A266
 	move.b	#0x0,0xF9(a6)	| 02A26C
 	move.b	#0x10,0xE4(a6)	| 02A272
 	move.w	#0x1,0x20(a6)	| 02A278
-	move.l	#loc_02CA36,0x40(a6)	| 02A27E
-	move.l	#loc_02B97A,(a6)	| 02A286
-	bra.w	loc_02B97A	| 02A28C
-	move.l	#loc_02AC78,0xEA(a6)	| 02A290
+	move.l	#Kunoichi_IdleA,0x40(a6)	| 02A27E
+	move.l	#Kunoichi_Start79,(a6)	| 02A286
+	bra.w	Kunoichi_Start79	| 02A28C
+| Kunoichi_Setup80 [C] EnemySpawnTable entry 80 (area 2, 6 records from $044C5B): code $10 kunoichi, starts with Kunoichi_Start80, idle Kunoichi_IdleA. Seen in MAME 2026-12-20
+Kunoichi_Setup80:
+	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02A290
 	move.b	#0x0,0xE5(a6)	| 02A298
 	move.b	#0x0,0xE6(a6)	| 02A29E
 	move.b	#0x2,0x1E(a6)	| 02A2A4
 	move.l	#0x2A61A,0xF2(a6)	| 02A2AA
-	move.l	#loc_02A514,0xC(a6)	| 02A2B2
+	move.l	#Kunoichi_NextState,0xC(a6)	| 02A2B2
 	move.l	#Obj_Draw,0x38(a6)	| 02A2BA
 	move.w	#0x0,0xF6(a6)	| 02A2C2
 	move.b	#0x0,0xF9(a6)	| 02A2C8
 	move.b	#0x10,0xE4(a6)	| 02A2CE
 	move.w	#0x1,0x20(a6)	| 02A2D4
-	move.l	#loc_02CA36,0x40(a6)	| 02A2DA
-	move.l	#loc_02BBAA,(a6)	| 02A2E2
-	bra.w	loc_02BBAA	| 02A2E8
-	move.l	#loc_02AC78,0xEA(a6)	| 02A2EC
+	move.l	#Kunoichi_IdleA,0x40(a6)	| 02A2DA
+	move.l	#Kunoichi_Start80,(a6)	| 02A2E2
+	bra.w	Kunoichi_Start80	| 02A2E8
+| Kunoichi_Setup81 [C] EnemySpawnTable entry 81 (area 3 records $04556E/$04557B/$045614): code $10 kunoichi, Kunoichi_Start81 then Kunoichi_BecomeCode23, idle Kunoichi_IdleB. Seen in MAME 2026-12-20
+Kunoichi_Setup81:
+	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02A2EC
 	move.b	#0x0,0xE5(a6)	| 02A2F4
 	move.b	#0x0,0xE6(a6)	| 02A2FA
 	move.b	#0x2,0x1E(a6)	| 02A300
 	move.l	#0x2A98C,0xF2(a6)	| 02A306
-	move.l	#loc_02A514,0xC(a6)	| 02A30E
+	move.l	#Kunoichi_NextState,0xC(a6)	| 02A30E
 	move.l	#Obj_Draw,0x38(a6)	| 02A316
 	move.w	#0x0,0xF6(a6)	| 02A31E
 	move.b	#0x0,0xF9(a6)	| 02A324
 	move.b	#0x10,0xE4(a6)	| 02A32A
 	move.w	#0x1,0x20(a6)	| 02A330
-	move.l	#loc_02CC56,0x40(a6)	| 02A336
-	move.l	#loc_02B4D2,(a6)	| 02A33E
-	bra.w	loc_02B4D2	| 02A344
-	move.l	#loc_02AC78,0xEA(a6)	| 02A348
+	move.l	#Kunoichi_IdleB,0x40(a6)	| 02A336
+	move.l	#Kunoichi_Start81,(a6)	| 02A33E
+	bra.w	Kunoichi_Start81	| 02A344
+| Kunoichi_Setup82 [I] EnemySpawnTable entry 82: like entry 81 with Kunoichi_UnusedStart in its state table ($02A9DC). Never used: no enemy-script record has entry 82 (ROM searched)
+Kunoichi_Setup82:
+	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02A348
 	move.b	#0x0,0xE5(a6)	| 02A350
 	move.b	#0x0,0xE6(a6)	| 02A356
 	move.b	#0x2,0x1E(a6)	| 02A35C
 	move.l	#0x2A9DC,0xF2(a6)	| 02A362
-	move.l	#loc_02A514,0xC(a6)	| 02A36A
+	move.l	#Kunoichi_NextState,0xC(a6)	| 02A36A
 	move.l	#Obj_Draw,0x38(a6)	| 02A372
 	move.w	#0x0,0xF6(a6)	| 02A37A
 	move.b	#0x0,0xF9(a6)	| 02A380
 	move.b	#0x10,0xE4(a6)	| 02A386
 	move.w	#0x1,0x20(a6)	| 02A38C
-	move.l	#loc_02CC56,0x40(a6)	| 02A392
-	move.l	#loc_02B4D2,(a6)	| 02A39A
-	bra.w	loc_02B4D2	| 02A3A0
-	move.l	#loc_02AC78,0xEA(a6)	| 02A3A4
+	move.l	#Kunoichi_IdleB,0x40(a6)	| 02A392
+	move.l	#Kunoichi_Start81,(a6)	| 02A39A
+	bra.w	Kunoichi_Start81	| 02A3A0
+| Kunoichi_Setup83 [C] EnemySpawnTable entry 83 (area 2 $044D85, area 4 $045EAF): code $10 kunoichi, Kunoichi_Start80 then Kunoichi_BecomeCode23, idle Kunoichi_IdleB. Seen in MAME 2026-12-20
+Kunoichi_Setup83:
+	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02A3A4
 	move.b	#0x0,0xE5(a6)	| 02A3AC
 	move.b	#0x0,0xE6(a6)	| 02A3B2
 	move.b	#0x2,0x1E(a6)	| 02A3B8
 	move.l	#0x2AA20,0xF2(a6)	| 02A3BE
-	move.l	#loc_02A514,0xC(a6)	| 02A3C6
+	move.l	#Kunoichi_NextState,0xC(a6)	| 02A3C6
 	move.l	#Obj_Draw,0x38(a6)	| 02A3CE
 	move.w	#0x0,0xF6(a6)	| 02A3D6
 	move.b	#0x0,0xF9(a6)	| 02A3DC
 	move.b	#0x10,0xE4(a6)	| 02A3E2
 	move.w	#0x1,0x20(a6)	| 02A3E8
-	move.l	#loc_02CC56,0x40(a6)	| 02A3EE
-	move.l	#loc_02BBAA,(a6)	| 02A3F6
-	bra.w	loc_02BBAA	| 02A3FC
-loc_02A400:
-	move.l	#loc_02AC78,0xEA(a6)	| 02A400
+	move.l	#Kunoichi_IdleB,0x40(a6)	| 02A3EE
+	move.l	#Kunoichi_Start80,(a6)	| 02A3F6
+	bra.w	Kunoichi_Start80	| 02A3FC
+| Kunoichi_Setup84 [C] EnemySpawnTable entry 84 (area 3, 5 records from $0456D5; area 4 $045E03): +$E5 = 8, starts with Kunoichi_Start84 (code $23), idle Kunoichi_IdleB; also stored as +$80 by $020CCE/$020E18/$020F28. Seen in MAME 2026-12-20
+Kunoichi_Setup84:
+	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02A400
 	move.b	#0x8,0xE5(a6)	| 02A408
 	move.b	#0x8,0xE6(a6)	| 02A40E
 	move.b	#0x2,0x1E(a6)	| 02A414
 	move.l	#0x2AA50,0xF2(a6)	| 02A41A
-	move.l	#loc_02A514,0xC(a6)	| 02A422
+	move.l	#Kunoichi_NextState,0xC(a6)	| 02A422
 	move.l	#Obj_Draw,0x38(a6)	| 02A42A
 	move.w	#0x0,0xF6(a6)	| 02A432
 	move.b	#0x0,0xF9(a6)	| 02A438
 	move.b	#0x10,0xE4(a6)	| 02A43E
 	move.w	#0x1,0x20(a6)	| 02A444
-	move.l	#loc_02CC56,0x40(a6)	| 02A44A
-	move.l	#loc_02C61E,(a6)	| 02A452
-	bra.w	loc_02C61E	| 02A458
-	move.l	#loc_02AC78,0xEA(a6)	| 02A45C
+	move.l	#Kunoichi_IdleB,0x40(a6)	| 02A44A
+	move.l	#Kunoichi_Start84,(a6)	| 02A452
+	bra.w	Kunoichi_Start84	| 02A458
+| Kunoichi_Setup85 [C] EnemySpawnTable entry 85 (area 2 $044E4B/$044E58, area 4 $045EC9/$045ED6): +$E5 = 8, starts with Kunoichi_Start85 (code $23), idle Kunoichi_IdleB. Seen in MAME 2026-12-20
+Kunoichi_Setup85:
+	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02A45C
 	move.b	#0x8,0xE5(a6)	| 02A464
 	move.b	#0x8,0xE6(a6)	| 02A46A
 	move.b	#0x2,0x1E(a6)	| 02A470
 	move.l	#0x2AA7C,0xF2(a6)	| 02A476
-	move.l	#loc_02A514,0xC(a6)	| 02A47E
+	move.l	#Kunoichi_NextState,0xC(a6)	| 02A47E
 	move.l	#Obj_Draw,0x38(a6)	| 02A486
 	move.w	#0x0,0xF6(a6)	| 02A48E
 	move.b	#0x0,0xF9(a6)	| 02A494
 	move.b	#0x10,0xE4(a6)	| 02A49A
 	move.w	#0x1,0x20(a6)	| 02A4A0
-	move.l	#loc_02CC56,0x40(a6)	| 02A4A6
-	move.l	#loc_02C4AE,(a6)	| 02A4AE
-	bra.w	loc_02C4AE	| 02A4B4
-loc_02A4B8:
-	move.l	#loc_02AC78,0xEA(a6)	| 02A4B8
+	move.l	#Kunoichi_IdleB,0x40(a6)	| 02A4A6
+	move.l	#Kunoichi_Start85,(a6)	| 02A4AE
+	bra.w	Kunoichi_Start85	| 02A4B4
+| Kunoichi_Setup86 [C] EnemySpawnTable entry 86, also reached by jmp from $022DCE (the code $10 child spawned at $022C9E turns into it): 8 hits, idle Kunoichi_IdleC. Executed in coverage (MAME trace)
+Kunoichi_Setup86:
+	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02A4B8
 	move.b	#0x0,0xE5(a6)	| 02A4C0
 	move.b	#0x0,0xE6(a6)	| 02A4C6
 	move.l	#0x2A636,0xF2(a6)	| 02A4CC
-	move.l	#loc_02A514,0xC(a6)	| 02A4D4
+	move.l	#Kunoichi_NextState,0xC(a6)	| 02A4D4
 	move.l	#Obj_Draw,0x38(a6)	| 02A4DC
 	move.w	#0x0,0xF6(a6)	| 02A4E4
 	move.b	#0x0,0xF9(a6)	| 02A4EA
 	move.b	#0x10,0xE4(a6)	| 02A4F0
-	move.l	#loc_02CE58,0x40(a6)	| 02A4F6
+	move.l	#Kunoichi_IdleC,0x40(a6)	| 02A4F6
 	move.w	#0x1,0x20(a6)	| 02A4FE
 	move.w	#0x8,0x86(a6)	| 02A504
-	move.l	#loc_02CE58,(a6)	| 02A50A
-	bra.w	loc_02CE58	| 02A510
-loc_02A514:
+	move.l	#Kunoichi_IdleC,(a6)	| 02A50A
+	bra.w	Kunoichi_IdleC	| 02A510
+| Kunoichi_NextState [C] +$0C of every kunoichi: Obj_NextState, then runs the new state. Seen in MAME 2026-12-20
+Kunoichi_NextState:
 	jsr	(Obj_NextState).w	| 02A514
 	movea.l	(a6),a0	| 02A518
 	jmp	(a0)	| 02A51A
-loc_02A51C:
+| Kunoichi_BackToIdle [C] end of every state list: back to the idle routine +$40. Seen in MAME 2026-12-20
+Kunoichi_BackToIdle:
 	move.l	0x40(a6),(a6)	| 02A51C
 	movea.l	(a6),a0	| 02A520
 	jmp	(a0)	| 02A522
-loc_02A524:
+| Kunoichi_PickScriptA [C] +$F2 = Kunoichi_ScriptTableA[+$F9], +$F6 = 0, event +$F9 = 8, then Kunoichi_NextState (idle routines A and C). Seen in MAME 2026-12-20
+Kunoichi_PickScriptA:
 	lea.l	(dat_02A54A,pc),a0	| 02A524
 	nop	| 02A528
 	moveq	#0x0,d0	| 02A52A
@@ -43688,7 +43707,7 @@ loc_02A524:
 	move.l	(a0,d0.w),0xF2(a6)	| 02A534
 	move.w	#0x0,0xF6(a6)	| 02A53A
 	move.b	#0x8,0xF9(a6)	| 02A540
-	jmp	(loc_02A514,pc)	| 02A546
+	jmp	(Kunoichi_NextState,pc)	| 02A546
 dat_02A54A:
 	dc.b	0x00,0x02,0xA5,0x8E,0x00,0x02,0xA6,0x5E,0x00,0x02,0xA6,0x8A,0x00,0x02,0xA6,0xB6
 	dc.b	0x00,0x02,0xA6,0xE2,0x00,0x02,0xA7,0x0E,0x00,0x02,0xA7,0x3A,0x00,0x02,0xA7,0x66
@@ -43700,124 +43719,125 @@ dat_02A54A:
 	dc.b	0x00,0x00
 	dc.l	loc_020002
 	dc.b	0xA5,0x8E
-	dc.l	loc_02B4D2
-	dc.l	loc_02BA24
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_Start81
+	dc.l	Kunoichi_UnusedStart
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA5,0xCE
-	dc.l	loc_02B97A
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_Start79
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA5,0xFA
-	dc.l	loc_02BBAA
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_Start80
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x02,0xA6,0x26
-	dc.l	loc_02CE58
+	dc.l	Kunoichi_IdleC
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA6,0x3E
-	dc.l	loc_02B74C
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA1
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA6,0x6A
-	dc.l	loc_02B6A2
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA2
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA6,0x96
-	dc.l	loc_02B8C4
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA3
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA6,0xC2
-	dc.l	loc_02B6EE
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA4
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA6,0xEE
-	dc.l	loc_02BE94
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA5
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA7,0x1A
-	dc.l	loc_02B622
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_UnusedMoveA6
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA7,0x46
-	dc.l	loc_02B816
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA7
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0xFF,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0xA7,0x72
-	dc.l	loc_02BDAE
-	dc.l	loc_02BD1A
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA8
+	dc.l	Kunoichi_MoveA12
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA7,0xB2
-	dc.l	loc_02BAB0
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA9
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA7,0xDE
-	dc.l	loc_02B798
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA10
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA8,0x0A
-	dc.l	loc_02BC18
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA11
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA8,0x36
-	dc.l	loc_02BD1A
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA12
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA8,0x62
-	dc.l	loc_02C230
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA13
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA8,0x8E
-	dc.l	loc_02B7D2
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA14
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA8,0xBA
-	dc.l	loc_02BF8C
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveA15
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xA8,0xE6
-	dc.l	loc_02C30A
-	dc.l	loc_02A51C
-loc_02A912:
+	dc.l	Kunoichi_MoveA16
+	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptB [C] same with Kunoichi_ScriptTableB (idle routine B). Seen in MAME 2026-12-20
+Kunoichi_PickScriptB:
 	lea.l	(dat_02A938,pc),a0	| 02A912
 	nop	| 02A916
 	moveq	#0x0,d0	| 02A918
@@ -43827,7 +43847,7 @@ loc_02A912:
 	move.l	(a0,d0.w),0xF2(a6)	| 02A922
 	move.w	#0x0,0xF6(a6)	| 02A928
 	move.b	#0x8,0xF9(a6)	| 02A92E
-	jmp	(loc_02A514,pc)	| 02A934
+	jmp	(Kunoichi_NextState,pc)	| 02A934
 dat_02A938:
 	dc.b	0x00,0x02,0xA5,0x8E,0x00,0x02,0xAA,0xA8,0x00,0x02,0xAA,0xD4,0x00,0x02,0xAB,0x10
 	dc.b	0x00,0x02,0xAB,0x40,0x00,0x02,0xAB,0x6C,0x00,0x02,0xAB,0x98,0x00,0x02,0xAB,0xC4
@@ -43837,92 +43857,93 @@ dat_02A938:
 	dc.b	0x00,0x00
 	dc.l	loc_020002
 	dc.b	0xA9,0x5C
-	dc.l	loc_02B4D2
-	dc.l	loc_02C42A
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_Start81
+	dc.l	Kunoichi_BecomeCode23
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0xA9,0x9C
-	dc.l	loc_02B4D2
-	dc.l	loc_02BA24
-	dc.l	loc_02C42A
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_Start81
+	dc.l	Kunoichi_UnusedStart
+	dc.l	Kunoichi_BecomeCode23
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0xA9,0xF0
-	dc.l	loc_02BBAA
-	dc.l	loc_02C42A
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_Start80
+	dc.l	Kunoichi_BecomeCode23
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xAA,0x30
-	dc.l	loc_02C61E
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_Start84
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xAA,0x5C
-	dc.l	loc_02C4AE
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_Start85
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xAA,0x88
-	dc.l	loc_02C6C8
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveB1
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xAA,0xB4
-	dc.l	loc_02C844
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveB2
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0xFF,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0xAA,0xE0
-	dc.l	loc_02C98E
-	dc.l	loc_02C8FA
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveB3
+	dc.l	Kunoichi_MoveB8
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xAB,0x20
-	dc.l	loc_02C70C
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveB4
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xAB,0x4C
-	dc.l	loc_02C534
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveB5
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xAB,0x78
-	dc.l	loc_02C578
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveB6
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xAB,0xA4
-	dc.l	loc_02C474
-	dc.l	loc_02A51C
+	dc.l	Kunoichi_MoveB7
+	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0xAB,0xD0
-	dc.l	loc_02C8FA
-	dc.l	loc_02A51C
-loc_02ABFC:
+	dc.l	Kunoichi_MoveB8
+	dc.l	Kunoichi_BackToIdle
+| Kunoichi_FrameAndCollide [C] end of a kunoichi state: Anim_SetAction, Obj_SetShrink, frame, screen position, both collision lists, DrawList_Add. Seen in MAME 2026-12-20
+Kunoichi_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 02ABFC
 	jsr	(Obj_SetShrink).w	| 02AC00
 	jsr	(Anim_FrameOfAction).w	| 02AC04
@@ -43932,9 +43953,11 @@ loc_02ABFC:
 	jsr	(Collide_AddToListB).w	| 02AC16
 	jsr	(Collide_AddToListA).w	| 02AC1A
 	jmp	(DrawList_Add).w	| 02AC1E
-loc_02AC22:
+| Kunoichi_FrameNoCollide [C] same without the collision lists (hit reactions). Seen in MAME 2026-12-20
+Kunoichi_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 02AC22
-loc_02AC26:
+| Kunoichi_DrawWaiting [C] same without Anim_SetAction (kunoichi waiting for their wave). Seen in MAME 2026-12-20
+Kunoichi_DrawWaiting:
 	jsr	(Obj_SetShrink).w	| 02AC26
 	jsr	(Anim_FrameOfAction).w	| 02AC2A
 	move.l	a0,0x3C(a6)	| 02AC2E
@@ -43955,7 +43978,8 @@ loc_02AC26:
 	move.l	a0,0x3C(a6)	| 02AC6C
 	jsr	(Obj_UpdateScreenPos).w	| 02AC70
 	jmp	(DrawList_Add).w	| 02AC74
-loc_02AC78:
+| Kunoichi_OnHit [C] hit routine +$EA: +$E8 bit 5 -> Kunoichi_IgnoreHit, no damage -> Kunoichi_HitNoDamage; else hits -1, +$B0 = 0, 1 (+$E8 bit 6) or 2 (attacker +$8E = $FF), reaction from dat_02B3F2 (in the air, +$24 not 0) or dat_02B3FE (on the ground). Seen in MAME 2026-12-20
+Kunoichi_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 02AC78
 	movea.l	0xA8(a6),a0	| 02AC7E
 	btst.b	#0x0,0x22(a0)	| 02AC82
@@ -43963,9 +43987,9 @@ loc_02AC78:
 	ori.b	#0x8,0xB7(a6)	| 02AC8C
 loc_02AC92:
 	btst.b	#0x5,0xE8(a6)	| 02AC92
-	bne.w	loc_02B474	| 02AC98
+	bne.w	Kunoichi_IgnoreHit	| 02AC98
 	tst.b	0xE8(a6)	| 02AC9C
-	bpl.w	loc_02B496	| 02ACA0
+	bpl.w	Kunoichi_HitNoDamage	| 02ACA0
 	subq.w	#0x1,0x86(a6)	| 02ACA4
 	clr.w	0xB0(a6)	| 02ACA8
 	move.b	0xE8(a6),d0	| 02ACAC
@@ -43987,7 +44011,8 @@ loc_02ACD2:
 	add.w	d0,d0	| 02ACE6
 	movea.l	(a0,d0.w),a0	| 02ACE8
 	jmp	(a0)	| 02ACEC
-loc_02ACEE:
+| Kunoichi_HitStop [C] flashes the palettes (Obj_SwapPalettes_02D04A) while the attacker +$7B is negative, then the reaction stored in +$A4. Seen in MAME 2026-12-20
+Kunoichi_HitStop:
 	move.w	0x20(a6),0xB0(a6)	| 02ACEE
 	move.l	#loc_02ACFA,(a6)	| 02ACF4
 loc_02ACFA:
@@ -43996,17 +44021,18 @@ loc_02ACFA:
 	bpl.w	loc_02AD10	| 02AD02
 	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02AD06
 	nop	| 02AD0A
-	bra.w	loc_02AC22	| 02AD0C
+	bra.w	Kunoichi_FrameNoCollide	| 02AD0C
 loc_02AD10:
 	move.w	0xB0(a6),0x20(a6)	| 02AD10
 	movea.l	0xA4(a6),a0	| 02AD16
 	jmp	(a0)	| 02AD1A
-loc_02AD1C:
+| Kunoichi_HitAir0 [C] hit in the air, kind 0: sound $2E, sub-action $16, knocked back and falls; last hit -> sub-action $0E, flash, Obj_ReleaseScrollLock, Task_Kill. Forced in MAME 2026-12-20 from a saved state (+$B0 / +$24 / hits written at $02ACD2)
+Kunoichi_HitAir0:
 	move.w	#0x2E,d0	| 02AD1C
 	jsr	(Sound_PlayPanned).w	| 02AD20
 	move.w	#0x16,0x74(a6)	| 02AD24
 	move.l	#loc_02AD34,0xA4(a6)	| 02AD2A
-	bra.b	loc_02ACEE	| 02AD32
+	bra.b	Kunoichi_HitStop	| 02AD32
 loc_02AD34:
 	move.l	#0x0,0x64(a6)	| 02AD34
 	move.l	#loc_008000,0x6A(a6)	| 02AD3C
@@ -44033,30 +44059,31 @@ loc_02AD90:
 	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02AD90
 	nop	| 02AD94
 	jsr	(Obj_ApplyGravity).w	| 02AD96
-	bne.w	loc_02AC22	| 02AD9A
+	bne.w	Kunoichi_FrameNoCollide	| 02AD9A
 	move.w	0xB0(a6),0x20(a6)	| 02AD9E
 	move.w	#0x0,0x74(a6)	| 02ADA4
 	tst.w	0x86(a6)	| 02ADAA
-	bne.w	loc_02B40A	| 02ADAE
+	bne.w	Kunoichi_HitRecover	| 02ADAE
 	move.w	#0xE,0x74(a6)	| 02ADB2
 	andi.b	#0x7F,0x79(a6)	| 02ADB8
 	move.l	#loc_02ADC4,(a6)	| 02ADBE
 loc_02ADC4:
 	tst.b	0x79(a6)	| 02ADC4
-	bpl.w	loc_02AC22	| 02ADC8
+	bpl.w	Kunoichi_FrameNoCollide	| 02ADC8
 	move.w	#0x10,0xB0(a6)	| 02ADCC
 	move.l	#loc_02ADE4,0xA4(a6)	| 02ADD2
-	move.l	#loc_02B424,(a6)	| 02ADDA
-	bra.w	loc_02B424	| 02ADE0
+	move.l	#Kunoichi_FlashThen,(a6)	| 02ADDA
+	bra.w	Kunoichi_FlashThen	| 02ADE0
 loc_02ADE4:
 	jsr	(Obj_ReleaseScrollLock).w	| 02ADE4
 	jmp	(Task_Kill).l	| 02ADE8
-loc_02ADEE:
+| Kunoichi_HitAir1 [C] hit in the air, kind 1: knocked back and falls; last hit -> Kunoichi_Defeated, else lands (sub-actions 7, 8, 9) and Kunoichi_HitRecover. Seen in MAME 2026-12-20
+Kunoichi_HitAir1:
 	move.w	#0x2E,d0	| 02ADEE
 	jsr	(Sound_PlayPanned).w	| 02ADF2
 	move.w	#0x16,0x74(a6)	| 02ADF6
 	move.l	#loc_02AE08,0xA4(a6)	| 02ADFC
-	bra.w	loc_02ACEE	| 02AE04
+	bra.w	Kunoichi_HitStop	| 02AE04
 loc_02AE08:
 	move.l	#0x0,0x64(a6)	| 02AE08
 	move.l	#loc_008000,0x6A(a6)	| 02AE10
@@ -44083,7 +44110,7 @@ loc_02AE64:
 	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02AE64
 	nop	| 02AE68
 	jsr	(Obj_ApplyGravity).w	| 02AE6A
-	bne.w	loc_02AC22	| 02AE6E
+	bne.w	Kunoichi_FrameNoCollide	| 02AE6E
 	move.w	0xB0(a6),0x20(a6)	| 02AE72
 	tst.w	0x86(a6)	| 02AE78
 	beq.w	loc_02AF2E	| 02AE7C
@@ -44102,7 +44129,7 @@ loc_02AEB4:
 	move.l	#loc_02AEBA,(a6)	| 02AEB4
 loc_02AEBA:
 	tst.b	0x79(a6)	| 02AEBA
-	bpl.w	loc_02AC22	| 02AEBE
+	bpl.w	Kunoichi_FrameNoCollide	| 02AEBE
 	move.w	#0x8,0x74(a6)	| 02AEC2
 	move.l	#loc_008000,0x6A(a6)	| 02AEC8
 	move.l	#0x80000,0x64(a6)	| 02AED0
@@ -44121,22 +44148,23 @@ loc_02AF00:
 	add.l	d0,0x50(a6)	| 02AF04
 loc_02AF08:
 	jsr	(Obj_ApplyGravity).w	| 02AF08
-	bne.w	loc_02AC22	| 02AF0C
+	bne.w	Kunoichi_FrameNoCollide	| 02AF0C
 	andi.b	#0x7F,0x79(a6)	| 02AF10
 	move.w	#0x9,0x74(a6)	| 02AF16
 	move.l	#loc_02AF22,(a6)	| 02AF1C
 loc_02AF22:
 	tst.b	0x79(a6)	| 02AF22
-	bpl.w	loc_02AC22	| 02AF26
-	bra.w	loc_02B40A	| 02AF2A
+	bpl.w	Kunoichi_FrameNoCollide	| 02AF26
+	bra.w	Kunoichi_HitRecover	| 02AF2A
 loc_02AF2E:
-	bra.w	loc_02B21C	| 02AF2E
-loc_02AF32:
+	bra.w	Kunoichi_Defeated	| 02AF2E
+| Kunoichi_HitAir2 [C] hit in the air, kind 2 (attacker +$8E = $FF): sub-action $16, flies off sideways, killed off screen. Forced in MAME 2026-12-20 from a saved state (+$B0 = 2 at $02ACD2)
+Kunoichi_HitAir2:
 	move.w	#0x2E,d0	| 02AF32
 	jsr	(Sound_PlayPanned).w	| 02AF36
 	move.w	#0x16,0x74(a6)	| 02AF3A
 	move.l	#loc_02AF4C,0xA4(a6)	| 02AF40
-	bra.w	loc_02ACEE	| 02AF48
+	bra.w	Kunoichi_HitStop	| 02AF48
 loc_02AF4C:
 	clr.l	0x5C(a6)	| 02AF4C
 	move.l	#0x2000,0x60(a6)	| 02AF50
@@ -44156,7 +44184,7 @@ loc_02AF6C:
 	move.w	#0x170,d2	| 02AF88
 	jsr	(Range_Above).l	| 02AF8C
 	tst.w	d0	| 02AF92
-	beq.w	loc_02AC22	| 02AF94
+	beq.w	Kunoichi_FrameNoCollide	| 02AF94
 	jsr	(Obj_ReleaseScrollLock).w	| 02AF98
 	jmp	(Task_Kill).l	| 02AF9C
 loc_02AFA2:
@@ -44167,12 +44195,13 @@ loc_02AFA2:
 	add.w	d0,d0	| 02AFAE
 	movea.l	(a0,d0.w),a0	| 02AFB0
 	jmp	(a0)	| 02AFB4
-loc_02AFB6:
+| Kunoichi_HitGround0 [C] hit on the ground, kind 0: sound $2E, sub-action $0A, slides back; last hit -> sub-action 6 toward the player, $0E, flash, Task_Kill. Forced in MAME 2026-12-20 from a saved state for the last hit (+$B0 = 0, hits = 0, +$24 = 0 at $02ACD2)
+Kunoichi_HitGround0:
 	move.w	#0x2E,d0	| 02AFB6
 	jsr	(Sound_PlayPanned).w	| 02AFBA
 	move.w	#0xA,0x74(a6)	| 02AFBE
 	move.l	#loc_02AFD0,0xA4(a6)	| 02AFC4
-	bra.w	loc_02ACEE	| 02AFCC
+	bra.w	Kunoichi_HitStop	| 02AFCC
 loc_02AFD0:
 	move.l	#0x40000,0x5C(a6)	| 02AFD0
 	move.l	#0xFFFFC000,0x60(a6)	| 02AFD8
@@ -44190,10 +44219,10 @@ loc_02AFFE:
 	nop	| 02B00A
 	move.l	0x60(a6),d0	| 02B00C
 	add.l	d0,0x5C(a6)	| 02B010
-	bne.w	loc_02AC22	| 02B014
+	bne.w	Kunoichi_FrameNoCollide	| 02B014
 	move.w	0xB0(a6),0x20(a6)	| 02B018
 	tst.w	0x86(a6)	| 02B01E
-	bne.w	loc_02B40A	| 02B022
+	bne.w	Kunoichi_HitRecover	| 02B022
 	move.w	#0x6,0x74(a6)	| 02B026
 	andi.b	#0x7F,0x79(a6)	| 02B02C
 	move.l	#loc_018000,0x5C(a6)	| 02B032
@@ -44210,26 +44239,27 @@ loc_02B05C:
 	move.l	0x5C(a6),d0	| 02B05C
 	add.l	d0,0x50(a6)	| 02B060
 	tst.b	0x79(a6)	| 02B064
-	bpl.w	loc_02AC22	| 02B068
+	bpl.w	Kunoichi_FrameNoCollide	| 02B068
 	move.w	#0xE,0x74(a6)	| 02B06C
 	andi.b	#0x7F,0x79(a6)	| 02B072
 	move.l	#loc_02B07E,(a6)	| 02B078
 loc_02B07E:
 	tst.b	0x79(a6)	| 02B07E
-	bpl.w	loc_02AC22	| 02B082
+	bpl.w	Kunoichi_FrameNoCollide	| 02B082
 	move.w	#0x10,0xB0(a6)	| 02B086
 	move.l	#loc_02B09E,0xA4(a6)	| 02B08C
-	move.l	#loc_02B424,(a6)	| 02B094
-	bra.w	loc_02B424	| 02B09A
+	move.l	#Kunoichi_FlashThen,(a6)	| 02B094
+	bra.w	Kunoichi_FlashThen	| 02B09A
 loc_02B09E:
 	jsr	(Obj_ReleaseScrollLock).w	| 02B09E
 	jmp	(Task_Kill).l	| 02B0A2
-loc_02B0A8:
+| Kunoichi_HitGround1 [C] hit on the ground, kind 1: sub-action $0B, slides back; last hit -> sub-action $10 for 32 frames, Kunoichi_Defeated. Seen in MAME 2026-12-20
+Kunoichi_HitGround1:
 	move.w	#0x2E,d0	| 02B0A8
 	jsr	(Sound_PlayPanned).w	| 02B0AC
 	move.w	#0xB,0x74(a6)	| 02B0B0
 	move.l	#loc_02B0C2,0xA4(a6)	| 02B0B6
-	bra.w	loc_02ACEE	| 02B0BE
+	bra.w	Kunoichi_HitStop	| 02B0BE
 loc_02B0C2:
 	move.l	#0x38000,0x5C(a6)	| 02B0C2
 	move.l	#0xFFFFC000,0x60(a6)	| 02B0CA
@@ -44247,10 +44277,10 @@ loc_02B0F0:
 	nop	| 02B0FC
 	move.l	0x60(a6),d0	| 02B0FE
 	add.l	d0,0x5C(a6)	| 02B102
-	bne.w	loc_02AC22	| 02B106
+	bne.w	Kunoichi_FrameNoCollide	| 02B106
 	move.w	0xB0(a6),0x20(a6)	| 02B10A
 	tst.w	0x86(a6)	| 02B110
-	bne.w	loc_02B40A	| 02B114
+	bne.w	Kunoichi_HitRecover	| 02B114
 	move.w	#0x10,0x74(a6)	| 02B118
 	move.l	#0xFFFF0000,0x5C(a6)	| 02B11E
 	jsr	(Obj_AimAtP1).w	| 02B126
@@ -44276,14 +44306,15 @@ loc_02B16E:
 	add.l	d0,0x50(a6)	| 02B172
 loc_02B176:
 	subq.w	#0x1,0xB0(a6)	| 02B176
-	bpl.w	loc_02AC22	| 02B17A
-	bra.w	loc_02B21C	| 02B17E
-loc_02B182:
+	bpl.w	Kunoichi_FrameNoCollide	| 02B17A
+	bra.w	Kunoichi_Defeated	| 02B17E
+| Kunoichi_HitGround2 [C] hit on the ground, kind 2: sub-action $16, thrown up, flies off sideways, killed off screen. Forced in MAME 2026-12-20 from a saved state (+$B0 = 2, +$24 = 0 at $02ACD2)
+Kunoichi_HitGround2:
 	move.w	#0x2E,d0	| 02B182
 	jsr	(Sound_PlayPanned).w	| 02B186
 	move.w	#0x16,0x74(a6)	| 02B18A
 	move.l	#loc_02B19C,0xA4(a6)	| 02B190
-	bra.w	loc_02ACEE	| 02B198
+	bra.w	Kunoichi_HitStop	| 02B198
 loc_02B19C:
 	move.l	#0x40000,0x64(a6)	| 02B19C
 	move.l	#0x4000,0x6A(a6)	| 02B1A4
@@ -44293,7 +44324,7 @@ loc_02B1B2:
 	add.l	d0,0x24(a6)	| 02B1B6
 	move.l	0x6A(a6),d0	| 02B1BA
 	sub.l	d0,0x64(a6)	| 02B1BE
-	bpl.w	loc_02AC22	| 02B1C2
+	bpl.w	Kunoichi_FrameNoCollide	| 02B1C2
 	clr.l	0x5C(a6)	| 02B1C6
 	move.l	#0x2000,0x60(a6)	| 02B1CA
 	btst.b	#0x3,0xB7(a6)	| 02B1D2
@@ -44312,10 +44343,11 @@ loc_02B1E6:
 	move.w	#0x170,d2	| 02B202
 	jsr	(Range_Above).l	| 02B206
 	tst.w	d0	| 02B20C
-	beq.w	loc_02AC22	| 02B20E
+	beq.w	Kunoichi_FrameNoCollide	| 02B20E
 	jsr	(Obj_ReleaseScrollLock).w	| 02B212
 	jmp	(Task_Kill).l	| 02B216
-loc_02B21C:
+| Kunoichi_Defeated [C] last hit: sub-action $0F and the defeat sequence. Seen in MAME 2026-12-20
+Kunoichi_Defeated:
 	move.w	#0xF,0x74(a6)	| 02B21C
 	andi.b	#0x7F,0x79(a6)	| 02B222
 	jsr	(Anim_SetAction).w	| 02B228
@@ -44339,29 +44371,29 @@ loc_02B21C:
 	move.l	#loc_02B282,(a6)	| 02B27C
 loc_02B282:
 	subq.w	#0x1,0xB0(a6)	| 02B282
-	bpl.w	loc_02AC26	| 02B286
+	bpl.w	Kunoichi_DrawWaiting	| 02B286
 	movea.l	0x98(a6),a0	| 02B28A
 	ori.b	#0x20,0xB7(a0)	| 02B28E
 	andi.b	#0xDF,0xB7(a6)	| 02B294
 	move.l	#loc_02B2A0,(a6)	| 02B29A
 loc_02B2A0:
 	btst.b	#0x5,0xB7(a6)	| 02B2A0
-	beq.w	loc_02AC26	| 02B2A6
+	beq.w	Kunoichi_DrawWaiting	| 02B2A6
 	move.l	#loc_02B2B0,(a6)	| 02B2AA
 loc_02B2B0:
 	tst.b	0x79(a6)	| 02B2B0
-	bpl.w	loc_02AC22	| 02B2B4
+	bpl.w	Kunoichi_FrameNoCollide	| 02B2B4
 	move.w	#0x14,0xB0(a6)	| 02B2B8
 	move.l	#loc_02B2C4,(a6)	| 02B2BE
 loc_02B2C4:
 	subq.w	#0x1,0xB0(a6)	| 02B2C4
-	bpl.w	loc_02AC22	| 02B2C8
+	bpl.w	Kunoichi_FrameNoCollide	| 02B2C8
 	movea.l	0x98(a6),a0	| 02B2CC
 	ori.b	#0x20,0xB7(a0)	| 02B2D0
 	move.w	#0x10,0xB0(a6)	| 02B2D6
 	move.l	#loc_02B2EE,0xA4(a6)	| 02B2DC
-	move.l	#loc_02B424,(a6)	| 02B2E4
-	bra.w	loc_02B424	| 02B2EA
+	move.l	#Kunoichi_FlashThen,(a6)	| 02B2E4
+	bra.w	Kunoichi_FlashThen	| 02B2EA
 loc_02B2EE:
 	jsr	(Obj_ReleaseScrollLock).w	| 02B2EE
 	jmp	(Task_Kill).l	| 02B2F2
@@ -44388,7 +44420,7 @@ loc_02B352:
 	move.l	#loc_02B35C,(a6)	| 02B356
 loc_02B35C:
 	btst.b	#0x5,0xB7(a6)	| 02B35C
-	beq.w	loc_02AC26	| 02B362
+	beq.w	Kunoichi_DrawWaiting	| 02B362
 	move.l	#0x0,0x64(a6)	| 02B366
 	move.l	#loc_008000,0x6A(a6)	| 02B36E
 	ori.b	#0x1,0x7C(a6)	| 02B376
@@ -44397,7 +44429,7 @@ loc_02B382:
 	move.l	0x5C(a6),d0	| 02B382
 	add.l	d0,0x50(a6)	| 02B386
 	jsr	(Obj_ApplyGravity).w	| 02B38A
-	bne.w	loc_02AC22	| 02B38E
+	bne.w	Kunoichi_FrameNoCollide	| 02B38E
 	move.w	#0x46,d0	| 02B392
 	jsr	(Sound_PlayPanned).w	| 02B396
 	move.w	#0x12,0x74(a6)	| 02B39A
@@ -44405,68 +44437,75 @@ loc_02B382:
 	move.l	#loc_02B3AC,(a6)	| 02B3A6
 loc_02B3AC:
 	tst.b	0x79(a6)	| 02B3AC
-	bpl.w	loc_02AC22	| 02B3B0
+	bpl.w	Kunoichi_FrameNoCollide	| 02B3B0
 	movea.l	0x94(a6),a0	| 02B3B4
 	ori.b	#0x20,0xB7(a0)	| 02B3B8
 	andi.b	#0xDF,0xB7(a6)	| 02B3BE
 	move.l	#loc_02B3CA,(a6)	| 02B3C4
 loc_02B3CA:
 	btst.b	#0x5,0xB7(a6)	| 02B3CA
-	beq.w	loc_02AC22	| 02B3D0
+	beq.w	Kunoichi_FrameNoCollide	| 02B3D0
 	move.w	#0x10,0xB0(a6)	| 02B3D4
 	move.l	#loc_02B3EC,0xA4(a6)	| 02B3DA
-	move.l	#loc_02B424,(a6)	| 02B3E2
-	bra.w	loc_02B424	| 02B3E8
+	move.l	#Kunoichi_FlashThen,(a6)	| 02B3E2
+	bra.w	Kunoichi_FlashThen	| 02B3E8
 loc_02B3EC:
 	jmp	(Task_Kill).l	| 02B3EC
 dat_02B3F2:
-	dc.l	loc_02AD1C
-	dc.l	loc_02ADEE
-	dc.l	loc_02AF32
+	dc.l	Kunoichi_HitAir0
+	dc.l	Kunoichi_HitAir1
+	dc.l	Kunoichi_HitAir2
 dat_02B3FE:
-	dc.l	loc_02AFB6
-	dc.l	loc_02B0A8
-	dc.l	loc_02B182
-loc_02B40A:
+	dc.l	Kunoichi_HitGround0
+	dc.l	Kunoichi_HitGround1
+	dc.l	Kunoichi_HitGround2
+| Kunoichi_HitRecover [C] after a reaction: event +$F9 = $0F into Kunoichi_NextState, hit routine back to Kunoichi_OnHit. Seen in MAME 2026-12-20
+Kunoichi_HitRecover:
 	clr.b	0xE8(a6)	| 02B40A
-	move.l	#loc_02AC78,0xEA(a6)	| 02B40E
+	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02B40E
 	move.b	#0xF,0xF9(a6)	| 02B416
 	move.l	0xC(a6),(a6)	| 02B41C
-	bra.w	loc_02ABFC	| 02B420
-loc_02B424:
+	bra.w	Kunoichi_FrameAndCollide	| 02B420
+| Kunoichi_FlashThen [C] flashes the palettes for +$B0 frames, then the routine in +$A4. Seen in MAME 2026-12-20
+Kunoichi_FlashThen:
 	move.w	0x20(a6),0xB2(a6)	| 02B424
 	move.l	#loc_02B430,(a6)	| 02B42A
 loc_02B430:
 	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02B430
 	nop	| 02B434
 	subq.w	#0x1,0xB0(a6)	| 02B436
-	bpl.w	loc_02AC22	| 02B43A
+	bpl.w	Kunoichi_FrameNoCollide	| 02B43A
 	move.w	0xB2(a6),0x20(a6)	| 02B43E
 	move.l	0xA4(a6),(a6)	| 02B444
-	bra.w	loc_02AC22	| 02B448
+	bra.w	Kunoichi_FrameNoCollide	| 02B448
+| Kunoichi_UnusedSmokePuff [I] code $19 sub-action $0F (the puff of smoke, see docs/characters.md), then the routine in +$A4 when it ends. Nothing reaches it (ROM searched: no pointer, branch or fall-through)
+Kunoichi_UnusedSmokePuff:
 	move.w	#0x19,0x72(a6)	| 02B44C
 	move.w	#0xF,0x74(a6)	| 02B452
 	andi.b	#0x7F,0x79(a6)	| 02B458
 	move.l	#loc_02B464,(a6)	| 02B45E
 loc_02B464:
 	tst.b	0x79(a6)	| 02B464
-	bpl.w	loc_02AC22	| 02B468
+	bpl.w	Kunoichi_FrameNoCollide	| 02B468
 	move.l	0xA4(a6),(a6)	| 02B46C
-	bra.w	loc_02AC22	| 02B470
-loc_02B474:
+	bra.w	Kunoichi_FrameNoCollide	| 02B470
+| Kunoichi_IgnoreHit [C] +$E8 bit 5: restarts the animation, keeps the state. Forced in MAME 2026-12-20 from a saved state (+$E8 bit 5 set at $02AC92)
+Kunoichi_IgnoreHit:
 	clr.b	0x71(a6)	| 02B474
 	jsr	(Anim_SetAction).w	| 02B478
 	ori.b	#0x80,0x79(a6)	| 02B47C
 	clr.b	0xE8(a6)	| 02B482
 	move.l	0xEA(a6),(a6)	| 02B486
-	move.l	#loc_02AC78,0xEA(a6)	| 02B48A
-	bra.w	loc_02ABFC	| 02B492
-loc_02B496:
+	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02B48A
+	bra.w	Kunoichi_FrameAndCollide	| 02B492
+| Kunoichi_HitNoDamage [C] +$E8 positive: back to the routine of the moment. Seen in MAME 2026-12-20
+Kunoichi_HitNoDamage:
 	clr.b	0xE8(a6)	| 02B496
 	move.l	0xEA(a6),(a6)	| 02B49A
-	move.l	#loc_02AC78,0xEA(a6)	| 02B49E
-	bra.w	loc_02ABFC	| 02B4A6
-loc_02B4AA:
+	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02B49E
+	bra.w	Kunoichi_FrameAndCollide	| 02B4A6
+| KunoichiProj_OnHit [C] hit routine of the thrown object (Kunoichi_SpawnProjectile): +$E8 bit 5 turns it around. Executed in coverage (MAME trace)
+KunoichiProj_OnHit:
 	btst.b	#0x5,0xE8(a6)	| 02B4AA
 	beq.w	loc_02B4BE	| 02B4B0
 	neg.l	0x5C(a6)	| 02B4B4
@@ -44474,10 +44513,11 @@ loc_02B4AA:
 loc_02B4BE:
 	clr.b	0xE8(a6)	| 02B4BE
 	move.l	0xEA(a6),(a6)	| 02B4C2
-	move.l	#loc_02B4AA,0xEA(a6)	| 02B4C6
+	move.l	#KunoichiProj_OnHit,0xEA(a6)	| 02B4C6
 	movea.l	(a6),a0	| 02B4CE
 	jmp	(a0)	| 02B4D0
-loc_02B4D2:
+| Kunoichi_Start81 [C] code $10 sub-action 5, random facing, waits for its wave (Obj_IsCurrentWave), takes the scroll lock, then Kunoichi_Entrance81. Runs from Kunoichi_Setup81 (bra); seen in MAME 2026-12-20
+Kunoichi_Start81:
 	move.w	#0x10,0x72(a6)	| 02B4D2
 	move.w	#0x5,0x74(a6)	| 02B4D8
 	andi.b	#0x77,0x79(a6)	| 02B4DE
@@ -44494,14 +44534,15 @@ loc_02B500:
 loc_02B50A:
 	jsr	(Obj_IsCurrentWave).w	| 02B50A
 	beq.w	loc_02B516	| 02B50E
-	bra.w	loc_02AC26	| 02B512
+	bra.w	Kunoichi_DrawWaiting	| 02B512
 loc_02B516:
 	move.b	#0x1,0xF8(a6)	| 02B516
 	jsr	(Obj_TakeScrollLock).w	| 02B51C
-	move.l	#loc_02B526,(a6)	| 02B520
-loc_02B526:
+	move.l	#Kunoichi_Entrance81,(a6)	| 02B520
+| Kunoichi_Entrance81 [C] entrance of entry 81: spawns an object (Task_Spawn), sound $78, falls (Obj_ApplyGravity). Seen in MAME 2026-12-20
+Kunoichi_Entrance81:
 	btst.b	#0x3,0x79(a6)	| 02B526
-	beq.w	loc_02AC22	| 02B52C
+	beq.w	Kunoichi_FrameNoCollide	| 02B52C
 	lea.l	(loc_02B584,pc),a0	| 02B530
 	nop	| 02B534
 	move.w	#0x3010,d0	| 02B536
@@ -44516,11 +44557,11 @@ loc_02B526:
 	move.l	#loc_02B568,(a6)	| 02B562
 loc_02B568:
 	tst.b	0x79(a6)	| 02B568
-	bpl.w	loc_02AC22	| 02B56C
+	bpl.w	Kunoichi_FrameNoCollide	| 02B56C
 	move.w	#0x8301,0x20(a6)	| 02B570
 	move.b	#0x0,0xF9(a6)	| 02B576
 	move.l	0xC(a6),(a6)	| 02B57C
-	bra.w	loc_02AC22	| 02B580
+	bra.w	Kunoichi_FrameNoCollide	| 02B580
 loc_02B584:
 	move.w	#0x78,d0	| 02B584
 	jsr	(Sound_PlayPanned).w	| 02B588
@@ -44554,9 +44595,10 @@ loc_02B5F4:
 	move.w	#0x1A0,d2	| 02B60C
 	jsr	(Range_Above).l	| 02B610
 	tst.w	d0	| 02B616
-	beq.w	loc_02AC22	| 02B618
+	beq.w	Kunoichi_FrameNoCollide	| 02B618
 	jmp	(Task_Kill).l	| 02B61C
-loc_02B622:
+| Kunoichi_UnusedMoveA6 [C] Kunoichi_ScriptTableA entry 6: sound $2C, sub-actions 6 and 2, faces the player. No idle table picks 6 (tables at $02CAD8-$02CBFC and $02CEDE-$02CFFC read), so it never runs in play. Forced in MAME 2026-12-20 from a saved state (+$F9 = 6 at Kunoichi_PickScriptA)
+Kunoichi_UnusedMoveA6:
 	move.w	#0x10,0x72(a6)	| 02B622
 	move.w	#0x6,0x74(a6)	| 02B628
 	andi.b	#0x7F,0x79(a6)	| 02B62E
@@ -44573,7 +44615,7 @@ loc_02B65C:
 	move.l	0x5C(a6),d0	| 02B65C
 	add.l	d0,0x50(a6)	| 02B660
 	tst.b	0x79(a6)	| 02B664
-	bpl.w	loc_02ABFC	| 02B668
+	bpl.w	Kunoichi_FrameAndCollide	| 02B668
 	move.w	#0x2C,d0	| 02B66C
 	jsr	(Sound_PlayPanned).w	| 02B670
 	move.b	#0x2,0xF1(a6)	| 02B674
@@ -44582,11 +44624,12 @@ loc_02B65C:
 	move.l	#loc_02B68C,(a6)	| 02B686
 loc_02B68C:
 	tst.b	0x79(a6)	| 02B68C
-	bpl.w	loc_02ABFC	| 02B690
+	bpl.w	Kunoichi_FrameAndCollide	| 02B690
 	move.b	#0x0,0xF9(a6)	| 02B694
 	move.l	0xC(a6),(a6)	| 02B69A
-	bra.w	loc_02ABFC	| 02B69E
-loc_02B6A2:
+	bra.w	Kunoichi_FrameAndCollide	| 02B69E
+| Kunoichi_MoveA2 [C] script A2: sound $2C, sub-action 2, faces the player. Picked by the idle tables for some player states and distances; forced in MAME 2026-12-20 from a saved state (+$F9 written at Kunoichi_PickScriptA)
+Kunoichi_MoveA2:
 	move.w	#0x2C,d0	| 02B6A2
 	jsr	(Sound_PlayPanned).w	| 02B6A6
 	move.b	#0x2,0xF1(a6)	| 02B6AA
@@ -44600,11 +44643,12 @@ loc_02B6A2:
 	move.l	#loc_02B6D8,(a6)	| 02B6D2
 loc_02B6D8:
 	tst.b	0x79(a6)	| 02B6D8
-	bpl.w	loc_02ABFC	| 02B6DC
+	bpl.w	Kunoichi_FrameAndCollide	| 02B6DC
 	move.b	#0x0,0xF9(a6)	| 02B6E0
 	move.l	0xC(a6),(a6)	| 02B6E6
-	bra.w	loc_02ABFC	| 02B6EA
-loc_02B6EE:
+	bra.w	Kunoichi_FrameAndCollide	| 02B6EA
+| Kunoichi_MoveA4 [C] script A4: sub-action $13, faces the player. Seen in MAME 2026-12-20
+Kunoichi_MoveA4:
 	move.w	#0x10,0x72(a6)	| 02B6EE
 	clr.b	0x71(a6)	| 02B6F4
 	move.w	#0x13,0x74(a6)	| 02B6F8
@@ -44623,11 +44667,12 @@ loc_02B72E:
 	move.l	0x5C(a6),d0	| 02B72E
 	add.l	d0,0x50(a6)	| 02B732
 	tst.b	0x79(a6)	| 02B736
-	bpl.w	loc_02ABFC	| 02B73A
+	bpl.w	Kunoichi_FrameAndCollide	| 02B73A
 	move.b	#0x0,0xF9(a6)	| 02B73E
 	move.l	0xC(a6),(a6)	| 02B744
-	bra.w	loc_02ABFC	| 02B748
-loc_02B74C:
+	bra.w	Kunoichi_FrameAndCollide	| 02B748
+| Kunoichi_MoveA1 [C] script A1: sound $2D, sub-action 3. Seen in MAME 2026-12-20
+Kunoichi_MoveA1:
 	move.w	#0x2D,d0	| 02B74C
 	jsr	(Sound_PlayPanned).w	| 02B750
 	move.b	#0x2,0xF1(a6)	| 02B754
@@ -44641,11 +44686,12 @@ loc_02B74C:
 	move.l	#loc_02B782,(a6)	| 02B77C
 loc_02B782:
 	tst.b	0x79(a6)	| 02B782
-	bpl.w	loc_02ABFC	| 02B786
+	bpl.w	Kunoichi_FrameAndCollide	| 02B786
 	move.b	#0x0,0xF9(a6)	| 02B78A
 	move.l	0xC(a6),(a6)	| 02B790
-	bra.w	loc_02ABFC	| 02B794
-loc_02B798:
+	bra.w	Kunoichi_FrameAndCollide	| 02B794
+| Kunoichi_MoveA10 [C] script A10: sub-action 0. Seen in MAME 2026-12-20
+Kunoichi_MoveA10:
 	move.w	#0x10,0x72(a6)	| 02B798
 	move.w	#0x0,0x74(a6)	| 02B79E
 	move.w	#0x3C,0xB0(a6)	| 02B7A4
@@ -44655,11 +44701,12 @@ loc_02B7B0:
 	move.l	a4,0x90(a6)	| 02B7B4
 	jsr	(Obj_FaceTarget).w	| 02B7B8
 	subq.w	#0x1,0xB0(a6)	| 02B7BC
-	bpl.w	loc_02ABFC	| 02B7C0
+	bpl.w	Kunoichi_FrameAndCollide	| 02B7C0
 	move.b	#0x0,0xF9(a6)	| 02B7C4
 	move.l	0xC(a6),(a6)	| 02B7CA
-	bra.w	loc_02ABFC	| 02B7CE
-loc_02B7D2:
+	bra.w	Kunoichi_FrameAndCollide	| 02B7CE
+| Kunoichi_MoveA14 [C] script A14: sub-action 1, moves along a speed vector (Obj_SpeedVector). Seen in MAME 2026-12-20
+Kunoichi_MoveA14:
 	move.w	#0x10,0x72(a6)	| 02B7D2
 	move.w	#0x1,0x74(a6)	| 02B7D8
 	jsr	(Obj_AimAtP1).w	| 02B7DE
@@ -44673,15 +44720,16 @@ loc_02B7D2:
 	jsr	(Obj_ClampYToCamera).w	| 02B804
 	move.b	#0x0,0xF9(a6)	| 02B808
 	move.l	0xC(a6),(a6)	| 02B80E
-	bra.w	loc_02ABFC	| 02B812
-loc_02B816:
+	bra.w	Kunoichi_FrameAndCollide	| 02B812
+| Kunoichi_MoveA7 [C] script A7: jump along a speed vector (sub-actions 7, 8, 9). Seen in MAME 2026-12-20
+Kunoichi_MoveA7:
 	move.w	#0x10,0x72(a6)	| 02B816
 	move.w	#0x7,0x74(a6)	| 02B81C
 	andi.b	#0x7F,0x79(a6)	| 02B822
 	move.l	#loc_02B82E,(a6)	| 02B828
 loc_02B82E:
 	tst.b	0x79(a6)	| 02B82E
-	bpl.w	loc_02ABFC	| 02B832
+	bpl.w	Kunoichi_FrameAndCollide	| 02B832
 	move.w	#0x8,0x74(a6)	| 02B836
 	move.l	#0x80000,0x64(a6)	| 02B83C
 	move.l	#loc_008000,0x6A(a6)	| 02B844
@@ -44698,16 +44746,16 @@ loc_02B878:
 	jsr	(sub_02B8AE,pc)	| 02B878
 	nop	| 02B87C
 	jsr	(Obj_ApplyGravity).w	| 02B87E
-	bne.w	loc_02ABFC	| 02B882
+	bne.w	Kunoichi_FrameAndCollide	| 02B882
 	move.w	#0x9,0x74(a6)	| 02B886
 	andi.b	#0x7F,0x79(a6)	| 02B88C
 	move.l	#loc_02B898,(a6)	| 02B892
 loc_02B898:
 	tst.b	0x79(a6)	| 02B898
-	bpl.w	loc_02ABFC	| 02B89C
+	bpl.w	Kunoichi_FrameAndCollide	| 02B89C
 	move.b	#0x0,0xF9(a6)	| 02B8A0
 	move.l	0xC(a6),(a6)	| 02B8A6
-	bra.w	loc_02ABFC	| 02B8AA
+	bra.w	Kunoichi_FrameAndCollide	| 02B8AA
 sub_02B8AE:
 	move.l	0x5C(a6),d0	| 02B8AE
 	move.l	0x60(a6),d1	| 02B8B2
@@ -44715,7 +44763,8 @@ sub_02B8AE:
 	add.l	d1,0x54(a6)	| 02B8BA
 	jsr	(Obj_ClampYToCamera).w	| 02B8BE
 	rts	| 02B8C2
-loc_02B8C4:
+| Kunoichi_MoveA3 [C] script A3: jump toward the player (sub-actions 7, 8, 9). Seen in MAME 2026-12-20
+Kunoichi_MoveA3:
 	move.w	#0x10,0x72(a6)	| 02B8C4
 	andi.b	#0x7F,0x79(a6)	| 02B8CA
 	move.w	#0x7,0x74(a6)	| 02B8D0
@@ -44739,7 +44788,7 @@ loc_02B918:
 	move.l	#loc_02B91E,(a6)	| 02B918
 loc_02B91E:
 	tst.b	0x79(a6)	| 02B91E
-	bpl.w	loc_02ABFC	| 02B922
+	bpl.w	Kunoichi_FrameAndCollide	| 02B922
 	move.w	#0x8,0x74(a6)	| 02B926
 	move.l	#loc_008000,0x6A(a6)	| 02B92C
 	move.l	#0x80000,0x64(a6)	| 02B934
@@ -44748,17 +44797,18 @@ loc_02B942:
 	move.l	0x5C(a6),d0	| 02B942
 	add.l	d0,0x50(a6)	| 02B946
 	jsr	(Obj_ApplyGravity).w	| 02B94A
-	bne.w	loc_02ABFC	| 02B94E
+	bne.w	Kunoichi_FrameAndCollide	| 02B94E
 	andi.b	#0x7F,0x79(a6)	| 02B952
 	move.w	#0x9,0x74(a6)	| 02B958
 	move.l	#loc_02B964,(a6)	| 02B95E
 loc_02B964:
 	tst.b	0x79(a6)	| 02B964
-	bpl.w	loc_02ABFC	| 02B968
+	bpl.w	Kunoichi_FrameAndCollide	| 02B968
 	move.b	#0x0,0xF9(a6)	| 02B96C
 	move.l	0xC(a6),(a6)	| 02B972
-	bra.w	loc_02ABFC	| 02B976
-loc_02B97A:
+	bra.w	Kunoichi_FrameAndCollide	| 02B976
+| Kunoichi_Start79 [C] entry 79: waits for its wave, takes the scroll lock, code $10, jumps in (sub-actions 7, 8, 9). Seen in MAME 2026-12-20
+Kunoichi_Start79:
 	jsr	(Obj_IsCurrentWave).w	| 02B97A
 	beq.w	loc_02B984	| 02B97E
 	rts	| 02B982
@@ -44779,7 +44829,7 @@ loc_02B9C2:
 	move.l	#loc_02B9C8,(a6)	| 02B9C2
 loc_02B9C8:
 	tst.b	0x79(a6)	| 02B9C8
-	bpl.w	loc_02ABFC	| 02B9CC
+	bpl.w	Kunoichi_FrameAndCollide	| 02B9CC
 	move.w	#0x8,0x74(a6)	| 02B9D0
 	move.l	#loc_008000,0x6A(a6)	| 02B9D6
 	move.l	#0x80000,0x64(a6)	| 02B9DE
@@ -44788,17 +44838,18 @@ loc_02B9EC:
 	move.l	0x5C(a6),d0	| 02B9EC
 	add.l	d0,0x50(a6)	| 02B9F0
 	jsr	(Obj_ApplyGravity).w	| 02B9F4
-	bne.w	loc_02ABFC	| 02B9F8
+	bne.w	Kunoichi_FrameAndCollide	| 02B9F8
 	andi.b	#0x7F,0x79(a6)	| 02B9FC
 	move.w	#0x9,0x74(a6)	| 02BA02
 	move.l	#loc_02BA0E,(a6)	| 02BA08
 loc_02BA0E:
 	tst.b	0x79(a6)	| 02BA0E
-	bpl.w	loc_02ABFC	| 02BA12
+	bpl.w	Kunoichi_FrameAndCollide	| 02BA12
 	move.b	#0x0,0xF9(a6)	| 02BA16
 	move.l	0xC(a6),(a6)	| 02BA1C
-	bra.w	loc_02ABFC	| 02BA20
-loc_02BA24:
+	bra.w	Kunoichi_FrameAndCollide	| 02BA20
+| Kunoichi_UnusedStart [I] jump-in (sub-actions 7, 8, 9) listed only in the state tables of entries 78 and 82, which nothing spawns: never runs
+Kunoichi_UnusedStart:
 	move.w	#0x10,0x72(a6)	| 02BA24
 	move.w	#0x7,0x74(a6)	| 02BA2A
 	andi.b	#0x7F,0x79(a6)	| 02BA30
@@ -44808,7 +44859,7 @@ loc_02BA24:
 	move.l	#loc_02BA48,(a6)	| 02BA42
 loc_02BA48:
 	tst.b	0x79(a6)	| 02BA48
-	bpl.w	loc_02AC22	| 02BA4C
+	bpl.w	Kunoichi_FrameNoCollide	| 02BA4C
 	move.w	#0x8,0x74(a6)	| 02BA50
 	move.l	#0x10000,0x60(a6)	| 02BA56
 	move.l	#0xA0000,0x64(a6)	| 02BA5E
@@ -44819,17 +44870,18 @@ loc_02BA74:
 	add.l	d0,0x54(a6)	| 02BA78
 	jsr	(Obj_DepthScale).w	| 02BA7C
 	jsr	(Obj_ApplyGravity).w	| 02BA80
-	bne.w	loc_02AC22	| 02BA84
+	bne.w	Kunoichi_FrameNoCollide	| 02BA84
 	move.w	#0x9,0x74(a6)	| 02BA88
 	andi.b	#0x7F,0x79(a6)	| 02BA8E
 	move.l	#loc_02BA9A,(a6)	| 02BA94
 loc_02BA9A:
 	tst.b	0x79(a6)	| 02BA9A
-	bpl.w	loc_02AC22	| 02BA9E
+	bpl.w	Kunoichi_FrameNoCollide	| 02BA9E
 	move.b	#0x0,0xF9(a6)	| 02BAA2
 	move.l	0xC(a6),(a6)	| 02BAA8
-	bra.w	loc_02AC22	| 02BAAC
-loc_02BAB0:
+	bra.w	Kunoichi_FrameNoCollide	| 02BAAC
+| Kunoichi_MoveA9 [C] script A9: sub-action 6, then a jump (7, 8, 9). Seen in MAME 2026-12-20
+Kunoichi_MoveA9:
 	move.w	#0x10,0x72(a6)	| 02BAB0
 	clr.b	0x71(a6)	| 02BAB6
 	move.w	#0x6,0x74(a6)	| 02BABA
@@ -44848,10 +44900,10 @@ loc_02BAF0:
 	move.l	0x5C(a6),d0	| 02BAF0
 	add.l	d0,0x50(a6)	| 02BAF4
 	tst.b	0x79(a6)	| 02BAF8
-	bpl.w	loc_02ABFC	| 02BAFC
+	bpl.w	Kunoichi_FrameAndCollide	| 02BAFC
 	move.b	#0x0,0xF9(a6)	| 02BB00
 	move.l	0xC(a6),(a6)	| 02BB06
-	bra.w	loc_02ABFC	| 02BB0A
+	bra.w	Kunoichi_FrameAndCollide	| 02BB0A
 	move.w	#0x10,0x72(a6)	| 02BB0E
 	andi.b	#0x7F,0x79(a6)	| 02BB14
 	move.w	#0x7,0x74(a6)	| 02BB1A
@@ -44868,7 +44920,7 @@ loc_02BB48:
 	move.l	#loc_02BB4E,(a6)	| 02BB48
 loc_02BB4E:
 	tst.b	0x79(a6)	| 02BB4E
-	bpl.w	loc_02ABFC	| 02BB52
+	bpl.w	Kunoichi_FrameAndCollide	| 02BB52
 	move.w	#0x8,0x74(a6)	| 02BB56
 	move.l	#loc_008000,0x6A(a6)	| 02BB5C
 	move.l	#0xA0000,0x64(a6)	| 02BB64
@@ -44877,17 +44929,18 @@ loc_02BB72:
 	move.l	0x5C(a6),d0	| 02BB72
 	add.l	d0,0x50(a6)	| 02BB76
 	jsr	(Obj_ApplyGravity).w	| 02BB7A
-	bne.w	loc_02ABFC	| 02BB7E
+	bne.w	Kunoichi_FrameAndCollide	| 02BB7E
 	andi.b	#0x7F,0x79(a6)	| 02BB82
 	move.w	#0x9,0x74(a6)	| 02BB88
 	move.l	#loc_02BB94,(a6)	| 02BB8E
 loc_02BB94:
 	tst.b	0x79(a6)	| 02BB94
-	bpl.w	loc_02ABFC	| 02BB98
+	bpl.w	Kunoichi_FrameAndCollide	| 02BB98
 	move.b	#0x0,0xF9(a6)	| 02BB9C
 	move.l	0xC(a6),(a6)	| 02BBA2
-	bra.w	loc_02ABFC	| 02BBA6
-loc_02BBAA:
+	bra.w	Kunoichi_FrameAndCollide	| 02BBA6
+| Kunoichi_Start80 [C] entries 80 and 83: waits for its wave, takes the scroll lock, code $10 sub-action 6, walks in. Seen in MAME 2026-12-20
+Kunoichi_Start80:
 	jsr	(Obj_IsCurrentWave).w	| 02BBAA
 	beq.w	loc_02BBB4	| 02BBAE
 	rts	| 02BBB2
@@ -44911,11 +44964,12 @@ loc_02BBFA:
 	move.l	0x5C(a6),d0	| 02BBFA
 	add.l	d0,0x50(a6)	| 02BBFE
 	tst.b	0x79(a6)	| 02BC02
-	bpl.w	loc_02ABFC	| 02BC06
+	bpl.w	Kunoichi_FrameAndCollide	| 02BC06
 	move.b	#0x0,0xF9(a6)	| 02BC0A
 	move.l	0xC(a6),(a6)	| 02BC10
-	bra.w	loc_02ABFC	| 02BC14
-loc_02BC18:
+	bra.w	Kunoichi_FrameAndCollide	| 02BC14
+| Kunoichi_MoveA11 [C] script A11: moves along a speed vector, sub-action from dat_02BD14 (1, $14, $15) by the aim height (sub_005146). Picked by the idle tables for some player states and distances; forced in MAME 2026-12-20 from a saved state (+$F9 written at Kunoichi_PickScriptA)
+Kunoichi_MoveA11:
 	move.w	#0x10,0x72(a6)	| 02BC18
 	move.l	#0x30000,0x80(a6)	| 02BC1E
 	move.w	#0x20,0x84(a6)	| 02BC26
@@ -44952,7 +45006,7 @@ loc_02BC82:
 	add.l	d1,0x54(a6)	| 02BCA6
 	jsr	(Obj_ClampYToCamera).w	| 02BCAA
 	tst.w	d0	| 02BCAE
-	beq.w	loc_02ABFC	| 02BCB0
+	beq.w	Kunoichi_FrameAndCollide	| 02BCB0
 	move.l	#loc_02BCBA,(a6)	| 02BCB4
 loc_02BCBA:
 	jsr	(Obj_AimAtP1).l	| 02BCBA
@@ -44968,11 +45022,11 @@ loc_02BCBA:
 	bne.w	loc_02BCEE	| 02BCDE
 	move.l	0x5C(a6),d0	| 02BCE2
 	add.l	d0,0x50(a6)	| 02BCE6
-	bra.w	loc_02ABFC	| 02BCEA
+	bra.w	Kunoichi_FrameAndCollide	| 02BCEA
 loc_02BCEE:
 	move.b	#0x0,0xF9(a6)	| 02BCEE
 	move.l	0xC(a6),(a6)	| 02BCF4
-	bra.w	loc_02ABFC	| 02BCF8
+	bra.w	Kunoichi_FrameAndCollide	| 02BCF8
 sub_02BCFC:
 	jsr	(Obj_UpdateScreenPos).w	| 02BCFC
 	move.w	0x14(a6),d0	| 02BD00
@@ -44983,7 +45037,8 @@ sub_02BCFC:
 dat_02BD14:
 	dc.l	loc_010014
 	dc.b	0x00,0x15
-loc_02BD1A:
+| Kunoichi_MoveA12 [C] script A12 (also second state of A8): random, sub-action from dat_02BD14 by the aim height. Seen in MAME 2026-12-20
+Kunoichi_MoveA12:
 	move.w	#0x10,0x72(a6)	| 02BD1A
 	move.w	#0x40,0xB2(a6)	| 02BD20
 	moveq	#0x0,d0	| 02BD26
@@ -45016,11 +45071,12 @@ loc_02BD3E:
 	add.l	d0,0x50(a6)	| 02BD92
 	jsr	(Obj_TargetInDepth).w	| 02BD96
 	tst.w	d0	| 02BD9A
-	bmi.w	loc_02ABFC	| 02BD9C
+	bmi.w	Kunoichi_FrameAndCollide	| 02BD9C
 	move.b	#0x0,0xF9(a6)	| 02BDA0
 	move.l	0xC(a6),(a6)	| 02BDA6
-	bra.w	loc_02ABFC	| 02BDAA
-loc_02BDAE:
+	bra.w	Kunoichi_FrameAndCollide	| 02BDAA
+| Kunoichi_MoveA8 [C] script A8: jump (sub-actions 7, 8, 9), +$B0 = $24 or $1A for the landing pose. Picked by the idle tables for some player states and distances; forced in MAME 2026-12-20 from a saved state (+$F9 written at Kunoichi_PickScriptA)
+Kunoichi_MoveA8:
 	move.w	#0x10,0x72(a6)	| 02BDAE
 	andi.b	#0x7F,0x79(a6)	| 02BDB4
 	move.w	#0x7,0x74(a6)	| 02BDBA
@@ -45038,7 +45094,7 @@ loc_02BDF0:
 	move.l	#loc_02BDF6,(a6)	| 02BDF0
 loc_02BDF6:
 	tst.b	0x79(a6)	| 02BDF6
-	bpl.w	loc_02ABFC	| 02BDFA
+	bpl.w	Kunoichi_FrameAndCollide	| 02BDFA
 	move.w	#0x8,0x74(a6)	| 02BDFE
 	move.l	#loc_008000,0x6A(a6)	| 02BE04
 	move.l	#0x40000,0x64(a6)	| 02BE0C
@@ -45048,16 +45104,18 @@ loc_02BE1A:
 	add.l	d0,0x54(a6)	| 02BE1E
 	jsr	(Obj_ClampYToCamera).w	| 02BE22
 	jsr	(Obj_ApplyGravity).w	| 02BE26
-	bne.w	loc_02ABFC	| 02BE2A
+	bne.w	Kunoichi_FrameAndCollide	| 02BE2A
 	andi.b	#0x7F,0x79(a6)	| 02BE2E
 	move.w	0xB0(a6),0x74(a6)	| 02BE34
 	move.l	#loc_02BE40,(a6)	| 02BE3A
 loc_02BE40:
 	tst.b	0x79(a6)	| 02BE40
-	bpl.w	loc_02ABFC	| 02BE44
+	bpl.w	Kunoichi_FrameAndCollide	| 02BE44
 	move.b	#0x0,0xF9(a6)	| 02BE48
 	move.l	0xC(a6),(a6)	| 02BE4E
-	bra.w	loc_02ABFC	| 02BE52
+	bra.w	Kunoichi_FrameAndCollide	| 02BE52
+| Kunoichi_UnusedLandPose [I] code $10 sub-action 9 facing the player, then event 0. Nothing reaches it (ROM searched)
+Kunoichi_UnusedLandPose:
 	move.w	#0x10,0x72(a6)	| 02BE56
 	clr.b	0x71(a6)	| 02BE5C
 	move.w	#0x9,0x74(a6)	| 02BE60
@@ -45068,18 +45126,19 @@ loc_02BE40:
 	move.l	#loc_02BE7E,(a6)	| 02BE78
 loc_02BE7E:
 	tst.b	0x79(a6)	| 02BE7E
-	bpl.w	loc_02ABFC	| 02BE82
+	bpl.w	Kunoichi_FrameAndCollide	| 02BE82
 	move.b	#0x0,0xF9(a6)	| 02BE86
 	move.l	0xC(a6),(a6)	| 02BE8C
-	bra.w	loc_02ABFC	| 02BE90
-loc_02BE94:
+	bra.w	Kunoichi_FrameAndCollide	| 02BE90
+| Kunoichi_MoveA5 [C] script A5: jump aimed with Math_DirectionTo (sub-actions 7, 8, 9). Picked by the idle tables for some player states and distances; forced in MAME 2026-12-20 from a saved state (+$F9 written at Kunoichi_PickScriptA)
+Kunoichi_MoveA5:
 	move.w	#0x10,0x72(a6)	| 02BE94
 	andi.b	#0x7F,0x79(a6)	| 02BE9A
 	move.w	#0x7,0x74(a6)	| 02BEA0
 	move.l	#loc_02BEAC,(a6)	| 02BEA6
 loc_02BEAC:
 	tst.b	0x79(a6)	| 02BEAC
-	bpl.w	loc_02ABFC	| 02BEB0
+	bpl.w	Kunoichi_FrameAndCollide	| 02BEB0
 	move.w	#0x8,0x74(a6)	| 02BEB4
 	move.l	#loc_008000,0x6A(a6)	| 02BEBA
 	move.l	#0x80000,0x64(a6)	| 02BEC2
@@ -45095,16 +45154,16 @@ loc_02BEE2:
 	add.l	d1,0x54(a6)	| 02BEEE
 	jsr	(Obj_ClampYToCamera).w	| 02BEF2
 	jsr	(Obj_ApplyGravity).w	| 02BEF6
-	bne.w	loc_02ABFC	| 02BEFA
+	bne.w	Kunoichi_FrameAndCollide	| 02BEFA
 	andi.b	#0x7F,0x79(a6)	| 02BEFE
 	move.w	#0x9,0x74(a6)	| 02BF04
 	move.l	#loc_02BF10,(a6)	| 02BF0A
 loc_02BF10:
 	tst.b	0x79(a6)	| 02BF10
-	bpl.w	loc_02ABFC	| 02BF14
+	bpl.w	Kunoichi_FrameAndCollide	| 02BF14
 	move.b	#0x0,0xF9(a6)	| 02BF18
 	move.l	0xC(a6),(a6)	| 02BF1E
-	bra.w	loc_02ABFC	| 02BF22
+	bra.w	Kunoichi_FrameAndCollide	| 02BF22
 sub_02BF26:
 	jsr	(Obj_AimAtP1).w	| 02BF26
 	move.l	a4,0x90(a6)	| 02BF2A
@@ -45131,8 +45190,9 @@ sub_02BF26:
 	move.w	#0x10,0x72(a6)	| 02BF78
 	move.b	#0x0,0xF9(a6)	| 02BF7E
 	move.l	0xC(a6),(a6)	| 02BF84
-	bra.w	loc_02ABFC	| 02BF88
-loc_02BF8C:
+	bra.w	Kunoichi_FrameAndCollide	| 02BF88
+| Kunoichi_MoveA15 [C] script A15: sub-actions $1B-$1F, 9, $21, sound $18B9, throws an object (Kunoichi_SpawnProjectile). Executed in coverage (MAME trace)
+Kunoichi_MoveA15:
 	move.w	#0x10,0x72(a6)	| 02BF8C
 	move.w	#0x1B,0x74(a6)	| 02BF92
 	andi.b	#0x7F,0x79(a6)	| 02BF98
@@ -45142,19 +45202,19 @@ loc_02BF8C:
 	move.l	#loc_02BFB0,(a6)	| 02BFAA
 loc_02BFB0:
 	tst.b	0x79(a6)	| 02BFB0
-	bpl.w	loc_02ABFC	| 02BFB4
+	bpl.w	Kunoichi_FrameAndCollide	| 02BFB4
 	move.w	#0x1C,0x74(a6)	| 02BFB8
 	move.w	#0x8,0xB0(a6)	| 02BFBE
 	move.l	#loc_02BFCA,(a6)	| 02BFC4
 loc_02BFCA:
 	subq.w	#0x1,0xB0(a6)	| 02BFCA
-	bpl.w	loc_02ABFC	| 02BFCE
+	bpl.w	Kunoichi_FrameAndCollide	| 02BFCE
 	move.w	#0x1D,0x74(a6)	| 02BFD2
 	andi.b	#0x7F,0x79(a6)	| 02BFD8
 	move.l	#loc_02BFE4,(a6)	| 02BFDE
 loc_02BFE4:
 	tst.b	0x79(a6)	| 02BFE4
-	bpl.w	loc_02ABFC	| 02BFE8
+	bpl.w	Kunoichi_FrameAndCollide	| 02BFE8
 	move.w	#0x1E,0x74(a6)	| 02BFEC
 	move.l	#0xC0000,0x64(a6)	| 02BFF2
 	move.l	#loc_008000,0x6A(a6)	| 02BFFA
@@ -45174,25 +45234,26 @@ loc_02C024:
 loc_02C03E:
 	btst.b	#0x3,0x79(a6)	| 02C03E
 	beq.w	loc_02C054	| 02C044
-	jsr	(sub_02C08C,pc)	| 02C048
+	jsr	(Kunoichi_SpawnProjectile,pc)	| 02C048
 	nop	| 02C04C
 	move.l	#loc_02C054,(a6)	| 02C04E
 loc_02C054:
 	move.l	0x5C(a6),d0	| 02C054
 	add.l	d0,0x50(a6)	| 02C058
 	jsr	(Obj_ApplyGravity).w	| 02C05C
-	bne.w	loc_02ABFC	| 02C060
+	bne.w	Kunoichi_FrameAndCollide	| 02C060
 	move.w	#0x9,0x74(a6)	| 02C064
 	andi.b	#0x7F,0x79(a6)	| 02C06A
 	move.l	#loc_02C076,(a6)	| 02C070
 loc_02C076:
 	tst.b	0x79(a6)	| 02C076
-	bpl.w	loc_02ABFC	| 02C07A
+	bpl.w	Kunoichi_FrameAndCollide	| 02C07A
 	move.b	#0x0,0xF9(a6)	| 02C07E
 	move.l	0xC(a6),(a6)	| 02C084
-	bra.w	loc_02ABFC	| 02C088
-sub_02C08C:
-	lea.l	(loc_02C0C0,pc),a0	| 02C08C
+	bra.w	Kunoichi_FrameAndCollide	| 02C088
+| Kunoichi_SpawnProjectile [C] spawns KunoichiProj_Start (code $10, Obj_SetFromTable dat_02D084). Executed in coverage (MAME trace)
+Kunoichi_SpawnProjectile:
+	lea.l	(KunoichiProj_Start,pc),a0	| 02C08C
 	nop	| 02C090
 	move.w	#0x3010,d0	| 02C092
 	jsr	(Task_Spawn).l	| 02C096
@@ -45204,8 +45265,9 @@ sub_02C08C:
 	move.l	#Obj_Draw,0x38(a1)	| 02C0B2
 	move.l	a6,0x94(a1)	| 02C0BA
 	rts	| 02C0BE
-loc_02C0C0:
-	move.l	#loc_02B4AA,0xEA(a6)	| 02C0C0
+| KunoichiProj_Start [C] thrown object: starts 58 px above the kunoichi, flies toward the nearer player (KunoichiProj_Aim), sub-action $21 when it lands, sound $18B9. Seen in MAME 2026-12-20
+KunoichiProj_Start:
+	move.l	#KunoichiProj_OnHit,0xEA(a6)	| 02C0C0
 	move.b	#0x1,0xE5(a6)	| 02C0C8
 	move.b	#0x1,0xE6(a6)	| 02C0CE
 	move.b	#0x2,0x1E(a6)	| 02C0D4
@@ -45218,7 +45280,7 @@ loc_02C0C0:
 	addi.w	#0x0,0x50(a6)	| 02C0FA
 	addq.w	#0x1,0x54(a6)	| 02C100
 	addi.w	#0x3A,0x24(a6)	| 02C104
-	jsr	(sub_02C19A,pc)	| 02C10A
+	jsr	(KunoichiProj_Aim,pc)	| 02C10A
 	nop	| 02C10E
 	move.l	#0x80000,0x80(a6)	| 02C110
 	move.w	0xAC(a6),0x84(a6)	| 02C118
@@ -45241,7 +45303,7 @@ loc_02C134:
 	bgt.w	loc_02C194	| 02C15E
 	move.l	0x64(a6),d0	| 02C162
 	add.l	d0,0x24(a6)	| 02C166
-	bpl.w	loc_02ABFC	| 02C16A
+	bpl.w	Kunoichi_FrameAndCollide	| 02C16A
 	move.w	#0x18B9,d0	| 02C16E
 	jsr	(Sound_Queue).w	| 02C172
 	move.w	#0x21,0x74(a6)	| 02C176
@@ -45250,10 +45312,11 @@ loc_02C134:
 	move.l	#loc_02C18C,(a6)	| 02C186
 loc_02C18C:
 	tst.b	0x79(a6)	| 02C18C
-	bpl.w	loc_02ABFC	| 02C190
+	bpl.w	Kunoichi_FrameAndCollide	| 02C190
 loc_02C194:
 	jmp	(Task_Kill).l	| 02C194
-sub_02C19A:
+| KunoichiProj_Aim [C] direction to the nearer of the two players (ram_102C6C / ram_102D6C) into +$AC / +$AE. Executed in coverage (MAME trace)
+KunoichiProj_Aim:
 	move.w	#0xFFFF,0xAE(a6)	| 02C19A
 	lea.l	(ram_102C6C-A5_BASE,a5),a1	| 02C1A0
 	tst.b	(a1)	| 02C1A4
@@ -45284,10 +45347,11 @@ loc_02C1C8:
 	lea.l	(a1),a4	| 02C1F4
 loc_02C1F6:
 	cmpi.w	#0xFFFF,0xAE(a6)	| 02C1F6
-	beq.w	loc_02C206	| 02C1FC
+	beq.w	KunoichiProj_AimAtShadow	| 02C1FC
 	move.w	0xAE(a6),d1	| 02C200
 	rts	| 02C204
-loc_02C206:
+| KunoichiProj_AimAtShadow [C] no player alive (+$AE still $FFFF): aims at SHADOW_OBJ. Forced in MAME 2026-12-20 from a saved state (+$AE = $FFFF at $02C1F6)
+KunoichiProj_AimAtShadow:
 	lea.l	(SHADOW_OBJ-A5_BASE,a5),a1	| 02C206
 	move.l	0x50(a6),d0	| 02C20A
 	move.l	0x24(a6),d1	| 02C20E
@@ -45300,7 +45364,8 @@ loc_02C206:
 	lea.l	(SHADOW_OBJ-A5_BASE,a5),a4	| 02C228
 	moveq	#-0x1,d1	| 02C22C
 	rts	| 02C22E
-loc_02C230:
+| Kunoichi_MoveA13 [C] script A13: jump (sub-actions 7, 8, 9). Executed in coverage (MAME trace)
+Kunoichi_MoveA13:
 	move.w	#0x10,0x72(a6)	| 02C230
 	andi.b	#0x7F,0x79(a6)	| 02C236
 	move.w	#0x7,0x74(a6)	| 02C23C
@@ -45317,7 +45382,7 @@ loc_02C270:
 	move.l	#loc_02C276,(a6)	| 02C270
 loc_02C276:
 	tst.b	0x79(a6)	| 02C276
-	bpl.w	loc_02ABFC	| 02C27A
+	bpl.w	Kunoichi_FrameAndCollide	| 02C27A
 	move.w	#0x8,0x74(a6)	| 02C27E
 	move.l	#loc_008000,0x6A(a6)	| 02C284
 	move.l	#0x100000,0x64(a6)	| 02C28C
@@ -45329,7 +45394,7 @@ loc_02C29A:
 	add.l	d0,0x24(a6)	| 02C2A6
 	move.l	0x6A(a6),d0	| 02C2AA
 	sub.l	d0,0x64(a6)	| 02C2AE
-	bpl.w	loc_02ABFC	| 02C2B2
+	bpl.w	Kunoichi_FrameAndCollide	| 02C2B2
 	move.w	0xB0(a6),d0	| 02C2B6
 	add.w	(CAMERA_X-A5_BASE,a5),d0	| 02C2BA
 	swap	d0	| 02C2BE
@@ -45341,17 +45406,18 @@ loc_02C2D2:
 	move.l	0x5C(a6),d0	| 02C2D2
 	add.l	d0,0x50(a6)	| 02C2D6
 	jsr	(Obj_ApplyGravity).w	| 02C2DA
-	bne.w	loc_02ABFC	| 02C2DE
+	bne.w	Kunoichi_FrameAndCollide	| 02C2DE
 	andi.b	#0x7F,0x79(a6)	| 02C2E2
 	move.w	#0x9,0x74(a6)	| 02C2E8
 	move.l	#loc_02C2F4,(a6)	| 02C2EE
 loc_02C2F4:
 	tst.b	0x79(a6)	| 02C2F4
-	bpl.w	loc_02ABFC	| 02C2F8
+	bpl.w	Kunoichi_FrameAndCollide	| 02C2F8
 	move.b	#0x0,0xF9(a6)	| 02C2FC
 	move.l	0xC(a6),(a6)	| 02C302
-	bra.w	loc_02ABFC	| 02C306
-loc_02C30A:
+	bra.w	Kunoichi_FrameAndCollide	| 02C306
+| Kunoichi_MoveA16 [C] script A16: sub-actions $1B-$1F, 9, throws an object (Kunoichi_SpawnProjectile). Executed in coverage (MAME trace)
+Kunoichi_MoveA16:
 	move.w	#0x10,0x72(a6)	| 02C30A
 	move.w	#0x1B,0x74(a6)	| 02C310
 	andi.b	#0x7F,0x79(a6)	| 02C316
@@ -45361,19 +45427,19 @@ loc_02C30A:
 	move.l	#loc_02C32E,(a6)	| 02C328
 loc_02C32E:
 	tst.b	0x79(a6)	| 02C32E
-	bpl.w	loc_02ABFC	| 02C332
+	bpl.w	Kunoichi_FrameAndCollide	| 02C332
 	move.w	#0x1C,0x74(a6)	| 02C336
 	move.w	#0x1,0xB0(a6)	| 02C33C
 	move.l	#loc_02C348,(a6)	| 02C342
 loc_02C348:
 	subq.w	#0x1,0xB0(a6)	| 02C348
-	bpl.w	loc_02ABFC	| 02C34C
+	bpl.w	Kunoichi_FrameAndCollide	| 02C34C
 	move.w	#0x1D,0x74(a6)	| 02C350
 	andi.b	#0x7F,0x79(a6)	| 02C356
 	move.l	#loc_02C362,(a6)	| 02C35C
 loc_02C362:
 	tst.b	0x79(a6)	| 02C362
-	bpl.w	loc_02ABFC	| 02C366
+	bpl.w	Kunoichi_FrameAndCollide	| 02C366
 	move.w	#0x1E,0x74(a6)	| 02C36A
 	move.l	#0xB0000,0x64(a6)	| 02C370
 	move.l	#loc_008000,0x6A(a6)	| 02C378
@@ -45390,35 +45456,36 @@ loc_02C39C:
 	add.l	d0,0x24(a6)	| 02C3A8
 	move.l	0x6A(a6),d0	| 02C3AC
 	sub.l	d0,0x64(a6)	| 02C3B0
-	bpl.w	loc_02ABFC	| 02C3B4
+	bpl.w	Kunoichi_FrameAndCollide	| 02C3B4
 	move.w	#0x1F,0x74(a6)	| 02C3B8
 	andi.b	#0x77,0x79(a6)	| 02C3BE
 	move.l	#loc_02C3CA,(a6)	| 02C3C4
 loc_02C3CA:
 	btst.b	#0x3,0x79(a6)	| 02C3CA
 	beq.w	loc_02C3F2	| 02C3D0
-	jsr	(sub_02C08C,pc)	| 02C3D4
+	jsr	(Kunoichi_SpawnProjectile,pc)	| 02C3D4
 	move.w	#0x8,0xB0(a6)	| 02C3D8
 	move.l	#loc_02C3E4,(a6)	| 02C3DE
 loc_02C3E4:
 	subq.w	#0x1,0xB0(a6)	| 02C3E4
-	bpl.w	loc_02ABFC	| 02C3E8
+	bpl.w	Kunoichi_FrameAndCollide	| 02C3E8
 	move.l	#loc_02C3F2,(a6)	| 02C3EC
 loc_02C3F2:
 	move.l	0x5C(a6),d0	| 02C3F2
 	add.l	d0,0x50(a6)	| 02C3F6
 	jsr	(Obj_ApplyGravity).w	| 02C3FA
-	bne.w	loc_02ABFC	| 02C3FE
+	bne.w	Kunoichi_FrameAndCollide	| 02C3FE
 	move.w	#0x9,0x74(a6)	| 02C402
 	andi.b	#0x7F,0x79(a6)	| 02C408
 	move.l	#loc_02C414,(a6)	| 02C40E
 loc_02C414:
 	tst.b	0x79(a6)	| 02C414
-	bpl.w	loc_02ABFC	| 02C418
+	bpl.w	Kunoichi_FrameAndCollide	| 02C418
 	move.b	#0x0,0xF9(a6)	| 02C41C
 	move.l	0xC(a6),(a6)	| 02C422
-	bra.w	loc_02ABFC	| 02C426
-loc_02C42A:
+	bra.w	Kunoichi_FrameAndCollide	| 02C426
+| Kunoichi_BecomeCode23 [C] second state of entries 81-83: +$E5 / +$E6 = 8, code $23 sub-action 4, faces the player. Seen in MAME 2026-12-20
+Kunoichi_BecomeCode23:
 	move.b	#0x8,0xE5(a6)	| 02C42A
 	move.b	#0x8,0xE6(a6)	| 02C430
 	move.w	#0x23,0x72(a6)	| 02C436
@@ -45431,11 +45498,12 @@ loc_02C42A:
 	move.l	#loc_02C45E,(a6)	| 02C458
 loc_02C45E:
 	tst.b	0x79(a6)	| 02C45E
-	bpl.w	loc_02AC22	| 02C462
+	bpl.w	Kunoichi_FrameNoCollide	| 02C462
 	move.b	#0x0,0xF9(a6)	| 02C466
 	move.l	0xC(a6),(a6)	| 02C46C
-	bra.w	loc_02AC22	| 02C470
-loc_02C474:
+	bra.w	Kunoichi_FrameNoCollide	| 02C470
+| Kunoichi_MoveB7 [C] script B7: code $23 sub-action 0. Picked by the idle tables for some player states and distances; forced in MAME 2026-12-20 from a saved state (+$F9 written at Kunoichi_PickScriptB)
+Kunoichi_MoveB7:
 	move.w	#0x23,0x72(a6)	| 02C474
 	move.w	#0x0,0x74(a6)	| 02C47A
 	move.w	#0x3C,0xB0(a6)	| 02C480
@@ -45445,11 +45513,12 @@ loc_02C48C:
 	move.l	a4,0x90(a6)	| 02C490
 	jsr	(Obj_FaceTarget).w	| 02C494
 	subq.w	#0x1,0xB0(a6)	| 02C498
-	bpl.w	loc_02ABFC	| 02C49C
+	bpl.w	Kunoichi_FrameAndCollide	| 02C49C
 	move.b	#0x0,0xF9(a6)	| 02C4A0
 	move.l	0xC(a6),(a6)	| 02C4A6
-	bra.w	loc_02ABFC	| 02C4AA
-loc_02C4AE:
+	bra.w	Kunoichi_FrameAndCollide	| 02C4AA
+| Kunoichi_Start85 [C] entry 85: waits for its wave, takes the scroll lock, code $23 sub-action 1. Seen in MAME 2026-12-20
+Kunoichi_Start85:
 	jsr	(Obj_IsCurrentWave).w	| 02C4AE
 	beq.w	loc_02C4B8	| 02C4B2
 	rts	| 02C4B6
@@ -45472,18 +45541,19 @@ loc_02C4F6:
 	add.l	d0,0x50(a6)	| 02C4FA
 	jsr	(Obj_ScreenColumn).w	| 02C4FE
 	cmpi.w	#0x1,d1	| 02C502
-	bne.w	loc_02ABFC	| 02C506
+	bne.w	Kunoichi_FrameAndCollide	| 02C506
 	move.w	#0xA,0xB0(a6)	| 02C50A
 	move.l	#loc_02C516,(a6)	| 02C510
 loc_02C516:
 	move.l	0x5C(a6),d0	| 02C516
 	add.l	d0,0x50(a6)	| 02C51A
 	subq.w	#0x1,0xB0(a6)	| 02C51E
-	bpl.w	loc_02ABFC	| 02C522
+	bpl.w	Kunoichi_FrameAndCollide	| 02C522
 	move.b	#0x0,0xF9(a6)	| 02C526
 	move.l	0xC(a6),(a6)	| 02C52C
-	bra.w	loc_02ABFC	| 02C530
-loc_02C534:
+	bra.w	Kunoichi_FrameAndCollide	| 02C530
+| Kunoichi_MoveB5 [C] script B5: sub-action 1 along a speed vector. Seen in MAME 2026-12-20
+Kunoichi_MoveB5:
 	move.w	#0x23,0x72(a6)	| 02C534
 	move.w	#0x1,0x74(a6)	| 02C53A
 	jsr	(Obj_AimAtP1).w	| 02C540
@@ -45497,15 +45567,16 @@ loc_02C534:
 	jsr	(Obj_ClampYToCamera).w	| 02C566
 	move.b	#0x0,0xF9(a6)	| 02C56A
 	move.l	0xC(a6),(a6)	| 02C570
-	bra.w	loc_02ABFC	| 02C574
-loc_02C578:
+	bra.w	Kunoichi_FrameAndCollide	| 02C574
+| Kunoichi_MoveB6 [C] script B6: jump along a speed vector (sub-actions 7, 8, 9). Seen in MAME 2026-12-20
+Kunoichi_MoveB6:
 	move.w	#0x23,0x72(a6)	| 02C578
 	move.w	#0x7,0x74(a6)	| 02C57E
 	andi.b	#0x7F,0x79(a6)	| 02C584
 	move.l	#loc_02C590,(a6)	| 02C58A
 loc_02C590:
 	tst.b	0x79(a6)	| 02C590
-	bpl.w	loc_02ABFC	| 02C594
+	bpl.w	Kunoichi_FrameAndCollide	| 02C594
 	move.w	#0x8,0x74(a6)	| 02C598
 	move.l	#0xA0000,0x64(a6)	| 02C59E
 	move.l	#loc_008000,0x6A(a6)	| 02C5A6
@@ -45525,17 +45596,18 @@ loc_02C5DA:
 	add.l	d1,0x54(a6)	| 02C5E6
 	jsr	(Obj_ClampYToCamera).w	| 02C5EA
 	jsr	(Obj_ApplyGravity).w	| 02C5EE
-	bne.w	loc_02ABFC	| 02C5F2
+	bne.w	Kunoichi_FrameAndCollide	| 02C5F2
 	move.w	#0x9,0x74(a6)	| 02C5F6
 	andi.b	#0x7F,0x79(a6)	| 02C5FC
 	move.l	#loc_02C608,(a6)	| 02C602
 loc_02C608:
 	tst.b	0x79(a6)	| 02C608
-	bpl.w	loc_02ABFC	| 02C60C
+	bpl.w	Kunoichi_FrameAndCollide	| 02C60C
 	move.b	#0x0,0xF9(a6)	| 02C610
 	move.l	0xC(a6),(a6)	| 02C616
-	bra.w	loc_02ABFC	| 02C61A
-loc_02C61E:
+	bra.w	Kunoichi_FrameAndCollide	| 02C61A
+| Kunoichi_Start84 [C] entry 84: waits for its wave, takes the scroll lock, code $23, jumps in (sub-actions 7, 8, 9). Seen in MAME 2026-12-20
+Kunoichi_Start84:
 	jsr	(Obj_IsCurrentWave).w	| 02C61E
 	beq.w	loc_02C628	| 02C622
 	rts	| 02C626
@@ -45556,7 +45628,7 @@ loc_02C666:
 	move.l	#loc_02C66C,(a6)	| 02C666
 loc_02C66C:
 	tst.b	0x79(a6)	| 02C66C
-	bpl.w	loc_02ABFC	| 02C670
+	bpl.w	Kunoichi_FrameAndCollide	| 02C670
 	move.w	#0x8,0x74(a6)	| 02C674
 	move.l	#loc_008000,0x6A(a6)	| 02C67A
 	move.l	#0x80000,0x64(a6)	| 02C682
@@ -45565,17 +45637,18 @@ loc_02C690:
 	move.l	0x5C(a6),d0	| 02C690
 	add.l	d0,0x50(a6)	| 02C694
 	jsr	(Obj_ApplyGravity).w	| 02C698
-	bne.w	loc_02ABFC	| 02C69C
+	bne.w	Kunoichi_FrameAndCollide	| 02C69C
 	andi.b	#0x7F,0x79(a6)	| 02C6A0
 	move.w	#0x9,0x74(a6)	| 02C6A6
 	move.l	#loc_02C6B2,(a6)	| 02C6AC
 loc_02C6B2:
 	tst.b	0x79(a6)	| 02C6B2
-	bpl.w	loc_02ABFC	| 02C6B6
+	bpl.w	Kunoichi_FrameAndCollide	| 02C6B6
 	move.b	#0x0,0xF9(a6)	| 02C6BA
 	move.l	0xC(a6),(a6)	| 02C6C0
-	bra.w	loc_02ABFC	| 02C6C4
-loc_02C6C8:
+	bra.w	Kunoichi_FrameAndCollide	| 02C6C4
+| Kunoichi_MoveB1 [C] script B1: sub-action 2. Seen in MAME 2026-12-20
+Kunoichi_MoveB1:
 	move.b	#0x2,0xF1(a6)	| 02C6C8
 	move.w	#0x23,0x72(a6)	| 02C6CE
 	clr.b	0x71(a6)	| 02C6D4
@@ -45587,18 +45660,19 @@ loc_02C6C8:
 	move.l	#loc_02C6F6,(a6)	| 02C6F0
 loc_02C6F6:
 	tst.b	0x79(a6)	| 02C6F6
-	bpl.w	loc_02ABFC	| 02C6FA
+	bpl.w	Kunoichi_FrameAndCollide	| 02C6FA
 	move.b	#0x0,0xF9(a6)	| 02C6FE
 	move.l	0xC(a6),(a6)	| 02C704
-	bra.w	loc_02ABFC	| 02C708
-loc_02C70C:
+	bra.w	Kunoichi_FrameAndCollide	| 02C708
+| Kunoichi_MoveB4 [C] script B4: jump toward the player (sub-actions 7, 8, 9). Seen in MAME 2026-12-20
+Kunoichi_MoveB4:
 	move.w	#0x23,0x72(a6)	| 02C70C
 	move.w	#0x7,0x74(a6)	| 02C712
 	andi.b	#0x7F,0x79(a6)	| 02C718
 	move.l	#loc_02C724,(a6)	| 02C71E
 loc_02C724:
 	tst.b	0x79(a6)	| 02C724
-	bpl.w	loc_02ABFC	| 02C728
+	bpl.w	Kunoichi_FrameAndCollide	| 02C728
 	move.w	#0x8,0x74(a6)	| 02C72C
 	move.l	#0xC0000,0x64(a6)	| 02C732
 	move.l	#loc_008000,0x6A(a6)	| 02C73A
@@ -45615,16 +45689,18 @@ loc_02C76A:
 	move.l	0x5C(a6),d0	| 02C76A
 	add.l	d0,0x50(a6)	| 02C76E
 	jsr	(Obj_ApplyGravity).w	| 02C772
-	bne.w	loc_02ABFC	| 02C776
+	bne.w	Kunoichi_FrameAndCollide	| 02C776
 	move.w	#0x9,0x74(a6)	| 02C77A
 	andi.b	#0x7F,0x79(a6)	| 02C780
 	move.l	#loc_02C78C,(a6)	| 02C786
 loc_02C78C:
 	tst.b	0x79(a6)	| 02C78C
-	bpl.w	loc_02ABFC	| 02C790
+	bpl.w	Kunoichi_FrameAndCollide	| 02C790
 	move.b	#0x0,0xF9(a6)	| 02C794
 	move.l	0xC(a6),(a6)	| 02C79A
-	bra.w	loc_02ABFC	| 02C79E
+	bra.w	Kunoichi_FrameAndCollide	| 02C79E
+| Kunoichi_UnusedFlyOff [I] code $23 sub-action 1, flies along +$AC until off screen, then Obj_DropScrollLock and Task_Kill. Nothing reaches it (ROM searched)
+Kunoichi_UnusedFlyOff:
 	move.w	#0x23,0x72(a6)	| 02C7A2
 	move.w	#0x1,0x74(a6)	| 02C7A8
 	move.b	#0x1,0xF1(a6)	| 02C7AE
@@ -45657,7 +45733,7 @@ loc_02C808:
 	move.w	#0x180,d2	| 02C81A
 	jsr	(Range_Above).l	| 02C81E
 	tst.w	d0	| 02C824
-	beq.w	loc_02ABFC	| 02C826
+	beq.w	Kunoichi_FrameAndCollide	| 02C826
 	jsr	(Obj_DropScrollLock).w	| 02C82A
 	jmp	(Task_Kill).w	| 02C82E
 sub_02C832:
@@ -45666,7 +45742,8 @@ sub_02C832:
 	add.l	d0,0x50(a6)	| 02C83A
 	add.l	d1,0x54(a6)	| 02C83E
 	rts	| 02C842
-loc_02C844:
+| Kunoichi_MoveB2 [C] script B2: jump toward the player (sub-actions 7, 8, 9). Seen in MAME 2026-12-20
+Kunoichi_MoveB2:
 	move.w	#0x23,0x72(a6)	| 02C844
 	andi.b	#0x7F,0x79(a6)	| 02C84A
 	move.w	#0x7,0x74(a6)	| 02C850
@@ -45690,7 +45767,7 @@ loc_02C898:
 	move.l	#loc_02C89E,(a6)	| 02C898
 loc_02C89E:
 	tst.b	0x79(a6)	| 02C89E
-	bpl.w	loc_02ABFC	| 02C8A2
+	bpl.w	Kunoichi_FrameAndCollide	| 02C8A2
 	move.w	#0x8,0x74(a6)	| 02C8A6
 	move.l	#loc_008000,0x6A(a6)	| 02C8AC
 	move.l	#0x80000,0x64(a6)	| 02C8B4
@@ -45699,17 +45776,18 @@ loc_02C8C2:
 	move.l	0x5C(a6),d0	| 02C8C2
 	add.l	d0,0x50(a6)	| 02C8C6
 	jsr	(Obj_ApplyGravity).w	| 02C8CA
-	bne.w	loc_02ABFC	| 02C8CE
+	bne.w	Kunoichi_FrameAndCollide	| 02C8CE
 	andi.b	#0x7F,0x79(a6)	| 02C8D2
 	move.w	#0x9,0x74(a6)	| 02C8D8
 	move.l	#loc_02C8E4,(a6)	| 02C8DE
 loc_02C8E4:
 	tst.b	0x79(a6)	| 02C8E4
-	bpl.w	loc_02ABFC	| 02C8E8
+	bpl.w	Kunoichi_FrameAndCollide	| 02C8E8
 	move.b	#0x0,0xF9(a6)	| 02C8EC
 	move.l	0xC(a6),(a6)	| 02C8F2
-	bra.w	loc_02ABFC	| 02C8F6
-loc_02C8FA:
+	bra.w	Kunoichi_FrameAndCollide	| 02C8F6
+| Kunoichi_MoveB8 [C] script B8 (also second state of B3): random, sub-action from dat_02BD14 by the aim height. Seen in MAME 2026-12-20
+Kunoichi_MoveB8:
 	move.w	#0x23,0x72(a6)	| 02C8FA
 	move.w	#0x40,0xB2(a6)	| 02C900
 	moveq	#0x0,d0	| 02C906
@@ -45742,11 +45820,12 @@ loc_02C91E:
 	add.l	d0,0x50(a6)	| 02C972
 	jsr	(Obj_TargetInDepth).w	| 02C976
 	tst.w	d0	| 02C97A
-	bmi.w	loc_02ABFC	| 02C97C
+	bmi.w	Kunoichi_FrameAndCollide	| 02C97C
 	move.b	#0x0,0xF9(a6)	| 02C980
 	move.l	0xC(a6),(a6)	| 02C986
-	bra.w	loc_02ABFC	| 02C98A
-loc_02C98E:
+	bra.w	Kunoichi_FrameAndCollide	| 02C98A
+| Kunoichi_MoveB3 [C] script B3: jump (sub-actions 7, 8), +$B0 = $24 or $1A for the landing pose. Seen in MAME 2026-12-20
+Kunoichi_MoveB3:
 	move.w	#0x23,0x72(a6)	| 02C98E
 	andi.b	#0x7F,0x79(a6)	| 02C994
 	move.w	#0x7,0x74(a6)	| 02C99A
@@ -45764,7 +45843,7 @@ loc_02C9D0:
 	move.l	#loc_02C9D6,(a6)	| 02C9D0
 loc_02C9D6:
 	tst.b	0x79(a6)	| 02C9D6
-	bpl.w	loc_02ABFC	| 02C9DA
+	bpl.w	Kunoichi_FrameAndCollide	| 02C9DA
 	move.w	#0x8,0x74(a6)	| 02C9DE
 	move.l	#loc_008000,0x6A(a6)	| 02C9E4
 	move.l	#0x40000,0x64(a6)	| 02C9EC
@@ -45774,17 +45853,18 @@ loc_02C9FA:
 	add.l	d0,0x54(a6)	| 02C9FE
 	jsr	(Obj_ClampYToCamera).w	| 02CA02
 	jsr	(Obj_ApplyGravity).w	| 02CA06
-	bne.w	loc_02ABFC	| 02CA0A
+	bne.w	Kunoichi_FrameAndCollide	| 02CA0A
 	andi.b	#0x7F,0x79(a6)	| 02CA0E
 	move.w	0xB0(a6),0x74(a6)	| 02CA14
 	move.l	#loc_02CA20,(a6)	| 02CA1A
 loc_02CA20:
 	tst.b	0x79(a6)	| 02CA20
-	bpl.w	loc_02ABFC	| 02CA24
+	bpl.w	Kunoichi_FrameAndCollide	| 02CA24
 	move.b	#0x0,0xF9(a6)	| 02CA28
 	move.l	0xC(a6),(a6)	| 02CA2E
-	bra.w	loc_02ABFC	| 02CA32
-loc_02CA36:
+	bra.w	Kunoichi_FrameAndCollide	| 02CA32
+| Kunoichi_IdleA [C] idle of entries 78-80: off screen -> script $0D; else +$B6 = player status +$F0 + 1 and a distance class (Kunoichi_DistanceA) pick the script from dat_02CAD8-dat_02CBFC, some at random. Seen in MAME 2026-12-20
+Kunoichi_IdleA:
 	jsr	(Obj_UpdateScreenPos).w	| 02CA36
 	move.w	0x14(a6),d0	| 02CA3A
 	move.w	#0xFFF0,d1	| 02CA3E
@@ -45797,7 +45877,7 @@ loc_02CA36:
 	jsr	(Obj_TargetFormInfo).w	| 02CA5A
 	addq.b	#0x1,d4	| 02CA5E
 	move.b	d4,0xB6(a6)	| 02CA60
-	jsr	(sub_02CC0A,pc)	| 02CA64
+	jsr	(Kunoichi_DistanceA,pc)	| 02CA64
 	nop	| 02CA68
 	lea.l	(dat_02CA7A,pc),a0	| 02CA6A
 	nop	| 02CA6E
@@ -45814,17 +45894,17 @@ dat_02CA7A:
 	dc.l	loc_02CC00
 loc_02CA92:
 	move.b	#0xD,0xF9(a6)	| 02CA92
-	bra.w	loc_02A524	| 02CA98
+	bra.w	Kunoichi_PickScriptA	| 02CA98
 loc_02CA9C:
 	move.b	#0xC,0xF9(a6)	| 02CA9C
-	bra.w	loc_02A524	| 02CAA2
+	bra.w	Kunoichi_PickScriptA	| 02CAA2
 loc_02CAA6:
 	lea.l	(dat_02CAD8,pc),a0	| 02CAA6
 	nop	| 02CAAA
 	moveq	#0x0,d0	| 02CAAC
 	move.b	0xB6(a6),d0	| 02CAAE
 	move.b	(a0,d0.w),0xF9(a6)	| 02CAB2
-	bpl.w	loc_02A524	| 02CAB8
+	bpl.w	Kunoichi_PickScriptA	| 02CAB8
 	moveq	#0x0,d0	| 02CABC
 	jsr	(Rand_Byte).w	| 02CABE
 	divu.w	#0x3,d0	| 02CAC2
@@ -45832,7 +45912,7 @@ loc_02CAA6:
 	lea.l	(dat_02CAE2,pc),a0	| 02CAC8
 	nop	| 02CACC
 	move.b	(a0,d0.w),0xF9(a6)	| 02CACE
-	bra.w	loc_02A524	| 02CAD4
+	bra.w	Kunoichi_PickScriptA	| 02CAD4
 dat_02CAD8:
 	dc.b	0xFF,0x04,0x04,0x04,0x01,0xFF,0x05,0x04,0x04,0xFF
 dat_02CAE2:
@@ -45843,7 +45923,7 @@ loc_02CAE6:
 	moveq	#0x0,d0	| 02CAEC
 	move.b	0xB6(a6),d0	| 02CAEE
 	move.b	(a0,d0.w),0xF9(a6)	| 02CAF2
-	bpl.w	loc_02A524	| 02CAF8
+	bpl.w	Kunoichi_PickScriptA	| 02CAF8
 	lea.l	(dat_02CB5E,pc),a1	| 02CAFC
 	nop	| 02CB00
 	cmpi.b	#0xFF,0xF9(a6)	| 02CB02
@@ -45870,7 +45950,7 @@ loc_02CB3A:
 	andi.b	#0x1,d0	| 02CB46
 loc_02CB4A:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CB4A
-	bra.w	loc_02A524	| 02CB50
+	bra.w	Kunoichi_PickScriptA	| 02CB50
 dat_02CB54:
 	dc.b	0xFF,0xFE,0xFE,0xFE,0x01,0xFD,0x02,0xFE,0xFE,0xFF
 dat_02CB5E:
@@ -45885,7 +45965,7 @@ loc_02CB66:
 	moveq	#0x0,d0	| 02CB6C
 	move.b	0xB6(a6),d0	| 02CB6E
 	move.b	(a0,d0.w),0xF9(a6)	| 02CB72
-	bpl.w	loc_02A524	| 02CB78
+	bpl.w	Kunoichi_PickScriptA	| 02CB78
 	lea.l	(dat_02CBBE,pc),a1	| 02CB7C
 	nop	| 02CB80
 	cmpi.b	#0xFF,0xF9(a6)	| 02CB82
@@ -45902,7 +45982,7 @@ loc_02CB9A:
 	andi.b	#0x1,d0	| 02CBA6
 loc_02CBAA:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CBAA
-	bra.w	loc_02A524	| 02CBB0
+	bra.w	Kunoichi_PickScriptA	| 02CBB0
 dat_02CBB4:
 	dc.b	0xFF,0x04,0x04,0xFF,0x08,0x09,0xFE,0x04,0x04,0xFF
 dat_02CBBE:
@@ -45915,22 +45995,23 @@ loc_02CBC2:
 	moveq	#0x0,d0	| 02CBC8
 	move.b	0xB6(a6),d0	| 02CBCA
 	move.b	(a0,d0.w),0xF9(a6)	| 02CBCE
-	bpl.w	loc_02A524	| 02CBD4
+	bpl.w	Kunoichi_PickScriptA	| 02CBD4
 	lea.l	(dat_02CBFC,pc),a1	| 02CBD8
 	nop	| 02CBDC
 	moveq	#0x0,d0	| 02CBDE
 	jsr	(Rand_Byte).w	| 02CBE0
 	andi.b	#0x3,d0	| 02CBE4
 	move.b	(a1,d0.w),0xF9(a6)	| 02CBE8
-	bra.w	loc_02A524	| 02CBEE
+	bra.w	Kunoichi_PickScriptA	| 02CBEE
 dat_02CBF2:
 	dc.b	0x0E,0xFF,0xFF,0xFF,0x0B,0x07,0x07,0xFF,0xFF,0xFF
 dat_02CBFC:
 	dc.b	0x0A,0x0A,0x0A,0x0C
 loc_02CC00:
 	move.b	#0x3,0xF9(a6)	| 02CC00
-	bra.w	loc_02A524	| 02CC06
-sub_02CC0A:
+	bra.w	Kunoichi_PickScriptA	| 02CC06
+| Kunoichi_DistanceA [C] 0 = player in another depth, 5 = under $10 px, 1 = under $20, 2 = under $38, 3 = under $70, 4 = farther. Seen in MAME 2026-12-20
+Kunoichi_DistanceA:
 	movea.l	0x90(a6),a4	| 02CC0A
 	moveq	#0x0,d1	| 02CC0E
 	jsr	(Obj_TargetInDepth).w	| 02CC10
@@ -45955,13 +46036,14 @@ sub_02CC0A:
 loc_02CC52:
 	move.l	d1,d0	| 02CC52
 	rts	| 02CC54
-loc_02CC56:
+| Kunoichi_IdleB [C] idle of entries 81-85: same with Kunoichi_DistanceB and Kunoichi_ScriptTableB. Seen in MAME 2026-12-20
+Kunoichi_IdleB:
 	jsr	(Obj_AimAtP1).w	| 02CC56
 	move.l	a4,0x90(a6)	| 02CC5A
 	jsr	(Obj_TargetFormInfo).w	| 02CC5E
 	addq.b	#0x1,d4	| 02CC62
 	move.b	d4,0xB6(a6)	| 02CC64
-	jsr	(sub_02CE16,pc)	| 02CC68
+	jsr	(Kunoichi_DistanceB,pc)	| 02CC68
 	nop	| 02CC6C
 	lea.l	(dat_02CC7E,pc),a0	| 02CC6E
 	nop	| 02CC72
@@ -45977,21 +46059,21 @@ dat_02CC7E:
 	dc.l	loc_02CDB4
 loc_02CC92:
 	move.b	#0x8,0xF9(a6)	| 02CC92
-	bra.w	loc_02A912	| 02CC98
+	bra.w	Kunoichi_PickScriptB	| 02CC98
 loc_02CC9C:
 	lea.l	(dat_02CCCC,pc),a0	| 02CC9C
 	nop	| 02CCA0
 	moveq	#0x0,d0	| 02CCA2
 	move.b	0xB6(a6),d0	| 02CCA4
 	move.b	(a0,d0.w),0xF9(a6)	| 02CCA8
-	bpl.w	loc_02A912	| 02CCAE
+	bpl.w	Kunoichi_PickScriptB	| 02CCAE
 	moveq	#0x0,d0	| 02CCB2
 	jsr	(Rand_Byte).w	| 02CCB4
 	andi.b	#0x3,d0	| 02CCB8
 	lea.l	(dat_02CCD6,pc),a0	| 02CCBC
 	nop	| 02CCC0
 	move.b	(a0,d0.w),0xF9(a6)	| 02CCC2
-	bra.w	loc_02A912	| 02CCC8
+	bra.w	Kunoichi_PickScriptB	| 02CCC8
 dat_02CCCC:
 	dc.b	0xFF,0x02,0x02,0x03,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
 dat_02CCD6:
@@ -46002,7 +46084,7 @@ loc_02CCDA:
 	moveq	#0x0,d0	| 02CCE0
 	move.b	0xB6(a6),d0	| 02CCE2
 	move.b	(a0,d0.w),0xF9(a6)	| 02CCE6
-	bpl.w	loc_02A912	| 02CCEC
+	bpl.w	Kunoichi_PickScriptB	| 02CCEC
 	lea.l	(dat_02CD32,pc),a1	| 02CCF0
 	nop	| 02CCF4
 	cmpi.b	#0xFF,0xF9(a6)	| 02CCF6
@@ -46019,7 +46101,7 @@ loc_02CD0E:
 	andi.b	#0x1,d0	| 02CD1A
 loc_02CD1E:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CD1E
-	bra.w	loc_02A912	| 02CD24
+	bra.w	Kunoichi_PickScriptB	| 02CD24
 dat_02CD28:
 	dc.b	0x01,0xFF,0xFF,0x01,0x01,0xFE,0x01,0xFE,0xFE,0xFF
 dat_02CD32:
@@ -46032,7 +46114,7 @@ loc_02CD36:
 	moveq	#0x0,d0	| 02CD3C
 	move.b	0xB6(a6),d0	| 02CD3E
 	move.b	(a0,d0.w),0xF9(a6)	| 02CD42
-	bpl.w	loc_02A912	| 02CD48
+	bpl.w	Kunoichi_PickScriptB	| 02CD48
 	lea.l	(dat_02CDAC,pc),a1	| 02CD4C
 	nop	| 02CD50
 	cmpi.b	#0xFF,0xF9(a6)	| 02CD52
@@ -46058,7 +46140,7 @@ loc_02CD88:
 	andi.b	#0x1,d0	| 02CD94
 loc_02CD98:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CD98
-	bra.w	loc_02A912	| 02CD9E
+	bra.w	Kunoichi_PickScriptB	| 02CD9E
 dat_02CDA2:
 	dc.b	0x05,0x02,0xFF,0xFE,0x05,0xFD,0xFE,0x06,0x05,0xFF
 dat_02CDAC:
@@ -46073,7 +46155,7 @@ loc_02CDB4:
 	moveq	#0x0,d0	| 02CDBA
 	move.b	0xB6(a6),d0	| 02CDBC
 	move.b	(a0,d0.w),0xF9(a6)	| 02CDC0
-	bpl.w	loc_02A912	| 02CDC6
+	bpl.w	Kunoichi_PickScriptB	| 02CDC6
 	lea.l	(dat_02CE0C,pc),a1	| 02CDCA
 	nop	| 02CDCE
 	cmpi.b	#0xFF,0xF9(a6)	| 02CDD0
@@ -46090,14 +46172,15 @@ loc_02CDE8:
 	andi.b	#0x7,d0	| 02CDF4
 loc_02CDF8:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CDF8
-	bra.w	loc_02A912	| 02CDFE
+	bra.w	Kunoichi_PickScriptB	| 02CDFE
 dat_02CE02:
 	dc.b	0x05,0xFE,0xFF,0x05,0x06,0x05,0x06,0xFF,0xFF,0xFF
 dat_02CE0C:
 	dc.b	0x08,0x06
 dat_02CE0E:
 	dc.b	0x07,0x07,0x07,0x07,0x07,0x07,0x07,0x06
-sub_02CE16:
+| Kunoichi_DistanceB [C] 0 = other depth, 1 = under $20 px, 2 = under $40, 3 = under $78, 4 = farther. Seen in MAME 2026-12-20
+Kunoichi_DistanceB:
 	movea.l	0x90(a6),a4	| 02CE16
 	moveq	#0x0,d1	| 02CE1A
 	jsr	(Obj_TargetInDepth).w	| 02CE1C
@@ -46119,7 +46202,8 @@ sub_02CE16:
 loc_02CE54:
 	move.l	d1,d0	| 02CE54
 	rts	| 02CE56
-loc_02CE58:
+| Kunoichi_IdleC [C] idle of entry 86: same with Kunoichi_DistanceC and Kunoichi_ScriptTableA (scripts $0F and $10 only here). Executed in coverage (MAME trace)
+Kunoichi_IdleC:
 	jsr	(Obj_UpdateScreenPos).w	| 02CE58
 	move.w	0x14(a6),d0	| 02CE5C
 	move.w	#0xFFF0,d1	| 02CE60
@@ -46132,7 +46216,7 @@ loc_02CE58:
 	jsr	(Obj_TargetFormInfo).w	| 02CE7C
 	addq.b	#0x1,d4	| 02CE80
 	move.b	d4,0xB6(a6)	| 02CE82
-	jsr	(sub_02CFFE,pc)	| 02CE86
+	jsr	(Kunoichi_DistanceC,pc)	| 02CE86
 	nop	| 02CE8A
 	lea.l	(dat_02CE9C,pc),a0	| 02CE8C
 	nop	| 02CE90
@@ -46149,17 +46233,17 @@ dat_02CE9C:
 	dc.l	loc_02CFC2
 loc_02CEB4:
 	move.b	#0xD,0xF9(a6)	| 02CEB4
-	bra.w	loc_02A524	| 02CEBA
+	bra.w	Kunoichi_PickScriptA	| 02CEBA
 loc_02CEBE:
 	move.b	#0xC,0xF9(a6)	| 02CEBE
-	bra.w	loc_02A524	| 02CEC4
+	bra.w	Kunoichi_PickScriptA	| 02CEC4
 loc_02CEC8:
 	lea.l	(dat_02CEDE,pc),a0	| 02CEC8
 	nop	| 02CECC
 	moveq	#0x0,d0	| 02CECE
 	move.b	0xB6(a6),d0	| 02CED0
 	move.b	(a0,d0.w),0xF9(a6)	| 02CED4
-	bra.w	loc_02A524	| 02CEDA
+	bra.w	Kunoichi_PickScriptA	| 02CEDA
 dat_02CEDE:
 	dc.b	0x01,0x03,0x03,0x03,0x01,0x04,0x03,0x03,0x03,0xFF
 loc_02CEE8:
@@ -46168,14 +46252,14 @@ loc_02CEE8:
 	moveq	#0x0,d0	| 02CEEE
 	move.b	0xB6(a6),d0	| 02CEF0
 	move.b	(a0,d0.w),0xF9(a6)	| 02CEF4
-	bpl.w	loc_02A524	| 02CEFA
+	bpl.w	Kunoichi_PickScriptA	| 02CEFA
 	lea.l	(dat_02CF22,pc),a1	| 02CEFE
 	nop	| 02CF02
 	moveq	#0x0,d0	| 02CF04
 	jsr	(Rand_Byte).w	| 02CF06
 	andi.b	#0x3,d0	| 02CF0A
 	move.b	(a1,d0.w),0xF9(a6)	| 02CF0E
-	bra.w	loc_02A524	| 02CF14
+	bra.w	Kunoichi_PickScriptA	| 02CF14
 dat_02CF18:
 	dc.b	0x01,0x03,0x03,0x01,0x01,0xFF,0xFF,0x03,0x03,0xFF
 dat_02CF22:
@@ -46186,14 +46270,14 @@ loc_02CF26:
 	moveq	#0x0,d0	| 02CF2C
 	move.b	0xB6(a6),d0	| 02CF2E
 	move.b	(a0,d0.w),0xF9(a6)	| 02CF32
-	bpl.w	loc_02A524	| 02CF38
+	bpl.w	Kunoichi_PickScriptA	| 02CF38
 	lea.l	(dat_02CF60,pc),a1	| 02CF3C
 	nop	| 02CF40
 	moveq	#0x0,d0	| 02CF42
 	jsr	(Rand_Byte).w	| 02CF44
 	andi.b	#0x1,d0	| 02CF48
 	move.b	(a1,d0.w),0xF9(a6)	| 02CF4C
-	bra.w	loc_02A524	| 02CF52
+	bra.w	Kunoichi_PickScriptA	| 02CF52
 dat_02CF56:
 	dc.b	0x04,0x03,0x03,0x0D,0x0F,0x0F,0xFF,0x0F,0x0F,0xFF
 dat_02CF60:
@@ -46204,7 +46288,7 @@ loc_02CF62:
 	moveq	#0x0,d0	| 02CF68
 	move.b	0xB6(a6),d0	| 02CF6A
 	move.b	(a0,d0.w),0xF9(a6)	| 02CF6E
-	bpl.w	loc_02A524	| 02CF74
+	bpl.w	Kunoichi_PickScriptA	| 02CF74
 	lea.l	(dat_02CFBA,pc),a1	| 02CF78
 	nop	| 02CF7C
 	cmpi.b	#0xFF,0xF9(a6)	| 02CF7E
@@ -46221,7 +46305,7 @@ loc_02CF96:
 	andi.b	#0x3,d0	| 02CFA2
 loc_02CFA6:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CFA6
-	bra.w	loc_02A524	| 02CFAC
+	bra.w	Kunoichi_PickScriptA	| 02CFAC
 dat_02CFB0:
 	dc.b	0xFF,0xFE,0xFE,0xFE,0x0D,0x0D,0x05,0x10,0x10,0xFF
 dat_02CFBA:
@@ -46234,19 +46318,20 @@ loc_02CFC2:
 	moveq	#0x0,d0	| 02CFC8
 	move.b	0xB6(a6),d0	| 02CFCA
 	move.b	(a0,d0.w),0xF9(a6)	| 02CFCE
-	bpl.w	loc_02A524	| 02CFD4
+	bpl.w	Kunoichi_PickScriptA	| 02CFD4
 	lea.l	(dat_02CFFC,pc),a1	| 02CFD8
 	nop	| 02CFDC
 	moveq	#0x0,d0	| 02CFDE
 	jsr	(Rand_Byte).w	| 02CFE0
 	andi.b	#0x1,d0	| 02CFE4
 	move.b	(a1,d0.w),0xF9(a6)	| 02CFE8
-	bra.w	loc_02A524	| 02CFEE
+	bra.w	Kunoichi_PickScriptA	| 02CFEE
 dat_02CFF2:
 	dc.b	0xFF,0x0A,0x0A,0x0A,0xFF,0x09,0x09,0x10,0x0F,0xFF
 dat_02CFFC:
 	dc.b	0x10,0x09
-sub_02CFFE:
+| Kunoichi_DistanceC [C] 0 = other depth, 1 = under $20 px, 2 = under $36, 3 = under $70, 4 = under $78, 5 = farther. Executed in coverage (MAME trace)
+Kunoichi_DistanceC:
 	movea.l	0x90(a6),a4	| 02CFFE
 	moveq	#0x0,d1	| 02D002
 	jsr	(Obj_TargetInDepth).w	| 02D004
@@ -46277,6 +46362,8 @@ Obj_SwapPalettes_02D04A:
 	ror.w	#0x8,d0	| 02D04E
 	move.w	d0,0x20(a6)	| 02D050
 	rts	| 02D054
+| Kunoichi_UnusedScreenEdge [I] Obj_ScreenColumn check that sets +$B7 bits 1 and 0 near the screen edge. Nothing reaches it (ROM searched)
+Kunoichi_UnusedScreenEdge:
 	jsr	(Obj_ScreenColumn).w	| 02D056
 	cmpi.w	#0x2,d1	| 02D05A
 	beq.w	loc_02D082	| 02D05E

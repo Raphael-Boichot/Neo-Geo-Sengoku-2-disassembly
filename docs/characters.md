@@ -39,7 +39,7 @@ not point to a sub-action table (the viewer wraps).
 | `$0D` | Axeman (17) | modern soldier with an axe | 1 (`$023FD8`-`$023FD8`), 1 run | ![](characters/0D_Axeman.png) |
 | `$0E` | - | giant skull face | - | ![](characters/0E_Giant_skull_face.png) |
 | `$0F` | - | skeleton spearman | 3 (`$0287EC`-`$0288A0`), 0 run | ![](characters/0F_Skeleton_spearman.png) |
-| `$10` | Kunoichi (41) | kunoichi in purple | 23 (`$02B4D2`-`$02C30A`), 9 run | ![](characters/10_Kunoichi.png) |
+| `$10` | Kunoichi (41) | kunoichi in purple; EnemySpawnTable entries 78-86 share one engine (`Kunoichi_*`, $02A1D8-$02D056) with code `$23`: each entry waits for its wave, enters (`Kunoichi_Start79`...), then an idle routine (`Kunoichi_IdleA`/`B`/`C`) picks a move script by distance and the player's state (`Kunoichi_PickScriptA`/`B`). Entries 81-83 switch to code `$23` (`Kunoichi_BecomeCode23`). Never used: entries 78 and 82 (no script record), move script A6 (`Kunoichi_UnusedMoveA6`), 4 orphan fragments; unused sub-actions `$0C`, `$0D`, `$17`, `$22`, `$23` ([unused_subactions.csv](unreached/unused_subactions.csv)). Every live routine seen in MAME, some forced (2026-12-20) | 23 (`$02B4D2`-`$02C30A`), 9 run | ![](characters/10_Kunoichi.png) |
 | `$11` | Mike Walsh (26) | small green ninja | 2 (`$00BDB0`-`$031E44`), 1 run | ![](characters/11_Mike_Walsh.png) |
 | `$12` | Puppet Warrior (41) | blond warrior in armour | 1 (`$018448`-`$018448`), 1 run | ![](characters/12_Puppet_Warrior.png) |
 | `$13` | Small fish (25) | red fish creature | 8 (`$0136B8`-`$013A70`), 0 run | ![](characters/13_Small_fish.png) |
@@ -58,7 +58,7 @@ not point to a sub-action table (the viewer wraps).
 | `$20` | Dragon castle (owner) | animation frame | - | ![](characters/20_Dragon_castle.png) |
 | `$21` | Puppet Warrior (49) | samurai on horseback | - | ![](characters/21_Puppet_Warrior.png) |
 | `$22` | Kirimaru (20) | small fox | 2 (`$00E34C`-`$00E464`), 2 run | ![](characters/22_Kirimaru.png) |
-| `$23` | Kunoichi (23) | kunoichi with a sword | 12 (`$02C436`-`$02C98E`), 0 run | ![](characters/23_Kunoichi.png) |
+| `$23` | Kunoichi (23) | kunoichi with a sword; same engine as code `$10` (entries 81-85: `Kunoichi_Start84`, `Kunoichi_Start85`, `Kunoichi_BecomeCode23`, scripts `Kunoichi_MoveB1`-`B8`); unused sub-actions `$0C`, `$0D`, `$17`, `$22`, `$23` | 12 (`$02C436`-`$02C98E`), 0 run | ![](characters/23_Kunoichi.png) |
 | `$24` | Kunoichi (23) | ninja diving | - | ![](characters/24_Kunoichi.png) |
 | `$25` | Dragon castle (owner) | animation frame | - | ![](characters/25_Dragon_castle.png) |
 | `$26` | Jack Stone (28) | blond swordsman jumping | 1 (`$00BD96`-`$00BD96`), 0 run | ![](characters/26_Jack_Stone.png) |
