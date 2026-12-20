@@ -8,3 +8,6 @@ tile,label,forced_by
 053D6,19:10,"dragon air hit reactions: +$B0 = 0/1/2 and height +$24 written at $01E1A2 (mame_force.lua, 2026-12-19)"
 053D7,19:10,"dragon air hit reactions: +$B0 = 0/1/2 and height +$24 written at $01E1A2 (mame_force.lua, 2026-12-19)"
 053E1,19:10,"dragon air hit reactions: +$B0 = 0/1/2 and height +$24 written at $01E1A2 (mame_force.lua, 2026-12-19)"
+05D5E,19:14,"unused dragon sub-action $14 forced: +$74 = $14 written at Anim_SetAction $002B34 for code $19 (mame_force.lua, 2026-12-20)"
+05D5F,19:14,"unused dragon sub-action $14 forced: +$74 = $14 written at Anim_SetAction $002B34 for code $19 (mame_force.lua, 2026-12-20)"
+05D60,19:14,"unused dragon sub-action $14 forced: +$74 = $14 written at Anim_SetAction $002B34 for code $19 (mame_force.lua, 2026-12-20)"

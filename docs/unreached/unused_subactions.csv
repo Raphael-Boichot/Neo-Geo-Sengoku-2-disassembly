@@ -1,8 +1,8 @@
-code,sub_action,owner,note
-0C,0B,Kojiro,"in the action table (max $16) but written by none of Kojiro's routines and not logged in MAME (2026-12-20)"
-14,02,golden demon,"in the action table (max $0A), written by none of its routines, not logged in MAME"
-14,03,golden demon,"in the action table (max $0A), written by none of its routines, not logged in MAME"
-19,14,dragon,"in the action table (max $16), written by none of its routines, not logged in MAME"
-1A,06,Yoshitsune,"in the action table (max $1A), written by none of his routines, not logged in MAME"
-1D,00-0E,red lion dog,"15 entries before the ones the lion uses ($0F-$1D); written by no routine, not logged in MAME; 4 of them share their script with another entry"
-2D,06,giant head (final boss),"in the action table (max $06), written by none of its routines, not logged in MAME"
+code,sub_action,owner,shown_when_forced,sheet
+0C,0B,Kojiro,"Kojiro in poses like his others; all its tiles are drawn elsewhere in the game",unused/0C_0B_Kojiro.png
+14,02,golden demon,"golden demon with sword arms out; all its tiles are drawn elsewhere",unused/14_02_Golden_demon.png
+14,03,golden demon,"golden demon, another pose; all its tiles are drawn elsewhere",unused/14_03_Golden_demon.png
+19,14,dragon,"the purple dragon head lying on the floor, mouth opening; 3 of its tiles ($05D5E-$05D60) are drawn nowhere else",unused/19_14_Dragon.png
+1A,06,Yoshitsune,"Yoshitsune standing, sword at the shoulder; all its tiles are drawn elsewhere",unused/1A_06_Yoshitsune.png
+1D,00-0E,red lion dog,"15 entries: lion dog poses (running, crouching, lying) and at $0C a golden orb in a cyan ring; all their tiles are drawn elsewhere (sheet: $00, $04, $08, $0C)",unused/1D_00-0E_Lion_dog.png
+2D,06,giant head (final boss),"a coiled green snake with blue spikes (shown on the head and on every neck segment, as all are code $2D); all its tiles are drawn elsewhere",unused/2D_06_Giant_head.png

@@ -53,6 +53,7 @@ emu.register_frame_done(function()
     dbg:command("go")
   end
   if n < 4 then return end
+  if os.getenv("SNAPS") then for f in os.getenv("SNAPS"):gmatch("%d+") do if tonumber(f) == n then scr:snapshot(string.format("snap_%05d.png", n)) end end end
   sp:write_u8(0x102CF3, 6)
   if BOT == "slash" then
     if (n // 90) % 8 < 6 then fields["P1 Right"]:set_value(1) elseif (n // 90) % 8 == 6 then fields["P1 Left"]:set_value(1) end
