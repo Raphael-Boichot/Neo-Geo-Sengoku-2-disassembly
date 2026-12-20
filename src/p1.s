@@ -41134,7 +41134,7 @@ Area4Boss_Start:
 	move.l	a1,0x98(a6)	| 027BBE
 	clr.l	0xBC(a6)	| 027BC2
 	move.l	#Area4Boss_WaitWave,(a6)	| 027BC6
-| Area4Boss_WaitWave [C] Area 4 boss controller: waits for scroll wave $0A, then takes a scroll lock; in a 2-player game (PLAYERS_JOINED = 3) it skips the General and becomes the Dark Monarch at once; else sets +$BC = -1 for General_WaitController. Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged).
+| Area4Boss_WaitWave [C] Area 4 boss controller: waits for scroll wave $0A, then takes a scroll lock; in a 2-player game (PLAYERS_JOINED = 3) it becomes the Dark Monarch at once ($027C26), which then sets +$BC = -1 after 160 frames so the General starts too and both fight together (owner, and code at $027C84); in a 1-player game sets +$BC = -1 for General_WaitController and the Dark Monarch comes after the General. Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged).
 Area4Boss_WaitWave:
 	cmpi.w	#0xA,(SCROLL_WAVE-A5_BASE,a5)	| 027BCC
 	beq.b	loc_027BD6	| 027BD2
@@ -47305,7 +47305,7 @@ General_WaveCast2:
 	bpl.w	General_DrawHit	| 02E186
 	move.l	#General_WaveThink,(a6)	| 02E18A
 	bra.w	General_DrawHit	| 02E190
-| General_Start [C] General, first area 4 boss (single player only): spawned by the boss controller $027BAC (area event task $010C18, enemy-script op 3 index $18 at the end of area 4's script). Code $2A, 15 hits, +$BC = -1 (boss). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+| General_Start [C] General, area 4 boss (before the Dark Monarch in a 1-player game, with him in a 2-player game): spawned by the boss controller $027BAC (area event task $010C18, enemy-script op 3 index $18 at the end of area 4's script). Code $2A, 15 hits, +$BC = -1 (boss). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
 General_Start:
 	move.w	#0x2A,0x72(a6)	| 02E194
 	move.w	#0x2,0x74(a6)	| 02E19A
