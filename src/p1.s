@@ -18182,7 +18182,7 @@ loc_010ABA:
 	jsr	(Palette_LoadArea).w	| 010ABA
 	rts	| 010ABE
 loc_010AC0:
-	lea.l	(WhiteGhost_Start).l,a0	| 010AC0
+	lea.l	(Kitsune_Start).l,a0	| 010AC0
 	move.w	#0x1500,d0	| 010AC6
 	jsr	(Task_Spawn).w	| 010ACA
 	jmp	(Task_Kill).w	| 010ACE
@@ -38412,13 +38412,13 @@ loc_0253D2:
 loc_0253E8:
 	move.w	#0x4D,0xB4(a6)	| 0253E8
 	rts	| 0253EE
-| WhiteGhost_Start [C] Ghost in white, area 2 boss: spawned by the area event task $010AC0 (enemy-script op 3, index $16, at the end of area 2's script). Code $1E, 10 hits; spawns LionDog_Start as its mount. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Start:
+| Kitsune_Start [C] Kitsune, area 2 boss: spawned by the area event task $010AC0 (enemy-script op 3, index $16, at the end of area 2's script). Code $1E, 10 hits; spawns LionDog_Start as its mount. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Start:
 	move.w	#0x1E,0x72(a6)	| 0253F0
 	move.w	#0x0,0x74(a6)	| 0253F6
 	move.w	#0xA,0x86(a6)	| 0253FC
 	move.b	#0xE,0xFA(a6)	| 025402
-	move.l	#WhiteGhost_IgnoreHit,0xEA(a6)	| 025408
+	move.l	#Kitsune_IgnoreHit,0xEA(a6)	| 025408
 	move.b	#0x8,0xE5(a6)	| 025410
 	move.b	#0x8,0xE6(a6)	| 025416
 	move.b	#0x2,0x1E(a6)	| 02541C
@@ -38441,26 +38441,26 @@ WhiteGhost_Start:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 025470
 	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 025474
 	move.w	#0x4C,0xB0(a6)	| 02547A
-	move.l	#WhiteGhost_Intro,(a6)	| 025480
-| WhiteGhost_Intro [C] Ghost in white: fix block $17 and music $95, then 90 frames (75 PAL). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Intro:
+	move.l	#Kitsune_Intro,(a6)	| 025480
+| Kitsune_Intro [C] Kitsune: fix block $17 and music $95, then 90 frames (75 PAL). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Intro:
 	subq.w	#0x2,0x50(a6)	| 025486
 	subq.w	#0x1,0xB0(a6)	| 02548A
-	bpl.w	WhiteGhost_Draw	| 02548E
+	bpl.w	Kitsune_Draw	| 02548E
 	move.w	#0x0,0xBC(a6)	| 025492
 	moveq	#0x17,d0	| 025498
 	jsr	(Fix_DrawRegionBlock).w	| 02549A
 	move.w	#0x95,d0	| 02549E
 	jsr	(Sound_Queue).w	| 0254A2
-	move.l	#WhiteGhost_IntroTitle,(a6)	| 0254A6
+	move.l	#Kitsune_IntroTitle,(a6)	| 0254A6
 	move.w	#0x5A,0xB0(a6)	| 0254AC
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0254B2
-	beq.b	WhiteGhost_IntroTitle	| 0254B6
+	beq.b	Kitsune_IntroTitle	| 0254B6
 	move.w	#0x4B,0xB0(a6)	| 0254B8
-| WhiteGhost_IntroTitle [C] Ghost in white: fix blocks $18 and $19, sound $96, sub-action 1. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_IntroTitle:
+| Kitsune_IntroTitle [C] Kitsune: fix blocks $18 and $19, sound $96, sub-action 1. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_IntroTitle:
 	subq.w	#0x1,0xB0(a6)	| 0254BE
-	bne.w	WhiteGhost_Draw	| 0254C2
+	bne.w	Kitsune_Draw	| 0254C2
 	bsr.w	sub_025660	| 0254C6
 	moveq	#0x18,d0	| 0254CA
 	jsr	(Fix_DrawRegionBlock).w	| 0254CC
@@ -38470,47 +38470,47 @@ WhiteGhost_IntroTitle:
 	jsr	(Sound_Queue).w	| 0254DA
 	move.w	#0x1,0x74(a6)	| 0254DE
 	clr.b	0x79(a6)	| 0254E4
-	move.l	#WhiteGhost_IntroWait,(a6)	| 0254E8
-| WhiteGhost_IntroWait [C] Ghost in white: waits for the end of sub-action 1, then sub-action 2. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_IntroWait:
+	move.l	#Kitsune_IntroWait,(a6)	| 0254E8
+| Kitsune_IntroWait [C] Kitsune: waits for the end of sub-action 1, then sub-action 2. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_IntroWait:
 	tst.b	0x79(a6)	| 0254EE
-	bpl.w	WhiteGhost_Draw	| 0254F2
+	bpl.w	Kitsune_Draw	| 0254F2
 	move.w	#0x2,0x74(a6)	| 0254F6
-	move.l	#WhiteGhost_Rise,(a6)	| 0254FC
-| WhiteGhost_Rise [C] Ghost in white: rises (+$24) to $44, then fix block $1A and sound $97. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Rise:
+	move.l	#Kitsune_Rise,(a6)	| 0254FC
+| Kitsune_Rise [C] Kitsune: rises (+$24) to $44, then fix block $1A and sound $97. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Rise:
 	addi.l	#0x4000,0x24(a6)	| 025502
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 02550A
 	beq.b	loc_025518	| 02550E
 	addi.l	#0xCCD,0x24(a6)	| 025510
 loc_025518:
 	cmpi.w	#0x44,0x24(a6)	| 025518
-	bls.w	WhiteGhost_Draw	| 02551E
+	bls.w	Kitsune_Draw	| 02551E
 	bsr.w	sub_025660	| 025522
 	moveq	#0x1A,d0	| 025526
 	jsr	(Fix_DrawRegionBlock).w	| 025528
 	move.w	#0x97,d0	| 02552C
 	jsr	(Sound_Queue).w	| 025530
-	move.l	#WhiteGhost_IntroEnd,(a6)	| 025534
+	move.l	#Kitsune_IntroEnd,(a6)	| 025534
 	move.w	#0x50,0xB0(a6)	| 02553A
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 025540
-	beq.b	WhiteGhost_IntroEnd	| 025544
+	beq.b	Kitsune_IntroEnd	| 025544
 	move.w	#0x43,0xB0(a6)	| 025546
-| WhiteGhost_IntroEnd [C] Ghost in white: after 80 frames sets its +$BC to 1, which starts the lion dog, and plays sound $2A. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_IntroEnd:
+| Kitsune_IntroEnd [C] Kitsune: after 80 frames sets its +$BC to 1, which starts the lion dog, and plays sound $2A. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_IntroEnd:
 	subq.w	#0x1,0xB0(a6)	| 02554C
-	bne.w	WhiteGhost_Ride	| 025550
+	bne.w	Kitsune_Ride	| 025550
 	move.w	#0x1,0xBC(a6)	| 025554
 	bsr.w	sub_025660	| 02555A
 	clr.w	(ram_1001CC-A5_BASE,a5)	| 02555E
 	move.w	#0x2A,d0	| 025562
 	jsr	(Sound_Queue).w	| 025566
-	move.l	#WhiteGhost_Ride,(a6)	| 02556A
-| WhiteGhost_Ride [C] Ghost in white: rides the lion dog until LionDog_Die sets its +$BC negative, then fix block $1B and sound $1849. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Ride:
+	move.l	#Kitsune_Ride,(a6)	| 02556A
+| Kitsune_Ride [C] Kitsune: rides the lion dog until LionDog_Die sets its +$BC negative, then fix block $1B and sound $1849. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Ride:
 	tst.w	0xBC(a6)	| 025570
 	bpl.b	loc_0255D8	| 025574
-	move.l	#WhiteGhost_Dismount,(a6)	| 025576
+	move.l	#Kitsune_Dismount,(a6)	| 025576
 	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 02557C
 	moveq	#0x1B,d0	| 025582
 	jsr	(Fix_DrawRegionBlock).w	| 025584
@@ -38518,15 +38518,15 @@ WhiteGhost_Ride:
 	jsr	(Sound_Queue).w	| 02558C
 	move.w	#0x78,0xB0(a6)	| 025590
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 025596
-	beq.b	WhiteGhost_Dismount	| 02559A
+	beq.b	Kitsune_Dismount	| 02559A
 	move.w	#0x64,0xB0(a6)	| 02559C
-| WhiteGhost_Dismount [C] Ghost in white: blinks for 120 frames (100 PAL) after the lion dog dies. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Dismount:
+| Kitsune_Dismount [C] Kitsune: blinks for 120 frames (100 PAL) after the lion dog dies. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Dismount:
 	subq.w	#0x1,0xB0(a6)	| 0255A2
 	bne.b	loc_0255B6	| 0255A6
 	clr.w	(ram_1001CC-A5_BASE,a5)	| 0255A8
 	bsr.w	sub_025660	| 0255AC
-	move.l	#WhiteGhost_Drop,(a6)	| 0255B0
+	move.l	#Kitsune_Drop,(a6)	| 0255B0
 loc_0255B6:
 	move.w	#0x3,0x74(a6)	| 0255B6
 	andi.b	#0xEF,(DISPLAY_FLAGS-A5_BASE,a5)	| 0255BC
@@ -38538,20 +38538,20 @@ loc_0255D8:
 	addq.w	#0x1,0x84(a6)	| 0255D8
 	jsr	(Obj_SpeedVector).w	| 0255DC
 	add.l	d1,0x24(a6)	| 0255E0
-	bra.w	WhiteGhost_Draw	| 0255E4
-| WhiteGhost_Drop [C] Ghost in white: sub-action $0D, falls to the ground, then WhiteGhost_Think. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Drop:
+	bra.w	Kitsune_Draw	| 0255E4
+| Kitsune_Drop [C] Kitsune: sub-action $0D, falls to the ground, then Kitsune_Think. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Drop:
 	move.w	#0xD,0x74(a6)	| 0255E8
 	move.l	#loc_005000,0x6A(a6)	| 0255EE
 	move.l	#loc_0255FC,(a6)	| 0255F6
 loc_0255FC:
 	jsr	(Obj_ApplyGravity).w	| 0255FC
-	bne.w	WhiteGhost_Draw	| 025600
-	move.l	#WhiteGhost_Think,(a6)	| 025604
+	bne.w	Kitsune_Draw	| 025600
+	move.l	#Kitsune_Think,(a6)	| 025604
 	move.w	#0x4,0x74(a6)	| 02560A
-	bra.w	WhiteGhost_Draw	| 025610
-| WhiteGhost_DrawHit [C] Ghost in white and lion dog: draw and add to both collision lists. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_DrawHit:
+	bra.w	Kitsune_Draw	| 025610
+| Kitsune_DrawHit [C] Kitsune and lion dog: draw and add to both collision lists. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_DrawHit:
 	jsr	(Anim_SetAction).w	| 025614
 	jsr	(Obj_SetShrink).w	| 025618
 	jsr	(Anim_FrameOfAction).w	| 02561C
@@ -38560,17 +38560,17 @@ WhiteGhost_DrawHit:
 	move.w	0x54(a6),0xA(a6)	| 025628
 	jsr	(Collide_AddToListB).w	| 02562E
 	jsr	(Collide_AddToListA).w	| 025632
-	bsr.w	WhiteGhost_FlySound	| 025636
+	bsr.w	Kitsune_FlySound	| 025636
 	jmp	(DrawList_Add).w	| 02563A
-| WhiteGhost_Draw [C] Ghost in white and lion dog: draw without collision. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Draw:
+| Kitsune_Draw [C] Kitsune and lion dog: draw without collision. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Draw:
 	jsr	(Anim_SetAction).w	| 02563E
 	jsr	(Obj_SetShrink).w	| 025642
 	jsr	(Anim_FrameOfAction).w	| 025646
 	move.l	a0,0x3C(a6)	| 02564A
 	jsr	(Obj_UpdateScreenPos).w	| 02564E
 	move.w	0x54(a6),0xA(a6)	| 025652
-	bsr.w	WhiteGhost_FlySound	| 025658
+	bsr.w	Kitsune_FlySound	| 025658
 	jmp	(DrawList_Add).w	| 02565C
 sub_025660:
 	move.w	#0x7016,d2	| 025660
@@ -38578,186 +38578,186 @@ sub_025660:
 	moveq	#0x4,d1	| 025666
 	move.w	#0x320,d3	| 025668
 	jmp	(sub_002056).w	| 02566C
-| WhiteGhost_Think [C] Ghost in white: back on screen if off it (WhiteGhost_Reenter), waits 60-187 frames (Rand_Byte) while approaching. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Think:
+| Kitsune_Think [C] Kitsune: back on screen if off it (Kitsune_Reenter), waits 60-187 frames (Rand_Byte) while approaching. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Think:
 	jsr	(Obj_ScreenColumn).w	| 025670
 	cmpi.w	#0x2,d1	| 025674
-	beq.w	WhiteGhost_Reenter	| 025678
+	beq.w	Kitsune_Reenter	| 025678
 	move.l	#0x10000,0x80(a6)	| 02567C
 	move.w	#0x4,0x74(a6)	| 025684
 	jsr	(Rand_Byte).w	| 02568A
 	andi.w	#0x7F,d0	| 02568E
 	addi.w	#0x3C,d0	| 025692
 	move.w	d0,0xB0(a6)	| 025696
-	move.l	#WhiteGhost_Approach,0xC(a6)	| 02569A
-	bra.w	WhiteGhost_GetInDepth	| 0256A2
-| WhiteGhost_Approach [C] Ghost in white: if the player's +$F0 is $FF it walks in (WhiteGhost_Melee within $50 px, WhiteGhost_RandomPick when the wait ends), else WhiteGhost_PickByPlayer. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Approach:
+	move.l	#Kitsune_Approach,0xC(a6)	| 02569A
+	bra.w	Kitsune_GetInDepth	| 0256A2
+| Kitsune_Approach [C] Kitsune: if the player's +$F0 is $FF it walks in (Kitsune_Melee within $50 px, Kitsune_RandomPick when the wait ends), else Kitsune_PickByPlayer. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Approach:
 	move.w	#0x4,0x74(a6)	| 0256A6
 	movea.l	0x90(a6),a4	| 0256AC
 	jsr	(Obj_FaceTarget).w	| 0256B0
 	cmpi.b	#0xFF,0xF0(a4)	| 0256B4
-	bne.w	WhiteGhost_PickByPlayer	| 0256BA
+	bne.w	Kitsune_PickByPlayer	| 0256BA
 	jsr	(Obj_ScreenColumn).w	| 0256BE
 	sub.w	d0,0x50(a6)	| 0256C2
 	jsr	(Obj_AimAtTarget).w	| 0256C6
 	cmpi.w	#0x50,0xAE(a6)	| 0256CA
-	bls.w	WhiteGhost_Melee	| 0256D0
+	bls.w	Kitsune_Melee	| 0256D0
 	subq.w	#0x1,0xB0(a6)	| 0256D4
-	beq.w	WhiteGhost_RandomPick	| 0256D8
+	beq.w	Kitsune_RandomPick	| 0256D8
 	cmpi.w	#0x78,0xAE(a6)	| 0256DC
-	bls.w	WhiteGhost_DrawHit	| 0256E2
+	bls.w	Kitsune_DrawHit	| 0256E2
 	move.w	#0x5,0x74(a6)	| 0256E6
-	bra.w	WhiteGhost_DrawHit	| 0256EC
-| WhiteGhost_RandomPick [C] Ghost in white: random move index 0-7. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): Z flag set at $0256BA, so the player's +$F0 reads as $FF.
-WhiteGhost_RandomPick:
+	bra.w	Kitsune_DrawHit	| 0256EC
+| Kitsune_RandomPick [C] Kitsune: random move index 0-7. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): Z flag set at $0256BA, so the player's +$F0 reads as $FF.
+Kitsune_RandomPick:
 	jsr	(Rand_Byte).w	| 0256F0
 	andi.w	#0x7,d0	| 0256F4
 	bra.b	loc_025704	| 0256F8
-| WhiteGhost_PickByPlayer [C] Ghost in white: move index = the player's +$F0; jumps through WhiteGhost_MoveTable, or WhiteGhost_MoveTable2 when bit 0 of $100199 is set. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_PickByPlayer:
+| Kitsune_PickByPlayer [C] Kitsune: move index = the player's +$F0; jumps through Kitsune_MoveTable, or Kitsune_MoveTable2 when bit 0 of $100199 is set. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_PickByPlayer:
 	moveq	#0x0,d0	| 0256FA
 	movea.l	0x90(a6),a4	| 0256FC
 	move.b	0xF0(a4),d0	| 025700
 loc_025704:
 	add.w	d0,d0	| 025704
 	add.w	d0,d0	| 025706
-	lea.l	(WhiteGhost_MoveTable,pc),a0	| 025708
+	lea.l	(Kitsune_MoveTable,pc),a0	| 025708
 	btst.b	#0x0,(ram_100199-A5_BASE,a5)	| 02570C
 	beq.b	loc_025718	| 025712
-	lea.l	(WhiteGhost_MoveTable2,pc),a0	| 025714
+	lea.l	(Kitsune_MoveTable2,pc),a0	| 025714
 loc_025718:
 	movea.l	(a0,d0.w),a0	| 025718
 	jmp	(a0)	| 02571C
-| WhiteGhost_MoveTable [C] Ghost in white: 8 moves by index. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_MoveTable:
-	dc.l	WhiteGhost_Melee
-	dc.l	WhiteGhost_DashSwing
-	dc.l	WhiteGhost_HopSlash
-	dc.l	WhiteGhost_SpinDash
-	dc.l	WhiteGhost_GlideSlash
-	dc.l	WhiteGhost_OrbitMove
-	dc.l	WhiteGhost_SpinDash
-	dc.l	WhiteGhost_SpinDash
-| WhiteGhost_MoveTable2 [C] Ghost in white: 8 moves by index, used when bit 0 of $100199 is set. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_MoveTable2:
-	dc.l	WhiteGhost_GlideSlash
-	dc.l	WhiteGhost_HopSlash
-	dc.l	WhiteGhost_GlideSlash
-	dc.l	WhiteGhost_Melee
-	dc.l	WhiteGhost_Melee
-	dc.l	WhiteGhost_Melee
-	dc.l	WhiteGhost_SpinDash
-	dc.l	WhiteGhost_OrbitMove
-| WhiteGhost_Melee [C] Ghost in white: closes in, then by distance WhiteGhost_Swing (over $78), WhiteGhost_SlashHigh (over $64) or WhiteGhost_SlashLow. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = 0 at $025708.
-WhiteGhost_Melee:
+| Kitsune_MoveTable [C] Kitsune: 8 moves by index. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_MoveTable:
+	dc.l	Kitsune_Melee
+	dc.l	Kitsune_DashSwing
+	dc.l	Kitsune_HopSlash
+	dc.l	Kitsune_SpinDash
+	dc.l	Kitsune_GlideSlash
+	dc.l	Kitsune_OrbitMove
+	dc.l	Kitsune_SpinDash
+	dc.l	Kitsune_SpinDash
+| Kitsune_MoveTable2 [C] Kitsune: 8 moves by index, used when bit 0 of $100199 is set. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_MoveTable2:
+	dc.l	Kitsune_GlideSlash
+	dc.l	Kitsune_HopSlash
+	dc.l	Kitsune_GlideSlash
+	dc.l	Kitsune_Melee
+	dc.l	Kitsune_Melee
+	dc.l	Kitsune_Melee
+	dc.l	Kitsune_SpinDash
+	dc.l	Kitsune_OrbitMove
+| Kitsune_Melee [C] Kitsune: closes in, then by distance Kitsune_Swing (over $78), Kitsune_SlashHigh (over $64) or Kitsune_SlashLow. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = 0 at $025708.
+Kitsune_Melee:
 	jsr	(Obj_AimAtP1).w	| 02575E
 	move.l	a4,0x90(a6)	| 025762
 	move.l	#loc_025778,0xC(a6)	| 025766
 	move.w	#0x5,0x74(a6)	| 02576E
-	bra.w	WhiteGhost_GetInDepth	| 025774
+	bra.w	Kitsune_GetInDepth	| 025774
 loc_025778:
-	move.l	#WhiteGhost_Think,0xC(a6)	| 025778
+	move.l	#Kitsune_Think,0xC(a6)	| 025778
 	cmpi.w	#0x78,0xAE(a6)	| 025780
-	bgt.w	WhiteGhost_Swing	| 025786
+	bgt.w	Kitsune_Swing	| 025786
 	cmpi.w	#0x64,0xAE(a6)	| 02578A
-	bgt.w	WhiteGhost_SlashHigh	| 025790
-	bra.w	WhiteGhost_SlashLow	| 025794
-| WhiteGhost_DashSwing [C] Ghost in white: closes in; within $5A px WhiteGhost_Spin, past $64 WhiteGhost_Dash then WhiteGhost_Swing. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_DashSwing:
+	bgt.w	Kitsune_SlashHigh	| 025790
+	bra.w	Kitsune_SlashLow	| 025794
+| Kitsune_DashSwing [C] Kitsune: closes in; within $5A px Kitsune_Spin, past $64 Kitsune_Dash then Kitsune_Swing. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_DashSwing:
 	jsr	(Obj_AimAtP1).w	| 025798
 	move.l	a4,0x90(a6)	| 02579C
 	move.l	#loc_0257B2,0xC(a6)	| 0257A0
 	move.w	#0x5,0x74(a6)	| 0257A8
-	bra.w	WhiteGhost_GetInDepth	| 0257AE
+	bra.w	Kitsune_GetInDepth	| 0257AE
 loc_0257B2:
-	move.l	#WhiteGhost_Think,0xC(a6)	| 0257B2
+	move.l	#Kitsune_Think,0xC(a6)	| 0257B2
 	cmpi.w	#0x5A,0xAE(a6)	| 0257BA
-	bls.w	WhiteGhost_Spin	| 0257C0
+	bls.w	Kitsune_Spin	| 0257C0
 	cmpi.w	#0x64,0xAE(a6)	| 0257C4
 	bls.b	loc_0257D8	| 0257CA
 	move.l	#loc_0257D8,0xC(a6)	| 0257CC
-	bra.w	WhiteGhost_Dash	| 0257D4
+	bra.w	Kitsune_Dash	| 0257D4
 loc_0257D8:
-	move.l	#WhiteGhost_Think,0xC(a6)	| 0257D8
-	bra.w	WhiteGhost_Swing	| 0257E0
-| WhiteGhost_HopSlash [C] Ghost in white: closes in; within $5A px WhiteGhost_SlashHigh, past $64 WhiteGhost_Hop then WhiteGhost_SlashLow. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_HopSlash:
+	move.l	#Kitsune_Think,0xC(a6)	| 0257D8
+	bra.w	Kitsune_Swing	| 0257E0
+| Kitsune_HopSlash [C] Kitsune: closes in; within $5A px Kitsune_SlashHigh, past $64 Kitsune_Hop then Kitsune_SlashLow. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_HopSlash:
 	jsr	(Obj_AimAtP1).w	| 0257E4
 	move.l	a4,0x90(a6)	| 0257E8
 	move.l	#loc_0257FE,0xC(a6)	| 0257EC
 	move.w	#0x5,0x74(a6)	| 0257F4
-	bra.w	WhiteGhost_GetInDepth	| 0257FA
+	bra.w	Kitsune_GetInDepth	| 0257FA
 loc_0257FE:
-	move.l	#WhiteGhost_Think,0xC(a6)	| 0257FE
+	move.l	#Kitsune_Think,0xC(a6)	| 0257FE
 	cmpi.w	#0x5A,0xAE(a6)	| 025806
-	bls.w	WhiteGhost_SlashHigh	| 02580C
+	bls.w	Kitsune_SlashHigh	| 02580C
 	cmpi.w	#0x64,0xAE(a6)	| 025810
 	bls.b	loc_025824	| 025816
 	move.l	#loc_025824,0xC(a6)	| 025818
-	bra.w	WhiteGhost_Hop	| 025820
+	bra.w	Kitsune_Hop	| 025820
 loc_025824:
-	move.l	#WhiteGhost_Think,0xC(a6)	| 025824
-	bra.w	WhiteGhost_SlashLow	| 02582C
-| WhiteGhost_SpinDash [C] Ghost in white: WhiteGhost_Spin, closes in, then WhiteGhost_Dash. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
-WhiteGhost_SpinDash:
+	move.l	#Kitsune_Think,0xC(a6)	| 025824
+	bra.w	Kitsune_SlashLow	| 02582C
+| Kitsune_SpinDash [C] Kitsune: Kitsune_Spin, closes in, then Kitsune_Dash. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
+Kitsune_SpinDash:
 	jsr	(Obj_AimAtP1).w	| 025830
 	move.l	a4,0x90(a6)	| 025834
 	move.l	#loc_025844,0xC(a6)	| 025838
-	bra.w	WhiteGhost_Spin	| 025840
+	bra.w	Kitsune_Spin	| 025840
 loc_025844:
 	move.l	#loc_025856,0xC(a6)	| 025844
 	move.w	#0x5,0x74(a6)	| 02584C
-	bra.w	WhiteGhost_GetInDepth	| 025852
+	bra.w	Kitsune_GetInDepth	| 025852
 loc_025856:
-	move.l	#WhiteGhost_Think,0xC(a6)	| 025856
-	bra.w	WhiteGhost_Dash	| 02585E
-| WhiteGhost_GlideSlash [C] Ghost in white: within $64 px WhiteGhost_SlashHigh, else WhiteGhost_Glide then WhiteGhost_SlashHigh. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = 0 or $10 at $025708 (entry of WhiteGhost_MoveTable2).
-WhiteGhost_GlideSlash:
+	move.l	#Kitsune_Think,0xC(a6)	| 025856
+	bra.w	Kitsune_Dash	| 02585E
+| Kitsune_GlideSlash [C] Kitsune: within $64 px Kitsune_SlashHigh, else Kitsune_Glide then Kitsune_SlashHigh. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = 0 or $10 at $025708 (entry of Kitsune_MoveTable2).
+Kitsune_GlideSlash:
 	jsr	(Obj_AimAtP1).w	| 025862
 	move.l	a4,0x90(a6)	| 025866
-	move.l	#WhiteGhost_Think,0xC(a6)	| 02586A
+	move.l	#Kitsune_Think,0xC(a6)	| 02586A
 	cmpi.w	#0x64,0xAE(a6)	| 025872
-	bls.w	WhiteGhost_SlashHigh	| 025878
+	bls.w	Kitsune_SlashHigh	| 025878
 	move.l	#loc_025888,0xC(a6)	| 02587C
-	bra.w	WhiteGhost_Glide	| 025884
+	bra.w	Kitsune_Glide	| 025884
 loc_025888:
 	move.l	#loc_025894,0xC(a6)	| 025888
-	bra.w	WhiteGhost_GetInDepth	| 025890
+	bra.w	Kitsune_GetInDepth	| 025890
 loc_025894:
-	move.l	#WhiteGhost_Think,0xC(a6)	| 025894
-	bra.w	WhiteGhost_SlashHigh	| 02589C
-| WhiteGhost_OrbitMove [C] Ghost in white: WhiteGhost_Orbit. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $14 at $025708.
-WhiteGhost_OrbitMove:
+	move.l	#Kitsune_Think,0xC(a6)	| 025894
+	bra.w	Kitsune_SlashHigh	| 02589C
+| Kitsune_OrbitMove [C] Kitsune: Kitsune_Orbit. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $14 at $025708.
+Kitsune_OrbitMove:
 	jsr	(Obj_AimAtP1).w	| 0258A0
 	move.l	a4,0x90(a6)	| 0258A4
-	move.l	#WhiteGhost_Think,0xC(a6)	| 0258A8
-	bra.w	WhiteGhost_Orbit	| 0258B0
-| WhiteGhost_SlashHigh [C] Ghost in white: sub-action 8, attack kind +$F1 = 2. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_SlashHigh:
+	move.l	#Kitsune_Think,0xC(a6)	| 0258A8
+	bra.w	Kitsune_Orbit	| 0258B0
+| Kitsune_SlashHigh [C] Kitsune: sub-action 8, attack kind +$F1 = 2. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_SlashHigh:
 	move.w	#0x8,0x74(a6)	| 0258B4
 	move.b	#0x2,0xF1(a6)	| 0258BA
 	clr.b	0x79(a6)	| 0258C0
 	clr.b	0x70(a6)	| 0258C4
-	move.l	#WhiteGhost_SlashWait,(a6)	| 0258C8
-	bra.b	WhiteGhost_SlashWait	| 0258CE
-| WhiteGhost_SlashLow [C] Ghost in white: sub-action 6, attack kind +$F1 = 1. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_SlashLow:
+	move.l	#Kitsune_SlashWait,(a6)	| 0258C8
+	bra.b	Kitsune_SlashWait	| 0258CE
+| Kitsune_SlashLow [C] Kitsune: sub-action 6, attack kind +$F1 = 1. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_SlashLow:
 	move.w	#0x6,0x74(a6)	| 0258D0
 	move.b	#0x1,0xF1(a6)	| 0258D6
 	clr.b	0x79(a6)	| 0258DC
 	clr.b	0x70(a6)	| 0258E0
-	move.l	#WhiteGhost_SlashWait,(a6)	| 0258E4
-| WhiteGhost_SlashWait [C] Ghost in white: faces the player until the animation ends, then the move's next step (+$0C). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_SlashWait:
+	move.l	#Kitsune_SlashWait,(a6)	| 0258E4
+| Kitsune_SlashWait [C] Kitsune: faces the player until the animation ends, then the move's next step (+$0C). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_SlashWait:
 	jsr	(Obj_FaceTarget).w	| 0258EA
 	tst.b	0x79(a6)	| 0258EE
-	bpl.w	WhiteGhost_DrawHit	| 0258F2
+	bpl.w	Kitsune_DrawHit	| 0258F2
 	move.l	0xC(a6),(a6)	| 0258F6
 	movea.l	(a6),a0	| 0258FA
 	jmp	(a0)	| 0258FC
-| WhiteGhost_Swing [C] Ghost in white: sub-action 7; at animation flag bit 3 spawns WhiteGhost_Wave. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Swing:
+| Kitsune_Swing [C] Kitsune: sub-action 7; at animation flag bit 3 spawns Kitsune_Wave. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Swing:
 	move.w	#0x7,0x74(a6)	| 0258FE
 	clr.b	0x79(a6)	| 025904
 	clr.b	0x70(a6)	| 025908
@@ -38765,20 +38765,20 @@ WhiteGhost_Swing:
 loc_025912:
 	jsr	(Obj_FaceTarget).w	| 025912
 	btst.b	#0x3,0x79(a6)	| 025916
-	beq.w	WhiteGhost_DrawHit	| 02591C
+	beq.w	Kitsune_DrawHit	| 02591C
 	move.w	#0x3000,d0	| 025920
-	lea.l	(WhiteGhost_Wave,pc),a0	| 025924
+	lea.l	(Kitsune_Wave,pc),a0	| 025924
 	jsr	(Task_Spawn).w	| 025928
 	move.l	a6,0x94(a1)	| 02592C
 	move.l	#loc_025936,(a6)	| 025930
 loc_025936:
 	tst.b	0x79(a6)	| 025936
-	bpl.w	WhiteGhost_DrawHit	| 02593A
+	bpl.w	Kitsune_DrawHit	| 02593A
 	move.l	0xC(a6),(a6)	| 02593E
 	movea.l	(a6),a0	| 025942
 	jmp	(a0)	| 025944
-| WhiteGhost_Spin [C] Ghost in white: sub-action 9, copies the player's +$F0 to +$BC, then WhiteGhost_Guard. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
-WhiteGhost_Spin:
+| Kitsune_Spin [C] Kitsune: sub-action 9, copies the player's +$F0 to +$BC, then Kitsune_Guard. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
+Kitsune_Spin:
 	movea.l	0x90(a6),a4	| 025946
 	move.b	0xF0(a4),0xBC(a6)	| 02594A
 	move.w	#0x9,0x74(a6)	| 025950
@@ -38787,9 +38787,9 @@ WhiteGhost_Spin:
 loc_025960:
 	jsr	(Obj_FaceTarget).w	| 025960
 	tst.b	0x79(a6)	| 025964
-	bpl.w	WhiteGhost_DrawHit	| 025968
-| WhiteGhost_Guard [C] Ghost in white: sub-action $0A for 10-73 frames. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
-WhiteGhost_Guard:
+	bpl.w	Kitsune_DrawHit	| 025968
+| Kitsune_Guard [C] Kitsune: sub-action $0A for 10-73 frames. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
+Kitsune_Guard:
 	move.w	#0xA,0x74(a6)	| 02596C
 	clr.b	0x79(a6)	| 025972
 	move.w	#0xA,0xB0(a6)	| 025976
@@ -38804,17 +38804,17 @@ loc_02598E:
 	bne.b	loc_0259B2	| 02599C
 	jsr	(Obj_ScreenColumn).w	| 02599E
 	cmpi.w	#0x2,d1	| 0259A2
-	beq.w	WhiteGhost_Reenter	| 0259A6
+	beq.w	Kitsune_Reenter	| 0259A6
 	subq.w	#0x1,0xB0(a6)	| 0259AA
 	bpl.b	loc_0259B2	| 0259AE
-	bra.b	WhiteGhost_GuardEnd	| 0259B0
+	bra.b	Kitsune_GuardEnd	| 0259B0
 loc_0259B2:
 	subq.w	#0x1,0xB0(a6)	| 0259B2
-	bmi.b	WhiteGhost_GuardEnd	| 0259B6
+	bmi.b	Kitsune_GuardEnd	| 0259B6
 	tst.b	0x79(a6)	| 0259B8
-	bpl.w	WhiteGhost_DrawHit	| 0259BC
-| WhiteGhost_GuardEnd [C] Ghost in white: sub-action $0B; 1 time in 8 guards again. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
-WhiteGhost_GuardEnd:
+	bpl.w	Kitsune_DrawHit	| 0259BC
+| Kitsune_GuardEnd [C] Kitsune: sub-action $0B; 1 time in 8 guards again. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
+Kitsune_GuardEnd:
 	move.w	#0xB,0x74(a6)	| 0259C0
 	clr.b	0x79(a6)	| 0259C6
 	move.l	#loc_0259D0,(a6)	| 0259CA
@@ -38828,23 +38828,23 @@ loc_0259D0:
 	cmpi.b	#0x4,0xF0(a4)	| 0259E4
 	beq.b	loc_0259F6	| 0259EA
 	cmpi.b	#0xFF,0xF0(a4)	| 0259EC
-	bne.w	WhiteGhost_Guard	| 0259F2
+	bne.w	Kitsune_Guard	| 0259F2
 loc_0259F6:
 	tst.b	0x79(a6)	| 0259F6
-	bpl.w	WhiteGhost_DrawHit	| 0259FA
-| WhiteGhost_Resume [C] Ghost in white: continues with the move's next step (+$0C). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Resume:
+	bpl.w	Kitsune_DrawHit	| 0259FA
+| Kitsune_Resume [C] Kitsune: continues with the move's next step (+$0C). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Resume:
 	move.l	0xC(a6),(a6)	| 0259FE
-	bra.w	WhiteGhost_DrawHit	| 025A02
-| WhiteGhost_Dash [C] Ghost in white: sub-actions $0C then $0D, flies at speed 6.5 away from the player toward the screen centre for at least 10 frames, until $6E px away. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Dash:
+	bra.w	Kitsune_DrawHit	| 025A02
+| Kitsune_Dash [C] Kitsune: sub-actions $0C then $0D, flies at speed 6.5 away from the player toward the screen centre for at least 10 frames, until $6E px away. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Dash:
 	jsr	(Obj_FaceTarget).w	| 025A06
 	move.w	#0xC,0x74(a6)	| 025A0A
 	clr.b	0x79(a6)	| 025A10
 	move.l	#loc_025A1A,(a6)	| 025A14
 loc_025A1A:
 	tst.b	0x79(a6)	| 025A1A
-	bpl.w	WhiteGhost_DrawHit	| 025A1E
+	bpl.w	Kitsune_DrawHit	| 025A1E
 	move.w	#0xD,0x74(a6)	| 025A22
 	move.l	#0x68000,0x80(a6)	| 025A28
 	jsr	(Obj_AimAtTarget).w	| 025A30
@@ -38872,25 +38872,25 @@ loc_025A70:
 	neg.w	d0	| 025A86
 loc_025A88:
 	cmpi.w	#0x6E,d0	| 025A88
-	bhi.w	WhiteGhost_Resume	| 025A8C
+	bhi.w	Kitsune_Resume	| 025A8C
 loc_025A90:
 	jsr	(Obj_ScreenColumn).w	| 025A90
 	cmpi.w	#0x2,d1	| 025A94
-	bne.w	WhiteGhost_DrawHit	| 025A98
+	bne.w	Kitsune_DrawHit	| 025A98
 	move.w	0x5C(a6),d1	| 025A9C
 	eor.w	d0,d1	| 025AA0
 	andi.w	#0x8000,d1	| 025AA2
-	beq.w	WhiteGhost_Resume	| 025AA6
-	bra.w	WhiteGhost_DrawHit	| 025AAA
-| WhiteGhost_Hop [C] Ghost in white: sub-actions $0C then $0D, rises 32 px and flies at the player until $5A px away, then lands. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Hop:
+	beq.w	Kitsune_Resume	| 025AA6
+	bra.w	Kitsune_DrawHit	| 025AAA
+| Kitsune_Hop [C] Kitsune: sub-actions $0C then $0D, rises 32 px and flies at the player until $5A px away, then lands. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Hop:
 	jsr	(Obj_FaceTarget).w	| 025AAE
 	move.w	#0xC,0x74(a6)	| 025AB2
 	clr.b	0x79(a6)	| 025AB8
 	move.l	#loc_025AC2,(a6)	| 025ABC
 loc_025AC2:
 	tst.b	0x79(a6)	| 025AC2
-	bpl.w	WhiteGhost_DrawHit	| 025AC6
+	bpl.w	Kitsune_DrawHit	| 025AC6
 	move.w	#0xD,0x74(a6)	| 025ACA
 	move.l	#0x68000,0x80(a6)	| 025AD0
 	move.l	#loc_025ADE,(a6)	| 025AD8
@@ -38916,19 +38916,19 @@ loc_025B16:
 loc_025B22:
 	subq.w	#0x1,0x24(a6)	| 025B22
 	bpl.b	loc_025B2C	| 025B26
-	bra.w	WhiteGhost_Resume	| 025B28
+	bra.w	Kitsune_Resume	| 025B28
 loc_025B2C:
 	jsr	(Anim_SetAction).w	| 025B2C
-	bra.w	WhiteGhost_DrawHit	| 025B30
-| WhiteGhost_Glide [C] Ghost in white: sub-actions $0C then $0D, flies at the player until $64 px away. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = 0 or $10 at $025708.
-WhiteGhost_Glide:
+	bra.w	Kitsune_DrawHit	| 025B30
+| Kitsune_Glide [C] Kitsune: sub-actions $0C then $0D, flies at the player until $64 px away. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = 0 or $10 at $025708.
+Kitsune_Glide:
 	jsr	(Obj_FaceTarget).w	| 025B34
 	move.w	#0xC,0x74(a6)	| 025B38
 	clr.b	0x79(a6)	| 025B3E
 	move.l	#loc_025B48,(a6)	| 025B42
 loc_025B48:
 	tst.b	0x79(a6)	| 025B48
-	bpl.w	WhiteGhost_DrawHit	| 025B4C
+	bpl.w	Kitsune_DrawHit	| 025B4C
 	move.w	#0xD,0x74(a6)	| 025B50
 	move.l	#0x68000,0x80(a6)	| 025B56
 	move.l	#loc_025B64,(a6)	| 025B5E
@@ -38946,17 +38946,17 @@ loc_025B64:
 	neg.w	d0	| 025B8C
 loc_025B8E:
 	cmpi.w	#0x64,d0	| 025B8E
-	bhi.w	WhiteGhost_DrawHit	| 025B92
-	bra.w	WhiteGhost_Resume	| 025B96
-| WhiteGhost_Orbit [C] Ghost in white: sub-actions $0C then $0D, rises 40 px and circles its start point for 180 frames out and 180 back, then lands. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $14 at $025708.
-WhiteGhost_Orbit:
+	bhi.w	Kitsune_DrawHit	| 025B92
+	bra.w	Kitsune_Resume	| 025B96
+| Kitsune_Orbit [C] Kitsune: sub-actions $0C then $0D, rises 40 px and circles its start point for 180 frames out and 180 back, then lands. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $14 at $025708.
+Kitsune_Orbit:
 	jsr	(Obj_FaceTarget).w	| 025B9A
 	move.w	#0xC,0x74(a6)	| 025B9E
 	clr.b	0x79(a6)	| 025BA4
 	move.l	#loc_025BAE,(a6)	| 025BA8
 loc_025BAE:
 	tst.b	0x79(a6)	| 025BAE
-	bpl.w	WhiteGhost_DrawHit	| 025BB2
+	bpl.w	Kitsune_DrawHit	| 025BB2
 	move.w	#0xD,0x74(a6)	| 025BB6
 	clr.l	0x80(a6)	| 025BBC
 	clr.w	0x84(a6)	| 025BC0
@@ -39007,12 +39007,12 @@ loc_025C74:
 	subq.w	#0x2,0x24(a6)	| 025C74
 	bpl.b	loc_025C82	| 025C78
 	clr.l	0x24(a6)	| 025C7A
-	bra.w	WhiteGhost_Resume	| 025C7E
+	bra.w	Kitsune_Resume	| 025C7E
 loc_025C82:
 	jsr	(Anim_SetAction).w	| 025C82
-	bra.w	WhiteGhost_DrawHit	| 025C86
-| WhiteGhost_FlySound [C] Ghost in white: sound $58 every 16 frames while flying (sub-action $0D, code $1E). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_FlySound:
+	bra.w	Kitsune_DrawHit	| 025C86
+| Kitsune_FlySound [C] Kitsune: sound $58 every 16 frames while flying (sub-action $0D, code $1E). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_FlySound:
 	cmpi.w	#0xD,0x74(a6)	| 025C8A
 	beq.b	loc_025C94	| 025C90
 	rts	| 025C92
@@ -39029,8 +39029,8 @@ loc_025CAA:
 	move.w	#0x58,d0	| 025CAA
 	jsr	(Sound_PlayPanned).w	| 025CAE
 	rts	| 025CB2
-| WhiteGhost_GetInDepth [C] Ghost in white: moves up or down to the player's depth (sub-action $13), then the next step (+$0C); reacts at once if the player's +$F0 is 3. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_GetInDepth:
+| Kitsune_GetInDepth [C] Kitsune: moves up or down to the player's depth (sub-action $13), then the next step (+$0C); reacts at once if the player's +$F0 is 3. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_GetInDepth:
 	move.l	#loc_025CC2,(a6)	| 025CB4
 	move.l	#loc_009000,0x80(a6)	| 025CBA
 loc_025CC2:
@@ -39056,10 +39056,10 @@ loc_025CDE:
 	sub.w	d0,0x50(a6)	| 025D06
 loc_025D0A:
 	cmpi.b	#0x3,0xF0(a4)	| 025D0A
-	beq.w	WhiteGhost_PickByPlayer	| 025D10
-	bra.w	WhiteGhost_DrawHit	| 025D14
-| WhiteGhost_Reenter [C] Ghost in white: when off screen, drops back in from above the screen centre. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Reenter:
+	beq.w	Kitsune_PickByPlayer	| 025D10
+	bra.w	Kitsune_DrawHit	| 025D14
+| Kitsune_Reenter [C] Kitsune: when off screen, drops back in from above the screen centre. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Reenter:
 	move.w	#0xD,0x74(a6)	| 025D18
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 025D1E
 	addi.w	#0xA0,d0	| 025D22
@@ -39076,28 +39076,28 @@ WhiteGhost_Reenter:
 	move.l	#loc_025D58,(a6)	| 025D52
 loc_025D58:
 	jsr	(Obj_ApplyGravity).w	| 025D58
-	bne.w	WhiteGhost_DrawHit	| 025D5C
-	move.l	#WhiteGhost_Think,(a6)	| 025D60
-	bra.w	WhiteGhost_DrawHit	| 025D66
-| WhiteGhost_OnHit [C] Ghost in white hit routine (+$EA): Obj_PackStatus picks WhiteGhost_IgnoreHit, WhiteGhost_Pushed, WhiteGhost_Blocked or a damaging hit (WhiteGhost_HitGround, WhiteGhost_HitAir). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_OnHit:
+	bne.w	Kitsune_DrawHit	| 025D5C
+	move.l	#Kitsune_Think,(a6)	| 025D60
+	bra.w	Kitsune_DrawHit	| 025D66
+| Kitsune_OnHit [C] Kitsune hit routine (+$EA): Obj_PackStatus picks Kitsune_IgnoreHit, Kitsune_Pushed, Kitsune_Blocked or a damaging hit (Kitsune_HitGround, Kitsune_HitAir). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_OnHit:
 	tst.b	0xE8(a6)	| 025D6A
-	bpl.w	WhiteGhost_IgnoreHit	| 025D6E
+	bpl.w	Kitsune_IgnoreHit	| 025D6E
 	jsr	(Obj_PackStatus).w	| 025D72
 	move.w	d0,ccr	| 025D76
-	bmi.w	WhiteGhost_Pushed	| 025D78
-	beq.w	WhiteGhost_Blocked	| 025D7C
-	move.l	#WhiteGhost_OnHit,0xEA(a6)	| 025D80
+	bmi.w	Kitsune_Pushed	| 025D78
+	beq.w	Kitsune_Blocked	| 025D7C
+	move.l	#Kitsune_OnHit,0xEA(a6)	| 025D80
 	move.w	#0xE,d1	| 025D88
 	move.w	d0,ccr	| 025D8C
 	bvc.b	loc_025D94	| 025D8E
 	move.w	#0xF,d1	| 025D90
 loc_025D94:
-	move.l	#WhiteGhost_HitGround,(a6)	| 025D94
+	move.l	#Kitsune_HitGround,(a6)	| 025D94
 	move.w	d0,ccr	| 025D9A
 	bcc.b	loc_025DA8	| 025D9C
 	move.w	#0xD,d1	| 025D9E
-	move.l	#WhiteGhost_HitAir,(a6)	| 025DA2
+	move.l	#Kitsune_HitAir,(a6)	| 025DA2
 loc_025DA8:
 	move.w	d1,0x74(a6)	| 025DA8
 	clr.b	0xE8(a6)	| 025DAC
@@ -39113,18 +39113,18 @@ loc_025DCA:
 	move.b	d0,0x22(a6)	| 025DD4
 	movea.l	(a6),a0	| 025DD8
 	jmp	(a0)	| 025DDA
-| WhiteGhost_HitGround [C] Ghost in white: damaging hit on the ground, sub-action $0E or $0F, pushed back 25 frames, one hit less. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_HitGround:
+| Kitsune_HitGround [C] Kitsune: damaging hit on the ground, sub-action $0E or $0F, pushed back 25 frames, one hit less. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_HitGround:
 	move.w	#0x19,0xB0(a6)	| 025DDC
 	clr.l	0x64(a6)	| 025DE2
 	move.b	0x20(a6),0x21(a6)	| 025DE6
 	move.l	#loc_025DFA,(a6)	| 025DEC
 	subq.w	#0x1,0x86(a6)	| 025DF2
-	bmi.w	WhiteGhost_Die	| 025DF6
+	bmi.w	Kitsune_Die	| 025DF6
 loc_025DFA:
 	movea.l	0xA8(a6),a0	| 025DFA
 	tst.b	0x7B(a0)	| 025DFE
-	bmi.w	WhiteGhost_HitStop	| 025E02
+	bmi.w	Kitsune_HitStop	| 025E02
 	move.l	#loc_025E0C,(a6)	| 025E06
 loc_025E0C:
 	move.l	0x5C(a6),d0	| 025E0C
@@ -39139,13 +39139,13 @@ loc_025E0C:
 loc_025E2E:
 	move.b	d0,0x20(a6)	| 025E2E
 	subq.w	#0x1,0xB0(a6)	| 025E32
-	bne.w	WhiteGhost_Draw	| 025E36
+	bne.w	Kitsune_Draw	| 025E36
 	move.b	0x21(a6),0x20(a6)	| 025E3A
 	tst.w	0x86(a6)	| 025E40
-	beq.w	WhiteGhost_Die	| 025E44
-	bra.w	WhiteGhost_Recover	| 025E48
-| WhiteGhost_HitStop [C] Ghost in white: blinks while the attacker's +$7B is negative (hit stop). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_HitStop:
+	beq.w	Kitsune_Die	| 025E44
+	bra.w	Kitsune_Recover	| 025E48
+| Kitsune_HitStop [C] Kitsune: blinks while the attacker's +$7B is negative (hit stop). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_HitStop:
 	move.w	0xB0(a6),d0	| 025E4C
 	andi.w	#0x1,d0	| 025E50
 	bne.b	loc_025E5A	| 025E54
@@ -39153,9 +39153,9 @@ WhiteGhost_HitStop:
 loc_025E5A:
 	move.b	d0,0x20(a6)	| 025E5A
 	eori.w	#0x1,0xB0(a6)	| 025E5E
-	bra.w	WhiteGhost_Draw	| 025E64
-| WhiteGhost_HitAir [C] Ghost in white: damaging hit in the air, sub-action $0D, 8 frames then falls. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_HitAir:
+	bra.w	Kitsune_Draw	| 025E64
+| Kitsune_HitAir [C] Kitsune: damaging hit in the air, sub-action $0D, 8 frames then falls. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_HitAir:
 	move.w	0x5C(a6),d0	| 025E68
 	asr.w	#0x1,d0	| 025E6C
 	move.w	d0,0x5C(a6)	| 025E6E
@@ -39164,11 +39164,11 @@ WhiteGhost_HitAir:
 	move.b	0x20(a6),0x21(a6)	| 025E7E
 	move.l	#loc_025E92,(a6)	| 025E84
 	subq.w	#0x1,0x86(a6)	| 025E8A
-	bmi.w	WhiteGhost_Die	| 025E8E
+	bmi.w	Kitsune_Die	| 025E8E
 loc_025E92:
 	movea.l	0xA8(a6),a0	| 025E92
 	tst.b	0x7B(a0)	| 025E96
-	bmi.w	WhiteGhost_HitStop	| 025E9A
+	bmi.w	Kitsune_HitStop	| 025E9A
 	move.l	#loc_025EA4,(a6)	| 025E9E
 loc_025EA4:
 	subq.w	#0x1,0xB0(a6)	| 025EA4
@@ -39180,8 +39180,8 @@ loc_025EB6:
 	bpl.b	loc_025ECC	| 025EBA
 	clr.l	0x24(a6)	| 025EBC
 	tst.w	0x86(a6)	| 025EC0
-	beq.w	WhiteGhost_Die	| 025EC4
-	bra.w	WhiteGhost_Recover	| 025EC8
+	beq.w	Kitsune_Die	| 025EC4
+	bra.w	Kitsune_Recover	| 025EC8
 loc_025ECC:
 	move.l	0x5C(a6),d0	| 025ECC
 	add.l	d0,0x50(a6)	| 025ED0
@@ -39191,28 +39191,28 @@ loc_025ECC:
 	move.b	0x21(a6),d0	| 025EDE
 loc_025EE2:
 	move.b	d0,0x20(a6)	| 025EE2
-	bra.w	WhiteGhost_Draw	| 025EE6
-| WhiteGhost_Recover [C] Ghost in white: hit routine reset, back to WhiteGhost_Think (or WhiteGhost_Reenter off screen). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Recover:
+	bra.w	Kitsune_Draw	| 025EE6
+| Kitsune_Recover [C] Kitsune: hit routine reset, back to Kitsune_Think (or Kitsune_Reenter off screen). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Recover:
 	move.b	0x21(a6),0x20(a6)	| 025EEA
-	move.l	#WhiteGhost_OnHit,0xEA(a6)	| 025EF0
+	move.l	#Kitsune_OnHit,0xEA(a6)	| 025EF0
 	clr.b	0xE8(a6)	| 025EF8
 	clr.b	0x79(a6)	| 025EFC
 	jsr	(Obj_ScreenColumn).w	| 025F00
 	cmpi.w	#0x2,d1	| 025F04
-	beq.w	WhiteGhost_Reenter	| 025F08
+	beq.w	Kitsune_Reenter	| 025F08
 	move.w	#0x4,0x74(a6)	| 025F0C
-	move.l	#WhiteGhost_Think,(a6)	| 025F12
-	bra.w	WhiteGhost_Draw	| 025F18
-| WhiteGhost_IgnoreHit [C] Ghost in white: hit flag clear, resumes the saved routine. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_IgnoreHit:
+	move.l	#Kitsune_Think,(a6)	| 025F12
+	bra.w	Kitsune_Draw	| 025F18
+| Kitsune_IgnoreHit [C] Kitsune: hit flag clear, resumes the saved routine. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 025F1C
 	clr.b	0xE8(a6)	| 025F20
-	move.l	#WhiteGhost_OnHit,0xEA(a6)	| 025F24
+	move.l	#Kitsune_OnHit,0xEA(a6)	| 025F24
 	movea.l	(a6),a0	| 025F2C
 	jmp	(a0)	| 025F2E
-| WhiteGhost_Blocked [C] Ghost in white: hit with no damage (Obj_PackStatus 0), pushed back, then resumes. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Blocked:
+| Kitsune_Blocked [C] Kitsune: hit with no damage (Obj_PackStatus 0), pushed back, then resumes. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Blocked:
 	move.l	#loc_025F70,(a6)	| 025F30
 	move.l	0x5C(a6),0x40(a6)	| 025F36
 	clr.b	0x71(a6)	| 025F3C
@@ -39237,7 +39237,7 @@ loc_025F70:
 	add.l	0x50(a6),d0	| 025F80
 	move.l	d0,0x50(a6)	| 025F84
 	tst.b	0x7A(a6)	| 025F88
-	bne.w	WhiteGhost_Draw	| 025F8C
+	bne.w	Kitsune_Draw	| 025F8C
 	clr.b	0xE8(a6)	| 025F90
 	ori.b	#0x80,0x79(a6)	| 025F94
 	tst.l	0x24(a6)	| 025F9A
@@ -39245,12 +39245,12 @@ loc_025F70:
 	andi.b	#0x7F,0x79(a6)	| 025FA0
 loc_025FA6:
 	move.l	0xEA(a6),(a6)	| 025FA6
-	move.l	#WhiteGhost_OnHit,0xEA(a6)	| 025FAA
+	move.l	#Kitsune_OnHit,0xEA(a6)	| 025FAA
 	move.l	0x40(a6),0x5C(a6)	| 025FB2
 	movea.l	(a6),a0	| 025FB8
 	jmp	(a0)	| 025FBA
-| WhiteGhost_Pushed [C] Ghost in white: hit with Obj_PackStatus negative, pushed along to the screen edge, falls, waits while the attacker's parent +$F0 is 7. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): N flag set at $025D78.
-WhiteGhost_Pushed:
+| Kitsune_Pushed [C] Kitsune: hit with Obj_PackStatus negative, pushed along to the screen edge, falls, waits while the attacker's parent +$F0 is 7. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): N flag set at $025D78.
+Kitsune_Pushed:
 	movea.l	0xA8(a6),a0	| 025FBC
 	move.l	#0x2000,0x60(a6)	| 025FC0
 	btst.b	#0x0,0x22(a0)	| 025FC8
@@ -39273,33 +39273,33 @@ loc_026000:
 	add.l	d0,0x50(a6)	| 026008
 	jsr	(Obj_ScreenColumn).w	| 02600C
 	cmpi.b	#0x0,d1	| 026010
-	beq.w	WhiteGhost_Draw	| 026014
+	beq.w	Kitsune_Draw	| 026014
 	move.l	#loc_02601E,(a6)	| 026018
 loc_02601E:
 	jsr	(Obj_ApplyGravity).w	| 02601E
 	movea.l	0xA8(a6),a0	| 026022
 	movea.l	0x94(a0),a0	| 026026
 	cmpi.b	#0x7,0xF0(a0)	| 02602A
-	beq.w	WhiteGhost_Draw	| 026030
-	move.l	#WhiteGhost_OnHit,0xEA(a6)	| 026034
+	beq.w	Kitsune_Draw	| 026030
+	move.l	#Kitsune_OnHit,0xEA(a6)	| 026034
 	clr.b	0xE8(a6)	| 02603C
-	bra.w	WhiteGhost_Recover	| 026040
-| WhiteGhost_Die [C] Ghost in white: sound $1A7F, releases the scroll lock, fades out. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Die:
+	bra.w	Kitsune_Recover	| 026040
+| Kitsune_Die [C] Kitsune: sound $1A7F, releases the scroll lock, fades out. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Die:
 	clr.b	0x79(a6)	| 026044
 	clr.b	0x20(a6)	| 026048
-	move.l	#WhiteGhost_Fade,(a6)	| 02604C
+	move.l	#Kitsune_Fade,(a6)	| 02604C
 	move.w	#0x1A7F,d0	| 026052
 	jsr	(Sound_Queue).w	| 026056
 	jsr	(Obj_ReleaseScrollLock).w	| 02605A
-| WhiteGhost_Fade [C] Ghost in white: fades, then bursts into 9 WhiteGhost_Piece tasks and becomes code $19 sub-action $0F. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Fade:
+| Kitsune_Fade [C] Kitsune: fades, then bursts into 9 Kitsune_Piece tasks and becomes code $19 sub-action $0F. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Fade:
 	subq.b	#0x3,0x69(a6)	| 02605E
 	subq.b	#0x3,0x68(a6)	| 026062
 	bcc.b	loc_0260C8	| 026066
 	moveq	#0x8,d6	| 026068
 loc_02606A:
-	lea.l	(WhiteGhost_Piece,pc),a0	| 02606A
+	lea.l	(Kitsune_Piece,pc),a0	| 02606A
 	move.w	#0x1500,d0	| 02606E
 	jsr	(Task_Spawn).w	| 026072
 	move.w	d6,0xB8(a1)	| 026076
@@ -39309,9 +39309,9 @@ loc_02606A:
 	move.w	#0xF,0x74(a6)	| 026088
 	move.w	#0xFFFF,0x68(a6)	| 02608E
 	clr.b	0x79(a6)	| 026094
-	move.l	#WhiteGhost_DeathCry,(a6)	| 026098
-| WhiteGhost_DeathCry [C] Ghost in white: sound $A30, 70 frames, then Ending_SetForms. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_DeathCry:
+	move.l	#Kitsune_DeathCry,(a6)	| 026098
+| Kitsune_DeathCry [C] Kitsune: sound $A30, 70 frames, then Ending_SetForms. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_DeathCry:
 	tst.b	0x79(a6)	| 02609E
 	bpl.b	loc_0260D2	| 0260A2
 	move.w	#0xA30,d0	| 0260A4
@@ -39336,8 +39336,8 @@ loc_0260D2:
 	jsr	(Obj_SetShrink).w	| 0260DE
 	jsr	(Obj_UpdateScreenPos).w	| 0260E2
 	jmp	(DrawList_Add).w	| 0260E6
-| WhiteGhost_Piece [C] Ghost in white death piece: code $1E sub-action $10, flies out in the direction from WhiteGhost_PieceDirs, lands as sub-action $11. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Piece:
+| Kitsune_Piece [C] Kitsune death piece: code $1E sub-action $10, flies out in the direction from Kitsune_PieceDirs, lands as sub-action $11. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Piece:
 	move.w	#0x1E,0x72(a6)	| 0260EA
 	move.w	#0x10,0x74(a6)	| 0260F0
 	movea.l	0x94(a6),a0	| 0260F6
@@ -39349,7 +39349,7 @@ WhiteGhost_Piece:
 	move.l	#loc_003000,0x6A(a6)	| 02611A
 	move.b	#0x2,0x1E(a6)	| 026122
 	move.w	0xB8(a6),d0	| 026128
-	lea.l	(WhiteGhost_PieceDirs,pc),a0	| 02612C
+	lea.l	(Kitsune_PieceDirs,pc),a0	| 02612C
 	move.b	(a0,d0.w),0x85(a6)	| 026130
 	move.l	#loc_034000,0x80(a6)	| 026136
 	jsr	(Obj_SpeedVector).w	| 02613E
@@ -39374,11 +39374,11 @@ loc_02617C:
 	move.l	0x60(a6),d0	| 026184
 	add.l	d0,0x54(a6)	| 026188
 	jsr	(Obj_ClampYToCamera).w	| 02618C
-	bra.w	WhiteGhost_Draw	| 026190
-| WhiteGhost_PieceDirs [C] WhiteGhost_Piece: direction of each of the 9 pieces. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_PieceDirs:
+	bra.w	Kitsune_Draw	| 026190
+| Kitsune_PieceDirs [C] Kitsune_Piece: direction of each of the 9 pieces. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_PieceDirs:
 	dc.b	0x00,0x1C,0x38,0x54,0x70,0x8C,0xA8,0xC4,0xE0,0xFC
-| LionDog_Start [C] Red lion dog, the ghost in white's mount (spawned by WhiteGhost_Start): code $1D, 10 hits, 16 px behind its rider (+$94). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+| LionDog_Start [C] Red lion dog, the Kitsune's mount (spawned by Kitsune_Start): code $1D, 10 hits, 16 px behind its rider (+$94). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_Start:
 	move.w	#0x1D,0x72(a6)	| 02619E
 	move.w	#0xA,0x86(a6)	| 0261A4
@@ -39397,8 +39397,8 @@ LionDog_Start:
 	subq.w	#0x1,0x54(a6)	| 0261F6
 	move.b	0x22(a0),0x22(a6)	| 0261FA
 	move.l	#LionDog_WaitRider,(a6)	| 026200
-	bra.w	WhiteGhost_Draw	| 026206
-| LionDog_WaitRider [C] Red lion dog: follows the ghost, sub-action $11 while the ghost's +$BC is 0; when it turns positive, roar (sound $72) and LionDog_Think. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+	bra.w	Kitsune_Draw	| 026206
+| LionDog_WaitRider [C] Red lion dog: follows Kitsune, sub-action $11 while Kitsune's +$BC is 0; when it turns positive, roar (sound $72) and LionDog_Think. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_WaitRider:
 	movea.l	0x94(a6),a0	| 02620A
 	move.l	0x50(a0),0x50(a6)	| 02620E
@@ -39408,10 +39408,10 @@ LionDog_WaitRider:
 	move.b	0x22(a0),0x22(a6)	| 026224
 	move.w	#0x11,0x74(a6)	| 02622A
 	tst.w	0xBC(a0)	| 026230
-	beq.w	WhiteGhost_Draw	| 026234
+	beq.w	Kitsune_Draw	| 026234
 	move.w	#0x10,0x74(a6)	| 026238
 	tst.w	0xBC(a0)	| 02623E
-	bmi.w	WhiteGhost_Draw	| 026242
+	bmi.w	Kitsune_Draw	| 026242
 	move.w	#0x72,d0	| 026246
 	jsr	(Sound_PlayPanned).w	| 02624A
 	move.l	#LionDog_Think,(a6)	| 02624E
@@ -39437,7 +39437,7 @@ LionDog_Choose:
 	addi.w	#0x1E,d0	| 02629E
 	move.w	d0,0xB0(a6)	| 0262A2
 	move.l	#LionDog_Stalk,(a6)	| 0262A6
-	bra.w	WhiteGhost_DrawHit	| 0262AC
+	bra.w	Kitsune_DrawHit	| 0262AC
 | LionDog_Stalk [C] Red lion dog: compares the player's distance with the last one: LionDog_Breath, LionDog_Pounce or LionDog_Growl. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_Stalk:
 	jsr	(Obj_AimAtP1).w	| 0262B0
@@ -39448,14 +39448,14 @@ LionDog_Stalk:
 | LionDog_Growl [C] Red lion dog: sub-action $11 for 30 frames, sound $72. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_Growl:
 	subq.w	#0x1,0xB0(a6)	| 0262C2
-	bne.w	WhiteGhost_DrawHit	| 0262C6
+	bne.w	Kitsune_DrawHit	| 0262C6
 	cmpi.w	#0x11,0x74(a6)	| 0262CA
 	beq.w	LionDog_Pounce	| 0262D0
 	move.w	#0x11,0x74(a6)	| 0262D4
 	move.w	#0x1E,0xB0(a6)	| 0262DA
 	move.w	#0x72,d0	| 0262E0
 	jsr	(Sound_PlayPanned).w	| 0262E4
-	bra.w	WhiteGhost_DrawHit	| 0262E8
+	bra.w	Kitsune_DrawHit	| 0262E8
 | LionDog_Pounce [C] Red lion dog: sub-action $12, then jumps at the player at speed 4. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_Pounce:
 	move.l	#0x40000,0x80(a6)	| 0262EC
@@ -39466,7 +39466,7 @@ LionDog_Pounce:
 LionDog_PounceStart:
 	jsr	(Obj_FaceTarget).w	| 026304
 	tst.b	0x79(a6)	| 026308
-	bpl.w	WhiteGhost_DrawHit	| 02630C
+	bpl.w	Kitsune_DrawHit	| 02630C
 	jsr	(Obj_AimAtP1).w	| 026310
 	move.l	a4,0x90(a6)	| 026314
 	move.w	0xAC(a6),0x84(a6)	| 026318
@@ -39486,16 +39486,16 @@ LionDog_Jump:
 	jsr	(Obj_ClampYToCamera).w	| 026354
 	jsr	(Obj_FaceTarget).w	| 026358
 	jsr	(Obj_ApplyGravity).w	| 02635C
-	bne.w	WhiteGhost_DrawHit	| 026360
+	bne.w	Kitsune_DrawHit	| 026360
 	move.w	#0x14,0x74(a6)	| 026364
 	clr.b	0x79(a6)	| 02636A
 	move.l	#LionDog_Land,(a6)	| 02636E
 | LionDog_Land [C] Red lion dog: waits for the landing animation, then LionDog_Think. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_Land:
 	tst.b	0x79(a6)	| 026374
-	bpl.w	WhiteGhost_DrawHit	| 026378
+	bpl.w	Kitsune_DrawHit	| 026378
 	move.l	#LionDog_Think,(a6)	| 02637C
-	bra.w	WhiteGhost_DrawHit	| 026382
+	bra.w	Kitsune_DrawHit	| 026382
 | LionDog_LeapBack [C] Red lion dog: after a hit, leaps away from the player toward the screen centre (speed 5). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_LeapBack:
 	move.l	#0x50000,0x80(a6)	| 026386
@@ -39505,7 +39505,7 @@ LionDog_LeapBack:
 loc_02639E:
 	jsr	(Obj_FaceTarget).w	| 02639E
 	tst.b	0x79(a6)	| 0263A2
-	bpl.w	WhiteGhost_Draw	| 0263A6
+	bpl.w	Kitsune_Draw	| 0263A6
 	jsr	(Obj_AimAtP1).w	| 0263AA
 	move.l	a4,0x90(a6)	| 0263AE
 	move.w	0xAC(a6),0x84(a6)	| 0263B2
@@ -39531,7 +39531,7 @@ LionDog_Bite:
 LionDog_BiteEnd:
 	jsr	(Obj_FaceTarget).w	| 02640A
 	tst.b	0x79(a6)	| 02640E
-	bpl.w	WhiteGhost_DrawHit	| 026412
+	bpl.w	Kitsune_DrawHit	| 026412
 	movea.l	0x90(a6),a4	| 026416
 	tst.b	0xF0(a4)	| 02641A
 	bmi.b	loc_026430	| 02641E
@@ -39553,7 +39553,7 @@ LionDog_Breath:
 loc_026450:
 	jsr	(Obj_FaceTarget).w	| 026450
 	subq.w	#0x1,0xB0(a6)	| 026454
-	bne.w	WhiteGhost_DrawHit	| 026458
+	bne.w	Kitsune_DrawHit	| 026458
 	move.w	#0x17,0x74(a6)	| 02645C
 	move.w	#0x3000,d0	| 026462
 	lea.l	(LionDog_Fireball,pc),a0	| 026466
@@ -39564,9 +39564,9 @@ loc_026450:
 	move.l	#loc_026480,(a6)	| 02647A
 loc_026480:
 	tst.b	0x79(a6)	| 026480
-	bpl.w	WhiteGhost_DrawHit	| 026484
+	bpl.w	Kitsune_DrawHit	| 026484
 	move.l	#LionDog_Think,(a6)	| 026488
-	bra.w	WhiteGhost_DrawHit	| 02648E
+	bra.w	Kitsune_DrawHit	| 02648E
 | LionDog_OnHit [C] Red lion dog hit routine (+$EA): Obj_PackStatus picks LionDog_IgnoreHit, LionDog_Pushed, LionDog_Blocked or a damaging hit (LionDog_HitGround, LionDog_HitAir). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_OnHit:
 	tst.b	0xE8(a6)	| 026492
@@ -39627,7 +39627,7 @@ loc_026536:
 loc_026558:
 	move.b	d0,0x20(a6)	| 026558
 	subq.w	#0x1,0xB0(a6)	| 02655C
-	bne.w	WhiteGhost_Draw	| 026560
+	bne.w	Kitsune_Draw	| 026560
 	move.b	0x21(a6),0x20(a6)	| 026564
 	tst.w	0x86(a6)	| 02656A
 	beq.w	LionDog_Die	| 02656E
@@ -39641,7 +39641,7 @@ LionDog_HitStop:
 loc_026584:
 	move.b	d0,0x20(a6)	| 026584
 	eori.w	#0x1,0xB0(a6)	| 026588
-	bra.w	WhiteGhost_Draw	| 02658E
+	bra.w	Kitsune_Draw	| 02658E
 | LionDog_HitAir [C] Red lion dog: damaging hit in the air, sub-action $1C or $1D, falls. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_HitAir:
 	move.w	0x5C(a6),d0	| 026592
@@ -39678,14 +39678,14 @@ loc_0265F2:
 	move.b	0x21(a6),d0	| 026604
 loc_026608:
 	move.b	d0,0x20(a6)	| 026608
-	bra.w	WhiteGhost_Draw	| 02660C
+	bra.w	Kitsune_Draw	| 02660C
 | LionDog_Recover [C] Red lion dog: hit routine reset, then LionDog_LeapBack. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_Recover:
 	move.b	0x21(a6),0x20(a6)	| 026610
 	move.l	#LionDog_OnHit,0xEA(a6)	| 026616
 	clr.b	0xE8(a6)	| 02661E
 	move.l	#LionDog_LeapBack,(a6)	| 026622
-	bra.w	WhiteGhost_Draw	| 026628
+	bra.w	Kitsune_Draw	| 026628
 | LionDog_IgnoreHit [C] Red lion dog: hit flag clear, resumes the saved routine. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 02662C
@@ -39714,7 +39714,7 @@ loc_026674:
 	add.l	0x50(a6),d0	| 026684
 	move.l	d0,0x50(a6)	| 026688
 	tst.b	0x7A(a6)	| 02668C
-	bne.w	WhiteGhost_Draw	| 026690
+	bne.w	Kitsune_Draw	| 026690
 	clr.b	0xE8(a6)	| 026694
 	move.b	#0x80,0x79(a6)	| 026698
 	move.l	0xEA(a6),(a6)	| 02669E
@@ -39742,18 +39742,18 @@ loc_0266E2:
 	jsr	(Obj_ApplyGravity).w	| 0266F2
 	jsr	(Obj_ScreenColumn).w	| 0266F6
 	cmpi.b	#0x0,d1	| 0266FA
-	beq.w	WhiteGhost_Draw	| 0266FE
+	beq.w	Kitsune_Draw	| 0266FE
 	move.l	#loc_026708,(a6)	| 026702
 loc_026708:
 	movea.l	0xA8(a6),a0	| 026708
 loc_02670C:
 	movea.l	0x94(a0),a0	| 02670C
 	cmpi.b	#0x7,0xF0(a0)	| 026710
-	beq.w	WhiteGhost_Draw	| 026716
+	beq.w	Kitsune_Draw	| 026716
 	move.l	#LionDog_OnHit,0xEA(a6)	| 02671A
 	clr.b	0xE8(a6)	| 026722
 	bra.w	LionDog_Recover	| 026726
-| LionDog_Die [C] Red lion dog: sound $1A7E, releases the scroll lock, fades, sub-action $1A for 60 frames, becomes code $19 sub-action $0F, sets the ghost's +$BC to -1 so it dismounts, then Task_Kill. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+| LionDog_Die [C] Red lion dog: sound $1A7E, releases the scroll lock, fades, sub-action $1A for 60 frames, becomes code $19 sub-action $0F, sets Kitsune's +$BC to -1 so it dismounts, then Task_Kill. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_Die:
 	move.w	#0xF,0x74(a6)	| 02672A
 	clr.b	0x79(a6)	| 026730
@@ -39813,9 +39813,9 @@ loc_0267DC:
 	jsr	(Obj_ClampYToCamera).w	| 0267FA
 	jsr	(Obj_FaceMoveDirection).w	| 0267FE
 	move.w	#0x10,0x74(a6)	| 026802
-	bra.w	WhiteGhost_DrawHit	| 026808
-| WhiteGhost_Wave [C] Ghost in white's sword wave (WhiteGhost_Swing): code $1E sub-action $12, 48 px in front at height 48, then LionDog_ShotInit. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
-WhiteGhost_Wave:
+	bra.w	Kitsune_DrawHit	| 026808
+| Kitsune_Wave [C] Kitsune's sword wave (Kitsune_Swing): code $1E sub-action $12, 48 px in front at height 48, then LionDog_ShotInit. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+Kitsune_Wave:
 	move.w	#0x1E,0x72(a6)	| 02680C
 	move.w	#0x12,0x74(a6)	| 026812
 	move.b	#0x2,0x1E(a6)	| 026818
@@ -39840,7 +39840,7 @@ LionDog_Fireball:
 	movea.l	0x94(a6),a4	| 026868
 	move.l	0x50(a4),0x50(a6)	| 02686C
 	move.l	0x54(a4),0x54(a6)	| 026872
-| LionDog_ShotInit [C] Shared by WhiteGhost_Wave and LionDog_Fireball: hit routine LionDog_ShotOnHit, speed 8 px per frame in the facing direction. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+| LionDog_ShotInit [C] Shared by Kitsune_Wave and LionDog_Fireball: hit routine LionDog_ShotOnHit, speed 8 px per frame in the facing direction. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_ShotInit:
 	move.b	#0x9,0xE5(a6)	| 026878
 	move.b	#0x9,0xE6(a6)	| 02687E
@@ -40801,7 +40801,7 @@ loc_027626:
 	move.w	#0x0,(ram_1001CC-A5_BASE,a5)	| 02764C
 	move.w	#0xD8,(ram_100A9E-A5_BASE,a5)	| 027652
 	move.w	#0x1500,d0	| 027658
-	lea.l	(loc_02F88C).l,a0	| 02765C
+	lea.l	(BlueDragon_Start).l,a0	| 02765C
 	jsr	(Task_Spawn).w	| 027662
 	jmp	(Task_Kill).w	| 027666
 | Yoshitsune_EndNop [I] Yoshitsune: rts stored as the routine just before Task_Kill, so it never runs.
@@ -48832,12 +48832,13 @@ loc_02F87C:
 	bpl.w	loc_02F1F0	| 02F880
 	jmp	(Task_Kill).w	| 02F884
 	dc.b	0x60,0x00,0xF9,0x66
-loc_02F88C:
+| BlueDragon_Start [C] Blue dragon (sea dragon), Yoshitsune's second form: spawned by Yoshitsune_Transform. Code $32, 15 hits; enters from the right at X $1A4, sound $1AE1. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_Start:
 	move.w	#0x32,0x72(a6)	| 02F88C
 	move.w	#0x0,0x74(a6)	| 02F892
 	move.w	#0xF,0x86(a6)	| 02F898
 	move.b	#0xF,0xFA(a6)	| 02F89E
-	move.l	#loc_02FB6E,0xEA(a6)	| 02F8A4
+	move.l	#BlueDragon_OnHit,0xEA(a6)	| 02F8A4
 	move.l	#Obj_Draw,0x38(a6)	| 02F8AC
 	move.l	#0x1800,0x80(a6)	| 02F8B4
 	move.b	#0x40,0xE4(a6)	| 02F8BC
@@ -48846,15 +48847,17 @@ loc_02F88C:
 	move.w	#0x20,0x24(a6)	| 02F8CE
 	move.b	#0x1,0x22(a6)	| 02F8D4
 	clr.w	0xB4(a6)	| 02F8DA
-	move.l	#loc_02F8EC,(a6)	| 02F8DE
+	move.l	#BlueDragon_Enter,(a6)	| 02F8DE
 	move.w	#0x1AE1,d0	| 02F8E4
 	jsr	(Sound_Queue).w	| 02F8E8
-loc_02F8EC:
+| BlueDragon_Enter [C] Blue dragon: slides in to X $140. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_Enter:
 	subq.w	#0x2,0x50(a6)	| 02F8EC
 	cmpi.w	#0x140,0x50(a6)	| 02F8F0
-	bhi.w	loc_02F926	| 02F8F6
-	move.l	#loc_02F944,(a6)	| 02F8FA
-loc_02F900:
+	bhi.w	BlueDragon_Draw	| 02F8F6
+	move.l	#BlueDragon_Think,(a6)	| 02F8FA
+| BlueDragon_DrawHit [C] Blue dragon: draw and add to both collision lists. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_DrawHit:
 	jsr	(Anim_SetAction).w	| 02F900
 	jsr	(Obj_SetShrink).w	| 02F904
 	jsr	(Anim_FrameOfAction).w	| 02F908
@@ -48864,7 +48867,8 @@ loc_02F900:
 	jsr	(Collide_AddToListB).w	| 02F91A
 	jsr	(Collide_AddToListA).w	| 02F91E
 	jmp	(DrawList_Add).w	| 02F922
-loc_02F926:
+| BlueDragon_Draw [C] Blue dragon: draw without collision. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_Draw:
 	jsr	(Anim_SetAction).w	| 02F926
 	jsr	(Obj_SetShrink).w	| 02F92A
 	jsr	(Anim_FrameOfAction).w	| 02F92E
@@ -48872,24 +48876,26 @@ loc_02F926:
 	jsr	(Obj_UpdateScreenPos).w	| 02F936
 	move.w	0x54(a6),0xA(a6)	| 02F93A
 	jmp	(DrawList_Add).w	| 02F940
-loc_02F944:
+| BlueDragon_Think [C] Blue dragon: waits 10-41 frames aiming at player 1. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_Think:
 	jsr	(Rand_Byte).w	| 02F944
 	andi.w	#0x1F,d0	| 02F948
 	addi.w	#0xA,d0	| 02F94C
 	move.w	d0,0xB0(a6)	| 02F950
 	jsr	(Obj_AimAtP1).w	| 02F954
 	move.l	a4,0x90(a6)	| 02F958
-	move.l	#loc_02F962,(a6)	| 02F95C
-loc_02F962:
+	move.l	#BlueDragon_Watch,(a6)	| 02F95C
+| BlueDragon_Watch [C] Blue dragon: if the player's +$F0 is $FF: within $50 px BlueDragon_Breath, random move when the wait ends; else a move by the player's +$F0 from BlueDragon_MoveTable. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_Watch:
 	move.w	#0x0,0x74(a6)	| 02F962
 	movea.l	0x90(a6),a4	| 02F968
 	cmpi.b	#0xFF,0xF0(a4)	| 02F96C
 	bne.w	loc_02F996	| 02F972
 	jsr	(Obj_AimAtTarget).w	| 02F976
 	cmpi.w	#0x50,0xAE(a6)	| 02F97A
-	bls.w	loc_02F9CE	| 02F980
+	bls.w	BlueDragon_Breath	| 02F980
 	subq.w	#0x1,0xB0(a6)	| 02F984
-	bne.w	loc_02F900	| 02F988
+	bne.w	BlueDragon_DrawHit	| 02F988
 	jsr	(Rand_Byte).w	| 02F98C
 	andi.w	#0x7,d0	| 02F990
 	bra.b	loc_02F9A0	| 02F994
@@ -48900,19 +48906,21 @@ loc_02F996:
 loc_02F9A0:
 	add.w	d0,d0	| 02F9A0
 	add.w	d0,d0	| 02F9A2
-	lea.l	(dat_02F9AE,pc),a0	| 02F9A4
+	lea.l	(BlueDragon_MoveTable,pc),a0	| 02F9A4
 	movea.l	(a0,d0.w),a0	| 02F9A8
 	jmp	(a0)	| 02F9AC
-dat_02F9AE:
-	dc.l	loc_02F9CE
-	dc.l	loc_02FA88
-	dc.l	loc_02F9CE
-	dc.l	loc_02F9CE
-	dc.l	loc_02FA88
-	dc.l	loc_02FA88
-	dc.l	loc_02FA88
-	dc.l	loc_02F9CE
-loc_02F9CE:
+| BlueDragon_MoveTable [C] Blue dragon: 8 entries, BlueDragon_Breath or BlueDragon_Rain. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_MoveTable:
+	dc.l	BlueDragon_Breath
+	dc.l	BlueDragon_Rain
+	dc.l	BlueDragon_Breath
+	dc.l	BlueDragon_Breath
+	dc.l	BlueDragon_Rain
+	dc.l	BlueDragon_Rain
+	dc.l	BlueDragon_Rain
+	dc.l	BlueDragon_Breath
+| BlueDragon_Breath [C] Blue dragon: moves to X $140 and height $40, then sub-action 1 spits BlueDragon_Wave at animation flag bit 3. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_Breath:
 	move.w	#0x0,0x74(a6)	| 02F9CE
 	move.l	#loc_02F9DA,(a6)	| 02F9D4
 loc_02F9DA:
@@ -48930,22 +48938,23 @@ loc_02F9F0:
 	addq.w	#0x1,d0	| 02FA02
 loc_02FA04:
 	cmpi.w	#0x2,d0	| 02FA04
-	bne.w	loc_02F900	| 02FA08
+	bne.w	BlueDragon_DrawHit	| 02FA08
 	move.w	#0x1,0x74(a6)	| 02FA0C
 	clr.b	0x79(a6)	| 02FA12
 	clr.b	0x70(a6)	| 02FA16
 	move.l	#loc_02FA20,(a6)	| 02FA1A
 loc_02FA20:
 	btst.b	#0x3,0x79(a6)	| 02FA20
-	beq.w	loc_02F900	| 02FA26
+	beq.w	BlueDragon_DrawHit	| 02FA26
 	move.w	#0x3000,d0	| 02FA2A
-	lea.l	(loc_02FE28,pc),a0	| 02FA2E
+	lea.l	(BlueDragon_Wave,pc),a0	| 02FA2E
 	jsr	(Task_Spawn).w	| 02FA32
 	move.l	a6,0x94(a1)	| 02FA36
-	move.l	#loc_02FA40,(a6)	| 02FA3A
-loc_02FA40:
+	move.l	#BlueDragon_BreathRest,(a6)	| 02FA3A
+| BlueDragon_BreathRest [C] Blue dragon: rests (8 - DIFFICULTY) * 16 + 30 frames, sinking to height $30. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_BreathRest:
 	tst.b	0x79(a6)	| 02FA40
-	bpl.w	loc_02F900	| 02FA44
+	bpl.w	BlueDragon_DrawHit	| 02FA44
 	moveq	#0x8,d0	| 02FA48
 	sub.b	(DIFFICULTY-A5_BASE,a5),d0	| 02FA4A
 	lsl.w	#0x4,d0	| 02FA4E
@@ -48960,10 +48969,11 @@ loc_02FA64:
 	move.w	#0x30,0x24(a6)	| 02FA70
 loc_02FA76:
 	subq.w	#0x1,0xB0(a6)	| 02FA76
-	bpl.w	loc_02F900	| 02FA7A
-	move.l	#loc_02F944,(a6)	| 02FA7E
-	bra.w	loc_02F900	| 02FA84
-loc_02FA88:
+	bpl.w	BlueDragon_DrawHit	| 02FA7A
+	move.l	#BlueDragon_Think,(a6)	| 02FA7E
+	bra.w	BlueDragon_DrawHit	| 02FA84
+| BlueDragon_Rain [C] Blue dragon: moves to X $160 and height $20, spawns one BlueDragon_Fish, then rests 50-113 frames. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_Rain:
 	move.w	#0x0,0x74(a6)	| 02FA88
 	move.l	#loc_02FA94,(a6)	| 02FA8E
 loc_02FA94:
@@ -48981,9 +48991,9 @@ loc_02FAAA:
 	addq.w	#0x1,d0	| 02FABC
 loc_02FABE:
 	cmpi.w	#0x2,d0	| 02FABE
-	bne.w	loc_02F900	| 02FAC2
+	bne.w	BlueDragon_DrawHit	| 02FAC2
 	move.w	#0x3000,d0	| 02FAC6
-	lea.l	(loc_02FCEE,pc),a0	| 02FACA
+	lea.l	(BlueDragon_Fish,pc),a0	| 02FACA
 	jsr	(Task_Spawn).w	| 02FACE
 	jsr	(Rand_Byte).w	| 02FAD2
 	andi.w	#0x3F,d0	| 02FAD6
@@ -48997,18 +49007,19 @@ loc_02FAE8:
 	move.w	#0x30,0x24(a6)	| 02FAF4
 loc_02FAFA:
 	subq.w	#0x1,0xB0(a6)	| 02FAFA
-	bpl.w	loc_02F900	| 02FAFE
-	move.l	#loc_02F944,(a6)	| 02FB02
-	bra.w	loc_02F900	| 02FB08
-loc_02FB0C:
-	move.l	#loc_02F944,(a6)	| 02FB0C
-	bra.w	loc_02F900	| 02FB12
+	bpl.w	BlueDragon_DrawHit	| 02FAFE
+	move.l	#BlueDragon_Think,(a6)	| 02FB02
+	bra.w	BlueDragon_DrawHit	| 02FB08
+| BlueDragon_After3Hits [C] Blue dragon: set after every 3rd hit, goes straight back to BlueDragon_Think; the descent that follows it in the ROM is never used. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_After3Hits:
+	move.l	#BlueDragon_Think,(a6)	| 02FB0C
+	bra.w	BlueDragon_DrawHit	| 02FB12
 	move.w	#0x0,0x74(a6)	| 02FB16
 	move.l	#loc_02FB22,(a6)	| 02FB1C
 loc_02FB22:
 	subq.w	#0x1,0x54(a6)	| 02FB22
 	cmpi.w	#0xAC,0x54(a6)	| 02FB26
-	bgt.w	loc_02F926	| 02FB2C
+	bgt.w	BlueDragon_Draw	| 02FB2C
 	move.w	#0xAB,0x54(a6)	| 02FB30
 	move.w	#0x3C,0xB0(a6)	| 02FB36
 	move.l	#loc_02FB42,(a6)	| 02FB3C
@@ -49017,37 +49028,39 @@ loc_02FB42:
 	beq.b	loc_02FB64	| 02FB46
 	move.w	0xB0(a6),d0	| 02FB48
 	andi.w	#0x7,d0	| 02FB4C
-	bne.w	loc_02F900	| 02FB50
+	bne.w	BlueDragon_DrawHit	| 02FB50
 	move.w	#0x3000,d0	| 02FB54
-	lea.l	(loc_02FCEE,pc),a0	| 02FB58
+	lea.l	(BlueDragon_Fish,pc),a0	| 02FB58
 	jsr	(Task_Spawn).w	| 02FB5C
-	bra.w	loc_02F900	| 02FB60
+	bra.w	BlueDragon_DrawHit	| 02FB60
 loc_02FB64:
-	move.l	#loc_02F944,(a6)	| 02FB64
-	bra.w	loc_02F900	| 02FB6A
-loc_02FB6E:
+	move.l	#BlueDragon_Think,(a6)	| 02FB64
+	bra.w	BlueDragon_DrawHit	| 02FB6A
+| BlueDragon_OnHit [C] Blue dragon hit routine (+$EA): Obj_PackStatus picks BlueDragon_Pushed, BlueDragon_IgnoreHit (also for a blocked hit) or a damaging hit (sub-action 2). Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_OnHit:
 	jsr	(Obj_PackStatus).w	| 02FB6E
 	move.w	d0,ccr	| 02FB72
-	bmi.w	loc_02FC60	| 02FB74
-	beq.w	loc_02FC4C	| 02FB78
+	bmi.w	BlueDragon_Pushed	| 02FB74
+	beq.w	BlueDragon_IgnoreHit	| 02FB78
 	tst.b	0xE8(a6)	| 02FB7C
-	bpl.w	loc_02FC4C	| 02FB80
-	move.l	#loc_02FB6E,0xEA(a6)	| 02FB84
+	bpl.w	BlueDragon_IgnoreHit	| 02FB80
+	move.l	#BlueDragon_OnHit,0xEA(a6)	| 02FB84
 	move.w	#0x2,0x74(a6)	| 02FB8C
-	move.l	#loc_02FBA0,(a6)	| 02FB92
+	move.l	#BlueDragon_Hit,(a6)	| 02FB92
 	clr.b	0xE8(a6)	| 02FB98
 	movea.l	(a6),a0	| 02FB9C
 	jmp	(a0)	| 02FB9E
-loc_02FBA0:
+| BlueDragon_Hit [C] Blue dragon: damaging hit, blinks 25 frames, one hit less; BlueDragon_Die at 0. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_Hit:
 	move.w	#0x19,0xB0(a6)	| 02FBA0
 	move.l	#loc_02FBB8,(a6)	| 02FBA6
 	subq.w	#0x1,0x86(a6)	| 02FBAC
-	beq.w	loc_02FC92	| 02FBB0
-	bmi.w	loc_02FC92	| 02FBB4
+	beq.w	BlueDragon_Die	| 02FBB0
+	bmi.w	BlueDragon_Die	| 02FBB4
 loc_02FBB8:
 	movea.l	0xA8(a6),a0	| 02FBB8
 	tst.b	0x7B(a0)	| 02FBBC
-	bmi.w	loc_02FBF6	| 02FBC0
+	bmi.w	BlueDragon_HitStop	| 02FBC0
 	move.l	#loc_02FBCA,(a6)	| 02FBC4
 loc_02FBCA:
 	move.w	0xB0(a6),d0	| 02FBCA
@@ -49057,12 +49070,13 @@ loc_02FBCA:
 loc_02FBD8:
 	move.b	d0,0x20(a6)	| 02FBD8
 	subq.w	#0x1,0xB0(a6)	| 02FBDC
-	bne.w	loc_02F926	| 02FBE0
+	bne.w	BlueDragon_Draw	| 02FBE0
 	move.b	0x21(a6),0x20(a6)	| 02FBE4
 	tst.w	0x86(a6)	| 02FBEA
-	beq.w	loc_02FC92	| 02FBEE
-	bra.w	loc_02FC12	| 02FBF2
-loc_02FBF6:
+	beq.w	BlueDragon_Die	| 02FBEE
+	bra.w	BlueDragon_Recover	| 02FBF2
+| BlueDragon_HitStop [C] Blue dragon: blinks while the attacker's +$7B is negative (hit stop). Forced in MAME 2026-12-20 (blue dragon state, mame_force.lua): N flag set at $02FBC0.
+BlueDragon_HitStop:
 	move.w	0xB0(a6),d0	| 02FBF6
 	andi.w	#0x1,d0	| 02FBFA
 	bne.b	loc_02FC04	| 02FBFE
@@ -49070,29 +49084,32 @@ loc_02FBF6:
 loc_02FC04:
 	move.b	d0,0x20(a6)	| 02FC04
 	eori.w	#0x1,0xB0(a6)	| 02FC08
-	bra.w	loc_02F926	| 02FC0E
-loc_02FC12:
+	bra.w	BlueDragon_Draw	| 02FC0E
+| BlueDragon_Recover [C] Blue dragon: hit routine reset; every 3rd hit BlueDragon_After3Hits, else BlueDragon_Think. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_Recover:
 	move.b	0x21(a6),0x20(a6)	| 02FC12
-	move.l	#loc_02FB6E,0xEA(a6)	| 02FC18
+	move.l	#BlueDragon_OnHit,0xEA(a6)	| 02FC18
 	clr.b	0xE8(a6)	| 02FC20
 	clr.b	0x79(a6)	| 02FC24
 	addq.w	#0x1,0xB4(a6)	| 02FC28
 	cmpi.w	#0x3,0xB4(a6)	| 02FC2C
 	bne.b	loc_02FC42	| 02FC32
-	move.l	#loc_02FB0C,(a6)	| 02FC34
+	move.l	#BlueDragon_After3Hits,(a6)	| 02FC34
 	clr.w	0xB4(a6)	| 02FC3A
 loc_02FC3E:
-	bra.w	loc_02F926	| 02FC3E
+	bra.w	BlueDragon_Draw	| 02FC3E
 loc_02FC42:
-	move.l	#loc_02F944,(a6)	| 02FC42
-	bra.w	loc_02F926	| 02FC48
-loc_02FC4C:
+	move.l	#BlueDragon_Think,(a6)	| 02FC42
+	bra.w	BlueDragon_Draw	| 02FC48
+| BlueDragon_IgnoreHit [C] Blue dragon: resumes the saved routine (hit with no damage or flag clear). Forced in MAME 2026-12-20 (blue dragon state, mame_force.lua): Z flag set at $02FB78.
+BlueDragon_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 02FC4C
 	clr.b	0xE8(a6)	| 02FC50
-	move.l	#loc_02FB6E,0xEA(a6)	| 02FC54
+	move.l	#BlueDragon_OnHit,0xEA(a6)	| 02FC54
 	movea.l	(a6),a0	| 02FC5C
 	jmp	(a0)	| 02FC5E
-loc_02FC60:
+| BlueDragon_Pushed [C] Blue dragon: hit with Obj_PackStatus negative, sub-action 2 while the attacker's parent +$F0 is 7. Forced in MAME 2026-12-20 (blue dragon state, mame_force.lua): N flag set at $02FB74.
+BlueDragon_Pushed:
 	movea.l	0xA8(a6),a0	| 02FC60
 	move.w	#0x2,0x74(a6)	| 02FC64
 	move.l	#loc_02FC70,(a6)	| 02FC6A
@@ -49100,11 +49117,12 @@ loc_02FC70:
 	movea.l	0xA8(a6),a0	| 02FC70
 	movea.l	0x94(a0),a0	| 02FC74
 	cmpi.b	#0x7,0xF0(a0)	| 02FC78
-	beq.w	loc_02F926	| 02FC7E
-	move.l	#loc_02FB6E,0xEA(a6)	| 02FC82
+	beq.w	BlueDragon_Draw	| 02FC7E
+	move.l	#BlueDragon_OnHit,0xEA(a6)	| 02FC82
 	clr.b	0xE8(a6)	| 02FC8A
-	bra.w	loc_02FC12	| 02FC8E
-loc_02FC92:
+	bra.w	BlueDragon_Recover	| 02FC8E
+| BlueDragon_Die [C] Blue dragon: spawns Yoshitsune_Rise, releases the scroll lock, sounds $1AE1 and $A30, slides off to the right. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_Die:
 	move.w	#0x3000,d0	| 02FC92
 	lea.l	(Yoshitsune_Rise).l,a0	| 02FC96
 	jsr	(Task_Spawn).w	| 02FC9C
@@ -49119,17 +49137,19 @@ loc_02FCC0:
 	addq.w	#0x4,0x50(a6)	| 02FCC0
 	subq.w	#0x2,0x24(a6)	| 02FCC4
 	cmpi.w	#0x1A4,0x50(a6)	| 02FCC8
-	bls.w	loc_02F926	| 02FCCE
-	move.l	#loc_02FCDE,(a6)	| 02FCD2
+	bls.w	BlueDragon_Draw	| 02FCCE
+	move.l	#BlueDragon_DeathWait,(a6)	| 02FCD2
 	move.w	#0x5A,0xB0(a6)	| 02FCD8
-loc_02FCDE:
+| BlueDragon_DeathWait [C] Blue dragon: 90 frames, then Ending_SetForms. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_DeathWait:
 	subq.w	#0x1,0xB0(a6)	| 02FCDE
 	bmi.b	loc_02FCE6	| 02FCE2
 	rts	| 02FCE4
 loc_02FCE6:
 	move.l	#Ending_SetForms,(a6)	| 02FCE6
 	rts	| 02FCEC
-loc_02FCEE:
+| BlueDragon_Fish [C] Blue dragon's flying fish: code $32 sub-action 6 from the right edge, leaps out after 10-41 frames (sound $1AC5), hangs 30-93 frames, then dives (sub-action 7, sound $1AC8). Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_Fish:
 	move.w	#0x32,0x72(a6)	| 02FCEE
 	move.w	#0x6,0x74(a6)	| 02FCF4
 	move.b	#0x2,0x1E(a6)	| 02FCFA
@@ -49138,7 +49158,7 @@ loc_02FCEE:
 	move.b	#0x1,0xE6(a6)	| 02FD0E
 	move.b	#0x1,0x22(a6)	| 02FD14
 	move.b	#0x10,0xE4(a6)	| 02FD1A
-	move.l	#loc_02FDFC,0xEA(a6)	| 02FD20
+	move.l	#BlueDragon_FishOnHit,0xEA(a6)	| 02FD20
 	jsr	(Rand_Byte).w	| 02FD28
 	andi.w	#0x1F,d0	| 02FD2C
 	subi.w	#0x10,d0	| 02FD30
@@ -49191,22 +49211,25 @@ loc_02FDE8:
 	move.l	0x64(a6),d0	| 02FDF0
 	add.l	d0,0x24(a6)	| 02FDF4
 	bra.w	loc_02FEEE	| 02FDF8
-loc_02FDFC:
+| BlueDragon_FishOnHit [C] BlueDragon_Fish: struck with +$E8 bit 5, it flies off to the right (BlueDragon_FishStruck). Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_FishOnHit:
 	move.b	0xE8(a6),d0	| 02FDFC
 	btst.b	#0x5,d0	| 02FE00
-	bne.b	loc_02FE1A	| 02FE04
+	bne.b	BlueDragon_FishStruck	| 02FE04
 loc_02FE06:
 	move.l	0xEA(a6),(a6)	| 02FE06
 	clr.b	0xE8(a6)	| 02FE0A
-	move.l	#loc_02FDFC,0xEA(a6)	| 02FE0E
+	move.l	#BlueDragon_FishOnHit,0xEA(a6)	| 02FE0E
 	movea.l	(a6),a0	| 02FE16
 	jmp	(a0)	| 02FE18
-loc_02FE1A:
+| BlueDragon_FishStruck [C] BlueDragon_Fish: speed 8 to the right. Forced in MAME 2026-12-20 (blue dragon state, mame_force.lua): +$E8 = $20 written at $02FDFC.
+BlueDragon_FishStruck:
 	move.w	#0x8,0x5C(a6)	| 02FE1A
 	move.w	#0x2,0x64(a6)	| 02FE20
 loc_02FE26:
 	bra.b	loc_02FE06	| 02FE26
-loc_02FE28:
+| BlueDragon_Wave [C] Blue dragon's water wave: code $32 sub-action 3, sound $1AC4, falls from height $90, then sub-actions 4 and 5 (sound $1AC9) and sweeps left; wait from BlueDragon_WaveDelay by DIFFICULTY. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_Wave:
 	move.w	#0x32,0x72(a6)	| 02FE28
 	move.w	#0x3,0x74(a6)	| 02FE2E
 	move.b	#0x2,0x1E(a6)	| 02FE34
@@ -49232,7 +49255,7 @@ loc_02FE90:
 	bpl.b	loc_02FEEE	| 02FE9C
 	clr.w	0x24(a6)	| 02FE9E
 	move.w	#0x4,0x74(a6)	| 02FEA2
-	lea.l	(dat_02FF20,pc),a0	| 02FEA8
+	lea.l	(BlueDragon_WaveDelay,pc),a0	| 02FEA8
 	moveq	#0x0,d0	| 02FEAC
 	move.b	(DIFFICULTY-A5_BASE,a5),d0	| 02FEAE
 	add.w	d0,d0	| 02FEB2
@@ -49264,7 +49287,8 @@ loc_02FF0C:
 	move.l	#loc_02FF0C,0xEA(a6)	| 02FF14
 	movea.l	(a6),a0	| 02FF1C
 	jmp	(a0)	| 02FF1E
-dat_02FF20:
+| BlueDragon_WaveDelay [C] BlueDragon_Wave: wait before the sweep, one word per DIFFICULTY. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+BlueDragon_WaveDelay:
 	dc.b	0x00,0x78,0x00,0x64,0x00,0x50,0x00,0x3C,0x00,0x28,0x00,0x1E,0x00,0x14,0x00,0x0A
 	dc.b	0x30,0x2E,0x00,0x54,0x04,0x40,0x00,0xAC,0x6B,0x24,0x0C,0x40,0x00,0x33,0x6C,0x26
 	dc.b	0x32,0x00,0x20,0x3C,0x00,0x00,0x55,0x55,0x4E,0xB8,0x26,0x8C,0x06,0x00,0x00,0xEE

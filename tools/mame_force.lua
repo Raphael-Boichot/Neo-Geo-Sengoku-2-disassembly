@@ -65,6 +65,7 @@ emu.register_frame_done(function()
     nlog = nlog + 1
     local a = cl[nlog]:match("^BP (%x+)")
     if a and not seen[a] then seen[a] = n; scr:snapshot(string.format("bp_%s_%05d.png", a, n)) end
+    if a and os.getenv("RESAVE") and tonumber(a, 16) == tonumber(os.getenv("RESAVE"):match("^(%x+)"), 16) and not resaved then resaved = true; manager.machine:save(os.getenv("RESAVE"):match(":(%w+)$")) end
   end
   if n >= LAST then
     local f = io.open(OUT .. "/seen.txt", "w")
