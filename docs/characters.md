@@ -65,7 +65,7 @@ not point to a sub-action table (the viewer wraps).
 | `$27` | Giant (26) | muscular barbarian | 3 (`$0216F6`-`$0217E2`), 0 run | ![](characters/27_Giant.png) |
 | `$28` | Dragon castle (owner) | animation frame | - | ![](characters/28_Dragon_castle.png) |
 | `$29` | Dragon castle (owner) | animation frame | - | ![](characters/29_Dragon_castle.png) |
-| `$2A` | General (29) | green-robed sorcerer with a staff | - | ![](characters/2A_General.png) |
+| `$2A` | General (29) | green-robed sorcerer with a staff; first area 4 boss in a single-player game (`General_Start`, 15 hits, spawned by the boss controller `Area4Boss_Start`): walks in, backs off, casts spell sequences (`General_SpellTable`); when beaten he floats to the centre and the controller becomes the Dark Monarch. Also a wave enemy in area 2 (`General_SetDefaultsWave`). Every routine seen in MAME, five forced (2026-12-20) | - | ![](characters/2A_General.png) |
 | `$2B` | Puppet 1 (37) | demon woman on a snake, red | - | ![](characters/2B_Puppet_1.png) |
 | `$2C` | Puppet 2 (49) | demon woman on a snake, blue | - | ![](characters/2C_Puppet_2.png) |
 | `$2D` | - | purple demon face | 1 (`$02F75E`-`$02F75E`), 0 run | ![](characters/2D_Purple_demon_face.png) |

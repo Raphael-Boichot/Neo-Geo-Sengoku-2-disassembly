@@ -18265,7 +18265,7 @@ loc_010C06:
 	jmp	(Task_Kill).w	| 010C14
 loc_010C18:
 	move.w	#0x1500,d0	| 010C18
-	lea.l	(loc_027BAC).l,a0	| 010C1C
+	lea.l	(Area4Boss_Start).l,a0	| 010C1C
 	jsr	(Task_Spawn).w	| 010C22
 	move.w	#0x2F,d0	| 010C26
 	jsr	(Sound_Queue).w	| 010C2A
@@ -41125,15 +41125,17 @@ Yoshitsune_ScenePalette:
 	dc.b	0x66,0x15
 	.ascii	"UBEa$hw"
 	dc.b	0xFF,0xFF
-loc_027BAC:
-	lea.l	(loc_02E194).l,a0	| 027BAC
+| Area4Boss_Start [C] Area 4 boss controller (area event task $010C18): spawns General_Start, then waits. Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged).
+Area4Boss_Start:
+	lea.l	(General_Start).l,a0	| 027BAC
 	move.w	#0x1500,d0	| 027BB2
 	jsr	(Task_Spawn).w	| 027BB6
 	move.l	a6,0x94(a1)	| 027BBA
 	move.l	a1,0x98(a6)	| 027BBE
 	clr.l	0xBC(a6)	| 027BC2
-	move.l	#loc_027BCC,(a6)	| 027BC6
-loc_027BCC:
+	move.l	#Area4Boss_WaitWave,(a6)	| 027BC6
+| Area4Boss_WaitWave [C] Area 4 boss controller: waits for scroll wave $0A, then takes a scroll lock; in a 2-player game (PLAYERS_JOINED = 3) it skips the General and becomes the Dark Monarch at once; else sets +$BC = -1 for General_WaitController. Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged).
+Area4Boss_WaitWave:
 	cmpi.w	#0xA,(SCROLL_WAVE-A5_BASE,a5)	| 027BCC
 	beq.b	loc_027BD6	| 027BD2
 	rts	| 027BD4
@@ -41145,8 +41147,9 @@ loc_027BD6:
 	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 027BEC
 	beq.w	loc_027C26	| 027BF2
 	move.b	#0xFF,0xBC(a6)	| 027BF6
-	move.l	#loc_027C02,(a6)	| 027BFC
-loc_027C02:
+	move.l	#Area4Boss_WaitIntro,(a6)	| 027BFC
+| Area4Boss_WaitIntro [C] Area 4 boss controller: waits for the General to clear +$BC, then sound $2D and +$BC = 1. Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged).
+Area4Boss_WaitIntro:
 	tst.b	0xBC(a6)	| 027C02
 	beq.b	loc_027C0A	| 027C06
 	rts	| 027C08
@@ -41154,8 +41157,9 @@ loc_027C0A:
 	move.w	#0x2D,d0	| 027C0A
 	jsr	(Sound_Queue).w	| 027C0E
 	move.b	#0x1,0xBC(a6)	| 027C12
-	move.l	#loc_027C1E,(a6)	| 027C18
-loc_027C1E:
+	move.l	#Area4Boss_WaitGeneral,(a6)	| 027C18
+| Area4Boss_WaitGeneral [C] Area 4 boss controller: waits until the defeated General sets +$BC negative, then becomes the Dark Monarch ($027C26, code $2F). Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged).
+Area4Boss_WaitGeneral:
 	tst.b	0xBC(a6)	| 027C1E
 	bmi.b	loc_027C26	| 027C22
 	rts	| 027C24
@@ -47212,18 +47216,21 @@ loc_02E030:
 	rts	| 02E032
 dat_02E034:
 	dc.b	0x00,0x02,0xE0,0x38,0x00,0x00,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x00,0xFF,0xFF
+| General_SetDefaultsWave [C] General as a wave enemy (code $2A, EnemySpawnTable entry 94, area 2 enemy script record $044B0C): +$BC = 0 (not the boss), waits for its wave. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C).
+General_SetDefaultsWave:
 	move.w	#0x2A,0x72(a6)	| 02E044
 	move.w	#0x1,0x74(a6)	| 02E04A
 	move.l	#Obj_Draw,0x38(a6)	| 02E050
 	move.b	#0x10,0xE4(a6)	| 02E058
-	move.l	#loc_02E4E0,0xEA(a6)	| 02E05E
+	move.l	#General_OnHit,0xEA(a6)	| 02E05E
 	move.b	#0x8,0xE5(a6)	| 02E066
 	move.b	#0x8,0xE6(a6)	| 02E06C
 	clr.w	0xBC(a6)	| 02E072
 	move.b	#0x1,0xF8(a6)	| 02E076
 	move.l	#loc_034000,0x80(a6)	| 02E07C
-	move.l	#loc_02E08A,(a6)	| 02E084
-loc_02E08A:
+	move.l	#General_WaitWave,(a6)	| 02E084
+| General_WaitWave [C] General (wave): waits until its wave is current, takes a scroll lock, walks in from the screen side. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C).
+General_WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02E08A
 	beq.b	loc_02E092	| 02E08E
 	rts	| 02E090
@@ -47240,44 +47247,49 @@ loc_02E0B0:
 	move.l	d0,0x5C(a6)	| 02E0B4
 	move.l	d1,0x60(a6)	| 02E0B8
 	jsr	(Obj_FaceMoveDirection).w	| 02E0BC
-	move.l	#loc_02E0C6,(a6)	| 02E0C0
-loc_02E0C6:
+	move.l	#General_WalkIn,(a6)	| 02E0C0
+| General_WalkIn [C] General (wave): walks in until on screen. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C).
+General_WalkIn:
 	clr.b	0x79(a6)	| 02E0C6
 	move.l	0x5C(a6),d0	| 02E0CA
 	add.l	d0,0x50(a6)	| 02E0CE
 	jsr	(Obj_ScreenColumn).w	| 02E0D2
 	tst.w	d1	| 02E0D6
-	bne.w	loc_02E2B8	| 02E0D8
-loc_02E0DC:
-	move.l	#loc_02E0EE,0xC(a6)	| 02E0DC
+	bne.w	General_Draw	| 02E0D8
+| General_WaveThink [C] General (wave): gets to the player's depth, then General_WaveChoose. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C).
+General_WaveThink:
+	move.l	#General_WaveChoose,0xC(a6)	| 02E0DC
 	move.w	#0x0,0x74(a6)	| 02E0E4
-	bra.w	loc_02E486	| 02E0EA
-loc_02E0EE:
+	bra.w	General_GetInDepth	| 02E0EA
+| General_WaveChoose [C] General (wave): past $80 px walks closer, within $50 px General_WaveCast, else casts (sub-action 4 or 5). Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C).
+General_WaveChoose:
 	jsr	(Obj_AimAtP1).w	| 02E0EE
 	move.l	a4,0x90(a6)	| 02E0F2
 	cmpi.w	#0x80,0xAE(a6)	| 02E0F6
-	bgt.w	loc_02E320	| 02E0FC
+	bgt.w	General_Approach	| 02E0FC
 	cmpi.w	#0x50,0xAE(a6)	| 02E100
-	bls.w	loc_02E13C	| 02E106
-	move.l	#loc_02E12A,(a6)	| 02E10A
+	bls.w	General_WaveCast	| 02E106
+	move.l	#General_WaveCastWait,(a6)	| 02E10A
 	clr.b	0x79(a6)	| 02E110
 	move.w	#0x5,0x74(a6)	| 02E114
 	jsr	(Rand_Byte).w	| 02E11A
 	cmpi.b	#0xA0,d0	| 02E11E
-	bhi.b	loc_02E12A	| 02E122
+	bhi.b	General_WaveCastWait	| 02E122
 	move.w	#0x4,0x74(a6)	| 02E124
-loc_02E12A:
+| General_WaveCastWait [C] General (wave): waits for the end of the cast. Forced in MAME 2026-12-20 (mame_force.lua): distance +$AE = $60 written at $02E0F6.
+General_WaveCastWait:
 	tst.b	0x79(a6)	| 02E12A
-	bpl.w	loc_02E292	| 02E12E
-	move.l	#loc_02E0DC,(a6)	| 02E132
-	bra.w	loc_02E292	| 02E138
-loc_02E13C:
+	bpl.w	General_DrawHit	| 02E12E
+	move.l	#General_WaveThink,(a6)	| 02E132
+	bra.w	General_DrawHit	| 02E138
+| General_WaveCast [C] General (wave): sub-action 9; then within $50 px General_Retreat, else sub-action 5. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C).
+General_WaveCast:
 	move.w	#0x9,0x74(a6)	| 02E13C
 	clr.b	0x79(a6)	| 02E142
 	move.l	#loc_02E14C,(a6)	| 02E146
 loc_02E14C:
 	tst.b	0x79(a6)	| 02E14C
-	bpl.w	loc_02E292	| 02E150
+	bpl.w	General_DrawHit	| 02E150
 	move.l	#0x30000,0x80(a6)	| 02E154
 	jsr	(Obj_AimAtP1).w	| 02E15C
 	move.l	a4,0x90(a6)	| 02E160
@@ -47286,20 +47298,22 @@ loc_02E14C:
 	clr.b	0x79(a6)	| 02E16E
 	clr.b	0x71(a6)	| 02E172
 	move.w	#0x5,0x74(a6)	| 02E176
-	move.l	#loc_02E182,(a6)	| 02E17C
-loc_02E182:
+	move.l	#General_WaveCast2,(a6)	| 02E17C
+| General_WaveCast2 [C] General (wave): waits for the end of sub-action 5. Forced in MAME 2026-12-20 (mame_force.lua): distance +$AE = $60 written at $02E164.
+General_WaveCast2:
 	tst.b	0x79(a6)	| 02E182
-	bpl.w	loc_02E292	| 02E186
-	move.l	#loc_02E0DC,(a6)	| 02E18A
-	bra.w	loc_02E292	| 02E190
-loc_02E194:
+	bpl.w	General_DrawHit	| 02E186
+	move.l	#General_WaveThink,(a6)	| 02E18A
+	bra.w	General_DrawHit	| 02E190
+| General_Start [C] General, first area 4 boss (single player only): spawned by the boss controller $027BAC (area event task $010C18, enemy-script op 3 index $18 at the end of area 4's script). Code $2A, 15 hits, +$BC = -1 (boss). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_Start:
 	move.w	#0x2A,0x72(a6)	| 02E194
 	move.w	#0x2,0x74(a6)	| 02E19A
 	move.l	#Obj_Draw,0x38(a6)	| 02E1A0
 	move.w	#0xF,0x86(a6)	| 02E1A8
 	move.b	#0xF,0xFA(a6)	| 02E1AE
 	move.b	#0x10,0xE4(a6)	| 02E1B4
-	move.l	#loc_02E4E0,0xEA(a6)	| 02E1BA
+	move.l	#General_OnHit,0xEA(a6)	| 02E1BA
 	move.b	#0x8,0xE5(a6)	| 02E1C2
 	move.b	#0x8,0xE6(a6)	| 02E1C8
 	move.w	#0xFFFF,0xBC(a6)	| 02E1CE
@@ -47311,25 +47325,27 @@ loc_02E194:
 	move.w	d0,0x54(a6)	| 02E1E8
 	movea.l	0x94(a6),a0	| 02E1EC
 	move.b	#0x1,0x22(a6)	| 02E1F0
-	move.l	#loc_02E1FC,(a6)	| 02E1F6
-loc_02E1FC:
+	move.l	#General_WaitController,(a6)	| 02E1F6
+| General_WaitController [C] General: waits for the controller's +$BC to turn negative (scroll wave $0A), then fix blocks $21 and $22, music $8D, 180 frames (150 PAL). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_WaitController:
 	movea.l	0x94(a6),a0	| 02E1FC
 	tst.b	0xBC(a0)	| 02E200
-	bpl.w	loc_02E2B8	| 02E204
+	bpl.w	General_Draw	| 02E204
 	moveq	#0x21,d0	| 02E208
 	jsr	(Fix_DrawRegionBlock).w	| 02E20A
 	moveq	#0x22,d0	| 02E20E
 	jsr	(Fix_DrawRegionBlock).w	| 02E210
 	move.w	#0x8D,d0	| 02E214
 	jsr	(Sound_Queue).w	| 02E218
-	move.l	#loc_02E234,(a6)	| 02E21C
+	move.l	#General_IntroPose,(a6)	| 02E21C
 	move.w	#0xB4,0xB0(a6)	| 02E222
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 02E228
-	beq.b	loc_02E234	| 02E22C
+	beq.b	General_IntroPose	| 02E22C
 	move.w	#0x96,0xB0(a6)	| 02E22E
-loc_02E234:
+| General_IntroPose [C] General: sub-action 3, then clears the controller's +$BC (the controller plays sound $2D). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_IntroPose:
 	subq.w	#0x1,0xB0(a6)	| 02E234
-	bne.w	loc_02E2B8	| 02E238
+	bne.w	General_Draw	| 02E238
 	move.w	#0x7016,d2	| 02E23C
 	moveq	#0x27,d0	| 02E240
 	moveq	#0x4,d1	| 02E242
@@ -47340,19 +47356,21 @@ loc_02E234:
 	clr.b	0x79(a6)	| 02E258
 loc_02E25C:
 	tst.b	0x79(a6)	| 02E25C
-	bpl.w	loc_02E2B8	| 02E260
+	bpl.w	General_Draw	| 02E260
 	movea.l	0x94(a6),a0	| 02E264
 	clr.b	0xBC(a0)	| 02E268
 	move.w	#0x0,0x74(a6)	| 02E26C
-	move.l	#loc_02E278,(a6)	| 02E272
-loc_02E278:
+	move.l	#General_WaitStart,(a6)	| 02E272
+| General_WaitStart [C] General: waits until the controller's +$BC is set, then General_Think. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_WaitStart:
 	movea.l	0x94(a6),a0	| 02E278
 	tst.b	0xBC(a0)	| 02E27C
-	beq.w	loc_02E2B8	| 02E280
+	beq.w	General_Draw	| 02E280
 	clr.w	(ram_1001CC-A5_BASE,a5)	| 02E284
-	move.l	#loc_02E2D6,(a6)	| 02E288
-	bra.w	loc_02E2B8	| 02E28E
-loc_02E292:
+	move.l	#General_Think,(a6)	| 02E288
+	bra.w	General_Draw	| 02E28E
+| General_DrawHit [C] General: draw and add to both collision lists. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_DrawHit:
 	jsr	(Anim_SetAction).w	| 02E292
 	jsr	(Obj_SetShrink).w	| 02E296
 	jsr	(Anim_FrameOfAction).w	| 02E29A
@@ -47362,7 +47380,8 @@ loc_02E292:
 	jsr	(Collide_AddToListB).w	| 02E2AC
 	jsr	(Collide_AddToListA).w	| 02E2B0
 	jmp	(DrawList_Add).w	| 02E2B4
-loc_02E2B8:
+| General_Draw [C] General: draw without collision. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_Draw:
 	jsr	(Anim_SetAction).w	| 02E2B8
 loc_02E2BC:
 	jsr	(Obj_SetShrink).w	| 02E2BC
@@ -47372,26 +47391,29 @@ loc_02E2C0:
 	jsr	(Obj_UpdateScreenPos).w	| 02E2C8
 	move.w	0x54(a6),0xA(a6)	| 02E2CC
 	jmp	(DrawList_Add).w	| 02E2D2
-loc_02E2D6:
-	move.l	#loc_02E2E8,0xC(a6)	| 02E2D6
+| General_Think [C] General: gets to the player's depth, then General_Choose. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_Think:
+	move.l	#General_Choose,0xC(a6)	| 02E2D6
 	move.w	#0x0,0x74(a6)	| 02E2DE
-	bra.w	loc_02E486	| 02E2E4
-loc_02E2E8:
+	bra.w	General_GetInDepth	| 02E2E4
+| General_Choose [C] General: past $78 px walks closer (General_Approach), within $32 px General_Retreat, else a random spell sequence from General_SpellTable. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_Choose:
 	jsr	(Obj_AimAtP1).w	| 02E2E8
 	move.l	a4,0x90(a6)	| 02E2EC
 	cmpi.w	#0x78,0xAE(a6)	| 02E2F0
-	bgt.w	loc_02E320	| 02E2F6
+	bgt.w	General_Approach	| 02E2F6
 	cmpi.w	#0x32,0xAE(a6)	| 02E2FA
-	bls.w	loc_02E34A	| 02E300
+	bls.w	General_Retreat	| 02E300
 	jsr	(Rand_Byte).w	| 02E304
 	andi.w	#0x3,d0	| 02E308
 	add.w	d0,d0	| 02E30C
 	add.w	d0,d0	| 02E30E
-	lea.l	(dat_02E45E,pc),a0	| 02E310
+	lea.l	(General_SpellTable,pc),a0	| 02E310
 	movea.l	(a0,d0.w),a0	| 02E314
 	move.l	a0,0x40(a6)	| 02E318
-	bra.w	loc_02E414	| 02E31C
-loc_02E320:
+	bra.w	General_Spell	| 02E31C
+| General_Approach [C] General: walks at speed 2 toward the player. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_Approach:
 	move.l	#0x20000,0x80(a6)	| 02E320
 	move.w	0xAC(a6),0x84(a6)	| 02E328
 	jsr	(Obj_SnapDirectionH).w	| 02E32E
@@ -47400,8 +47422,9 @@ loc_02E320:
 	add.l	d1,0x54(a6)	| 02E33A
 	jsr	(Obj_FaceTarget).w	| 02E33E
 	jsr	(Obj_ClampYToCamera).w	| 02E342
-	bra.w	loc_02E292	| 02E346
-loc_02E34A:
+	bra.w	General_DrawHit	| 02E346
+| General_Retreat [C] General: sub-action 9 (or 4, by Rand_Byte + DIFFICULTY) while backing off, then runs away 32 frames toward the centre (sub-action 1). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_Retreat:
 	clr.b	0x79(a6)	| 02E34A
 	move.w	#0x9,0x74(a6)	| 02E34E
 	move.l	#loc_02E372,(a6)	| 02E354
@@ -47425,7 +47448,7 @@ loc_02E398:
 	move.l	0x5C(a6),d0	| 02E3A0
 	sub.l	d0,0x50(a6)	| 02E3A4
 	tst.b	0x79(a6)	| 02E3A8
-	bpl.w	loc_02E292	| 02E3AC
+	bpl.w	General_DrawHit	| 02E3AC
 	move.l	#0x40000,0x80(a6)	| 02E3B0
 loc_02E3B8:
 	move.w	0xAC(a6),0x84(a6)	| 02E3B8
@@ -47435,22 +47458,24 @@ loc_02E3B8:
 	jsr	(Obj_SpeedVector).w	| 02E3CC
 	move.l	d0,0x5C(a6)	| 02E3D0
 	move.w	#0x20,0xB0(a6)	| 02E3D4
-	move.l	#loc_02E3E6,(a6)	| 02E3DA
+	move.l	#General_RetreatRun,(a6)	| 02E3DA
 	move.w	#0x1,0x74(a6)	| 02E3E0
-loc_02E3E6:
+| General_RetreatRun [C] General: the run of General_Retreat; the boss returns to General_Think, the wave one to General_WaveThink. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_RetreatRun:
 	move.l	0x5C(a6),d0	| 02E3E6
 	add.l	d0,0x50(a6)	| 02E3EA
 	jsr	(Obj_FaceTarget).w	| 02E3EE
 	subq.w	#0x1,0xB0(a6)	| 02E3F2
-	bne.w	loc_02E292	| 02E3F6
+	bne.w	General_DrawHit	| 02E3F6
 	tst.w	0xBC(a6)	| 02E3FA
 	bmi.b	loc_02E40A	| 02E3FE
-	move.l	#loc_02E0DC,(a6)	| 02E400
-	bra.w	loc_02E292	| 02E406
+	move.l	#General_WaveThink,(a6)	| 02E400
+	bra.w	General_DrawHit	| 02E406
 loc_02E40A:
-	move.l	#loc_02E2D6,(a6)	| 02E40A
-	bra.w	loc_02E292	| 02E410
-loc_02E414:
+	move.l	#General_Think,(a6)	| 02E40A
+	bra.w	General_DrawHit	| 02E410
+| General_Spell [C] General: plays the next sub-action of the spell sequence (+$40) until a negative word. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_Spell:
 	movea.l	0x40(a6),a0	| 02E414
 	move.w	(a0)+,d0	| 02E418
 	bmi.w	loc_02E454	| 02E41A
@@ -47467,16 +47492,18 @@ loc_02E430:
 loc_02E444:
 	add.l	d0,0x50(a6)	| 02E444
 	tst.b	0x79(a6)	| 02E448
-	bpl.w	loc_02E292	| 02E44C
-	bra.w	loc_02E414	| 02E450
+	bpl.w	General_DrawHit	| 02E44C
+	bra.w	General_Spell	| 02E450
 loc_02E454:
-	move.l	#loc_02E2D6,(a6)	| 02E454
-	bra.w	loc_02E292	| 02E45A
-dat_02E45E:
+	move.l	#General_Think,(a6)	| 02E454
+	bra.w	General_DrawHit	| 02E45A
+| General_SpellTable [C] General: 4 pointers to sub-action sequences ending with -1. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_SpellTable:
 	dc.b	0x00,0x02,0xE4,0x6E,0x00,0x02,0xE4,0x76,0x00,0x02,0xE4,0x7E,0x00,0x02,0xE4,0x6E
 	dc.b	0x00,0x05,0x00,0x06,0x00,0x04,0xFF,0xFF,0x00,0x04,0x00,0x06,0x00,0x04,0xFF,0xFF
 	dc.b	0x00,0x06,0x00,0x05,0x00,0x06,0xFF,0xFF
-loc_02E486:
+| General_GetInDepth [C] General: moves up or down (sub-action 1) to the player's depth, then the next step (+$0C). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_GetInDepth:
 	move.l	#loc_02E494,(a6)	| 02E486
 	move.l	#loc_018000,0x80(a6)	| 02E48C
 loc_02E494:
@@ -47501,21 +47528,22 @@ loc_02E4B0:
 	bne.b	loc_02E4DC	| 02E4D6
 	sub.w	d0,0x50(a6)	| 02E4D8
 loc_02E4DC:
-	bra.w	loc_02E292	| 02E4DC
-loc_02E4E0:
+	bra.w	General_DrawHit	| 02E4DC
+| General_OnHit [C] General hit routine (+$EA): Obj_PackStatus picks General_IgnoreHit, General_Pushed, General_Blocked or a damaging hit (sub-action 7 or 8, sound $1C). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_OnHit:
 	tst.b	0xE8(a6)	| 02E4E0
-	bpl.w	loc_02E61A	| 02E4E4
+	bpl.w	General_IgnoreHit	| 02E4E4
 	jsr	(Obj_PackStatus).w	| 02E4E8
 	move.w	d0,ccr	| 02E4EC
-	bmi.w	loc_02E692	| 02E4EE
-	beq.w	loc_02E62E	| 02E4F2
-	move.l	#loc_02E4E0,0xEA(a6)	| 02E4F6
+	bmi.w	General_Pushed	| 02E4EE
+	beq.w	General_Blocked	| 02E4F2
+	move.l	#General_OnHit,0xEA(a6)	| 02E4F6
 	move.w	#0x7,d1	| 02E4FE
 	move.w	d0,ccr	| 02E502
 	bvc.b	loc_02E50A	| 02E504
 	move.w	#0x8,d1	| 02E506
 loc_02E50A:
-	move.l	#loc_02E546,(a6)	| 02E50A
+	move.l	#General_Hit,(a6)	| 02E50A
 	move.w	d1,0x74(a6)	| 02E510
 	move.w	#0x1C,d0	| 02E514
 	jsr	(Sound_PlayPanned).w	| 02E518
@@ -47531,17 +47559,18 @@ loc_02E53A:
 	move.b	d0,0x22(a6)	| 02E53E
 	movea.l	(a6),a0	| 02E542
 	jmp	(a0)	| 02E544
-loc_02E546:
+| General_Hit [C] General: damaging hit, pushed back 25 frames, one hit less; General_Die at 0. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_Hit:
 	move.w	#0x19,0xB0(a6)	| 02E546
 	clr.l	0x64(a6)	| 02E54C
 	move.l	#loc_02E562,(a6)	| 02E550
 	subq.w	#0x1,0x86(a6)	| 02E556
-	beq.w	loc_02E70A	| 02E55A
-	bmi.w	loc_02E70A	| 02E55E
+	beq.w	General_Die	| 02E55A
+	bmi.w	General_Die	| 02E55E
 loc_02E562:
 	movea.l	0xA8(a6),a0	| 02E562
 	tst.b	0x7B(a0)	| 02E566
-	bmi.w	loc_02E5B4	| 02E56A
+	bmi.w	General_HitStop	| 02E56A
 	move.l	#loc_02E574,(a6)	| 02E56E
 loc_02E574:
 	move.l	0x5C(a6),d0	| 02E574
@@ -47556,12 +47585,13 @@ loc_02E574:
 loc_02E596:
 	move.b	d0,0x20(a6)	| 02E596
 	subq.w	#0x1,0xB0(a6)	| 02E59A
-	bne.w	loc_02E2B8	| 02E59E
+	bne.w	General_Draw	| 02E59E
 	move.b	0x21(a6),0x20(a6)	| 02E5A2
 	tst.w	0x86(a6)	| 02E5A8
-	beq.w	loc_02E70A	| 02E5AC
-	bra.w	loc_02E5D0	| 02E5B0
-loc_02E5B4:
+	beq.w	General_Die	| 02E5AC
+	bra.w	General_Recover	| 02E5B0
+| General_HitStop [C] General: blinks while the attacker's +$7B is negative (hit stop). Forced in MAME 2026-12-20 (mame_force.lua): N flag set at $02E56A.
+General_HitStop:
 	move.w	0xB0(a6),d0	| 02E5B4
 	andi.w	#0x1,d0	| 02E5B8
 	bne.b	loc_02E5C2	| 02E5BC
@@ -47569,10 +47599,11 @@ loc_02E5B4:
 loc_02E5C2:
 	move.b	d0,0x20(a6)	| 02E5C2
 	eori.w	#0x1,0xB0(a6)	| 02E5C6
-	bra.w	loc_02E2B8	| 02E5CC
-loc_02E5D0:
+	bra.w	General_Draw	| 02E5CC
+| General_Recover [C] General: after a hit, the wave one goes back to General_WaveThink, the boss to General_Think or General_Retreat. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_Recover:
 	move.b	0x21(a6),0x20(a6)	| 02E5D0
-	move.l	#loc_02E4E0,0xEA(a6)	| 02E5D6
+	move.l	#General_OnHit,0xEA(a6)	| 02E5D6
 	clr.b	0xE8(a6)	| 02E5DE
 	clr.b	0x79(a6)	| 02E5E2
 	move.w	#0x0,0x74(a6)	| 02E5E6
@@ -47581,21 +47612,23 @@ loc_02E5D0:
 	movea.l	0xA8(a6),a0	| 02E5F2
 	tst.l	0x94(a0)	| 02E5F6
 	beq.b	loc_02E606	| 02E5FA
-	move.l	#loc_02E2D6,(a6)	| 02E5FC
-	bra.w	loc_02E2B8	| 02E602
+	move.l	#General_Think,(a6)	| 02E5FC
+	bra.w	General_Draw	| 02E602
 loc_02E606:
-	move.l	#loc_02E34A,(a6)	| 02E606
-	bra.w	loc_02E2B8	| 02E60C
+	move.l	#General_Retreat,(a6)	| 02E606
+	bra.w	General_Draw	| 02E60C
 loc_02E610:
-	move.l	#loc_02E0DC,(a6)	| 02E610
-	bra.w	loc_02E2B8	| 02E616
-loc_02E61A:
+	move.l	#General_WaveThink,(a6)	| 02E610
+	bra.w	General_Draw	| 02E616
+| General_IgnoreHit [C] General: hit flag clear, resumes the saved routine. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 02E61A
 	clr.b	0xE8(a6)	| 02E61E
-	move.l	#loc_02E4E0,0xEA(a6)	| 02E622
+	move.l	#General_OnHit,0xEA(a6)	| 02E622
 	movea.l	(a6),a0	| 02E62A
 	jmp	(a0)	| 02E62C
-loc_02E62E:
+| General_Blocked [C] General: hit with no damage (Obj_PackStatus 0), pushed back, then resumes. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_Blocked:
 	move.l	#loc_02E658,(a6)	| 02E62E
 	clr.b	0x71(a6)	| 02E634
 	jsr	(Anim_SetAction).w	| 02E638
@@ -47614,14 +47647,15 @@ loc_02E658:
 	add.l	0x50(a6),d0	| 02E668
 	move.l	d0,0x50(a6)	| 02E66C
 	tst.b	0x7A(a6)	| 02E670
-	bne.w	loc_02E2B8	| 02E674
+	bne.w	General_Draw	| 02E674
 	clr.b	0xE8(a6)	| 02E678
 	ori.b	#0x80,0x79(a6)	| 02E67C
 	move.l	0xEA(a6),(a6)	| 02E682
-	move.l	#loc_02E4E0,0xEA(a6)	| 02E686
+	move.l	#General_OnHit,0xEA(a6)	| 02E686
 	movea.l	(a6),a0	| 02E68E
 	jmp	(a0)	| 02E690
-loc_02E692:
+| General_Pushed [C] General: hit with Obj_PackStatus negative, pushed along to the screen edge, waits while the attacker's parent +$F0 is 7. Forced in MAME 2026-12-20 (mame_force.lua): N flag set at $02E4EE.
+General_Pushed:
 	movea.l	0xA8(a6),a0	| 02E692
 	move.l	#0x2000,0x60(a6)	| 02E696
 	btst.b	#0x0,0x22(a0)	| 02E69E
@@ -47640,22 +47674,23 @@ loc_02E6C6:
 	add.l	d0,0x50(a6)	| 02E6D2
 	jsr	(Obj_ScreenColumn).w	| 02E6D6
 	cmpi.b	#0x0,d1	| 02E6DA
-	beq.w	loc_02E2B8	| 02E6DE
+	beq.w	General_Draw	| 02E6DE
 	move.l	#loc_02E6E8,(a6)	| 02E6E2
 loc_02E6E8:
 	movea.l	0xA8(a6),a0	| 02E6E8
 	movea.l	0x94(a0),a0	| 02E6EC
 	cmpi.b	#0x7,0xF0(a0)	| 02E6F0
-	beq.w	loc_02E2B8	| 02E6F6
-	move.l	#loc_02E4E0,0xEA(a6)	| 02E6FA
+	beq.w	General_Draw	| 02E6F6
+	move.l	#General_OnHit,0xEA(a6)	| 02E6FA
 	clr.b	0xE8(a6)	| 02E702
-	bra.w	loc_02E5D0	| 02E706
-loc_02E70A:
+	bra.w	General_Recover	| 02E706
+| General_Die [C] General at 0 hits: releases the scroll lock; the wave one walks off (General_WalkOff); the boss falls (sound $1E, sub-actions $0B-$0D, sound $46), then General_FloatToCentre. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_Die:
 	clr.b	0x79(a6)	| 02E70A
 	clr.b	0x20(a6)	| 02E70E
 	jsr	(Obj_ReleaseScrollLock).w	| 02E712
 	tst.w	0xBC(a6)	| 02E716
-	beq.w	loc_02E858	| 02E71A
+	beq.w	General_WalkOff	| 02E71A
 	move.w	#0x1E,d0	| 02E71E
 	jsr	(Sound_PlayPanned).w	| 02E722
 	move.w	#0xB,0x74(a6)	| 02E726
@@ -47665,7 +47700,7 @@ loc_02E70A:
 	move.l	#loc_02E73C,(a6)	| 02E736
 loc_02E73C:
 	tst.b	0x79(a6)	| 02E73C
-	bpl.w	loc_02E2B8	| 02E740
+	bpl.w	General_Draw	| 02E740
 	move.w	#0x3,0x64(a6)	| 02E744
 	move.l	#0x2000,0x6A(a6)	| 02E74A
 	move.w	#0xC,0x74(a6)	| 02E752
@@ -47674,7 +47709,7 @@ loc_02E75E:
 	move.l	0x5C(a6),d0	| 02E75E
 	add.l	d0,0x50(a6)	| 02E762
 	jsr	(Obj_ApplyGravity).w	| 02E766
-	bne.w	loc_02E2B8	| 02E76A
+	bne.w	General_Draw	| 02E76A
 	move.w	#0x46,d0	| 02E76E
 	jsr	(Sound_PlayPanned).w	| 02E772
 	move.w	#0xD,0x74(a6)	| 02E776
@@ -47683,11 +47718,12 @@ loc_02E75E:
 	move.l	#loc_02E78E,(a6)	| 02E788
 loc_02E78E:
 	tst.b	0x79(a6)	| 02E78E
-	bpl.w	loc_02E2B8	| 02E792
+	bpl.w	General_Draw	| 02E792
 	move.w	#0xA,0x74(a6)	| 02E796
 	clr.w	0xB0(a6)	| 02E79C
-	move.l	#loc_02E7A6,(a6)	| 02E7A0
-loc_02E7A6:
+	move.l	#General_FloatToCentre,(a6)	| 02E7A0
+| General_FloatToCentre [C] General: floats to the screen centre (sub-action $0A, sound $185A every 120 frames), sets the controller's +$BC to -1 (the controller becomes the Dark Monarch). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_FloatToCentre:
 	move.l	0x50(a6),d0	| 02E7A6
 	move.l	0x54(a6),d1	| 02E7AA
 	move.w	(CAMERA_X-A5_BASE,a5),d2	| 02E7AE
@@ -47706,13 +47742,14 @@ loc_02E7A6:
 	add.l	d0,0x50(a6)	| 02E7DC
 	add.l	d1,0x54(a6)	| 02E7E0
 	jsr	(Obj_FaceMoveDirection).w	| 02E7E4
-	bsr.w	sub_02E88A	| 02E7E8
+	bsr.w	General_HumSound	| 02E7E8
 	cmpi.w	#0x8,0xAE(a6)	| 02E7EC
-	bgt.w	loc_02E2B8	| 02E7F2
+	bgt.w	General_Draw	| 02E7F2
 	movea.l	0x94(a6),a0	| 02E7F6
 	move.b	#0xFF,0xBC(a0)	| 02E7FA
-	move.l	#loc_02E806,(a6)	| 02E800
-loc_02E806:
+	move.l	#General_WaitMonarch,(a6)	| 02E800
+| General_WaitMonarch [C] General: waits until the Dark Monarch clears the controller's +$BC, then spawns $02F082 (code $2B), fades out and sets +$BC to -1 again. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_WaitMonarch:
 	movea.l	0x94(a6),a0	| 02E806
 	tst.b	0xBC(a0)	| 02E80A
 	bmi.w	loc_02E2BC	| 02E80E
@@ -47733,7 +47770,8 @@ loc_02E83C:
 	movea.l	0x94(a6),a0	| 02E84A
 	move.b	#0xFF,0xBC(a0)	| 02E84E
 	jmp	(Task_Kill).w	| 02E854
-loc_02E858:
+| General_WalkOff [C] General (wave) at 0 hits: walks off to the right, then Task_Kill. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C).
+General_WalkOff:
 	move.w	#0x1,0x74(a6)	| 02E858
 	move.b	#0x1,0x22(a6)	| 02E85E
 	move.l	#0x20000,0x5C(a6)	| 02E864
@@ -47743,9 +47781,10 @@ loc_02E872:
 	add.l	d0,0x50(a6)	| 02E876
 	jsr	(Obj_ScreenColumn).w	| 02E87A
 	cmpi.w	#0x2,d0	| 02E87E
-	bne.w	loc_02E2B8	| 02E882
+	bne.w	General_Draw	| 02E882
 	jmp	(Task_Kill).w	| 02E886
-sub_02E88A:
+| General_HumSound [C] General: sound $185A every 120 frames (100 PAL). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
+General_HumSound:
 	subq.w	#0x1,0xB0(a6)	| 02E88A
 	bmi.b	loc_02E892	| 02E88E
 	rts	| 02E890
@@ -47754,9 +47793,10 @@ loc_02E892:
 	jsr	(Sound_Queue).w	| 02E896
 	move.w	#0x78,0xB0(a6)	| 02E89A
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 02E8A0
-	bne.b	loc_02E8A8	| 02E8A4
+	bne.b	General_HumSoundPAL	| 02E8A4
 	rts	| 02E8A6
-loc_02E8A8:
+| General_HumSoundPAL [C] General_HumSound: the PAL delay. Forced in MAME 2026-12-20 (mame_force.lua): Z flag cleared at $02E8A4 (PAL_TIMING).
+General_HumSoundPAL:
 	move.w	#0x64,0xB0(a6)	| 02E8A8
 	rts	| 02E8AE
 loc_02E8B0:
