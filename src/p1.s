@@ -41145,7 +41145,7 @@ loc_027BD6:
 	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 027BE2
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 027BE8
 	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 027BEC
-	beq.w	Area4Boss_MonarchArrive	| 027BF2
+	beq.w	Area4Boss_HeadArrive	| 027BF2
 	move.b	#0xFF,0xBC(a6)	| 027BF6
 	move.l	#Area4Boss_WaitIntro,(a6)	| 027BFC
 | Area4Boss_WaitIntro [C] Area 4 boss controller: waits for the General to clear +$BC, then sound $2D and +$BC = 1. Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged).
@@ -41161,10 +41161,10 @@ loc_027C0A:
 | Area4Boss_WaitGeneral [C] Area 4 boss controller: waits until the defeated General sets +$BC negative, then becomes the Dark Monarch ($027C26, code $2F). Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged).
 Area4Boss_WaitGeneral:
 	tst.b	0xBC(a6)	| 027C1E
-	bmi.b	Area4Boss_MonarchArrive	| 027C22
+	bmi.b	Area4Boss_HeadArrive	| 027C22
 	rts	| 027C24
-| Area4Boss_MonarchArrive [C] Area 4 boss controller turned into the Dark Monarch's horse (code $2F sub-action $0D) at camera X+$190: spawns Monarch_Start as its rider. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
-Area4Boss_MonarchArrive:
+| Area4Boss_HeadArrive [C] Area 4 boss controller turned into the giant head of the final boss (code $2F sub-action $0D) at camera X+$190: spawns Monarch_Start standing on it. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
+Area4Boss_HeadArrive:
 	move.w	#0x2F,0x72(a6)	| 027C26
 	move.w	#0xD,0x74(a6)	| 027C2C
 	move.l	#Obj_Draw,0x38(a6)	| 027C32
@@ -41182,28 +41182,28 @@ Area4Boss_MonarchArrive:
 	move.l	a6,0x94(a1)	| 027C6C
 	move.l	a1,0x9C(a6)	| 027C70
 	clr.b	0xBD(a6)	| 027C74
-	move.l	#Area4Boss_HorseIn,(a6)	| 027C78
+	move.l	#Area4Boss_HeadSlideIn,(a6)	| 027C78
 	move.w	#0xA0,0xB0(a6)	| 027C7E
-| Area4Boss_HorseIn [C] Horse: walks left 160 frames; in a 2-player game then sets +$BC = -1 to start the General (Area4Boss_Wait2P). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
-Area4Boss_HorseIn:
+| Area4Boss_HeadSlideIn [C] Giant head: slides in from the right for 160 frames; in a 2-player game then sets +$BC = -1 to start the General (Area4Boss_Wait2P). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
+Area4Boss_HeadSlideIn:
 	bsr.w	sub_027E50	| 027C84
 	subq.w	#0x1,0x50(a6)	| 027C88
 	subq.w	#0x1,0xB0(a6)	| 027C8C
 	bne.w	loc_027E30	| 027C90
 	tst.b	0xBC(a6)	| 027C94
-	bmi.b	Area4Boss_Dismount	| 027C98
+	bmi.b	Area4Boss_SignalMonarch	| 027C98
 	move.b	#0xFF,0xBC(a6)	| 027C9A
 	move.l	#Area4Boss_Wait2P,(a6)	| 027CA0
-| Area4Boss_Wait2P [C] Horse (2-player game): waits for the General's intro to clear +$BC. Forced in MAME 2026-12-20 (mame_force.lua): N flag cleared at $027C98.
+| Area4Boss_Wait2P [C] Giant head (2-player game): waits for the General's intro to clear +$BC. Forced in MAME 2026-12-20 (mame_force.lua): N flag cleared at $027C98.
 Area4Boss_Wait2P:
 	tst.b	0xBC(a6)	| 027CA6
 	bne.w	loc_027E30	| 027CAA
-| Area4Boss_Dismount [C] Horse: sets +$BD = -1, which makes the rider jump off. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
-Area4Boss_Dismount:
+| Area4Boss_SignalMonarch [C] Giant head: sets +$BD = -1, which starts the Dark Monarch's intro (Monarch_Intro). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
+Area4Boss_SignalMonarch:
 	move.b	#0xFF,0xBD(a6)	| 027CAE
-	move.l	#Area4Boss_WaitRider,(a6)	| 027CB4
-| Area4Boss_WaitRider [C] Horse: waits for the Dark Monarch to clear +$BD, then +$BD = 1 (2-player: sound $2D, +$BC = 1). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
-Area4Boss_WaitRider:
+	move.l	#Area4Boss_WaitMonarch,(a6)	| 027CB4
+| Area4Boss_WaitMonarch [C] Giant head: waits for the Dark Monarch to clear +$BD, then +$BD = 1 (2-player: sound $2D, +$BC = 1). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
+Area4Boss_WaitMonarch:
 	tst.b	0xBD(a6)	| 027CBA
 	bne.w	loc_027E30	| 027CBE
 	move.b	#0x1,0xBD(a6)	| 027CC2
@@ -41213,10 +41213,10 @@ Area4Boss_WaitRider:
 	jsr	(Sound_Queue).w	| 027CD2
 	move.b	#0x1,0xBC(a6)	| 027CD6
 loc_027CDC:
-	move.l	#Area4Boss_HorseOut,(a6)	| 027CDC
+	move.l	#Area4Boss_HeadSlideOut,(a6)	| 027CDC
 	move.w	#0x50,0xB0(a6)	| 027CE2
-| Area4Boss_HorseOut [C] Horse: walks right 80 frames. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
-Area4Boss_HorseOut:
+| Area4Boss_HeadSlideOut [C] Giant head: slides back off to the right for 80 frames, leaving the Dark Monarch on the ground. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
+Area4Boss_HeadSlideOut:
 	bsr.w	sub_027E50	| 027CE8
 	addq.w	#0x2,0x50(a6)	| 027CEC
 	subq.w	#0x1,0xB0(a6)	| 027CF0
@@ -47808,7 +47808,7 @@ loc_02E892:
 General_HumSoundPAL:
 	move.w	#0x64,0xB0(a6)	| 02E8A8
 	rts	| 02E8AE
-| Monarch_Start [C] Dark Monarch: code $2F, sub-action 9 (riding), 15 hits; rides on the horse (Area4Boss_MonarchArrive). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
+| Monarch_Start [C] Dark Monarch: code $2F, sub-action 9 (in a red cloak), 15 hits; stands on the giant head (Area4Boss_HeadArrive). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
 Monarch_Start:
 	move.w	#0x2F,0x72(a6)	| 02E8B0
 	move.w	#0x9,0x74(a6)	| 02E8B6
@@ -47822,18 +47822,18 @@ Monarch_Start:
 	move.l	#0x1800,0x80(a6)	| 02E8EA
 	move.b	#0x10,0xE4(a6)	| 02E8F2
 	move.b	#0x1,0x22(a6)	| 02E8F8
-	move.l	#Monarch_Ride,(a6)	| 02E8FE
-| Monarch_Ride [C] Dark Monarch: follows the horse until it sets +$BD. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
-Monarch_Ride:
+	move.l	#Monarch_RideHead,(a6)	| 02E8FE
+| Monarch_RideHead [C] Dark Monarch: follows the giant head until it sets +$BD. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
+Monarch_RideHead:
 	movea.l	0x94(a6),a0	| 02E904
 	tst.b	0xBD(a0)	| 02E908
-	bne.b	Monarch_JumpOff	| 02E90C
+	bne.b	Monarch_Intro	| 02E90C
 	move.l	0x50(a0),0x50(a6)	| 02E90E
 	move.l	0x54(a0),0x54(a6)	| 02E914
 	subq.w	#0x1,0x54(a6)	| 02E91A
 	bra.w	Monarch_Draw	| 02E91E
-| Monarch_JumpOff [C] Dark Monarch: sub-action $0A, then jumps off (sub-action $0B), fix block $25, sound $F4, 100 frames (83 PAL). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
-Monarch_JumpOff:
+| Monarch_Intro [C] Dark Monarch: sub-action $0A, then sub-action $0B, fix block $25 (text DON'T STAND IN MY WAY!), sound $F4, 100 frames (83 PAL). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
+Monarch_Intro:
 	move.w	#0xA,0x74(a6)	| 02E922
 	move.b	#0xFF,0xBD(a6)	| 02E928
 	clr.b	0x79(a6)	| 02E92E
@@ -47849,16 +47849,16 @@ loc_02E938:
 	jsr	(Fix_DrawRegionBlock).w	| 02E958
 	move.w	#0xF4,d0	| 02E95C
 	jsr	(Sound_Queue).w	| 02E960
-	move.l	#Monarch_SpawnDust,(a6)	| 02E964
+	move.l	#Monarch_ThrowCloak,(a6)	| 02E964
 	move.w	#0x64,0xB0(a6)	| 02E96A
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 02E970
-	beq.b	Monarch_SpawnDust	| 02E974
+	beq.b	Monarch_ThrowCloak	| 02E974
 	move.w	#0x53,0xB0(a6)	| 02E976
-| Monarch_SpawnDust [C] Dark Monarch: at animation flag bit 3 spawns Monarch_Dust. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
-Monarch_SpawnDust:
+| Monarch_ThrowCloak [C] Dark Monarch: at animation flag bit 3 throws off his cloak (Monarch_Cloak). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
+Monarch_ThrowCloak:
 	btst.b	#0x3,0x79(a6)	| 02E97C
 	beq.w	Monarch_Draw	| 02E982
-	lea.l	(Monarch_Dust,pc),a0	| 02E986
+	lea.l	(Monarch_Cloak,pc),a0	| 02E986
 	move.w	#0x1500,d0	| 02E98A
 	jsr	(Task_Spawn).w	| 02E98E
 	move.l	a6,0x94(a1)	| 02E992
@@ -47868,7 +47868,7 @@ loc_02E99C:
 	bpl.w	Monarch_Draw	| 02E9A0
 	move.w	#0x0,0x74(a6)	| 02E9A4
 	move.l	#Monarch_IntroEnd,(a6)	| 02E9AA
-| Monarch_IntroEnd [C] Dark Monarch: after the wait clears the horse's +$BD, then Monarch_Think. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
+| Monarch_IntroEnd [C] Dark Monarch: after the wait clears the head's +$BD (the head slides away), then Monarch_Think. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
 Monarch_IntroEnd:
 	subq.w	#0x1,0xB0(a6)	| 02E9B0
 	bpl.w	Monarch_Draw	| 02E9B4
@@ -48301,8 +48301,8 @@ loc_02EFD2:
 	movea.l	0x94(a6),a0	| 02EFE0
 	move.b	#0xFF,0xBC(a0)	| 02EFE4
 	jmp	(Task_Kill).w	| 02EFEA
-| Monarch_Dust [C] Effect when the Dark Monarch jumps off: code $2F sub-action $0C, sound $1893, slides 60 frames. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
-Monarch_Dust:
+| Monarch_Cloak [C] The Dark Monarch's red cloak thrown off in his intro: code $2F sub-action $0C, sound $1893, flies off to the right for 60 frames. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked).
+Monarch_Cloak:
 	move.w	#0x1893,d0	| 02EFEE
 	jsr	(Sound_Queue).w	| 02EFF2
 	move.w	#0x2F,0x72(a6)	| 02EFF6
