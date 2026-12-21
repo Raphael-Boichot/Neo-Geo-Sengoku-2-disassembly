@@ -26301,13 +26301,15 @@ dat_0190D2:
 	.ascii	"2RCtSws"
 	dc.b	0x1B,0xA5,0x5E,0xC6,0x6F,0xE9,0x7F,0xFF,0x4B,0x77,0x4C,0xA8,0x2E,0xCC,0x54,0x02
 	dc.b	0x28,0x14,0x0A,0x47,0x00,0x00,0xFF,0xFF
+| Soldier_Spawn34 [C] EnemySpawnTable entry 34, code $1B green soldier: walks across the screen (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Soldier_Spawn34:
 	move.w	#0x1B,0x72(a6)	| 019114
-	move.l	#loc_019690,0xEA(a6)	| 01911A
+	move.l	#Soldier_OnHit,0xEA(a6)	| 01911A
 	move.b	#0x8,0xE5(a6)	| 019122
 	move.b	#0x8,0xE6(a6)	| 019128
 	move.b	#0x2,0x1E(a6)	| 01912E
 	move.l	#0x1937C,0xF2(a6)	| 019134
-	move.l	#loc_0192FA,0xC(a6)	| 01913C
+	move.l	#Soldier_NextState,0xC(a6)	| 01913C
 	move.l	#Obj_Draw,0x38(a6)	| 019144
 	move.w	#0x0,0xF6(a6)	| 01914C
 	move.b	#0x0,0xF9(a6)	| 019152
@@ -26321,65 +26323,74 @@ loc_01916C:
 loc_019176:
 	move.b	#0x1,0xF8(a6)	| 019176
 	jsr	(Obj_TakeScrollLock).w	| 01917C
-	move.l	#loc_019B32,(a6)	| 019180
-	bra.w	loc_019B32	| 019186
+	move.l	#Soldier_WalkAcross,(a6)	| 019180
+	bra.w	Soldier_WalkAcross	| 019186
+| Soldier_Spawn35 [C] EnemySpawnTable entry 35, code $1B green soldier: waits for its wave, then drops in (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Soldier_Spawn35:
 	move.w	#0x1B,0x72(a6)	| 01918A
-	move.l	#loc_019690,0xEA(a6)	| 019190
+	move.l	#Soldier_OnHit,0xEA(a6)	| 019190
 	move.b	#0x8,0xE5(a6)	| 019198
 	move.b	#0x8,0xE6(a6)	| 01919E
 	move.b	#0x2,0x1E(a6)	| 0191A4
 	move.l	#0x193B8,0xF2(a6)	| 0191AA
-	move.l	#loc_0192FA,0xC(a6)	| 0191B2
+	move.l	#Soldier_NextState,0xC(a6)	| 0191B2
 	move.l	#Obj_Draw,0x38(a6)	| 0191BA
 	move.w	#0x0,0xF6(a6)	| 0191C2
 	move.b	#0x0,0xF9(a6)	| 0191C8
 	move.b	#0x10,0xE4(a6)	| 0191CE
 	move.l	#loc_01AAA4,0x40(a6)	| 0191D4
-	move.l	#loc_01A04E,(a6)	| 0191DC
-	bra.w	loc_01A04E	| 0191E2
+	move.l	#Soldier_WaitWaveA,(a6)	| 0191DC
+	bra.w	Soldier_WaitWaveA	| 0191E2
+| Soldier_Spawn36 [C] EnemySpawnTable entry 36, code $1B green soldier: second wait-and-drop variant (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Soldier_Spawn36:
 	move.w	#0x1B,0x72(a6)	| 0191E6
-	move.l	#loc_019690,0xEA(a6)	| 0191EC
+	move.l	#Soldier_OnHit,0xEA(a6)	| 0191EC
 	move.b	#0x8,0xE5(a6)	| 0191F4
 	move.b	#0x8,0xE6(a6)	| 0191FA
 	move.b	#0x2,0x1E(a6)	| 019200
 	move.l	#0x193F8,0xF2(a6)	| 019206
-	move.l	#loc_0192FA,0xC(a6)	| 01920E
+	move.l	#Soldier_NextState,0xC(a6)	| 01920E
 	move.l	#Obj_Draw,0x38(a6)	| 019216
 	move.w	#0x0,0xF6(a6)	| 01921E
 	move.b	#0x0,0xF9(a6)	| 019224
 	move.b	#0x10,0xE4(a6)	| 01922A
 	move.l	#loc_01AAA4,0x40(a6)	| 019230
-	move.l	#loc_01A3EC,(a6)	| 019238
-	bra.w	loc_01A3EC	| 01923E
+	move.l	#Soldier_WaitWaveB,(a6)	| 019238
+	bra.w	Soldier_WaitWaveB	| 01923E
+| Soldier_Spawn37 [C] EnemySpawnTable entry 37, code $1B green soldier: waits for its wave, enters from a random side (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Soldier_Spawn37:
 	move.w	#0x1B,0x72(a6)	| 019242
-	move.l	#loc_019690,0xEA(a6)	| 019248
+	move.l	#Soldier_OnHit,0xEA(a6)	| 019248
 	move.b	#0x8,0xE5(a6)	| 019250
 	move.b	#0x8,0xE6(a6)	| 019256
 	move.b	#0x2,0x1E(a6)	| 01925C
 	move.l	#0x19428,0xF2(a6)	| 019262
-	move.l	#loc_0192FA,0xC(a6)	| 01926A
+	move.l	#Soldier_NextState,0xC(a6)	| 01926A
 	move.l	#Obj_Draw,0x38(a6)	| 019272
 	move.w	#0x0,0xF6(a6)	| 01927A
 	move.b	#0x0,0xF9(a6)	| 019280
 	move.b	#0x10,0xE4(a6)	| 019286
 	move.l	#loc_01AAA4,0x40(a6)	| 01928C
-	move.l	#loc_01A466,(a6)	| 019294
-	bra.w	loc_01A466	| 01929A
+	move.l	#Soldier_WaitWaveRandomSide,(a6)	| 019294
+	bra.w	Soldier_WaitWaveRandomSide	| 01929A
+| Soldier_Spawn38 [C] EnemySpawnTable entry 38, code $1B green soldier: waits for its wave, then fires a shot (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Soldier_Spawn38:
 	move.w	#0x1B,0x72(a6)	| 01929E
-	move.l	#loc_019690,0xEA(a6)	| 0192A4
+	move.l	#Soldier_OnHit,0xEA(a6)	| 0192A4
 	move.b	#0x8,0xE5(a6)	| 0192AC
 	move.b	#0x8,0xE6(a6)	| 0192B2
 	move.b	#0x2,0x1E(a6)	| 0192B8
 	move.l	#0x19454,0xF2(a6)	| 0192BE
-	move.l	#loc_0192FA,0xC(a6)	| 0192C6
+	move.l	#Soldier_NextState,0xC(a6)	| 0192C6
 	move.l	#Obj_Draw,0x38(a6)	| 0192CE
 	move.w	#0x0,0xF6(a6)	| 0192D6
 	move.b	#0x0,0xF9(a6)	| 0192DC
 	move.b	#0x10,0xE4(a6)	| 0192E2
 	move.l	#loc_01AAA4,0x40(a6)	| 0192E8
-	move.l	#loc_01A638,(a6)	| 0192F0
-	bra.w	loc_01A638	| 0192F6
-loc_0192FA:
+	move.l	#Soldier_WaitWaveShoot,(a6)	| 0192F0
+	bra.w	Soldier_WaitWaveShoot	| 0192F6
+| Soldier_NextState [C] next-state routine (+$0C) of the code $1B soldiers: Obj_NextState then jump to the new state (ran in the forced spawns)
+Soldier_NextState:
 	jsr	(Obj_NextState).w	| 0192FA
 	movea.l	(a6),a0	| 0192FE
 	jmp	(a0)	| 019300
@@ -26397,7 +26408,7 @@ loc_01930A:
 	move.l	(a0,d0.w),0xF2(a6)	| 01931A
 	move.w	#0x0,0xF6(a6)	| 019320
 	move.b	#0x8,0xF9(a6)	| 019326
-	jmp	(loc_0192FA,pc)	| 01932C
+	jmp	(Soldier_NextState,pc)	| 01932C
 dat_019330:
 	dc.b	0x00,0x01,0x93,0x5C,0x00,0x01,0x94,0x80,0x00,0x01,0x94,0xAC,0x00,0x01,0x94,0xD8
 	dc.b	0x00,0x01,0x95,0x04,0x00,0x01,0x95,0x30,0x00,0x01,0x95,0x4C,0x00,0x01,0x95,0x64
@@ -26406,31 +26417,31 @@ dat_019330:
 	dc.l	loc_00FF00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x01
 	dc.b	0x93,0x5C
-	dc.l	loc_019B32
+	dc.l	Soldier_WalkAcross
 	dc.l	loc_019302
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x00,0x01,0x93,0x88
-	dc.l	loc_01A04E
-	dc.l	loc_01A2A4
+	dc.l	Soldier_WaitWaveA
+	dc.l	Soldier_DropIn
 	dc.l	loc_019302
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x00,0x01,0x93,0xC8
-	dc.l	loc_01A3EC
-	dc.l	loc_01A2A4
+	dc.l	Soldier_WaitWaveB
+	dc.l	Soldier_DropIn
 	dc.l	loc_019302
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0x08
-	dc.l	loc_01A466
+	dc.l	Soldier_WaitWaveRandomSide
 	dc.l	loc_019302
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0x34
-	dc.l	loc_01A638
+	dc.l	Soldier_WaitWaveShoot
 	dc.l	loc_019302
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
@@ -26523,7 +26534,8 @@ loc_01966E:
 	move.w	0x54(a6),0xA(a6)	| 019682
 	jsr	(Collide_AddToListC).w	| 019688
 	jmp	(DrawList_Add).w	| 01968C
-loc_019690:
+| Soldier_OnHit [I] hit routine (+$EA) of the code $1B soldiers (code read)
+Soldier_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 019690
 	movea.l	0xA8(a6),a0	| 019696
 	btst.b	#0x0,0x22(a0)	| 01969A
@@ -26768,7 +26780,7 @@ loc_019A2E:
 	ori.b	#0x80,0x79(a6)	| 019A36
 	clr.b	0xE8(a6)	| 019A3C
 	move.l	0xEA(a6),(a6)	| 019A40
-	move.l	#loc_019690,0xEA(a6)	| 019A44
+	move.l	#Soldier_OnHit,0xEA(a6)	| 019A44
 	cmpi.w	#0x11,0x74(a6)	| 019A4C
 	beq.w	loc_01AA66	| 019A52
 	movea.l	(a6),a0	| 019A56
@@ -26790,14 +26802,14 @@ dat_019A80:
 	dc.l	loc_019864
 loc_019A8C:
 	clr.b	0xE8(a6)	| 019A8C
-	move.l	#loc_019690,0xEA(a6)	| 019A90
+	move.l	#Soldier_OnHit,0xEA(a6)	| 019A90
 	move.b	#0xF,0xF9(a6)	| 019A98
 	move.l	0xC(a6),(a6)	| 019A9E
 	bra.w	loc_0195F2	| 019AA2
 loc_019AA6:
 	clr.b	0xE8(a6)	| 019AA6
 	move.l	0xEA(a6),(a6)	| 019AAA
-	move.l	#loc_019690,0xEA(a6)	| 019AAE
+	move.l	#Soldier_OnHit,0xEA(a6)	| 019AAE
 	movea.l	(a6),a0	| 019AB6
 	jmp	(a0)	| 019AB8
 loc_019ABA:
@@ -26832,7 +26844,8 @@ loc_019B1E:
 	move.l	#loc_019B0A,0xEA(a6)	| 019B26
 	movea.l	(a6),a0	| 019B2E
 	jmp	(a0)	| 019B30
-loc_019B32:
+| Soldier_WalkAcross [I] entry 34 first state: faces player 1 and walks at 2 px per frame until off the play range (code read)
+Soldier_WalkAcross:
 	clr.b	0xB7(a6)	| 019B32
 	move.w	#0x0,0x74(a6)	| 019B36
 	move.l	#0x20000,0x5C(a6)	| 019B3C
@@ -27141,7 +27154,8 @@ loc_01A030:
 	btst.b	#0x0,0xB7(a6)	| 01A03E
 	beq.w	loc_0195F2	| 01A044
 	jmp	(Task_Kill).l	| 01A048
-loc_01A04E:
+| Soldier_WaitWaveA [I] entry 35 first state: waits for its wave, takes a scroll lock (code read)
+Soldier_WaitWaveA:
 	clr.b	0x71(a6)	| 01A04E
 	move.w	#0x4,0x74(a6)	| 01A052
 	jsr	(Obj_AimAtP1).w	| 01A058
@@ -27283,7 +27297,8 @@ loc_01A266:
 	move.b	#0x0,0xF9(a6)	| 01A296
 	move.l	0xC(a6),(a6)	| 01A29C
 	bra.w	loc_0195F2	| 01A2A0
-loc_01A2A4:
+| Soldier_DropIn [I] entries 35 and 36 second state: action $0B, falls with growing speed until the animation ends (code read)
+Soldier_DropIn:
 	clr.b	0x71(a6)	| 01A2A4
 	move.w	#0xB,0x74(a6)	| 01A2A8
 	andi.b	#0x7F,0x79(a6)	| 01A2AE
@@ -27365,7 +27380,8 @@ loc_01A3C6:
 	beq.w	loc_0195F2	| 01A3DE
 	jsr	(Obj_DropScrollLock).w	| 01A3E2
 	jmp	(Task_Kill).l	| 01A3E6
-loc_01A3EC:
+| Soldier_WaitWaveB [I] entry 36 first state: like Soldier_WaitWaveA with action $0A (code read)
+Soldier_WaitWaveB:
 	clr.b	0x71(a6)	| 01A3EC
 	move.w	#0xA,0x74(a6)	| 01A3F0
 	jsr	(Obj_AimAtP1).w	| 01A3F6
@@ -27397,7 +27413,8 @@ loc_01A458:
 	move.b	#0x0,0xF9(a6)	| 01A458
 	move.l	0xC(a6),(a6)	| 01A45E
 	bra.w	loc_019618	| 01A462
-loc_01A466:
+| Soldier_WaitWaveRandomSide [I] entry 37 first state: waits for its wave and a delay, then enters facing a random side (Rand_Byte) (code read)
+Soldier_WaitWaveRandomSide:
 	jsr	(Obj_IsCurrentWave).w	| 01A466
 	beq.w	loc_01A470	| 01A46A
 	rts	| 01A46E
@@ -27503,7 +27520,8 @@ loc_01A620:
 	cmpi.w	#0xC8,0x24(a6)	| 01A628
 	bcs.w	loc_019618	| 01A62E
 	jmp	(Task_Kill).l	| 01A632
-loc_01A638:
+| Soldier_WaitWaveShoot [I] entry 38 first state: waits for its wave and a delay, faces player 1 and spawns Soldier_Shot (code read)
+Soldier_WaitWaveShoot:
 	jsr	(Obj_IsCurrentWave).w	| 01A638
 	beq.w	loc_01A642	| 01A63C
 	rts	| 01A640
@@ -27519,7 +27537,7 @@ loc_01A65C:
 	jsr	(Obj_AimAtP1).w	| 01A664
 	move.l	a4,0x90(a6)	| 01A668
 	jsr	(Obj_FaceTarget).w	| 01A66C
-	lea.l	(loc_01A84C,pc),a0	| 01A670
+	lea.l	(Soldier_Shot,pc),a0	| 01A670
 	nop	| 01A674
 	move.w	#0x3010,d0	| 01A676
 	jsr	(Task_Spawn).l	| 01A67A
@@ -27621,7 +27639,8 @@ loc_01A830:
 	bra.w	loc_019618	| 01A842
 dat_01A846:
 	dc.b	0x00,0xB4,0x00,0x78,0x00,0x3C
-loc_01A84C:
+| Soldier_Shot [I] projectile task spawned by Soldier_WaitWaveShoot: starts at the soldier, moves 4 px per frame away from it (code read)
+Soldier_Shot:
 	move.b	#0x2,0x1E(a6)	| 01A84C
 	movea.l	0x94(a6),a0	| 01A852
 	move.l	0x50(a0),0x50(a6)	| 01A856
