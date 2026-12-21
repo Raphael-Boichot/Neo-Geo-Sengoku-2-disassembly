@@ -19031,18 +19031,20 @@ Monk_SetDefaults:
 	move.b	#0x1,0xF8(a6)	| 011E58
 	move.b	#0x2,0x1E(a6)	| 011E5E
 	rts	| 011E64
+| Monk_Spawn08 [C] EnemySpawnTable entry 8: purple Ninka Monk (palette $2B2B) that walks in (Monk_WalkIn) then runs a fixed move script (+$0C chain: aim, attack, retreat, Monk_ScriptAttackA) (forced spawn in area 1, MAME, 2026-12-21)
+Monk_Spawn08:
 	bsr.b	Monk_SetDefaults	| 011E66
 	move.w	#0x2B2B,0x20(a6)	| 011E68
-	move.l	#loc_0127DE,(a6)	| 011E6E
+	move.l	#Monk_WalkIn,(a6)	| 011E6E
 	move.l	#loc_011E88,0xC(a6)	| 011E74
 	move.l	#0x42000,0x80(a6)	| 011E7C
-	bra.w	loc_0127DE	| 011E84
+	bra.w	Monk_WalkIn	| 011E84
 loc_011E88:
 	move.w	#0x50,0xBC(a6)	| 011E88
 	move.b	#0xFF,0xBE(a6)	| 011E8E
 	move.l	#loc_011EA6,0xC(a6)	| 011E94
-	move.l	#loc_012886,(a6)	| 011E9C
-	bra.w	loc_012886	| 011EA2
+	move.l	#Monk_ScriptAim,(a6)	| 011E9C
+	bra.w	Monk_ScriptAim	| 011EA2
 loc_011EA6:
 	move.l	#loc_011EB2,0xC(a6)	| 011EA6
 	bra.w	loc_012908	| 011EAE
@@ -19051,13 +19053,15 @@ loc_011EB2:
 	move.b	#0x0,0xBE(a6)	| 011EB8
 	move.l	#0x22000,0x80(a6)	| 011EBE
 	move.l	#loc_011ED8,0xC(a6)	| 011EC6
-	move.l	#loc_01293C,(a6)	| 011ECE
-	bra.w	loc_01293C	| 011ED4
+	move.l	#Monk_ScriptRetreat,(a6)	| 011ECE
+	bra.w	Monk_ScriptRetreat	| 011ED4
 loc_011ED8:
 	move.l	#0x31000,0x80(a6)	| 011ED8
-	move.l	#loc_012996,0xC(a6)	| 011EE0
-	move.l	#loc_012996,(a6)	| 011EE8
-	bra.w	loc_012996	| 011EEE
+	move.l	#Monk_ScriptAttackA,0xC(a6)	| 011EE0
+	move.l	#Monk_ScriptAttackA,(a6)	| 011EE8
+	bra.w	Monk_ScriptAttackA	| 011EEE
+| Monk_Spawn09 [C] EnemySpawnTable entry 9: Ninka Monk that appears in smoke (Monk_AppearInSmoke), then a fixed move script ending in Monk_ScriptAttackB (forced spawn in area 1, MAME, 2026-12-21)
+Monk_Spawn09:
 	bsr.w	Monk_SetDefaults	| 011EF2
 	move.l	#Monk_AppearInSmoke,(a6)	| 011EF6
 	move.l	#loc_011F08,0xC(a6)	| 011EFC
@@ -19067,8 +19071,8 @@ loc_011F08:
 	move.b	#0x0,0xBE(a6)	| 011F0E
 	move.l	#0x20000,0x80(a6)	| 011F14
 	move.l	#loc_011F2E,0xC(a6)	| 011F1C
-	move.l	#loc_012886,(a6)	| 011F24
-	bra.w	loc_012886	| 011F2A
+	move.l	#Monk_ScriptAim,(a6)	| 011F24
+	bra.w	Monk_ScriptAim	| 011F2A
 loc_011F2E:
 	move.l	#loc_011F3A,0xC(a6)	| 011F2E
 	bra.w	loc_0128FA	| 011F36
@@ -19077,21 +19081,23 @@ loc_011F3A:
 	bra.w	loc_012908	| 011F42
 loc_011F46:
 	move.l	#0x31000,0x80(a6)	| 011F46
-	move.l	#loc_012A14,0xC(a6)	| 011F4E
-	move.l	#loc_012A14,(a6)	| 011F56
-	bra.w	loc_012A14	| 011F5C
+	move.l	#Monk_ScriptAttackB,0xC(a6)	| 011F4E
+	move.l	#Monk_ScriptAttackB,(a6)	| 011F56
+	bra.w	Monk_ScriptAttackB	| 011F5C
+| Monk_Spawn10 [C] EnemySpawnTable entry 10: purple Ninka Monk (palette $2B2B) that enters with sub-action $23 (Monk_WalkInB), then a fixed move script (forced spawn in area 1, MAME, 2026-12-21)
+Monk_Spawn10:
 	bsr.w	Monk_SetDefaults	| 011F60
 	move.w	#0x2B2B,0x20(a6)	| 011F64
-	move.l	#loc_012784,(a6)	| 011F6A
+	move.l	#Monk_WalkInB,(a6)	| 011F6A
 	move.l	#loc_011F84,0xC(a6)	| 011F70
 	move.l	#0x22000,0x80(a6)	| 011F78
-	bra.w	loc_012784	| 011F80
+	bra.w	Monk_WalkInB	| 011F80
 loc_011F84:
 	move.w	#0x50,0xBC(a6)	| 011F84
 	move.b	#0xFF,0xBE(a6)	| 011F8A
 	move.l	#loc_011FA2,0xC(a6)	| 011F90
-	move.l	#loc_012886,(a6)	| 011F98
-	bra.w	loc_012886	| 011F9E
+	move.l	#Monk_ScriptAim,(a6)	| 011F98
+	bra.w	Monk_ScriptAim	| 011F9E
 loc_011FA2:
 	move.l	#loc_011FAE,0xC(a6)	| 011FA2
 	bra.w	loc_012908	| 011FAA
@@ -19100,54 +19106,71 @@ loc_011FAE:
 	move.b	#0x0,0xBE(a6)	| 011FB4
 	move.l	#loc_023000,0x80(a6)	| 011FBA
 	move.l	#loc_011FD4,0xC(a6)	| 011FC2
-	move.l	#loc_01293C,(a6)	| 011FCA
-	bra.w	loc_01293C	| 011FD0
+	move.l	#Monk_ScriptRetreat,(a6)	| 011FCA
+	bra.w	Monk_ScriptRetreat	| 011FD0
 loc_011FD4:
 	move.l	#0x31000,0x80(a6)	| 011FD4
-	move.l	#loc_012996,0xC(a6)	| 011FDC
-	move.l	#loc_012996,(a6)	| 011FE4
-	bra.w	loc_012996	| 011FEA
+	move.l	#Monk_ScriptAttackA,0xC(a6)	| 011FDC
+	move.l	#Monk_ScriptAttackA,(a6)	| 011FE4
+	bra.w	Monk_ScriptAttackA	| 011FEA
+| Monk_Spawn11 [C] EnemySpawnTable entry 11: Ninka Monk that walks in, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)
+Monk_Spawn11:
 	bsr.w	Monk_SetDefaults	| 011FEE
-	move.l	#loc_0127DE,(a6)	| 011FF2
+	move.l	#Monk_WalkIn,(a6)	| 011FF2
 	move.l	#Monk_Think,0xC(a6)	| 011FF8
 loc_012000:
 	move.l	#0x32000,0x80(a6)	| 012000
-	bra.w	loc_0127DE	| 012008
+	bra.w	Monk_WalkIn	| 012008
+| Monk_Spawn12 [C] EnemySpawnTable entry 12: Ninka Monk that drops in from above the screen (Monk_DropIn), then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)
+Monk_Spawn12:
 	bsr.w	Monk_SetDefaults	| 01200C
 	move.l	#Monk_Think,0xC(a6)	| 012010
 	move.l	#0x38000,0x80(a6)	| 012018
 	move.l	#0x70000,0x64(a6)	| 012020
 	move.l	#0x4000,0x6A(a6)	| 012028
-	bra.w	loc_012838	| 012030
+	bra.w	Monk_DropIn	| 012030
+| Monk_Spawn13 [C] EnemySpawnTable entry 13: Ninka Monk that appears in smoke, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)
+Monk_Spawn13:
 	bsr.w	Monk_SetDefaults	| 012034
 	move.l	#Monk_AppearInSmoke,(a6)	| 012038
 	move.l	#Monk_Think,0xC(a6)	| 01203E
 	bra.w	Monk_AppearInSmoke	| 012046
+| Monk_Spawn14 [C] EnemySpawnTable entry 14: Ninka Monk that starts hidden (Monk_HiddenStart, sub-action $02), random facing, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)
+Monk_Spawn14:
 	bsr.w	Monk_SetDefaults	| 01204A
 	jsr	(Rand_Byte).w	| 01204E
 	andi.w	#0x1,d0	| 012052
 	move.b	d0,0x22(a6)	| 012056
-	move.l	#loc_012DD6,(a6)	| 01205A
+	move.l	#Monk_HiddenStart,(a6)	| 01205A
 	move.l	#Monk_Think,0xC(a6)	| 012060
-	bra.w	loc_012DD6	| 012068
+	bra.w	Monk_HiddenStart	| 012068
+| Monk_Spawn15 [C] EnemySpawnTable entry 15: Ninka Monk that starts under his cloak (Monk_CloakedStart, a white smoke ball on screen), random facing, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)
+Monk_Spawn15:
 	bsr.w	Monk_SetDefaults	| 01206C
 	jsr	(Rand_Byte).w	| 012070
 	andi.w	#0x1,d0	| 012074
 	move.b	d0,0x22(a6)	| 012078
-	move.l	#loc_012E3E,(a6)	| 01207C
+	move.l	#Monk_CloakedStart,(a6)	| 01207C
 	move.l	#Monk_Think,0xC(a6)	| 012082
-	bra.w	loc_012E3E	| 01208A
+	bra.w	Monk_CloakedStart	| 01208A
+| Monk_Spawn16 [C] EnemySpawnTable entry 16: Ninka Monk that starts as the flying cloak (Monk_CloakFliesStart), random facing, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)
+Monk_Spawn16:
 	bsr.w	Monk_SetDefaults	| 01208E
 	jsr	(Rand_Byte).w	| 012092
 	andi.w	#0x1,d0	| 012096
 	move.b	d0,0x22(a6)	| 01209A
-	move.l	#loc_012F58,(a6)	| 01209E
+	move.l	#Monk_CloakFliesStart,(a6)	| 01209E
 	move.l	#Monk_Think,0xC(a6)	| 0120A4
-	bra.w	loc_012F58	| 0120AC
+	bra.w	Monk_CloakFliesStart	| 0120AC
+| Monk_Spawn17 [C] EnemySpawnTable entry 17: green Ninka Monk (palette $2C2C) circling the screen centre, angle +1 a frame (Monk_Circle) (forced spawn in area 1, MAME, 2026-12-21)
+Monk_Spawn17:
 	move.w	#0x1,0x4C(a6)	| 0120B0
-	bra.b	loc_0120BE	| 0120B6
+	bra.b	Monk_Circle	| 0120B6
+| Monk_Spawn18 [C] EnemySpawnTable entry 18: green Ninka Monk (palette $2C2C) circling the screen centre, angle -1 a frame (Monk_Circle) (forced spawn in area 1, MAME, 2026-12-21)
+Monk_Spawn18:
 	move.w	#0xFFFF,0x4C(a6)	| 0120B8
-loc_0120BE:
+| Monk_Circle [C] Monk_Spawn17/18: waits for its wave, takes a scroll lock, then circles a point $A0 right of and $C8 below the camera, shrinking the radius to $8C, then Monk_CircleEnd (forced spawn, MAME, 2026-12-21)
+Monk_Circle:
 	bsr.w	Monk_SetDefaults	| 0120BE
 	move.w	#0x2C2C,0x20(a6)	| 0120C2
 	move.b	0xBA(a6),d0	| 0120C8
@@ -19155,7 +19178,7 @@ loc_0120BE:
 	move.w	d0,0xB0(a6)	| 0120CE
 	move.b	0xBB(a6),0xB3(a6)	| 0120D2
 	move.l	#loc_0120E6,(a6)	| 0120D8
-	move.l	#loc_012210,0xC(a6)	| 0120DE
+	move.l	#Monk_CircleEnd,0xC(a6)	| 0120DE
 loc_0120E6:
 	jsr	(Obj_IsCurrentWave).w	| 0120E6
 	beq.b	loc_0120EE	| 0120EA
@@ -19236,8 +19259,9 @@ loc_0121EC:
 	move.w	#0x12,0x74(a6)	| 012200
 	bra.w	Monk_FrameAndCollide	| 012206
 loc_01220A:
-	move.l	#loc_012210,(a6)	| 01220A
-loc_012210:
+	move.l	#Monk_CircleEnd,(a6)	| 01220A
+| Monk_CircleEnd [I] Monk_Circle: leaves the circle and hands over to Monk_Think
+Monk_CircleEnd:
 	move.l	0x50(a6),d2	| 012210
 	move.l	0x54(a6),d3	| 012214
 	move.l	0x44(a6),d0	| 012218
@@ -19573,7 +19597,8 @@ loc_01277C:
 loc_012780:
 	moveq	#0x0,d0	| 012780
 	rts	| 012782
-loc_012784:
+| Monk_WalkInB [I] Ninka Monk entry like Monk_WalkIn with sub-action $23
+Monk_WalkInB:
 	jsr	(Obj_IsCurrentWave).w	| 012784
 	beq.b	loc_01278C	| 012788
 	rts	| 01278A
@@ -19600,7 +19625,8 @@ loc_0127C0:
 	bne.w	Monk_FrameNoCollide	| 0127D2
 	move.l	0xC(a6),(a6)	| 0127D6
 	bra.w	Monk_FrameNoCollide	| 0127DA
-loc_0127DE:
+| Monk_WalkIn [I] Ninka Monk entry: waits for its wave, takes a scroll lock, walks in from the side (sub-action $01)
+Monk_WalkIn:
 	jsr	(Obj_IsCurrentWave).w	| 0127DE
 	beq.b	loc_0127E6	| 0127E2
 	rts	| 0127E4
@@ -19627,7 +19653,8 @@ loc_01281A:
 	bne.w	Monk_FrameNoCollide	| 01282C
 	move.l	0xC(a6),(a6)	| 012830
 	bra.w	Monk_FrameNoCollide	| 012834
-loc_012838:
+| Monk_DropIn [I] Ninka Monk entry from above: waits for its wave, then falls in (sub-action $01, height speed +$64)
+Monk_DropIn:
 	jsr	(Obj_IsCurrentWave).w	| 012838
 	beq.b	loc_012840	| 01283C
 	rts	| 01283E
@@ -19651,7 +19678,8 @@ loc_01287A:
 	bsr.w	Monk_AttackChance	| 01287A
 	beq.w	loc_0122C4	| 01287E
 	bpl.w	loc_0122B8	| 012882
-loc_012886:
+| Monk_ScriptAim [I] Monk move script step: aims at player 1 and closes in until the distance +$BC
+Monk_ScriptAim:
 	jsr	(Obj_AimAtP1).w	| 012886
 	move.l	a4,0x90(a6)	| 01288A
 	move.w	0xAC(a6),0x84(a6)	| 01288E
@@ -19702,7 +19730,8 @@ loc_01292C:
 	bpl.w	Monk_FrameAndCollide	| 012930
 	move.l	0xC(a6),(a6)	| 012934
 	bra.w	Monk_FrameAndCollide	| 012938
-loc_01293C:
+| Monk_ScriptRetreat [I] Monk move script step: backs away from player 1 (direction + $80)
+Monk_ScriptRetreat:
 	jsr	(Obj_AimAtP1).w	| 01293C
 	move.l	a4,0x90(a6)	| 012940
 	move.w	0xAC(a6),0x84(a6)	| 012944
@@ -19726,7 +19755,8 @@ loc_012972:
 	add.l	d0,0x54(a6)	| 01298A
 	jsr	(Obj_ClampYToCamera).w	| 01298E
 	bra.w	Monk_FrameAndCollide	| 012992
-loc_012996:
+| Monk_ScriptAttackA [I] Monk move script end: attack loop (sub-action $01, 4-step cycle on +$B0)
+Monk_ScriptAttackA:
 	move.w	#0x1,0x74(a6)	| 012996
 	clr.w	0xB0(a6)	| 01299C
 	move.l	#loc_0129A6,(a6)	| 0129A0
@@ -19760,7 +19790,8 @@ loc_0129F4:
 	jsr	(Obj_ClampYToCamera).w	| 012A08
 	jsr	(Obj_FaceMoveDirection).w	| 012A0C
 	bra.w	Monk_FrameAndCollide	| 012A10
-loc_012A14:
+| Monk_ScriptAttackB [I] Monk move script end: second attack loop
+Monk_ScriptAttackB:
 	move.w	#0x1,0x74(a6)	| 012A14
 	clr.w	0xB0(a6)	| 012A1A
 	move.l	#loc_012A24,(a6)	| 012A1E
@@ -20024,7 +20055,8 @@ loc_012DB4:
 	move.b	0x21(a6),0x20(a6)	| 012DC8
 	move.l	0xC(a6),(a6)	| 012DCE
 	bra.w	Monk_FrameNoCollide	| 012DD2
-loc_012DD6:
+| Monk_HiddenStart [I] Ninka Monk entry: hidden (sub-action $02) until his wave and the +$BA timer
+Monk_HiddenStart:
 	move.w	#0x2,0x74(a6)	| 012DD6
 	jsr	(Obj_IsCurrentWave).w	| 012DDC
 	bne.w	Monk_FrameNoCollide	| 012DE0
@@ -20051,7 +20083,8 @@ loc_012E32:
 	tst.b	0x79(a6)	| 012E32
 	bpl.w	Monk_FrameNoCollide	| 012E36
 	bra.w	Monk_Think	| 012E3A
-loc_012E3E:
+| Monk_CloakedStart [I] Ninka Monk entry under his cloak, waits until fewer than 4 scroll locks are held
+Monk_CloakedStart:
 	jsr	(Obj_IsCurrentWave).w	| 012E3E
 	beq.b	loc_012E46	| 012E42
 	rts	| 012E44
@@ -20126,7 +20159,8 @@ loc_012F4C:
 	tst.b	0x79(a6)	| 012F4C
 	bpl.w	Monk_FrameNoCollide	| 012F50
 	bra.w	Monk_Think	| 012F54
-loc_012F58:
+| Monk_CloakFliesStart [I] Ninka Monk entry as the flying cloak, waits until fewer than 4 scroll locks are held
+Monk_CloakFliesStart:
 	jsr	(Obj_IsCurrentWave).w	| 012F58
 	beq.b	loc_012F60	| 012F5C
 	rts	| 012F5E
