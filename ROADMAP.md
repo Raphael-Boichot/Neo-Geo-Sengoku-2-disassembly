@@ -65,7 +65,7 @@ Each stage ends with a measurable result and a status line in the README. Levels
       computed jumps, 8<!--f:raw_words--> raw words, 7,749<!--f:labels--> labels; 145 spawned routines,
       208<!--f:speculative--> speculative entries kept apart.
 - [x] L2 observed, organic: attract, the SP-S2 bot, the varied bot (4 seeds, P2, no-continue), AES
-      level select, both VS modes, memory card save and load (`coverage/`, 16<!--f:coverage_runs--> runs, 24,705<!--f:covered--> addresses, 55.2<!--f:coverage_pct--> % of the traced instructions).
+      level select, both VS modes, memory card save and load (`coverage/`, 17<!--f:coverage_runs--> runs, 24,809<!--f:covered--> addresses, 55.4<!--f:coverage_pct--> % of the traced instructions).
 - [x] L2 observed, forced (listed apart): AES flag forced on MVS, the debug object viewer
       (`$100001` bit 4). Hidden content: [docs/undocumented.md](docs/undocumented.md).
 - [x] Maps: P ROM byte map ([docs/rom_map.png](docs/rom_map.png)), C ROM tile sheets (played /
