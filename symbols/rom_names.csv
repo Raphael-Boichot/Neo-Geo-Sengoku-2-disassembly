@@ -745,3 +745,13 @@ addr,name,tag,note
 046D50,AreaTitleText_Japan,I,"per-area list of {position, text} drawn at the area start when REGION is 0 (Japan)"
 046D68,AreaTitleText_Export,I,per-area list of text pieces drawn at the area start for the other regions
 04BFD4,Fix_DrawRegionText,C,"draws text block d0 of the current REGION (pointer table dat_04BED4 per region) with Fix_DrawBlock"
+0119F8,Ambience_SoundLoop,I,"EnemySpawnTable entries 0 and 1: no sprite; while ram_100B3E is set, queues sound $1ABE every $37 frames ($2E with PAL_TIMING), then dies when the flag clears (code read; forced spawn seen running in MAME, 2026-12-21)"
+011A34,Ambience_SoundTick,I,"Ambience_SoundLoop: the sound timer"
+011A62,Villager_RedWoman,C,"EnemySpawnTable entry 2, code $00: woman in red standing (sub-action $4B + 2 x variant, palette from dat_011E1A), then walks left off screen; sounds $1ADE / $1845 (forced spawn in area 1, MAME snapshot, 2026-12-21)"
+011B10,Villager_BlueWoman,C,"EnemySpawnTable entry 3, code $00: woman in blue running across the screen at 2 px a frame (sub-action $4C + 2 x variant, palette from dat_011E22) (forced spawn in area 1, MAME snapshot, 2026-12-21)"
+011BCA,Rat_Run,C,"EnemySpawnTable entry 4, code $00: a rat running along the ground at 3 px a frame (sub-action $22/$23) (forced spawn in area 1, MAME snapshot, 2026-12-21)"
+011C66,Crow_FlyAway,C,"EnemySpawnTable entry 5, code $00: a crow taking off in a random direction across the top of the screen (sub-action $2A, then $2B) (forced spawn in area 1, MAME snapshot, 2026-12-21)"
+011D3A,Crow_Fly,C,"EnemySpawnTable entry 6, code $00: a crow flying away from the player in an arc (sub-action $2B); spawned in normal area 1 play (coverage runs, MAME, 2026-12-21)"
+011DFC,Bystander_FrameEnd,I,"frame end shared by the villagers, the rat and the crows: action, shrink, frame, screen position, draw list"
+011E1A,Villager_RedWomanPalettes,I,"4 palette words for Villager_RedWoman variants"
+011E22,Villager_BlueWomanPalettes,I,"4 palette words for Villager_BlueWoman variants"

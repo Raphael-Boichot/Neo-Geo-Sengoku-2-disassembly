@@ -18698,7 +18698,8 @@ dat_0119E0:
 	dc.b	0x29,0x2D,0x29,0x2E,0x29,0x2F,0x29,0x30,0x29,0x31,0x03,0x20
 dat_0119EC:
 	dc.b	0x29,0x27,0x29,0x28,0x29,0x29,0x29,0x2A,0x29,0x2B,0x29,0x2C
-loc_0119F8:
+| Ambience_SoundLoop [I] EnemySpawnTable entries 0 and 1: no sprite; while ram_100B3E is set, queues sound $1ABE every $37 frames ($2E with PAL_TIMING), then dies when the flag clears (code read; forced spawn seen running in MAME, 2026-12-21)
+Ambience_SoundLoop:
 	tst.b	(ram_100B3E-A5_BASE,a5)	| 0119F8
 	bne.b	loc_011A00	| 0119FC
 	rts	| 0119FE
@@ -18706,7 +18707,7 @@ loc_011A00:
 	move.l	#loc_011A06,(a6)	| 011A00
 loc_011A06:
 	clr.w	(ram_1001CC-A5_BASE,a5)	| 011A06
-	bsr.w	sub_011A34	| 011A0A
+	bsr.w	Ambience_SoundTick	| 011A0A
 	tst.w	(SCROLL_LOCKS-A5_BASE,a5)	| 011A0E
 	beq.b	loc_011A16	| 011A12
 	rts	| 011A14
@@ -18717,13 +18718,14 @@ loc_011A16:
 loc_011A1E:
 	move.l	#loc_011A24,(a6)	| 011A1E
 loc_011A24:
-	bsr.w	sub_011A34	| 011A24
+	bsr.w	Ambience_SoundTick	| 011A24
 	tst.b	(ram_100B3E-A5_BASE,a5)	| 011A28
 	beq.b	loc_011A30	| 011A2C
 	rts	| 011A2E
 loc_011A30:
 	jmp	(Task_Kill).w	| 011A30
-sub_011A34:
+| Ambience_SoundTick [I] Ambience_SoundLoop: the sound timer
+Ambience_SoundTick:
 	tst.b	(ram_100B3E-A5_BASE,a5)	| 011A34
 	bne.b	loc_011A3C	| 011A38
 	rts	| 011A3A
@@ -18741,7 +18743,8 @@ loc_011A44:
 loc_011A5A:
 	move.w	#0x2E,0xB0(a6)	| 011A5A
 	rts	| 011A60
-loc_011A62:
+| Villager_RedWoman [C] EnemySpawnTable entry 2, code $00: woman in red standing (sub-action $4B + 2 x variant, palette from dat_011E1A), then walks left off screen; sounds $1ADE / $1845 (forced spawn in area 1, MAME snapshot, 2026-12-21)
+Villager_RedWoman:
 	move.w	#0x0,0x72(a6)	| 011A62
 	move.l	#Obj_Draw,0x38(a6)	| 011A68
 	move.b	0xBA(a6),0xB1(a6)	| 011A70
@@ -18759,7 +18762,7 @@ loc_011A7C:
 	move.b	0xBB(a6),d0	| 011A9C
 	andi.w	#0x3,d0	| 011AA0
 	add.w	d0,d0	| 011AA4
-	lea.l	(dat_011E1A,pc),a0	| 011AA6
+	lea.l	(Villager_RedWomanPalettes,pc),a0	| 011AA6
 	move.w	(a0,d0.w),0x20(a6)	| 011AAA
 loc_011AB0:
 	jsr	(Obj_IsCurrentWave).w	| 011AB0
@@ -18771,7 +18774,7 @@ loc_011ABE:
 	move.l	#loc_011ACC,(a6)	| 011AC6
 loc_011ACC:
 	tst.b	0x79(a6)	| 011ACC
-	bpl.w	loc_011DFC	| 011AD0
+	bpl.w	Bystander_FrameEnd	| 011AD0
 	tst.b	0xB9(a6)	| 011AD4
 	beq.b	loc_011AEE	| 011AD8
 	bmi.b	loc_011AE6	| 011ADA
@@ -18789,9 +18792,10 @@ loc_011AF8:
 	move.w	0x50(a6),d0	| 011AFC
 	sub.w	(CAMERA_X-A5_BASE,a5),d0	| 011B00
 	cmpi.w	#0xFF60,d0	| 011B04
-	bge.w	loc_011DFC	| 011B08
+	bge.w	Bystander_FrameEnd	| 011B08
 	jmp	(Task_Kill).w	| 011B0C
-loc_011B10:
+| Villager_BlueWoman [C] EnemySpawnTable entry 3, code $00: woman in blue running across the screen at 2 px a frame (sub-action $4C + 2 x variant, palette from dat_011E22) (forced spawn in area 1, MAME snapshot, 2026-12-21)
+Villager_BlueWoman:
 	move.w	#0x0,0x72(a6)	| 011B10
 	move.l	#Obj_Draw,0x38(a6)	| 011B16
 	move.b	0xBA(a6),0xB1(a6)	| 011B1E
@@ -18807,7 +18811,7 @@ loc_011B10:
 	move.b	0xBB(a6),d0	| 011B44
 	andi.w	#0x3,d0	| 011B48
 	add.w	d0,d0	| 011B4C
-	lea.l	(dat_011E22,pc),a0	| 011B4E
+	lea.l	(Villager_BlueWomanPalettes,pc),a0	| 011B4E
 	move.w	(a0,d0.w),0x20(a6)	| 011B52
 	clr.b	0x22(a6)	| 011B58
 	move.w	#0x2,0x5C(a6)	| 011B5C
@@ -18835,14 +18839,15 @@ loc_011BA0:
 	add.w	d4,0x50(a6)	| 011BA4
 	jsr	(Obj_ScreenColumn).w	| 011BA8
 	tst.w	d0	| 011BAC
-	bne.w	loc_011DFC	| 011BAE
+	bne.w	Bystander_FrameEnd	| 011BAE
 	move.l	#loc_011BB8,(a6)	| 011BB2
 loc_011BB8:
 	move.w	0x5C(a6),d4	| 011BB8
 	add.w	d4,0x50(a6)	| 011BBC
 	jsr	(Obj_KillIfOffscreen).l	| 011BC0
-	bra.w	loc_011DFC	| 011BC6
-loc_011BCA:
+	bra.w	Bystander_FrameEnd	| 011BC6
+| Rat_Run [C] EnemySpawnTable entry 4, code $00: a rat running along the ground at 3 px a frame (sub-action $22/$23) (forced spawn in area 1, MAME snapshot, 2026-12-21)
+Rat_Run:
 	move.w	#0x0,0x72(a6)	| 011BCA
 	move.l	#Obj_Draw,0x38(a6)	| 011BD0
 	move.b	0xBA(a6),0xB1(a6)	| 011BD8
@@ -18878,14 +18883,15 @@ loc_011C3C:
 	add.w	d4,0x50(a6)	| 011C40
 	jsr	(Obj_ScreenColumn).w	| 011C44
 	tst.w	d0	| 011C48
-	bne.w	loc_011DFC	| 011C4A
+	bne.w	Bystander_FrameEnd	| 011C4A
 	move.l	#loc_011C54,(a6)	| 011C4E
 loc_011C54:
 	move.w	0x5C(a6),d4	| 011C54
 	add.w	d4,0x50(a6)	| 011C58
 	jsr	(Obj_KillIfOffscreen).l	| 011C5C
-	bra.w	loc_011DFC	| 011C62
-loc_011C66:
+	bra.w	Bystander_FrameEnd	| 011C62
+| Crow_FlyAway [C] EnemySpawnTable entry 5, code $00: a crow taking off in a random direction across the top of the screen (sub-action $2A, then $2B) (forced spawn in area 1, MAME snapshot, 2026-12-21)
+Crow_FlyAway:
 	move.w	#0x0,0x72(a6)	| 011C66
 	move.l	#Obj_Draw,0x38(a6)	| 011C6C
 	move.b	0xBA(a6),0xB1(a6)	| 011C74
@@ -18916,7 +18922,7 @@ loc_011CD0:
 	nop	| 011CE4
 loc_011CE6:
 	tst.b	0x79(a6)	| 011CE6
-	bpl.w	loc_011DFC	| 011CEA
+	bpl.w	Bystander_FrameEnd	| 011CEA
 	addq.w	#0x1,0x74(a6)	| 011CEE
 	move.l	#loc_011CF8,(a6)	| 011CF2
 loc_011CF8:
@@ -18940,8 +18946,9 @@ loc_011D0C:
 loc_011D2E:
 	move.l	0x64(a6),d0	| 011D2E
 	add.l	d0,0x24(a6)	| 011D32
-	bra.w	loc_011DFC	| 011D36
-loc_011D3A:
+	bra.w	Bystander_FrameEnd	| 011D36
+| Crow_Fly [C] EnemySpawnTable entry 6, code $00: a crow flying away from the player in an arc (sub-action $2B); spawned in normal area 1 play (coverage runs, MAME, 2026-12-21)
+Crow_Fly:
 	move.w	#0x0,0x72(a6)	| 011D3A
 	move.l	#Obj_Draw,0x38(a6)	| 011D40
 	move.b	0xBA(a6),0xB1(a6)	| 011D48
@@ -18994,8 +19001,9 @@ loc_011DCE:
 loc_011DF0:
 	move.l	0x64(a6),d0	| 011DF0
 	add.l	d0,0x24(a6)	| 011DF4
-	bra.w	loc_011DFC	| 011DF8
-loc_011DFC:
+	bra.w	Bystander_FrameEnd	| 011DF8
+| Bystander_FrameEnd [I] frame end shared by the villagers, the rat and the crows: action, shrink, frame, screen position, draw list
+Bystander_FrameEnd:
 	jsr	(Anim_SetAction).w	| 011DFC
 loc_011E00:
 	jsr	(Obj_SetShrink).w	| 011E00
@@ -19004,10 +19012,12 @@ loc_011E00:
 	jsr	(Obj_UpdateScreenPos).w	| 011E0C
 	move.w	0x54(a6),0xA(a6)	| 011E10
 	jmp	(DrawList_Add).w	| 011E16
-dat_011E1A:
+| Villager_RedWomanPalettes [I] 4 palette words for Villager_RedWoman variants
+Villager_RedWomanPalettes:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00
-dat_011E22:
+| Villager_BlueWomanPalettes [I] 4 palette words for Villager_BlueWoman variants
+Villager_BlueWomanPalettes:
 	dc.b	0x3C,0x3C,0x3B,0x3B,0x3A,0x3A,0x3A,0x3A
 | Monk_SetDefaults [C] Ninka Monk (code $07): +$72 = $07, hit routine +$EA = Monk_OnHit, depth +$E4 = $10, holds a scroll lock (+$F8), shadow in the air (+$1E), drawn by Obj_Draw
 Monk_SetDefaults:
@@ -57481,13 +57491,13 @@ dat_043582:
 	dc.b	0x00,0x00,0x00,0x00
 | EnemySpawnTable [C] 110 longs read at $005506: top byte -> +$FA, low 24 bits = routine handed to Task_Spawn (code read)
 EnemySpawnTable:
-	dc.l	loc_0119F8
-	dc.l	loc_0119F8
-	dc.l	loc_011A62
-	dc.l	loc_011B10
-	dc.l	loc_011BCA
-	dc.l	loc_011C66
-	dc.l	loc_011D3A
+	dc.l	Ambience_SoundLoop
+	dc.l	Ambience_SoundLoop
+	dc.l	Villager_RedWoman
+	dc.l	Villager_BlueWoman
+	dc.l	Rat_Run
+	dc.l	Crow_FlyAway
+	dc.l	Crow_Fly
 	dc.b	0x04,0x01,0x1E,0x2A,0x04,0x01,0x1E,0x66,0x04,0x01,0x1E,0xF2,0x04,0x01,0x1F,0x60
 	dc.b	0x04,0x01,0x1F,0xEE,0x04,0x01,0x20,0x0C,0x04,0x01,0x20,0x34,0x04,0x01,0x20,0x4A
 	dc.b	0x04,0x01,0x20,0x6C,0x04,0x01,0x20,0x8E,0x04,0x01,0x20,0xB0,0x04,0x01,0x20,0xB8
