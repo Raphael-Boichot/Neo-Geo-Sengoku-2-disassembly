@@ -21557,13 +21557,15 @@ loc_01464A:
 dat_014650:
 	dc.b	0x00,0x01,0x46,0x58,0x00,0x01,0x46,0x64,0x00,0x00,0x00,0x00,0x00,0x0C,0x00,0x00
 	dc.b	0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x0A,0x00,0x00,0x00,0x00,0xFF,0xFF
+| BigFish_Spawn28 [C] EnemySpawnTable entry 28, code $09: blue lion beast with a yellow mane; in the forced area 1 spawn it stayed at the right edge for 1,000 frames (MAME snapshots, 2026-12-21)
+BigFish_Spawn28:
 	move.w	#0x9,0x72(a6)	| 014670
-	move.l	#loc_014950,0xEA(a6)	| 014676
+	move.l	#BigFish_OnHit,0xEA(a6)	| 014676
 	move.b	#0x8,0xE5(a6)	| 01467E
 	move.b	#0x8,0xE6(a6)	| 014684
 	move.b	#0x2,0x1E(a6)	| 01468A
 	move.l	#0x14768,0xF2(a6)	| 014690
-	move.l	#loc_0146E6,0xC(a6)	| 014698
+	move.l	#BigFish_NextState,0xC(a6)	| 014698
 	move.l	#Obj_Draw,0x38(a6)	| 0146A0
 	move.w	#0x0,0xF6(a6)	| 0146A8
 	move.b	#0x0,0xF9(a6)	| 0146AE
@@ -21579,7 +21581,8 @@ dat_014650:
 	move.l	(a0,d0.w),0x40(a6)	| 0146D6
 	move.l	#loc_014F4C,(a6)	| 0146DC
 	bra.w	loc_014F4C	| 0146E2
-loc_0146E6:
+| BigFish_NextState [I] code $09 beast (+$0C): Obj_NextState then jumps to the new state
+BigFish_NextState:
 	jsr	(Obj_NextState).w	| 0146E6
 	movea.l	(a6),a0	| 0146EA
 	jmp	(a0)	| 0146EC
@@ -21600,7 +21603,7 @@ loc_0146FE:
 	move.l	(a0,d0.w),0xF2(a6)	| 01470E
 	move.w	#0x0,0xF6(a6)	| 014714
 	move.b	#0x8,0xF9(a6)	| 01471A
-	jmp	(loc_0146E6,pc)	| 014720
+	jmp	(BigFish_NextState,pc)	| 014720
 dat_014724:
 	dc.b	0x00,0x01,0x47,0x48,0x00,0x01,0x47,0x94,0x00,0x01,0x47,0xC0,0x00,0x01,0x47,0xEC
 	dc.b	0x00,0x01,0x48,0x18,0x00,0x01,0x48,0x44,0x00,0x01,0x48,0x70,0x00,0x01,0x48,0x9C
@@ -21682,7 +21685,8 @@ loc_0148FE:
 	move.l	a0,0x3C(a6)	| 014944
 	jsr	(Obj_UpdateScreenPos).w	| 014948
 	jmp	(DrawList_Add).w	| 01494C
-loc_014950:
+| BigFish_OnHit [I] code $09 beast's hit routine (+$EA)
+BigFish_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 014950
 	movea.l	0xA8(a6),a0	| 014956
 	btst.b	#0x0,0x22(a0)	| 01495A
@@ -21924,7 +21928,7 @@ dat_014CFE:
 	dc.l	loc_014C5A
 loc_014D0A:
 	clr.b	0xE8(a6)	| 014D0A
-	move.l	#loc_014950,0xEA(a6)	| 014D0E
+	move.l	#BigFish_OnHit,0xEA(a6)	| 014D0E
 	move.b	#0xF,0xF9(a6)	| 014D16
 	move.l	0xC(a6),(a6)	| 014D1C
 	movea.l	(a6),a0	| 014D20
@@ -21952,7 +21956,7 @@ loc_014D64:
 loc_014D74:
 	clr.b	0xE8(a6)	| 014D74
 	move.l	0xEA(a6),(a6)	| 014D78
-	move.l	#loc_014950,0xEA(a6)	| 014D7C
+	move.l	#BigFish_OnHit,0xEA(a6)	| 014D7C
 	movea.l	(a6),a0	| 014D84
 	jmp	(a0)	| 014D86
 loc_014D88:
@@ -22057,7 +22061,7 @@ loc_014F34:
 loc_014F38:
 	clr.b	0xE8(a6)	| 014F38
 	move.l	0xEA(a6),(a6)	| 014F3C
-	move.l	#loc_014950,0xEA(a6)	| 014F40
+	move.l	#BigFish_OnHit,0xEA(a6)	| 014F40
 	movea.l	(a6),a0	| 014F48
 	jmp	(a0)	| 014F4A
 loc_014F4C:
@@ -22742,13 +22746,15 @@ loc_015972:
 	rts	| 015972
 dat_015974:
 	dc.b	0x00,0x01,0x59,0x78,0x00,0x00,0x00,0x00,0x00,0x0B,0x00,0x00,0x00,0x00,0xFF,0xFF
+| SkullFace_Spawn29 [C] EnemySpawnTable entry 29, code $0E: red demon face in green flames that floats about the screen (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SkullFace_Spawn29:
 	move.w	#0xE,0x72(a6)	| 015984
-	move.l	#loc_015C42,0xEA(a6)	| 01598A
+	move.l	#SkullFace_OnHit,0xEA(a6)	| 01598A
 	move.b	#0x0,0xE5(a6)	| 015992
 	move.b	#0x0,0xE6(a6)	| 015998
 	move.b	#0x2,0x1E(a6)	| 01599E
 	move.l	#0x15A84,0xF2(a6)	| 0159A4
-	move.l	#loc_015A06,0xC(a6)	| 0159AC
+	move.l	#SkullFace_NextState,0xC(a6)	| 0159AC
 	move.l	#Obj_Draw,0x38(a6)	| 0159B4
 	move.w	#0x0,0xF6(a6)	| 0159BC
 	move.b	#0x0,0xF9(a6)	| 0159C2
@@ -22768,7 +22774,8 @@ dat_015974:
 	move.l	(a0,d0.w),0x40(a6)	| 0159F6
 	move.l	#loc_016490,(a6)	| 0159FC
 	bra.w	loc_016490	| 015A02
-loc_015A06:
+| SkullFace_NextState [I] code $0E face (+$0C): Obj_NextState then jumps to the new state
+SkullFace_NextState:
 	jsr	(Obj_NextState).w	| 015A06
 	movea.l	(a6),a0	| 015A0A
 	jmp	(a0)	| 015A0C
@@ -22786,7 +22793,7 @@ loc_015A1E:
 	move.l	(a0,d0.w),0xF2(a6)	| 015A2E
 	move.w	#0x0,0xF6(a6)	| 015A34
 	move.b	#0x8,0xF9(a6)	| 015A3A
-	jmp	(loc_015A06,pc)	| 015A40
+	jmp	(SkullFace_NextState,pc)	| 015A40
 dat_015A44:
 	dc.b	0x00,0x01,0x5A,0x64,0x00,0x01,0x5A,0xB0,0x00,0x01,0x5A,0xDC,0x00,0x01,0x5B,0x08
 	dc.b	0x00,0x01,0x5B,0x34,0x00,0x01,0x5B,0x60,0x00,0x01,0x5B,0x8C,0x00,0x01,0x5B,0xB8
@@ -22852,7 +22859,8 @@ loc_015C00:
 	move.l	a0,0x3C(a6)	| 015C36
 	jsr	(Obj_UpdateScreenPos).w	| 015C3A
 	jmp	(DrawList_Add).w	| 015C3E
-loc_015C42:
+| SkullFace_OnHit [I] code $0E face's hit routine (+$EA)
+SkullFace_OnHit:
 	move.w	0xB0(a6),0x46(a6)	| 015C42
 	move.l	0xA4(a6),0x48(a6)	| 015C48
 	move.b	0x75(a6),0x4C(a6)	| 015C4E
@@ -23235,13 +23243,13 @@ loc_0161F4:
 	move.b	0x4E(a6),0x79(a6)	| 01620C
 	clr.b	0xE8(a6)	| 016212
 	move.l	0xEA(a6),(a6)	| 016216
-	move.l	#loc_015C42,0xEA(a6)	| 01621A
+	move.l	#SkullFace_OnHit,0xEA(a6)	| 01621A
 	movea.l	(a6),a0	| 016222
 	jmp	(a0)	| 016224
 loc_016226:
 	clr.b	0xE8(a6)	| 016226
 	move.l	0xEA(a6),(a6)	| 01622A
-	move.l	#loc_015C42,0xEA(a6)	| 01622E
+	move.l	#SkullFace_OnHit,0xEA(a6)	| 01622E
 	movea.l	(a6),a0	| 016236
 	jmp	(a0)	| 016238
 	dc.b	0x08,0x2E,0x00,0x05,0x00,0xE8,0x66,0x00,0x00,0x16,0x4A,0x2E,0x00,0xE8,0x6A,0x00
@@ -24443,16 +24451,21 @@ dat_017600:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0D,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x1C,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x19,0x00,0x00
 	dc.b	0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x0E,0x00,0x00,0x00,0x00,0xFF,0xFF
+| PuppetWarrior_Spawn31 [C] EnemySpawnTable entry 31, code $12: blond warrior in armour with two swords; +$B6 = $FF, enters by PuppetWarrior_Aim (forced spawn in area 1, MAME snapshots, 2026-12-21)
+PuppetWarrior_Spawn31:
 	move.w	#0x12,0x72(a6)	| 017670
 	st.b	0xB6(a6)	| 017676
-	bsr.w	sub_017692	| 01767A
-	bra.b	loc_0176DA	| 01767E
+	bsr.w	PuppetWarrior_SetDefaults	| 01767A
+	bra.b	PuppetWarrior_Aim	| 01767E
+| PuppetWarrior_Spawn30 [C] EnemySpawnTable entry 30, code $08: armoured samurai with a sword; +$B6 = 0, enters by PuppetWarrior_WaitWave (forced spawn in area 1, MAME snapshots, 2026-12-21)
+PuppetWarrior_Spawn30:
 	move.w	#0x8,0x72(a6)	| 017680
 	clr.b	0xB6(a6)	| 017686
-	bsr.w	sub_017692	| 01768A
-	bra.w	loc_01777C	| 01768E
-sub_017692:
-	move.l	#loc_017D0A,0xEA(a6)	| 017692
+	bsr.w	PuppetWarrior_SetDefaults	| 01768A
+	bra.w	PuppetWarrior_WaitWave	| 01768E
+| PuppetWarrior_SetDefaults [I] entries 30 and 31: hit routine PuppetWarrior_OnHit, depth $10, holds a scroll lock, drawn by Obj_Draw
+PuppetWarrior_SetDefaults:
+	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 017692
 	move.b	#0xC,0xE5(a6)	| 01769A
 	move.b	#0xC,0xE6(a6)	| 0176A0
 	move.b	#0x2,0x1E(a6)	| 0176A6
@@ -24467,7 +24480,8 @@ sub_017692:
 loc_0176D2:
 	move.w	#0xFFFF,0x40(a6)	| 0176D2
 	rts	| 0176D8
-loc_0176DA:
+| PuppetWarrior_Aim [I] entry 31: waits for its wave, takes a scroll lock and aims at player 1
+PuppetWarrior_Aim:
 	jsr	(Obj_IsCurrentWave).w	| 0176DA
 	beq.b	loc_0176E2	| 0176DE
 	rts	| 0176E0
@@ -24514,7 +24528,8 @@ loc_017764:
 	addi.w	#0x0,d0	| 017770
 	move.w	d0,0x74(a6)	| 017774
 	bra.w	loc_017CEC	| 017778
-loc_01777C:
+| PuppetWarrior_WaitWave [I] entry 30: waits for its wave and takes a scroll lock
+PuppetWarrior_WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01777C
 	beq.b	loc_017784	| 017780
 	rts	| 017782
@@ -24907,7 +24922,8 @@ loc_017CEC:
 loc_017D00:
 	move.w	0x54(a6),0xA(a6)	| 017D00
 	jmp	(DrawList_Add).w	| 017D06
-loc_017D0A:
+| PuppetWarrior_OnHit [I] hit routine (+$EA) of the code $08 and $12 warriors
+PuppetWarrior_OnHit:
 	clr.b	0xB7(a6)	| 017D0A
 	move.b	#0xC,0xE5(a6)	| 017D0E
 	move.b	#0xC,0xE6(a6)	| 017D14
@@ -25149,7 +25165,7 @@ loc_018056:
 	jmp	(Task_Kill).w	| 018066
 loc_01806A:
 	move.b	0x21(a6),0x20(a6)	| 01806A
-	move.l	#loc_017D0A,0xEA(a6)	| 018070
+	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 018070
 loc_018078:
 	clr.b	0xE8(a6)	| 018078
 	jsr	(Rand_Byte).w	| 01807C
@@ -25192,7 +25208,7 @@ loc_0180F2:
 	dc.w	0x0607,0x0809	| 0180F2: addi.b #$9, d7
 loc_0180F6:
 	move.l	0xEA(a6),(a6)	| 0180F6
-	move.l	#loc_017D0A,0xEA(a6)	| 0180FA
+	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 0180FA
 	movea.l	(a6),a0	| 018102
 	clr.b	0xE8(a6)	| 018104
 	move.b	#0x1,0xB7(a6)	| 018108
@@ -25221,11 +25237,11 @@ loc_018144:
 	clr.b	0xE8(a6)	| 018164
 	move.b	#0x80,0x79(a6)	| 018168
 	move.l	0xEA(a6),(a6)	| 01816E
-	move.l	#loc_017D0A,0xEA(a6)	| 018172
+	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 018172
 	movea.l	(a6),a0	| 01817A
 	jmp	(a0)	| 01817C
 loc_01817E:
-	move.l	#loc_017D0A,0xEA(a6)	| 01817E
+	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 01817E
 	move.l	0xA8(a6),0x4C(a6)	| 018186
 	tst.w	0x24(a6)	| 01818C
 	bne.b	loc_01819A	| 018190
@@ -25416,7 +25432,7 @@ loc_01841E:
 	jsr	(Obj_ApplyGravity).w	| 01841E
 	tst.l	0x24(a6)	| 018422
 	bne.w	loc_017CEC	| 018426
-	move.l	#loc_017D0A,0xEA(a6)	| 01842A
+	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 01842A
 	clr.b	0xE8(a6)	| 018432
 	move.l	#loc_017830,(a6)	| 018436
 	bra.w	loc_017CEC	| 01843C
