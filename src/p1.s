@@ -5945,7 +5945,7 @@ loc_0052BA:
 	rts	| 0052C0
 loc_0052C2:
 	move.w	#0xF0,0xB2(a6)	| 0052C2
-	lea.l	(loc_03029E).l,a0	| 0052C8
+	lea.l	(SpikedWall_Spawn103).l,a0	| 0052C8
 	bra.w	loc_0052F6	| 0052CE
 loc_0052D2:
 	tst.b	(ram_10DF74-A5_BASE,a5)	| 0052D2
@@ -5959,7 +5959,7 @@ loc_0052E2:
 loc_0052EA:
 	move.w	#0xF0,0xB4(a6)	| 0052EA
 loc_0052F0:
-	lea.l	(loc_030298).l,a0	| 0052F0
+	lea.l	(SpikedWall_Spawn104).l,a0	| 0052F0
 loc_0052F6:
 	cmpi.b	#0x3,(ram_10DF73-A5_BASE,a5)	| 0052F6
 	bne.b	loc_005304	| 0052FC
@@ -28355,9 +28355,13 @@ loc_01B2EE:
 	jsr	(Obj_UpdateScreenPos).w	| 01B2FE
 	move.w	0x54(a6),0xA(a6)	| 01B302
 	jmp	(DrawList_Add).w	| 01B308
+| SwordGuard_Spawn105 [C] EnemySpawnTable entry 105, code $0B sword guard, palette $5656, +$40 = -1 (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SwordGuard_Spawn105:
 	move.w	#0xFFFF,0x40(a6)	| 01B30C
 	move.w	#0x5656,0x20(a6)	| 01B312
 	bra.b	SwordGuard_SetDefaults	| 01B318
+| SwordGuard_Spawn106 [C] EnemySpawnTable entry 106, code $0B sword guard, palette $5656, +$40 = +1 (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SwordGuard_Spawn106:
 	move.w	#0x1,0x40(a6)	| 01B31A
 	move.w	#0x5656,0x20(a6)	| 01B320
 	bra.b	SwordGuard_SetDefaults	| 01B326
@@ -28509,6 +28513,8 @@ loc_01B504:
 	addq.w	#0x3,d0	| 01B532
 	move.w	d0,0x74(a6)	| 01B534
 	bra.w	loc_01B2C8	| 01B538
+| SwordGuard_Spawn107 [C] EnemySpawnTable entry 107: entry 46 with palette $5656 (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SwordGuard_Spawn107:
 	move.w	#0x5656,0x20(a6)	| 01B53C
 	bra.b	loc_01B556	| 01B542
 | SwordGuard_Spawn46 [C] EnemySpawnTable entry 46, code $0B sword guard, palette $3939 (forced spawn in area 1, MAME snapshots, 2026-12-21)
@@ -28596,6 +28602,8 @@ loc_01B64E:
 	bne.w	loc_01B2C8	| 01B66C
 	jsr	(Obj_DropScrollLock).w	| 01B670
 	jmp	(Task_Kill).w	| 01B674
+| SwordGuard_Spawn108 [C] EnemySpawnTable entry 108: entry 47 with palette $5656 (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SwordGuard_Spawn108:
 	move.w	#0x5656,0x20(a6)	| 01B678
 	bra.b	loc_01B68C	| 01B67E
 | SwordGuard_Spawn47 [C] EnemySpawnTable entry 47, code $0B sword guard (forced spawn in area 1, MAME snapshots, 2026-12-21)
@@ -28726,6 +28734,8 @@ loc_01B852:
 	addq.w	#0x3,d0	| 01B856
 	move.w	d0,0x74(a6)	| 01B858
 	bra.w	loc_01B2C8	| 01B85C
+| SwordGuard_Spawn109 [C] EnemySpawnTable entry 109: entry 48 with palette $5656 (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SwordGuard_Spawn109:
 	move.w	#0x5656,0x20(a6)	| 01B860
 	bra.b	loc_01B87A	| 01B866
 | SwordGuard_Spawn48 [C] EnemySpawnTable entry 48, code $0B sword guard, palette 0 (forced spawn in area 1, MAME snapshots, 2026-12-21)
@@ -42173,49 +42183,56 @@ loc_0287D4:
 	move.l	#FinalSnake_SparkOnHit,0xEA(a6)	| 0287E0
 	movea.l	(a6),a0	| 0287E8
 	jmp	(a0)	| 0287EA
+| Spearman_Spawn75 [C] EnemySpawnTable entry 75, code $0F: big spearman with a long spear, red robes (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Spearman_Spawn75:
 	move.w	#0xF,0x72(a6)	| 0287EC
-	move.l	#loc_028D52,0xEA(a6)	| 0287F2
+	move.l	#Spearman_OnHit,0xEA(a6)	| 0287F2
 	move.b	#0x8,0xE5(a6)	| 0287FA
 	move.b	#0x8,0xE6(a6)	| 028800
 	move.b	#0x2,0x1E(a6)	| 028806
 	move.l	#0x28990,0xF2(a6)	| 02880C
-	move.l	#loc_0288FA,0xC(a6)	| 028814
+	move.l	#Spearman_NextState,0xC(a6)	| 028814
 	move.l	#Obj_Draw,0x38(a6)	| 02881C
 	move.w	#0x0,0xF6(a6)	| 028824
 	move.b	#0x0,0xF9(a6)	| 02882A
 	move.b	#0x10,0xE4(a6)	| 028830
 	move.w	#0x1,0x20(a6)	| 028836
-	move.l	#loc_02981E,(a6)	| 02883C
-	bra.w	loc_02981E	| 028842
+	move.l	#Spearman_Start75,(a6)	| 02883C
+	bra.w	Spearman_Start75	| 028842
+| Spearman_Spawn76 [C] EnemySpawnTable entry 76, code $0F big spearman, green robes (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Spearman_Spawn76:
 	move.w	#0xF,0x72(a6)	| 028846
-	move.l	#loc_028D52,0xEA(a6)	| 02884C
+	move.l	#Spearman_OnHit,0xEA(a6)	| 02884C
 	move.b	#0x8,0xE5(a6)	| 028854
 	move.b	#0x8,0xE6(a6)	| 02885A
 	move.b	#0x2,0x1E(a6)	| 028860
 	move.l	#0x289BC,0xF2(a6)	| 028866
-	move.l	#loc_0288FA,0xC(a6)	| 02886E
+	move.l	#Spearman_NextState,0xC(a6)	| 02886E
 	move.l	#Obj_Draw,0x38(a6)	| 028876
 	move.w	#0x0,0xF6(a6)	| 02887E
 	move.b	#0x0,0xF9(a6)	| 028884
 	move.b	#0x10,0xE4(a6)	| 02888A
 	move.w	#0x1,0x20(a6)	| 028890
-	move.l	#loc_029E56,(a6)	| 028896
-	bra.w	loc_029E56	| 02889C
+	move.l	#Spearman_Start76,(a6)	| 028896
+	bra.w	Spearman_Start76	| 02889C
+| Spearman_Spawn77 [C] EnemySpawnTable entry 77, code $0F big spearman, blue armour (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Spearman_Spawn77:
 	move.w	#0xF,0x72(a6)	| 0288A0
-	move.l	#loc_028D52,0xEA(a6)	| 0288A6
+	move.l	#Spearman_OnHit,0xEA(a6)	| 0288A6
 	move.b	#0x8,0xE5(a6)	| 0288AE
 	move.b	#0x8,0xE6(a6)	| 0288B4
 	move.b	#0x2,0x1E(a6)	| 0288BA
 	move.l	#0x289E8,0xF2(a6)	| 0288C0
-	move.l	#loc_0288FA,0xC(a6)	| 0288C8
+	move.l	#Spearman_NextState,0xC(a6)	| 0288C8
 	move.l	#Obj_Draw,0x38(a6)	| 0288D0
 	move.w	#0x0,0xF6(a6)	| 0288D8
 	move.b	#0x0,0xF9(a6)	| 0288DE
 	move.b	#0x10,0xE4(a6)	| 0288E4
 	move.w	#0x1,0x20(a6)	| 0288EA
-	move.l	#loc_029ECA,(a6)	| 0288F0
-	bra.w	loc_029ECA	| 0288F6
-loc_0288FA:
+	move.l	#Spearman_Start77,(a6)	| 0288F0
+	bra.w	Spearman_Start77	| 0288F6
+| Spearman_NextState [I] next-state routine (+$0C) of entries 75-77 (code read)
+Spearman_NextState:
 	jsr	(Obj_NextState).w	| 0288FA
 	movea.l	(a6),a0	| 0288FE
 	jmp	(a0)	| 028900
@@ -42229,7 +42246,7 @@ loc_028902:
 	move.l	(a0,d0.w),0xF2(a6)	| 028912
 	move.w	#0x0,0xF6(a6)	| 028918
 	move.b	#0x8,0xF9(a6)	| 02891E
-	jmp	(loc_0288FA,pc)	| 028924
+	jmp	(Spearman_NextState,pc)	| 028924
 dat_028928:
 	dc.b	0x00,0x02,0x89,0x70,0x00,0x02,0x8A,0x14,0x00,0x02,0x8A,0x50,0x00,0x02,0x8A,0x80
 	dc.b	0x00,0x02,0x8A,0xAC,0x00,0x02,0x8A,0xD8,0x00,0x02,0x8B,0x04,0x00,0x02,0x8B,0x30
@@ -42240,21 +42257,21 @@ dat_028928:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x89,0x70
-	dc.l	loc_02981E
+	dc.l	Spearman_Start75
 	dc.l	loc_029F9A
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x89,0x9C
-	dc.l	loc_029E56
+	dc.l	Spearman_Start76
 	dc.l	loc_029F9A
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x89,0xC8
-	dc.l	loc_029ECA
+	dc.l	Spearman_Start77
 	dc.l	loc_029F9A
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
@@ -42410,7 +42427,8 @@ loc_028D38:
 	jsr	(Obj_UpdateScreenPos).w	| 028D44
 	move.w	0x54(a6),0xA(a6)	| 028D48
 	jmp	(DrawList_Add).w	| 028D4E
-loc_028D52:
+| Spearman_OnHit [I] hit routine (+$EA) of entries 75-77 (code read)
+Spearman_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 028D52
 	movea.l	0xA8(a6),a0	| 028D58
 	btst.b	#0x0,0x22(a0)	| 028D5C
@@ -42660,7 +42678,7 @@ dat_029120:
 	dc.l	loc_029074
 loc_02912C:
 	clr.b	0xE8(a6)	| 02912C
-	move.l	#loc_028D52,0xEA(a6)	| 029130
+	move.l	#Spearman_OnHit,0xEA(a6)	| 029130
 	move.b	#0xF,0xF9(a6)	| 029138
 	move.l	0xC(a6),(a6)	| 02913E
 	movea.l	(a6),a0	| 029142
@@ -42692,7 +42710,7 @@ loc_02919A:
 	ori.b	#0x80,0x79(a6)	| 0291A2
 	clr.b	0xE8(a6)	| 0291A8
 	move.l	0xEA(a6),(a6)	| 0291AC
-	move.l	#loc_028D52,0xEA(a6)	| 0291B0
+	move.l	#Spearman_OnHit,0xEA(a6)	| 0291B0
 	movea.l	(a6),a0	| 0291B8
 	jmp	(a0)	| 0291BA
 loc_0291BC:
@@ -42806,7 +42824,7 @@ loc_02938C:
 loc_029396:
 	clr.b	0xE8(a6)	| 029396
 	move.l	0xEA(a6),(a6)	| 02939A
-	move.l	#loc_028D52,0xEA(a6)	| 02939E
+	move.l	#Spearman_OnHit,0xEA(a6)	| 02939E
 	movea.l	(a6),a0	| 0293A6
 	jmp	(a0)	| 0293A8
 loc_0293AA:
@@ -43087,7 +43105,8 @@ loc_029810:
 	move.b	#0x0,0xF9(a6)	| 029810
 	move.l	0xC(a6),(a6)	| 029816
 	bra.w	loc_028C9A	| 02981A
-loc_02981E:
+| Spearman_Start75 [I] first state of entry 75 (code read)
+Spearman_Start75:
 	jsr	(Obj_IsCurrentWave).w	| 02981E
 	beq.w	loc_029828	| 029822
 	rts	| 029826
@@ -43472,7 +43491,8 @@ loc_029DDE:
 dat_029E50:
 	dc.l	loc_030014
 	dc.b	0x00,0x13
-loc_029E56:
+| Spearman_Start76 [I] first state of entry 76 (code read)
+Spearman_Start76:
 	jsr	(Obj_IsCurrentWave).w	| 029E56
 	beq.w	loc_029E60	| 029E5A
 	rts	| 029E5E
@@ -43502,7 +43522,8 @@ loc_029E98:
 	move.b	#0x0,0xF9(a6)	| 029EBC
 	move.l	0xC(a6),(a6)	| 029EC2
 	bra.w	loc_028C9A	| 029EC6
-loc_029ECA:
+| Spearman_Start77 [I] first state of entry 77 (code read)
+Spearman_Start77:
 	jsr	(Obj_IsCurrentWave).w	| 029ECA
 	beq.w	loc_029ED4	| 029ECE
 	rts	| 029ED2
@@ -49756,21 +49777,30 @@ BlueDragon_WaveDelay:
 	dc.b	0xEE,0xEE,0x00
 	.ascii	"hNu=|"
 	dc.b	0xFF,0xFF,0x00,0x68,0x4E,0x75
+| Prop_StoneLantern [C] EnemySpawnTable entry 99, code $00 sub-action $30: stone lantern (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Prop_StoneLantern:
 	move.w	#0x30,0x74(a6)	| 02FF6E
 	move.b	#0x4,0xE4(a6)	| 02FF74
-	bra.b	loc_02FFA4	| 02FF7A
+	bra.b	Prop_SetDefaults	| 02FF7A
+| Prop_StreetLamp [C] EnemySpawnTable entry 100, code $00 sub-action $32: street lamp (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Prop_StreetLamp:
 	move.w	#0x32,0x74(a6)	| 02FF7C
 	move.b	#0x4,0xE4(a6)	| 02FF82
-	bra.b	loc_02FFA4	| 02FF88
+	bra.b	Prop_SetDefaults	| 02FF88
+| Prop_Spawn101 [C] EnemySpawnTable entry 101, code $00 sub-action $44; ran, but nothing new showed on screen in 1,000 frames (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Prop_Spawn101:
 	move.w	#0x44,0x74(a6)	| 02FF8A
 	move.b	#0x60,0xE4(a6)	| 02FF90
-	bra.b	loc_02FFA4	| 02FF96
+	bra.b	Prop_SetDefaults	| 02FF96
+| Prop_GoldenStatueRock [C] EnemySpawnTable entry 102, code $00 sub-action $35: dark rock with a golden figure (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Prop_GoldenStatueRock:
 	move.w	#0x35,0x74(a6)	| 02FF98
 	move.b	#0x4,0xE4(a6)	| 02FF9E
-loc_02FFA4:
+| Prop_SetDefaults [I] shared setup of the code $00 props, entries 99-102 (code read)
+Prop_SetDefaults:
 	move.w	#0x0,0x72(a6)	| 02FFA4
 	move.w	#0xFFFF,0x86(a6)	| 02FFAA
-	move.l	#loc_03005A,0xEA(a6)	| 02FFB0
+	move.l	#Prop_OnHit,0xEA(a6)	| 02FFB0
 	move.l	#Obj_Draw,0x38(a6)	| 02FFB8
 	move.b	#0x2,0x7C(a6)	| 02FFC0
 	move.w	#0xFFFF,0xBC(a6)	| 02FFC6
@@ -49824,7 +49854,8 @@ loc_03004A:
 	move.l	a0,0x3C(a6)	| 03004E
 	jsr	(Obj_UpdateScreenPos).w	| 030052
 	jmp	(DrawList_Add).w	| 030056
-loc_03005A:
+| Prop_OnHit [I] hit routine (+$EA) of the props, entries 99-102 (code read)
+Prop_OnHit:
 	jsr	(Obj_PackStatus).w	| 03005A
 	move.w	d0,ccr	| 03005E
 	bmi.w	loc_0300DE	| 030060
@@ -49864,7 +49895,7 @@ loc_0300C6:
 loc_0300DE:
 	move.l	0xEA(a6),(a6)	| 0300DE
 	clr.b	0xE8(a6)	| 0300E2
-	move.l	#loc_03005A,0xEA(a6)	| 0300E6
+	move.l	#Prop_OnHit,0xEA(a6)	| 0300E6
 	movea.l	(a6),a0	| 0300EE
 	jmp	(a0)	| 0300F0
 loc_0300F2:
@@ -49978,13 +50009,15 @@ loc_03025E:
 	jmp	(Task_Kill).w	| 030290
 loc_030294:
 	bra.w	loc_030024	| 030294
-loc_030298:
+| SpikedWall_Spawn104 [C] EnemySpawnTable entry 104, code $00 sub-action $3E: spiked wall on wheels pushed in from the left; sets +$BC then shares entry 103's setup (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SpikedWall_Spawn104:
 	move.w	#0xFFFF,0xBC(a6)	| 030298
-loc_03029E:
+| SpikedWall_Spawn103 [C] EnemySpawnTable entry 103: spiked wall with +$BC clear; ran, but the wall stayed off screen in 1,000 frames (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SpikedWall_Spawn103:
 	move.w	#0x3E,0x74(a6)	| 03029E
 	move.w	#0x0,0x72(a6)	| 0302A4
 	move.w	#0xFFFF,0x86(a6)	| 0302AA
-	move.l	#loc_030394,0xEA(a6)	| 0302B0
+	move.l	#SpikedWall_OnHit,0xEA(a6)	| 0302B0
 	move.l	#Obj_Draw,0x38(a6)	| 0302B8
 	move.b	#0x70,0xE4(a6)	| 0302C0
 	move.b	#0x1,0x22(a6)	| 0302C6
@@ -49996,10 +50029,11 @@ loc_03029E:
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 0302E4
 	addi.w	#0xE0,d0	| 0302E8
 	move.w	d0,0x54(a6)	| 0302EC
-	move.l	#loc_030304,(a6)	| 0302F0
+	move.l	#SpikedWall_Move,(a6)	| 0302F0
 	move.w	0x54(a6),0xA(a6)	| 0302F6
 	move.l	#loc_018000,0x5C(a6)	| 0302FC
-loc_030304:
+| SpikedWall_Move [I] spiked wall state: moves right at 1.5 px per frame while +$BC is set (code read; MAME trace)
+SpikedWall_Move:
 	tst.w	0xBC(a6)	| 030304
 	bne.w	loc_03031C	| 030308
 	tst.w	(SCROLL_LOCKS-A5_BASE,a5)	| 03030C
@@ -50041,10 +50075,11 @@ loc_030388:
 	subq.b	#0x8,0x68(a6)	| 030388
 	bcc.w	loc_030024	| 03038C
 	jmp	(Task_Kill).w	| 030390
-loc_030394:
+| SpikedWall_OnHit [I] hit routine (+$EA) of the spiked wall (code read)
+SpikedWall_OnHit:
 	move.l	0xEA(a6),(a6)	| 030394
 	clr.b	0xE8(a6)	| 030398
-	move.l	#loc_030394,0xEA(a6)	| 03039C
+	move.l	#SpikedWall_OnHit,0xEA(a6)	| 03039C
 	movea.l	(a6),a0	| 0303A4
 	jmp	(a0)	| 0303A6
 sub_0303A8:
@@ -57700,8 +57735,8 @@ EnemySpawnTable:
 	dc.b	0x07,0x02,0xD2,0x1C,0x07,0x02,0xD2,0x76,0x0F,0x02,0xE1,0x94,0x0A,0x02,0xE0,0x44
 	dc.b	0x17,0x02,0xE8,0xB0,0x18,0x02,0xF0,0x82,0x18,0x02,0xF0,0xC0,0x0F,0x02,0xF8,0x8C
 	dc.b	0x03,0x02,0xFF,0x6E,0x03,0x02,0xFF,0x7C,0x03,0x02,0xFF,0x8A,0x03,0x02,0xFF,0x98
-	dc.l	loc_03029E
-	dc.l	loc_030298
+	dc.l	SpikedWall_Spawn103
+	dc.l	SpikedWall_Spawn104
 	dc.b	0x02,0x01,0xB3,0x0C,0x02,0x01,0xB3,0x1A,0x02,0x01,0xB5,0x3C,0x02,0x01,0xB6,0x78
 	dc.b	0x02,0x01,0xB8,0x60
 dat_0437B2:
