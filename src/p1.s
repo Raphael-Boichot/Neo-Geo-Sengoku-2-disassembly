@@ -30285,50 +30285,57 @@ dat_01CF50:
 	dc.b	0x01,0x4E,0x28,0x30,0x2C,0x73,0x6F,0xC8,0x51,0x51,0x45,0x95,0x79,0xF9,0x09,0x60
 	dc.b	0x6F,0xB0,0x30,0xDF,0x05,0x59,0x79,0x9C,0x1F,0xFF,0x56,0x06,0x5C,0x0C,0x00,0x00
 	dc.b	0xFF,0xFF
+| GreyLionDog_Spawn51 [C] EnemySpawnTable entry 51, code $1D: grey lion dog, a regular-enemy form of the area 2 boss mount (forced spawn in area 1, MAME snapshots, 2026-12-21)
+GreyLionDog_Spawn51:
 	move.w	#0x1D,0x72(a6)	| 01CF92
-	move.l	#loc_01D284,0xEA(a6)	| 01CF98
+	move.l	#GreyLionDog_OnHit,0xEA(a6)	| 01CF98
 	move.b	#0x0,0xE5(a6)	| 01CFA0
 	move.b	#0x0,0xE6(a6)	| 01CFA6
 	move.b	#0x2,0x1E(a6)	| 01CFAC
 	move.l	#0x1D118,0xF2(a6)	| 01CFB2
-	move.l	#loc_01D0A0,0xC(a6)	| 01CFBA
+	move.l	#GreyLionDog_NextState,0xC(a6)	| 01CFBA
 	move.l	#Obj_Draw,0x38(a6)	| 01CFC2
 	move.w	#0x0,0xF6(a6)	| 01CFCA
 	move.b	#0x0,0xF9(a6)	| 01CFD0
 	move.b	#0x10,0xE4(a6)	| 01CFD6
 	move.w	#0x8401,0x20(a6)	| 01CFDC
-	move.l	#loc_01D844,(a6)	| 01CFE2
-	bra.w	loc_01D844	| 01CFE8
+	move.l	#GreyLionDog_FirstState,(a6)	| 01CFE2
+	bra.w	GreyLionDog_FirstState	| 01CFE8
+| GreyLionDog_Spawn52 [C] EnemySpawnTable entry 52, code $1D grey lion dog (forced spawn in area 1, MAME snapshots, 2026-12-21)
+GreyLionDog_Spawn52:
 	move.w	#0x1D,0x72(a6)	| 01CFEC
-	move.l	#loc_01D284,0xEA(a6)	| 01CFF2
+	move.l	#GreyLionDog_OnHit,0xEA(a6)	| 01CFF2
 	move.b	#0x0,0xE5(a6)	| 01CFFA
 loc_01D000:
 	move.b	#0x0,0xE6(a6)	| 01D000
 	move.b	#0x2,0x1E(a6)	| 01D006
 	move.l	#0x1D188,0xF2(a6)	| 01D00C
-	move.l	#loc_01D0A0,0xC(a6)	| 01D014
+	move.l	#GreyLionDog_NextState,0xC(a6)	| 01D014
 	move.l	#Obj_Draw,0x38(a6)	| 01D01C
 	move.w	#0x0,0xF6(a6)	| 01D024
 	move.b	#0x0,0xF9(a6)	| 01D02A
 	move.b	#0x10,0xE4(a6)	| 01D030
 	move.w	#0x8401,0x20(a6)	| 01D036
-	move.l	#loc_01D844,(a6)	| 01D03C
-	bra.w	loc_01D844	| 01D042
+	move.l	#GreyLionDog_FirstState,(a6)	| 01D03C
+	bra.w	GreyLionDog_FirstState	| 01D042
+| GreyLionDog_Spawn53 [C] EnemySpawnTable entry 53, code $1D grey lion dog (forced spawn in area 1, MAME snapshots, 2026-12-21)
+GreyLionDog_Spawn53:
 	move.w	#0x1D,0x72(a6)	| 01D046
-	move.l	#loc_01D284,0xEA(a6)	| 01D04C
+	move.l	#GreyLionDog_OnHit,0xEA(a6)	| 01D04C
 	move.b	#0x0,0xE5(a6)	| 01D054
 	move.b	#0x0,0xE6(a6)	| 01D05A
 	move.b	#0x2,0x1E(a6)	| 01D060
 	move.l	#0x1D1F0,0xF2(a6)	| 01D066
-	move.l	#loc_01D0A0,0xC(a6)	| 01D06E
+	move.l	#GreyLionDog_NextState,0xC(a6)	| 01D06E
 	move.l	#Obj_Draw,0x38(a6)	| 01D076
 	move.w	#0x0,0xF6(a6)	| 01D07E
 	move.b	#0x0,0xF9(a6)	| 01D084
 	move.b	#0x10,0xE4(a6)	| 01D08A
 	move.w	#0x8401,0x20(a6)	| 01D090
-	move.l	#loc_01D844,(a6)	| 01D096
-	bra.w	loc_01D844	| 01D09C
-loc_01D0A0:
+	move.l	#GreyLionDog_FirstState,(a6)	| 01D096
+	bra.w	GreyLionDog_FirstState	| 01D09C
+| GreyLionDog_NextState [I] next-state routine (+$0C) of entries 51-53 (code read)
+GreyLionDog_NextState:
 	jsr	(Obj_NextState).w	| 01D0A0
 	movea.l	(a6),a0	| 01D0A4
 	jmp	(a0)	| 01D0A6
@@ -30342,7 +30349,7 @@ loc_01D0A0:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x01
 	dc.b	0xD0,0xA8
 tbl_01D11C:
-	dc.l	loc_01D844
+	dc.l	GreyLionDog_FirstState
 	dc.l	loc_01D8D0
 	dc.l	loc_01DC54
 	dc.l	loc_01DA4C
@@ -30357,7 +30364,7 @@ tbl_01D11C:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04,0x00,0x01
 	dc.b	0xD1,0x38
 tbl_01D18C:
-	dc.l	loc_01D844
+	dc.l	GreyLionDog_FirstState
 	dc.l	loc_01D8D0
 	dc.l	loc_01DA4C
 	dc.l	loc_01DC54
@@ -30371,7 +30378,7 @@ tbl_01D18C:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03,0x00,0x01
 	dc.b	0xD1,0xA0
 tbl_01D1F4:
-	dc.l	loc_01D844
+	dc.l	GreyLionDog_FirstState
 	dc.l	loc_01D8D0
 	dc.l	loc_01DA4C
 	dc.l	loc_01DA86
@@ -30408,7 +30415,8 @@ loc_01D22E:
 	move.l	a0,0x3C(a6)	| 01D278
 	jsr	(Obj_UpdateScreenPos).w	| 01D27C
 	jmp	(DrawList_Add).w	| 01D280
-loc_01D284:
+| GreyLionDog_OnHit [I] hit routine (+$EA) of entries 51-53 (code read)
+GreyLionDog_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 01D284
 	movea.l	0xA8(a6),a0	| 01D28A
 	btst.b	#0x0,0x22(a0)	| 01D28E
@@ -30756,14 +30764,14 @@ dat_01D7E8:
 	dc.l	loc_01D6CE
 loc_01D7F4:
 	clr.b	0xE8(a6)	| 01D7F4
-	move.l	#loc_01D284,0xEA(a6)	| 01D7F8
+	move.l	#GreyLionDog_OnHit,0xEA(a6)	| 01D7F8
 	move.b	#0xF,0xF9(a6)	| 01D800
 	move.l	0xC(a6),(a6)	| 01D806
 	bra.w	loc_01D208	| 01D80A
 loc_01D80E:
 	clr.b	0xE8(a6)	| 01D80E
 	move.l	0xEA(a6),(a6)	| 01D812
-	move.l	#loc_01D284,0xEA(a6)	| 01D816
+	move.l	#GreyLionDog_OnHit,0xEA(a6)	| 01D816
 	bra.w	loc_01D208	| 01D81E
 loc_01D822:
 	btst.b	#0x5,0xE8(a6)	| 01D822
@@ -30775,7 +30783,8 @@ loc_01D830:
 	move.l	#loc_01D822,0xEA(a6)	| 01D838
 	movea.l	(a6),a0	| 01D840
 	jmp	(a0)	| 01D842
-loc_01D844:
+| GreyLionDog_FirstState [I] first state of entries 51-53 (code read)
+GreyLionDog_FirstState:
 	jsr	(Obj_IsCurrentWave).w	| 01D844
 	beq.w	loc_01D84E	| 01D848
 	rts	| 01D84C
@@ -32376,8 +32385,10 @@ Dragon_Palette:
 	.ascii	"g(@KpM"
 	dc.b	0x90,0x03,0x44,0x72,0x88,0x39,0xCC,0x08,0x00,0x0C,0x00,0x4F,0x00,0x25,0x20,0x7F
 	dc.b	0x55,0x7F,0xFF,0x1F,0xB2,0x7F,0xD5,0x00,0x00,0xFF,0xFF
+| ArmourWarrior_Spawn55 [C] EnemySpawnTable entry 55, code $0A armoured warrior, dark grey (forced spawn in area 1, MAME snapshots, 2026-12-21)
+ArmourWarrior_Spawn55:
 	move.w	#0xA,0x72(a6)	| 01F1C8
-	move.l	#loc_01F32E,0xEA(a6)	| 01F1CE
+	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F1CE
 	move.b	#0xC,0xE5(a6)	| 01F1D6
 	move.b	#0xC,0xE6(a6)	| 01F1DC
 	move.b	#0x2,0x1E(a6)	| 01F1E2
@@ -32387,9 +32398,11 @@ Dragon_Palette:
 	clr.b	0xB6(a6)	| 01F1FC
 	move.b	#0x4B,0x20(a6)	| 01F200
 	move.b	#0x4B,0x21(a6)	| 01F206
-	bra.w	loc_01FBBC	| 01F20C
+	bra.w	ArmourWarrior_Start55	| 01F20C
+| ArmourWarrior_Spawn56 [C] EnemySpawnTable entry 56, code $0A armoured warrior, dark grey (forced spawn in area 1, MAME snapshots, 2026-12-21)
+ArmourWarrior_Spawn56:
 	move.w	#0xA,0x72(a6)	| 01F210
-	move.l	#loc_01F32E,0xEA(a6)	| 01F216
+	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F216
 	move.b	#0xC,0xE5(a6)	| 01F21E
 	move.b	#0xC,0xE6(a6)	| 01F224
 	move.b	#0x2,0x1E(a6)	| 01F22A
@@ -32399,9 +32412,11 @@ Dragon_Palette:
 	clr.b	0xB6(a6)	| 01F244
 	move.b	#0x4B,0x20(a6)	| 01F248
 	move.b	#0x4B,0x21(a6)	| 01F24E
-	bra.w	loc_01FBD2	| 01F254
+	bra.w	ArmourWarrior_Start56	| 01F254
+| ArmourWarrior_Spawn57 [C] EnemySpawnTable entry 57, code $0A armoured warrior, blue (forced spawn in area 1, MAME snapshots, 2026-12-21)
+ArmourWarrior_Spawn57:
 	move.w	#0xA,0x72(a6)	| 01F258
-	move.l	#loc_01F32E,0xEA(a6)	| 01F25E
+	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F25E
 	move.b	#0xC,0xE5(a6)	| 01F266
 	move.b	#0xC,0xE6(a6)	| 01F26C
 	move.b	#0x2,0x1E(a6)	| 01F272
@@ -32411,9 +32426,11 @@ Dragon_Palette:
 	move.b	#0x2F,0x20(a6)	| 01F28C
 	move.b	#0x2F,0x21(a6)	| 01F292
 	clr.b	0xB6(a6)	| 01F298
-	bra.w	loc_01FBE8	| 01F29C
+	bra.w	ArmourWarrior_Start57	| 01F29C
+| ArmourWarrior_Spawn58 [C] EnemySpawnTable entry 58, code $0A armoured warrior, brown (forced spawn in area 1, MAME snapshots, 2026-12-21)
+ArmourWarrior_Spawn58:
 	move.w	#0xA,0x72(a6)	| 01F2A0
-	move.l	#loc_01F32E,0xEA(a6)	| 01F2A6
+	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F2A6
 	move.b	#0xC,0xE5(a6)	| 01F2AE
 	move.b	#0xC,0xE6(a6)	| 01F2B4
 	move.b	#0x2,0x1E(a6)	| 01F2BA
@@ -32423,7 +32440,7 @@ Dragon_Palette:
 	move.b	#0x30,0x20(a6)	| 01F2D4
 	move.b	#0x30,0x21(a6)	| 01F2DA
 	move.b	#0x1,0xB6(a6)	| 01F2E0
-	bra.w	loc_021198	| 01F2E6
+	bra.w	ArmourWarrior_Start58	| 01F2E6
 loc_01F2EA:
 	jsr	(Anim_SetAction).w	| 01F2EA
 	jsr	(Obj_SetShrink).w	| 01F2EE
@@ -32442,7 +32459,8 @@ loc_01F310:
 	jsr	(Obj_UpdateScreenPos).w	| 01F320
 	move.w	0x54(a6),0xA(a6)	| 01F324
 	jmp	(DrawList_Add).w	| 01F32A
-loc_01F32E:
+| ArmourWarrior_OnHit [I] hit routine (+$EA) of entries 55-58 (code read)
+ArmourWarrior_OnHit:
 	clr.b	0xB7(a6)	| 01F32E
 	move.b	#0xC,0xE5(a6)	| 01F332
 	move.b	#0xC,0xE6(a6)	| 01F338
@@ -32671,7 +32689,7 @@ loc_01F63C:
 loc_01F650:
 	move.b	0x21(a6),0x20(a6)	| 01F650
 	clr.b	0x7B(a6)	| 01F656
-	move.l	#loc_01F32E,0xEA(a6)	| 01F65A
+	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F65A
 loc_01F662:
 	clr.b	0xE8(a6)	| 01F662
 	jsr	(Rand_Byte).w	| 01F666
@@ -32726,7 +32744,7 @@ loc_01F70E:
 	movep.w	0x91A(a0),d3	| 01F70E
 loc_01F712:
 	move.l	0xEA(a6),(a6)	| 01F712
-	move.l	#loc_01F32E,0xEA(a6)	| 01F716
+	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F716
 	movea.l	(a6),a0	| 01F71E
 	clr.b	0xE8(a6)	| 01F720
 	move.b	#0x1,0xB7(a6)	| 01F724
@@ -32756,12 +32774,12 @@ loc_01F766:
 	clr.b	0xE8(a6)	| 01F786
 	move.b	#0x80,0x79(a6)	| 01F78A
 	move.l	0xEA(a6),(a6)	| 01F790
-	move.l	#loc_01F32E,0xEA(a6)	| 01F794
+	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F794
 	move.l	0x44(a6),0x5C(a6)	| 01F79C
 	movea.l	(a6),a0	| 01F7A2
 	jmp	(a0)	| 01F7A4
 loc_01F7A6:
-	move.l	#loc_01F32E,0xEA(a6)	| 01F7A6
+	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F7A6
 	move.l	0xA8(a6),0x40(a6)	| 01F7AE
 	tst.w	0x24(a6)	| 01F7B4
 	bne.b	loc_01F7C2	| 01F7B8
@@ -32892,7 +32910,7 @@ loc_01F962:
 	subq.w	#0x1,0x54(a6)	| 01F968
 	bra.w	loc_01F310	| 01F96C
 loc_01F970:
-	move.l	#loc_01F32E,0xEA(a6)	| 01F970
+	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F970
 	move.l	0xA8(a6),0x40(a6)	| 01F978
 	clr.l	0x24(a6)	| 01F97E
 	move.w	0x7A(a6),ccr	| 01F982
@@ -33006,7 +33024,7 @@ loc_01FB1C:
 	jsr	(Obj_ApplyGravity).w	| 01FB1C
 	tst.l	0x24(a6)	| 01FB20
 	bne.w	loc_01F310	| 01FB24
-	move.l	#loc_01F32E,0xEA(a6)	| 01FB28
+	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01FB28
 	clr.b	0xE8(a6)	| 01FB30
 	jsr	(Obj_ClearTargetSlots).w	| 01FB34
 	tst.b	0xB6(a6)	| 01FB38
@@ -33041,17 +33059,20 @@ loc_01FB8E:
 	jsr	(Obj_ClearTargetSlots).w	| 01FBB0
 	jsr	(Obj_DropScrollLock).w	| 01FBB4
 	jmp	(Task_Kill).w	| 01FBB8
-loc_01FBBC:
+| ArmourWarrior_Start55 [I] setup tail of entry 55 (code read)
+ArmourWarrior_Start55:
 	move.w	#0x3,0x74(a6)	| 01FBBC
 	move.l	#loc_018000,0x80(a6)	| 01FBC2
 	move.l	#loc_01FBFC,(a6)	| 01FBCA
 	bra.b	loc_01FBFC	| 01FBD0
-loc_01FBD2:
+| ArmourWarrior_Start56 [I] setup tail of entry 56 (code read)
+ArmourWarrior_Start56:
 	move.w	#0x4,0x74(a6)	| 01FBD2
 	move.l	#0x32000,0x80(a6)	| 01FBD8
 	move.l	#loc_01FBFC,(a6)	| 01FBE0
 	bra.b	loc_01FBFC	| 01FBE6
-loc_01FBE8:
+| ArmourWarrior_Start57 [I] setup tail of entry 57 (code read)
+ArmourWarrior_Start57:
 	move.w	#0x5,0x74(a6)	| 01FBE8
 	move.l	#0x31000,0x80(a6)	| 01FBEE
 	move.l	#loc_01FBFC,(a6)	| 01FBF6
@@ -34476,7 +34497,8 @@ loc_021176:
 	move.l	#0x19800,0x80(a6)	| 021188
 	bsr.w	Enemy_AddSpeedByLevel	| 021190
 	bra.w	loc_02144A	| 021194
-loc_021198:
+| ArmourWarrior_Start58 [I] setup tail of entry 58 (code read)
+ArmourWarrior_Start58:
 	move.w	#0x2,0x74(a6)	| 021198
 	move.l	#loc_018000,0x80(a6)	| 02119E
 	bsr.w	Enemy_AddSpeedByLevel	| 0211A6
@@ -34856,13 +34878,15 @@ loc_0216CE:
 	add.l	d0,d0	| 0216EE
 	add.l	d0,0x80(a6)	| 0216F0
 	rts	| 0216F4
+| Giant_Spawn59 [C] EnemySpawnTable entry 59, code $27 giant, arrives on a wheeled cart (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Giant_Spawn59:
 	move.w	#0x27,0x72(a6)	| 0216F6
-	move.l	#loc_021BDE,0xEA(a6)	| 0216FC
+	move.l	#Giant_OnHit,0xEA(a6)	| 0216FC
 	move.b	#0x0,0xE5(a6)	| 021704
 	move.b	#0x0,0xE6(a6)	| 02170A
 	move.b	#0x2,0x1E(a6)	| 021710
 	move.l	#0x218EE,0xF2(a6)	| 021716
-	move.l	#loc_021858,0xC(a6)	| 02171E
+	move.l	#Giant_NextState,0xC(a6)	| 02171E
 	move.l	#Obj_Draw,0x38(a6)	| 021726
 	move.w	#0x0,0xF6(a6)	| 02172E
 	move.b	#0x0,0xF9(a6)	| 021734
@@ -34876,15 +34900,17 @@ loc_0216CE:
 	add.w	d0,d0	| 021758
 	add.w	d0,d0	| 02175A
 	move.l	(a0,d0.w),0x40(a6)	| 02175C
-	move.l	#loc_0222B0,(a6)	| 021762
-	bra.w	loc_0222B0	| 021768
+	move.l	#Giant_CartStart,(a6)	| 021762
+	bra.w	Giant_CartStart	| 021768
+| Giant_Spawn60 [C] EnemySpawnTable entries 60 and 62, code $27 golden giant, crouching (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Giant_Spawn60:
 	move.w	#0x27,0x72(a6)	| 02176C
-	move.l	#loc_021BDE,0xEA(a6)	| 021772
+	move.l	#Giant_OnHit,0xEA(a6)	| 021772
 	move.b	#0x0,0xE5(a6)	| 02177A
 	move.b	#0x0,0xE6(a6)	| 021780
 	move.b	#0x2,0x1E(a6)	| 021786
 	move.l	#0x2191A,0xF2(a6)	| 02178C
-	move.l	#loc_021858,0xC(a6)	| 021794
+	move.l	#Giant_NextState,0xC(a6)	| 021794
 	move.l	#Obj_Draw,0x38(a6)	| 02179C
 	move.w	#0x0,0xF6(a6)	| 0217A4
 	move.b	#0x0,0xF9(a6)	| 0217AA
@@ -34898,15 +34924,17 @@ loc_0216CE:
 	add.w	d0,d0	| 0217CE
 	add.w	d0,d0	| 0217D0
 	move.l	(a0,d0.w),0x40(a6)	| 0217D2
-	move.l	#loc_02280E,(a6)	| 0217D8
-	bra.w	loc_02280E	| 0217DE
+	move.l	#Giant_CrouchStart,(a6)	| 0217D8
+	bra.w	Giant_CrouchStart	| 0217DE
+| Giant_Spawn61 [C] EnemySpawnTable entry 61, code $27 giant; ran, but nothing new showed on screen in 1,000 frames (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Giant_Spawn61:
 	move.w	#0x27,0x72(a6)	| 0217E2
-	move.l	#loc_021BDE,0xEA(a6)	| 0217E8
+	move.l	#Giant_OnHit,0xEA(a6)	| 0217E8
 	move.b	#0x0,0xE5(a6)	| 0217F0
 	move.b	#0x0,0xE6(a6)	| 0217F6
 	move.b	#0x2,0x1E(a6)	| 0217FC
 	move.l	#0x21946,0xF2(a6)	| 021802
-	move.l	#loc_021858,0xC(a6)	| 02180A
+	move.l	#Giant_NextState,0xC(a6)	| 02180A
 	move.l	#Obj_Draw,0x38(a6)	| 021812
 	move.w	#0x0,0xF6(a6)	| 02181A
 	move.b	#0x0,0xF9(a6)	| 021820
@@ -34920,9 +34948,10 @@ loc_0216CE:
 	add.w	d0,d0	| 021844
 	add.w	d0,d0	| 021846
 	move.l	(a0,d0.w),0x40(a6)	| 021848
-	move.l	#loc_022BEA,(a6)	| 02184E
-	bra.w	loc_022BEA	| 021854
-loc_021858:
+	move.l	#Giant_Start61,(a6)	| 02184E
+	bra.w	Giant_Start61	| 021854
+| Giant_NextState [I] next-state routine (+$0C) of entries 59-62 (code read)
+Giant_NextState:
 	jsr	(Obj_NextState).w	| 021858
 	movea.l	(a6),a0	| 02185C
 	jmp	(a0)	| 02185E
@@ -34944,7 +34973,7 @@ loc_021874:
 	move.l	(a0,d0.w),0xF2(a6)	| 021884
 	move.w	#0x0,0xF6(a6)	| 02188A
 	move.b	#0x8,0xF9(a6)	| 021890
-	jmp	(loc_021858,pc)	| 021896
+	jmp	(Giant_NextState,pc)	| 021896
 dat_02189A:
 	dc.b	0x00,0x02,0x18,0xCE,0x00,0x02,0x19,0x72,0x00,0x02,0x19,0x9E,0x00,0x02,0x19,0xCA
 	dc.b	0x00,0x02,0x19,0xF6,0x00,0x02,0x1A,0x22,0x00,0x02,0x1A,0x4E,0x00,0x02,0x1A,0x7A
@@ -34954,19 +34983,19 @@ dat_02189A:
 	dc.b	0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x18,0xCE
-	dc.l	loc_0222B0
+	dc.l	Giant_CartStart
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x18,0xFA
-	dc.l	loc_02280E
+	dc.l	Giant_CrouchStart
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x19,0x26
-	dc.l	loc_022BEA
+	dc.l	Giant_Start61
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
@@ -35074,7 +35103,8 @@ loc_021BC6:
 	move.l	a0,0x3C(a6)	| 021BD2
 	jsr	(Obj_UpdateScreenPos).w	| 021BD6
 	jmp	(DrawList_Add).w	| 021BDA
-loc_021BDE:
+| Giant_OnHit [I] hit routine (+$EA) of entries 59-62 (code read)
+Giant_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 021BDE
 	movea.l	0xA8(a6),a0	| 021BE4
 	btst.b	#0x0,0x22(a0)	| 021BE8
@@ -35496,16 +35526,17 @@ dat_022276:
 	dc.l	loc_02212C
 loc_022282:
 	clr.b	0xE8(a6)	| 022282
-	move.l	#loc_021BDE,0xEA(a6)	| 022286
+	move.l	#Giant_OnHit,0xEA(a6)	| 022286
 	move.b	#0xF,0xF9(a6)	| 02228E
 	move.l	0xC(a6),(a6)	| 022294
 	bra.w	loc_021B62	| 022298
 loc_02229C:
 	clr.b	0xE8(a6)	| 02229C
 	move.l	0xEA(a6),(a6)	| 0222A0
-	move.l	#loc_021BDE,0xEA(a6)	| 0222A4
+	move.l	#Giant_OnHit,0xEA(a6)	| 0222A4
 	bra.w	loc_021B62	| 0222AC
-loc_0222B0:
+| Giant_CartStart [I] first state of entry 59 (code read)
+Giant_CartStart:
 	jsr	(Obj_IsCurrentWave).w	| 0222B0
 	beq.w	loc_0222BA	| 0222B4
 	rts	| 0222B8
@@ -35826,7 +35857,8 @@ loc_0227F8:
 	move.b	#0x0,0xF9(a6)	| 022800
 	move.l	0xC(a6),(a6)	| 022806
 	bra.w	loc_021B62	| 02280A
-loc_02280E:
+| Giant_CrouchStart [I] first state of entries 60 and 62 (code read)
+Giant_CrouchStart:
 	jsr	(Obj_IsCurrentWave).w	| 02280E
 	beq.w	loc_022818	| 022812
 	rts	| 022816
@@ -36065,7 +36097,8 @@ loc_022BE2:
 loc_022BE6:
 	bra.b	loc_022B84+4	| 022BE6
 	dc.b	0xA0,0x60
-loc_022BEA:
+| Giant_Start61 [I] first state of entry 61 (code read)
+Giant_Start61:
 	jsr	(Obj_IsCurrentWave).w	| 022BEA
 	beq.w	loc_022BF4	| 022BEE
 	rts	| 022BF2
@@ -36529,49 +36562,57 @@ loc_023238:
 dat_02323A:
 	dc.b	0x00,0x02,0x32,0x42,0x00,0x02,0x32,0x4E,0x00,0x00,0x00,0x00,0x00,0x07,0x00,0x00
 	dc.b	0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x17,0x00,0x00,0x00,0x00,0xFF,0xFF
+| Axeman_Spawn63 [C] EnemySpawnTable entry 63, code $0D axeman, green (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Axeman_Spawn63:
 	move.w	#0xD,0x72(a6)	| 02325A
-	move.l	#loc_02389E,0xEA(a6)	| 023260
+	move.l	#Axeman_OnHit,0xEA(a6)	| 023260
 	move.b	#0x8,0xE5(a6)	| 023268
 	move.b	#0x8,0xE6(a6)	| 02326E
 	move.b	#0x2,0x1E(a6)	| 023274
 	move.l	#0x2344E,0xF2(a6)	| 02327A
-	move.l	#loc_0233C0,0xC(a6)	| 023282
+	move.l	#Axeman_NextState,0xC(a6)	| 023282
 	move.l	#Obj_Draw,0x38(a6)	| 02328A
 	move.w	#0x0,0xF6(a6)	| 023292
 	move.b	#0x0,0xF9(a6)	| 023298
 	move.b	#0x10,0xE4(a6)	| 02329E
 	move.w	#0x1,0x20(a6)	| 0232A4
-	move.l	#loc_02498A,(a6)	| 0232AA
-	bra.w	loc_02498A	| 0232B0
+	move.l	#Axeman_Start63,(a6)	| 0232AA
+	bra.w	Axeman_Start63	| 0232B0
+| Axeman_Spawn64 [C] EnemySpawnTable entry 64, code $0D axeman, green, throws his axe (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Axeman_Spawn64:
 	move.w	#0xD,0x72(a6)	| 0232B4
-	move.l	#loc_02389E,0xEA(a6)	| 0232BA
+	move.l	#Axeman_OnHit,0xEA(a6)	| 0232BA
 	move.b	#0x8,0xE5(a6)	| 0232C2
 	move.b	#0x8,0xE6(a6)	| 0232C8
 	move.b	#0x2,0x1E(a6)	| 0232CE
 	move.l	#0x2347A,0xF2(a6)	| 0232D4
-	move.l	#loc_0233C0,0xC(a6)	| 0232DC
+	move.l	#Axeman_NextState,0xC(a6)	| 0232DC
 	move.l	#Obj_Draw,0x38(a6)	| 0232E4
 	move.w	#0x0,0xF6(a6)	| 0232EC
 	move.b	#0x0,0xF9(a6)	| 0232F2
 	move.b	#0x10,0xE4(a6)	| 0232F8
 	move.w	#0x1,0x20(a6)	| 0232FE
-	move.l	#loc_024B8E,(a6)	| 023304
-	bra.w	loc_024B8E	| 02330A
+	move.l	#Axeman_Start64,(a6)	| 023304
+	bra.w	Axeman_Start64	| 02330A
+| Axeman_Spawn65 [C] EnemySpawnTable entries 65 and 66, code $0D axeman, red, jumps in (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Axeman_Spawn65:
 	move.w	#0xD,0x72(a6)	| 02330E
-	move.l	#loc_02389E,0xEA(a6)	| 023314
+	move.l	#Axeman_OnHit,0xEA(a6)	| 023314
 	move.b	#0x8,0xE5(a6)	| 02331C
 	move.b	#0x8,0xE6(a6)	| 023322
 	move.b	#0x2,0x1E(a6)	| 023328
 	move.l	#0x234A6,0xF2(a6)	| 02332E
-	move.l	#loc_0233C0,0xC(a6)	| 023336
+	move.l	#Axeman_NextState,0xC(a6)	| 023336
 	move.l	#Obj_Draw,0x38(a6)	| 02333E
 	move.w	#0x0,0xF6(a6)	| 023346
 	move.b	#0x0,0xF9(a6)	| 02334C
 	move.b	#0x10,0xE4(a6)	| 023352
 loc_023358:
 	move.w	#0x2E01,0x20(a6)	| 023358
-	move.l	#loc_02473C,(a6)	| 02335E
-	bra.w	loc_02473C	| 023364
+	move.l	#Axeman_Start65,(a6)	| 02335E
+	bra.w	Axeman_Start65	| 023364
+| Axeman_Spawn67 [C] EnemySpawnTable entry 67, code $0D; ran, but nothing new showed on screen in 1,000 frames (forced spawn in area 1, MAME snapshots, 2026-12-21)
+Axeman_Spawn67:
 	move.w	#0xD,0x72(a6)	| 023368
 	move.b	#0x2,0x1E(a6)	| 02336E
 	move.l	#Obj_Draw,0x38(a6)	| 023374
@@ -36592,7 +36633,8 @@ loc_0233AE:
 	bpl.w	loc_023848	| 0233B2
 	jsr	(Obj_ReleaseScrollLock).w	| 0233B6
 	jmp	(Task_Kill).l	| 0233BA
-loc_0233C0:
+| Axeman_NextState [I] next-state routine (+$0C) of entries 63-66 (code read)
+Axeman_NextState:
 	jsr	(Obj_NextState).w	| 0233C0
 	movea.l	(a6),a0	| 0233C4
 	jmp	(a0)	| 0233C6
@@ -36606,7 +36648,7 @@ loc_0233C8:
 	move.l	(a0,d0.w),0xF2(a6)	| 0233D8
 	move.w	#0x0,0xF6(a6)	| 0233DE
 	move.b	#0x8,0xF9(a6)	| 0233E4
-	jmp	(loc_0233C0,pc)	| 0233EA
+	jmp	(Axeman_NextState,pc)	| 0233EA
 dat_0233EE:
 	dc.b	0x00,0x02,0x34,0x2E,0x00,0x02,0x34,0xD2,0x00,0x02,0x34,0xFE,0x00,0x02,0x35,0x2A
 	dc.b	0x00,0x02,0x35,0x56,0x00,0x02,0x35,0x92,0x00,0x02,0x35,0xD2,0x00,0x02,0x36,0x02
@@ -36616,21 +36658,21 @@ dat_0233EE:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x34,0x2E
-	dc.l	loc_02498A
+	dc.l	Axeman_Start63
 	dc.l	loc_024C0A
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x34,0x5A
-	dc.l	loc_024B8E
+	dc.l	Axeman_Start64
 	dc.l	loc_024C0A
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x34,0x86
-	dc.l	loc_02473C
+	dc.l	Axeman_Start65
 	dc.l	loc_024C0A
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
@@ -36786,7 +36828,8 @@ loc_02384C:
 	move.l	a0,0x3C(a6)	| 023892
 	jsr	(Obj_UpdateScreenPos).w	| 023896
 	jmp	(DrawList_Add).w	| 02389A
-loc_02389E:
+| Axeman_OnHit [I] hit routine (+$EA) of entries 63-66 (code read)
+Axeman_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 02389E
 	movea.l	0xA8(a6),a0	| 0238A4
 	btst.b	#0x0,0x22(a0)	| 0238A8
@@ -37380,7 +37423,7 @@ dat_02424A:
 	dc.l	loc_023EA8
 loc_024256:
 	clr.b	0xE8(a6)	| 024256
-	move.l	#loc_02389E,0xEA(a6)	| 02425A
+	move.l	#Axeman_OnHit,0xEA(a6)	| 02425A
 	move.b	#0xF,0xF9(a6)	| 024262
 	move.l	0xC(a6),(a6)	| 024268
 	bra.w	loc_023822	| 02426C
@@ -37396,13 +37439,13 @@ loc_024270:
 loc_024298:
 	clr.b	0xE8(a6)	| 024298
 	move.l	0xEA(a6),(a6)	| 02429C
-	move.l	#loc_02389E,0xEA(a6)	| 0242A0
+	move.l	#Axeman_OnHit,0xEA(a6)	| 0242A0
 	movea.l	(a6),a0	| 0242A8
 	jmp	(a0)	| 0242AA
 loc_0242AC:
 	clr.b	0xE8(a6)	| 0242AC
 	move.l	0xEA(a6),(a6)	| 0242B0
-	move.l	#loc_02389E,0xEA(a6)	| 0242B4
+	move.l	#Axeman_OnHit,0xEA(a6)	| 0242B4
 	movea.l	(a6),a0	| 0242BC
 	jmp	(a0)	| 0242BE
 	move.w	#0x0,0x74(a6)	| 0242C0
@@ -37687,7 +37730,8 @@ loc_024726:
 	move.b	#0x0,0xF9(a6)	| 02472E
 	move.l	0xC(a6),(a6)	| 024734
 	bra.w	loc_023822	| 024738
-loc_02473C:
+| Axeman_Start65 [I] first state of entries 65 and 66 (code read)
+Axeman_Start65:
 	jsr	(Obj_IsCurrentWave).w	| 02473C
 	beq.w	loc_024746	| 024740
 	rts	| 024744
@@ -37823,7 +37867,8 @@ loc_02494C:
 	move.b	#0x0,0xF9(a6)	| 02497C
 	move.l	0xC(a6),(a6)	| 024982
 	bra.w	loc_023822	| 024986
-loc_02498A:
+| Axeman_Start63 [I] first state of entry 63 (code read)
+Axeman_Start63:
 	jsr	(Obj_IsCurrentWave).w	| 02498A
 	beq.w	loc_024994	| 02498E
 	rts	| 024992
@@ -37949,7 +37994,8 @@ sub_024B66:
 	add.w	d0,0x84(a6)	| 024B82
 	andi.w	#0xFF,0x84(a6)	| 024B86
 	rts	| 024B8C
-loc_024B8E:
+| Axeman_Start64 [I] first state of entry 64 (code read)
+Axeman_Start64:
 	jsr	(Obj_IsCurrentWave).w	| 024B8E
 	beq.w	loc_024B98	| 024B92
 	rts	| 024B96
@@ -38040,9 +38086,11 @@ loc_024CD0:
 	rts	| 024CD0
 dat_024CD2:
 	dc.b	0x00,0x02,0x4C,0xD6,0x00,0x00,0x00,0x00,0x00,0x17,0x00,0x00,0x00,0x00,0xFF,0xFF
+| HorseSamurai_Spawn68 [C] EnemySpawnTable entry 68, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)
+HorseSamurai_Spawn68:
 	move.w	#0x21,0x72(a6)	| 024CE2
-	move.l	#loc_025150,0xEA(a6)	| 024CE8
-	move.l	#loc_024D52,0xC(a6)	| 024CF0
+	move.l	#HorseSamurai_OnHit,0xEA(a6)	| 024CE8
+	move.l	#HorseSamurai_NextState68,0xC(a6)	| 024CF0
 	move.b	#0x8,0xE5(a6)	| 024CF8
 	move.b	#0x8,0xE6(a6)	| 024CFE
 	move.b	#0x1,0xF8(a6)	| 024D04
@@ -38066,8 +38114,9 @@ loc_024D44:
 	bmi.b	loc_024D4C	| 024D48
 	rts	| 024D4A
 loc_024D4C:
-	move.l	#loc_024D52,(a6)	| 024D4C
-loc_024D52:
+	move.l	#HorseSamurai_NextState68,(a6)	| 024D4C
+| HorseSamurai_NextState68 [I] next-state routine (+$0C) of entry 68 (code read)
+HorseSamurai_NextState68:
 	move.w	0x5C(a6),d0	| 024D52
 	add.w	d0,0x50(a6)	| 024D56
 	move.w	0x50(a6),d0	| 024D5A
@@ -38078,9 +38127,11 @@ loc_024D52:
 	jmp	(Task_Kill).w	| 024D6C
 loc_024D70:
 	bra.w	loc_0250D4	| 024D70
+| HorseSamurai_Spawn69 [C] EnemySpawnTable entry 69, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)
+HorseSamurai_Spawn69:
 	move.w	#0x21,0x72(a6)	| 024D74
-	move.l	#loc_025150,0xEA(a6)	| 024D7A
-	move.l	#loc_024DF6,0xC(a6)	| 024D82
+	move.l	#HorseSamurai_OnHit,0xEA(a6)	| 024D7A
+	move.l	#HorseSamurai_NextState69,0xC(a6)	| 024D82
 	move.b	#0x8,0xE5(a6)	| 024D8A
 	move.b	#0x8,0xE6(a6)	| 024D90
 	move.b	#0x1,0xF8(a6)	| 024D96
@@ -38109,8 +38160,9 @@ loc_024DDE:
 	add.w	d0,0x50(a6)	| 024DE2
 	cmpi.w	#0x12,0x50(a6)	| 024DE6
 	ble.w	loc_0250FE	| 024DEC
-	move.l	#loc_024DF6,(a6)	| 024DF0
-loc_024DF6:
+	move.l	#HorseSamurai_NextState69,(a6)	| 024DF0
+| HorseSamurai_NextState69 [I] next-state routine (+$0C) of entry 69 (code read)
+HorseSamurai_NextState69:
 	move.w	#0x0,0x74(a6)	| 024DF6
 	bsr.w	sub_025030	| 024DFC
 	bmi.w	loc_024E5A	| 024E00
@@ -38156,9 +38208,11 @@ loc_024E66:
 	bgt.w	loc_0250D4	| 024E82
 	jsr	(Obj_DropScrollLock).w	| 024E86
 	jmp	(Task_Kill).w	| 024E8A
+| HorseSamurai_Spawn70 [C] EnemySpawnTable entry 70, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)
+HorseSamurai_Spawn70:
 	move.w	#0x21,0x72(a6)	| 024E8E
-	move.l	#loc_025150,0xEA(a6)	| 024E94
-	move.l	#loc_024F04,0xC(a6)	| 024E9C
+	move.l	#HorseSamurai_OnHit,0xEA(a6)	| 024E94
+	move.l	#HorseSamurai_NextState70,0xC(a6)	| 024E9C
 	move.b	#0x8,0xE5(a6)	| 024EA4
 	move.b	#0x8,0xE6(a6)	| 024EAA
 	move.b	#0x1,0xF8(a6)	| 024EB0
@@ -38182,8 +38236,9 @@ loc_024EEC:
 	add.w	d0,0x50(a6)	| 024EF0
 	cmpi.w	#0x12,0x50(a6)	| 024EF4
 	ble.w	loc_0250FE	| 024EFA
-	move.l	#loc_024F04,(a6)	| 024EFE
-loc_024F04:
+	move.l	#HorseSamurai_NextState70,(a6)	| 024EFE
+| HorseSamurai_NextState70 [I] next-state routine (+$0C) of entry 70 (code read)
+HorseSamurai_NextState70:
 	move.w	#0x0,0x74(a6)	| 024F04
 	bsr.w	sub_025030	| 024F0A
 	bmi.w	loc_024F6C	| 024F0E
@@ -38368,7 +38423,8 @@ sub_025120:
 	rts	| 025146
 dat_025148:
 	dc.b	0x00,0xC2,0x02,0xCC,0x04,0xD6,0x00,0xC2
-loc_025150:
+| HorseSamurai_OnHit [I] hit routine (+$EA) of the code $21 riders (code read)
+HorseSamurai_OnHit:
 	tst.b	0xE8(a6)	| 025150
 	bpl.w	loc_02522A	| 025154
 	jsr	(Obj_PackStatus).w	| 025158
@@ -38379,7 +38435,7 @@ loc_025150:
 	bvc.b	loc_025172	| 02516A
 	move.w	#0x4,0x74(a6)	| 02516C
 loc_025172:
-	move.l	#loc_025150,0xEA(a6)	| 025172
+	move.l	#HorseSamurai_OnHit,0xEA(a6)	| 025172
 	move.l	#loc_025188,(a6)	| 02517A
 	clr.b	0xE8(a6)	| 025180
 	movea.l	(a6),a0	| 025184
@@ -38422,7 +38478,7 @@ loc_0251F8:
 loc_025206:
 	move.w	#0x0,0x74(a6)	| 025206
 	move.b	0x21(a6),0x20(a6)	| 02520C
-	move.l	#loc_025150,0xEA(a6)	| 025212
+	move.l	#HorseSamurai_OnHit,0xEA(a6)	| 025212
 	clr.b	0xE8(a6)	| 02521A
 	clr.b	0x79(a6)	| 02521E
 	move.l	0xC(a6),(a6)	| 025222
@@ -38430,7 +38486,7 @@ loc_025206:
 loc_02522A:
 	move.l	0xEA(a6),(a6)	| 02522A
 	clr.b	0xE8(a6)	| 02522E
-	move.l	#loc_025150,0xEA(a6)	| 025232
+	move.l	#HorseSamurai_OnHit,0xEA(a6)	| 025232
 	movea.l	(a6),a0	| 02523A
 	jmp	(a0)	| 02523C
 loc_02523E:
@@ -38445,7 +38501,7 @@ loc_025252:
 	clr.b	0xE8(a6)	| 025262
 	move.b	#0x80,0x79(a6)	| 025266
 	move.l	0xEA(a6),(a6)	| 02526C
-	move.l	#loc_025150,0xEA(a6)	| 025270
+	move.l	#HorseSamurai_OnHit,0xEA(a6)	| 025270
 	movea.l	(a6),a0	| 025278
 	jmp	(a0)	| 02527A
 loc_02527C:
