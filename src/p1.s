@@ -26387,8 +26387,8 @@ Soldier_Spawn38:
 	move.b	#0x0,0xF9(a6)	| 0192DC
 	move.b	#0x10,0xE4(a6)	| 0192E2
 	move.l	#loc_01AAA4,0x40(a6)	| 0192E8
-	move.l	#Soldier_WaitWaveShoot,(a6)	| 0192F0
-	bra.w	Soldier_WaitWaveShoot	| 0192F6
+	move.l	#Soldier_WaitWaveTruck,(a6)	| 0192F0
+	bra.w	Soldier_WaitWaveTruck	| 0192F6
 | Soldier_NextState [C] next-state routine (+$0C) of the code $1B soldiers: Obj_NextState then jump to the new state (ran in the forced spawns)
 Soldier_NextState:
 	jsr	(Obj_NextState).w	| 0192FA
@@ -26398,8 +26398,9 @@ loc_019302:
 	move.l	0x40(a6),(a6)	| 019302
 	movea.l	(a6),a0	| 019306
 	jmp	(a0)	| 019308
-loc_01930A:
-	lea.l	(dat_019330,pc),a0	| 01930A
+| Soldier_ChooseMove [C] state $19302 target: loads the move script from Soldier_MoveScripts by +$F9 (move 0-10), resets +$F9 to 8 (ran in the forced spawns, MAME 2026-12-21)
+Soldier_ChooseMove:
+	lea.l	(Soldier_MoveScripts,pc),a0	| 01930A
 	nop	| 01930E
 	moveq	#0x0,d0	| 019310
 	move.b	0xF9(a6),d0	| 019312
@@ -26409,7 +26410,8 @@ loc_01930A:
 	move.w	#0x0,0xF6(a6)	| 019320
 	move.b	#0x8,0xF9(a6)	| 019326
 	jmp	(Soldier_NextState,pc)	| 01932C
-dat_019330:
+| Soldier_MoveScripts [I] 11 Obj_NextState scripts indexed by +$F9 (code read)
+Soldier_MoveScripts:
 	dc.b	0x00,0x01,0x93,0x5C,0x00,0x01,0x94,0x80,0x00,0x01,0x94,0xAC,0x00,0x01,0x94,0xD8
 	dc.b	0x00,0x01,0x95,0x04,0x00,0x01,0x95,0x30,0x00,0x01,0x95,0x4C,0x00,0x01,0x95,0x64
 	dc.b	0x00,0x01,0x95,0x8C,0x00,0x01,0x95,0xB8,0x00,0x01,0x95,0xE4,0x01,0x00,0x00,0x00
@@ -26441,53 +26443,53 @@ dat_019330:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0x34
-	dc.l	Soldier_WaitWaveShoot
+	dc.l	Soldier_WaitWaveTruck
 	dc.l	loc_019302
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0x60
-	dc.l	loc_01A266
+	dc.l	Soldier_JumpAtP1
 	dc.l	loc_019302
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0x8C
-	dc.l	loc_019CBC
+	dc.l	Soldier_FireRifle
 	dc.l	loc_019302
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0xB8
-	dc.l	loc_01A10A
+	dc.l	Soldier_Throw
 	dc.l	loc_019302
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0xE4
-	dc.l	loc_019EE6
+	dc.l	Soldier_FireRifleB
 	dc.l	loc_019302
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x95,0x10
-	dc.l	loc_01A2FA
+	dc.l	Soldier_StepDepth
 	dc.l	loc_019302
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x01,0x95,0x3C
-	dc.l	loc_019B9A
+	dc.l	Soldier_WalkAway
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x01,0x95,0x54
-	dc.l	loc_01A34C
+	dc.l	Soldier_WalkToP1
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x95,0x6C
-	dc.l	loc_01A9A8
+	dc.l	Soldier_Action05
 	dc.l	loc_019302
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x95,0x98
-	dc.l	loc_01A9DC
+	dc.l	Soldier_Action10
 	dc.l	loc_019302
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x95,0xC4
-	dc.l	loc_01AA32
+	dc.l	Soldier_Action11
 	dc.l	loc_019302
 loc_0195F0:
 	rts	| 0195F0
@@ -26872,7 +26874,8 @@ loc_019B8C:
 	move.b	#0x0,0xF9(a6)	| 019B8C
 	move.l	0xC(a6),(a6)	| 019B92
 	bra.w	loc_0195F2	| 019B96
-loc_019B9A:
+| Soldier_WalkAway [C] move 6: walks away from player 1 at 2 px per frame and drops its scroll lock once off the play range (ran in MAME 2026-12-21; reading from code)
+Soldier_WalkAway:
 	move.w	#0x0,0x74(a6)	| 019B9A
 	move.l	#0x20000,0x5C(a6)	| 019BA0
 	jsr	(Obj_AimAtP1).w	| 019BA8
@@ -26942,7 +26945,8 @@ loc_019C7A:
 loc_019CB4:
 	move.l	0xC(a6),(a6)	| 019CB4
 	bra.w	loc_019618	| 019CB8
-loc_019CBC:
+| Soldier_FireRifle [C] move 2: sub-action 2 for up to 180 frames, then fires Soldier_Bullet (MAME snapshot 2026-12-21: muzzle flash)
+Soldier_FireRifle:
 	clr.b	0x71(a6)	| 019CBC
 	move.w	#0x2,0x74(a6)	| 019CC0
 	andi.b	#0x7F,0x79(a6)	| 019CC6
@@ -26964,7 +26968,7 @@ loc_019CFE:
 loc_019D04:
 	btst.b	#0x3,0x79(a6)	| 019D04
 	beq.w	loc_0195F2	| 019D0A
-	lea.l	(loc_019D7A,pc),a0	| 019D0E
+	lea.l	(Soldier_Bullet,pc),a0	| 019D0E
 	nop	| 019D12
 	move.w	#0x3010,d0	| 019D14
 	jsr	(Task_Spawn).l	| 019D18
@@ -26989,7 +26993,8 @@ loc_019D5A:
 	move.b	0x8E(a4),0xF9(a6)	| 019D6C
 	move.l	0xC(a6),(a6)	| 019D72
 	bra.w	loc_0195F2	| 019D76
-loc_019D7A:
+| Soldier_Bullet [I] rifle shot task spawned by Soldier_FireRifle (ran in MAME 2026-12-21)
+Soldier_Bullet:
 	move.w	#0x50,d0	| 019D7A
 	jsr	(Sound_PlayPanned).w	| 019D7E
 	move.l	#loc_019EBA,0xC(a6)	| 019D82
@@ -27071,7 +27076,8 @@ loc_019EC8:
 	btst.b	#0x0,0xB7(a6)	| 019ED6
 	beq.w	loc_01966E	| 019EDC
 	jmp	(Task_Kill).l	| 019EE0
-loc_019EE6:
+| Soldier_FireRifleB [C] move 4: sub-action 3, then fires Soldier_BulletB (ran in MAME 2026-12-21)
+Soldier_FireRifleB:
 	clr.b	0x71(a6)	| 019EE6
 	move.w	#0x3,0x74(a6)	| 019EEA
 	andi.b	#0x7F,0x79(a6)	| 019EF0
@@ -27093,7 +27099,7 @@ loc_019F28:
 loc_019F2E:
 	btst.b	#0x3,0x79(a6)	| 019F2E
 	beq.w	loc_0195F2	| 019F34
-	lea.l	(loc_019F9A,pc),a0	| 019F38
+	lea.l	(Soldier_BulletB,pc),a0	| 019F38
 	nop	| 019F3C
 	move.w	#0x3010,d0	| 019F3E
 	jsr	(Task_Spawn).l	| 019F42
@@ -27116,7 +27122,8 @@ loc_019F84:
 	move.b	#0x0,0xF9(a6)	| 019F8C
 	move.l	0xC(a6),(a6)	| 019F92
 	bra.w	loc_0195F2	| 019F96
-loc_019F9A:
+| Soldier_BulletB [I] shot task spawned by Soldier_FireRifleB (ran in MAME 2026-12-21)
+Soldier_BulletB:
 	move.w	#0x50,d0	| 019F9A
 	jsr	(Sound_PlayPanned).w	| 019F9E
 	move.l	#loc_019EBA,0xC(a6)	| 019FA2
@@ -27204,7 +27211,8 @@ loc_01A0FC:
 	move.b	#0x0,0xF9(a6)	| 01A0FC
 	move.l	0xC(a6),(a6)	| 01A102
 	bra.w	loc_0195F2	| 01A106
-loc_01A10A:
+| Soldier_Throw [C] move 3: sub-action 6, throws Soldier_Thrown (MAME snapshot 2026-12-21: a small blue object flies across)
+Soldier_Throw:
 	clr.b	0x71(a6)	| 01A10A
 	move.w	#0x0,0x74(a6)	| 01A10E
 	jsr	(Anim_SetAction).w	| 01A114
@@ -27227,7 +27235,7 @@ loc_01A146:
 loc_01A158:
 	btst.b	#0x3,0x79(a6)	| 01A158
 	beq.w	loc_0195F2	| 01A15E
-	lea.l	(loc_01A1B0,pc),a0	| 01A162
+	lea.l	(Soldier_Thrown,pc),a0	| 01A162
 	nop	| 01A166
 	move.w	#0x3010,d0	| 01A168
 	jsr	(Task_Spawn).l	| 01A16C
@@ -27245,7 +27253,8 @@ loc_01A19A:
 	move.b	#0x0,0xF9(a6)	| 01A1A2
 	move.l	0xC(a6),(a6)	| 01A1A8
 	bra.w	loc_0195F2	| 01A1AC
-loc_01A1B0:
+| Soldier_Thrown [I] object thrown by Soldier_Throw, likely a grenade (ran in MAME 2026-12-21; kind not confirmed)
+Soldier_Thrown:
 	move.w	#0x4F,d0	| 01A1B0
 	jsr	(Sound_PlayPanned).w	| 01A1B4
 	move.l	#loc_019B0A,0xEA(a6)	| 01A1B8
@@ -27283,7 +27292,8 @@ loc_01A258:
 	tst.b	0x79(a6)	| 01A258
 	bpl.w	loc_0195F2	| 01A25C
 	jmp	(Task_Kill).l	| 01A260
-loc_01A266:
+| Soldier_JumpAtP1 [C] move 1: aims at player 1, sets a speed vector, then lands through Soldier_DropIn (ran in MAME 2026-12-21; reading from code)
+Soldier_JumpAtP1:
 	move.w	#0x0,0x74(a6)	| 01A266
 	jsr	(Obj_AimAtP1).w	| 01A26C
 	move.l	a4,0x90(a6)	| 01A270
@@ -27318,7 +27328,8 @@ loc_01A2DC:
 	move.b	#0x0,0xF9(a6)	| 01A2EC
 	move.l	0xC(a6),(a6)	| 01A2F2
 	bra.w	loc_019618	| 01A2F6
-loc_01A2FA:
+| Soldier_StepDepth [C] move 5: moves along the depth axis (+$60) toward player 1 (ran in MAME 2026-12-21; reading from code)
+Soldier_StepDepth:
 	move.w	#0x0,0x74(a6)	| 01A2FA
 	jsr	(Obj_AimAtP1).w	| 01A300
 	move.l	a4,0x90(a6)	| 01A304
@@ -27340,7 +27351,8 @@ loc_01A33E:
 	move.b	#0x0,0xF9(a6)	| 01A33E
 	move.l	0xC(a6),(a6)	| 01A344
 	bra.w	loc_019618	| 01A348
-loc_01A34C:
+| Soldier_WalkToP1 [C] move 7: walks toward player 1 along a speed vector (ran in MAME 2026-12-21; reading from code)
+Soldier_WalkToP1:
 	move.w	#0x0,0x74(a6)	| 01A34C
 	move.b	#0x1,0xF1(a6)	| 01A352
 	jsr	(Obj_AimAtP1).w	| 01A358
@@ -27520,8 +27532,8 @@ loc_01A620:
 	cmpi.w	#0xC8,0x24(a6)	| 01A628
 	bcs.w	loc_019618	| 01A62E
 	jmp	(Task_Kill).l	| 01A632
-| Soldier_WaitWaveShoot [I] entry 38 first state: waits for its wave and a delay, faces player 1 and spawns Soldier_Shot (code read)
-Soldier_WaitWaveShoot:
+| Soldier_WaitWaveTruck [C] entry 38 first state: waits for its wave and a delay, faces player 1 and spawns Soldier_Truck (MAME forced spawn 2026-12-21: the truck drives in 10 frames later)
+Soldier_WaitWaveTruck:
 	jsr	(Obj_IsCurrentWave).w	| 01A638
 	beq.w	loc_01A642	| 01A63C
 	rts	| 01A640
@@ -27537,7 +27549,7 @@ loc_01A65C:
 	jsr	(Obj_AimAtP1).w	| 01A664
 	move.l	a4,0x90(a6)	| 01A668
 	jsr	(Obj_FaceTarget).w	| 01A66C
-	lea.l	(Soldier_Shot,pc),a0	| 01A670
+	lea.l	(Soldier_Truck,pc),a0	| 01A670
 	nop	| 01A674
 	move.w	#0x3010,d0	| 01A676
 	jsr	(Task_Spawn).l	| 01A67A
@@ -27639,8 +27651,8 @@ loc_01A830:
 	bra.w	loc_019618	| 01A842
 dat_01A846:
 	dc.b	0x00,0xB4,0x00,0x78,0x00,0x3C
-| Soldier_Shot [I] projectile task spawned by Soldier_WaitWaveShoot: starts at the soldier, moves 4 px per frame away from it (code read)
-Soldier_Shot:
+| Soldier_Truck [C] green army truck task spawned by Soldier_WaitWaveTruck: starts at the soldier and drives in at 4 px per frame (MAME snapshots, 2026-12-21: appears at the right edge right after this task starts)
+Soldier_Truck:
 	move.b	#0x2,0x1E(a6)	| 01A84C
 	movea.l	0x94(a6),a0	| 01A852
 	move.l	0x50(a0),0x50(a6)	| 01A856
@@ -27717,7 +27729,8 @@ loc_01A96E:
 	movea.l	0x98(a6),a0	| 01A99A
 	ori.b	#0x20,0xB7(a0)	| 01A99E
 	jmp	(Task_Kill).w	| 01A9A4
-loc_01A9A8:
+| Soldier_Action05 [C] move 8: sub-action 5 for 60 frames, then sub-action $10 (ran in MAME 2026-12-21)
+Soldier_Action05:
 	move.w	#0x5,0x74(a6)	| 01A9A8
 	move.w	#0x3C,0xB0(a6)	| 01A9AE
 	move.l	#loc_01A9BA,(a6)	| 01A9B4
@@ -27730,7 +27743,8 @@ loc_01A9BA:
 	move.b	#0x0,0xF9(a6)	| 01A9CE
 	move.l	0xC(a6),(a6)	| 01A9D4
 	bra.w	loc_0195F2	| 01A9D8
-loc_01A9DC:
+| Soldier_Action10 [I] move 9: sub-action $10 (reached in coverage runs, not in the forced spawns)
+Soldier_Action10:
 	move.b	#0x1,0xF1(a6)	| 01A9DC
 	move.b	#0x0,0xE5(a6)	| 01A9E2
 	move.b	#0x0,0xE6(a6)	| 01A9E8
@@ -27749,7 +27763,8 @@ loc_01AA10:
 	move.b	#0x0,0xF9(a6)	| 01AA24
 	move.l	0xC(a6),(a6)	| 01AA2A
 	bra.w	loc_0195F2	| 01AA2E
-loc_01AA32:
+| Soldier_Action11 [I] move 10: sub-action $11 for 60 frames, then $12 for 120 (reached in coverage runs, not in the forced spawns)
+Soldier_Action11:
 	move.w	#0x11,0x74(a6)	| 01AA32
 	move.w	#0x3C,0xB0(a6)	| 01AA38
 	move.l	#loc_01AA44,(a6)	| 01AA3E
@@ -27823,14 +27838,14 @@ loc_01AB1E:
 	lea.l	(dat_01ABC0,pc),a0	| 01AB24
 	nop	| 01AB28
 	move.b	(a0,d0.w),0xF9(a6)	| 01AB2A
-	bra.w	loc_01930A	| 01AB30
+	bra.w	Soldier_ChooseMove	| 01AB30
 loc_01AB34:
 	moveq	#0x0,d0	| 01AB34
 	move.b	0xB6(a6),d0	| 01AB36
 	lea.l	(dat_01ABA4,pc),a1	| 01AB3A
 	nop	| 01AB3E
 	move.b	(a1,d0.w),0xF9(a6)	| 01AB40
-	bpl.w	loc_01930A	| 01AB46
+	bpl.w	Soldier_ChooseMove	| 01AB46
 	lea.l	(dat_01ABA8,pc),a1	| 01AB4A
 	nop	| 01AB4E
 	cmpi.b	#0xFF,0xF9(a6)	| 01AB50
@@ -27857,7 +27872,7 @@ loc_01AB86:
 	bra.w	loc_01AB9A	| 01AB96
 loc_01AB9A:
 	move.b	(a1,d0.w),0xF9(a6)	| 01AB9A
-	bra.w	loc_01930A	| 01ABA0
+	bra.w	Soldier_ChooseMove	| 01ABA0
 dat_01ABA4:
 	dc.b	0x01,0xFF,0xFE,0xFD
 dat_01ABA8:
