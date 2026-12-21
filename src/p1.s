@@ -27912,13 +27912,17 @@ loc_01AC7A:
 	jsr	(Obj_UpdateScreenPos).w	| 01AC8A
 	move.w	0x54(a6),0xA(a6)	| 01AC8E
 	jmp	(DrawList_Add).w	| 01AC94
+| SpiritLantern_Spawn40 [C] EnemySpawnTable entry 40, code $15 blue spirit lantern, +$40 = +1, then shares entry 39's setup (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SpiritLantern_Spawn40:
 	move.w	#0x1,0x40(a6)	| 01AC98
 	bra.b	loc_01ACA6	| 01AC9E
+| SpiritLantern_Spawn39 [C] EnemySpawnTable entry 39, code $15 blue spirit lantern, +$40 = -1 (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SpiritLantern_Spawn39:
 	move.w	#0xFFFF,0x40(a6)	| 01ACA0
 loc_01ACA6:
 	move.w	#0x15,0x72(a6)	| 01ACA6
 	move.w	#0x10,0x24(a6)	| 01ACAC
-	move.l	#loc_01B1B6,0xEA(a6)	| 01ACB2
+	move.l	#SpiritLantern_OnHit,0xEA(a6)	| 01ACB2
 	move.b	#0x0,0xE5(a6)	| 01ACBA
 	move.b	#0x0,0xE6(a6)	| 01ACC0
 	move.b	#0x2,0x1E(a6)	| 01ACC6
@@ -27931,9 +27935,10 @@ loc_01ACA6:
 	add.w	d0,d0	| 01ACE8
 	move.w	d0,0xB0(a6)	| 01ACEA
 	move.b	0xBB(a6),0xB3(a6)	| 01ACEE
-	move.l	#loc_01AD02,(a6)	| 01ACF4
-	move.l	#loc_01AE30,0xC(a6)	| 01ACFA
-loc_01AD02:
+	move.l	#SpiritLantern_WaitWave,(a6)	| 01ACF4
+	move.l	#SpiritLantern_NextState,0xC(a6)	| 01ACFA
+| SpiritLantern_WaitWave [I] entries 39 and 40 first state: waits for its wave, takes a scroll lock (code read)
+SpiritLantern_WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01AD02
 	beq.b	loc_01AD0A	| 01AD06
 	rts	| 01AD08
@@ -28014,8 +28019,9 @@ loc_01AE12:
 	add.l	d0,0x54(a6)	| 01AE1E
 	subq.w	#0x1,0xB0(a6)	| 01AE22
 	bpl.w	loc_01AC54	| 01AE26
-	move.l	#loc_01AE30,(a6)	| 01AE2A
-loc_01AE30:
+	move.l	#SpiritLantern_NextState,(a6)	| 01AE2A
+| SpiritLantern_NextState [I] next-state routine (+$0C) of entries 39 and 40 (code read)
+SpiritLantern_NextState:
 	move.l	0x50(a6),d2	| 01AE30
 	move.l	0x54(a6),d3	| 01AE34
 	move.l	0x44(a6),d0	| 01AE38
@@ -28059,8 +28065,10 @@ loc_01AE8E:
 	addi.w	#0x0,d0	| 01AEBC
 	move.w	d0,0x74(a6)	| 01AEC0
 	bra.w	loc_01AC54	| 01AEC4
+| SpiritLantern_Spawn41 [C] EnemySpawnTable entry 41, code $15 blue spirit lantern (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SpiritLantern_Spawn41:
 	move.w	#0x15,0x72(a6)	| 01AEC8
-	move.l	#loc_01B1B6,0xEA(a6)	| 01AECE
+	move.l	#SpiritLantern_OnHit,0xEA(a6)	| 01AECE
 	move.w	#0x10,0x24(a6)	| 01AED6
 	move.b	#0x0,0xE5(a6)	| 01AEDC
 	move.b	#0x0,0xE6(a6)	| 01AEE2
@@ -28072,7 +28080,7 @@ loc_01AE8E:
 	move.b	0xBA(a6),d0	| 01AF04
 	move.w	d0,0xB0(a6)	| 01AF08
 	move.l	#loc_01AF1A,(a6)	| 01AF0C
-	move.l	#loc_01AF9E,0xC(a6)	| 01AF12
+	move.l	#SpiritLantern_NextState41,0xC(a6)	| 01AF12
 loc_01AF1A:
 	jsr	(Obj_IsCurrentWave).w	| 01AF1A
 	beq.b	loc_01AF22	| 01AF1E
@@ -28111,8 +28119,9 @@ loc_01AF84:
 	jsr	(Obj_ClampYToCamera).w	| 01AF90
 	bra.w	loc_01AC54	| 01AF94
 loc_01AF98:
-	move.l	#loc_01AF9E,(a6)	| 01AF98
-loc_01AF9E:
+	move.l	#SpiritLantern_NextState41,(a6)	| 01AF98
+| SpiritLantern_NextState41 [I] next-state routine (+$0C) of entry 41 (code read)
+SpiritLantern_NextState41:
 	move.w	#0x0,0x74(a6)	| 01AF9E
 	clr.w	0x84(a6)	| 01AFA4
 	btst.b	#0x0,0x22(a6)	| 01AFA8
@@ -28134,6 +28143,8 @@ loc_01AFC4:
 	bne.w	loc_01AC54	| 01AFE2
 	jsr	(Obj_DropScrollLock).w	| 01AFE6
 	jmp	(Task_Kill).w	| 01AFEA
+| SpiritLantern_Spawn42 [C] EnemySpawnTable entry 42, code $15 blue spirit lantern; sets no hit routine and no next-state routine (forced spawn in area 1, MAME snapshots, 2026-12-21; hit-less from code read)
+SpiritLantern_Spawn42:
 	move.w	#0x15,0x72(a6)	| 01AFEE
 	move.l	#Obj_Draw,0x38(a6)	| 01AFF4
 	moveq	#0x0,d0	| 01AFFC
@@ -28175,9 +28186,11 @@ loc_01B078:
 	move.l	0x5C(a6),d0	| 01B078
 	add.l	d0,0x50(a6)	| 01B07C
 	bra.w	loc_01AC7A	| 01B080
+| SpiritLantern_Spawn43 [C] EnemySpawnTable entry 43, code $15 blue spirit lantern, palette 0 (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SpiritLantern_Spawn43:
 	move.w	#0x15,0x72(a6)	| 01B084
 	move.w	#0x0,0x20(a6)	| 01B08A
-	move.l	#loc_01B1B6,0xEA(a6)	| 01B090
+	move.l	#SpiritLantern_OnHit,0xEA(a6)	| 01B090
 	move.b	#0x0,0xE5(a6)	| 01B098
 	move.b	#0x0,0xE6(a6)	| 01B09E
 	move.b	#0x2,0x1E(a6)	| 01B0A4
@@ -28188,7 +28201,7 @@ loc_01B078:
 	move.b	0xBA(a6),d0	| 01B0C0
 	move.w	d0,0xB0(a6)	| 01B0C4
 	move.l	#loc_01B0D6,(a6)	| 01B0C8
-	move.l	#loc_01B166,0xC(a6)	| 01B0CE
+	move.l	#SpiritLantern_NextState43,0xC(a6)	| 01B0CE
 loc_01B0D6:
 	jsr	(Obj_IsCurrentWave).w	| 01B0D6
 	beq.b	loc_01B0DE	| 01B0DA
@@ -28228,8 +28241,9 @@ loc_01B14C:
 	jsr	(Obj_ClampYToCamera).w	| 01B158
 	bra.w	loc_01AC54	| 01B15C
 loc_01B160:
-	move.l	#loc_01B166,(a6)	| 01B160
-loc_01B166:
+	move.l	#SpiritLantern_NextState43,(a6)	| 01B160
+| SpiritLantern_NextState43 [I] next-state routine (+$0C) of entry 43 (code read)
+SpiritLantern_NextState43:
 	move.w	#0x0,0x74(a6)	| 01B166
 	clr.w	0x84(a6)	| 01B16C
 	btst.b	#0x0,0x22(a6)	| 01B170
@@ -28251,7 +28265,8 @@ loc_01B18C:
 	bne.w	loc_01AC54	| 01B1AA
 	jsr	(Obj_DropScrollLock).w	| 01B1AE
 	jmp	(Task_Kill).w	| 01B1B2
-loc_01B1B6:
+| SpiritLantern_OnHit [I] hit routine (+$EA) of the code $15 lanterns, entries 39-41 and 43 (code read)
+SpiritLantern_OnHit:
 	jsr	(Obj_PackStatus).w	| 01B1B6
 	movea.l	0xA8(a6),a0	| 01B1BA
 	cmpi.b	#0xFF,0x8E(a0)	| 01B1BE
@@ -28284,7 +28299,7 @@ loc_01B216:
 	jmp	(DrawList_Add).w	| 01B22A
 loc_01B22E:
 	move.l	0xEA(a6),(a6)	| 01B22E
-	move.l	#loc_01B1B6,0xEA(a6)	| 01B232
+	move.l	#SpiritLantern_OnHit,0xEA(a6)	| 01B232
 	movea.l	(a6),a0	| 01B23A
 	clr.b	0xE8(a6)	| 01B23C
 	jmp	(a0)	| 01B240
@@ -28296,7 +28311,7 @@ loc_01B24E:
 	bpl.w	loc_01AC7A	| 01B252
 	clr.b	0xE8(a6)	| 01B256
 	move.l	0xEA(a6),(a6)	| 01B25A
-	move.l	#loc_01B1B6,0xEA(a6)	| 01B25E
+	move.l	#SpiritLantern_OnHit,0xEA(a6)	| 01B25E
 	movea.l	(a6),a0	| 01B266
 	jmp	(a0)	| 01B268
 loc_01B26A:
@@ -28342,20 +28357,25 @@ loc_01B2EE:
 	jmp	(DrawList_Add).w	| 01B308
 	move.w	#0xFFFF,0x40(a6)	| 01B30C
 	move.w	#0x5656,0x20(a6)	| 01B312
-	bra.b	loc_01B348	| 01B318
+	bra.b	SwordGuard_SetDefaults	| 01B318
 	move.w	#0x1,0x40(a6)	| 01B31A
 	move.w	#0x5656,0x20(a6)	| 01B320
-	bra.b	loc_01B348	| 01B326
+	bra.b	SwordGuard_SetDefaults	| 01B326
+| SwordGuard_Spawn45 [C] EnemySpawnTable entry 45, code $0B sword guard (swordsman in white), +$40 = +1, then shares entry 44's setup (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SwordGuard_Spawn45:
 	move.w	#0x1,0x40(a6)	| 01B328
 	bra.b	loc_01B336	| 01B32E
+| SwordGuard_Spawn44 [C] EnemySpawnTable entry 44, code $0B sword guard, +$40 = -1, palette $3838 (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SwordGuard_Spawn44:
 	move.w	#0xFFFF,0x40(a6)	| 01B330
 loc_01B336:
 	move.w	#0x3838,0x20(a6)	| 01B336
 	move.b	#0x8,0xE5(a6)	| 01B33C
 	move.b	#0x8,0xE6(a6)	| 01B342
-loc_01B348:
+| SwordGuard_SetDefaults [I] shared setup tail of the code $0B sword guards: code, hit routine, draw routine (code read)
+SwordGuard_SetDefaults:
 	move.w	#0xB,0x72(a6)	| 01B348
-	move.l	#loc_01B984,0xEA(a6)	| 01B34E
+	move.l	#SwordGuard_OnHit,0xEA(a6)	| 01B34E
 	move.l	#Obj_Draw,0x38(a6)	| 01B356
 	move.b	#0x1,0xF8(a6)	| 01B35E
 	move.b	#0x10,0xE4(a6)	| 01B364
@@ -28365,9 +28385,10 @@ loc_01B348:
 	add.w	d0,d0	| 01B372
 	move.w	d0,0xB0(a6)	| 01B374
 	move.b	0xBB(a6),0xB3(a6)	| 01B378
-	move.l	#loc_01B38C,(a6)	| 01B37E
-	move.l	#loc_01B4B4,0xC(a6)	| 01B384
-loc_01B38C:
+	move.l	#SwordGuard_WaitWave,(a6)	| 01B37E
+	move.l	#SwordGuard_NextState,0xC(a6)	| 01B384
+| SwordGuard_WaitWave [I] entries 44 and 45 first state: waits for its wave, takes a scroll lock (code read)
+SwordGuard_WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01B38C
 	beq.b	loc_01B394	| 01B390
 	rts	| 01B392
@@ -28447,8 +28468,9 @@ loc_01B490:
 	move.w	#0x8,0x74(a6)	| 01B4A4
 	bra.w	loc_01B2C8	| 01B4AA
 loc_01B4AE:
-	move.l	#loc_01B4B4,(a6)	| 01B4AE
-loc_01B4B4:
+	move.l	#SwordGuard_NextState,(a6)	| 01B4AE
+| SwordGuard_NextState [I] next-state routine (+$0C) of entries 44 and 45 (code read)
+SwordGuard_NextState:
 	move.l	0x50(a6),d2	| 01B4B4
 	move.l	0x54(a6),d3	| 01B4B8
 	move.l	0x44(a6),d0	| 01B4BC
@@ -28489,21 +28511,24 @@ loc_01B504:
 	bra.w	loc_01B2C8	| 01B538
 	move.w	#0x5656,0x20(a6)	| 01B53C
 	bra.b	loc_01B556	| 01B542
+| SwordGuard_Spawn46 [C] EnemySpawnTable entry 46, code $0B sword guard, palette $3939 (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SwordGuard_Spawn46:
 	move.w	#0x3939,0x20(a6)	| 01B544
 	move.b	#0x8,0xE5(a6)	| 01B54A
 	move.b	#0x8,0xE6(a6)	| 01B550
 loc_01B556:
 	move.w	#0xB,0x72(a6)	| 01B556
-	move.l	#loc_01B984,0xEA(a6)	| 01B55C
+	move.l	#SwordGuard_OnHit,0xEA(a6)	| 01B55C
 	move.l	#Obj_Draw,0x38(a6)	| 01B564
 	move.b	#0x1,0xF8(a6)	| 01B56C
 	move.b	#0x10,0xE4(a6)	| 01B572
 	moveq	#0x0,d0	| 01B578
 	move.b	0xBA(a6),d0	| 01B57A
 	move.w	d0,0xB0(a6)	| 01B57E
-	move.l	#loc_01B590,(a6)	| 01B582
-	move.l	#loc_01B628,0xC(a6)	| 01B588
-loc_01B590:
+	move.l	#SwordGuard_WaitWave46,(a6)	| 01B582
+	move.l	#SwordGuard_NextState46,0xC(a6)	| 01B588
+| SwordGuard_WaitWave46 [I] entry 46 first state: waits for its wave (code read)
+SwordGuard_WaitWave46:
 	jsr	(Obj_IsCurrentWave).w	| 01B590
 	beq.b	loc_01B598	| 01B594
 	rts	| 01B596
@@ -28547,8 +28572,9 @@ loc_01B60A:
 loc_01B61A:
 	tst.b	0x79(a6)	| 01B61A
 	bpl.w	loc_01B2C8	| 01B61E
-	move.l	#loc_01B628,(a6)	| 01B622
-loc_01B628:
+	move.l	#SwordGuard_NextState46,(a6)	| 01B622
+| SwordGuard_NextState46 [I] next-state routine (+$0C) of entry 46 (code read)
+SwordGuard_NextState46:
 	move.w	#0x6,0x74(a6)	| 01B628
 	clr.w	0x84(a6)	| 01B62E
 	btst.b	#0x0,0x22(a6)	| 01B632
@@ -28572,20 +28598,23 @@ loc_01B64E:
 	jmp	(Task_Kill).w	| 01B674
 	move.w	#0x5656,0x20(a6)	| 01B678
 	bra.b	loc_01B68C	| 01B67E
+| SwordGuard_Spawn47 [C] EnemySpawnTable entry 47, code $0B sword guard (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SwordGuard_Spawn47:
 	move.b	#0x8,0xE5(a6)	| 01B680
 	move.b	#0x8,0xE6(a6)	| 01B686
 loc_01B68C:
 	move.w	#0xB,0x72(a6)	| 01B68C
-	move.l	#loc_01B984,0xEA(a6)	| 01B692
+	move.l	#SwordGuard_OnHit,0xEA(a6)	| 01B692
 	move.l	#Obj_Draw,0x38(a6)	| 01B69A
 	move.b	#0x1,0xF8(a6)	| 01B6A2
 	move.b	#0x10,0xE4(a6)	| 01B6A8
 	moveq	#0x0,d0	| 01B6AE
 	move.b	0xBA(a6),0xB1(a6)	| 01B6B0
 	move.b	0xBB(a6),0xB3(a6)	| 01B6B6
-	move.l	#loc_01B6CA,(a6)	| 01B6BC
-	move.l	#loc_01B7E8,0xC(a6)	| 01B6C2
-loc_01B6CA:
+	move.l	#SwordGuard_WaitWave47,(a6)	| 01B6BC
+	move.l	#SwordGuard_NextState47,0xC(a6)	| 01B6C2
+| SwordGuard_WaitWave47 [I] entry 47 first state: waits for its wave (code read)
+SwordGuard_WaitWave47:
 	jsr	(Obj_IsCurrentWave).w	| 01B6CA
 	beq.b	loc_01B6D2	| 01B6CE
 	rts	| 01B6D0
@@ -28661,8 +28690,9 @@ loc_01B7D6:
 	tst.b	0x79(a6)	| 01B7D6
 	bpl.w	loc_01B2C8	| 01B7DA
 	subq.w	#0x1,0x80(a6)	| 01B7DE
-	move.l	#loc_01B7E8,(a6)	| 01B7E2
-loc_01B7E8:
+	move.l	#SwordGuard_NextState47,(a6)	| 01B7E2
+| SwordGuard_NextState47 [I] next-state routine (+$0C) of entry 47 (code read)
+SwordGuard_NextState47:
 	jsr	(Rand_Byte).w	| 01B7E8
 	andi.w	#0x3F,d0	| 01B7EC
 	addi.w	#0xA,d0	| 01B7F0
@@ -28698,21 +28728,24 @@ loc_01B852:
 	bra.w	loc_01B2C8	| 01B85C
 	move.w	#0x5656,0x20(a6)	| 01B860
 	bra.b	loc_01B87A	| 01B866
+| SwordGuard_Spawn48 [C] EnemySpawnTable entry 48, code $0B sword guard, palette 0 (forced spawn in area 1, MAME snapshots, 2026-12-21)
+SwordGuard_Spawn48:
 	move.w	#0x0,0x20(a6)	| 01B868
 	move.b	#0x8,0xE5(a6)	| 01B86E
 	move.b	#0x8,0xE6(a6)	| 01B874
 loc_01B87A:
 	move.w	#0xB,0x72(a6)	| 01B87A
-	move.l	#loc_01B984,0xEA(a6)	| 01B880
+	move.l	#SwordGuard_OnHit,0xEA(a6)	| 01B880
 	move.l	#Obj_Draw,0x38(a6)	| 01B888
 	move.b	#0x1,0xF8(a6)	| 01B890
 	move.b	#0x10,0xE4(a6)	| 01B896
 	moveq	#0x0,d0	| 01B89C
 	move.b	0xBA(a6),d0	| 01B89E
 	move.w	d0,0xB0(a6)	| 01B8A2
-	move.l	#loc_01B8B4,(a6)	| 01B8A6
-	move.l	#loc_01B934,0xC(a6)	| 01B8AC
-loc_01B8B4:
+	move.l	#SwordGuard_WaitWave48,(a6)	| 01B8A6
+	move.l	#SwordGuard_NextState48,0xC(a6)	| 01B8AC
+| SwordGuard_WaitWave48 [I] entry 48 first state: waits for its wave (code read)
+SwordGuard_WaitWave48:
 	jsr	(Obj_IsCurrentWave).w	| 01B8B4
 	beq.b	loc_01B8BC	| 01B8B8
 	rts	| 01B8BA
@@ -28750,8 +28783,9 @@ loc_01B910:
 	jsr	(Obj_ClampYToCamera).w	| 01B926
 	bra.w	loc_01B2C8	| 01B92A
 loc_01B92E:
-	move.l	#loc_01B934,(a6)	| 01B92E
-loc_01B934:
+	move.l	#SwordGuard_NextState48,(a6)	| 01B92E
+| SwordGuard_NextState48 [I] next-state routine (+$0C) of entry 48 (code read)
+SwordGuard_NextState48:
 	move.w	#0x6,0x74(a6)	| 01B934
 	clr.w	0x84(a6)	| 01B93A
 	btst.b	#0x0,0x22(a6)	| 01B93E
@@ -28773,7 +28807,8 @@ loc_01B95A:
 	bne.w	loc_01B2C8	| 01B978
 	jsr	(Obj_DropScrollLock).w	| 01B97C
 	jmp	(Task_Kill).w	| 01B980
-loc_01B984:
+| SwordGuard_OnHit [I] hit routine (+$EA) of the code $0B sword guards (code read)
+SwordGuard_OnHit:
 	jsr	(Obj_PackStatus).w	| 01B984
 	movea.l	0xA8(a6),a0	| 01B988
 	cmpi.b	#0xFF,0x8E(a0)	| 01B98C
@@ -28933,12 +28968,12 @@ loc_01BBB2:
 	move.b	0x21(a6),0x20(a6)	| 01BBB2
 	clr.b	0xE8(a6)	| 01BBB8
 	clr.b	0x7B(a6)	| 01BBBC
-	move.l	#loc_01B984,0xEA(a6)	| 01BBC0
+	move.l	#SwordGuard_OnHit,0xEA(a6)	| 01BBC0
 	move.l	0xC(a6),(a6)	| 01BBC8
 	bra.w	loc_01B2EE	| 01BBCC
 loc_01BBD0:
 	move.l	0xEA(a6),(a6)	| 01BBD0
-	move.l	#loc_01B984,0xEA(a6)	| 01BBD4
+	move.l	#SwordGuard_OnHit,0xEA(a6)	| 01BBD4
 	movea.l	(a6),a0	| 01BBDC
 	clr.b	0xE8(a6)	| 01BBDE
 	clr.b	0x7B(a6)	| 01BBE2
@@ -28967,7 +29002,7 @@ loc_01BC16:
 	clr.b	0x7B(a6)	| 01BC3A
 	move.b	#0x80,0x79(a6)	| 01BC3E
 	move.l	0xEA(a6),(a6)	| 01BC44
-	move.l	#loc_01B984,0xEA(a6)	| 01BC48
+	move.l	#SwordGuard_OnHit,0xEA(a6)	| 01BC48
 	move.l	0x40(a6),0x5C(a6)	| 01BC50
 	movea.l	(a6),a0	| 01BC56
 	jmp	(a0)	| 01BC58
