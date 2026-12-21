@@ -31,8 +31,15 @@ python3 -I -c '
 import sys
 seen = set()
 for line in open(sys.argv[1], "rb"):
-    if line[6:7] == b":":
-        seen.add(line[:6].decode())
+    # PC as 6 hex digits, or more when a routine was entered through a pointer with a tag in its top
+    # byte (EnemySpawnTable): the 68000 ignores that byte, so keep the low 24 bits
+    i = line.find(b":")
+    if 6 <= i <= 8:
+        try:
+            a = int(line[:i], 16) & 0xFFFFFF
+        except ValueError:
+            continue
+        seen.add("%06X" % a)
 open(sys.argv[2], "w").write("".join(a + "\n" for a in sorted(seen) if a.startswith("0")))
 ' "$W/trace" "$R/coverage/$name.txt" &
 AGG=$!

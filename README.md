@@ -32,8 +32,8 @@ Findings so far:
 - [Debug switches](docs/debug_switches.md): the bits of `$100001` the code reads and what each one does
 - [Lots of Engrish](docs/engrish.md): spelling mistakes in the game's English and Spanish texts, because I like that
 - Unreached tiles in context (to be updated during disassembly): [page 1](docs/unreached/unreached_in_context_1.png), [page 2](docs/unreached/unreached_in_context_2.png), [page 3](docs/unreached/unreached_in_context_3.png), [page 4](docs/unreached/unreached_in_context_4.png), [page 5](docs/unreached/unreached_in_context_5.png) and [full list](docs/Unreached_tiles.png) in any unforced MAME run so far: 2,072 non-blank tiles of 49,152, from 80 runs (including the no-death cheat runs, the cutscenes before the second and fourth areas, and a long dragon fight) and the boss fights of 2026-12-19. Two categories:
-  - **never seen (no run, forced or not):** 2,040 tiles, [full list](docs/Unreached_tiles.png) ([labels](docs/unreached/unreached_labels.csv));
-  - **seen only in forced runs** (`tools/mame_force.lua`, breakpoints from saved states): 30 tiles, the dragon's air-hit pose 19:10, 3 tiles of its unused sub-action 19:14 and 18 tiles of the kunoichi's unused sub-actions (codes $10 / $23) ([sheet](docs/Unreached_tiles_forced_only.png), [list](docs/unreached/forced_only.csv)).
+  - **never seen (no run, forced or not):** 2,032 tiles, [full list](docs/Unreached_tiles.png) ([labels](docs/unreached/unreached_labels.csv));
+  - **seen only in forced runs** (`tools/mame_force.lua`, breakpoints from saved states): 38 tiles, the dragon's air-hit pose 19:10, 3 tiles of its unused sub-action 19:14, 18 tiles of the kunoichi's unused sub-actions (codes $10 / $23) and 8 tiles of the small fish of spawn entry 26 (13:0B) ([sheet](docs/Unreached_tiles_forced_only.png), [list](docs/unreached/forced_only.csv)).
   The 38 tiles of the dragon's leap (19:05) were reached by an unforced bot fight (2026-12-19). The in-context pages are from 2026-12-14 and still frame those 52 tiles (2 more, $05BB8 and $05BC0, palette $79, were drawn in an unforced run of the area 4 boss fight, 2026-12-20). The never-seen tiles, sorted with the object viewer (forced, I):
   - 330 belong to character actions never played, and 63 to background pictures never shown ([in context](docs/unreached/));
   - 1,647 are drawn by no viewer step ([sheet with row numbers](docs/unreached/unreached_no_owner_rows.png));
@@ -54,7 +54,7 @@ paths: level select, limited continues, memory card), so they share one column.
 | L0 identical rebuild | done: `make check` gives the ROM's SHA-1 | not started | not started (files extracted from track 1, `.SPR` tiles mapped) |
 | L1 every byte typed | partial: data typed by reader in the ROM map, not yet in the source | not started | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 24,705<!--f:covered--> addresses run in 16<!--f:coverage_runs--> MAME runs (whole game to the ending, AES menus, VS, card) | sound commands mapped by playing | not started (`neocdz` boots the game in MAME) |
-| L3 names | partial: 779<!--f:rom_names--> routines named, tagged C / I / ? | not started | not started (names to carry over from MVS by trace alignment) |
+| L3 names | partial: 798<!--f:rom_names--> routines named, tagged C / I / ? | not started | not started (names to carry over from MVS by trace alignment) |
 | L4 RAM names applied | partial: 67<!--f:ram_names--> RAM names, [object block layout](docs/objects.md) | not started | not started |
 | L5 editable tree | not started (single `src/p1.s`) | not started | not started |
 | L6 understanding | partial: hidden content (area select, VS, ending variants by form), sound command map, characters, screen flow | not started | not started |

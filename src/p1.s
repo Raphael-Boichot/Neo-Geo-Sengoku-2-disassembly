@@ -5963,7 +5963,7 @@ loc_0052F0:
 loc_0052F6:
 	cmpi.b	#0x3,(ram_10DF73-A5_BASE,a5)	| 0052F6
 	bne.b	loc_005304	| 0052FC
-	lea.l	(loc_013A70).l,a0	| 0052FE
+	lea.l	(Fish_SpawnGold27).l,a0	| 0052FE
 loc_005304:
 	move.w	#0x3000,d0	| 005304
 	jsr	(Task_Spawn).w	| 005308
@@ -20660,13 +20660,15 @@ loc_013694:
 	bne.w	Monk_FrameNoCollide	| 0136AC
 	jsr	(Obj_ReleaseScrollLock).w	| 0136B0
 	jmp	(Task_Kill).w	| 0136B4
+| Fish_Spawn19 [C] EnemySpawnTable entry 19, code $13: red fish creature walking on legs, move script Fish_Script19 (forced spawn in area 1, MAME snapshot, 2026-12-21)
+Fish_Spawn19:
 	move.w	#0x13,0x72(a6)	| 0136B8
-	move.l	#loc_013D68,0xEA(a6)	| 0136BE
+	move.l	#Fish_OnHit,0xEA(a6)	| 0136BE
 	move.b	#0x0,0xE5(a6)	| 0136C6
 	move.b	#0x0,0xE6(a6)	| 0136CC
 	move.b	#0x2,0x1E(a6)	| 0136D2
 	move.l	#0x13B26,0xF2(a6)	| 0136D8
-	move.l	#loc_013ADE,0xC(a6)	| 0136E0
+	move.l	#Fish_NextState,0xC(a6)	| 0136E0
 	move.l	#Obj_Draw,0x38(a6)	| 0136E8
 	move.w	#0x0,0xF6(a6)	| 0136F0
 	move.b	#0x0,0xF9(a6)	| 0136F6
@@ -20687,13 +20689,15 @@ loc_01372C:
 	bpl.w	loc_013D22	| 013730
 	move.l	#loc_014492,(a6)	| 013734
 	bra.w	loc_014492	| 01373A
+| Fish_Spawn20 [C] EnemySpawnTable entry 20: red fish creature, move script Fish_Script20 (forced spawn in area 1, MAME, 2026-12-21)
+Fish_Spawn20:
 	move.w	#0x13,0x72(a6)	| 01373E
-	move.l	#loc_013D68,0xEA(a6)	| 013744
+	move.l	#Fish_OnHit,0xEA(a6)	| 013744
 	move.b	#0x0,0xE5(a6)	| 01374C
 	move.b	#0x0,0xE6(a6)	| 013752
 	move.b	#0x2,0x1E(a6)	| 013758
 	move.l	#0x13B7A,0xF2(a6)	| 01375E
-	move.l	#loc_013ADE,0xC(a6)	| 013766
+	move.l	#Fish_NextState,0xC(a6)	| 013766
 	move.l	#Obj_Draw,0x38(a6)	| 01376E
 	move.w	#0x0,0xF6(a6)	| 013776
 	move.b	#0x0,0xF9(a6)	| 01377C
@@ -20714,14 +20718,16 @@ loc_0137B2:
 	bpl.w	loc_013D22	| 0137B6
 	move.l	#loc_01442C,(a6)	| 0137BA
 	bra.w	loc_01442C	| 0137C0
+| Fish_Spawn21 [C] EnemySpawnTable entry 21: red fish creature starting with sub-action $04, move script Fish_Script21 (forced spawn in area 1, MAME, 2026-12-21)
+Fish_Spawn21:
 	move.w	#0x13,0x72(a6)	| 0137C4
 	move.w	#0x4,0x74(a6)	| 0137CA
-	move.l	#loc_013D68,0xEA(a6)	| 0137D0
+	move.l	#Fish_OnHit,0xEA(a6)	| 0137D0
 	move.b	#0x0,0xE5(a6)	| 0137D8
 	move.b	#0x0,0xE6(a6)	| 0137DE
 	move.b	#0x2,0x1E(a6)	| 0137E4
 	move.l	#0x13BBE,0xF2(a6)	| 0137EA
-	move.l	#loc_013ADE,0xC(a6)	| 0137F2
+	move.l	#Fish_NextState,0xC(a6)	| 0137F2
 	move.l	#Obj_Draw,0x38(a6)	| 0137FA
 	move.w	#0x0,0xF6(a6)	| 013802
 	move.b	#0x0,0xF9(a6)	| 013808
@@ -20743,14 +20749,16 @@ loc_013842:
 	bpl.w	loc_013D22	| 013846
 	move.l	#loc_014314,(a6)	| 01384A
 	bra.w	loc_014314	| 013850
+| Fish_Spawn22 [C] EnemySpawnTable entries 22 and 25: red fish creature starting with sub-action $04, move script Fish_Script22 (forced spawn in area 1, MAME, 2026-12-21)
+Fish_Spawn22:
 	move.w	#0x13,0x72(a6)	| 013854
 	move.w	#0x4,0x74(a6)	| 01385A
-	move.l	#loc_013D68,0xEA(a6)	| 013860
+	move.l	#Fish_OnHit,0xEA(a6)	| 013860
 	move.b	#0x0,0xE5(a6)	| 013868
 	move.b	#0x0,0xE6(a6)	| 01386E
 	move.b	#0x2,0x1E(a6)	| 013874
 	move.l	#0x13C4E,0xF2(a6)	| 01387A
-	move.l	#loc_013ADE,0xC(a6)	| 013882
+	move.l	#Fish_NextState,0xC(a6)	| 013882
 	move.l	#Obj_Draw,0x38(a6)	| 01388A
 	move.w	#0x0,0xF6(a6)	| 013892
 	move.b	#0x0,0xF9(a6)	| 013898
@@ -20772,13 +20780,15 @@ loc_0138D2:
 	bpl.w	loc_013D22	| 0138D6
 	move.l	#loc_014314,(a6)	| 0138DA
 	bra.w	loc_014314	| 0138E0
+| Fish_Spawn23 [C] EnemySpawnTable entry 23: red fish creature, move script Fish_Script23 (forced spawn in area 1, MAME, 2026-12-21)
+Fish_Spawn23:
 	move.w	#0x13,0x72(a6)	| 0138E4
-	move.l	#loc_013D68,0xEA(a6)	| 0138EA
+	move.l	#Fish_OnHit,0xEA(a6)	| 0138EA
 	move.b	#0x0,0xE5(a6)	| 0138F2
 	move.b	#0x0,0xE6(a6)	| 0138F8
 	move.b	#0x2,0x1E(a6)	| 0138FE
 	move.l	#0x13CA2,0xF2(a6)	| 013904
-	move.l	#loc_013ADE,0xC(a6)	| 01390C
+	move.l	#Fish_NextState,0xC(a6)	| 01390C
 	move.l	#Obj_Draw,0x38(a6)	| 013914
 	move.w	#0x0,0xF6(a6)	| 01391C
 	move.b	#0x0,0xF9(a6)	| 013922
@@ -20799,13 +20809,15 @@ loc_013958:
 	bpl.w	loc_013D22	| 01395C
 	move.l	#loc_01442C,(a6)	| 013960
 	bra.w	loc_01442C	| 013966
+| Fish_Spawn24 [C] EnemySpawnTable entry 24: red fish creature, move script Fish_Script24 (forced spawn in area 1, MAME, 2026-12-21)
+Fish_Spawn24:
 	move.w	#0x13,0x72(a6)	| 01396A
-	move.l	#loc_013D68,0xEA(a6)	| 013970
+	move.l	#Fish_OnHit,0xEA(a6)	| 013970
 	move.b	#0x0,0xE5(a6)	| 013978
 	move.b	#0x0,0xE6(a6)	| 01397E
 	move.b	#0x2,0x1E(a6)	| 013984
 	move.l	#0x13CE2,0xF2(a6)	| 01398A
-	move.l	#loc_013ADE,0xC(a6)	| 013992
+	move.l	#Fish_NextState,0xC(a6)	| 013992
 	move.l	#Obj_Draw,0x38(a6)	| 01399A
 	move.w	#0x0,0xF6(a6)	| 0139A2
 	move.b	#0x0,0xF9(a6)	| 0139A8
@@ -20826,13 +20838,15 @@ loc_0139DE:
 	bpl.w	loc_013D22	| 0139E2
 	move.l	#loc_014492,(a6)	| 0139E6
 	bra.w	loc_014492	| 0139EC
+| Fish_Spawn26 [C] EnemySpawnTable entry 26: small red fish lying on the ground (sub-action $0B); its 8 tiles $036B3-$036BA are seen in no unforced run (forced spawn in area 1, MAME, 2026-12-21)
+Fish_Spawn26:
 	move.w	#0x13,0x72(a6)	| 0139F0
-	move.l	#loc_013D68,0xEA(a6)	| 0139F6
+	move.l	#Fish_OnHit,0xEA(a6)	| 0139F6
 	move.b	#0x0,0xE5(a6)	| 0139FE
 	move.b	#0x0,0xE6(a6)	| 013A04
 	move.b	#0x2,0x1E(a6)	| 013A0A
 	move.l	#0x13D02,0xF2(a6)	| 013A10
-	move.l	#loc_013ADE,0xC(a6)	| 013A18
+	move.l	#Fish_NextState,0xC(a6)	| 013A18
 	move.l	#Obj_Draw,0x38(a6)	| 013A20
 	move.w	#0x0,0xF6(a6)	| 013A28
 	move.b	#0x0,0xF9(a6)	| 013A2E
@@ -20852,14 +20866,15 @@ loc_013A5E:
 	bpl.w	loc_013D22	| 013A62
 	move.l	#loc_0144F8,(a6)	| 013A66
 	bra.w	loc_0144F8	| 013A6C
-loc_013A70:
+| Fish_SpawnGold27 [C] EnemySpawnTable entry 27: golden fish creature; hit routine Fish_GoldIgnoreHit, so blows do not hurt it (forced spawn in area 1, MAME snapshot, 2026-12-21)
+Fish_SpawnGold27:
 	move.w	#0x13,0x72(a6)	| 013A70
-	move.l	#loc_014082,0xEA(a6)	| 013A76
+	move.l	#Fish_GoldIgnoreHit,0xEA(a6)	| 013A76
 	move.b	#0x0,0xE5(a6)	| 013A7E
 	move.b	#0x0,0xE6(a6)	| 013A84
 	move.b	#0x2,0x1E(a6)	| 013A8A
 	move.l	#0x13D1A,0xF2(a6)	| 013A90
-	move.l	#loc_013ADE,0xC(a6)	| 013A98
+	move.l	#Fish_NextState,0xC(a6)	| 013A98
 	move.l	#Obj_Draw,0x38(a6)	| 013AA0
 	move.w	#0x0,0xF6(a6)	| 013AA8
 	move.b	#0x0,0xF9(a6)	| 013AAE
@@ -20874,7 +20889,8 @@ loc_013AD0:
 	jsr	(Obj_TakeScrollLock).w	| 013AD0
 	move.l	#loc_014592,(a6)	| 013AD4
 	bra.w	loc_014592	| 013ADA
-loc_013ADE:
+| Fish_NextState [I] fish creatures (+$0C): Obj_NextState then jumps to the new state
+Fish_NextState:
 	jsr	(Obj_NextState).w	| 013ADE
 	movea.l	(a6),a0	| 013AE2
 	jmp	(a0)	| 013AE4
@@ -20965,7 +20981,8 @@ loc_013D4A:
 	jsr	(Obj_UpdateScreenPos).w	| 013D5A
 	move.w	0x54(a6),0xA(a6)	| 013D5E
 	jmp	(DrawList_Add).w	| 013D64
-loc_013D68:
+| Fish_OnHit [I] red fish creatures' hit routine (+$EA): side of the hit, loses a hit point (+$86), hit reaction
+Fish_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 013D68
 	movea.l	0xA8(a6),a0	| 013D6E
 	btst.b	#0x0,0x22(a0)	| 013D72
@@ -21153,14 +21170,14 @@ dat_014020:
 	dc.l	loc_013FB4
 loc_01402C:
 	clr.b	0xE8(a6)	| 01402C
-	move.l	#loc_013D68,0xEA(a6)	| 014030
+	move.l	#Fish_OnHit,0xEA(a6)	| 014030
 	move.b	#0xF,0xF9(a6)	| 014038
 	move.l	0xC(a6),(a6)	| 01403E
 	bra.w	loc_013D24	| 014042
 loc_014046:
 	clr.b	0xE8(a6)	| 014046
 	move.l	0xEA(a6),(a6)	| 01404A
-	move.l	#loc_013D68,0xEA(a6)	| 01404E
+	move.l	#Fish_OnHit,0xEA(a6)	| 01404E
 	bra.w	loc_013D24	| 014056
 loc_01405A:
 	btst.b	#0x5,0xE8(a6)	| 01405A
@@ -21173,10 +21190,11 @@ loc_01406E:
 	move.l	#loc_01405A,0xEA(a6)	| 014076
 	movea.l	(a6),a0	| 01407E
 	jmp	(a0)	| 014080
-loc_014082:
+| Fish_GoldIgnoreHit [I] golden fish's hit routine (+$EA): clears the hit flag and goes on with its state, so it takes no damage (code read)
+Fish_GoldIgnoreHit:
 	clr.b	0xE8(a6)	| 014082
 	move.l	0xEA(a6),(a6)	| 014086
-	move.l	#loc_014082,0xEA(a6)	| 01408A
+	move.l	#Fish_GoldIgnoreHit,0xEA(a6)	| 01408A
 	movea.l	(a6),a0	| 014092
 	jmp	(a0)	| 014094
 loc_014096:
