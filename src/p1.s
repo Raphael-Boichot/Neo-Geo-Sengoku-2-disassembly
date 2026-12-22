@@ -27909,7 +27909,8 @@ dat_01AC04:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x09,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x0E,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x17,0x00,0x00
 	dc.b	0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x16,0x00,0x00,0x00,0x00,0xFF,0xFF
-loc_01AC54:
+| SpiritLantern_FrameEnd [C] lantern frame end: action, shrink, frame, screen position, both collision lists, draw (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_FrameEnd:
 	jsr	(Anim_SetAction).w	| 01AC54
 	jsr	(Obj_SetShrink).w	| 01AC58
 	jsr	(Anim_FrameOfAction).w	| 01AC5C
@@ -27919,7 +27920,8 @@ loc_01AC54:
 	jsr	(Collide_AddToListB).w	| 01AC6E
 	jsr	(Collide_AddToListA).w	| 01AC72
 	jmp	(DrawList_Add).w	| 01AC76
-loc_01AC7A:
+| SpiritLantern_FrameNoCollide [C] lantern frame end without collision (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 01AC7A
 	jsr	(Obj_SetShrink).w	| 01AC7E
 	jsr	(Anim_FrameOfAction).w	| 01AC82
@@ -27959,15 +27961,16 @@ SpiritLantern_WaitWave:
 	rts	| 01AD08
 loc_01AD0A:
 	jsr	(Obj_TakeScrollLock).w	| 01AD0A
-	move.l	#loc_01AD14,(a6)	| 01AD0E
-loc_01AD14:
+	move.l	#SpiritLantern_Delay,(a6)	| 01AD0E
+| SpiritLantern_Delay [C] entries 39/40: waits +$B2 frames, then sound $77 and takes the screen centre as circle centre (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_Delay:
 	subq.w	#0x1,0xB2(a6)	| 01AD14
 	bmi.b	loc_01AD1C	| 01AD18
 	rts	| 01AD1A
 loc_01AD1C:
 	move.w	#0x77,d0	| 01AD1C
 	jsr	(Sound_PlayPanned).w	| 01AD20
-	move.l	#loc_01AD5E,(a6)	| 01AD24
+	move.l	#SpiritLantern_CircleIn,(a6)	| 01AD24
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 01AD2A
 	addi.w	#0xA0,d0	| 01AD2E
 	move.w	d0,0x44(a6)	| 01AD32
@@ -27981,13 +27984,15 @@ loc_01AD1C:
 	jsr	(Math_DirectionTo).w	| 01AD52
 	move.w	d0,0x84(a6)	| 01AD56
 	move.l	d1,0x80(a6)	| 01AD5A
-loc_01AD5E:
+| SpiritLantern_CircleIn [C] entries 39/40: circles the screen centre while the radius shrinks to $8C (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_CircleIn:
 	subq.w	#0x1,0x80(a6)	| 01AD5E
 	cmpi.w	#0x8C,0x80(a6)	| 01AD62
 	bgt.b	loc_01AD80	| 01AD68
 	move.w	#0x8C,0x80(a6)	| 01AD6A
-	move.l	#loc_01AD76,(a6)	| 01AD70
-loc_01AD76:
+	move.l	#SpiritLantern_Circle,(a6)	| 01AD70
+| SpiritLantern_Circle [C] entries 39/40: circles at radius $8C until its timer ends and it is level with player 1 (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_Circle:
 	subq.w	#0x1,0xB0(a6)	| 01AD76
 	bpl.b	loc_01AD80	| 01AD7A
 	clr.w	0xB0(a6)	| 01AD7C
@@ -28008,10 +28013,11 @@ loc_01AD80:
 	addi.w	#0x0,d0	| 01ADB0
 	move.w	d0,0x74(a6)	| 01ADB4
 	or.w	0xB0(a6),d1	| 01ADB8
-	bne.w	loc_01AC54	| 01ADBC
-	move.l	#loc_01ADCA,(a6)	| 01ADC0
-	bra.w	loc_01AC54	| 01ADC6
-loc_01ADCA:
+	bne.w	SpiritLantern_FrameEnd	| 01ADBC
+	move.l	#SpiritLantern_Charge,(a6)	| 01ADC0
+	bra.w	SpiritLantern_FrameEnd	| 01ADC6
+| SpiritLantern_Charge [C] entries 39/40: flies at player 1 at 2 px per frame until within $3C px (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_Charge:
 	jsr	(Obj_AimAtP1).w	| 01ADCA
 	move.l	a4,0x90(a6)	| 01ADCE
 	jsr	(Obj_FaceTarget).w	| 01ADD2
@@ -28024,16 +28030,17 @@ loc_01ADCA:
 	move.l	d1,0x60(a6)	| 01ADF4
 	jsr	(Obj_ClampYToCamera).w	| 01ADF8
 	cmpi.w	#0x3C,0xAE(a6)	| 01ADFC
-	bgt.w	loc_01AC54	| 01AE02
+	bgt.w	SpiritLantern_FrameEnd	| 01AE02
 	move.w	#0x32,0xB0(a6)	| 01AE06
-	move.l	#loc_01AE12,(a6)	| 01AE0C
-loc_01AE12:
+	move.l	#SpiritLantern_ChargeOn,(a6)	| 01AE0C
+| SpiritLantern_ChargeOn [C] entries 39/40: keeps its speed for 50 more frames, then SpiritLantern_NextState (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_ChargeOn:
 	move.l	0x5C(a6),d0	| 01AE12
 	add.l	d0,0x50(a6)	| 01AE16
 	move.l	0x60(a6),d0	| 01AE1A
 	add.l	d0,0x54(a6)	| 01AE1E
 	subq.w	#0x1,0xB0(a6)	| 01AE22
-	bpl.w	loc_01AC54	| 01AE26
+	bpl.w	SpiritLantern_FrameEnd	| 01AE26
 	move.l	#SpiritLantern_NextState,(a6)	| 01AE2A
 | SpiritLantern_NextState [I] next-state routine (+$0C) of entries 39 and 40 (code read)
 SpiritLantern_NextState:
@@ -28048,8 +28055,9 @@ SpiritLantern_NextState:
 	jsr	(Math_DirectionTo).w	| 01AE48
 	move.w	d0,0x84(a6)	| 01AE4C
 	move.l	d1,0x80(a6)	| 01AE50
-	move.l	#loc_01AE5A,(a6)	| 01AE54
-loc_01AE5A:
+	move.l	#SpiritLantern_CircleOut,(a6)	| 01AE54
+| SpiritLantern_CircleOut [I] entries 39/40: back out to radius $96, then circles again after a random 60-123 frames (code read)
+SpiritLantern_CircleOut:
 	cmpi.w	#0x96,0x80(a6)	| 01AE5A
 	bls.b	loc_01AE68	| 01AE60
 	subq.w	#0x2,0x80(a6)	| 01AE62
@@ -28062,8 +28070,8 @@ loc_01AE68:
 	andi.w	#0x3F,d0	| 01AE78
 	addi.w	#0x3C,d0	| 01AE7C
 	move.w	d0,0xB0(a6)	| 01AE80
-	move.l	#loc_01AD5E,(a6)	| 01AE84
-	bra.w	loc_01AC54	| 01AE8A
+	move.l	#SpiritLantern_CircleIn,(a6)	| 01AE84
+	bra.w	SpiritLantern_FrameEnd	| 01AE8A
 loc_01AE8E:
 	move.w	0x40(a6),d0	| 01AE8E
 	add.b	d0,0x85(a6)	| 01AE92
@@ -28079,7 +28087,7 @@ loc_01AE8E:
 	jsr	(Obj_TargetDepthSide).w	| 01AEB8
 	addi.w	#0x0,d0	| 01AEBC
 	move.w	d0,0x74(a6)	| 01AEC0
-	bra.w	loc_01AC54	| 01AEC4
+	bra.w	SpiritLantern_FrameEnd	| 01AEC4
 | SpiritLantern_Spawn41 [C] EnemySpawnTable entry 41, code $15 blue spirit lantern (forced spawn in area 1, MAME snapshots, 2026-12-21)
 SpiritLantern_Spawn41:
 	move.w	#0x15,0x72(a6)	| 01AEC8
@@ -28102,8 +28110,9 @@ loc_01AF1A:
 	rts	| 01AF20
 loc_01AF22:
 	jsr	(Obj_TakeScrollLock).w	| 01AF22
-	move.l	#loc_01AF2C,(a6)	| 01AF26
-loc_01AF2C:
+	move.l	#SpiritLantern_Delay41,(a6)	| 01AF26
+| SpiritLantern_Delay41 [C] entry 41: waits +$B0 frames, sound $77, lines up with player 1 in depth (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_Delay41:
 	subq.w	#0x1,0xB0(a6)	| 01AF2C
 	bmi.b	loc_01AF34	| 01AF30
 	rts	| 01AF32
@@ -28116,8 +28125,9 @@ loc_01AF34:
 	move.l	0x54(a4),0x54(a6)	| 01AF48
 	move.w	#0x0,0x74(a6)	| 01AF4E
 	move.l	#loc_028000,0x80(a6)	| 01AF54
-	move.l	#loc_01AF62,(a6)	| 01AF5C
-loc_01AF62:
+	move.l	#SpiritLantern_Charge41,(a6)	| 01AF5C
+| SpiritLantern_Charge41 [C] entry 41: flies at player 1 at 2.5 px per frame until within $50 px (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_Charge41:
 	jsr	(Obj_AimAtTarget).w	| 01AF62
 	cmpi.w	#0x50,0xAE(a6)	| 01AF66
 	bgt.b	loc_01AF74	| 01AF6C
@@ -28132,7 +28142,7 @@ loc_01AF84:
 	add.l	d0,0x50(a6)	| 01AF88
 	add.l	d1,0x54(a6)	| 01AF8C
 	jsr	(Obj_ClampYToCamera).w	| 01AF90
-	bra.w	loc_01AC54	| 01AF94
+	bra.w	SpiritLantern_FrameEnd	| 01AF94
 loc_01AF98:
 	move.l	#SpiritLantern_NextState41,(a6)	| 01AF98
 | SpiritLantern_NextState41 [I] next-state routine (+$0C) of entry 41 (code read)
@@ -28145,17 +28155,18 @@ SpiritLantern_NextState41:
 loc_01AFB6:
 	jsr	(Obj_SpeedVector).w	| 01AFB6
 	move.l	d0,0x5C(a6)	| 01AFBA
-	move.l	#loc_01AFC4,(a6)	| 01AFBE
-loc_01AFC4:
+	move.l	#SpiritLantern_FlyOff,(a6)	| 01AFBE
+| SpiritLantern_FlyOff [C] entry 41: flies straight on and is removed at the screen edge, dropping its scroll lock (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_FlyOff:
 	move.l	0x5C(a6),d0	| 01AFC4
 	add.l	d0,0x50(a6)	| 01AFC8
 	jsr	(Obj_ScreenColumn).w	| 01AFCC
 	cmpi.b	#0x2,d1	| 01AFD0
-	bne.w	loc_01AC54	| 01AFD4
+	bne.w	SpiritLantern_FrameEnd	| 01AFD4
 	move.w	0x5C(a6),d1	| 01AFD8
 	eor.w	d1,d0	| 01AFDC
 	andi.w	#0x8000,d0	| 01AFDE
-	bne.w	loc_01AC54	| 01AFE2
+	bne.w	SpiritLantern_FrameEnd	| 01AFE2
 	jsr	(Obj_DropScrollLock).w	| 01AFE6
 	jmp	(Task_Kill).w	| 01AFEA
 | SpiritLantern_Spawn42 [C] EnemySpawnTable entry 42, code $15 blue spirit lantern; sets no hit routine and no next-state routine (forced spawn in area 1, MAME snapshots, 2026-12-21; hit-less from code read)
@@ -28171,28 +28182,31 @@ loc_01B010:
 	beq.b	loc_01B018	| 01B014
 	rts	| 01B016
 loc_01B018:
-	move.l	#loc_01B01E,(a6)	| 01B018
-loc_01B01E:
+	move.l	#SpiritLantern_Delay42,(a6)	| 01B018
+| SpiritLantern_Delay42 [C] entry 42: waits +$B0 frames, then sound $77 and sub-action 2 (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_Delay42:
 	subq.w	#0x1,0xB0(a6)	| 01B01E
 	bmi.b	loc_01B026	| 01B022
 	rts	| 01B024
 loc_01B026:
 	move.w	#0x77,d0	| 01B026
 	jsr	(Sound_PlayPanned).w	| 01B02A
-	move.l	#loc_01B05C,(a6)	| 01B02E
+	move.l	#SpiritLantern_Cross42,(a6)	| 01B02E
 	move.w	#0x2,0x74(a6)	| 01B034
 	move.l	#0x20000,0x5C(a6)	| 01B03A
 	move.l	#0x20000,0x80(a6)	| 01B042
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 01B04A
 	cmp.w	0x50(a6),d0	| 01B04E
-	bgt.b	loc_01B05C	| 01B052
+	bgt.b	SpiritLantern_Cross42	| 01B052
 	move.l	#0xFFFE0000,0x5C(a6)	| 01B054
-loc_01B05C:
+| SpiritLantern_Cross42 [C] entry 42: crosses the screen at 2 px per frame from the nearer side, no collision (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_Cross42:
 	jsr	(Obj_ScreenColumn).w	| 01B05C
 	tst.w	d0	| 01B060
 	bne.b	loc_01B078	| 01B062
-	move.l	#loc_01B06A,(a6)	| 01B064
-loc_01B06A:
+	move.l	#SpiritLantern_CrossOff42,(a6)	| 01B064
+| SpiritLantern_CrossOff42 [C] entry 42: removed once past the far screen edge (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_CrossOff42:
 	jsr	(Obj_ScreenColumn).w	| 01B06A
 	cmpi.w	#0x2,d1	| 01B06E
 	bne.b	loc_01B078	| 01B072
@@ -28200,7 +28214,7 @@ loc_01B06A:
 loc_01B078:
 	move.l	0x5C(a6),d0	| 01B078
 	add.l	d0,0x50(a6)	| 01B07C
-	bra.w	loc_01AC7A	| 01B080
+	bra.w	SpiritLantern_FrameNoCollide	| 01B080
 | SpiritLantern_Spawn43 [C] EnemySpawnTable entry 43, code $15 blue spirit lantern, palette 0 (forced spawn in area 1, MAME snapshots, 2026-12-21)
 SpiritLantern_Spawn43:
 	move.w	#0x15,0x72(a6)	| 01B084
@@ -28223,8 +28237,9 @@ loc_01B0D6:
 	rts	| 01B0DC
 loc_01B0DE:
 	jsr	(Obj_TakeScrollLock).w	| 01B0DE
-	move.l	#loc_01B0E8,(a6)	| 01B0E2
-loc_01B0E8:
+	move.l	#SpiritLantern_Delay43,(a6)	| 01B0E2
+| SpiritLantern_Delay43 [C] entry 43: waits +$B0 frames, then sound $76 (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_Delay43:
 	subq.w	#0x1,0xB0(a6)	| 01B0E8
 	bmi.b	loc_01B0F0	| 01B0EC
 	rts	| 01B0EE
@@ -28237,11 +28252,12 @@ loc_01B0F0:
 	move.w	#0x0,0x74(a6)	| 01B104
 	move.l	#0x20000,0x80(a6)	| 01B10A
 	clr.b	0x68(a6)	| 01B112
-	move.l	#loc_01B11C,(a6)	| 01B116
-loc_01B11C:
+	move.l	#SpiritLantern_Rise43,(a6)	| 01B116
+| SpiritLantern_Rise43 [C] entry 43: grows from nothing (+$68 rising by 4 a frame) while moving up, then charges at player 1 (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_Rise43:
 	addi.l	#0x4000,0x24(a6)	| 01B11C
 	addq.b	#0x4,0x68(a6)	| 01B124
-	bcc.w	loc_01AC7A	| 01B128
+	bcc.w	SpiritLantern_FrameNoCollide	| 01B128
 	move.b	#0xFF,0x68(a6)	| 01B12C
 	jsr	(Obj_AimAtTarget).w	| 01B132
 	move.l	#loc_01B160,(a6)	| 01B136
@@ -28254,7 +28270,7 @@ loc_01B14C:
 	add.l	d0,0x50(a6)	| 01B150
 	add.l	d1,0x54(a6)	| 01B154
 	jsr	(Obj_ClampYToCamera).w	| 01B158
-	bra.w	loc_01AC54	| 01B15C
+	bra.w	SpiritLantern_FrameEnd	| 01B15C
 loc_01B160:
 	move.l	#SpiritLantern_NextState43,(a6)	| 01B160
 | SpiritLantern_NextState43 [I] next-state routine (+$0C) of entry 43 (code read)
@@ -28267,17 +28283,18 @@ SpiritLantern_NextState43:
 loc_01B17E:
 	jsr	(Obj_SpeedVector).w	| 01B17E
 	move.l	d0,0x5C(a6)	| 01B182
-	move.l	#loc_01B18C,(a6)	| 01B186
-loc_01B18C:
+	move.l	#SpiritLantern_FlyOff43,(a6)	| 01B186
+| SpiritLantern_FlyOff43 [C] entry 43: flies straight on and is removed at the screen edge (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_FlyOff43:
 	move.l	0x5C(a6),d0	| 01B18C
 	add.l	d0,0x50(a6)	| 01B190
 	jsr	(Obj_ScreenColumn).w	| 01B194
 	cmpi.b	#0x2,d1	| 01B198
-	bne.w	loc_01AC54	| 01B19C
+	bne.w	SpiritLantern_FrameEnd	| 01B19C
 	move.w	0x5C(a6),d1	| 01B1A0
 	eor.w	d1,d0	| 01B1A4
 	andi.w	#0x8000,d0	| 01B1A6
-	bne.w	loc_01AC54	| 01B1AA
+	bne.w	SpiritLantern_FrameEnd	| 01B1AA
 	jsr	(Obj_DropScrollLock).w	| 01B1AE
 	jmp	(Task_Kill).w	| 01B1B2
 | SpiritLantern_OnHit [I] hit routine (+$EA) of the code $15 lanterns, entries 39-41 and 43 (code read)
@@ -28285,13 +28302,13 @@ SpiritLantern_OnHit:
 	jsr	(Obj_PackStatus).w	| 01B1B6
 	movea.l	0xA8(a6),a0	| 01B1BA
 	cmpi.b	#0xFF,0x8E(a0)	| 01B1BE
-	beq.w	loc_01B26A	| 01B1C4
+	beq.w	SpiritLantern_Flee	| 01B1C4
 	move.b	0xE8(a6),d0	| 01B1C8
 	move.b	d0,0x40(a6)	| 01B1CC
 	btst.b	#0x5,d0	| 01B1D0
-	bne.w	loc_01B242	| 01B1D4
+	bne.w	SpiritLantern_Stunned	| 01B1D4
 	tst.b	d0	| 01B1D8
-	bpl.w	loc_01B22E	| 01B1DA
+	bpl.w	SpiritLantern_IgnoreHit	| 01B1DA
 	move.w	#0x6,0x72(a6)	| 01B1DE
 	move.w	#0x1C,0x74(a6)	| 01B1E4
 	clr.b	0x79(a6)	| 01B1EA
@@ -28299,8 +28316,9 @@ SpiritLantern_OnHit:
 	clr.b	0x79(a6)	| 01B1F4
 	move.w	#0x52,d0	| 01B1F8
 	jsr	(Sound_PlayPanned).w	| 01B1FC
-	move.l	#loc_01B206,(a6)	| 01B200
-loc_01B206:
+	move.l	#SpiritLantern_Destroyed,(a6)	| 01B200
+| SpiritLantern_Destroyed [C] hit with bit 7: turns into code $06 sub-action $1C, palette $2525, sound $52, removed when the animation ends (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_Destroyed:
 	tst.b	0x79(a6)	| 01B206
 	bpl.w	loc_01B216	| 01B20A
 	jsr	(Obj_ReleaseScrollLock).w	| 01B20E
@@ -28312,24 +28330,27 @@ loc_01B216:
 	jsr	(Obj_SetShrink).w	| 01B222
 	jsr	(Obj_UpdateScreenPos).w	| 01B226
 	jmp	(DrawList_Add).w	| 01B22A
-loc_01B22E:
+| SpiritLantern_IgnoreHit [C] hit flag without bit 7: resumes its state (ran in MAME forced spawns 2026-12-22)
+SpiritLantern_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 01B22E
 	move.l	#SpiritLantern_OnHit,0xEA(a6)	| 01B232
 	movea.l	(a6),a0	| 01B23A
 	clr.b	0xE8(a6)	| 01B23C
 	jmp	(a0)	| 01B240
-loc_01B242:
+| SpiritLantern_Stunned [I] hit with +$E8 bit 5: frozen 20 frames, then resumes (code read)
+SpiritLantern_Stunned:
 	move.l	#loc_01B24E,(a6)	| 01B242
 	move.w	#0x14,0xB2(a6)	| 01B248
 loc_01B24E:
 	subq.w	#0x1,0xB2(a6)	| 01B24E
-	bpl.w	loc_01AC7A	| 01B252
+	bpl.w	SpiritLantern_FrameNoCollide	| 01B252
 	clr.b	0xE8(a6)	| 01B256
 	move.l	0xEA(a6),(a6)	| 01B25A
 	move.l	#SpiritLantern_OnHit,0xEA(a6)	| 01B25E
 	movea.l	(a6),a0	| 01B266
 	jmp	(a0)	| 01B268
-loc_01B26A:
+| SpiritLantern_Flee [I] attacker with +$8E = $FF: sub-action 3, accelerates away and is removed at the screen edge (code read)
+SpiritLantern_Flee:
 	movea.l	0xA8(a6),a0	| 01B26A
 	move.l	#0x2000,0x60(a6)	| 01B26E
 	btst.b	#0x0,0x22(a0)	| 01B276
@@ -28349,7 +28370,7 @@ loc_01B2A4:
 	add.l	d0,0x50(a6)	| 01B2B0
 	jsr	(Obj_ScreenColumn).w	| 01B2B4
 	cmpi.b	#0x2,d1	| 01B2B8
-	bne.w	loc_01AC7A	| 01B2BC
+	bne.w	SpiritLantern_FrameNoCollide	| 01B2BC
 	jsr	(Obj_ReleaseScrollLock).w	| 01B2C0
 	jmp	(Task_Kill).w	| 01B2C4
 | SwordGuard_FrameEnd [C] sword guard frame end: action, shrink, frame, screen position, both collision lists, draw (ran in MAME forced spawns 2026-12-21)
