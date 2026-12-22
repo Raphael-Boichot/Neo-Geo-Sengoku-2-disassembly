@@ -21853,7 +21853,7 @@ BigFish_Move5CurlWalkFall:
 	move.w	0xB0(a6),0x20(a6)	| 014AD8
 	tst.w	0x86(a6)	| 014ADE
 	bne.w	loc_014D0A	| 014AE2
-	bra.w	loc_014DDA	| 014AE6
+	bra.w	BigFish_Die	| 014AE6
 loc_014AEA:
 	move.w	#0x74,d0	| 014AEA
 	jsr	(Sound_PlayPanned).w	| 014AEE
@@ -21944,7 +21944,7 @@ loc_014C2E:
 	move.w	0xB0(a6),0x20(a6)	| 014C48
 	tst.w	0x86(a6)	| 014C4E
 	bne.w	loc_014D0A	| 014C52
-	bra.w	loc_014DDA	| 014C56
+	bra.w	BigFish_Die	| 014C56
 loc_014C5A:
 	move.w	#0x74,d0	| 014C5A
 	jsr	(Sound_PlayPanned).w	| 014C5E
@@ -21997,10 +21997,12 @@ loc_014D0A:
 	move.l	0xC(a6),(a6)	| 014D1C
 	movea.l	(a6),a0	| 014D20
 	jmp	(a0)	| 014D22
-loc_014D24:
+| BigFish_HitBlink [C] damaging hit: palette blink (ran in MAME: forced death 2026-12-22)
+BigFish_HitBlink:
 	move.w	0x20(a6),0xB2(a6)	| 014D24
-	move.l	#loc_014D30,(a6)	| 014D2A
-loc_014D30:
+	move.l	#BigFish_HitBlinkWait,(a6)	| 014D2A
+| BigFish_HitBlinkWait [C] damaging hit: blinks while +$B0 counts down, then sub-action $F (ran in MAME: forced death 2026-12-22)
+BigFish_HitBlinkWait:
 	jsr	(Obj_SwapPalettes_01593A,pc)	| 014D30
 	nop	| 014D34
 	subq.w	#0x1,0xB0(a6)	| 014D36
@@ -22039,11 +22041,12 @@ loc_014DB6:
 	bpl.w	loc_0148FA	| 014DBA
 	move.w	#0x1E,0xB0(a6)	| 014DBE
 	move.l	#loc_014DD0,0xA4(a6)	| 014DC4
-	bra.w	loc_014D24	| 014DCC
+	bra.w	BigFish_HitBlink	| 014DCC
 loc_014DD0:
 	jsr	(Obj_ReleaseScrollLock).w	| 014DD0
 	jmp	(Task_Kill).l	| 014DD4
-loc_014DDA:
+| BigFish_Die [C] no hits left: sound, sub-action $D, spawns a task; snapshots show a white puff, then the beast lying down (ran in MAME: forced death 2026-12-22)
+BigFish_Die:
 	move.w	#0x75,d0	| 014DDA
 	jsr	(Sound_PlayPanned).w	| 014DDE
 	move.w	#0xD,0x74(a6)	| 014DE2
@@ -22062,8 +22065,9 @@ loc_014DDA:
 	move.l	a6,0x94(a1)	| 014E20
 	move.l	a1,0x98(a6)	| 014E24
 	andi.b	#0xDF,0xB7(a6)	| 014E28
-	move.l	#loc_014E34,(a6)	| 014E2E
-loc_014E34:
+	move.l	#BigFish_DieWait,(a6)	| 014E2E
+| BigFish_DieWait [C] death: waits 30 frames (ran in MAME: forced death 2026-12-22)
+BigFish_DieWait:
 	btst.b	#0x5,0xB7(a6)	| 014E34
 	beq.w	loc_0148FE	| 014E3A
 	move.l	#loc_014E44,(a6)	| 014E3E
@@ -22071,16 +22075,18 @@ loc_014E44:
 	tst.b	0x79(a6)	| 014E44
 	bpl.w	loc_0148FA	| 014E48
 	move.w	#0x1E,0xB0(a6)	| 014E4C
-	move.l	#loc_014E58,(a6)	| 014E52
-loc_014E58:
+	move.l	#BigFish_DieWait2,(a6)	| 014E52
+| BigFish_DieWait2 [C] death: waits 30 more frames (ran in MAME: forced death 2026-12-22)
+BigFish_DieWait2:
 	subq.w	#0x1,0xB0(a6)	| 014E58
 	bpl.w	loc_0148FA	| 014E5C
 	movea.l	0x98(a6),a0	| 014E60
 	ori.b	#0x20,0xB7(a0)	| 014E64
 	move.w	#0x1E,0xB0(a6)	| 014E6A
-	move.l	#loc_014E7C,0xA4(a6)	| 014E70
-	bra.w	loc_014D24	| 014E78
-loc_014E7C:
+	move.l	#BigFish_DieEnd,0xA4(a6)	| 014E70
+	bra.w	BigFish_HitBlink	| 014E78
+| BigFish_DieEnd [C] death: releases the scroll lock, Task_Kill (ran in MAME: forced death 2026-12-22)
+BigFish_DieEnd:
 	jsr	(Obj_ReleaseScrollLock).w	| 014E7C
 	jmp	(Task_Kill).l	| 014E80
 loc_014E86:
@@ -22095,9 +22101,10 @@ loc_014E86:
 	addq.w	#0x1,0x54(a6)	| 014EB0
 	addi.w	#0x28,0x24(a6)	| 014EB4
 	btst.b	#0x0,0x22(a0)	| 014EBA
-	beq.w	loc_014ECA	| 014EC0
+	beq.w	BigFish_DieBWait	| 014EC0
 	ori.b	#0x1,0x22(a6)	| 014EC4
-loc_014ECA:
+| BigFish_DieBWait [C] second death path: waits 30 frames (ran in MAME: forced death 2026-12-22)
+BigFish_DieBWait:
 	move.w	#0x1E,0xB0(a6)	| 014ECA
 	move.l	#loc_014ED6,(a6)	| 014ED0
 loc_014ED6:
@@ -22105,21 +22112,23 @@ loc_014ED6:
 	bpl.w	loc_0148FA	| 014EDA
 	move.l	#0x0,0x64(a6)	| 014EDE
 	move.l	#loc_008000,0x6A(a6)	| 014EE6
-	move.l	#loc_014EF4,(a6)	| 014EEE
-loc_014EF4:
+	move.l	#BigFish_DieBFall,(a6)	| 014EEE
+| BigFish_DieBFall [C] second death path: falls with gravity, sub-action $C (ran in MAME: forced death 2026-12-22)
+BigFish_DieBFall:
 	jsr	(Obj_ApplyGravity).w	| 014EF4
 	bne.w	loc_0148FA	| 014EF8
 	move.w	#0xC,0x74(a6)	| 014EFC
 	movea.l	0x94(a6),a0	| 014F02
 	ori.b	#0x20,0xB7(a0)	| 014F06
 	andi.b	#0xDF,0xB7(a6)	| 014F0C
-	move.l	#loc_014F18,(a6)	| 014F12
-loc_014F18:
+	move.l	#BigFish_DieBEnd,(a6)	| 014F12
+| BigFish_DieBEnd [C] second death path: Task_Kill (ran in MAME: forced death 2026-12-22)
+BigFish_DieBEnd:
 	btst.b	#0x5,0xB7(a6)	| 014F18
 	beq.w	loc_0148FA	| 014F1E
 	move.w	#0x1E,0xB0(a6)	| 014F22
 	move.l	#loc_014F34,0xA4(a6)	| 014F28
-	bra.w	loc_014D24	| 014F30
+	bra.w	BigFish_HitBlink	| 014F30
 loc_014F34:
 	jmp	(Task_Kill).w	| 014F34
 loc_014F38:
@@ -22889,7 +22898,7 @@ SkullFace_NextState:
 	jmp	(a0)	| 015A0C
 dat_015A0E:
 	dc.b	0x00,0x01,0x5A,0x64
-	dc.l	loc_016F1C
+	dc.l	SkullFace_AIPick
 loc_015A16:
 	move.l	0x40(a6),(a6)	| 015A16
 	movea.l	(a6),a0	| 015A1A
@@ -22938,13 +22947,13 @@ tbl_015B0C:
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0x00,0x01,0x5B,0x14
 tbl_015B38:
-	dc.l	SkullFace_Move4
+	dc.l	SkullFace_Move4Breath
 	dc.l	loc_015A16
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0x00,0x01,0x5B,0x40
 tbl_015B64:
-	dc.l	SkullFace_Move5
+	dc.l	SkullFace_Move5Breath
 	dc.l	loc_015A16
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
@@ -23580,7 +23589,7 @@ loc_016552:
 	move.l	0xC(a6),(a6)	| 016562
 	bra.w	SkullFace_FrameEnd	| 016566
 loc_01656A:
-	move.l	#loc_0165CE,0xC(a6)	| 01656A
+	move.l	#SkullFace_Phase,0xC(a6)	| 01656A
 	clr.b	0xB7(a6)	| 016572
 	clr.b	0x22(a6)	| 016576
 	move.w	(CAMERA_Y-A5_BASE,a5),0x54(a6)	| 01657A
@@ -23601,7 +23610,8 @@ loc_01656A:
 	move.b	#0x1,0xB6(a6)	| 0165C2
 	move.l	0xC(a6),(a6)	| 0165C8
 	rts	| 0165CC
-loc_0165CE:
+| SkullFace_Phase [C] after its child is in place: routine from dat_0165E6 by +$B6 (ran in MAME: forced spawns 2026-12-22)
+SkullFace_Phase:
 	lea.l	(dat_0165E6,pc),a0	| 0165CE
 	nop	| 0165D2
 	moveq	#0x0,d0	| 0165D4
@@ -23847,8 +23857,8 @@ loc_016906:
 	move.l	0xC(a6),(a6)	| 016924
 	bra.w	loc_015BEC	| 016928
 	dc.b	0x4E,0x75
-| SkullFace_Move4 [I] move 4; forcing it from the waiting state crashed the game (illegal instruction) (code read)
-SkullFace_Move4:
+| SkullFace_Move4Breath [C] move 4: snapshots show the face breathing a blue stream at player 1 (forced move through SkullFace_AIPick, 2026-12-22); a crash followed a few frames later, cause not found
+SkullFace_Move4Breath:
 	move.w	#0x4,0x74(a6)	| 01692E
 	move.l	#loc_016946,0xA4(a6)	| 016934
 	move.l	#loc_017500,(a6)	| 01693C
@@ -23924,7 +23934,7 @@ loc_016A76:
 	bpl.w	SkullFace_FrameEnd	| 016A7A
 loc_016A7E:
 	jmp	(Task_Kill).l	| 016A7E
-| SkullFace_Move1 [I] move 1; forcing it from the waiting state crashed the game (illegal instruction), so not seen in play (code read)
+| SkullFace_Move1 [C] move 1, the one its AI picks most (dat_016FDE: seven 1s and a 2); reached through SkullFace_AIPick, which sets +$90 first. Forced 2026-12-22: it ran, then the game hit an illegal instruction a few frames later, cause not found
 SkullFace_Move1:
 	move.w	#0x4,0x74(a6)	| 016A84
 	move.l	#loc_016A9C,0xA4(a6)	| 016A8A
@@ -23941,8 +23951,8 @@ loc_016AB2:
 	move.b	#0x0,0xF9(a6)	| 016ABA
 	move.l	0xC(a6),(a6)	| 016AC0
 	bra.w	SkullFace_FrameEnd	| 016AC4
-| SkullFace_Move5 [I] move 5; forcing it from the waiting state crashed the game (illegal instruction) (code read)
-SkullFace_Move5:
+| SkullFace_Move5Breath [C] move 5: snapshots show the face breathing a blue stream at player 1 (forced move through SkullFace_AIPick, 2026-12-22); a crash followed a few frames later, cause not found
+SkullFace_Move5Breath:
 	move.w	#0x4,0x74(a6)	| 016AC8
 	move.l	#loc_016AE0,0xA4(a6)	| 016ACE
 	move.l	#loc_017500,(a6)	| 016AD6
@@ -24213,7 +24223,8 @@ loc_016F0A:
 	move.l	0x54(a4),0x54(a6)	| 016F0E
 	move.w	#0x50,0x24(a6)	| 016F14
 	rts	| 016F1A
-loc_016F1C:
+| SkullFace_AIPick [C] face AI: aims at player 1 (+$90), +$B6 = player action + 1, then a move from byte tables by hits left (+$86); $FF/$FE/$FD rows pick at random (ran in MAME: forced 2026-12-22)
+SkullFace_AIPick:
 	jsr	(Obj_AimAtP1).w	| 016F1C
 	move.l	a4,0x90(a6)	| 016F20
 	jsr	(Obj_TargetFormInfo).w	| 016F24

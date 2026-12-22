@@ -169,6 +169,9 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   (watch `401A266`), while the states they move to run untagged (watch `1A266`); `printf` only reaches
   `seen.txt` through a `BP ` prefix. The coverage logger keeps the low 24 bits of PC for the same
   reason (tagged code was missing from every trace before 874dcb3).
+- **Force a move from the AI entry, not from the move picker:** the AI entry sets fields the moves
+  read later (the $0E face's `SkullFace_AIPick` sets +$90; entering at `SkullFace_ChooseMove` crashed
+  moves 1, 4, 5). Variants of one enemy can also be chosen by a spawn-record byte (+$BA for the face).
 - **Forcing from the wrong place can crash the game** (the $0E face's moves 1, 4 and 5 from its
   waiting state): that is the forcing, not a game bug. Find the normal path first.
 - **Name from snapshots, not from code alone.** Look at the `bp_*.png` and `SNAPS` frames before
