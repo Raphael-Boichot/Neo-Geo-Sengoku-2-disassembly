@@ -242,6 +242,14 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
 - Find the row size from the reader: `lea table,aN` then the first `(aN,dX)` access gives b / w / l; for
   the rest, the MAME ROM-read logs (`build/romreads/*.csv`, address and reader PC) give the size of the
   instruction that read each word: type a block between two labels when 90 % of its read words agree.
+- Variable records get a row kind in `layout.py` (one record a line, with what it is as a comment), decoded
+  from the interpreter: count each command's argument bytes from its handler (`(aN)+` reads, `addq` to the
+  pointer, skip tables like `dat_002CBC`), and check that every script decodes exactly to the next
+  one. Pitfalls found here: a count word can be the LAST INDEX, not the number of entries (the animation
+  tables hold count + 1 pointers: the extra entries showed up as "unreferenced" scripts whose pointer sits
+  just after the counted ones); records can start at any even address, not on a long; scripts share tails.
+- Mark the bytes of byte-only rows so the code-pointer scan skips them: transition rows full of small
+  numbers looked like pointers (`loc_010200`). A `p` cell forces a pointer, also to an odd address.
 
 ## Discipline
 

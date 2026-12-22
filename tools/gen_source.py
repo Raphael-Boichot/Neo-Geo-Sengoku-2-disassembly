@@ -174,7 +174,7 @@ class Gen:
         # longs inside data that hold the address of a traced instruction (code pointers, I)
         for off in range(0x200, LAST_USED - 3, 2):
             if any(self.kinds[off + k] != 'D' for k in range(4)) or off in self.ptr_longs or \
-                    off + BASE in t.hints.get('number', ()):
+                    off + BASE in t.hints.get('number', ()) or off + BASE in self.layout.no_long:
                 continue
             v = struct.unpack('>I', self.rom[off:off + 4])[0]
             if code_ptr(t, v) and (off - 2) not in self.ptr_longs:
@@ -186,6 +186,9 @@ class Gen:
                 self.want(a, 'code')
         for a in self.layout.heads:                   # tables of symbols/data_layout.csv
             self.want(a, 'data')
+        for a in self.layout.pointers:                # p cells: pointers given by the layout
+            self.ptr_longs.add(a - BASE)
+            self.want(struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0], 'data')
         self.ptr_sorted = sorted(self.ptr_longs)
 
     def ram(self, v):

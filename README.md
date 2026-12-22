@@ -33,14 +33,14 @@ paths: level select, limited continues, memory card), so they share one column.
 | Level | MVS / AES P ROM (`040-p1.p1`) | M1, S1, C, V ROMs | NGCD (`P040.PRG` and files) |
 |---|---|---|---|
 | L0 identical rebuild | done: `make check` gives the ROM's SHA-1 | not started | not started (files extracted from track 1, `.SPR` tiles mapped) |
-| L1 every byte typed | partial: code, data, free split; 309 data tables written as rows by their reader ([data_layout.csv](symbols/data_layout.csv)), the rest as bytes | not started | not started |
+| L1 every byte typed | partial: code, data, free split; 1,528<!--f:layout_tables--> data tables written as rows by their reader ([data_layout.csv](symbols/data_layout.csv)), 216,735<!--f:layout_bytes--> bytes, among them the enemy scripts, the state-machine transitions and the animation scripts; the rest as bytes | not started | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 24,809<!--f:covered--> addresses run in 17<!--f:coverage_runs--> [MAME runs](coverage/README.md) (whole game to the ending, AES menus, VS, card) | sound commands mapped by playing | not started (`neocdz` boots the game in MAME) |
-| L3 names | partial: 1,787<!--f:rom_names--> routines named, tagged C / I / ? | not started | not started (names to carry over from MVS by trace alignment) |
+| L3 names | partial: 1,796<!--f:rom_names--> routines named, tagged C / I / ? | not started | not started (names to carry over from MVS by trace alignment) |
 | L4 RAM names applied | partial: 294<!--f:ram_names--> names, every address the code uses except `$108000`, the base of a5; [object blocks](docs/objects.md) | not started | not started |
 | L5 editable tree | not started (single `src/p1.s`) | not started | not started |
 | L6 understanding | partial: hidden content (area select, VS, ending variants by form), sound command map, characters, screen flow | not started | not started |
 
-The program is 44,936<!--f:instructions--> instructions with 7,952<!--f:labels--> labels.
+The program is 44,936<!--f:instructions--> instructions with 9,003<!--f:labels--> labels.
 Each byte is code (194,348<!--f:bytes_code-->), data (669,899<!--f:bytes_data-->) or free `$FF` fill
 (184,329<!--f:bytes_free-->).
 
@@ -53,13 +53,13 @@ C: confirmed (code read with MAME evidence, or seen running). I: inferred from t
 | Engine: boot, objects, sprites, sound, areas | $000000-$00AC65 | 145<!--f:tag_eng_c--> | 1<!--f:tag_eng_i--> | 1<!--f:tag_eng_q--> | 129<!--f:tag_eng_r--> | 147<!--f:tag_eng_n--> |
 | Players (four forms) | $00AC66-$0119F7 | 5<!--f:tag_ply_c--> | 0<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 5<!--f:tag_ply_r--> | 5<!--f:tag_ply_n--> |
 | Enemies and bosses | $0119F8-$03049F | 1,462<!--f:tag_ene_c--> | 144<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 767<!--f:tag_ene_r--> | 1,606<!--f:tag_ene_n--> |
-| Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 26<!--f:tag_scr_c--> | 3<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 24<!--f:tag_scr_r--> | 29<!--f:tag_scr_n--> |
-| **All** | | 1,638<!--f:tag_all_c--> | 148<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 925<!--f:tag_all_r--> | 1,787<!--f:tag_all_n--> |
+| Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 32<!--f:tag_scr_c--> | 6<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 24<!--f:tag_scr_r--> | 38<!--f:tag_scr_n--> |
+| **All** | | 1,644<!--f:tag_all_c--> | 151<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 925<!--f:tag_all_r--> | 1,796<!--f:tag_all_n--> |
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): an object viewer, a VS mode, an area select, and endings that change with the players' forms
 - [Enemies and bosses](docs/enemies.md): the 110 spawn-table entries, an armoured warrior that fights differently against each player form, and complete moves that nothing reaches
-- [Dead code](docs/dead_code.md): 63<!--f:dead_blocks--> blocks that nothing in the ROM reaches, listed by owner
+- [Dead code](docs/dead_code.md): 66<!--f:dead_blocks--> blocks that nothing in the ROM reaches, listed by owner
 - [Characters](docs/characters.md): every character code with its frames from the game's own viewer
 - [Unreached tiles](docs/unreached/README.md): 2,029<!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 41<!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
 - [MVS and AES paths](docs/mvs_aes.md): what the AES flag changes and how the game keeps the inputs

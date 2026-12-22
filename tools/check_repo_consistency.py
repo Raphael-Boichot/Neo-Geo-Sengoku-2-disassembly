@@ -131,6 +131,12 @@ def facts():
     F = {}
     F['rom_names'] = len(SYMS.get('symbols/rom_names.csv', {}))
     F['ram_names'] = len(SYMS.get('symbols/ram.csv', {}))
+    lay = list(csv.DictReader(open('symbols/data_layout.csv', newline='')))
+    F['layout_tables'] = len(lay)
+    F['layout_bytes'] = sum(int(r['end'], 16) - int(r['start'], 16) for r in lay)
+    for kind in ('enemyscript', 'anim', 'counted'):
+        F[f'layout_{kind}'] = sum(r['row'] == kind for r in lay)
+    F['layout_states'] = sum(r['fields'].startswith('state transitions') for r in lay)
     F['tiles_never'] = sum(1 for _ in csv.DictReader(open('docs/unreached/unreached_labels.csv', newline='')))
     F['tiles_forced'] = sum(1 for _ in csv.DictReader(open('docs/unreached/forced_only.csv', newline='')))
     # names by tag (C / I / ?) per ROM area, quoted in the README table "Names by tag"

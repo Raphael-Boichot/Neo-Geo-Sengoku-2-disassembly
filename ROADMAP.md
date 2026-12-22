@@ -62,7 +62,7 @@ Each stage ends with a measurable result and a status line in the README. Levels
       (routine in `a0`), MAME addresses as roots, the `Obj_NextState` scripts (pointer at +$F2), and the
       enemy spawn table at `$0435FA`, whose 110 longs carry a type byte above a 24-bit routine address
       (2026-12-15: it hid the area 4 boss family, dragon included, and added 4,761 instructions); the 44 tasks of the enemy-script op 3 table `dat_00E76A` (2026-12-19: 14 were untraced, among them the boss arrivals of areas 2-4, 561 instructions). 44,936<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved
-      computed jumps, 8<!--f:raw_words--> raw words, 7,952<!--f:labels--> labels; 145 spawned routines,
+      computed jumps, 8<!--f:raw_words--> raw words, 9,003<!--f:labels--> labels; 145 spawned routines,
       178<!--f:speculative--> speculative entries kept apart.
 - [x] L2 observed, organic: attract, the SP-S2 bot, the varied bot (4 seeds, P2, no-continue), AES
       level select, both VS modes, memory card save and load (`coverage/`, 17<!--f:coverage_runs--> runs, 24,809<!--f:covered--> addresses, 55.2<!--f:coverage_pct--> % of the traced instructions).
@@ -89,11 +89,16 @@ the [King of the Monsters 2 disassembly](https://github.com/Raphael-Boichot/Neo-
 1. **RAM names (L4): pass 1 done (2026-12-22).** Every work RAM address that the code uses by its
    absolute address has a name (`symbols/ram.csv`; only `$108000`, the `a5` base, and a BIOS buffer are
    left). Next: object fields per routine family ([docs/objects.md](docs/objects.md)), checks of the I names.
-2. **Data as readable tables (L1): pass 1 done (2026-12-22).** `tools/layout.py` (ported from King of the
-   Monsters 2, fixed rows) and `symbols/data_layout.csv`: 309 tables typed by their reader (104 from the
-   `lea table` + read in the code, 205 from the words the 68000 read in the MAME runs, `build/romreads/`),
-   177,473 of the 669,899 data bytes. Next: the variable records (enemy scripts, state-machine
-   transition rows, animation scripts) with their own row kinds, and the blocks read with mixed sizes.
+2. **Data as readable tables (L1): passes 1 and 2 done (2026-12-22).** `tools/layout.py` (ported from King
+   of the Monsters 2) and `symbols/data_layout.csv`: 1,528<!--f:layout_tables--> tables, 216,735<!--f:layout_bytes--> of the
+   669,899 data bytes. Pass 1: fixed rows typed by their reader (the `lea table` + read in the code, or the
+   words the 68000 read in the MAME runs, `build/romreads/`). Pass 2: the variable records, each with its own
+   row kind: the area enemy scripts (`enemyscript`, 1 command a line, in 1<!--f:layout_enemyscript--> block for the 6 scripts),
+   the Obj_NextState transition tables (16 bytes a state, 91<!--f:layout_states--> tables) with their
+   script heads as pointers, and the animation tree of `dat_080004` (`counted` tables of
+   pointers, 44<!--f:layout_counted--> of them, and `anim` scripts, 992<!--f:layout_anim--> runs, one frame or command a line;
+   3 scripts that no table points to). Next: the sprite frames between the scripts (10-byte records) and
+   the blocks read with mixed sizes.
 3. **Other ROMs rebuilt (L0-L1 for M1, S1, C, V):** `gen_m1.py` / `z80dis.py` (sound program rebuilt with
    z80asm), `gfx.py` (S1 and C ROMs as PNG sheets and back), `samples.py` (V ROMs cut by the sample
    table, rebuilt).
