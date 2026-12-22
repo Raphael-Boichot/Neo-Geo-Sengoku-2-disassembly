@@ -199,31 +199,31 @@ addr,name,tag,note
 10D80C,SOUND_QUEUE_PUT,I,"write index of SOUND_QUEUE (+2, masked $7E; Sound_Queue)"
 10D80E,SOUND_QUEUE_TAKE,I,read index of SOUND_QUEUE
 10D812,COIN_SOUND_COUNT,I,"counter raised by COIN_SOUND, lowered by User_Demo"
-10D814,VBLANK_JMP,I,$4EF9 (jmp opcode) written by VBlankHandler: a jump patched in RAM
-10D816,VBLANK_JMP_TARGET,I,"target of VBLANK_JMP: routines $0354F6, $035542, $035890 (ending text)"
-10D81A,VBLANK_HOOK_B,I,"second routine pointer of the ending text (tbl_0350E2, sub_035272)"
-10D81E,SCENE_TIMER,I,word: timer of the scene scripts and AreaChange_Run ($B3...)
+10D814,RASTER_JMP,I,jmp opcode ($4EF9): the line interrupt jumps through RAM (code read 2026-12-22)
+10D816,RASTER_JMP_TARGET,I,routine of the next line interrupt (code read 2026-12-22)
+10D81A,RASTER_FIRST,I,routine of the first line interrupt of the frame (code read 2026-12-22)
+10D81E,RASTER_START,I,line effect kind 1: first line of the curve (code read 2026-12-22)
 10D820,SCENE_VALUE,I,word written by sub_00164E
 10D822,SCENE_PHASE,I,"word 1 / 2: phase of the scene (AreaChange_Run, sub_00FB64)"
-10D824,TEXT_INDEX,I,word +2 each step: index of the ending text writer (sub_0353FC)
-10D826,TEXT_TIMER,I,"word counted down by sub_0353FC ($20, $30, $E0)"
-10D828,SCENE_KIND,I,"word 0/2/4 written by AreaChange_Run, sub_00FB64, sub_03149E"
-10D82A,TEXT_ON,I,byte 0/1 and word: text writer active (tbl_0350E2)
-10D82C,TEXT_VRAM,I,VRAM address of the text cursor (REG_VRAMADDR; sub_0353FC)
-10D82E,TEXT_VRAM_B,I,second VRAM address word of the text writer
-10D830,TEXT_VRAM_C,I,third word of the text writer
-10D832,TEXT_VRAM_D,I,fourth word of the text writer
-10D834,TEXT_VRAM_E,I,fifth word of the text writer
-10D836,TEXT_PTR,I,long: text pointer of sub_0353FC / sub_035272
-10D838,TEXT_WORD,I,word written by sub_035272
-10D83A,TEXT_PTR_B,I,second text pointer
-10D83C,TEXT_VRAM_F,I,VRAM address word of sub_035272
-10D83E,TEXT_VRAM_G,I,word of sub_0353FC / sub_035272
-10D84C,SCROLL_SPEED,I,"long subtracted from positions by Ending_Text, AreaChange_Run, sub_03149E (scrolling scenes)"
-10D850,STAFF_SCROLL,I,long set to $FFFF0000 by StaffRoll_Start
-10D854,SCENE_ACTIVE,I,byte 0/1 written 32 times by the scene scripts and AreaChange_Run
+10D824,RASTER_INDEX,I,line effects: offset in RASTER_BUFFER (code read 2026-12-22)
+10D826,RASTER_LINES,I,"line effects: lines left ($E0, $30, $34) (code read 2026-12-22)"
+10D828,RASTER_KIND,I,line effect 0 to 6 (Raster_Kinds) (code read 2026-12-22)
+10D82A,RASTER_LAYER,I,line effects: number of the background layer (high byte of a word) (code read 2026-12-22)
+10D82C,RASTER_VRAM_X,I,line effects: VRAM address of the X position (code read 2026-12-22)
+10D82E,RASTER_VRAM_SIZE,I,line effects: VRAM address of the size (code read 2026-12-22)
+10D830,RASTER_X,I,line effects: X position of the layer (code read 2026-12-22)
+10D832,RASTER_WORD_D,I,line effects: fourth word (code read 2026-12-22)
+10D834,RASTER_WORD_E,I,line effects: fifth word (code read 2026-12-22)
+10D836,RASTER2_VRAM_X,I,line effects: same as RASTER_VRAM_X for the second layer (code read 2026-12-22)
+10D838,RASTER2_VRAM_SIZE,I,line effects: second layer (code read 2026-12-22)
+10D83A,RASTER2_X,I,line effects: second layer (code read 2026-12-22)
+10D83C,RASTER2_WORD_F,I,line effects kind 3 (code read 2026-12-22)
+10D83E,RASTER2_WORD_G,I,line effects kind 3 (code read 2026-12-22)
+10D84C,RASTER_STRENGTH,I,line effects: size of the wave or of the shear (code read 2026-12-22)
+10D850,RASTER_ZOOM_STEP,I,line effect kind 1: size change per line (code read 2026-12-22)
+10D854,RASTER_ON,I,line effects: 1 while one runs (code read 2026-12-22)
 10D855,LSPC_FLAG,I,byte written by sub_00164E (REG_LSPCMODE)
-10D856,TEXT_BUFFER,I,buffer of the ending text writer
+10D856,RASTER_BUFFER,I,line effects: one word per line (code read 2026-12-22)
 10DD56,CARD_BUFFER,I,"memory card data block (a6 for sub_0060FC, sub_0061C8)"
 10DD6A,CARD_BUFFER_B,I,second card block
 10DF40,DEMO_INPUT_PTR,I,"pointer moved by sub_00169E, set by Area_Show / DemoArea_Show ($200000, $46F1C): attract demo inputs"
@@ -267,29 +267,29 @@ addr,name,tag,note
 10E1CE,GAMESTART_WORD,I,word read by tbl_009520 and cleared by GameStart_Show
 10E1CF,GAMESTART_BYTE,I,byte read from a table by tbl_009520
 10E1D1,ENDING_FORMS_B,I,bits 0 and 1 tested by StaffRoll_Start / StaffRoll_End (low byte of ENDING_FORMS)
-10E1D4,AES_MENU_ON,I,"$FF / 0: AES menu shown (sub_0303A8, sub_0307D0, sub_030938)"
-10E1D6,AES_MENU_KEYS,I,bits tested by sub_030806
-10E1D9,AES_MENU_KEYS_B,I,bits 4-7 tested by sub_030806
-10E1DE,AES_MENU_BLINK,I,not.w each frame (sub_0303A8)
-10E1E2,AES_MENU_FLAG,I,flag of sub_030938
-10E1E3,AES_MENU_VALUE,I,value read by sub_030806
-10E1E4,AES_MENU_FLAG_B,I,flag $FF / 0
-10E1E5,AES_MENU_FLAG_C,I,flag $FF / 0
-10E1E6,AES_MENU_SEL,I,selection kept by sub_030806
-10E1E7,AES_MENU_SEL_B,I,second selection byte
-10E1E8,AES_MENU_TABLE,I,table taken with lea by sub_030806
-10E228,STAFF_X,I,word moved by sub_034D80 / sub_034E70 (staff roll and ending objects)
-10E22A,STAFF_Y,I,second word of sub_034D80
-10E22C,STAFF_BASE_X,I,word of sub_034902
-10E22E,STAFF_BASE_Y,I,word of sub_034902
-10E230,STAFF_COUNT,I,word compared with $10 by sub_034BD6
-10E232,STAFF_STEP,I,word of sub_035002
-10E234,STAFF_TIMER,I,byte counted down from $0A
-10E235,STAFF_TIMER_B,I,byte counted down from 3
-10E236,STAFF_INDEX,I,byte index of sub_034902 / sub_034D80
-10E238,STAFF_TABLE,I,table taken with lea by sub_034902
-10E258,STAFF_FLAGS,I,bit flags (0-2) of sub_034902 / sub_034C6C
-10E25A,TEXT_LINE_A,I,buffer of tbl_0350E2 / sub_0353FC
-10E29A,TEXT_LINE_B,I,buffer of sub_035384
-10E35A,TEXT_LINE_C,I,buffer of sub_0353FC
-10E61E,TEXT_LINE_D,I,buffer of sub_035384
+10E1D4,PALEDIT1_ON,I,on flag of the unused palette editor (Debug_UnusedPaletteEditor) (code read 2026-12-22)
+10E1D6,PALEDIT1_HELD,I,"directions held, unused palette editor (code read 2026-12-22)"
+10E1D9,PALEDIT1_PRESSED,I,"buttons A to D pressed, unused palette editor (code read 2026-12-22)"
+10E1DE,PALEDIT1_BLINK,I,unused palette editor: inverted at each opening (code read 2026-12-22)
+10E1E2,PALEDIT1_WAIT,I,unused palette editor: waits for the frame (code read 2026-12-22)
+10E1E3,PALEDIT1_BUSY,I,unused palette editor: input skipped while its low bits are set (code read 2026-12-22)
+10E1E4,PALEDIT1_READ,I,unused palette editor: read the palette (code read 2026-12-22)
+10E1E5,PALEDIT1_WRITE,I,unused palette editor: write the palette (code read 2026-12-22)
+10E1E6,PALEDIT1_PALETTE,I,unused palette editor: palette number (code read 2026-12-22)
+10E1E7,PALEDIT1_COLOUR,I,unused palette editor: colour 0 to 15 (code read 2026-12-22)
+10E1E8,PALEDIT1_RGB,I,"unused palette editor: R, G, B of the 16 colours (code read 2026-12-22)"
+10E228,PALEDIT2_X,I,palette editor (debug bit 1): cursor column (code read 2026-12-22)
+10E22A,PALEDIT2_Y,I,palette editor: cursor row (code read 2026-12-22)
+10E22C,PALEDIT2_WIN_X,I,palette editor: window column (code read 2026-12-22)
+10E22E,PALEDIT2_WIN_Y,I,palette editor: window row (code read 2026-12-22)
+10E230,PALEDIT2_COLOUR,I,palette editor: selected colour 0 to 15 (code read 2026-12-22)
+10E232,PALEDIT2_ROW,I,palette editor: row counter (code read 2026-12-22)
+10E234,PALEDIT2_REPEAT,I,palette editor: delay before the key repeat (code read 2026-12-22)
+10E235,PALEDIT2_RATE,I,palette editor: rate of the key repeat (code read 2026-12-22)
+10E236,PALEDIT2_PALETTE,I,palette editor: palette number (code read 2026-12-22)
+10E238,PALEDIT2_SAVED,I,palette editor: the 16 colours put back when the palette is left (code read 2026-12-22)
+10E258,PALEDIT2_FLAGS,I,"palette editor: bit 7 open, bit 2 keep the changes, bits 0 and 1 key repeat (code read 2026-12-22)"
+10E25A,RASTER_WAVE,I,line effects: 32 words of the wave (code read 2026-12-22)
+10E29A,RASTER_SHEAR,I,line effects: one long per line (code read 2026-12-22)
+10E35A,RASTER_SHEAR_48,I,end of the 48 lines of RASTER_SHEAR (code read 2026-12-22)
+10E61E,RASTER_SHEAR_END,I,end of RASTER_SHEAR (code read 2026-12-22)

@@ -236,6 +236,13 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
 4. A flag guessed from two compares is a doubt: `PLAYER_MODE` 1 looked like the VS mode and is the horse ride (one forced event showed it).
 5. Reread every "nothing reaches it" claim when the neighbouring code gets named: a `lea` in a routine that was read later
    reached one (`MikePower2_PieceInit`).
+6. For hundreds of small states, build the name from the parent state and what the code does (`<Parent><Fall|Wait|Aim|...>`), and put
+   both in the note. Read a random sample against the code before applying. Two traps found that way: code after a `bra` or `rts`
+   that only other routines branch to is a shared tail, not part of the state above it (137 cases: it made live code look unused),
+   and every character has its own frame end (animation, collision lists, draw list), named `<Owner>_FrameAndCollide` / `_FrameNoCollide`.
+7. Look for blocks with no label after an `rts`, `bra` or `jmp`: they are the dead code that a list of labels misses.
+8. Forcing dead code in MAME: assigning `pc` in a breakpoint does nothing, write the routine pointer instead (`d@(a6)=ADDR`) at the
+   object's frame end; `|` separates commands, so it cannot be an OR inside one.
 
 ## Naming the RAM (L4)
 

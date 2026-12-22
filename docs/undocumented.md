@@ -1,14 +1,15 @@
-# Undocumented content: object viewer, VS mode, ending variants
+# Undocumented content: object viewer, palette editor, VS mode, ending variants
 
 1. [Object viewer](#object-viewer)
-2. [VS mode (AES level select)](#vs-mode-aes-level-select)
-3. [Hex patches of the P ROM](#hex-patches-of-the-p-rom)
-4. [Area select](#area-select)
-5. [Ending variants](#ending-variants)
-6. [Development code never run](#development-code-never-run)
+2. [Palette editor](#palette-editor)
+3. [VS mode (AES level select)](#vs-mode-aes-level-select)
+4. [Hex patches of the P ROM](#hex-patches-of-the-p-rom)
+5. [Area select](#area-select)
+6. [Ending variants](#ending-variants)
+7. [Development code never run](#development-code-never-run)
 
 How the same P ROM switches between MVS and AES, and the AES memory card save, are in [mvs_aes.md](mvs_aes.md).
-The object viewer and the area select are gated by bits of the debug byte `$100001`, listed in
+The object viewer, the palette editor and the area select are gated by bits of the debug byte `$100001`, listed in
 [debug_switches.md](debug_switches.md).
 
 Read from the disassembly (`src/`) and checked in MAME 0.264. Tags: C = code read and seen in
@@ -62,6 +63,25 @@ The `viewer` hex patch below: P1 C on the title opens it, with no RAM change.
 `BOT=viewer` in `tools/mame_viewer.lua` (`VIEW_GALLERY`, `VIEW_CODE`, `VIEW_ALL`) steps through 256
 backgrounds and 160 x 24 animation codes; the tiles it shows are counted apart from the played runs in
 the tile sheets because the entry is forced.
+
+## Palette editor
+
+With bit 1 of `$100001` set, the game pauses and `Debug_PaletteEditor` (`$034902`) opens a window over it:
+PAL_NO and the red, green and blue of its 16 colours. The change shows at once on the paused picture (window
+seen in MAME; the buttons below are read from the code). As for the object viewer, no code of the game sets the bit.
+
+| Player 1 | Alone | With Select held |
+|---|---|---|
+| Left / Right | previous / next palette | moves the window |
+| Up / Down | previous / next colour | moves the window |
+| A / B / C | red / green / blue +1 | red / green / blue -1 |
+| D | keeps the palette as it is now | keep flag on or off: when off, the palette is put back on leaving it |
+
+![Palette editor over area 1](screens/Palette_editor.png)
+
+With the Universe BIOS 4.0, follow [the steps of the object viewer](#opening-it-with-the-universe-bios-40-patch-memory)
+during play, with WR = `0x02` instead of `0x10`. In MAME's debugger: `b@100001 = 2`. I opened it in MAME by writing
+the byte from the debugger; the Universe BIOS route was not tried for this bit.
 
 ## VS mode (AES level select)
 
@@ -244,6 +264,14 @@ write during the ending scene is enough.
   (card 2) to `$800000`, 512 KB each with a compare (`$033682`): a tool that writes the 1 MB program
   onto two large RAM cards.
 - **Build date** `TUE DEC 01 09:17:49 1992` (`dat_04D816`), printed on the fix layer only by
-  `$0334F0`, next to the hex monitor (`$0334E6`, debug switch bit 7).
+  `$0334F0` (`$0334E6`, debug switch bit 7).
 - **Unreferenced card code**: `$0060B6` calls the system ROM CARD with `BIOS_CRDF` = 4 after the card
   check `$00609A`; no branch, call or pointer reaches it (traced only by the speculative pass).
+- **First object viewer** (`ObjectViewer_UnusedStart`, `$00894E`): a smaller one that runs inside the game and shows CH CODE,
+  ACT CODE, ZOOM SIZE and POS (text at `$046C96`). No branch or pointer reaches it. Forced in MAME it still works, with
+  Start of player 1 held: P1 A/B change the character code, C/D the sub-action; the player 2 stick moves the object, and P2 A
+  sets the shadow flag, B flips it, C/D change its size.
+- **Third hit of the how-to-play demo** (`HowToPlayEnemy_UnusedHit3`, `$0321AA`): an extra step with its own text (number 5);
+  the demo never calls it.
+
+![First object viewer, forced in area 1](screens/Unused_object_viewer.png)

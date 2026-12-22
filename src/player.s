@@ -352,7 +352,7 @@ Hero_LandSlash:
 	cmpi.b	#0x30,d2	| 00B0FC
 	beq.w	Hero_Guard	| 00B100
 	tst.b	0x79(a6)	| 00B104
-	bpl.b	Hero_Shout	| 00B108
+	bpl.b	loc_00B130	| 00B108
 	move.b	0x7B(a6),d0	| 00B10A
 	clr.b	0x7B(a6)	| 00B10E
 	tst.b	d0	| 00B112
@@ -363,17 +363,18 @@ loc_00B120:
 	move.w	#0x0,0x74(a6)	| 00B120
 	clr.l	0x64(a6)	| 00B126
 	move.l	#Player_Hero,(a6)	| 00B12A
-| Hero_Shout [I] sub-action $22 with sound $185D (code read 2026-12-22)
-Hero_Shout:
+loc_00B130:
 	bra.w	Hero_AnimAndDraw	| 00B130
+| Hero_UnusedShout [I] the hero plays sub-action $22 with sound $185D, then stands; nothing reaches it (ROM searched) (code read 2026-12-22)
+Hero_UnusedShout:
 	move.w	#0x22,0x74(a6)	| 00B134
 	move.b	#0xFF,0xF0(a6)	| 00B13A
 	clr.b	0x79(a6)	| 00B140
-	move.l	#Hero_ShoutEnd,(a6)	| 00B144
+	move.l	#Hero_UnusedShoutEnd,(a6)	| 00B144
 	move.w	#0x185D,d0	| 00B14A
 	jsr	(Sound_Queue).w	| 00B14E
-| Hero_ShoutEnd [I] end of the animation (code read 2026-12-22)
-Hero_ShoutEnd:
+| Hero_UnusedShoutEnd [I] end of the animation of Hero_UnusedShout, the only routine that leads to it; nothing reaches it (ROM searched)
+Hero_UnusedShoutEnd:
 	tst.b	0x79(a6)	| 00B152
 	bpl.w	Hero_AnimAndDraw	| 00B156
 	move.l	#Player_Hero,(a6)	| 00B15A
@@ -4167,6 +4168,8 @@ KirimaruFox_Bite:
 	tst.b	0x79(a6)	| 00E65C
 	bpl.w	loc_00E5B6	| 00E660
 	bra.b	KirimaruFox_Vanish	| 00E664
+| KirimaruPower1_UnusedEnd [I] spare end of a frame: jumps by height; nothing reaches it (ROM searched) (code read 2026-12-22)
+KirimaruPower1_UnusedEnd:
 	tst.w	0x24(a6)	| 00E666
 	bne.w	loc_00E538	| 00E66A
 	bra.w	loc_00E4A2	| 00E66E
@@ -4549,20 +4552,20 @@ loc_00EB8E:
 	move.l	#BgLayer_AutoScroll,(BG_LAYER_0-A5_BASE,a5)	| 00EB8E
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00EB96
 	move.l	#0x80000,(BG0_SPEED_X-A5_BASE,a5)	| 00EB9A
-	move.b	#0x0,(TEXT_ON-A5_BASE,a5)	| 00EBA2
-	clr.w	(SCENE_KIND-A5_BASE,a5)	| 00EBA8
+	move.b	#0x0,(RASTER_LAYER-A5_BASE,a5)	| 00EBA2
+	clr.w	(RASTER_KIND-A5_BASE,a5)	| 00EBA8
 	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 00EBAC
-	move.w	#0x83,(SCENE_TIMER-A5_BASE,a5)	| 00EBB2
+	move.w	#0x83,(RASTER_START-A5_BASE,a5)	| 00EBB2
 	ori.b	#0x1,(BG0_FLAGS-A5_BASE,a5)	| 00EBB8
-	move.l	#0x30000000,(SCROLL_SPEED-A5_BASE,a5)	| 00EBBE
-	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 00EBC6
+	move.l	#0x30000000,(RASTER_STRENGTH-A5_BASE,a5)	| 00EBBE
+	move.b	#0x1,(RASTER_ON-A5_BASE,a5)	| 00EBC6
 	move.l	#Warp11_Scroll,(a6)	| 00EBCC
 | Warp11_Scroll [I] its layers scroll until the return (code read 2026-12-22)
 Warp11_Scroll:
 	movea.l	0x94(a6),a4	| 00EBD2
 	tst.w	0xBA(a4)	| 00EBD6
 	bmi.b	loc_00EC0A	| 00EBDA
-	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 00EBDC
+	clr.b	(RASTER_ON-A5_BASE,a5)	| 00EBDC
 	move.w	#0x20,(BG0_FIELD_1C-A5_BASE,a5)	| 00EBE0
 	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 00EBE6
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00EBEA
@@ -5983,15 +5986,21 @@ loc_010072:
 	move.l	a0,0x3C(a6)	| 01007A
 	move.w	#0x30,0xA(a6)	| 01007E
 	jmp	(DrawList_Add).w	| 010084
+| Event05_UnusedPieceA [I] third piece kind of event 5; nothing reaches it (ROM searched) (code read 2026-12-22)
+Event05_UnusedPieceA:
 	move.w	#0x0,0x72(a6)	| 010088
 	move.w	#0x15,0x74(a6)	| 01008E
 	move.w	#0x0,0x76(a6)	| 010094
 	bra.b	loc_0100EA	| 01009A
+| Event05_UnusedPieceB [I] same with another frame; nothing reaches it (ROM searched) (code read 2026-12-22)
+Event05_UnusedPieceB:
 	move.w	#0x0,0x72(a6)	| 01009C
 	move.w	#0x15,0x74(a6)	| 0100A2
 	move.w	#0x1,0x76(a6)	| 0100A8
 	clr.b	0x1E(a6)	| 0100AE
 	bra.b	loc_0100EA	| 0100B2
+| Event05_UnusedPieceC [I] same with a shadow; nothing reaches it (ROM searched) (code read 2026-12-22)
+Event05_UnusedPieceC:
 	move.w	#0x0,0x72(a6)	| 0100B4
 	move.w	#0x15,0x74(a6)	| 0100BA
 	move.w	#0x0,0x76(a6)	| 0100C0
@@ -6378,12 +6387,12 @@ Event21_Opening:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 0106FA
 	move.w	#0x2,(SCENE_STEP-A5_BASE,a5)	| 0106FE
 	move.b	#0x1,0x22(a6)	| 010704
-	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 01070A
-	move.w	#0x0,(SCENE_KIND-A5_BASE,a5)	| 010710
+	move.b	#0x1,(RASTER_ON-A5_BASE,a5)	| 01070A
+	move.w	#0x0,(RASTER_KIND-A5_BASE,a5)	| 010710
 	move.w	#0x2,(SCENE_PHASE-A5_BASE,a5)	| 010716
-	move.w	#0x0,(SCENE_TIMER-A5_BASE,a5)	| 01071C
-	move.b	#0x0,(TEXT_ON-A5_BASE,a5)	| 010722
-	move.w	#0x1000,(SCROLL_SPEED-A5_BASE,a5)	| 010728
+	move.w	#0x0,(RASTER_START-A5_BASE,a5)	| 01071C
+	move.b	#0x0,(RASTER_LAYER-A5_BASE,a5)	| 010722
+	move.w	#0x1000,(RASTER_STRENGTH-A5_BASE,a5)	| 010728
 	move.w	#0x102,(P1_X-A5_BASE,a5)	| 01072E
 	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 010734
 	move.b	#0x1,(P1_FLAGS-A5_BASE,a5)	| 01073A
@@ -6406,11 +6415,11 @@ Event21_Opening:
 Event21_FadeIn:
 	clr.w	(P1_FIELD_B0-A5_BASE,a5)	| 010794
 	clr.w	(P2_FIELD_B0-A5_BASE,a5)	| 010798
-	subi.w	#0x40,(SCROLL_SPEED-A5_BASE,a5)	| 01079C
+	subi.w	#0x40,(RASTER_STRENGTH-A5_BASE,a5)	| 01079C
 	subq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 0107A2
 	bne.b	loc_0107B2	| 0107A6
 	move.l	#Event21_Text,(a6)	| 0107A8
-	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 0107AE
+	clr.b	(RASTER_ON-A5_BASE,a5)	| 0107AE
 loc_0107B2:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 0107B2
 	lea.l	(Palette_Opening,pc),a0	| 0107B8
@@ -6680,12 +6689,12 @@ loc_010B0E:
 	move.w	#0x2,(SCENE_STEP-A5_BASE,a5)	| 010BAA
 	clr.b	(PLAYER_MODE-A5_BASE,a5)	| 010BB0
 	move.l	#Event23_FadeIn,(a6)	| 010BB4
-	move.w	#0x0,(SCENE_TIMER-A5_BASE,a5)	| 010BBA
-	move.w	#0x0,(SCENE_KIND-A5_BASE,a5)	| 010BC0
-	move.b	#0x1,(TEXT_ON-A5_BASE,a5)	| 010BC6
+	move.w	#0x0,(RASTER_START-A5_BASE,a5)	| 010BBA
+	move.w	#0x0,(RASTER_KIND-A5_BASE,a5)	| 010BC0
+	move.b	#0x1,(RASTER_LAYER-A5_BASE,a5)	| 010BC6
 	move.w	#0x2,(SCENE_PHASE-A5_BASE,a5)	| 010BCC
-	move.w	#0x100,(SCROLL_SPEED-A5_BASE,a5)	| 010BD2
-	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 010BD8
+	move.w	#0x100,(RASTER_STRENGTH-A5_BASE,a5)	| 010BD2
+	move.b	#0x1,(RASTER_ON-A5_BASE,a5)	| 010BD8
 | Event23_FadeIn [I] fades in (code read 2026-12-22)
 Event23_FadeIn:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010BDE
@@ -6720,7 +6729,7 @@ Event25_PaletteCycle:
 	move.b	#0x7,0xBC(a6)	| 010C38
 	move.b	#0x8,0xBE(a6)	| 010C3E
 	move.b	#0x1,0xBF(a6)	| 010C44
-	move.l	#loc_0303D6,(a6)	| 010C4A
+	move.l	#PaletteCycle_Init,(a6)	| 010C4A
 	rts	| 010C50
 | Event26_Anim40 [I] animation $40 with its own colour cycling, blinks (code read 2026-12-22)
 Event26_Anim40:
@@ -6763,7 +6772,7 @@ Event26_PaletteCycle:
 	move.b	#0x7,0xBC(a6)	| 010CD2
 	move.b	#0x7,0xBE(a6)	| 010CD8
 	move.b	#0x1,0xBF(a6)	| 010CDE
-	move.l	#loc_0303D6,(a6)	| 010CE4
+	move.l	#PaletteCycle_Init,(a6)	| 010CE4
 	rts	| 010CEA
 | Event_DrawOnLayer0 [I] places the object on layer 0; once in view goes to its next routine +$C (code read 2026-12-22)
 Event_DrawOnLayer0:
@@ -6798,6 +6807,8 @@ Event_StaticOnLayer0Run:
 	jsr	(Obj_ScreenPosOnLayer0).w	| 010D3C
 	jsr	(Obj_KillIfOffscreen,pc)	| 010D40
 	jmp	(DrawList_Add).w	| 010D44
+| Event_UnusedAnimOnLayer1 [I] first frame of Event_AnimOnLayer1Run with the sprite size; nothing reaches it (ROM searched) (code read 2026-12-22)
+Event_UnusedAnimOnLayer1:
 	jsr	(Obj_SetShrink).w	| 010D48
 	move.w	0x54(a6),0xA(a6)	| 010D4C
 	move.l	#Event_AnimOnLayer1Run,(a6)	| 010D52

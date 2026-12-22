@@ -179,7 +179,8 @@ def facts():
         F[f'tag_{k}_n'] = 0
     F['modules'] = sum(1 for _ in csv.DictReader(open('symbols/modules.csv', newline='')))
     F['pointer_cells'] = sum(int(r['count']) for r in csv.DictReader(open('symbols/pointers.csv', newline='')))
-    F['dead_blocks'] = sum('_Unused' in r['name'] for r in csv.DictReader(open('symbols/rom_names.csv', newline='')))
+    F['dead_blocks'] = sum('_Unused' in r['name'] and not re.search(r'(?<!same as )\b\w+_Unused\w+', r['note'])
+                           for r in csv.DictReader(open('symbols/rom_names.csv', newline='')))
     ran = set()                          # addresses run in the traced MAME runs (coverage/*.txt)
     for c in glob.glob('coverage/*.txt'):
         ran |= {int(x, 16) for x in open(c).read().split()}

@@ -7,8 +7,9 @@ Ambience_SoundLoop:
 	bne.b	loc_011A00	| 0119FC
 	rts	| 0119FE
 loc_011A00:
-	move.l	#loc_011A06,(a6)	| 011A00
-loc_011A06:
+	move.l	#Ambience_SoundLoopSetup,(a6)	| 011A00
+| Ambience_SoundLoopSetup [I] prepares the next state; after Ambience_SoundLoop (code read 2026-12-22)
+Ambience_SoundLoopSetup:
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 011A06
 	bsr.w	Ambience_SoundTick	| 011A0A
 	tst.w	(SCROLL_LOCKS-A5_BASE,a5)	| 011A0E
@@ -19,8 +20,9 @@ loc_011A16:
 	bne.b	loc_011A1E	| 011A1A
 	rts	| 011A1C
 loc_011A1E:
-	move.l	#loc_011A24,(a6)	| 011A1E
-loc_011A24:
+	move.l	#Ambience_SoundLoopEnd,(a6)	| 011A1E
+| Ambience_SoundLoopEnd [I] ends the object; after Ambience_SoundLoopSetup (code read 2026-12-22)
+Ambience_SoundLoopEnd:
 	bsr.w	Ambience_SoundTick	| 011A24
 	tst.b	(AMBIENCE_FLAGS-A5_BASE,a5)	| 011A28
 	beq.b	loc_011A30	| 011A2C
@@ -53,29 +55,33 @@ Villager_RedWoman:
 	move.b	0xBA(a6),0xB1(a6)	| 011A70
 	moveq	#0x0,d0	| 011A76
 	move.b	0xBB(a6),d0	| 011A78
-loc_011A7C:
+| Villager_RedWomanSetup [I] a woman who runs (palettes in Villager_RedWomanPalettes): picks her sub-action, sets her palette (code read 2026-12-22)
+Villager_RedWomanSetup:
 	andi.w	#0x3,d0	| 011A7C
 	add.w	d0,d0	| 011A80
 	addi.w	#0x4B,d0	| 011A82
 	move.w	d0,0x74(a6)	| 011A86
 	jsr	(Anim_SetAction).w	| 011A8A
 	move.b	#0x1,0x22(a6)	| 011A8E
-	move.l	#loc_011AB0,(a6)	| 011A94
+	move.l	#Villager_RedWomanSetupWaitWave,(a6)	| 011A94
 	moveq	#0x0,d0	| 011A9A
 	move.b	0xBB(a6),d0	| 011A9C
 	andi.w	#0x3,d0	| 011AA0
 	add.w	d0,d0	| 011AA4
 	lea.l	(Villager_RedWomanPalettes,pc),a0	| 011AA6
 	move.w	(a0,d0.w),0x20(a6)	| 011AAA
-loc_011AB0:
+| Villager_RedWomanSetupWaitWave [I] waits for its wave; after Villager_RedWomanSetup (code read 2026-12-22)
+Villager_RedWomanSetupWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 011AB0
 	bne.w	loc_011E00	| 011AB4
-	move.l	#loc_011ABE,(a6)	| 011AB8
-loc_011ABE:
+	move.l	#Villager_RedWomanSetupWait,(a6)	| 011AB8
+| Villager_RedWomanSetupWait [I] waits +$B0 frames; after Villager_RedWomanSetupWaitWave (code read 2026-12-22)
+Villager_RedWomanSetupWait:
 	subq.w	#0x1,0xB0(a6)	| 011ABE
 	bpl.w	loc_011E00	| 011AC2
-	move.l	#loc_011ACC,(a6)	| 011AC6
-loc_011ACC:
+	move.l	#Villager_RedWomanSetupAnim,(a6)	| 011AC6
+| Villager_RedWomanSetupAnim [I] sound $1ADE, $1845; until its animation ends; after Villager_RedWomanSetupWait (code read 2026-12-22)
+Villager_RedWomanSetupAnim:
 	tst.b	0x79(a6)	| 011ACC
 	bpl.w	Bystander_FrameEnd	| 011AD0
 	tst.b	0xB9(a6)	| 011AD4
@@ -89,8 +95,9 @@ loc_011AE6:
 	jsr	(Sound_Queue).w	| 011AEA
 loc_011AEE:
 	addq.w	#0x1,0x74(a6)	| 011AEE
-	move.l	#loc_011AF8,(a6)	| 011AF2
-loc_011AF8:
+	move.l	#Villager_RedWomanSetupEnd,(a6)	| 011AF2
+| Villager_RedWomanSetupEnd [I] ends the object; moves; after Villager_RedWomanSetupAnim (code read 2026-12-22)
+Villager_RedWomanSetupEnd:
 	subq.w	#0x2,0x50(a6)	| 011AF8
 	move.w	0x50(a6),d0	| 011AFC
 	sub.w	(CAMERA_X-A5_BASE,a5),d0	| 011B00
@@ -109,7 +116,7 @@ Villager_BlueWoman:
 	addi.w	#0x4C,d0	| 011B30
 	move.w	d0,0x74(a6)	| 011B34
 	jsr	(Anim_SetAction).w	| 011B38
-	move.l	#loc_011B76,(a6)	| 011B3C
+	move.l	#Villager_BlueWomanWaitWave,(a6)	| 011B3C
 	moveq	#0x0,d0	| 011B42
 	move.b	0xBB(a6),d0	| 011B44
 	andi.w	#0x3,d0	| 011B48
@@ -120,31 +127,35 @@ Villager_BlueWoman:
 	move.w	#0x2,0x5C(a6)	| 011B5C
 	jsr	(Obj_ScreenColumn).w	| 011B62
 	tst.w	d0	| 011B66
-	bmi.b	loc_011B76	| 011B68
+	bmi.b	Villager_BlueWomanWaitWave	| 011B68
 	move.b	#0x1,0x22(a6)	| 011B6A
 	move.w	#0xFFFE,0x5C(a6)	| 011B70
-loc_011B76:
+| Villager_BlueWomanWaitWave [I] waits for its wave; after Villager_BlueWoman (code read 2026-12-22)
+Villager_BlueWomanWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 011B76
 	beq.b	loc_011B7E	| 011B7A
 	rts	| 011B7C
 loc_011B7E:
-	move.l	#loc_011B84,(a6)	| 011B7E
-loc_011B84:
+	move.l	#Villager_BlueWomanWait,(a6)	| 011B7E
+| Villager_BlueWomanWait [I] sound $1ADE; waits +$B0 frames; after Villager_BlueWomanWaitWave (code read 2026-12-22)
+Villager_BlueWomanWait:
 	subq.w	#0x1,0xB0(a6)	| 011B84
 	bpl.w	loc_011E00	| 011B88
-	move.l	#loc_011BA0,(a6)	| 011B8C
+	move.l	#Villager_BlueWomanMove,(a6)	| 011B8C
 	tst.b	0xB9(a6)	| 011B92
-	beq.b	loc_011BA0	| 011B96
+	beq.b	Villager_BlueWomanMove	| 011B96
 	move.w	#0x1ADE,d0	| 011B98
 	jsr	(Sound_Queue).w	| 011B9C
-loc_011BA0:
+| Villager_BlueWomanMove [I] sets its speed; tests where it is on the screen; moves; after Villager_BlueWomanWait (code read 2026-12-22)
+Villager_BlueWomanMove:
 	move.w	0x5C(a6),d4	| 011BA0
 	add.w	d4,0x50(a6)	| 011BA4
 	jsr	(Obj_ScreenColumn).w	| 011BA8
 	tst.w	d0	| 011BAC
 	bne.w	Bystander_FrameEnd	| 011BAE
-	move.l	#loc_011BB8,(a6)	| 011BB2
-loc_011BB8:
+	move.l	#Villager_BlueWomanLeave,(a6)	| 011BB2
+| Villager_BlueWomanLeave [I] sets its speed; goes on with Bystander_FrameEnd; ends when off the screen; moves; after Villager_BlueWomanMove (code read 2026-12-22)
+Villager_BlueWomanLeave:
 	move.w	0x5C(a6),d4	| 011BB8
 	add.w	d4,0x50(a6)	| 011BBC
 	jsr	(Obj_KillIfOffscreen).l	| 011BC0
@@ -160,35 +171,39 @@ Rat_Run:
 	addi.w	#0x22,d0	| 011BE8
 	move.w	d0,0x74(a6)	| 011BEC
 	jsr	(Anim_SetAction).w	| 011BF0
-	move.l	#loc_011C18,(a6)	| 011BF4
+	move.l	#Rat_RunWaitWave,(a6)	| 011BF4
 	clr.b	0x22(a6)	| 011BFA
 	move.w	#0x3,0x5C(a6)	| 011BFE
 	jsr	(Obj_ScreenColumn).w	| 011C04
 	tst.w	d0	| 011C08
-	bmi.b	loc_011C18	| 011C0A
+	bmi.b	Rat_RunWaitWave	| 011C0A
 	move.b	#0x1,0x22(a6)	| 011C0C
 	move.w	#0xFFFD,0x5C(a6)	| 011C12
-loc_011C18:
+| Rat_RunWaitWave [I] waits for its wave; after Rat_Run (code read 2026-12-22)
+Rat_RunWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 011C18
 	beq.b	loc_011C20	| 011C1C
 	rts	| 011C1E
 loc_011C20:
-	move.l	#loc_011C26,(a6)	| 011C20
-loc_011C26:
+	move.l	#Rat_RunWait,(a6)	| 011C20
+| Rat_RunWait [I] waits +$B0 frames; after Rat_RunWaitWave (code read 2026-12-22)
+Rat_RunWait:
 	subq.w	#0x1,0xB0(a6)	| 011C26
 	bpl.w	loc_011E00	| 011C2A
-	move.l	#loc_011C3C,(a6)	| 011C2E
+	move.l	#Rat_RunMove,(a6)	| 011C2E
 	tst.b	0xB9(a6)	| 011C34
-	beq.b	loc_011C3C	| 011C38
+	beq.b	Rat_RunMove	| 011C38
 	nop	| 011C3A
-loc_011C3C:
+| Rat_RunMove [I] sets its speed; tests where it is on the screen; moves; after Rat_RunWait (code read 2026-12-22)
+Rat_RunMove:
 	move.w	0x5C(a6),d4	| 011C3C
 	add.w	d4,0x50(a6)	| 011C40
 	jsr	(Obj_ScreenColumn).w	| 011C44
 	tst.w	d0	| 011C48
 	bne.w	Bystander_FrameEnd	| 011C4A
-	move.l	#loc_011C54,(a6)	| 011C4E
-loc_011C54:
+	move.l	#Rat_RunLeave,(a6)	| 011C4E
+| Rat_RunLeave [I] sets its speed; goes on with Bystander_FrameEnd; ends when off the screen; moves; after Rat_RunMove (code read 2026-12-22)
+Rat_RunLeave:
 	move.w	0x5C(a6),d4	| 011C54
 	add.w	d4,0x50(a6)	| 011C58
 	jsr	(Obj_KillIfOffscreen).l	| 011C5C
@@ -203,37 +218,42 @@ Crow_FlyAway:
 	move.w	d0,0x24(a6)	| 011C80
 	move.w	#0x2A,0x74(a6)	| 011C84
 	jsr	(Anim_SetAction).w	| 011C8A
-	move.l	#loc_011CC2,(a6)	| 011C8E
+	move.l	#Crow_FlyAwayWaitWave,(a6)	| 011C8E
 	move.l	#0xFFFE8000,0x64(a6)	| 011C94
 	move.l	#0xC00,0x6A(a6)	| 011C9C
 	move.l	#0x1800,0x60(a6)	| 011CA4
 	jsr	(Rand_Byte).w	| 011CAC
 	andi.w	#0x1,d0	| 011CB0
 	move.b	d0,0x22(a6)	| 011CB4
-	beq.b	loc_011CC2	| 011CB8
+	beq.b	Crow_FlyAwayWaitWave	| 011CB8
 	move.l	#0xFFFFE800,0x60(a6)	| 011CBA
-loc_011CC2:
+| Crow_FlyAwayWaitWave [I] waits for its wave; after Crow_FlyAway (code read 2026-12-22)
+Crow_FlyAwayWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 011CC2
 	bne.w	loc_011E00	| 011CC6
-	move.l	#loc_011CD0,(a6)	| 011CCA
-loc_011CD0:
+	move.l	#Crow_FlyAwayWait,(a6)	| 011CCA
+| Crow_FlyAwayWait [I] waits +$B0 frames; after Crow_FlyAwayWaitWave (code read 2026-12-22)
+Crow_FlyAwayWait:
 	subq.w	#0x1,0xB0(a6)	| 011CD0
 	bpl.w	loc_011E00	| 011CD4
-	move.l	#loc_011CE6,(a6)	| 011CD8
+	move.l	#Crow_FlyAwayAnim,(a6)	| 011CD8
 	tst.b	0xB9(a6)	| 011CDE
-	beq.b	loc_011CE6	| 011CE2
+	beq.b	Crow_FlyAwayAnim	| 011CE2
 	nop	| 011CE4
-loc_011CE6:
+| Crow_FlyAwayAnim [I] until its animation ends; after Crow_FlyAwayWait (code read 2026-12-22)
+Crow_FlyAwayAnim:
 	tst.b	0x79(a6)	| 011CE6
 	bpl.w	Bystander_FrameEnd	| 011CEA
 	addq.w	#0x1,0x74(a6)	| 011CEE
-	move.l	#loc_011CF8,(a6)	| 011CF2
-loc_011CF8:
+	move.l	#Crow_FlyAwayColumnTest,(a6)	| 011CF2
+| Crow_FlyAwayColumnTest [I] tests where it is on the screen; after Crow_FlyAwayAnim (code read 2026-12-22)
+Crow_FlyAwayColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 011CF8
 	tst.w	d0	| 011CFC
 	bne.b	loc_011D0C	| 011CFE
-	move.l	#loc_011D06,(a6)	| 011D00
-loc_011D06:
+	move.l	#Crow_FlyAwayLeave,(a6)	| 011D00
+| Crow_FlyAwayLeave [I] sets its speed; ends when off the screen; moves with its speed; after Crow_FlyAwayColumnTest (code read 2026-12-22)
+Crow_FlyAwayLeave:
 	jsr	(Obj_KillIfOffscreen).l	| 011D06
 loc_011D0C:
 	move.l	0x60(a6),d0	| 011D0C
@@ -258,37 +278,41 @@ Crow_Fly:
 	move.b	0xBB(a6),d0	| 011D50
 	move.w	d0,0x24(a6)	| 011D54
 	move.w	#0x2B,0x74(a6)	| 011D58
-	move.l	#loc_011D96,(a6)	| 011D5E
+	move.l	#Crow_FlyWaitWave,(a6)	| 011D5E
 	move.l	#0xFFFE7000,0x64(a6)	| 011D64
 	move.l	#0xB00,0x6A(a6)	| 011D6C
 	move.l	#0x1800,0x60(a6)	| 011D74
 	clr.b	0x22(a6)	| 011D7C
 	jsr	(Obj_ScreenColumn).w	| 011D80
 	tst.w	d0	| 011D84
-	bmi.b	loc_011D96	| 011D86
+	bmi.b	Crow_FlyWaitWave	| 011D86
 	move.b	#0x1,0x22(a6)	| 011D88
 	move.l	#0xFFFFE800,0x60(a6)	| 011D8E
-loc_011D96:
+| Crow_FlyWaitWave [I] waits for its wave; after Crow_Fly (code read 2026-12-22)
+Crow_FlyWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 011D96
 	beq.b	loc_011D9E	| 011D9A
 	rts	| 011D9C
 loc_011D9E:
-	move.l	#loc_011DA4,(a6)	| 011D9E
-loc_011DA4:
+	move.l	#Crow_FlyWait,(a6)	| 011D9E
+| Crow_FlyWait [I] waits +$B0 frames; after Crow_FlyWaitWave (code read 2026-12-22)
+Crow_FlyWait:
 	subq.w	#0x1,0xB0(a6)	| 011DA4
 	bmi.b	loc_011DAC	| 011DA8
 	rts	| 011DAA
 loc_011DAC:
-	move.l	#loc_011DBA,(a6)	| 011DAC
+	move.l	#Crow_FlyColumnTest,(a6)	| 011DAC
 	tst.b	0xB9(a6)	| 011DB2
-	beq.b	loc_011DBA	| 011DB6
+	beq.b	Crow_FlyColumnTest	| 011DB6
 	nop	| 011DB8
-loc_011DBA:
+| Crow_FlyColumnTest [I] tests where it is on the screen; after Crow_FlyWait (code read 2026-12-22)
+Crow_FlyColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 011DBA
 	tst.w	d0	| 011DBE
 	bne.b	loc_011DCE	| 011DC0
-	move.l	#loc_011DC8,(a6)	| 011DC2
-loc_011DC8:
+	move.l	#Crow_FlyLeave,(a6)	| 011DC2
+| Crow_FlyLeave [I] sets its speed; ends when off the screen; moves with its speed; after Crow_FlyColumnTest (code read 2026-12-22)
+Crow_FlyLeave:
 	jsr	(Obj_KillIfOffscreen).l	| 011DC8
 loc_011DCE:
 	move.l	0x60(a6),d0	| 011DCE
@@ -339,26 +363,30 @@ Monk_Spawn08:
 	bsr.b	Monk_SetDefaults	| 011E66
 	move.w	#0x2B2B,0x20(a6)	| 011E68
 	move.l	#Monk_WalkIn,(a6)	| 011E6E
-	move.l	#loc_011E88,0xC(a6)	| 011E74
+	move.l	#Monk_Spawn08Chain,0xC(a6)	| 011E74
 	move.l	#0x42000,0x80(a6)	| 011E7C
 	bra.w	Monk_WalkIn	| 011E84
-loc_011E88:
+| Monk_Spawn08Chain [I] goes on with Monk_ScriptAim; after Monk_Spawn08 (code read 2026-12-22)
+Monk_Spawn08Chain:
 	move.w	#0x50,0xBC(a6)	| 011E88
 	move.b	#0xFF,0xBE(a6)	| 011E8E
-	move.l	#loc_011EA6,0xC(a6)	| 011E94
+	move.l	#Monk_Spawn08Chain2,0xC(a6)	| 011E94
 	move.l	#Monk_ScriptAim,(a6)	| 011E9C
 	bra.w	Monk_ScriptAim	| 011EA2
-loc_011EA6:
-	move.l	#loc_011EB2,0xC(a6)	| 011EA6
+| Monk_Spawn08Chain2 [I] goes on with Monk_ScriptAimWaitAnim12; after Monk_Spawn08Chain (code read 2026-12-22)
+Monk_Spawn08Chain2:
+	move.l	#Monk_Spawn08Chain3,0xC(a6)	| 011EA6
 	bra.w	Monk_ScriptAimWaitAnim12	| 011EAE
-loc_011EB2:
+| Monk_Spawn08Chain3 [I] sets its speed; goes on with Monk_ScriptRetreat; after Monk_Spawn08Chain2 (code read 2026-12-22)
+Monk_Spawn08Chain3:
 	move.w	#0x5A,0xBC(a6)	| 011EB2
 	move.b	#0x0,0xBE(a6)	| 011EB8
 	move.l	#0x22000,0x80(a6)	| 011EBE
-	move.l	#loc_011ED8,0xC(a6)	| 011EC6
+	move.l	#Monk_Spawn08Chain4,0xC(a6)	| 011EC6
 	move.l	#Monk_ScriptRetreat,(a6)	| 011ECE
 	bra.w	Monk_ScriptRetreat	| 011ED4
-loc_011ED8:
+| Monk_Spawn08Chain4 [I] sets its speed; goes on with Monk_ScriptAttackA; after Monk_Spawn08Chain3 (code read 2026-12-22)
+Monk_Spawn08Chain4:
 	move.l	#0x31000,0x80(a6)	| 011ED8
 	move.l	#Monk_ScriptAttackA,0xC(a6)	| 011EE0
 	move.l	#Monk_ScriptAttackA,(a6)	| 011EE8
@@ -367,22 +395,26 @@ loc_011ED8:
 Monk_Spawn09:
 	bsr.w	Monk_SetDefaults	| 011EF2
 	move.l	#Monk_AppearInSmoke,(a6)	| 011EF6
-	move.l	#loc_011F08,0xC(a6)	| 011EFC
+	move.l	#Monk_Spawn09Chain,0xC(a6)	| 011EFC
 	bra.w	Monk_AppearInSmoke	| 011F04
-loc_011F08:
+| Monk_Spawn09Chain [I] sets its speed; goes on with Monk_ScriptAim; after Monk_Spawn09 (code read 2026-12-22)
+Monk_Spawn09Chain:
 	move.w	#0x50,0xBC(a6)	| 011F08
 	move.b	#0x0,0xBE(a6)	| 011F0E
 	move.l	#0x20000,0x80(a6)	| 011F14
-	move.l	#loc_011F2E,0xC(a6)	| 011F1C
+	move.l	#Monk_Spawn09Chain2,0xC(a6)	| 011F1C
 	move.l	#Monk_ScriptAim,(a6)	| 011F24
 	bra.w	Monk_ScriptAim	| 011F2A
-loc_011F2E:
-	move.l	#loc_011F3A,0xC(a6)	| 011F2E
+| Monk_Spawn09Chain2 [I] goes on with Monk_ScriptAimWaitAnim11; after Monk_Spawn09Chain (code read 2026-12-22)
+Monk_Spawn09Chain2:
+	move.l	#Monk_Spawn09Chain3,0xC(a6)	| 011F2E
 	bra.w	Monk_ScriptAimWaitAnim11	| 011F36
-loc_011F3A:
-	move.l	#loc_011F46,0xC(a6)	| 011F3A
+| Monk_Spawn09Chain3 [I] goes on with Monk_ScriptAimWaitAnim12; after Monk_Spawn09Chain2 (code read 2026-12-22)
+Monk_Spawn09Chain3:
+	move.l	#Monk_Spawn09Chain4,0xC(a6)	| 011F3A
 	bra.w	Monk_ScriptAimWaitAnim12	| 011F42
-loc_011F46:
+| Monk_Spawn09Chain4 [I] sets its speed; goes on with Monk_ScriptAttackB; after Monk_Spawn09Chain3 (code read 2026-12-22)
+Monk_Spawn09Chain4:
 	move.l	#0x31000,0x80(a6)	| 011F46
 	move.l	#Monk_ScriptAttackB,0xC(a6)	| 011F4E
 	move.l	#Monk_ScriptAttackB,(a6)	| 011F56
@@ -392,26 +424,30 @@ Monk_Spawn10:
 	bsr.w	Monk_SetDefaults	| 011F60
 	move.w	#0x2B2B,0x20(a6)	| 011F64
 	move.l	#Monk_WalkInB,(a6)	| 011F6A
-	move.l	#loc_011F84,0xC(a6)	| 011F70
+	move.l	#Monk_Spawn10Chain,0xC(a6)	| 011F70
 	move.l	#0x22000,0x80(a6)	| 011F78
 	bra.w	Monk_WalkInB	| 011F80
-loc_011F84:
+| Monk_Spawn10Chain [I] goes on with Monk_ScriptAim; after Monk_Spawn10 (code read 2026-12-22)
+Monk_Spawn10Chain:
 	move.w	#0x50,0xBC(a6)	| 011F84
 	move.b	#0xFF,0xBE(a6)	| 011F8A
-	move.l	#loc_011FA2,0xC(a6)	| 011F90
+	move.l	#Monk_Spawn10Chain2,0xC(a6)	| 011F90
 	move.l	#Monk_ScriptAim,(a6)	| 011F98
 	bra.w	Monk_ScriptAim	| 011F9E
-loc_011FA2:
-	move.l	#loc_011FAE,0xC(a6)	| 011FA2
+| Monk_Spawn10Chain2 [I] goes on with Monk_ScriptAimWaitAnim12; after Monk_Spawn10Chain (code read 2026-12-22)
+Monk_Spawn10Chain2:
+	move.l	#Monk_Spawn10Chain3,0xC(a6)	| 011FA2
 	bra.w	Monk_ScriptAimWaitAnim12	| 011FAA
-loc_011FAE:
+| Monk_Spawn10Chain3 [I] sets its speed; goes on with Monk_ScriptRetreat; after Monk_Spawn10Chain2 (code read 2026-12-22)
+Monk_Spawn10Chain3:
 	move.w	#0x64,0xBC(a6)	| 011FAE
 	move.b	#0x0,0xBE(a6)	| 011FB4
 	move.l	#0x23000,0x80(a6)	| 011FBA
-	move.l	#loc_011FD4,0xC(a6)	| 011FC2
+	move.l	#Monk_Spawn10Chain4,0xC(a6)	| 011FC2
 	move.l	#Monk_ScriptRetreat,(a6)	| 011FCA
 	bra.w	Monk_ScriptRetreat	| 011FD0
-loc_011FD4:
+| Monk_Spawn10Chain4 [I] sets its speed; goes on with Monk_ScriptAttackA; after Monk_Spawn10Chain3 (code read 2026-12-22)
+Monk_Spawn10Chain4:
 	move.l	#0x31000,0x80(a6)	| 011FD4
 	move.l	#Monk_ScriptAttackA,0xC(a6)	| 011FDC
 	move.l	#Monk_ScriptAttackA,(a6)	| 011FE4
@@ -479,21 +515,23 @@ Monk_Circle:
 	add.w	d0,d0	| 0120CC
 	move.w	d0,0xB0(a6)	| 0120CE
 	move.b	0xBB(a6),0xB3(a6)	| 0120D2
-	move.l	#loc_0120E6,(a6)	| 0120D8
+	move.l	#Monk_CircleWaitWave,(a6)	| 0120D8
 	move.l	#Monk_CircleEnd,0xC(a6)	| 0120DE
-loc_0120E6:
+| Monk_CircleWaitWave [I] waits for its wave; after Monk_Circle (code read 2026-12-22)
+Monk_CircleWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 0120E6
 	beq.b	loc_0120EE	| 0120EA
 	rts	| 0120EC
 loc_0120EE:
 	jsr	(Obj_TakeScrollLock).w	| 0120EE
-	move.l	#loc_0120F8,(a6)	| 0120F2
-loc_0120F8:
+	move.l	#Monk_CircleWait,(a6)	| 0120F2
+| Monk_CircleWait [I] waits +$B2 frames; after Monk_CircleWaitWave (code read 2026-12-22)
+Monk_CircleWait:
 	subq.w	#0x1,0xB2(a6)	| 0120F8
 	bmi.b	loc_012100	| 0120FC
 	rts	| 0120FE
 loc_012100:
-	move.l	#loc_01213A,(a6)	| 012100
+	move.l	#Monk_CircleSetSpeed,(a6)	| 012100
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 012106
 	addi.w	#0xA0,d0	| 01210A
 	move.w	d0,0x44(a6)	| 01210E
@@ -507,13 +545,15 @@ loc_012100:
 	jsr	(Math_DirectionTo).w	| 01212E
 	move.w	d0,0x84(a6)	| 012132
 	move.l	d1,0x80(a6)	| 012136
-loc_01213A:
+| Monk_CircleSetSpeed [I] sets its speed; after Monk_CircleWait (code read 2026-12-22)
+Monk_CircleSetSpeed:
 	subq.w	#0x1,0x80(a6)	| 01213A
 	cmpi.w	#0x8C,0x80(a6)	| 01213E
 	bgt.b	Monk_CircleAim	| 012144
 	move.w	#0x8C,0x80(a6)	| 012146
-	move.l	#loc_012152,(a6)	| 01214C
-loc_012152:
+	move.l	#Monk_CircleWait2,(a6)	| 01214C
+| Monk_CircleWait2 [I] waits +$B0 frames; after Monk_CircleSetSpeed (code read 2026-12-22)
+Monk_CircleWait2:
 	subq.w	#0x1,0xB0(a6)	| 012152
 	bpl.b	Monk_CircleAim	| 012156
 	clr.w	0xB0(a6)	| 012158
@@ -588,7 +628,7 @@ Monk_CircleEndPick:
 	andi.w	#0x3F,d0	| 01224A
 	addi.w	#0x3C,d0	| 01224E
 	move.w	d0,0xB0(a6)	| 012252
-	move.l	#loc_01213A,(a6)	| 012256
+	move.l	#Monk_CircleSetSpeed,(a6)	| 012256
 	bra.w	Monk_FrameAndCollide	| 01225C
 | Monk_CircleEndAim [C] state reached from Monk_CircleEnd; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
 Monk_CircleEndAim:
@@ -617,16 +657,17 @@ Monk_Think:
 loc_0122B0:
 	bsr.w	Monk_AttackChance	| 0122B0
 	bmi.b	Monk_ThinkPick	| 0122B4
-	beq.b	loc_0122C4	| 0122B6
+	beq.b	Monk_ThinkChain	| 0122B6
 loc_0122B8:
-	move.l	#loc_0122C4,0xC(a6)	| 0122B8
+	move.l	#Monk_ThinkChain,0xC(a6)	| 0122B8
 	bra.w	Monk_CloakFliesPickAnim1B	| 0122C0
-loc_0122C4:
+| Monk_ThinkChain [I] sets its speed; goes on with Monk_Think; after Monk_Think (code read 2026-12-22)
+Monk_ThinkChain:
 	move.l	#0x38000,0x80(a6)	| 0122C4
 	move.l	#0x70000,0x64(a6)	| 0122CC
 	move.l	#0x6400,0x6A(a6)	| 0122D4
 	move.l	#Monk_Think,0xC(a6)	| 0122DC
-	bra.w	loc_012A94	| 0122E4
+	bra.w	Monk_ClearCounters	| 0122E4
 | Monk_ThinkPick [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
 Monk_ThinkPick:
 	jsr	(Obj_AimAtP1).w	| 0122E8
@@ -634,7 +675,7 @@ Monk_ThinkPick:
 	cmpi.w	#0x32,0xAE(a6)	| 0122F0
 	bls.b	loc_0122B8	| 0122F6
 	tst.b	0x8E(a4)	| 0122F8
-	bne.w	loc_012544	| 0122FC
+	bne.w	Monk_ThinkPickRandom	| 0122FC
 	cmpi.w	#0x62,0xAE(a6)	| 012300
 	bls.w	Monk_ThinkPick_6	| 012306
 	jsr	(Rand_Byte).w	| 01230A
@@ -669,7 +710,7 @@ Monk_ThinkPick_2:
 	move.l	a4,0x90(a6)	| 01236A
 	jsr	(Obj_FaceTarget).w	| 01236E
 	cmpi.w	#0x5A,0xAE(a6)	| 012372
-	bls.w	loc_0123DA	| 012378
+	bls.w	Monk_ThinkPick_2Chain	| 012378
 	subq.w	#0x1,0xB6(a6)	| 01237C
 	bpl.w	Monk_FrameAndCollide	| 012380
 	jsr	(Rand_Byte).w	| 012384
@@ -678,17 +719,18 @@ Monk_ThinkPick_2:
 	move.l	#0x18000,0x80(a6)	| 01238E
 	move.w	#0x5A,0xBC(a6)	| 012396
 	move.b	#0x0,0xBE(a6)	| 01239C
-	move.l	#loc_0123DA,0xC(a6)	| 0123A2
-	move.l	#loc_01287A,(a6)	| 0123AA
-	bra.w	loc_01287A	| 0123B0
+	move.l	#Monk_ThinkPick_2Chain,0xC(a6)	| 0123A2
+	move.l	#Monk_ThinkPick_2Exit,(a6)	| 0123AA
+	bra.w	Monk_ThinkPick_2Exit	| 0123B0
 loc_0123B4:
 	move.l	#0x32000,0x80(a6)	| 0123B4
 	move.w	#0x5A,0xBC(a6)	| 0123BC
 	move.b	#0xFF,0xBE(a6)	| 0123C2
-	move.l	#loc_0123DA,0xC(a6)	| 0123C8
-	move.l	#loc_01287A,(a6)	| 0123D0
-	bra.w	loc_01287A	| 0123D6
-loc_0123DA:
+	move.l	#Monk_ThinkPick_2Chain,0xC(a6)	| 0123C8
+	move.l	#Monk_ThinkPick_2Exit,(a6)	| 0123D0
+	bra.w	Monk_ThinkPick_2Exit	| 0123D6
+| Monk_ThinkPick_2Chain [I] goes on with Monk_ThinkAim; after Monk_ThinkPick_2 (code read 2026-12-22)
+Monk_ThinkPick_2Chain:
 	move.l	#Monk_ThinkAim,0xC(a6)	| 0123DA
 | Monk_ThinkPick_3 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
 Monk_ThinkPick_3:
@@ -722,12 +764,12 @@ Monk_ThinkAim:
 | Monk_ThinkPick_4 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
 Monk_ThinkPick_4:
 	cmpi.w	#0x46,0xAE(a6)	| 01245C
-	bls.w	loc_012514	| 012462
+	bls.w	Monk_ThinkPick_4Chain2	| 012462
 	tst.b	0x40(a6)	| 012466
 	beq.w	Monk_ThinkPick_5	| 01246A
 	jsr	(Obj_TargetInDepth).w	| 01246E
-	bmi.w	loc_01250A	| 012472
-	move.l	#loc_0124E6,0xC(a6)	| 012476
+	bmi.w	Monk_ThinkPick_5Chain2	| 012472
+	move.l	#Monk_ThinkPick_4Chain,0xC(a6)	| 012476
 	cmpi.w	#0x5A,0xAE(a6)	| 01247E
 	bgt.w	Monk_ThinkPick_3	| 012484
 	jsr	(Rand_Byte).w	| 012488
@@ -737,39 +779,45 @@ Monk_ThinkPick_4:
 | Monk_ThinkPick_5 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
 Monk_ThinkPick_5:
 	jsr	(Obj_TargetInDepth).w	| 012498
-	bmi.w	loc_01250A	| 01249C
+	bmi.w	Monk_ThinkPick_5Chain2	| 01249C
 	cmpi.w	#0x5A,0xAE(a6)	| 0124A0
-	bgt.w	loc_01250A	| 0124A6
-	move.l	#loc_0124C2,0xC(a6)	| 0124AA
+	bgt.w	Monk_ThinkPick_5Chain2	| 0124A6
+	move.l	#Monk_ThinkPick_5Chain,0xC(a6)	| 0124AA
 	jsr	(Rand_Byte).w	| 0124B2
 	andi.w	#0x1,d0	| 0124B6
 	beq.w	Monk_ScriptAimWaitAnim11	| 0124BA
 	bra.w	Monk_ScriptAimWaitAnim12	| 0124BE
-loc_0124C2:
+| Monk_ThinkPick_5Chain [I] sets its speed; goes on with Monk_Think; after Monk_ThinkPick_5 (code read 2026-12-22)
+Monk_ThinkPick_5Chain:
 	move.l	#Monk_Think,0xC(a6)	| 0124C2
 	move.l	#0x30000,0x80(a6)	| 0124CA
 	move.l	#0x50000,0x64(a6)	| 0124D2
 	move.l	#0x4800,0x6A(a6)	| 0124DA
-	bra.w	loc_012A94	| 0124E2
-loc_0124E6:
+	bra.w	Monk_ClearCounters	| 0124E2
+| Monk_ThinkPick_4Chain [I] sets its speed; goes on with Monk_Think; after Monk_ThinkPick_4 (code read 2026-12-22)
+Monk_ThinkPick_4Chain:
 	move.l	#Monk_Think,0xC(a6)	| 0124E6
 	move.l	#0x40000,0x80(a6)	| 0124EE
 	move.l	#0x50000,0x64(a6)	| 0124F6
 	move.l	#0x4000,0x6A(a6)	| 0124FE
-	bra.w	loc_012BA0	| 012506
-loc_01250A:
+	bra.w	Monk_ThinkPick_4Chain4	| 012506
+| Monk_ThinkPick_5Chain2 [I] goes on with Monk_FrameAndCollide; branched to from Monk_ThinkPick_5 (code read 2026-12-22)
+Monk_ThinkPick_5Chain2:
 	move.l	#Monk_Think,(a6)	| 01250A
 	bra.w	Monk_FrameAndCollide	| 012510
-loc_012514:
-	move.l	#loc_012520,0xC(a6)	| 012514
+| Monk_ThinkPick_4Chain2 [I] goes on with Monk_CloakFliesPickAnim1B; branched to from Monk_ThinkPick_4 (code read 2026-12-22)
+Monk_ThinkPick_4Chain2:
+	move.l	#Monk_ThinkPick_4Chain3,0xC(a6)	| 012514
 	bra.w	Monk_CloakFliesPickAnim1B	| 01251C
-loc_012520:
+| Monk_ThinkPick_4Chain3 [I] sets its speed; goes on with Monk_TeleportWaitAnim00Aim, Monk_Think; after Monk_ThinkPick_4Chain2 (code read 2026-12-22)
+Monk_ThinkPick_4Chain3:
 	move.l	#0x30000,0x80(a6)	| 012520
 	move.l	#0x80000,0x64(a6)	| 012528
 	move.l	#0x7400,0x6A(a6)	| 012530
 	move.l	#Monk_Think,0xC(a6)	| 012538
 	bra.w	Monk_TeleportWaitAnim00Aim	| 012540
-loc_012544:
+| Monk_ThinkPickRandom [I] sets its speed; goes on with Monk_ThinkAim_2; random choice; branched to from Monk_ThinkPick (code read 2026-12-22)
+Monk_ThinkPickRandom:
 	move.l	#0x36000,0x80(a6)	| 012544
 	move.l	#0x50000,0x64(a6)	| 01254C
 	move.l	#0x4000,0x6A(a6)	| 012554
@@ -777,56 +825,63 @@ loc_012544:
 	move.b	d0,0x66(a6)	| 012560
 	clr.b	0xBC(a6)	| 012564
 	move.b	#0x1,0xBD(a6)	| 012568
-	move.l	#loc_01257A,0xC(a6)	| 01256E
+	move.l	#Monk_ThinkPickAim,0xC(a6)	| 01256E
 	bra.w	Monk_ThinkAim_2	| 012576
-loc_01257A:
+| Monk_ThinkPickAim [I] goes on with Monk_CloakFliesPickAnim1B; aims at a player; after Monk_ThinkPickRandom (code read 2026-12-22)
+Monk_ThinkPickAim:
 	jsr	(Obj_AimAtP1).w	| 01257A
 	move.l	a4,0x90(a6)	| 01257E
 	cmpi.w	#0x28,0xAE(a6)	| 012582
-	bls.b	loc_0125AA	| 012588
+	bls.b	Monk_ThinkPickChain2	| 012588
 	cmpi.w	#0x46,0xAE(a6)	| 01258A
-	bgt.b	loc_0125B6	| 012590
-	move.l	#loc_01259E,0xC(a6)	| 012592
+	bgt.b	Monk_ThinkPickRandom2	| 012590
+	move.l	#Monk_ThinkPickChain,0xC(a6)	| 012592
 	bra.w	Monk_CloakFliesPickAnim1B	| 01259A
-loc_01259E:
+| Monk_ThinkPickChain [I] goes on with Monk_Think; after Monk_ThinkPickAim (code read 2026-12-22)
+Monk_ThinkPickChain:
 	move.l	#Monk_Think,0xC(a6)	| 01259E
-	bra.w	loc_012BA0	| 0125A6
-loc_0125AA:
+	bra.w	Monk_ThinkPick_4Chain4	| 0125A6
+| Monk_ThinkPickChain2 [I] goes on with Monk_Teleport, Monk_Think; branched to from Monk_ThinkPickAim (code read 2026-12-22)
+Monk_ThinkPickChain2:
 	move.l	#Monk_Think,0xC(a6)	| 0125AA
 	bra.w	Monk_Teleport	| 0125B2
-loc_0125B6:
+| Monk_ThinkPickRandom2 [I] goes on with Monk_ScriptAimWaitAnim0D; random choice; branched to from Monk_ThinkPickAim (code read 2026-12-22)
+Monk_ThinkPickRandom2:
 	cmpi.w	#0x82,0xAE(a6)	| 0125B6
-	bgt.w	loc_012544	| 0125BC
+	bgt.w	Monk_ThinkPickRandom	| 0125BC
 loc_0125C0:
 	clr.b	0x71(a6)	| 0125C0
-	move.l	#loc_0125DC,0xC(a6)	| 0125C4
+	move.l	#Monk_ThinkPickAim2,0xC(a6)	| 0125C4
 	jsr	(Rand_Byte).w	| 0125CC
 	cmpi.w	#0xB3,d0	| 0125D0
 	bls.w	Monk_DownWaitAnim0E	| 0125D4
 	bra.w	Monk_ScriptAimWaitAnim0D	| 0125D8
-loc_0125DC:
+| Monk_ThinkPickAim2 [I] goes on with Monk_ScriptAimWaitAnim12; random choice; aims at a player; after Monk_ThinkPickRandom2 (code read 2026-12-22)
+Monk_ThinkPickAim2:
 	tst.b	0x40(a6)	| 0125DC
 	bne.b	loc_012600	| 0125E0
 	jsr	(Obj_AimAtP1).w	| 0125E2
 	move.l	a4,0x90(a6)	| 0125E6
 	jsr	(Obj_TargetInDepth).w	| 0125EA
-	bmi.w	loc_01263C	| 0125EE
+	bmi.w	Monk_ThinkPickChain4	| 0125EE
 	cmpi.w	#0x96,0xAE(a6)	| 0125F2
-	bgt.w	loc_01263C	| 0125F8
+	bgt.w	Monk_ThinkPickChain4	| 0125F8
 	bra.w	loc_0125C0	| 0125FC
 loc_012600:
-	move.l	#loc_012618,0xC(a6)	| 012600
+	move.l	#Monk_ThinkPickChain3,0xC(a6)	| 012600
 	jsr	(Rand_Byte).w	| 012608
 	andi.w	#0x1,d0	| 01260C
 	beq.w	Monk_ScriptAimWaitAnim11	| 012610
 	bra.w	Monk_ScriptAimWaitAnim12	| 012614
-loc_012618:
+| Monk_ThinkPickChain3 [I] sets its speed; goes on with Monk_Think; after Monk_ThinkPickAim2 (code read 2026-12-22)
+Monk_ThinkPickChain3:
 	move.l	#Monk_Think,0xC(a6)	| 012618
 	move.l	#0x20000,0x80(a6)	| 012620
 	move.l	#0x60000,0x64(a6)	| 012628
 	move.l	#0x5800,0x6A(a6)	| 012630
-	bra.w	loc_012A94	| 012638
-loc_01263C:
+	bra.w	Monk_ClearCounters	| 012638
+| Monk_ThinkPickChain4 [I] goes on with Monk_FrameAndCollide; branched to from Monk_ThinkPickAim2 (code read 2026-12-22)
+Monk_ThinkPickChain4:
 	move.l	#Monk_Think,(a6)	| 01263C
 	bra.w	Monk_FrameAndCollide	| 012642
 | Monk_ThinkPick_6 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
@@ -838,8 +893,8 @@ Monk_ThinkPick_6:
 	move.w	#0x5A,0xBC(a6)	| 012658
 	move.b	#0xFF,0xBE(a6)	| 01265E
 	move.l	#Monk_ThinkPick_7,0xC(a6)	| 012664
-	move.l	#loc_01287A,(a6)	| 01266C
-	bra.w	loc_01287A	| 012672
+	move.l	#Monk_ThinkPick_2Exit,(a6)	| 01266C
+	bra.w	Monk_ThinkPick_2Exit	| 012672
 loc_012676:
 	move.l	#0x40000,0x80(a6)	| 012676
 	move.l	#0x50000,0x64(a6)	| 01267E
@@ -871,21 +926,23 @@ Monk_ThinkPick_7:
 | Monk_ThinkAim_3 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
 Monk_ThinkAim_3:
 	tst.b	0x40(a6)	| 0126EC
-	beq.w	loc_01272E	| 0126F0
+	beq.w	Monk_ThinkAim_3Chain2	| 0126F0
 	jsr	(Obj_AimAtP1).w	| 0126F4
 	move.l	a4,0x90(a6)	| 0126F8
 	jsr	(Obj_TargetInDepth).w	| 0126FC
-	bmi.w	loc_01272E	| 012700
+	bmi.w	Monk_ThinkAim_3Chain2	| 012700
 	cmpi.w	#0x6E,0xAE(a6)	| 012704
-	bgt.w	loc_01272E	| 01270A
+	bgt.w	Monk_ThinkAim_3Chain2	| 01270A
 	cmpi.w	#0x46,0xAE(a6)	| 01270E
 	bgt.b	Monk_ThinkPick_7	| 012714
-	move.l	#loc_012722,0xC(a6)	| 012716
+	move.l	#Monk_ThinkAim_3Chain,0xC(a6)	| 012716
 	bra.w	Monk_ScriptAimWaitAnim11	| 01271E
-loc_012722:
+| Monk_ThinkAim_3Chain [I] goes on with Monk_ScriptAimWaitAnim12, Monk_Think; after Monk_ThinkAim_3 (code read 2026-12-22)
+Monk_ThinkAim_3Chain:
 	move.l	#Monk_Think,0xC(a6)	| 012722
 	bra.w	Monk_ScriptAimWaitAnim12	| 01272A
-loc_01272E:
+| Monk_ThinkAim_3Chain2 [I] goes on with Monk_FrameAndCollide; branched to from Monk_ThinkAim_3 (code read 2026-12-22)
+Monk_ThinkAim_3Chain2:
 	move.l	#Monk_Think,(a6)	| 01272E
 	bra.w	Monk_FrameAndCollide	| 012734
 | Monk_AttackChance [C] d0 = random 0-15 + DIFFICULTY + 2 x AREA; at 11 or less -1; else aims at the nearest object of the list (Obj_AimNearestInList): -1 out of depth, 0 when it is busy (+$94 set, or status +$F0 3 or above 6), 1 to attack; ran in area 1 (MAME exec log, 2026-12-15) [ran in MAME: coverage or forced runs, checked 2026-12-22]
@@ -995,9 +1052,10 @@ loc_01285E:
 	clr.b	0xBC(a6)	| 01286E
 	clr.b	0xBD(a6)	| 012872
 	bra.w	Monk_TeleportWaitAnim09	| 012876
-loc_01287A:
+| Monk_ThinkPick_2Exit [I] goes on elsewhere; after Monk_ThinkPick_2 (code read 2026-12-22)
+Monk_ThinkPick_2Exit:
 	bsr.w	Monk_AttackChance	| 01287A
-	beq.w	loc_0122C4	| 01287E
+	beq.w	Monk_ThinkChain	| 01287E
 	bpl.w	loc_0122B8	| 012882
 | Monk_ScriptAim [C] Monk move script step: aims at player 1 and closes in until the distance +$BC [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_ScriptAim:
@@ -1049,9 +1107,10 @@ loc_012914:
 	move.b	#0x2,0xF1(a6)	| 012914
 	clr.b	0x40(a6)	| 01291A
 	jsr	(Obj_FaceTarget).w	| 01291E
-	move.l	#loc_01292C,(a6)	| 012922
+	move.l	#Monk_ScriptAimWaitAnim12Anim,(a6)	| 012922
 	bra.w	Monk_FrameAndCollide	| 012928
-loc_01292C:
+| Monk_ScriptAimWaitAnim12Anim [I] goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_ScriptAimWaitAnim12 (code read 2026-12-22)
+Monk_ScriptAimWaitAnim12Anim:
 	tst.b	0x79(a6)	| 01292C
 	bpl.w	Monk_FrameAndCollide	| 012930
 	move.l	0xC(a6),(a6)	| 012934
@@ -1163,7 +1222,8 @@ Monk_ScriptAttackBMove_2:
 	addq.w	#0x1,0xB0(a6)	| 012A88
 	jsr	(Obj_ClampYToCamera).w	| 012A8C
 	bra.w	Monk_FrameAndCollide	| 012A90
-loc_012A94:
+| Monk_ClearCounters [I] clears +$BC and +$BD (code read 2026-12-22)
+Monk_ClearCounters:
 	clr.b	0xBC(a6)	| 012A94
 	clr.b	0xBD(a6)	| 012A98
 | Monk_ScriptAttackBAim_2 [C] state reached from Monk_ScriptAttackB; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
@@ -1196,15 +1256,17 @@ Monk_TeleportWaitAnim0F:
 	move.w	#0x19,0x72(a6)	| 012AFA
 	move.w	#0xF,0x74(a6)	| 012B00
 	clr.b	0x79(a6)	| 012B06
-	move.l	#loc_012B26,(a6)	| 012B0A
+	move.l	#Monk_TeleportWaitAnim0FExit,(a6)	| 012B0A
 	cmpi.b	#0x6,(DIFFICULTY-A5_BASE,a5)	| 012B10
-	bhi.b	loc_012B26	| 012B16
+	bhi.b	Monk_TeleportWaitAnim0FExit	| 012B16
 	cmpi.w	#0x2,(AREA-A5_BASE,a5)	| 012B18
-	bhi.b	loc_012B26	| 012B1E
-	move.l	#loc_012B2A,(a6)	| 012B20
-loc_012B26:
+	bhi.b	Monk_TeleportWaitAnim0FExit	| 012B1E
+	move.l	#Monk_TeleportWaitAnim0FAnim,(a6)	| 012B20
+| Monk_TeleportWaitAnim0FExit [I] goes on elsewhere; after Monk_TeleportWaitAnim0F (code read 2026-12-22)
+Monk_TeleportWaitAnim0FExit:
 	jsr	(Anim_SetAction).w	| 012B26
-loc_012B2A:
+| Monk_TeleportWaitAnim0FAnim [I] until its animation ends; after Monk_TeleportWaitAnim0F (code read 2026-12-22)
+Monk_TeleportWaitAnim0FAnim:
 	tst.b	0x79(a6)	| 012B2A
 	bpl.w	Monk_FrameNoCollide	| 012B2E
 | Monk_TeleportPick [C] state reached from Monk_Teleport; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
@@ -1238,7 +1300,8 @@ Monk_TeleportWaitAnim00:
 	move.b	0x21(a6),0x20(a6)	| 012B92
 	move.l	0xC(a6),(a6)	| 012B98
 	bra.w	Monk_FrameNoCollide	| 012B9C
-loc_012BA0:
+| Monk_ThinkPick_4Chain4 [I] goes on with Monk_ScriptAttackBAim_2; branched to from Monk_ThinkPick_4Chain (code read 2026-12-22)
+Monk_ThinkPick_4Chain4:
 	move.b	#0x1,0xBC(a6)	| 012BA0
 	clr.b	0xBD(a6)	| 012BA6
 	bra.w	Monk_ScriptAttackBAim_2	| 012BAA
@@ -1301,8 +1364,9 @@ Monk_SlideKickFallAnim0B:
 	bne.b	loc_012C88	| 012C6C
 	move.w	#0xB,0x74(a6)	| 012C6E
 	clr.b	0x79(a6)	| 012C74
-	move.l	#loc_012C7E,(a6)	| 012C78
-loc_012C7E:
+	move.l	#Monk_SlideKickFallAnim0BAnim,(a6)	| 012C78
+| Monk_SlideKickFallAnim0BAnim [I] goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_SlideKickFallAnim0B (code read 2026-12-22)
+Monk_SlideKickFallAnim0BAnim:
 	tst.b	0x79(a6)	| 012C7E
 	bpl.b	loc_012C88	| 012C82
 	move.l	0xC(a6),(a6)	| 012C84
@@ -1330,8 +1394,9 @@ Monk_Down:
 	bne.b	loc_012CE4	| 012CC8
 	move.w	#0x1A,0x74(a6)	| 012CCA
 	clr.b	0x79(a6)	| 012CD0
-	move.l	#loc_012CDA,(a6)	| 012CD4
-loc_012CDA:
+	move.l	#Monk_DownAnim,(a6)	| 012CD4
+| Monk_DownAnim [I] goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_Down (code read 2026-12-22)
+Monk_DownAnim:
 	tst.b	0x79(a6)	| 012CDA
 	bpl.b	loc_012CE4	| 012CDE
 	move.l	0xC(a6),(a6)	| 012CE0
@@ -1359,8 +1424,9 @@ Monk_LoadWeapon:
 	move.w	#0x10,0x74(a6)	| 012D2C
 	clr.b	0x79(a6)	| 012D32
 	move.l	#0x1000,0x6A(a6)	| 012D36
-	move.l	#loc_012D44,(a6)	| 012D3E
-loc_012D44:
+	move.l	#Monk_LoadWeaponAnim,(a6)	| 012D3E
+| Monk_LoadWeaponAnim [I] until its animation ends; after Monk_LoadWeapon (code read 2026-12-22)
+Monk_LoadWeaponAnim:
 	tst.b	0x79(a6)	| 012D44
 	bpl.b	Monk_LoadWeaponFallAnim0B	| 012D48
 	move.l	#0x5100,0x6A(a6)	| 012D4A
@@ -1371,8 +1437,9 @@ Monk_LoadWeaponFallAnim0B:
 	bne.w	Monk_FrameAndCollide	| 012D5C
 	move.w	#0xB,0x74(a6)	| 012D60
 	clr.b	0x79(a6)	| 012D66
-	move.l	#loc_012D70,(a6)	| 012D6A
-loc_012D70:
+	move.l	#Monk_LoadWeaponFallAnim0BAnim,(a6)	| 012D6A
+| Monk_LoadWeaponFallAnim0BAnim [I] goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_LoadWeaponFallAnim0B (code read 2026-12-22)
+Monk_LoadWeaponFallAnim0BAnim:
 	tst.b	0x79(a6)	| 012D70
 	bpl.w	Monk_FrameAndCollide	| 012D74
 	move.l	0xC(a6),(a6)	| 012D78
@@ -1383,8 +1450,9 @@ Monk_AppearInSmoke:
 	beq.b	loc_012D88	| 012D84
 	rts	| 012D86
 loc_012D88:
-	move.l	#loc_012D8E,(a6)	| 012D88
-loc_012D8E:
+	move.l	#Monk_AppearInSmokeLockTest,(a6)	| 012D88
+| Monk_AppearInSmokeLockTest [I] goes on only with at most 3 scroll locks (code read 2026-12-22)
+Monk_AppearInSmokeLockTest:
 	cmpi.b	#0x3,(SCROLL_LOCKS-A5_BASE,a5)	| 012D8E
 	bls.b	Monk_AppearInSmokeEnterAnim0F	| 012D94
 	rts	| 012D96
@@ -1411,8 +1479,9 @@ Monk_HiddenStart:
 	bne.w	Monk_FrameNoCollide	| 012DE0
 	jsr	(Obj_TakeScrollLock).w	| 012DE4
 	move.b	0xBA(a6),0xB1(a6)	| 012DE8
-	move.l	#loc_012DF4,(a6)	| 012DEE
-loc_012DF4:
+	move.l	#Monk_HiddenStartWait,(a6)	| 012DEE
+| Monk_HiddenStartWait [I] waits +$B0 frames; after Monk_HiddenStart (code read 2026-12-22)
+Monk_HiddenStartWait:
 	subq.w	#0x1,0xB0(a6)	| 012DF4
 	bpl.w	Monk_FrameNoCollide	| 012DF8
 	move.l	#Monk_HiddenStartWaitAnim07,(a6)	| 012DFC
@@ -1429,8 +1498,9 @@ Monk_HiddenStartSpawn:
 	lea.l	(Monk_CloakFlies,pc),a0	| 012E20
 	jsr	(Task_Spawn).w	| 012E24
 	move.l	a6,0x94(a1)	| 012E28
-	move.l	#loc_012E32,(a6)	| 012E2C
-loc_012E32:
+	move.l	#Monk_HiddenStartSpawnAnim,(a6)	| 012E2C
+| Monk_HiddenStartSpawnAnim [I] goes on with Monk_Think; until its animation ends; after Monk_HiddenStartSpawn (code read 2026-12-22)
+Monk_HiddenStartSpawnAnim:
 	tst.b	0x79(a6)	| 012E32
 	bpl.w	Monk_FrameNoCollide	| 012E36
 	bra.w	Monk_Think	| 012E3A
@@ -1440,8 +1510,9 @@ Monk_CloakedStart:
 	beq.b	loc_012E46	| 012E42
 	rts	| 012E44
 loc_012E46:
-	move.l	#loc_012E4C,(a6)	| 012E46
-loc_012E4C:
+	move.l	#Monk_CloakedStartLockTest,(a6)	| 012E46
+| Monk_CloakedStartLockTest [I] goes on only with at most 3 scroll locks (code read 2026-12-22)
+Monk_CloakedStartLockTest:
 	cmpi.b	#0x3,(SCROLL_LOCKS-A5_BASE,a5)	| 012E4C
 	bls.b	Monk_CloakedStartEnter	| 012E52
 	rts	| 012E54
@@ -1450,8 +1521,9 @@ Monk_CloakedStartEnter:
 	move.w	#0xF1F1,0x68(a6)	| 012E56
 	jsr	(Obj_TakeScrollLock).w	| 012E5C
 	move.b	0xBA(a6),0xB1(a6)	| 012E60
-	move.l	#loc_012E6C,(a6)	| 012E66
-loc_012E6C:
+	move.l	#Monk_CloakedStartEnterWait,(a6)	| 012E66
+| Monk_CloakedStartEnterWait [I] waits +$B0 frames; after Monk_CloakedStartEnter (code read 2026-12-22)
+Monk_CloakedStartEnterWait:
 	subq.w	#0x1,0xB0(a6)	| 012E6C
 	bmi.b	Monk_Cloaked	| 012E70
 	rts	| 012E72
@@ -1484,8 +1556,9 @@ Monk_CloakedWaitAnim2E:
 	move.l	#0x10000,0x60(a6)	| 012ED0
 	move.l	#0x80000,0x64(a6)	| 012ED8
 	move.l	#0x5400,0x6A(a6)	| 012EE0
-	move.l	#loc_012EEE,(a6)	| 012EE8
-loc_012EEE:
+	move.l	#Monk_CloakedWaitAnim2EZoom,(a6)	| 012EE8
+| Monk_CloakedWaitAnim2EZoom [I] changes its size; after Monk_CloakedWaitAnim2E (code read 2026-12-22)
+Monk_CloakedWaitAnim2EZoom:
 	addi.w	#0x101,0x68(a6)	| 012EEE
 	bcc.b	Monk_CloakedWaitAnim30	| 012EF4
 	move.w	#0xFFFF,0x68(a6)	| 012EF6
@@ -1512,8 +1585,9 @@ Monk_CloakedFallAnim05:
 	jsr	(Obj_ApplyGravity).w	| 012F38
 	bne.w	Monk_FrameNoCollide	| 012F3C
 	move.w	#0x5,0x74(a6)	| 012F40
-	move.l	#loc_012F4C,(a6)	| 012F46
-loc_012F4C:
+	move.l	#Monk_CloakedFallAnim05Anim,(a6)	| 012F46
+| Monk_CloakedFallAnim05Anim [I] goes on with Monk_Think; until its animation ends; after Monk_CloakedFallAnim05 (code read 2026-12-22)
+Monk_CloakedFallAnim05Anim:
 	tst.b	0x79(a6)	| 012F4C
 	bpl.w	Monk_FrameNoCollide	| 012F50
 	bra.w	Monk_Think	| 012F54
@@ -1523,9 +1597,10 @@ Monk_CloakFliesStart:
 	beq.b	loc_012F60	| 012F5C
 	rts	| 012F5E
 loc_012F60:
-	move.l	#loc_012F6C,(a6)	| 012F60
+	move.l	#Monk_CloakFliesStartZoom,(a6)	| 012F60
 	move.w	#0x2,0x74(a6)	| 012F66
-loc_012F6C:
+| Monk_CloakFliesStartZoom [I] changes its size; after Monk_CloakFliesStart (code read 2026-12-22)
+Monk_CloakFliesStartZoom:
 	cmpi.b	#0x3,(SCROLL_LOCKS-A5_BASE,a5)	| 012F6C
 	bls.b	loc_012F76	| 012F72
 	rts	| 012F74
@@ -1533,14 +1608,16 @@ loc_012F76:
 	move.b	#0x0,0x69(a6)	| 012F76
 	jsr	(Obj_TakeScrollLock).w	| 012F7C
 	move.b	0xBA(a6),0xB1(a6)	| 012F80
-	move.l	#loc_012F8C,(a6)	| 012F86
-loc_012F8C:
+	move.l	#Monk_CloakFliesStartWait,(a6)	| 012F86
+| Monk_CloakFliesStartWait [I] waits +$B0 frames; after Monk_CloakFliesStartZoom (code read 2026-12-22)
+Monk_CloakFliesStartWait:
 	subq.w	#0x1,0xB0(a6)	| 012F8C
 	bmi.b	loc_012F94	| 012F90
 	rts	| 012F92
 loc_012F94:
-	move.l	#loc_012F9A,(a6)	| 012F94
-loc_012F9A:
+	move.l	#Monk_CloakFliesStartZoom2,(a6)	| 012F94
+| Monk_CloakFliesStartZoom2 [I] changes its size; after Monk_CloakFliesStartWait (code read 2026-12-22)
+Monk_CloakFliesStartZoom2:
 	addq.b	#0x5,0x69(a6)	| 012F9A
 	bcc.b	loc_012FAA	| 012F9E
 	move.b	#0xFF,0x69(a6)	| 012FA0
@@ -1637,10 +1714,10 @@ Monk_OnHit:
 	jsr	(Obj_PackStatus).w	| 0130DE
 	movea.l	0xA8(a6),a0	| 0130E2
 	cmpi.b	#0xFF,0x8E(a0)	| 0130E6
-	beq.w	loc_01363A	| 0130EC
+	beq.w	Monk_OnHitSetSpeed2	| 0130EC
 	move.b	0xE8(a6),d0	| 0130F0
 	btst.b	#0x5,d0	| 0130F4
-	bne.w	loc_0135C2	| 0130F8
+	bne.w	Monk_OnHitSetSpeed	| 0130F8
 	tst.b	d0	| 0130FC
 	bpl.w	Monk_OnHitDispatch_2	| 0130FE
 	move.w	#0x26,d0	| 013102
@@ -1682,14 +1759,15 @@ Monk_OnHitTakeHit:
 	move.w	#0x8,0xB0(a6)	| 01317C
 	clr.l	0x64(a6)	| 013182
 	move.b	0x21(a6),0x20(a6)	| 013186
-	move.l	#loc_01319E,(a6)	| 01318C
+	move.l	#Monk_OnHitTakeHitHitHold,(a6)	| 01318C
 	subq.w	#0x1,0x86(a6)	| 013192
 	beq.w	Monk_OnHitSoundAnim2A	| 013196
 	bmi.w	Monk_OnHitSoundAnim2A	| 01319A
-loc_01319E:
+| Monk_OnHitTakeHitHitHold [I] waits until the attacker is done with its hit; sets its speed; after Monk_OnHitTakeHit (code read 2026-12-22)
+Monk_OnHitTakeHitHitHold:
 	movea.l	0xA8(a6),a0	| 01319E
 	tst.b	0x7B(a0)	| 0131A2
-	bmi.w	loc_013250	| 0131A6
+	bmi.w	Monk_OnHitTakeHitHitFlash	| 0131A6
 	move.l	#Monk_OnHitMove,(a6)	| 0131AA
 	cmpi.b	#0x1,0xF0(a0)	| 0131B0
 	bhi.b	Monk_OnHitMove	| 0131B6
@@ -1733,7 +1811,8 @@ Monk_OnHitFall:
 	tst.w	0x86(a6)	| 013244
 	beq.w	Monk_OnHitSoundAnim2A	| 013248
 	bra.w	Monk_OnHitWaitAnim26	| 01324C
-loc_013250:
+| Monk_OnHitTakeHitHitFlash [I] flashes the palette every other frame; branched to from Monk_OnHitTakeHitHitHold (code read 2026-12-22)
+Monk_OnHitTakeHitHitFlash:
 	move.w	0xB0(a6),d0	| 013250
 	andi.w	#0x1,d0	| 013254
 	bne.b	loc_01325E	| 013258
@@ -1747,15 +1826,17 @@ Monk_OnHitTakeHit_2:
 	move.w	#0x8,0xB0(a6)	| 01326C
 	move.l	#0x40000,0x64(a6)	| 013272
 	move.b	0x21(a6),0x20(a6)	| 01327A
-	move.l	#loc_01328E,(a6)	| 013280
+	move.l	#Monk_OnHitTakeHit_2HitHold,(a6)	| 013280
 	subq.w	#0x1,0x86(a6)	| 013286
 	bmi.w	Monk_OnHitSoundAnim2A	| 01328A
-loc_01328E:
+| Monk_OnHitTakeHit_2HitHold [I] waits until the attacker is done with its hit; after Monk_OnHitTakeHit_2 (code read 2026-12-22)
+Monk_OnHitTakeHit_2HitHold:
 	movea.l	0xA8(a6),a0	| 01328E
 	tst.b	0x7B(a0)	| 013292
-	bmi.w	loc_013250	| 013296
-	move.l	#loc_0132A0,(a6)	| 01329A
-loc_0132A0:
+	bmi.w	Monk_OnHitTakeHitHitFlash	| 013296
+	move.l	#Monk_OnHitTakeHit_2Wait,(a6)	| 01329A
+| Monk_OnHitTakeHit_2Wait [I] waits +$B0 frames; after Monk_OnHitTakeHit_2HitHold (code read 2026-12-22)
+Monk_OnHitTakeHit_2Wait:
 	subq.w	#0x1,0xB0(a6)	| 0132A0
 	bne.b	Monk_OnHitSoundAnim20	| 0132A4
 | Monk_OnHitWaitAnim1D [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
@@ -1875,9 +1956,10 @@ Monk_OnHitMove_4SoundAnim20:
 	move.w	#0x46,d0	| 013426
 	jsr	(Sound_PlayPanned).w	| 01342A
 	move.w	#0x20,0x74(a6)	| 01342E
-	move.l	#loc_01343E,(a6)	| 013434
+	move.l	#Monk_OnHitMove_4SoundAnim20Anim,(a6)	| 013434
 	clr.b	0x79(a6)	| 01343A
-loc_01343E:
+| Monk_OnHitMove_4SoundAnim20Anim [I] goes on with Monk_FrameNoCollide, Monk_OnHitWaitAnim26; until its animation ends; reads or changes the hits left (+$86); after Monk_OnHitMove_4SoundAnim20 (code read 2026-12-22)
+Monk_OnHitMove_4SoundAnim20Anim:
 	tst.b	0x79(a6)	| 01343E
 	bpl.b	loc_013450	| 013442
 	tst.w	0x86(a6)	| 013444
@@ -1936,18 +2018,20 @@ Monk_OnHitSpawnAnim28:
 	jsr	(Task_Spawn).w	| 0134F8
 	move.l	a6,0x94(a1)	| 0134FC
 	move.w	#0x3000,d0	| 013500
-	lea.l	(loc_013530,pc),a0	| 013504
+	lea.l	(Monk_OnHitSpawnAnim28Move,pc),a0	| 013504
 	jsr	(Task_Spawn).w	| 013508
 	move.l	a6,0x94(a1)	| 01350C
 	move.w	#0x28,0x74(a6)	| 013510
 	clr.b	0x79(a6)	| 013516
 	clr.l	0x5C(a6)	| 01351A
-	move.l	#loc_013524,(a6)	| 01351E
-loc_013524:
+	move.l	#Monk_OnHitSpawnAnim28Anim,(a6)	| 01351E
+| Monk_OnHitSpawnAnim28Anim [I] until its animation ends; after Monk_OnHitSpawnAnim28 (code read 2026-12-22)
+Monk_OnHitSpawnAnim28Anim:
 	tst.b	0x79(a6)	| 013524
 	bpl.w	loc_0134B2	| 013528
 	bra.w	loc_01349C	| 01352C
-loc_013530:
+| Monk_OnHitSpawnAnim28Move [I] moves; sub-action $29; after Monk_OnHitSpawnAnim28 (code read 2026-12-22)
+Monk_OnHitSpawnAnim28Move:
 	movea.l	0x94(a6),a0	| 013530
 	move.w	0x72(a0),0x72(a6)	| 013534
 	move.l	#Obj_Draw,0x38(a6)	| 01353A
@@ -1957,8 +2041,9 @@ loc_013530:
 	addq.w	#0x1,0x54(a6)	| 013554
 	move.w	0x20(a0),0x20(a6)	| 013558
 	move.b	0x22(a0),0x22(a6)	| 01355E
-	move.l	#loc_01356A,(a6)	| 013564
-loc_01356A:
+	move.l	#Monk_OnHitSpawnAnim28Anim2,(a6)	| 013564
+| Monk_OnHitSpawnAnim28Anim2 [I] until its animation ends; after Monk_OnHitSpawnAnim28Move (code read 2026-12-22)
+Monk_OnHitSpawnAnim28Anim2:
 	tst.b	0x79(a6)	| 01356A
 	bpl.w	loc_0134B2	| 01356E
 	bra.w	loc_01349C	| 013572
@@ -1967,9 +2052,10 @@ Monk_OnHitWaitAnim26:
 	move.b	0x21(a6),0x20(a6)	| 013576
 	move.l	#Monk_OnHit,0xEA(a6)	| 01357C
 	move.w	#0x26,0x74(a6)	| 013584
-	move.l	#loc_013594,(a6)	| 01358A
+	move.l	#Monk_OnHitWaitAnim26Anim,(a6)	| 01358A
 	clr.b	0x79(a6)	| 013590
-loc_013594:
+| Monk_OnHitWaitAnim26Anim [I] goes on with the saved routine; goes on with Monk_FrameNoCollide; until its animation ends; after Monk_OnHitWaitAnim26 (code read 2026-12-22)
+Monk_OnHitWaitAnim26Anim:
 	tst.b	0x79(a6)	| 013594
 	bne.w	Monk_FrameNoCollide	| 013598
 	clr.b	0xE8(a6)	| 01359C
@@ -1983,7 +2069,8 @@ Monk_OnHitDispatch_2:
 	clr.b	0xE8(a6)	| 0135B6
 	move.b	#0xFF,0x40(a6)	| 0135BA
 	jmp	(a0)	| 0135C0
-loc_0135C2:
+| Monk_OnHitSetSpeed [I] sets its speed; branched to from Monk_OnHit (code read 2026-12-22)
+Monk_OnHitSetSpeed:
 	move.l	#Monk_OnHitMove_5,(a6)	| 0135C2
 	move.l	0x5C(a6),0x40(a6)	| 0135C8
 	clr.b	0x71(a6)	| 0135CE
@@ -2013,7 +2100,8 @@ Monk_OnHitMove_5:
 	clr.b	0x40(a6)	| 013632
 	movea.l	(a6),a0	| 013636
 	jmp	(a0)	| 013638
-loc_01363A:
+| Monk_OnHitSetSpeed2 [I] sets its speed; sound $23; sub-action $13; branched to from Monk_OnHit (code read 2026-12-22)
+Monk_OnHitSetSpeed2:
 	move.w	#0x23,d0	| 01363A
 	jsr	(Sound_PlayPanned).w	| 01363E
 	movea.l	0xA8(a6),a0	| 013642
@@ -2029,14 +2117,16 @@ loc_01365A:
 	tst.w	0x24(a6)	| 013670
 	bne.b	loc_013688	| 013674
 	move.w	#0x1E,0xB0(a6)	| 013676
-	move.l	#loc_013682,(a6)	| 01367C
-loc_013682:
+	move.l	#Monk_OnHitWait,(a6)	| 01367C
+| Monk_OnHitWait [I] waits +$B0 frames; sub-action $1C; after Monk_OnHitSetSpeed2 (code read 2026-12-22)
+Monk_OnHitWait:
 	subq.w	#0x1,0xB0(a6)	| 013682
-	bne.b	loc_013694	| 013686
+	bne.b	Monk_OnHitEnd2	| 013686
 loc_013688:
 	move.w	#0x1C,0x74(a6)	| 013688
-	move.l	#loc_013694,(a6)	| 01368E
-loc_013694:
+	move.l	#Monk_OnHitEnd2,(a6)	| 01368E
+| Monk_OnHitEnd2 [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after Monk_OnHitWait (code read 2026-12-22)
+Monk_OnHitEnd2:
 	move.l	0x60(a6),d0	| 013694
 	add.l	d0,0x5C(a6)	| 013698
 	move.l	0x5C(a6),d0	| 01369C
@@ -2074,7 +2164,7 @@ loc_013712:
 | Fish_Delay19 [C] entry 19: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
 Fish_Delay19:
 	subq.w	#0x1,0xB0(a6)	| 01372C
-	bpl.w	loc_013D22	| 013730
+	bpl.w	Fish_Delay19Nothing	| 013730
 	move.l	#Fish_WalkIn,(a6)	| 013734
 	bra.w	Fish_WalkIn	| 01373A
 | Fish_Spawn20 [C] EnemySpawnTable entry 20: red fish creature, move script Fish_Script20 (forced spawn in area 1, MAME, 2026-12-21)
@@ -2105,7 +2195,7 @@ loc_013798:
 | Fish_Delay20 [C] entry 20: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
 Fish_Delay20:
 	subq.w	#0x1,0xB0(a6)	| 0137B2
-	bpl.w	loc_013D22	| 0137B6
+	bpl.w	Fish_Delay19Nothing	| 0137B6
 	move.l	#Fish_RunIn,(a6)	| 0137BA
 	bra.w	Fish_RunIn	| 0137C0
 | Fish_Spawn21 [C] EnemySpawnTable entry 21: red fish creature starting with sub-action $04, move script Fish_Script21 (forced spawn in area 1, MAME, 2026-12-21)
@@ -2138,7 +2228,7 @@ loc_013828:
 | Fish_Delay21 [C] entry 21: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
 Fish_Delay21:
 	subq.w	#0x1,0xB0(a6)	| 013842
-	bpl.w	loc_013D22	| 013846
+	bpl.w	Fish_Delay19Nothing	| 013846
 	move.l	#Fish_Emerge,(a6)	| 01384A
 	bra.w	Fish_Emerge	| 013850
 | Fish_Spawn22 [C] EnemySpawnTable entries 22 and 25: red fish creature starting with sub-action $04, move script Fish_Script22 (forced spawn in area 1, MAME, 2026-12-21)
@@ -2171,7 +2261,7 @@ loc_0138B8:
 | Fish_Delay22 [C] entry 22: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
 Fish_Delay22:
 	subq.w	#0x1,0xB0(a6)	| 0138D2
-	bpl.w	loc_013D22	| 0138D6
+	bpl.w	Fish_Delay19Nothing	| 0138D6
 	move.l	#Fish_Emerge,(a6)	| 0138DA
 	bra.w	Fish_Emerge	| 0138E0
 | Fish_Spawn23 [C] EnemySpawnTable entry 23: red fish creature, move script Fish_Script23 (forced spawn in area 1, MAME, 2026-12-21)
@@ -2202,7 +2292,7 @@ loc_01393E:
 | Fish_Delay23 [C] entry 23: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
 Fish_Delay23:
 	subq.w	#0x1,0xB0(a6)	| 013958
-	bpl.w	loc_013D22	| 01395C
+	bpl.w	Fish_Delay19Nothing	| 01395C
 	move.l	#Fish_RunIn,(a6)	| 013960
 	bra.w	Fish_RunIn	| 013966
 | Fish_Spawn24 [C] EnemySpawnTable entry 24: red fish creature, move script Fish_Script24 (forced spawn in area 1, MAME, 2026-12-21)
@@ -2233,7 +2323,7 @@ loc_0139C4:
 | Fish_Delay24 [C] entry 24: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
 Fish_Delay24:
 	subq.w	#0x1,0xB0(a6)	| 0139DE
-	bpl.w	loc_013D22	| 0139E2
+	bpl.w	Fish_Delay19Nothing	| 0139E2
 	move.l	#Fish_WalkIn,(a6)	| 0139E6
 	bra.w	Fish_WalkIn	| 0139EC
 | Fish_Spawn26 [C] EnemySpawnTable entry 26: small red fish lying on the ground (sub-action $0B); its 8 tiles $036B3-$036BA are seen in no unforced run (forced spawn in area 1, MAME, 2026-12-21)
@@ -2263,7 +2353,7 @@ loc_013A4A:
 | Fish_Delay26 [C] entry 26: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
 Fish_Delay26:
 	subq.w	#0x1,0xB0(a6)	| 013A5E
-	bpl.w	loc_013D22	| 013A62
+	bpl.w	Fish_Delay19Nothing	| 013A62
 	move.l	#Fish_SmallSlide,(a6)	| 013A66
 	bra.w	Fish_SmallSlide	| 013A6C
 | Fish_SpawnGold27 [C] EnemySpawnTable entry 27: golden fish creature; hit routine Fish_GoldIgnoreHit, so blows do not hurt it (forced spawn in area 1, MAME snapshot, 2026-12-21)
@@ -2288,15 +2378,16 @@ Fish_WaitWaveGold27:
 	rts	| 013ACE
 loc_013AD0:
 	jsr	(Obj_TakeScrollLock).w	| 013AD0
-	move.l	#loc_014592,(a6)	| 013AD4
-	bra.w	loc_014592	| 013ADA
+	move.l	#Fish_WaitWaveGold27SetSpeed,(a6)	| 013AD4
+	bra.w	Fish_WaitWaveGold27SetSpeed	| 013ADA
 | Fish_NextState [C] fish creatures (+$0C): Obj_NextState then jumps to the new state [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Fish_NextState:
 	jsr	(Obj_NextState).w	| 013ADE
 	movea.l	(a6),a0	| 013AE2
 	jmp	(a0)	| 013AE4
+| Fish_Script19Values [I] values read by Fish_Script19 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013B26)
-dat_013AE6:
+Fish_Script19Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
@@ -2304,14 +2395,15 @@ dat_013AE6:
 | Fish_Script19 [I] Obj_NextState script of entry 19 (+$F2): transition table, then state routines
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script19:
-	dc.l	dat_013AE6
+	dc.l	Fish_Script19Values
 tbl_013B2A:
 	dc.l	Fish_WalkIn
-	dc.l	loc_01415E
-	dc.l	loc_0141D8
-	dc.l	loc_014102
+	dc.l	Fish_StartLineUp
+	dc.l	Fish_StartWindup
+	dc.l	Fish_StartLeave
+| Fish_Script20Values [I] values read by Fish_Script20 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013B7A)
-dat_013B3A:
+Fish_Script20Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
@@ -2319,27 +2411,29 @@ dat_013B3A:
 | Fish_Script20 [I] Obj_NextState script of entry 20
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script20:
-	dc.l	dat_013B3A
+	dc.l	Fish_Script20Values
 tbl_013B7E:
 	dc.l	Fish_RunIn
-	dc.l	loc_014096
-	dc.l	loc_0141D8
-	dc.l	loc_014102
+	dc.l	Fish_StartLineUpB
+	dc.l	Fish_StartWindup
+	dc.l	Fish_StartLeave
+| Fish_Script21Values [I] values read by Fish_Script21 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013BBE)
-dat_013B8E:
+Fish_Script21Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
 | Fish_Script21 [I] Obj_NextState script of entry 21
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script21:
-	dc.l	dat_013B8E
+	dc.l	Fish_Script21Values
 tbl_013BC2:
 	dc.l	Fish_Emerge
-	dc.l	loc_014096
-	dc.l	loc_014102
+	dc.l	Fish_StartLineUpB
+	dc.l	Fish_StartLeave
+| Fish_Script22Values [I] values read by Fish_Script22 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013C4E)
-dat_013BCE:
+Fish_Script22Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03	| #02
@@ -2351,64 +2445,70 @@ dat_013BCE:
 | Fish_Script22 [I] Obj_NextState script of entries 22 and 25
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script22:
-	dc.l	dat_013BCE
+	dc.l	Fish_Script22Values
 tbl_013C52:
 	dc.l	Fish_Emerge
-	dc.l	loc_01415E
-	dc.l	loc_0141D8
-	dc.l	loc_01415E
-	dc.l	loc_0141D8
-	dc.l	loc_01415E
-	dc.l	loc_0141D8
-	dc.l	loc_014102
+	dc.l	Fish_StartLineUp
+	dc.l	Fish_StartWindup
+	dc.l	Fish_StartLineUp
+	dc.l	Fish_StartWindup
+	dc.l	Fish_StartLineUp
+	dc.l	Fish_StartWindup
+	dc.l	Fish_StartLeave
+| Fish_Script23Values [I] values read by Fish_Script23 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013CA2)
-dat_013C72:
+Fish_Script23Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
 | Fish_Script23 [I] Obj_NextState script of entry 23
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script23:
-	dc.l	dat_013C72
+	dc.l	Fish_Script23Values
 tbl_013CA6:
 	dc.l	Fish_RunIn
-	dc.l	loc_014096
-	dc.l	loc_014102
+	dc.l	Fish_StartLineUpB
+	dc.l	Fish_StartLeave
+| Fish_Script24Values [I] values read by Fish_Script24 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013CE2)
-dat_013CB2:
+Fish_Script24Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
 | Fish_Script24 [I] Obj_NextState script of entry 24
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script24:
-	dc.l	dat_013CB2
+	dc.l	Fish_Script24Values
 | row [C]: longs (read in MAME by $004D52)
 tbl_013CE6:
 	dc.l	Fish_WalkIn
-	dc.l	loc_014096
-	dc.l	loc_014102
+	dc.l	Fish_StartLineUpB
+	dc.l	Fish_StartLeave
+| Fish_Script26Values [I] values read by Fish_Script26 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013D02)
-dat_013CF2:
+Fish_Script26Values:
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 | Fish_Script26 [I] Obj_NextState script of entry 26
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script26:
-	dc.l	dat_013CF2
+	dc.l	Fish_Script26Values
 tbl_013D06:
 	dc.l	Fish_SmallSlide
+| Fish_ScriptGold27Values [I] values read by Fish_ScriptGold27 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013D1A)
-dat_013D0A:
+Fish_ScriptGold27Values:
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 | Fish_ScriptGold27 [I] Obj_NextState script of entry 27
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_ScriptGold27:
-	dc.l	dat_013D0A
+	dc.l	Fish_ScriptGold27Values
 tbl_013D1E:
-	dc.l	loc_014592
-loc_013D22:
+	dc.l	Fish_WaitWaveGold27SetSpeed
+| Fish_Delay19Nothing [I] returns at once; branched to from Fish_Delay19 (code read 2026-12-22)
+Fish_Delay19Nothing:
 	rts	| 013D22
-loc_013D24:
+| Fish_FrameAndCollide [I] frame end: animation, size, place on screen, collision lists A and B, draw list (code read 2026-12-22)
+Fish_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 013D24
 	jsr	(Obj_SetShrink).w	| 013D28
 	jsr	(Anim_FrameOfAction).w	| 013D2C
@@ -2418,7 +2518,8 @@ loc_013D24:
 	jsr	(Collide_AddToListB).w	| 013D3E
 	jsr	(Collide_AddToListA).w	| 013D42
 	jmp	(DrawList_Add).w	| 013D46
-loc_013D4A:
+| Fish_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+Fish_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 013D4A
 	jsr	(Obj_SetShrink).w	| 013D4E
 	jsr	(Anim_FrameOfAction).w	| 013D52
@@ -2435,7 +2536,7 @@ Fish_OnHit:
 	ori.b	#0x8,0xB7(a6)	| 013D7C
 loc_013D82:
 	tst.b	0xE8(a6)	| 013D82
-	bpl.w	loc_014046	| 013D86
+	bpl.w	Fish_OnHitResume	| 013D86
 	subq.w	#0x1,0x86(a6)	| 013D8A
 	clr.w	0xB0(a6)	| 013D8E
 	moveq	#0x6,d1	| 013D92
@@ -2453,96 +2554,108 @@ loc_013DBC:
 	move.w	d1,0x74(a6)	| 013DBC
 	move.w	#0x1F,d0	| 013DC0
 	jsr	(Sound_PlayPanned).w	| 013DC4
-	move.l	#loc_013DCE,(a6)	| 013DC8
-loc_013DCE:
+	move.l	#Fish_OnHitBlink,(a6)	| 013DC8
+| Fish_OnHitBlink [I] waits until the attacker is done with its hit; blinks; after Fish_OnHit (code read 2026-12-22)
+Fish_OnHitBlink:
 	movea.l	0xA8(a6),a0	| 013DCE
 	tst.b	0x7B(a0)	| 013DD2
 	bpl.w	loc_013DE4	| 013DD6
 	eori.b	#0x1,0x20(a6)	| 013DDA
-	bra.w	loc_013D4A	| 013DE0
+	bra.w	Fish_FrameNoCollide	| 013DE0
 loc_013DE4:
 	tst.l	0x24(a6)	| 013DE4
-	beq.w	loc_013E06	| 013DE8
-	lea.l	(dat_014014,pc),a0	| 013DEC
+	beq.w	Fish_OnHitDispatch	| 013DE8
+	lea.l	(Fish_OnHitTable,pc),a0	| 013DEC
 	nop	| 013DF0
 	move.w	0xB0(a6),d0	| 013DF2
 	add.w	d0,d0	| 013DF6
 	add.w	d0,d0	| 013DF8
 	movea.l	(a0,d0.w),a0	| 013DFA
 	jmp	(a0)	| 013DFE
-loc_013E00:
+| Fish_OnHit00Nothing [I] returns at once; entry of Fish_OnHitTable (code read 2026-12-22)
+Fish_OnHit00Nothing:
 	rts	| 013E00
-loc_013E02:
+| Fish_OnHit01Nothing [I] returns at once; entry of Fish_OnHitTable (code read 2026-12-22)
+Fish_OnHit01Nothing:
 	rts	| 013E02
-loc_013E04:
+| Fish_OnHit02Nothing [I] returns at once; entry of Fish_OnHitTable (code read 2026-12-22)
+Fish_OnHit02Nothing:
 	rts	| 013E04
-loc_013E06:
-	lea.l	(dat_014020,pc),a0	| 013E06
+| Fish_OnHitDispatch [I] jumps through a table by +$B0; branched to from Fish_OnHitBlink (code read 2026-12-22)
+Fish_OnHitDispatch:
+	lea.l	(Fish_OnHitTable2,pc),a0	| 013E06
 	nop	| 013E0A
 	move.w	0xB0(a6),d0	| 013E0C
 	add.w	d0,d0	| 013E10
 	add.w	d0,d0	| 013E12
 	movea.l	(a0,d0.w),a0	| 013E14
 	jmp	(a0)	| 013E18
-loc_013E1A:
+| Fish_OnHit00Chain [I] sets its speed; starts another routine and gives it the one to run next; entry of Fish_OnHitTable2 (code read 2026-12-22)
+Fish_OnHit00Chain:
 	move.l	#0x40000,0x5C(a6)	| 013E1A
-	move.l	#loc_013E5A,0x98(a6)	| 013E22
+	move.l	#Fish_OnHit00SetSpeed,0x98(a6)	| 013E22
 	btst.b	#0x3,0xB7(a6)	| 013E2A
 	beq.w	loc_013E40	| 013E30
 	neg.l	0x5C(a6)	| 013E34
-	move.l	#loc_013E6A,0x98(a6)	| 013E38
+	move.l	#Fish_OnHit00Hit,0x98(a6)	| 013E38
 loc_013E40:
-	move.l	#loc_013E46,(a6)	| 013E40
-loc_013E46:
+	move.l	#Fish_OnHit00Move,(a6)	| 013E40
+| Fish_OnHit00Move [I] sets its speed; moves with its speed; blinks; after Fish_OnHit00Chain (code read 2026-12-22)
+Fish_OnHit00Move:
 	move.l	0x5C(a6),d0	| 013E46
 	add.l	d0,0x50(a6)	| 013E4A
 	eori.b	#0x1,0x20(a6)	| 013E4E
 	movea.l	0x98(a6),a0	| 013E54
 	jmp	(a0)	| 013E58
-loc_013E5A:
+| Fish_OnHit00SetSpeed [I] sets its speed; after Fish_OnHit00Chain (code read 2026-12-22)
+Fish_OnHit00SetSpeed:
 	subi.l	#0x4000,0x5C(a6)	| 013E5A
-	bne.w	loc_013D4A	| 013E62
+	bne.w	Fish_FrameNoCollide	| 013E62
 	bra.w	loc_013E7A	| 013E66
-loc_013E6A:
+| Fish_OnHit00Hit [I] sets its speed; sound $35; reads or changes the hits left (+$86); sub-action $8; after Fish_OnHit00Chain (code read 2026-12-22)
+Fish_OnHit00Hit:
 	addi.l	#0x4000,0x5C(a6)	| 013E6A
-	bne.w	loc_013D4A	| 013E72
+	bne.w	Fish_FrameNoCollide	| 013E72
 	bra.w	loc_013E7A	| 013E76
 loc_013E7A:
 	clr.b	0x20(a6)	| 013E7A
 	tst.w	0x86(a6)	| 013E7E
-	bne.w	loc_01402C	| 013E82
+	bne.w	Fish_HitKnockBackResume	| 013E82
 	move.w	#0x35,d0	| 013E86
 	jsr	(Sound_PlayPanned).w	| 013E8A
 	move.w	#0x8,0x74(a6)	| 013E8E
 	andi.b	#0x7F,0x79(a6)	| 013E94
-	move.l	#loc_013EA0,(a6)	| 013E9A
-loc_013EA0:
+	move.l	#Fish_OnHit00Anim,(a6)	| 013E9A
+| Fish_OnHit00Anim [I] until its animation ends; after Fish_OnHit00Hit (code read 2026-12-22)
+Fish_OnHit00Anim:
 	tst.b	0x79(a6)	| 013EA0
-	bpl.w	loc_013D4A	| 013EA4
+	bpl.w	Fish_FrameNoCollide	| 013EA4
 	move.w	#0x1E,0xB0(a6)	| 013EA8
-	move.l	#loc_013EB4,(a6)	| 013EAE
-loc_013EB4:
+	move.l	#Fish_OnHit00BlinkWait,(a6)	| 013EAE
+| Fish_OnHit00BlinkWait [I] ends the object; waits +$B0 frames; blinks; after Fish_OnHit00Anim (code read 2026-12-22)
+Fish_OnHit00BlinkWait:
 	eori.b	#0x1,0x20(a6)	| 013EB4
 	subq.w	#0x1,0xB0(a6)	| 013EBA
-	bpl.w	loc_013D4A	| 013EBE
+	bpl.w	Fish_FrameNoCollide	| 013EBE
 	jsr	(Obj_ReleaseScrollLock).w	| 013EC2
 	jmp	(Task_Kill).l	| 013EC6
-loc_013ECC:
+| Fish_OnHit01 [I] entry of Fish_OnHitTable2 (code read 2026-12-22)
+Fish_OnHit01:
 	move.w	#0x3C,0xB0(a6)	| 013ECC
 	move.l	#Fish_HitKnockBack,(a6)	| 013ED2
 | Fish_HitKnockBack [C] damaging hit: knocked back at speed 2 (ran in MAME: forced spawns 2026-12-22)
 Fish_HitKnockBack:
 	eori.b	#0x1,0x20(a6)	| 013ED8
 	subq.w	#0x1,0xB0(a6)	| 013EDE
-	bpl.w	loc_013D4A	| 013EE2
+	bpl.w	Fish_FrameNoCollide	| 013EE2
 	clr.b	0x20(a6)	| 013EE6
 	move.w	#0x2,0xB0(a6)	| 013EEA
 	move.l	#0x20000,0x5C(a6)	| 013EF0
-	move.l	#loc_013F30,0x98(a6)	| 013EF8
+	move.l	#Fish_HitKnockBackSetSpeed,0x98(a6)	| 013EF8
 	btst.b	#0x3,0xB7(a6)	| 013F00
 	beq.w	loc_013F16	| 013F06
 	neg.l	0x5C(a6)	| 013F0A
-	move.l	#loc_013F40,0x98(a6)	| 013F0E
+	move.l	#Fish_HitKnockBackWait,0x98(a6)	| 013F0E
 loc_013F16:
 	move.l	0x5C(a6),0xBC(a6)	| 013F16
 	move.l	#Fish_HitSlide,(a6)	| 013F1C
@@ -2552,40 +2665,45 @@ Fish_HitSlide:
 	add.l	d0,0x50(a6)	| 013F26
 	movea.l	0x98(a6),a0	| 013F2A
 	jmp	(a0)	| 013F2E
-loc_013F30:
+| Fish_HitKnockBackSetSpeed [I] sets its speed; after Fish_HitKnockBack (code read 2026-12-22)
+Fish_HitKnockBackSetSpeed:
 	subi.l	#0x4000,0x5C(a6)	| 013F30
-	bne.w	loc_013D4A	| 013F38
+	bne.w	Fish_FrameNoCollide	| 013F38
 	bra.w	loc_013F50	| 013F3C
-loc_013F40:
+| Fish_HitKnockBackWait [I] sets its speed; sound $35; waits +$B0 frames; reads or changes the hits left (+$86); sub-action $9; after Fish_HitKnockBack (code read 2026-12-22)
+Fish_HitKnockBackWait:
 	addi.l	#0x4000,0x5C(a6)	| 013F40
-	bne.w	loc_013D4A	| 013F48
+	bne.w	Fish_FrameNoCollide	| 013F48
 	bra.w	loc_013F50	| 013F4C
 loc_013F50:
 	subq.w	#0x1,0xB0(a6)	| 013F50
 	bmi.w	loc_013F62	| 013F54
 	move.l	0xBC(a6),0x5C(a6)	| 013F58
-	bra.w	loc_013D4A	| 013F5E
+	bra.w	Fish_FrameNoCollide	| 013F5E
 loc_013F62:
 	clr.b	0x20(a6)	| 013F62
 	tst.w	0x86(a6)	| 013F66
-	bne.w	loc_01402C	| 013F6A
+	bne.w	Fish_HitKnockBackResume	| 013F6A
 	move.w	#0x35,d0	| 013F6E
 	jsr	(Sound_PlayPanned).w	| 013F72
 	move.w	#0x9,0x74(a6)	| 013F76
 	andi.b	#0x7F,0x79(a6)	| 013F7C
-	move.l	#loc_013F88,(a6)	| 013F82
-loc_013F88:
+	move.l	#Fish_HitKnockBackAnim,(a6)	| 013F82
+| Fish_HitKnockBackAnim [I] until its animation ends; after Fish_HitKnockBackWait (code read 2026-12-22)
+Fish_HitKnockBackAnim:
 	tst.b	0x79(a6)	| 013F88
-	bpl.w	loc_013D4A	| 013F8C
+	bpl.w	Fish_FrameNoCollide	| 013F8C
 	move.w	#0x1E,0xB0(a6)	| 013F90
-	move.l	#loc_013F9C,(a6)	| 013F96
-loc_013F9C:
+	move.l	#Fish_HitKnockBackBlinkWait,(a6)	| 013F96
+| Fish_HitKnockBackBlinkWait [I] ends the object; waits +$B0 frames; blinks; after Fish_HitKnockBackAnim (code read 2026-12-22)
+Fish_HitKnockBackBlinkWait:
 	eori.b	#0x1,0x20(a6)	| 013F9C
 	subq.w	#0x1,0xB0(a6)	| 013FA2
-	bpl.w	loc_013D4A	| 013FA6
+	bpl.w	Fish_FrameNoCollide	| 013FA6
 	jsr	(Obj_ReleaseScrollLock).w	| 013FAA
 	jmp	(Task_Kill).l	| 013FAE
-loc_013FB4:
+| Fish_OnHit02SetSpeed [I] sets its speed; sub-action $D; entry of Fish_OnHitTable2 (code read 2026-12-22)
+Fish_OnHit02SetSpeed:
 	move.w	#0xD,0x74(a6)	| 013FB4
 	andi.b	#0x7F,0x79(a6)	| 013FBA
 	move.l	#0x0,0x5C(a6)	| 013FC0
@@ -2595,8 +2713,9 @@ loc_013FB4:
 	neg.l	0x5C(a6)	| 013FDA
 	neg.l	0x60(a6)	| 013FDE
 loc_013FE2:
-	move.l	#loc_013FE8,(a6)	| 013FE2
-loc_013FE8:
+	move.l	#Fish_OnHit02End,(a6)	| 013FE2
+| Fish_OnHit02End [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; blinks; after Fish_OnHit02SetSpeed (code read 2026-12-22)
+Fish_OnHit02End:
 	move.l	0x5C(a6),d0	| 013FE8
 	add.l	d0,0x50(a6)	| 013FEC
 	eori.b	#0x1,0x20(a6)	| 013FF0
@@ -2604,30 +2723,35 @@ loc_013FE8:
 	add.l	d0,0x5C(a6)	| 013FFA
 	jsr	(Obj_ScreenColumn).w	| 013FFE
 	cmpi.w	#0x2,d1	| 014002
-	bne.w	loc_013D4A	| 014006
+	bne.w	Fish_FrameNoCollide	| 014006
 	jsr	(Obj_ReleaseScrollLock).w	| 01400A
 	jmp	(Task_Kill).l	| 01400E
-dat_014014:
-	dc.l	loc_013E00
-	dc.l	loc_013E02
-	dc.l	loc_013E04
+| Fish_OnHitTable [I] pointer table read by Fish_OnHitBlink (code read 2026-12-22)
+Fish_OnHitTable:
+	dc.l	Fish_OnHit00Nothing
+	dc.l	Fish_OnHit01Nothing
+	dc.l	Fish_OnHit02Nothing
+| Fish_OnHitTable2 [I] pointer table read by Fish_OnHitDispatch (code read 2026-12-22)
 | row [C]: longs (read in MAME by $013E14)
-dat_014020:
-	dc.l	loc_013E1A
-	dc.l	loc_013ECC
-	dc.l	loc_013FB4
-loc_01402C:
+Fish_OnHitTable2:
+	dc.l	Fish_OnHit00Chain
+	dc.l	Fish_OnHit01
+	dc.l	Fish_OnHit02SetSpeed
+| Fish_HitKnockBackResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Fish_HitKnockBackWait (code read 2026-12-22)
+Fish_HitKnockBackResume:
 	clr.b	0xE8(a6)	| 01402C
 	move.l	#Fish_OnHit,0xEA(a6)	| 014030
 	move.b	#0xF,0xF9(a6)	| 014038
 	move.l	0xC(a6),(a6)	| 01403E
-	bra.w	loc_013D24	| 014042
-loc_014046:
+	bra.w	Fish_FrameAndCollide	| 014042
+| Fish_OnHitResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Fish_OnHit (code read 2026-12-22)
+Fish_OnHitResume:
 	clr.b	0xE8(a6)	| 014046
 	move.l	0xEA(a6),(a6)	| 01404A
 	move.l	#Fish_OnHit,0xEA(a6)	| 01404E
-	bra.w	loc_013D24	| 014056
-loc_01405A:
+	bra.w	Fish_FrameAndCollide	| 014056
+| Fish_AttackResume [I] goes on with the saved routine; sets its speed; sets or uses its hit routine; after Fish_AttackMove (code read 2026-12-22)
+Fish_AttackResume:
 	btst.b	#0x5,0xE8(a6)	| 01405A
 	beq.w	loc_01406E	| 014060
 	neg.l	0x5C(a6)	| 014064
@@ -2635,7 +2759,7 @@ loc_01405A:
 loc_01406E:
 	clr.b	0xE8(a6)	| 01406E
 	move.l	0xEA(a6),(a6)	| 014072
-	move.l	#loc_01405A,0xEA(a6)	| 014076
+	move.l	#Fish_AttackResume,0xEA(a6)	| 014076
 	movea.l	(a6),a0	| 01407E
 	jmp	(a0)	| 014080
 | Fish_GoldIgnoreHit [I] golden fish's hit routine (+$EA): clears the hit flag and goes on with its state, so it takes no damage (code read)
@@ -2645,7 +2769,8 @@ Fish_GoldIgnoreHit:
 	move.l	#Fish_GoldIgnoreHit,0xEA(a6)	| 01408A
 	movea.l	(a6),a0	| 014092
 	jmp	(a0)	| 014094
-loc_014096:
+| Fish_StartLineUpB [I] sub-action 1, moves up or down toward the player, then Fish_LineUpB (code read 2026-12-22)
+Fish_StartLineUpB:
 	move.w	#0x1,0x74(a6)	| 014096
 	move.b	#0x1,0xF1(a6)	| 01409C
 	move.l	#0xFFFE0000,0x60(a6)	| 0140A2
@@ -2668,14 +2793,15 @@ Fish_LineUpB:
 	add.l	d0,0x54(a6)	| 0140DE
 	jsr	(Obj_ClampYToCamera).w	| 0140E2
 	tst.w	d0	| 0140E6
-	beq.w	loc_013D24	| 0140E8
+	beq.w	Fish_FrameAndCollide	| 0140E8
 	neg.l	0x60(a6)	| 0140EC
-	bra.w	loc_013D24	| 0140F0
+	bra.w	Fish_FrameAndCollide	| 0140F0
 loc_0140F4:
 	move.b	#0x0,0xF9(a6)	| 0140F4
 	move.l	0xC(a6),(a6)	| 0140FA
-	bra.w	loc_013D4A	| 0140FE
-loc_014102:
+	bra.w	Fish_FrameNoCollide	| 0140FE
+| Fish_StartLeave [I] sub-action 2, turns to the player, then Fish_LeaveScreen (code read 2026-12-22)
+Fish_StartLeave:
 	move.w	#0x2,0x74(a6)	| 014102
 	jsr	(Obj_AimAtP1).w	| 014108
 	move.l	a4,0x90(a6)	| 01410C
@@ -2696,10 +2822,11 @@ Fish_LeaveScreen:
 	move.w	#0x1A0,d2	| 014144
 	jsr	(Range_Above).l	| 014148
 	tst.w	d0	| 01414E
-	beq.w	loc_013D24	| 014150
+	beq.w	Fish_FrameAndCollide	| 014150
 	jsr	(Obj_DropScrollLock).w	| 014154
 	jmp	(Task_Kill).l	| 014158
-loc_01415E:
+| Fish_StartLineUp [I] sub-action 1, then Fish_LineUp (code read 2026-12-22)
+Fish_StartLineUp:
 	move.w	#0x1,0x74(a6)	| 01415E
 	move.b	#0x1,0xF1(a6)	| 014164
 	move.l	#Fish_LineUp,(a6)	| 01416A
@@ -2721,7 +2848,7 @@ loc_01418A:
 	subq.w	#0x4,0x54(a6)	| 01419E
 loc_0141A2:
 	jsr	(Obj_ClampYToCamera).w	| 0141A2
-	bra.w	loc_013D24	| 0141A6
+	bra.w	Fish_FrameAndCollide	| 0141A6
 loc_0141AA:
 	cmpi.w	#0x80,0xAE(a6)	| 0141AA
 	bcs.w	loc_0141CA	| 0141B0
@@ -2730,12 +2857,13 @@ loc_0141AA:
 	beq.w	loc_0141C6	| 0141BE
 	subq.w	#0x4,0x50(a6)	| 0141C2
 loc_0141C6:
-	bra.w	loc_013D24	| 0141C6
+	bra.w	Fish_FrameAndCollide	| 0141C6
 loc_0141CA:
 	move.b	#0x0,0xF9(a6)	| 0141CA
 	move.l	0xC(a6),(a6)	| 0141D0
-	bra.w	loc_013D24	| 0141D4
-loc_0141D8:
+	bra.w	Fish_FrameAndCollide	| 0141D4
+| Fish_StartWindup [I] sub-action 0, 24 frames, then Fish_Windup (code read 2026-12-22)
+Fish_StartWindup:
 	move.w	#0x0,0x74(a6)	| 0141D8
 	move.w	#0x18,0xB0(a6)	| 0141DE
 	move.l	#Fish_Windup,(a6)	| 0141E4
@@ -2745,7 +2873,7 @@ Fish_Windup:
 	move.l	a4,0x90(a6)	| 0141EE
 	jsr	(Obj_FaceTarget).w	| 0141F2
 	subq.w	#0x1,0xB0(a6)	| 0141F6
-	bpl.w	loc_013D24	| 0141FA
+	bpl.w	Fish_FrameAndCollide	| 0141FA
 	move.w	#0x5,0x74(a6)	| 0141FE
 	andi.b	#0x77,0x79(a6)	| 014204
 	jsr	(Obj_AimAtP1).w	| 01420A
@@ -2755,12 +2883,12 @@ Fish_Windup:
 | Fish_Attack [C] spawns a drawn task (its attack); the snapshot shows it lunging at player 1 (ran in MAME: forced spawns 2026-12-22)
 Fish_Attack:
 	btst.b	#0x3,0x79(a6)	| 01421C
-	beq.w	loc_013D24	| 014222
-	lea.l	(loc_014274,pc),a0	| 014226
+	beq.w	Fish_FrameAndCollide	| 014222
+	lea.l	(Fish_AttackMove,pc),a0	| 014226
 	nop	| 01422A
 	move.w	#0x3010,d0	| 01422C
 	jsr	(Task_Spawn).l	| 014230
-	lea.l	(dat_014650,pc),a0	| 014236
+	lea.l	(Fish_AttackTable,pc),a0	| 014236
 	nop	| 01423A
 	move.w	#0x0,d0	| 01423C
 	jsr	(Obj_SetFromTable).l	| 014240
@@ -2771,14 +2899,15 @@ Fish_Attack:
 | Fish_AttackSound [C] plays the attack sound and sets its hit routine (ran in MAME: forced spawns 2026-12-22)
 Fish_AttackSound:
 	tst.b	0x79(a6)	| 01425E
-	bpl.w	loc_013D24	| 014262
+	bpl.w	Fish_FrameAndCollide	| 014262
 	move.b	#0x0,0xF9(a6)	| 014266
 	move.l	0xC(a6),(a6)	| 01426C
-	bra.w	loc_013D24	| 014270
-loc_014274:
+	bra.w	Fish_FrameAndCollide	| 014270
+| Fish_AttackMove [I] sets its speed; goes on with Fish_WaitColumn; sound $6C; moves; sets or uses its hit routine; after Fish_Attack (code read 2026-12-22)
+Fish_AttackMove:
 	move.w	#0x6C,d0	| 014274
 	jsr	(Sound_PlayPanned).w	| 014278
-	move.l	#loc_01405A,0xEA(a6)	| 01427C
+	move.l	#Fish_AttackResume,0xEA(a6)	| 01427C
 	move.b	#0x1,0xE5(a6)	| 014284
 	move.b	#0x1,0xE6(a6)	| 01428A
 	move.b	#0x2,0x1E(a6)	| 014290
@@ -2798,24 +2927,25 @@ loc_014274:
 	neg.l	0x5C(a6)	| 0142DE
 loc_0142E2:
 	jsr	(Obj_FaceMoveDirection).w	| 0142E2
-	move.l	#loc_0142F8,0x98(a6)	| 0142E6
+	move.l	#Fish_AttackEnd,0x98(a6)	| 0142E6
 	move.l	#Fish_WaitColumn,(a6)	| 0142EE
 	bra.w	Fish_WaitColumn	| 0142F4
-loc_0142F8:
+| Fish_AttackEnd [I] sets its speed; ends the object; moves with its speed; after Fish_AttackMove (code read 2026-12-22)
+Fish_AttackEnd:
 	btst.b	#0x0,0xB7(a6)	| 0142F8
 	bne.w	loc_01430E	| 0142FE
 	move.l	0x5C(a6),d0	| 014302
 	add.l	d0,0x50(a6)	| 014306
-	bra.w	loc_013D24	| 01430A
+	bra.w	Fish_FrameAndCollide	| 01430A
 loc_01430E:
 	jmp	(Task_Kill).l	| 01430E
 | Fish_Emerge [C] spawns a drawn task at its position, then Fish_JumpOut (ran in MAME: forced spawns 2026-12-22)
 Fish_Emerge:
-	lea.l	(loc_0143C4,pc),a0	| 014314
+	lea.l	(Fish_EmergeMove,pc),a0	| 014314
 	nop	| 014318
 	move.w	#0x3010,d0	| 01431A
 	jsr	(Task_Spawn).l	| 01431E
-	lea.l	(dat_014650,pc),a0	| 014324
+	lea.l	(Fish_AttackTable,pc),a0	| 014324
 	nop	| 014328
 	move.w	#0x1,d0	| 01432A
 	jsr	(Obj_SetFromTable).l	| 01432E
@@ -2827,7 +2957,7 @@ Fish_Emerge:
 | Fish_JumpOut [C] sub-action 3, jumps (gravity +$64 = $40000) (ran in MAME: forced spawns 2026-12-22)
 Fish_JumpOut:
 	btst.b	#0x5,0xB7(a6)	| 014352
-	beq.w	loc_013D22	| 014358
+	beq.w	Fish_Delay19Nothing	| 014358
 	move.w	#0x3,0x74(a6)	| 01435C
 	move.l	#0x40000,0x64(a6)	| 014362
 	move.l	#0x2000,0x6A(a6)	| 01436A
@@ -2842,18 +2972,19 @@ Fish_JumpScale:
 | Fish_JumpFall [C] falls with gravity until it lands, then sub-action 4 (ran in MAME: forced spawns 2026-12-22)
 Fish_JumpFall:
 	jsr	(Obj_ApplyGravity).w	| 014394
-	bne.w	loc_013D4A	| 014398
+	bne.w	Fish_FrameNoCollide	| 014398
 	move.w	#0x4,0x74(a6)	| 01439C
 	andi.b	#0x7F,0x79(a6)	| 0143A2
 	move.l	#Fish_Land,(a6)	| 0143A8
 | Fish_Land [C] after landing (ran in MAME: forced spawns 2026-12-22)
 Fish_Land:
 	tst.b	0x79(a6)	| 0143AE
-	bpl.w	loc_013D4A	| 0143B2
+	bpl.w	Fish_FrameNoCollide	| 0143B2
 	move.b	#0x0,0xF9(a6)	| 0143B6
 	move.l	0xC(a6),(a6)	| 0143BC
-	bra.w	loc_013D4A	| 0143C0
-loc_0143C4:
+	bra.w	Fish_FrameNoCollide	| 0143C0
+| Fish_EmergeMove [I] moves; after Fish_Emerge (code read 2026-12-22)
+Fish_EmergeMove:
 	move.b	#0x0,0x1E(a6)	| 0143C4
 	clr.b	0xB7(a6)	| 0143CA
 	clr.b	0x22(a6)	| 0143CE
@@ -2868,7 +2999,7 @@ loc_0143C4:
 | Fish_EmergeTaskSound [C] task spawned by Fish_Emerge: plays a sound, then Fish_EmergeTaskEnd (ran in MAME: forced spawns 2026-12-22)
 Fish_EmergeTaskSound:
 	btst.b	#0x3,0x79(a6)	| 0143FC
-	beq.w	loc_013D4A	| 014402
+	beq.w	Fish_FrameNoCollide	| 014402
 	move.w	#0x7A,d0	| 014406
 	jsr	(Sound_PlayPanned).w	| 01440A
 	movea.l	0x94(a6),a0	| 01440E
@@ -2877,7 +3008,7 @@ Fish_EmergeTaskSound:
 | Fish_EmergeTaskEnd [C] task spawned by Fish_Emerge: Task_Kill (ran in MAME: forced spawns 2026-12-22)
 Fish_EmergeTaskEnd:
 	tst.b	0x79(a6)	| 01441E
-	bpl.w	loc_013D4A	| 014422
+	bpl.w	Fish_FrameNoCollide	| 014422
 	jmp	(Task_Kill).l	| 014426
 | Fish_RunIn [C] sub-action 2 at speed 3 toward player 1 (ran in MAME: forced spawns 2026-12-22)
 Fish_RunIn:
@@ -2902,10 +3033,10 @@ Fish_RunInLoop:
 	move.w	#0xE0,d2	| 014474
 	jsr	(Range_Above).l	| 014478
 	tst.w	d0	| 01447E
-	bne.w	loc_013D24	| 014480
+	bne.w	Fish_FrameAndCollide	| 014480
 	move.b	#0x0,0xF9(a6)	| 014484
 	move.l	0xC(a6),(a6)	| 01448A
-	bra.w	loc_013D24	| 01448E
+	bra.w	Fish_FrameAndCollide	| 01448E
 | Fish_WalkIn [C] sub-action 1 at speed 2 toward player 1; snapshots show it walking in from the right (ran in MAME: forced spawns 2026-12-22)
 Fish_WalkIn:
 	move.w	#0x1,0x74(a6)	| 014492
@@ -2929,10 +3060,10 @@ Fish_WalkInLoop:
 	move.w	#0xE0,d2	| 0144DA
 	jsr	(Range_Above).l	| 0144DE
 	tst.w	d0	| 0144E4
-	bne.w	loc_013D24	| 0144E6
+	bne.w	Fish_FrameAndCollide	| 0144E6
 	move.b	#0x0,0xF9(a6)	| 0144EA
 	move.l	0xC(a6),(a6)	| 0144F0
-	bra.w	loc_013D24	| 0144F4
+	bra.w	Fish_FrameAndCollide	| 0144F4
 | Fish_SmallSlide [C] entry 26: sub-action $B at speed 2 (ran in MAME: forced spawns 2026-12-22)
 Fish_SmallSlide:
 	move.w	#0xB,0x74(a6)	| 0144F8
@@ -2957,9 +3088,9 @@ Fish_SmallOnScreen:
 	move.w	#0xA0,d2	| 01454A
 	jsr	(Range_Above).l	| 01454E
 	tst.w	d0	| 014554
-	bne.w	loc_013D4A	| 014556
+	bne.w	Fish_FrameNoCollide	| 014556
 	move.l	#Fish_SmallLeave,(a6)	| 01455A
-	bra.w	loc_013D4A	| 014560
+	bra.w	Fish_FrameNoCollide	| 014560
 | Fish_SmallLeave [C] entry 26: until off screen, drops the scroll lock, Task_Kill (ran in MAME: forced spawns 2026-12-22)
 Fish_SmallLeave:
 	move.l	0x5C(a6),d0	| 014564
@@ -2970,10 +3101,11 @@ Fish_SmallLeave:
 	move.w	#0x1A0,d2	| 014578
 	jsr	(Range_Above).l	| 01457C
 	tst.w	d0	| 014582
-	beq.w	loc_013D4A	| 014584
+	beq.w	Fish_FrameNoCollide	| 014584
 	jsr	(Obj_DropScrollLock).w	| 014588
 	jmp	(Task_Kill).l	| 01458C
-loc_014592:
+| Fish_WaitWaveGold27SetSpeed [I] sets its speed; sub-action $2; after Fish_WaitWaveGold27 (code read 2026-12-22)
+Fish_WaitWaveGold27SetSpeed:
 	move.w	#0x2,0x74(a6)	| 014592
 	move.l	#0x38000,0x5C(a6)	| 014598
 	andi.b	#0xFE,0x22(a6)	| 0145A0
@@ -2994,9 +3126,9 @@ Fish_GoldOnScreen:
 	move.w	#0xA0,d2	| 0145D8
 	jsr	(Range_Above).l	| 0145DC
 	tst.w	d0	| 0145E2
-	bne.w	loc_013D24	| 0145E4
+	bne.w	Fish_FrameAndCollide	| 0145E4
 	move.l	#Fish_GoldLeave,(a6)	| 0145E8
-	bra.w	loc_013D24	| 0145EE
+	bra.w	Fish_FrameAndCollide	| 0145EE
 | Fish_GoldLeave [C] golden fish: until off screen, drops the scroll lock, Task_Kill (ran in MAME: forced spawns 2026-12-22)
 Fish_GoldLeave:
 	move.l	0x5C(a6),d0	| 0145F2
@@ -3007,7 +3139,7 @@ Fish_GoldLeave:
 	move.w	#0x1A0,d2	| 014606
 	jsr	(Range_Above).l	| 01460A
 	tst.w	d0	| 014610
-	beq.w	loc_013D24	| 014612
+	beq.w	Fish_FrameAndCollide	| 014612
 	jsr	(Obj_DropScrollLock).w	| 014616
 	jmp	(Task_Kill).l	| 01461A
 | Fish_WaitColumn [C] waits on Obj_ScreenColumn (ran in MAME: forced spawns 2026-12-22)
@@ -3026,12 +3158,15 @@ Fish_WaitColumnB:
 loc_01464A:
 	movea.l	0x98(a6),a0	| 01464A
 	jmp	(a0)	| 01464E
-dat_014650:
-	dc.l	dat_014658
-	dc.l	dat_014664
-dat_014658:
+| Fish_AttackTable [I] pointer table read by Fish_Attack (code read 2026-12-22)
+Fish_AttackTable:
+	dc.l	Fish_AttackValues
+	dc.l	Fish_AttackValues2
+| Fish_AttackValues [I] values read by Fish_AttackTable (code read 2026-12-22)
+Fish_AttackValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0C,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_014664:
+| Fish_AttackValues2 [I] values read by Fish_AttackTable (code read 2026-12-22)
+Fish_AttackValues2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0A,0x00,0x00,0x00,0x00,0xFF,0xFF
 | BigFish_Spawn28 [C] EnemySpawnTable entry 28, code $09: blue lion beast with a yellow mane; in the forced area 1 spawn it stayed at the right edge for 1,000 frames (MAME snapshots, 2026-12-21)
 BigFish_Spawn28:
@@ -3048,24 +3183,26 @@ BigFish_Spawn28:
 	move.b	#0x10,0xE4(a6)	| 0146B4
 	move.w	#0x1,0x20(a6)	| 0146BA
 	ori.b	#0x1,0x7C(a6)	| 0146C0
-	lea.l	(dat_0146EE,pc),a0	| 0146C6
+	lea.l	(BigFish_Spawn28Table,pc),a0	| 0146C6
 	nop	| 0146CA
 	moveq	#0x0,d0	| 0146CC
 	move.b	0xBA(a6),d0	| 0146CE
 	add.w	d0,d0	| 0146D2
 	add.w	d0,d0	| 0146D4
 	move.l	(a0,d0.w),0x40(a6)	| 0146D6
-	move.l	#loc_014F4C,(a6)	| 0146DC
-	bra.w	loc_014F4C	| 0146E2
+	move.l	#BigFish_Spawn28WaitWave,(a6)	| 0146DC
+	bra.w	BigFish_Spawn28WaitWave	| 0146E2
 | BigFish_NextState [C] code $09 beast (+$0C): Obj_NextState then jumps to the new state [ran in MAME: coverage or forced runs, checked 2026-12-22]
 BigFish_NextState:
 	jsr	(Obj_NextState).w	| 0146E6
 	movea.l	(a6),a0	| 0146EA
 	jmp	(a0)	| 0146EC
-dat_0146EE:
-	dc.l	dat_014748
-	dc.l	loc_015734
-loc_0146F6:
+| BigFish_Spawn28Table [I] pointer table read by BigFish_Spawn28 (code read 2026-12-22)
+BigFish_Spawn28Table:
+	dc.l	BigFish_Spawn28Values
+	dc.l	BigFish_Spawn2801Aim
+| BigFish_ResumeSaved [I] goes on with the routine kept in +$40 (code read 2026-12-22)
+BigFish_ResumeSaved:
 	move.l	0x40(a6),(a6)	| 0146F6
 	movea.l	(a6),a0	| 0146FA
 	jmp	(a0)	| 0146FC
@@ -3084,107 +3221,124 @@ BigFish_ChooseMove:
 | BigFish_MoveScripts [C] 9 Obj_NextState scripts indexed by +$F9 (0 unused) (forced move in MAME 2026-12-22)
 | row [C]: longs (read in MAME by $01470E)
 BigFish_MoveScripts:
-	dc.l	dat_014748
-	dc.l	dat_014794
-	dc.l	dat_0147C0
-	dc.l	dat_0147EC
-	dc.l	dat_014818
-	dc.l	dat_014844
-	dc.l	dat_014870
-	dc.l	dat_01489C
-	dc.l	dat_0148C8
+	dc.l	BigFish_Spawn28Values
+	dc.l	BigFish_MoveTable
+	dc.l	BigFish_MoveTable2
+	dc.l	BigFish_MoveTable3
+	dc.l	BigFish_MoveTable4
+	dc.l	BigFish_MoveTable5
+	dc.l	BigFish_MoveTable6
+	dc.l	BigFish_MoveTable7
+	dc.l	BigFish_MoveTable8
+| BigFish_Spawn28Values [I] values read by BigFish_Spawn28Table (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $014768)
-dat_014748:
+BigFish_Spawn28Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
 | BigFish_Script [I] Obj_NextState script of entry 28 (+$F2)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_Script:
-	dc.l	dat_014748
+	dc.l	BigFish_Spawn28Values
 tbl_01476C:
-	dc.l	loc_014F4C
-	dc.l	loc_0146F6
+	dc.l	BigFish_Spawn28WaitWave
+	dc.l	BigFish_ResumeSaved
+| BigFish_MoveValues [I] values read by BigFish_MoveTable (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $014794)
-dat_014774:
+BigFish_MoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| BigFish_MoveTable [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_014794:
-	dc.l	dat_014774
+BigFish_MoveTable:
+	dc.l	BigFish_MoveValues
 tbl_014798:
 	dc.l	BigFish_Move1Curl
-	dc.l	loc_0146F6
+	dc.l	BigFish_ResumeSaved
+| BigFish_MoveValues2 [I] values read by BigFish_MoveTable2 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0147C0)
-dat_0147A0:
+BigFish_MoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| BigFish_MoveTable2 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_0147C0:
-	dc.l	dat_0147A0
+BigFish_MoveTable2:
+	dc.l	BigFish_MoveValues2
 tbl_0147C4:
 	dc.l	BigFish_Move2LeapAtP1
-	dc.l	loc_0146F6
+	dc.l	BigFish_ResumeSaved
+| BigFish_MoveValues3 [I] values read by BigFish_MoveTable3 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0147EC)
-dat_0147CC:
+BigFish_MoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| BigFish_MoveTable3 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_0147EC:
-	dc.l	dat_0147CC
+BigFish_MoveTable3:
+	dc.l	BigFish_MoveValues3
 tbl_0147F0:
 	dc.l	BigFish_Move3Leap
-	dc.l	loc_0146F6
+	dc.l	BigFish_ResumeSaved
+| BigFish_MoveValues4 [I] values read by BigFish_MoveTable4 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $014818)
-dat_0147F8:
+BigFish_MoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| BigFish_MoveTable4 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_014818:
-	dc.l	dat_0147F8
+BigFish_MoveTable4:
+	dc.l	BigFish_MoveValues4
 tbl_01481C:
 	dc.l	BigFish_Move4CurlLeap
-	dc.l	loc_0146F6
+	dc.l	BigFish_ResumeSaved
+| BigFish_MoveValues5 [I] values read by BigFish_MoveTable5 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $014844)
-dat_014824:
+BigFish_MoveValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| BigFish_MoveTable5 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_014844:
-	dc.l	dat_014824
+BigFish_MoveTable5:
+	dc.l	BigFish_MoveValues5
 tbl_014848:
 	dc.l	BigFish_Move5CurlWalk
-	dc.l	loc_0146F6
+	dc.l	BigFish_ResumeSaved
+| BigFish_MoveValues6 [I] values read by BigFish_MoveTable6 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $014870)
-dat_014850:
+BigFish_MoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| BigFish_MoveTable6 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_014870:
-	dc.l	dat_014850
+BigFish_MoveTable6:
+	dc.l	BigFish_MoveValues6
 tbl_014874:
 	dc.l	BigFish_Move6Stand
-	dc.l	loc_0146F6
+	dc.l	BigFish_ResumeSaved
+| BigFish_MoveValues7 [I] values read by BigFish_MoveTable7 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01489C)
-dat_01487C:
+BigFish_MoveValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| BigFish_MoveTable7 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_01489C:
-	dc.l	dat_01487C
+BigFish_MoveTable7:
+	dc.l	BigFish_MoveValues7
 tbl_0148A0:
 	dc.l	BigFish_Move7CurlBounce
-	dc.l	loc_0146F6
+	dc.l	BigFish_ResumeSaved
+| BigFish_MoveValues8 [I] values read by BigFish_MoveTable8 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0148C8)
-dat_0148A8:
+BigFish_MoveValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| BigFish_MoveTable8 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_0148C8:
-	dc.l	dat_0148A8
+BigFish_MoveTable8:
+	dc.l	BigFish_MoveValues8
 | row [C]: longs (read in MAME by $004D52)
 tbl_0148CC:
 	dc.l	BigFish_Move8Leap
-	dc.l	loc_0146F6
+	dc.l	BigFish_ResumeSaved
 | BigFish_FrameEnd [C] state; calls: frameend (ran in MAME: forced move 1/2/3/4/5/6/7/8, 2026-12-22)
 BigFish_FrameEnd:
 	jsr	(Anim_SetAction).w	| 0148D4
@@ -3196,7 +3350,8 @@ BigFish_FrameEnd:
 	jsr	(Collide_AddToListB).w	| 0148EE
 	jsr	(Collide_AddToListA).w	| 0148F2
 	jmp	(DrawList_Add).w	| 0148F6
-loc_0148FA:
+| BigFish_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+BigFish_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 0148FA
 loc_0148FE:
 	jsr	(Obj_SetShrink).w	| 0148FE
@@ -3205,6 +3360,8 @@ loc_0148FE:
 	jsr	(Obj_UpdateScreenPos).w	| 01490A
 	move.w	0x54(a6),0xA(a6)	| 01490E
 	jmp	(DrawList_Add).w	| 014914
+| BigFish_UnusedFrameHit [I] spare end of a frame with both collision lists; nothing reaches it (ROM searched) (code read 2026-12-22)
+BigFish_UnusedFrameHit:
 	jsr	(Anim_SetAction).w	| 014918
 	jsr	(Obj_SetShrink).w	| 01491C
 	jsr	(Anim_FrameOfAction).w	| 014920
@@ -3213,6 +3370,8 @@ loc_0148FE:
 	jsr	(Collide_AddToListB).w	| 01492C
 	jsr	(Collide_AddToListA).w	| 014930
 	jmp	(DrawList_Add).w	| 014934
+| BigFish_UnusedFrame [I] spare end of a frame without collision; nothing reaches it (ROM searched) (code read 2026-12-22)
+BigFish_UnusedFrame:
 	jsr	(Anim_SetAction).w	| 014938
 	jsr	(Obj_SetShrink).w	| 01493C
 	jsr	(Anim_FrameOfAction).w	| 014940
@@ -3230,10 +3389,10 @@ loc_01496A:
 	btst.b	#0x6,0xB7(a6)	| 01496A
 	bne.w	loc_01497E	| 014970
 	btst.b	#0x5,0xE8(a6)	| 014974
-	bne.w	loc_014D74	| 01497A
+	bne.w	BigFish_OnHitResume	| 01497A
 loc_01497E:
 	tst.b	0xE8(a6)	| 01497E
-	bpl.w	loc_014F38	| 014982
+	bpl.w	BigFish_OnHitResume2	| 014982
 	andi.b	#0xBF,0xB7(a6)	| 014986
 	subq.w	#0x1,0x86(a6)	| 01498C
 	clr.w	0xB0(a6)	| 014990
@@ -3248,35 +3407,39 @@ loc_0149A6:
 	move.w	#0x2,0xB0(a6)	| 0149B4
 loc_0149BA:
 	tst.l	0x24(a6)	| 0149BA
-	beq.w	loc_014B5E	| 0149BE
-	lea.l	(dat_014CF2,pc),a0	| 0149C2
+	beq.w	BigFish_OnHitDispatch	| 0149BE
+	lea.l	(BigFish_OnHitTable,pc),a0	| 0149C2
 	nop	| 0149C6
 	move.w	0xB0(a6),d0	| 0149C8
 	add.w	d0,d0	| 0149CC
 	add.w	d0,d0	| 0149CE
 	movea.l	(a0,d0.w),a0	| 0149D0
 	jmp	(a0)	| 0149D4
-loc_0149D6:
+| BigFish_OnHit00Setup [I] prepares the next state; branched to from BigFish_OnHit00Chain (code read 2026-12-22)
+BigFish_OnHit00Setup:
 	move.w	0x20(a6),0xB0(a6)	| 0149D6
-	move.l	#loc_0149E2,(a6)	| 0149DC
-loc_0149E2:
+	move.l	#BigFish_OnHit00Blink,(a6)	| 0149DC
+| BigFish_OnHit00Blink [I] waits until the attacker is done with its hit; blinks; after BigFish_OnHit00Setup (code read 2026-12-22)
+BigFish_OnHit00Blink:
 	movea.l	0xA8(a6),a0	| 0149E2
 	tst.b	0x7B(a0)	| 0149E6
 	bpl.w	loc_0149F8	| 0149EA
 	jsr	(Obj_SwapPalettes_01593A,pc)	| 0149EE
 	nop	| 0149F2
-	bra.w	loc_0148FA	| 0149F4
+	bra.w	BigFish_FrameNoCollide	| 0149F4
 loc_0149F8:
 	move.w	0xB0(a6),0x20(a6)	| 0149F8
 	movea.l	0xA4(a6),a0	| 0149FE
 	jmp	(a0)	| 014A02
-loc_014A04:
+| BigFish_OnHit00Chain [I] starts another routine and gives it the one to run next; sound $74; sub-action $E; entry of BigFish_OnHitTable (code read 2026-12-22)
+BigFish_OnHit00Chain:
 	move.w	#0x74,d0	| 014A04
 	jsr	(Sound_PlayPanned).w	| 014A08
 	move.w	#0xE,0x74(a6)	| 014A0C
-	move.l	#loc_014A1C,0xA4(a6)	| 014A12
-	bra.b	loc_0149D6	| 014A1A
-loc_014A1C:
+	move.l	#BigFish_OnHit00SetSpeed,0xA4(a6)	| 014A12
+	bra.b	BigFish_OnHit00Setup	| 014A1A
+| BigFish_OnHit00SetSpeed [I] sets its speed; after BigFish_OnHit00Chain (code read 2026-12-22)
+BigFish_OnHit00SetSpeed:
 	move.l	#0x0,0x64(a6)	| 014A1C
 	move.l	#0x8000,0x6A(a6)	| 014A24
 	move.l	#0x30000,0x5C(a6)	| 014A2C
@@ -3285,24 +3448,26 @@ loc_014A1C:
 	neg.l	0x5C(a6)	| 014A3E
 loc_014A42:
 	move.w	0x20(a6),0xB0(a6)	| 014A42
-	move.l	#loc_014A4E,(a6)	| 014A48
-loc_014A4E:
+	move.l	#BigFish_OnHit00Fall,(a6)	| 014A48
+| BigFish_OnHit00Fall [I] moves up and down with gravity; sets its speed; moves with its speed; blinks; reads or changes the hits left (+$86); after BigFish_OnHit00SetSpeed (code read 2026-12-22)
+BigFish_OnHit00Fall:
 	move.l	0x5C(a6),d0	| 014A4E
 	add.l	d0,0x50(a6)	| 014A52
 	jsr	(Obj_SwapPalettes_01593A,pc)	| 014A56
 	nop	| 014A5A
 	jsr	(Obj_ApplyGravity).w	| 014A5C
-	bne.w	loc_0148FA	| 014A60
+	bne.w	BigFish_FrameNoCollide	| 014A60
 	move.w	0xB0(a6),0x20(a6)	| 014A64
 	tst.w	0x86(a6)	| 014A6A
-	bne.w	loc_014D0A	| 014A6E
-	bra.w	loc_014D88	| 014A72
-loc_014A76:
+	bne.w	BigFish_Move5CurlWalkFallResume	| 014A6E
+	bra.w	BigFish_OnHit00Sound	| 014A72
+| BigFish_OnHit01Chain [I] goes on with BigFish_Move5CurlWalkJumpMove; sound $74; sub-action $F; entry of BigFish_OnHitTable (code read 2026-12-22)
+BigFish_OnHit01Chain:
 	move.w	#0x74,d0	| 014A76
 	jsr	(Sound_PlayPanned).w	| 014A7A
 	move.w	#0xF,0x74(a6)	| 014A7E
 	move.l	#BigFish_Move5CurlWalkJumpMove,0xA4(a6)	| 014A84
-	bra.w	loc_0149D6	| 014A8C
+	bra.w	BigFish_OnHit00Setup	| 014A8C
 | BigFish_Move5CurlWalkJumpMove [C] state; calls: jump, move (ran in MAME: forced move 5, 2026-12-22)
 BigFish_Move5CurlWalkJumpMove:
 	move.l	#0x0,0x64(a6)	| 014A90
@@ -3322,18 +3487,20 @@ BigFish_Move5CurlWalkFall:
 	jsr	(Obj_SwapPalettes_01593A,pc)	| 014ACA
 	nop	| 014ACE
 	jsr	(Obj_ApplyGravity).w	| 014AD0
-	bne.w	loc_0148FA	| 014AD4
+	bne.w	BigFish_FrameNoCollide	| 014AD4
 	move.w	0xB0(a6),0x20(a6)	| 014AD8
 	tst.w	0x86(a6)	| 014ADE
-	bne.w	loc_014D0A	| 014AE2
+	bne.w	BigFish_Move5CurlWalkFallResume	| 014AE2
 	bra.w	BigFish_Die	| 014AE6
-loc_014AEA:
+| BigFish_OnHit02Chain [I] starts another routine and gives it the one to run next; sound $74; sub-action $E; entry of BigFish_OnHitTable (code read 2026-12-22)
+BigFish_OnHit02Chain:
 	move.w	#0x74,d0	| 014AEA
 	jsr	(Sound_PlayPanned).w	| 014AEE
 	move.w	#0xE,0x74(a6)	| 014AF2
-	move.l	#loc_014B04,0xA4(a6)	| 014AF8
-	bra.w	loc_0149D6	| 014B00
-loc_014B04:
+	move.l	#BigFish_OnHit02SetSpeed,0xA4(a6)	| 014AF8
+	bra.w	BigFish_OnHit00Setup	| 014B00
+| BigFish_OnHit02SetSpeed [I] sets its speed; after BigFish_OnHit02Chain (code read 2026-12-22)
+BigFish_OnHit02SetSpeed:
 	move.l	#0x0,0x64(a6)	| 014B04
 	move.l	#0x8000,0x6A(a6)	| 014B0C
 	move.l	#0x40000,0x5C(a6)	| 014B14
@@ -3342,33 +3509,37 @@ loc_014B04:
 	neg.l	0x5C(a6)	| 014B26
 loc_014B2A:
 	move.w	0x20(a6),0xB0(a6)	| 014B2A
-	move.l	#loc_014B36,(a6)	| 014B30
-loc_014B36:
+	move.l	#BigFish_OnHit02Fall,(a6)	| 014B30
+| BigFish_OnHit02Fall [I] moves up and down with gravity; sets its speed; moves with its speed; blinks; reads or changes the hits left (+$86); after BigFish_OnHit02SetSpeed (code read 2026-12-22)
+BigFish_OnHit02Fall:
 	move.l	0x5C(a6),d0	| 014B36
 	add.l	d0,0x50(a6)	| 014B3A
 	jsr	(Obj_SwapPalettes_01593A,pc)	| 014B3E
 	nop	| 014B42
 	jsr	(Obj_ApplyGravity).w	| 014B44
-	bne.w	loc_0148FA	| 014B48
+	bne.w	BigFish_FrameNoCollide	| 014B48
 	move.w	0xB0(a6),0x20(a6)	| 014B4C
 	tst.w	0x86(a6)	| 014B52
-	bne.w	loc_014D0A	| 014B56
-	bra.w	loc_014D88	| 014B5A
-loc_014B5E:
-	lea.l	(dat_014CFE,pc),a0	| 014B5E
+	bne.w	BigFish_Move5CurlWalkFallResume	| 014B56
+	bra.w	BigFish_OnHit00Sound	| 014B5A
+| BigFish_OnHitDispatch [I] jumps through a table by +$B0; branched to from BigFish_OnHit (code read 2026-12-22)
+BigFish_OnHitDispatch:
+	lea.l	(BigFish_OnHitTable2,pc),a0	| 014B5E
 	nop	| 014B62
 	move.w	0xB0(a6),d0	| 014B64
 	add.w	d0,d0	| 014B68
 	add.w	d0,d0	| 014B6A
 	movea.l	(a0,d0.w),a0	| 014B6C
 	jmp	(a0)	| 014B70
-loc_014B72:
+| BigFish_OnHit00Chain2 [I] starts another routine and gives it the one to run next; sound $74; sub-action $8; entry of BigFish_OnHitTable2 (code read 2026-12-22)
+BigFish_OnHit00Chain2:
 	move.w	#0x74,d0	| 014B72
 	jsr	(Sound_PlayPanned).w	| 014B76
 	move.w	#0x8,0x74(a6)	| 014B7A
-	move.l	#loc_014B8C,0xA4(a6)	| 014B80
-	bra.w	loc_0149D6	| 014B88
-loc_014B8C:
+	move.l	#BigFish_OnHit00SetSpeed2,0xA4(a6)	| 014B80
+	bra.w	BigFish_OnHit00Setup	| 014B88
+| BigFish_OnHit00SetSpeed2 [I] sets its speed; after BigFish_OnHit00Chain2 (code read 2026-12-22)
+BigFish_OnHit00SetSpeed2:
 	move.l	#0x38000,0x5C(a6)	| 014B8C
 	move.l	#0xFFFFC000,0x60(a6)	| 014B94
 	btst.b	#0x3,0xB7(a6)	| 014B9C
@@ -3377,26 +3548,29 @@ loc_014B8C:
 	neg.l	0x60(a6)	| 014BAA
 loc_014BAE:
 	move.w	0x20(a6),0xB0(a6)	| 014BAE
-	move.l	#loc_014BBA,(a6)	| 014BB4
-loc_014BBA:
+	move.l	#BigFish_OnHit00Move,(a6)	| 014BB4
+| BigFish_OnHit00Move [I] sets its speed; moves with its speed; blinks; reads or changes the hits left (+$86); after BigFish_OnHit00SetSpeed2 (code read 2026-12-22)
+BigFish_OnHit00Move:
 	move.l	0x5C(a6),d0	| 014BBA
 	add.l	d0,0x50(a6)	| 014BBE
 	jsr	(Obj_SwapPalettes_01593A,pc)	| 014BC2
 	nop	| 014BC6
 	move.l	0x60(a6),d0	| 014BC8
 	add.l	d0,0x5C(a6)	| 014BCC
-	bne.w	loc_0148FA	| 014BD0
+	bne.w	BigFish_FrameNoCollide	| 014BD0
 	move.w	0xB0(a6),0x20(a6)	| 014BD4
 	tst.w	0x86(a6)	| 014BDA
-	bne.w	loc_014D0A	| 014BDE
-	bra.w	loc_014D88	| 014BE2
-loc_014BE6:
+	bne.w	BigFish_Move5CurlWalkFallResume	| 014BDE
+	bra.w	BigFish_OnHit00Sound	| 014BE2
+| BigFish_OnHit01Chain2 [I] starts another routine and gives it the one to run next; sound $74; sub-action $9; entry of BigFish_OnHitTable2 (code read 2026-12-22)
+BigFish_OnHit01Chain2:
 	move.w	#0x74,d0	| 014BE6
 	jsr	(Sound_PlayPanned).w	| 014BEA
 	move.w	#0x9,0x74(a6)	| 014BEE
-	move.l	#loc_014C00,0xA4(a6)	| 014BF4
-	bra.w	loc_0149D6	| 014BFC
-loc_014C00:
+	move.l	#BigFish_OnHit01SetSpeed,0xA4(a6)	| 014BF4
+	bra.w	BigFish_OnHit00Setup	| 014BFC
+| BigFish_OnHit01SetSpeed [I] sets its speed; after BigFish_OnHit01Chain2 (code read 2026-12-22)
+BigFish_OnHit01SetSpeed:
 	move.l	#0x50000,0x5C(a6)	| 014C00
 	move.l	#0xFFFFC000,0x60(a6)	| 014C08
 	btst.b	#0x3,0xB7(a6)	| 014C10
@@ -3405,26 +3579,29 @@ loc_014C00:
 	neg.l	0x60(a6)	| 014C1E
 loc_014C22:
 	move.w	0x20(a6),0xB0(a6)	| 014C22
-	move.l	#loc_014C2E,(a6)	| 014C28
-loc_014C2E:
+	move.l	#BigFish_OnHit01Move,(a6)	| 014C28
+| BigFish_OnHit01Move [I] sets its speed; moves with its speed; blinks; reads or changes the hits left (+$86); after BigFish_OnHit01SetSpeed (code read 2026-12-22)
+BigFish_OnHit01Move:
 	move.l	0x5C(a6),d0	| 014C2E
 	add.l	d0,0x50(a6)	| 014C32
 	jsr	(Obj_SwapPalettes_01593A,pc)	| 014C36
 	nop	| 014C3A
 	move.l	0x60(a6),d0	| 014C3C
 	add.l	d0,0x5C(a6)	| 014C40
-	bne.w	loc_0148FA	| 014C44
+	bne.w	BigFish_FrameNoCollide	| 014C44
 	move.w	0xB0(a6),0x20(a6)	| 014C48
 	tst.w	0x86(a6)	| 014C4E
-	bne.w	loc_014D0A	| 014C52
+	bne.w	BigFish_Move5CurlWalkFallResume	| 014C52
 	bra.w	BigFish_Die	| 014C56
-loc_014C5A:
+| BigFish_OnHit02Chain2 [I] starts another routine and gives it the one to run next; sound $74; sub-action $1; entry of BigFish_OnHitTable2 (code read 2026-12-22)
+BigFish_OnHit02Chain2:
 	move.w	#0x74,d0	| 014C5A
 	jsr	(Sound_PlayPanned).w	| 014C5E
 	move.w	#0x1,0x74(a6)	| 014C62
-	move.l	#loc_014C74,0xA4(a6)	| 014C68
-	bra.w	loc_0149D6	| 014C70
-loc_014C74:
+	move.l	#BigFish_OnHit02Aim,0xA4(a6)	| 014C68
+	bra.w	BigFish_OnHit00Setup	| 014C70
+| BigFish_OnHit02Aim [I] sets its speed; aims at a player; after BigFish_OnHit02Chain2 (code read 2026-12-22)
+BigFish_OnHit02Aim:
 	jsr	(Obj_AimAtP1).w	| 014C74
 	move.l	a4,0x90(a6)	| 014C78
 	jsr	(Obj_FaceTarget).w	| 014C7C
@@ -3436,36 +3613,41 @@ loc_014C74:
 	neg.l	0x60(a6)	| 014C9E
 loc_014CA2:
 	move.w	0x20(a6),0xB0(a6)	| 014CA2
-	move.l	#loc_014CAE,(a6)	| 014CA8
-loc_014CAE:
+	move.l	#BigFish_OnHit02Move,(a6)	| 014CA8
+| BigFish_OnHit02Move [I] sets its speed; moves with its speed; blinks; after BigFish_OnHit02Aim (code read 2026-12-22)
+BigFish_OnHit02Move:
 	move.l	0x5C(a6),d0	| 014CAE
 	add.l	d0,0x50(a6)	| 014CB2
 	jsr	(Obj_SwapPalettes_01593A,pc)	| 014CB6
 	nop	| 014CBA
 	move.l	0x60(a6),d0	| 014CBC
 	add.l	d0,0x5C(a6)	| 014CC0
-	bne.w	loc_0148FA	| 014CC4
+	bne.w	BigFish_FrameNoCollide	| 014CC4
 	move.w	0xB0(a6),0x20(a6)	| 014CC8
-	move.l	#loc_014CD4,(a6)	| 014CCE
-loc_014CD4:
+	move.l	#BigFish_OnHit02Hit,(a6)	| 014CCE
+| BigFish_OnHit02Hit [I] waits until the attacker is done with its hit; reads or changes the hits left (+$86); after BigFish_OnHit02Move (code read 2026-12-22)
+BigFish_OnHit02Hit:
 	movea.l	0xA8(a6),a0	| 014CD4
 	movea.l	0x94(a0),a0	| 014CD8
 	cmpi.b	#0x7,0xF0(a0)	| 014CDC
-	beq.w	loc_0148FA	| 014CE2
+	beq.w	BigFish_FrameNoCollide	| 014CE2
 	tst.w	0x86(a6)	| 014CE6
-	bne.w	loc_014D0A	| 014CEA
-	bra.w	loc_014D88	| 014CEE
+	bne.w	BigFish_Move5CurlWalkFallResume	| 014CEA
+	bra.w	BigFish_OnHit00Sound	| 014CEE
+| BigFish_OnHitTable [I] pointer table read by BigFish_OnHit (code read 2026-12-22)
 | row [C]: longs (read in MAME by $0149D0)
-dat_014CF2:
-	dc.l	loc_014A04
-	dc.l	loc_014A76
-	dc.l	loc_014AEA
+BigFish_OnHitTable:
+	dc.l	BigFish_OnHit00Chain
+	dc.l	BigFish_OnHit01Chain
+	dc.l	BigFish_OnHit02Chain
+| BigFish_OnHitTable2 [I] pointer table read by BigFish_OnHitDispatch (code read 2026-12-22)
 | row [C]: longs (read in MAME by $014B6C)
-dat_014CFE:
-	dc.l	loc_014B72
-	dc.l	loc_014BE6
-	dc.l	loc_014C5A
-loc_014D0A:
+BigFish_OnHitTable2:
+	dc.l	BigFish_OnHit00Chain2
+	dc.l	BigFish_OnHit01Chain2
+	dc.l	BigFish_OnHit02Chain2
+| BigFish_Move5CurlWalkFallResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from BigFish_Move5CurlWalkFall (code read 2026-12-22)
+BigFish_Move5CurlWalkFallResume:
 	clr.b	0xE8(a6)	| 014D0A
 	move.l	#BigFish_OnHit,0xEA(a6)	| 014D0E
 	move.b	#0xF,0xF9(a6)	| 014D16
@@ -3481,43 +3663,51 @@ BigFish_HitBlinkWait:
 	jsr	(Obj_SwapPalettes_01593A,pc)	| 014D30
 	nop	| 014D34
 	subq.w	#0x1,0xB0(a6)	| 014D36
-	bpl.w	loc_0148FA	| 014D3A
+	bpl.w	BigFish_FrameNoCollide	| 014D3A
 	move.w	0xB2(a6),0x20(a6)	| 014D3E
 	move.l	0xA4(a6),(a6)	| 014D44
-	bra.w	loc_0148FA	| 014D48
+	bra.w	BigFish_FrameNoCollide	| 014D48
+| BigFish_UnusedAnim0F [I] plays sub-action $0F once, then goes back to +$A4; nothing reaches it (ROM searched) (code read 2026-12-22)
+BigFish_UnusedAnim0F:
 	move.w	#0x19,0x72(a6)	| 014D4C
 	move.w	#0xF,0x74(a6)	| 014D52
 	andi.b	#0x7F,0x79(a6)	| 014D58
-	move.l	#loc_014D64,(a6)	| 014D5E
-loc_014D64:
+	move.l	#BigFish_UnusedAnim0FAnim,(a6)	| 014D5E
+| BigFish_UnusedAnim0FAnim [I] goes on with the saved routine; until its animation ends; after BigFish_UnusedAnim0F (code read 2026-12-22)
+BigFish_UnusedAnim0FAnim:
 	tst.b	0x79(a6)	| 014D64
-	bpl.w	loc_0148FA	| 014D68
+	bpl.w	BigFish_FrameNoCollide	| 014D68
 	move.l	0xA4(a6),(a6)	| 014D6C
-	bra.w	loc_0148FA	| 014D70
-loc_014D74:
+	bra.w	BigFish_FrameNoCollide	| 014D70
+| BigFish_OnHitResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from BigFish_OnHit (code read 2026-12-22)
+BigFish_OnHitResume:
 	clr.b	0xE8(a6)	| 014D74
 	move.l	0xEA(a6),(a6)	| 014D78
 	move.l	#BigFish_OnHit,0xEA(a6)	| 014D7C
 	movea.l	(a6),a0	| 014D84
 	jmp	(a0)	| 014D86
-loc_014D88:
+| BigFish_OnHit00Sound [I] sound $75; sub-action $A; branched to from BigFish_OnHit00Fall (code read 2026-12-22)
+BigFish_OnHit00Sound:
 	move.w	#0x75,d0	| 014D88
 	jsr	(Sound_PlayPanned).w	| 014D8C
 	move.w	#0xA,0x74(a6)	| 014D90
 	andi.b	#0x7F,0x79(a6)	| 014D96
-	move.l	#loc_014DA2,(a6)	| 014D9C
-loc_014DA2:
+	move.l	#BigFish_OnHit00Anim,(a6)	| 014D9C
+| BigFish_OnHit00Anim [I] until its animation ends; after BigFish_OnHit00Sound (code read 2026-12-22)
+BigFish_OnHit00Anim:
 	tst.b	0x79(a6)	| 014DA2
-	bpl.w	loc_0148FA	| 014DA6
+	bpl.w	BigFish_FrameNoCollide	| 014DA6
 	move.w	#0x1E,0xB0(a6)	| 014DAA
-	move.l	#loc_014DB6,(a6)	| 014DB0
-loc_014DB6:
+	move.l	#BigFish_OnHit00Wait,(a6)	| 014DB0
+| BigFish_OnHit00Wait [I] goes on with BigFish_HitBlink; waits +$B0 frames; after BigFish_OnHit00Anim (code read 2026-12-22)
+BigFish_OnHit00Wait:
 	subq.w	#0x1,0xB0(a6)	| 014DB6
-	bpl.w	loc_0148FA	| 014DBA
+	bpl.w	BigFish_FrameNoCollide	| 014DBA
 	move.w	#0x1E,0xB0(a6)	| 014DBE
-	move.l	#loc_014DD0,0xA4(a6)	| 014DC4
+	move.l	#BigFish_OnHit00End,0xA4(a6)	| 014DC4
 	bra.w	BigFish_HitBlink	| 014DCC
-loc_014DD0:
+| BigFish_OnHit00End [I] ends the object; after BigFish_OnHit00Wait (code read 2026-12-22)
+BigFish_OnHit00End:
 	jsr	(Obj_ReleaseScrollLock).w	| 014DD0
 	jmp	(Task_Kill).l	| 014DD4
 | BigFish_Die [C] no hits left: sound, sub-action $D, spawns a task; snapshots show a white puff, then the beast lying down (ran in MAME: forced death 2026-12-22)
@@ -3527,11 +3717,11 @@ BigFish_Die:
 	move.w	#0xD,0x74(a6)	| 014DE2
 	andi.b	#0x7F,0x79(a6)	| 014DE8
 	jsr	(Anim_SetAction).w	| 014DEE
-	lea.l	(loc_014E86,pc),a0	| 014DF2
+	lea.l	(BigFish_DieMove,pc),a0	| 014DF2
 	nop	| 014DF6
 	move.w	#0x3010,d0	| 014DF8
 	jsr	(Task_Spawn).l	| 014DFC
-	lea.l	(dat_015974,pc),a0	| 014E02
+	lea.l	(BigFish_DieTable,pc),a0	| 014E02
 	nop	| 014E06
 	move.w	#0x0,d0	| 014E08
 	jsr	(Obj_SetFromTable).l	| 014E0C
@@ -3545,16 +3735,17 @@ BigFish_Die:
 BigFish_DieWait:
 	btst.b	#0x5,0xB7(a6)	| 014E34
 	beq.w	loc_0148FE	| 014E3A
-	move.l	#loc_014E44,(a6)	| 014E3E
-loc_014E44:
+	move.l	#BigFish_DieWaitAnim,(a6)	| 014E3E
+| BigFish_DieWaitAnim [I] until its animation ends; after BigFish_DieWait (code read 2026-12-22)
+BigFish_DieWaitAnim:
 	tst.b	0x79(a6)	| 014E44
-	bpl.w	loc_0148FA	| 014E48
+	bpl.w	BigFish_FrameNoCollide	| 014E48
 	move.w	#0x1E,0xB0(a6)	| 014E4C
 	move.l	#BigFish_DieWait2,(a6)	| 014E52
 | BigFish_DieWait2 [C] death: waits 30 more frames (ran in MAME: forced death 2026-12-22)
 BigFish_DieWait2:
 	subq.w	#0x1,0xB0(a6)	| 014E58
-	bpl.w	loc_0148FA	| 014E5C
+	bpl.w	BigFish_FrameNoCollide	| 014E5C
 	movea.l	0x98(a6),a0	| 014E60
 	ori.b	#0x20,0xB7(a0)	| 014E64
 	move.w	#0x1E,0xB0(a6)	| 014E6A
@@ -3564,7 +3755,8 @@ BigFish_DieWait2:
 BigFish_DieEnd:
 	jsr	(Obj_ReleaseScrollLock).w	| 014E7C
 	jmp	(Task_Kill).l	| 014E80
-loc_014E86:
+| BigFish_DieMove [I] moves; after BigFish_Die (code read 2026-12-22)
+BigFish_DieMove:
 	move.b	#0x0,0x1E(a6)	| 014E86
 	clr.b	0xB7(a6)	| 014E8C
 	clr.b	0x22(a6)	| 014E90
@@ -3581,17 +3773,18 @@ loc_014E86:
 | BigFish_DieBWait [C] second death path: waits 30 frames (ran in MAME: forced death 2026-12-22)
 BigFish_DieBWait:
 	move.w	#0x1E,0xB0(a6)	| 014ECA
-	move.l	#loc_014ED6,(a6)	| 014ED0
-loc_014ED6:
+	move.l	#BigFish_DieBWaitWait,(a6)	| 014ED0
+| BigFish_DieBWaitWait [I] sets its speed; waits +$B0 frames; after BigFish_DieBWait (code read 2026-12-22)
+BigFish_DieBWaitWait:
 	subq.w	#0x1,0xB0(a6)	| 014ED6
-	bpl.w	loc_0148FA	| 014EDA
+	bpl.w	BigFish_FrameNoCollide	| 014EDA
 	move.l	#0x0,0x64(a6)	| 014EDE
 	move.l	#0x8000,0x6A(a6)	| 014EE6
 	move.l	#BigFish_DieBFall,(a6)	| 014EEE
 | BigFish_DieBFall [C] second death path: falls with gravity, sub-action $C (ran in MAME: forced death 2026-12-22)
 BigFish_DieBFall:
 	jsr	(Obj_ApplyGravity).w	| 014EF4
-	bne.w	loc_0148FA	| 014EF8
+	bne.w	BigFish_FrameNoCollide	| 014EF8
 	move.w	#0xC,0x74(a6)	| 014EFC
 	movea.l	0x94(a6),a0	| 014F02
 	ori.b	#0x20,0xB7(a0)	| 014F06
@@ -3600,19 +3793,22 @@ BigFish_DieBFall:
 | BigFish_DieBEnd [C] second death path: Task_Kill (ran in MAME: forced death 2026-12-22)
 BigFish_DieBEnd:
 	btst.b	#0x5,0xB7(a6)	| 014F18
-	beq.w	loc_0148FA	| 014F1E
+	beq.w	BigFish_FrameNoCollide	| 014F1E
 	move.w	#0x1E,0xB0(a6)	| 014F22
-	move.l	#loc_014F34,0xA4(a6)	| 014F28
+	move.l	#BigFish_DieBEndEnd,0xA4(a6)	| 014F28
 	bra.w	BigFish_HitBlink	| 014F30
-loc_014F34:
+| BigFish_DieBEndEnd [I] ends the object; after BigFish_DieBEnd (code read 2026-12-22)
+BigFish_DieBEndEnd:
 	jmp	(Task_Kill).w	| 014F34
-loc_014F38:
+| BigFish_OnHitResume2 [I] goes on with the saved routine; sets or uses its hit routine; branched to from BigFish_OnHit (code read 2026-12-22)
+BigFish_OnHitResume2:
 	clr.b	0xE8(a6)	| 014F38
 	move.l	0xEA(a6),(a6)	| 014F3C
 	move.l	#BigFish_OnHit,0xEA(a6)	| 014F40
 	movea.l	(a6),a0	| 014F48
 	jmp	(a0)	| 014F4A
-loc_014F4C:
+| BigFish_Spawn28WaitWave [I] sets its speed; waits for its wave; aims at a player; sub-action $1; after BigFish_Spawn28 (code read 2026-12-22)
+BigFish_Spawn28WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 014F4C
 	beq.w	loc_014F56	| 014F50
 	rts	| 014F54
@@ -3629,8 +3825,9 @@ loc_014F56:
 	beq.w	loc_014F8C	| 014F84
 	neg.l	0x5C(a6)	| 014F88
 loc_014F8C:
-	move.l	#loc_014F92,(a6)	| 014F8C
-loc_014F92:
+	move.l	#BigFish_Spawn28Move,(a6)	| 014F8C
+| BigFish_Spawn28Move [I] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after BigFish_Spawn28WaitWave (code read 2026-12-22)
+BigFish_Spawn28Move:
 	move.l	0x5C(a6),d0	| 014F92
 	add.l	d0,0x50(a6)	| 014F96
 	jsr	(Obj_UpdateScreenPos).w	| 014F9A
@@ -3662,7 +3859,7 @@ BigFish_Move1CurlStepSub02:
 BigFish_Move1CurlStepSub03:
 	tst.b	0x79(a6)	| 014FFE
 	bpl.w	BigFish_FrameEnd	| 015002
-	jsr	(sub_0150EC,pc)	| 015006
+	jsr	(BigFish_Move1CurlStepSetFall,pc)	| 015006
 	nop	| 01500A
 	move.l	#0x8000,0x6A(a6)	| 01500C
 	move.w	#0x3,0x74(a6)	| 015014
@@ -3670,7 +3867,7 @@ BigFish_Move1CurlStepSub03:
 	move.l	#BigFish_Move1CurlFall,(a6)	| 015020
 | BigFish_Move1CurlFall [C] state; calls: fall (ran in MAME: forced move 1, 2026-12-22)
 BigFish_Move1CurlFall:
-	jsr	(sub_0150E2,pc)	| 015026
+	jsr	(BigFish_Move1CurlFallMove,pc)	| 015026
 	nop	| 01502A
 	jsr	(Obj_ApplyGravity).w	| 01502C
 	tst.b	0x79(a6)	| 015030
@@ -3681,7 +3878,7 @@ loc_015038:
 	move.l	#BigFish_Move1CurlSoundFallSub06,(a6)	| 015044
 | BigFish_Move1CurlSoundFallSub06 [C] state sub-action $6; calls: sound, fall (ran in MAME: forced move 1, 2026-12-22)
 BigFish_Move1CurlSoundFallSub06:
-	jsr	(sub_0150E2,pc)	| 01504A
+	jsr	(BigFish_Move1CurlFallMove,pc)	| 01504A
 	nop	| 01504E
 	jsr	(Obj_ApplyGravity).w	| 015050
 	bne.w	BigFish_FrameEnd	| 015054
@@ -3695,7 +3892,7 @@ BigFish_Move1CurlJumpWaitSub05:
 	tst.b	0x79(a6)	| 015072
 	bpl.w	BigFish_FrameEnd	| 015076
 	subq.w	#0x1,0xB0(a6)	| 01507A
-	jsr	(sub_0150EC,pc)	| 01507E
+	jsr	(BigFish_Move1CurlStepSetFall,pc)	| 01507E
 	nop	| 015082
 	tst.w	0xB0(a6)	| 015084
 	bpl.b	loc_015038	| 015088
@@ -3705,7 +3902,7 @@ BigFish_Move1CurlJumpWaitSub05:
 	move.l	#BigFish_Move1CurlSoundFallSub07,(a6)	| 01509E
 | BigFish_Move1CurlSoundFallSub07 [C] state sub-action $7; calls: sound, fall (ran in MAME: forced move 1, 2026-12-22)
 BigFish_Move1CurlSoundFallSub07:
-	jsr	(sub_0150E2,pc)	| 0150A4
+	jsr	(BigFish_Move1CurlFallMove,pc)	| 0150A4
 	nop	| 0150A8
 	jsr	(Obj_ApplyGravity).w	| 0150AA
 	bne.w	BigFish_FrameEnd	| 0150AE
@@ -3721,20 +3918,23 @@ BigFish_Move1CurlStep:
 	move.b	#0x0,0xF9(a6)	| 0150D4
 	move.l	0xC(a6),(a6)	| 0150DA
 	bra.w	BigFish_FrameEnd	| 0150DE
-sub_0150E2:
+| BigFish_Move1CurlFallMove [I] sets its speed; moves with its speed; called by BigFish_Move1CurlFall (code read 2026-12-22)
+BigFish_Move1CurlFallMove:
 	move.l	0x5C(a6),d0	| 0150E2
 	add.l	d0,0x50(a6)	| 0150E6
 	rts	| 0150EA
-sub_0150EC:
-	lea.l	(dat_015102,pc),a0	| 0150EC
+| BigFish_Move1CurlStepSetFall [I] vertical speed from a table by +$B0 (code read 2026-12-22)
+BigFish_Move1CurlStepSetFall:
+	lea.l	(BigFish_Move1CurlStepSetFallValues,pc),a0	| 0150EC
 	nop	| 0150F0
 	move.w	0xB0(a6),d0	| 0150F2
 	add.w	d0,d0	| 0150F6
 	add.w	d0,d0	| 0150F8
 	move.l	(a0,d0.w),0x64(a6)	| 0150FA
 	rts	| 015100
+| BigFish_Move1CurlStepSetFallValues [I] values read by BigFish_Move1CurlStepSetFall (code read 2026-12-22)
 | row [C]: longs (read in MAME by $0150FA)
-dat_015102:
+BigFish_Move1CurlStepSetFallValues:
 	dc.l	0x000B0000,0x00100000
 | BigFish_Move5CurlWalk [C] move 5: curled, then walks at the right edge (forced move in MAME 2026-12-22)
 BigFish_Move5CurlWalk:
@@ -3754,7 +3954,7 @@ BigFish_Move5CurlWalk:
 BigFish_Move5CurlWalkStepSub03:
 	tst.b	0x79(a6)	| 015148
 	bpl.w	BigFish_FrameEnd	| 01514C
-	jsr	(sub_015242,pc)	| 015150
+	jsr	(BigFish_Move5CurlWalkStepSetFall,pc)	| 015150
 	nop	| 015154
 	move.l	#0x8000,0x6A(a6)	| 015156
 	move.w	#0x3,0x74(a6)	| 01515E
@@ -3762,7 +3962,7 @@ BigFish_Move5CurlWalkStepSub03:
 	move.l	#BigFish_Move5CurlWalkFall_2,(a6)	| 01516A
 | BigFish_Move5CurlWalkFall_2 [C] state; calls: fall (ran in MAME: forced move 5, 2026-12-22)
 BigFish_Move5CurlWalkFall_2:
-	jsr	(sub_01522C,pc)	| 015170
+	jsr	(BigFish_Move5CurlWalkFall_2Move,pc)	| 015170
 	nop	| 015174
 	jsr	(Obj_ApplyGravity).w	| 015176
 	tst.b	0x79(a6)	| 01517A
@@ -3773,7 +3973,7 @@ loc_015182:
 	move.l	#BigFish_Move5CurlWalkSoundFallSub06,(a6)	| 01518E
 | BigFish_Move5CurlWalkSoundFallSub06 [C] state sub-action $6; calls: sound, fall (ran in MAME: forced move 5, 2026-12-22)
 BigFish_Move5CurlWalkSoundFallSub06:
-	jsr	(sub_01522C,pc)	| 015194
+	jsr	(BigFish_Move5CurlWalkFall_2Move,pc)	| 015194
 	nop	| 015198
 	jsr	(Obj_ApplyGravity).w	| 01519A
 	bne.w	BigFish_FrameEnd	| 01519E
@@ -3787,7 +3987,7 @@ BigFish_Move5CurlWalkJumpWaitSub05:
 	tst.b	0x79(a6)	| 0151BC
 	bpl.w	BigFish_FrameEnd	| 0151C0
 	subq.w	#0x1,0xB0(a6)	| 0151C4
-	jsr	(sub_015242,pc)	| 0151C8
+	jsr	(BigFish_Move5CurlWalkStepSetFall,pc)	| 0151C8
 	nop	| 0151CC
 	tst.w	0xB0(a6)	| 0151CE
 	bpl.b	loc_015182	| 0151D2
@@ -3797,7 +3997,7 @@ BigFish_Move5CurlWalkJumpWaitSub05:
 	move.l	#BigFish_Move5CurlWalkSoundFallSub07,(a6)	| 0151E8
 | BigFish_Move5CurlWalkSoundFallSub07 [C] state sub-action $7; calls: sound, fall (ran in MAME: forced move 5, 2026-12-22)
 BigFish_Move5CurlWalkSoundFallSub07:
-	jsr	(sub_01522C,pc)	| 0151EE
+	jsr	(BigFish_Move5CurlWalkFall_2Move,pc)	| 0151EE
 	nop	| 0151F2
 	jsr	(Obj_ApplyGravity).w	| 0151F4
 	bne.w	BigFish_FrameEnd	| 0151F8
@@ -3813,37 +4013,40 @@ BigFish_Move5CurlWalkStep_2:
 	move.b	#0x0,0xF9(a6)	| 01521E
 	move.l	0xC(a6),(a6)	| 015224
 	bra.w	BigFish_FrameEnd	| 015228
-sub_01522C:
+| BigFish_Move5CurlWalkFall_2Move [I] sets its speed; moves with its speed; called by BigFish_Move5CurlWalkFall_2 (code read 2026-12-22)
+BigFish_Move5CurlWalkFall_2Move:
 	move.l	0x5C(a6),d0	| 01522C
 	move.l	0x60(a6),d1	| 015230
 	add.l	d0,0x50(a6)	| 015234
 	add.l	d1,0x54(a6)	| 015238
 	jsr	(Obj_ClampYToCamera).w	| 01523C
 	rts	| 015240
-sub_015242:
-	lea.l	(dat_015258,pc),a0	| 015242
+| BigFish_Move5CurlWalkStepSetFall [I] vertical speed from a table by +$B0 (code read 2026-12-22)
+BigFish_Move5CurlWalkStepSetFall:
+	lea.l	(BigFish_Move5CurlWalkStepSetFallValues,pc),a0	| 015242
 	nop	| 015246
 	move.w	0xB0(a6),d0	| 015248
 	add.w	d0,d0	| 01524C
 	add.w	d0,d0	| 01524E
 	move.l	(a0,d0.w),0x64(a6)	| 015250
 	rts	| 015256
+| BigFish_Move5CurlWalkStepSetFallValues [I] values read by BigFish_Move5CurlWalkStepSetFall (code read 2026-12-22)
 | row [C]: longs (read in MAME by $015250)
-dat_015258:
+BigFish_Move5CurlWalkStepSetFallValues:
 	dc.l	0x000B0000,0x00100000
 | BigFish_Move3Leap [C] move 3: leaps and lands crouching (forced move in MAME 2026-12-22)
 BigFish_Move3Leap:
 	move.w	#0x1,0x74(a6)	| 015260
 	move.l	#0x28000,0x80(a6)	| 015266
 	move.w	#0x2,0xB0(a6)	| 01526E
-	move.l	#loc_01531C,0xBC(a6)	| 015274
+	move.l	#BigFish_Move3LeapValues,0xBC(a6)	| 015274
 	jsr	(Obj_AimAtP1).w	| 01527C
 	move.l	a4,0x90(a6)	| 015280
 	jsr	(Obj_FaceTarget).w	| 015284
 	eori.b	#0x1,0x22(a6)	| 015288
 	btst.b	#0x0,0x22(a6)	| 01528E
 	beq.w	BigFish_Move3LeapMove	| 015294
-	move.l	#loc_015320,0xBC(a6)	| 015298
+	move.l	#BigFish_Move3LeapValues2,0xBC(a6)	| 015298
 | BigFish_Move3LeapMove [C] state; calls: move (ran in MAME: forced move 3, 2026-12-22)
 BigFish_Move3LeapMove:
 	movea.l	0xBC(a6),a0	| 0152A0
@@ -3882,9 +4085,11 @@ BigFish_Move3LeapAim:
 	move.b	#0x0,0xF9(a6)	| 01530E
 	move.l	0xC(a6),(a6)	| 015314
 	bra.w	BigFish_FrameEnd	| 015318
-loc_01531C:
+| BigFish_Move3LeapValues [I] values read by BigFish_Move3Leap (code read 2026-12-22)
+BigFish_Move3LeapValues:
 	ori.b	#0xE0,-(a0)	| 01531C
-loc_015320:
+| BigFish_Move3LeapValues2 [I] values read by BigFish_Move3Leap (code read 2026-12-22)
+BigFish_Move3LeapValues2:
 	ori.w	#0xA0,-(a0)	| 015320
 | BigFish_Move2LeapAtP1 [C] move 2: leaps toward player 1, a shadow under it (forced move in MAME 2026-12-22)
 BigFish_Move2LeapAtP1:
@@ -3906,7 +4111,7 @@ BigFish_Move2LeapAtP1Move:
 	jsr	(Obj_ClampYToCamera).w	| 015368
 	tst.w	d0	| 01536C
 	beq.w	BigFish_Move2LeapAtP1Aim	| 01536E
-	jsr	(sub_015438,pc)	| 015372
+	jsr	(BigFish_Move2LeapAtP1MoveMove,pc)	| 015372
 	nop	| 015376
 	clr.l	0x60(a6)	| 015378
 	move.l	#0x40000,0x5C(a6)	| 01537C
@@ -3917,9 +4122,9 @@ loc_015392:
 	move.l	#BigFish_Move2LeapAtP1Aim,(a6)	| 015392
 | BigFish_Move2LeapAtP1Aim [C] state; calls: aim (ran in MAME: forced move 2, 2026-12-22)
 BigFish_Move2LeapAtP1Aim:
-	jsr	(sub_015404,pc)	| 015398
+	jsr	(BigFish_Move2LeapAtP1AimMove,pc)	| 015398
 	nop	| 01539C
-	jsr	(sub_015416,pc)	| 01539E
+	jsr	(BigFish_Move2LeapAtP1AimAim,pc)	| 01539E
 	nop	| 0153A2
 	btst.b	#0x5,0xB7(a6)	| 0153A4
 	beq.w	BigFish_Move2LeapAtP1Step	| 0153AA
@@ -3946,13 +4151,15 @@ loc_0153E4:
 	move.b	#0x0,0xF9(a6)	| 0153F6
 	move.l	0xC(a6),(a6)	| 0153FC
 	bra.w	BigFish_FrameEnd	| 015400
-sub_015404:
+| BigFish_Move2LeapAtP1AimMove [I] sets its speed; moves with its speed; called by BigFish_Move2LeapAtP1Aim (code read 2026-12-22)
+BigFish_Move2LeapAtP1AimMove:
 	move.l	0x5C(a6),d0	| 015404
 	move.l	0x60(a6),d1	| 015408
 	add.l	d0,0x50(a6)	| 01540C
 	add.l	d1,0x54(a6)	| 015410
 	rts	| 015414
-sub_015416:
+| BigFish_Move2LeapAtP1AimAim [I] aims at a player; called by BigFish_Move2LeapAtP1Aim (code read 2026-12-22)
+BigFish_Move2LeapAtP1AimAim:
 	jsr	(Obj_AimAtP1).w	| 015416
 	move.w	0x50(a6),d0	| 01541A
 	sub.w	0x50(a4),d0	| 01541E
@@ -3962,7 +4169,8 @@ sub_015416:
 	ori.b	#0x20,0xB7(a6)	| 015430
 loc_015436:
 	rts	| 015436
-sub_015438:
+| BigFish_Move2LeapAtP1MoveMove [I] moves; called by BigFish_Move2LeapAtP1Move (code read 2026-12-22)
+BigFish_Move2LeapAtP1MoveMove:
 	addq.w	#0x1,0x54(a6)	| 015438
 	cmpi.w	#0xC8,0x54(a6)	| 01543C
 	bcs.w	loc_01544A	| 015442
@@ -3996,7 +4204,7 @@ BigFish_Move7CurlBounceJumpSub03:
 	move.l	#BigFish_Move7CurlBounceFallSub04,(a6)	| 0154A4
 | BigFish_Move7CurlBounceFallSub04 [C] state sub-action $4; calls: fall (ran in MAME: forced move 7, 2026-12-22)
 BigFish_Move7CurlBounceFallSub04:
-	jsr	(sub_01557A,pc)	| 0154AA
+	jsr	(BigFish_Move7CurlBounceFallSub04Move,pc)	| 0154AA
 	nop	| 0154AE
 	jsr	(Obj_ApplyGravity).w	| 0154B0
 	tst.b	0x79(a6)	| 0154B4
@@ -4006,7 +4214,7 @@ BigFish_Move7CurlBounceFallSub04:
 	move.l	#BigFish_Move7CurlBounceSoundFallSub06,(a6)	| 0154C8
 | BigFish_Move7CurlBounceSoundFallSub06 [C] state sub-action $6; calls: sound, fall (ran in MAME: forced move 7, 2026-12-22)
 BigFish_Move7CurlBounceSoundFallSub06:
-	jsr	(sub_01557A,pc)	| 0154CE
+	jsr	(BigFish_Move7CurlBounceFallSub04Move,pc)	| 0154CE
 	nop	| 0154D2
 	jsr	(Obj_ApplyGravity).w	| 0154D4
 	bne.w	BigFish_FrameEnd	| 0154D8
@@ -4026,7 +4234,7 @@ BigFish_Move7CurlBounceJumpSub05:
 	move.l	#BigFish_Move7CurlBounceSoundFallSub07,(a6)	| 015516
 | BigFish_Move7CurlBounceSoundFallSub07 [C] state sub-action $7; calls: sound, fall (ran in MAME: forced move 7, 2026-12-22)
 BigFish_Move7CurlBounceSoundFallSub07:
-	jsr	(sub_01557A,pc)	| 01551C
+	jsr	(BigFish_Move7CurlBounceFallSub04Move,pc)	| 01551C
 	nop	| 015520
 	jsr	(Obj_ApplyGravity).w	| 015522
 	bne.w	BigFish_FrameEnd	| 015526
@@ -4050,7 +4258,8 @@ BigFish_Move7CurlBounceStep_2:
 	move.b	#0x0,0xF9(a6)	| 01556C
 	move.l	0xC(a6),(a6)	| 015572
 	bra.w	BigFish_FrameEnd	| 015576
-sub_01557A:
+| BigFish_Move7CurlBounceFallSub04Move [I] sets its speed; moves with its speed; called by BigFish_Move7CurlBounceFallSub04 (code read 2026-12-22)
+BigFish_Move7CurlBounceFallSub04Move:
 	move.l	0x5C(a6),d0	| 01557A
 	add.l	d0,0x50(a6)	| 01557E
 	rts	| 015582
@@ -4080,7 +4289,7 @@ BigFish_Move4CurlLeapJumpSub03:
 	move.l	#BigFish_Move4CurlLeapFallSub04,(a6)	| 0155E2
 | BigFish_Move4CurlLeapFallSub04 [C] state sub-action $4; calls: fall (ran in MAME: forced move 4, 2026-12-22)
 BigFish_Move4CurlLeapFallSub04:
-	jsr	(sub_0156A0,pc)	| 0155E8
+	jsr	(BigFish_Move4CurlLeapFallSub04Move,pc)	| 0155E8
 	nop	| 0155EC
 	jsr	(Obj_ApplyGravity).w	| 0155EE
 	tst.b	0x79(a6)	| 0155F2
@@ -4090,7 +4299,7 @@ BigFish_Move4CurlLeapFallSub04:
 	move.l	#BigFish_Move4CurlLeapSoundFallSub06,(a6)	| 015606
 | BigFish_Move4CurlLeapSoundFallSub06 [C] state sub-action $6; calls: sound, fall (ran in MAME: forced move 4, 2026-12-22)
 BigFish_Move4CurlLeapSoundFallSub06:
-	jsr	(sub_0156A0,pc)	| 01560C
+	jsr	(BigFish_Move4CurlLeapFallSub04Move,pc)	| 01560C
 	nop	| 015610
 	jsr	(Obj_ApplyGravity).w	| 015612
 	bne.w	BigFish_FrameEnd	| 015616
@@ -4109,7 +4318,7 @@ BigFish_Move4CurlLeapJumpSub05:
 	move.l	#BigFish_Move4CurlLeapSoundFallSub07,(a6)	| 015650
 | BigFish_Move4CurlLeapSoundFallSub07 [C] state sub-action $7; calls: sound, fall (ran in MAME: forced move 4, 2026-12-22)
 BigFish_Move4CurlLeapSoundFallSub07:
-	jsr	(sub_0156A0,pc)	| 015656
+	jsr	(BigFish_Move4CurlLeapFallSub04Move,pc)	| 015656
 	nop	| 01565A
 	jsr	(Obj_ApplyGravity).w	| 01565C
 	bne.w	BigFish_FrameEnd	| 015660
@@ -4128,7 +4337,8 @@ BigFish_Move4CurlLeapWait:
 	move.b	#0x0,0xF9(a6)	| 015692
 	move.l	0xC(a6),(a6)	| 015698
 	bra.w	BigFish_FrameEnd	| 01569C
-sub_0156A0:
+| BigFish_Move4CurlLeapFallSub04Move [I] sets its speed; moves with its speed; called by BigFish_Move4CurlLeapFallSub04 (code read 2026-12-22)
+BigFish_Move4CurlLeapFallSub04Move:
 	move.l	0x5C(a6),d0	| 0156A0
 	add.l	d0,0x50(a6)	| 0156A4
 	rts	| 0156A8
@@ -4169,7 +4379,8 @@ BigFish_Move6StandAimWait:
 	move.b	#0x0,0xF9(a6)	| 015726
 	move.l	0xC(a6),(a6)	| 01572C
 	bra.w	BigFish_FrameEnd	| 015730
-loc_015734:
+| BigFish_Spawn2801Aim [I] tests where it is on the screen; aims at a player; entry of BigFish_Spawn28Table (code read 2026-12-22)
+BigFish_Spawn2801Aim:
 	move.b	#0x5,0xF9(a6)	| 015734
 	jsr	(Obj_UpdateScreenPos).w	| 01573A
 	move.w	0x14(a6),d0	| 01573E
@@ -4183,46 +4394,51 @@ loc_015734:
 	jsr	(Obj_TargetFormInfo).w	| 01575E
 	addq.b	#0x1,d4	| 015762
 	move.b	d4,0xB6(a6)	| 015764
-	jsr	(sub_0158DC,pc)	| 015768
+	jsr	(BigFish_Spawn2801Distance,pc)	| 015768
 	nop	| 01576C
-	lea.l	(dat_01577E,pc),a0	| 01576E
+	lea.l	(BigFish_Spawn2801Table,pc),a0	| 01576E
 	nop	| 015772
 	add.w	d0,d0	| 015774
 	add.w	d0,d0	| 015776
 	movea.l	(a0,d0.w),a0	| 015778
 	jmp	(a0)	| 01577C
+| BigFish_Spawn2801Table [I] pointer table read by BigFish_Spawn2801Aim (code read 2026-12-22)
 | row [C]: longs (read in MAME by $015778)
-dat_01577E:
-	dc.l	loc_015796
-	dc.l	loc_0157A0
-	dc.l	loc_0157BE
-	dc.l	loc_015810
-	dc.l	loc_01585E
-	dc.l	loc_0158AC
-loc_015796:
+BigFish_Spawn2801Table:
+	dc.l	BigFish_Spawn280100Chain
+	dc.l	BigFish_Spawn280101Random
+	dc.l	BigFish_Spawn280102Random
+	dc.l	BigFish_Spawn280103Random
+	dc.l	BigFish_Spawn280104Random
+	dc.l	BigFish_Spawn280105Hit
+| BigFish_Spawn280100Chain [I] goes on with BigFish_ChooseMove; entry of BigFish_Spawn2801Table (code read 2026-12-22)
+BigFish_Spawn280100Chain:
 	move.b	#0x5,0xF9(a6)	| 015796
 	bra.w	BigFish_ChooseMove	| 01579C
-loc_0157A0:
+| BigFish_Spawn280101Random [I] goes on with BigFish_ChooseMove; random choice; entry of BigFish_Spawn2801Table (code read 2026-12-22)
+BigFish_Spawn280101Random:
 	moveq	#0x0,d0	| 0157A0
 	jsr	(Rand_Byte).w	| 0157A2
 	andi.b	#0x3,d0	| 0157A6
-	lea.l	(loc_0157BA,pc),a0	| 0157AA
+	lea.l	(BigFish_Spawn280101Values,pc),a0	| 0157AA
 	nop	| 0157AE
 	move.b	(a0,d0.w),0xF9(a6)	| 0157B0
 	bra.w	BigFish_ChooseMove	| 0157B6
-loc_0157BA:
+| BigFish_Spawn280101Values [I] values read by BigFish_Spawn280101Random (code read 2026-12-22)
+BigFish_Spawn280101Values:
 	dc.w	0x0606,0x0602	| 0157BA: addi.b #$2, d6
-loc_0157BE:
+| BigFish_Spawn280102Random [I] random choice; reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22)
+BigFish_Spawn280102Random:
 	move.b	#0x4,0xF9(a6)	| 0157BE
 	cmpi.w	#0x1,0x86(a6)	| 0157C4
 	beq.w	loc_0157FA	| 0157CA
-	lea.l	(dat_0157FE,pc),a0	| 0157CE
+	lea.l	(BigFish_Spawn280102Values,pc),a0	| 0157CE
 	nop	| 0157D2
 	moveq	#0x0,d0	| 0157D4
 	move.b	0xB6(a6),d0	| 0157D6
 	move.b	(a0,d0.w),0xF9(a6)	| 0157DA
 	bpl.w	BigFish_ChooseMove	| 0157E0
-	lea.l	(dat_015808,pc),a1	| 0157E4
+	lea.l	(BigFish_Spawn280102Values2,pc),a1	| 0157E4
 	nop	| 0157E8
 	moveq	#0x0,d0	| 0157EA
 	jsr	(Rand_Byte).w	| 0157EC
@@ -4230,23 +4446,26 @@ loc_0157BE:
 	move.b	(a1,d0.w),0xF9(a6)	| 0157F4
 loc_0157FA:
 	bra.w	BigFish_ChooseMove	| 0157FA
+| BigFish_Spawn280102Values [I] values read by BigFish_Spawn280102Random (code read 2026-12-22)
 | row [C]: bytes (read at $0157CE)
-dat_0157FE:
+BigFish_Spawn280102Values:
 	dc.b	0xFF,0x03,0x03,0x04,0xFF,0x04,0xFF,0xFF,0xFF,0xFF
+| BigFish_Spawn280102Values2 [I] values read by BigFish_Spawn280102Random (code read 2026-12-22)
 | row [C]: bytes (read at $0157E4)
-dat_015808:
+BigFish_Spawn280102Values2:
 	dc.b	0x01,0x01,0x01,0x01,0x01,0x02,0x02,0x03
-loc_015810:
+| BigFish_Spawn280103Random [I] random choice; reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22)
+BigFish_Spawn280103Random:
 	move.b	#0x2,0xF9(a6)	| 015810
 	cmpi.w	#0x1,0x86(a6)	| 015816
 	beq.w	loc_01584C	| 01581C
-	lea.l	(dat_015850,pc),a0	| 015820
+	lea.l	(BigFish_Spawn280103Values,pc),a0	| 015820
 	nop	| 015824
 	moveq	#0x0,d0	| 015826
 	move.b	0xB6(a6),d0	| 015828
 	move.b	(a0,d0.w),0xF9(a6)	| 01582C
 	bpl.w	BigFish_ChooseMove	| 015832
-	lea.l	(dat_01585A,pc),a1	| 015836
+	lea.l	(BigFish_Spawn280103Values2,pc),a1	| 015836
 	nop	| 01583A
 	moveq	#0x0,d0	| 01583C
 	jsr	(Rand_Byte).w	| 01583E
@@ -4254,23 +4473,26 @@ loc_015810:
 	move.b	(a1,d0.w),0xF9(a6)	| 015846
 loc_01584C:
 	bra.w	BigFish_ChooseMove	| 01584C
+| BigFish_Spawn280103Values [I] values read by BigFish_Spawn280103Random (code read 2026-12-22)
 | row [C]: bytes (read at $015820)
-dat_015850:
+BigFish_Spawn280103Values:
 	dc.b	0xFF,0x03,0x03,0x04,0xFF,0x04,0x03,0xFF,0xFF,0xFF
+| BigFish_Spawn280103Values2 [I] values read by BigFish_Spawn280103Random (code read 2026-12-22)
 | row [C]: bytes (read at $015836)
-dat_01585A:
+BigFish_Spawn280103Values2:
 	dc.b	0x01,0x01,0x01,0x02
-loc_01585E:
+| BigFish_Spawn280104Random [I] random choice; reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22)
+BigFish_Spawn280104Random:
 	move.b	#0x7,0xF9(a6)	| 01585E
 	cmpi.w	#0x1,0x86(a6)	| 015864
 	beq.w	loc_01589A	| 01586A
-	lea.l	(dat_01589E,pc),a0	| 01586E
+	lea.l	(BigFish_Spawn280104Values,pc),a0	| 01586E
 	nop	| 015872
 	moveq	#0x0,d0	| 015874
 	move.b	0xB6(a6),d0	| 015876
 	move.b	(a0,d0.w),0xF9(a6)	| 01587A
 	bpl.w	BigFish_ChooseMove	| 015880
-	lea.l	(dat_0158A8,pc),a1	| 015884
+	lea.l	(BigFish_Spawn280104Values2,pc),a1	| 015884
 	nop	| 015888
 	moveq	#0x0,d0	| 01588A
 	jsr	(Rand_Byte).w	| 01588C
@@ -4278,27 +4500,32 @@ loc_01585E:
 	move.b	(a1,d0.w),0xF9(a6)	| 015894
 loc_01589A:
 	bra.w	BigFish_ChooseMove	| 01589A
+| BigFish_Spawn280104Values [I] values read by BigFish_Spawn280104Random (code read 2026-12-22)
 | row [C]: bytes (read at $01586E)
-dat_01589E:
+BigFish_Spawn280104Values:
 	dc.b	0x05,0xFF,0xFF,0x07,0x03,0x05,0x08,0xFF,0xFF,0xFF
+| BigFish_Spawn280104Values2 [I] values read by BigFish_Spawn280104Random (code read 2026-12-22)
 | row [C]: bytes (read at $015884)
-dat_0158A8:
+BigFish_Spawn280104Values2:
 	dc.b	0x06,0x06,0x06,0x03
-loc_0158AC:
+| BigFish_Spawn280105Hit [I] reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22)
+BigFish_Spawn280105Hit:
 	move.b	#0x7,0xF9(a6)	| 0158AC
 	cmpi.w	#0x1,0x86(a6)	| 0158B2
 	beq.w	loc_0158CE	| 0158B8
-	lea.l	(dat_0158D2,pc),a0	| 0158BC
+	lea.l	(BigFish_Spawn280105Values,pc),a0	| 0158BC
 	nop	| 0158C0
 	moveq	#0x0,d0	| 0158C2
 	move.b	0xB6(a6),d0	| 0158C4
 	move.b	(a0,d0.w),0xF9(a6)	| 0158C8
 loc_0158CE:
 	bra.w	BigFish_ChooseMove	| 0158CE
+| BigFish_Spawn280105Values [I] values read by BigFish_Spawn280105Hit (code read 2026-12-22)
 | row [C]: bytes (read at $0158BC)
-dat_0158D2:
+BigFish_Spawn280105Values:
 	dc.b	0x07,0x06,0x08,0x06,0x08,0x07,0x01,0x06,0x08,0xFF
-sub_0158DC:
+| BigFish_Spawn2801Distance [I] picks by the target's distance ($70) and depth (code read 2026-12-22)
+BigFish_Spawn2801Distance:
 	movea.l	0x90(a6),a4	| 0158DC
 	jsr	(Obj_TargetInDepth).w	| 0158E0
 	tst.w	d0	| 0158E4
@@ -4334,21 +4561,26 @@ Obj_SwapPalettes_01593A:
 	ror.w	#0x8,d0	| 01593E
 	move.w	d0,0x20(a6)	| 015940
 	rts	| 015944
+| BigFish_UnusedColumnTest [I] flags the side of the screen it stands on; nothing reaches it (ROM searched) (code read 2026-12-22)
+BigFish_UnusedColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 015946
 	cmpi.w	#0x2,d1	| 01594A
 	beq.w	loc_015972	| 01594E
 	ori.b	#0x2,0xB7(a6)	| 015952
-	move.l	#loc_015960,0xA4(a6)	| 015958
-loc_015960:
+	move.l	#BigFish_UnusedColumnTestColumnTest,0xA4(a6)	| 015958
+| BigFish_UnusedColumnTestColumnTest [I] tests where it is on the screen; after BigFish_UnusedColumnTest (code read 2026-12-22)
+BigFish_UnusedColumnTestColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 015960
 	cmpi.w	#0x2,d1	| 015964
 	bne.w	loc_015972	| 015968
 	ori.b	#0x1,0xB7(a6)	| 01596C
 loc_015972:
 	rts	| 015972
-dat_015974:
-	dc.l	dat_015978
-dat_015978:
+| BigFish_DieTable [I] pointer table read by BigFish_Die (code read 2026-12-22)
+BigFish_DieTable:
+	dc.l	BigFish_DieValues
+| BigFish_DieValues [I] values read by BigFish_DieTable (code read 2026-12-22)
+BigFish_DieValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0B,0x00,0x00,0x00,0x00,0xFF,0xFF
 | SkullFace_Spawn29 [C] EnemySpawnTable entry 29, code $0E: red demon face in green flames that floats about the screen (forced spawn in area 1, MAME snapshots, 2026-12-21)
 SkullFace_Spawn29:
@@ -4363,30 +4595,32 @@ SkullFace_Spawn29:
 	move.w	#0x0,0xF6(a6)	| 0159BC
 	move.b	#0x0,0xF9(a6)	| 0159C2
 	move.b	#0x10,0xE4(a6)	| 0159C8
-	lea.l	(loc_015E42,pc),a0	| 0159CE
+	lea.l	(SkullFace_PartBlinkSound,pc),a0	| 0159CE
 	nop	| 0159D2
 	move.w	#0x3003,d0	| 0159D4
 	jsr	(Task_Spawn).l	| 0159D8
 	clr.w	0xB0(a1)	| 0159DE
 	move.l	a6,0x94(a1)	| 0159E2
-	lea.l	(dat_015A0E,pc),a0	| 0159E6
+	lea.l	(SkullFace_Spawn29Table,pc),a0	| 0159E6
 	nop	| 0159EA
 	moveq	#0x0,d0	| 0159EC
 	move.b	0xBA(a6),d0	| 0159EE
 	add.w	d0,d0	| 0159F2
 	add.w	d0,d0	| 0159F4
 	move.l	(a0,d0.w),0x40(a6)	| 0159F6
-	move.l	#loc_016490,(a6)	| 0159FC
-	bra.w	loc_016490	| 015A02
+	move.l	#SkullFace_Spawn29WaitWave,(a6)	| 0159FC
+	bra.w	SkullFace_Spawn29WaitWave	| 015A02
 | SkullFace_NextState [I] code $0E face (+$0C): Obj_NextState then jumps to the new state
 SkullFace_NextState:
 	jsr	(Obj_NextState).w	| 015A06
 	movea.l	(a6),a0	| 015A0A
 	jmp	(a0)	| 015A0C
-dat_015A0E:
+| SkullFace_Spawn29Table [I] pointer table read by SkullFace_Spawn29 (code read 2026-12-22)
+SkullFace_Spawn29Table:
 	dc.l	SkullFace_UnusedFixedScript
 	dc.l	SkullFace_AIPick
-loc_015A16:
+| SkullFace_ResumeSaved [I] goes on with the routine kept in +$40 (code read 2026-12-22)
+SkullFace_ResumeSaved:
 	move.l	0x40(a6),(a6)	| 015A16
 	movea.l	(a6),a0	| 015A1A
 	jmp	(a0)	| 015A1C
@@ -4406,13 +4640,13 @@ SkullFace_ChooseMove:
 | row [C]: longs (read in MAME by $015A2E)
 SkullFace_MoveScripts:
 	dc.l	SkullFace_UnusedFixedScript
-	dc.l	dat_015AB0
-	dc.l	dat_015ADC
-	dc.l	dat_015B08
-	dc.l	dat_015B34
-	dc.l	dat_015B60
-	dc.l	dat_015B8C
-	dc.l	dat_015BB8
+	dc.l	SkullFace_MoveTable
+	dc.l	SkullFace_MoveTable2
+	dc.l	SkullFace_MoveTable3
+	dc.l	SkullFace_MoveTable4
+	dc.l	SkullFace_MoveTable5
+	dc.l	SkullFace_MoveTable6
+	dc.l	SkullFace_MoveTable7
 | SkullFace_UnusedFixedScript [I] Obj_NextState script taken when the spawn record's +$BA is 0 (dat_015A0E entry 0); the only record of entry 29 ($044912) has +$BA = 1 and the ROM holds no other: nothing reaches it (ROM searched, 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015A84)
 SkullFace_UnusedFixedScript:
@@ -4423,74 +4657,89 @@ SkullFace_UnusedFixedScript:
 SkullFace_Script:
 	dc.l	SkullFace_UnusedFixedScript
 tbl_015A88:
-	dc.l	loc_016490
-	dc.l	loc_015A16
+	dc.l	SkullFace_Spawn29WaitWave
+	dc.l	SkullFace_ResumeSaved
+| SkullFace_MoveValues [I] values read by SkullFace_MoveTable (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015AB0)
-dat_015A90:
+SkullFace_MoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
+| SkullFace_MoveTable [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_015AB0:
-	dc.l	dat_015A90
+SkullFace_MoveTable:
+	dc.l	SkullFace_MoveValues
 	dc.l	SkullFace_Move1
-	dc.l	loc_015A16
+	dc.l	SkullFace_ResumeSaved
+| SkullFace_MoveValues2 [I] values read by SkullFace_MoveTable2 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015ADC)
-dat_015ABC:
+SkullFace_MoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
+| SkullFace_MoveTable2 [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_015ADC:
-	dc.l	dat_015ABC
+SkullFace_MoveTable2:
+	dc.l	SkullFace_MoveValues2
 	dc.l	SkullFace_Move2
-	dc.l	loc_015A16
+	dc.l	SkullFace_ResumeSaved
+| SkullFace_MoveValues3 [I] values read by SkullFace_MoveTable3 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015B08)
-dat_015AE8:
+SkullFace_MoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
+| SkullFace_MoveTable3 [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_015B08:
-	dc.l	dat_015AE8
+SkullFace_MoveTable3:
+	dc.l	SkullFace_MoveValues3
 	dc.l	SkullFace_Move3
-	dc.l	loc_015A16
+	dc.l	SkullFace_ResumeSaved
+| SkullFace_MoveValues4 [I] values read by SkullFace_MoveTable4 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015B34)
-dat_015B14:
+SkullFace_MoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
+| SkullFace_MoveTable4 [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_015B34:
-	dc.l	dat_015B14
+SkullFace_MoveTable4:
+	dc.l	SkullFace_MoveValues4
 	dc.l	SkullFace_Move4Breath
-	dc.l	loc_015A16
+	dc.l	SkullFace_ResumeSaved
+| SkullFace_MoveValues5 [I] values read by SkullFace_MoveTable5 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015B60)
-dat_015B40:
+SkullFace_MoveValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
+| SkullFace_MoveTable5 [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_015B60:
-	dc.l	dat_015B40
+SkullFace_MoveTable5:
+	dc.l	SkullFace_MoveValues5
 	dc.l	SkullFace_Move5Breath
-	dc.l	loc_015A16
+	dc.l	SkullFace_ResumeSaved
+| SkullFace_MoveValues6 [I] values read by SkullFace_MoveTable6 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015B8C)
-dat_015B6C:
+SkullFace_MoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
+| SkullFace_MoveTable6 [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_015B8C:
-	dc.l	dat_015B6C
+SkullFace_MoveTable6:
+	dc.l	SkullFace_MoveValues6
 | row [C]: longs (read in MAME by $004D52)
 dat_015B90:
 	dc.l	SkullFace_Move6
-	dc.l	loc_015A16
+	dc.l	SkullFace_ResumeSaved
+| SkullFace_MoveValues7 [I] values read by SkullFace_MoveTable7 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015BB8)
-dat_015B98:
+SkullFace_MoveValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
+| SkullFace_MoveTable7 [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_015BB8:
-	dc.l	dat_015B98
+SkullFace_MoveTable7:
+	dc.l	SkullFace_MoveValues7
 	dc.l	SkullFace_Move7
-	dc.l	loc_015A16
-loc_015BC4:
+	dc.l	SkullFace_ResumeSaved
+| SkullFace_PartBlinkNothing [I] returns at once; branched to from SkullFace_PartBlink (code read 2026-12-22)
+SkullFace_PartBlinkNothing:
 	rts	| 015BC4
 | SkullFace_FrameEnd [C] state; calls: frameend (ran in MAME: forced move 2/3/6/7, 2026-12-22)
 SkullFace_FrameEnd:
@@ -4503,7 +4752,8 @@ SkullFace_FrameEnd:
 	jsr	(Collide_AddToListB).w	| 015BE0
 	jsr	(Collide_AddToListA).w	| 015BE4
 	jmp	(DrawList_Add).w	| 015BE8
-loc_015BEC:
+| SkullFace_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+SkullFace_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 015BEC
 	jsr	(Obj_SetShrink).w	| 015BF0
 	jsr	(Anim_FrameOfAction).w	| 015BF4
@@ -4511,6 +4761,8 @@ loc_015BEC:
 	jsr	(Obj_UpdateScreenPos).w	| 015BFC
 	move.w	0x54(a6),0xA(a6)	| 015C00
 	jmp	(DrawList_Add).w	| 015C06
+| SkullFace_UnusedFrameHit [I] spare end of a frame with both collision lists; nothing reaches it (ROM searched) (code read 2026-12-22)
+SkullFace_UnusedFrameHit:
 	jsr	(Anim_SetAction).w	| 015C0A
 	jsr	(Obj_SetShrink).w	| 015C0E
 	jsr	(Anim_FrameOfAction).w	| 015C12
@@ -4519,6 +4771,8 @@ loc_015BEC:
 	jsr	(Collide_AddToListB).w	| 015C1E
 	jsr	(Collide_AddToListA).w	| 015C22
 	jmp	(DrawList_Add).w	| 015C26
+| SkullFace_UnusedFrame [I] spare end of a frame without collision; nothing reaches it (ROM searched) (code read 2026-12-22)
+SkullFace_UnusedFrame:
 	jsr	(Anim_SetAction).w	| 015C2A
 	jsr	(Obj_SetShrink).w	| 015C2E
 	jsr	(Anim_FrameOfAction).w	| 015C32
@@ -4540,7 +4794,7 @@ SkullFace_OnHit:
 | SkullFace_HitDamage [C] damaging hit (+$E8 bit 7): one hit less, cause 0/1 from +$E8 bit 6 (ran in MAME: forced hit, spawned from its record $044912, 2026-12-22)
 SkullFace_HitDamage:
 	tst.b	0xE8(a6)	| 015C7A
-	bpl.w	loc_016226	| 015C7E
+	bpl.w	SkullFace_HitDamageResume	| 015C7E
 	subq.w	#0x1,0x86(a6)	| 015C82
 	clr.w	0xB0(a6)	| 015C86
 	move.b	0xE8(a6),d0	| 015C8A
@@ -4556,8 +4810,8 @@ SkullFace_HitCause:
 | SkullFace_HitPick [C] in the air (+$24 non-zero): routine from dat_0161DC by cause; on the ground: loc_015D8C (ran in MAME: forced hit, spawned from its record $044912, 2026-12-22)
 SkullFace_HitPick:
 	tst.l	0x24(a6)	| 015CB0
-	beq.w	loc_015D8C	| 015CB4
-	lea.l	(dat_0161DC,pc),a0	| 015CB8
+	beq.w	SkullFace_HitPickDispatch	| 015CB4
+	lea.l	(SkullFace_HitPickTable,pc),a0	| 015CB8
 	nop	| 015CBC
 	move.w	0xB0(a6),d0	| 015CBE
 	add.w	d0,d0	| 015CC2
@@ -4566,109 +4820,130 @@ SkullFace_HitPick:
 	jmp	(a0)	| 015CCA
 | SkullFace_HitStop [C] blinks while the attacker's +$7B is negative, then back to +$A4 (ran in MAME: forced hit, spawned from its record $044912, 2026-12-22)
 SkullFace_HitStop:
-	move.l	#loc_015CD2,(a6)	| 015CCC
-loc_015CD2:
+	move.l	#SkullFace_HitStopBlink,(a6)	| 015CCC
+| SkullFace_HitStopBlink [I] waits until the attacker is done with its hit; blinks; after SkullFace_HitStop (code read 2026-12-22)
+SkullFace_HitStopBlink:
 	movea.l	0xA8(a6),a0	| 015CD2
 	tst.b	0x7B(a0)	| 015CD6
 	bpl.w	loc_015CE8	| 015CDA
 	eori.b	#0x1,0x20(a6)	| 015CDE
-	bra.w	loc_015BEC	| 015CE4
+	bra.w	SkullFace_FrameNoCollide	| 015CE4
 loc_015CE8:
 	movea.l	0xA4(a6),a0	| 015CE8
 	jmp	(a0)	| 015CEC
-loc_015CEE:
+| SkullFace_HitPick00Chain [I] goes on with SkullFace_HitStop; sub-action $7; entry of SkullFace_HitPickTable (code read 2026-12-22)
+SkullFace_HitPick00Chain:
 	move.w	#0x7,0x74(a6)	| 015CEE
-	move.l	#loc_015CFE,0xA4(a6)	| 015CF4
+	move.l	#SkullFace_HitPick00Chain2,0xA4(a6)	| 015CF4
 	bra.b	SkullFace_HitStop	| 015CFC
-loc_015CFE:
+| SkullFace_HitPick00Chain2 [I] starts another routine and gives it the one to run next; after SkullFace_HitPick00Chain (code read 2026-12-22)
+SkullFace_HitPick00Chain2:
 	move.w	#0x3C,0xB0(a6)	| 015CFE
-	move.l	#loc_015D16,0xA4(a6)	| 015D04
-	move.l	#loc_016476,(a6)	| 015D0C
-	bra.w	loc_016476	| 015D12
-loc_015D16:
+	move.l	#SkullFace_HitPick00Hit,0xA4(a6)	| 015D04
+	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 015D0C
+	bra.w	SkullFace_HitPick00BlinkWait	| 015D12
+| SkullFace_HitPick00Hit [I] reads or changes the hits left (+$86); after SkullFace_HitPick00Chain2 (code read 2026-12-22)
+SkullFace_HitPick00Hit:
 	tst.w	0x86(a6)	| 015D16
-	bne.w	loc_0161F4	| 015D1A
-	bra.w	loc_015ED8	| 015D1E
-loc_015D22:
+	bne.w	SkullFace_HitPick00Resume	| 015D1A
+	bra.w	SkullFace_HitPick00SetSpeed	| 015D1E
+| SkullFace_HitPick01Chain [I] goes on with SkullFace_HitStop; sub-action $8; entry of SkullFace_HitPickTable (code read 2026-12-22)
+SkullFace_HitPick01Chain:
 	move.w	#0x8,0x74(a6)	| 015D22
-	move.l	#loc_015D32,0xA4(a6)	| 015D28
+	move.l	#SkullFace_HitPick01Chain2,0xA4(a6)	| 015D28
 	bra.b	SkullFace_HitStop	| 015D30
-loc_015D32:
+| SkullFace_HitPick01Chain2 [I] starts another routine and gives it the one to run next; after SkullFace_HitPick01Chain (code read 2026-12-22)
+SkullFace_HitPick01Chain2:
 	move.w	#0x3C,0xB0(a6)	| 015D32
-	move.l	#loc_015D4A,0xA4(a6)	| 015D38
-	move.l	#loc_016476,(a6)	| 015D40
-	bra.w	loc_016476	| 015D46
-loc_015D4A:
+	move.l	#SkullFace_HitPick01Hit,0xA4(a6)	| 015D38
+	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 015D40
+	bra.w	SkullFace_HitPick00BlinkWait	| 015D46
+| SkullFace_HitPick01Hit [I] reads or changes the hits left (+$86); after SkullFace_HitPick01Chain2 (code read 2026-12-22)
+SkullFace_HitPick01Hit:
 	tst.w	0x86(a6)	| 015D4A
-	bne.w	loc_0161F4	| 015D4E
-	bra.w	loc_015ED8	| 015D52
-loc_015D56:
+	bne.w	SkullFace_HitPick00Resume	| 015D4E
+	bra.w	SkullFace_HitPick00SetSpeed	| 015D52
+| SkullFace_HitPick02Chain [I] goes on with SkullFace_HitStop; sub-action $7; entry of SkullFace_HitPickTable (code read 2026-12-22)
+SkullFace_HitPick02Chain:
 	move.w	#0x7,0x74(a6)	| 015D56
-	move.l	#loc_015D68,0xA4(a6)	| 015D5C
+	move.l	#SkullFace_HitPick02Chain2,0xA4(a6)	| 015D5C
 	bra.w	SkullFace_HitStop	| 015D64
-loc_015D68:
+| SkullFace_HitPick02Chain2 [I] starts another routine and gives it the one to run next; after SkullFace_HitPick02Chain (code read 2026-12-22)
+SkullFace_HitPick02Chain2:
 	move.w	#0x3C,0xB0(a6)	| 015D68
-	move.l	#loc_015D80,0xA4(a6)	| 015D6E
-	move.l	#loc_016476,(a6)	| 015D76
-	bra.w	loc_016476	| 015D7C
-loc_015D80:
+	move.l	#SkullFace_HitPick02Hit,0xA4(a6)	| 015D6E
+	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 015D76
+	bra.w	SkullFace_HitPick00BlinkWait	| 015D7C
+| SkullFace_HitPick02Hit [I] reads or changes the hits left (+$86); after SkullFace_HitPick02Chain2 (code read 2026-12-22)
+SkullFace_HitPick02Hit:
 	tst.w	0x86(a6)	| 015D80
-	bne.w	loc_0161F4	| 015D84
-	bra.w	loc_015ED8	| 015D88
-loc_015D8C:
-	lea.l	(dat_0161E8,pc),a0	| 015D8C
+	bne.w	SkullFace_HitPick00Resume	| 015D84
+	bra.w	SkullFace_HitPick00SetSpeed	| 015D88
+| SkullFace_HitPickDispatch [I] jumps through a table by +$B0; branched to from SkullFace_HitPick (code read 2026-12-22)
+SkullFace_HitPickDispatch:
+	lea.l	(SkullFace_HitPickTable2,pc),a0	| 015D8C
 	nop	| 015D90
 	move.w	0xB0(a6),d0	| 015D92
 	add.w	d0,d0	| 015D96
 	add.w	d0,d0	| 015D98
 	movea.l	(a0,d0.w),a0	| 015D9A
 	jmp	(a0)	| 015D9E
-loc_015DA0:
+| SkullFace_HitPick00Chain3 [I] goes on with SkullFace_HitStop; sub-action $7; entry of SkullFace_HitPickTable2 (code read 2026-12-22)
+SkullFace_HitPick00Chain3:
 	move.w	#0x7,0x74(a6)	| 015DA0
-	move.l	#loc_015DB2,0xA4(a6)	| 015DA6
+	move.l	#SkullFace_HitPick00Chain4,0xA4(a6)	| 015DA6
 	bra.w	SkullFace_HitStop	| 015DAE
-loc_015DB2:
+| SkullFace_HitPick00Chain4 [I] starts another routine and gives it the one to run next; after SkullFace_HitPick00Chain3 (code read 2026-12-22)
+SkullFace_HitPick00Chain4:
 	move.w	#0x3C,0xB0(a6)	| 015DB2
-	move.l	#loc_015DCA,0xA4(a6)	| 015DB8
-	move.l	#loc_016476,(a6)	| 015DC0
-	bra.w	loc_016476	| 015DC6
-loc_015DCA:
+	move.l	#SkullFace_HitPick00Hit2,0xA4(a6)	| 015DB8
+	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 015DC0
+	bra.w	SkullFace_HitPick00BlinkWait	| 015DC6
+| SkullFace_HitPick00Hit2 [I] reads or changes the hits left (+$86); after SkullFace_HitPick00Chain4 (code read 2026-12-22)
+SkullFace_HitPick00Hit2:
 	tst.w	0x86(a6)	| 015DCA
-	bne.w	loc_0161F4	| 015DCE
-	bra.w	loc_015ED8	| 015DD2
-loc_015DD6:
+	bne.w	SkullFace_HitPick00Resume	| 015DCE
+	bra.w	SkullFace_HitPick00SetSpeed	| 015DD2
+| SkullFace_HitPick01Chain3 [I] goes on with SkullFace_HitStop; sub-action $8; entry of SkullFace_HitPickTable2 (code read 2026-12-22)
+SkullFace_HitPick01Chain3:
 	move.w	#0x8,0x74(a6)	| 015DD6
-	move.l	#loc_015DE8,0xA4(a6)	| 015DDC
+	move.l	#SkullFace_HitPick01Chain4,0xA4(a6)	| 015DDC
 	bra.w	SkullFace_HitStop	| 015DE4
-loc_015DE8:
+| SkullFace_HitPick01Chain4 [I] starts another routine and gives it the one to run next; after SkullFace_HitPick01Chain3 (code read 2026-12-22)
+SkullFace_HitPick01Chain4:
 	move.w	#0x3C,0xB0(a6)	| 015DE8
-	move.l	#loc_015E00,0xA4(a6)	| 015DEE
-	move.l	#loc_016476,(a6)	| 015DF6
-	bra.w	loc_016476	| 015DFC
-loc_015E00:
+	move.l	#SkullFace_HitPick01Hit2,0xA4(a6)	| 015DEE
+	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 015DF6
+	bra.w	SkullFace_HitPick00BlinkWait	| 015DFC
+| SkullFace_HitPick01Hit2 [I] reads or changes the hits left (+$86); after SkullFace_HitPick01Chain4 (code read 2026-12-22)
+SkullFace_HitPick01Hit2:
 	tst.w	0x86(a6)	| 015E00
-	bne.w	loc_0161F4	| 015E04
-	bra.w	loc_015ED8	| 015E08
-loc_015E0C:
+	bne.w	SkullFace_HitPick00Resume	| 015E04
+	bra.w	SkullFace_HitPick00SetSpeed	| 015E08
+| SkullFace_HitPick02Chain3 [I] goes on with SkullFace_HitStop; sub-action $7; entry of SkullFace_HitPickTable2 (code read 2026-12-22)
+SkullFace_HitPick02Chain3:
 	move.w	#0x7,0x74(a6)	| 015E0C
-	move.l	#loc_015E1E,0xA4(a6)	| 015E12
+	move.l	#SkullFace_HitPick02Chain4,0xA4(a6)	| 015E12
 	bra.w	SkullFace_HitStop	| 015E1A
-loc_015E1E:
+| SkullFace_HitPick02Chain4 [I] starts another routine and gives it the one to run next; after SkullFace_HitPick02Chain3 (code read 2026-12-22)
+SkullFace_HitPick02Chain4:
 	move.w	#0x3C,0xB0(a6)	| 015E1E
-	move.l	#loc_015E36,0xA4(a6)	| 015E24
-	move.l	#loc_016476,(a6)	| 015E2C
-	bra.w	loc_016476	| 015E32
-loc_015E36:
+	move.l	#SkullFace_HitPick02Hit2,0xA4(a6)	| 015E24
+	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 015E2C
+	bra.w	SkullFace_HitPick00BlinkWait	| 015E32
+| SkullFace_HitPick02Hit2 [I] reads or changes the hits left (+$86); after SkullFace_HitPick02Chain4 (code read 2026-12-22)
+SkullFace_HitPick02Hit2:
 	tst.w	0x86(a6)	| 015E36
-	bne.w	loc_0161F4	| 015E3A
-	bra.w	loc_015ED8	| 015E3E
-loc_015E42:
+	bne.w	SkullFace_HitPick00Resume	| 015E3A
+	bra.w	SkullFace_HitPick00SetSpeed	| 015E3E
+| SkullFace_PartBlinkSound [I] sound $18D0; after SkullFace_PartBlink (code read 2026-12-22)
+SkullFace_PartBlinkSound:
 	movea.l	0x94(a6),a0	| 015E42
 	tst.w	0x86(a0)	| 015E46
 	beq.w	SkullFace_PartEnd	| 015E4A
 	movea.l	0x94(a6),a0	| 015E4E
 	tst.b	0xE8(a0)	| 015E52
-	bpl.w	loc_015BC4	| 015E56
+	bpl.w	SkullFace_PartBlinkNothing	| 015E56
 	move.w	#0x18D0,d0	| 015E5A
 	jsr	(Sound_Queue).w	| 015E5E
 	move.w	#0x7,0xB2(a6)	| 015E62
@@ -4679,27 +4954,28 @@ SkullFace_PartBlink:
 	tst.w	0x86(a0)	| 015E72
 	beq.w	SkullFace_PartEnd	| 015E76
 	subq.w	#0x1,0xB2(a6)	| 015E7A
-	bne.w	loc_015BC4	| 015E7E
+	bne.w	SkullFace_PartBlinkNothing	| 015E7E
 	eori.w	#0x1,0xB0(a6)	| 015E82
-	jsr	(sub_015EC0,pc)	| 015E88
+	jsr	(SkullFace_PartBlinkPalette,pc)	| 015E88
 	nop	| 015E8C
 	move.w	#0x7,0xB2(a6)	| 015E8E
 	movea.l	0x94(a6),a0	| 015E94
 	tst.b	0xE8(a0)	| 015E98
-	bmi.w	loc_015BC4	| 015E9C
+	bmi.w	SkullFace_PartBlinkNothing	| 015E9C
 	clr.w	0xB0(a6)	| 015EA0
-	jsr	(sub_015EC0,pc)	| 015EA4
+	jsr	(SkullFace_PartBlinkPalette,pc)	| 015EA4
 	nop	| 015EA8
-	move.l	#loc_015E42,(a6)	| 015EAA
-	bra.b	loc_015E42	| 015EB0
+	move.l	#SkullFace_PartBlinkSound,(a6)	| 015EAA
+	bra.b	SkullFace_PartBlinkSound	| 015EB0
 | SkullFace_PartEnd [C] that task: Task_Kill once the face has no hits left (ran in MAME: forced hit, spawned from its record $044912, 2026-12-22)
 SkullFace_PartEnd:
 	clr.w	0xB0(a6)	| 015EB2
-	jsr	(sub_015EC0,pc)	| 015EB6
+	jsr	(SkullFace_PartBlinkPalette,pc)	| 015EB6
 	nop	| 015EBA
 	jmp	(Task_Kill).w	| 015EBC
-sub_015EC0:
-	lea.l	(dat_017574,pc),a0	| 015EC0
+| SkullFace_PartBlinkPalette [I] loads a palette; called by SkullFace_PartBlink (code read 2026-12-22)
+SkullFace_PartBlinkPalette:
+	lea.l	(SkullFace_PartBlinkTable,pc),a0	| 015EC0
 	nop	| 015EC4
 	move.w	0xB0(a6),d0	| 015EC6
 	add.w	d0,d0	| 015ECA
@@ -4707,18 +4983,20 @@ sub_015EC0:
 	movea.l	(a0,d0.w),a0	| 015ECE
 	jsr	(Palette_CopyRaw).w	| 015ED2
 	rts	| 015ED6
-loc_015ED8:
+| SkullFace_HitPick00SetSpeed [I] sets its speed; branched to from SkullFace_HitPick00Hit (code read 2026-12-22)
+SkullFace_HitPick00SetSpeed:
 	ori.b	#0x80,0xB7(a6)	| 015ED8
 	movea.l	0x98(a6),a0	| 015EDE
-	move.l	#loc_015F44,(a0)	| 015EE2
+	move.l	#SkullFace_HitPick00Sound,(a0)	| 015EE2
 	andi.b	#0xBF,0xB7(a6)	| 015EE8
 	move.l	#0xFFFF0000,0x5C(a6)	| 015EEE
 	btst.b	#0x0,0x22(a6)	| 015EF6
 	beq.w	loc_015F04	| 015EFC
 	neg.l	0x5C(a6)	| 015F00
 loc_015F04:
-	move.l	#loc_015F0A,(a6)	| 015F04
-loc_015F0A:
+	move.l	#SkullFace_HitPick00Move,(a6)	| 015F04
+| SkullFace_HitPick00Move [I] sets its speed; tests where it is on the screen; moves with its speed; after SkullFace_HitPick00SetSpeed (code read 2026-12-22)
+SkullFace_HitPick00Move:
 	move.l	0x5C(a6),d0	| 015F0A
 	add.l	d0,0x50(a6)	| 015F0E
 	jsr	(Obj_UpdateScreenPos).w	| 015F12
@@ -4727,55 +5005,61 @@ loc_015F0A:
 	move.w	#0x200,d2	| 015F1C
 	jsr	(Range_Above).l	| 015F20
 	tst.w	d0	| 015F26
-	beq.w	loc_015BEC	| 015F28
-	move.l	#loc_015F32,(a6)	| 015F2C
-loc_015F32:
+	beq.w	SkullFace_FrameNoCollide	| 015F28
+	move.l	#SkullFace_HitPick00End,(a6)	| 015F2C
+| SkullFace_HitPick00End [I] ends the object; after SkullFace_HitPick00Move (code read 2026-12-22)
+SkullFace_HitPick00End:
 	btst.b	#0x6,0xB7(a6)	| 015F32
-	beq.w	loc_015BC4	| 015F38
+	beq.w	SkullFace_PartBlinkNothing	| 015F38
 	jsr	(Obj_ReleaseScrollLock).w	| 015F3C
 	jmp	(Task_Kill).w	| 015F40
-loc_015F44:
+| SkullFace_HitPick00Sound [I] sound $18BA, $18BB; after SkullFace_HitPick00SetSpeed (code read 2026-12-22)
+SkullFace_HitPick00Sound:
 	move.w	#0x18BA,d0	| 015F44
 	jsr	(Sound_Queue).w	| 015F48
 	move.w	#0x18BB,d0	| 015F4C
 	jsr	(Sound_Queue).w	| 015F50
 	movea.l	0x98(a6),a0	| 015F54
-	move.l	#loc_0161A0,(a0)	| 015F58
-	jsr	(sub_016016,pc)	| 015F5E
+	move.l	#SkullFace_HitPick00SetSpeed2,(a0)	| 015F58
+	jsr	(SkullFace_HitPick00Random,pc)	| 015F5E
 	nop	| 015F62
 	andi.b	#0xDF,0xB7(a6)	| 015F64
 	move.w	#0x78,0xB0(a6)	| 015F6A
-	move.l	#loc_015F76,(a6)	| 015F70
-loc_015F76:
+	move.l	#SkullFace_HitPick00Wait,(a6)	| 015F70
+| SkullFace_HitPick00Wait [I] waits +$B0 frames; after SkullFace_HitPick00Sound (code read 2026-12-22)
+SkullFace_HitPick00Wait:
 	subq.w	#0x1,0xB0(a6)	| 015F76
-	bpl.w	loc_015BEC	| 015F7A
+	bpl.w	SkullFace_FrameNoCollide	| 015F7A
 	move.w	#0x0,0xB0(a6)	| 015F7E
-	move.l	#loc_015F8A,(a6)	| 015F84
-loc_015F8A:
+	move.l	#SkullFace_HitPick00Wait2,(a6)	| 015F84
+| SkullFace_HitPick00Wait2 [I] waits +$B0 frames; after SkullFace_HitPick00Wait (code read 2026-12-22)
+SkullFace_HitPick00Wait2:
 	subq.w	#0x1,0xB0(a6)	| 015F8A
 	bpl.w	loc_015F9E	| 015F8E
-	jsr	(sub_015FDC,pc)	| 015F92
+	jsr	(SkullFace_HitPick00Spawn,pc)	| 015F92
 	nop	| 015F96
 	move.w	#0x3C,0xB0(a6)	| 015F98
 loc_015F9E:
 	subi.l	#0x8000,0x24(a6)	| 015F9E
 	cmpi.w	#0xFF60,0x24(a6)	| 015FA6
-	bgt.w	loc_015BEC	| 015FAC
+	bgt.w	SkullFace_FrameNoCollide	| 015FAC
 	ori.b	#0x20,0xB7(a6)	| 015FB0
-	move.l	#loc_015FC0,(a6)	| 015FB6
-	bra.w	loc_015BC4	| 015FBC
-loc_015FC0:
+	move.l	#SkullFace_HitPick00End2,(a6)	| 015FB6
+	bra.w	SkullFace_PartBlinkNothing	| 015FBC
+| SkullFace_HitPick00End2 [I] ends the object; after SkullFace_HitPick00Wait2 (code read 2026-12-22)
+SkullFace_HitPick00End2:
 	movea.l	0x98(a6),a0	| 015FC0
 	btst.b	#0x6,0xB7(a0)	| 015FC4
-	beq.w	loc_015BC4	| 015FCA
+	beq.w	SkullFace_PartBlinkNothing	| 015FCA
 	movea.l	0x94(a6),a0	| 015FCE
 	ori.b	#0x40,0xB7(a0)	| 015FD2
 	jmp	(Task_Kill).w	| 015FD8
-sub_015FDC:
+| SkullFace_HitPick00Spawn [I] spawns Effect_RiseFade; called by SkullFace_HitPick00Wait2 (code read 2026-12-22)
+SkullFace_HitPick00Spawn:
 	lea.l	(Effect_RiseFade).l,a0	| 015FDC
 	move.w	#0x3040,d0	| 015FE2
 	jsr	(Task_Spawn).l	| 015FE6
-	lea.l	(dat_017600,pc),a0	| 015FEC
+	lea.l	(SkullFace_Spawn29Table2,pc),a0	| 015FEC
 	nop	| 015FF0
 	move.w	#0x5,d0	| 015FF2
 	jsr	(Obj_SetFromTable).l	| 015FF6
@@ -4784,8 +5068,9 @@ sub_015FDC:
 	move.b	#0x1,0x1E(a1)	| 01600A
 	move.l	a6,0x94(a1)	| 016010
 	rts	| 016014
-sub_016016:
-	lea.l	(dat_0160D8,pc),a3	| 016016
+| SkullFace_HitPick00Random [I] random choice; spawns an object; called by SkullFace_HitPick00Sound (code read 2026-12-22)
+SkullFace_HitPick00Random:
+	lea.l	(SkullFace_HitPick00Values,pc),a3	| 016016
 	nop	| 01601A
 	moveq	#0x3,d1	| 01601C
 	moveq	#0x0,d0	| 01601E
@@ -4793,11 +5078,11 @@ sub_016016:
 	andi.b	#0x3,d0	| 016024
 	move.w	d0,d3	| 016028
 loc_01602A:
-	lea.l	(loc_0160EC,pc),a0	| 01602A
+	lea.l	(SkullFace_HitPick00Wait3,pc),a0	| 01602A
 	nop	| 01602E
 	move.w	#0x3030,d0	| 016030
 	jsr	(Task_Spawn).l	| 016034
-	lea.l	(dat_017600,pc),a0	| 01603A
+	lea.l	(SkullFace_Spawn29Table2,pc),a0	| 01603A
 	nop	| 01603E
 	move.w	#0x4,d0	| 016040
 	jsr	(Obj_SetFromTable).l	| 016044
@@ -4822,33 +5107,37 @@ loc_01602A:
 	beq.w	loc_0160AC	| 0160A2
 	subi.w	#0x40,0x5C(a1)	| 0160A6
 loc_0160AC:
-	lea.l	(dat_0160E8,pc),a0	| 0160AC
+	lea.l	(SkullFace_HitPick00Values2,pc),a0	| 0160AC
 	move.b	(a0,d3.w),0xB1(a1)	| 0160B0
 	subq.w	#0x1,d3	| 0160B6
 	bpl.w	loc_0160BE	| 0160B8
 	moveq	#0x3,d3	| 0160BC
 loc_0160BE:
 	dbra	d1,loc_01602A	| 0160BE
-	lea.l	(loc_01614E,pc),a0	| 0160C2
+	lea.l	(SkullFace_HitPick00Random2,pc),a0	| 0160C2
 	nop	| 0160C6
 	move.w	#0x3035,d0	| 0160C8
 	jsr	(Task_Spawn).l	| 0160CC
 	move.l	a6,0x94(a1)	| 0160D2
 	rts	| 0160D6
+| SkullFace_HitPick00Values [I] values read by SkullFace_HitPick00Random (code read 2026-12-22)
 | row [C]: words (read in MAME by $016080)
-dat_0160D8:
+SkullFace_HitPick00Values:
 	dc.w	0xFFF4,0x0046,0x0010,0x006D,0x0006,0x0039,0xFFEF,0x0073
+| SkullFace_HitPick00Values2 [I] values read by SkullFace_HitPick00Random (code read 2026-12-22)
 | row [C]: bytes (read at $0160AC)
-dat_0160E8:
+SkullFace_HitPick00Values2:
 	dc.b	0x00,0x0F,0x1E,0x2D
-loc_0160EC:
+| SkullFace_HitPick00Wait3 [I] waits +$B0 frames; after SkullFace_HitPick00Random (code read 2026-12-22)
+SkullFace_HitPick00Wait3:
 	subq.w	#0x1,0xB0(a6)	| 0160EC
-	bpl.w	loc_015BC4	| 0160F0
+	bpl.w	SkullFace_PartBlinkNothing	| 0160F0
 	move.w	#0x3C,0xB0(a6)	| 0160F4
-	move.l	#loc_01610A,(a6)	| 0160FA
+	move.l	#SkullFace_HitPick00Wait4,(a6)	| 0160FA
 	clr.b	0x71(a6)	| 016100
 	andi.b	#0x7F,0x79(a6)	| 016104
-loc_01610A:
+| SkullFace_HitPick00Wait4 [I] sets its speed; ends the object; waits +$B0 frames; until its animation ends; moves with its speed; after SkullFace_HitPick00Wait3 (code read 2026-12-22)
+SkullFace_HitPick00Wait4:
 	movea.l	0x94(a6),a0	| 01610A
 	btst.b	#0x5,0xB7(a0)	| 01610E
 	bne.w	loc_016148	| 016114
@@ -4860,12 +5149,13 @@ loc_01610A:
 	add.l	d1,0x24(a6)	| 016130
 	subq.w	#0x1,0xB0(a6)	| 016134
 	tst.b	0x79(a6)	| 016138
-	bpl.w	loc_015BEC	| 01613C
-	move.l	#loc_0160EC,(a6)	| 016140
-	bra.b	loc_0160EC	| 016146
+	bpl.w	SkullFace_FrameNoCollide	| 01613C
+	move.l	#SkullFace_HitPick00Wait3,(a6)	| 016140
+	bra.b	SkullFace_HitPick00Wait3	| 016146
 loc_016148:
 	jmp	(Task_Kill).l	| 016148
-loc_01614E:
+| SkullFace_HitPick00Random2 [I] random choice; after SkullFace_HitPick00Random (code read 2026-12-22)
+SkullFace_HitPick00Random2:
 	movea.l	0x94(a6),a0	| 01614E
 	btst.b	#0x5,0xB7(a0)	| 016152
 	bne.w	loc_01619C	| 016158
@@ -4873,44 +5163,50 @@ loc_01614E:
 	jsr	(Rand_Byte).w	| 01615E
 	andi.b	#0x1F,d0	| 016162
 	move.w	d0,0xB0(a6)	| 016166
-	move.l	#loc_016170,(a6)	| 01616A
-loc_016170:
+	move.l	#SkullFace_HitPick00Wait5,(a6)	| 01616A
+| SkullFace_HitPick00Wait5 [I] random choice; sound $52; ends the object; waits +$B0 frames; after SkullFace_HitPick00Random2 (code read 2026-12-22)
+SkullFace_HitPick00Wait5:
 	movea.l	0x94(a6),a0	| 016170
 	btst.b	#0x5,0xB7(a0)	| 016174
 	bne.w	loc_01619C	| 01617A
 	subq.w	#0x1,0xB0(a6)	| 01617E
-	bpl.w	loc_015BC4	| 016182
+	bpl.w	SkullFace_PartBlinkNothing	| 016182
 	jsr	(Rand_Byte).w	| 016186
 	add.w	(CAMERA_X-A5_BASE,a5),d0	| 01618A
 	move.w	d0,0x50(a6)	| 01618E
 	move.w	#0x52,d0	| 016192
 	jsr	(Sound_PlayPanned).w	| 016196
-	bra.b	loc_01614E	| 01619A
+	bra.b	SkullFace_HitPick00Random2	| 01619A
 loc_01619C:
 	jmp	(Task_Kill).w	| 01619C
-loc_0161A0:
+| SkullFace_HitPick00SetSpeed2 [I] sets its speed; sub-action $9; after SkullFace_HitPick00Sound (code read 2026-12-22)
+SkullFace_HitPick00SetSpeed2:
 	andi.b	#0xBF,0xB7(a6)	| 0161A0
 	move.w	#0x9,0x74(a6)	| 0161A6
 	move.b	#0x1,0x1E(a6)	| 0161AC
 	move.l	#0x10000,0x64(a6)	| 0161B2
-	move.l	#loc_0161C0,(a6)	| 0161BA
-loc_0161C0:
+	move.l	#SkullFace_HitPick00Fall,(a6)	| 0161BA
+| SkullFace_HitPick00Fall [I] moves up and down with gravity; ends the object; after SkullFace_HitPick00SetSpeed2 (code read 2026-12-22)
+SkullFace_HitPick00Fall:
 	move.l	0x64(a6),d0	| 0161C0
 	sub.l	d0,0x24(a6)	| 0161C4
 	cmpi.w	#0xFF80,0x24(a6)	| 0161C8
-	bgt.w	loc_015BEC	| 0161CE
+	bgt.w	SkullFace_FrameNoCollide	| 0161CE
 	ori.b	#0x40,0xB7(a6)	| 0161D2
 	jmp	(Task_Kill).w	| 0161D8
+| SkullFace_HitPickTable [I] pointer table read by SkullFace_HitPick (code read 2026-12-22)
 | row [C]: longs (read in MAME by $015CC6)
-dat_0161DC:
-	dc.l	loc_015CEE
-	dc.l	loc_015D22
-	dc.l	loc_015D56
-dat_0161E8:
-	dc.l	loc_015DA0
-	dc.l	loc_015DD6
-	dc.l	loc_015E0C
-loc_0161F4:
+SkullFace_HitPickTable:
+	dc.l	SkullFace_HitPick00Chain
+	dc.l	SkullFace_HitPick01Chain
+	dc.l	SkullFace_HitPick02Chain
+| SkullFace_HitPickTable2 [I] pointer table read by SkullFace_HitPickDispatch (code read 2026-12-22)
+SkullFace_HitPickTable2:
+	dc.l	SkullFace_HitPick00Chain3
+	dc.l	SkullFace_HitPick01Chain3
+	dc.l	SkullFace_HitPick02Chain3
+| SkullFace_HitPick00Resume [I] goes on with the saved routine; sets or uses its hit routine; branched to from SkullFace_HitPick00Hit (code read 2026-12-22)
+SkullFace_HitPick00Resume:
 	move.w	0x46(a6),0xB0(a6)	| 0161F4
 	move.l	0x48(a6),0xA4(a6)	| 0161FA
 	move.b	0x4C(a6),0x75(a6)	| 016200
@@ -4921,13 +5217,15 @@ loc_0161F4:
 	move.l	#SkullFace_OnHit,0xEA(a6)	| 01621A
 	movea.l	(a6),a0	| 016222
 	jmp	(a0)	| 016224
-loc_016226:
+| SkullFace_HitDamageResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from SkullFace_HitDamage (code read 2026-12-22)
+SkullFace_HitDamageResume:
 	clr.b	0xE8(a6)	| 016226
 	move.l	0xEA(a6),(a6)	| 01622A
 	move.l	#SkullFace_OnHit,0xEA(a6)	| 01622E
 	movea.l	(a6),a0	| 016236
 	jmp	(a0)	| 016238
-loc_01623A:
+| SkullFace_Move4BreathAct6Spawn [I] goes on with the saved routine; sets its speed; spawns an object; sets or uses its hit routine; sub-action $F; after SkullFace_Move4BreathAct6Move (code read 2026-12-22)
+SkullFace_Move4BreathAct6Spawn:
 	btst.b	#0x5,0xE8(a6)	| 01623A
 	bne.w	loc_016258	| 016240
 	tst.b	0xE8(a6)	| 016244
@@ -4936,11 +5234,11 @@ loc_01623A:
 	andi.w	#0x40,d0	| 016250
 	beq.w	loc_0162F4	| 016254
 loc_016258:
-	lea.l	(loc_016316,pc),a0	| 016258
+	lea.l	(SkullFace_Move4BreathAct6Fall2,pc),a0	| 016258
 	nop	| 01625C
 	move.w	#0x3035,d0	| 01625E
 	jsr	(Task_Spawn).l	| 016262
-	lea.l	(dat_017600,pc),a0	| 016268
+	lea.l	(SkullFace_Spawn29Table2,pc),a0	| 016268
 	nop	| 01626C
 	move.w	#0x6,d0	| 01626E
 	jsr	(Obj_SetFromTable).l	| 016272
@@ -4964,18 +5262,19 @@ loc_0162BE:
 	move.l	a6,0x94(a1)	| 0162D8
 	move.w	#0xF,0x74(a6)	| 0162DC
 	move.l	#0x10000,0x60(a6)	| 0162E2
-	move.l	#loc_016316,(a6)	| 0162EA
-	bra.w	loc_016316	| 0162F0
+	move.l	#SkullFace_Move4BreathAct6Fall2,(a6)	| 0162EA
+	bra.w	SkullFace_Move4BreathAct6Fall2	| 0162F0
 loc_0162F4:
 	movea.l	0x94(a6),a0	| 0162F4
 	movea.l	0x98(a0),a0	| 0162F8
 	move.w	#0x3C,0xB0(a0)	| 0162FC
 	clr.b	0xE8(a6)	| 016302
 	move.l	0xEA(a6),(a6)	| 016306
-	move.l	#loc_01623A,0xEA(a6)	| 01630A
+	move.l	#SkullFace_Move4BreathAct6Spawn,0xEA(a6)	| 01630A
 	movea.l	(a6),a0	| 016312
 	jmp	(a0)	| 016314
-loc_016316:
+| SkullFace_Move4BreathAct6Fall2 [I] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; sub-action $10; after SkullFace_Move4BreathAct6Spawn (code read 2026-12-22)
+SkullFace_Move4BreathAct6Fall2:
 	move.l	0x5C(a6),d0	| 016316
 	add.l	d0,0x50(a6)	| 01631A
 	move.l	0x60(a6),d0	| 01631E
@@ -4989,16 +5288,18 @@ loc_016316:
 	tst.w	d0	| 01633E
 	bne.w	loc_016366	| 016340
 	jsr	(Obj_ApplyGravity).w	| 016344
-	bne.w	loc_015BEC	| 016348
+	bne.w	SkullFace_FrameNoCollide	| 016348
 	move.w	#0x10,0x74(a6)	| 01634C
 	andi.b	#0x7F,0x79(a6)	| 016352
-	move.l	#loc_01635E,(a6)	| 016358
-loc_01635E:
+	move.l	#SkullFace_Move4BreathAct6Anim3,(a6)	| 016358
+| SkullFace_Move4BreathAct6Anim3 [I] ends the object; until its animation ends; after SkullFace_Move4BreathAct6Fall2 (code read 2026-12-22)
+SkullFace_Move4BreathAct6Anim3:
 	tst.b	0x79(a6)	| 01635E
-	bpl.w	loc_015BEC	| 016362
+	bpl.w	SkullFace_FrameNoCollide	| 016362
 loc_016366:
 	jmp	(Task_Kill).l	| 016366
-loc_01636C:
+| SkullFace_Spawn29Hit [I] goes on with SkullFace_HitStop; reads or changes the hits left (+$86); after SkullFace_Spawn29WaitWave2 (code read 2026-12-22)
+SkullFace_Spawn29Hit:
 	move.w	0xB0(a6),0x64(a6)	| 01636C
 	move.l	0xA4(a6),0x6A(a6)	| 016372
 	andi.b	#0xF7,0xB7(a6)	| 016378
@@ -5008,20 +5309,22 @@ loc_01636C:
 	ori.b	#0x8,0xB7(a6)	| 01638C
 loc_016392:
 	tst.b	0xE8(a6)	| 016392
-	bpl.w	loc_016462	| 016396
+	bpl.w	SkullFace_Spawn29Resume3	| 016396
 	subq.w	#0x1,0x86(a6)	| 01639A
 	bra.w	loc_0163A2	| 01639E
 loc_0163A2:
-	move.l	#loc_0163AE,0xA4(a6)	| 0163A2
+	move.l	#SkullFace_Spawn29Chain,0xA4(a6)	| 0163A2
 	bra.w	SkullFace_HitStop	| 0163AA
-loc_0163AE:
+| SkullFace_Spawn29Chain [I] starts another routine and gives it the one to run next; after SkullFace_Spawn29Hit (code read 2026-12-22)
+SkullFace_Spawn29Chain:
 	move.w	#0x1E,0xB0(a6)	| 0163AE
-	move.l	#loc_0163C6,0xA4(a6)	| 0163B4
-	move.l	#loc_016476,(a6)	| 0163BC
-	bra.w	loc_016476	| 0163C2
-loc_0163C6:
+	move.l	#SkullFace_Spawn29Hit2,0xA4(a6)	| 0163B4
+	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 0163BC
+	bra.w	SkullFace_HitPick00BlinkWait	| 0163C2
+| SkullFace_Spawn29Hit2 [I] sound $52; reads or changes the hits left (+$86); sub-action $1C; after SkullFace_Spawn29Chain (code read 2026-12-22)
+SkullFace_Spawn29Hit2:
 	tst.w	0x86(a6)	| 0163C6
-	bne.w	loc_016442	| 0163CA
+	bne.w	SkullFace_Spawn29Resume2	| 0163CA
 	bra.w	loc_0163D2	| 0163CE
 loc_0163D2:
 	move.w	#0x52,d0	| 0163D2
@@ -5030,47 +5333,54 @@ loc_0163D2:
 	move.w	#0x1C,0x74(a6)	| 0163E0
 	move.b	#0x6A,0x20(a6)	| 0163E6
 	andi.b	#0x7F,0x79(a6)	| 0163EC
-	move.l	#loc_0163F8,(a6)	| 0163F2
-loc_0163F8:
+	move.l	#SkullFace_Spawn29Anim,(a6)	| 0163F2
+| SkullFace_Spawn29Anim [I] ends the object; until its animation ends; after SkullFace_Spawn29Hit2 (code read 2026-12-22)
+SkullFace_Spawn29Anim:
 	tst.b	0x79(a6)	| 0163F8
-	bpl.w	loc_015BEC	| 0163FC
+	bpl.w	SkullFace_FrameNoCollide	| 0163FC
 	jsr	(Obj_ReleaseScrollLock).w	| 016400
 	jmp	(Task_Kill).l	| 016404
-loc_01640A:
+| SkullFace_Spawn29Sound [I] sound $52; sub-action $1C; after SkullFace_Spawn29Launch (code read 2026-12-22)
+SkullFace_Spawn29Sound:
 	move.w	#0x52,d0	| 01640A
 	jsr	(Sound_PlayPanned).w	| 01640E
 	move.w	#0x6,0x72(a6)	| 016412
 	move.w	#0x1C,0x74(a6)	| 016418
 	move.b	#0x6A,0x20(a6)	| 01641E
 	andi.b	#0x7F,0x79(a6)	| 016424
-	move.l	#loc_016430,(a6)	| 01642A
-loc_016430:
+	move.l	#SkullFace_Spawn29Anim2,(a6)	| 01642A
+| SkullFace_Spawn29Anim2 [I] ends the object; until its animation ends; after SkullFace_Spawn29Sound (code read 2026-12-22)
+SkullFace_Spawn29Anim2:
 	tst.b	0x79(a6)	| 016430
-	bpl.w	loc_015BEC	| 016434
+	bpl.w	SkullFace_FrameNoCollide	| 016434
 	jsr	(Obj_DropScrollLock).w	| 016438
 	jmp	(Task_Kill).l	| 01643C
-loc_016442:
+| SkullFace_Spawn29Resume2 [I] goes on with the saved routine; sets or uses its hit routine; branched to from SkullFace_Spawn29Hit2 (code read 2026-12-22)
+SkullFace_Spawn29Resume2:
 	move.w	0x64(a6),0xB0(a6)	| 016442
 	move.l	0x6A(a6),0xA4(a6)	| 016448
 	clr.b	0xE8(a6)	| 01644E
 	move.l	0xEA(a6),(a6)	| 016452
-	move.l	#loc_01636C,0xEA(a6)	| 016456
+	move.l	#SkullFace_Spawn29Hit,0xEA(a6)	| 016456
 	movea.l	(a6),a0	| 01645E
 	jmp	(a0)	| 016460
-loc_016462:
+| SkullFace_Spawn29Resume3 [I] goes on with the saved routine; sets or uses its hit routine; branched to from SkullFace_Spawn29Hit (code read 2026-12-22)
+SkullFace_Spawn29Resume3:
 	clr.b	0xE8(a6)	| 016462
 	move.l	0xEA(a6),(a6)	| 016466
-	move.l	#loc_01636C,0xEA(a6)	| 01646A
+	move.l	#SkullFace_Spawn29Hit,0xEA(a6)	| 01646A
 	movea.l	(a6),a0	| 016472
 	jmp	(a0)	| 016474
-loc_016476:
+| SkullFace_HitPick00BlinkWait [I] goes on with the saved routine; waits +$B0 frames; blinks; after SkullFace_HitPick00Chain2 (code read 2026-12-22)
+SkullFace_HitPick00BlinkWait:
 	eori.b	#0x1,0x20(a6)	| 016476
 	subq.w	#0x1,0xB0(a6)	| 01647C
-	bpl.w	loc_015BEC	| 016480
+	bpl.w	SkullFace_FrameNoCollide	| 016480
 	clr.b	0x20(a6)	| 016484
 	move.l	0xA4(a6),(a6)	| 016488
-	bra.w	loc_015BEC	| 01648C
-loc_016490:
+	bra.w	SkullFace_FrameNoCollide	| 01648C
+| SkullFace_Spawn29WaitWave [I] sets its speed; starts another routine and gives it the one to run next; waits for its wave; spawns an object; sub-action $4; after SkullFace_Spawn29 (code read 2026-12-22)
+SkullFace_Spawn29WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 016490
 	beq.w	loc_01649A	| 016494
 	rts	| 016498
@@ -5081,11 +5391,11 @@ loc_01649A:
 	move.w	#0x1,0x24(a6)	| 0164AA
 	clr.b	0xB7(a6)	| 0164B0
 	move.b	#0x1,0x44(a6)	| 0164B4
-	lea.l	(loc_016DCE,pc),a0	| 0164BA
+	lea.l	(SkullFace_Spawn29WaitWave2,pc),a0	| 0164BA
 	nop	| 0164BE
 	move.w	#0x3005,d0	| 0164C0
 	jsr	(Task_Spawn).l	| 0164C4
-	lea.l	(dat_017600,pc),a0	| 0164CA
+	lea.l	(SkullFace_Spawn29Table2,pc),a0	| 0164CA
 	nop	| 0164CE
 	move.w	#0x3,d0	| 0164D0
 	jsr	(Obj_SetFromTable).l	| 0164D4
@@ -5095,11 +5405,11 @@ loc_01649A:
 	move.b	0xB8(a6),0xB8(a1)	| 0164EC
 	move.b	#0x7,0xFA(a1)	| 0164F2
 	move.l	a1,0x9C(a6)	| 0164F8
-	lea.l	(loc_01656A,pc),a0	| 0164FC
+	lea.l	(SkullFace_Spawn29Spawn,pc),a0	| 0164FC
 	nop	| 016500
 	move.w	#0x3010,d0	| 016502
 	jsr	(Task_Spawn).l	| 016506
-	lea.l	(dat_017600,pc),a0	| 01650C
+	lea.l	(SkullFace_Spawn29Table2,pc),a0	| 01650C
 	nop	| 016510
 	move.w	#0x0,d0	| 016512
 	jsr	(Obj_SetFromTable).l	| 016516
@@ -5109,26 +5419,28 @@ loc_01649A:
 	move.l	a1,0x98(a6)	| 01652E
 	move.l	#0x10000,0x5C(a6)	| 016532
 	andi.b	#0xDF,0xB7(a6)	| 01653A
-	move.l	#loc_016552,0xA4(a6)	| 016540
-	move.l	#loc_016BFC,(a6)	| 016548
-	bra.w	loc_016BFC	| 01654E
-loc_016552:
+	move.l	#SkullFace_Spawn29Resume,0xA4(a6)	| 016540
+	move.l	#SkullFace_Spawn29Move3,(a6)	| 016548
+	bra.w	SkullFace_Spawn29Move3	| 01654E
+| SkullFace_Spawn29Resume [I] goes on with the saved routine; goes on with SkullFace_FrameEnd; after SkullFace_Spawn29WaitWave (code read 2026-12-22)
+SkullFace_Spawn29Resume:
 	btst.b	#0x5,0xB7(a6)	| 016552
 	beq.w	SkullFace_FrameEnd	| 016558
 	move.b	#0x0,0xF9(a6)	| 01655C
 	move.l	0xC(a6),(a6)	| 016562
 	bra.w	SkullFace_FrameEnd	| 016566
-loc_01656A:
+| SkullFace_Spawn29Spawn [I] goes on with the saved routine; goes on with SkullFace_Phase; spawns an object; moves; after SkullFace_Spawn29WaitWave (code read 2026-12-22)
+SkullFace_Spawn29Spawn:
 	move.l	#SkullFace_Phase,0xC(a6)	| 01656A
 	clr.b	0xB7(a6)	| 016572
 	clr.b	0x22(a6)	| 016576
 	move.w	(CAMERA_Y-A5_BASE,a5),0x54(a6)	| 01657A
 	addi.w	#0xB0,0x54(a6)	| 016580
-	lea.l	(loc_0167A6,pc),a0	| 016586
+	lea.l	(SkullFace_Spawn29Move,pc),a0	| 016586
 	nop	| 01658A
 	move.w	#0x3020,d0	| 01658C
 	jsr	(Task_Spawn).l	| 016590
-	lea.l	(dat_017600,pc),a0	| 016596
+	lea.l	(SkullFace_Spawn29Table2,pc),a0	| 016596
 	nop	| 01659A
 	move.w	#0x1,d0	| 01659C
 	jsr	(Obj_SetFromTable).l	| 0165A0
@@ -5142,7 +5454,7 @@ loc_01656A:
 	rts	| 0165CC
 | SkullFace_Phase [C] after its child is in place: routine from dat_0165E6 by +$B6 (ran in MAME: forced spawns 2026-12-22)
 SkullFace_Phase:
-	lea.l	(dat_0165E6,pc),a0	| 0165CE
+	lea.l	(SkullFace_PhaseTable,pc),a0	| 0165CE
 	nop	| 0165D2
 	moveq	#0x0,d0	| 0165D4
 	move.b	0xB6(a6),d0	| 0165D6
@@ -5151,18 +5463,21 @@ SkullFace_Phase:
 	movea.l	(a0,d0.w),a0	| 0165DE
 	move.l	a0,(a6)	| 0165E2
 	jmp	(a0)	| 0165E4
+| SkullFace_PhaseTable [I] pointer table read by SkullFace_Phase (code read 2026-12-22)
 | row [C]: longs (read in MAME by $0165DE)
-dat_0165E6:
-	dc.l	loc_0165F6
-	dc.l	loc_016604
-	dc.l	loc_0166FA
-	dc.l	loc_015F44
-loc_0165F6:
-	jsr	(sub_016768,pc)	| 0165F6
+SkullFace_PhaseTable:
+	dc.l	SkullFace_Phase00Resume
+	dc.l	SkullFace_Phase01SetSpeed
+	dc.l	SkullFace_Phase02SetSpeed
+	dc.l	SkullFace_HitPick00Sound
+| SkullFace_Phase00Resume [I] goes on with the saved routine; entry of SkullFace_PhaseTable (code read 2026-12-22)
+SkullFace_Phase00Resume:
+	jsr	(SkullFace_Phase00Wait,pc)	| 0165F6
 	nop	| 0165FA
 	move.l	0xC(a6),(a6)	| 0165FC
-	bra.w	loc_015BEC	| 016600
-loc_016604:
+	bra.w	SkullFace_FrameNoCollide	| 016600
+| SkullFace_Phase01SetSpeed [I] sets its speed; sound $1AE3; entry of SkullFace_PhaseTable (code read 2026-12-22)
+SkullFace_Phase01SetSpeed:
 	move.w	#0x1AE3,d0	| 016604
 	jsr	(Sound_Queue).w	| 016608
 	movea.l	0x94(a6),a0	| 01660C
@@ -5171,7 +5486,7 @@ loc_016604:
 	move.b	0x44(a6),d0	| 016618
 	add.w	d0,d0	| 01661C
 	add.w	d0,d0	| 01661E
-	lea.l	(dat_016698,pc),a0	| 016620
+	lea.l	(SkullFace_Phase01Table,pc),a0	| 016620
 	nop	| 016624
 	movea.l	(a0,d0.w),a0	| 016626
 	jsr	(a0)	| 01662A
@@ -5179,34 +5494,38 @@ loc_016604:
 	move.b	#0x1,0x1E(a6)	| 016632
 	move.l	#0x10000,0x64(a6)	| 016638
 	moveq	#0x1,d0	| 016640
-	jsr	(sub_0174F6,pc)	| 016642
+	jsr	(SkullFace_TellPart,pc)	| 016642
 	nop	| 016646
-	move.l	#loc_01664E,(a6)	| 016648
-loc_01664E:
-	jsr	(sub_016768,pc)	| 01664E
+	move.l	#SkullFace_Phase01Setup,(a6)	| 016648
+| SkullFace_Phase01Setup [I] prepares the next state; after SkullFace_Phase01SetSpeed (code read 2026-12-22)
+SkullFace_Phase01Setup:
+	jsr	(SkullFace_Phase00Wait,pc)	| 01664E
 	nop	| 016652
 	move.l	0x64(a6),d0	| 016654
 	add.l	d0,0x24(a6)	| 016658
 	cmpi.w	#0x0,0x24(a6)	| 01665C
-	blt.w	loc_015BEC	| 016662
-	move.l	#loc_01666C,(a6)	| 016666
-loc_01666C:
-	jsr	(sub_016768,pc)	| 01666C
+	blt.w	SkullFace_FrameNoCollide	| 016662
+	move.l	#SkullFace_Phase01Resume,(a6)	| 016666
+| SkullFace_Phase01Resume [I] goes on with the saved routine; after SkullFace_Phase01Setup (code read 2026-12-22)
+SkullFace_Phase01Resume:
+	jsr	(SkullFace_Phase00Wait,pc)	| 01666C
 	nop	| 016670
 	movea.l	0x98(a6),a0	| 016672
 	btst.b	#0x5,0xB7(a0)	| 016676
-	beq.w	loc_015BEC	| 01667C
+	beq.w	SkullFace_FrameNoCollide	| 01667C
 	movea.l	0x94(a6),a0	| 016680
 	ori.b	#0x20,0xB7(a0)	| 016684
 	move.b	#0x0,0xB6(a6)	| 01668A
 	move.l	0xC(a6),(a6)	| 016690
-	bra.w	loc_015BEC	| 016694
+	bra.w	SkullFace_FrameNoCollide	| 016694
+| SkullFace_Phase01Table [I] pointer table read by SkullFace_Phase01SetSpeed (code read 2026-12-22)
 | row [C]: longs (read in MAME by $016626)
-dat_016698:
-	dc.l	loc_0166A4
-	dc.l	loc_0166C6
-	dc.l	loc_0166D4
-loc_0166A4:
+SkullFace_Phase01Table:
+	dc.l	SkullFace_Phase0100Move
+	dc.l	SkullFace_Phase0101Move
+	dc.l	SkullFace_Phase0102Aim
+| SkullFace_Phase0100Move [I] moves; entry of SkullFace_Phase01Table (code read 2026-12-22)
+SkullFace_Phase0100Move:
 	movea.l	0x94(a6),a0	| 0166A4
 	move.w	#0x30,d0	| 0166A8
 	btst.b	#0x0,0x22(a0)	| 0166AC
@@ -5216,11 +5535,13 @@ loc_0166BA:
 	move.w	(CAMERA_X-A5_BASE,a5),0x50(a6)	| 0166BA
 	add.w	d0,0x50(a6)	| 0166C0
 	rts	| 0166C4
-loc_0166C6:
+| SkullFace_Phase0101Move [I] moves; entry of SkullFace_Phase01Table (code read 2026-12-22)
+SkullFace_Phase0101Move:
 	move.w	(CAMERA_X-A5_BASE,a5),0x50(a6)	| 0166C6
 	addi.w	#0xA0,0x50(a6)	| 0166CC
 	rts	| 0166D2
-loc_0166D4:
+| SkullFace_Phase0102Aim [I] aims at a player; moves; entry of SkullFace_Phase01Table (code read 2026-12-22)
+SkullFace_Phase0102Aim:
 	jsr	(Obj_AimAtP1).w	| 0166D4
 	move.w	#0xFFD0,d0	| 0166D8
 	move.w	0x50(a4),d1	| 0166DC
@@ -5232,36 +5553,40 @@ loc_0166EE:
 	move.w	0x50(a4),0x50(a6)	| 0166EE
 	add.w	d0,0x50(a6)	| 0166F4
 	rts	| 0166F8
-loc_0166FA:
+| SkullFace_Phase02SetSpeed [I] sets its speed; sound $1AE3; entry of SkullFace_PhaseTable (code read 2026-12-22)
+SkullFace_Phase02SetSpeed:
 	move.w	#0x1AE3,d0	| 0166FA
 	jsr	(Sound_Queue).w	| 0166FE
 	move.b	#0x1,0x1E(a6)	| 016702
 	move.l	#0x10000,0x64(a6)	| 016708
 	moveq	#0x2,d0	| 016710
-	jsr	(sub_0174F6,pc)	| 016712
+	jsr	(SkullFace_TellPart,pc)	| 016712
 	nop	| 016716
-	move.l	#loc_01671E,(a6)	| 016718
-loc_01671E:
-	jsr	(sub_016768,pc)	| 01671E
+	move.l	#SkullFace_Phase02Fall,(a6)	| 016718
+| SkullFace_Phase02Fall [I] moves up and down with gravity; after SkullFace_Phase02SetSpeed (code read 2026-12-22)
+SkullFace_Phase02Fall:
+	jsr	(SkullFace_Phase00Wait,pc)	| 01671E
 	nop	| 016722
 	move.l	0x64(a6),d0	| 016724
 	sub.l	d0,0x24(a6)	| 016728
 	cmpi.w	#0xFF60,0x24(a6)	| 01672C
-	bgt.w	loc_015BEC	| 016732
-	move.l	#loc_01673C,(a6)	| 016736
-loc_01673C:
-	jsr	(sub_016768,pc)	| 01673C
+	bgt.w	SkullFace_FrameNoCollide	| 016732
+	move.l	#SkullFace_Phase02Resume,(a6)	| 016736
+| SkullFace_Phase02Resume [I] goes on with the saved routine; after SkullFace_Phase02Fall (code read 2026-12-22)
+SkullFace_Phase02Resume:
+	jsr	(SkullFace_Phase00Wait,pc)	| 01673C
 	nop	| 016740
 	movea.l	0x98(a6),a0	| 016742
 	btst.b	#0x5,0xB7(a0)	| 016746
-	beq.w	loc_015BEC	| 01674C
+	beq.w	SkullFace_FrameNoCollide	| 01674C
 	movea.l	0x94(a6),a0	| 016750
 	ori.b	#0x20,0xB7(a0)	| 016754
 	move.b	#0x0,0xB6(a6)	| 01675A
 	move.l	0xC(a6),(a6)	| 016760
-	bra.w	loc_015BEC	| 016764
-sub_016768:
-	jsr	(sub_0174C0,pc)	| 016768
+	bra.w	SkullFace_FrameNoCollide	| 016764
+| SkullFace_Phase00Wait [I] waits +$B0 frames; called by SkullFace_Phase00Resume (code read 2026-12-22)
+SkullFace_Phase00Wait:
+	jsr	(SkullFace_Phase00Aim,pc)	| 016768
 	nop	| 01676C
 	add.w	d0,d0	| 01676E
 	move.w	(tbl_01679E,pc,d0.w),0x74(a6)	| 016770
@@ -5283,8 +5608,9 @@ tbl_01679E:
 | row [C]: words (read in MAME by $016782)
 tbl_0167A2:
 	dc.w	0x0003,0x0002
-loc_0167A6:
-	move.l	#loc_0167CE,0xC(a6)	| 0167A6
+| SkullFace_Spawn29Move [I] goes on with the saved routine; starts another routine and gives it the one to run next; moves; after SkullFace_Spawn29Spawn (code read 2026-12-22)
+SkullFace_Spawn29Move:
+	move.l	#SkullFace_Spawn29Dispatch,0xC(a6)	| 0167A6
 	clr.b	0xB7(a6)	| 0167AE
 	clr.b	0x22(a6)	| 0167B2
 	move.w	(CAMERA_Y-A5_BASE,a5),0x54(a6)	| 0167B6
@@ -5292,8 +5618,9 @@ loc_0167A6:
 	move.b	#0x1,0xB6(a6)	| 0167C2
 	move.l	0xC(a6),(a6)	| 0167C8
 	rts	| 0167CC
-loc_0167CE:
-	lea.l	(dat_0167E6,pc),a0	| 0167CE
+| SkullFace_Spawn29Dispatch [I] next routine from a table by +$B6 (code read 2026-12-22)
+SkullFace_Spawn29Dispatch:
+	lea.l	(SkullFace_Spawn29DispatchTable,pc),a0	| 0167CE
 	nop	| 0167D2
 	moveq	#0x0,d0	| 0167D4
 	move.b	0xB6(a6),d0	| 0167D6
@@ -5302,23 +5629,26 @@ loc_0167CE:
 	movea.l	(a0,d0.w),a0	| 0167DE
 	move.l	a0,(a6)	| 0167E2
 	jmp	(a0)	| 0167E4
+| SkullFace_Spawn29DispatchTable [I] pointer table read by SkullFace_Spawn29Dispatch (code read 2026-12-22)
 | row [C]: longs (read in MAME by $0167DE)
-dat_0167E6:
-	dc.l	loc_0167F6
-	dc.l	loc_0167FE
-	dc.l	loc_0168E6
-	dc.l	loc_0161A0
-loc_0167F6:
+SkullFace_Spawn29DispatchTable:
+	dc.l	SkullFace_Spawn29Dispatch00Resume
+	dc.l	SkullFace_Spawn29Dispatch01SetSpeed
+	dc.l	SkullFace_Spawn29Dispatch02SetSpeed
+	dc.l	SkullFace_HitPick00SetSpeed2
+| SkullFace_Spawn29Dispatch00Resume [I] goes on with the saved routine; entry of SkullFace_Spawn29DispatchTable (code read 2026-12-22)
+SkullFace_Spawn29Dispatch00Resume:
 	move.l	0xC(a6),(a6)	| 0167F6
-	bra.w	loc_015BEC	| 0167FA
-loc_0167FE:
+	bra.w	SkullFace_FrameNoCollide	| 0167FA
+| SkullFace_Spawn29Dispatch01SetSpeed [I] sets its speed; entry of SkullFace_Spawn29DispatchTable (code read 2026-12-22)
+SkullFace_Spawn29Dispatch01SetSpeed:
 	movea.l	0x94(a6),a0	| 0167FE
 	move.b	0x44(a0),0x44(a6)	| 016802
 	moveq	#0x0,d0	| 016808
 	move.b	0x44(a6),d0	| 01680A
 	add.w	d0,d0	| 01680E
 	add.w	d0,d0	| 016810
-	lea.l	(dat_01688A,pc),a0	| 016812
+	lea.l	(SkullFace_Spawn29Dispatch01Table,pc),a0	| 016812
 	nop	| 016816
 	movea.l	(a0,d0.w),a0	| 016818
 	jsr	(a0)	| 01681C
@@ -5326,12 +5656,13 @@ loc_0167FE:
 	move.b	#0x1,0x1E(a6)	| 016824
 	move.l	#0x10000,0x64(a6)	| 01682A
 	andi.b	#0xDF,0xB7(a6)	| 016832
-	move.l	#loc_01683E,(a6)	| 016838
-loc_01683E:
+	move.l	#SkullFace_Spawn29Dispatch01Setup,(a6)	| 016838
+| SkullFace_Spawn29Dispatch01Setup [I] prepares the next state; after SkullFace_Spawn29Dispatch01SetSpeed (code read 2026-12-22)
+SkullFace_Spawn29Dispatch01Setup:
 	move.l	0x64(a6),d0	| 01683E
 	add.l	d0,0x24(a6)	| 016842
 	cmpi.w	#0xFFD0,0x24(a6)	| 016846
-	blt.w	loc_015BEC	| 01684C
+	blt.w	SkullFace_FrameNoCollide	| 01684C
 	move.l	#SkullFace_StepSub0A,(a6)	| 016850
 | SkullFace_StepSub0A [C] state sub-action $A; calls: none of note (ran in MAME: forced move 2/3/6/7, 2026-12-22)
 SkullFace_StepSub0A:
@@ -5339,28 +5670,33 @@ SkullFace_StepSub0A:
 	sub.l	d0,0x24(a6)	| 01685A
 	move.w	0x24(a6),d0	| 01685E
 	cmp.w	0xB0(a6),d0	| 016862
-	bgt.w	loc_015BEC	| 016866
+	bgt.w	SkullFace_FrameNoCollide	| 016866
 	move.w	#0xA,0x74(a6)	| 01686A
 	move.b	#0x0,0x1E(a6)	| 016870
 	ori.b	#0x20,0xB7(a6)	| 016876
 	move.b	#0x0,0xB6(a6)	| 01687C
 	move.l	0xC(a6),(a6)	| 016882
-	bra.w	loc_015BEC	| 016886
+	bra.w	SkullFace_FrameNoCollide	| 016886
+| SkullFace_Spawn29Dispatch01Table [I] pointer table read by SkullFace_Spawn29Dispatch01SetSpeed (code read 2026-12-22)
 | row [C]: longs (read in MAME by $016818)
-dat_01688A:
-	dc.l	loc_016896
-	dc.l	loc_01689C
-	dc.l	loc_0168A2
-loc_016896:
-	jsr	(sub_0168A8,pc)	| 016896
+SkullFace_Spawn29Dispatch01Table:
+	dc.l	SkullFace_Spawn29Dispatch0100
+	dc.l	SkullFace_Spawn29Dispatch0101
+	dc.l	SkullFace_Spawn29Dispatch0102
+| SkullFace_Spawn29Dispatch0100 [I] entry of SkullFace_Spawn29Dispatch01Table (code read 2026-12-22)
+SkullFace_Spawn29Dispatch0100:
+	jsr	(SkullFace_Spawn29Move2,pc)	| 016896
 	rts	| 01689A
-loc_01689C:
-	jsr	(sub_0168A8,pc)	| 01689C
+| SkullFace_Spawn29Dispatch0101 [I] entry of SkullFace_Spawn29Dispatch01Table (code read 2026-12-22)
+SkullFace_Spawn29Dispatch0101:
+	jsr	(SkullFace_Spawn29Move2,pc)	| 01689C
 	rts	| 0168A0
-loc_0168A2:
-	jsr	(sub_0168A8,pc)	| 0168A2
+| SkullFace_Spawn29Dispatch0102 [I] entry of SkullFace_Spawn29Dispatch01Table (code read 2026-12-22)
+SkullFace_Spawn29Dispatch0102:
+	jsr	(SkullFace_Spawn29Move2,pc)	| 0168A2
 	rts	| 0168A6
-sub_0168A8:
+| SkullFace_Spawn29Move2 [I] moves; called by SkullFace_Spawn29Dispatch0100 (code read 2026-12-22)
+SkullFace_Spawn29Move2:
 	movea.l	0x94(a6),a0	| 0168A8
 	movea.l	0x94(a0),a0	| 0168AC
 	move.w	#0x100,d0	| 0168B0
@@ -5375,41 +5711,45 @@ loc_0168DA:
 	move.w	(CAMERA_X-A5_BASE,a5),0x50(a6)	| 0168DA
 	add.w	d0,0x50(a6)	| 0168E0
 	rts	| 0168E4
-loc_0168E6:
+| SkullFace_Spawn29Dispatch02SetSpeed [I] sets its speed; sub-action $9; entry of SkullFace_Spawn29DispatchTable (code read 2026-12-22)
+SkullFace_Spawn29Dispatch02SetSpeed:
 	move.w	#0x9,0x74(a6)	| 0168E6
 	move.b	#0x1,0x1E(a6)	| 0168EC
 	move.l	#0x10000,0x64(a6)	| 0168F2
 	andi.b	#0xDF,0xB7(a6)	| 0168FA
-	move.l	#loc_016906,(a6)	| 016900
-loc_016906:
+	move.l	#SkullFace_Spawn29Dispatch02Fall,(a6)	| 016900
+| SkullFace_Spawn29Dispatch02Fall [I] moves up and down with gravity; goes on with the saved routine; after SkullFace_Spawn29Dispatch02SetSpeed (code read 2026-12-22)
+SkullFace_Spawn29Dispatch02Fall:
 	move.l	0x64(a6),d0	| 016906
 	sub.l	d0,0x24(a6)	| 01690A
 	cmpi.w	#0xFF80,0x24(a6)	| 01690E
-	bgt.w	loc_015BEC	| 016914
+	bgt.w	SkullFace_FrameNoCollide	| 016914
 	ori.b	#0x20,0xB7(a6)	| 016918
 	move.b	#0x0,0xB6(a6)	| 01691E
 	move.l	0xC(a6),(a6)	| 016924
-	bra.w	loc_015BEC	| 016928
+	bra.w	SkullFace_FrameNoCollide	| 016928
 	dc.b	0x4E,0x75
 | SkullFace_Move4Breath [C] move 4: snapshots show the face breathing a blue stream at player 1 (forced move through SkullFace_AIPick, 2026-12-22); the move spawns a copy of the face (+$94 = the face) that ends with move.l +$0C,(a6); with the face entered by forcing, that copy has +$0C = 0 and the game jumps to 0 (MAME trace, 2026-12-22)
 SkullFace_Move4Breath:
 	move.w	#0x4,0x74(a6)	| 01692E
-	move.l	#loc_016946,0xA4(a6)	| 016934
-	move.l	#loc_017500,(a6)	| 01693C
-	bra.w	loc_017500	| 016942
-loc_016946:
+	move.l	#SkullFace_Move4BreathAct6,0xA4(a6)	| 016934
+	move.l	#SkullFace_Move4BreathAim,(a6)	| 01693C
+	bra.w	SkullFace_Move4BreathAim	| 016942
+| SkullFace_Move4BreathAct6 [I] sub-action $6; after SkullFace_Move4Breath (code read 2026-12-22)
+SkullFace_Move4BreathAct6:
 	clr.b	0x71(a6)	| 016946
 	move.w	#0x6,0x74(a6)	| 01694A
 	andi.b	#0x7F,0x79(a6)	| 016950
-	move.l	#loc_01695C,(a6)	| 016956
-loc_01695C:
+	move.l	#SkullFace_Move4BreathAct6Anim,(a6)	| 016956
+| SkullFace_Move4BreathAct6Anim [I] goes on with the saved routine; spawns an object; until its animation ends; after SkullFace_Move4BreathAct6 (code read 2026-12-22)
+SkullFace_Move4BreathAct6Anim:
 	tst.b	0x79(a6)	| 01695C
 	bpl.w	SkullFace_FrameEnd	| 016960
-	lea.l	(loc_0169A4,pc),a0	| 016964
+	lea.l	(SkullFace_Move4BreathAct6Move,pc),a0	| 016964
 	nop	| 016968
 	move.w	#0x3030,d0	| 01696A
 	jsr	(Task_Spawn).l	| 01696E
-	lea.l	(dat_017600,pc),a0	| 016974
+	lea.l	(SkullFace_Spawn29Table2,pc),a0	| 016974
 	nop	| 016978
 	move.w	#0x2,d0	| 01697A
 	jsr	(Obj_SetFromTable).l	| 01697E
@@ -5419,10 +5759,11 @@ loc_01695C:
 	move.b	#0x0,0xF9(a6)	| 016996
 	move.l	0xC(a6),(a6)	| 01699C
 	bra.w	SkullFace_FrameEnd	| 0169A0
-loc_0169A4:
+| SkullFace_Move4BreathAct6Move [I] sets its speed; sound $1AD2; moves; sets or uses its hit routine; after SkullFace_Move4BreathAct6Anim (code read 2026-12-22)
+SkullFace_Move4BreathAct6Move:
 	move.w	#0x1AD2,d0	| 0169A4
 	jsr	(Sound_Queue).w	| 0169A8
-	move.l	#loc_01623A,0xEA(a6)	| 0169AC
+	move.l	#SkullFace_Move4BreathAct6Spawn,0xEA(a6)	| 0169AC
 	move.b	#0x1,0xE5(a6)	| 0169B4
 	move.b	#0x1,0xE6(a6)	| 0169BA
 	move.b	#0x2,0x1E(a6)	| 0169C0
@@ -5445,8 +5786,9 @@ loc_0169A4:
 loc_016A1C:
 	move.l	#0xC0000,0x64(a6)	| 016A1C
 	move.l	#0x8000,0x6A(a6)	| 016A24
-	move.l	#loc_016A32,(a6)	| 016A2C
-loc_016A32:
+	move.l	#SkullFace_Move4BreathAct6Fall,(a6)	| 016A2C
+| SkullFace_Move4BreathAct6Fall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; sound $1AD3; moves with its speed; sub-action $C; after SkullFace_Move4BreathAct6Move (code read 2026-12-22)
+SkullFace_Move4BreathAct6Fall:
 	move.l	0x5C(a6),d0	| 016A32
 	add.l	d0,0x50(a6)	| 016A36
 	jsr	(Obj_UpdateScreenPos).w	| 016A3A
@@ -5462,8 +5804,9 @@ loc_016A32:
 	andi.b	#0x7F,0x79(a6)	| 016A62
 	move.w	#0x1AD3,d0	| 016A68
 	jsr	(Sound_Queue).w	| 016A6C
-	move.l	#loc_016A76,(a6)	| 016A70
-loc_016A76:
+	move.l	#SkullFace_Move4BreathAct6Anim2,(a6)	| 016A70
+| SkullFace_Move4BreathAct6Anim2 [I] ends the object; until its animation ends; after SkullFace_Move4BreathAct6Fall (code read 2026-12-22)
+SkullFace_Move4BreathAct6Anim2:
 	tst.b	0x79(a6)	| 016A76
 	bpl.w	SkullFace_FrameEnd	| 016A7A
 loc_016A7E:
@@ -5471,15 +5814,17 @@ loc_016A7E:
 | SkullFace_Move1 [C] move 1, the one its AI picks most (dat_016FDE: seven 1s and a 2); reached through SkullFace_AIPick, which sets +$90 first. Forced 2026-12-22: it ran, then the copy of the face it spawns jumps to 0 (+$0C empty after the forced entry; MAME trace, 2026-12-22)
 SkullFace_Move1:
 	move.w	#0x4,0x74(a6)	| 016A84
-	move.l	#loc_016A9C,0xA4(a6)	| 016A8A
-	move.l	#loc_017500,(a6)	| 016A92
-	bra.w	loc_017500	| 016A98
-loc_016A9C:
+	move.l	#SkullFace_Move1Act5,0xA4(a6)	| 016A8A
+	move.l	#SkullFace_Move4BreathAim,(a6)	| 016A92
+	bra.w	SkullFace_Move4BreathAim	| 016A98
+| SkullFace_Move1Act5 [I] sub-action $5; after SkullFace_Move1 (code read 2026-12-22)
+SkullFace_Move1Act5:
 	clr.b	0x71(a6)	| 016A9C
 	move.w	#0x5,0x74(a6)	| 016AA0
 	andi.b	#0x7F,0x79(a6)	| 016AA6
-	move.l	#loc_016AB2,(a6)	| 016AAC
-loc_016AB2:
+	move.l	#SkullFace_Move1Act5Anim,(a6)	| 016AAC
+| SkullFace_Move1Act5Anim [I] goes on with the saved routine; goes on with SkullFace_FrameEnd; until its animation ends; after SkullFace_Move1Act5 (code read 2026-12-22)
+SkullFace_Move1Act5Anim:
 	tst.b	0x79(a6)	| 016AB2
 	bpl.w	SkullFace_FrameEnd	| 016AB6
 	move.b	#0x0,0xF9(a6)	| 016ABA
@@ -5488,13 +5833,15 @@ loc_016AB2:
 | SkullFace_Move5Breath [C] move 5: snapshots show the face breathing a blue stream at player 1 (forced move through SkullFace_AIPick, 2026-12-22); the move spawns a copy of the face (+$94 = the face) that ends with move.l +$0C,(a6); with the face entered by forcing, that copy has +$0C = 0 and the game jumps to 0 (MAME trace, 2026-12-22)
 SkullFace_Move5Breath:
 	move.w	#0x4,0x74(a6)	| 016AC8
-	move.l	#loc_016AE0,0xA4(a6)	| 016ACE
-	move.l	#loc_017500,(a6)	| 016AD6
-	bra.w	loc_017500	| 016ADC
-loc_016AE0:
+	move.l	#SkullFace_Move5BreathSetup,0xA4(a6)	| 016ACE
+	move.l	#SkullFace_Move4BreathAim,(a6)	| 016AD6
+	bra.w	SkullFace_Move4BreathAim	| 016ADC
+| SkullFace_Move5BreathSetup [I] prepares the next state; after SkullFace_Move5Breath (code read 2026-12-22)
+SkullFace_Move5BreathSetup:
 	move.w	#0x3C,0xB0(a6)	| 016AE0
-	move.l	#loc_016AEC,(a6)	| 016AE6
-loc_016AEC:
+	move.l	#SkullFace_Move5BreathWait,(a6)	| 016AE6
+| SkullFace_Move5BreathWait [I] goes on with the saved routine; goes on with SkullFace_FrameEnd; waits +$B0 frames; after SkullFace_Move5BreathSetup (code read 2026-12-22)
+SkullFace_Move5BreathWait:
 	subq.w	#0x1,0xB0(a6)	| 016AEC
 	bpl.w	SkullFace_FrameEnd	| 016AF0
 	move.b	#0x0,0xF9(a6)	| 016AF4
@@ -5505,15 +5852,16 @@ loc_016AEC:
 SkullFace_Move2:
 	move.w	#0x4,0x74(a6)	| 016B04
 	andi.b	#0xDF,0xB7(a6)	| 016B0A
-	move.l	#loc_016B22,0xA4(a6)	| 016B10
-	move.l	#loc_016BAE,(a6)	| 016B18
-	bra.w	loc_016BAE	| 016B1E
-loc_016B22:
+	move.l	#SkullFace_Move2Aim,0xA4(a6)	| 016B10
+	move.l	#SkullFace_Move2SetSpeed,(a6)	| 016B18
+	bra.w	SkullFace_Move2SetSpeed	| 016B1E
+| SkullFace_Move2Aim [I] sets its speed; starts another routine and gives it the one to run next; aims at a player; moves; after SkullFace_Move2 (code read 2026-12-22)
+SkullFace_Move2Aim:
 	btst.b	#0x5,0xB7(a6)	| 016B22
-	beq.w	loc_015BEC	| 016B28
+	beq.w	SkullFace_FrameNoCollide	| 016B28
 	move.b	#0x0,0x44(a6)	| 016B2C
 	moveq	#0x1,d0	| 016B32
-	jsr	(sub_0174F6,pc)	| 016B34
+	jsr	(SkullFace_TellPart,pc)	| 016B34
 	nop	| 016B38
 	jsr	(Obj_AimAtP1).w	| 016B3A
 	move.w	#0xFFA0,d0	| 016B3E
@@ -5531,26 +5879,29 @@ loc_016B6E:
 	add.w	d0,0x50(a6)	| 016B74
 	move.l	0x54(a4),0x54(a6)	| 016B78
 	andi.b	#0xDF,0xB7(a6)	| 016B7E
-	move.l	#loc_016B96,0xA4(a6)	| 016B84
-	move.l	#loc_016BFC,(a6)	| 016B8C
-	bra.w	loc_016BFC	| 016B92
-loc_016B96:
+	move.l	#SkullFace_Move2Resume,0xA4(a6)	| 016B84
+	move.l	#SkullFace_Spawn29Move3,(a6)	| 016B8C
+	bra.w	SkullFace_Spawn29Move3	| 016B92
+| SkullFace_Move2Resume [I] goes on with the saved routine; goes on with SkullFace_FrameEnd; after SkullFace_Move2Aim (code read 2026-12-22)
+SkullFace_Move2Resume:
 	btst.b	#0x5,0xB7(a6)	| 016B96
 	beq.w	SkullFace_FrameEnd	| 016B9C
 	move.b	#0x0,0xF9(a6)	| 016BA0
 	move.l	0xC(a6),(a6)	| 016BA6
 	bra.w	SkullFace_FrameEnd	| 016BAA
-loc_016BAE:
+| SkullFace_Move2SetSpeed [I] sets its speed; after SkullFace_Move2 (code read 2026-12-22)
+SkullFace_Move2SetSpeed:
 	move.l	#0xFFFF0000,0x5C(a6)	| 016BAE
 	btst.b	#0x0,0x22(a6)	| 016BB6
 	beq.w	loc_016BC4	| 016BBC
 	neg.l	0x5C(a6)	| 016BC0
 loc_016BC4:
 	moveq	#0x2,d0	| 016BC4
-	jsr	(sub_0174F6,pc)	| 016BC6
+	jsr	(SkullFace_TellPart,pc)	| 016BC6
 	nop	| 016BCA
-	move.l	#loc_016BD2,(a6)	| 016BCC
-loc_016BD2:
+	move.l	#SkullFace_Move2Move,(a6)	| 016BCC
+| SkullFace_Move2Move [I] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after SkullFace_Move2SetSpeed (code read 2026-12-22)
+SkullFace_Move2Move:
 	move.l	0x5C(a6),d0	| 016BD2
 	add.l	d0,0x50(a6)	| 016BD6
 	jsr	(Obj_UpdateScreenPos).w	| 016BDA
@@ -5562,7 +5913,8 @@ loc_016BD2:
 	beq.w	SkullFace_FrameEnd	| 016BF0
 	move.l	0xA4(a6),(a6)	| 016BF4
 	bra.w	SkullFace_FrameEnd	| 016BF8
-loc_016BFC:
+| SkullFace_Spawn29Move3 [I] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after SkullFace_Spawn29WaitWave (code read 2026-12-22)
+SkullFace_Spawn29Move3:
 	move.l	0x5C(a6),d0	| 016BFC
 	add.l	d0,0x50(a6)	| 016C00
 	jsr	(Obj_UpdateScreenPos).w	| 016C04
@@ -5579,15 +5931,15 @@ SkullFace_Move6:
 	move.w	#0x4,0x74(a6)	| 016C26
 	andi.b	#0xDF,0xB7(a6)	| 016C2C
 	move.l	#SkullFace_Move6MoveRandom,0xA4(a6)	| 016C32
-	move.l	#loc_016BAE,(a6)	| 016C3A
-	bra.w	loc_016BAE	| 016C40
+	move.l	#SkullFace_Move2SetSpeed,(a6)	| 016C3A
+	bra.w	SkullFace_Move2SetSpeed	| 016C40
 | SkullFace_Move6MoveRandom [C] state; calls: move, random (ran in MAME: forced move 6, 2026-12-22)
 SkullFace_Move6MoveRandom:
 	btst.b	#0x5,0xB7(a6)	| 016C44
-	beq.w	loc_015BEC	| 016C4A
+	beq.w	SkullFace_FrameNoCollide	| 016C4A
 	move.b	#0x1,0x44(a6)	| 016C4E
 	moveq	#0x1,d0	| 016C54
-	jsr	(sub_0174F6,pc)	| 016C56
+	jsr	(SkullFace_TellPart,pc)	| 016C56
 	nop	| 016C5A
 	move.w	#0xFFA0,d0	| 016C5C
 	andi.b	#0xFE,0x22(a6)	| 016C60
@@ -5605,10 +5957,11 @@ loc_016C8A:
 	jsr	(Obj_AimAtP1).w	| 016C94
 	move.l	0x54(a4),0x54(a6)	| 016C98
 	andi.b	#0xDF,0xB7(a6)	| 016C9E
-	move.l	#loc_016CB6,0xA4(a6)	| 016CA4
-	move.l	#loc_016BFC,(a6)	| 016CAC
-	bra.w	loc_016BFC	| 016CB2
-loc_016CB6:
+	move.l	#SkullFace_Move6MoveRandomResume,0xA4(a6)	| 016CA4
+	move.l	#SkullFace_Spawn29Move3,(a6)	| 016CAC
+	bra.w	SkullFace_Spawn29Move3	| 016CB2
+| SkullFace_Move6MoveRandomResume [I] goes on with the saved routine; goes on with SkullFace_FrameEnd; after SkullFace_Move6MoveRandom (code read 2026-12-22)
+SkullFace_Move6MoveRandomResume:
 	btst.b	#0x5,0xB7(a6)	| 016CB6
 	beq.w	SkullFace_FrameEnd	| 016CBC
 	move.b	#0x0,0xF9(a6)	| 016CC0
@@ -5619,15 +5972,15 @@ SkullFace_Move7:
 	move.w	#0x4,0x74(a6)	| 016CCE
 	andi.b	#0xDF,0xB7(a6)	| 016CD4
 	move.l	#SkullFace_Move7MoveAim,0xA4(a6)	| 016CDA
-	move.l	#loc_016BAE,(a6)	| 016CE2
-	bra.w	loc_016BAE	| 016CE8
+	move.l	#SkullFace_Move2SetSpeed,(a6)	| 016CE2
+	bra.w	SkullFace_Move2SetSpeed	| 016CE8
 | SkullFace_Move7MoveAim [C] state; calls: move, aim (ran in MAME: forced move 7, 2026-12-22)
 SkullFace_Move7MoveAim:
 	btst.b	#0x5,0xB7(a6)	| 016CEC
-	beq.w	loc_015BEC	| 016CF2
+	beq.w	SkullFace_FrameNoCollide	| 016CF2
 	move.b	#0x2,0x44(a6)	| 016CF6
 	moveq	#0x1,d0	| 016CFC
-	jsr	(sub_0174F6,pc)	| 016CFE
+	jsr	(SkullFace_TellPart,pc)	| 016CFE
 	nop	| 016D02
 	jsr	(Obj_AimAtP1).w	| 016D04
 	move.w	#0xFFA0,d0	| 016D08
@@ -5645,10 +5998,11 @@ loc_016D38:
 	add.w	d0,0x50(a6)	| 016D3E
 	move.l	0x54(a4),0x54(a6)	| 016D42
 	andi.b	#0xDF,0xB7(a6)	| 016D48
-	move.l	#loc_016D60,0xA4(a6)	| 016D4E
-	move.l	#loc_016BFC,(a6)	| 016D56
-	bra.w	loc_016BFC	| 016D5C
-loc_016D60:
+	move.l	#SkullFace_Move7MoveAimResume,0xA4(a6)	| 016D4E
+	move.l	#SkullFace_Spawn29Move3,(a6)	| 016D56
+	bra.w	SkullFace_Spawn29Move3	| 016D5C
+| SkullFace_Move7MoveAimResume [I] goes on with the saved routine; goes on with SkullFace_FrameEnd; after SkullFace_Move7MoveAim (code read 2026-12-22)
+SkullFace_Move7MoveAimResume:
 	btst.b	#0x5,0xB7(a6)	| 016D60
 	beq.w	SkullFace_FrameEnd	| 016D66
 	move.b	#0x0,0xF9(a6)	| 016D6A
@@ -5681,7 +6035,8 @@ SkullFace_Move3Step_3:
 	move.b	#0x0,0xF9(a6)	| 016DC0
 	move.l	0xC(a6),(a6)	| 016DC6
 	bra.w	SkullFace_FrameEnd	| 016DCA
-loc_016DCE:
+| SkullFace_Spawn29WaitWave2 [I] sets its speed; waits for its wave; reads or changes the hits left (+$86); sets or uses its hit routine; sub-action $D; after SkullFace_Spawn29WaitWave (code read 2026-12-22)
+SkullFace_Spawn29WaitWave2:
 	jsr	(Obj_IsCurrentWave).w	| 016DCE
 	beq.w	loc_016DD8	| 016DD2
 	rts	| 016DD6
@@ -5689,7 +6044,7 @@ loc_016DD8:
 	move.b	#0x1,0xF8(a6)	| 016DD8
 	jsr	(Obj_TakeScrollLock).w	| 016DDE
 	move.w	#0xD,0x74(a6)	| 016DE2
-	move.l	#loc_01636C,0xEA(a6)	| 016DE8
+	move.l	#SkullFace_Spawn29Hit,0xEA(a6)	| 016DE8
 	move.b	#0x0,0xE5(a6)	| 016DF0
 	move.b	#0x0,0xE6(a6)	| 016DF6
 	move.b	#0x2,0x1E(a6)	| 016DFC
@@ -5698,12 +6053,13 @@ loc_016DD8:
 	clr.b	0xB7(a6)	| 016E0E
 	clr.b	0x22(a6)	| 016E12
 loc_016E16:
-	jsr	(sub_016E80,pc)	| 016E16
+	jsr	(SkullFace_Spawn29Move4,pc)	| 016E16
 	nop	| 016E1A
 	move.l	#0x40000,0x80(a6)	| 016E1C
 	move.w	#0x40,0x84(a6)	| 016E24
-	move.l	#loc_016E30,(a6)	| 016E2A
-loc_016E30:
+	move.l	#SkullFace_Spawn29Launch,(a6)	| 016E2A
+| SkullFace_Spawn29Launch [I] sets its speed; tests where it is on the screen; sets its speed toward the target; moves with its speed; after SkullFace_Spawn29WaitWave2 (code read 2026-12-22)
+SkullFace_Spawn29Launch:
 	movea.l	0x94(a6),a0	| 016E30
 	btst.b	#0x7,0xB7(a0)	| 016E34
 	bne.w	loc_016E76	| 016E3A
@@ -5722,9 +6078,10 @@ loc_016E30:
 	beq.w	SkullFace_FrameEnd	| 016E70
 	bra.b	loc_016E16	| 016E74
 loc_016E76:
-	move.l	#loc_01640A,(a6)	| 016E76
-	jmp	(loc_01640A,pc)	| 016E7C
-sub_016E80:
+	move.l	#SkullFace_Spawn29Sound,(a6)	| 016E76
+	jmp	(SkullFace_Spawn29Sound,pc)	| 016E7C
+| SkullFace_Spawn29Move4 [I] sets its speed; moves; called by SkullFace_Spawn29WaitWave2 (code read 2026-12-22)
+SkullFace_Spawn29Move4:
 	move.w	(CAMERA_X-A5_BASE,a5),0x50(a6)	| 016E80
 	addi.w	#0x170,0x50(a6)	| 016E86
 	move.l	#0xFFFE8000,0x5C(a6)	| 016E8C
@@ -5740,6 +6097,8 @@ loc_016EBE:
 	move.l	0x54(a0),0x54(a6)	| 016EBE
 	move.w	#0x50,0x24(a6)	| 016EC4
 	rts	| 016ECA
+| SkullFace_UnusedEnterSide [I] puts it off the left or right side at random, 1.5 pixels per frame; nothing reaches it (ROM searched) (code read 2026-12-22)
+SkullFace_UnusedEnterSide:
 	move.w	(CAMERA_X-A5_BASE,a5),0x50(a6)	| 016ECC
 	addi.w	#0x170,0x50(a6)	| 016ED2
 	move.l	#0xFFFE8000,0x5C(a6)	| 016ED8
@@ -5764,32 +6123,34 @@ SkullFace_AIPick:
 	jsr	(Obj_TargetFormInfo).w	| 016F24
 	addq.b	#0x1,d4	| 016F28
 	move.b	d4,0xB6(a6)	| 016F2A
-	jsr	(sub_01748A,pc)	| 016F2E
+	jsr	(SkullFace_AIPickDistance,pc)	| 016F2E
 	nop	| 016F32
-	lea.l	(dat_016F44,pc),a0	| 016F34
+	lea.l	(SkullFace_AIPickTable,pc),a0	| 016F34
 	nop	| 016F38
 	add.w	d0,d0	| 016F3A
 	add.w	d0,d0	| 016F3C
 	movea.l	(a0,d0.w),a0	| 016F3E
 	jmp	(a0)	| 016F42
+| SkullFace_AIPickTable [I] pointer table read by SkullFace_AIPick (code read 2026-12-22)
 | row [C]: longs (read in MAME by $016F3E)
-dat_016F44:
-	dc.l	loc_016F54
-	dc.l	loc_017094
-	dc.l	loc_0171C6
-	dc.l	loc_017356
-loc_016F54:
+SkullFace_AIPickTable:
+	dc.l	SkullFace_AIPick00Random
+	dc.l	SkullFace_AIPick01Random
+	dc.l	SkullFace_AIPick02Random
+	dc.l	SkullFace_AIPick03Random
+| SkullFace_AIPick00Random [I] random choice; reads or changes the hits left (+$86); entry of SkullFace_AIPickTable (code read 2026-12-22)
+SkullFace_AIPick00Random:
 	cmpi.w	#0x1,0x86(a6)	| 016F54
-	bls.w	loc_016FF6	| 016F5A
+	bls.w	SkullFace_AIPick00Chain	| 016F5A
 	cmpi.w	#0x3,0x86(a6)	| 016F5E
-	bls.w	loc_017016	| 016F64
-	lea.l	(dat_016FD4,pc),a0	| 016F68
+	bls.w	SkullFace_AIPick00Random2	| 016F64
+	lea.l	(SkullFace_AIPick00Values,pc),a0	| 016F68
 	nop	| 016F6C
 	moveq	#0x0,d0	| 016F6E
 	move.b	0xB6(a6),d0	| 016F70
 	move.b	(a0,d0.w),0xF9(a6)	| 016F74
 	bpl.w	SkullFace_ChooseMove	| 016F7A
-	lea.l	(dat_016FDE,pc),a1	| 016F7E
+	lea.l	(SkullFace_AIPick00Values2,pc),a1	| 016F7E
 	nop	| 016F82
 	cmpi.b	#0xFF,0xF9(a6)	| 016F84
 	bne.w	loc_016F9C	| 016F8A
@@ -5798,7 +6159,7 @@ loc_016F54:
 	andi.b	#0x7,d0	| 016F94
 	bra.w	loc_016FCA	| 016F98
 loc_016F9C:
-	lea.l	(dat_016FE6,pc),a1	| 016F9C
+	lea.l	(SkullFace_AIPick00Values3,pc),a1	| 016F9C
 	nop	| 016FA0
 	cmpi.b	#0xFE,0xF9(a6)	| 016FA2
 	bne.w	loc_016FBA	| 016FA8
@@ -5807,7 +6168,7 @@ loc_016F9C:
 	andi.b	#0x7,d0	| 016FB2
 	bra.w	loc_016FCA	| 016FB6
 loc_016FBA:
-	lea.l	(dat_016FEE,pc),a1	| 016FBA
+	lea.l	(SkullFace_AIPick00Values4,pc),a1	| 016FBA
 	nop	| 016FBE
 	moveq	#0x0,d0	| 016FC0
 	jsr	(Rand_Byte).w	| 016FC2
@@ -5815,34 +6176,41 @@ loc_016FBA:
 loc_016FCA:
 	move.b	(a1,d0.w),0xF9(a6)	| 016FCA
 	bra.w	SkullFace_ChooseMove	| 016FD0
+| SkullFace_AIPick00Values [I] values read by SkullFace_AIPick00Random (code read 2026-12-22)
 | row [C]: bytes (read at $016F68)
-dat_016FD4:
+SkullFace_AIPick00Values:
 	dc.b	0xFF,0xFE,0xFE,0xFF,0xFF,0xFF,0xFD,0xFE,0xFE,0xFF
+| SkullFace_AIPick00Values2 [I] values read by SkullFace_AIPick00Random (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $016FCA)
-dat_016FDE:
+SkullFace_AIPick00Values2:
 	dc.b	0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x02
+| SkullFace_AIPick00Values3 [I] values read by SkullFace_AIPick00Random (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $016FCA)
-dat_016FE6:
+SkullFace_AIPick00Values3:
 	dc.b	0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x02
-dat_016FEE:
+| SkullFace_AIPick00Values4 [I] values read by SkullFace_AIPick00Random (code read 2026-12-22)
+SkullFace_AIPick00Values4:
 	dc.b	0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x02
-loc_016FF6:
-	lea.l	(dat_01700C,pc),a0	| 016FF6
+| SkullFace_AIPick00Chain [I] goes on with SkullFace_ChooseMove; branched to from SkullFace_AIPick00Random (code read 2026-12-22)
+SkullFace_AIPick00Chain:
+	lea.l	(SkullFace_AIPick00Values5,pc),a0	| 016FF6
 	nop	| 016FFA
 	moveq	#0x0,d0	| 016FFC
 	move.b	0xB6(a6),d0	| 016FFE
 	move.b	(a0,d0.w),0xF9(a6)	| 017002
 	bra.w	SkullFace_ChooseMove	| 017008
-dat_01700C:
+| SkullFace_AIPick00Values5 [I] values read by SkullFace_AIPick00Chain (code read 2026-12-22)
+SkullFace_AIPick00Values5:
 	dc.b	0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0xFF
-loc_017016:
-	lea.l	(dat_017082,pc),a0	| 017016
+| SkullFace_AIPick00Random2 [I] random choice; branched to from SkullFace_AIPick00Random (code read 2026-12-22)
+SkullFace_AIPick00Random2:
+	lea.l	(SkullFace_AIPick00Values6,pc),a0	| 017016
 	nop	| 01701A
 	moveq	#0x0,d0	| 01701C
 	move.b	0xB6(a6),d0	| 01701E
 	move.b	(a0,d0.w),0xF9(a6)	| 017022
 	bpl.w	SkullFace_ChooseMove	| 017028
-	lea.l	(dat_01708C,pc),a1	| 01702C
+	lea.l	(SkullFace_AIPick00Values7,pc),a1	| 01702C
 	nop	| 017030
 	cmpi.b	#0xFF,0xF9(a6)	| 017032
 	bne.w	loc_01704A	| 017038
@@ -5851,7 +6219,7 @@ loc_017016:
 	andi.b	#0x3,d0	| 017042
 	bra.w	loc_017078	| 017046
 loc_01704A:
-	lea.l	(dat_017090,pc),a1	| 01704A
+	lea.l	(SkullFace_AIPick00Values8,pc),a1	| 01704A
 	nop	| 01704E
 	cmpi.b	#0xFE,0xF9(a6)	| 017050
 	bne.w	loc_017068	| 017056
@@ -5860,7 +6228,7 @@ loc_01704A:
 	andi.b	#0x1,d0	| 017060
 	bra.w	loc_017078	| 017064
 loc_017068:
-	lea.l	(dat_017092,pc),a1	| 017068
+	lea.l	(SkullFace_AIPick00Values9,pc),a1	| 017068
 	nop	| 01706C
 	moveq	#0x0,d0	| 01706E
 	jsr	(Rand_Byte).w	| 017070
@@ -5868,28 +6236,33 @@ loc_017068:
 loc_017078:
 	move.b	(a1,d0.w),0xF9(a6)	| 017078
 	bra.w	SkullFace_ChooseMove	| 01707E
+| SkullFace_AIPick00Values6 [I] values read by SkullFace_AIPick00Random2 (code read 2026-12-22)
 | row [C]: bytes (read at $017016)
-dat_017082:
+SkullFace_AIPick00Values6:
 	dc.b	0xFF,0xFE,0xFE,0xFF,0xFF,0xFF,0xFD,0xFE,0xFE,0xFF
+| SkullFace_AIPick00Values7 [I] values read by SkullFace_AIPick00Random2 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $017078)
-dat_01708C:
+SkullFace_AIPick00Values7:
 	dc.b	0x01,0x01,0x01,0x06
-dat_017090:
+| SkullFace_AIPick00Values8 [I] values read by SkullFace_AIPick00Random2 (code read 2026-12-22)
+SkullFace_AIPick00Values8:
 	dc.b	0x01,0x02
-dat_017092:
+| SkullFace_AIPick00Values9 [I] values read by SkullFace_AIPick00Random2 (code read 2026-12-22)
+SkullFace_AIPick00Values9:
 	dc.b	0x01,0x02
-loc_017094:
+| SkullFace_AIPick01Random [I] random choice; reads or changes the hits left (+$86); entry of SkullFace_AIPickTable (code read 2026-12-22)
+SkullFace_AIPick01Random:
 	cmpi.w	#0x1,0x86(a6)	| 017094
-	bls.w	loc_017126	| 01709A
+	bls.w	SkullFace_AIPick01Chain	| 01709A
 	cmpi.w	#0x3,0x86(a6)	| 01709E
-	bls.w	loc_017146	| 0170A4
-	lea.l	(dat_017114,pc),a0	| 0170A8
+	bls.w	SkullFace_AIPick01Random2	| 0170A4
+	lea.l	(SkullFace_AIPick01Values,pc),a0	| 0170A8
 	nop	| 0170AC
 	moveq	#0x0,d0	| 0170AE
 	move.b	0xB6(a6),d0	| 0170B0
 	move.b	(a0,d0.w),0xF9(a6)	| 0170B4
 	bpl.w	SkullFace_ChooseMove	| 0170BA
-	lea.l	(dat_01711E,pc),a1	| 0170BE
+	lea.l	(SkullFace_AIPick01Values2,pc),a1	| 0170BE
 	nop	| 0170C2
 	cmpi.b	#0xFF,0xF9(a6)	| 0170C4
 	bne.w	loc_0170DC	| 0170CA
@@ -5898,7 +6271,7 @@ loc_017094:
 	andi.b	#0x3,d0	| 0170D4
 	bra.w	loc_01710A	| 0170D8
 loc_0170DC:
-	lea.l	(dat_017122,pc),a1	| 0170DC
+	lea.l	(SkullFace_AIPick01Values3,pc),a1	| 0170DC
 	nop	| 0170E0
 	cmpi.b	#0xFE,0xF9(a6)	| 0170E2
 	bne.w	loc_0170FA	| 0170E8
@@ -5907,7 +6280,7 @@ loc_0170DC:
 	andi.b	#0x1,d0	| 0170F2
 	bra.w	loc_01710A	| 0170F6
 loc_0170FA:
-	lea.l	(dat_017124,pc),a1	| 0170FA
+	lea.l	(SkullFace_AIPick01Values4,pc),a1	| 0170FA
 	nop	| 0170FE
 	moveq	#0x0,d0	| 017100
 	jsr	(Rand_Byte).w	| 017102
@@ -5915,34 +6288,41 @@ loc_0170FA:
 loc_01710A:
 	move.b	(a1,d0.w),0xF9(a6)	| 01710A
 	bra.w	SkullFace_ChooseMove	| 017110
+| SkullFace_AIPick01Values [I] values read by SkullFace_AIPick01Random (code read 2026-12-22)
 | row [C]: bytes (read at $0170A8)
-dat_017114:
+SkullFace_AIPick01Values:
 	dc.b	0xFF,0xFE,0xFE,0xFE,0xFD,0xFF,0xFF,0xFE,0xFE,0xFF
+| SkullFace_AIPick01Values2 [I] values read by SkullFace_AIPick01Random (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $01710A)
-dat_01711E:
+SkullFace_AIPick01Values2:
 	dc.b	0x01,0x01,0x01,0x02
-dat_017122:
+| SkullFace_AIPick01Values3 [I] values read by SkullFace_AIPick01Random (code read 2026-12-22)
+SkullFace_AIPick01Values3:
 	dc.b	0x03,0x02
-dat_017124:
+| SkullFace_AIPick01Values4 [I] values read by SkullFace_AIPick01Random (code read 2026-12-22)
+SkullFace_AIPick01Values4:
 	dc.b	0x04,0x02
-loc_017126:
-	lea.l	(dat_01713C,pc),a0	| 017126
+| SkullFace_AIPick01Chain [I] goes on with SkullFace_ChooseMove; branched to from SkullFace_AIPick01Random (code read 2026-12-22)
+SkullFace_AIPick01Chain:
+	lea.l	(SkullFace_AIPick01Values5,pc),a0	| 017126
 	nop	| 01712A
 	moveq	#0x0,d0	| 01712C
 	move.b	0xB6(a6),d0	| 01712E
 	move.b	(a0,d0.w),0xF9(a6)	| 017132
 	bra.w	SkullFace_ChooseMove	| 017138
+| SkullFace_AIPick01Values5 [I] values read by SkullFace_AIPick01Chain (code read 2026-12-22)
 | row [C]: bytes (read at $017126)
-dat_01713C:
+SkullFace_AIPick01Values5:
 	dc.b	0x02,0x02,0x02,0x02,0x02,0x02,0x02,0x02,0x02,0xFF
-loc_017146:
-	lea.l	(dat_0171B2,pc),a0	| 017146
+| SkullFace_AIPick01Random2 [I] random choice; branched to from SkullFace_AIPick01Random (code read 2026-12-22)
+SkullFace_AIPick01Random2:
+	lea.l	(SkullFace_AIPick01Values6,pc),a0	| 017146
 	nop	| 01714A
 	moveq	#0x0,d0	| 01714C
 	move.b	0xB6(a6),d0	| 01714E
 	move.b	(a0,d0.w),0xF9(a6)	| 017152
 	bpl.w	SkullFace_ChooseMove	| 017158
-	lea.l	(dat_0171BC,pc),a1	| 01715C
+	lea.l	(SkullFace_AIPick01Values7,pc),a1	| 01715C
 	nop	| 017160
 	cmpi.b	#0xFF,0xF9(a6)	| 017162
 	bne.w	loc_01717A	| 017168
@@ -5951,7 +6331,7 @@ loc_017146:
 	andi.b	#0x3,d0	| 017172
 	bra.w	loc_0171A8	| 017176
 loc_01717A:
-	lea.l	(dat_0171C0,pc),a1	| 01717A
+	lea.l	(SkullFace_AIPick01Values8,pc),a1	| 01717A
 	nop	| 01717E
 	cmpi.b	#0xFE,0xF9(a6)	| 017180
 	bne.w	loc_017198	| 017186
@@ -5960,7 +6340,7 @@ loc_01717A:
 	andi.b	#0x3,d0	| 017190
 	bra.w	loc_0171A8	| 017194
 loc_017198:
-	lea.l	(dat_0171C4,pc),a1	| 017198
+	lea.l	(SkullFace_AIPick01Values9,pc),a1	| 017198
 	nop	| 01719C
 	moveq	#0x0,d0	| 01719E
 	jsr	(Rand_Byte).w	| 0171A0
@@ -5968,27 +6348,32 @@ loc_017198:
 loc_0171A8:
 	move.b	(a1,d0.w),0xF9(a6)	| 0171A8
 	bra.w	SkullFace_ChooseMove	| 0171AE
+| SkullFace_AIPick01Values6 [I] values read by SkullFace_AIPick01Random2 (code read 2026-12-22)
 | row [C]: bytes (read at $017146)
-dat_0171B2:
+SkullFace_AIPick01Values6:
 	dc.b	0xFF,0xFE,0xFE,0xFE,0xFD,0xFF,0xFF,0xFE,0xFE,0xFF
-dat_0171BC:
+| SkullFace_AIPick01Values7 [I] values read by SkullFace_AIPick01Random2 (code read 2026-12-22)
+SkullFace_AIPick01Values7:
 	dc.b	0x05,0x05,0x05,0x07
-dat_0171C0:
+| SkullFace_AIPick01Values8 [I] values read by SkullFace_AIPick01Random2 (code read 2026-12-22)
+SkullFace_AIPick01Values8:
 	dc.b	0x04,0x04,0x04,0x06
-dat_0171C4:
+| SkullFace_AIPick01Values9 [I] values read by SkullFace_AIPick01Random2 (code read 2026-12-22)
+SkullFace_AIPick01Values9:
 	dc.b	0x04,0x06
-loc_0171C6:
+| SkullFace_AIPick02Random [I] random choice; reads or changes the hits left (+$86); entry of SkullFace_AIPickTable (code read 2026-12-22)
+SkullFace_AIPick02Random:
 	cmpi.w	#0x1,0x86(a6)	| 0171C6
-	bls.w	loc_01725A	| 0171CC
+	bls.w	SkullFace_AIPick02Random2	| 0171CC
 	cmpi.w	#0x3,0x86(a6)	| 0171D0
-	bls.w	loc_0172D6	| 0171D6
-	lea.l	(dat_017246,pc),a0	| 0171DA
+	bls.w	SkullFace_AIPick02Random3	| 0171D6
+	lea.l	(SkullFace_AIPick02Values,pc),a0	| 0171DA
 	nop	| 0171DE
 	moveq	#0x0,d0	| 0171E0
 	move.b	0xB6(a6),d0	| 0171E2
 	move.b	(a0,d0.w),0xF9(a6)	| 0171E6
 	bpl.w	SkullFace_ChooseMove	| 0171EC
-	lea.l	(dat_017250,pc),a1	| 0171F0
+	lea.l	(SkullFace_AIPick02Values2,pc),a1	| 0171F0
 	nop	| 0171F4
 	cmpi.b	#0xFF,0xF9(a6)	| 0171F6
 	bne.w	loc_01720E	| 0171FC
@@ -5997,7 +6382,7 @@ loc_0171C6:
 	andi.b	#0x3,d0	| 017206
 	bra.w	loc_01723C	| 01720A
 loc_01720E:
-	lea.l	(dat_017254,pc),a1	| 01720E
+	lea.l	(SkullFace_AIPick02Values3,pc),a1	| 01720E
 	nop	| 017212
 	cmpi.b	#0xFE,0xF9(a6)	| 017214
 	bne.w	loc_01722C	| 01721A
@@ -6006,7 +6391,7 @@ loc_01720E:
 	andi.b	#0x1,d0	| 017224
 	bra.w	loc_01723C	| 017228
 loc_01722C:
-	lea.l	(dat_017258,pc),a1	| 01722C
+	lea.l	(SkullFace_AIPick02Values4,pc),a1	| 01722C
 	nop	| 017230
 	moveq	#0x0,d0	| 017232
 	jsr	(Rand_Byte).w	| 017234
@@ -6014,24 +6399,29 @@ loc_01722C:
 loc_01723C:
 	move.b	(a1,d0.w),0xF9(a6)	| 01723C
 	bra.w	SkullFace_ChooseMove	| 017242
+| SkullFace_AIPick02Values [I] values read by SkullFace_AIPick02Random (code read 2026-12-22)
 | row [C]: bytes (read at $0171DA)
-dat_017246:
+SkullFace_AIPick02Values:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
+| SkullFace_AIPick02Values2 [I] values read by SkullFace_AIPick02Random (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $01723C)
-dat_017250:
+SkullFace_AIPick02Values2:
 	dc.b	0x05,0x05,0x05,0x02
-dat_017254:
+| SkullFace_AIPick02Values3 [I] values read by SkullFace_AIPick02Random (code read 2026-12-22)
+SkullFace_AIPick02Values3:
 	dc.b	0x01,0x02,0x03,0x03
-dat_017258:
+| SkullFace_AIPick02Values4 [I] values read by SkullFace_AIPick02Random (code read 2026-12-22)
+SkullFace_AIPick02Values4:
 	dc.b	0x04,0x02
-loc_01725A:
-	lea.l	(dat_0172C6,pc),a0	| 01725A
+| SkullFace_AIPick02Random2 [I] random choice; branched to from SkullFace_AIPick02Random (code read 2026-12-22)
+SkullFace_AIPick02Random2:
+	lea.l	(SkullFace_AIPick02Values5,pc),a0	| 01725A
 	nop	| 01725E
 	moveq	#0x0,d0	| 017260
 	move.b	0xB6(a6),d0	| 017262
 	move.b	(a0,d0.w),0xF9(a6)	| 017266
 	bpl.w	SkullFace_ChooseMove	| 01726C
-	lea.l	(dat_0172D0,pc),a1	| 017270
+	lea.l	(SkullFace_AIPick02Values6,pc),a1	| 017270
 	nop	| 017274
 	cmpi.b	#0xFF,0xF9(a6)	| 017276
 	bne.w	loc_01728E	| 01727C
@@ -6040,7 +6430,7 @@ loc_01725A:
 	andi.b	#0x1,d0	| 017286
 	bra.w	loc_0172BC	| 01728A
 loc_01728E:
-	lea.l	(dat_0172D2,pc),a1	| 01728E
+	lea.l	(SkullFace_AIPick02Values7,pc),a1	| 01728E
 	nop	| 017292
 	cmpi.b	#0xFE,0xF9(a6)	| 017294
 	bne.w	loc_0172AC	| 01729A
@@ -6049,7 +6439,7 @@ loc_01728E:
 	andi.b	#0x1,d0	| 0172A4
 	bra.w	loc_0172BC	| 0172A8
 loc_0172AC:
-	lea.l	(dat_0172D4,pc),a1	| 0172AC
+	lea.l	(SkullFace_AIPick02Values8,pc),a1	| 0172AC
 	nop	| 0172B0
 	moveq	#0x0,d0	| 0172B2
 	jsr	(Rand_Byte).w	| 0172B4
@@ -6057,23 +6447,28 @@ loc_0172AC:
 loc_0172BC:
 	move.b	(a1,d0.w),0xF9(a6)	| 0172BC
 	bra.w	SkullFace_ChooseMove	| 0172C2
+| SkullFace_AIPick02Values5 [I] values read by SkullFace_AIPick02Random2 (code read 2026-12-22)
 | row [C]: bytes (read at $01725A)
-dat_0172C6:
+SkullFace_AIPick02Values5:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
-dat_0172D0:
+| SkullFace_AIPick02Values6 [I] values read by SkullFace_AIPick02Random2 (code read 2026-12-22)
+SkullFace_AIPick02Values6:
 	dc.b	0x06,0x04
-dat_0172D2:
+| SkullFace_AIPick02Values7 [I] values read by SkullFace_AIPick02Random2 (code read 2026-12-22)
+SkullFace_AIPick02Values7:
 	dc.b	0x06,0x04
-dat_0172D4:
+| SkullFace_AIPick02Values8 [I] values read by SkullFace_AIPick02Random2 (code read 2026-12-22)
+SkullFace_AIPick02Values8:
 	dc.b	0x06,0x04
-loc_0172D6:
-	lea.l	(dat_017342,pc),a0	| 0172D6
+| SkullFace_AIPick02Random3 [I] random choice; branched to from SkullFace_AIPick02Random (code read 2026-12-22)
+SkullFace_AIPick02Random3:
+	lea.l	(SkullFace_AIPick02Values9,pc),a0	| 0172D6
 	nop	| 0172DA
 	moveq	#0x0,d0	| 0172DC
 	move.b	0xB6(a6),d0	| 0172DE
 	move.b	(a0,d0.w),0xF9(a6)	| 0172E2
 	bpl.w	SkullFace_ChooseMove	| 0172E8
-	lea.l	(dat_01734C,pc),a1	| 0172EC
+	lea.l	(SkullFace_AIPick02Values10,pc),a1	| 0172EC
 	nop	| 0172F0
 	cmpi.b	#0xFF,0xF9(a6)	| 0172F2
 	bne.w	loc_01730A	| 0172F8
@@ -6082,7 +6477,7 @@ loc_0172D6:
 	andi.b	#0x3,d0	| 017302
 	bra.w	loc_017338	| 017306
 loc_01730A:
-	lea.l	(dat_017350,pc),a1	| 01730A
+	lea.l	(SkullFace_AIPick02Values11,pc),a1	| 01730A
 	nop	| 01730E
 	cmpi.b	#0xFE,0xF9(a6)	| 017310
 	bne.w	loc_017328	| 017316
@@ -6091,7 +6486,7 @@ loc_01730A:
 	andi.b	#0x3,d0	| 017320
 	bra.w	loc_017338	| 017324
 loc_017328:
-	lea.l	(dat_017354,pc),a1	| 017328
+	lea.l	(SkullFace_AIPick02Values12,pc),a1	| 017328
 	nop	| 01732C
 	moveq	#0x0,d0	| 01732E
 	jsr	(Rand_Byte).w	| 017330
@@ -6099,27 +6494,32 @@ loc_017328:
 loc_017338:
 	move.b	(a1,d0.w),0xF9(a6)	| 017338
 	bra.w	SkullFace_ChooseMove	| 01733E
+| SkullFace_AIPick02Values9 [I] values read by SkullFace_AIPick02Random3 (code read 2026-12-22)
 | row [C]: bytes (read at $0172D6)
-dat_017342:
+SkullFace_AIPick02Values9:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
-dat_01734C:
+| SkullFace_AIPick02Values10 [I] values read by SkullFace_AIPick02Random3 (code read 2026-12-22)
+SkullFace_AIPick02Values10:
 	dc.b	0x05,0x05,0x04,0x07
-dat_017350:
+| SkullFace_AIPick02Values11 [I] values read by SkullFace_AIPick02Random3 (code read 2026-12-22)
+SkullFace_AIPick02Values11:
 	dc.b	0x04,0x04,0x03,0x07
-dat_017354:
+| SkullFace_AIPick02Values12 [I] values read by SkullFace_AIPick02Random3 (code read 2026-12-22)
+SkullFace_AIPick02Values12:
 	dc.b	0x04,0x07
-loc_017356:
+| SkullFace_AIPick03Random [I] random choice; reads or changes the hits left (+$86); entry of SkullFace_AIPickTable (code read 2026-12-22)
+SkullFace_AIPick03Random:
 	cmpi.w	#0x1,0x86(a6)	| 017356
-	bls.w	loc_0173EA	| 01735C
+	bls.w	SkullFace_AIPick03Chain	| 01735C
 	cmpi.w	#0x3,0x86(a6)	| 017360
-	bls.w	loc_01740A	| 017366
-	lea.l	(dat_0173D6,pc),a0	| 01736A
+	bls.w	SkullFace_AIPick03Random2	| 017366
+	lea.l	(SkullFace_AIPick03Values,pc),a0	| 01736A
 	nop	| 01736E
 	moveq	#0x0,d0	| 017370
 	move.b	0xB6(a6),d0	| 017372
 	move.b	(a0,d0.w),0xF9(a6)	| 017376
 	bpl.w	SkullFace_ChooseMove	| 01737C
-	lea.l	(dat_0173E0,pc),a1	| 017380
+	lea.l	(SkullFace_AIPick03Values2,pc),a1	| 017380
 	nop	| 017384
 	cmpi.b	#0xFF,0xF9(a6)	| 017386
 	bne.w	loc_01739E	| 01738C
@@ -6128,7 +6528,7 @@ loc_017356:
 	andi.b	#0x3,d0	| 017396
 	bra.w	loc_0173CC	| 01739A
 loc_01739E:
-	lea.l	(dat_0173E4,pc),a1	| 01739E
+	lea.l	(SkullFace_AIPick03Values3,pc),a1	| 01739E
 	nop	| 0173A2
 	cmpi.b	#0xFE,0xF9(a6)	| 0173A4
 	bne.w	loc_0173BC	| 0173AA
@@ -6137,7 +6537,7 @@ loc_01739E:
 	andi.b	#0x1,d0	| 0173B4
 	bra.w	loc_0173CC	| 0173B8
 loc_0173BC:
-	lea.l	(dat_0173E8,pc),a1	| 0173BC
+	lea.l	(SkullFace_AIPick03Values4,pc),a1	| 0173BC
 	nop	| 0173C0
 	moveq	#0x0,d0	| 0173C2
 	jsr	(Rand_Byte).w	| 0173C4
@@ -6145,34 +6545,41 @@ loc_0173BC:
 loc_0173CC:
 	move.b	(a1,d0.w),0xF9(a6)	| 0173CC
 	bra.w	SkullFace_ChooseMove	| 0173D2
+| SkullFace_AIPick03Values [I] values read by SkullFace_AIPick03Random (code read 2026-12-22)
 | row [C]: bytes (read at $01736A)
-dat_0173D6:
+SkullFace_AIPick03Values:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
+| SkullFace_AIPick03Values2 [I] values read by SkullFace_AIPick03Random (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $0173CC)
-dat_0173E0:
+SkullFace_AIPick03Values2:
 	dc.b	0x04,0x04,0x04,0x02
-dat_0173E4:
+| SkullFace_AIPick03Values3 [I] values read by SkullFace_AIPick03Random (code read 2026-12-22)
+SkullFace_AIPick03Values3:
 	dc.b	0x03,0x04,0x02,0x02
-dat_0173E8:
+| SkullFace_AIPick03Values4 [I] values read by SkullFace_AIPick03Random (code read 2026-12-22)
+SkullFace_AIPick03Values4:
 	dc.b	0x04,0x02
-loc_0173EA:
-	lea.l	(dat_017400,pc),a0	| 0173EA
+| SkullFace_AIPick03Chain [I] goes on with SkullFace_ChooseMove; branched to from SkullFace_AIPick03Random (code read 2026-12-22)
+SkullFace_AIPick03Chain:
+	lea.l	(SkullFace_AIPick03Values5,pc),a0	| 0173EA
 	nop	| 0173EE
 	moveq	#0x0,d0	| 0173F0
 	move.b	0xB6(a6),d0	| 0173F2
 	move.b	(a0,d0.w),0xF9(a6)	| 0173F6
 	bra.w	SkullFace_ChooseMove	| 0173FC
+| SkullFace_AIPick03Values5 [I] values read by SkullFace_AIPick03Chain (code read 2026-12-22)
 | row [C]: bytes (read at $0173EA)
-dat_017400:
+SkullFace_AIPick03Values5:
 	dc.b	0x04,0x04,0x04,0x04,0x04,0x04,0x04,0x04,0x04,0xFF
-loc_01740A:
-	lea.l	(dat_017476,pc),a0	| 01740A
+| SkullFace_AIPick03Random2 [I] random choice; branched to from SkullFace_AIPick03Random (code read 2026-12-22)
+SkullFace_AIPick03Random2:
+	lea.l	(SkullFace_AIPick03Values6,pc),a0	| 01740A
 	nop	| 01740E
 	moveq	#0x0,d0	| 017410
 	move.b	0xB6(a6),d0	| 017412
 	move.b	(a0,d0.w),0xF9(a6)	| 017416
 	bpl.w	SkullFace_ChooseMove	| 01741C
-	lea.l	(dat_017480,pc),a1	| 017420
+	lea.l	(SkullFace_AIPick03Values7,pc),a1	| 017420
 	nop	| 017424
 	cmpi.b	#0xFF,0xF9(a6)	| 017426
 	bne.w	loc_01743E	| 01742C
@@ -6181,7 +6588,7 @@ loc_01740A:
 	andi.b	#0x3,d0	| 017436
 	bra.w	loc_01746C	| 01743A
 loc_01743E:
-	lea.l	(dat_017484,pc),a1	| 01743E
+	lea.l	(SkullFace_AIPick03Values8,pc),a1	| 01743E
 	nop	| 017442
 	cmpi.b	#0xFE,0xF9(a6)	| 017444
 	bne.w	loc_01745C	| 01744A
@@ -6190,7 +6597,7 @@ loc_01743E:
 	andi.b	#0x3,d0	| 017454
 	bra.w	loc_01746C	| 017458
 loc_01745C:
-	lea.l	(dat_017488,pc),a1	| 01745C
+	lea.l	(SkullFace_AIPick03Values9,pc),a1	| 01745C
 	nop	| 017460
 	moveq	#0x0,d0	| 017462
 	jsr	(Rand_Byte).w	| 017464
@@ -6198,18 +6605,23 @@ loc_01745C:
 loc_01746C:
 	move.b	(a1,d0.w),0xF9(a6)	| 01746C
 	bra.w	SkullFace_ChooseMove	| 017472
+| SkullFace_AIPick03Values6 [I] values read by SkullFace_AIPick03Random2 (code read 2026-12-22)
 | row [C]: bytes (read at $01740A)
-dat_017476:
+SkullFace_AIPick03Values6:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
+| SkullFace_AIPick03Values7 [I] values read by SkullFace_AIPick03Random2 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $01746C)
-dat_017480:
+SkullFace_AIPick03Values7:
 	dc.b	0x05,0x05,0x04,0x06
+| SkullFace_AIPick03Values8 [I] values read by SkullFace_AIPick03Random2 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $01746C)
-dat_017484:
+SkullFace_AIPick03Values8:
 	dc.b	0x04,0x04,0x03,0x06
-dat_017488:
+| SkullFace_AIPick03Values9 [I] values read by SkullFace_AIPick03Random2 (code read 2026-12-22)
+SkullFace_AIPick03Values9:
 	dc.b	0x04,0x06
-sub_01748A:
+| SkullFace_AIPickDistance [I] distance class of the target: under $60, $88, $A8 or more (code read 2026-12-22)
+SkullFace_AIPickDistance:
 	movea.l	0x90(a6),a4	| 01748A
 	move.w	0x50(a6),d0	| 01748E
 	sub.w	0x50(a4),d0	| 017492
@@ -6227,7 +6639,8 @@ sub_01748A:
 loc_0174BC:
 	move.l	d1,d0	| 0174BC
 	rts	| 0174BE
-sub_0174C0:
+| SkullFace_Phase00Aim [I] aims at a player; called by SkullFace_Phase00Wait (code read 2026-12-22)
+SkullFace_Phase00Aim:
 	jsr	(Obj_AimAtP1).w	| 0174C0
 	move.l	a4,0x90(a6)	| 0174C4
 	jsr	(Obj_FaceTarget).w	| 0174C8
@@ -6241,14 +6654,18 @@ sub_0174C0:
 loc_0174E6:
 	move.l	d1,d0	| 0174E6
 	rts	| 0174E8
+| SkullFace_UnusedCopyFlag [I] copies +$B6 of the parent; nothing reaches it (ROM searched) (code read 2026-12-22)
+SkullFace_UnusedCopyFlag:
 	movea.l	0x94(a6),a0	| 0174EA
 	move.b	0xB6(a0),0xB6(a6)	| 0174EE
 	rts	| 0174F4
-sub_0174F6:
+| SkullFace_TellPart [I] writes d0 in +$B6 of its linked object (+$98) (code read 2026-12-22)
+SkullFace_TellPart:
 	movea.l	0x98(a6),a0	| 0174F6
 	move.b	d0,0xB6(a0)	| 0174FA
 	rts	| 0174FE
-loc_017500:
+| SkullFace_Move4BreathAim [I] goes on with the saved routine; sets its speed; aims at a player; moves; after SkullFace_Move4Breath (code read 2026-12-22)
+SkullFace_Move4BreathAim:
 	jsr	(Obj_AimAtP1).w	| 017500
 	move.l	a4,0x90(a6)	| 017504
 	jsr	(Obj_TargetInDepth).w	| 017508
@@ -6268,56 +6685,70 @@ loc_01752E:
 loc_01753E:
 	move.l	0xA4(a6),(a6)	| 01753E
 	bra.w	SkullFace_FrameEnd	| 017542
+| SkullFace_UnusedColumnTest [I] flags the side of the screen it stands on; nothing reaches it (ROM searched) (code read 2026-12-22)
+SkullFace_UnusedColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 017546
 	cmpi.w	#0x2,d1	| 01754A
 	beq.w	loc_017572	| 01754E
 	ori.b	#0x2,0xB7(a6)	| 017552
-	move.l	#loc_017560,0xA4(a6)	| 017558
-loc_017560:
+	move.l	#SkullFace_UnusedColumnTestColumnTest,0xA4(a6)	| 017558
+| SkullFace_UnusedColumnTestColumnTest [I] tests where it is on the screen; after SkullFace_UnusedColumnTest (code read 2026-12-22)
+SkullFace_UnusedColumnTestColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 017560
 	cmpi.w	#0x2,d1	| 017564
 	bne.w	loc_017572	| 017568
 	ori.b	#0x1,0xB7(a6)	| 01756C
 loc_017572:
 	rts	| 017572
+| SkullFace_PartBlinkTable [I] pointer table read by SkullFace_PartBlinkPalette (code read 2026-12-22)
 | row [C]: longs (read in MAME by $0025D6)
-dat_017574:
-	dc.l	dat_01757C
-	dc.l	dat_0175BE
-dat_01757C:
+SkullFace_PartBlinkTable:
+	dc.l	SkullFace_PartBlinkValues
+	dc.l	SkullFace_PartBlinkValues2
+| SkullFace_PartBlinkValues [I] values read by SkullFace_PartBlinkTable (code read 2026-12-22)
+SkullFace_PartBlinkValues:
 	dc.l	0x00BA3E10,0x6E311F51
 	dc.l	0x4F725F92,0x4FB35FD3,0x3E106E31,0x1F514F72
 	dc.l	0x5F924FB3,0x5FD30111,0x00BB203E,0x105E407F
 	dc.l	0x129F14BF,0x57EF3CEF,0x7FFF2D98,0x3DBA5DDC
 	dc.l	0x7EED7FFF,0x00005494
 	dc.b	0xFF,0xFF
-dat_0175BE:
+| SkullFace_PartBlinkValues2 [I] values read by SkullFace_PartBlinkTable (code read 2026-12-22)
+SkullFace_PartBlinkValues2:
 	dc.b	0x00,0xBA,0x70,0x00,0x01,0x11,0x71,0x11,0x02,0x22,0x72,0x22,0x03,0x33,0x73,0x33
 	dc.b	0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x01,0x11
 	dc.b	0x00,0xBB,0x45,0x00,0x47,0x00,0x48,0x20,0x0B,0x30,0x0E,0x50,0x4F,0x90,0x4F,0xD0
 	dc.b	0x7F,0xFC,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x45,0x00
 	dc.b	0xFF,0xFF
-dat_017600:
-	dc.l	dat_01761C
-	dc.l	dat_017628
-	dc.l	dat_017634
-	dc.l	dat_017640
-	dc.l	dat_01764C
-	dc.l	dat_017658
-	dc.l	dat_017664
-dat_01761C:
+| SkullFace_Spawn29Table2 [I] pointer table read by SkullFace_Spawn29WaitWave (code read 2026-12-22)
+SkullFace_Spawn29Table2:
+	dc.l	SkullFace_Spawn29Values
+	dc.l	SkullFace_Spawn29Values2
+	dc.l	SkullFace_Spawn29Values3
+	dc.l	SkullFace_Spawn29Values4
+	dc.l	SkullFace_Spawn29Values5
+	dc.l	SkullFace_Spawn29Values6
+	dc.l	SkullFace_Spawn29Values7
+| SkullFace_Spawn29Values [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+SkullFace_Spawn29Values:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_017628:
+| SkullFace_Spawn29Values2 [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+SkullFace_Spawn29Values2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x09,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_017634:
+| SkullFace_Spawn29Values3 [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+SkullFace_Spawn29Values3:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0B,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_017640:
+| SkullFace_Spawn29Values4 [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+SkullFace_Spawn29Values4:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0D,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_01764C:
+| SkullFace_Spawn29Values5 [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+SkullFace_Spawn29Values5:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x1C,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_017658:
+| SkullFace_Spawn29Values6 [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+SkullFace_Spawn29Values6:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x19,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_017664:
+| SkullFace_Spawn29Values7 [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+SkullFace_Spawn29Values7:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0E,0x00,0x00,0x00,0x00,0xFF,0xFF
 | PuppetWarrior_Spawn31 [C] EnemySpawnTable entry 31, code $12: the same armoured samurai holding a blond woman (viewer sheet 12 and MAME snapshots 2026-12-22; was described as a blond warrior); +$B6 = $FF, enters by PuppetWarrior_Aim (forced spawn in area 1, MAME snapshots, 2026-12-21)
 PuppetWarrior_Spawn31:
@@ -6377,8 +6808,9 @@ PuppetWarrior_WaitColumn31:
 	jsr	(Obj_ScreenColumn).w	| 017734
 	cmpi.w	#0x0,d1	| 017738
 	bne.w	PuppetWarrior_FrameNoCollide	| 01773C
-	move.l	#loc_017746,(a6)	| 017740
-loc_017746:
+	move.l	#PuppetWarrior_WaitColumn31Aim,(a6)	| 017740
+| PuppetWarrior_WaitColumn31Aim [I] aims at a player; after PuppetWarrior_WaitColumn31 (code read 2026-12-22)
+PuppetWarrior_WaitColumn31Aim:
 	moveq	#0x2,d0	| 017746
 	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 017748
 	bne.b	loc_017756	| 01774C
@@ -6424,8 +6856,9 @@ PuppetWarrior_RiseIn:
 	cmpi.w	#0x94,0x80(a6)	| 0177C6
 	bgt.b	loc_0177F8	| 0177CC
 	move.w	#0x8C,0x80(a6)	| 0177CE
-	move.l	#loc_0177DA,(a6)	| 0177D4
-loc_0177DA:
+	move.l	#PuppetWarrior_RiseInLaunch,(a6)	| 0177D4
+| PuppetWarrior_RiseInLaunch [I] aims at a player; sets its speed toward the target; after PuppetWarrior_RiseIn (code read 2026-12-22)
+PuppetWarrior_RiseInLaunch:
 	moveq	#0x2,d0	| 0177DA
 	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 0177DC
 	bne.b	loc_0177EA	| 0177E0
@@ -6500,7 +6933,7 @@ PuppetWarrior_ThinkAim:
 	move.l	a4,0x90(a6)	| 0178C2
 	move.w	0xAC(a6),0x84(a6)	| 0178C6
 	move.l	#0x18000,0x80(a6)	| 0178CC
-	bsr.w	sub_018540	| 0178D4
+	bsr.w	PuppetWarrior_ChanceByLevel	| 0178D4
 	tst.w	0xB4(a6)	| 0178D8
 	bmi.b	loc_0178E8	| 0178DC
 	cmpi.w	#0x50,0xAE(a6)	| 0178DE
@@ -6518,10 +6951,10 @@ loc_0178E8:
 	bgt.b	loc_017928	| 017908
 	clr.w	0xB4(a6)	| 01790A
 	cmpi.w	#0xB4,d0	| 01790E
-	bgt.w	loc_01798A	| 017912
+	bgt.w	PuppetWarrior_ThinkAimSetSpeed	| 017912
 	cmpi.w	#0x5A,d0	| 017916
-	bgt.w	loc_0179F0	| 01791A
-	bra.w	loc_017ABE	| 01791E
+	bgt.w	PuppetWarrior_ThinkAimLaunch2	| 01791A
+	bra.w	PuppetWarrior_ThinkAimLaunch3	| 01791E
 loc_017922:
 	jsr	(Obj_TurnVertical).w	| 017922
 	bra.b	loc_017932	| 017926
@@ -6549,29 +6982,33 @@ PuppetWarrior_RandomAction:
 	move.l	#PuppetWarrior_Step,(a6)	| 01796A
 | PuppetWarrior_Step [C] sub-action $A at speed 4, then PuppetWarrior_Think (ran in MAME: forced spawns 2026-12-22)
 PuppetWarrior_Step:
-	bsr.w	sub_0184A0	| 017970
+	bsr.w	PuppetWarrior_StepAim	| 017970
 	jsr	(Obj_FaceTarget).w	| 017974
 	tst.b	0x79(a6)	| 017978
 	bpl.w	PuppetWarrior_FrameEnd	| 01797C
 	move.l	#PuppetWarrior_Think,(a6)	| 017980
 	bra.w	PuppetWarrior_Think	| 017986
-loc_01798A:
+| PuppetWarrior_ThinkAimSetSpeed [I] sets its speed; sub-action $A; branched to from PuppetWarrior_ThinkAim (code read 2026-12-22)
+PuppetWarrior_ThinkAimSetSpeed:
 	move.l	#0x40000,0x80(a6)	| 01798A
 	move.w	#0xA,0x74(a6)	| 017992
 	clr.b	0x79(a6)	| 017998
-	move.l	#loc_0179A2,(a6)	| 01799C
-loc_0179A2:
+	move.l	#PuppetWarrior_ThinkAimLaunch,(a6)	| 01799C
+| PuppetWarrior_ThinkAimLaunch [I] sets its speed toward the target; acts on a given animation frame; moves; after PuppetWarrior_ThinkAimSetSpeed (code read 2026-12-22)
+PuppetWarrior_ThinkAimLaunch:
 	jsr	(Obj_SpeedVector).w	| 0179A2
 	add.l	d0,0x50(a6)	| 0179A6
 	btst.b	#0x3,0x79(a6)	| 0179AA
-	beq.b	loc_0179B8	| 0179B0
-	move.l	#loc_0179B8,(a6)	| 0179B2
-loc_0179B8:
+	beq.b	PuppetWarrior_ThinkAimAnim	| 0179B0
+	move.l	#PuppetWarrior_ThinkAimAnim,(a6)	| 0179B2
+| PuppetWarrior_ThinkAimAnim [I] goes on with PuppetWarrior_Think; until its animation ends; after PuppetWarrior_ThinkAimLaunch (code read 2026-12-22)
+PuppetWarrior_ThinkAimAnim:
 	tst.b	0x79(a6)	| 0179B8
 	bpl.w	PuppetWarrior_FrameEnd	| 0179BC
 	move.l	#PuppetWarrior_Think,(a6)	| 0179C0
 	bra.w	PuppetWarrior_Think	| 0179C6
-loc_0179CA:
+| PuppetWarrior_JumpSlashEndAct18 [I] sub-action $18; branched to from PuppetWarrior_JumpSlashEnd (code read 2026-12-22)
+PuppetWarrior_JumpSlashEndAct18:
 	move.w	#0x18,0x74(a6)	| 0179CA
 	clr.b	0xB7(a6)	| 0179D0
 	clr.b	0x79(a6)	| 0179D4
@@ -6582,7 +7019,8 @@ PuppetWarrior_Jump:
 	bpl.w	PuppetWarrior_FrameEnd	| 0179E2
 	move.l	#PuppetWarrior_Think,(a6)	| 0179E6
 	bra.w	PuppetWarrior_Think	| 0179EC
-loc_0179F0:
+| PuppetWarrior_ThinkAimLaunch2 [I] sets its speed; sets its speed toward the target; sub-action $B; branched to from PuppetWarrior_ThinkAim (code read 2026-12-22)
+PuppetWarrior_ThinkAimLaunch2:
 	move.l	#0x70000,0x64(a6)	| 0179F0
 	move.l	#0x6F00,0x6A(a6)	| 0179F8
 	move.w	#0xB,0x74(a6)	| 017A00
@@ -6636,10 +7074,11 @@ PuppetWarrior_JumpSlashEnd:
 	tst.b	0x79(a6)	| 017AA4
 	bpl.w	PuppetWarrior_FrameEnd	| 017AA8
 	tst.b	0xB7(a6)	| 017AAC
-	bne.w	loc_0179CA	| 017AB0
+	bne.w	PuppetWarrior_JumpSlashEndAct18	| 017AB0
 	move.l	#PuppetWarrior_Think,(a6)	| 017AB4
 	bra.w	PuppetWarrior_Think	| 017ABA
-loc_017ABE:
+| PuppetWarrior_ThinkAimLaunch3 [I] sets its speed; sets its speed toward the target; sub-action $B; branched to from PuppetWarrior_ThinkAim (code read 2026-12-22)
+PuppetWarrior_ThinkAimLaunch3:
 	move.l	#0x80000,0x64(a6)	| 017ABE
 	move.l	#0x7F00,0x6A(a6)	| 017AC6
 	move.w	#0xB,0x74(a6)	| 017ACE
@@ -6692,7 +7131,7 @@ PuppetWarrior_SlashComboEnd:
 	tst.b	0x79(a6)	| 017B72
 	bpl.w	PuppetWarrior_FrameEnd	| 017B76
 	tst.b	0xB7(a6)	| 017B7A
-	bne.w	loc_0179CA	| 017B7E
+	bne.w	PuppetWarrior_JumpSlashEndAct18	| 017B7E
 	move.l	#PuppetWarrior_Think,(a6)	| 017B82
 	bra.w	PuppetWarrior_Think	| 017B88
 | PuppetWarrior_PauseRandom [C] waits 40-167 frames (random), then PuppetWarrior_FaceTarget (ran in MAME: forced spawn, 2-player state, 2026-12-22)
@@ -6819,14 +7258,14 @@ PuppetWarrior_OnHit:
 	jsr	(Obj_PackStatus).w	| 017D1A
 	movea.l	0xA8(a6),a0	| 017D1E
 	cmpi.b	#0xFF,0x8E(a0)	| 017D22
-	beq.w	loc_01839A	| 017D28
+	beq.w	PuppetWarrior_OnHitSetSpeed2	| 017D28
 	move.b	0xE8(a6),d0	| 017D2C
 	btst.b	#0x5,d0	| 017D30
-	bne.w	loc_018116	| 017D34
+	bne.w	PuppetWarrior_OnHitSetSpeed	| 017D34
 	btst.b	#0x4,d0	| 017D38
 	bne.w	PuppetWarrior_HitChance	| 017D3C
 	btst.b	#0x3,d0	| 017D40
-	bne.w	loc_018334	| 017D44
+	bne.w	PuppetWarrior_OnHitMove	| 017D44
 	tst.b	d0	| 017D48
 	bpl.w	PuppetWarrior_HitResume	| 017D4A
 	tst.b	0xB6(a6)	| 017D4E
@@ -6834,7 +7273,7 @@ PuppetWarrior_OnHit:
 	clr.b	0xB6(a6)	| 017D54
 	move.w	#0x8,0x72(a6)	| 017D58
 	move.w	#0x3200,d0	| 017D5E
-	lea.l	(loc_018440,pc),a0	| 017D62
+	lea.l	(PuppetWarrior_OnHitSetSpeed3,pc),a0	| 017D62
 	jsr	(Task_Spawn).w	| 017D66
 	move.l	a6,0x94(a1)	| 017D6A
 	move.b	0xE8(a6),d0	| 017D6E
@@ -6871,16 +7310,18 @@ loc_017DC6:
 PuppetWarrior_HitKnockBack:
 	move.w	#0xA,0xB0(a6)	| 017DD6
 	clr.l	0x64(a6)	| 017DDC
-	move.l	#loc_017DF2,(a6)	| 017DE0
+	move.l	#PuppetWarrior_HitKnockBackHitHold,(a6)	| 017DE0
 	subq.w	#0x1,0x86(a6)	| 017DE6
 	bmi.w	PuppetWarrior_Die	| 017DEA
 	beq.w	PuppetWarrior_Die	| 017DEE
-loc_017DF2:
+| PuppetWarrior_HitKnockBackHitHold [I] waits until the attacker is done with its hit; after PuppetWarrior_HitKnockBack (code read 2026-12-22)
+PuppetWarrior_HitKnockBackHitHold:
 	movea.l	0xA8(a6),a0	| 017DF2
 	tst.b	0x7B(a0)	| 017DF6
 	bmi.w	PuppetWarrior_HitBlink	| 017DFA
-	move.l	#loc_017E04,(a6)	| 017DFE
-loc_017E04:
+	move.l	#PuppetWarrior_HitKnockBackWait,(a6)	| 017DFE
+| PuppetWarrior_HitKnockBackWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; after PuppetWarrior_HitKnockBackHitHold (code read 2026-12-22)
+PuppetWarrior_HitKnockBackWait:
 	move.l	0x5C(a6),d0	| 017E04
 	move.w	#0xEF33,d1	| 017E08
 	jsr	(Math_MulFixed).w	| 017E0C
@@ -6901,8 +7342,9 @@ PuppetWarrior_HitFall:
 	tst.b	0x79(a6)	| 017E3E
 	bpl.w	PuppetWarrior_FrameNoCollide	| 017E42
 	move.b	0x21(a6),0x20(a6)	| 017E46
-	move.l	#loc_017E52,(a6)	| 017E4C
-loc_017E52:
+	move.l	#PuppetWarrior_HitFallFall,(a6)	| 017E4C
+| PuppetWarrior_HitFallFall [I] moves up and down with gravity; goes on with PuppetWarrior_HitRecover; reads or changes the hits left (+$86); after PuppetWarrior_HitFall (code read 2026-12-22)
+PuppetWarrior_HitFallFall:
 	jsr	(Obj_ApplyGravity).w	| 017E52
 	bne.w	PuppetWarrior_FrameNoCollide	| 017E56
 	tst.w	0x86(a6)	| 017E5A
@@ -6922,10 +7364,11 @@ loc_017E74:
 PuppetWarrior_KnockedUp:
 	move.w	#0xC,0xB0(a6)	| 017E82
 	move.l	#0x40000,0x64(a6)	| 017E88
-	move.l	#loc_017E9E,(a6)	| 017E90
+	move.l	#PuppetWarrior_KnockedUpHitHold,(a6)	| 017E90
 	subq.w	#0x1,0x86(a6)	| 017E96
 	bmi.w	PuppetWarrior_Die	| 017E9A
-loc_017E9E:
+| PuppetWarrior_KnockedUpHitHold [I] waits until the attacker is done with its hit; after PuppetWarrior_KnockedUp (code read 2026-12-22)
+PuppetWarrior_KnockedUpHitHold:
 	movea.l	0xA8(a6),a0	| 017E9E
 	tst.b	0x7B(a0)	| 017EA2
 	bmi.w	PuppetWarrior_HitBlink	| 017EA6
@@ -6969,21 +7412,24 @@ loc_017F14:
 	movea.l	0xA8(a6),a0	| 017F1A
 	tst.b	0x7B(a0)	| 017F1E
 	bmi.w	PuppetWarrior_HitBlink	| 017F22
-	move.l	#loc_017F2C,(a6)	| 017F26
-loc_017F2C:
+	move.l	#PuppetWarrior_KnockedUpLandWait,(a6)	| 017F26
+| PuppetWarrior_KnockedUpLandWait [I] sets its speed; waits +$B0 frames; after PuppetWarrior_KnockedUpLand (code read 2026-12-22)
+PuppetWarrior_KnockedUpLandWait:
 	subq.w	#0x1,0xB0(a6)	| 017F2C
 	bne.b	loc_017EFE	| 017F30
 	addq.w	#0x2,0x64(a6)	| 017F32
 	move.b	0x21(a6),0x20(a6)	| 017F36
-	move.l	#loc_017F42,(a6)	| 017F3C
-loc_017F42:
+	move.l	#PuppetWarrior_KnockedUpLandFall,(a6)	| 017F3C
+| PuppetWarrior_KnockedUpLandFall [I] moves up and down with gravity; after PuppetWarrior_KnockedUpLandWait (code read 2026-12-22)
+PuppetWarrior_KnockedUpLandFall:
 	jsr	(Obj_ApplyGravity).w	| 017F42
 	bne.w	loc_017EF6	| 017F46
 	btst.b	#0x6,0xF0(a6)	| 017F4A
 	bne.b	PuppetWarrior_Die	| 017F50
 	move.w	#0x14,0xB2(a6)	| 017F52
-	move.l	#loc_017F5E,(a6)	| 017F58
-loc_017F5E:
+	move.l	#PuppetWarrior_KnockedUpLandWait2,(a6)	| 017F58
+| PuppetWarrior_KnockedUpLandWait2 [I] waits +$B2 frames; after PuppetWarrior_KnockedUpLandFall (code read 2026-12-22)
+PuppetWarrior_KnockedUpLandWait2:
 	subq.w	#0x1,0xB2(a6)	| 017F5E
 	bne.w	loc_017EF6	| 017F62
 | PuppetWarrior_Die [C] no hits left: sound $1E, releases the scroll lock; with code $12 the woman runs off (MAME snapshots) (ran in MAME: forced spawns 2026-12-22)
@@ -6993,8 +7439,9 @@ PuppetWarrior_Die:
 	move.w	#0x1E,d0	| 017F70
 	jsr	(Sound_PlayPanned).w	| 017F74
 	jsr	(Obj_ReleaseScrollLock).w	| 017F78
-	move.l	#loc_017F82,(a6)	| 017F7C
-loc_017F82:
+	move.l	#PuppetWarrior_DieEnd2,(a6)	| 017F7C
+| PuppetWarrior_DieEnd2 [I] ends the object; changes its size; after PuppetWarrior_Die (code read 2026-12-22)
+PuppetWarrior_DieEnd2:
 	move.b	0x21(a6),0x20(a6)	| 017F82
 	move.l	a6,d0	| 017F88
 	swap	d0	| 017F8A
@@ -7073,7 +7520,7 @@ PuppetWarrior_GuardPick:
 	clr.b	0xE8(a6)	| 018078
 	jsr	(Rand_Byte).w	| 01807C
 	andi.w	#0x3,d0	| 018080
-	lea.l	(loc_0180F2,pc),a0	| 018084
+	lea.l	(PuppetWarrior_GuardPickValues,pc),a0	| 018084
 	move.b	(a0,d0.w),d0	| 018088
 	move.w	d0,0x74(a6)	| 01808C
 	clr.b	0x79(a6)	| 018090
@@ -7109,7 +7556,8 @@ PuppetWarrior_PickByPlayer:
 PuppetWarrior_BackToThink:
 	move.l	#PuppetWarrior_Think,(a6)	| 0180E8
 	bra.w	PuppetWarrior_FrameEnd	| 0180EE
-loc_0180F2:
+| PuppetWarrior_GuardPickValues [I] values read by PuppetWarrior_GuardPick (code read 2026-12-22)
+PuppetWarrior_GuardPickValues:
 	dc.w	0x0607,0x0809	| 0180F2: addi.b #$9, d7
 | PuppetWarrior_HitResume [C] hit over: hit routine reset, back to its state (ran in MAME: forced spawns 2026-12-22)
 PuppetWarrior_HitResume:
@@ -7120,7 +7568,8 @@ PuppetWarrior_HitResume:
 	move.b	#0x1,0xB7(a6)	| 018108
 	move.b	#0x1,0x7A(a6)	| 01810E
 	jmp	(a0)	| 018114
-loc_018116:
+| PuppetWarrior_OnHitSetSpeed [I] sets its speed; branched to from PuppetWarrior_OnHit (code read 2026-12-22)
+PuppetWarrior_OnHitSetSpeed:
 	move.l	#PuppetWarrior_PushedBack,(a6)	| 018116
 	clr.b	0x71(a6)	| 01811C
 	jsr	(Anim_SetAction).w	| 018120
@@ -7159,17 +7608,18 @@ loc_01819A:
 	moveq	#0x0,d0	| 01819A
 	moveq	#0x0,d1	| 01819C
 	move.b	(DIFFICULTY-A5_BASE,a5),d0	| 01819E
-	lea.l	(dat_0182B4,pc),a0	| 0181A2
+	lea.l	(PuppetWarrior_HitChanceValues,pc),a0	| 0181A2
 	move.b	(a0,d0.w),d1	| 0181A6
 	jsr	(Rand_Byte).w	| 0181AA
 	andi.w	#0x7F,d0	| 0181AE
 	add.w	d1,d0	| 0181B2
 	move.w	d0,0xB4(a6)	| 0181B4
 	move.w	#0x15,0x74(a6)	| 0181B8
-	move.l	#loc_0181CC,(a6)	| 0181BE
+	move.l	#PuppetWarrior_HitChanceWait,(a6)	| 0181BE
 	tst.w	0x24(a6)	| 0181C4
-	bne.w	loc_018250	| 0181C8
-loc_0181CC:
+	bne.w	PuppetWarrior_HitChanceMove	| 0181C8
+| PuppetWarrior_HitChanceWait [I] waits until the attacker is done with its hit; waits +$B4 frames; moves; sub-action $1F; after PuppetWarrior_HitChance (code read 2026-12-22)
+PuppetWarrior_HitChanceWait:
 	movea.l	0x4C(a6),a0	| 0181CC
 	tst.b	0x7B(a0)	| 0181D0
 	bne.b	loc_0181E2	| 0181D4
@@ -7194,8 +7644,9 @@ loc_0181F0:
 	clr.b	0x7B(a6)	| 01821A
 	move.b	#0x0,0xE5(a6)	| 01821E
 	move.b	#0x0,0xE6(a6)	| 018224
-	move.l	#loc_018230,(a6)	| 01822A
-loc_018230:
+	move.l	#PuppetWarrior_HitChanceAnim,(a6)	| 01822A
+| PuppetWarrior_HitChanceAnim [I] until its animation ends; after PuppetWarrior_HitChanceWait (code read 2026-12-22)
+PuppetWarrior_HitChanceAnim:
 	tst.b	0x79(a6)	| 018230
 	bpl.w	PuppetWarrior_FrameEnd	| 018234
 	move.b	#0xC,0xE5(a6)	| 018238
@@ -7203,12 +7654,13 @@ loc_018230:
 	clr.b	0xE8(a6)	| 018244
 	clr.b	0x7B(a6)	| 018248
 	bra.w	PuppetWarrior_BackToThink	| 01824C
-loc_018250:
+| PuppetWarrior_HitChanceMove [I] sound $1B; moves; sub-action $16; branched to from PuppetWarrior_HitChance (code read 2026-12-22)
+PuppetWarrior_HitChanceMove:
 	move.w	#0x1B,d0	| 018250
 	jsr	(Sound_PlayPanned).w	| 018254
 	move.w	#0x16,0x74(a6)	| 018258
 	clr.l	0x24(a6)	| 01825E
-	move.l	#loc_01828C,(a6)	| 018262
+	move.l	#PuppetWarrior_HitChanceHitHold,(a6)	| 018262
 	movea.l	0x4C(a6),a0	| 018268
 	move.w	#0x20,d0	| 01826C
 	btst.b	#0x0,0x22(a0)	| 018270
@@ -7219,7 +7671,8 @@ loc_01827A:
 	move.w	d0,0x50(a6)	| 01827E
 	move.w	0x54(a0),0x54(a6)	| 018282
 	subq.w	#0x1,0x54(a6)	| 018288
-loc_01828C:
+| PuppetWarrior_HitChanceHitHold [I] waits until the attacker is done with its hit; sets its speed; after PuppetWarrior_HitChanceMove (code read 2026-12-22)
+PuppetWarrior_HitChanceHitHold:
 	movea.l	0x4C(a6),a0	| 01828C
 	tst.b	0x7B(a0)	| 018290
 	bne.w	PuppetWarrior_FrameNoCollide	| 018294
@@ -7229,9 +7682,10 @@ loc_01828C:
 	beq.b	loc_0182B0	| 0182A8
 	move.w	#0x3,0x5C(a6)	| 0182AA
 loc_0182B0:
-	bra.w	loc_017ABE	| 0182B0
+	bra.w	PuppetWarrior_ThinkAimLaunch3	| 0182B0
+| PuppetWarrior_HitChanceValues [I] values read by PuppetWarrior_HitChance (code read 2026-12-22)
 | row [C]: bytes (read at $0181A2)
-dat_0182B4:
+PuppetWarrior_HitChanceValues:
 	dc.b	0xB4,0xA0,0x8C,0x78,0x64,0x50,0x3C,0x28
 | PuppetWarrior_BesideAttacker [C] sub-action $15, placed $58 or $64 px beside the attacker (+$4C) (ran in MAME: forced spawn, 2-player state, 2026-12-22)
 PuppetWarrior_BesideAttacker:
@@ -7279,7 +7733,8 @@ loc_018326:
 	move.w	0x54(a0),0x54(a6)	| 018326
 	subq.w	#0x1,0x54(a6)	| 01832C
 	bra.w	PuppetWarrior_FrameNoCollide	| 018330
-loc_018334:
+| PuppetWarrior_OnHitMove [I] moves; sub-action $17; branched to from PuppetWarrior_OnHit (code read 2026-12-22)
+PuppetWarrior_OnHitMove:
 	move.l	0xA8(a6),0x4C(a6)	| 018334
 	move.w	#0x17,0x74(a6)	| 01833A
 	movea.l	0x4C(a6),a0	| 018340
@@ -7292,8 +7747,9 @@ loc_018350:
 	add.w	d0,0x50(a6)	| 018356
 	move.w	0x54(a0),0x54(a6)	| 01835A
 	subq.w	#0x1,0x54(a6)	| 018360
-	move.l	#loc_01836A,(a6)	| 018364
-loc_01836A:
+	move.l	#PuppetWarrior_OnHitHitHold,(a6)	| 018364
+| PuppetWarrior_OnHitHitHold [I] waits until the attacker is done with its hit; sets its speed; sub-action $19; after PuppetWarrior_OnHitMove (code read 2026-12-22)
+PuppetWarrior_OnHitHitHold:
 	movea.l	0x4C(a6),a0	| 01836A
 	tst.b	0x7B(a0)	| 01836E
 	bne.w	PuppetWarrior_FrameNoCollide	| 018372
@@ -7304,7 +7760,8 @@ loc_01836A:
 	beq.w	PuppetWarrior_HitKnockBack	| 01838C
 	move.w	#0x4,0x5C(a6)	| 018390
 	bra.w	PuppetWarrior_HitKnockBack	| 018396
-loc_01839A:
+| PuppetWarrior_OnHitSetSpeed2 [I] sets its speed; branched to from PuppetWarrior_OnHit (code read 2026-12-22)
+PuppetWarrior_OnHitSetSpeed2:
 	movea.l	0xA8(a6),a0	| 01839A
 	movea.l	0x94(a0),a0	| 01839E
 	move.l	a0,0xA8(a6)	| 0183A2
@@ -7316,8 +7773,9 @@ loc_0183BA:
 	move.l	0x60(a6),0x5C(a6)	| 0183BA
 	jsr	(Obj_FaceMoveDirection).w	| 0183C0
 	eori.b	#0x1,0x22(a6)	| 0183C4
-	move.l	#loc_0183D0,(a6)	| 0183CA
-loc_0183D0:
+	move.l	#PuppetWarrior_OnHitMove2,(a6)	| 0183CA
+| PuppetWarrior_OnHitMove2 [I] sets its speed; tests where it is on the screen; moves with its speed; sub-action $13, $14; after PuppetWarrior_OnHitSetSpeed2 (code read 2026-12-22)
+PuppetWarrior_OnHitMove2:
 	move.w	#0x13,0x74(a6)	| 0183D0
 	tst.w	0x24(a6)	| 0183D6
 	beq.b	loc_0183E2	| 0183DA
@@ -7329,16 +7787,18 @@ loc_0183E2:
 	add.l	d0,0x50(a6)	| 0183EE
 	jsr	(Obj_ScreenColumn).w	| 0183F2
 	cmpi.b	#0x0,d1	| 0183F6
-	beq.b	loc_018402	| 0183FA
-	move.l	#loc_018402,(a6)	| 0183FC
-loc_018402:
+	beq.b	PuppetWarrior_OnHitFall	| 0183FA
+	move.l	#PuppetWarrior_OnHitFall,(a6)	| 0183FC
+| PuppetWarrior_OnHitFall [I] moves up and down with gravity; waits until the attacker is done with its hit; goes on with PuppetWarrior_FrameNoCollide; after PuppetWarrior_OnHitMove2 (code read 2026-12-22)
+PuppetWarrior_OnHitFall:
 	jsr	(Obj_ApplyGravity).w	| 018402
 	movea.l	0xA8(a6),a0	| 018406
 	cmpi.b	#0x7,0xF0(a0)	| 01840A
 	beq.w	PuppetWarrior_FrameNoCollide	| 018410
-	move.l	#loc_01841E,(a6)	| 018414
+	move.l	#PuppetWarrior_OnHitFall2,(a6)	| 018414
 	bra.w	PuppetWarrior_FrameNoCollide	| 01841A
-loc_01841E:
+| PuppetWarrior_OnHitFall2 [I] moves up and down with gravity; sets or uses its hit routine; after PuppetWarrior_OnHitFall (code read 2026-12-22)
+PuppetWarrior_OnHitFall2:
 	jsr	(Obj_ApplyGravity).w	| 01841E
 	tst.l	0x24(a6)	| 018422
 	bne.w	PuppetWarrior_FrameNoCollide	| 018426
@@ -7346,7 +7806,8 @@ loc_01841E:
 	clr.b	0xE8(a6)	| 018432
 	move.l	#PuppetWarrior_Think,(a6)	| 018436
 	bra.w	PuppetWarrior_FrameNoCollide	| 01843C
-loc_018440:
+| PuppetWarrior_OnHitSetSpeed3 [I] sets its speed; sound $71; sub-action $1F; after PuppetWarrior_OnHit (code read 2026-12-22)
+PuppetWarrior_OnHitSetSpeed3:
 	move.w	#0x71,d0	| 018440
 	jsr	(Sound_PlayPanned).w	| 018444
 	move.w	#0x12,0x72(a6)	| 018448
@@ -7369,7 +7830,8 @@ PuppetWarrior_LeaveScreen:
 	cmpi.b	#0x2,d1	| 018494
 	bne.w	PuppetWarrior_FrameNoCollide	| 018498
 	jmp	(Task_Kill).w	| 01849C
-sub_0184A0:
+| PuppetWarrior_StepAim [I] random choice; aims at a player; sub-action $12, $13; called by PuppetWarrior_Step (code read 2026-12-22)
+PuppetWarrior_StepAim:
 	move.l	(a7)+,d7	| 0184A0
 	moveq	#0x0,d0	| 0184A2
 	add.w	(AREA-A5_BASE,a5),d0	| 0184A4
@@ -7418,7 +7880,8 @@ loc_01850A:
 loc_01853C:
 	move.l	d7,-(a7)	| 01853C
 	rts	| 01853E
-sub_018540:
+| PuppetWarrior_ChanceByLevel [I] chance from the difficulty and the area; none in the demo (code read 2026-12-22)
+PuppetWarrior_ChanceByLevel:
 	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 018540
 	beq.b	loc_018548	| 018544
 	rts	| 018546
@@ -7458,8 +7921,9 @@ GoldenDemon_SetDefaultsWave:
 	move.b	#0x10,0xE4(a6)	| 0185C4
 	move.b	#0x1,0xF8(a6)	| 0185CA
 	clr.w	0xBE(a6)	| 0185D0
-	move.l	#loc_0185DA,(a6)	| 0185D4
-loc_0185DA:
+	move.l	#GoldenDemon_SetDefaultsWaveWaitWave,(a6)	| 0185D4
+| GoldenDemon_SetDefaultsWaveWaitWave [I] waits for its wave; after GoldenDemon_SetDefaultsWave (code read 2026-12-22)
+GoldenDemon_SetDefaultsWaveWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 0185DA
 	beq.b	GoldenDemon_Arrive	| 0185DE
 	rts	| 0185E0
@@ -7468,18 +7932,20 @@ GoldenDemon_Arrive:
 	move.w	#0x1AA5,d0	| 0185E2
 	jsr	(Sound_Queue).w	| 0185E6
 	jsr	(Obj_TakeScrollLock).w	| 0185EA
-	move.l	#loc_018604,(a6)	| 0185EE
+	move.l	#GoldenDemon_ArriveZoom,(a6)	| 0185EE
 	move.w	#0x3000,d0	| 0185F4
 	lea.l	(GoldenDemonSummon_Start,pc),a0	| 0185F8
 	jsr	(Task_Spawn).w	| 0185FC
 	move.l	a6,0x94(a1)	| 018600
-loc_018604:
+| GoldenDemon_ArriveZoom [I] changes its size; after GoldenDemon_Arrive (code read 2026-12-22)
+GoldenDemon_ArriveZoom:
 	addq.b	#0x1,0x68(a6)	| 018604
 	addq.b	#0x1,0x69(a6)	| 018608
-	bcc.b	loc_01861A	| 01860C
+	bcc.b	GoldenDemon_ArriveMove	| 01860C
 	move.w	#0xFFFF,0x68(a6)	| 01860E
-	move.l	#loc_01861A,(a6)	| 018614
-loc_01861A:
+	move.l	#GoldenDemon_ArriveMove,(a6)	| 018614
+| GoldenDemon_ArriveMove [I] moves; after GoldenDemon_ArriveZoom (code read 2026-12-22)
+GoldenDemon_ArriveMove:
 	addq.w	#0x1,0x54(a6)	| 01861A
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 01861E
 	addi.w	#0xC0,d0	| 018622
@@ -7505,8 +7971,9 @@ GoldenDemon_SetDefaults:
 	move.b	#0xD,0xFA(a6)	| 018686
 	move.b	#0xFF,0xBE(a6)	| 01868C
 	jsr	(Obj_ShowColumns).w	| 018692
-	move.l	#loc_01869C,(a6)	| 018696
-loc_01869C:
+	move.l	#GoldenDemon_SetDefaultsSetSpeed,(a6)	| 018696
+| GoldenDemon_SetDefaultsSetSpeed [I] sets its speed; after GoldenDemon_SetDefaults (code read 2026-12-22)
+GoldenDemon_SetDefaultsSetSpeed:
 	moveq	#0x1,d0	| 01869C
 	moveq	#0xA,d1	| 01869E
 	jsr	(Obj_WipeOut).w	| 0186A0
@@ -7592,15 +8059,17 @@ loc_0187B6:
 GoldenDemon_Recoil:
 	move.w	#0x19,0xB0(a6)	| 0187BA
 	clr.l	0x64(a6)	| 0187C0
-	move.l	#loc_0187D2,(a6)	| 0187C4
+	move.l	#GoldenDemon_RecoilHitHold,(a6)	| 0187C4
 	subq.w	#0x1,0x86(a6)	| 0187CA
 	bmi.w	GoldenDemon_Die	| 0187CE
-loc_0187D2:
+| GoldenDemon_RecoilHitHold [I] waits until the attacker is done with its hit; after GoldenDemon_Recoil (code read 2026-12-22)
+GoldenDemon_RecoilHitHold:
 	movea.l	0xA8(a6),a0	| 0187D2
 	tst.b	0x7B(a0)	| 0187D6
-	bmi.w	loc_018826	| 0187DA
-	move.l	#loc_0187E4,(a6)	| 0187DE
-loc_0187E4:
+	bmi.w	GoldenDemon_RecoilHitFlash	| 0187DA
+	move.l	#GoldenDemon_RecoilWait,(a6)	| 0187DE
+| GoldenDemon_RecoilWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after GoldenDemon_RecoilHitHold (code read 2026-12-22)
+GoldenDemon_RecoilWait:
 	move.l	0x5C(a6),d0	| 0187E4
 	move.w	#0xE666,d1	| 0187E8
 	jsr	(Math_MulFixed).w	| 0187EC
@@ -7619,7 +8088,8 @@ loc_018808:
 	tst.w	0x86(a6)	| 01881A
 	beq.w	GoldenDemon_Die	| 01881E
 	bra.w	GoldenDemon_Recover	| 018822
-loc_018826:
+| GoldenDemon_RecoilHitFlash [I] flashes the palette every other frame; branched to from GoldenDemon_RecoilHitHold (code read 2026-12-22)
+GoldenDemon_RecoilHitFlash:
 	move.w	0xB0(a6),d0	| 018826
 	andi.w	#0x1,d0	| 01882A
 	bne.b	loc_018834	| 01882E
@@ -7648,7 +8118,7 @@ GoldenDemon_IgnoreHit:
 	jmp	(a0)	| 018880
 | GoldenDemon_Blocked [C] Golden demon hit with no damage (Obj_PackStatus 0): pushed back 10 frames, then resumes. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
 GoldenDemon_Blocked:
-	move.l	#loc_0188B6,(a6)	| 018882
+	move.l	#GoldenDemon_BlockedHitHold,(a6)	| 018882
 	move.l	0x5C(a6),0x40(a6)	| 018888
 	clr.b	0x71(a6)	| 01888E
 	jsr	(Anim_SetAction).w	| 018892
@@ -7657,9 +8127,10 @@ GoldenDemon_Blocked:
 	movea.l	0xA8(a6),a4	| 0188A2
 	move.w	0x50(a6),d0	| 0188A6
 	cmp.w	0x50(a4),d0	| 0188AA
-	bls.b	loc_0188B6	| 0188AE
+	bls.b	GoldenDemon_BlockedHitHold	| 0188AE
 	move.w	#0x3,0x5C(a6)	| 0188B0
-loc_0188B6:
+| GoldenDemon_BlockedHitHold [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after GoldenDemon_Blocked (code read 2026-12-22)
+GoldenDemon_BlockedHitHold:
 	move.l	0x5C(a6),d0	| 0188B6
 	move.w	#0xCCCD,d1	| 0188BA
 	jsr	(Math_MulFixed).w	| 0188BE
@@ -7684,8 +8155,9 @@ GoldenDemon_Pushed:
 	movea.l	0xA8(a6),a0	| 018904
 	movea.l	0x94(a0),a0	| 018908
 	move.l	a0,0xA8(a6)	| 01890C
-	move.l	#loc_018916,(a6)	| 018910
-loc_018916:
+	move.l	#GoldenDemon_PushedHitHold,(a6)	| 018910
+| GoldenDemon_PushedHitHold [I] waits until the attacker is done with its hit; sets or uses its hit routine; sub-action $7; after GoldenDemon_Pushed (code read 2026-12-22)
+GoldenDemon_PushedHitHold:
 	movea.l	0xA8(a6),a0	| 018916
 	move.w	#0x7,0x74(a6)	| 01891A
 	cmpi.b	#0x7,0xF0(a0)	| 018920
@@ -7698,8 +8170,9 @@ loc_018916:
 GoldenDemon_Die:
 	move.b	0x21(a6),0x20(a6)	| 018940
 	move.w	#0x3C,0xB0(a6)	| 018946
-	move.l	#loc_018952,(a6)	| 01894C
-loc_018952:
+	move.l	#GoldenDemon_DieWait,(a6)	| 01894C
+| GoldenDemon_DieWait [I] spawns GoldenDemonCore_Start, GoldenDemonShell_Start; sound $18BA, $18BB, $88, $A30; waits +$B0 frames; moves; sub-action $9, $A; after GoldenDemon_Die (code read 2026-12-22)
+GoldenDemon_DieWait:
 	subq.w	#0x1,0x50(a6)	| 018952
 	subq.w	#0x1,0xB0(a6)	| 018956
 	bne.w	GoldenDemon_DyingFrame	| 01895A
@@ -7718,20 +8191,21 @@ loc_018952:
 	beq.b	loc_01899C	| 018994
 	move.w	#0x32,0xB2(a6)	| 018996
 loc_01899C:
-	move.l	#loc_0189CE,(a6)	| 01899C
+	move.l	#GoldenDemon_DieWait2,(a6)	| 01899C
 	move.w	#0x18BA,d0	| 0189A2
 	jsr	(Sound_Queue).w	| 0189A6
 	move.w	#0x18BB,d0	| 0189AA
 	jsr	(Sound_Queue).w	| 0189AE
 	tst.w	0xBE(a6)	| 0189B2
-	bpl.b	loc_0189CE	| 0189B6
+	bpl.b	GoldenDemon_DieWait2	| 0189B6
 	moveq	#0x14,d0	| 0189B8
 	jsr	(Fix_DrawRegionBlock).w	| 0189BA
 	move.w	#0x88,d0	| 0189BE
 	jsr	(Sound_Queue).w	| 0189C2
 	move.w	#0xA30,d0	| 0189C6
 	jsr	(Sound_Queue).w	| 0189CA
-loc_0189CE:
+| GoldenDemon_DieWait2 [I] spawns GoldenDemonBlast_Start; waits +$B2 frames; after GoldenDemon_DieWait (code read 2026-12-22)
+GoldenDemon_DieWait2:
 	subq.w	#0x1,0xB2(a6)	| 0189CE
 	bne.w	GoldenDemon_DyingFrame	| 0189D2
 	move.w	#0x3500,d0	| 0189D6
@@ -7754,8 +8228,9 @@ loc_0189CE:
 	move.w	#0x22,0xB0(a1)	| 018A2C
 	jsr	(Obj_ReleaseScrollLock).w	| 018A32
 	move.w	#0x28,0xB2(a6)	| 018A36
-	move.l	#loc_018A42,(a6)	| 018A3C
-loc_018A42:
+	move.l	#GoldenDemon_DieWait3,(a6)	| 018A3C
+| GoldenDemon_DieWait3 [I] ends the object; waits +$B2 frames; moves; after GoldenDemon_DieWait2 (code read 2026-12-22)
+GoldenDemon_DieWait3:
 	addi.l	#0x8000,0x50(a6)	| 018A42
 	subq.w	#0x1,0xB2(a6)	| 018A4A
 	bne.b	GoldenDemon_DyingFrame	| 018A4E
@@ -7787,13 +8262,15 @@ GoldenDemonShell_Start:
 	move.b	0x22(a0),0x22(a6)	| 018AB4
 	subq.w	#0x2,0x54(a6)	| 018ABA
 	move.w	#0x3C,0xB2(a6)	| 018ABE
-	move.l	#loc_018ACA,(a6)	| 018AC4
-loc_018ACA:
+	move.l	#GoldenDemonShell_StartWait,(a6)	| 018AC4
+| GoldenDemonShell_StartWait [I] waits +$B2 frames; after GoldenDemonShell_Start (code read 2026-12-22)
+GoldenDemonShell_StartWait:
 	subq.w	#0x1,0xB2(a6)	| 018ACA
 	bne.b	GoldenDemon_DyingFrame	| 018ACE
 	move.w	#0x28,0xB2(a6)	| 018AD0
-	move.l	#loc_018ADC,(a6)	| 018AD6
-loc_018ADC:
+	move.l	#GoldenDemonShell_StartWait2,(a6)	| 018AD6
+| GoldenDemonShell_StartWait2 [I] ends the object; waits +$B2 frames; moves; after GoldenDemonShell_StartWait (code read 2026-12-22)
+GoldenDemonShell_StartWait2:
 	subi.l	#0x8000,0x50(a6)	| 018ADC
 	subq.w	#0x1,0xB2(a6)	| 018AE4
 	bne.w	GoldenDemon_DyingFrame	| 018AE8
@@ -7808,8 +8285,9 @@ GoldenDemonCore_Start:
 	move.l	0x54(a0),0x54(a6)	| 018B0E
 	move.w	#0x10,0x24(a6)	| 018B14
 	subq.w	#0x1,0x54(a6)	| 018B1A
-	move.l	#loc_018B24,(a6)	| 018B1E
-loc_018B24:
+	move.l	#GoldenDemonCore_StartClearText,(a6)	| 018B1E
+| GoldenDemonCore_StartClearText [I] clears a fix text; sound $18BC, $18BD; sub-action $3F; after GoldenDemonCore_Start (code read 2026-12-22)
+GoldenDemonCore_StartClearText:
 	movea.l	0x94(a6),a0	| 018B24
 	tst.w	0xB8(a0)	| 018B28
 	bpl.w	GoldenDemon_FrameNoCollide	| 018B2C
@@ -7824,18 +8302,20 @@ loc_018B24:
 	jsr	(Sound_Queue).w	| 018B50
 	move.w	#0x18BD,d0	| 018B54
 	jsr	(Sound_Queue).w	| 018B58
-	move.l	#loc_018B74,(a6)	| 018B5C
+	move.l	#GoldenDemonCore_StartAnim,(a6)	| 018B5C
 	movea.l	0x94(a6),a0	| 018B62
 	tst.w	0xBE(a0)	| 018B66
-	bmi.b	loc_018B74	| 018B6A
-	move.l	#loc_018B84,(a6)	| 018B6C
-	bra.b	loc_018B84	| 018B72
-loc_018B74:
+	bmi.b	GoldenDemonCore_StartAnim	| 018B6A
+	move.l	#GoldenDemonCore_StartAnim2,(a6)	| 018B6C
+	bra.b	GoldenDemonCore_StartAnim2	| 018B72
+| GoldenDemonCore_StartAnim [I] until its animation ends; after GoldenDemonCore_StartClearText (code read 2026-12-22)
+GoldenDemonCore_StartAnim:
 	tst.b	0x79(a6)	| 018B74
 	bpl.w	GoldenDemon_FrameNoCollide	| 018B78
 	move.l	#Ending_SetForms,(a6)	| 018B7C
 	rts	| 018B82
-loc_018B84:
+| GoldenDemonCore_StartAnim2 [I] ends the object; until its animation ends; after GoldenDemonCore_StartClearText (code read 2026-12-22)
+GoldenDemonCore_StartAnim2:
 	tst.b	0x79(a6)	| 018B84
 	bpl.w	GoldenDemon_FrameNoCollide	| 018B88
 	jmp	(Task_Kill).w	| 018B8C
@@ -7846,8 +8326,9 @@ GoldenDemon_Float:
 	move.l	#0x18000,0x80(a6)	| 018B98
 	clr.l	0x5C(a6)	| 018BA0
 	clr.l	0x60(a6)	| 018BA4
-	move.l	#loc_018BAE,(a6)	| 018BA8
-loc_018BAE:
+	move.l	#GoldenDemon_FloatLaunch,(a6)	| 018BA8
+| GoldenDemon_FloatLaunch [I] sets its speed; random choice; aims at a player; sets its speed toward the target; spawns GoldenDemonRing_Start; after GoldenDemon_Float (code read 2026-12-22)
+GoldenDemon_FloatLaunch:
 	tst.l	0x98(a6)	| 018BAE
 	bne.b	loc_018BDA	| 018BB2
 	jsr	(Rand_Byte).w	| 018BB4
@@ -7873,9 +8354,9 @@ loc_018BDA:
 	move.l	d1,0x60(a6)	| 018C00
 loc_018C04:
 	jsr	(Obj_TargetInDepth).w	| 018C04
-	bmi.w	loc_018C84	| 018C08
+	bmi.w	GoldenDemon_FloatAim2	| 018C08
 	cmpi.w	#0x78,0xAE(a6)	| 018C0C
-	bgt.b	loc_018C50	| 018C12
+	bgt.b	GoldenDemon_FloatAim	| 018C12
 	moveq	#0xF,d1	| 018C14
 	tst.w	(AREA-A5_BASE,a5)	| 018C16
 	beq.b	loc_018C1E	| 018C1A
@@ -7883,20 +8364,22 @@ loc_018C04:
 loc_018C1E:
 	jsr	(Rand_Byte).w	| 018C1E
 	and.w	d1,d0	| 018C22
-	bne.b	loc_018C50	| 018C24
+	bne.b	GoldenDemon_FloatAim	| 018C24
 | GoldenDemon_Swipe [C] Golden demon: sub-action 1 (swipe, sound $1D) until the animation ends, then GoldenDemon_Float. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
 GoldenDemon_Swipe:
-	move.l	#loc_018C3E,(a6)	| 018C26
+	move.l	#GoldenDemon_SwipeAnim,(a6)	| 018C26
 	clr.b	0x71(a6)	| 018C2C
 	move.w	#0x1,0x74(a6)	| 018C30
 	move.w	#0x1D,d0	| 018C36
 	jsr	(Sound_PlayPanned).w	| 018C3A
-loc_018C3E:
+| GoldenDemon_SwipeAnim [I] goes on with GoldenDemon_FrameAndCollide; until its animation ends; after GoldenDemon_Swipe (code read 2026-12-22)
+GoldenDemon_SwipeAnim:
 	tst.b	0x79(a6)	| 018C3E
 	bpl.w	GoldenDemon_FrameAndCollide	| 018C42
 	move.l	#GoldenDemon_Float,(a6)	| 018C46
 	bra.w	GoldenDemon_FrameAndCollide	| 018C4C
-loc_018C50:
+| GoldenDemon_FloatAim [I] random choice; aims at a player; branched to from GoldenDemon_FloatLaunch (code read 2026-12-22)
+GoldenDemon_FloatAim:
 	jsr	(Rand_Byte).w	| 018C50
 	andi.w	#0x3F,d0	| 018C54
 	move.w	(AREA-A5_BASE,a5),d1	| 018C58
@@ -7914,7 +8397,8 @@ loc_018C50:
 	jsr	(Obj_TargetInDepth).w	| 018C7C
 	bpl.b	GoldenDemon_Swipe	| 018C80
 	bra.b	loc_018CCC	| 018C82
-loc_018C84:
+| GoldenDemon_FloatAim2 [I] sets its speed; random choice; aims at a player; moves with its speed; branched to from GoldenDemon_FloatLaunch (code read 2026-12-22)
+GoldenDemon_FloatAim2:
 	jsr	(Rand_Byte).w	| 018C84
 	andi.w	#0x3F,d0	| 018C88
 	move.w	(AREA-A5_BASE,a5),d1	| 018C8C
@@ -7944,14 +8428,16 @@ GoldenDemonBlast_Start:
 	move.l	#Obj_Draw,0x38(a6)	| 018CD0
 	move.w	#0x6,0x72(a6)	| 018CD8
 	move.w	#0x3F,0x74(a6)	| 018CDE
-	move.l	#loc_018CEA,(a6)	| 018CE4
-loc_018CEA:
+	move.l	#GoldenDemonBlast_StartWait,(a6)	| 018CE4
+| GoldenDemonBlast_StartWait [I] waits +$B0 frames; after GoldenDemonBlast_Start (code read 2026-12-22)
+GoldenDemonBlast_StartWait:
 	subq.w	#0x1,0xB0(a6)	| 018CEA
 	bmi.b	loc_018CF2	| 018CEE
 	rts	| 018CF0
 loc_018CF2:
-	move.l	#loc_018CF8,(a6)	| 018CF2
-loc_018CF8:
+	move.l	#GoldenDemonBlast_StartAnim,(a6)	| 018CF2
+| GoldenDemonBlast_StartAnim [I] ends the object; until its animation ends; after GoldenDemonBlast_StartWait (code read 2026-12-22)
+GoldenDemonBlast_StartAnim:
 	tst.b	0x79(a6)	| 018CF8
 	bpl.w	GoldenDemon_FrameNoCollide	| 018CFC
 	jmp	(Task_Kill).w	| 018D00
@@ -7981,18 +8467,21 @@ loc_018D40:
 	add.w	d2,d3	| 018D54
 	dbra	d1,loc_018D40	| 018D56
 	move.w	#0x0,0xB8(a6)	| 018D5A
-	move.l	#loc_018D66,(a6)	| 018D60
-loc_018D66:
+	move.l	#GoldenDemonRing_StartSetup,(a6)	| 018D60
+| GoldenDemonRing_StartSetup [I] prepares the next state; after GoldenDemonRing_Start (code read 2026-12-22)
+GoldenDemonRing_StartSetup:
 	addq.w	#0x2,0x24(a6)	| 018D66
 	cmpi.w	#0xAA,0x24(a6)	| 018D6A
 	bls.b	loc_018DA2	| 018D70
-	move.l	#loc_018D7E,(a6)	| 018D72
+	move.l	#GoldenDemonRing_StartSetup2,(a6)	| 018D72
 	move.w	#0x1,0xB8(a6)	| 018D78
-loc_018D7E:
+| GoldenDemonRing_StartSetup2 [I] prepares the next state; after GoldenDemonRing_StartSetup (code read 2026-12-22)
+GoldenDemonRing_StartSetup2:
 	tst.w	0xBA(a6)	| 018D7E
 	bne.b	loc_018DA2	| 018D82
-	move.l	#loc_018D8A,(a6)	| 018D84
-loc_018D8A:
+	move.l	#GoldenDemonRing_StartEnd,(a6)	| 018D84
+| GoldenDemonRing_StartEnd [I] ends the object; after GoldenDemonRing_StartSetup2 (code read 2026-12-22)
+GoldenDemonRing_StartEnd:
 	subq.w	#0x2,0x24(a6)	| 018D8A
 	cmpi.w	#0x20,0x24(a6)	| 018D8E
 	bgt.b	loc_018DA2	| 018D94
@@ -8026,8 +8515,9 @@ GoldenDemonOrb_Start:
 	move.b	#0x1,0x22(a6)	| 018E0E
 	move.b	#0x10,0xE4(a6)	| 018E14
 	move.w	#0x24,0x80(a6)	| 018E1A
-	move.l	#loc_018E26,(a6)	| 018E20
-loc_018E26:
+	move.l	#GoldenDemonOrb_StartLaunch,(a6)	| 018E20
+| GoldenDemonOrb_StartLaunch [I] sets its speed; aims at a player; sets its speed toward the target; sound $18B9; after GoldenDemonOrb_Start (code read 2026-12-22)
+GoldenDemonOrb_StartLaunch:
 	jsr	(Obj_SpeedVector).w	| 018E26
 	movea.l	0x94(a6),a0	| 018E2A
 	add.l	0x50(a0),d0	| 018E2E
@@ -8046,7 +8536,7 @@ loc_018E26:
 	bhi.w	loc_018EF0	| 018E62
 	subq.w	#0x1,0xBA(a0)	| 018E66
 	move.w	#0x6,0x80(a6)	| 018E6A
-	move.l	#loc_018EB2,(a6)	| 018E70
+	move.l	#GoldenDemonOrb_StartMove,(a6)	| 018E70
 	jsr	(Obj_AimAtP1).w	| 018E76
 	move.l	0x50(a6),d0	| 018E7A
 	move.l	0x50(a4),d2	| 018E7E
@@ -8061,7 +8551,8 @@ loc_018E26:
 	move.b	#0x2,0x1E(a6)	| 018EA4
 	move.w	#0x18B9,d0	| 018EAA
 	jsr	(Sound_Queue).w	| 018EAE
-loc_018EB2:
+| GoldenDemonOrb_StartMove [I] sets its speed; moves with its speed; sub-action $6; after GoldenDemonOrb_StartLaunch (code read 2026-12-22)
+GoldenDemonOrb_StartMove:
 	move.l	0x5C(a6),d0	| 018EB2
 	add.l	d0,0x50(a6)	| 018EB6
 	move.l	0x60(a6),d0	| 018EBA
@@ -8071,8 +8562,9 @@ loc_018EB2:
 	clr.l	0x24(a6)	| 018ECA
 	clr.l	0x5C(a6)	| 018ECE
 	move.w	#0x6,0x74(a6)	| 018ED2
-	move.l	#loc_018EDE,(a6)	| 018ED8
-loc_018EDE:
+	move.l	#GoldenDemonOrb_StartAnim,(a6)	| 018ED8
+| GoldenDemonOrb_StartAnim [I] ends when off the screen; ends the object; until its animation ends; after GoldenDemonOrb_StartMove (code read 2026-12-22)
+GoldenDemonOrb_StartAnim:
 	tst.b	0x79(a6)	| 018EDE
 	bpl.b	loc_018EE8	| 018EE2
 	jmp	(Task_Kill).w	| 018EE4
@@ -8112,8 +8604,9 @@ loc_018F56:
 	clr.b	0xE8(a6)	| 018F5A
 	eori.b	#0x1,0x22(a6)	| 018F5E
 	move.l	#GoldenDemonOrb_Rebound,0xEA(a6)	| 018F64
-	move.l	#loc_018F72,(a6)	| 018F6C
-loc_018F72:
+	move.l	#GoldenDemonOrb_ReflectedAnim,(a6)	| 018F6C
+| GoldenDemonOrb_ReflectedAnim [I] sets its speed; ends when off the screen; ends the object; until its animation ends; moves with its speed; after GoldenDemonOrb_Reflected (code read 2026-12-22)
+GoldenDemonOrb_ReflectedAnim:
 	move.l	0x5C(a6),d0	| 018F72
 	add.l	d0,0x50(a6)	| 018F76
 	tst.b	0x79(a6)	| 018F7A
@@ -8138,8 +8631,8 @@ GoldenDemonOrb_Rebound:
 	move.w	#0xFFFD,0x5C(a6)	| 018FC2
 	move.w	#0x6,0x60(a6)	| 018FC8
 	clr.b	0x8F(a6)	| 018FCE
-	move.l	#loc_018EB2,(a6)	| 018FD2
-	bra.w	loc_018EB2	| 018FD8
+	move.l	#GoldenDemonOrb_StartMove,(a6)	| 018FD2
+	bra.w	GoldenDemonOrb_StartMove	| 018FD8
 loc_018FDC:
 	jmp	(Task_Kill).w	| 018FDC
 | GoldenDemonSummon_Start [C] Task of the wave golden demon's arrival: code $00 animations from GoldenDemonSummon_Table, each spawning effect task $0303D6, every 60 frames until the demon's wave ends. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
@@ -8148,9 +8641,10 @@ GoldenDemonSummon_Start:
 	move.l	#Obj_Draw,0x38(a6)	| 018FE6
 	clr.w	0xB8(a6)	| 018FEE
 	clr.w	0xA(a6)	| 018FF2
-	move.l	#loc_018FFC,(a6)	| 018FF6
-loc_018FFC:
-	lea.l	(dat_0190D2,pc),a0	| 018FFC
+	move.l	#GoldenDemonSummon_StartPalette,(a6)	| 018FF6
+| GoldenDemonSummon_StartPalette [I] loads a palette; after GoldenDemonSummon_Start (code read 2026-12-22)
+GoldenDemonSummon_StartPalette:
+	lea.l	(GoldenDemonSummon_StartValues,pc),a0	| 018FFC
 	jsr	(Palette_CopyRaw).w	| 019000
 	lea.l	(GoldenDemonSummon_Table,pc),a4	| 019004
 	move.w	0xB8(a6),d0	| 019008
@@ -8160,12 +8654,13 @@ loc_018FFC:
 	move.w	0x6(a4,d0.w),0xBC(a6)	| 01901E
 	eori.w	#0x8,0xB8(a6)	| 019024
 	clr.b	0x79(a6)	| 01902A
-	move.l	#loc_019034,(a6)	| 01902E
-loc_019034:
+	move.l	#GoldenDemonSummon_StartAnim,(a6)	| 01902E
+| GoldenDemonSummon_StartAnim [I] spawns an object; until its animation ends; after GoldenDemonSummon_StartPalette (code read 2026-12-22)
+GoldenDemonSummon_StartAnim:
 	bclr.b	#0x3,0x79(a6)	| 019034
 	beq.b	loc_019060	| 01903A
 	move.w	#0x3100,d0	| 01903C
-	lea.l	(loc_0303D6).l,a0	| 019040
+	lea.l	(PaletteCycle_Init).l,a0	| 019040
 	jsr	(Task_Spawn).w	| 019046
 	move.w	0xBC(a6),0xB8(a1)	| 01904A
 	move.b	#0xA,0xBD(a1)	| 019050
@@ -8173,10 +8668,11 @@ loc_019034:
 	clr.b	0xBF(a1)	| 01905C
 loc_019060:
 	tst.b	0x79(a6)	| 019060
-	bpl.b	loc_019090	| 019064
-	move.l	#loc_019072,(a6)	| 019066
+	bpl.b	GoldenDemonSummon_StartEnd	| 019064
+	move.l	#GoldenDemonSummon_StartWait,(a6)	| 019066
 	move.w	#0x3C,0xB0(a6)	| 01906C
-loc_019072:
+| GoldenDemonSummon_StartWait [I] waits +$B0 frames; after GoldenDemonSummon_StartAnim (code read 2026-12-22)
+GoldenDemonSummon_StartWait:
 	movea.l	0x94(a6),a4	| 019072
 	cmpi.w	#0xFFFF,0x6(a4)	| 019076
 	beq.w	loc_0190BE	| 01907C
@@ -8184,9 +8680,10 @@ loc_019072:
 	bmi.b	loc_019088	| 019084
 	rts	| 019086
 loc_019088:
-	move.l	#loc_018FFC,(a6)	| 019088
+	move.l	#GoldenDemonSummon_StartPalette,(a6)	| 019088
 	rts	| 01908E
-loc_019090:
+| GoldenDemonSummon_StartEnd [I] ends the object; branched to from GoldenDemonSummon_StartAnim (code read 2026-12-22)
+GoldenDemonSummon_StartEnd:
 	movea.l	0x94(a6),a4	| 019090
 	cmpi.w	#0xFFFF,0x6(a4)	| 019094
 	beq.w	loc_0190BE	| 01909A
@@ -8206,8 +8703,9 @@ loc_0190BE:
 | row [C]: words (read at $019004)
 GoldenDemonSummon_Table:
 	dc.w	0x000F,0x00D0,0x0070,0x0000,0x0010,0x0070,0x0070,0x0001
+| GoldenDemonSummon_StartValues [I] values read by GoldenDemonSummon_StartPalette (code read 2026-12-22)
 | row [C]: longs (read in MAME by $0025D6)
-dat_0190D2:
+GoldenDemonSummon_StartValues:
 	dc.l	0x00BC5420,0x36305840,0x3B607D82,0x3EB41FE6
 	dc.l	0x7FFC7B66,0x4CA82ECC,0x44002810,0x1B510000
 	dc.l	0x00BD1232,0x52437453,0x77731BA5,0x5EC66FE9
@@ -8227,8 +8725,9 @@ Soldier_Spawn34:
 	move.b	#0x0,0xF9(a6)	| 019152
 	move.b	#0x10,0xE4(a6)	| 019158
 	move.l	#Soldier_Action11Aim,0x40(a6)	| 01915E
-	move.l	#loc_01916C,(a6)	| 019166
-loc_01916C:
+	move.l	#Soldier_Spawn34WaitWave,(a6)	| 019166
+| Soldier_Spawn34WaitWave [I] waits for its wave; after Soldier_Spawn34 (code read 2026-12-22)
+Soldier_Spawn34WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01916C
 	beq.w	loc_019176	| 019170
 	rts	| 019174
@@ -8326,176 +8825,203 @@ Soldier_ChooseMove:
 | Soldier_MoveScripts [I] 11 Obj_NextState scripts indexed by +$F9 (code read)
 | row [C]: longs (read in MAME by $01931A)
 Soldier_MoveScripts:
-	dc.l	dat_01935C
-	dc.l	dat_019480
-	dc.l	dat_0194AC
-	dc.l	dat_0194D8
-	dc.l	dat_019504
-	dc.l	dat_019530
-	dc.l	dat_01954C
-	dc.l	dat_019564
-	dc.l	dat_01958C
-	dc.l	dat_0195B8
-	dc.l	dat_0195E4
+	dc.l	Soldier_MoveValues
+	dc.l	Soldier_MoveTable
+	dc.l	Soldier_MoveTable2
+	dc.l	Soldier_MoveTable3
+	dc.l	Soldier_MoveTable4
+	dc.l	Soldier_MoveTable5
+	dc.l	Soldier_MoveTable6
+	dc.l	Soldier_MoveTable7
+	dc.l	Soldier_MoveTable8
+	dc.l	Soldier_MoveTable9
+	dc.l	Soldier_MoveTable10
+| Soldier_MoveValues [I] values read by Soldier_MoveScripts (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01937C)
-dat_01935C:
+Soldier_MoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
 | Soldier_Script34 [I] Obj_NextState script of entry 34 (code read)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script34:
-	dc.l	dat_01935C
+	dc.l	Soldier_MoveValues
 tbl_019380:
 	dc.l	Soldier_WalkAcross
 	dc.l	Soldier_NextStateDispatch
+| Soldier_Script35Values [I] values read by Soldier_Script35 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0193B8)
-dat_019388:
+Soldier_Script35Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
 | Soldier_Script35 [I] Obj_NextState script of entry 35 (code read)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script35:
-	dc.l	dat_019388
+	dc.l	Soldier_Script35Values
 tbl_0193BC:
 	dc.l	Soldier_WaitWaveA
 	dc.l	Soldier_DropIn
 	dc.l	Soldier_NextStateDispatch
+| Soldier_Script36Values [I] values read by Soldier_Script36 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0193F8)
-dat_0193C8:
+Soldier_Script36Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
 | Soldier_Script36 [I] Obj_NextState script of entry 36 (code read)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script36:
-	dc.l	dat_0193C8
+	dc.l	Soldier_Script36Values
 tbl_0193FC:
 	dc.l	Soldier_WaitWaveB
 	dc.l	Soldier_DropIn
 	dc.l	Soldier_NextStateDispatch
+| Soldier_Script37Values [I] values read by Soldier_Script37 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $019428)
-dat_019408:
+Soldier_Script37Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
 | Soldier_Script37 [I] Obj_NextState script of entry 37 (code read)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script37:
-	dc.l	dat_019408
+	dc.l	Soldier_Script37Values
 tbl_01942C:
 	dc.l	Soldier_WaitWaveRandomSide
 	dc.l	Soldier_NextStateDispatch
+| Soldier_Script38Values [I] values read by Soldier_Script38 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $019454)
-dat_019434:
+Soldier_Script38Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
 | Soldier_Script38 [I] Obj_NextState script of entry 38 (code read)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script38:
-	dc.l	dat_019434
+	dc.l	Soldier_Script38Values
 tbl_019458:
 	dc.l	Soldier_WaitWaveTruck
 	dc.l	Soldier_NextStateDispatch
+| Soldier_MoveValues2 [I] values read by Soldier_MoveTable (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $019480)
-dat_019460:
+Soldier_MoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Soldier_MoveTable [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_019480:
-	dc.l	dat_019460
+Soldier_MoveTable:
+	dc.l	Soldier_MoveValues2
 tbl_019484:
 	dc.l	Soldier_JumpAtP1
 	dc.l	Soldier_NextStateDispatch
+| Soldier_MoveValues3 [I] values read by Soldier_MoveTable2 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0194AC)
-dat_01948C:
+Soldier_MoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Soldier_MoveTable2 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_0194AC:
-	dc.l	dat_01948C
+Soldier_MoveTable2:
+	dc.l	Soldier_MoveValues3
 tbl_0194B0:
 	dc.l	Soldier_FireRifle
 	dc.l	Soldier_NextStateDispatch
+| Soldier_MoveValues4 [I] values read by Soldier_MoveTable3 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0194D8)
-dat_0194B8:
+Soldier_MoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Soldier_MoveTable3 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_0194D8:
-	dc.l	dat_0194B8
+Soldier_MoveTable3:
+	dc.l	Soldier_MoveValues4
 tbl_0194DC:
 	dc.l	Soldier_Throw
 	dc.l	Soldier_NextStateDispatch
+| Soldier_MoveValues5 [I] values read by Soldier_MoveTable4 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $019504)
-dat_0194E4:
+Soldier_MoveValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Soldier_MoveTable4 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_019504:
-	dc.l	dat_0194E4
+Soldier_MoveTable4:
+	dc.l	Soldier_MoveValues5
 tbl_019508:
 	dc.l	Soldier_FireRifleB
 	dc.l	Soldier_NextStateDispatch
+| Soldier_MoveValues6 [I] values read by Soldier_MoveTable5 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $019530)
-dat_019510:
+Soldier_MoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Soldier_MoveTable5 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_019530:
-	dc.l	dat_019510
+Soldier_MoveTable5:
+	dc.l	Soldier_MoveValues6
 tbl_019534:
 	dc.l	Soldier_StepDepth
 	dc.l	Soldier_NextStateDispatch
+| Soldier_MoveValues7 [I] values read by Soldier_MoveTable6 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01954C)
-dat_01953C:
+Soldier_MoveValues7:
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #00
+| Soldier_MoveTable6 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_01954C:
-	dc.l	dat_01953C
+Soldier_MoveTable6:
+	dc.l	Soldier_MoveValues7
 tbl_019550:
 	dc.l	Soldier_WalkAway
+| Soldier_MoveValues8 [I] values read by Soldier_MoveTable7 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $019564)
-dat_019554:
+Soldier_MoveValues8:
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #00
+| Soldier_MoveTable7 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_019564:
-	dc.l	dat_019554
+Soldier_MoveTable7:
+	dc.l	Soldier_MoveValues8
 tbl_019568:
 	dc.l	Soldier_WalkToP1
+| Soldier_MoveValues9 [I] values read by Soldier_MoveTable8 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01958C)
-dat_01956C:
+Soldier_MoveValues9:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Soldier_MoveTable8 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_01958C:
-	dc.l	dat_01956C
+Soldier_MoveTable8:
+	dc.l	Soldier_MoveValues9
 tbl_019590:
 	dc.l	Soldier_Action05
 	dc.l	Soldier_NextStateDispatch
+| Soldier_MoveValues10 [I] values read by Soldier_MoveTable9 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0195B8)
-dat_019598:
+Soldier_MoveValues10:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Soldier_MoveTable9 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_0195B8:
-	dc.l	dat_019598
+Soldier_MoveTable9:
+	dc.l	Soldier_MoveValues10
 tbl_0195BC:
 	dc.l	Soldier_Action10
 	dc.l	Soldier_NextStateDispatch
+| Soldier_MoveValues11 [I] values read by Soldier_MoveTable10 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0195E4)
-dat_0195C4:
+Soldier_MoveValues11:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Soldier_MoveTable10 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_0195E4:
-	dc.l	dat_0195C4
+Soldier_MoveTable10:
+	dc.l	Soldier_MoveValues11
 | row [C]: longs (read in MAME by $004D52)
 tbl_0195E8:
 	dc.l	Soldier_Action11
 	dc.l	Soldier_NextStateDispatch
-loc_0195F0:
+| Soldier_BulletEnd_2Nothing [I] returns at once; branched to from Soldier_BulletEnd_2 (code read 2026-12-22)
+Soldier_BulletEnd_2Nothing:
 	rts	| 0195F0
-loc_0195F2:
+| Soldier_FrameAndCollide [I] frame end: animation, size, place on screen, collision lists A and B, draw list (code read 2026-12-22)
+Soldier_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 0195F2
 loc_0195F6:
 	jsr	(Obj_SetShrink).w	| 0195F6
@@ -8506,7 +9032,8 @@ loc_0195F6:
 	jsr	(Collide_AddToListB).w	| 01960C
 	jsr	(Collide_AddToListA).w	| 019610
 	jmp	(DrawList_Add).w	| 019614
-loc_019618:
+| Soldier_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+Soldier_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 019618
 loc_01961C:
 	jsr	(Obj_SetShrink).w	| 01961C
@@ -8533,7 +9060,8 @@ Soldier_UnusedFrameEndB:
 	move.l	a0,0x3C(a6)	| 019662
 	jsr	(Obj_UpdateScreenPos).w	| 019666
 	jmp	(DrawList_Add).w	| 01966A
-loc_01966E:
+| Soldier_FrameAndCollide2 [I] frame end: animation, size, place on screen, collision list C, draw list (code read 2026-12-22)
+Soldier_FrameAndCollide2:
 	jsr	(Anim_SetAction).w	| 01966E
 	jsr	(Obj_SetShrink).w	| 019672
 	jsr	(Anim_FrameOfAction).w	| 019676
@@ -8552,9 +9080,9 @@ Soldier_OnHit:
 | Soldier_OnHitTakeHit [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_OnHitTakeHit:
 	btst.b	#0x5,0xE8(a6)	| 0196AA
-	bne.w	loc_019A2E	| 0196B0
+	bne.w	Soldier_OnHitTakeHitResume	| 0196B0
 	tst.b	0xE8(a6)	| 0196B4
-	bpl.w	loc_019AA6	| 0196B8
+	bpl.w	Soldier_OnHitTakeHitResume2	| 0196B8
 	subq.w	#0x1,0x86(a6)	| 0196BC
 	clr.w	0xB0(a6)	| 0196C0
 	move.b	0xE8(a6),d0	| 0196C4
@@ -8570,34 +9098,39 @@ loc_0196D6:
 Soldier_OnHitDispatch_1:
 	tst.l	0x24(a6)	| 0196EA
 	beq.w	Soldier_OnHitDispatch_3	| 0196EE
-	lea.l	(dat_019A74,pc),a0	| 0196F2
+	lea.l	(Soldier_OnHitDispatch_1Table,pc),a0	| 0196F2
 	nop	| 0196F6
 	move.w	0xB0(a6),d0	| 0196F8
 	add.w	d0,d0	| 0196FC
 	add.w	d0,d0	| 0196FE
 	movea.l	(a0,d0.w),a0	| 019700
 	jmp	(a0)	| 019704
-loc_019706:
-	move.l	#loc_01970C,(a6)	| 019706
-loc_01970C:
+| Soldier_OnHitSoundAnim07Setup [I] prepares the next state; branched to from Soldier_OnHitSoundAnim07 (code read 2026-12-22)
+Soldier_OnHitSoundAnim07Setup:
+	move.l	#Soldier_OnHitSoundAnim07Blink,(a6)	| 019706
+| Soldier_OnHitSoundAnim07Blink [I] waits until the attacker is done with its hit; blinks; after Soldier_OnHitSoundAnim07Setup (code read 2026-12-22)
+Soldier_OnHitSoundAnim07Blink:
 	movea.l	0xA8(a6),a0	| 01970C
 	tst.b	0x7B(a0)	| 019710
 	bpl.w	Soldier_OnHitDispatch_2	| 019714
 	eori.b	#0x1,0x20(a6)	| 019718
-	bra.w	loc_019618	| 01971E
+	bra.w	Soldier_FrameNoCollide	| 01971E
 | Soldier_OnHitDispatch_2 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_OnHitDispatch_2:
 	movea.l	0xA4(a6),a0	| 019722
 	jmp	(a0)	| 019726
-loc_019728:
+| Soldier_OnHitDispatch_100Nothing [I] returns at once; entry of Soldier_OnHitDispatch_1Table (code read 2026-12-22)
+Soldier_OnHitDispatch_100Nothing:
 	rts	| 019728
-loc_01972A:
+| Soldier_OnHitDispatch_101Nothing [I] returns at once; entry of Soldier_OnHitDispatch_1Table (code read 2026-12-22)
+Soldier_OnHitDispatch_101Nothing:
 	rts	| 01972A
-loc_01972C:
+| Soldier_OnHitDispatch_102Nothing [I] returns at once; entry of Soldier_OnHitDispatch_1Table (code read 2026-12-22)
+Soldier_OnHitDispatch_102Nothing:
 	rts	| 01972C
 | Soldier_OnHitDispatch_3 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_OnHitDispatch_3:
-	lea.l	(dat_019A80,pc),a0	| 01972E
+	lea.l	(Soldier_OnHitDispatch_3Table,pc),a0	| 01972E
 	nop	| 019732
 	move.w	0xB0(a6),d0	| 019734
 	add.w	d0,d0	| 019738
@@ -8609,9 +9142,10 @@ Soldier_OnHitSoundAnim07:
 	move.w	#0x33,d0	| 019742
 	jsr	(Sound_PlayPanned).w	| 019746
 	move.w	#0x7,0x74(a6)	| 01974A
-	move.l	#loc_01975A,0xA4(a6)	| 019750
-	bra.b	loc_019706	| 019758
-loc_01975A:
+	move.l	#Soldier_OnHitSoundAnim07SetSpeed,0xA4(a6)	| 019750
+	bra.b	Soldier_OnHitSoundAnim07Setup	| 019758
+| Soldier_OnHitSoundAnim07SetSpeed [I] sets its speed; after Soldier_OnHitSoundAnim07 (code read 2026-12-22)
+Soldier_OnHitSoundAnim07SetSpeed:
 	move.l	#0x40000,0x5C(a6)	| 01975A
 	move.l	#0xFFFFC000,0x60(a6)	| 019762
 	btst.b	#0x3,0xB7(a6)	| 01976A
@@ -8619,8 +9153,9 @@ loc_01975A:
 	neg.l	0x5C(a6)	| 019774
 	neg.l	0x60(a6)	| 019778
 loc_01977C:
-	move.l	#loc_019782,(a6)	| 01977C
-loc_019782:
+	move.l	#Soldier_OnHitSoundAnim07Move,(a6)	| 01977C
+| Soldier_OnHitSoundAnim07Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Soldier_OnHitSoundAnim07SetSpeed (code read 2026-12-22)
+Soldier_OnHitSoundAnim07Move:
 	jsr	(Obj_UpdateScreenPos).w	| 019782
 	move.w	0x14(a6),d0	| 019786
 	move.w	#0x30,d1	| 01978A
@@ -8628,28 +9163,30 @@ loc_019782:
 	jsr	(Range_Above).l	| 019792
 	tst.w	d0	| 019798
 	beq.w	loc_0197A8	| 01979A
-	move.l	#loc_0197B0,(a6)	| 01979E
-	bra.w	loc_0197B0	| 0197A4
+	move.l	#Soldier_OnHitSoundAnim07Blink2,(a6)	| 01979E
+	bra.w	Soldier_OnHitSoundAnim07Blink2	| 0197A4
 loc_0197A8:
 	move.l	0x5C(a6),d0	| 0197A8
 	add.l	d0,0x50(a6)	| 0197AC
-loc_0197B0:
+| Soldier_OnHitSoundAnim07Blink2 [I] sets its speed; blinks; reads or changes the hits left (+$86); after Soldier_OnHitSoundAnim07Move (code read 2026-12-22)
+Soldier_OnHitSoundAnim07Blink2:
 	eori.b	#0x1,0x20(a6)	| 0197B0
 	move.l	0x60(a6),d0	| 0197B6
 	add.l	d0,0x5C(a6)	| 0197BA
-	bne.w	loc_019618	| 0197BE
+	bne.w	Soldier_FrameNoCollide	| 0197BE
 	clr.b	0x20(a6)	| 0197C2
 	tst.w	0x86(a6)	| 0197C6
-	bne.w	loc_019A8C	| 0197CA
+	bne.w	Soldier_OnHitSoundAnim07Resume	| 0197CA
 	bra.w	Soldier_OnHitSoundAnim0C	| 0197CE
 | Soldier_OnHitSoundAnim08 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_OnHitSoundAnim08:
 	move.w	#0x33,d0	| 0197D2
 	jsr	(Sound_PlayPanned).w	| 0197D6
 	move.w	#0x8,0x74(a6)	| 0197DA
-	move.l	#loc_0197EC,0xA4(a6)	| 0197E0
-	bra.w	loc_019706	| 0197E8
-loc_0197EC:
+	move.l	#Soldier_OnHitSoundAnim08SetSpeed,0xA4(a6)	| 0197E0
+	bra.w	Soldier_OnHitSoundAnim07Setup	| 0197E8
+| Soldier_OnHitSoundAnim08SetSpeed [I] sets its speed; after Soldier_OnHitSoundAnim08 (code read 2026-12-22)
+Soldier_OnHitSoundAnim08SetSpeed:
 	move.l	#0x50000,0x5C(a6)	| 0197EC
 	move.l	#0xFFFFC000,0x60(a6)	| 0197F4
 	btst.b	#0x3,0xB7(a6)	| 0197FC
@@ -8657,8 +9194,9 @@ loc_0197EC:
 	neg.l	0x5C(a6)	| 019806
 	neg.l	0x60(a6)	| 01980A
 loc_01980E:
-	move.l	#loc_019814,(a6)	| 01980E
-loc_019814:
+	move.l	#Soldier_OnHitSoundAnim08ColumnTest,(a6)	| 01980E
+| Soldier_OnHitSoundAnim08ColumnTest [I] tests where it is on the screen; after Soldier_OnHitSoundAnim08SetSpeed (code read 2026-12-22)
+Soldier_OnHitSoundAnim08ColumnTest:
 	jsr	(Obj_UpdateScreenPos).w	| 019814
 	move.w	0x14(a6),d0	| 019818
 	move.w	#0x30,d1	| 01981C
@@ -8666,28 +9204,31 @@ loc_019814:
 	jsr	(Range_Above).l	| 019824
 	tst.w	d0	| 01982A
 	beq.w	Soldier_OnHitMove	| 01982C
-	move.l	#loc_019842,(a6)	| 019830
-	bra.w	loc_019842	| 019836
+	move.l	#Soldier_OnHitSoundAnim08Blink,(a6)	| 019830
+	bra.w	Soldier_OnHitSoundAnim08Blink	| 019836
 | Soldier_OnHitMove [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_OnHitMove:
 	move.l	0x5C(a6),d0	| 01983A
 	add.l	d0,0x50(a6)	| 01983E
-loc_019842:
+| Soldier_OnHitSoundAnim08Blink [I] sets its speed; blinks; reads or changes the hits left (+$86); after Soldier_OnHitSoundAnim08ColumnTest (code read 2026-12-22)
+Soldier_OnHitSoundAnim08Blink:
 	eori.b	#0x1,0x20(a6)	| 019842
 	move.l	0x60(a6),d0	| 019848
 	add.l	d0,0x5C(a6)	| 01984C
-	bne.w	loc_019618	| 019850
+	bne.w	Soldier_FrameNoCollide	| 019850
 	clr.b	0x20(a6)	| 019854
 	tst.w	0x86(a6)	| 019858
-	bne.w	loc_019A8C	| 01985C
+	bne.w	Soldier_OnHitSoundAnim07Resume	| 01985C
 	bra.w	Soldier_OnHitSoundAnim18	| 019860
-loc_019864:
+| Soldier_OnHitDispatch_302Chain [I] starts another routine and gives it the one to run next; sound $33; sub-action $7; entry of Soldier_OnHitDispatch_3Table (code read 2026-12-22)
+Soldier_OnHitDispatch_302Chain:
 	move.w	#0x33,d0	| 019864
 	jsr	(Sound_PlayPanned).w	| 019868
 	move.w	#0x7,0x74(a6)	| 01986C
-	move.l	#loc_01987E,0xA4(a6)	| 019872
-	bra.w	loc_019706	| 01987A
-loc_01987E:
+	move.l	#Soldier_OnHitDispatch_302SetSpeed,0xA4(a6)	| 019872
+	bra.w	Soldier_OnHitSoundAnim07Setup	| 01987A
+| Soldier_OnHitDispatch_302SetSpeed [I] sets its speed; after Soldier_OnHitDispatch_302Chain (code read 2026-12-22)
+Soldier_OnHitDispatch_302SetSpeed:
 	move.l	#0x0,0x5C(a6)	| 01987E
 	move.l	#0x2000,0x60(a6)	| 019886
 	btst.b	#0x3,0xB7(a6)	| 01988E
@@ -8695,8 +9236,9 @@ loc_01987E:
 	neg.l	0x5C(a6)	| 019898
 	neg.l	0x60(a6)	| 01989C
 loc_0198A0:
-	move.l	#loc_0198A6,(a6)	| 0198A0
-loc_0198A6:
+	move.l	#Soldier_OnHitDispatch_302End,(a6)	| 0198A0
+| Soldier_OnHitDispatch_302End [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; blinks; after Soldier_OnHitDispatch_302SetSpeed (code read 2026-12-22)
+Soldier_OnHitDispatch_302End:
 	move.l	0x5C(a6),d0	| 0198A6
 	add.l	d0,0x50(a6)	| 0198AA
 	eori.b	#0x1,0x20(a6)	| 0198AE
@@ -8704,7 +9246,7 @@ loc_0198A6:
 	add.l	d0,0x5C(a6)	| 0198B8
 	jsr	(Obj_ScreenColumn).w	| 0198BC
 	cmpi.w	#0x2,d1	| 0198C0
-	bne.w	loc_019618	| 0198C4
+	bne.w	Soldier_FrameNoCollide	| 0198C4
 	jsr	(Obj_ReleaseScrollLock).w	| 0198C8
 	jmp	(Task_Kill).l	| 0198CC
 | Soldier_OnHitSoundAnim0C [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
@@ -8716,37 +9258,41 @@ Soldier_OnHitSoundAnim0C:
 	jsr	(Obj_AimAtP1).w	| 0198E6
 	move.l	a4,0x90(a6)	| 0198EA
 	jsr	(Obj_FaceTarget).w	| 0198EE
-	move.l	#loc_0198F8,(a6)	| 0198F2
-loc_0198F8:
+	move.l	#Soldier_OnHitSoundAnim0CFrame,(a6)	| 0198F2
+| Soldier_OnHitSoundAnim0CFrame [I] acts on a given animation frame; after Soldier_OnHitSoundAnim0C (code read 2026-12-22)
+Soldier_OnHitSoundAnim0CFrame:
 	btst.b	#0x3,0x79(a6)	| 0198F8
-	beq.w	loc_019618	| 0198FE
-	jsr	(sub_019954,pc)	| 019902
+	beq.w	Soldier_FrameNoCollide	| 0198FE
+	jsr	(Soldier_OnHitSoundAnim0CSpawn,pc)	| 019902
 	nop	| 019906
 	andi.b	#0xF7,0x79(a6)	| 019908
-	move.l	#loc_019914,(a6)	| 01990E
-loc_019914:
+	move.l	#Soldier_OnHitSoundAnim0CFrame2,(a6)	| 01990E
+| Soldier_OnHitSoundAnim0CFrame2 [I] acts on a given animation frame; after Soldier_OnHitSoundAnim0CFrame (code read 2026-12-22)
+Soldier_OnHitSoundAnim0CFrame2:
 	btst.b	#0x3,0x79(a6)	| 019914
-	beq.w	loc_019618	| 01991A
-	jsr	(sub_019954,pc)	| 01991E
+	beq.w	Soldier_FrameNoCollide	| 01991A
+	jsr	(Soldier_OnHitSoundAnim0CSpawn,pc)	| 01991E
 	nop	| 019922
-	move.l	#loc_01992A,(a6)	| 019924
-loc_01992A:
+	move.l	#Soldier_OnHitSoundAnim0CAnim,(a6)	| 019924
+| Soldier_OnHitSoundAnim0CAnim [I] goes on with Soldier_OnHitEnd_1; until its animation ends; after Soldier_OnHitSoundAnim0CFrame2 (code read 2026-12-22)
+Soldier_OnHitSoundAnim0CAnim:
 	tst.b	0x79(a6)	| 01992A
-	bpl.w	loc_019618	| 01992E
+	bpl.w	Soldier_FrameNoCollide	| 01992E
 	move.w	#0x10,0xB0(a6)	| 019932
 	move.l	#Soldier_OnHitEnd_1,0xA4(a6)	| 019938
-	move.l	#loc_019A5A,(a6)	| 019940
-	bra.w	loc_019A5A	| 019946
+	move.l	#Soldier_OnHitSoundAnim0CBlinkWait,(a6)	| 019940
+	bra.w	Soldier_OnHitSoundAnim0CBlinkWait	| 019946
 | Soldier_OnHitEnd_1 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_OnHitEnd_1:
 	jsr	(Obj_ReleaseScrollLock).w	| 01994A
 	jmp	(Task_Kill).l	| 01994E
-sub_019954:
-	lea.l	(loc_019988,pc),a0	| 019954
+| Soldier_OnHitSoundAnim0CSpawn [I] spawns an object; called by Soldier_OnHitSoundAnim0CFrame (code read 2026-12-22)
+Soldier_OnHitSoundAnim0CSpawn:
+	lea.l	(Soldier_OnHitSoundAnim0CMove,pc),a0	| 019954
 	nop	| 019958
 	move.w	#0x3010,d0	| 01995A
 	jsr	(Task_Spawn).l	| 01995E
-	lea.l	(dat_01AC04,pc),a0	| 019964
+	lea.l	(Soldier_OnHitSoundAnim0CTable,pc),a0	| 019964
 	nop	| 019968
 	move.w	#0x0,d0	| 01996A
 	jsr	(Obj_SetFromTable).l	| 01996E
@@ -8754,7 +9300,8 @@ sub_019954:
 	move.l	#Obj_Draw,0x38(a1)	| 01997A
 	move.l	a6,0x94(a1)	| 019982
 	rts	| 019986
-loc_019988:
+| Soldier_OnHitSoundAnim0CMove [I] sets its speed; sound $50; moves; after Soldier_OnHitSoundAnim0CSpawn (code read 2026-12-22)
+Soldier_OnHitSoundAnim0CMove:
 	move.w	#0x50,d0	| 019988
 	jsr	(Sound_PlayPanned).w	| 01998C
 	move.b	#0x0,0x1E(a6)	| 019990
@@ -8774,7 +9321,7 @@ Soldier_OnHitEnd_2:
 	move.l	0x64(a6),d0	| 0199D2
 	add.l	d0,0x24(a6)	| 0199D6
 	cmpi.w	#0x100,0x24(a6)	| 0199DA
-	bcs.w	loc_019618	| 0199E0
+	bcs.w	Soldier_FrameNoCollide	| 0199E0
 	jmp	(Task_Kill).l	| 0199E4
 | Soldier_OnHitSoundAnim18 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_OnHitSoundAnim18:
@@ -8782,19 +9329,21 @@ Soldier_OnHitSoundAnim18:
 	jsr	(Sound_PlayPanned).w	| 0199EE
 	move.w	#0x18,0x74(a6)	| 0199F2
 	andi.b	#0x7F,0x79(a6)	| 0199F8
-	move.l	#loc_019A04,(a6)	| 0199FE
-loc_019A04:
+	move.l	#Soldier_OnHitSoundAnim18Anim,(a6)	| 0199FE
+| Soldier_OnHitSoundAnim18Anim [I] goes on with Soldier_OnHitEnd_3; until its animation ends; after Soldier_OnHitSoundAnim18 (code read 2026-12-22)
+Soldier_OnHitSoundAnim18Anim:
 	tst.b	0x79(a6)	| 019A04
-	bpl.w	loc_019618	| 019A08
+	bpl.w	Soldier_FrameNoCollide	| 019A08
 	move.w	#0x10,0xB0(a6)	| 019A0C
 	move.l	#Soldier_OnHitEnd_3,0xA4(a6)	| 019A12
-	move.l	#loc_019A5A,(a6)	| 019A1A
-	bra.w	loc_019A5A	| 019A20
+	move.l	#Soldier_OnHitSoundAnim0CBlinkWait,(a6)	| 019A1A
+	bra.w	Soldier_OnHitSoundAnim0CBlinkWait	| 019A20
 | Soldier_OnHitEnd_3 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_OnHitEnd_3:
 	jsr	(Obj_ReleaseScrollLock).w	| 019A24
 	jmp	(Task_Kill).l	| 019A28
-loc_019A2E:
+| Soldier_OnHitTakeHitResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Soldier_OnHitTakeHit (code read 2026-12-22)
+Soldier_OnHitTakeHitResume:
 	clr.b	0x71(a6)	| 019A2E
 	jsr	(Anim_SetAction).w	| 019A32
 	ori.b	#0x80,0x79(a6)	| 019A36
@@ -8802,32 +9351,37 @@ loc_019A2E:
 	move.l	0xEA(a6),(a6)	| 019A40
 	move.l	#Soldier_OnHit,0xEA(a6)	| 019A44
 	cmpi.w	#0x11,0x74(a6)	| 019A4C
-	beq.w	loc_01AA66	| 019A52
+	beq.w	Soldier_OnHitTakeHitAct12	| 019A52
 	movea.l	(a6),a0	| 019A56
 	jmp	(a0)	| 019A58
-loc_019A5A:
+| Soldier_OnHitSoundAnim0CBlinkWait [I] goes on with the saved routine; waits +$B0 frames; blinks; after Soldier_OnHitSoundAnim0CAnim (code read 2026-12-22)
+Soldier_OnHitSoundAnim0CBlinkWait:
 	eori.b	#0x1,0x20(a6)	| 019A5A
 	subq.w	#0x1,0xB0(a6)	| 019A60
-	bpl.w	loc_019618	| 019A64
+	bpl.w	Soldier_FrameNoCollide	| 019A64
 	clr.b	0x20(a6)	| 019A68
 	move.l	0xA4(a6),(a6)	| 019A6C
-	bra.w	loc_019618	| 019A70
-dat_019A74:
-	dc.l	loc_019728
-	dc.l	loc_01972A
-	dc.l	loc_01972C
+	bra.w	Soldier_FrameNoCollide	| 019A70
+| Soldier_OnHitDispatch_1Table [I] pointer table read by Soldier_OnHitDispatch_1 (code read 2026-12-22)
+Soldier_OnHitDispatch_1Table:
+	dc.l	Soldier_OnHitDispatch_100Nothing
+	dc.l	Soldier_OnHitDispatch_101Nothing
+	dc.l	Soldier_OnHitDispatch_102Nothing
+| Soldier_OnHitDispatch_3Table [I] pointer table read by Soldier_OnHitDispatch_3 (code read 2026-12-22)
 | row [C]: longs (read in MAME by $01973C)
-dat_019A80:
+Soldier_OnHitDispatch_3Table:
 	dc.l	Soldier_OnHitSoundAnim07
 	dc.l	Soldier_OnHitSoundAnim08
-	dc.l	loc_019864
-loc_019A8C:
+	dc.l	Soldier_OnHitDispatch_302Chain
+| Soldier_OnHitSoundAnim07Resume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Soldier_OnHitSoundAnim07Blink2 (code read 2026-12-22)
+Soldier_OnHitSoundAnim07Resume:
 	clr.b	0xE8(a6)	| 019A8C
 	move.l	#Soldier_OnHit,0xEA(a6)	| 019A90
 	move.b	#0xF,0xF9(a6)	| 019A98
 	move.l	0xC(a6),(a6)	| 019A9E
-	bra.w	loc_0195F2	| 019AA2
-loc_019AA6:
+	bra.w	Soldier_FrameAndCollide	| 019AA2
+| Soldier_OnHitTakeHitResume2 [I] goes on with the saved routine; sets or uses its hit routine; branched to from Soldier_OnHitTakeHit (code read 2026-12-22)
+Soldier_OnHitTakeHitResume2:
 	clr.b	0xE8(a6)	| 019AA6
 	move.l	0xEA(a6),(a6)	| 019AAA
 	move.l	#Soldier_OnHit,0xEA(a6)	| 019AAE
@@ -8857,7 +9411,8 @@ Soldier_OnHitDispatch_5:
 | Soldier_OnHitEnd_4 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_OnHitEnd_4:
 	jmp	(Task_Kill).w	| 019B06
-loc_019B0A:
+| Soldier_OnHitDispatch_6SetSpeed [I] sets its speed; after Soldier_OnHitDispatch_6 (code read 2026-12-22)
+Soldier_OnHitDispatch_6SetSpeed:
 	btst.b	#0x5,0xE8(a6)	| 019B0A
 	beq.w	Soldier_OnHitDispatch_6	| 019B10
 	neg.l	0x5C(a6)	| 019B14
@@ -8866,7 +9421,7 @@ loc_019B0A:
 Soldier_OnHitDispatch_6:
 	clr.b	0xE8(a6)	| 019B1E
 	move.l	0xEA(a6),(a6)	| 019B22
-	move.l	#loc_019B0A,0xEA(a6)	| 019B26
+	move.l	#Soldier_OnHitDispatch_6SetSpeed,0xEA(a6)	| 019B26
 	movea.l	(a6),a0	| 019B2E
 	jmp	(a0)	| 019B30
 | Soldier_WalkAcross [C] entry 34 first state: faces player 1 and walks at 2 px per frame until off the play range [ran in MAME: coverage or forced runs, checked 2026-12-22]
@@ -8893,11 +9448,11 @@ Soldier_WalkAcrossMove:
 	beq.w	loc_019B8C	| 019B7C
 	move.l	0x5C(a6),d0	| 019B80
 	add.l	d0,0x50(a6)	| 019B84
-	bra.w	loc_0195F2	| 019B88
+	bra.w	Soldier_FrameAndCollide	| 019B88
 loc_019B8C:
 	move.b	#0x0,0xF9(a6)	| 019B8C
 	move.l	0xC(a6),(a6)	| 019B92
-	bra.w	loc_0195F2	| 019B96
+	bra.w	Soldier_FrameAndCollide	| 019B96
 | Soldier_WalkAway [C] move 6: walks away from player 1 at 2 px per frame and drops its scroll lock once off the play range (ran in MAME 2026-12-21; reading from code)
 Soldier_WalkAway:
 	move.w	#0x0,0x74(a6)	| 019B9A
@@ -8921,7 +9476,7 @@ Soldier_WalkAwayEndAnim0A:
 	move.w	#0x180,d2	| 019BE2
 	jsr	(Range_Above).l	| 019BE6
 	tst.w	d0	| 019BEC
-	beq.w	loc_0195F2	| 019BEE
+	beq.w	Soldier_FrameAndCollide	| 019BEE
 	jsr	(Obj_DropScrollLock).w	| 019BF2
 	jmp	(Task_Kill).l	| 019BF6
 | Soldier_UnusedMoveAnim0A [I] move entry: sub-action $0A, aims at player 1; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
@@ -8934,15 +9489,17 @@ Soldier_UnusedMoveAnim0A:
 	move.l	a4,0x90(a6)	| 019C14
 	jsr	(Obj_FaceTarget).w	| 019C18
 	jsr	(Obj_DepthScale).w	| 019C1C
-	move.l	#loc_019C26,(a6)	| 019C20
-loc_019C26:
+	move.l	#Soldier_UnusedMoveAnim0AAnim,(a6)	| 019C20
+| Soldier_UnusedMoveAnim0AAnim [I] until its animation ends; moves; after Soldier_UnusedMoveAnim0A (code read 2026-12-22)
+Soldier_UnusedMoveAnim0AAnim:
 	tst.b	0x79(a6)	| 019C26
-	bpl.w	loc_019618	| 019C2A
+	bpl.w	Soldier_FrameNoCollide	| 019C2A
 	subi.l	#0x40000,0x54(a6)	| 019C2E
 	jsr	(Obj_DepthScale).w	| 019C36
 	move.w	#0xB4,0xB0(a6)	| 019C3A
-	move.l	#loc_019C46,(a6)	| 019C40
-loc_019C46:
+	move.l	#Soldier_UnusedMoveAnim0AWait,(a6)	| 019C40
+| Soldier_UnusedMoveAnim0AWait [I] aims at a player; waits +$B0 frames; sub-action $1; after Soldier_UnusedMoveAnim0AAnim (code read 2026-12-22)
+Soldier_UnusedMoveAnim0AWait:
 	jsr	(Obj_AimAtP1).w	| 019C46
 	move.l	a4,0x90(a6)	| 019C4A
 	jsr	(Obj_FaceTarget).w	| 019C4E
@@ -8955,10 +9512,11 @@ loc_019C46:
 loc_019C68:
 	move.w	#0x1,0x74(a6)	| 019C68
 	andi.b	#0x7F,0x79(a6)	| 019C6E
-	move.l	#loc_019C7A,(a6)	| 019C74
-loc_019C7A:
+	move.l	#Soldier_UnusedMoveAnim0AAnim2,(a6)	| 019C74
+| Soldier_UnusedMoveAnim0AAnim2 [I] goes on with the saved routine; aims at a player; until its animation ends; moves; after Soldier_UnusedMoveAnim0AWait (code read 2026-12-22)
+Soldier_UnusedMoveAnim0AAnim2:
 	tst.b	0x79(a6)	| 019C7A
-	bpl.w	loc_019618	| 019C7E
+	bpl.w	Soldier_FrameNoCollide	| 019C7E
 	addi.l	#0x40000,0x54(a6)	| 019C82
 	jsr	(Obj_DepthScale).w	| 019C8A
 	move.b	#0x0,0xF9(a6)	| 019C8E
@@ -8971,7 +9529,7 @@ loc_019C7A:
 	move.b	#0x1,0xF9(a6)	| 019CAE
 loc_019CB4:
 	move.l	0xC(a6),(a6)	| 019CB4
-	bra.w	loc_019618	| 019CB8
+	bra.w	Soldier_FrameNoCollide	| 019CB8
 | Soldier_FireRifle [C] move 2: sub-action 2 for up to 180 frames, then fires Soldier_Bullet (MAME snapshot 2026-12-21: muzzle flash)
 Soldier_FireRifle:
 	clr.b	0x71(a6)	| 019CBC
@@ -8996,38 +9554,39 @@ loc_019CFE:
 | Soldier_FireRifleSpawn [C] state reached from Soldier_FireRifle; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_FireRifleSpawn:
 	btst.b	#0x3,0x79(a6)	| 019D04
-	beq.w	loc_0195F2	| 019D0A
+	beq.w	Soldier_FrameAndCollide	| 019D0A
 	lea.l	(Soldier_Bullet,pc),a0	| 019D0E
 	nop	| 019D12
 	move.w	#0x3010,d0	| 019D14
 	jsr	(Task_Spawn).l	| 019D18
-	lea.l	(dat_01AC04,pc),a0	| 019D1E
+	lea.l	(Soldier_OnHitSoundAnim0CTable,pc),a0	| 019D1E
 	nop	| 019D22
 	move.w	#0x0,d0	| 019D24
 	jsr	(Obj_SetFromTable).l	| 019D28
 	move.w	#0x1B,0x72(a1)	| 019D2E
 	move.l	#Obj_Draw,0x38(a1)	| 019D34
 	move.l	a6,0x94(a1)	| 019D3C
-	move.l	#loc_019D46,(a6)	| 019D40
-loc_019D46:
+	move.l	#Soldier_FireRifleSpawnAnim,(a6)	| 019D40
+| Soldier_FireRifleSpawnAnim [I] until its animation ends; after Soldier_FireRifleSpawn (code read 2026-12-22)
+Soldier_FireRifleSpawnAnim:
 	tst.b	0x79(a6)	| 019D46
-	bpl.w	loc_0195F2	| 019D4A
+	bpl.w	Soldier_FrameAndCollide	| 019D4A
 	move.w	#0x1E,0xB0(a6)	| 019D4E
 	move.l	#Soldier_FireRifleAim_2,(a6)	| 019D54
 | Soldier_FireRifleAim_2 [C] state reached from Soldier_FireRifle; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_FireRifleAim_2:
 	subq.w	#0x1,0xB0(a6)	| 019D5A
-	bpl.w	loc_0195F2	| 019D5E
+	bpl.w	Soldier_FrameAndCollide	| 019D5E
 	move.b	#0x0,0xF9(a6)	| 019D62
 	jsr	(Obj_AimAtP1).w	| 019D68
 	move.b	0x8E(a4),0xF9(a6)	| 019D6C
 	move.l	0xC(a6),(a6)	| 019D72
-	bra.w	loc_0195F2	| 019D76
+	bra.w	Soldier_FrameAndCollide	| 019D76
 | Soldier_Bullet [C] rifle shot task spawned by Soldier_FireRifle (ran in MAME 2026-12-21) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_Bullet:
 	move.w	#0x50,d0	| 019D7A
 	jsr	(Sound_PlayPanned).w	| 019D7E
-	move.l	#loc_019EBA,0xC(a6)	| 019D82
+	move.l	#Soldier_BulletChain,0xC(a6)	| 019D82
 	move.l	#Soldier_OnHitDispatch_4,0xEA(a6)	| 019D8A
 	move.b	#0x1,0xE5(a6)	| 019D92
 	move.b	#0x1,0xE6(a6)	| 019D98
@@ -9050,7 +9609,7 @@ Soldier_Bullet:
 	neg.l	0x5C(a6)	| 019DF6
 loc_019DFA:
 	jsr	(Obj_FaceMoveDirection).w	| 019DFA
-	jsr	(sub_019E30,pc)	| 019DFE
+	jsr	(Soldier_BulletSpawn,pc)	| 019DFE
 	nop	| 019E02
 	move.l	#Soldier_Action11CheckEdge_2,0xA4(a6)	| 019E04
 	move.l	#Soldier_BulletEnd_1,(a6)	| 019E0C
@@ -9061,14 +9620,15 @@ Soldier_BulletEnd_1:
 	movea.l	0xA4(a6),a0	| 019E1A
 	jsr	(a0)	| 019E1E
 	btst.b	#0x0,0xB7(a6)	| 019E20
-	beq.w	loc_0195F2	| 019E26
+	beq.w	Soldier_FrameAndCollide	| 019E26
 	jmp	(Task_Kill).l	| 019E2A
-sub_019E30:
-	lea.l	(loc_019E64,pc),a0	| 019E30
+| Soldier_BulletSpawn [I] spawns an object; called by Soldier_Bullet (code read 2026-12-22)
+Soldier_BulletSpawn:
+	lea.l	(Soldier_BulletSetup,pc),a0	| 019E30
 	nop	| 019E34
 	move.w	#0x3020,d0	| 019E36
 	jsr	(Task_Spawn).l	| 019E3A
-	lea.l	(dat_01AC04,pc),a0	| 019E40
+	lea.l	(Soldier_OnHitSoundAnim0CTable,pc),a0	| 019E40
 	nop	| 019E44
 	move.w	#0x2,d0	| 019E46
 	jsr	(Obj_SetFromTable).l	| 019E4A
@@ -9076,7 +9636,8 @@ sub_019E30:
 	move.l	#Obj_Draw,0x38(a1)	| 019E56
 	move.l	a6,0x94(a1)	| 019E5E
 	rts	| 019E62
-loc_019E64:
+| Soldier_BulletSetup [I] prepares the next state; after Soldier_BulletSpawn (code read 2026-12-22)
+Soldier_BulletSetup:
 	move.b	#0x0,0x1E(a6)	| 019E64
 	movea.l	0x94(a6),a0	| 019E6A
 	move.l	0x50(a0),0x50(a6)	| 019E6E
@@ -9091,13 +9652,14 @@ loc_019E8C:
 | Soldier_BulletEnd_2 [C] state reached from Soldier_Bullet; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_BulletEnd_2:
 	tst.b	0x79(a6)	| 019E9E
-	bpl.w	loc_019618	| 019EA2
+	bpl.w	Soldier_FrameNoCollide	| 019EA2
 	subq.w	#0x1,0xB2(a6)	| 019EA6
-	bpl.w	loc_0195F0	| 019EAA
+	bpl.w	Soldier_BulletEnd_2Nothing	| 019EAA
 	subq.w	#0x1,0xB0(a6)	| 019EAE
 	bpl.b	loc_019E8C	| 019EB2
 	jmp	(Task_Kill).l	| 019EB4
-loc_019EBA:
+| Soldier_BulletChain [I] goes on with Soldier_Action11CheckEdge_2; after Soldier_Bullet (code read 2026-12-22)
+Soldier_BulletChain:
 	move.l	#Soldier_Action11CheckEdge_2,0xA4(a6)	| 019EBA
 	move.l	#Soldier_BulletEnd_3,(a6)	| 019EC2
 | Soldier_BulletEnd_3 [C] state reached from Soldier_Bullet; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
@@ -9107,7 +9669,7 @@ Soldier_BulletEnd_3:
 	movea.l	0xA4(a6),a0	| 019ED0
 	jsr	(a0)	| 019ED4
 	btst.b	#0x0,0xB7(a6)	| 019ED6
-	beq.w	loc_01966E	| 019EDC
+	beq.w	Soldier_FrameAndCollide2	| 019EDC
 	jmp	(Task_Kill).l	| 019EE0
 | Soldier_FireRifleB [C] move 4: sub-action 3, then fires Soldier_BulletB (ran in MAME 2026-12-21)
 Soldier_FireRifleB:
@@ -9133,35 +9695,37 @@ loc_019F28:
 | Soldier_FireRifleBSpawn [C] state reached from Soldier_FireRifleB; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_FireRifleBSpawn:
 	btst.b	#0x3,0x79(a6)	| 019F2E
-	beq.w	loc_0195F2	| 019F34
+	beq.w	Soldier_FrameAndCollide	| 019F34
 	lea.l	(Soldier_BulletB,pc),a0	| 019F38
 	nop	| 019F3C
 	move.w	#0x3010,d0	| 019F3E
 	jsr	(Task_Spawn).l	| 019F42
-	lea.l	(dat_01AC04,pc),a0	| 019F48
+	lea.l	(Soldier_OnHitSoundAnim0CTable,pc),a0	| 019F48
 	nop	| 019F4C
 	move.w	#0x0,d0	| 019F4E
 	jsr	(Obj_SetFromTable).l	| 019F52
 	move.w	#0x1B,0x72(a1)	| 019F58
 	move.l	#Obj_Draw,0x38(a1)	| 019F5E
 	move.l	a6,0x94(a1)	| 019F66
-	move.l	#loc_019F70,(a6)	| 019F6A
-loc_019F70:
+	move.l	#Soldier_FireRifleBSpawnAnim,(a6)	| 019F6A
+| Soldier_FireRifleBSpawnAnim [I] until its animation ends; after Soldier_FireRifleBSpawn (code read 2026-12-22)
+Soldier_FireRifleBSpawnAnim:
 	tst.b	0x79(a6)	| 019F70
-	bpl.w	loc_0195F2	| 019F74
+	bpl.w	Soldier_FrameAndCollide	| 019F74
 	move.w	#0x1E,0xB0(a6)	| 019F78
-	move.l	#loc_019F84,(a6)	| 019F7E
-loc_019F84:
+	move.l	#Soldier_FireRifleBSpawnWait,(a6)	| 019F7E
+| Soldier_FireRifleBSpawnWait [I] goes on with the saved routine; waits +$B0 frames; after Soldier_FireRifleBSpawnAnim (code read 2026-12-22)
+Soldier_FireRifleBSpawnWait:
 	subq.w	#0x1,0xB0(a6)	| 019F84
-	bpl.w	loc_0195F2	| 019F88
+	bpl.w	Soldier_FrameAndCollide	| 019F88
 	move.b	#0x0,0xF9(a6)	| 019F8C
 	move.l	0xC(a6),(a6)	| 019F92
-	bra.w	loc_0195F2	| 019F96
+	bra.w	Soldier_FrameAndCollide	| 019F96
 | Soldier_BulletB [C] shot task spawned by Soldier_FireRifleB (ran in MAME 2026-12-21) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_BulletB:
 	move.w	#0x50,d0	| 019F9A
 	jsr	(Sound_PlayPanned).w	| 019F9E
-	move.l	#loc_019EBA,0xC(a6)	| 019FA2
+	move.l	#Soldier_BulletChain,0xC(a6)	| 019FA2
 	move.l	#Soldier_OnHitDispatch_4,0xEA(a6)	| 019FAA
 	move.b	#0x1,0xE5(a6)	| 019FB2
 	move.b	#0x1,0xE6(a6)	| 019FB8
@@ -9184,7 +9748,7 @@ Soldier_BulletB:
 	neg.l	0x5C(a6)	| 01A016
 loc_01A01A:
 	jsr	(Obj_FaceMoveDirection).w	| 01A01A
-	jsr	(sub_019E30,pc)	| 01A01E
+	jsr	(Soldier_BulletSpawn,pc)	| 01A01E
 	move.l	#Soldier_Action11CheckEdge_2,0xA4(a6)	| 01A022
 	move.l	#Soldier_BulletBEnd,(a6)	| 01A02A
 | Soldier_BulletBEnd [C] state reached from Soldier_BulletB; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
@@ -9194,7 +9758,7 @@ Soldier_BulletBEnd:
 	movea.l	0xA4(a6),a0	| 01A038
 	jsr	(a0)	| 01A03C
 	btst.b	#0x0,0xB7(a6)	| 01A03E
-	beq.w	loc_0195F2	| 01A044
+	beq.w	Soldier_FrameAndCollide	| 01A044
 	jmp	(Task_Kill).l	| 01A048
 | Soldier_WaitWaveA [I] entry 35 first state: waits for its wave, takes a scroll lock (code read)
 Soldier_WaitWaveA:
@@ -9205,11 +9769,12 @@ Soldier_WaitWaveA:
 	jsr	(Obj_FaceTarget).w	| 01A060
 	move.b	#0xF9,0x68(a6)	| 01A064
 	move.b	#0xF9,0x69(a6)	| 01A06A
-	move.l	#loc_01A076,(a6)	| 01A070
-loc_01A076:
+	move.l	#Soldier_WaitWaveAWaitWave,(a6)	| 01A070
+| Soldier_WaitWaveAWaitWave [I] waits for its wave; after Soldier_WaitWaveA (code read 2026-12-22)
+Soldier_WaitWaveAWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01A076
 	beq.w	loc_01A082	| 01A07A
-	bra.w	loc_019618	| 01A07E
+	bra.w	Soldier_FrameNoCollide	| 01A07E
 loc_01A082:
 	move.b	#0x1,0xF8(a6)	| 01A082
 	jsr	(Obj_TakeScrollLock).w	| 01A088
@@ -9225,19 +9790,20 @@ Soldier_WaitWaveAAim:
 	beq.w	Soldier_WaitWaveAWaitAnim05	| 01A0AA
 	subq.w	#0x1,0xB0(a6)	| 01A0AE
 	bmi.w	Soldier_WaitWaveAWaitAnim05	| 01A0B2
-	bra.w	loc_019618	| 01A0B6
+	bra.w	Soldier_FrameNoCollide	| 01A0B6
 | Soldier_WaitWaveAWaitAnim05 [C] state reached from Soldier_WaitWaveA; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_WaitWaveAWaitAnim05:
 	move.b	#0x0,0xF9(a6)	| 01A0BA
 	move.l	0xC(a6),(a6)	| 01A0C0
-	bra.w	loc_019618	| 01A0C4
+	bra.w	Soldier_FrameNoCollide	| 01A0C4
 | Soldier_UnusedWaitAnim [I] state entry that sets a sub-action and aims; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
 Soldier_UnusedWaitAnim:
 	clr.b	0x71(a6)	| 01A0C8
 	move.w	#0x5,0x74(a6)	| 01A0CC
 	move.w	#0xB4,0xB0(a6)	| 01A0D2
-	move.l	#loc_01A0DE,(a6)	| 01A0D8
-loc_01A0DE:
+	move.l	#Soldier_UnusedWaitAnimWait,(a6)	| 01A0D8
+| Soldier_UnusedWaitAnimWait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; after Soldier_UnusedWaitAnim (code read 2026-12-22)
+Soldier_UnusedWaitAnimWait:
 	jsr	(Obj_AimAtP1).w	| 01A0DE
 	move.l	a4,0x90(a6)	| 01A0E2
 	jsr	(Obj_TargetInDepth).w	| 01A0E6
@@ -9245,11 +9811,11 @@ loc_01A0DE:
 	beq.w	loc_01A0FC	| 01A0EC
 	subq.w	#0x1,0xB0(a6)	| 01A0F0
 	bmi.w	loc_01A0FC	| 01A0F4
-	bra.w	loc_0195F2	| 01A0F8
+	bra.w	Soldier_FrameAndCollide	| 01A0F8
 loc_01A0FC:
 	move.b	#0x0,0xF9(a6)	| 01A0FC
 	move.l	0xC(a6),(a6)	| 01A102
-	bra.w	loc_0195F2	| 01A106
+	bra.w	Soldier_FrameAndCollide	| 01A106
 | Soldier_Throw [C] move 3: sub-action 6, throws Soldier_Thrown (MAME snapshot 2026-12-21: a small blue object flies across)
 Soldier_Throw:
 	clr.b	0x71(a6)	| 01A10A
@@ -9276,30 +9842,31 @@ Soldier_ThrowWaitAnim06:
 | Soldier_ThrowSpawn [C] state reached from Soldier_Throw; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_ThrowSpawn:
 	btst.b	#0x3,0x79(a6)	| 01A158
-	beq.w	loc_0195F2	| 01A15E
+	beq.w	Soldier_FrameAndCollide	| 01A15E
 	lea.l	(Soldier_Thrown,pc),a0	| 01A162
 	nop	| 01A166
 	move.w	#0x3010,d0	| 01A168
 	jsr	(Task_Spawn).l	| 01A16C
-	lea.l	(dat_01AC04,pc),a0	| 01A172
+	lea.l	(Soldier_OnHitSoundAnim0CTable,pc),a0	| 01A172
 	nop	| 01A176
 	move.w	#0x1,d0	| 01A178
 	jsr	(Obj_SetFromTable).l	| 01A17C
 	move.w	#0x1B,0x72(a1)	| 01A182
 	move.l	#Obj_Draw,0x38(a1)	| 01A188
 	move.l	a6,0x94(a1)	| 01A190
-	move.l	#loc_01A19A,(a6)	| 01A194
-loc_01A19A:
+	move.l	#Soldier_ThrowSpawnAnim,(a6)	| 01A194
+| Soldier_ThrowSpawnAnim [I] goes on with the saved routine; until its animation ends; after Soldier_ThrowSpawn (code read 2026-12-22)
+Soldier_ThrowSpawnAnim:
 	tst.b	0x79(a6)	| 01A19A
-	bpl.w	loc_0195F2	| 01A19E
+	bpl.w	Soldier_FrameAndCollide	| 01A19E
 	move.b	#0x0,0xF9(a6)	| 01A1A2
 	move.l	0xC(a6),(a6)	| 01A1A8
-	bra.w	loc_0195F2	| 01A1AC
+	bra.w	Soldier_FrameAndCollide	| 01A1AC
 | Soldier_Thrown [C] object thrown by Soldier_Throw, likely a grenade (ran in MAME 2026-12-21; kind not confirmed) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_Thrown:
 	move.w	#0x4F,d0	| 01A1B0
 	jsr	(Sound_PlayPanned).w	| 01A1B4
-	move.l	#loc_019B0A,0xEA(a6)	| 01A1B8
+	move.l	#Soldier_OnHitDispatch_6SetSpeed,0xEA(a6)	| 01A1B8
 	move.b	#0x1,0xE5(a6)	| 01A1C0
 	move.b	#0x1,0xE6(a6)	| 01A1C6
 	move.b	#0x2,0x1E(a6)	| 01A1CC
@@ -9324,7 +9891,7 @@ Soldier_ThrownSoundAnim1C:
 	move.l	0x5C(a6),d0	| 01A228
 	add.l	d0,0x50(a6)	| 01A22C
 	jsr	(Obj_ApplyGravity).w	| 01A230
-	bne.w	loc_0195F2	| 01A234
+	bne.w	Soldier_FrameAndCollide	| 01A234
 	move.w	#0x6,0x72(a6)	| 01A238
 	move.w	#0x1C,0x74(a6)	| 01A23E
 	andi.b	#0x7F,0x79(a6)	| 01A244
@@ -9334,7 +9901,7 @@ Soldier_ThrownSoundAnim1C:
 | Soldier_ThrownEnd [C] state reached from Soldier_Thrown; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_ThrownEnd:
 	tst.b	0x79(a6)	| 01A258
-	bpl.w	loc_0195F2	| 01A25C
+	bpl.w	Soldier_FrameAndCollide	| 01A25C
 	jmp	(Task_Kill).l	| 01A260
 | Soldier_JumpAtP1 [C] move 1: aims at player 1, sets a speed vector, then lands through Soldier_DropIn (ran in MAME 2026-12-21; reading from code)
 Soldier_JumpAtP1:
@@ -9350,28 +9917,30 @@ Soldier_JumpAtP1:
 	jsr	(Obj_ClampYToCamera).w	| 01A292
 	move.b	#0x0,0xF9(a6)	| 01A296
 	move.l	0xC(a6),(a6)	| 01A29C
-	bra.w	loc_0195F2	| 01A2A0
+	bra.w	Soldier_FrameAndCollide	| 01A2A0
 | Soldier_DropIn [C] entries 35 and 36 second state: action $0B, falls with growing speed until the animation ends [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_DropIn:
 	clr.b	0x71(a6)	| 01A2A4
 	move.w	#0xB,0x74(a6)	| 01A2A8
 	andi.b	#0x7F,0x79(a6)	| 01A2AE
 	jsr	(Anim_SetAction).w	| 01A2B4
-	move.l	#loc_01A2BE,(a6)	| 01A2B8
-loc_01A2BE:
+	move.l	#Soldier_DropInZoom,(a6)	| 01A2B8
+| Soldier_DropInZoom [I] changes its size; after Soldier_DropIn (code read 2026-12-22)
+Soldier_DropInZoom:
 	addq.b	#0x1,0x68(a6)	| 01A2BE
 	addq.b	#0x1,0x69(a6)	| 01A2C2
-	bcc.w	loc_01A2DC	| 01A2C6
+	bcc.w	Soldier_DropInAnim	| 01A2C6
 	move.b	#0xFF,0x68(a6)	| 01A2CA
 	move.b	#0xFF,0x69(a6)	| 01A2D0
-	move.l	#loc_01A2DC,(a6)	| 01A2D6
-loc_01A2DC:
+	move.l	#Soldier_DropInAnim,(a6)	| 01A2D6
+| Soldier_DropInAnim [I] goes on with the saved routine; until its animation ends; moves; after Soldier_DropInZoom (code read 2026-12-22)
+Soldier_DropInAnim:
 	addi.l	#0x8000,0x54(a6)	| 01A2DC
 	tst.b	0x79(a6)	| 01A2E4
-	bpl.w	loc_019618	| 01A2E8
+	bpl.w	Soldier_FrameNoCollide	| 01A2E8
 	move.b	#0x0,0xF9(a6)	| 01A2EC
 	move.l	0xC(a6),(a6)	| 01A2F2
-	bra.w	loc_019618	| 01A2F6
+	bra.w	Soldier_FrameNoCollide	| 01A2F6
 | Soldier_StepDepth [C] move 5: moves along the depth axis (+$60) toward player 1 (ran in MAME 2026-12-21; reading from code)
 Soldier_StepDepth:
 	move.w	#0x0,0x74(a6)	| 01A2FA
@@ -9394,7 +9963,7 @@ loc_01A332:
 loc_01A33E:
 	move.b	#0x0,0xF9(a6)	| 01A33E
 	move.l	0xC(a6),(a6)	| 01A344
-	bra.w	loc_019618	| 01A348
+	bra.w	Soldier_FrameNoCollide	| 01A348
 | Soldier_WalkToP1 [C] move 7: walks toward player 1 along a speed vector (ran in MAME 2026-12-21; reading from code)
 Soldier_WalkToP1:
 	move.w	#0x0,0x74(a6)	| 01A34C
@@ -9422,9 +9991,10 @@ Soldier_WalkToP1Move:
 	beq.w	loc_01A3B4	| 01A3AC
 	neg.l	0x5C(a6)	| 01A3B0
 loc_01A3B4:
-	move.l	#loc_01A3BE,(a6)	| 01A3B4
-	bra.w	loc_0195F2	| 01A3BA
-loc_01A3BE:
+	move.l	#Soldier_WalkToP1MoveMove,(a6)	| 01A3B4
+	bra.w	Soldier_FrameAndCollide	| 01A3BA
+| Soldier_WalkToP1MoveMove [I] sets its speed; moves with its speed; after Soldier_WalkToP1Move (code read 2026-12-22)
+Soldier_WalkToP1MoveMove:
 	move.l	0x5C(a6),d0	| 01A3BE
 	add.l	d0,0x50(a6)	| 01A3C2
 | Soldier_WalkToP1End [C] state reached from Soldier_WalkToP1; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
@@ -9435,7 +10005,7 @@ Soldier_WalkToP1End:
 	move.w	#0x180,d2	| 01A3D2
 	jsr	(Range_Above).l	| 01A3D6
 	tst.w	d0	| 01A3DC
-	beq.w	loc_0195F2	| 01A3DE
+	beq.w	Soldier_FrameAndCollide	| 01A3DE
 	jsr	(Obj_DropScrollLock).w	| 01A3E2
 	jmp	(Task_Kill).l	| 01A3E6
 | Soldier_WaitWaveB [I] entry 36 first state: like Soldier_WaitWaveA with action $0A (code read)
@@ -9447,11 +10017,12 @@ Soldier_WaitWaveB:
 	jsr	(Obj_FaceTarget).w	| 01A3FE
 	move.b	#0xF9,0x68(a6)	| 01A402
 	move.b	#0xF9,0x69(a6)	| 01A408
-	move.l	#loc_01A414,(a6)	| 01A40E
-loc_01A414:
+	move.l	#Soldier_WaitWaveBWaitWave,(a6)	| 01A40E
+| Soldier_WaitWaveBWaitWave [I] waits for its wave; after Soldier_WaitWaveB (code read 2026-12-22)
+Soldier_WaitWaveBWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01A414
 	beq.w	loc_01A420	| 01A418
-	bra.w	loc_019618	| 01A41C
+	bra.w	Soldier_FrameNoCollide	| 01A41C
 loc_01A420:
 	move.b	#0x1,0xF8(a6)	| 01A420
 	jsr	(Obj_TakeScrollLock).w	| 01A426
@@ -9467,11 +10038,11 @@ Soldier_WaitWaveBAim:
 	beq.w	loc_01A458	| 01A448
 	subq.w	#0x1,0xB0(a6)	| 01A44C
 	bmi.w	loc_01A458	| 01A450
-	bra.w	loc_019618	| 01A454
+	bra.w	Soldier_FrameNoCollide	| 01A454
 loc_01A458:
 	move.b	#0x0,0xF9(a6)	| 01A458
 	move.l	0xC(a6),(a6)	| 01A45E
-	bra.w	loc_019618	| 01A462
+	bra.w	Soldier_FrameNoCollide	| 01A462
 | Soldier_WaitWaveRandomSide [C] entry 37 first state: waits for its wave and a delay, then enters facing a random side (Rand_Byte) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_WaitWaveRandomSide:
 	jsr	(Obj_IsCurrentWave).w	| 01A466
@@ -9486,7 +10057,7 @@ loc_01A470:
 | Soldier_WaitWaveRandomSidePickAnim0F [C] state reached from Soldier_WaitWaveRandomSide; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_WaitWaveRandomSidePickAnim0F:
 	subq.w	#0x1,0xB0(a6)	| 01A48A
-	bpl.w	loc_0195F0	| 01A48E
+	bpl.w	Soldier_BulletEnd_2Nothing	| 01A48E
 	move.w	#0xF,0x74(a6)	| 01A492
 	move.w	#0xC8,0x24(a6)	| 01A498
 	andi.b	#0xFE,0x22(a6)	| 01A49E
@@ -9497,11 +10068,11 @@ Soldier_WaitWaveRandomSidePickAnim0F:
 	ori.b	#0x1,0x22(a6)	| 01A4B2
 | Soldier_WaitWaveRandomSideSpawn [C] state reached from Soldier_WaitWaveRandomSide; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_WaitWaveRandomSideSpawn:
-	lea.l	(loc_01A5AC,pc),a0	| 01A4B8
+	lea.l	(Soldier_WaitWaveRandomSideSpawnMove,pc),a0	| 01A4B8
 	nop	| 01A4BC
 	move.w	#0x3010,d0	| 01A4BE
 	jsr	(Task_Spawn).l	| 01A4C2
-	lea.l	(dat_01AC04,pc),a0	| 01A4C8
+	lea.l	(Soldier_OnHitSoundAnim0CTable,pc),a0	| 01A4C8
 	nop	| 01A4CC
 	move.w	#0x3,d0	| 01A4CE
 	jsr	(Obj_SetFromTable).l	| 01A4D2
@@ -9510,22 +10081,25 @@ Soldier_WaitWaveRandomSideSpawn:
 	move.l	a6,0x94(a1)	| 01A4E6
 	move.l	a1,0x98(a6)	| 01A4EA
 	andi.b	#0xDF,0xB7(a6)	| 01A4EE
-	move.l	#loc_01A4FA,(a6)	| 01A4F4
-loc_01A4FA:
+	move.l	#Soldier_WaitWaveRandomSideSpawnSetSpeed,(a6)	| 01A4F4
+| Soldier_WaitWaveRandomSideSpawnSetSpeed [I] sets its speed; after Soldier_WaitWaveRandomSideSpawn (code read 2026-12-22)
+Soldier_WaitWaveRandomSideSpawnSetSpeed:
 	btst.b	#0x5,0xB7(a6)	| 01A4FA
-	beq.w	loc_019618	| 01A500
+	beq.w	Soldier_FrameNoCollide	| 01A500
 	move.l	#0x30000,0x64(a6)	| 01A504
-	move.l	#loc_01A512,(a6)	| 01A50C
-loc_01A512:
+	move.l	#Soldier_WaitWaveRandomSideSpawnFall,(a6)	| 01A50C
+| Soldier_WaitWaveRandomSideSpawnFall [I] moves up and down with gravity; after Soldier_WaitWaveRandomSideSpawnSetSpeed (code read 2026-12-22)
+Soldier_WaitWaveRandomSideSpawnFall:
 	move.l	0x64(a6),d0	| 01A512
 	sub.l	d0,0x24(a6)	| 01A516
 	cmpi.w	#0x40,0x24(a6)	| 01A51A
-	bhi.w	loc_019618	| 01A520
+	bhi.w	Soldier_FrameNoCollide	| 01A520
 	move.w	#0x1E,0xB0(a6)	| 01A524
-	move.l	#loc_01A530,(a6)	| 01A52A
-loc_01A530:
+	move.l	#Soldier_WaitWaveRandomSideSpawnWait,(a6)	| 01A52A
+| Soldier_WaitWaveRandomSideSpawnWait [I] sets its speed; waits +$B0 frames; after Soldier_WaitWaveRandomSideSpawnFall (code read 2026-12-22)
+Soldier_WaitWaveRandomSideSpawnWait:
 	subq.w	#0x1,0xB0(a6)	| 01A530
-	bpl.w	loc_019618	| 01A534
+	bpl.w	Soldier_FrameNoCollide	| 01A534
 	move.l	#0x0,0x64(a6)	| 01A538
 	move.l	#0x8000,0x6A(a6)	| 01A540
 	move.l	#0xFFFD8000,0x5C(a6)	| 01A548
@@ -9541,19 +10115,21 @@ Soldier_WaitWaveRandomSideFallAnim14:
 	move.l	0x5C(a6),d0	| 01A56A
 	add.l	d0,0x50(a6)	| 01A56E
 	jsr	(Obj_ApplyGravity).w	| 01A572
-	bne.w	loc_019618	| 01A576
+	bne.w	Soldier_FrameNoCollide	| 01A576
 	move.w	#0x14,0x74(a6)	| 01A57A
 	andi.b	#0x7F,0x79(a6)	| 01A580
-	move.l	#loc_01A58C,(a6)	| 01A586
-loc_01A58C:
+	move.l	#Soldier_WaitWaveRandomSideFallAnim14Anim,(a6)	| 01A586
+| Soldier_WaitWaveRandomSideFallAnim14Anim [I] goes on with the saved routine; until its animation ends; after Soldier_WaitWaveRandomSideFallAnim14 (code read 2026-12-22)
+Soldier_WaitWaveRandomSideFallAnim14Anim:
 	tst.b	0x79(a6)	| 01A58C
-	bpl.w	loc_019618	| 01A590
+	bpl.w	Soldier_FrameNoCollide	| 01A590
 	movea.l	0x98(a6),a0	| 01A594
 	ori.b	#0x20,0xB7(a0)	| 01A598
 	move.b	#0x0,0xF9(a6)	| 01A59E
 	move.l	0xC(a6),(a6)	| 01A5A4
-	bra.w	loc_019618	| 01A5A8
-loc_01A5AC:
+	bra.w	Soldier_FrameNoCollide	| 01A5A8
+| Soldier_WaitWaveRandomSideSpawnMove [I] sets its speed; moves; after Soldier_WaitWaveRandomSideSpawn (code read 2026-12-22)
+Soldier_WaitWaveRandomSideSpawnMove:
 	move.b	#0x0,0x1E(a6)	| 01A5AC
 	movea.l	0x94(a6),a0	| 01A5B2
 	move.l	0x50(a0),0x50(a6)	| 01A5B6
@@ -9562,19 +10138,21 @@ loc_01A5AC:
 	move.b	0x22(a0),0x22(a6)	| 01A5C8
 	subq.w	#0x1,0x54(a6)	| 01A5CE
 	move.l	#0x40000,0x64(a6)	| 01A5D2
-	move.l	#loc_01A5E0,(a6)	| 01A5DA
-loc_01A5E0:
+	move.l	#Soldier_WaitWaveRandomSideSpawnFall2,(a6)	| 01A5DA
+| Soldier_WaitWaveRandomSideSpawnFall2 [I] moves up and down with gravity; after Soldier_WaitWaveRandomSideSpawnMove (code read 2026-12-22)
+Soldier_WaitWaveRandomSideSpawnFall2:
 	move.l	0x64(a6),d0	| 01A5E0
 	sub.l	d0,0x24(a6)	| 01A5E4
 	cmpi.w	#0x40,0x24(a6)	| 01A5E8
-	bhi.w	loc_019618	| 01A5EE
+	bhi.w	Soldier_FrameNoCollide	| 01A5EE
 	movea.l	0x94(a6),a0	| 01A5F2
 	ori.b	#0x20,0xB7(a0)	| 01A5F6
 	andi.b	#0xDF,0xB7(a6)	| 01A5FC
-	move.l	#loc_01A608,(a6)	| 01A602
-loc_01A608:
+	move.l	#Soldier_WaitWaveRandomSideSpawnSetSpeed2,(a6)	| 01A602
+| Soldier_WaitWaveRandomSideSpawnSetSpeed2 [I] sets its speed; after Soldier_WaitWaveRandomSideSpawnFall2 (code read 2026-12-22)
+Soldier_WaitWaveRandomSideSpawnSetSpeed2:
 	btst.b	#0x5,0xB7(a6)	| 01A608
-	beq.w	loc_019618	| 01A60E
+	beq.w	Soldier_FrameNoCollide	| 01A60E
 	move.l	#0x30000,0x64(a6)	| 01A612
 	move.l	#Soldier_WaitWaveRandomSideEnd,(a6)	| 01A61A
 | Soldier_WaitWaveRandomSideEnd [C] state reached from Soldier_WaitWaveRandomSide; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
@@ -9582,7 +10160,7 @@ Soldier_WaitWaveRandomSideEnd:
 	move.l	0x64(a6),d0	| 01A620
 	add.l	d0,0x24(a6)	| 01A624
 	cmpi.w	#0xC8,0x24(a6)	| 01A628
-	bcs.w	loc_019618	| 01A62E
+	bcs.w	Soldier_FrameNoCollide	| 01A62E
 	jmp	(Task_Kill).l	| 01A632
 | Soldier_WaitWaveTruck [C] entry 38 first state: waits for its wave and a delay, faces player 1 and spawns Soldier_Truck (MAME forced spawn 2026-12-21: the truck drives in 10 frames later)
 Soldier_WaitWaveTruck:
@@ -9598,7 +10176,7 @@ loc_01A642:
 | Soldier_WaitWaveTruckSpawn [C] state reached from Soldier_WaitWaveTruck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_WaitWaveTruckSpawn:
 	subq.w	#0x1,0xB0(a6)	| 01A65C
-	bpl.w	loc_0195F0	| 01A660
+	bpl.w	Soldier_BulletEnd_2Nothing	| 01A660
 	jsr	(Obj_AimAtP1).w	| 01A664
 	move.l	a4,0x90(a6)	| 01A668
 	jsr	(Obj_FaceTarget).w	| 01A66C
@@ -9606,7 +10184,7 @@ Soldier_WaitWaveTruckSpawn:
 	nop	| 01A674
 	move.w	#0x3010,d0	| 01A676
 	jsr	(Task_Spawn).l	| 01A67A
-	lea.l	(dat_01AC04,pc),a0	| 01A680
+	lea.l	(Soldier_OnHitSoundAnim0CTable,pc),a0	| 01A680
 	nop	| 01A684
 	move.w	#0x4,d0	| 01A686
 	jsr	(Obj_SetFromTable).l	| 01A68A
@@ -9615,10 +10193,11 @@ Soldier_WaitWaveTruckSpawn:
 	move.l	a6,0x94(a1)	| 01A69E
 	move.l	a1,0x98(a6)	| 01A6A2
 	andi.b	#0xDF,0xB7(a6)	| 01A6A6
-	move.l	#loc_01A6B2,(a6)	| 01A6AC
-loc_01A6B2:
+	move.l	#Soldier_WaitWaveTruckSpawnSpawn,(a6)	| 01A6AC
+| Soldier_WaitWaveTruckSpawnSpawn [I] sets its speed; spawns Soldier_WaitWaveTruckWaitAnim12; moves; reads or changes the hits left (+$86); sets or uses its hit routine; after Soldier_WaitWaveTruckSpawn (code read 2026-12-22)
+Soldier_WaitWaveTruckSpawnSpawn:
 	btst.b	#0x5,0xB7(a6)	| 01A6B2
-	beq.w	loc_019618	| 01A6B8
+	beq.w	Soldier_FrameNoCollide	| 01A6B8
 	clr.w	0xB0(a6)	| 01A6BC
 	movea.l	0x98(a6),a0	| 01A6C0
 	move.l	0x50(a0),0x50(a6)	| 01A6C4
@@ -9641,7 +10220,7 @@ loc_01A714:
 	nop	| 01A718
 	move.w	#0x3000,d0	| 01A71A
 	jsr	(Task_Spawn).l	| 01A71E
-	lea.l	(dat_01AC04,pc),a0	| 01A724
+	lea.l	(Soldier_OnHitSoundAnim0CTable,pc),a0	| 01A724
 	nop	| 01A728
 	move.w	#0x4,d0	| 01A72A
 	jsr	(Obj_SetFromTable).l	| 01A72E
@@ -9667,11 +10246,11 @@ loc_01A714:
 	move.w	0x86(a6),0x86(a1)	| 01A7A8
 	move.b	0xB8(a6),0xB8(a1)	| 01A7AE
 	move.b	#0x1,0xF8(a1)	| 01A7B4
-	jsr	(sub_01ABC4,pc)	| 01A7BA
+	jsr	(Soldier_TruckSpawnLock,pc)	| 01A7BA
 	move.b	0xFA(a6),0xFA(a1)	| 01A7BE
 	move.w	d1,d0	| 01A7C4
 	add.w	d0,d0	| 01A7C6
-	lea.l	(dat_01A846,pc),a0	| 01A7C8
+	lea.l	(Soldier_WaitWaveTruckSpawnValues,pc),a0	| 01A7C8
 	nop	| 01A7CC
 	move.w	(a0,d0.w),0xB0(a1)	| 01A7CE
 	dbra	d1,loc_01A714	| 01A7D4
@@ -9680,14 +10259,14 @@ loc_01A714:
 | Soldier_WaitWaveTruckWaitAnim12 [C] state reached from Soldier_WaitWaveTruck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_WaitWaveTruckWaitAnim12:
 	subq.w	#0x1,0xB0(a6)	| 01A7E0
-	bpl.w	loc_0195F0	| 01A7E4
+	bpl.w	Soldier_BulletEnd_2Nothing	| 01A7E4
 	move.w	#0x12,0x74(a6)	| 01A7E8
 	andi.b	#0x7F,0x79(a6)	| 01A7EE
 	move.l	#Soldier_WaitWaveTruckWaitAnim13,(a6)	| 01A7F4
 | Soldier_WaitWaveTruckWaitAnim13 [C] state reached from Soldier_WaitWaveTruck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_WaitWaveTruckWaitAnim13:
 	tst.b	0x79(a6)	| 01A7FA
-	bpl.w	loc_019618	| 01A7FE
+	bpl.w	Soldier_FrameNoCollide	| 01A7FE
 	move.w	#0x13,0x74(a6)	| 01A802
 	move.l	#Soldier_WaitWaveTruckFallAnim14,(a6)	| 01A808
 | Soldier_WaitWaveTruckFallAnim14 [C] state reached from Soldier_WaitWaveTruck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
@@ -9695,18 +10274,20 @@ Soldier_WaitWaveTruckFallAnim14:
 	move.l	0x5C(a6),d0	| 01A80E
 	add.l	d0,0x50(a6)	| 01A812
 	jsr	(Obj_ApplyGravity).w	| 01A816
-	bne.w	loc_019618	| 01A81A
+	bne.w	Soldier_FrameNoCollide	| 01A81A
 	move.w	#0x14,0x74(a6)	| 01A81E
 	andi.b	#0x7F,0x79(a6)	| 01A824
-	move.l	#loc_01A830,(a6)	| 01A82A
-loc_01A830:
+	move.l	#Soldier_WaitWaveTruckFallAnim14Anim,(a6)	| 01A82A
+| Soldier_WaitWaveTruckFallAnim14Anim [I] goes on with the saved routine; until its animation ends; after Soldier_WaitWaveTruckFallAnim14 (code read 2026-12-22)
+Soldier_WaitWaveTruckFallAnim14Anim:
 	tst.b	0x79(a6)	| 01A830
-	bpl.w	loc_019618	| 01A834
+	bpl.w	Soldier_FrameNoCollide	| 01A834
 	move.b	#0x0,0xF9(a6)	| 01A838
 	move.l	0xC(a6),(a6)	| 01A83E
-	bra.w	loc_019618	| 01A842
+	bra.w	Soldier_FrameNoCollide	| 01A842
+| Soldier_WaitWaveTruckSpawnValues [I] values read by Soldier_WaitWaveTruckSpawnSpawn (code read 2026-12-22)
 | row [C]: words (read at $01A7C8)
-dat_01A846:
+Soldier_WaitWaveTruckSpawnValues:
 	dc.w	0x00B4,0x0078,0x003C
 | Soldier_Truck [C] green army truck task spawned by Soldier_WaitWaveTruck: starts at the soldier and drives in at 4 px per frame (MAME snapshots, 2026-12-21: appears at the right edge right after this task starts)
 Soldier_Truck:
@@ -9726,7 +10307,7 @@ Soldier_Truck:
 	neg.l	0x60(a6)	| 01A896
 | Soldier_TruckSpawn [C] state reached from Soldier_Truck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_TruckSpawn:
-	lea.l	(loc_032BD4).l,a0	| 01A89A
+	lea.l	(Sound_RepeatPanned).l,a0	| 01A89A
 	move.w	#0x3200,d0	| 01A8A0
 	jsr	(Task_Spawn).l	| 01A8A4
 	move.w	#0x4E,0xB0(a1)	| 01A8AA
@@ -9749,7 +10330,7 @@ Soldier_TruckMoveAnim15:
 	move.w	#0x100,d2	| 01A8EE
 	jsr	(Range_Above).l	| 01A8F2
 	tst.w	d0	| 01A8F8
-	bne.w	loc_019618	| 01A8FA
+	bne.w	Soldier_FrameNoCollide	| 01A8FA
 	movea.l	0x98(a6),a0	| 01A8FE
 	ori.b	#0x20,0xB7(a0)	| 01A902
 	movea.l	0x94(a6),a0	| 01A908
@@ -9760,10 +10341,10 @@ Soldier_TruckMoveAnim15:
 | Soldier_TruckSpawnAnim16 [C] state reached from Soldier_Truck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_TruckSpawnAnim16:
 	subq.w	#0x1,0xB0(a6)	| 01A924
-	bpl.w	loc_019618	| 01A928
+	bpl.w	Soldier_FrameNoCollide	| 01A928
 	move.w	#0x16,0x74(a6)	| 01A92C
 	neg.l	0x5C(a6)	| 01A932
-	lea.l	(loc_032BD4).l,a0	| 01A936
+	lea.l	(Sound_RepeatPanned).l,a0	| 01A936
 	move.w	#0x3200,d0	| 01A93C
 	jsr	(Task_Spawn).l	| 01A940
 	move.w	#0x4E,0xB0(a1)	| 01A946
@@ -9786,7 +10367,7 @@ Soldier_TruckEnd:
 	move.w	#0x180,d2	| 01A98A
 	jsr	(Range_Above).l	| 01A98E
 	tst.w	d0	| 01A994
-	beq.w	loc_019618	| 01A996
+	beq.w	Soldier_FrameNoCollide	| 01A996
 	movea.l	0x98(a6),a0	| 01A99A
 	ori.b	#0x20,0xB7(a0)	| 01A99E
 	jmp	(Task_Kill).w	| 01A9A4
@@ -9801,10 +10382,10 @@ Soldier_Action05Aim:
 	move.l	a4,0x90(a6)	| 01A9BE
 	jsr	(Obj_FaceTarget).w	| 01A9C2
 	subq.w	#0x1,0xB0(a6)	| 01A9C6
-	bpl.w	loc_0195F2	| 01A9CA
+	bpl.w	Soldier_FrameAndCollide	| 01A9CA
 	move.b	#0x0,0xF9(a6)	| 01A9CE
 	move.l	0xC(a6),(a6)	| 01A9D4
-	bra.w	loc_0195F2	| 01A9D8
+	bra.w	Soldier_FrameAndCollide	| 01A9D8
 | Soldier_Action10 [C] move 9: sub-action $10 (reached in coverage runs, not in the forced spawns) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_Action10:
 	move.b	#0x1,0xF1(a6)	| 01A9DC
@@ -9816,36 +10397,40 @@ Soldier_Action10:
 	jsr	(Obj_AimAtP1).w	| 01A9FE
 	move.l	a4,0x90(a6)	| 01AA02
 	jsr	(Obj_FaceTarget).w	| 01AA06
-	move.l	#loc_01AA10,(a6)	| 01AA0A
-loc_01AA10:
+	move.l	#Soldier_Action10Anim,(a6)	| 01AA0A
+| Soldier_Action10Anim [I] goes on with the saved routine; until its animation ends; after Soldier_Action10 (code read 2026-12-22)
+Soldier_Action10Anim:
 	tst.b	0x79(a6)	| 01AA10
-	bpl.w	loc_0195F2	| 01AA14
+	bpl.w	Soldier_FrameAndCollide	| 01AA14
 	move.b	#0x8,0xE5(a6)	| 01AA18
 	move.b	#0x8,0xE6(a6)	| 01AA1E
 	move.b	#0x0,0xF9(a6)	| 01AA24
 	move.l	0xC(a6),(a6)	| 01AA2A
-	bra.w	loc_0195F2	| 01AA2E
+	bra.w	Soldier_FrameAndCollide	| 01AA2E
 | Soldier_Action11 [C] move 10: sub-action $11 for 60 frames, then $12 for 120 (reached in coverage runs, not in the forced spawns) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_Action11:
 	move.w	#0x11,0x74(a6)	| 01AA32
 	move.w	#0x3C,0xB0(a6)	| 01AA38
-	move.l	#loc_01AA44,(a6)	| 01AA3E
-loc_01AA44:
+	move.l	#Soldier_Action11Wait,(a6)	| 01AA3E
+| Soldier_Action11Wait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; after Soldier_Action11 (code read 2026-12-22)
+Soldier_Action11Wait:
 	jsr	(Obj_AimAtP1).w	| 01AA44
 	move.l	a4,0x90(a6)	| 01AA48
 	jsr	(Obj_FaceTarget).w	| 01AA4C
 	subq.w	#0x1,0xB0(a6)	| 01AA50
-	bpl.w	loc_0195F2	| 01AA54
+	bpl.w	Soldier_FrameAndCollide	| 01AA54
 	move.b	#0x0,0xF9(a6)	| 01AA58
 	move.l	0xC(a6),(a6)	| 01AA5E
-	bra.w	loc_0195F2	| 01AA62
-loc_01AA66:
+	bra.w	Soldier_FrameAndCollide	| 01AA62
+| Soldier_OnHitTakeHitAct12 [I] sub-action $12; branched to from Soldier_OnHitTakeHitResume (code read 2026-12-22)
+Soldier_OnHitTakeHitAct12:
 	andi.b	#0x7F,0x79(a6)	| 01AA66
 	move.w	#0x12,0x74(a6)	| 01AA6C
 	jsr	(Anim_SetAction).w	| 01AA72
 	move.w	#0x78,0xB0(a6)	| 01AA76
-	move.l	#loc_01AA82,(a6)	| 01AA7C
-loc_01AA82:
+	move.l	#Soldier_OnHitTakeHitAct12Wait,(a6)	| 01AA7C
+| Soldier_OnHitTakeHitAct12Wait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; after Soldier_OnHitTakeHitAct12 (code read 2026-12-22)
+Soldier_OnHitTakeHitAct12Wait:
 	jsr	(Obj_AimAtP1).w	| 01AA82
 	move.l	a4,0x90(a6)	| 01AA86
 	jsr	(Obj_FaceTarget).w	| 01AA8A
@@ -9867,22 +10452,24 @@ Soldier_Action11Aim:
 Soldier_Action11Dispatch:
 	moveq	#0x0,d0	| 01AAC2
 	move.b	0xB6(a6),d0	| 01AAC4
-	lea.l	(dat_01AAE6,pc),a0	| 01AAC8
+	lea.l	(Soldier_Action11DispatchTable,pc),a0	| 01AAC8
 	nop	| 01AACC
 	add.w	d0,d0	| 01AACE
 	add.w	d0,d0	| 01AAD0
 	movea.l	(a0,d0.w),a0	| 01AAD2
 	pea.l	(a0)	| 01AAD6
-	jsr	(sub_01AAEE,pc)	| 01AAD8
+	jsr	(Soldier_Action11DispatchAim,pc)	| 01AAD8
 	nop	| 01AADC
 	move.b	d0,0xB6(a6)	| 01AADE
 	movea.l	(a7)+,a0	| 01AAE2
 	jmp	(a0)	| 01AAE4
+| Soldier_Action11DispatchTable [I] pointer table read by Soldier_Action11Dispatch (code read 2026-12-22)
 | row [C]: longs (read in MAME by $01AAD2)
-dat_01AAE6:
-	dc.l	loc_01AB1E
+Soldier_Action11DispatchTable:
+	dc.l	Soldier_Action11Dispatch00Chain
 	dc.l	Soldier_Action11Pick_1
-sub_01AAEE:
+| Soldier_Action11DispatchAim [I] aims at a player; called by Soldier_Action11Dispatch (code read 2026-12-22)
+Soldier_Action11DispatchAim:
 	jsr	(Obj_AimAtP1).w	| 01AAEE
 	move.l	a4,0x90(a6)	| 01AAF2
 	moveq	#0x0,d0	| 01AAF6
@@ -9897,10 +10484,11 @@ sub_01AAEE:
 	moveq	#0x3,d0	| 01AB1A
 loc_01AB1C:
 	rts	| 01AB1C
-loc_01AB1E:
+| Soldier_Action11Dispatch00Chain [I] goes on with Soldier_ChooseMove; entry of Soldier_Action11DispatchTable (code read 2026-12-22)
+Soldier_Action11Dispatch00Chain:
 	moveq	#0x0,d0	| 01AB1E
 	move.b	0xB6(a6),d0	| 01AB20
-	lea.l	(dat_01ABC0,pc),a0	| 01AB24
+	lea.l	(Soldier_Action11Dispatch00Values,pc),a0	| 01AB24
 	nop	| 01AB28
 	move.b	(a0,d0.w),0xF9(a6)	| 01AB2A
 	bra.w	Soldier_ChooseMove	| 01AB30
@@ -9908,11 +10496,11 @@ loc_01AB1E:
 Soldier_Action11Pick_1:
 	moveq	#0x0,d0	| 01AB34
 	move.b	0xB6(a6),d0	| 01AB36
-	lea.l	(dat_01ABA4,pc),a1	| 01AB3A
+	lea.l	(Soldier_Action11Pick_1Values,pc),a1	| 01AB3A
 	nop	| 01AB3E
 	move.b	(a1,d0.w),0xF9(a6)	| 01AB40
 	bpl.w	Soldier_ChooseMove	| 01AB46
-	lea.l	(dat_01ABA8,pc),a1	| 01AB4A
+	lea.l	(Soldier_Action11Pick_1Values2,pc),a1	| 01AB4A
 	nop	| 01AB4E
 	cmpi.b	#0xFF,0xF9(a6)	| 01AB50
 	bne.w	Soldier_Action11Pick_2	| 01AB56
@@ -9922,7 +10510,7 @@ Soldier_Action11Pick_1:
 	bra.w	loc_01AB9A	| 01AB64
 | Soldier_Action11Pick_2 [C] state reached from Soldier_Action11; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_Action11Pick_2:
-	lea.l	(dat_01ABB0,pc),a1	| 01AB68
+	lea.l	(Soldier_Action11Pick_2Values,pc),a1	| 01AB68
 	nop	| 01AB6C
 	cmpi.b	#0xFE,0xF9(a6)	| 01AB6E
 	bne.w	loc_01AB86	| 01AB74
@@ -9931,7 +10519,7 @@ Soldier_Action11Pick_2:
 	andi.b	#0x7,d0	| 01AB7E
 	bra.w	loc_01AB9A	| 01AB82
 loc_01AB86:
-	lea.l	(dat_01ABB8,pc),a1	| 01AB86
+	lea.l	(Soldier_Action11Pick_2Values2,pc),a1	| 01AB86
 	nop	| 01AB8A
 	moveq	#0x0,d0	| 01AB8C
 	jsr	(Rand_Byte).w	| 01AB8E
@@ -9940,22 +10528,28 @@ loc_01AB86:
 loc_01AB9A:
 	move.b	(a1,d0.w),0xF9(a6)	| 01AB9A
 	bra.w	Soldier_ChooseMove	| 01ABA0
+| Soldier_Action11Pick_1Values [I] values read by Soldier_Action11Pick_1 (code read 2026-12-22)
 | row [C]: bytes (read at $01AB3A)
-dat_01ABA4:
+Soldier_Action11Pick_1Values:
 	dc.b	0x01,0xFF,0xFE,0xFD
+| Soldier_Action11Pick_1Values2 [I] values read by Soldier_Action11Pick_1 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $01AB9A)
-dat_01ABA8:
+Soldier_Action11Pick_1Values2:
 	dc.b	0x08,0x01,0x01,0x01,0x01,0x04,0x04,0x04
+| Soldier_Action11Pick_2Values [I] values read by Soldier_Action11Pick_2 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $01AB9A)
-dat_01ABB0:
+Soldier_Action11Pick_2Values:
 	dc.b	0x07,0x07,0x02,0x02,0x03,0x03,0x03,0x03
+| Soldier_Action11Pick_2Values2 [I] values read by Soldier_Action11Pick_2 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $01AB9A)
-dat_01ABB8:
+Soldier_Action11Pick_2Values2:
 	dc.b	0x06,0x06,0x09,0x09,0x09,0x0A,0x0A,0x0A
+| Soldier_Action11Dispatch00Values [I] values read by Soldier_Action11Dispatch00Chain (code read 2026-12-22)
 | row [C]: bytes (read at $01AB24)
-dat_01ABC0:
+Soldier_Action11Dispatch00Values:
 	dc.b	0x05,0x05,0x05,0x06
-sub_01ABC4:
+| Soldier_TruckSpawnLock [I] adds a scroll lock for the spawned object once (code read 2026-12-22)
+Soldier_TruckSpawnLock:
 	tst.b	0xF8(a1)	| 01ABC4
 	beq.b	Soldier_Action11CheckEdge_1	| 01ABC8
 	bmi.b	Soldier_Action11CheckEdge_1	| 01ABCA
@@ -9979,21 +10573,27 @@ Soldier_Action11CheckEdge_2:
 	ori.b	#0x1,0xB7(a6)	| 01ABFC
 loc_01AC02:
 	rts	| 01AC02
-dat_01AC04:
-	dc.l	dat_01AC18
-	dc.l	dat_01AC24
-	dc.l	dat_01AC30
-	dc.l	dat_01AC3C
-	dc.l	dat_01AC48
-dat_01AC18:
+| Soldier_OnHitSoundAnim0CTable [I] pointer table read by Soldier_OnHitSoundAnim0CSpawn (code read 2026-12-22)
+Soldier_OnHitSoundAnim0CTable:
+	dc.l	Soldier_OnHitSoundAnim0CValues
+	dc.l	Soldier_OnHitSoundAnim0CValues2
+	dc.l	Soldier_OnHitSoundAnim0CValues3
+	dc.l	Soldier_OnHitSoundAnim0CValues4
+	dc.l	Soldier_OnHitSoundAnim0CValues5
+| Soldier_OnHitSoundAnim0CValues [I] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22)
+Soldier_OnHitSoundAnim0CValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0D,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_01AC24:
+| Soldier_OnHitSoundAnim0CValues2 [I] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22)
+Soldier_OnHitSoundAnim0CValues2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x09,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_01AC30:
+| Soldier_OnHitSoundAnim0CValues3 [I] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22)
+Soldier_OnHitSoundAnim0CValues3:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0E,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_01AC3C:
+| Soldier_OnHitSoundAnim0CValues4 [I] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22)
+Soldier_OnHitSoundAnim0CValues4:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x17,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_01AC48:
+| Soldier_OnHitSoundAnim0CValues5 [I] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22)
+Soldier_OnHitSoundAnim0CValues5:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x16,0x00,0x00,0x00,0x00,0xFF,0xFF
 | SpiritLantern_FrameEnd [C] lantern frame end: action, shrink, frame, screen position, both collision lists, draw (ran in MAME forced spawns 2026-12-22)
 SpiritLantern_FrameEnd:
@@ -10190,9 +10790,10 @@ SpiritLantern_Spawn41:
 	moveq	#0x0,d0	| 01AF02
 	move.b	0xBA(a6),d0	| 01AF04
 	move.w	d0,0xB0(a6)	| 01AF08
-	move.l	#loc_01AF1A,(a6)	| 01AF0C
+	move.l	#SpiritLantern_Spawn41WaitWave,(a6)	| 01AF0C
 	move.l	#SpiritLantern_NextState41,0xC(a6)	| 01AF12
-loc_01AF1A:
+| SpiritLantern_Spawn41WaitWave [I] waits for its wave; after SpiritLantern_Spawn41 (code read 2026-12-22)
+SpiritLantern_Spawn41WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01AF1A
 	beq.b	loc_01AF22	| 01AF1E
 	rts	| 01AF20
@@ -10220,7 +10821,7 @@ SpiritLantern_Charge41:
 	jsr	(Obj_AimAtTarget).w	| 01AF62
 	cmpi.w	#0x50,0xAE(a6)	| 01AF66
 	bgt.b	loc_01AF74	| 01AF6C
-	move.l	#loc_01AF98,(a6)	| 01AF6E
+	move.l	#SpiritLantern_Charge41Setup,(a6)	| 01AF6E
 loc_01AF74:
 	move.w	0xAC(a6),0x84(a6)	| 01AF74
 	jsr	(Obj_TargetInDepth).w	| 01AF7A
@@ -10233,7 +10834,8 @@ SpiritLantern_Charge41Move:
 	add.l	d1,0x54(a6)	| 01AF8C
 	jsr	(Obj_ClampYToCamera).w	| 01AF90
 	bra.w	SpiritLantern_FrameEnd	| 01AF94
-loc_01AF98:
+| SpiritLantern_Charge41Setup [I] prepares the next state; after SpiritLantern_Charge41 (code read 2026-12-22)
+SpiritLantern_Charge41Setup:
 	move.l	#SpiritLantern_NextState41,(a6)	| 01AF98
 | SpiritLantern_NextState41 [I] next-state routine (+$0C) of entry 41 (code read)
 SpiritLantern_NextState41:
@@ -10267,8 +10869,9 @@ SpiritLantern_Spawn42:
 	moveq	#0x0,d0	| 01AFFC
 	move.b	0xBA(a6),0xB1(a6)	| 01AFFE
 	move.b	#0x1,0x1E(a6)	| 01B004
-	move.l	#loc_01B010,(a6)	| 01B00A
-loc_01B010:
+	move.l	#SpiritLantern_Spawn42WaitWave,(a6)	| 01B00A
+| SpiritLantern_Spawn42WaitWave [I] waits for its wave; after SpiritLantern_Spawn42 (code read 2026-12-22)
+SpiritLantern_Spawn42WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01B010
 	beq.b	loc_01B018	| 01B014
 	rts	| 01B016
@@ -10322,9 +10925,10 @@ SpiritLantern_Spawn43:
 	moveq	#0x0,d0	| 01B0BE
 	move.b	0xBA(a6),d0	| 01B0C0
 	move.w	d0,0xB0(a6)	| 01B0C4
-	move.l	#loc_01B0D6,(a6)	| 01B0C8
+	move.l	#SpiritLantern_Spawn43WaitWave,(a6)	| 01B0C8
 	move.l	#SpiritLantern_NextState43,0xC(a6)	| 01B0CE
-loc_01B0D6:
+| SpiritLantern_Spawn43WaitWave [I] waits for its wave; after SpiritLantern_Spawn43 (code read 2026-12-22)
+SpiritLantern_Spawn43WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01B0D6
 	beq.b	loc_01B0DE	| 01B0DA
 	rts	| 01B0DC
@@ -10354,7 +10958,7 @@ SpiritLantern_Rise43:
 	bcc.w	SpiritLantern_FrameNoCollide	| 01B128
 	move.b	#0xFF,0x68(a6)	| 01B12C
 	jsr	(Obj_AimAtTarget).w	| 01B132
-	move.l	#loc_01B160,(a6)	| 01B136
+	move.l	#SpiritLantern_Rise43Setup,(a6)	| 01B136
 	move.w	0xAC(a6),0x84(a6)	| 01B13C
 	jsr	(Obj_TargetInDepth).w	| 01B142
 	bpl.b	SpiritLantern_Rise43Move	| 01B146
@@ -10366,7 +10970,8 @@ SpiritLantern_Rise43Move:
 	add.l	d1,0x54(a6)	| 01B154
 	jsr	(Obj_ClampYToCamera).w	| 01B158
 	bra.w	SpiritLantern_FrameEnd	| 01B15C
-loc_01B160:
+| SpiritLantern_Rise43Setup [I] prepares the next state; after SpiritLantern_Rise43 (code read 2026-12-22)
+SpiritLantern_Rise43Setup:
 	move.l	#SpiritLantern_NextState43,(a6)	| 01B160
 | SpiritLantern_NextState43 [C] next-state routine (+$0C) of entry 43 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SpiritLantern_NextState43:
@@ -10435,9 +11040,10 @@ SpiritLantern_IgnoreHit:
 	jmp	(a0)	| 01B240
 | SpiritLantern_Stunned [I] hit with +$E8 bit 5: frozen 20 frames, then resumes (code read)
 SpiritLantern_Stunned:
-	move.l	#loc_01B24E,(a6)	| 01B242
+	move.l	#SpiritLantern_StunnedWait,(a6)	| 01B242
 	move.w	#0x14,0xB2(a6)	| 01B248
-loc_01B24E:
+| SpiritLantern_StunnedWait [I] goes on with the saved routine; waits +$B2 frames; sets or uses its hit routine; after SpiritLantern_Stunned (code read 2026-12-22)
+SpiritLantern_StunnedWait:
 	subq.w	#0x1,0xB2(a6)	| 01B24E
 	bpl.w	SpiritLantern_FrameNoCollide	| 01B252
 	clr.b	0xE8(a6)	| 01B256
@@ -10458,8 +11064,9 @@ loc_01B282:
 	jsr	(Obj_FaceMoveDirection).w	| 01B28E
 	eori.b	#0x1,0x22(a6)	| 01B292
 	move.w	#0x1E,0xB6(a6)	| 01B298
-	move.l	#loc_01B2A4,(a6)	| 01B29E
-loc_01B2A4:
+	move.l	#SpiritLantern_FleeEnd,(a6)	| 01B29E
+| SpiritLantern_FleeEnd [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after SpiritLantern_Flee (code read 2026-12-22)
+SpiritLantern_FleeEnd:
 	move.l	0x60(a6),d0	| 01B2A4
 	add.l	d0,0x5C(a6)	| 01B2A8
 	move.l	0x5C(a6),d0	| 01B2AC
@@ -10722,9 +11329,10 @@ SwordGuard_Dash46Move:
 | SwordGuard_Slash46 [C] entry 46: sub-action 7 attack, then SwordGuard_NextState46 (ran in MAME forced spawns 2026-12-21)
 SwordGuard_Slash46:
 	move.w	#0x7,0x74(a6)	| 01B60A
-	move.l	#loc_01B61A,(a6)	| 01B610
+	move.l	#SwordGuard_Slash46Anim,(a6)	| 01B610
 	jsr	(Obj_FaceTarget).w	| 01B616
-loc_01B61A:
+| SwordGuard_Slash46Anim [I] until its animation ends; after SwordGuard_Slash46 (code read 2026-12-22)
+SwordGuard_Slash46Anim:
 	tst.b	0x79(a6)	| 01B61A
 	bpl.w	SwordGuard_FrameEnd	| 01B61E
 	move.l	#SwordGuard_NextState46,(a6)	| 01B622
@@ -10945,7 +11553,7 @@ SwordGuard_Dash48:
 loc_01B904:
 	cmpi.w	#0x4E,d0	| 01B904
 	bgt.b	SwordGuard_Dash48Move	| 01B908
-	move.l	#loc_01B92E,(a6)	| 01B90A
+	move.l	#SwordGuard_Dash48Setup,(a6)	| 01B90A
 | SwordGuard_Dash48Move [C] state reached from SwordGuard_Dash48; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
 SwordGuard_Dash48Move:
 	move.w	0xAC(a6),0x84(a6)	| 01B910
@@ -10955,7 +11563,8 @@ SwordGuard_Dash48Move:
 	add.l	d1,0x54(a6)	| 01B922
 	jsr	(Obj_ClampYToCamera).w	| 01B926
 	bra.w	SwordGuard_FrameEnd	| 01B92A
-loc_01B92E:
+| SwordGuard_Dash48Setup [I] prepares the next state; after SwordGuard_Dash48 (code read 2026-12-22)
+SwordGuard_Dash48Setup:
 	move.l	#SwordGuard_NextState48,(a6)	| 01B92E
 | SwordGuard_NextState48 [C] next-state routine (+$0C) of entry 48 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_NextState48:
@@ -11020,14 +11629,15 @@ SwordGuard_OnHitDispatch:
 SwordGuard_HitFlash:
 	move.w	#0xA,0xB6(a6)	| 01B9EE
 	clr.l	0x64(a6)	| 01B9F4
-	move.l	#loc_01BA0A,(a6)	| 01B9F8
+	move.l	#SwordGuard_HitFlashHitHold,(a6)	| 01B9F8
 	subq.w	#0x1,0x86(a6)	| 01B9FE
 	bmi.w	SwordGuard_Defeated	| 01BA02
 	beq.w	SwordGuard_Defeated	| 01BA06
-loc_01BA0A:
+| SwordGuard_HitFlashHitHold [I] waits until the attacker is done with its hit; after SwordGuard_HitFlash (code read 2026-12-22)
+SwordGuard_HitFlashHitHold:
 	movea.l	0xA8(a6),a0	| 01BA0A
 	tst.b	0x7B(a0)	| 01BA0E
-	bmi.w	loc_01BA7E	| 01BA12
+	bmi.w	SwordGuard_HitFlashHitFlash	| 01BA12
 	move.l	#SwordGuard_HitSlide,(a6)	| 01BA16
 | SwordGuard_HitSlide [C] hit: slides back with friction while flashing [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_HitSlide:
@@ -11045,8 +11655,9 @@ loc_01BA3E:
 	subq.w	#0x1,0xB6(a6)	| 01BA42
 	bne.w	SwordGuard_FrameNoCollide	| 01BA46
 	move.b	0x21(a6),0x20(a6)	| 01BA4A
-	move.l	#loc_01BA56,(a6)	| 01BA50
-loc_01BA56:
+	move.l	#SwordGuard_HitSlideAnim,(a6)	| 01BA50
+| SwordGuard_HitSlideAnim [I] until its animation ends; after SwordGuard_HitSlide (code read 2026-12-22)
+SwordGuard_HitSlideAnim:
 	tst.b	0x79(a6)	| 01BA56
 	bpl.w	SwordGuard_FrameNoCollide	| 01BA5A
 	move.b	0x21(a6),0x20(a6)	| 01BA5E
@@ -11058,7 +11669,8 @@ SwordGuard_HitSlideFall:
 	tst.w	0x86(a6)	| 01BA72
 	beq.w	SwordGuard_Defeated	| 01BA76
 	bra.w	SwordGuard_Recover	| 01BA7A
-loc_01BA7E:
+| SwordGuard_HitFlashHitFlash [I] flashes the palette every other frame; branched to from SwordGuard_HitFlashHitHold (code read 2026-12-22)
+SwordGuard_HitFlashHitFlash:
 	move.w	0xB6(a6),d0	| 01BA7E
 	andi.w	#0x1,d0	| 01BA82
 	bne.b	loc_01BA8C	| 01BA86
@@ -11094,8 +11706,9 @@ SwordGuard_KnockedFlying:
 	bne.w	SwordGuard_FrameNoCollide	| 01BAF8
 	move.w	#0xD,0x74(a6)	| 01BAFC
 	clr.b	0x79(a6)	| 01BB02
-	move.l	#loc_01BB0C,(a6)	| 01BB06
-loc_01BB0C:
+	move.l	#SwordGuard_KnockedFlyingAnim,(a6)	| 01BB06
+| SwordGuard_KnockedFlyingAnim [I] until its animation ends; after SwordGuard_KnockedFlying (code read 2026-12-22)
+SwordGuard_KnockedFlyingAnim:
 	tst.b	0x79(a6)	| 01BB0C
 	bpl.w	SwordGuard_FrameNoCollide	| 01BB10
 	jsr	(Obj_ReleaseScrollLock).w	| 01BB14
@@ -11210,8 +11823,9 @@ loc_01BC72:
 	jsr	(Obj_FaceMoveDirection).w	| 01BC7E
 	eori.b	#0x1,0x22(a6)	| 01BC82
 	move.w	#0x1E,0xB6(a6)	| 01BC88
-	move.l	#loc_01BC94,(a6)	| 01BC8E
-loc_01BC94:
+	move.l	#SwordGuard_FleeEnd,(a6)	| 01BC8E
+| SwordGuard_FleeEnd [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after SwordGuard_Flee (code read 2026-12-22)
+SwordGuard_FleeEnd:
 	move.l	0x60(a6),d0	| 01BC94
 	add.l	d0,0x5C(a6)	| 01BC98
 	move.l	0x5C(a6),d0	| 01BC9C
@@ -11259,7 +11873,7 @@ Kojiro_SetDefaultsWave:
 	move.b	#0x1,0xF8(a6)	| 01BD6E
 	clr.w	0xBC(a6)	| 01BD74
 	clr.w	0xBE(a6)	| 01BD78
-	lea.l	(dat_01CF50,pc),a0	| 01BD7C
+	lea.l	(KojiroMount_Palette,pc),a0	| 01BD7C
 	jsr	(Palette_CopyRaw).w	| 01BD80
 	move.l	#Kojiro_WaitWave,(a6)	| 01BD84
 | Kojiro_WaitWave [C] Kojiro (wave): waits until its wave is current, takes a scroll lock, then Kojiro_Think. Forced in MAME 2026-12-19 from a saved state: area 2 enemy script started at its Kojiro record ($044CC3) with SCROLL_WAVE = 4
@@ -11276,8 +11890,9 @@ Kojiro_IntroRise:
 	bgt.w	Kojiro_FrameNoCollide	| 01BDAA
 	move.b	#0x1,0xBC(a6)	| 01BDAE
 	move.w	#0x7,0x74(a6)	| 01BDB4
-	move.l	#loc_01BDC0,(a6)	| 01BDBA
-loc_01BDC0:
+	move.l	#Kojiro_IntroRiseAnim,(a6)	| 01BDBA
+| Kojiro_IntroRiseAnim [I] sets its speed; until its animation ends; sub-action $8; after Kojiro_IntroRise (code read 2026-12-22)
+Kojiro_IntroRiseAnim:
 	tst.b	0x79(a6)	| 01BDC0
 	bpl.w	Kojiro_FrameNoCollide	| 01BDC4
 	move.w	#0x8,0x74(a6)	| 01BDC8
@@ -11285,19 +11900,22 @@ loc_01BDC0:
 	move.w	#0x6,0x64(a6)	| 01BDD4
 	move.l	#0xFFFFC000,0x5C(a6)	| 01BDDA
 	move.l	#0x3000,0x6A(a6)	| 01BDE2
-	move.l	#loc_01BDF0,(a6)	| 01BDEA
-loc_01BDF0:
+	move.l	#Kojiro_IntroRiseZoom,(a6)	| 01BDEA
+| Kojiro_IntroRiseZoom [I] changes its size; after Kojiro_IntroRiseAnim (code read 2026-12-22)
+Kojiro_IntroRiseZoom:
 	addi.w	#0x101,0x68(a6)	| 01BDF0
-	bcc.b	loc_01BE04	| 01BDF6
+	bcc.b	Kojiro_IntroRiseSetup	| 01BDF6
 	move.w	#0xFFFF,0x68(a6)	| 01BDF8
-	move.l	#loc_01BE04,(a6)	| 01BDFE
-loc_01BE04:
+	move.l	#Kojiro_IntroRiseSetup,(a6)	| 01BDFE
+| Kojiro_IntroRiseSetup [I] prepares the next state; after Kojiro_IntroRiseZoom (code read 2026-12-22)
+Kojiro_IntroRiseSetup:
 	tst.w	0x64(a6)	| 01BE04
-	bpl.b	loc_01BE1A	| 01BE08
+	bpl.b	Kojiro_IntroRiseFall	| 01BE08
 	clr.b	0xBC(a6)	| 01BE0A
 	move.b	#0x2,0x1E(a6)	| 01BE0E
-	move.l	#loc_01BE1A,(a6)	| 01BE14
-loc_01BE1A:
+	move.l	#Kojiro_IntroRiseFall,(a6)	| 01BE14
+| Kojiro_IntroRiseFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $9; after Kojiro_IntroRiseSetup (code read 2026-12-22)
+Kojiro_IntroRiseFall:
 	move.l	0x5C(a6),d0	| 01BE1A
 	add.l	d0,0x50(a6)	| 01BE1E
 	move.l	0x60(a6),d0	| 01BE22
@@ -11315,12 +11933,13 @@ Kojiro_IntroLand:
 	move.w	#0x0,0x74(a6)	| 01BE4C
 	move.w	#0x87,d0	| 01BE52
 	jsr	(Sound_Queue).w	| 01BE56
-	move.l	#loc_01BE72,(a6)	| 01BE5A
+	move.l	#Kojiro_IntroLandWait,(a6)	| 01BE5A
 	move.w	#0xB4,0xB0(a6)	| 01BE60
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 01BE66
-	beq.b	loc_01BE72	| 01BE6A
+	beq.b	Kojiro_IntroLandWait	| 01BE6A
 	move.w	#0x96,0xB0(a6)	| 01BE6C
-loc_01BE72:
+| Kojiro_IntroLandWait [I] clears a fix text; sound $23; waits +$B0 frames; after Kojiro_IntroLand (code read 2026-12-22)
+Kojiro_IntroLandWait:
 	subq.w	#0x1,0xB0(a6)	| 01BE72
 	bne.w	Kojiro_FrameNoCollide	| 01BE76
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 01BE7A
@@ -11471,15 +12090,17 @@ Kojiro_HitStagger:
 	move.w	#0x19,0xB0(a6)	| 01C04A
 	clr.l	0x64(a6)	| 01C050
 	move.b	0x20(a6),0x21(a6)	| 01C054
-	move.l	#loc_01C068,(a6)	| 01C05A
+	move.l	#Kojiro_HitStaggerHitHold,(a6)	| 01C05A
 	subq.w	#0x1,0x86(a6)	| 01C060
 	bmi.w	Kojiro_Die	| 01C064
-loc_01C068:
+| Kojiro_HitStaggerHitHold [I] waits until the attacker is done with its hit; after Kojiro_HitStagger (code read 2026-12-22)
+Kojiro_HitStaggerHitHold:
 	movea.l	0xA8(a6),a0	| 01C068
 	tst.b	0x7B(a0)	| 01C06C
-	bmi.w	loc_01C0BA	| 01C070
-	move.l	#loc_01C07A,(a6)	| 01C074
-loc_01C07A:
+	bmi.w	Kojiro_HitStaggerHitFlash	| 01C070
+	move.l	#Kojiro_HitStaggerWait,(a6)	| 01C074
+| Kojiro_HitStaggerWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after Kojiro_HitStaggerHitHold (code read 2026-12-22)
+Kojiro_HitStaggerWait:
 	move.l	0x5C(a6),d0	| 01C07A
 	move.w	#0xE666,d1	| 01C07E
 	jsr	(Math_MulFixed).w	| 01C082
@@ -11497,7 +12118,8 @@ loc_01C09C:
 	tst.w	0x86(a6)	| 01C0AE
 	beq.w	Kojiro_Die	| 01C0B2
 	bra.w	Kojiro_Recover	| 01C0B6
-loc_01C0BA:
+| Kojiro_HitStaggerHitFlash [I] flashes the palette every other frame; branched to from Kojiro_HitStaggerHitHold (code read 2026-12-22)
+Kojiro_HitStaggerHitFlash:
 	move.w	0xB0(a6),d0	| 01C0BA
 	andi.w	#0x1,d0	| 01C0BE
 	bne.b	loc_01C0C8	| 01C0C2
@@ -11514,20 +12136,23 @@ Kojiro_HitAir:
 	move.w	#0x8,0xB0(a6)	| 01C0E0
 	move.w	#0x4,0x64(a6)	| 01C0E6
 	move.b	0x20(a6),0x21(a6)	| 01C0EC
-	move.l	#loc_01C100,(a6)	| 01C0F2
+	move.l	#Kojiro_HitAirHitHold,(a6)	| 01C0F2
 	subq.w	#0x1,0x86(a6)	| 01C0F8
 	bmi.w	Kojiro_Die	| 01C0FC
-loc_01C100:
+| Kojiro_HitAirHitHold [I] waits until the attacker is done with its hit; after Kojiro_HitAir (code read 2026-12-22)
+Kojiro_HitAirHitHold:
 	movea.l	0xA8(a6),a0	| 01C100
 	tst.b	0x7B(a0)	| 01C104
-	bmi.w	loc_01C0BA	| 01C108
-	move.l	#loc_01C112,(a6)	| 01C10C
-loc_01C112:
+	bmi.w	Kojiro_HitStaggerHitFlash	| 01C108
+	move.l	#Kojiro_HitAirWait,(a6)	| 01C10C
+| Kojiro_HitAirWait [I] waits +$B0 frames; after Kojiro_HitAirHitHold (code read 2026-12-22)
+Kojiro_HitAirWait:
 	subq.w	#0x1,0xB0(a6)	| 01C112
 	bne.b	loc_01C136	| 01C116
 	move.b	0x21(a6),0x20(a6)	| 01C118
-	move.l	#loc_01C124,(a6)	| 01C11E
-loc_01C124:
+	move.l	#Kojiro_HitAirFall,(a6)	| 01C11E
+| Kojiro_HitAirFall [I] moves up and down with gravity; sets its speed; moves with its speed; reads or changes the hits left (+$86); after Kojiro_HitAirWait (code read 2026-12-22)
+Kojiro_HitAirFall:
 	jsr	(Obj_ApplyGravity).w	| 01C124
 	bne.b	loc_01C136	| 01C128
 	tst.w	0x86(a6)	| 01C12A
@@ -11591,10 +12216,11 @@ Kojiro_Counter:
 	cmpi.b	#0x10,d0	| 01C200
 	bls.w	loc_01C248	| 01C204
 	move.w	#0x4,0x74(a6)	| 01C208
-	move.l	#loc_01C21A,(a6)	| 01C20E
+	move.l	#Kojiro_CounterAnim,(a6)	| 01C20E
 	tst.b	0xE5(a6)	| 01C214
 	bne.b	loc_01C222	| 01C218
-loc_01C21A:
+| Kojiro_CounterAnim [I] sound $1D; until its animation ends; sub-action $5; after Kojiro_Counter (code read 2026-12-22)
+Kojiro_CounterAnim:
 	tst.b	0x79(a6)	| 01C21A
 	bpl.w	Kojiro_FrameAndCollide	| 01C21E
 loc_01C222:
@@ -11603,8 +12229,9 @@ loc_01C222:
 	move.b	#0x8,0xE5(a6)	| 01C22C
 	move.w	#0x1D,d0	| 01C232
 	jsr	(Sound_PlayPanned).w	| 01C236
-	move.l	#loc_01C240,(a6)	| 01C23A
-loc_01C240:
+	move.l	#Kojiro_CounterAnim2,(a6)	| 01C23A
+| Kojiro_CounterAnim2 [I] goes on with Kojiro_FrameAndCollide; until its animation ends; after Kojiro_CounterAnim (code read 2026-12-22)
+Kojiro_CounterAnim2:
 	tst.b	0x79(a6)	| 01C240
 	bpl.w	Kojiro_FrameAndCollide	| 01C244
 loc_01C248:
@@ -11626,7 +12253,7 @@ Kojiro_IgnoreHit:
 	jmp	(a0)	| 01C274
 | Kojiro_Blocked [C] Kojiro hit with no damage (Obj_PackStatus 0): pushed back 10 frames, then resumes. Executed in coverage/bot_area1_s3 (MAME trace)
 Kojiro_Blocked:
-	move.l	#loc_01C2AA,(a6)	| 01C276
+	move.l	#Kojiro_BlockedHitHold,(a6)	| 01C276
 	move.l	0x5C(a6),0x40(a6)	| 01C27C
 	clr.b	0x71(a6)	| 01C282
 	jsr	(Anim_SetAction).w	| 01C286
@@ -11635,9 +12262,10 @@ Kojiro_Blocked:
 	movea.l	0xA8(a6),a4	| 01C296
 	move.w	0x50(a6),d0	| 01C29A
 	cmp.w	0x50(a4),d0	| 01C29E
-	bls.b	loc_01C2AA	| 01C2A2
+	bls.b	Kojiro_BlockedHitHold	| 01C2A2
 	move.w	#0x3,0x5C(a6)	| 01C2A4
-loc_01C2AA:
+| Kojiro_BlockedHitHold [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after Kojiro_Blocked (code read 2026-12-22)
+Kojiro_BlockedHitHold:
 	move.l	0x5C(a6),d0	| 01C2AA
 	move.w	#0xCCCD,d1	| 01C2AE
 	jsr	(Math_MulFixed).w	| 01C2B2
@@ -11667,11 +12295,12 @@ loc_01C30A:
 	jsr	(Obj_FaceMoveDirection).w	| 01C310
 	eori.b	#0x1,0x22(a6)	| 01C314
 	move.w	#0x12,0x74(a6)	| 01C31A
-	move.l	#loc_01C332,(a6)	| 01C320
+	move.l	#Kojiro_PushedMove,(a6)	| 01C320
 	tst.l	0x24(a6)	| 01C326
-	beq.b	loc_01C332	| 01C32A
+	beq.b	Kojiro_PushedMove	| 01C32A
 	move.w	#0x13,0x74(a6)	| 01C32C
-loc_01C332:
+| Kojiro_PushedMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Kojiro_Pushed (code read 2026-12-22)
+Kojiro_PushedMove:
 	move.l	0x60(a6),d0	| 01C332
 	add.l	d0,0x5C(a6)	| 01C336
 	move.l	0x5C(a6),d0	| 01C33A
@@ -11679,15 +12308,17 @@ loc_01C332:
 	jsr	(Obj_ScreenColumn).w	| 01C342
 	cmpi.b	#0x0,d1	| 01C346
 	beq.w	Kojiro_FrameNoCollide	| 01C34A
-	move.l	#loc_01C354,(a6)	| 01C34E
-loc_01C354:
+	move.l	#Kojiro_PushedFall,(a6)	| 01C34E
+| Kojiro_PushedFall [I] moves up and down with gravity; waits until the attacker is done with its hit; goes on with Kojiro_FrameNoCollide; after Kojiro_PushedMove (code read 2026-12-22)
+Kojiro_PushedFall:
 	jsr	(Obj_ApplyGravity).w	| 01C354
 	movea.l	0xA8(a6),a0	| 01C358
 	cmpi.b	#0x7,0xF0(a0)	| 01C35C
 	beq.w	Kojiro_FrameNoCollide	| 01C362
-	move.l	#loc_01C370,(a6)	| 01C366
+	move.l	#Kojiro_PushedFall2,(a6)	| 01C366
 	bra.w	Kojiro_FrameNoCollide	| 01C36C
-loc_01C370:
+| Kojiro_PushedFall2 [I] moves up and down with gravity; goes on with Kojiro_Counter; sets or uses its hit routine; after Kojiro_PushedFall (code read 2026-12-22)
+Kojiro_PushedFall2:
 	jsr	(Obj_ApplyGravity).w	| 01C370
 	tst.l	0x24(a6)	| 01C374
 	bne.w	Kojiro_FrameNoCollide	| 01C378
@@ -11705,23 +12336,26 @@ Kojiro_Die:
 	bne.w	Kojiro_BecomeDemon	| 01C3A6
 	clr.b	0xB9(a6)	| 01C3AA
 	jsr	(Obj_ReleaseScrollLock).w	| 01C3AE
-	move.l	#loc_01C3D6,(a6)	| 01C3B2
+	move.l	#Kojiro_DieAnim,(a6)	| 01C3B2
 	btst.b	#0x3,0xF0(a6)	| 01C3B8
-	bne.b	loc_01C3D6	| 01C3BE
+	bne.b	Kojiro_DieAnim	| 01C3BE
 	move.w	#0x15,0x74(a6)	| 01C3C0
 	move.w	#0x3500,d0	| 01C3C6
 	lea.l	(KojiroGhost_Start,pc),a0	| 01C3CA
 	jsr	(Task_Spawn).w	| 01C3CE
 	move.l	a6,0x94(a1)	| 01C3D2
-loc_01C3D6:
+| Kojiro_DieAnim [I] until its animation ends; after Kojiro_Die (code read 2026-12-22)
+Kojiro_DieAnim:
 	tst.b	0x79(a6)	| 01C3D6
 	bpl.b	loc_01C3FC	| 01C3DA
-	move.l	#loc_01C3E8,(a6)	| 01C3DC
+	move.l	#Kojiro_DieWait,(a6)	| 01C3DC
 	move.w	#0x1E,0xB0(a6)	| 01C3E2
-loc_01C3E8:
+| Kojiro_DieWait [I] waits +$B0 frames; after Kojiro_DieAnim (code read 2026-12-22)
+Kojiro_DieWait:
 	subq.w	#0x1,0xB0(a6)	| 01C3E8
-	move.l	#loc_01C3F2,(a6)	| 01C3EC
-loc_01C3F2:
+	move.l	#Kojiro_FrameNoCollide2,(a6)	| 01C3EC
+| Kojiro_FrameNoCollide2 [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+Kojiro_FrameNoCollide2:
 	subq.b	#0x5,0x69(a6)	| 01C3F2
 	bcc.b	loc_01C3FC	| 01C3F6
 	jmp	(Task_Kill).w	| 01C3F8
@@ -11745,23 +12379,27 @@ KojiroGhost_Start:
 	addq.w	#0x3,0x54(a6)	| 01C442
 	move.w	0x54(a6),0xA(a6)	| 01C446
 	move.w	#0x2,0xB0(a6)	| 01C44C
-	move.l	#loc_01C458,(a6)	| 01C452
-loc_01C458:
+	move.l	#KojiroGhost_StartAnim,(a6)	| 01C452
+| KojiroGhost_StartAnim [I] until its animation ends; after KojiroGhost_Start (code read 2026-12-22)
+KojiroGhost_StartAnim:
 	tst.b	0x79(a6)	| 01C458
 	bpl.w	Kojiro_FrameNoCollide	| 01C45C
-	move.l	#loc_01C466,(a6)	| 01C460
-loc_01C466:
+	move.l	#KojiroGhost_StartWait,(a6)	| 01C460
+| KojiroGhost_StartWait [I] waits +$B0 frames; after KojiroGhost_StartAnim (code read 2026-12-22)
+KojiroGhost_StartWait:
 	subq.w	#0x1,0xB0(a6)	| 01C466
 	bpl.w	Kojiro_FrameNoCollide	| 01C46A
-	move.l	#loc_01C474,(a6)	| 01C46E
-loc_01C474:
+	move.l	#KojiroGhost_StartEnd,(a6)	| 01C46E
+| KojiroGhost_StartEnd [I] ends the object; changes its size; after KojiroGhost_StartWait (code read 2026-12-22)
+KojiroGhost_StartEnd:
 	subq.b	#0x4,0x69(a6)	| 01C474
 	bcc.w	Kojiro_FrameNoCollide	| 01C478
 	jmp	(Task_Kill).w	| 01C47C
 | Kojiro_BecomeDemon [C] Kojiro boss death: sub-action $11, spawns the flame (KojiroFlame_Start), 60 frames later spawns the golden demon ($018638, code $14) and fades out; releases the scroll lock. Executed in coverage/bot_area1_s3 (MAME trace)
 Kojiro_BecomeDemon:
-	move.l	#loc_01C486,(a6)	| 01C480
-loc_01C486:
+	move.l	#Kojiro_BecomeDemonAnim,(a6)	| 01C480
+| Kojiro_BecomeDemonAnim [I] spawns KojiroFlame_Start; until its animation ends; sub-action $11; after Kojiro_BecomeDemon (code read 2026-12-22)
+Kojiro_BecomeDemonAnim:
 	tst.b	0x79(a6)	| 01C486
 	bpl.w	loc_01C3FC	| 01C48A
 	move.w	#0x11,0x74(a6)	| 01C48E
@@ -11771,17 +12409,19 @@ loc_01C486:
 	move.l	a6,0x94(a1)	| 01C4A0
 	move.w	#0x3C,0xB0(a6)	| 01C4A4
 	jsr	(Obj_HideColumns).w	| 01C4AA
-	move.l	#loc_01C4B4,(a6)	| 01C4AE
-loc_01C4B4:
+	move.l	#Kojiro_BecomeDemonWait,(a6)	| 01C4AE
+| Kojiro_BecomeDemonWait [I] spawns GoldenDemon_SetDefaults; waits +$B0 frames; after Kojiro_BecomeDemonAnim (code read 2026-12-22)
+Kojiro_BecomeDemonWait:
 	subq.w	#0x1,0xB0(a6)	| 01C4B4
 	bne.b	loc_01C4F2	| 01C4B8
 	move.l	#Obj_DrawAlt,0x38(a6)	| 01C4BA
-	move.l	#loc_01C4DA,(a6)	| 01C4C2
+	move.l	#Kojiro_BecomeDemonEnd,(a6)	| 01C4C2
 	move.w	#0x1500,d0	| 01C4C8
 	lea.l	(GoldenDemon_SetDefaults).l,a0	| 01C4CC
 	jsr	(Task_Spawn).w	| 01C4D2
 	move.l	a6,0x94(a1)	| 01C4D6
-loc_01C4DA:
+| Kojiro_BecomeDemonEnd [I] ends the object; after Kojiro_BecomeDemonWait (code read 2026-12-22)
+Kojiro_BecomeDemonEnd:
 	moveq	#0x1,d0	| 01C4DA
 	moveq	#0xA,d1	| 01C4DC
 	jsr	(Obj_WipeIn).w	| 01C4DE
@@ -11811,8 +12451,9 @@ KojiroFlame_Start:
 	move.l	0x54(a0),0x54(a6)	| 01C538
 	subq.w	#0x1,0x54(a6)	| 01C53E
 	move.w	#0x5A,0xB0(a6)	| 01C542
-	move.l	#loc_01C54E,(a6)	| 01C548
-loc_01C54E:
+	move.l	#KojiroFlame_StartWait,(a6)	| 01C548
+| KojiroFlame_StartWait [I] waits +$B0 frames; after KojiroFlame_Start (code read 2026-12-22)
+KojiroFlame_StartWait:
 	subq.w	#0x1,0xB0(a6)	| 01C54E
 	beq.b	loc_01C562	| 01C552
 	btst.b	#0x0,0xB1(a6)	| 01C554
@@ -11821,19 +12462,21 @@ loc_01C54E:
 loc_01C55E:
 	bra.w	Kojiro_FrameNoCollide	| 01C55E
 loc_01C562:
-	move.l	#loc_01C568,(a6)	| 01C562
-loc_01C568:
+	move.l	#KojiroFlame_StartEnd,(a6)	| 01C562
+| KojiroFlame_StartEnd [I] ends the object; changes its size; after KojiroFlame_StartWait (code read 2026-12-22)
+KojiroFlame_StartEnd:
 	subq.b	#0x2,0x68(a6)	| 01C568
 	subq.b	#0x2,0x69(a6)	| 01C56C
-	bcc.b	loc_01C54E	| 01C570
+	bcc.b	KojiroFlame_StartWait	| 01C570
 	jmp	(Task_Kill).w	| 01C572
 | Kojiro_Approach [C] Kojiro move: walks to player 1 (sub-action 2, speed 2.25); within $50: Kojiro_Guard, Kojiro_Slash, then Kojiro_AfterSlash. Executed in coverage/bot_area1_s3 (MAME trace)
 Kojiro_Approach:
 	move.w	#0x2,0x74(a6)	| 01C576
 	move.l	#0x24000,0x80(a6)	| 01C57C
 	move.b	#0x0,0xE5(a6)	| 01C584
-	move.l	#loc_01C590,(a6)	| 01C58A
-loc_01C590:
+	move.l	#Kojiro_ApproachLaunch,(a6)	| 01C58A
+| Kojiro_ApproachLaunch [I] sets its speed; goes on with Kojiro_FrameAndCollide; aims at a player; sets its speed toward the target; moves; after Kojiro_Approach (code read 2026-12-22)
+Kojiro_ApproachLaunch:
 	jsr	(Obj_AimAtP1).w	| 01C590
 	move.l	a4,0x90(a6)	| 01C594
 	move.w	0xAC(a6),0x84(a6)	| 01C598
@@ -11843,7 +12486,7 @@ loc_01C590:
 	cmpi.w	#0x50,0xAE(a6)	| 01C5A8
 	bgt.b	loc_01C5C4	| 01C5AE
 	move.l	#Kojiro_Guard,(a6)	| 01C5B0
-	move.l	#loc_01C602,0xC(a6)	| 01C5B6
+	move.l	#Kojiro_ApproachChain,0xC(a6)	| 01C5B6
 	bra.b	loc_01C5C4	| 01C5BE
 loc_01C5C0:
 	jsr	(Obj_TurnVertical).w	| 01C5C0
@@ -11862,9 +12505,10 @@ loc_01C5C4:
 	jsr	(Obj_TargetInDepth).w	| 01C5EE
 	bmi.w	Kojiro_FrameAndCollide	| 01C5F2
 	cmpi.w	#0xB4,0xAE(a6)	| 01C5F6
-	bls.b	loc_01C602	| 01C5FC
+	bls.b	Kojiro_ApproachChain	| 01C5FC
 	bra.w	Kojiro_FrameAndCollide	| 01C5FE
-loc_01C602:
+| Kojiro_ApproachChain [I] goes on with Kojiro_AfterSlash, Kojiro_FrameAndCollide; after Kojiro_ApproachLaunch (code read 2026-12-22)
+Kojiro_ApproachChain:
 	move.l	#Kojiro_Slash,(a6)	| 01C602
 	move.l	#Kojiro_AfterSlash,0xC(a6)	| 01C608
 	bra.w	Kojiro_FrameAndCollide	| 01C610
@@ -11889,9 +12533,10 @@ Kojiro_AfterSlash:
 	move.w	#0x9,0x64(a6)	| 01C656
 	move.l	#0x8000,0x6A(a6)	| 01C65C
 	move.l	#Kojiro_Jump,(a6)	| 01C664
-	move.l	#loc_01C676,0xC(a6)	| 01C66A
+	move.l	#Kojiro_AfterSlashChain,0xC(a6)	| 01C66A
 	bra.w	Kojiro_FrameAndCollide	| 01C672
-loc_01C676:
+| Kojiro_AfterSlashChain [I] goes on with Kojiro_FrameAndCollide; after Kojiro_AfterSlash (code read 2026-12-22)
+Kojiro_AfterSlashChain:
 	move.l	#Kojiro_Think,(a6)	| 01C676
 	bra.w	Kojiro_FrameAndCollide	| 01C67C
 | Kojiro_Chase [C] Kojiro: runs at player 1 (sub-action 3, speed 2.5), then Kojiro_Slash again. Forced in MAME 2026-12-19 from a saved state: d4 = 0
@@ -11926,10 +12571,11 @@ Kojiro_GuardRush:
 	jsr	(Obj_AimAtP1).w	| 01C6E8
 	move.l	a4,0x90(a6)	| 01C6EC
 	move.w	0xAC(a6),0x84(a6)	| 01C6F0
-	move.l	#loc_01C708,0xC(a6)	| 01C6F6
+	move.l	#Kojiro_GuardRushLaunch,0xC(a6)	| 01C6F6
 	move.l	#Kojiro_Guard,(a6)	| 01C6FE
 	bra.w	Kojiro_FrameAndCollide	| 01C704
-loc_01C708:
+| Kojiro_GuardRushLaunch [I] sets its speed; goes on with Kojiro_AfterRush, Kojiro_FrameAndCollide, Kojiro_Stance; random choice; aims at a player; sets its speed toward the target; moves; sub-action $3; after Kojiro_GuardRush (code read 2026-12-22)
+Kojiro_GuardRushLaunch:
 	move.w	#0x3,0x74(a6)	| 01C708
 	move.b	#0x8,0xE5(a6)	| 01C70E
 	move.l	#0x26000,0x80(a6)	| 01C714
@@ -11986,9 +12632,10 @@ Kojiro_AfterRush:
 | Kojiro_WaveThenLeap [C] Kojiro: Kojiro_SwordWave, then leaps at player 1 (Kojiro_Jump). Forced in MAME 2026-12-19 from a saved state: d4 = 1, player form with d2 set at $01C734
 Kojiro_WaveThenLeap:
 	move.l	#Kojiro_SwordWave,(a6)	| 01C7D6
-	move.l	#loc_01C7E8,0xC(a6)	| 01C7DC
+	move.l	#Kojiro_WaveThenLeapLaunch,0xC(a6)	| 01C7DC
 	bra.w	Kojiro_SwordWave	| 01C7E4
-loc_01C7E8:
+| Kojiro_WaveThenLeapLaunch [I] sets its speed; goes on with Kojiro_FrameAndCollide, Kojiro_Think; aims at a player; sets its speed toward the target; after Kojiro_WaveThenLeap (code read 2026-12-22)
+Kojiro_WaveThenLeapLaunch:
 	jsr	(Obj_AimAtP1).w	| 01C7E8
 	move.l	a4,0x90(a6)	| 01C7EC
 	move.w	0xAC(a6),d0	| 01C7F0
@@ -12012,23 +12659,26 @@ Kojiro_AlignThenSlash:
 	move.b	#0x0,0xE5(a6)	| 01C838
 	move.l	#0x24000,0x80(a6)	| 01C83E
 	move.l	#Kojiro_AlignDepth,(a6)	| 01C846
-	move.l	#loc_01C858,0xC(a6)	| 01C84C
+	move.l	#Kojiro_AlignThenSlashChain,0xC(a6)	| 01C84C
 	bra.w	Kojiro_AlignDepth	| 01C854
-loc_01C858:
+| Kojiro_AlignThenSlashChain [I] goes on with Kojiro_Guard, Kojiro_SwordWave; after Kojiro_AlignThenSlash (code read 2026-12-22)
+Kojiro_AlignThenSlashChain:
 	cmpi.w	#0x5A,0xAE(a6)	| 01C858
 	bgt.b	loc_01C872	| 01C85E
 	move.l	#Kojiro_Guard,(a6)	| 01C860
-	move.l	#loc_01C884,0xC(a6)	| 01C866
+	move.l	#Kojiro_AlignThenSlashChain2,0xC(a6)	| 01C866
 	bra.w	Kojiro_Guard	| 01C86E
 loc_01C872:
 	move.l	#Kojiro_SwordWave,(a6)	| 01C872
-	move.l	#loc_01C8E6,0xC(a6)	| 01C878
+	move.l	#Kojiro_AlignThenSlashRandom,0xC(a6)	| 01C878
 	bra.w	Kojiro_SwordWave	| 01C880
-loc_01C884:
+| Kojiro_AlignThenSlashChain2 [I] goes on with Kojiro_FrameAndCollide; after Kojiro_AlignThenSlashChain (code read 2026-12-22)
+Kojiro_AlignThenSlashChain2:
 	move.l	#Kojiro_Slash,(a6)	| 01C884
-	move.l	#loc_01C896,0xC(a6)	| 01C88A
+	move.l	#Kojiro_AlignThenSlashLaunch,0xC(a6)	| 01C88A
 	bra.w	Kojiro_FrameAndCollide	| 01C892
-loc_01C896:
+| Kojiro_AlignThenSlashLaunch [I] sets its speed; goes on with Kojiro_FrameAndCollide; aims at a player; sets its speed toward the target; after Kojiro_AlignThenSlashChain2 (code read 2026-12-22)
+Kojiro_AlignThenSlashLaunch:
 	clr.b	0xE8(a6)	| 01C896
 	jsr	(Obj_AimAtP1).w	| 01C89A
 	move.l	a4,0x90(a6)	| 01C89E
@@ -12043,9 +12693,10 @@ loc_01C896:
 	move.w	#0x9,0x64(a6)	| 01C8C6
 	move.l	#0x8000,0x6A(a6)	| 01C8CC
 	move.l	#Kojiro_Jump,(a6)	| 01C8D4
-	move.l	#loc_01C8E6,0xC(a6)	| 01C8DA
+	move.l	#Kojiro_AlignThenSlashRandom,0xC(a6)	| 01C8DA
 	bra.w	Kojiro_FrameAndCollide	| 01C8E2
-loc_01C8E6:
+| Kojiro_AlignThenSlashRandom [I] random choice; after Kojiro_AlignThenSlashChain (code read 2026-12-22)
+Kojiro_AlignThenSlashRandom:
 	move.l	#Kojiro_Think,(a6)	| 01C8E6
 	jsr	(Rand_Byte).w	| 01C8EC
 	andi.w	#0x1F,d0	| 01C8F0
@@ -12059,16 +12710,19 @@ Kojiro_AlignThenLeap:
 	move.b	#0x0,0xE5(a6)	| 01C90C
 	move.l	#0x24000,0x80(a6)	| 01C912
 	move.l	#Kojiro_AlignDepth,(a6)	| 01C91A
-	move.l	#loc_01C92C,0xC(a6)	| 01C920
+	move.l	#Kojiro_AlignThenLeapTest,0xC(a6)	| 01C920
 	bra.w	Kojiro_AlignDepth	| 01C928
-loc_01C92C:
+| Kojiro_AlignThenLeapTest [I] leaps when the target is closer than $5B (code read 2026-12-22)
+Kojiro_AlignThenLeapTest:
 	cmpi.w	#0x5A,0xAE(a6)	| 01C92C
-	bgt.b	loc_01C946	| 01C932
-loc_01C934:
+	bgt.b	Kojiro_AlignThenLeapTestLaunch	| 01C932
+| Kojiro_AlignThenLeapTestChain [I] goes on with Kojiro_SwordWave; after Kojiro_AlignThenLeapTest (code read 2026-12-22)
+Kojiro_AlignThenLeapTestChain:
 	move.l	#Kojiro_SwordWave,(a6)	| 01C934
-	move.l	#loc_01C992,0xC(a6)	| 01C93A
+	move.l	#Kojiro_AlignThenLeapTestChain2,0xC(a6)	| 01C93A
 	bra.w	Kojiro_SwordWave	| 01C942
-loc_01C946:
+| Kojiro_AlignThenLeapTestLaunch [I] sets its speed; goes on with Kojiro_FrameAndCollide; aims at a player; sets its speed toward the target; branched to from Kojiro_AlignThenLeapTest (code read 2026-12-22)
+Kojiro_AlignThenLeapTestLaunch:
 	jsr	(Obj_AimAtP1).w	| 01C946
 	move.l	a4,0x90(a6)	| 01C94A
 	move.w	0xAC(a6),d0	| 01C94E
@@ -12082,9 +12736,10 @@ loc_01C946:
 	move.w	#0x9,0x64(a6)	| 01C972
 	move.l	#0x9000,0x6A(a6)	| 01C978
 	move.l	#Kojiro_Jump,(a6)	| 01C980
-	move.l	#loc_01C934,0xC(a6)	| 01C986
+	move.l	#Kojiro_AlignThenLeapTestChain,0xC(a6)	| 01C986
 	bra.w	Kojiro_FrameAndCollide	| 01C98E
-loc_01C992:
+| Kojiro_AlignThenLeapTestChain2 [I] goes on with Kojiro_FrameAndCollide; after Kojiro_AlignThenLeapTestChain (code read 2026-12-22)
+Kojiro_AlignThenLeapTestChain2:
 	move.l	#Kojiro_Think,(a6)	| 01C992
 	bra.w	Kojiro_FrameAndCollide	| 01C998
 | Kojiro_LeapAtP1 [C] Kojiro move: leaps at player 1 (Kojiro_Jump, speed 2.5); then if player 1's form is 4, approach and slash, else align and Kojiro_SwordWave. Executed in coverage/bot_area1_s3 (MAME trace)
@@ -12100,16 +12755,18 @@ Kojiro_LeapAtP1:
 	move.w	#0x8,0x64(a6)	| 01C9C0
 	move.l	#0x9800,0x6A(a6)	| 01C9C6
 	move.l	#Kojiro_Jump,(a6)	| 01C9CE
-	move.l	#loc_01C9E0,0xC(a6)	| 01C9D4
+	move.l	#Kojiro_LeapAtP1Aim,0xC(a6)	| 01C9D4
 	bra.w	Kojiro_FrameAndCollide	| 01C9DC
-loc_01C9E0:
+| Kojiro_LeapAtP1Aim [I] aims at a player; after Kojiro_LeapAtP1 (code read 2026-12-22)
+Kojiro_LeapAtP1Aim:
 	jsr	(Obj_AimAtP1).w	| 01C9E0
 	move.l	a4,0x90(a6)	| 01C9E4
 	jsr	(Obj_TargetFormInfo).w	| 01C9E8
 	cmpi.w	#0x4,d4	| 01C9EC
-	bne.w	loc_01CA60	| 01C9F0
-	move.l	#loc_01C9FA,(a6)	| 01C9F4
-loc_01C9FA:
+	bne.w	Kojiro_LeapAtP1Chain2	| 01C9F0
+	move.l	#Kojiro_LeapAtP1Launch,(a6)	| 01C9F4
+| Kojiro_LeapAtP1Launch [I] sets its speed; goes on with Kojiro_FrameAndCollide; aims at a player; sets its speed toward the target; moves; after Kojiro_LeapAtP1Aim (code read 2026-12-22)
+Kojiro_LeapAtP1Launch:
 	jsr	(Obj_AimAtP1).w	| 01C9FA
 	move.l	a4,0x90(a6)	| 01C9FE
 	move.w	0xAC(a6),0x84(a6)	| 01CA02
@@ -12119,7 +12776,7 @@ loc_01C9FA:
 	cmpi.w	#0x50,0xAE(a6)	| 01CA12
 	bgt.b	loc_01CA2E	| 01CA18
 	move.l	#Kojiro_Guard,(a6)	| 01CA1A
-	move.l	#loc_01CA4E,0xC(a6)	| 01CA20
+	move.l	#Kojiro_LeapAtP1Chain,0xC(a6)	| 01CA20
 	bra.b	loc_01CA2E	| 01CA28
 loc_01CA2A:
 	jsr	(Obj_TurnVertical).w	| 01CA2A
@@ -12132,19 +12789,23 @@ loc_01CA2E:
 	jsr	(Obj_ClampYToCamera).w	| 01CA42
 	jsr	(Obj_FaceMoveDirection).w	| 01CA46
 	bra.w	Kojiro_FrameAndCollide	| 01CA4A
-loc_01CA4E:
+| Kojiro_LeapAtP1Chain [I] goes on with Kojiro_FrameAndCollide; after Kojiro_LeapAtP1Launch (code read 2026-12-22)
+Kojiro_LeapAtP1Chain:
 	move.l	#Kojiro_Slash,(a6)	| 01CA4E
-	move.l	#loc_01CA84,0xC(a6)	| 01CA54
+	move.l	#Kojiro_LeapAtP1Chain4,0xC(a6)	| 01CA54
 	bra.w	Kojiro_FrameAndCollide	| 01CA5C
-loc_01CA60:
+| Kojiro_LeapAtP1Chain2 [I] goes on with Kojiro_AlignDepth; branched to from Kojiro_LeapAtP1Aim (code read 2026-12-22)
+Kojiro_LeapAtP1Chain2:
 	move.l	#Kojiro_AlignDepth,(a6)	| 01CA60
-	move.l	#loc_01CA72,0xC(a6)	| 01CA66
+	move.l	#Kojiro_LeapAtP1Chain3,0xC(a6)	| 01CA66
 	bra.w	Kojiro_AlignDepth	| 01CA6E
-loc_01CA72:
+| Kojiro_LeapAtP1Chain3 [I] goes on with Kojiro_SwordWave; after Kojiro_LeapAtP1Chain2 (code read 2026-12-22)
+Kojiro_LeapAtP1Chain3:
 	move.l	#Kojiro_SwordWave,(a6)	| 01CA72
-	move.l	#loc_01CA84,0xC(a6)	| 01CA78
+	move.l	#Kojiro_LeapAtP1Chain4,0xC(a6)	| 01CA78
 	bra.w	Kojiro_SwordWave	| 01CA80
-loc_01CA84:
+| Kojiro_LeapAtP1Chain4 [I] goes on with Kojiro_FrameAndCollide; after Kojiro_LeapAtP1Chain (code read 2026-12-22)
+Kojiro_LeapAtP1Chain4:
 	move.l	#Kojiro_Think,(a6)	| 01CA84
 	bra.w	Kojiro_FrameAndCollide	| 01CA8A
 | Kojiro_JumpSlash [C] Kojiro move: sub-actions 7, 8, jumps at player 1, slashes in the air (sub-action $0A, sound $1D) when level with him, lands (sub-action 9); repeats while player 1 is in the air. Executed in coverage/bot_area1_s3 (MAME trace)
@@ -12163,24 +12824,27 @@ Kojiro_JumpSlash:
 	move.l	#0xAC00,0x6A(a6)	| 01CAC2
 	move.w	#0x7,0x74(a6)	| 01CACA
 	clr.b	0x79(a6)	| 01CAD0
-	move.l	#loc_01CADA,(a6)	| 01CAD4
-loc_01CADA:
+	move.l	#Kojiro_JumpSlashAnim,(a6)	| 01CAD4
+| Kojiro_JumpSlashAnim [I] until its animation ends; sub-action $8; after Kojiro_JumpSlash (code read 2026-12-22)
+Kojiro_JumpSlashAnim:
 	tst.b	0x79(a6)	| 01CADA
 	bpl.w	Kojiro_FrameAndCollide	| 01CADE
 	move.w	#0x8,0x74(a6)	| 01CAE2
-	move.l	#loc_01CAEE,(a6)	| 01CAE8
-loc_01CAEE:
+	move.l	#Kojiro_JumpSlashAim,(a6)	| 01CAE8
+| Kojiro_JumpSlashAim [I] aims at a player; sound $1D; sub-action $A; after Kojiro_JumpSlashAnim (code read 2026-12-22)
+Kojiro_JumpSlashAim:
 	jsr	(Obj_AimAtP1).w	| 01CAEE
 	move.l	a4,0x90(a6)	| 01CAF2
 	jsr	(Obj_FaceTarget).w	| 01CAF6
 	jsr	(Obj_TargetInDepth).w	| 01CAFA
-	bmi.b	loc_01CB1A	| 01CAFE
+	bmi.b	Kojiro_JumpSlashFall	| 01CAFE
 	move.b	#0x8,0xE5(a6)	| 01CB00
 	move.w	#0xA,0x74(a6)	| 01CB06
 	move.w	#0x1D,d0	| 01CB0C
 	jsr	(Sound_PlayPanned).w	| 01CB10
-	move.l	#loc_01CB1A,(a6)	| 01CB14
-loc_01CB1A:
+	move.l	#Kojiro_JumpSlashFall,(a6)	| 01CB14
+| Kojiro_JumpSlashFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $9; after Kojiro_JumpSlashAim (code read 2026-12-22)
+Kojiro_JumpSlashFall:
 	move.l	0x5C(a6),d0	| 01CB1A
 	add.l	d0,0x50(a6)	| 01CB1E
 	move.l	0x60(a6),d0	| 01CB22
@@ -12190,22 +12854,24 @@ loc_01CB1A:
 	bne.w	Kojiro_FrameAndCollide	| 01CB32
 	move.b	#0x0,0xE5(a6)	| 01CB36
 	move.w	#0x9,0x74(a6)	| 01CB3C
-	move.l	#loc_01CB48,(a6)	| 01CB42
-loc_01CB48:
+	move.l	#Kojiro_JumpSlashAnim2,(a6)	| 01CB42
+| Kojiro_JumpSlashAnim2 [I] goes on with Kojiro_SwordWave; random choice; aims at a player; until its animation ends; after Kojiro_JumpSlashFall (code read 2026-12-22)
+Kojiro_JumpSlashAnim2:
 	tst.b	0x79(a6)	| 01CB48
 	bpl.w	Kojiro_FrameAndCollide	| 01CB4C
 	jsr	(Obj_AimAtP1).w	| 01CB50
 	move.l	a4,0x90(a6)	| 01CB54
 	tst.w	0x24(a4)	| 01CB58
-	beq.b	loc_01CB82	| 01CB5C
+	beq.b	Kojiro_JumpSlashChain	| 01CB5C
 	move.l	#Kojiro_JumpSlash,(a6)	| 01CB5E
 	jsr	(Rand_Byte).w	| 01CB64
 	andi.w	#0x3,d0	| 01CB68
 	bne.w	Kojiro_FrameAndCollide	| 01CB6C
 	move.l	#Kojiro_SwordWave,(a6)	| 01CB70
-	move.l	#loc_01CB82,0xC(a6)	| 01CB76
+	move.l	#Kojiro_JumpSlashChain,0xC(a6)	| 01CB76
 	bra.w	Kojiro_SwordWave	| 01CB7E
-loc_01CB82:
+| Kojiro_JumpSlashChain [I] goes on with Kojiro_FrameAndCollide; after Kojiro_JumpSlashAnim2 (code read 2026-12-22)
+Kojiro_JumpSlashChain:
 	move.l	#Kojiro_Think,(a6)	| 01CB82
 	bra.w	Kojiro_FrameAndCollide	| 01CB88
 | Kojiro_Jump [C] Kojiro: crouch (7), jump (8, $13 when level with a target), land (9), then +$0C. Executed in coverage/bot_area1_s3 (MAME trace)
@@ -12213,13 +12879,15 @@ Kojiro_Jump:
 	move.w	#0x7,0x74(a6)	| 01CB8C
 	move.b	#0x0,0xE5(a6)	| 01CB92
 	clr.b	0x79(a6)	| 01CB98
-	move.l	#loc_01CBA2,(a6)	| 01CB9C
-loc_01CBA2:
+	move.l	#Kojiro_JumpAnim,(a6)	| 01CB9C
+| Kojiro_JumpAnim [I] until its animation ends; sub-action $8; after Kojiro_Jump (code read 2026-12-22)
+Kojiro_JumpAnim:
 	tst.b	0x79(a6)	| 01CBA2
 	bpl.w	Kojiro_FrameAndCollide	| 01CBA6
 	move.w	#0x8,0x74(a6)	| 01CBAA
-	move.l	#loc_01CBB6,(a6)	| 01CBB0
-loc_01CBB6:
+	move.l	#Kojiro_JumpFall,(a6)	| 01CBB0
+| Kojiro_JumpFall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; aims at a player; moves with its speed; sub-action $9, $13; after Kojiro_JumpAnim (code read 2026-12-22)
+Kojiro_JumpFall:
 	move.l	0x5C(a6),d0	| 01CBB6
 	add.l	d0,0x50(a6)	| 01CBBA
 	move.l	0x60(a6),d0	| 01CBBE
@@ -12241,8 +12909,9 @@ loc_01CBF0:
 	jsr	(Obj_ApplyGravity).w	| 01CBF0
 	bne.w	Kojiro_FrameAndCollide	| 01CBF4
 	move.w	#0x9,0x74(a6)	| 01CBF8
-	move.l	#loc_01CC04,(a6)	| 01CBFE
-loc_01CC04:
+	move.l	#Kojiro_JumpAnim2,(a6)	| 01CBFE
+| Kojiro_JumpAnim2 [I] goes on with the saved routine; goes on with Kojiro_FrameAndCollide; until its animation ends; after Kojiro_JumpFall (code read 2026-12-22)
+Kojiro_JumpAnim2:
 	tst.b	0x79(a6)	| 01CC04
 	bpl.w	Kojiro_FrameAndCollide	| 01CC08
 	move.l	0xC(a6),(a6)	| 01CC0C
@@ -12252,13 +12921,15 @@ Kojiro_JumpAwayArc:
 	move.w	#0x7,0x74(a6)	| 01CC14
 	move.b	#0x0,0xE5(a6)	| 01CC1A
 	clr.b	0x79(a6)	| 01CC20
-	move.l	#loc_01CC2A,(a6)	| 01CC24
-loc_01CC2A:
+	move.l	#Kojiro_JumpAwayArcAnim,(a6)	| 01CC24
+| Kojiro_JumpAwayArcAnim [I] until its animation ends; sub-action $8; after Kojiro_JumpAwayArc (code read 2026-12-22)
+Kojiro_JumpAwayArcAnim:
 	tst.b	0x79(a6)	| 01CC2A
 	bpl.w	Kojiro_FrameAndCollide	| 01CC2E
 	move.w	#0x8,0x74(a6)	| 01CC32
-	move.l	#loc_01CC3E,(a6)	| 01CC38
-loc_01CC3E:
+	move.l	#Kojiro_JumpAwayArcFall,(a6)	| 01CC38
+| Kojiro_JumpAwayArcFall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; sub-action $9; after Kojiro_JumpAwayArcAnim (code read 2026-12-22)
+Kojiro_JumpAwayArcFall:
 	move.l	0x60(a6),d0	| 01CC3E
 	add.l	d0,0x54(a6)	| 01CC42
 	jsr	(Obj_ClampYToCamera).w	| 01CC46
@@ -12276,8 +12947,9 @@ loc_01CC62:
 	jsr	(Obj_ApplyGravity).w	| 01CC6A
 	bne.w	Kojiro_FrameNoCollide	| 01CC6E
 	move.w	#0x9,0x74(a6)	| 01CC72
-	move.l	#loc_01CC7E,(a6)	| 01CC78
-loc_01CC7E:
+	move.l	#Kojiro_JumpAwayArcAnim2,(a6)	| 01CC78
+| Kojiro_JumpAwayArcAnim2 [I] goes on with the saved routine; goes on with Kojiro_FrameNoCollide; until its animation ends; after Kojiro_JumpAwayArcFall (code read 2026-12-22)
+Kojiro_JumpAwayArcAnim2:
 	tst.b	0x79(a6)	| 01CC7E
 	bpl.w	Kojiro_FrameNoCollide	| 01CC82
 	move.l	0xC(a6),(a6)	| 01CC86
@@ -12290,8 +12962,9 @@ Kojiro_Guard:
 	clr.l	0x60(a6)	| 01CC9E
 loc_01CCA2:
 	clr.b	0x79(a6)	| 01CCA2
-	move.l	#loc_01CCAC,(a6)	| 01CCA6
-loc_01CCAC:
+	move.l	#Kojiro_GuardAnim,(a6)	| 01CCA6
+| Kojiro_GuardAnim [I] goes on with the saved routine; sets its speed; aims at a player; until its animation ends; moves with its speed; after Kojiro_Guard (code read 2026-12-22)
+Kojiro_GuardAnim:
 	move.l	0x5C(a6),d0	| 01CCAC
 	add.l	d0,0x50(a6)	| 01CCB0
 	move.l	0x60(a6),d0	| 01CCB4
@@ -12326,8 +12999,9 @@ Kojiro_Stance:
 	andi.w	#0x3F,d0	| 01CD26
 	add.w	d0,0xB2(a6)	| 01CD2A
 	clr.b	0x79(a6)	| 01CD2E
-	move.l	#loc_01CD38,(a6)	| 01CD32
-loc_01CD38:
+	move.l	#Kojiro_StanceWait,(a6)	| 01CD32
+| Kojiro_StanceWait [I] aims at a player; waits +$B2 frames; until its animation ends; after Kojiro_Stance (code read 2026-12-22)
+Kojiro_StanceWait:
 	jsr	(Obj_FaceTarget).w	| 01CD38
 	tst.b	0x79(a6)	| 01CD3C
 	bmi.b	loc_01CD4A	| 01CD40
@@ -12344,8 +13018,9 @@ Kojiro_SwordWave:
 	clr.b	0x79(a6)	| 01CD64
 	move.w	#0x1D,d0	| 01CD68
 	jsr	(Sound_PlayPanned).w	| 01CD6C
-	move.l	#loc_01CD76,(a6)	| 01CD70
-loc_01CD76:
+	move.l	#Kojiro_SwordWaveAnim,(a6)	| 01CD70
+| Kojiro_SwordWaveAnim [I] goes on with the saved routine; spawns KojiroWave_Start; sound $1AB6; until its animation ends; after Kojiro_SwordWave (code read 2026-12-22)
+Kojiro_SwordWaveAnim:
 	bclr.b	#0x3,0x79(a6)	| 01CD76
 	beq.b	loc_01CD96	| 01CD7C
 	move.w	#0x3000,d0	| 01CD7E
@@ -12407,8 +13082,9 @@ loc_01CE44:
 	add.w	d0,d0	| 01CE4A
 	add.w	d0,0x50(a6)	| 01CE4C
 	move.b	#0x10,0xE4(a6)	| 01CE50
-	move.l	#loc_01CE5C,(a6)	| 01CE56
-loc_01CE5C:
+	move.l	#KojiroWave_FrameAndCollide,(a6)	| 01CE56
+| KojiroWave_FrameAndCollide [I] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22)
+KojiroWave_FrameAndCollide:
 	move.w	0x5C(a6),d0	| 01CE5C
 	add.w	d0,0x50(a6)	| 01CE60
 	jsr	(Anim_SetAction).w	| 01CE64
@@ -12421,11 +13097,12 @@ loc_01CE5C:
 	jmp	(DrawList_Add).w	| 01CE84
 | KojiroWave_OnHit [C] Kojiro's sword wave when hit: shrinks away (if +$E8 bit 7) or vanishes. Executed in coverage/bot_area1_s3 (MAME trace)
 KojiroWave_OnHit:
-	move.l	#loc_01CE98,(a6)	| 01CE88
+	move.l	#KojiroWave_FrameNoCollide,(a6)	| 01CE88
 	tst.b	0xE8(a6)	| 01CE8E
-	bmi.b	loc_01CE98	| 01CE92
+	bmi.b	KojiroWave_FrameNoCollide	| 01CE92
 	jmp	(Task_Kill).w	| 01CE94
-loc_01CE98:
+| KojiroWave_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+KojiroWave_FrameNoCollide:
 	addq.b	#0x4,0x11(a6)	| 01CE98
 	addq.b	#0x4,0x13(a6)	| 01CE9C
 	bcc.b	loc_01CEA6	| 01CEA0
@@ -12444,8 +13121,9 @@ KojiroMount_Start:
 	move.b	#0x0,0x1E(a6)	| 01CECC
 	move.l	#Obj_Draw,0x38(a6)	| 01CED2
 	move.w	#0x20,0xA(a6)	| 01CEDA
-	move.l	#loc_01CEE6,(a6)	| 01CEE0
-loc_01CEE6:
+	move.l	#KojiroMount_StartMove,(a6)	| 01CEE0
+| KojiroMount_StartMove [I] moves; changes its size; after KojiroMount_Start (code read 2026-12-22)
+KojiroMount_StartMove:
 	movea.l	0x94(a6),a0	| 01CEE6
 	move.l	0x50(a0),0x50(a6)	| 01CEEA
 	move.l	0x54(a0),0x54(a6)	| 01CEF0
@@ -12454,13 +13132,15 @@ loc_01CEE6:
 	move.w	0x68(a0),0x68(a6)	| 01CF02
 	tst.b	0xBC(a0)	| 01CF08
 	beq.b	loc_01CF38	| 01CF0C
-	move.l	#loc_01CF14,(a6)	| 01CF0E
-loc_01CF14:
+	move.l	#KojiroMount_StartSetup,(a6)	| 01CF0E
+| KojiroMount_StartSetup [I] prepares the next state; after KojiroMount_StartMove (code read 2026-12-22)
+KojiroMount_StartSetup:
 	movea.l	0x94(a6),a0	| 01CF14
 	tst.b	0xBC(a0)	| 01CF18
 	bne.b	loc_01CF38	| 01CF1C
-	move.l	#loc_01CF24,(a6)	| 01CF1E
-loc_01CF24:
+	move.l	#KojiroMount_FrameNoCollide,(a6)	| 01CF1E
+| KojiroMount_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+KojiroMount_FrameNoCollide:
 	subq.w	#0x2,0x24(a6)	| 01CF24
 	subq.w	#0x2,0x50(a6)	| 01CF28
 	subi.w	#0x101,0x68(a6)	| 01CF2C
@@ -12473,8 +13153,9 @@ loc_01CF38:
 	move.l	a0,0x3C(a6)	| 01CF44
 	jsr	(Obj_UpdateScreenPos).w	| 01CF48
 	jmp	(DrawList_Add).w	| 01CF4C
+| KojiroMount_Palette [I] two palettes, then the end mark (code read 2026-12-22)
 | row [C]: longs (read in MAME by $0025D6)
-dat_01CF50:
+KojiroMount_Palette:
 	dc.l	0x004E2830,0x2C736FC8,0x51514595,0x79F90960
 	dc.l	0x6FB030DF,0x0559799C,0x1FFF5606,0x5C0C0000
 	dc.l	0x014E2830,0x2C736FC8,0x51514595,0x79F90960
@@ -12533,8 +13214,9 @@ GreyLionDog_NextState:
 	jsr	(Obj_NextState).w	| 01D0A0
 	movea.l	(a6),a0	| 01D0A4
 	jmp	(a0)	| 01D0A6
+| GreyLionDog_Script51Values [I] values read by GreyLionDog_Script51 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01D118)
-dat_01D0A8:
+GreyLionDog_Script51Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0x05,0x04,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03	| #02
@@ -12545,7 +13227,7 @@ dat_01D0A8:
 | GreyLionDog_Script51 [I] Obj_NextState script of entry 51 (code read)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 GreyLionDog_Script51:
-	dc.l	dat_01D0A8
+	dc.l	GreyLionDog_Script51Values
 | row [C]: longs (read in MAME by $004D52)
 tbl_01D11C:
 	dc.l	GreyLionDog_FirstState
@@ -12555,8 +13237,9 @@ tbl_01D11C:
 	dc.l	GreyLionDog_Pounce
 	dc.l	GreyLionDog_PounceB
 	dc.l	GreyLionDog_LeapToCentre
+| GreyLionDog_Script52Values [I] values read by GreyLionDog_Script52 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01D188)
-dat_01D138:
+GreyLionDog_Script52Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0x02,0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0x04,0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
@@ -12565,15 +13248,16 @@ dat_01D138:
 | GreyLionDog_Script52 [I] Obj_NextState script of entry 52 (code read)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 GreyLionDog_Script52:
-	dc.l	dat_01D138
+	dc.l	GreyLionDog_Script52Values
 tbl_01D18C:
 	dc.l	GreyLionDog_FirstState
 	dc.l	GreyLionDog_Watch
 	dc.l	GreyLionDog_Crouch
 	dc.l	GreyLionDog_Approach
 	dc.l	GreyLionDog_RunOff
+| GreyLionDog_Script53Values [I] values read by GreyLionDog_Script53 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01D1F0)
-dat_01D1A0:
+GreyLionDog_Script53Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0x02,0x03,0x04,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
@@ -12582,7 +13266,7 @@ dat_01D1A0:
 | GreyLionDog_Script53 [I] Obj_NextState script of entry 53 (code read)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 GreyLionDog_Script53:
-	dc.l	dat_01D1A0
+	dc.l	GreyLionDog_Script53Values
 | row [C]: longs (read in MAME by $004D52)
 tbl_01D1F4:
 	dc.l	GreyLionDog_FirstState
@@ -12601,7 +13285,8 @@ GreyLionDog_FrameEnd:
 	jsr	(Collide_AddToListB).w	| 01D222
 	jsr	(Collide_AddToListA).w	| 01D226
 	jmp	(DrawList_Add).w	| 01D22A
-loc_01D22E:
+| GreyLionDog_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+GreyLionDog_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 01D22E
 	jsr	(Obj_SetShrink).w	| 01D232
 	jsr	(Anim_FrameOfAction).w	| 01D236
@@ -12637,7 +13322,7 @@ GreyLionDog_OnHit:
 | GreyLionDog_OnHitTakeHit [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
 GreyLionDog_OnHitTakeHit:
 	tst.b	0xE8(a6)	| 01D29E
-	bpl.w	loc_01D80E	| 01D2A2
+	bpl.w	GreyLionDog_OnHitTakeHitResume	| 01D2A2
 	subq.w	#0x1,0x86(a6)	| 01D2A6
 	clr.w	0xB0(a6)	| 01D2AA
 	move.b	0xE8(a6),d0	| 01D2AE
@@ -12653,73 +13338,80 @@ loc_01D2C0:
 GreyLionDog_OnHitDispatch_1:
 	tst.l	0x24(a6)	| 01D2D4
 	beq.w	GreyLionDog_OnHitDispatch_3	| 01D2D8
-	lea.l	(dat_01D7DC,pc),a0	| 01D2DC
+	lea.l	(GreyLionDog_OnHitDispatch_1Table,pc),a0	| 01D2DC
 	nop	| 01D2E0
 	move.w	0xB0(a6),d0	| 01D2E2
 	add.w	d0,d0	| 01D2E6
 	add.w	d0,d0	| 01D2E8
 	movea.l	(a0,d0.w),a0	| 01D2EA
 	jmp	(a0)	| 01D2EE
-loc_01D2F0:
+| GreyLionDog_OnHitWaitAnim0ESetup [I] prepares the next state; branched to from GreyLionDog_OnHitWaitAnim0E (code read 2026-12-22)
+GreyLionDog_OnHitWaitAnim0ESetup:
 	move.w	0x20(a6),0xB0(a6)	| 01D2F0
-	move.l	#loc_01D2FC,(a6)	| 01D2F6
-loc_01D2FC:
+	move.l	#GreyLionDog_OnHitWaitAnim0EHitHold,(a6)	| 01D2F6
+| GreyLionDog_OnHitWaitAnim0EHitHold [I] waits until the attacker is done with its hit; after GreyLionDog_OnHitWaitAnim0ESetup (code read 2026-12-22)
+GreyLionDog_OnHitWaitAnim0EHitHold:
 	movea.l	0xA8(a6),a0	| 01D2FC
 	tst.b	0x7B(a0)	| 01D300
 	bpl.w	GreyLionDog_OnHitDispatch_2	| 01D304
 	move.w	0x20(a6),d0	| 01D308
 	ror.w	#0x8,d0	| 01D30C
 	move.w	d0,0x20(a6)	| 01D30E
-	bra.w	loc_01D22E	| 01D312
+	bra.w	GreyLionDog_FrameNoCollide	| 01D312
 | GreyLionDog_OnHitDispatch_2 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
 GreyLionDog_OnHitDispatch_2:
 	move.w	0xB0(a6),0x20(a6)	| 01D316
 	movea.l	0xA4(a6),a0	| 01D31C
 	jmp	(a0)	| 01D320
-loc_01D322:
+| GreyLionDog_OnHitDispatch_100Chain [I] starts another routine and gives it the one to run next; sub-action $D; entry of GreyLionDog_OnHitDispatch_1Table (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_100Chain:
 	move.w	#0xD,0x74(a6)	| 01D322
-	move.l	#loc_01D332,0xA4(a6)	| 01D328
-	bra.b	loc_01D2F0	| 01D330
-loc_01D332:
+	move.l	#GreyLionDog_OnHitDispatch_100SetSpeed,0xA4(a6)	| 01D328
+	bra.b	GreyLionDog_OnHitWaitAnim0ESetup	| 01D330
+| GreyLionDog_OnHitDispatch_100SetSpeed [I] sets its speed; after GreyLionDog_OnHitDispatch_100Chain (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_100SetSpeed:
 	move.l	#0x0,0x64(a6)	| 01D332
 	move.l	#0x8000,0x6A(a6)	| 01D33A
 	move.w	0x20(a6),0xB0(a6)	| 01D342
-	move.l	#loc_01D34E,(a6)	| 01D348
-loc_01D34E:
-	jsr	(sub_01D7D0,pc)	| 01D34E
+	move.l	#GreyLionDog_OnHitDispatch_100Fall,(a6)	| 01D348
+| GreyLionDog_OnHitDispatch_100Fall [I] moves up and down with gravity; sound $1A7E; reads or changes the hits left (+$86); sub-action $F; after GreyLionDog_OnHitDispatch_100SetSpeed (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_100Fall:
+	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D34E
 	nop	| 01D352
 	jsr	(Obj_ApplyGravity).w	| 01D354
-	bne.w	loc_01D22E	| 01D358
+	bne.w	GreyLionDog_FrameNoCollide	| 01D358
 	move.w	0xB0(a6),0x20(a6)	| 01D35C
 	tst.w	0x86(a6)	| 01D362
-	bne.w	loc_01D7F4	| 01D366
+	bne.w	GreyLionDog_OnHitWaitAnim0F_1Resume	| 01D366
 	clr.b	0x20(a6)	| 01D36A
 	move.w	#0x1A7E,d0	| 01D36E
 	jsr	(Sound_Queue).w	| 01D372
 	move.w	#0x19,0x72(a6)	| 01D376
 	move.w	#0xF,0x74(a6)	| 01D37C
 	andi.b	#0x7F,0x79(a6)	| 01D382
-	move.l	#loc_01D38E,(a6)	| 01D388
-loc_01D38E:
+	move.l	#GreyLionDog_OnHitDispatch_100Anim,(a6)	| 01D388
+| GreyLionDog_OnHitDispatch_100Anim [I] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitDispatch_100Fall (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_100Anim:
 	tst.b	0x79(a6)	| 01D38E
-	bpl.w	loc_01D22E	| 01D392
+	bpl.w	GreyLionDog_FrameNoCollide	| 01D392
 	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D396
 | GreyLionDog_OnHitWaitAnim0E [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
 GreyLionDog_OnHitWaitAnim0E:
 	move.w	#0xE,0x74(a6)	| 01D39A
-	move.l	#loc_01D3AC,0xA4(a6)	| 01D3A0
-	bra.w	loc_01D2F0	| 01D3A8
-loc_01D3AC:
+	move.l	#GreyLionDog_OnHitWaitAnim0ESetSpeed,0xA4(a6)	| 01D3A0
+	bra.w	GreyLionDog_OnHitWaitAnim0ESetup	| 01D3A8
+| GreyLionDog_OnHitWaitAnim0ESetSpeed [I] sets its speed; after GreyLionDog_OnHitWaitAnim0E (code read 2026-12-22)
+GreyLionDog_OnHitWaitAnim0ESetSpeed:
 	move.l	#0x0,0x64(a6)	| 01D3AC
 	move.l	#0x8000,0x6A(a6)	| 01D3B4
 	move.w	0x20(a6),0xB0(a6)	| 01D3BC
 	move.l	#GreyLionDog_OnHitFall,(a6)	| 01D3C2
 | GreyLionDog_OnHitFall [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
 GreyLionDog_OnHitFall:
-	jsr	(sub_01D7D0,pc)	| 01D3C8
+	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D3C8
 	nop	| 01D3CC
 	jsr	(Obj_ApplyGravity).w	| 01D3CE
-	bne.w	loc_01D22E	| 01D3D2
+	bne.w	GreyLionDog_FrameNoCollide	| 01D3D2
 	move.w	0xB0(a6),0x20(a6)	| 01D3D6
 	move.l	#0x80000,0x64(a6)	| 01D3DC
 	move.l	#0xFFFC8000,0x5C(a6)	| 01D3E4
@@ -12752,122 +13444,136 @@ GreyLionDog_OnHitMoveAnim02_1:
 | GreyLionDog_OnHitWaitAnim0F_1 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
 GreyLionDog_OnHitWaitAnim0F_1:
 	tst.w	0x86(a6)	| 01D44E
-	bne.w	loc_01D7F4	| 01D452
+	bne.w	GreyLionDog_OnHitWaitAnim0F_1Resume	| 01D452
 	clr.b	0x20(a6)	| 01D456
 	move.w	#0x1A7E,d0	| 01D45A
 	jsr	(Sound_Queue).w	| 01D45E
 	move.w	#0x19,0x72(a6)	| 01D462
 	move.w	#0xF,0x74(a6)	| 01D468
 	andi.b	#0x7F,0x79(a6)	| 01D46E
-	move.l	#loc_01D47A,(a6)	| 01D474
-loc_01D47A:
+	move.l	#GreyLionDog_OnHitWaitAnim0F_1Anim,(a6)	| 01D474
+| GreyLionDog_OnHitWaitAnim0F_1Anim [I] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitWaitAnim0F_1 (code read 2026-12-22)
+GreyLionDog_OnHitWaitAnim0F_1Anim:
 	tst.b	0x79(a6)	| 01D47A
-	bpl.w	loc_01D22E	| 01D47E
+	bpl.w	GreyLionDog_FrameNoCollide	| 01D47E
 	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D482
-loc_01D486:
+| GreyLionDog_OnHitDispatch_102Chain [I] starts another routine and gives it the one to run next; sub-action $D; entry of GreyLionDog_OnHitDispatch_1Table (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_102Chain:
 	move.w	#0xD,0x74(a6)	| 01D486
-	move.l	#loc_01D498,0xA4(a6)	| 01D48C
-	bra.w	loc_01D2F0	| 01D494
-loc_01D498:
+	move.l	#GreyLionDog_OnHitDispatch_102Chain2,0xA4(a6)	| 01D48C
+	bra.w	GreyLionDog_OnHitWaitAnim0ESetup	| 01D494
+| GreyLionDog_OnHitDispatch_102Chain2 [I] sets its speed; starts another routine and gives it the one to run next; after GreyLionDog_OnHitDispatch_102Chain (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_102Chain2:
 	move.l	#0x0,0x64(a6)	| 01D498
 	move.l	#0x8000,0x6A(a6)	| 01D4A0
 	move.l	#0x40000,0x5C(a6)	| 01D4A8
-	move.l	#loc_01D50A,0xA4(a6)	| 01D4B0
+	move.l	#GreyLionDog_OnHitDispatch_102SetSpeed,0xA4(a6)	| 01D4B0
 	btst.b	#0x3,0xB7(a6)	| 01D4B8
 	beq.w	loc_01D4CE	| 01D4BE
 	neg.l	0x5C(a6)	| 01D4C2
-	move.l	#loc_01D51A,0xA4(a6)	| 01D4C6
+	move.l	#GreyLionDog_OnHitDispatch_102Hit,0xA4(a6)	| 01D4C6
 loc_01D4CE:
 	move.w	0x20(a6),0xB0(a6)	| 01D4CE
-	move.l	#loc_01D4DA,(a6)	| 01D4D4
-loc_01D4DA:
-	jsr	(sub_01D7D0,pc)	| 01D4DA
+	move.l	#GreyLionDog_OnHitDispatch_102Fall,(a6)	| 01D4D4
+| GreyLionDog_OnHitDispatch_102Fall [I] moves up and down with gravity; sets its speed; moves with its speed; after GreyLionDog_OnHitDispatch_102Chain2 (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_102Fall:
+	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D4DA
 	nop	| 01D4DE
 	move.l	0x5C(a6),d0	| 01D4E0
 	add.l	d0,0x50(a6)	| 01D4E4
 	jsr	(Obj_ApplyGravity).w	| 01D4E8
-	bne.w	loc_01D22E	| 01D4EC
-	move.l	#loc_01D4F6,(a6)	| 01D4F0
-loc_01D4F6:
-	jsr	(sub_01D7D0,pc)	| 01D4F6
+	bne.w	GreyLionDog_FrameNoCollide	| 01D4EC
+	move.l	#GreyLionDog_OnHitDispatch_102Move,(a6)	| 01D4F0
+| GreyLionDog_OnHitDispatch_102Move [I] sets its speed; moves with its speed; after GreyLionDog_OnHitDispatch_102Fall (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_102Move:
+	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D4F6
 	nop	| 01D4FA
 	move.l	0x5C(a6),d0	| 01D4FC
 	add.l	d0,0x50(a6)	| 01D500
 	movea.l	0xA4(a6),a0	| 01D504
 	jmp	(a0)	| 01D508
-loc_01D50A:
+| GreyLionDog_OnHitDispatch_102SetSpeed [I] sets its speed; after GreyLionDog_OnHitDispatch_102Chain2 (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_102SetSpeed:
 	subi.l	#0x2000,0x5C(a6)	| 01D50A
-	bne.w	loc_01D22E	| 01D512
+	bne.w	GreyLionDog_FrameNoCollide	| 01D512
 	bra.w	loc_01D52A	| 01D516
-loc_01D51A:
+| GreyLionDog_OnHitDispatch_102Hit [I] sets its speed; sound $1A7E; reads or changes the hits left (+$86); sub-action $F; after GreyLionDog_OnHitDispatch_102Chain2 (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_102Hit:
 	addi.l	#0x2000,0x5C(a6)	| 01D51A
-	bne.w	loc_01D22E	| 01D522
+	bne.w	GreyLionDog_FrameNoCollide	| 01D522
 	bra.w	loc_01D52A	| 01D526
 loc_01D52A:
 	move.w	0xB0(a6),0x20(a6)	| 01D52A
 	tst.w	0x86(a6)	| 01D530
-	bne.w	loc_01D7F4	| 01D534
+	bne.w	GreyLionDog_OnHitWaitAnim0F_1Resume	| 01D534
 	clr.b	0x20(a6)	| 01D538
 	move.w	#0x1A7E,d0	| 01D53C
 	jsr	(Sound_Queue).w	| 01D540
 	move.w	#0x19,0x72(a6)	| 01D544
 	move.w	#0xF,0x74(a6)	| 01D54A
 	andi.b	#0x7F,0x79(a6)	| 01D550
-	move.l	#loc_01D55C,(a6)	| 01D556
-loc_01D55C:
+	move.l	#GreyLionDog_OnHitDispatch_102Anim,(a6)	| 01D556
+| GreyLionDog_OnHitDispatch_102Anim [I] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitDispatch_102Hit (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_102Anim:
 	tst.b	0x79(a6)	| 01D55C
-	bpl.w	loc_01D22E	| 01D560
+	bpl.w	GreyLionDog_FrameNoCollide	| 01D560
 	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D564
 | GreyLionDog_OnHitDispatch_3 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
 GreyLionDog_OnHitDispatch_3:
-	lea.l	(dat_01D7E8,pc),a0	| 01D568
+	lea.l	(GreyLionDog_OnHitDispatch_3Table,pc),a0	| 01D568
 	nop	| 01D56C
 	move.w	0xB0(a6),d0	| 01D56E
 	add.w	d0,d0	| 01D572
 	add.w	d0,d0	| 01D574
 	movea.l	(a0,d0.w),a0	| 01D576
 	jmp	(a0)	| 01D57A
-loc_01D57C:
+| GreyLionDog_OnHitDispatch_300Chain [I] starts another routine and gives it the one to run next; sub-action $9; entry of GreyLionDog_OnHitDispatch_3Table (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_300Chain:
 	move.w	#0x9,0x74(a6)	| 01D57C
-	move.l	#loc_01D58E,0xA4(a6)	| 01D582
-	bra.w	loc_01D2F0	| 01D58A
-loc_01D58E:
+	move.l	#GreyLionDog_OnHitDispatch_300Setup,0xA4(a6)	| 01D582
+	bra.w	GreyLionDog_OnHitWaitAnim0ESetup	| 01D58A
+| GreyLionDog_OnHitDispatch_300Setup [I] prepares the next state; after GreyLionDog_OnHitDispatch_300Chain (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_300Setup:
 	move.w	0x20(a6),0xB2(a6)	| 01D58E
 	move.w	#0x10,0xB0(a6)	| 01D594
-	move.l	#loc_01D5A0,(a6)	| 01D59A
-loc_01D5A0:
-	jsr	(sub_01D7D0,pc)	| 01D5A0
+	move.l	#GreyLionDog_OnHitDispatch_300Wait,(a6)	| 01D59A
+| GreyLionDog_OnHitDispatch_300Wait [I] sound $1A7E; waits +$B0 frames; reads or changes the hits left (+$86); sub-action $F; after GreyLionDog_OnHitDispatch_300Setup (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_300Wait:
+	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D5A0
 	nop	| 01D5A4
 	subq.w	#0x1,0xB0(a6)	| 01D5A6
-	bpl.w	loc_01D22E	| 01D5AA
+	bpl.w	GreyLionDog_FrameNoCollide	| 01D5AA
 	move.w	0xB2(a6),0x20(a6)	| 01D5AE
 	tst.w	0x86(a6)	| 01D5B4
-	bne.w	loc_01D7F4	| 01D5B8
+	bne.w	GreyLionDog_OnHitWaitAnim0F_1Resume	| 01D5B8
 	clr.b	0x20(a6)	| 01D5BC
 	move.w	#0x1A7E,d0	| 01D5C0
 	jsr	(Sound_Queue).w	| 01D5C4
 	move.w	#0x19,0x72(a6)	| 01D5C8
 	move.w	#0xF,0x74(a6)	| 01D5CE
 	andi.b	#0x7F,0x79(a6)	| 01D5D4
-	move.l	#loc_01D5E0,(a6)	| 01D5DA
-loc_01D5E0:
+	move.l	#GreyLionDog_OnHitDispatch_300Anim,(a6)	| 01D5DA
+| GreyLionDog_OnHitDispatch_300Anim [I] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitDispatch_300Wait (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_300Anim:
 	tst.b	0x79(a6)	| 01D5E0
-	bpl.w	loc_01D22E	| 01D5E4
+	bpl.w	GreyLionDog_FrameNoCollide	| 01D5E4
 	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D5E8
 | GreyLionDog_OnHitWaitAnim0A [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
 GreyLionDog_OnHitWaitAnim0A:
 	move.w	#0xA,0x74(a6)	| 01D5EC
-	move.l	#loc_01D5FE,0xA4(a6)	| 01D5F2
-	bra.w	loc_01D2F0	| 01D5FA
-loc_01D5FE:
+	move.l	#GreyLionDog_OnHitWaitAnim0ASetup,0xA4(a6)	| 01D5F2
+	bra.w	GreyLionDog_OnHitWaitAnim0ESetup	| 01D5FA
+| GreyLionDog_OnHitWaitAnim0ASetup [I] prepares the next state; after GreyLionDog_OnHitWaitAnim0A (code read 2026-12-22)
+GreyLionDog_OnHitWaitAnim0ASetup:
 	move.w	0x20(a6),0xB2(a6)	| 01D5FE
 	move.w	#0x10,0xB0(a6)	| 01D604
-	move.l	#loc_01D610,(a6)	| 01D60A
-loc_01D610:
-	jsr	(sub_01D7D0,pc)	| 01D610
+	move.l	#GreyLionDog_OnHitWaitAnim0AWait,(a6)	| 01D60A
+| GreyLionDog_OnHitWaitAnim0AWait [I] sets its speed; waits +$B0 frames; after GreyLionDog_OnHitWaitAnim0ASetup (code read 2026-12-22)
+GreyLionDog_OnHitWaitAnim0AWait:
+	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D610
 	nop	| 01D614
 	subq.w	#0x1,0xB0(a6)	| 01D616
-	bpl.w	loc_01D22E	| 01D61A
+	bpl.w	GreyLionDog_FrameNoCollide	| 01D61A
 	move.w	0xB2(a6),0x20(a6)	| 01D61E
 	move.l	#0x80000,0x64(a6)	| 01D624
 	move.l	#0xFFFC8000,0x5C(a6)	| 01D62C
@@ -12900,117 +13606,132 @@ GreyLionDog_OnHitMoveAnim02_2:
 | GreyLionDog_OnHitWaitAnim0F_2 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
 GreyLionDog_OnHitWaitAnim0F_2:
 	tst.w	0x86(a6)	| 01D696
-	bne.w	loc_01D7F4	| 01D69A
+	bne.w	GreyLionDog_OnHitWaitAnim0F_1Resume	| 01D69A
 	clr.b	0x20(a6)	| 01D69E
 	move.w	#0x1A7E,d0	| 01D6A2
 	jsr	(Sound_Queue).w	| 01D6A6
 	move.w	#0x19,0x72(a6)	| 01D6AA
 	move.w	#0xF,0x74(a6)	| 01D6B0
 	andi.b	#0x7F,0x79(a6)	| 01D6B6
-	move.l	#loc_01D6C2,(a6)	| 01D6BC
-loc_01D6C2:
+	move.l	#GreyLionDog_OnHitWaitAnim0F_2Anim,(a6)	| 01D6BC
+| GreyLionDog_OnHitWaitAnim0F_2Anim [I] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitWaitAnim0F_2 (code read 2026-12-22)
+GreyLionDog_OnHitWaitAnim0F_2Anim:
 	tst.b	0x79(a6)	| 01D6C2
-	bpl.w	loc_01D22E	| 01D6C6
+	bpl.w	GreyLionDog_FrameNoCollide	| 01D6C6
 	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D6CA
-loc_01D6CE:
+| GreyLionDog_OnHitDispatch_302Chain [I] starts another routine and gives it the one to run next; sub-action $9; entry of GreyLionDog_OnHitDispatch_3Table (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_302Chain:
 	move.w	#0x9,0x74(a6)	| 01D6CE
-	move.l	#loc_01D6E0,0xA4(a6)	| 01D6D4
-	bra.w	loc_01D2F0	| 01D6DC
-loc_01D6E0:
+	move.l	#GreyLionDog_OnHitDispatch_302Chain2,0xA4(a6)	| 01D6D4
+	bra.w	GreyLionDog_OnHitWaitAnim0ESetup	| 01D6DC
+| GreyLionDog_OnHitDispatch_302Chain2 [I] sets its speed; starts another routine and gives it the one to run next; after GreyLionDog_OnHitDispatch_302Chain (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_302Chain2:
 	move.l	#0x60000,0x5C(a6)	| 01D6E0
-	move.l	#loc_01D736,0xA4(a6)	| 01D6E8
+	move.l	#GreyLionDog_OnHitDispatch_302SetSpeed,0xA4(a6)	| 01D6E8
 	btst.b	#0x3,0xB7(a6)	| 01D6F0
 	beq.w	loc_01D706	| 01D6F6
 	neg.l	0x5C(a6)	| 01D6FA
-	move.l	#loc_01D746,0xA4(a6)	| 01D6FE
+	move.l	#GreyLionDog_OnHitDispatch_302Hit,0xA4(a6)	| 01D6FE
 loc_01D706:
 	move.w	0x20(a6),0xB2(a6)	| 01D706
-	move.l	#loc_01D712,(a6)	| 01D70C
-loc_01D712:
+	move.l	#GreyLionDog_OnHitDispatch_302Move,(a6)	| 01D70C
+| GreyLionDog_OnHitDispatch_302Move [I] sets its speed; tests where it is on the screen; moves with its speed; after GreyLionDog_OnHitDispatch_302Chain2 (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_302Move:
 	move.l	0x5C(a6),d0	| 01D712
 	add.l	d0,0x50(a6)	| 01D716
 	jsr	(Obj_ScreenColumn).w	| 01D71A
 	tst.w	d0	| 01D71E
-	beq.w	loc_01D72A	| 01D720
-	move.l	#loc_01D72A,(a6)	| 01D724
-loc_01D72A:
-	jsr	(sub_01D7D0,pc)	| 01D72A
+	beq.w	GreyLionDog_OnHitResumeA4	| 01D720
+	move.l	#GreyLionDog_OnHitResumeA4,(a6)	| 01D724
+| GreyLionDog_OnHitResumeA4 [I] restores the palette, goes on with the routine kept in +$A4 (code read 2026-12-22)
+GreyLionDog_OnHitResumeA4:
+	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D72A
 	nop	| 01D72E
 	movea.l	0xA4(a6),a0	| 01D730
 	jmp	(a0)	| 01D734
-loc_01D736:
+| GreyLionDog_OnHitDispatch_302SetSpeed [I] sets its speed; after GreyLionDog_OnHitDispatch_302Chain2 (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_302SetSpeed:
 	subi.l	#0x4000,0x5C(a6)	| 01D736
-	bne.w	loc_01D22E	| 01D73E
+	bne.w	GreyLionDog_FrameNoCollide	| 01D73E
 	bra.w	loc_01D756	| 01D742
-loc_01D746:
+| GreyLionDog_OnHitDispatch_302Hit [I] sets its speed; sound $1A7E; reads or changes the hits left (+$86); sub-action $F; after GreyLionDog_OnHitDispatch_302Chain2 (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_302Hit:
 	addi.l	#0x4000,0x5C(a6)	| 01D746
-	bne.w	loc_01D22E	| 01D74E
+	bne.w	GreyLionDog_FrameNoCollide	| 01D74E
 	bra.w	loc_01D756	| 01D752
 loc_01D756:
 	move.w	0xB2(a6),0x20(a6)	| 01D756
 	tst.w	0x86(a6)	| 01D75C
-	bne.w	loc_01D7F4	| 01D760
+	bne.w	GreyLionDog_OnHitWaitAnim0F_1Resume	| 01D760
 	clr.b	0x20(a6)	| 01D764
 	move.w	#0x1A7E,d0	| 01D768
 	jsr	(Sound_Queue).w	| 01D76C
 	move.w	#0x19,0x72(a6)	| 01D770
 	move.w	#0xF,0x74(a6)	| 01D776
 	andi.b	#0x7F,0x79(a6)	| 01D77C
-	move.l	#loc_01D788,(a6)	| 01D782
-loc_01D788:
+	move.l	#GreyLionDog_OnHitDispatch_302Anim,(a6)	| 01D782
+| GreyLionDog_OnHitDispatch_302Anim [I] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitDispatch_302Hit (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_302Anim:
 	tst.b	0x79(a6)	| 01D788
-	bpl.w	loc_01D22E	| 01D78C
+	bpl.w	GreyLionDog_FrameNoCollide	| 01D78C
 	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D790
 | GreyLionDog_OnHitWaitAnim0B [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
 GreyLionDog_OnHitWaitAnim0B:
 	move.w	#0x1D,0x72(a6)	| 01D794
 	move.w	#0xB,0x74(a6)	| 01D79A
 	move.w	#0x2D,0xB0(a6)	| 01D7A0
-	move.l	#loc_01D7AC,(a6)	| 01D7A6
-loc_01D7AC:
+	move.l	#GreyLionDog_OnHitWaitAnim0BWait,(a6)	| 01D7A6
+| GreyLionDog_OnHitWaitAnim0BWait [I] waits +$B0 frames; after GreyLionDog_OnHitWaitAnim0B (code read 2026-12-22)
+GreyLionDog_OnHitWaitAnim0BWait:
 	subq.w	#0x1,0xB0(a6)	| 01D7AC
-	bpl.w	loc_01D22E	| 01D7B0
+	bpl.w	GreyLionDog_FrameNoCollide	| 01D7B0
 	move.l	#GreyLionDog_OnHitEnd,(a6)	| 01D7B4
 | GreyLionDog_OnHitEnd [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
 GreyLionDog_OnHitEnd:
 	subq.b	#0x4,0x68(a6)	| 01D7BA
 	subq.b	#0x4,0x69(a6)	| 01D7BE
-	bcc.w	loc_01D22E	| 01D7C2
+	bcc.w	GreyLionDog_FrameNoCollide	| 01D7C2
 	jsr	(Obj_ReleaseScrollLock).w	| 01D7C6
 	jmp	(Task_Kill).l	| 01D7CA
-sub_01D7D0:
+| GreyLionDog_SwapPaletteBytes [I] swaps the two palette bytes of +$20 (code read 2026-12-22)
+GreyLionDog_SwapPaletteBytes:
 	move.w	0x20(a6),d0	| 01D7D0
 	ror.w	#0x8,d0	| 01D7D4
 	move.w	d0,0x20(a6)	| 01D7D6
 	rts	| 01D7DA
-dat_01D7DC:
-	dc.l	loc_01D322
+| GreyLionDog_OnHitDispatch_1Table [I] pointer table read by GreyLionDog_OnHitDispatch_1 (code read 2026-12-22)
+GreyLionDog_OnHitDispatch_1Table:
+	dc.l	GreyLionDog_OnHitDispatch_100Chain
 	dc.l	GreyLionDog_OnHitWaitAnim0E
-	dc.l	loc_01D486
+	dc.l	GreyLionDog_OnHitDispatch_102Chain
+| GreyLionDog_OnHitDispatch_3Table [I] pointer table read by GreyLionDog_OnHitDispatch_3 (code read 2026-12-22)
 | row [C]: longs (read in MAME by $01D576)
-dat_01D7E8:
-	dc.l	loc_01D57C
+GreyLionDog_OnHitDispatch_3Table:
+	dc.l	GreyLionDog_OnHitDispatch_300Chain
 	dc.l	GreyLionDog_OnHitWaitAnim0A
-	dc.l	loc_01D6CE
-loc_01D7F4:
+	dc.l	GreyLionDog_OnHitDispatch_302Chain
+| GreyLionDog_OnHitWaitAnim0F_1Resume [I] goes on with the saved routine; goes on with GreyLionDog_FrameEnd; sets or uses its hit routine; branched to from GreyLionDog_OnHitWaitAnim0F_1 (code read 2026-12-22)
+GreyLionDog_OnHitWaitAnim0F_1Resume:
 	clr.b	0xE8(a6)	| 01D7F4
 	move.l	#GreyLionDog_OnHit,0xEA(a6)	| 01D7F8
 	move.b	#0xF,0xF9(a6)	| 01D800
 	move.l	0xC(a6),(a6)	| 01D806
 	bra.w	GreyLionDog_FrameEnd	| 01D80A
-loc_01D80E:
+| GreyLionDog_OnHitTakeHitResume [I] goes on with the saved routine; goes on with GreyLionDog_FrameEnd; sets or uses its hit routine; branched to from GreyLionDog_OnHitTakeHit (code read 2026-12-22)
+GreyLionDog_OnHitTakeHitResume:
 	clr.b	0xE8(a6)	| 01D80E
 	move.l	0xEA(a6),(a6)	| 01D812
 	move.l	#GreyLionDog_OnHit,0xEA(a6)	| 01D816
 	bra.w	GreyLionDog_FrameEnd	| 01D81E
-loc_01D822:
+| GreyLionDog_FireballEnd2 [I] goes on with the saved routine; ends the object; sets or uses its hit routine; after GreyLionDog_Fireball (code read 2026-12-22)
+GreyLionDog_FireballEnd2:
 	btst.b	#0x5,0xE8(a6)	| 01D822
 	beq.w	loc_01D830	| 01D828
 	jmp	(Task_Kill).w	| 01D82C
 loc_01D830:
 	clr.b	0xE8(a6)	| 01D830
 	move.l	0xEA(a6),(a6)	| 01D834
-	move.l	#loc_01D822,0xEA(a6)	| 01D838
+	move.l	#GreyLionDog_FireballEnd2,0xEA(a6)	| 01D838
 	movea.l	(a6),a0	| 01D840
 	jmp	(a0)	| 01D842
 | GreyLionDog_FirstState [C] first state of entries 51-53 [ran in MAME: coverage or forced runs, checked 2026-12-22]
@@ -13077,12 +13798,14 @@ loc_01D920:
 | GreyLionDog_Pounce [C] sub-action 3 then 4: leaps at player 1 at 2 px per frame (MAME snapshot 2026-12-22: the dog in mid-leap)
 GreyLionDog_Pounce:
 	move.w	#0x2,0xB0(a6)	| 01D928
-loc_01D92E:
+| GreyLionDog_PounceAct3 [I] sub-action $3; after GreyLionDog_Pounce (code read 2026-12-22)
+GreyLionDog_PounceAct3:
 	move.w	#0x3,0x74(a6)	| 01D92E
 	andi.b	#0x7F,0x79(a6)	| 01D934
 	jsr	(Obj_DepthScale).w	| 01D93A
-	move.l	#loc_01D944,(a6)	| 01D93E
-loc_01D944:
+	move.l	#GreyLionDog_PounceAct3Anim,(a6)	| 01D93E
+| GreyLionDog_PounceAct3Anim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $4; after GreyLionDog_PounceAct3 (code read 2026-12-22)
+GreyLionDog_PounceAct3Anim:
 	tst.b	0x79(a6)	| 01D944
 	bpl.w	GreyLionDog_FrameEnd	| 01D948
 	move.w	#0x4,0x74(a6)	| 01D94C
@@ -13096,8 +13819,9 @@ loc_01D944:
 	move.l	d1,0x60(a6)	| 01D978
 	clr.b	0xB7(a6)	| 01D97C
 	jsr	(Obj_FaceMoveDirection).w	| 01D980
-	move.l	#loc_01D98A,(a6)	| 01D984
-loc_01D98A:
+	move.l	#GreyLionDog_PounceAct3Fall,(a6)	| 01D984
+| GreyLionDog_PounceAct3Fall [I] moves up and down with gravity; goes on with the saved routine; sets its speed; aims at a player; waits +$B0 frames; moves with its speed; sub-action $2; after GreyLionDog_PounceAct3Anim (code read 2026-12-22)
+GreyLionDog_PounceAct3Fall:
 	move.l	0x5C(a6),d0	| 01D98A
 	move.l	0x60(a6),d1	| 01D98E
 	add.l	d0,0x50(a6)	| 01D992
@@ -13115,7 +13839,7 @@ loc_01D98A:
 	bcs.w	loc_01D9E0	| 01D9CA
 	subq.w	#0x1,0xB0(a6)	| 01D9CE
 	bmi.w	loc_01D9E0	| 01D9D2
-	move.l	#loc_01D92E,(a6)	| 01D9D6
+	move.l	#GreyLionDog_PounceAct3,(a6)	| 01D9D6
 	bra.w	GreyLionDog_FrameEnd	| 01D9DC
 loc_01D9E0:
 	move.b	#0x0,0xF9(a6)	| 01D9E0
@@ -13133,8 +13857,9 @@ GreyLionDog_PounceBWaitAnim04:
 	bpl.w	GreyLionDog_FrameEnd	| 01DA08
 	move.w	#0x4,0x74(a6)	| 01DA0C
 	move.l	#0x80000,0x64(a6)	| 01DA12
-	move.l	#loc_01DA20,(a6)	| 01DA1A
-loc_01DA20:
+	move.l	#GreyLionDog_PounceBWaitAnim04Fall,(a6)	| 01DA1A
+| GreyLionDog_PounceBWaitAnim04Fall [I] moves up and down with gravity; goes on with the saved routine; sets its speed; sub-action $2; after GreyLionDog_PounceBWaitAnim04 (code read 2026-12-22)
+GreyLionDog_PounceBWaitAnim04Fall:
 	move.l	0x64(a6),d0	| 01DA20
 	subi.l	#0x8000,0x64(a6)	| 01DA24
 	add.l	d0,0x24(a6)	| 01DA2C
@@ -13152,8 +13877,9 @@ GreyLionDog_Crouch:
 	jsr	(Obj_AimAtP1).w	| 01DA5E
 	move.l	a4,0x90(a6)	| 01DA62
 	jsr	(Obj_FaceTarget).w	| 01DA66
-	move.l	#loc_01DA70,(a6)	| 01DA6A
-loc_01DA70:
+	move.l	#GreyLionDog_CrouchAnim,(a6)	| 01DA6A
+| GreyLionDog_CrouchAnim [I] goes on with the saved routine; goes on with GreyLionDog_FrameEnd; until its animation ends; after GreyLionDog_Crouch (code read 2026-12-22)
+GreyLionDog_CrouchAnim:
 	tst.b	0x79(a6)	| 01DA70
 	bpl.w	GreyLionDog_FrameEnd	| 01DA74
 	jsr	(GreyLionDog_PickByDistance,pc)	| 01DA78
@@ -13181,7 +13907,7 @@ GreyLionDog_BreathSpawnAnim08:
 	nop	| 01DABA
 	move.w	#0x3000,d0	| 01DABC
 	jsr	(Task_Spawn).l	| 01DAC0
-	lea.l	(dat_01DE62,pc),a0	| 01DAC6
+	lea.l	(GreyLionDog_BreathSpawnAnim08Table,pc),a0	| 01DAC6
 	nop	| 01DACA
 	move.w	#0x0,d0	| 01DACC
 	jsr	(Obj_SetFromTable).l	| 01DAD0
@@ -13196,7 +13922,7 @@ GreyLionDog_BreathSpawnAnim08:
 GreyLionDog_Fireball:
 	move.w	#0x57,d0	| 01DAFC
 	jsr	(Sound_PlayPanned).w	| 01DB00
-	move.l	#loc_01D822,0xEA(a6)	| 01DB04
+	move.l	#GreyLionDog_FireballEnd2,0xEA(a6)	| 01DB04
 	move.b	#0x1,0xE5(a6)	| 01DB0C
 	move.b	#0x1,0xE6(a6)	| 01DB12
 	move.b	#0x2,0x1E(a6)	| 01DB18
@@ -13285,7 +14011,7 @@ GreyLionDog_Approach:
 | GreyLionDog_ApproachAim [C] state reached from GreyLionDog_Approach; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
 GreyLionDog_ApproachAim:
 	subq.w	#0x1,0xB0(a6)	| 01DC6A
-	bmi.w	loc_01DCCA	| 01DC6E
+	bmi.w	GreyLionDog_ApproachAimResume	| 01DC6E
 	jsr	(Obj_AimAtP1).l	| 01DC72
 	move.w	0x54(a6),d0	| 01DC78
 	sub.w	0x54(a4),d0	| 01DC7C
@@ -13293,7 +14019,7 @@ GreyLionDog_ApproachAim:
 	cmpi.w	#0x10,d0	| 01DC86
 	bhi.w	GreyLionDog_ApproachMove	| 01DC8A
 	cmpi.w	#0x3C,0xAE(a6)	| 01DC8E
-	bcs.w	loc_01DCCA	| 01DC94
+	bcs.w	GreyLionDog_ApproachAimResume	| 01DC94
 | GreyLionDog_ApproachMove [C] state reached from GreyLionDog_Approach; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
 GreyLionDog_ApproachMove:
 	move.l	a4,0x90(a6)	| 01DC98
@@ -13307,7 +14033,8 @@ GreyLionDog_ApproachMove:
 	jsr	(Obj_DepthScale).w	| 01DCBE
 	jsr	(Obj_ClampYToCamera).w	| 01DCC2
 	bra.w	GreyLionDog_FrameEnd	| 01DCC6
-loc_01DCCA:
+| GreyLionDog_ApproachAimResume [I] goes on with the saved routine; goes on with GreyLionDog_FrameEnd; branched to from GreyLionDog_ApproachAim (code read 2026-12-22)
+GreyLionDog_ApproachAimResume:
 	move.b	#0x0,0xF9(a6)	| 01DCCA
 	move.l	0xC(a6),(a6)	| 01DCD0
 	bra.w	GreyLionDog_FrameEnd	| 01DCD4
@@ -13321,8 +14048,9 @@ GreyLionDog_RunOff:
 	move.l	d0,0x5C(a6)	| 01DCF6
 	move.l	d1,0x60(a6)	| 01DCFA
 	jsr	(Obj_FaceMoveDirection).w	| 01DCFE
-	move.l	#loc_01DD08,(a6)	| 01DD02
-loc_01DD08:
+	move.l	#GreyLionDog_RunOffSetSpeed,(a6)	| 01DD02
+| GreyLionDog_RunOffSetSpeed [I] sets its speed; after GreyLionDog_RunOff (code read 2026-12-22)
+GreyLionDog_RunOffSetSpeed:
 	jsr	(Obj_ClampYToCamera).w	| 01DD08
 	tst.w	d0	| 01DD0C
 	beq.w	GreyLionDog_RunOffEnd	| 01DD0E
@@ -13370,8 +14098,9 @@ GreyLionDog_UnusedPace:
 	bpl.w	loc_01DDA8	| 01DDA0
 	neg.l	0x5C(a6)	| 01DDA4
 loc_01DDA8:
-	move.l	#loc_01DDAE,(a6)	| 01DDA8
-loc_01DDAE:
+	move.l	#GreyLionDog_UnusedPaceWait,(a6)	| 01DDA8
+| GreyLionDog_UnusedPaceWait [I] goes on with the saved routine; sets its speed; aims at a player; waits +$B0 frames; moves with its speed; after GreyLionDog_UnusedPace (code read 2026-12-22)
+GreyLionDog_UnusedPaceWait:
 	move.w	0x14(a6),d0	| 01DDAE
 	moveq	#0x30,d1	| 01DDB2
 	move.w	#0xE0,d2	| 01DDB4
@@ -13421,17 +14150,20 @@ Unused_ScreenColumnFlags:
 	cmpi.w	#0x2,d1	| 01DE38
 	beq.w	loc_01DE60	| 01DE3C
 	ori.b	#0x2,0xB7(a6)	| 01DE40
-	move.l	#loc_01DE4E,0xA4(a6)	| 01DE46
-loc_01DE4E:
+	move.l	#GreyLionDog_ScreenColumnFlagsColumnTest,0xA4(a6)	| 01DE46
+| GreyLionDog_ScreenColumnFlagsColumnTest [I] tests where it is on the screen; after Unused_ScreenColumnFlags (code read 2026-12-22)
+GreyLionDog_ScreenColumnFlagsColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 01DE4E
 	cmpi.w	#0x2,d1	| 01DE52
 	bne.w	loc_01DE60	| 01DE56
 	ori.b	#0x1,0xB7(a6)	| 01DE5A
 loc_01DE60:
 	rts	| 01DE60
-dat_01DE62:
-	dc.l	dat_01DE66
-dat_01DE66:
+| GreyLionDog_BreathSpawnAnim08Table [I] pointer table read by GreyLionDog_BreathSpawnAnim08 (code read 2026-12-22)
+GreyLionDog_BreathSpawnAnim08Table:
+	dc.l	GreyLionDog_BreathSpawnAnim08Values
+| GreyLionDog_BreathSpawnAnim08Values [I] values read by GreyLionDog_BreathSpawnAnim08Table (code read 2026-12-22)
+GreyLionDog_BreathSpawnAnim08Values:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0C,0x00,0x00,0x00,0x00,0xFF,0xFF
 | Dragon_SetDefaults [C] Area 4 dragon boss (code $19): +$72 = $19, hit routine +$EA = Dragon_OnHit, state script runner +$0C = Dragon_NextState, drawn by Obj_Draw, then Dragon_Start (MAME object dump, 2026-12-15)
 Dragon_SetDefaults:
@@ -13466,76 +14198,88 @@ Dragon_PickScript:
 	jmp	(Dragon_NextState,pc)	| 01DEE8
 | Dragon_ScriptTable [I] Dragon: 9 Obj_NextState scripts by +$B6+1; their routine lists hold Dragon_Claw, Dragon_Rush, Dragon_Walk, Dragon_Leap, Dragon_FireBreath, Dragon_Idle
 Dragon_ScriptTable:
-	dc.l	dat_01E098
-	dc.l	dat_01DF60
-	dc.l	dat_01DFCC
-	dc.l	dat_01DFCC
-	dc.l	dat_01E038
-	dc.l	dat_01E068
-	dc.l	dat_01E098
-	dc.l	dat_01DF60
-	dc.l	dat_01DFCC
-dat_01DF10:
-	dc.l	loc_030200+1
+	dc.l	Dragon_ScriptTableTable5
+	dc.l	Dragon_ScriptTableTable
+	dc.l	Dragon_ScriptTableTable2
+	dc.l	Dragon_ScriptTableTable2
+	dc.l	Dragon_ScriptTableTable3
+	dc.l	Dragon_ScriptTableTable4
+	dc.l	Dragon_ScriptTableTable5
+	dc.l	Dragon_ScriptTableTable
+	dc.l	Dragon_ScriptTableTable2
+| Dragon_ScriptTableTableTable [I] pointer table read by Dragon_ScriptTableTable (code read 2026-12-22)
+Dragon_ScriptTableTableTable:
+	dc.l	Debris_BounceInit+1
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04,0x04,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04,0x04,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04,0x05,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
-dat_01DF60:
-	dc.l	dat_01DF10
+| Dragon_ScriptTableTable [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
+Dragon_ScriptTableTable:
+	dc.l	Dragon_ScriptTableTableTable
 	dc.l	Dragon_Claw
 	dc.l	Dragon_Rush
 	dc.l	Dragon_Walk
 	dc.l	Dragon_Leap
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
-dat_01DF7C:
+| Dragon_ScriptTableTable2Values [I] values read by Dragon_ScriptTableTable2 (code read 2026-12-22)
+Dragon_ScriptTableTable2Values:
 	dc.b	0x03,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x04,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
-dat_01DFCC:
-	dc.l	dat_01DF7C
+| Dragon_ScriptTableTable2 [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
+Dragon_ScriptTableTable2:
+	dc.l	Dragon_ScriptTableTable2Values
 	dc.l	Dragon_FireBreath
 	dc.l	Dragon_Rush
 	dc.l	Dragon_Leap
 	dc.l	Dragon_Walk
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
-dat_01DFE8:
+| Dragon_ScriptData [I] counted values, then a script of the dragon (code read 2026-12-22)
+Dragon_ScriptData:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-	dc.l	dat_01DFE8
+	dc.l	Dragon_ScriptData
 	dc.l	Dragon_Leap
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
-dat_01E018:
+| Dragon_ScriptTableTable3Values [I] values read by Dragon_ScriptTableTable3 (code read 2026-12-22)
+Dragon_ScriptTableTable3Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_01E038:
-	dc.l	dat_01E018
+| Dragon_ScriptTableTable3 [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
+Dragon_ScriptTableTable3:
+	dc.l	Dragon_ScriptTableTable3Values
 	dc.l	Dragon_Walk
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
-dat_01E048:
+| Dragon_ScriptTableTable4Values [I] values read by Dragon_ScriptTableTable4 (code read 2026-12-22)
+Dragon_ScriptTableTable4Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_01E068:
-	dc.l	dat_01E048
+| Dragon_ScriptTableTable4 [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
+Dragon_ScriptTableTable4:
+	dc.l	Dragon_ScriptTableTable4Values
 	dc.l	Dragon_Leap
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
-dat_01E078:
+| Dragon_ScriptTableTable5Values [I] values read by Dragon_ScriptTableTable5 (code read 2026-12-22)
+Dragon_ScriptTableTable5Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_01E098:
-	dc.l	dat_01E078
+| Dragon_ScriptTableTable5 [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
+Dragon_ScriptTableTable5:
+	dc.l	Dragon_ScriptTableTable5Values
 	dc.l	Dragon_Rush
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
-loc_01E0A8:
+| Dragon_AppearNothing [I] returns at once; branched to from Dragon_Appear (code read 2026-12-22)
+Dragon_AppearNothing:
 	rts	| 01E0A8
 | Dragon_FrameAndCollide [I] Dragon frame end: action, shrink, frame, screen position, both collision lists, draw list
 Dragon_FrameAndCollide:
@@ -13613,7 +14357,7 @@ loc_01E18E:
 	move.w	#0x2,0xB0(a6)	| 01E19C
 loc_01E1A2:
 	tst.l	0x24(a6)	| 01E1A2
-	beq.w	loc_01E492	| 01E1A6
+	beq.w	Dragon_OnHitDispatch	| 01E1A6
 	lea.l	(Dragon_HitAirTable,pc),a0	| 01E1AA
 	nop	| 01E1AE
 	move.w	0xB0(a6),d0	| 01E1B0
@@ -13623,8 +14367,9 @@ loc_01E1A2:
 	jmp	(a0)	| 01E1BC
 | Dragon_HitStop [C] Dragon: frozen and flickering while the attacker's +$7B is negative (hit stop), then jumps to +$A4. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_HitStop:
-	move.l	#loc_01E1C4,(a6)	| 01E1BE
-loc_01E1C4:
+	move.l	#Dragon_HitStopBlink,(a6)	| 01E1BE
+| Dragon_HitStopBlink [I] waits until the attacker is done with its hit; blinks; after Dragon_HitStop (code read 2026-12-22)
+Dragon_HitStopBlink:
 	movea.l	0xA8(a6),a0	| 01E1C4
 	tst.b	0x7B(a0)	| 01E1C8
 	bpl.w	loc_01E1DA	| 01E1CC
@@ -13638,9 +14383,10 @@ Dragon_HitAirPush:
 	move.w	#0x31,d0	| 01E1E0
 	jsr	(Sound_PlayPanned).w	| 01E1E4
 	move.w	#0x10,0x74(a6)	| 01E1E8
-	move.l	#loc_01E1F8,0xA4(a6)	| 01E1EE
+	move.l	#Dragon_HitAirPushSetSpeed,0xA4(a6)	| 01E1EE
 	bra.b	Dragon_HitStop	| 01E1F6
-loc_01E1F8:
+| Dragon_HitAirPushSetSpeed [I] sets its speed; after Dragon_HitAirPush (code read 2026-12-22)
+Dragon_HitAirPushSetSpeed:
 	move.l	#0x0,0x64(a6)	| 01E1F8
 	move.l	#0x8000,0x6A(a6)	| 01E200
 	move.l	#0x18000,0x5C(a6)	| 01E208
@@ -13648,49 +14394,57 @@ loc_01E1F8:
 	beq.w	loc_01E21E	| 01E216
 	neg.l	0x5C(a6)	| 01E21A
 loc_01E21E:
-	move.l	#loc_01E224,(a6)	| 01E21E
-loc_01E224:
+	move.l	#Dragon_HitAirPushMove,(a6)	| 01E21E
+| Dragon_HitAirPushMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Dragon_HitAirPushSetSpeed (code read 2026-12-22)
+Dragon_HitAirPushMove:
 	move.l	0x5C(a6),d0	| 01E224
 	add.l	d0,0x50(a6)	| 01E228
 	jsr	(Obj_ScreenColumn).w	| 01E22C
 	tst.w	d0	| 01E230
-	beq.w	loc_01E23C	| 01E232
-	move.l	#loc_01E23C,(a6)	| 01E236
-loc_01E23C:
+	beq.w	Dragon_HitAirPushFall	| 01E232
+	move.l	#Dragon_HitAirPushFall,(a6)	| 01E236
+| Dragon_HitAirPushFall [I] moves up and down with gravity; sound $2F; blinks; reads or changes the hits left (+$86); sub-action $2; after Dragon_HitAirPushMove (code read 2026-12-22)
+Dragon_HitAirPushFall:
 	eori.b	#0x1,0x20(a6)	| 01E23C
 	jsr	(Obj_ApplyGravity).w	| 01E242
 	bne.w	Dragon_FrameNoCollide	| 01E246
 	clr.b	0x20(a6)	| 01E24A
 	tst.w	0x86(a6)	| 01E24E
-	beq.w	loc_01E27C	| 01E252
+	beq.w	Dragon_HitAirPushChain	| 01E252
 	move.w	#0x2F,d0	| 01E256
 	jsr	(Sound_PlayPanned).w	| 01E25A
 	move.w	#0x2,0x74(a6)	| 01E25E
 	move.w	#0x1E,0xB0(a6)	| 01E264
-	move.l	#loc_01E270,(a6)	| 01E26A
-loc_01E270:
+	move.l	#Dragon_HitAirPushWait,(a6)	| 01E26A
+| Dragon_HitAirPushWait [I] goes on with Dragon_Recover; waits +$B0 frames; after Dragon_HitAirPushFall (code read 2026-12-22)
+Dragon_HitAirPushWait:
 	subq.w	#0x1,0xB0(a6)	| 01E270
 	bpl.w	Dragon_FrameNoCollide	| 01E274
 	bra.w	Dragon_Recover	| 01E278
-loc_01E27C:
+| Dragon_HitAirPushChain [I] goes on with Dragon_Retreat; sub-action $D; branched to from Dragon_HitAirPushFall (code read 2026-12-22)
+Dragon_HitAirPushChain:
 	move.w	#0xD,0x74(a6)	| 01E27C
-	move.l	#loc_01E28E,0xA0(a6)	| 01E282
+	move.l	#Dragon_HitAirPushChain2,0xA0(a6)	| 01E282
 	bra.w	Dragon_Retreat	| 01E28A
-loc_01E28E:
+| Dragon_HitAirPushChain2 [I] goes on with Dragon_Smoke; sound $32; after Dragon_HitAirPushChain (code read 2026-12-22)
+Dragon_HitAirPushChain2:
 	move.w	#0x32,d0	| 01E28E
 	jsr	(Sound_PlayPanned).w	| 01E292
-	move.l	#loc_01E2A2,0xA0(a6)	| 01E296
+	move.l	#Dragon_HitAirPushAct15,0xA0(a6)	| 01E296
 	bra.w	Dragon_Smoke	| 01E29E
-loc_01E2A2:
+| Dragon_HitAirPushAct15 [I] sub-action $15; after Dragon_HitAirPushChain2 (code read 2026-12-22)
+Dragon_HitAirPushAct15:
 	move.w	#0x15,0x74(a6)	| 01E2A2
 	move.w	#0x3C,0xB0(a6)	| 01E2A8
-	move.l	#loc_01E2B4,(a6)	| 01E2AE
-loc_01E2B4:
+	move.l	#Dragon_HitAirPushAct15Wait,(a6)	| 01E2AE
+| Dragon_HitAirPushAct15Wait [I] goes on with Dragon_Smoke; waits +$B0 frames; after Dragon_HitAirPushAct15 (code read 2026-12-22)
+Dragon_HitAirPushAct15Wait:
 	subq.w	#0x1,0xB0(a6)	| 01E2B4
 	bpl.w	Dragon_FrameNoCollide	| 01E2B8
-	move.l	#loc_01E2C8,0xA0(a6)	| 01E2BC
+	move.l	#Dragon_HitAirPushAct15End,0xA0(a6)	| 01E2BC
 	bra.w	Dragon_Smoke	| 01E2C4
-loc_01E2C8:
+| Dragon_HitAirPushAct15End [I] ends the object; after Dragon_HitAirPushAct15Wait (code read 2026-12-22)
+Dragon_HitAirPushAct15End:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E2C8
 	jmp	(Task_Kill).l	| 01E2CC
 | Dragon_HitAirFall [C] Dragon hit in the air, kind 1 (+$E8 bit 6): sound $31, sub-action $10, falls straight; recovers or Dragon_DropHead. Forced in MAME 2026-12-19: breakpoint at $01E1A2 sets +$B0 = 1 and the height +$24 on a sword hit, from a saved state; in play a sword hit while the dragon is off the ground (during Dragon_Leap).
@@ -13698,28 +14452,33 @@ Dragon_HitAirFall:
 	move.w	#0x31,d0	| 01E2D2
 	jsr	(Sound_PlayPanned).w	| 01E2D6
 	move.w	#0x10,0x74(a6)	| 01E2DA
-	move.l	#loc_01E2EC,0xA4(a6)	| 01E2E0
+	move.l	#Dragon_HitAirFallSetSpeed,0xA4(a6)	| 01E2E0
 	bra.w	Dragon_HitStop	| 01E2E8
-loc_01E2EC:
+| Dragon_HitAirFallSetSpeed [I] sets its speed; after Dragon_HitAirFall (code read 2026-12-22)
+Dragon_HitAirFallSetSpeed:
 	move.l	#0x0,0x64(a6)	| 01E2EC
 	move.l	#0x8000,0x6A(a6)	| 01E2F4
-	move.l	#loc_01E302,(a6)	| 01E2FC
-loc_01E302:
+	move.l	#Dragon_HitAirFallFall,(a6)	| 01E2FC
+| Dragon_HitAirFallFall [I] moves up and down with gravity; goes on with Dragon_Retreat; blinks; reads or changes the hits left (+$86); sub-action $D; after Dragon_HitAirFallSetSpeed (code read 2026-12-22)
+Dragon_HitAirFallFall:
 	eori.b	#0x1,0x20(a6)	| 01E302
 	jsr	(Obj_ApplyGravity).w	| 01E308
 	bne.w	Dragon_FrameNoCollide	| 01E30C
 	clr.b	0x20(a6)	| 01E310
 	tst.w	0x86(a6)	| 01E314
-	beq.w	loc_01E332	| 01E318
+	beq.w	Dragon_HitAirFallChain2	| 01E318
 	move.w	#0xD,0x74(a6)	| 01E31C
-	move.l	#loc_01E32E,0xA0(a6)	| 01E322
+	move.l	#Dragon_HitAirFallChain,0xA0(a6)	| 01E322
 	bra.w	Dragon_Retreat	| 01E32A
-loc_01E32E:
+| Dragon_HitAirFallChain [I] goes on with Dragon_Recover; after Dragon_HitAirFallFall (code read 2026-12-22)
+Dragon_HitAirFallChain:
 	bra.w	Dragon_Recover	| 01E32E
-loc_01E332:
-	move.l	#loc_01E33E,0xA0(a6)	| 01E332
+| Dragon_HitAirFallChain2 [I] goes on with Dragon_DropHead; branched to from Dragon_HitAirFallFall (code read 2026-12-22)
+Dragon_HitAirFallChain2:
+	move.l	#Dragon_HitAirFallEnd,0xA0(a6)	| 01E332
 	bra.w	Dragon_DropHead	| 01E33A
-loc_01E33E:
+| Dragon_HitAirFallEnd [I] ends the object; after Dragon_HitAirFallChain2 (code read 2026-12-22)
+Dragon_HitAirFallEnd:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E33E
 	jmp	(Task_Kill).l	| 01E342
 | Dragon_HitAirThrow [C] Dragon hit in the air, kind 2 (attacker +$8E = $FF): sound $31, sub-action $10, thrown back faster ($28000) and falls. Forced in MAME 2026-12-19: breakpoint at $01E1A2 sets +$B0 = 2 and the height +$24 on a sword hit, from a saved state; in play it needs another attack type (attacker +$8E = $FF, while the dragon is off the ground).
@@ -13727,9 +14486,10 @@ Dragon_HitAirThrow:
 	move.w	#0x31,d0	| 01E348
 	jsr	(Sound_PlayPanned).w	| 01E34C
 	move.w	#0x10,0x74(a6)	| 01E350
-	move.l	#loc_01E362,0xA4(a6)	| 01E356
+	move.l	#Dragon_HitAirThrowSetSpeed,0xA4(a6)	| 01E356
 	bra.w	Dragon_HitStop	| 01E35E
-loc_01E362:
+| Dragon_HitAirThrowSetSpeed [I] sets its speed; after Dragon_HitAirThrow (code read 2026-12-22)
+Dragon_HitAirThrowSetSpeed:
 	move.l	#0x0,0x64(a6)	| 01E362
 	move.l	#0x8000,0x6A(a6)	| 01E36A
 	move.l	#0x28000,0x5C(a6)	| 01E372
@@ -13737,26 +14497,28 @@ loc_01E362:
 	beq.w	loc_01E388	| 01E380
 	neg.l	0x5C(a6)	| 01E384
 loc_01E388:
-	move.l	#loc_01E38E,(a6)	| 01E388
-loc_01E38E:
+	move.l	#Dragon_HitAirThrowMove,(a6)	| 01E388
+| Dragon_HitAirThrowMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Dragon_HitAirThrowSetSpeed (code read 2026-12-22)
+Dragon_HitAirThrowMove:
 	move.w	0x14(a6),d0	| 01E38E
 	moveq	#0x30,d1	| 01E392
 	move.w	#0xE0,d2	| 01E394
 	jsr	(Range_Above).l	| 01E398
 	tst.w	d0	| 01E39E
 	beq.w	loc_01E3AE	| 01E3A0
-	move.l	#loc_01E3B6,(a6)	| 01E3A4
+	move.l	#Dragon_HitAirThrowFall,(a6)	| 01E3A4
 	bra.w	Dragon_FrameNoCollide	| 01E3AA
 loc_01E3AE:
 	move.l	0x5C(a6),d0	| 01E3AE
 	add.l	d0,0x50(a6)	| 01E3B2
-loc_01E3B6:
+| Dragon_HitAirThrowFall [I] moves up and down with gravity; sets its speed; aims at a player; blinks; reads or changes the hits left (+$86); sub-action $C; after Dragon_HitAirThrowMove (code read 2026-12-22)
+Dragon_HitAirThrowFall:
 	eori.b	#0x1,0x20(a6)	| 01E3B6
 	jsr	(Obj_ApplyGravity).w	| 01E3BC
 	bne.w	Dragon_FrameNoCollide	| 01E3C0
 	clr.b	0x20(a6)	| 01E3C4
 	tst.w	0x86(a6)	| 01E3C8
-	beq.w	loc_01E43C	| 01E3CC
+	beq.w	Dragon_HitAirThrowChain	| 01E3CC
 	move.w	#0xC,0x74(a6)	| 01E3D0
 	move.l	#0x2000,0x5C(a6)	| 01E3D6
 	btst.b	#0x3,0xB7(a6)	| 01E3DE
@@ -13766,47 +14528,55 @@ loc_01E3EC:
 	jsr	(Obj_AimAtP1).w	| 01E3EC
 	move.l	a4,0x90(a6)	| 01E3F0
 	jsr	(Obj_FaceTarget).w	| 01E3F4
-	move.l	#loc_01E3FE,(a6)	| 01E3F8
-loc_01E3FE:
+	move.l	#Dragon_HitAirThrowMove2,(a6)	| 01E3F8
+| Dragon_HitAirThrowMove2 [I] sets its speed; tests where it is on the screen; moves with its speed; after Dragon_HitAirThrowFall (code read 2026-12-22)
+Dragon_HitAirThrowMove2:
 	move.w	0x14(a6),d0	| 01E3FE
 	moveq	#0x30,d1	| 01E402
 	move.w	#0xE0,d2	| 01E404
 	jsr	(Range_Above).l	| 01E408
 	tst.w	d0	| 01E40E
 	beq.w	loc_01E41E	| 01E410
-	move.l	#loc_01E426,(a6)	| 01E414
+	move.l	#Dragon_HitAirThrowHitHold,(a6)	| 01E414
 	bra.w	Dragon_FrameNoCollide	| 01E41A
 loc_01E41E:
 	move.l	0x5C(a6),d0	| 01E41E
 	add.l	d0,0x50(a6)	| 01E422
-loc_01E426:
+| Dragon_HitAirThrowHitHold [I] waits until the attacker is done with its hit; goes on with Dragon_Recover; after Dragon_HitAirThrowMove2 (code read 2026-12-22)
+Dragon_HitAirThrowHitHold:
 	movea.l	0xA8(a6),a0	| 01E426
 	movea.l	0x94(a0),a0	| 01E42A
 	cmpi.b	#0x7,0xF0(a0)	| 01E42E
 	beq.w	Dragon_FrameNoCollide	| 01E434
 	bra.w	Dragon_Recover	| 01E438
-loc_01E43C:
+| Dragon_HitAirThrowChain [I] goes on with Dragon_Retreat; sub-action $D; branched to from Dragon_HitAirThrowFall (code read 2026-12-22)
+Dragon_HitAirThrowChain:
 	move.w	#0xD,0x74(a6)	| 01E43C
-	move.l	#loc_01E44E,0xA0(a6)	| 01E442
+	move.l	#Dragon_HitAirThrowChain2,0xA0(a6)	| 01E442
 	bra.w	Dragon_Retreat	| 01E44A
-loc_01E44E:
+| Dragon_HitAirThrowChain2 [I] goes on with Dragon_Smoke; sound $32; after Dragon_HitAirThrowChain (code read 2026-12-22)
+Dragon_HitAirThrowChain2:
 	move.w	#0x32,d0	| 01E44E
 	jsr	(Sound_PlayPanned).w	| 01E452
-	move.l	#loc_01E462,0xA0(a6)	| 01E456
+	move.l	#Dragon_HitAirThrowAct15,0xA0(a6)	| 01E456
 	bra.w	Dragon_Smoke	| 01E45E
-loc_01E462:
+| Dragon_HitAirThrowAct15 [I] sub-action $15; after Dragon_HitAirThrowChain2 (code read 2026-12-22)
+Dragon_HitAirThrowAct15:
 	move.w	#0x15,0x74(a6)	| 01E462
 	move.w	#0x3C,0xB0(a6)	| 01E468
-	move.l	#loc_01E474,(a6)	| 01E46E
-loc_01E474:
+	move.l	#Dragon_HitAirThrowAct15Wait,(a6)	| 01E46E
+| Dragon_HitAirThrowAct15Wait [I] goes on with Dragon_Smoke; waits +$B0 frames; after Dragon_HitAirThrowAct15 (code read 2026-12-22)
+Dragon_HitAirThrowAct15Wait:
 	subq.w	#0x1,0xB0(a6)	| 01E474
 	bpl.w	Dragon_FrameNoCollide	| 01E478
-	move.l	#loc_01E488,0xA0(a6)	| 01E47C
+	move.l	#Dragon_HitAirThrowAct15End,0xA0(a6)	| 01E47C
 	bra.w	Dragon_Smoke	| 01E484
-loc_01E488:
+| Dragon_HitAirThrowAct15End [I] ends the object; after Dragon_HitAirThrowAct15Wait (code read 2026-12-22)
+Dragon_HitAirThrowAct15End:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E488
 	jmp	(Task_Kill).l	| 01E48C
-loc_01E492:
+| Dragon_OnHitDispatch [I] jumps through a table by +$B0; branched to from Dragon_OnHit (code read 2026-12-22)
+Dragon_OnHitDispatch:
 	lea.l	(Dragon_HitGroundTable,pc),a0	| 01E492
 	nop	| 01E496
 	move.w	0xB0(a6),d0	| 01E498
@@ -13819,46 +14589,54 @@ Dragon_HitGround:
 	move.w	#0x31,d0	| 01E4A6
 	jsr	(Sound_PlayPanned).w	| 01E4AA
 	move.w	#0x7,0x74(a6)	| 01E4AE
-	move.l	#loc_01E4C0,0xA4(a6)	| 01E4B4
+	move.l	#Dragon_HitGroundSetup,0xA4(a6)	| 01E4B4
 	bra.w	Dragon_HitStop	| 01E4BC
-loc_01E4C0:
+| Dragon_HitGroundSetup [I] prepares the next state; after Dragon_HitGround (code read 2026-12-22)
+Dragon_HitGroundSetup:
 	move.w	#0x10,0xB0(a6)	| 01E4C0
-	move.l	#loc_01E4CC,(a6)	| 01E4C6
-loc_01E4CC:
+	move.l	#Dragon_HitGroundBlinkWait,(a6)	| 01E4C6
+| Dragon_HitGroundBlinkWait [I] sound $2F; waits +$B0 frames; blinks; reads or changes the hits left (+$86); sub-action $2; after Dragon_HitGroundSetup (code read 2026-12-22)
+Dragon_HitGroundBlinkWait:
 	eori.b	#0x1,0x20(a6)	| 01E4CC
 	subq.w	#0x1,0xB0(a6)	| 01E4D2
 	bpl.w	Dragon_FrameNoCollide	| 01E4D6
 	clr.b	0x20(a6)	| 01E4DA
 	tst.w	0x86(a6)	| 01E4DE
-	beq.w	loc_01E50C	| 01E4E2
+	beq.w	Dragon_HitGroundChain	| 01E4E2
 	move.w	#0x2F,d0	| 01E4E6
 	jsr	(Sound_PlayPanned).w	| 01E4EA
 	move.w	#0x2,0x74(a6)	| 01E4EE
 	move.w	#0x1E,0xB0(a6)	| 01E4F4
-	move.l	#loc_01E500,(a6)	| 01E4FA
-loc_01E500:
+	move.l	#Dragon_HitGroundWait,(a6)	| 01E4FA
+| Dragon_HitGroundWait [I] goes on with Dragon_Recover; waits +$B0 frames; after Dragon_HitGroundBlinkWait (code read 2026-12-22)
+Dragon_HitGroundWait:
 	subq.w	#0x1,0xB0(a6)	| 01E500
 	bpl.w	Dragon_FrameNoCollide	| 01E504
 	bra.w	Dragon_Recover	| 01E508
-loc_01E50C:
+| Dragon_HitGroundChain [I] goes on with Dragon_Retreat; sub-action $D; branched to from Dragon_HitGroundBlinkWait (code read 2026-12-22)
+Dragon_HitGroundChain:
 	move.w	#0xD,0x74(a6)	| 01E50C
-	move.l	#loc_01E51E,0xA0(a6)	| 01E512
+	move.l	#Dragon_HitGroundChain2,0xA0(a6)	| 01E512
 	bra.w	Dragon_Retreat	| 01E51A
-loc_01E51E:
+| Dragon_HitGroundChain2 [I] goes on with Dragon_Smoke; sound $32; after Dragon_HitGroundChain (code read 2026-12-22)
+Dragon_HitGroundChain2:
 	move.w	#0x32,d0	| 01E51E
 	jsr	(Sound_PlayPanned).w	| 01E522
-	move.l	#loc_01E532,0xA0(a6)	| 01E526
+	move.l	#Dragon_HitGroundAct15,0xA0(a6)	| 01E526
 	bra.w	Dragon_Smoke	| 01E52E
-loc_01E532:
+| Dragon_HitGroundAct15 [I] sub-action $15; after Dragon_HitGroundChain2 (code read 2026-12-22)
+Dragon_HitGroundAct15:
 	move.w	#0x15,0x74(a6)	| 01E532
 	move.w	#0x3C,0xB0(a6)	| 01E538
-	move.l	#loc_01E544,(a6)	| 01E53E
-loc_01E544:
+	move.l	#Dragon_HitGroundAct15Wait,(a6)	| 01E53E
+| Dragon_HitGroundAct15Wait [I] goes on with Dragon_Smoke; waits +$B0 frames; after Dragon_HitGroundAct15 (code read 2026-12-22)
+Dragon_HitGroundAct15Wait:
 	subq.w	#0x1,0xB0(a6)	| 01E544
 	bpl.w	Dragon_FrameNoCollide	| 01E548
-	move.l	#loc_01E558,0xA0(a6)	| 01E54C
+	move.l	#Dragon_HitGroundAct15End,0xA0(a6)	| 01E54C
 	bra.w	Dragon_Smoke	| 01E554
-loc_01E558:
+| Dragon_HitGroundAct15End [I] ends the object; after Dragon_HitGroundAct15Wait (code read 2026-12-22)
+Dragon_HitGroundAct15End:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E558
 	jmp	(Task_Kill).l	| 01E55C
 | Dragon_HitGroundFlash [C] Dragon hit on the ground, kind 1: sound $31, sub-action 8 (white hit flash), Dragon_Retreat, then recovers or Dragon_DropHead; the reaction to every sword hit in MAME. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
@@ -13866,27 +14644,32 @@ Dragon_HitGroundFlash:
 	move.w	#0x31,d0	| 01E562
 	jsr	(Sound_PlayPanned).w	| 01E566
 	move.w	#0x8,0x74(a6)	| 01E56A
-	move.l	#loc_01E57C,0xA4(a6)	| 01E570
+	move.l	#Dragon_HitGroundFlashSetup,0xA4(a6)	| 01E570
 	bra.w	Dragon_HitStop	| 01E578
-loc_01E57C:
+| Dragon_HitGroundFlashSetup [I] prepares the next state; after Dragon_HitGroundFlash (code read 2026-12-22)
+Dragon_HitGroundFlashSetup:
 	move.w	#0x10,0xB0(a6)	| 01E57C
-	move.l	#loc_01E588,(a6)	| 01E582
-loc_01E588:
+	move.l	#Dragon_HitGroundFlashBlinkWait,(a6)	| 01E582
+| Dragon_HitGroundFlashBlinkWait [I] goes on with Dragon_Retreat; waits +$B0 frames; blinks; reads or changes the hits left (+$86); sub-action $D; after Dragon_HitGroundFlashSetup (code read 2026-12-22)
+Dragon_HitGroundFlashBlinkWait:
 	eori.b	#0x1,0x20(a6)	| 01E588
 	subq.w	#0x1,0xB0(a6)	| 01E58E
 	bpl.w	Dragon_FrameNoCollide	| 01E592
 	clr.b	0x20(a6)	| 01E596
 	tst.w	0x86(a6)	| 01E59A
-	beq.w	loc_01E5B8	| 01E59E
+	beq.w	Dragon_HitGroundFlashChain2	| 01E59E
 	move.w	#0xD,0x74(a6)	| 01E5A2
-	move.l	#loc_01E5B4,0xA0(a6)	| 01E5A8
+	move.l	#Dragon_HitGroundFlashChain,0xA0(a6)	| 01E5A8
 	bra.w	Dragon_Retreat	| 01E5B0
-loc_01E5B4:
+| Dragon_HitGroundFlashChain [I] goes on with Dragon_Recover; after Dragon_HitGroundFlashBlinkWait (code read 2026-12-22)
+Dragon_HitGroundFlashChain:
 	bra.w	Dragon_Recover	| 01E5B4
-loc_01E5B8:
-	move.l	#loc_01E5C4,0xA0(a6)	| 01E5B8
+| Dragon_HitGroundFlashChain2 [I] goes on with Dragon_DropHead; branched to from Dragon_HitGroundFlashBlinkWait (code read 2026-12-22)
+Dragon_HitGroundFlashChain2:
+	move.l	#Dragon_HitGroundFlashEnd,0xA0(a6)	| 01E5B8
 	bra.w	Dragon_DropHead	| 01E5C0
-loc_01E5C4:
+| Dragon_HitGroundFlashEnd [I] ends the object; after Dragon_HitGroundFlashChain2 (code read 2026-12-22)
+Dragon_HitGroundFlashEnd:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E5C4
 	jmp	(Task_Kill).l	| 01E5C8
 | Dragon_HitGroundSlide [C] Dragon hit on the ground, kind 2: sound $31, sub-action 7, pushed back 16 frames. Forced in MAME 2026-12-19: breakpoint at $01E1A2 sets +$B0 = 2, height 0 on a sword hit, from a saved state; in play it needs another attack type (attacker +$8E = $FF).
@@ -13894,41 +14677,46 @@ Dragon_HitGroundSlide:
 	move.w	#0x31,d0	| 01E5CE
 	jsr	(Sound_PlayPanned).w	| 01E5D2
 	move.w	#0x7,0x74(a6)	| 01E5D6
-	move.l	#loc_01E5E8,0xA4(a6)	| 01E5DC
+	move.l	#Dragon_HitGroundSlideChain,0xA4(a6)	| 01E5DC
 	bra.w	Dragon_HitStop	| 01E5E4
-loc_01E5E8:
+| Dragon_HitGroundSlideChain [I] sets its speed; starts another routine and gives it the one to run next; after Dragon_HitGroundSlide (code read 2026-12-22)
+Dragon_HitGroundSlideChain:
 	move.w	#0x10,0xB0(a6)	| 01E5E8
 	clr.l	0x5C(a6)	| 01E5EE
-	move.l	#loc_01E644,0xA4(a6)	| 01E5F2
+	move.l	#Dragon_HitGroundSlideChain2,0xA4(a6)	| 01E5F2
 	btst.b	#0x3,0xB7(a6)	| 01E5FA
 	beq.w	loc_01E60C	| 01E600
-	move.l	#loc_01E650,0xA4(a6)	| 01E604
+	move.l	#Dragon_HitGroundSlideChain3,0xA4(a6)	| 01E604
 loc_01E60C:
-	move.l	#loc_01E612,(a6)	| 01E60C
-loc_01E612:
+	move.l	#Dragon_HitGroundSlideBlinkWait,(a6)	| 01E60C
+| Dragon_HitGroundSlideBlinkWait [I] sets its speed; tests where it is on the screen; waits +$B0 frames; moves with its speed; blinks; after Dragon_HitGroundSlideChain (code read 2026-12-22)
+Dragon_HitGroundSlideBlinkWait:
 	subq.w	#0x1,0xB0(a6)	| 01E612
-	bmi.w	loc_01E65C	| 01E616
+	bmi.w	Dragon_HitGroundSlideAim	| 01E616
 	move.w	0x14(a6),d0	| 01E61A
 	moveq	#0x30,d1	| 01E61E
 	move.w	#0xE0,d2	| 01E620
 	jsr	(Range_Above).l	| 01E624
 	tst.w	d0	| 01E62A
-	bne.w	loc_01E65C	| 01E62C
+	bne.w	Dragon_HitGroundSlideAim	| 01E62C
 	move.l	0x5C(a6),d0	| 01E630
 	add.l	d0,0x50(a6)	| 01E634
 	eori.b	#0x1,0x20(a6)	| 01E638
 	movea.l	0xA4(a6),a0	| 01E63E
 	jmp	(a0)	| 01E642
-loc_01E644:
+| Dragon_HitGroundSlideChain2 [I] sets its speed; goes on with Dragon_FrameNoCollide; after Dragon_HitGroundSlideChain (code read 2026-12-22)
+Dragon_HitGroundSlideChain2:
 	addi.l	#0x8000,0x5C(a6)	| 01E644
 	bra.w	Dragon_FrameNoCollide	| 01E64C
-loc_01E650:
+| Dragon_HitGroundSlideChain3 [I] sets its speed; goes on with Dragon_FrameNoCollide; after Dragon_HitGroundSlideChain (code read 2026-12-22)
+Dragon_HitGroundSlideChain3:
 	subi.l	#0x8000,0x5C(a6)	| 01E650
 	bra.w	Dragon_FrameNoCollide	| 01E658
-loc_01E65C:
+| Dragon_HitGroundSlideAim [I] sets its speed; aims at a player; reads or changes the hits left (+$86); sub-action $C; branched to from Dragon_HitGroundSlideBlinkWait (code read 2026-12-22)
+Dragon_HitGroundSlideAim:
 	clr.b	0x20(a6)	| 01E65C
 	tst.w	0x86(a6)	| 01E660
-	beq.w	loc_01E6D4	| 01E664
+	beq.w	Dragon_HitGroundSlideChain4	| 01E664
 	move.w	#0xC,0x74(a6)	| 01E668
 	move.l	#0x2000,0x5C(a6)	| 01E66E
 	btst.b	#0x3,0xB7(a6)	| 01E676
@@ -13938,44 +14726,51 @@ loc_01E684:
 	jsr	(Obj_AimAtP1).w	| 01E684
 	move.l	a4,0x90(a6)	| 01E688
 	jsr	(Obj_FaceTarget).w	| 01E68C
-	move.l	#loc_01E696,(a6)	| 01E690
-loc_01E696:
+	move.l	#Dragon_HitGroundSlideMove,(a6)	| 01E690
+| Dragon_HitGroundSlideMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Dragon_HitGroundSlideAim (code read 2026-12-22)
+Dragon_HitGroundSlideMove:
 	move.w	0x14(a6),d0	| 01E696
 	moveq	#0x30,d1	| 01E69A
 	move.w	#0xE0,d2	| 01E69C
 	jsr	(Range_Above).l	| 01E6A0
 	tst.w	d0	| 01E6A6
 	beq.w	loc_01E6B6	| 01E6A8
-	move.l	#loc_01E6BE,(a6)	| 01E6AC
+	move.l	#Dragon_HitGroundSlideHitHold,(a6)	| 01E6AC
 	bra.w	Dragon_FrameNoCollide	| 01E6B2
 loc_01E6B6:
 	move.l	0x5C(a6),d0	| 01E6B6
 	add.l	d0,0x50(a6)	| 01E6BA
-loc_01E6BE:
+| Dragon_HitGroundSlideHitHold [I] waits until the attacker is done with its hit; goes on with Dragon_Recover; after Dragon_HitGroundSlideMove (code read 2026-12-22)
+Dragon_HitGroundSlideHitHold:
 	movea.l	0xA8(a6),a0	| 01E6BE
 	movea.l	0x94(a0),a0	| 01E6C2
 	cmpi.b	#0x7,0xF0(a0)	| 01E6C6
 	beq.w	Dragon_FrameNoCollide	| 01E6CC
 	bra.w	Dragon_Recover	| 01E6D0
-loc_01E6D4:
+| Dragon_HitGroundSlideChain4 [I] goes on with Dragon_Retreat; sub-action $D; branched to from Dragon_HitGroundSlideAim (code read 2026-12-22)
+Dragon_HitGroundSlideChain4:
 	move.w	#0xD,0x74(a6)	| 01E6D4
-	move.l	#loc_01E6E6,0xA0(a6)	| 01E6DA
+	move.l	#Dragon_HitGroundSlideChain5,0xA0(a6)	| 01E6DA
 	bra.w	Dragon_Retreat	| 01E6E2
-loc_01E6E6:
+| Dragon_HitGroundSlideChain5 [I] goes on with Dragon_Smoke; sound $32; after Dragon_HitGroundSlideChain4 (code read 2026-12-22)
+Dragon_HitGroundSlideChain5:
 	move.w	#0x32,d0	| 01E6E6
 	jsr	(Sound_PlayPanned).w	| 01E6EA
-	move.l	#loc_01E6FA,0xA0(a6)	| 01E6EE
+	move.l	#Dragon_HitGroundSlideAct15,0xA0(a6)	| 01E6EE
 	bra.w	Dragon_Smoke	| 01E6F6
-loc_01E6FA:
+| Dragon_HitGroundSlideAct15 [I] sub-action $15; after Dragon_HitGroundSlideChain5 (code read 2026-12-22)
+Dragon_HitGroundSlideAct15:
 	move.w	#0x15,0x74(a6)	| 01E6FA
 	move.w	#0x3C,0xB0(a6)	| 01E700
-	move.l	#loc_01E70C,(a6)	| 01E706
-loc_01E70C:
+	move.l	#Dragon_HitGroundSlideAct15Wait,(a6)	| 01E706
+| Dragon_HitGroundSlideAct15Wait [I] goes on with Dragon_Smoke; waits +$B0 frames; after Dragon_HitGroundSlideAct15 (code read 2026-12-22)
+Dragon_HitGroundSlideAct15Wait:
 	subq.w	#0x1,0xB0(a6)	| 01E70C
 	bpl.w	Dragon_FrameNoCollide	| 01E710
-	move.l	#loc_01E720,0xA0(a6)	| 01E714
+	move.l	#Dragon_HitGroundSlideAct15End,0xA0(a6)	| 01E714
 	bra.w	Dragon_Smoke	| 01E71C
-loc_01E720:
+| Dragon_HitGroundSlideAct15End [I] ends the object; after Dragon_HitGroundSlideAct15Wait (code read 2026-12-22)
+Dragon_HitGroundSlideAct15End:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E720
 	jmp	(Task_Kill).l	| 01E724
 | Dragon_Smoke [C] Dragon: code $19 sub-action $0F (puff of smoke) until the animation ends, then jumps to +$A0. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
@@ -13983,8 +14778,9 @@ Dragon_Smoke:
 	move.w	#0x19,0x72(a6)	| 01E72A
 	move.w	#0xF,0x74(a6)	| 01E730
 	andi.b	#0x7F,0x79(a6)	| 01E736
-	move.l	#loc_01E742,(a6)	| 01E73C
-loc_01E742:
+	move.l	#Dragon_SmokeAnim,(a6)	| 01E73C
+| Dragon_SmokeAnim [I] goes on with Dragon_FrameNoCollide; until its animation ends; after Dragon_Smoke (code read 2026-12-22)
+Dragon_SmokeAnim:
 	tst.b	0x79(a6)	| 01E742
 	bpl.w	Dragon_FrameNoCollide	| 01E746
 	move.l	0xA0(a6),(a6)	| 01E74A
@@ -14000,8 +14796,9 @@ Dragon_Retreat:
 	beq.w	loc_01E77A	| 01E772
 	neg.l	0x5C(a6)	| 01E776
 loc_01E77A:
-	move.l	#loc_01E780,(a6)	| 01E77A
-loc_01E780:
+	move.l	#Dragon_RetreatWait,(a6)	| 01E77A
+| Dragon_RetreatWait [I] sets its speed; tests where it is on the screen; aims at a player; waits +$B0 frames; moves with its speed; after Dragon_Retreat (code read 2026-12-22)
+Dragon_RetreatWait:
 	move.w	0x14(a6),d0	| 01E780
 	moveq	#0x30,d1	| 01E784
 	move.w	#0xE0,d2	| 01E786
@@ -14036,14 +14833,16 @@ Dragon_DropHead:
 	clr.b	0xB7(a1)	| 01E7F4
 	move.l	0xA0(a6),0xBC(a6)	| 01E7F8
 	move.w	#0x11,0x74(a6)	| 01E7FE
-	move.l	#loc_01E810,0xA0(a6)	| 01E804
+	move.l	#Dragon_DropHeadChain,0xA0(a6)	| 01E804
 	bra.w	Dragon_Retreat	| 01E80C
-loc_01E810:
+| Dragon_DropHeadChain [I] goes on with Dragon_Smoke; sound $32; after Dragon_DropHead (code read 2026-12-22)
+Dragon_DropHeadChain:
 	move.w	#0x32,d0	| 01E810
 	jsr	(Sound_PlayPanned).w	| 01E814
-	move.l	#loc_01E824,0xA0(a6)	| 01E818
+	move.l	#Dragon_DropHeadChain2,0xA0(a6)	| 01E818
 	bra.w	Dragon_Smoke	| 01E820
-loc_01E824:
+| Dragon_DropHeadChain2 [I] goes on with Dragon_FrameNoCollide; after Dragon_DropHeadChain (code read 2026-12-22)
+Dragon_DropHeadChain2:
 	move.l	0xBC(a6),0xA0(a6)	| 01E824
 	movea.l	0x98(a6),a0	| 01E82A
 	ori.b	#0x20,0xB7(a0)	| 01E82E
@@ -14066,24 +14865,28 @@ DragonHead_Fall:
 loc_01E87E:
 	move.l	#0x0,0x64(a6)	| 01E87E
 	move.l	#0x8000,0x6A(a6)	| 01E886
-	move.l	#loc_01E894,(a6)	| 01E88E
-loc_01E894:
+	move.l	#DragonHead_FallFall,(a6)	| 01E88E
+| DragonHead_FallFall [I] moves up and down with gravity; sub-action $13; after DragonHead_Fall (code read 2026-12-22)
+DragonHead_FallFall:
 	jsr	(Obj_ApplyGravity).w	| 01E894
 	bne.w	Dragon_FrameNoCollide	| 01E898
 	move.w	#0x13,0x74(a6)	| 01E89C
-	move.l	#loc_01E8A8,(a6)	| 01E8A2
-loc_01E8A8:
+	move.l	#DragonHead_FallAct15,(a6)	| 01E8A2
+| DragonHead_FallAct15 [I] sub-action $15; after DragonHead_FallFall (code read 2026-12-22)
+DragonHead_FallAct15:
 	btst.b	#0x5,0xB7(a6)	| 01E8A8
 	beq.w	Dragon_FrameNoCollide	| 01E8AE
 	move.w	#0x15,0x74(a6)	| 01E8B2
 	move.w	#0x3C,0xB0(a6)	| 01E8B8
-	move.l	#loc_01E8C4,(a6)	| 01E8BE
-loc_01E8C4:
+	move.l	#DragonHead_FallAct15Wait,(a6)	| 01E8BE
+| DragonHead_FallAct15Wait [I] goes on with Dragon_Smoke; waits +$B0 frames; after DragonHead_FallAct15 (code read 2026-12-22)
+DragonHead_FallAct15Wait:
 	subq.w	#0x1,0xB0(a6)	| 01E8C4
 	bpl.w	Dragon_FrameNoCollide	| 01E8C8
-	move.l	#loc_01E8D8,0xA0(a6)	| 01E8CC
+	move.l	#DragonHead_FallAct15End,0xA0(a6)	| 01E8CC
 	bra.w	Dragon_Smoke	| 01E8D4
-loc_01E8D8:
+| DragonHead_FallAct15End [I] ends the object; after DragonHead_FallAct15Wait (code read 2026-12-22)
+DragonHead_FallAct15End:
 	jmp	(Task_Kill).l	| 01E8D8
 | Dragon_HitAirTable [I] Dragon_OnHit: reaction by hit kind (+$B0 0-2) when the dragon is off the ground (+$24)
 Dragon_HitAirTable:
@@ -14147,7 +14950,7 @@ loc_01E97E:
 | Dragon_Appear [C] Dragon: when bit 5 of +$B7 is set, sub-action $16, fade level $3F, loads Dragon_Palette and spawns task $01EA68. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_Appear:
 	btst.b	#0x5,0xB7(a6)	| 01E99E
-	beq.w	loc_01E0A8	| 01E9A4
+	beq.w	Dragon_AppearNothing	| 01E9A4
 	clr.l	0x98(a6)	| 01E9A8
 	move.w	#0x16,0x74(a6)	| 01E9AC
 	move.w	#0x3F,(FADE_LEVEL-A5_BASE,a5)	| 01E9B2
@@ -14184,12 +14987,14 @@ DragonPart_Follow:
 	move.l	0x24(a0),0x24(a6)	| 01EA2C
 	addq.w	#0x1,0x54(a6)	| 01EA32
 	addq.w	#0x5,0x24(a6)	| 01EA36
-	move.l	#loc_01EA40,(a6)	| 01EA3A
-loc_01EA40:
+	move.l	#DragonPart_FollowSetup,(a6)	| 01EA3A
+| DragonPart_FollowSetup [I] prepares the next state; after DragonPart_Follow (code read 2026-12-22)
+DragonPart_FollowSetup:
 	btst.b	#0x5,0xB7(a6)	| 01EA40
 	beq.w	loc_01E0D4	| 01EA46
-	move.l	#loc_01EA50,(a6)	| 01EA4A
-loc_01EA50:
+	move.l	#DragonPart_FollowAnim,(a6)	| 01EA4A
+| DragonPart_FollowAnim [I] ends the object; until its animation ends; after DragonPart_FollowSetup (code read 2026-12-22)
+DragonPart_FollowAnim:
 	tst.b	0x79(a6)	| 01EA50
 	bpl.w	Dragon_FrameNoCollide	| 01EA54
 	movea.l	0x94(a6),a0	| 01EA58
@@ -14197,20 +15002,23 @@ loc_01EA50:
 	jmp	(Task_Kill).l	| 01EA62
 | Dragon_PaletteTask [C] Task from Dragon_Appear: runs $032984 with the list at $01F1A2 each frame, ends at the next state. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_PaletteTask:
-	move.l	#loc_01EA82,0xC(a6)	| 01EA68
-	move.l	#loc_01EA76,(a6)	| 01EA70
-loc_01EA76:
-	lea.l	(dat_01F1A2,pc),a0	| 01EA76
+	move.l	#Dragon_PaletteTaskEnd,0xC(a6)	| 01EA68
+	move.l	#Dragon_PaletteTaskLoad,(a6)	| 01EA70
+| Dragon_PaletteTaskLoad [I] loads the palettes of dat_01F1A2 (code read 2026-12-22)
+Dragon_PaletteTaskLoad:
+	lea.l	(Dragon_PaletteTaskLoadValues,pc),a0	| 01EA76
 	nop	| 01EA7A
 	jmp	(loc_032984).l	| 01EA7C
-loc_01EA82:
+| Dragon_PaletteTaskEnd [I] ends the object; after Dragon_PaletteTask (code read 2026-12-22)
+Dragon_PaletteTaskEnd:
 	jmp	(Task_Kill).w	| 01EA82
 | Dragon_Idle [C] Dragon: sub-action 0 for up to 60 frames facing player 1; Obj_TargetFormInfo, else a random 0-2, gives the next script (+$B6). Seen in MAME 2026-12-19 (5 dragon fights from the area select, bots with seeds 1-5).
 Dragon_Idle:
 	move.w	#0x0,0x74(a6)	| 01EA86
 	move.w	#0x3C,0xB0(a6)	| 01EA8C
-	move.l	#loc_01EA98,(a6)	| 01EA92
-loc_01EA98:
+	move.l	#Dragon_IdleWait,(a6)	| 01EA92
+| Dragon_IdleWait [I] goes on with the saved routine; random choice; aims at a player; waits +$B0 frames; after Dragon_Idle (code read 2026-12-22)
+Dragon_IdleWait:
 	jsr	(Obj_AimAtP1).w	| 01EA98
 	move.l	a4,0x90(a6)	| 01EA9C
 	jsr	(Obj_FaceTarget).w	| 01EAA0
@@ -14241,13 +15049,14 @@ Dragon_Rush:
 	move.l	d0,0x5C(a6)	| 01EB02
 	move.l	d1,0x60(a6)	| 01EB06
 	jsr	(Obj_FaceMoveDirection).w	| 01EB0A
-	move.l	#loc_01EB82,0xA4(a6)	| 01EB0E
+	move.l	#Dragon_RushEdgeTest,0xA4(a6)	| 01EB0E
 	btst.b	#0x0,0x22(a6)	| 01EB16
 	beq.w	loc_01EB28	| 01EB1C
-	move.l	#loc_01EB90,0xA4(a6)	| 01EB20
+	move.l	#Dragon_RushChain,0xA4(a6)	| 01EB20
 loc_01EB28:
-	move.l	#loc_01EB2E,(a6)	| 01EB28
-loc_01EB2E:
+	move.l	#Dragon_RushMove,(a6)	| 01EB28
+| Dragon_RushMove [I] sets its speed; moves with its speed; after Dragon_Rush (code read 2026-12-22)
+Dragon_RushMove:
 	move.l	0x5C(a6),d0	| 01EB2E
 	move.l	0x60(a6),d1	| 01EB32
 	add.l	d0,0x50(a6)	| 01EB36
@@ -14261,8 +15070,9 @@ loc_01EB2E:
 	beq.w	loc_01EB62	| 01EB5A
 	neg.l	0x5C(a6)	| 01EB5E
 loc_01EB62:
-	move.l	#loc_01EB68,(a6)	| 01EB62
-loc_01EB68:
+	move.l	#Dragon_RushMove2,(a6)	| 01EB62
+| Dragon_RushMove2 [I] sets its speed; moves with its speed; after Dragon_RushMove (code read 2026-12-22)
+Dragon_RushMove2:
 	move.l	0x5C(a6),d0	| 01EB68
 	move.l	0x60(a6),d1	| 01EB6C
 	add.l	d0,0x50(a6)	| 01EB70
@@ -14271,32 +15081,37 @@ loc_01EB78:
 	jsr	(Obj_UpdateScreenPos).w	| 01EB78
 	movea.l	0xA4(a6),a0	| 01EB7C
 	jmp	(a0)	| 01EB80
-loc_01EB82:
+| Dragon_RushEdgeTest [I] goes on until it reaches the right side of the screen ($E8) (code read 2026-12-22)
+Dragon_RushEdgeTest:
 	cmpi.w	#0xE8,0x14(a6)	| 01EB82
 	bcs.w	Dragon_FrameAndCollide	| 01EB88
 	bra.w	loc_01EB9E	| 01EB8C
-loc_01EB90:
+| Dragon_RushChain [I] starts another routine and gives it the one to run next; sub-action $C; after Dragon_Rush (code read 2026-12-22)
+Dragon_RushChain:
 	cmpi.w	#0x60,0x14(a6)	| 01EB90
 	bhi.w	Dragon_FrameAndCollide	| 01EB96
 	bra.w	loc_01EB9E	| 01EB9A
 loc_01EB9E:
 	move.w	#0xC,0x74(a6)	| 01EB9E
-	move.l	#loc_01EBD2,0xA4(a6)	| 01EBA4
+	move.l	#Dragon_RushSetSpeed,0xA4(a6)	| 01EBA4
 	btst.b	#0x0,0x22(a6)	| 01EBAC
 	beq.w	loc_01EBBE	| 01EBB2
-	move.l	#loc_01EBE2,0xA4(a6)	| 01EBB6
+	move.l	#Dragon_RushAim,0xA4(a6)	| 01EBB6
 loc_01EBBE:
-	move.l	#loc_01EBC4,(a6)	| 01EBBE
-loc_01EBC4:
+	move.l	#Dragon_RushMove3,(a6)	| 01EBBE
+| Dragon_RushMove3 [I] sets its speed; moves with its speed; after Dragon_RushChain (code read 2026-12-22)
+Dragon_RushMove3:
 	move.l	0x5C(a6),d0	| 01EBC4
 	add.l	d0,0x50(a6)	| 01EBC8
 	movea.l	0xA4(a6),a0	| 01EBCC
 	jmp	(a0)	| 01EBD0
-loc_01EBD2:
+| Dragon_RushSetSpeed [I] sets its speed; after Dragon_RushChain (code read 2026-12-22)
+Dragon_RushSetSpeed:
 	subi.l	#0x4000,0x5C(a6)	| 01EBD2
 	bpl.w	Dragon_FrameAndCollide	| 01EBDA
 	bra.w	loc_01EBF2	| 01EBDE
-loc_01EBE2:
+| Dragon_RushAim [I] goes on with the saved routine; sets its speed; aims at a player; after Dragon_RushChain (code read 2026-12-22)
+Dragon_RushAim:
 	addi.l	#0x4000,0x5C(a6)	| 01EBE2
 	bmi.w	Dragon_FrameAndCollide	| 01EBEA
 	bra.w	loc_01EBF2	| 01EBEE
@@ -14320,8 +15135,9 @@ Dragon_UnusedBackAway:
 	beq.w	loc_01EC40	| 01EC38
 	neg.l	0x5C(a6)	| 01EC3C
 loc_01EC40:
-	move.l	#loc_01EC46,(a6)	| 01EC40
-loc_01EC46:
+	move.l	#Dragon_UnusedBackAwayWait,(a6)	| 01EC40
+| Dragon_UnusedBackAwayWait [I] goes on with the saved routine; sets its speed; tests where it is on the screen; aims at a player; waits +$B0 frames; moves with its speed; after Dragon_UnusedBackAway (code read 2026-12-22)
+Dragon_UnusedBackAwayWait:
 	move.w	0x14(a6),d0	| 01EC46
 	moveq	#0x30,d1	| 01EC4A
 	move.w	#0xE0,d2	| 01EC4C
@@ -14344,8 +15160,9 @@ loc_01EC70:
 Dragon_Leap:
 	move.w	#0x4,0x74(a6)	| 01EC8A
 	andi.b	#0x7F,0x79(a6)	| 01EC90
-	move.l	#loc_01EC9C,(a6)	| 01EC96
-loc_01EC9C:
+	move.l	#Dragon_LeapAnim,(a6)	| 01EC96
+| Dragon_LeapAnim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $5; after Dragon_Leap (code read 2026-12-22)
+Dragon_LeapAnim:
 	tst.b	0x79(a6)	| 01EC9C
 	bpl.w	Dragon_FrameAndCollide	| 01ECA0
 	move.w	#0x5,0x74(a6)	| 01ECA4
@@ -14359,8 +15176,9 @@ loc_01EC9C:
 	move.l	d1,0x60(a6)	| 01ECD0
 	clr.b	0xB7(a6)	| 01ECD4
 	jsr	(Obj_FaceMoveDirection).w	| 01ECD8
-	move.l	#loc_01ECE2,(a6)	| 01ECDC
-loc_01ECE2:
+	move.l	#Dragon_LeapFall,(a6)	| 01ECDC
+| Dragon_LeapFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $6; after Dragon_LeapAnim (code read 2026-12-22)
+Dragon_LeapFall:
 	move.l	0x5C(a6),d0	| 01ECE2
 	move.l	0x60(a6),d1	| 01ECE6
 	add.l	d0,0x50(a6)	| 01ECEA
@@ -14373,8 +15191,9 @@ loc_01ECE2:
 	jsr	(Sound_PlayScriptPanned).w	| 01ED0A
 	move.w	#0x6,0x74(a6)	| 01ED0E
 	andi.b	#0x7F,0x79(a6)	| 01ED14
-	move.l	#loc_01ED20,(a6)	| 01ED1A
-loc_01ED20:
+	move.l	#Dragon_LeapAnim2,(a6)	| 01ED1A
+| Dragon_LeapAnim2 [I] goes on with the saved routine; goes on with Dragon_FrameAndCollide; until its animation ends; after Dragon_LeapFall (code read 2026-12-22)
+Dragon_LeapAnim2:
 	tst.b	0x79(a6)	| 01ED20
 	bpl.w	Dragon_FrameAndCollide	| 01ED24
 	move.b	#0x0,0xF9(a6)	| 01ED28
@@ -14384,14 +15203,16 @@ loc_01ED20:
 Dragon_UnusedHop:
 	move.w	#0x4,0x74(a6)	| 01ED36
 	andi.b	#0x7F,0x79(a6)	| 01ED3C
-	move.l	#loc_01ED48,(a6)	| 01ED42
-loc_01ED48:
+	move.l	#Dragon_UnusedHopAnim,(a6)	| 01ED42
+| Dragon_UnusedHopAnim [I] sets its speed; until its animation ends; sub-action $5; after Dragon_UnusedHop (code read 2026-12-22)
+Dragon_UnusedHopAnim:
 	tst.b	0x79(a6)	| 01ED48
 	bpl.w	Dragon_FrameAndCollide	| 01ED4C
 	move.w	#0x5,0x74(a6)	| 01ED50
 	move.l	#0x100000,0x64(a6)	| 01ED56
-	move.l	#loc_01ED64,(a6)	| 01ED5E
-loc_01ED64:
+	move.l	#Dragon_UnusedHopFall,(a6)	| 01ED5E
+| Dragon_UnusedHopFall [I] moves up and down with gravity; sets its speed; sub-action $6; after Dragon_UnusedHopAnim (code read 2026-12-22)
+Dragon_UnusedHopFall:
 	move.l	0x64(a6),d0	| 01ED64
 	subi.l	#0x10000,0x64(a6)	| 01ED68
 	add.l	d0,0x24(a6)	| 01ED70
@@ -14399,8 +15220,9 @@ loc_01ED64:
 	jsr	(Sound_PlayScriptPanned).w	| 01ED78
 	move.w	#0x6,0x74(a6)	| 01ED7C
 	andi.b	#0x7F,0x79(a6)	| 01ED82
-	move.l	#loc_01ED8E,(a6)	| 01ED88
-loc_01ED8E:
+	move.l	#Dragon_UnusedHopAnim2,(a6)	| 01ED88
+| Dragon_UnusedHopAnim2 [I] goes on with the saved routine; goes on with Dragon_FrameAndCollide; until its animation ends; after Dragon_UnusedHopFall (code read 2026-12-22)
+Dragon_UnusedHopAnim2:
 	tst.b	0x79(a6)	| 01ED8E
 	bpl.w	Dragon_FrameAndCollide	| 01ED92
 	move.b	#0x0,0xF9(a6)	| 01ED96
@@ -14467,7 +15289,7 @@ DragonFire_Start:
 	subi.w	#0xA0,0x50(a6)	| 01EE9E
 	ori.b	#0x1,0x22(a6)	| 01EEA4
 loc_01EEAA:
-	lea.l	(loc_032BD4).l,a0	| 01EEAA
+	lea.l	(Sound_RepeatPanned).l,a0	| 01EEAA
 	move.w	#0x3200,d0	| 01EEB0
 	jsr	(Task_Spawn).l	| 01EEB4
 	move.w	#0x65,0xB0(a1)	| 01EEBA
@@ -14479,14 +15301,16 @@ loc_01EEAA:
 	move.l	a6,0x94(a1)	| 01EEDA
 	move.l	a1,0x98(a6)	| 01EEDE
 	andi.b	#0x7F,0x79(a6)	| 01EEE2
-	move.l	#loc_01EEEE,(a6)	| 01EEE8
-loc_01EEEE:
+	move.l	#DragonFire_StartAnim,(a6)	| 01EEE8
+| DragonFire_StartAnim [I] until its animation ends; sub-action $2A; after DragonFire_Start (code read 2026-12-22)
+DragonFire_StartAnim:
 	tst.b	0x79(a6)	| 01EEEE
 	bpl.w	Dragon_FrameAndCollide	| 01EEF2
 	move.w	#0x2A,0x74(a6)	| 01EEF6
 	move.w	#0x5A,0xB2(a6)	| 01EEFC
-	move.l	#loc_01EF08,(a6)	| 01EF02
-loc_01EF08:
+	move.l	#DragonFire_StartWait,(a6)	| 01EF02
+| DragonFire_StartWait [I] waits +$B2 frames; sub-action $2B; after DragonFire_StartAnim (code read 2026-12-22)
+DragonFire_StartWait:
 	subq.w	#0x1,0xB2(a6)	| 01EF08
 	bpl.w	Dragon_FrameAndCollide	| 01EF0C
 	movea.l	0x98(a6),a0	| 01EF10
@@ -14494,8 +15318,9 @@ loc_01EF08:
 	clr.l	0x98(a6)	| 01EF1A
 	move.w	#0x2B,0x74(a6)	| 01EF1E
 	andi.b	#0x7F,0x79(a6)	| 01EF24
-	move.l	#loc_01EF30,(a6)	| 01EF2A
-loc_01EF30:
+	move.l	#DragonFire_StartAnim2,(a6)	| 01EF2A
+| DragonFire_StartAnim2 [I] ends the object; until its animation ends; after DragonFire_StartWait (code read 2026-12-22)
+DragonFire_StartAnim2:
 	tst.b	0x79(a6)	| 01EF30
 	bpl.w	Dragon_FrameAndCollide	| 01EF34
 	movea.l	0x94(a6),a0	| 01EF38
@@ -14511,8 +15336,9 @@ Dragon_Claw:
 	jsr	(Obj_AimAtP1).w	| 01EF62
 	move.l	a4,0x90(a6)	| 01EF66
 	jsr	(Obj_FaceTarget).w	| 01EF6A
-	move.l	#loc_01EF74,(a6)	| 01EF6E
-loc_01EF74:
+	move.l	#Dragon_ClawAnim,(a6)	| 01EF6E
+| Dragon_ClawAnim [I] goes on with the saved routine; aims at a player; until its animation ends; after Dragon_Claw (code read 2026-12-22)
+Dragon_ClawAnim:
 	tst.b	0x79(a6)	| 01EF74
 	bpl.w	Dragon_FrameAndCollide	| 01EF78
 	move.b	#0x0,0xF9(a6)	| 01EF7C
@@ -14539,8 +15365,9 @@ Dragon_UnusedRoar:
 	jsr	(Sound_PlayPanned).w	| 01EFCE
 	move.w	#0xB,0x74(a6)	| 01EFD2
 	move.w	#0x3C,0xB0(a6)	| 01EFD8
-	move.l	#loc_01EFE4,(a6)	| 01EFDE
-loc_01EFE4:
+	move.l	#Dragon_UnusedRoarWait,(a6)	| 01EFDE
+| Dragon_UnusedRoarWait [I] goes on with the saved routine; random choice; waits +$B0 frames; after Dragon_UnusedRoar (code read 2026-12-22)
+Dragon_UnusedRoarWait:
 	subq.w	#0x1,0xB0(a6)	| 01EFE4
 	bpl.w	Dragon_FrameAndCollide	| 01EFE8
 	move.b	#0x0,0xF9(a6)	| 01EFEC
@@ -14563,8 +15390,9 @@ Dragon_Walk:
 	beq.w	loc_01F03A	| 01F032
 	neg.l	0x5C(a6)	| 01F036
 loc_01F03A:
-	move.l	#loc_01F040,(a6)	| 01F03A
-loc_01F040:
+	move.l	#Dragon_WalkWait,(a6)	| 01F03A
+| Dragon_WalkWait [I] goes on with the saved routine; sets its speed; tests where it is on the screen; aims at a player; waits +$B0 frames; moves with its speed; after Dragon_Walk (code read 2026-12-22)
+Dragon_WalkWait:
 	move.w	0x14(a6),d0	| 01F040
 	moveq	#0x30,d1	| 01F044
 	move.w	#0xE0,d2	| 01F046
@@ -14588,16 +15416,18 @@ Dragon_UnusedDoubleSwipe:
 	move.w	#0x2,0xB2(a6)	| 01F084
 loc_01F08A:
 	move.w	#0x0,0x74(a6)	| 01F08A
-	move.l	#loc_01F096,(a6)	| 01F090
-loc_01F096:
+	move.l	#Dragon_UnusedDoubleSwipeAim,(a6)	| 01F090
+| Dragon_UnusedDoubleSwipeAim [I] aims at a player; sub-action $E; after Dragon_UnusedDoubleSwipe (code read 2026-12-22)
+Dragon_UnusedDoubleSwipeAim:
 	jsr	(Obj_AimAtP1).w	| 01F096
 	move.l	a4,0x90(a6)	| 01F09A
 	jsr	(Obj_FaceTarget).w	| 01F09E
 	clr.b	0x71(a6)	| 01F0A2
 	move.w	#0xE,0x74(a6)	| 01F0A6
 	andi.b	#0x7F,0x79(a6)	| 01F0AC
-	move.l	#loc_01F0B8,(a6)	| 01F0B2
-loc_01F0B8:
+	move.l	#Dragon_UnusedDoubleSwipeWait,(a6)	| 01F0B2
+| Dragon_UnusedDoubleSwipeWait [I] goes on with the saved routine; waits +$B2 frames; until its animation ends; after Dragon_UnusedDoubleSwipeAim (code read 2026-12-22)
+Dragon_UnusedDoubleSwipeWait:
 	tst.b	0x79(a6)	| 01F0B8
 	bpl.w	Dragon_FrameAndCollide	| 01F0BC
 	subq.w	#0x1,0xB2(a6)	| 01F0C0
@@ -14611,8 +15441,9 @@ Dragon_UnusedPose2:
 	jsr	(Sound_PlayPanned).w	| 01F0D8
 	move.w	#0x2,0x74(a6)	| 01F0DC
 	move.w	#0x3C,0xB0(a6)	| 01F0E2
-	move.l	#loc_01F0EE,(a6)	| 01F0E8
-loc_01F0EE:
+	move.l	#Dragon_UnusedPose2Wait,(a6)	| 01F0E8
+| Dragon_UnusedPose2Wait [I] goes on with the saved routine; goes on with Dragon_FrameAndCollide; waits +$B0 frames; after Dragon_UnusedPose2 (code read 2026-12-22)
+Dragon_UnusedPose2Wait:
 	subq.w	#0x1,0xB0(a6)	| 01F0EE
 	bpl.w	Dragon_FrameAndCollide	| 01F0F2
 	move.b	#0x0,0xF9(a6)	| 01F0F6
@@ -14624,8 +15455,9 @@ Dragon_UnusedPose3:
 	jsr	(Sound_PlayPanned).w	| 01F108
 	move.w	#0x3,0x74(a6)	| 01F10C
 	move.w	#0x3C,0xB0(a6)	| 01F112
-	move.l	#loc_01F11E,(a6)	| 01F118
-loc_01F11E:
+	move.l	#Dragon_UnusedPose3Wait,(a6)	| 01F118
+| Dragon_UnusedPose3Wait [I] goes on with the saved routine; goes on with Dragon_FrameAndCollide; waits +$B0 frames; after Dragon_UnusedPose3 (code read 2026-12-22)
+Dragon_UnusedPose3Wait:
 	subq.w	#0x1,0xB0(a6)	| 01F11E
 	bpl.w	Dragon_FrameAndCollide	| 01F122
 	move.b	#0x0,0xF9(a6)	| 01F126
@@ -14637,8 +15469,9 @@ Dragon_UnusedScreenFlags:
 	cmpi.w	#0x2,d1	| 01F138
 	beq.w	loc_01F160	| 01F13C
 	ori.b	#0x2,0xB7(a6)	| 01F140
-	move.l	#loc_01F14E,0xA4(a6)	| 01F146
-loc_01F14E:
+	move.l	#Dragon_UnusedScreenFlagsColumnTest,0xA4(a6)	| 01F146
+| Dragon_UnusedScreenFlagsColumnTest [I] tests where it is on the screen; after Dragon_UnusedScreenFlags (code read 2026-12-22)
+Dragon_UnusedScreenFlagsColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 01F14E
 	cmpi.w	#0x2,d1	| 01F152
 	bne.w	loc_01F160	| 01F156
@@ -14647,20 +15480,25 @@ loc_01F160:
 	rts	| 01F160
 | Dragon_PartPlacement [I] Obj_SetFromTable entry for the dragon's part object (X, Y, sub-action, shrink, +$68/+$69)
 Dragon_PartPlacement:
-	dc.l	dat_01F172
-	dc.l	dat_01F17E
-	dc.l	dat_01F18A
-	dc.l	dat_01F196
-dat_01F172:
+	dc.l	Dragon_PartPlacementValues
+	dc.l	Dragon_PartPlacementValues2
+	dc.l	Dragon_PartPlacementValues3
+	dc.l	Dragon_PartPlacementValues4
+| Dragon_PartPlacementValues [I] values read by Dragon_PartPlacement (code read 2026-12-22)
+Dragon_PartPlacementValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x3F,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_01F17E:
+| Dragon_PartPlacementValues2 [I] values read by Dragon_PartPlacement (code read 2026-12-22)
+Dragon_PartPlacementValues2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_01F18A:
+| Dragon_PartPlacementValues3 [I] values read by Dragon_PartPlacement (code read 2026-12-22)
+Dragon_PartPlacementValues3:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x29,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_01F196:
+| Dragon_PartPlacementValues4 [I] values read by Dragon_PartPlacement (code read 2026-12-22)
+Dragon_PartPlacementValues4:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x12,0x00,0x00,0x00,0x00,0xFF,0xFF
+| Dragon_PaletteTaskLoadValues [I] values read by Dragon_PaletteTaskLoad (code read 2026-12-22)
 | row [C]: words (read in MAME by $03298E)
-dat_01F1A2:
+Dragon_PaletteTaskLoadValues:
 	dc.w	0x0002,0x0000
 | Dragon_Palette [I] Palette_LoadArea list loaded when the dragon appears
 | row [C]: words (read in MAME by $002414)
@@ -14735,7 +15573,8 @@ ArmourWarrior_FrameEnd:
 	jsr	(Collide_AddToListB).w	| 01F304
 	jsr	(Collide_AddToListA).w	| 01F308
 	jmp	(DrawList_Add).w	| 01F30C
-loc_01F310:
+| ArmourWarrior_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+ArmourWarrior_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 01F310
 	jsr	(Obj_SetShrink).w	| 01F314
 	jsr	(Anim_FrameOfAction).w	| 01F318
@@ -14751,15 +15590,15 @@ ArmourWarrior_OnHit:
 	jsr	(Obj_PackStatus).w	| 01F33E
 	movea.l	0xA8(a6),a0	| 01F342
 	cmpi.b	#0xFF,0x8E(a0)	| 01F346
-	beq.w	loc_01FA98	| 01F34C
+	beq.w	ArmourWarrior_OnHitSetSpeed3	| 01F34C
 	move.b	0xE8(a6),d0	| 01F350
 	move.b	d0,0x40(a6)	| 01F354
 	btst.b	#0x5,d0	| 01F358
-	bne.w	loc_01F732	| 01F35C
+	bne.w	ArmourWarrior_OnHitSetSpeed	| 01F35C
 	btst.b	#0x4,d0	| 01F360
-	bne.w	loc_01F7A6	| 01F364
+	bne.w	ArmourWarrior_OnHitSetup	| 01F364
 	btst.b	#0x3,d0	| 01F368
-	bne.w	loc_01F970	| 01F36C
+	bne.w	ArmourWarrior_OnHitMove	| 01F36C
 	tst.b	d0	| 01F370
 	bpl.w	ArmourWarrior_OnHitDispatch_2	| 01F372
 	move.l	#0x200010,d1	| 01F376
@@ -14801,14 +15640,15 @@ ArmourWarrior_OnHitDispatch_1:
 ArmourWarrior_OnHitTakeHit_1:
 	move.w	#0xA,0xB0(a6)	| 01F3EA
 	clr.l	0x64(a6)	| 01F3F0
-	move.l	#loc_01F406,(a6)	| 01F3F4
+	move.l	#ArmourWarrior_OnHitTakeHit_1HitHold,(a6)	| 01F3F4
 	subq.w	#0x1,0x86(a6)	| 01F3FA
 	bmi.w	ArmourWarrior_OnHitSound_2	| 01F3FE
 	beq.w	ArmourWarrior_OnHitSound_2	| 01F402
-loc_01F406:
+| ArmourWarrior_OnHitTakeHit_1HitHold [I] waits until the attacker is done with its hit; after ArmourWarrior_OnHitTakeHit_1 (code read 2026-12-22)
+ArmourWarrior_OnHitTakeHit_1HitHold:
 	movea.l	0xA8(a6),a0	| 01F406
 	tst.b	0x7B(a0)	| 01F40A
-	bmi.w	loc_01F47A	| 01F40E
+	bmi.w	ArmourWarrior_OnHitTakeHit_1HitFlash	| 01F40E
 	move.l	#ArmourWarrior_OnHitMove_1,(a6)	| 01F412
 | ArmourWarrior_OnHitMove_1 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
 ArmourWarrior_OnHitMove_1:
@@ -14824,22 +15664,24 @@ ArmourWarrior_OnHitMove_1:
 loc_01F43A:
 	move.b	d0,0x20(a6)	| 01F43A
 	subq.w	#0x1,0xB0(a6)	| 01F43E
-	bne.w	loc_01F310	| 01F442
+	bne.w	ArmourWarrior_FrameNoCollide	| 01F442
 	move.b	0x21(a6),0x20(a6)	| 01F446
-	move.l	#loc_01F452,(a6)	| 01F44C
-loc_01F452:
+	move.l	#ArmourWarrior_OnHitMove_1Anim,(a6)	| 01F44C
+| ArmourWarrior_OnHitMove_1Anim [I] until its animation ends; after ArmourWarrior_OnHitMove_1 (code read 2026-12-22)
+ArmourWarrior_OnHitMove_1Anim:
 	tst.b	0x79(a6)	| 01F452
-	bpl.w	loc_01F310	| 01F456
+	bpl.w	ArmourWarrior_FrameNoCollide	| 01F456
 	move.b	0x21(a6),0x20(a6)	| 01F45A
 	move.l	#ArmourWarrior_OnHitFall,(a6)	| 01F460
 | ArmourWarrior_OnHitFall [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
 ArmourWarrior_OnHitFall:
 	jsr	(Obj_ApplyGravity).w	| 01F466
-	bne.w	loc_01F310	| 01F46A
+	bne.w	ArmourWarrior_FrameNoCollide	| 01F46A
 	tst.w	0x86(a6)	| 01F46E
 	beq.w	ArmourWarrior_OnHitSound_2	| 01F472
-	bra.w	loc_01F650	| 01F476
-loc_01F47A:
+	bra.w	ArmourWarrior_OnHitFallSetup	| 01F476
+| ArmourWarrior_OnHitTakeHit_1HitFlash [I] flashes the palette every other frame; branched to from ArmourWarrior_OnHitTakeHit_1HitHold (code read 2026-12-22)
+ArmourWarrior_OnHitTakeHit_1HitFlash:
 	move.w	0xB0(a6),d0	| 01F47A
 	andi.w	#0x1,d0	| 01F47E
 	bne.b	loc_01F488	| 01F482
@@ -14847,20 +15689,22 @@ loc_01F47A:
 loc_01F488:
 	move.b	d0,0x20(a6)	| 01F488
 	eori.w	#0x1,0xB0(a6)	| 01F48C
-	bra.w	loc_01F310	| 01F492
+	bra.w	ArmourWarrior_FrameNoCollide	| 01F492
 | ArmourWarrior_OnHitTakeHit_2 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
 ArmourWarrior_OnHitTakeHit_2:
 	move.w	#0xC,0xB0(a6)	| 01F496
 	move.l	#0x40000,0x64(a6)	| 01F49C
-	move.l	#loc_01F4B2,(a6)	| 01F4A4
+	move.l	#ArmourWarrior_OnHitTakeHit_2HitHold,(a6)	| 01F4A4
 	subq.w	#0x1,0x86(a6)	| 01F4AA
 	bmi.w	ArmourWarrior_OnHitSound_2	| 01F4AE
-loc_01F4B2:
+| ArmourWarrior_OnHitTakeHit_2HitHold [I] waits until the attacker is done with its hit; after ArmourWarrior_OnHitTakeHit_2 (code read 2026-12-22)
+ArmourWarrior_OnHitTakeHit_2HitHold:
 	movea.l	0xA8(a6),a0	| 01F4B2
 	tst.b	0x7B(a0)	| 01F4B6
-	bmi.w	loc_01F47A	| 01F4BA
-	move.l	#loc_01F4C4,(a6)	| 01F4BE
-loc_01F4C4:
+	bmi.w	ArmourWarrior_OnHitTakeHit_1HitFlash	| 01F4BA
+	move.l	#ArmourWarrior_OnHitTakeHit_2Wait,(a6)	| 01F4BE
+| ArmourWarrior_OnHitTakeHit_2Wait [I] waits +$B0 frames; after ArmourWarrior_OnHitTakeHit_2HitHold (code read 2026-12-22)
+ArmourWarrior_OnHitTakeHit_2Wait:
 	subq.w	#0x1,0xB0(a6)	| 01F4C4
 	bne.b	loc_01F512	| 01F4C8
 	move.b	0x21(a6),0x20(a6)	| 01F4CA
@@ -14880,8 +15724,8 @@ ArmourWarrior_OnHitMove_2:
 	tst.b	0x79(a6)	| 01F4F8
 	bpl.b	ArmourWarrior_OnHitMove_3	| 01F4FC
 	tst.w	0x86(a6)	| 01F4FE
-	beq.w	loc_01F528	| 01F502
-	bra.w	loc_01F650	| 01F506
+	beq.w	ArmourWarrior_OnHitMove_2HitHold	| 01F502
+	bra.w	ArmourWarrior_OnHitFallSetup	| 01F506
 | ArmourWarrior_OnHitMove_3 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
 ArmourWarrior_OnHitMove_3:
 	move.l	0x5C(a6),d0	| 01F50A
@@ -14893,14 +15737,16 @@ loc_01F512:
 	move.b	0x21(a6),d0	| 01F51C
 loc_01F520:
 	move.b	d0,0x20(a6)	| 01F520
-	bra.w	loc_01F310	| 01F524
-loc_01F528:
+	bra.w	ArmourWarrior_FrameNoCollide	| 01F524
+| ArmourWarrior_OnHitMove_2HitHold [I] waits until the attacker is done with its hit; branched to from ArmourWarrior_OnHitMove_2 (code read 2026-12-22)
+ArmourWarrior_OnHitMove_2HitHold:
 	move.w	#0xA,0xB0(a6)	| 01F528
 	movea.l	0xA8(a6),a0	| 01F52E
 	tst.b	0x7B(a0)	| 01F532
-	bmi.w	loc_01F47A	| 01F536
-	move.l	#loc_01F540,(a6)	| 01F53A
-loc_01F540:
+	bmi.w	ArmourWarrior_OnHitTakeHit_1HitFlash	| 01F536
+	move.l	#ArmourWarrior_OnHitMove_2Wait,(a6)	| 01F53A
+| ArmourWarrior_OnHitMove_2Wait [I] sets its speed; waits +$B0 frames; after ArmourWarrior_OnHitMove_2HitHold (code read 2026-12-22)
+ArmourWarrior_OnHitMove_2Wait:
 	subq.w	#0x1,0xB0(a6)	| 01F540
 	bne.b	loc_01F512	| 01F544
 	addq.w	#0x3,0x64(a6)	| 01F546
@@ -14913,8 +15759,9 @@ ArmourWarrior_OnHitMove_3Fall:
 	btst.b	#0x6,0x40(a6)	| 01F55E
 	bne.b	ArmourWarrior_OnHitSound_2	| 01F564
 	move.w	#0x14,0xB2(a6)	| 01F566
-	move.l	#loc_01F572,(a6)	| 01F56C
-loc_01F572:
+	move.l	#ArmourWarrior_OnHitMove_3FallWait,(a6)	| 01F56C
+| ArmourWarrior_OnHitMove_3FallWait [I] waits +$B2 frames; after ArmourWarrior_OnHitMove_3Fall (code read 2026-12-22)
+ArmourWarrior_OnHitMove_3FallWait:
 	subq.w	#0x1,0xB2(a6)	| 01F572
 	bne.w	ArmourWarrior_OnHitMove_3	| 01F576
 | ArmourWarrior_OnHitSound_2 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
@@ -14925,8 +15772,9 @@ ArmourWarrior_OnHitSound_2:
 	bne.w	ArmourWarrior_OnHitWaitAnim1F	| 01F588
 	jsr	(Obj_ClearTargetSlots).w	| 01F58C
 	jsr	(Obj_ReleaseScrollLock).w	| 01F590
-	move.l	#loc_01F59A,(a6)	| 01F594
-loc_01F59A:
+	move.l	#ArmourWarrior_OnHitSound_2End,(a6)	| 01F594
+| ArmourWarrior_OnHitSound_2End [I] ends the object; changes its size; after ArmourWarrior_OnHitSound_2 (code read 2026-12-22)
+ArmourWarrior_OnHitSound_2End:
 	move.b	0x21(a6),0x20(a6)	| 01F59A
 	move.l	a6,d0	| 01F5A0
 	swap	d0	| 01F5A2
@@ -14961,13 +15809,15 @@ ArmourWarrior_OnHitSpawn:
 	lea.l	(Effect_RiseFade11).l,a0	| 01F5F8
 	jsr	(Task_Spawn).w	| 01F5FE
 	move.l	a6,0x94(a1)	| 01F602
-	move.l	#loc_01F60C,(a6)	| 01F606
-loc_01F60C:
+	move.l	#ArmourWarrior_OnHitSpawnAnim,(a6)	| 01F606
+| ArmourWarrior_OnHitSpawnAnim [I] until its animation ends; after ArmourWarrior_OnHitSpawn (code read 2026-12-22)
+ArmourWarrior_OnHitSpawnAnim:
 	tst.b	0x79(a6)	| 01F60C
-	bpl.w	loc_01F310	| 01F610
+	bpl.w	ArmourWarrior_FrameNoCollide	| 01F610
 	jsr	(Obj_ClearTargetSlots).w	| 01F614
-	move.l	#loc_01F61E,(a6)	| 01F618
-loc_01F61E:
+	move.l	#ArmourWarrior_OnHitFlicker,(a6)	| 01F618
+| ArmourWarrior_OnHitFlicker [I] alternates the palette by the area frame count (code read 2026-12-22)
+ArmourWarrior_OnHitFlicker:
 	move.b	0x21(a6),0x20(a6)	| 01F61E
 	move.l	a6,d0	| 01F624
 	swap	d0	| 01F626
@@ -14981,10 +15831,11 @@ loc_01F61E:
 ArmourWarrior_OnHitEnd:
 	subq.b	#0x4,0x68(a6)	| 01F63C
 	subq.b	#0x4,0x69(a6)	| 01F640
-	bcc.w	loc_01F310	| 01F644
+	bcc.w	ArmourWarrior_FrameNoCollide	| 01F644
 	jsr	(Obj_ReleaseScrollLock).w	| 01F648
 	jmp	(Task_Kill).w	| 01F64C
-loc_01F650:
+| ArmourWarrior_OnHitFallSetup [I] sets or uses its hit routine; branched to from ArmourWarrior_OnHitFall (code read 2026-12-22)
+ArmourWarrior_OnHitFallSetup:
 	move.b	0x21(a6),0x20(a6)	| 01F650
 	clr.b	0x7B(a6)	| 01F656
 	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F65A
@@ -15010,8 +15861,9 @@ ArmourWarrior_OnHitSound_3:
 	move.l	a0,0xA8(a6)	| 01F694
 	move.w	#0x19,d0	| 01F698
 	jsr	(Sound_PlayPanned).w	| 01F69C
-	move.l	#loc_01F6A6,(a6)	| 01F6A0
-loc_01F6A6:
+	move.l	#ArmourWarrior_OnHitSound_3Anim,(a6)	| 01F6A0
+| ArmourWarrior_OnHitSound_3Anim [I] aims at a player; until its animation ends; after ArmourWarrior_OnHitSound_3 (code read 2026-12-22)
+ArmourWarrior_OnHitSound_3Anim:
 	jsr	(Obj_FaceAttacker).w	| 01F6A6
 	tst.b	0x79(a6)	| 01F6AA
 	bpl.w	ArmourWarrior_FrameEnd	| 01F6AE
@@ -15034,7 +15886,7 @@ ArmourWarrior_OnHitWaitAnim03:
 	tst.b	0xB6(a6)	| 01F6EA
 	beq.b	loc_01F700	| 01F6EE
 	move.w	#0x2,0x74(a6)	| 01F6F0
-	move.l	#loc_0212F6,(a6)	| 01F6F6
+	move.l	#ArmourWarrior_OnHitWaitAnim03SetSpeed,(a6)	| 01F6F6
 	lea.l	(ArmourWarrior_WaitWave58Pick,pc),a4	| 01F6FC
 loc_01F700:
 	jsr	(Obj_InTargetSlots).w	| 01F700
@@ -15052,7 +15904,8 @@ ArmourWarrior_OnHitDispatch_2:
 	move.b	#0x1,0xB7(a6)	| 01F724
 	move.b	#0x1,0x7A(a6)	| 01F72A
 	jmp	(a0)	| 01F730
-loc_01F732:
+| ArmourWarrior_OnHitSetSpeed [I] sets its speed; branched to from ArmourWarrior_OnHit (code read 2026-12-22)
+ArmourWarrior_OnHitSetSpeed:
 	move.l	#ArmourWarrior_OnHitMove_4,(a6)	| 01F732
 	move.l	0x5C(a6),0x44(a6)	| 01F738
 	clr.b	0x71(a6)	| 01F73E
@@ -15073,7 +15926,7 @@ ArmourWarrior_OnHitMove_4:
 	add.l	0x50(a6),d0	| 01F776
 	move.l	d0,0x50(a6)	| 01F77A
 	tst.b	0x7A(a6)	| 01F77E
-	bne.w	loc_01F310	| 01F782
+	bne.w	ArmourWarrior_FrameNoCollide	| 01F782
 	clr.b	0xE8(a6)	| 01F786
 	move.b	#0x80,0x79(a6)	| 01F78A
 	move.l	0xEA(a6),(a6)	| 01F790
@@ -15081,7 +15934,8 @@ ArmourWarrior_OnHitMove_4:
 	move.l	0x44(a6),0x5C(a6)	| 01F79C
 	movea.l	(a6),a0	| 01F7A2
 	jmp	(a0)	| 01F7A4
-loc_01F7A6:
+| ArmourWarrior_OnHitSetup [I] sets or uses its hit routine; branched to from ArmourWarrior_OnHit (code read 2026-12-22)
+ArmourWarrior_OnHitSetup:
 	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F7A6
 	move.l	0xA8(a6),0x40(a6)	| 01F7AE
 	tst.w	0x24(a6)	| 01F7B4
@@ -15093,17 +15947,18 @@ ArmourWarrior_OnHitPickAnim0B:
 	moveq	#0x0,d0	| 01F7C2
 	moveq	#0x0,d1	| 01F7C4
 	move.b	(DIFFICULTY-A5_BASE,a5),d0	| 01F7C6
-	lea.l	(dat_01F8F0,pc),a0	| 01F7CA
+	lea.l	(ArmourWarrior_OnHitPickAnim0BValues,pc),a0	| 01F7CA
 	move.b	(a0,d0.w),d1	| 01F7CE
 	jsr	(Rand_Byte).w	| 01F7D2
 	andi.w	#0x7F,d0	| 01F7D6
 	add.w	d1,d0	| 01F7DA
 	move.w	d0,0xB4(a6)	| 01F7DC
 	move.w	#0xB,0x74(a6)	| 01F7E0
-	move.l	#loc_01F7F4,(a6)	| 01F7E6
+	move.l	#ArmourWarrior_OnHitPickResume,(a6)	| 01F7E6
 	tst.w	0x24(a6)	| 01F7EC
 	bne.w	ArmourWarrior_OnHitWaitAnim0DSoundAnim0C	| 01F7F0
-loc_01F7F4:
+| ArmourWarrior_OnHitPickResume [I] waits until the attacker is done with its hit (code read 2026-12-22)
+ArmourWarrior_OnHitPickResume:
 	movea.l	0x40(a6),a0	| 01F7F4
 	tst.b	0x7B(a0)	| 01F7F8
 	bne.b	loc_01F806	| 01F7FC
@@ -15121,15 +15976,16 @@ ArmourWarrior_OnHitWaitAnim0D:
 	move.w	0x54(a0),0x54(a6)	| 01F81E
 	subq.w	#0x1,0x54(a6)	| 01F824
 	subq.w	#0x1,0xB4(a6)	| 01F828
-	bne.w	loc_01F310	| 01F82C
+	bne.w	ArmourWarrior_FrameNoCollide	| 01F82C
 	move.b	#0x0,0xE5(a6)	| 01F830
 	move.b	#0x0,0xE6(a6)	| 01F836
 	move.w	#0xD,0x74(a6)	| 01F83C
 	clr.b	0xE8(a6)	| 01F842
 	clr.b	0x79(a6)	| 01F846
 	clr.b	0x7B(a6)	| 01F84A
-	move.l	#loc_01F854,(a6)	| 01F84E
-loc_01F854:
+	move.l	#ArmourWarrior_OnHitWaitAnim0DAnim,(a6)	| 01F84E
+| ArmourWarrior_OnHitWaitAnim0DAnim [I] until its animation ends; after ArmourWarrior_OnHitWaitAnim0D (code read 2026-12-22)
+ArmourWarrior_OnHitWaitAnim0DAnim:
 	tst.b	0x79(a6)	| 01F854
 	bpl.w	ArmourWarrior_FrameEnd	| 01F858
 	move.b	#0xC,0xE5(a6)	| 01F85C
@@ -15143,7 +15999,7 @@ ArmourWarrior_OnHitWaitAnim0DSoundAnim0C:
 	jsr	(Sound_PlayPanned).w	| 01F878
 	move.w	#0xC,0x74(a6)	| 01F87C
 	clr.l	0x24(a6)	| 01F882
-	move.l	#loc_01F8B0,(a6)	| 01F886
+	move.l	#ArmourWarrior_OnHitWaitAnim0DSoundAnim0CChain,(a6)	| 01F886
 	movea.l	0x40(a6),a0	| 01F88C
 	move.w	#0x20,d0	| 01F890
 	btst.b	#0x0,0x22(a0)	| 01F894
@@ -15154,10 +16010,11 @@ loc_01F89E:
 	move.w	d0,0x50(a6)	| 01F8A2
 	move.w	0x54(a0),0x54(a6)	| 01F8A6
 	subq.w	#0x1,0x54(a6)	| 01F8AC
-loc_01F8B0:
+| ArmourWarrior_OnHitWaitAnim0DSoundAnim0CChain [I] sets its speed; goes on with ArmourWarrior_BackOffWaitAnim16, ArmourWarrior_OnHitWaitAnim03; after ArmourWarrior_OnHitWaitAnim0DSoundAnim0C (code read 2026-12-22)
+ArmourWarrior_OnHitWaitAnim0DSoundAnim0CChain:
 	movea.l	0x40(a6),a0	| 01F8B0
 	tst.b	0x7B(a0)	| 01F8B4
-	bne.w	loc_01F310	| 01F8B8
+	bne.w	ArmourWarrior_FrameNoCollide	| 01F8B8
 	clr.b	0xE8(a6)	| 01F8BC
 	move.w	#0xFFFD,0x5C(a6)	| 01F8C0
 	btst.b	#0x0,0x22(a6)	| 01F8C6
@@ -15168,8 +16025,9 @@ loc_01F8D4:
 	move.l	#0x6000,0x6A(a6)	| 01F8DC
 	move.l	#ArmourWarrior_OnHitWaitAnim03,0xC(a6)	| 01F8E4
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 01F8EC
+| ArmourWarrior_OnHitPickAnim0BValues [I] values read by ArmourWarrior_OnHitPickAnim0B (code read 2026-12-22)
 | row [C]: bytes (read at $01F7CA)
-dat_01F8F0:
+ArmourWarrior_OnHitPickAnim0BValues:
 	dc.b	0xB4,0xA0,0x8C,0x78,0x64,0x50,0x3C,0x28
 | ArmourWarrior_OnHitWaitAnim0B [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
 ArmourWarrior_OnHitWaitAnim0B:
@@ -15186,8 +16044,9 @@ loc_01F90C:
 loc_01F916:
 	add.w	0x50(a0),d0	| 01F916
 	move.w	d0,0x50(a6)	| 01F91A
-	move.l	#loc_01F924,(a6)	| 01F91E
-loc_01F924:
+	move.l	#ArmourWarrior_OnHitWaitAnim0BMove,(a6)	| 01F91E
+| ArmourWarrior_OnHitWaitAnim0BMove [I] moves; after ArmourWarrior_OnHitWaitAnim0B (code read 2026-12-22)
+ArmourWarrior_OnHitWaitAnim0BMove:
 	movea.l	0x40(a6),a0	| 01F924
 	tst.b	0x7B(a0)	| 01F928
 	bne.b	loc_01F93A	| 01F92C
@@ -15215,13 +16074,14 @@ loc_01F95E:
 loc_01F962:
 	move.w	0x54(a0),0x54(a6)	| 01F962
 	subq.w	#0x1,0x54(a6)	| 01F968
-	bra.w	loc_01F310	| 01F96C
-loc_01F970:
+	bra.w	ArmourWarrior_FrameNoCollide	| 01F96C
+| ArmourWarrior_OnHitMove [I] moves; sets or uses its hit routine; sub-action $B; branched to from ArmourWarrior_OnHit (code read 2026-12-22)
+ArmourWarrior_OnHitMove:
 	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F970
 	move.l	0xA8(a6),0x40(a6)	| 01F978
 	clr.l	0x24(a6)	| 01F97E
 	move.w	0x7A(a6),ccr	| 01F982
-	bcs.w	loc_01FA38	| 01F986
+	bcs.w	ArmourWarrior_OnHitMove2	| 01F986
 	move.w	#0xB,0x74(a6)	| 01F98A
 	movea.l	0x40(a6),a0	| 01F990
 	moveq	#0x50,d0	| 01F994
@@ -15237,39 +16097,43 @@ loc_01F9A8:
 	add.w	d0,0x50(a6)	| 01F9AE
 	move.w	0x54(a0),0x54(a6)	| 01F9B2
 	subq.w	#0x1,0x54(a6)	| 01F9B8
-	move.l	#loc_01F9C2,(a6)	| 01F9BC
-loc_01F9C2:
+	move.l	#ArmourWarrior_OnHitSpawn2,(a6)	| 01F9BC
+| ArmourWarrior_OnHitSpawn2 [I] spawns an object; sound $B; sub-action $E; after ArmourWarrior_OnHitMove (code read 2026-12-22)
+ArmourWarrior_OnHitSpawn2:
 	movea.l	0x40(a6),a0	| 01F9C2
 	tst.b	0x7B(a0)	| 01F9C6
 	beq.b	loc_01F9D6	| 01F9CA
 	btst.b	#0x3,0x79(a0)	| 01F9CC
-	beq.w	loc_01F310	| 01F9D2
+	beq.w	ArmourWarrior_FrameNoCollide	| 01F9D2
 loc_01F9D6:
 	move.w	#0xE,0x74(a6)	| 01F9D6
-	lea.l	(loc_02164C,pc),a0	| 01F9DC
+	lea.l	(ArmourWarrior_OnHitMove4,pc),a0	| 01F9DC
 	move.w	#0x3200,d0	| 01F9E0
 	jsr	(Task_Spawn).w	| 01F9E4
 	move.l	a6,0x94(a1)	| 01F9E8
 	move.w	#0xB,d0	| 01F9EC
 	jsr	(Sound_PlayPanned).w	| 01F9F0
-	move.l	#loc_01F9FA,(a6)	| 01F9F4
-loc_01F9FA:
+	move.l	#ArmourWarrior_OnHitSpawn3,(a6)	| 01F9F4
+| ArmourWarrior_OnHitSpawn3 [I] spawns an object; acts on a given animation frame; after ArmourWarrior_OnHitSpawn2 (code read 2026-12-22)
+ArmourWarrior_OnHitSpawn3:
 	btst.b	#0x3,0x79(a6)	| 01F9FA
-	beq.w	loc_01F310	| 01FA00
-	lea.l	(loc_021624,pc),a0	| 01FA04
+	beq.w	ArmourWarrior_FrameNoCollide	| 01FA00
+	lea.l	(ArmourWarrior_OnHitSetSpeed4,pc),a0	| 01FA04
 	move.w	#0x3200,d0	| 01FA08
 	jsr	(Task_Spawn).w	| 01FA0C
 	move.l	a6,0x94(a1)	| 01FA10
-	move.l	#loc_01FA1A,(a6)	| 01FA14
-loc_01FA1A:
+	move.l	#ArmourWarrior_OnHitAnim,(a6)	| 01FA14
+| ArmourWarrior_OnHitAnim [I] until its animation ends; after ArmourWarrior_OnHitSpawn3 (code read 2026-12-22)
+ArmourWarrior_OnHitAnim:
 	tst.b	0x79(a6)	| 01FA1A
-	bpl.w	loc_01F310	| 01FA1E
+	bpl.w	ArmourWarrior_FrameNoCollide	| 01FA1E
 	jsr	(Obj_ClearTargetSlots).w	| 01FA22
 	clr.b	0x7B(a6)	| 01FA26
 	clr.b	0xE8(a6)	| 01FA2A
 	move.b	#0xFF,0xB6(a6)	| 01FA2E
-	bra.w	loc_01FB44	| 01FA34
-loc_01FA38:
+	bra.w	ArmourWarrior_OnHitAim	| 01FA34
+| ArmourWarrior_OnHitMove2 [I] moves; sub-action $21; branched to from ArmourWarrior_OnHitMove (code read 2026-12-22)
+ArmourWarrior_OnHitMove2:
 	move.w	#0x21,0x74(a6)	| 01FA38
 	movea.l	0x40(a6),a0	| 01FA3E
 	moveq	#0x3E,d0	| 01FA42
@@ -15281,11 +16145,12 @@ loc_01FA4E:
 	add.w	d0,0x50(a6)	| 01FA54
 	move.w	0x54(a0),0x54(a6)	| 01FA58
 	subq.w	#0x1,0x54(a6)	| 01FA5E
-	move.l	#loc_01FA68,(a6)	| 01FA62
-loc_01FA68:
+	move.l	#ArmourWarrior_OnHitSetSpeed2,(a6)	| 01FA62
+| ArmourWarrior_OnHitSetSpeed2 [I] sets its speed; sub-action $10; after ArmourWarrior_OnHitMove2 (code read 2026-12-22)
+ArmourWarrior_OnHitSetSpeed2:
 	movea.l	0x40(a6),a0	| 01FA68
 	tst.b	0x7B(a0)	| 01FA6C
-	bne.w	loc_01F310	| 01FA70
+	bne.w	ArmourWarrior_FrameNoCollide	| 01FA70
 	move.w	#0x10,0x74(a6)	| 01FA74
 	clr.b	0x7B(a6)	| 01FA7A
 	move.w	#0xFFFC,0x5C(a6)	| 01FA7E
@@ -15293,7 +16158,8 @@ loc_01FA68:
 	beq.w	ArmourWarrior_OnHitTakeHit_1	| 01FA8A
 	move.w	#0x4,0x5C(a6)	| 01FA8E
 	bra.w	ArmourWarrior_OnHitTakeHit_1	| 01FA94
-loc_01FA98:
+| ArmourWarrior_OnHitSetSpeed3 [I] sets its speed; branched to from ArmourWarrior_OnHit (code read 2026-12-22)
+ArmourWarrior_OnHitSetSpeed3:
 	movea.l	0xA8(a6),a0	| 01FA98
 	movea.l	0x94(a0),a0	| 01FA9C
 	move.l	a0,0xA8(a6)	| 01FAA0
@@ -15305,8 +16171,9 @@ loc_01FAB8:
 	move.l	0x60(a6),0x5C(a6)	| 01FAB8
 	jsr	(Obj_FaceMoveDirection).w	| 01FABE
 	eori.b	#0x1,0x22(a6)	| 01FAC2
-	move.l	#loc_01FACE,(a6)	| 01FAC8
-loc_01FACE:
+	move.l	#ArmourWarrior_OnHitMove3,(a6)	| 01FAC8
+| ArmourWarrior_OnHitMove3 [I] sets its speed; tests where it is on the screen; moves with its speed; sub-action $17, $21; after ArmourWarrior_OnHitSetSpeed3 (code read 2026-12-22)
+ArmourWarrior_OnHitMove3:
 	move.w	#0x21,0x74(a6)	| 01FACE
 	tst.w	0x24(a6)	| 01FAD4
 	beq.b	loc_01FAE0	| 01FAD8
@@ -15318,33 +16185,37 @@ loc_01FAE0:
 	add.l	d0,0x50(a6)	| 01FAEC
 	jsr	(Obj_ScreenColumn).w	| 01FAF0
 	cmpi.b	#0x0,d1	| 01FAF4
-	beq.b	loc_01FB00	| 01FAF8
-	move.l	#loc_01FB00,(a6)	| 01FAFA
-loc_01FB00:
+	beq.b	ArmourWarrior_OnHitFall2	| 01FAF8
+	move.l	#ArmourWarrior_OnHitFall2,(a6)	| 01FAFA
+| ArmourWarrior_OnHitFall2 [I] moves up and down with gravity; waits until the attacker is done with its hit; after ArmourWarrior_OnHitMove3 (code read 2026-12-22)
+ArmourWarrior_OnHitFall2:
 	jsr	(Obj_ApplyGravity).w	| 01FB00
 	movea.l	0xA8(a6),a0	| 01FB04
 	cmpi.b	#0x7,0xF0(a0)	| 01FB08
-	beq.w	loc_01F310	| 01FB0E
-	move.l	#loc_01FB1C,(a6)	| 01FB12
-	bra.w	loc_01F310	| 01FB18
-loc_01FB1C:
+	beq.w	ArmourWarrior_FrameNoCollide	| 01FB0E
+	move.l	#ArmourWarrior_OnHitFall3,(a6)	| 01FB12
+	bra.w	ArmourWarrior_FrameNoCollide	| 01FB18
+| ArmourWarrior_OnHitFall3 [I] moves up and down with gravity; sets or uses its hit routine; after ArmourWarrior_OnHitFall2 (code read 2026-12-22)
+ArmourWarrior_OnHitFall3:
 	jsr	(Obj_ApplyGravity).w	| 01FB1C
 	tst.l	0x24(a6)	| 01FB20
-	bne.w	loc_01F310	| 01FB24
+	bne.w	ArmourWarrior_FrameNoCollide	| 01FB24
 	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01FB28
 	clr.b	0xE8(a6)	| 01FB30
 	jsr	(Obj_ClearTargetSlots).w	| 01FB34
 	tst.b	0xB6(a6)	| 01FB38
 	beq.w	ArmourWarrior_PickPatrol	| 01FB3C
 	bra.w	ArmourWarrior_WaitWave58Pick	| 01FB40
-loc_01FB44:
+| ArmourWarrior_OnHitAim [I] sets its speed; goes on with ArmourWarrior_ChaseDepth; aims at a player; sub-action $6; branched to from ArmourWarrior_OnHitAnim (code read 2026-12-22)
+ArmourWarrior_OnHitAim:
 	jsr	(Obj_AimAtP1).w	| 01FB44
 	move.l	a4,0x90(a6)	| 01FB48
 	move.l	#0x20000,0x80(a6)	| 01FB4C
 	move.w	#0x6,0x74(a6)	| 01FB54
-	move.l	#loc_01FB66,0xC(a6)	| 01FB5A
+	move.l	#ArmourWarrior_OnHitLaunch,0xC(a6)	| 01FB5A
 	bra.w	ArmourWarrior_ChaseDepth	| 01FB62
-loc_01FB66:
+| ArmourWarrior_OnHitLaunch [I] sets its speed; aims at a player; sets its speed toward the target; after ArmourWarrior_OnHitAim (code read 2026-12-22)
+ArmourWarrior_OnHitLaunch:
 	jsr	(Obj_AimAtP1).w	| 01FB66
 	move.w	0xAC(a6),0x84(a6)	| 01FB6A
 	jsr	(Obj_SnapDirectionH).w	| 01FB70
@@ -15352,8 +16223,9 @@ loc_01FB66:
 	jsr	(Obj_SpeedVector).w	| 01FB7C
 	move.l	d0,0x5C(a6)	| 01FB80
 	jsr	(Obj_FaceMoveDirection).w	| 01FB84
-	move.l	#loc_01FB8E,(a6)	| 01FB88
-loc_01FB8E:
+	move.l	#ArmourWarrior_OnHitEnd2,(a6)	| 01FB88
+| ArmourWarrior_OnHitEnd2 [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after ArmourWarrior_OnHitLaunch (code read 2026-12-22)
+ArmourWarrior_OnHitEnd2:
 	move.l	0x5C(a6),d0	| 01FB8E
 	add.l	d0,0x50(a6)	| 01FB92
 	jsr	(Obj_ScreenColumn).w	| 01FB96
@@ -15458,8 +16330,8 @@ loc_01FCAC:
 	move.b	(a0,d0.w),d0	| 01FCD4
 	move.w	d0,0x74(a6)	| 01FCD8
 	clr.b	0x79(a6)	| 01FCDC
-	move.l	#loc_01FD0C,(a6)	| 01FCE0
-	bra.w	loc_01FD0C	| 01FCE6
+	move.l	#ArmourWarrior_PatrolIdleWaitAnim13Anim,(a6)	| 01FCE0
+	bra.w	ArmourWarrior_PatrolIdleWaitAnim13Anim	| 01FCE6
 loc_01FCEA:
 	subq.w	#0x1,0xB0(a6)	| 01FCEA
 	move.w	0xB0(a6),d0	| 01FCEE
@@ -15471,7 +16343,8 @@ loc_01FCEA:
 	jsr	(Obj_FaceTarget).w	| 01FD04
 loc_01FD08:
 	bra.w	ArmourWarrior_FrameEnd	| 01FD08
-loc_01FD0C:
+| ArmourWarrior_PatrolIdleWaitAnim13Anim [I] goes on with ArmourWarrior_PickPatrol; until its animation ends; after ArmourWarrior_PatrolIdleWaitAnim13 (code read 2026-12-22)
+ArmourWarrior_PatrolIdleWaitAnim13Anim:
 	tst.b	0x79(a6)	| 01FD0C
 	bpl.w	ArmourWarrior_FrameEnd	| 01FD10
 	bra.w	ArmourWarrior_PickPatrol	| 01FD14
@@ -15528,8 +16401,8 @@ loc_01FD8A:
 	move.b	(a0,d0.w),d0	| 01FDB2
 	move.w	d0,0x74(a6)	| 01FDB6
 	clr.b	0x79(a6)	| 01FDBA
-	move.l	#loc_01FD0C,(a6)	| 01FDBE
-	bra.w	loc_01FD0C	| 01FDC4
+	move.l	#ArmourWarrior_PatrolIdleWaitAnim13Anim,(a6)	| 01FDBE
+	bra.w	ArmourWarrior_PatrolIdleWaitAnim13Anim	| 01FDC4
 loc_01FDC8:
 	jsr	(Obj_AimAtP1).w	| 01FDC8
 	move.l	a4,0x90(a6)	| 01FDCC
@@ -15548,9 +16421,10 @@ ArmourWarrior_PatrolDepth:
 	andi.w	#0x3,d0	| 01FDF4
 	addq.w	#0x2,d0	| 01FDF8
 	move.w	d0,0xB0(a6)	| 01FDFA
-	move.l	#loc_01FE0A,(a6)	| 01FDFE
+	move.l	#ArmourWarrior_PatrolDepthWait,(a6)	| 01FDFE
 	move.w	#0xFFFF,0x60(a6)	| 01FE04
-loc_01FE0A:
+| ArmourWarrior_PatrolDepthWait [I] waits +$B0 frames; moves; after ArmourWarrior_PatrolDepth (code read 2026-12-22)
+ArmourWarrior_PatrolDepthWait:
 	move.w	0x60(a6),d0	| 01FE0A
 	add.w	d0,0x54(a6)	| 01FE0E
 	jsr	(Obj_ClampYToCamera).w	| 01FE12
@@ -15581,8 +16455,8 @@ loc_01FE3E:
 	move.b	(a0,d0.w),d0	| 01FE66
 	move.w	d0,0x74(a6)	| 01FE6A
 	clr.b	0x79(a6)	| 01FE6E
-	move.l	#loc_01FD0C,(a6)	| 01FE72
-	bra.w	loc_01FD0C	| 01FE78
+	move.l	#ArmourWarrior_PatrolIdleWaitAnim13Anim,(a6)	| 01FE72
+	bra.w	ArmourWarrior_PatrolIdleWaitAnim13Anim	| 01FE78
 loc_01FE7C:
 	jsr	(Obj_AimAtP1).w	| 01FE7C
 	move.l	a4,0x90(a6)	| 01FE80
@@ -15665,9 +16539,10 @@ ArmourWarrior_PickByDistanceSoundAnim09:
 	move.w	#0x19,d0	| 01FF7A
 	jsr	(Sound_PlayPanned).w	| 01FF7E
 	move.w	#0x9,0x74(a6)	| 01FF82
-	move.l	#loc_01FF92,(a6)	| 01FF88
+	move.l	#ArmourWarrior_PickByDistanceSoundAnim09Anim,(a6)	| 01FF88
 	bra.w	ArmourWarrior_FrameEnd	| 01FF8E
-loc_01FF92:
+| ArmourWarrior_PickByDistanceSoundAnim09Anim [I] aims at a player; until its animation ends; after ArmourWarrior_PickByDistanceSoundAnim09 (code read 2026-12-22)
+ArmourWarrior_PickByDistanceSoundAnim09Anim:
 	jsr	(Obj_FaceTarget).w	| 01FF92
 	tst.b	0x79(a6)	| 01FF96
 	bpl.w	ArmourWarrior_FrameEnd	| 01FF9A
@@ -15712,9 +16587,10 @@ ArmourWarrior_PickByDistanceAim_1:
 	bge.w	ArmourWarrior_FrameEnd	| 020020
 	move.l	#0x60000,0x64(a6)	| 020024
 	move.l	#0x7000,0x6A(a6)	| 02002C
-	move.l	#loc_020040,0xC(a6)	| 020034
+	move.l	#ArmourWarrior_PickByDistanceAim_1Chain,0xC(a6)	| 020034
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 02003C
-loc_020040:
+| ArmourWarrior_PickByDistanceAim_1Chain [I] sets its speed; goes on with ArmourWarrior_BackOff; sub-action $3; after ArmourWarrior_PickByDistanceAim_1 (code read 2026-12-22)
+ArmourWarrior_PickByDistanceAim_1Chain:
 	move.w	#0x3,0x74(a6)	| 020040
 	move.l	#0x17000,0x80(a6)	| 020046
 	bsr.w	Enemy_AddSpeedByLevel	| 02004E
@@ -15833,9 +16709,10 @@ ArmourWarrior_TacticForm0SoundAnim08:
 	move.w	#0x8,0x74(a6)	| 0201DC
 	move.w	#0x19,d0	| 0201E2
 	jsr	(Sound_PlayPanned).w	| 0201E6
-	move.l	#loc_0201F4,(a6)	| 0201EA
+	move.l	#ArmourWarrior_TacticForm0SoundAnim08Anim,(a6)	| 0201EA
 	bra.w	ArmourWarrior_FrameEnd	| 0201F0
-loc_0201F4:
+| ArmourWarrior_TacticForm0SoundAnim08Anim [I] aims at a player; until its animation ends; after ArmourWarrior_TacticForm0SoundAnim08 (code read 2026-12-22)
+ArmourWarrior_TacticForm0SoundAnim08Anim:
 	jsr	(Obj_FaceTarget).w	| 0201F4
 	tst.b	0x79(a6)	| 0201F8
 	bpl.w	ArmourWarrior_FrameEnd	| 0201FC
@@ -15951,15 +16828,17 @@ ArmourWarrior_TacticForm0Aim_3:
 	bge.w	ArmourWarrior_FrameEnd	| 02037E
 	move.l	#0x60000,0x64(a6)	| 020382
 	move.l	#0x7000,0x6A(a6)	| 02038A
-	move.l	#loc_02039E,0xC(a6)	| 020392
+	move.l	#ArmourWarrior_TacticForm0Aim_3Chain,0xC(a6)	| 020392
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 02039A
-loc_02039E:
+| ArmourWarrior_TacticForm0Aim_3Chain [I] goes on with ArmourWarrior_FrameEnd; sound $19; sub-action $8; after ArmourWarrior_TacticForm0Aim_3 (code read 2026-12-22)
+ArmourWarrior_TacticForm0Aim_3Chain:
 	move.w	#0x8,0x74(a6)	| 02039E
 	move.w	#0x19,d0	| 0203A4
 	jsr	(Sound_PlayPanned).w	| 0203A8
-	move.l	#loc_0203B6,(a6)	| 0203AC
+	move.l	#ArmourWarrior_TacticForm0Aim_3Anim,(a6)	| 0203AC
 	bra.w	ArmourWarrior_FrameEnd	| 0203B2
-loc_0203B6:
+| ArmourWarrior_TacticForm0Aim_3Anim [I] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm0Aim_3Chain (code read 2026-12-22)
+ArmourWarrior_TacticForm0Aim_3Anim:
 	jsr	(Obj_FaceTarget).w	| 0203B6
 	tst.b	0x79(a6)	| 0203BA
 	bpl.w	ArmourWarrior_FrameEnd	| 0203BE
@@ -15979,24 +16858,27 @@ ArmourWarrior_TacticForm0Aim_4:
 	jsr	(Obj_FaceMoveDirection).w	| 0203FA
 	move.l	#0x71000,0x64(a6)	| 0203FE
 	move.l	#0x7020,0x6A(a6)	| 020406
-	move.l	#loc_02041A,0xC(a6)	| 02040E
+	move.l	#ArmourWarrior_TacticForm0Aim_4Chain,0xC(a6)	| 02040E
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020416
-loc_02041A:
+| ArmourWarrior_TacticForm0Aim_4Chain [I] goes on with ArmourWarrior_FrameEnd; sound $19; sub-action $8; after ArmourWarrior_TacticForm0Aim_4 (code read 2026-12-22)
+ArmourWarrior_TacticForm0Aim_4Chain:
 	move.w	#0x8,0x74(a6)	| 02041A
 	move.w	#0x19,d0	| 020420
 	jsr	(Sound_PlayPanned).w	| 020424
-	move.l	#loc_020432,(a6)	| 020428
+	move.l	#ArmourWarrior_TacticForm0Aim_4Anim,(a6)	| 020428
 	bra.w	ArmourWarrior_FrameEnd	| 02042E
-loc_020432:
+| ArmourWarrior_TacticForm0Aim_4Anim [I] aims at a player; sound $19; until its animation ends; sub-action $9; after ArmourWarrior_TacticForm0Aim_4Chain (code read 2026-12-22)
+ArmourWarrior_TacticForm0Aim_4Anim:
 	jsr	(Obj_FaceTarget).w	| 020432
 	tst.b	0x79(a6)	| 020436
 	bpl.w	ArmourWarrior_FrameEnd	| 02043A
 	move.w	#0x9,0x74(a6)	| 02043E
 	move.w	#0x19,d0	| 020444
 	jsr	(Sound_PlayPanned).w	| 020448
-	move.l	#loc_020456,(a6)	| 02044C
+	move.l	#ArmourWarrior_TacticForm0Aim_4Anim2,(a6)	| 02044C
 	bra.w	ArmourWarrior_FrameEnd	| 020452
-loc_020456:
+| ArmourWarrior_TacticForm0Aim_4Anim2 [I] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm0Aim_4Anim (code read 2026-12-22)
+ArmourWarrior_TacticForm0Aim_4Anim2:
 	jsr	(Obj_FaceTarget).w	| 020456
 	tst.b	0x79(a6)	| 02045A
 	bpl.w	ArmourWarrior_FrameEnd	| 02045E
@@ -16068,8 +16950,9 @@ ArmourWarrior_TacticForm0Aim_4SoundAnim07:
 	move.w	#0x19,d0	| 020548
 	jsr	(Sound_PlayPanned).w	| 02054C
 	clr.b	0x79(a6)	| 020550
-	move.l	#loc_02055A,(a6)	| 020554
-loc_02055A:
+	move.l	#ArmourWarrior_TacticForm0Aim_4SoundAnim07Anim,(a6)	| 020554
+| ArmourWarrior_TacticForm0Aim_4SoundAnim07Anim [I] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm0Aim_4SoundAnim07 (code read 2026-12-22)
+ArmourWarrior_TacticForm0Aim_4SoundAnim07Anim:
 	jsr	(Obj_FaceTarget).w	| 02055A
 	tst.b	0x79(a6)	| 02055E
 	bpl.w	ArmourWarrior_FrameEnd	| 020562
@@ -16129,8 +17012,9 @@ ArmourWarrior_TacticForm1WaitAnim07:
 	move.w	#0x19,d0	| 020632
 	jsr	(Sound_PlayPanned).w	| 020636
 	clr.b	0x79(a6)	| 02063A
-	move.l	#loc_020644,(a6)	| 02063E
-loc_020644:
+	move.l	#ArmourWarrior_TacticForm1WaitAnim07Anim,(a6)	| 02063E
+| ArmourWarrior_TacticForm1WaitAnim07Anim [I] sets its speed; aims at a player; until its animation ends; sub-action $13; after ArmourWarrior_TacticForm1WaitAnim07 (code read 2026-12-22)
+ArmourWarrior_TacticForm1WaitAnim07Anim:
 	jsr	(Obj_FaceTarget).w	| 020644
 	tst.b	0x79(a6)	| 020648
 	bpl.w	ArmourWarrior_FrameEnd	| 02064C
@@ -16240,9 +17124,10 @@ ArmourWarrior_TacticForm1SoundAnim09_1:
 	move.w	#0x19,d0	| 0207B6
 	jsr	(Sound_PlayPanned).w	| 0207BA
 	move.w	#0x9,0x74(a6)	| 0207BE
-	move.l	#loc_0207CE,(a6)	| 0207C4
+	move.l	#ArmourWarrior_TacticForm1SoundAnim09_1Anim,(a6)	| 0207C4
 	bra.w	ArmourWarrior_FrameEnd	| 0207CA
-loc_0207CE:
+| ArmourWarrior_TacticForm1SoundAnim09_1Anim [I] sets its speed; goes on with ArmourWarrior_BackOffWaitAnim16; aims at a player; sets its speed toward the target; until its animation ends; after ArmourWarrior_TacticForm1SoundAnim09_1 (code read 2026-12-22)
+ArmourWarrior_TacticForm1SoundAnim09_1Anim:
 	jsr	(Obj_FaceTarget).w	| 0207CE
 	tst.b	0x79(a6)	| 0207D2
 	bpl.w	ArmourWarrior_FrameEnd	| 0207D6
@@ -16257,9 +17142,10 @@ loc_0207DA:
 	jsr	(Obj_FaceMoveDirection).w	| 0207FC
 	move.l	#0x91000,0x64(a6)	| 020800
 	move.l	#0x8020,0x6A(a6)	| 020808
-	move.l	#loc_02081C,0xC(a6)	| 020810
+	move.l	#ArmourWarrior_TacticForm1SoundAnim09_1Chain,0xC(a6)	| 020810
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020818
-loc_02081C:
+| ArmourWarrior_TacticForm1SoundAnim09_1Chain [I] sets its speed; goes on with ArmourWarrior_BackOff; sub-action $13; after ArmourWarrior_TacticForm1SoundAnim09_1Anim (code read 2026-12-22)
+ArmourWarrior_TacticForm1SoundAnim09_1Chain:
 	move.w	#0x13,0x74(a6)	| 02081C
 	move.l	#0x16800,0x80(a6)	| 020822
 	bsr.w	Enemy_AddSpeedByLevel	| 02082A
@@ -16330,9 +17216,9 @@ ArmourWarrior_TacticForm3:
 	cmpi.w	#0x78,d0	| 020904
 	bge.w	ArmourWarrior_TacticForm3WaitAnim13	| 020908
 	cmpi.w	#0x64,d0	| 02090C
-	bge.w	loc_0209EE	| 020910
+	bge.w	ArmourWarrior_TacticForm3SetSpeed	| 020910
 	cmpi.w	#0x46,d0	| 020914
-	bge.w	loc_020A8C	| 020918
+	bge.w	ArmourWarrior_TacticForm3Launch2	| 020918
 	bra.w	ArmourWarrior_TacticForm3SoundAnim09	| 02091C
 | ArmourWarrior_TacticForm3WaitAnim13 [C] state reached from ArmourWarrior_TacticForm3; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
 ArmourWarrior_TacticForm3WaitAnim13:
@@ -16390,12 +17276,14 @@ ArmourWarrior_TacticForm3WaitAnim03_1:
 	move.l	#0x15000,0x80(a6)	| 0209DE
 	bsr.w	Enemy_AddSpeedByLevel	| 0209E6
 	bra.w	ArmourWarrior_BackOff	| 0209EA
-loc_0209EE:
+| ArmourWarrior_TacticForm3SetSpeed [I] sets its speed; sub-action $3; branched to from ArmourWarrior_TacticForm3 (code read 2026-12-22)
+ArmourWarrior_TacticForm3SetSpeed:
 	move.w	#0x3,0x74(a6)	| 0209EE
 	move.l	#0x19000,0x80(a6)	| 0209F4
 	bsr.w	Enemy_AddSpeedByLevel	| 0209FC
-	move.l	#loc_020A06,(a6)	| 020A00
-loc_020A06:
+	move.l	#ArmourWarrior_TacticForm3Launch,(a6)	| 020A00
+| ArmourWarrior_TacticForm3Launch [I] sets its speed; goes on with ArmourWarrior_BackOffWaitAnim16; aims at a player; sets its speed toward the target; moves; after ArmourWarrior_TacticForm3SetSpeed (code read 2026-12-22)
+ArmourWarrior_TacticForm3Launch:
 	jsr	(Obj_AimAtTarget).w	| 020A06
 	move.w	0xAC(a6),0x84(a6)	| 020A0A
 	jsr	(Obj_SpeedVector).w	| 020A10
@@ -16409,15 +17297,17 @@ loc_020A06:
 	bge.w	ArmourWarrior_FrameEnd	| 020A32
 	move.l	#0x64000,0x64(a6)	| 020A36
 	move.l	#0x7000,0x6A(a6)	| 020A3E
-	move.l	#loc_020A52,0xC(a6)	| 020A46
+	move.l	#ArmourWarrior_TacticForm3Sound,0xC(a6)	| 020A46
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020A4E
-loc_020A52:
+| ArmourWarrior_TacticForm3Sound [I] sound $19; sub-action $8; after ArmourWarrior_TacticForm3Launch (code read 2026-12-22)
+ArmourWarrior_TacticForm3Sound:
 	move.w	#0x8,0x74(a6)	| 020A52
 	move.w	#0x19,d0	| 020A58
 	jsr	(Sound_PlayPanned).w	| 020A5C
 	clr.b	0x79(a6)	| 020A60
-	move.l	#loc_020A6A,(a6)	| 020A64
-loc_020A6A:
+	move.l	#ArmourWarrior_TacticForm3Anim,(a6)	| 020A64
+| ArmourWarrior_TacticForm3Anim [I] sets its speed; aims at a player; until its animation ends; sub-action $13; after ArmourWarrior_TacticForm3Sound (code read 2026-12-22)
+ArmourWarrior_TacticForm3Anim:
 	jsr	(Obj_FaceTarget).w	| 020A6A
 	tst.b	0x79(a6)	| 020A6E
 	bpl.w	ArmourWarrior_FrameEnd	| 020A72
@@ -16425,7 +17315,8 @@ loc_020A6A:
 	move.l	#0x18000,0x80(a6)	| 020A7C
 	bsr.w	Enemy_AddSpeedByLevel	| 020A84
 	bra.w	ArmourWarrior_BackOff	| 020A88
-loc_020A8C:
+| ArmourWarrior_TacticForm3Launch2 [I] sets its speed; goes on with ArmourWarrior_BackOffWaitAnim16; aims at a player; sets its speed toward the target; branched to from ArmourWarrior_TacticForm3 (code read 2026-12-22)
+ArmourWarrior_TacticForm3Launch2:
 	move.l	#0x6000,0x80(a6)	| 020A8C
 	bsr.w	Enemy_AddSpeedByLevel	| 020A94
 	jsr	(Obj_AimAtTarget).w	| 020A98
@@ -16436,14 +17327,16 @@ loc_020A8C:
 	jsr	(Obj_FaceMoveDirection).w	| 020AAE
 	move.l	#0x71000,0x64(a6)	| 020AB2
 	move.l	#0x7020,0x6A(a6)	| 020ABA
-	move.l	#loc_020ACE,0xC(a6)	| 020AC2
+	move.l	#ArmourWarrior_TacticForm3SetSpeed2,0xC(a6)	| 020AC2
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020ACA
-loc_020ACE:
+| ArmourWarrior_TacticForm3SetSpeed2 [I] sets its speed; sub-action $13; after ArmourWarrior_TacticForm3Launch2 (code read 2026-12-22)
+ArmourWarrior_TacticForm3SetSpeed2:
 	move.w	#0x13,0x74(a6)	| 020ACE
 	move.l	#0x16000,0x80(a6)	| 020AD4
 	bsr.w	Enemy_AddSpeedByLevel	| 020ADC
-	move.l	#loc_020AE6,(a6)	| 020AE0
-loc_020AE6:
+	move.l	#ArmourWarrior_TacticForm3Launch3,(a6)	| 020AE0
+| ArmourWarrior_TacticForm3Launch3 [I] sets its speed; aims at a player; sets its speed toward the target; sound $19; moves; sub-action $8; after ArmourWarrior_TacticForm3SetSpeed2 (code read 2026-12-22)
+ArmourWarrior_TacticForm3Launch3:
 	jsr	(Obj_AimAtTarget).w	| 020AE6
 	move.w	0xAC(a6),0x84(a6)	| 020AEA
 	jsr	(Obj_SpeedVector).w	| 020AF0
@@ -16459,15 +17352,17 @@ loc_020AE6:
 	move.w	#0x19,d0	| 020B1C
 	jsr	(Sound_PlayPanned).w	| 020B20
 	clr.b	0x79(a6)	| 020B24
-	move.l	#loc_020B2E,(a6)	| 020B28
-loc_020B2E:
+	move.l	#ArmourWarrior_TacticForm3Anim2,(a6)	| 020B28
+| ArmourWarrior_TacticForm3Anim2 [I] sound $19; until its animation ends; sub-action $9; after ArmourWarrior_TacticForm3Launch3 (code read 2026-12-22)
+ArmourWarrior_TacticForm3Anim2:
 	tst.b	0x79(a6)	| 020B2E
 	bpl.w	ArmourWarrior_FrameEnd	| 020B32
 	move.w	#0x9,0x74(a6)	| 020B36
 	move.w	#0x19,d0	| 020B3C
 	jsr	(Sound_PlayPanned).w	| 020B40
-	move.l	#loc_020B4A,(a6)	| 020B44
-loc_020B4A:
+	move.l	#ArmourWarrior_TacticForm3Anim3,(a6)	| 020B44
+| ArmourWarrior_TacticForm3Anim3 [I] sets its speed; goes on with ArmourWarrior_BackOff; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm3Anim2 (code read 2026-12-22)
+ArmourWarrior_TacticForm3Anim3:
 	tst.b	0x79(a6)	| 020B4A
 	bpl.w	ArmourWarrior_FrameEnd	| 020B4E
 	move.w	#0x3,0x74(a6)	| 020B52
@@ -16559,9 +17454,10 @@ ArmourWarrior_TacticForm2Aim_1:
 	bge.w	ArmourWarrior_FrameEnd	| 020C92
 	move.l	#0x78000,0x64(a6)	| 020C96
 	move.l	#0x7000,0x6A(a6)	| 020C9E
-	move.l	#loc_020CB2,0xC(a6)	| 020CA6
+	move.l	#ArmourWarrior_TacticForm2Aim_1Chain,0xC(a6)	| 020CA6
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020CAE
-loc_020CB2:
+| ArmourWarrior_TacticForm2Aim_1Chain [I] sets its speed; goes on with ArmourWarrior_BackOff; sub-action $13; after ArmourWarrior_TacticForm2Aim_1 (code read 2026-12-22)
+ArmourWarrior_TacticForm2Aim_1Chain:
 	move.w	#0x13,0x74(a6)	| 020CB2
 	move.l	#0x18000,0x80(a6)	| 020CB8
 	bsr.w	Enemy_AddSpeedByLevel	| 020CC0
@@ -16638,13 +17534,15 @@ ArmourWarrior_TacticForm2AimAnim05_2:
 	jsr	(Obj_FaceMoveDirection).w	| 020DC0
 	move.l	#0x74000,0x64(a6)	| 020DC4
 	move.l	#0x7200,0x6A(a6)	| 020DCC
-	move.l	#loc_020DE0,0xC(a6)	| 020DD4
+	move.l	#ArmourWarrior_TacticForm2AimAnim05_2Act9,0xC(a6)	| 020DD4
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020DDC
-loc_020DE0:
+| ArmourWarrior_TacticForm2AimAnim05_2Act9 [I] sub-action $9; after ArmourWarrior_TacticForm2AimAnim05_2 (code read 2026-12-22)
+ArmourWarrior_TacticForm2AimAnim05_2Act9:
 	move.w	#0x9,0x74(a6)	| 020DE0
 	clr.b	0x79(a6)	| 020DE6
-	move.l	#loc_020DF0,(a6)	| 020DEA
-loc_020DF0:
+	move.l	#ArmourWarrior_TacticForm2AimAnim05_2Act9Anim,(a6)	| 020DEA
+| ArmourWarrior_TacticForm2AimAnim05_2Act9Anim [I] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm2AimAnim05_2Act9 (code read 2026-12-22)
+ArmourWarrior_TacticForm2AimAnim05_2Act9Anim:
 	jsr	(Obj_FaceTarget).w	| 020DF0
 	tst.b	0x79(a6)	| 020DF4
 	bpl.w	ArmourWarrior_FrameEnd	| 020DF8
@@ -16794,8 +17692,9 @@ ArmourWarrior_TacticFlagBDWaitAnim09:
 	move.w	#0x19,d0	| 020FFC
 	jsr	(Sound_PlayPanned).w	| 021000
 	clr.b	0x79(a6)	| 021004
-	move.l	#loc_02100E,(a6)	| 021008
-loc_02100E:
+	move.l	#ArmourWarrior_TacticFlagBDWaitAnim09Anim,(a6)	| 021008
+| ArmourWarrior_TacticFlagBDWaitAnim09Anim [I] goes on with ArmourWarrior_FrameEnd; aims at a player; until its animation ends; after ArmourWarrior_TacticFlagBDWaitAnim09 (code read 2026-12-22)
+ArmourWarrior_TacticFlagBDWaitAnim09Anim:
 	jsr	(Obj_FaceTarget).w	| 02100E
 	tst.b	0x79(a6)	| 021012
 	bpl.w	ArmourWarrior_FrameEnd	| 021016
@@ -16812,34 +17711,38 @@ ArmourWarrior_UnusedRushA:
 	jsr	(Obj_SpeedVector).w	| 021044
 	move.l	d0,0x5C(a6)	| 021048
 	jsr	(Obj_FaceMoveDirection).w	| 02104C
-	move.l	#loc_021056,(a6)	| 021050
-loc_021056:
+	move.l	#ArmourWarrior_UnusedRushAAim,(a6)	| 021050
+| ArmourWarrior_UnusedRushAAim [I] aims at a player; after ArmourWarrior_UnusedRushA (code read 2026-12-22)
+ArmourWarrior_UnusedRushAAim:
 	jsr	(Obj_AimAtTarget).w	| 021056
 	cmpi.w	#0x1E,0xAE(a6)	| 02105A
 	bgt.b	loc_021098	| 021060
-	move.l	#loc_02106A,(a6)	| 021062
+	move.l	#ArmourWarrior_UnusedRushAAim2,(a6)	| 021062
 	bra.b	loc_021098	| 021068
-loc_02106A:
+| ArmourWarrior_UnusedRushAAim2 [I] sets its speed; goes on with ArmourWarrior_ChaseDepth, ArmourWarrior_FrameEnd; aims at a player; moves with its speed; sub-action $5; after ArmourWarrior_UnusedRushAAim (code read 2026-12-22)
+ArmourWarrior_UnusedRushAAim2:
 	jsr	(Obj_AimAtTarget).w	| 02106A
 	cmpi.w	#0x3C,0xAE(a6)	| 02106E
 	bls.b	loc_021098	| 021074
 	move.l	#0x1A000,0x80(a6)	| 021076
 	bsr.w	Enemy_AddSpeedByLevel	| 02107E
 	jsr	(Obj_FaceTarget).w	| 021082
-	move.l	#loc_0210A4,0xC(a6)	| 021086
+	move.l	#ArmourWarrior_UnusedRushASound,0xC(a6)	| 021086
 	move.w	#0x5,0x74(a6)	| 02108E
 	bra.w	ArmourWarrior_ChaseDepth	| 021094
 loc_021098:
 	move.l	0x5C(a6),d0	| 021098
 	add.l	d0,0x50(a6)	| 02109C
 	bra.w	ArmourWarrior_FrameEnd	| 0210A0
-loc_0210A4:
+| ArmourWarrior_UnusedRushASound [I] sound $19; sub-action $8; after ArmourWarrior_UnusedRushAAim2 (code read 2026-12-22)
+ArmourWarrior_UnusedRushASound:
 	move.w	#0x8,0x74(a6)	| 0210A4
 	move.w	#0x19,d0	| 0210AA
 	jsr	(Sound_PlayPanned).w	| 0210AE
 	clr.b	0x79(a6)	| 0210B2
-	move.l	#loc_0210BC,(a6)	| 0210B6
-loc_0210BC:
+	move.l	#ArmourWarrior_UnusedRushAAnim,(a6)	| 0210B6
+| ArmourWarrior_UnusedRushAAnim [I] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_UnusedRushASound (code read 2026-12-22)
+ArmourWarrior_UnusedRushAAnim:
 	jsr	(Obj_FaceTarget).w	| 0210BC
 	tst.b	0x79(a6)	| 0210C0
 	bpl.w	ArmourWarrior_FrameEnd	| 0210C4
@@ -16858,34 +17761,38 @@ ArmourWarrior_UnusedRushB:
 	jsr	(Obj_SpeedVector).w	| 0210FE
 	move.l	d0,0x5C(a6)	| 021102
 	jsr	(Obj_FaceMoveDirection).w	| 021106
-	move.l	#loc_021110,(a6)	| 02110A
-loc_021110:
+	move.l	#ArmourWarrior_UnusedRushBAim,(a6)	| 02110A
+| ArmourWarrior_UnusedRushBAim [I] aims at a player; after ArmourWarrior_UnusedRushB (code read 2026-12-22)
+ArmourWarrior_UnusedRushBAim:
 	jsr	(Obj_AimAtTarget).w	| 021110
 	cmpi.w	#0x1E,0xAE(a6)	| 021114
 	bgt.b	loc_021152	| 02111A
-	move.l	#loc_021124,(a6)	| 02111C
+	move.l	#ArmourWarrior_UnusedRushBAim2,(a6)	| 02111C
 	bra.b	loc_021152	| 021122
-loc_021124:
+| ArmourWarrior_UnusedRushBAim2 [I] sets its speed; goes on with ArmourWarrior_ChaseDepth, ArmourWarrior_FrameEnd; aims at a player; moves with its speed; sub-action $4; after ArmourWarrior_UnusedRushBAim (code read 2026-12-22)
+ArmourWarrior_UnusedRushBAim2:
 	jsr	(Obj_AimAtTarget).w	| 021124
 	cmpi.w	#0x3C,0xAE(a6)	| 021128
 	bls.b	loc_021152	| 02112E
 	move.l	#0x1A000,0x80(a6)	| 021130
 	bsr.w	Enemy_AddSpeedByLevel	| 021138
 	jsr	(Obj_FaceTarget).w	| 02113C
-	move.l	#loc_02115E,0xC(a6)	| 021140
+	move.l	#ArmourWarrior_UnusedRushBSound,0xC(a6)	| 021140
 	move.w	#0x4,0x74(a6)	| 021148
 	bra.w	ArmourWarrior_ChaseDepth	| 02114E
 loc_021152:
 	move.l	0x5C(a6),d0	| 021152
 	add.l	d0,0x50(a6)	| 021156
 	bra.w	ArmourWarrior_FrameEnd	| 02115A
-loc_02115E:
+| ArmourWarrior_UnusedRushBSound [I] sound $19; sub-action $7; after ArmourWarrior_UnusedRushBAim2 (code read 2026-12-22)
+ArmourWarrior_UnusedRushBSound:
 	move.w	#0x7,0x74(a6)	| 02115E
 	move.w	#0x19,d0	| 021164
 	jsr	(Sound_PlayPanned).w	| 021168
 	clr.b	0x79(a6)	| 02116C
-	move.l	#loc_021176,(a6)	| 021170
-loc_021176:
+	move.l	#ArmourWarrior_UnusedRushBAnim,(a6)	| 021170
+| ArmourWarrior_UnusedRushBAnim [I] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_UnusedRushBSound (code read 2026-12-22)
+ArmourWarrior_UnusedRushBAnim:
 	jsr	(Obj_FaceTarget).w	| 021176
 	tst.b	0x79(a6)	| 02117A
 	bpl.w	ArmourWarrior_FrameEnd	| 02117E
@@ -16933,11 +17840,12 @@ ArmourWarrior_WaitWave58Pick:
 	andi.w	#0x1,d0	| 02120A
 	add.w	d0,d0	| 02120E
 	add.w	d0,d0	| 021210
-	lea.l	(dat_02121C,pc),a0	| 021212
+	lea.l	(ArmourWarrior_WaitWave58PickTable,pc),a0	| 021212
 	movea.l	(a0,d0.w),a0	| 021216
 	jmp	(a0)	| 02121A
+| ArmourWarrior_WaitWave58PickTable [I] pointer table read by ArmourWarrior_WaitWave58Pick (code read 2026-12-22)
 | row [C]: longs (read in MAME by $021216)
-dat_02121C:
+ArmourWarrior_WaitWave58PickTable:
 	dc.l	ArmourWarrior_WaitWave58PickPickAnim00
 	dc.l	ArmourWarrior_WaitWave58PickAnim02
 | ArmourWarrior_WaitWave58PickPickAnim00 [C] state reached from ArmourWarrior_WaitWave58Pick; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
@@ -16947,8 +17855,9 @@ ArmourWarrior_WaitWave58PickPickAnim00:
 	addi.w	#0x1E,d0	| 02122C
 	move.w	d0,0xB0(a6)	| 021230
 	move.w	#0x0,0x74(a6)	| 021234
-	move.l	#loc_021240,(a6)	| 02123A
-loc_021240:
+	move.l	#ArmourWarrior_WaitWave58AimFree,(a6)	| 02123A
+| ArmourWarrior_WaitWave58AimFree [I] aims at a free player (code read 2026-12-22)
+ArmourWarrior_WaitWave58AimFree:
 	jsr	(Obj_AimFreePlayer).w	| 021240
 | ArmourWarrior_WaitWave58PickWaitAnim13 [C] state reached from ArmourWarrior_WaitWave58Pick; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
 ArmourWarrior_WaitWave58PickWaitAnim13:
@@ -17002,14 +17911,15 @@ ArmourWarrior_WaitWave58Move_2:
 	add.w	d0,0x50(a6)	| 0212D0
 	jsr	(Obj_AimFreePlayer).w	| 0212D4
 	bmi.w	loc_0212E6	| 0212D8
-	move.l	#loc_0212F6,(a6)	| 0212DC
+	move.l	#ArmourWarrior_OnHitWaitAnim03SetSpeed,(a6)	| 0212DC
 	bra.w	ArmourWarrior_FrameEnd	| 0212E2
 loc_0212E6:
 	jsr	(Obj_AimAtP1).w	| 0212E6
 	move.l	a4,0x90(a6)	| 0212EA
 	jsr	(Obj_FaceTarget).w	| 0212EE
 	bra.w	ArmourWarrior_FrameEnd	| 0212F2
-loc_0212F6:
+| ArmourWarrior_OnHitWaitAnim03SetSpeed [I] sets its speed; after ArmourWarrior_OnHitWaitAnim03 (code read 2026-12-22)
+ArmourWarrior_OnHitWaitAnim03SetSpeed:
 	move.l	#0x15000,0x80(a6)	| 0212F6
 	bsr.w	Enemy_AddSpeedByLevel	| 0212FE
 	bsr.w	Enemy_AddSpeedByLevel	| 021302
@@ -17079,8 +17989,9 @@ ArmourWarrior_WaitWave58SoundAnim1AAimAnim02:
 	jsr	(Obj_HeadToCentre).w	| 0213FA
 	jsr	(Obj_SpeedVector).w	| 0213FE
 	move.l	d0,0x5C(a6)	| 021402
-	move.l	#loc_02140C,(a6)	| 021406
-loc_02140C:
+	move.l	#ArmourWarrior_WaitWave58SoundAnim1AAimAnim02Wait,(a6)	| 021406
+| ArmourWarrior_WaitWave58SoundAnim1AAimAnim02Wait [I] waits +$B0 frames; after ArmourWarrior_WaitWave58SoundAnim1AAimAnim02 (code read 2026-12-22)
+ArmourWarrior_WaitWave58SoundAnim1AAimAnim02Wait:
 	subq.w	#0x1,0xB0(a6)	| 02140C
 	bpl.b	ArmourWarrior_WaitWave58SoundAnim1AEnd	| 021410
 	jsr	(Obj_ClearTargetSlots).w	| 021412
@@ -17134,8 +18045,9 @@ ArmourWarrior_BackOffWaitAnim15:
 	bne.b	ArmourWarrior_BackOffPick_2	| 0214B2
 	move.w	#0x15,0x74(a6)	| 0214B4
 	clr.b	0x79(a6)	| 0214BA
-	move.l	#loc_0214C4,(a6)	| 0214BE
-loc_0214C4:
+	move.l	#ArmourWarrior_BackOffWaitAnim15Anim,(a6)	| 0214BE
+| ArmourWarrior_BackOffWaitAnim15Anim [I] until its animation ends; after ArmourWarrior_BackOffWaitAnim15 (code read 2026-12-22)
+ArmourWarrior_BackOffWaitAnim15Anim:
 	tst.b	0x79(a6)	| 0214C4
 	bpl.w	ArmourWarrior_FrameEnd	| 0214C8
 	bra.b	loc_021540	| 0214CC
@@ -17159,8 +18071,9 @@ ArmourWarrior_BackOffPick_2:
 	move.b	(a0,d0.w),d0	| 021506
 	move.w	d0,0x74(a6)	| 02150A
 	clr.b	0x79(a6)	| 02150E
-	move.l	#loc_021518,(a6)	| 021512
-loc_021518:
+	move.l	#ArmourWarrior_BackOffPick_2Anim,(a6)	| 021512
+| ArmourWarrior_BackOffPick_2Anim [I] goes on with ArmourWarrior_FrameEnd; until its animation ends; after ArmourWarrior_BackOffPick_2 (code read 2026-12-22)
+ArmourWarrior_BackOffPick_2Anim:
 	tst.b	0x79(a6)	| 021518
 	bpl.w	ArmourWarrior_FrameEnd	| 02151C
 	move.l	#ArmourWarrior_PickPatrol,(a6)	| 021520
@@ -17218,8 +18131,9 @@ ArmourWarrior_BackOffFallAnim19:
 	bne.w	ArmourWarrior_FrameEnd	| 0215C4
 	move.w	#0x19,0x74(a6)	| 0215C8
 	clr.b	0x79(a6)	| 0215CE
-	move.l	#loc_0215D8,(a6)	| 0215D2
-loc_0215D8:
+	move.l	#ArmourWarrior_BackOffFallAnim19Anim,(a6)	| 0215D2
+| ArmourWarrior_BackOffFallAnim19Anim [I] goes on with the saved routine; goes on with ArmourWarrior_FrameEnd; until its animation ends; after ArmourWarrior_BackOffFallAnim19 (code read 2026-12-22)
+ArmourWarrior_BackOffFallAnim19Anim:
 	tst.b	0x79(a6)	| 0215D8
 	bpl.w	ArmourWarrior_FrameEnd	| 0215DC
 	move.l	0xC(a6),(a6)	| 0215E0
@@ -17242,7 +18156,8 @@ ArmourWarrior_ChaseDepthAim:
 	bmi.w	ArmourWarrior_FrameEnd	| 021618
 	move.l	0xC(a6),(a6)	| 02161C
 	bra.w	ArmourWarrior_FrameEnd	| 021620
-loc_021624:
+| ArmourWarrior_OnHitSetSpeed4 [I] sets its speed; sub-action $48; after ArmourWarrior_OnHitSpawn3 (code read 2026-12-22)
+ArmourWarrior_OnHitSetSpeed4:
 	move.w	#0x48,0x74(a6)	| 021624
 	move.w	#0x60,0x24(a6)	| 02162A
 	move.l	#0x38000,d0	| 021630
@@ -17250,7 +18165,8 @@ loc_021624:
 	move.l	#0x80000,0x64(a6)	| 02163A
 	move.l	#0x3000,0x6A(a6)	| 021642
 	bra.b	loc_021672	| 02164A
-loc_02164C:
+| ArmourWarrior_OnHitMove4 [I] sets its speed; moves; sub-action $15; after ArmourWarrior_OnHitSpawn2 (code read 2026-12-22)
+ArmourWarrior_OnHitMove4:
 	move.w	#0x15,0x74(a6)	| 02164C
 	move.w	#0x47,0x24(a6)	| 021652
 	move.l	#0x40000,d0	| 021658
@@ -17270,8 +18186,9 @@ loc_021690:
 	move.w	0x54(a0),0x54(a6)	| 021694
 	move.w	0x50(a0),0x50(a6)	| 02169A
 	add.w	d1,0x50(a6)	| 0216A0
-	move.l	#loc_0216AA,(a6)	| 0216A4
-loc_0216AA:
+	move.l	#ArmourWarrior_OnHitFall4,(a6)	| 0216A4
+| ArmourWarrior_OnHitFall4 [I] moves up and down with gravity; sets its speed; ends when off the screen; moves with its speed; after ArmourWarrior_OnHitMove4 (code read 2026-12-22)
+ArmourWarrior_OnHitFall4:
 	move.l	0x5C(a6),d0	| 0216AA
 	add.l	d0,0x50(a6)	| 0216AE
 	jsr	(Obj_ApplyGravity).w	| 0216B2
@@ -17279,7 +18196,7 @@ loc_0216AA:
 	neg.l	0x64(a6)	| 0216B8
 loc_0216BC:
 	jsr	(Obj_KillIfOffscreen).l	| 0216BC
-	bra.w	loc_01F310	| 0216C2
+	bra.w	ArmourWarrior_FrameNoCollide	| 0216C2
 | Enemy_AddSpeedByLevel [C] unless $10DF44 is set (it is 1 in the attract demos: MAME log, no change there), adds (DIFFICULTY x 2 + AREA x 18) x $400 to the speed +$80; 66 calls from enemy set-ups [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Enemy_AddSpeedByLevel:
 	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 0216C6
@@ -17316,7 +18233,7 @@ Giant_Spawn59:
 	move.b	#0x10,0xE4(a6)	| 02173A
 	move.w	#0x1,0x20(a6)	| 021740
 	ori.b	#0x1,0x7C(a6)	| 021746
-	lea.l	(dat_021860,pc),a0	| 02174C
+	lea.l	(Giant_Spawn59Table,pc),a0	| 02174C
 	nop	| 021750
 	moveq	#0x0,d0	| 021752
 	move.b	0xBA(a6),d0	| 021754
@@ -17340,7 +18257,7 @@ Giant_Spawn60:
 	move.b	#0x10,0xE4(a6)	| 0217B0
 	move.w	#0x5B01,0x20(a6)	| 0217B6
 	ori.b	#0x1,0x7C(a6)	| 0217BC
-	lea.l	(dat_021860,pc),a0	| 0217C2
+	lea.l	(Giant_Spawn59Table,pc),a0	| 0217C2
 	nop	| 0217C6
 	moveq	#0x0,d0	| 0217C8
 	move.b	0xBA(a6),d0	| 0217CA
@@ -17364,7 +18281,7 @@ Giant_Spawn61:
 	move.b	#0x10,0xE4(a6)	| 021826
 	move.w	#0x1,0x20(a6)	| 02182C
 	ori.b	#0x1,0x7C(a6)	| 021832
-	lea.l	(dat_021860,pc),a0	| 021838
+	lea.l	(Giant_Spawn59Table,pc),a0	| 021838
 	nop	| 02183C
 	moveq	#0x0,d0	| 02183E
 	move.b	0xBA(a6),d0	| 021840
@@ -17378,17 +18295,19 @@ Giant_NextState:
 	jsr	(Obj_NextState).w	| 021858
 	movea.l	(a6),a0	| 02185C
 	jmp	(a0)	| 02185E
-dat_021860:
-	dc.l	dat_0218CE
+| Giant_Spawn59Table [I] pointer table read by Giant_Spawn59 (code read 2026-12-22)
+Giant_Spawn59Table:
+	dc.l	Giant_Spawn59Values
 	dc.l	Giant_PickByPlayer
-	dc.l	loc_02303C
-loc_02186C:
+	dc.l	Giant_Spawn5902Aim
+| Giant_ResumeSaved [I] goes on with the routine kept in +$40 (code read 2026-12-22)
+Giant_ResumeSaved:
 	move.l	0x40(a6),(a6)	| 02186C
 	movea.l	(a6),a0	| 021870
 	jmp	(a0)	| 021872
 | Giant_ChooseMove [C] loads a move script from +$F9, like Soldier_ChooseMove (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Giant_ChooseMove:
-	lea.l	(dat_02189A,pc),a0	| 021874
+	lea.l	(Giant_ChooseMoveTable,pc),a0	| 021874
 	nop	| 021878
 	moveq	#0x0,d0	| 02187A
 	move.b	0xF9(a6),d0	| 02187C
@@ -17398,176 +18317,204 @@ Giant_ChooseMove:
 	move.w	#0x0,0xF6(a6)	| 02188A
 	move.b	#0x8,0xF9(a6)	| 021890
 	jmp	(Giant_NextState,pc)	| 021896
+| Giant_ChooseMoveTable [I] pointer table read by Giant_ChooseMove (code read 2026-12-22)
 | row [C]: longs (read in MAME by $021884)
-dat_02189A:
-	dc.l	dat_0218CE
-	dc.l	dat_021972
-	dc.l	dat_02199E
-	dc.l	dat_0219CA
-	dc.l	dat_0219F6
-	dc.l	dat_021A22
-	dc.l	dat_021A4E
-	dc.l	dat_021A7A
-	dc.l	dat_021AA6
-	dc.l	dat_021AD2
-	dc.l	dat_021AFE
-	dc.l	dat_021B2A
-	dc.l	dat_021B56
+Giant_ChooseMoveTable:
+	dc.l	Giant_Spawn59Values
+	dc.l	Giant_ChooseMoveTable2
+	dc.l	Giant_ChooseMoveTable3
+	dc.l	Giant_ChooseMoveTable4
+	dc.l	Giant_ChooseMoveTable5
+	dc.l	Giant_ChooseMoveTable6
+	dc.l	Giant_ChooseMoveTable7
+	dc.l	Giant_ChooseMoveTable8
+	dc.l	Giant_ChooseMoveTable9
+	dc.l	Giant_ChooseMoveTable10
+	dc.l	Giant_ChooseMoveTable11
+	dc.l	Giant_ChooseMoveTable12
+	dc.l	Giant_ChooseMoveTable13
+| Giant_Spawn59Values [I] values read by Giant_Spawn59Table (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0218EE)
-dat_0218CE:
+Giant_Spawn59Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
 | Giant_Script59 [I] Obj_NextState script of entry 59 (code read)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_Script59:
-	dc.l	dat_0218CE
+	dc.l	Giant_Spawn59Values
 tbl_0218F2:
 	dc.l	Giant_CartStart
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_Script60Values [I] values read by Giant_Script60 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02191A)
-dat_0218FA:
+Giant_Script60Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
 | Giant_Script60 [I] Obj_NextState script of entries 60 and 62 (code read)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_Script60:
-	dc.l	dat_0218FA
+	dc.l	Giant_Script60Values
 tbl_02191E:
 	dc.l	Giant_CrouchStart
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_Script61Values [I] values read by Giant_Script61 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021946)
-dat_021926:
+Giant_Script61Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
 | Giant_Script61 [I] Obj_NextState script of entry 61 (code read)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_Script61:
-	dc.l	dat_021926
+	dc.l	Giant_Script61Values
 tbl_02194A:
 	dc.l	Giant_Start61
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_ChooseMoveValues [I] values read by Giant_ChooseMoveTable2 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021972)
-dat_021952:
+Giant_ChooseMoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Giant_ChooseMoveTable2 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_021972:
-	dc.l	dat_021952
+Giant_ChooseMoveTable2:
+	dc.l	Giant_ChooseMoveValues
 tbl_021976:
 	dc.l	Giant_ArmSwing
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_ChooseMoveValues2 [I] values read by Giant_ChooseMoveTable3 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02199E)
-dat_02197E:
+Giant_ChooseMoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Giant_ChooseMoveTable3 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02199E:
-	dc.l	dat_02197E
+Giant_ChooseMoveTable3:
+	dc.l	Giant_ChooseMoveValues2
 tbl_0219A2:
 	dc.l	Giant_Hop
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_ChooseMoveValues3 [I] values read by Giant_ChooseMoveTable4 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0219CA)
-dat_0219AA:
+Giant_ChooseMoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Giant_ChooseMoveTable4 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_0219CA:
-	dc.l	dat_0219AA
+Giant_ChooseMoveTable4:
+	dc.l	Giant_ChooseMoveValues3
 tbl_0219CE:
 	dc.l	Giant_JumpAtP1
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_ChooseMoveValues4 [I] values read by Giant_ChooseMoveTable5 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0219F6)
-dat_0219D6:
+Giant_ChooseMoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Giant_ChooseMoveTable5 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_0219F6:
-	dc.l	dat_0219D6
+Giant_ChooseMoveTable5:
+	dc.l	Giant_ChooseMoveValues4
 tbl_0219FA:
 	dc.l	Giant_LeapAtP1
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_ChooseMoveValues5 [I] values read by Giant_ChooseMoveTable6 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021A22)
-dat_021A02:
+Giant_ChooseMoveValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Giant_ChooseMoveTable6 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_021A22:
-	dc.l	dat_021A02
+Giant_ChooseMoveTable6:
+	dc.l	Giant_ChooseMoveValues5
 tbl_021A26:
 	dc.l	Giant_Charge
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_ChooseMoveValues6 [I] values read by Giant_ChooseMoveTable7 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021A4E)
-dat_021A2E:
+Giant_ChooseMoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Giant_ChooseMoveTable7 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_021A4E:
-	dc.l	dat_021A2E
+Giant_ChooseMoveTable7:
+	dc.l	Giant_ChooseMoveValues6
 tbl_021A52:
 	dc.l	Giant_Pose11
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_ChooseMoveValues7 [I] values read by Giant_ChooseMoveTable8 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021A7A)
-dat_021A5A:
+Giant_ChooseMoveValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Giant_ChooseMoveTable8 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_021A7A:
-	dc.l	dat_021A5A
+Giant_ChooseMoveTable8:
+	dc.l	Giant_ChooseMoveValues7
 tbl_021A7E:
 	dc.l	Giant_WalkToP1
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_ChooseMoveValues8 [I] values read by Giant_ChooseMoveTable9 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021AA6)
-dat_021A86:
+Giant_ChooseMoveValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Giant_ChooseMoveTable9 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_021AA6:
-	dc.l	dat_021A86
+Giant_ChooseMoveTable9:
+	dc.l	Giant_ChooseMoveValues8
 tbl_021AAA:
 	dc.l	Giant_StepToP1
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_ChooseMoveValues9 [I] values read by Giant_ChooseMoveTable10 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021AD2)
-dat_021AB2:
+Giant_ChooseMoveValues9:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Giant_ChooseMoveTable10 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_021AD2:
-	dc.l	dat_021AB2
+Giant_ChooseMoveTable10:
+	dc.l	Giant_ChooseMoveValues9
 tbl_021AD6:
 	dc.l	Giant_Wait
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_ChooseMoveValues10 [I] values read by Giant_ChooseMoveTable11 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021AFE)
-dat_021ADE:
+Giant_ChooseMoveValues10:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Giant_ChooseMoveTable11 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_021AFE:
-	dc.l	dat_021ADE
+Giant_ChooseMoveTable11:
+	dc.l	Giant_ChooseMoveValues10
 | row [C]: longs (read in MAME by $004D52)
 tbl_021B02:
 	dc.l	Giant_LeapAtP1B
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_ChooseMoveValues11 [I] values read by Giant_ChooseMoveTable12 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021B2A)
-dat_021B0A:
+Giant_ChooseMoveValues11:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Giant_ChooseMoveTable12 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_021B2A:
-	dc.l	dat_021B0A
+Giant_ChooseMoveTable12:
+	dc.l	Giant_ChooseMoveValues11
 tbl_021B2E:
 	dc.l	Giant_LeapInPlace
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
+| Giant_ChooseMoveValues12 [I] values read by Giant_ChooseMoveTable13 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021B56)
-dat_021B36:
+Giant_ChooseMoveValues12:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Giant_ChooseMoveTable13 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_021B56:
-	dc.l	dat_021B36
+Giant_ChooseMoveTable13:
+	dc.l	Giant_ChooseMoveValues12
 | row [C]: longs (read in MAME by $004D52)
 tbl_021B5A:
 	dc.l	Giant_WaitRandom
-	dc.l	loc_02186C
+	dc.l	Giant_ResumeSaved
 | Giant_FrameEnd [C] frame end with collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Giant_FrameEnd:
 	jsr	(Anim_SetAction).w	| 021B62
@@ -17599,7 +18546,8 @@ Giant_UnusedFrameEnd:
 	jsr	(Collide_AddToListB).w	| 021BBA
 	jsr	(Collide_AddToListA).w	| 021BBE
 	jmp	(DrawList_Add).w	| 021BC2
-loc_021BC6:
+| Giant_FrameNoCollide2 [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+Giant_FrameNoCollide2:
 	jsr	(Anim_SetAction).w	| 021BC6
 	jsr	(Obj_SetShrink).w	| 021BCA
 	jsr	(Anim_FrameOfAction).w	| 021BCE
@@ -17629,18 +18577,20 @@ loc_021C1A:
 	move.w	#0x2,0xB0(a6)	| 021C28
 loc_021C2E:
 	tst.l	0x24(a6)	| 021C2E
-	beq.w	loc_021F6C	| 021C32
-	lea.l	(dat_02226A,pc),a0	| 021C36
+	beq.w	Giant_OnHitDispatch	| 021C32
+	lea.l	(Giant_OnHitTable,pc),a0	| 021C36
 	nop	| 021C3A
 	move.w	0xB0(a6),d0	| 021C3C
 	add.w	d0,d0	| 021C40
 	add.w	d0,d0	| 021C42
 	movea.l	(a0,d0.w),a0	| 021C44
 	jmp	(a0)	| 021C48
-loc_021C4A:
+| Giant_HitInAir0Setup [I] prepares the next state; branched to from Giant_HitInAir0 (code read 2026-12-22)
+Giant_HitInAir0Setup:
 	move.w	0x20(a6),0xB0(a6)	| 021C4A
-	move.l	#loc_021C56,(a6)	| 021C50
-loc_021C56:
+	move.l	#Giant_HitInAir0Blink,(a6)	| 021C50
+| Giant_HitInAir0Blink [I] waits until the attacker is done with its hit; blinks; after Giant_HitInAir0Setup (code read 2026-12-22)
+Giant_HitInAir0Blink:
 	movea.l	0xA8(a6),a0	| 021C56
 	tst.b	0x7B(a0)	| 021C5A
 	bpl.w	loc_021C6C	| 021C5E
@@ -17656,9 +18606,10 @@ Giant_HitInAir0:
 	move.w	#0x28,d0	| 021C78
 	jsr	(Sound_PlayPanned).w	| 021C7C
 	move.w	#0xC,0x74(a6)	| 021C80
-	move.l	#loc_021C90,0xA4(a6)	| 021C86
-	bra.b	loc_021C4A	| 021C8E
-loc_021C90:
+	move.l	#Giant_HitInAir0SetSpeed,0xA4(a6)	| 021C86
+	bra.b	Giant_HitInAir0Setup	| 021C8E
+| Giant_HitInAir0SetSpeed [I] sets its speed; after Giant_HitInAir0 (code read 2026-12-22)
+Giant_HitInAir0SetSpeed:
 	move.l	#0x0,0x64(a6)	| 021C90
 	move.l	#0x8000,0x6A(a6)	| 021C98
 	move.l	#0x28000,0x5C(a6)	| 021CA0
@@ -17667,28 +18618,31 @@ loc_021C90:
 	neg.l	0x5C(a6)	| 021CB2
 loc_021CB6:
 	move.w	0x20(a6),0xB0(a6)	| 021CB6
-	move.l	#loc_021CC2,(a6)	| 021CBC
-loc_021CC2:
+	move.l	#Giant_HitInAir0Move,(a6)	| 021CBC
+| Giant_HitInAir0Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Giant_HitInAir0SetSpeed (code read 2026-12-22)
+Giant_HitInAir0Move:
 	move.l	0x5C(a6),d0	| 021CC2
 	add.l	d0,0x50(a6)	| 021CC6
 	jsr	(Obj_ScreenColumn).w	| 021CCA
 	tst.w	d0	| 021CCE
-	beq.w	loc_021CDA	| 021CD0
-	move.l	#loc_021CDA,(a6)	| 021CD4
-loc_021CDA:
+	beq.w	Giant_HitInAir0Fall	| 021CD0
+	move.l	#Giant_HitInAir0Fall,(a6)	| 021CD4
+| Giant_HitInAir0Fall [I] moves up and down with gravity; sound $29; blinks; reads or changes the hits left (+$86); sub-action $E; after Giant_HitInAir0Move (code read 2026-12-22)
+Giant_HitInAir0Fall:
 	jsr	(Obj_SwapPalettes_023200,pc)	| 021CDA
 	nop	| 021CDE
 	jsr	(Obj_ApplyGravity).w	| 021CE0
 	bne.w	Giant_FrameNoCollide	| 021CE4
 	move.w	0xB0(a6),0x20(a6)	| 021CE8
 	tst.w	0x86(a6)	| 021CEE
-	bne.w	loc_022282	| 021CF2
+	bne.w	Giant_HitInAir0Resume	| 021CF2
 	move.w	#0x29,d0	| 021CF6
 	jsr	(Sound_PlayPanned).w	| 021CFA
 	move.w	#0xE,0x74(a6)	| 021CFE
 	andi.b	#0x7F,0x79(a6)	| 021D04
-	move.l	#loc_021D10,(a6)	| 021D0A
-loc_021D10:
+	move.l	#Giant_HitInAir0Anim,(a6)	| 021D0A
+| Giant_HitInAir0Anim [I] until its animation ends; moves; sub-action $F; after Giant_HitInAir0Fall (code read 2026-12-22)
+Giant_HitInAir0Anim:
 	tst.b	0x79(a6)	| 021D10
 	bpl.w	Giant_FrameNoCollide	| 021D14
 	addi.w	#0x30,0x50(a6)	| 021D18
@@ -17700,8 +18654,9 @@ loc_021D2E:
 	move.w	#0x19,0x72(a6)	| 021D32
 	move.w	#0xF,0x74(a6)	| 021D38
 	andi.b	#0x7F,0x79(a6)	| 021D3E
-	move.l	#loc_021D4A,(a6)	| 021D44
-loc_021D4A:
+	move.l	#Giant_HitInAir0Anim2,(a6)	| 021D44
+| Giant_HitInAir0Anim2 [I] ends the object; until its animation ends; after Giant_HitInAir0Anim (code read 2026-12-22)
+Giant_HitInAir0Anim2:
 	tst.b	0x79(a6)	| 021D4A
 	bpl.w	Giant_FrameNoCollide	| 021D4E
 	jsr	(Obj_ReleaseScrollLock).w	| 021D52
@@ -17711,21 +18666,23 @@ Giant_HitInAir1:
 	move.w	#0x28,d0	| 021D5C
 	jsr	(Sound_PlayPanned).w	| 021D60
 	move.w	#0xD,0x74(a6)	| 021D64
-	move.l	#loc_021D76,0xA4(a6)	| 021D6A
-	bra.w	loc_021C4A	| 021D72
-loc_021D76:
+	move.l	#Giant_HitInAir1SetSpeed,0xA4(a6)	| 021D6A
+	bra.w	Giant_HitInAir0Setup	| 021D72
+| Giant_HitInAir1SetSpeed [I] sets its speed; after Giant_HitInAir1 (code read 2026-12-22)
+Giant_HitInAir1SetSpeed:
 	move.l	#0x0,0x64(a6)	| 021D76
 	move.l	#0x8000,0x6A(a6)	| 021D7E
 	move.w	0x20(a6),0xB0(a6)	| 021D86
-	move.l	#loc_021D92,(a6)	| 021D8C
-loc_021D92:
+	move.l	#Giant_HitInAir1Fall,(a6)	| 021D8C
+| Giant_HitInAir1Fall [I] moves up and down with gravity; sets its speed; aims at a player; sound $29; blinks; reads or changes the hits left (+$86); sub-action $0; after Giant_HitInAir1SetSpeed (code read 2026-12-22)
+Giant_HitInAir1Fall:
 	jsr	(Obj_SwapPalettes_023200,pc)	| 021D92
 	nop	| 021D96
 	jsr	(Obj_ApplyGravity).w	| 021D98
 	bne.w	Giant_FrameNoCollide	| 021D9C
 	move.w	0xB0(a6),0x20(a6)	| 021DA0
 	tst.w	0x86(a6)	| 021DA6
-	bne.w	loc_022282	| 021DAA
+	bne.w	Giant_HitInAir0Resume	| 021DAA
 	move.w	#0x29,d0	| 021DAE
 	jsr	(Sound_PlayPanned).w	| 021DB2
 	move.w	#0x0,0x74(a6)	| 021DB6
@@ -17738,8 +18695,9 @@ loc_021D92:
 	neg.l	0x5C(a6)	| 021DDA
 loc_021DDE:
 	move.w	#0x5A,0xB0(a6)	| 021DDE
-	move.l	#loc_021DEA,(a6)	| 021DE4
-loc_021DEA:
+	move.l	#Giant_HitInAir1Wait,(a6)	| 021DE4
+| Giant_HitInAir1Wait [I] sets its speed; tests where it is on the screen; waits +$B0 frames; moves with its speed; sub-action $F; after Giant_HitInAir1Fall (code read 2026-12-22)
+Giant_HitInAir1Wait:
 	move.l	0x5C(a6),d0	| 021DEA
 	add.l	d0,0x50(a6)	| 021DEE
 	jsr	(Obj_ScreenColumn).w	| 021DF2
@@ -17750,8 +18708,9 @@ loc_021DEA:
 loc_021E06:
 	move.w	#0xF,0x74(a6)	| 021E06
 	andi.b	#0x7F,0x79(a6)	| 021E0C
-	move.l	#loc_021E18,(a6)	| 021E12
-loc_021E18:
+	move.l	#Giant_HitInAir1Anim,(a6)	| 021E12
+| Giant_HitInAir1Anim [I] until its animation ends; moves; sub-action $F; after Giant_HitInAir1Wait (code read 2026-12-22)
+Giant_HitInAir1Anim:
 	tst.b	0x79(a6)	| 021E18
 	bpl.w	Giant_FrameNoCollide	| 021E1C
 	addi.w	#0x30,0x50(a6)	| 021E20
@@ -17763,8 +18722,9 @@ loc_021E36:
 	move.w	#0x19,0x72(a6)	| 021E3A
 	move.w	#0xF,0x74(a6)	| 021E40
 	andi.b	#0x7F,0x79(a6)	| 021E46
-	move.l	#loc_021E52,(a6)	| 021E4C
-loc_021E52:
+	move.l	#Giant_HitInAir1Anim2,(a6)	| 021E4C
+| Giant_HitInAir1Anim2 [I] ends the object; until its animation ends; after Giant_HitInAir1Anim (code read 2026-12-22)
+Giant_HitInAir1Anim2:
 	tst.b	0x79(a6)	| 021E52
 	bpl.w	Giant_FrameNoCollide	| 021E56
 	jsr	(Obj_ReleaseScrollLock).w	| 021E5A
@@ -17774,11 +18734,12 @@ Giant_HitInAir2:
 	move.w	#0x28,d0	| 021E64
 	jsr	(Sound_PlayPanned).w	| 021E68
 	move.w	#0xC,0x74(a6)	| 021E6C
-	move.l	#loc_021E7E,0xA4(a6)	| 021E72
-	bra.w	loc_021C4A	| 021E7A
-loc_021E7E:
+	move.l	#Giant_HitInAir2Hit,0xA4(a6)	| 021E72
+	bra.w	Giant_HitInAir0Setup	| 021E7A
+| Giant_HitInAir2Hit [I] sets its speed; reads or changes the hits left (+$86); after Giant_HitInAir2 (code read 2026-12-22)
+Giant_HitInAir2Hit:
 	tst.w	0x86(a6)	| 021E7E
-	beq.w	loc_021EEA	| 021E82
+	beq.w	Giant_HitInAir2Chain	| 021E82
 	move.l	#0x0,0x64(a6)	| 021E86
 	move.l	#0x8000,0x6A(a6)	| 021E8E
 	move.l	#0x48000,0x5C(a6)	| 021E96
@@ -17787,44 +18748,50 @@ loc_021E7E:
 	neg.l	0x5C(a6)	| 021EA8
 loc_021EAC:
 	move.w	0x20(a6),0xB0(a6)	| 021EAC
-	move.l	#loc_021EB8,(a6)	| 021EB2
-loc_021EB8:
+	move.l	#Giant_HitInAir2Move,(a6)	| 021EB2
+| Giant_HitInAir2Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Giant_HitInAir2Hit (code read 2026-12-22)
+Giant_HitInAir2Move:
 	move.l	0x5C(a6),d0	| 021EB8
 	add.l	d0,0x50(a6)	| 021EBC
 	jsr	(Obj_ScreenColumn).w	| 021EC0
 	cmpi.w	#0x2,d1	| 021EC4
-	bne.w	loc_021ED2	| 021EC8
-	move.l	#loc_021ED2,(a6)	| 021ECC
-loc_021ED2:
+	bne.w	Giant_HitInAir2Fall	| 021EC8
+	move.l	#Giant_HitInAir2Fall,(a6)	| 021ECC
+| Giant_HitInAir2Fall [I] moves up and down with gravity; blinks; after Giant_HitInAir2Move (code read 2026-12-22)
+Giant_HitInAir2Fall:
 	jsr	(Obj_SwapPalettes_023200,pc)	| 021ED2
 	nop	| 021ED6
 	jsr	(Obj_ApplyGravity).w	| 021ED8
 	bne.w	Giant_FrameNoCollide	| 021EDC
 	move.w	0xB0(a6),0x20(a6)	| 021EE0
-	bra.w	loc_022282	| 021EE6
-loc_021EEA:
+	bra.w	Giant_HitInAir0Resume	| 021EE6
+| Giant_HitInAir2Chain [I] sets its speed; starts another routine and gives it the one to run next; sound $29; branched to from Giant_HitInAir2Hit (code read 2026-12-22)
+Giant_HitInAir2Chain:
 	move.w	#0x29,d0	| 021EEA
 	jsr	(Sound_PlayPanned).w	| 021EEE
 	move.l	#0x0,0x5C(a6)	| 021EF2
-	move.l	#loc_021F38,0xA4(a6)	| 021EFA
+	move.l	#Giant_HitInAir2SetSpeed,0xA4(a6)	| 021EFA
 	btst.b	#0x3,0xB7(a6)	| 021F02
 	beq.w	loc_021F18	| 021F08
 	neg.l	0x5C(a6)	| 021F0C
-	move.l	#loc_021F44,0xA4(a6)	| 021F10
+	move.l	#Giant_HitInAir2End,0xA4(a6)	| 021F10
 loc_021F18:
 	move.w	0x20(a6),0xB0(a6)	| 021F18
-	move.l	#loc_021F24,(a6)	| 021F1E
-loc_021F24:
+	move.l	#Giant_HitInAir2Move2,(a6)	| 021F1E
+| Giant_HitInAir2Move2 [I] sets its speed; moves with its speed; blinks; after Giant_HitInAir2Chain (code read 2026-12-22)
+Giant_HitInAir2Move2:
 	move.l	0x5C(a6),d0	| 021F24
 	add.l	d0,0x50(a6)	| 021F28
 	jsr	(Obj_SwapPalettes_023200,pc)	| 021F2C
 	nop	| 021F30
 	movea.l	0xA4(a6),a0	| 021F32
 	jmp	(a0)	| 021F36
-loc_021F38:
+| Giant_HitInAir2SetSpeed [I] sets its speed; after Giant_HitInAir2Chain (code read 2026-12-22)
+Giant_HitInAir2SetSpeed:
 	addi.l	#0x2000,0x5C(a6)	| 021F38
 	bra.w	loc_021F50	| 021F40
-loc_021F44:
+| Giant_HitInAir2End [I] sets its speed; tests where it is on the screen; ends the object; after Giant_HitInAir2Chain (code read 2026-12-22)
+Giant_HitInAir2End:
 	subi.l	#0x2000,0x5C(a6)	| 021F44
 	bra.w	loc_021F50	| 021F4C
 loc_021F50:
@@ -17834,8 +18801,9 @@ loc_021F50:
 	bne.w	Giant_FrameNoCollide	| 021F5E
 	jsr	(Obj_ReleaseScrollLock).w	| 021F62
 	jmp	(Task_Kill).l	| 021F66
-loc_021F6C:
-	lea.l	(dat_022276,pc),a0	| 021F6C
+| Giant_OnHitDispatch [I] jumps through a table by +$B0; branched to from Giant_OnHit (code read 2026-12-22)
+Giant_OnHitDispatch:
+	lea.l	(Giant_OnHitTable2,pc),a0	| 021F6C
 	nop	| 021F70
 	move.w	0xB0(a6),d0	| 021F72
 	add.w	d0,d0	| 021F76
@@ -17847,9 +18815,10 @@ Giant_HitOnGround0:
 	move.w	#0x28,d0	| 021F80
 	jsr	(Sound_PlayPanned).w	| 021F84
 	move.w	#0xA,0x74(a6)	| 021F88
-	move.l	#loc_021F9A,0xA4(a6)	| 021F8E
-	bra.w	loc_021C4A	| 021F96
-loc_021F9A:
+	move.l	#Giant_HitOnGround0SetSpeed,0xA4(a6)	| 021F8E
+	bra.w	Giant_HitInAir0Setup	| 021F96
+| Giant_HitOnGround0SetSpeed [I] sets its speed; after Giant_HitOnGround0 (code read 2026-12-22)
+Giant_HitOnGround0SetSpeed:
 	move.l	#0x48000,0x5C(a6)	| 021F9A
 	move.l	#0xFFFFC000,0x60(a6)	| 021FA2
 	btst.b	#0x3,0xB7(a6)	| 021FAA
@@ -17858,8 +18827,9 @@ loc_021F9A:
 	neg.l	0x60(a6)	| 021FB8
 loc_021FBC:
 	move.w	0x20(a6),0xB0(a6)	| 021FBC
-	move.l	#loc_021FC8,(a6)	| 021FC2
-loc_021FC8:
+	move.l	#Giant_HitOnGround0Move,(a6)	| 021FC2
+| Giant_HitOnGround0Move [I] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); sub-action $E; after Giant_HitOnGround0SetSpeed (code read 2026-12-22)
+Giant_HitOnGround0Move:
 	move.l	0x5C(a6),d0	| 021FC8
 	add.l	d0,0x50(a6)	| 021FCC
 	jsr	(Obj_SwapPalettes_023200,pc)	| 021FD0
@@ -17869,13 +18839,14 @@ loc_021FC8:
 	bne.w	Giant_FrameNoCollide	| 021FDE
 	move.w	0xB0(a6),0x20(a6)	| 021FE2
 	tst.w	0x86(a6)	| 021FE8
-	bne.w	loc_022282	| 021FEC
+	bne.w	Giant_HitInAir0Resume	| 021FEC
 	move.w	#0x29,d0	| 021FF0
 	jsr	(Sound_PlayPanned).w	| 021FF4
 	move.w	#0xE,0x74(a6)	| 021FF8
 	andi.b	#0x7F,0x79(a6)	| 021FFE
-	move.l	#loc_02200A,(a6)	| 022004
-loc_02200A:
+	move.l	#Giant_HitOnGround0Anim,(a6)	| 022004
+| Giant_HitOnGround0Anim [I] until its animation ends; moves; sub-action $F; after Giant_HitOnGround0Move (code read 2026-12-22)
+Giant_HitOnGround0Anim:
 	tst.b	0x79(a6)	| 02200A
 	bpl.w	Giant_FrameNoCollide	| 02200E
 	addi.w	#0x30,0x50(a6)	| 022012
@@ -17887,8 +18858,9 @@ loc_022028:
 	move.w	#0x19,0x72(a6)	| 02202C
 	move.w	#0xF,0x74(a6)	| 022032
 	andi.b	#0x7F,0x79(a6)	| 022038
-	move.l	#loc_022044,(a6)	| 02203E
-loc_022044:
+	move.l	#Giant_HitOnGround0Anim2,(a6)	| 02203E
+| Giant_HitOnGround0Anim2 [I] ends the object; until its animation ends; after Giant_HitOnGround0Anim (code read 2026-12-22)
+Giant_HitOnGround0Anim2:
 	tst.b	0x79(a6)	| 022044
 	bpl.w	Giant_FrameNoCollide	| 022048
 	jsr	(Obj_ReleaseScrollLock).w	| 02204C
@@ -17898,9 +18870,10 @@ Giant_HitOnGround1:
 	move.w	#0x28,d0	| 022056
 	jsr	(Sound_PlayPanned).w	| 02205A
 	move.w	#0xB,0x74(a6)	| 02205E
-	move.l	#loc_022070,0xA4(a6)	| 022064
-	bra.w	loc_021C4A	| 02206C
-loc_022070:
+	move.l	#Giant_HitOnGround1SetSpeed,0xA4(a6)	| 022064
+	bra.w	Giant_HitInAir0Setup	| 02206C
+| Giant_HitOnGround1SetSpeed [I] sets its speed; after Giant_HitOnGround1 (code read 2026-12-22)
+Giant_HitOnGround1SetSpeed:
 	move.l	#0x40000,0x5C(a6)	| 022070
 	move.l	#0xFFFFC000,0x60(a6)	| 022078
 	btst.b	#0x3,0xB7(a6)	| 022080
@@ -17909,8 +18882,9 @@ loc_022070:
 	neg.l	0x60(a6)	| 02208E
 loc_022092:
 	move.w	0x20(a6),0xB0(a6)	| 022092
-	move.l	#loc_02209E,(a6)	| 022098
-loc_02209E:
+	move.l	#Giant_HitOnGround1Move,(a6)	| 022098
+| Giant_HitOnGround1Move [I] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); sub-action $F; after Giant_HitOnGround1SetSpeed (code read 2026-12-22)
+Giant_HitOnGround1Move:
 	move.l	0x5C(a6),d0	| 02209E
 	add.l	d0,0x50(a6)	| 0220A2
 	jsr	(Obj_SwapPalettes_023200,pc)	| 0220A6
@@ -17920,13 +18894,14 @@ loc_02209E:
 	bne.w	Giant_FrameNoCollide	| 0220B4
 	move.w	0xB0(a6),0x20(a6)	| 0220B8
 	tst.w	0x86(a6)	| 0220BE
-	bne.w	loc_022282	| 0220C2
+	bne.w	Giant_HitInAir0Resume	| 0220C2
 	move.w	#0x29,d0	| 0220C6
 	jsr	(Sound_PlayPanned).w	| 0220CA
 	move.w	#0xF,0x74(a6)	| 0220CE
 	andi.b	#0x7F,0x79(a6)	| 0220D4
-	move.l	#loc_0220E0,(a6)	| 0220DA
-loc_0220E0:
+	move.l	#Giant_HitOnGround1Anim,(a6)	| 0220DA
+| Giant_HitOnGround1Anim [I] until its animation ends; moves; sub-action $F; after Giant_HitOnGround1Move (code read 2026-12-22)
+Giant_HitOnGround1Anim:
 	tst.b	0x79(a6)	| 0220E0
 	bpl.w	Giant_FrameNoCollide	| 0220E4
 	addi.w	#0x30,0x50(a6)	| 0220E8
@@ -17938,8 +18913,9 @@ loc_0220FE:
 	move.w	#0x19,0x72(a6)	| 022102
 	move.w	#0xF,0x74(a6)	| 022108
 	andi.b	#0x7F,0x79(a6)	| 02210E
-	move.l	#loc_02211A,(a6)	| 022114
-loc_02211A:
+	move.l	#Giant_HitOnGround1Anim2,(a6)	| 022114
+| Giant_HitOnGround1Anim2 [I] ends the object; until its animation ends; after Giant_HitOnGround1Anim (code read 2026-12-22)
+Giant_HitOnGround1Anim2:
 	tst.b	0x79(a6)	| 02211A
 	bpl.w	Giant_FrameNoCollide	| 02211E
 	jsr	(Obj_ReleaseScrollLock).w	| 022122
@@ -17949,11 +18925,12 @@ Giant_HitOnGround2:
 	move.w	#0x28,d0	| 02212C
 	jsr	(Sound_PlayPanned).w	| 022130
 	move.w	#0x11,0x74(a6)	| 022134
-	move.l	#loc_022146,0xA4(a6)	| 02213A
-	bra.w	loc_021C4A	| 022142
-loc_022146:
+	move.l	#Giant_HitOnGround2Aim,0xA4(a6)	| 02213A
+	bra.w	Giant_HitInAir0Setup	| 022142
+| Giant_HitOnGround2Aim [I] sets its speed; aims at a player; reads or changes the hits left (+$86); after Giant_HitOnGround2 (code read 2026-12-22)
+Giant_HitOnGround2Aim:
 	tst.w	0x86(a6)	| 022146
-	beq.w	loc_0221E8	| 02214A
+	beq.w	Giant_HitOnGround2Chain	| 02214A
 	jsr	(Obj_AimAtP1).w	| 02214E
 	move.l	a4,0x90(a6)	| 022152
 	jsr	(Obj_FaceTarget).w	| 022156
@@ -17965,8 +18942,9 @@ loc_022146:
 	neg.l	0x60(a6)	| 022178
 loc_02217C:
 	move.w	0x20(a6),0xB0(a6)	| 02217C
-	move.l	#loc_022188,(a6)	| 022182
-loc_022188:
+	move.l	#Giant_HitOnGround2Move,(a6)	| 022182
+| Giant_HitOnGround2Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Giant_HitOnGround2Aim (code read 2026-12-22)
+Giant_HitOnGround2Move:
 	jsr	(Obj_UpdateScreenPos).w	| 022188
 	move.w	0x14(a6),d0	| 02218C
 	moveq	#0x10,d1	| 022190
@@ -17974,48 +18952,54 @@ loc_022188:
 	jsr	(Range_Above).l	| 022196
 	tst.w	d0	| 02219C
 	beq.w	loc_0221AC	| 02219E
-	move.l	#loc_0221B4,(a6)	| 0221A2
-	bra.w	loc_0221B4	| 0221A8
+	move.l	#Giant_HitOnGround2Blink,(a6)	| 0221A2
+	bra.w	Giant_HitOnGround2Blink	| 0221A8
 loc_0221AC:
 	move.l	0x5C(a6),d0	| 0221AC
 	add.l	d0,0x50(a6)	| 0221B0
-loc_0221B4:
+| Giant_HitOnGround2Blink [I] sets its speed; blinks; after Giant_HitOnGround2Move (code read 2026-12-22)
+Giant_HitOnGround2Blink:
 	jsr	(Obj_SwapPalettes_023200,pc)	| 0221B4
 	nop	| 0221B8
 	move.l	0x60(a6),d0	| 0221BA
 	add.l	d0,0x5C(a6)	| 0221BE
 	bne.w	Giant_FrameNoCollide	| 0221C2
 	move.w	0xB0(a6),0x20(a6)	| 0221C6
-	move.l	#loc_0221D2,(a6)	| 0221CC
-loc_0221D2:
+	move.l	#Giant_HitOnGround2HitHold,(a6)	| 0221CC
+| Giant_HitOnGround2HitHold [I] waits until the attacker is done with its hit; after Giant_HitOnGround2Blink (code read 2026-12-22)
+Giant_HitOnGround2HitHold:
 	movea.l	0xA8(a6),a0	| 0221D2
 	movea.l	0x94(a0),a0	| 0221D6
 	cmpi.b	#0x7,0xF0(a0)	| 0221DA
 	beq.w	Giant_FrameNoCollide	| 0221E0
-	bra.w	loc_022282	| 0221E4
-loc_0221E8:
+	bra.w	Giant_HitInAir0Resume	| 0221E4
+| Giant_HitOnGround2Chain [I] sets its speed; starts another routine and gives it the one to run next; sound $29; branched to from Giant_HitOnGround2Aim (code read 2026-12-22)
+Giant_HitOnGround2Chain:
 	move.w	#0x29,d0	| 0221E8
 	jsr	(Sound_PlayPanned).w	| 0221EC
 	move.l	#0x0,0x5C(a6)	| 0221F0
-	move.l	#loc_022236,0xA4(a6)	| 0221F8
+	move.l	#Giant_HitOnGround2SetSpeed,0xA4(a6)	| 0221F8
 	btst.b	#0x3,0xB7(a6)	| 022200
 	beq.w	loc_022216	| 022206
 	neg.l	0x5C(a6)	| 02220A
-	move.l	#loc_022242,0xA4(a6)	| 02220E
+	move.l	#Giant_HitOnGround2End,0xA4(a6)	| 02220E
 loc_022216:
 	move.w	0x20(a6),0xB0(a6)	| 022216
-	move.l	#loc_022222,(a6)	| 02221C
-loc_022222:
+	move.l	#Giant_HitOnGround2Move2,(a6)	| 02221C
+| Giant_HitOnGround2Move2 [I] sets its speed; moves with its speed; blinks; after Giant_HitOnGround2Chain (code read 2026-12-22)
+Giant_HitOnGround2Move2:
 	move.l	0x5C(a6),d0	| 022222
 	add.l	d0,0x50(a6)	| 022226
 	jsr	(Obj_SwapPalettes_023200,pc)	| 02222A
 	nop	| 02222E
 	movea.l	0xA4(a6),a0	| 022230
 	jmp	(a0)	| 022234
-loc_022236:
+| Giant_HitOnGround2SetSpeed [I] sets its speed; after Giant_HitOnGround2Chain (code read 2026-12-22)
+Giant_HitOnGround2SetSpeed:
 	addi.l	#0x2000,0x5C(a6)	| 022236
 	bra.w	loc_02224E	| 02223E
-loc_022242:
+| Giant_HitOnGround2End [I] sets its speed; tests where it is on the screen; ends the object; after Giant_HitOnGround2Chain (code read 2026-12-22)
+Giant_HitOnGround2End:
 	subi.l	#0x2000,0x5C(a6)	| 022242
 	bra.w	loc_02224E	| 02224A
 loc_02224E:
@@ -18025,17 +19009,20 @@ loc_02224E:
 	bne.w	Giant_FrameNoCollide	| 02225C
 	jsr	(Obj_ReleaseScrollLock).w	| 022260
 	jmp	(Task_Kill).l	| 022264
+| Giant_OnHitTable [I] pointer table read by Giant_OnHit (code read 2026-12-22)
 | row [C]: longs (read in MAME by $021C44)
-dat_02226A:
+Giant_OnHitTable:
 	dc.l	Giant_HitInAir0
 	dc.l	Giant_HitInAir1
 	dc.l	Giant_HitInAir2
+| Giant_OnHitTable2 [I] pointer table read by Giant_OnHitDispatch (code read 2026-12-22)
 | row [C]: longs (read in MAME by $021F7A)
-dat_022276:
+Giant_OnHitTable2:
 	dc.l	Giant_HitOnGround0
 	dc.l	Giant_HitOnGround1
 	dc.l	Giant_HitOnGround2
-loc_022282:
+| Giant_HitInAir0Resume [I] goes on with the saved routine; goes on with Giant_FrameEnd; sets or uses its hit routine; branched to from Giant_HitInAir0Fall (code read 2026-12-22)
+Giant_HitInAir0Resume:
 	clr.b	0xE8(a6)	| 022282
 	move.l	#Giant_OnHit,0xEA(a6)	| 022286
 	move.b	#0xF,0xF9(a6)	| 02228E
@@ -18066,8 +19053,9 @@ loc_0222BA:
 loc_0222EC:
 	move.w	#0x1842,d0	| 0222EC
 	jsr	(Sound_Queue).w	| 0222F0
-	move.l	#loc_0222FA,(a6)	| 0222F4
-loc_0222FA:
+	move.l	#Giant_CartStartMove,(a6)	| 0222F4
+| Giant_CartStartMove [I] sets its speed; tests where it is on the screen; sound $1442; moves with its speed; sub-action $7; after Giant_CartStart (code read 2026-12-22)
+Giant_CartStartMove:
 	move.l	0x5C(a6),d0	| 0222FA
 	add.l	d0,0x50(a6)	| 0222FE
 	jsr	(Obj_UpdateScreenPos).w	| 022302
@@ -18081,16 +19069,17 @@ loc_0222FA:
 	jsr	(Sound_Queue).w	| 022322
 	move.w	#0x7,0x74(a6)	| 022326
 	andi.b	#0x77,0x79(a6)	| 02232C
-	move.l	#loc_022338,(a6)	| 022332
-loc_022338:
+	move.l	#Giant_CartStartSpawn,(a6)	| 022332
+| Giant_CartStartSpawn [I] spawns an object; sound $2A; acts on a given animation frame; sub-action $8; after Giant_CartStartMove (code read 2026-12-22)
+Giant_CartStartSpawn:
 	btst.b	#0x3,0x79(a6)	| 022338
 	beq.w	Giant_FrameNoCollide	| 02233E
 	andi.b	#0xDF,0xB7(a6)	| 022342
-	lea.l	(loc_022452,pc),a0	| 022348
+	lea.l	(Giant_CartStartSetSpeed,pc),a0	| 022348
 	nop	| 02234C
 	move.w	#0x3010,d0	| 02234E
 	jsr	(Task_Spawn).l	| 022352
-	lea.l	(dat_02323A,pc),a0	| 022358
+	lea.l	(Giant_CartStartTable,pc),a0	| 022358
 	nop	| 02235C
 	move.w	#0x0,d0	| 02235E
 	jsr	(Obj_SetFromTable).l	| 022362
@@ -18106,27 +19095,30 @@ loc_022338:
 	jsr	(Sound_PlayPanned).w	| 02239A
 	andi.b	#0x7F,0x79(a6)	| 02239E
 	move.w	#0x8,0x74(a6)	| 0223A4
-	move.l	#loc_0223B0,(a6)	| 0223AA
-loc_0223B0:
+	move.l	#Giant_CartStartAnim,(a6)	| 0223AA
+| Giant_CartStartAnim [I] sets its speed; until its animation ends; moves; sub-action $3; after Giant_CartStartSpawn (code read 2026-12-22)
+Giant_CartStartAnim:
 	tst.b	0x79(a6)	| 0223B0
 	bpl.w	Giant_FrameNoCollide	| 0223B4
 	subi.w	#0x20,0x54(a6)	| 0223B8
 	move.l	#0x80000,0x64(a6)	| 0223BE
 	move.w	#0x3,0x74(a6)	| 0223C6
 	andi.b	#0x7F,0x79(a6)	| 0223CC
-	move.l	#loc_0223D8,(a6)	| 0223D2
-loc_0223D8:
+	move.l	#Giant_CartStartAnim2,(a6)	| 0223D2
+| Giant_CartStartAnim2 [I] until its animation ends; moves; sub-action $4; after Giant_CartStartAnim (code read 2026-12-22)
+Giant_CartStartAnim2:
 	movea.l	0x98(a6),a0	| 0223D8
 	move.w	0x54(a0),d0	| 0223DC
 	addq.w	#0x1,d0	| 0223E0
 	move.w	d0,0xA(a6)	| 0223E2
 	tst.b	0x79(a6)	| 0223E6
-	bpl.w	loc_021BC6	| 0223EA
+	bpl.w	Giant_FrameNoCollide2	| 0223EA
 	addi.w	#0x18,0x54(a6)	| 0223EE
 	move.w	#0x4,0x74(a6)	| 0223F4
 	ori.b	#0x20,0xB7(a6)	| 0223FA
-	move.l	#loc_022406,(a6)	| 022400
-loc_022406:
+	move.l	#Giant_CartStartFall,(a6)	| 022400
+| Giant_CartStartFall [I] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_CartStartAnim2 (code read 2026-12-22)
+Giant_CartStartFall:
 	move.l	0x5C(a6),d0	| 022406
 	add.l	d0,0x50(a6)	| 02240A
 	move.l	0x64(a6),d0	| 02240E
@@ -18137,14 +19129,16 @@ loc_022406:
 	jsr	(Sound_PlayPanned).w	| 022426
 	move.w	#0x5,0x74(a6)	| 02242A
 	andi.b	#0x7F,0x79(a6)	| 022430
-	move.l	#loc_02243C,(a6)	| 022436
-loc_02243C:
+	move.l	#Giant_CartStartAnim3,(a6)	| 022436
+| Giant_CartStartAnim3 [I] goes on with the saved routine; goes on with Giant_FrameNoCollide; until its animation ends; after Giant_CartStartFall (code read 2026-12-22)
+Giant_CartStartAnim3:
 	tst.b	0x79(a6)	| 02243C
 	bpl.w	Giant_FrameNoCollide	| 022440
 	move.b	#0x0,0xF9(a6)	| 022444
 	move.l	0xC(a6),(a6)	| 02244A
 	bra.w	Giant_FrameNoCollide	| 02244E
-loc_022452:
+| Giant_CartStartSetSpeed [I] sets its speed; after Giant_CartStartSpawn (code read 2026-12-22)
+Giant_CartStartSetSpeed:
 	move.b	#0x2,0x1E(a6)	| 022452
 	andi.b	#0x7F,0x79(a6)	| 022458
 	movea.l	0x94(a6),a0	| 02245E
@@ -18156,21 +19150,24 @@ loc_022452:
 	beq.w	loc_02248A	| 022482
 	neg.l	0x5C(a6)	| 022486
 loc_02248A:
-	move.l	#loc_022490,(a6)	| 02248A
-loc_022490:
+	move.l	#Giant_CartStartAnim4,(a6)	| 02248A
+| Giant_CartStartAnim4 [I] until its animation ends; sub-action $9; after Giant_CartStartSetSpeed (code read 2026-12-22)
+Giant_CartStartAnim4:
 	tst.b	0x79(a6)	| 022490
 	bpl.w	Giant_FrameNoCollide	| 022494
 	move.w	#0x9,0x74(a6)	| 022498
 	jsr	(Anim_SetAction).w	| 02249E
-	move.l	#loc_0224A8,(a6)	| 0224A2
-loc_0224A8:
+	move.l	#Giant_CartStartSound,(a6)	| 0224A2
+| Giant_CartStartSound [I] sound $1842; after Giant_CartStartAnim4 (code read 2026-12-22)
+Giant_CartStartSound:
 	movea.l	0x94(a6),a0	| 0224A8
 	btst.b	#0x5,0xB7(a0)	| 0224AC
 	beq.w	loc_021B8C	| 0224B2
 	move.w	#0x1842,d0	| 0224B6
 	jsr	(Sound_Queue).w	| 0224BA
-	move.l	#loc_0224C4,(a6)	| 0224BE
-loc_0224C4:
+	move.l	#Giant_CartStartEnd,(a6)	| 0224BE
+| Giant_CartStartEnd [I] sets its speed; tests where it is on the screen; sound $1442; ends the object; moves with its speed; after Giant_CartStartSound (code read 2026-12-22)
+Giant_CartStartEnd:
 	move.l	0x5C(a6),d0	| 0224C4
 	add.l	d0,0x50(a6)	| 0224C8
 	jsr	(Obj_UpdateScreenPos).w	| 0224CC
@@ -18187,8 +19184,9 @@ loc_0224C4:
 Giant_Wait:
 	move.w	#0x0,0x74(a6)	| 0224F6
 	move.w	#0x3C,0xB0(a6)	| 0224FC
-	move.l	#loc_022508,(a6)	| 022502
-loc_022508:
+	move.l	#Giant_WaitAim,(a6)	| 022502
+| Giant_WaitAim [I] aims at a player; sub-action $6; after Giant_Wait (code read 2026-12-22)
+Giant_WaitAim:
 	move.b	0x22(a6),d0	| 022508
 	andi.b	#0x1,d0	| 02250C
 	move.b	d0,0xB2(a6)	| 022510
@@ -18202,13 +19200,14 @@ loc_022508:
 	eori.b	#0x1,0x22(a6)	| 022530
 	move.w	#0x6,0x74(a6)	| 022536
 	andi.b	#0x7F,0x79(a6)	| 02253C
-	move.l	#loc_022548,(a6)	| 022542
-loc_022548:
+	move.l	#Giant_WaitWait,(a6)	| 022542
+| Giant_WaitWait [I] goes on with the saved routine; waits +$B0 frames; until its animation ends; sub-action $0; after Giant_WaitAim (code read 2026-12-22)
+Giant_WaitWait:
 	tst.b	0x79(a6)	| 022548
 	bpl.w	Giant_FrameEnd	| 02254C
 	eori.b	#0x1,0x22(a6)	| 022550
 	move.w	#0x0,0x74(a6)	| 022556
-	move.l	#loc_022508,(a6)	| 02255C
+	move.l	#Giant_WaitAim,(a6)	| 02255C
 loc_022562:
 	subq.w	#0x1,0xB0(a6)	| 022562
 	bpl.w	Giant_FrameEnd	| 022566
@@ -18226,8 +19225,9 @@ Giant_Charge:
 	jsr	(Obj_AimAtP1).w	| 022596
 	move.l	a4,0x90(a6)	| 02259A
 	jsr	(Obj_FaceTarget).w	| 02259E
-	move.l	#loc_0225A8,(a6)	| 0225A2
-loc_0225A8:
+	move.l	#Giant_ChargeAnim,(a6)	| 0225A2
+| Giant_ChargeAnim [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_Charge (code read 2026-12-22)
+Giant_ChargeAnim:
 	tst.b	0x79(a6)	| 0225A8
 	bpl.w	Giant_FrameEnd	| 0225AC
 	move.b	#0x0,0xF9(a6)	| 0225B0
@@ -18245,8 +19245,9 @@ Giant_ArmSwing:
 	jsr	(Obj_AimAtP1).w	| 0225E2
 	move.l	a4,0x90(a6)	| 0225E6
 	jsr	(Obj_FaceTarget).w	| 0225EA
-	move.l	#loc_0225F4,(a6)	| 0225EE
-loc_0225F4:
+	move.l	#Giant_ArmSwingAnim,(a6)	| 0225EE
+| Giant_ArmSwingAnim [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_ArmSwing (code read 2026-12-22)
+Giant_ArmSwingAnim:
 	tst.b	0x79(a6)	| 0225F4
 	bpl.w	Giant_FrameEnd	| 0225F8
 	move.w	#0x0,0x24(a6)	| 0225FC
@@ -18257,14 +19258,16 @@ loc_0225F4:
 Giant_LeapInPlace:
 	move.w	#0x3,0x74(a6)	| 022610
 	andi.b	#0x7F,0x79(a6)	| 022616
-	move.l	#loc_022622,(a6)	| 02261C
-loc_022622:
+	move.l	#Giant_LeapInPlaceAnim,(a6)	| 02261C
+| Giant_LeapInPlaceAnim [I] sets its speed; until its animation ends; sub-action $4; after Giant_LeapInPlace (code read 2026-12-22)
+Giant_LeapInPlaceAnim:
 	tst.b	0x79(a6)	| 022622
 	bpl.w	Giant_FrameEnd	| 022626
 	move.w	#0x4,0x74(a6)	| 02262A
 	move.l	#0x80000,0x64(a6)	| 022630
-	move.l	#loc_02263E,(a6)	| 022638
-loc_02263E:
+	move.l	#Giant_LeapInPlaceFall,(a6)	| 022638
+| Giant_LeapInPlaceFall [I] moves up and down with gravity; sets its speed; sound $45; sub-action $5; after Giant_LeapInPlaceAnim (code read 2026-12-22)
+Giant_LeapInPlaceFall:
 	move.l	0x64(a6),d0	| 02263E
 	subi.l	#0x8000,0x64(a6)	| 022642
 	add.l	d0,0x24(a6)	| 02264A
@@ -18273,8 +19276,9 @@ loc_02263E:
 	jsr	(Sound_PlayPanned).w	| 022656
 	move.w	#0x5,0x74(a6)	| 02265A
 	andi.b	#0x7F,0x79(a6)	| 022660
-	move.l	#loc_02266C,(a6)	| 022666
-loc_02266C:
+	move.l	#Giant_LeapInPlaceAnim2,(a6)	| 022666
+| Giant_LeapInPlaceAnim2 [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_LeapInPlaceFall (code read 2026-12-22)
+Giant_LeapInPlaceAnim2:
 	tst.b	0x79(a6)	| 02266C
 	bpl.w	Giant_FrameEnd	| 022670
 	move.b	#0x0,0xF9(a6)	| 022674
@@ -18284,8 +19288,9 @@ loc_02266C:
 Giant_LeapAtP1B:
 	move.w	#0x3,0x74(a6)	| 022682
 	andi.b	#0x7F,0x79(a6)	| 022688
-	move.l	#loc_022694,(a6)	| 02268E
-loc_022694:
+	move.l	#Giant_LeapAtP1BAnim,(a6)	| 02268E
+| Giant_LeapAtP1BAnim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $4; after Giant_LeapAtP1B (code read 2026-12-22)
+Giant_LeapAtP1BAnim:
 	tst.b	0x79(a6)	| 022694
 	bpl.w	Giant_FrameEnd	| 022698
 	move.w	#0x4,0x74(a6)	| 02269C
@@ -18298,8 +19303,9 @@ loc_022694:
 	jsr	(Obj_SpeedVector).w	| 0226C4
 	move.l	d0,0x5C(a6)	| 0226C8
 	move.l	d1,0x60(a6)	| 0226CC
-	move.l	#loc_0226D6,(a6)	| 0226D0
-loc_0226D6:
+	move.l	#Giant_LeapAtP1BFall,(a6)	| 0226D0
+| Giant_LeapAtP1BFall [I] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_LeapAtP1BAnim (code read 2026-12-22)
+Giant_LeapAtP1BFall:
 	move.l	0x5C(a6),d0	| 0226D6
 	move.l	0x60(a6),d1	| 0226DA
 	add.l	d0,0x50(a6)	| 0226DE
@@ -18313,8 +19319,9 @@ loc_0226D6:
 	jsr	(Sound_PlayPanned).w	| 022702
 	move.w	#0x5,0x74(a6)	| 022706
 	andi.b	#0x7F,0x79(a6)	| 02270C
-	move.l	#loc_022718,(a6)	| 022712
-loc_022718:
+	move.l	#Giant_LeapAtP1BAnim2,(a6)	| 022712
+| Giant_LeapAtP1BAnim2 [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_LeapAtP1BFall (code read 2026-12-22)
+Giant_LeapAtP1BAnim2:
 	tst.b	0x79(a6)	| 022718
 	bpl.w	Giant_FrameEnd	| 02271C
 	move.b	#0x0,0xF9(a6)	| 022720
@@ -18347,14 +19354,16 @@ loc_02277C:
 	bpl.w	loc_022794	| 02278C
 	neg.l	0x60(a6)	| 022790
 loc_022794:
-	move.l	#loc_02279A,(a6)	| 022794
-loc_02279A:
+	move.l	#Giant_JumpAtP1Anim,(a6)	| 022794
+| Giant_JumpAtP1Anim [I] sets its speed; until its animation ends; sub-action $4; after Giant_JumpAtP1 (code read 2026-12-22)
+Giant_JumpAtP1Anim:
 	tst.b	0x79(a6)	| 02279A
 	bpl.w	Giant_FrameEnd	| 02279E
 	move.w	#0x4,0x74(a6)	| 0227A2
 	move.l	#0x80000,0x64(a6)	| 0227A8
-	move.l	#loc_0227B6,(a6)	| 0227B0
-loc_0227B6:
+	move.l	#Giant_JumpAtP1Fall,(a6)	| 0227B0
+| Giant_JumpAtP1Fall [I] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_JumpAtP1Anim (code read 2026-12-22)
+Giant_JumpAtP1Fall:
 	move.l	0x5C(a6),d0	| 0227B6
 	move.l	0x60(a6),d1	| 0227BA
 	add.l	d0,0x50(a6)	| 0227BE
@@ -18368,8 +19377,9 @@ loc_0227B6:
 	jsr	(Sound_PlayPanned).w	| 0227E2
 	andi.b	#0x7F,0x79(a6)	| 0227E6
 	move.w	#0x5,0x74(a6)	| 0227EC
-	move.l	#loc_0227F8,(a6)	| 0227F2
-loc_0227F8:
+	move.l	#Giant_JumpAtP1Anim2,(a6)	| 0227F2
+| Giant_JumpAtP1Anim2 [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_JumpAtP1Fall (code read 2026-12-22)
+Giant_JumpAtP1Anim2:
 	tst.b	0x79(a6)	| 0227F8
 	bpl.w	Giant_FrameEnd	| 0227FC
 	move.b	#0x0,0xF9(a6)	| 022800
@@ -18393,15 +19403,17 @@ loc_022818:
 	beq.w	loc_022850	| 022848
 	neg.l	0x5C(a6)	| 02284C
 loc_022850:
-	move.l	#loc_022856,(a6)	| 022850
-loc_022856:
+	move.l	#Giant_CrouchStartAnim,(a6)	| 022850
+| Giant_CrouchStartAnim [I] sets its speed; until its animation ends; sub-action $4; after Giant_CrouchStart (code read 2026-12-22)
+Giant_CrouchStartAnim:
 	tst.b	0x79(a6)	| 022856
 	bpl.w	Giant_FrameEnd	| 02285A
 	move.w	#0x4,0x74(a6)	| 02285E
 	move.l	#0x8000,0x6A(a6)	| 022864
 	move.l	#0x80000,0x64(a6)	| 02286C
-	move.l	#loc_02287A,(a6)	| 022874
-loc_02287A:
+	move.l	#Giant_CrouchStartFall,(a6)	| 022874
+| Giant_CrouchStartFall [I] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_CrouchStartAnim (code read 2026-12-22)
+Giant_CrouchStartFall:
 	move.l	0x5C(a6),d0	| 02287A
 	add.l	d0,0x50(a6)	| 02287E
 	jsr	(Obj_ApplyGravity).w	| 022882
@@ -18410,8 +19422,9 @@ loc_02287A:
 	jsr	(Sound_PlayPanned).w	| 02288E
 	andi.b	#0x7F,0x79(a6)	| 022892
 	move.w	#0x5,0x74(a6)	| 022898
-	move.l	#loc_0228A4,(a6)	| 02289E
-loc_0228A4:
+	move.l	#Giant_CrouchStartAnim2,(a6)	| 02289E
+| Giant_CrouchStartAnim2 [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_CrouchStartFall (code read 2026-12-22)
+Giant_CrouchStartAnim2:
 	tst.b	0x79(a6)	| 0228A4
 	bpl.w	Giant_FrameEnd	| 0228A8
 	move.b	#0x0,0xF9(a6)	| 0228AC
@@ -18421,8 +19434,9 @@ loc_0228A4:
 Giant_UnusedAction3:
 	move.w	#0x3,0x74(a6)	| 0228BA
 	andi.b	#0x7F,0x79(a6)	| 0228C0
-	move.l	#loc_0228CC,(a6)	| 0228C6
-loc_0228CC:
+	move.l	#Giant_UnusedAction3Anim,(a6)	| 0228C6
+| Giant_UnusedAction3Anim [I] sets its speed; aims at a player; until its animation ends; sub-action $4; after Giant_UnusedAction3 (code read 2026-12-22)
+Giant_UnusedAction3Anim:
 	tst.b	0x79(a6)	| 0228CC
 	bpl.w	Giant_FrameEnd	| 0228D0
 	andi.b	#0xFC,0xB7(a6)	| 0228D4
@@ -18436,8 +19450,9 @@ loc_0228CC:
 	beq.w	loc_02290A	| 022902
 	neg.l	0x5C(a6)	| 022906
 loc_02290A:
-	move.l	#loc_022910,(a6)	| 02290A
-loc_022910:
+	move.l	#Giant_UnusedAction3Fall,(a6)	| 02290A
+| Giant_UnusedAction3Fall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; ends the object; moves with its speed; after Giant_UnusedAction3Anim (code read 2026-12-22)
+Giant_UnusedAction3Fall:
 	move.l	0x64(a6),d0	| 022910
 	subi.l	#0x4000,0x64(a6)	| 022914
 	add.l	d0,0x24(a6)	| 02291C
@@ -18494,8 +19509,9 @@ Giant_Hop:
 	neg.l	0x5C(a6)	| 0229EE
 loc_0229F2:
 	move.w	#0x10,0xB0(a6)	| 0229F2
-	move.l	#loc_0229FE,(a6)	| 0229F8
-loc_0229FE:
+	move.l	#Giant_HopWait,(a6)	| 0229F8
+| Giant_HopWait [I] goes on with the saved routine; sets its speed; waits +$B0 frames; moves with its speed; after Giant_Hop (code read 2026-12-22)
+Giant_HopWait:
 	move.l	0x5C(a6),d0	| 0229FE
 	add.l	d0,0x50(a6)	| 022A02
 	subq.w	#0x1,0xB0(a6)	| 022A06
@@ -18507,8 +19523,9 @@ loc_0229FE:
 Giant_LeapAtP1:
 	andi.b	#0x7F,0x79(a6)	| 022A1C
 	move.w	#0x3,0x74(a6)	| 022A22
-	move.l	#loc_022A2E,(a6)	| 022A28
-loc_022A2E:
+	move.l	#Giant_LeapAtP1Anim,(a6)	| 022A28
+| Giant_LeapAtP1Anim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $4; after Giant_LeapAtP1 (code read 2026-12-22)
+Giant_LeapAtP1Anim:
 	tst.b	0x79(a6)	| 022A2E
 	bpl.w	Giant_FrameEnd	| 022A32
 	move.w	#0x4,0x74(a6)	| 022A36
@@ -18522,8 +19539,9 @@ loc_022A2E:
 	jsr	(Obj_SpeedVector).w	| 022A66
 	move.l	d0,0x5C(a6)	| 022A6A
 	move.l	d1,0x60(a6)	| 022A6E
-	move.l	#loc_022A78,(a6)	| 022A72
-loc_022A78:
+	move.l	#Giant_LeapAtP1Fall,(a6)	| 022A72
+| Giant_LeapAtP1Fall [I] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_LeapAtP1Anim (code read 2026-12-22)
+Giant_LeapAtP1Fall:
 	move.l	0x5C(a6),d0	| 022A78
 	move.l	0x60(a6),d1	| 022A7C
 	add.l	d0,0x50(a6)	| 022A80
@@ -18535,8 +19553,9 @@ loc_022A78:
 	jsr	(Sound_PlayPanned).w	| 022A98
 	andi.b	#0x7F,0x79(a6)	| 022A9C
 	move.w	#0x5,0x74(a6)	| 022AA2
-	move.l	#loc_022AAE,(a6)	| 022AA8
-loc_022AAE:
+	move.l	#Giant_LeapAtP1Anim2,(a6)	| 022AA8
+| Giant_LeapAtP1Anim2 [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_LeapAtP1Fall (code read 2026-12-22)
+Giant_LeapAtP1Anim2:
 	tst.b	0x79(a6)	| 022AAE
 	bpl.w	Giant_FrameEnd	| 022AB2
 	move.b	#0x0,0xF9(a6)	| 022AB6
@@ -18546,8 +19565,9 @@ loc_022AAE:
 Giant_Pose11:
 	move.w	#0x11,0x74(a6)	| 022AC4
 	move.w	#0x3C,0xB0(a6)	| 022ACA
-	move.l	#loc_022AD6,(a6)	| 022AD0
-loc_022AD6:
+	move.l	#Giant_Pose11Wait,(a6)	| 022AD0
+| Giant_Pose11Wait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; after Giant_Pose11 (code read 2026-12-22)
+Giant_Pose11Wait:
 	jsr	(Obj_AimAtP1).w	| 022AD6
 	move.l	a4,0x90(a6)	| 022ADA
 	jsr	(Obj_FaceTarget).w	| 022ADE
@@ -18579,8 +19599,9 @@ loc_022B30:
 loc_022B34:
 	move.w	#0x3,0x74(a6)	| 022B34
 	andi.b	#0x7F,0x79(a6)	| 022B3A
-	move.l	#loc_022B46,(a6)	| 022B40
-loc_022B46:
+	move.l	#Giant_WaitRandomAnim,(a6)	| 022B40
+| Giant_WaitRandomAnim [I] sets its speed; sets its speed toward the target; until its animation ends; sub-action $4; after Giant_WaitRandom (code read 2026-12-22)
+Giant_WaitRandomAnim:
 	tst.b	0x79(a6)	| 022B46
 	bpl.w	Giant_FrameEnd	| 022B4A
 	move.w	#0x4,0x74(a6)	| 022B4E
@@ -18594,8 +19615,9 @@ loc_022B46:
 	move.l	d0,0x5C(a6)	| 022B7C
 	move.l	d1,0x60(a6)	| 022B80
 loc_022B84:
-	move.l	#loc_022B8A,(a6)	| 022B84
-loc_022B8A:
+	move.l	#Giant_WaitRandomFall,(a6)	| 022B84
+| Giant_WaitRandomFall [I] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_WaitRandomAnim (code read 2026-12-22)
+Giant_WaitRandomFall:
 	move.l	0x5C(a6),d0	| 022B8A
 	move.l	0x60(a6),d1	| 022B8E
 	add.l	d0,0x50(a6)	| 022B92
@@ -18607,8 +19629,9 @@ loc_022B8A:
 	jsr	(Sound_PlayPanned).w	| 022BAA
 	move.w	#0x5,0x74(a6)	| 022BAE
 	andi.b	#0x7F,0x79(a6)	| 022BB4
-	move.l	#loc_022BC0,(a6)	| 022BBA
-loc_022BC0:
+	move.l	#Giant_WaitRandomWait,(a6)	| 022BBA
+| Giant_WaitRandomWait [I] goes on with the saved routine; waits +$B0 frames; until its animation ends; after Giant_WaitRandomFall (code read 2026-12-22)
+Giant_WaitRandomWait:
 	tst.b	0x79(a6)	| 022BC0
 	bpl.w	Giant_FrameEnd	| 022BC4
 	addq.l	#0x1,0xBC(a6)	| 022BC8
@@ -18636,14 +19659,16 @@ loc_022BF4:
 	clr.b	0x69(a6)	| 022C08
 	clr.l	0x24(a6)	| 022C0C
 	move.w	#0x3C,0xB0(a6)	| 022C10
-	move.l	#loc_022C1C,(a6)	| 022C16
-loc_022C1C:
+	move.l	#Giant_Start61Wait,(a6)	| 022C16
+| Giant_Start61Wait [I] sound $1AA5; waits +$B0 frames; after Giant_Start61 (code read 2026-12-22)
+Giant_Start61Wait:
 	subq.w	#0x1,0xB0(a6)	| 022C1C
-	bpl.w	loc_022C32	| 022C20
+	bpl.w	Giant_Start61Move	| 022C20
 	move.w	#0x1AA5,d0	| 022C24
 	jsr	(Sound_Queue).w	| 022C28
-	move.l	#loc_022C32,(a6)	| 022C2C
-loc_022C32:
+	move.l	#Giant_Start61Move,(a6)	| 022C2C
+| Giant_Start61Move [I] sets its speed; moves; changes its size; after Giant_Start61Wait (code read 2026-12-22)
+Giant_Start61Move:
 	addi.l	#0x8000,0x54(a6)	| 022C32
 	addq.b	#0x1,0x68(a6)	| 022C3A
 	addq.b	#0x1,0x69(a6)	| 022C3E
@@ -18652,18 +19677,19 @@ loc_022C32:
 	move.b	#0xFF,0x69(a6)	| 022C4C
 	move.l	#0x20000,0x64(a6)	| 022C52
 	move.l	#0x1000,0x6A(a6)	| 022C5A
-	move.l	#loc_022C68,(a6)	| 022C62
-loc_022C68:
+	move.l	#Giant_Start61Fall,(a6)	| 022C62
+| Giant_Start61Fall [I] moves up and down with gravity; spawns an object; sound $45; sub-action $15; after Giant_Start61Move (code read 2026-12-22)
+Giant_Start61Fall:
 	jsr	(Obj_ApplyGravity).w	| 022C68
 	bne.w	Giant_FrameNoCollide	| 022C6C
 	move.w	#0x45,d0	| 022C70
 	jsr	(Sound_PlayPanned).w	| 022C74
 	move.w	#0x15,0x74(a6)	| 022C78
-	lea.l	(loc_022D00,pc),a0	| 022C7E
+	lea.l	(Giant_Start61WaitWave,pc),a0	| 022C7E
 	nop	| 022C82
 	move.w	#0x3010,d0	| 022C84
 	jsr	(Task_Spawn).l	| 022C88
-	lea.l	(dat_02323A,pc),a0	| 022C8E
+	lea.l	(Giant_CartStartTable,pc),a0	| 022C8E
 	nop	| 022C92
 	move.w	#0x1,d0	| 022C94
 	jsr	(Obj_SetFromTable).l	| 022C98
@@ -18674,21 +19700,24 @@ loc_022C68:
 	move.b	#0x6,0xFA(a1)	| 022CB6
 	move.l	a1,0x98(a6)	| 022CBC
 	move.w	#0x8,0xB0(a6)	| 022CC0
-	move.l	#loc_022CCC,(a6)	| 022CC6
-loc_022CCC:
+	move.l	#Giant_Start61Wait2,(a6)	| 022CC6
+| Giant_Start61Wait2 [I] waits +$B0 frames; after Giant_Start61Fall (code read 2026-12-22)
+Giant_Start61Wait2:
 	subq.w	#0x1,0xB0(a6)	| 022CCC
 	bpl.w	Giant_FrameNoCollide	| 022CD0
 	movea.l	0x98(a6),a0	| 022CD4
 	ori.b	#0x20,0xB7(a0)	| 022CD8
 	move.w	#0x18,0xB0(a6)	| 022CDE
-	move.l	#loc_022CEA,(a6)	| 022CE4
-loc_022CEA:
+	move.l	#Giant_Start61Wait3,(a6)	| 022CE4
+| Giant_Start61Wait3 [I] goes on with the saved routine; goes on with Giant_FrameEnd; waits +$B0 frames; after Giant_Start61Wait2 (code read 2026-12-22)
+Giant_Start61Wait3:
 	subq.w	#0x1,0xB0(a6)	| 022CEA
 	bpl.w	Giant_FrameNoCollide	| 022CEE
 	move.b	#0x0,0xF9(a6)	| 022CF2
 	move.l	0xC(a6),(a6)	| 022CF8
 	bra.w	Giant_FrameEnd	| 022CFC
-loc_022D00:
+| Giant_Start61WaitWave [I] waits for its wave; moves; after Giant_Start61Fall (code read 2026-12-22)
+Giant_Start61WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 022D00
 	beq.w	loc_022D0A	| 022D04
 	rts	| 022D08
@@ -18705,16 +19734,18 @@ loc_022D0A:
 	subi.w	#0x10,0x50(a6)	| 022D38
 	addq.w	#0x1,0x54(a6)	| 022D3E
 	addi.w	#0x50,0x24(a6)	| 022D42
-	move.l	#loc_022D4E,(a6)	| 022D48
-loc_022D4E:
+	move.l	#Giant_Start61Sound,(a6)	| 022D48
+| Giant_Start61Sound [I] sound $2C; sub-action $18; after Giant_Start61WaitWave (code read 2026-12-22)
+Giant_Start61Sound:
 	btst.b	#0x5,0xB7(a6)	| 022D4E
 	beq.w	Giant_FrameNoCollide	| 022D54
 	move.w	#0x2C,d0	| 022D58
 	jsr	(Sound_PlayPanned).w	| 022D5C
 	move.w	#0x18,0x74(a6)	| 022D60
 	andi.b	#0x7F,0x79(a6)	| 022D66
-	move.l	#loc_022D72,(a6)	| 022D6C
-loc_022D72:
+	move.l	#Giant_Start61Anim,(a6)	| 022D6C
+| Giant_Start61Anim [I] sets its speed; until its animation ends; sub-action $19; after Giant_Start61Sound (code read 2026-12-22)
+Giant_Start61Anim:
 	tst.b	0x79(a6)	| 022D72
 	bpl.w	Giant_FrameNoCollide	| 022D76
 	move.b	#0x2,0x1E(a6)	| 022D7A
@@ -18722,16 +19753,18 @@ loc_022D72:
 	move.l	#0x8000,0x6A(a6)	| 022D88
 	move.l	#0x4000,0x60(a6)	| 022D90
 	move.w	#0x19,0x74(a6)	| 022D98
-	move.l	#loc_022DA4,(a6)	| 022D9E
-loc_022DA4:
+	move.l	#Giant_Start61Fall2,(a6)	| 022D9E
+| Giant_Start61Fall2 [I] moves up and down with gravity; moves; sub-action $1A; after Giant_Start61Anim (code read 2026-12-22)
+Giant_Start61Fall2:
 	move.l	0x60(a6),d0	| 022DA4
 	add.l	d0,0x54(a6)	| 022DA8
 	jsr	(Obj_ApplyGravity).w	| 022DAC
 	bne.w	Giant_FrameNoCollide	| 022DB0
 	move.w	#0x1A,0x74(a6)	| 022DB4
 	andi.b	#0x7F,0x79(a6)	| 022DBA
-	move.l	#loc_022DC6,(a6)	| 022DC0
-loc_022DC6:
+	move.l	#Giant_Start61Anim2,(a6)	| 022DC0
+| Giant_Start61Anim2 [I] goes on with Kunoichi_Setup86; until its animation ends; after Giant_Start61Fall2 (code read 2026-12-22)
+Giant_Start61Anim2:
 	tst.b	0x79(a6)	| 022DC6
 	bpl.w	Giant_FrameNoCollide	| 022DCA
 	jmp	(Kunoichi_Setup86).l	| 022DCE
@@ -18775,22 +19808,23 @@ Giant_React0:
 	moveq	#0x0,d0	| 022E3A
 	jsr	(Rand_Byte).w	| 022E3C
 	andi.b	#0x3,d0	| 022E40
-	lea.l	(dat_022E54,pc),a0	| 022E44
+	lea.l	(Giant_React0Values,pc),a0	| 022E44
 	nop	| 022E48
 	move.b	(a0,d0.w),0xF9(a6)	| 022E4A
 	bra.w	Giant_ChooseMove	| 022E50
+| Giant_React0Values [I] values read by Giant_React0 (code read 2026-12-22)
 | row [C]: bytes (read at $022E44)
-dat_022E54:
+Giant_React0Values:
 	dc.b	0x08,0x08,0x08,0x08
 | Giant_React1 [C] Giant_ReactTable entry 1: move by the player's action (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Giant_React1:
-	lea.l	(dat_022EA6,pc),a0	| 022E58
+	lea.l	(Giant_React1Values,pc),a0	| 022E58
 	nop	| 022E5C
 	moveq	#0x0,d0	| 022E5E
 	move.b	0xB6(a6),d0	| 022E60
 	move.b	(a0,d0.w),0xF9(a6)	| 022E64
 	bpl.w	Giant_ChooseMove	| 022E6A
-	lea.l	(dat_022EB0,pc),a1	| 022E6E
+	lea.l	(Giant_React1Values2,pc),a1	| 022E6E
 	nop	| 022E72
 	cmpi.b	#0xFF,0xF9(a6)	| 022E74
 	bne.w	loc_022E8C	| 022E7A
@@ -18799,7 +19833,7 @@ Giant_React1:
 	andi.b	#0x3,d0	| 022E84
 	bra.w	loc_022E9C	| 022E88
 loc_022E8C:
-	lea.l	(dat_022EB4,pc),a1	| 022E8C
+	lea.l	(Giant_React1Values3,pc),a1	| 022E8C
 	nop	| 022E90
 	moveq	#0x0,d0	| 022E92
 	jsr	(Rand_Byte).w	| 022E94
@@ -18807,23 +19841,26 @@ loc_022E8C:
 loc_022E9C:
 	move.b	(a1,d0.w),0xF9(a6)	| 022E9C
 	bra.w	Giant_ChooseMove	| 022EA2
+| Giant_React1Values [I] values read by Giant_React1 (code read 2026-12-22)
 | row [C]: bytes (read at $022E58)
-dat_022EA6:
+Giant_React1Values:
 	dc.b	0xFF,0x03,0x03,0x03,0xFF,0xFE,0xFF,0xFE,0xFE,0xFF
+| Giant_React1Values2 [I] values read by Giant_React1 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $022E9C)
-dat_022EB0:
+Giant_React1Values2:
 	dc.b	0x01,0x01,0x01,0x02
-dat_022EB4:
+| Giant_React1Values3 [I] values read by Giant_React1 (code read 2026-12-22)
+Giant_React1Values3:
 	dc.b	0x04,0x03
 | Giant_React2 [C] Giant_ReactTable entry 2: move by the player's action (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Giant_React2:
-	lea.l	(dat_022F04,pc),a0	| 022EB6
+	lea.l	(Giant_React2Values,pc),a0	| 022EB6
 	nop	| 022EBA
 	moveq	#0x0,d0	| 022EBC
 	move.b	0xB6(a6),d0	| 022EBE
 	move.b	(a0,d0.w),0xF9(a6)	| 022EC2
 	bpl.w	Giant_ChooseMove	| 022EC8
-	lea.l	(dat_022F0E,pc),a1	| 022ECC
+	lea.l	(Giant_React2Values2,pc),a1	| 022ECC
 	nop	| 022ED0
 	cmpi.b	#0xFF,0xF9(a6)	| 022ED2
 	bne.w	loc_022EEA	| 022ED8
@@ -18832,7 +19869,7 @@ Giant_React2:
 	andi.b	#0x3,d0	| 022EE2
 	bra.w	loc_022EFA	| 022EE6
 loc_022EEA:
-	lea.l	(dat_022F12,pc),a1	| 022EEA
+	lea.l	(Giant_React2Values3,pc),a1	| 022EEA
 	nop	| 022EEE
 	moveq	#0x0,d0	| 022EF0
 	jsr	(Rand_Byte).w	| 022EF2
@@ -18840,65 +19877,72 @@ loc_022EEA:
 loc_022EFA:
 	move.b	(a1,d0.w),0xF9(a6)	| 022EFA
 	bra.w	Giant_ChooseMove	| 022F00
+| Giant_React2Values [I] values read by Giant_React2 (code read 2026-12-22)
 | row [C]: bytes (read at $022EB6)
-dat_022F04:
+Giant_React2Values:
 	dc.b	0xFF,0x06,0x03,0x06,0xFF,0xFE,0xFE,0xFF,0x03,0xFF
+| Giant_React2Values2 [I] values read by Giant_React2 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $022EFA)
-dat_022F0E:
+Giant_React2Values2:
 	dc.b	0x01,0x01,0x01,0x05
-dat_022F12:
+| Giant_React2Values3 [I] values read by Giant_React2 (code read 2026-12-22)
+Giant_React2Values3:
 	dc.b	0x02,0x02,0x02,0x01
 | Giant_React3 [C] Giant_ReactTable entry 3: random move (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Giant_React3:
-	lea.l	(dat_022F46,pc),a0	| 022F16
+	lea.l	(Giant_React3Values,pc),a0	| 022F16
 	nop	| 022F1A
 	moveq	#0x0,d0	| 022F1C
 	move.b	0xB6(a6),d0	| 022F1E
 	move.b	(a0,d0.w),0xF9(a6)	| 022F22
 	bpl.w	Giant_ChooseMove	| 022F28
-	lea.l	(dat_022F50,pc),a1	| 022F2C
+	lea.l	(Giant_React3Values2,pc),a1	| 022F2C
 	nop	| 022F30
 	moveq	#0x0,d0	| 022F32
 	jsr	(Rand_Byte).w	| 022F34
 	andi.b	#0x3,d0	| 022F38
 	move.b	(a1,d0.w),0xF9(a6)	| 022F3C
 	bra.w	Giant_ChooseMove	| 022F42
+| Giant_React3Values [I] values read by Giant_React3 (code read 2026-12-22)
 | row [C]: bytes (read at $022F16)
-dat_022F46:
+Giant_React3Values:
 	dc.b	0xFF,0x02,0x02,0x06,0xFF,0x09,0x06,0x02,0x02,0xFF
+| Giant_React3Values2 [I] values read by Giant_React3 (code read 2026-12-22)
 | row [C]: bytes (read at $022F2C)
-dat_022F50:
+Giant_React3Values2:
 	dc.b	0x05,0x05,0x01,0x01
 | Giant_React4 [C] Giant_ReactTable entry 4: random move (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Giant_React4:
-	lea.l	(dat_022F84,pc),a0	| 022F54
+	lea.l	(Giant_React4Values,pc),a0	| 022F54
 	nop	| 022F58
 	moveq	#0x0,d0	| 022F5A
 	move.b	0xB6(a6),d0	| 022F5C
 	move.b	(a0,d0.w),0xF9(a6)	| 022F60
 	bpl.w	Giant_ChooseMove	| 022F66
-	lea.l	(dat_022F8E,pc),a1	| 022F6A
+	lea.l	(Giant_React4Values2,pc),a1	| 022F6A
 	nop	| 022F6E
 	moveq	#0x0,d0	| 022F70
 	jsr	(Rand_Byte).w	| 022F72
 	andi.b	#0x1,d0	| 022F76
 	move.b	(a1,d0.w),0xF9(a6)	| 022F7A
 	bra.w	Giant_ChooseMove	| 022F80
+| Giant_React4Values [I] values read by Giant_React4 (code read 2026-12-22)
 | row [C]: bytes (read at $022F54)
-dat_022F84:
+Giant_React4Values:
 	dc.b	0x08,0xFF,0xFF,0x0A,0x0A,0x08,0x01,0x09,0x09,0xFF
+| Giant_React4Values2 [I] values read by Giant_React4 (code read 2026-12-22)
 | row [C]: bytes (read at $022F6A)
-dat_022F8E:
+Giant_React4Values2:
 	dc.b	0x09,0x08
 | Giant_React5 [C] Giant_ReactTable entry 5: move by the player's action (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Giant_React5:
-	lea.l	(dat_022FDE,pc),a0	| 022F90
+	lea.l	(Giant_React5Values,pc),a0	| 022F90
 	nop	| 022F94
 	moveq	#0x0,d0	| 022F96
 	move.b	0xB6(a6),d0	| 022F98
 	move.b	(a0,d0.w),0xF9(a6)	| 022F9C
 	bpl.w	Giant_ChooseMove	| 022FA2
-	lea.l	(dat_022FE8,pc),a1	| 022FA6
+	lea.l	(Giant_React5Values2,pc),a1	| 022FA6
 	nop	| 022FAA
 	cmpi.b	#0xFF,0xF9(a6)	| 022FAC
 	bne.w	loc_022FC4	| 022FB2
@@ -18907,7 +19951,7 @@ Giant_React5:
 	andi.b	#0x3,d0	| 022FBC
 	bra.w	loc_022FD4	| 022FC0
 loc_022FC4:
-	lea.l	(dat_022FEC,pc),a1	| 022FC4
+	lea.l	(Giant_React5Values3,pc),a1	| 022FC4
 	nop	| 022FC8
 	moveq	#0x0,d0	| 022FCA
 	jsr	(Rand_Byte).w	| 022FCC
@@ -18915,14 +19959,17 @@ loc_022FC4:
 loc_022FD4:
 	move.b	(a1,d0.w),0xF9(a6)	| 022FD4
 	bra.w	Giant_ChooseMove	| 022FDA
+| Giant_React5Values [I] values read by Giant_React5 (code read 2026-12-22)
 | row [C]: bytes (read at $022F90)
-dat_022FDE:
+Giant_React5Values:
 	dc.b	0x08,0xFF,0xFE,0xFF,0xFE,0x08,0x08,0xFE,0xFF,0xFF
+| Giant_React5Values2 [I] values read by Giant_React5 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $022FD4)
-dat_022FE8:
+Giant_React5Values2:
 	dc.b	0x09,0x09,0x08,0x08
+| Giant_React5Values3 [I] values read by Giant_React5 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $022FD4)
-dat_022FEC:
+Giant_React5Values3:
 	dc.b	0x0C,0x0C,0x08,0x08
 | Giant_DistanceBand [C] distance band 0-5 to the target, from depth and horizontal distance (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Giant_DistanceBand:
@@ -18950,48 +19997,53 @@ Giant_DistanceBand:
 loc_023038:
 	move.l	d1,d0	| 023038
 	rts	| 02303A
-loc_02303C:
+| Giant_Spawn5902Aim [I] tests where it is on the screen; aims at a player; entry of Giant_Spawn59Table (code read 2026-12-22)
+Giant_Spawn5902Aim:
 	jsr	(Obj_UpdateScreenPos).w	| 02303C
 	move.w	0x14(a6),d0	| 023040
 	move.w	#0xFFF0,d1	| 023044
 	move.w	#0x160,d2	| 023048
 	jsr	(Range_Above).l	| 02304C
 	tst.w	d0	| 023052
-	bne.w	loc_023096	| 023054
+	bne.w	Giant_Spawn5902Chain	| 023054
 	jsr	(Obj_AimAtP1).w	| 023058
 	move.l	a4,0x90(a6)	| 02305C
 	jsr	(Obj_TargetFormInfo).w	| 023060
 	addq.b	#0x1,d4	| 023064
 	move.b	d4,0xB6(a6)	| 023066
 	jsr	(Giant_DistanceBand,pc)	| 02306A
-	lea.l	(dat_02307E,pc),a0	| 02306E
+	lea.l	(Giant_Spawn5902Table,pc),a0	| 02306E
 	nop	| 023072
 	add.w	d0,d0	| 023074
 	add.w	d0,d0	| 023076
 	movea.l	(a0,d0.w),a0	| 023078
 	jmp	(a0)	| 02307C
+| Giant_Spawn5902Table [I] pointer table read by Giant_Spawn5902Aim (code read 2026-12-22)
 | row [C]: longs (read in MAME by $023078)
-dat_02307E:
-	dc.l	loc_0230A0
-	dc.l	loc_0230AA
-	dc.l	loc_023106
-	dc.l	loc_023144
-	dc.l	loc_0231A4
-	dc.l	loc_0231E0
-loc_023096:
+Giant_Spawn5902Table:
+	dc.l	Giant_Spawn590200Chain
+	dc.l	Giant_Spawn590201Random
+	dc.l	Giant_Spawn590202Random
+	dc.l	Giant_Spawn590203Random
+	dc.l	Giant_Spawn590204Random
+	dc.l	Giant_Spawn590205Chain
+| Giant_Spawn5902Chain [I] goes on with Giant_ChooseMove; branched to from Giant_Spawn5902Aim (code read 2026-12-22)
+Giant_Spawn5902Chain:
 	move.b	#0xC,0xF9(a6)	| 023096
 	bra.w	Giant_ChooseMove	| 02309C
-loc_0230A0:
+| Giant_Spawn590200Chain [I] goes on with Giant_ChooseMove; entry of Giant_Spawn5902Table (code read 2026-12-22)
+Giant_Spawn590200Chain:
 	move.b	#0x7,0xF9(a6)	| 0230A0
 	bra.w	Giant_ChooseMove	| 0230A6
-loc_0230AA:
-	lea.l	(dat_0230F8,pc),a0	| 0230AA
+| Giant_Spawn590201Random [I] random choice; entry of Giant_Spawn5902Table (code read 2026-12-22)
+Giant_Spawn590201Random:
+	lea.l	(Giant_Spawn590201Values,pc),a0	| 0230AA
 	nop	| 0230AE
 	moveq	#0x0,d0	| 0230B0
 	move.b	0xB6(a6),d0	| 0230B2
 	move.b	(a0,d0.w),0xF9(a6)	| 0230B6
 	bpl.w	Giant_ChooseMove	| 0230BC
-	lea.l	(dat_023102,pc),a1	| 0230C0
+	lea.l	(Giant_Spawn590201Values2,pc),a1	| 0230C0
 	nop	| 0230C4
 	cmpi.b	#0xFF,0xF9(a6)	| 0230C6
 	bne.w	loc_0230DE	| 0230CC
@@ -19000,7 +20052,7 @@ loc_0230AA:
 	andi.b	#0x1,d0	| 0230D6
 	bra.w	loc_0230EE	| 0230DA
 loc_0230DE:
-	lea.l	(dat_023104,pc),a1	| 0230DE
+	lea.l	(Giant_Spawn590201Values3,pc),a1	| 0230DE
 	nop	| 0230E2
 	moveq	#0x0,d0	| 0230E4
 	jsr	(Rand_Byte).w	| 0230E6
@@ -19008,41 +20060,48 @@ loc_0230DE:
 loc_0230EE:
 	move.b	(a1,d0.w),0xF9(a6)	| 0230EE
 	bra.w	Giant_ChooseMove	| 0230F4
+| Giant_Spawn590201Values [I] values read by Giant_Spawn590201Random (code read 2026-12-22)
 | row [C]: bytes (read at $0230AA)
-dat_0230F8:
+Giant_Spawn590201Values:
 	dc.b	0x02,0xFF,0x03,0xFF,0x01,0xFE,0x03,0xFF,0xFF,0xFF
-dat_023102:
+| Giant_Spawn590201Values2 [I] values read by Giant_Spawn590201Random (code read 2026-12-22)
+Giant_Spawn590201Values2:
 	dc.b	0x06,0x03
-dat_023104:
+| Giant_Spawn590201Values3 [I] values read by Giant_Spawn590201Random (code read 2026-12-22)
+Giant_Spawn590201Values3:
 	dc.b	0x02,0x03
-loc_023106:
-	lea.l	(dat_023136,pc),a0	| 023106
+| Giant_Spawn590202Random [I] random choice; entry of Giant_Spawn5902Table (code read 2026-12-22)
+Giant_Spawn590202Random:
+	lea.l	(Giant_Spawn590202Values,pc),a0	| 023106
 	nop	| 02310A
 	moveq	#0x0,d0	| 02310C
 	move.b	0xB6(a6),d0	| 02310E
 	move.b	(a0,d0.w),0xF9(a6)	| 023112
 	bpl.w	Giant_ChooseMove	| 023118
-	lea.l	(dat_023140,pc),a1	| 02311C
+	lea.l	(Giant_Spawn590202Values2,pc),a1	| 02311C
 	nop	| 023120
 	moveq	#0x0,d0	| 023122
 	jsr	(Rand_Byte).w	| 023124
 	andi.b	#0x3,d0	| 023128
 	move.b	(a1,d0.w),0xF9(a6)	| 02312C
 	bra.w	Giant_ChooseMove	| 023132
+| Giant_Spawn590202Values [I] values read by Giant_Spawn590202Random (code read 2026-12-22)
 | row [C]: bytes (read at $023106)
-dat_023136:
+Giant_Spawn590202Values:
 	dc.b	0x02,0x06,0x03,0x03,0x01,0xFF,0x01,0xFF,0xFF,0xFF
+| Giant_Spawn590202Values2 [I] values read by Giant_Spawn590202Random (code read 2026-12-22)
 | row [C]: bytes (read at $02311C)
-dat_023140:
+Giant_Spawn590202Values2:
 	dc.b	0x04,0x04,0x04,0x02
-loc_023144:
-	lea.l	(dat_023192,pc),a0	| 023144
+| Giant_Spawn590203Random [I] random choice; entry of Giant_Spawn5902Table (code read 2026-12-22)
+Giant_Spawn590203Random:
+	lea.l	(Giant_Spawn590203Values,pc),a0	| 023144
 	nop	| 023148
 	moveq	#0x0,d0	| 02314A
 	move.b	0xB6(a6),d0	| 02314C
 	move.b	(a0,d0.w),0xF9(a6)	| 023150
 	bpl.w	Giant_ChooseMove	| 023156
-	lea.l	(dat_02319C,pc),a1	| 02315A
+	lea.l	(Giant_Spawn590203Values2,pc),a1	| 02315A
 	nop	| 02315E
 	cmpi.b	#0xFF,0xF9(a6)	| 023160
 	bne.w	loc_023178	| 023166
@@ -19051,7 +20110,7 @@ loc_023144:
 	andi.b	#0x3,d0	| 023170
 	bra.w	loc_023188	| 023174
 loc_023178:
-	lea.l	(dat_0231A0,pc),a1	| 023178
+	lea.l	(Giant_Spawn590203Values3,pc),a1	| 023178
 	nop	| 02317C
 	moveq	#0x0,d0	| 02317E
 	jsr	(Rand_Byte).w	| 023180
@@ -19059,43 +20118,51 @@ loc_023178:
 loc_023188:
 	move.b	(a1,d0.w),0xF9(a6)	| 023188
 	bra.w	Giant_ChooseMove	| 02318E
+| Giant_Spawn590203Values [I] values read by Giant_Spawn590203Random (code read 2026-12-22)
 | row [C]: bytes (read at $023144)
-dat_023192:
+Giant_Spawn590203Values:
 	dc.b	0xFF,0x05,0x05,0x0B,0xFF,0xFE,0x01,0xFF,0xFE,0xFF
+| Giant_Spawn590203Values2 [I] values read by Giant_Spawn590203Random (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $023188)
-dat_02319C:
+Giant_Spawn590203Values2:
 	dc.b	0x05,0x05,0x05,0x01
-dat_0231A0:
+| Giant_Spawn590203Values3 [I] values read by Giant_Spawn590203Random (code read 2026-12-22)
+Giant_Spawn590203Values3:
 	dc.b	0x01,0x01,0x01,0x07
-loc_0231A4:
-	lea.l	(dat_0231D4,pc),a0	| 0231A4
+| Giant_Spawn590204Random [I] random choice; entry of Giant_Spawn5902Table (code read 2026-12-22)
+Giant_Spawn590204Random:
+	lea.l	(Giant_Spawn590204Values,pc),a0	| 0231A4
 	nop	| 0231A8
 	moveq	#0x0,d0	| 0231AA
 	move.b	0xB6(a6),d0	| 0231AC
 	move.b	(a0,d0.w),0xF9(a6)	| 0231B0
 	bpl.w	Giant_ChooseMove	| 0231B6
-	lea.l	(dat_0231DE,pc),a1	| 0231BA
+	lea.l	(Giant_Spawn590204Values2,pc),a1	| 0231BA
 	nop	| 0231BE
 	moveq	#0x0,d0	| 0231C0
 	jsr	(Rand_Byte).w	| 0231C2
 	andi.b	#0x1,d0	| 0231C6
 	move.b	(a1,d0.w),0xF9(a6)	| 0231CA
 	bra.w	Giant_ChooseMove	| 0231D0
+| Giant_Spawn590204Values [I] values read by Giant_Spawn590204Random (code read 2026-12-22)
 | row [C]: bytes (read at $0231A4)
-dat_0231D4:
+Giant_Spawn590204Values:
 	dc.b	0x08,0xFF,0x0A,0xFF,0x0A,0x07,0x02,0x0A,0x0A,0xFF
+| Giant_Spawn590204Values2 [I] values read by Giant_Spawn590204Random (code read 2026-12-22)
 | row [C]: bytes (read at $0231BA)
-dat_0231DE:
+Giant_Spawn590204Values2:
 	dc.b	0x06,0x09
-loc_0231E0:
-	lea.l	(dat_0231F6,pc),a0	| 0231E0
+| Giant_Spawn590205Chain [I] goes on with Giant_ChooseMove; entry of Giant_Spawn5902Table (code read 2026-12-22)
+Giant_Spawn590205Chain:
+	lea.l	(Giant_Spawn590205Values,pc),a0	| 0231E0
 	nop	| 0231E4
 	moveq	#0x0,d0	| 0231E6
 	move.b	0xB6(a6),d0	| 0231E8
 	move.b	(a0,d0.w),0xF9(a6)	| 0231EC
 	bra.w	Giant_ChooseMove	| 0231F2
+| Giant_Spawn590205Values [I] values read by Giant_Spawn590205Chain (code read 2026-12-22)
 | row [C]: bytes (read at $0231E0)
-dat_0231F6:
+Giant_Spawn590205Values:
 	dc.b	0x08,0x09,0x0C,0x09,0x0C,0x07,0x06,0x0C,0x0C,0xFF
 | Obj_SwapPalettes_023200 [C] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_SwapPalettes_023200:
@@ -19109,20 +20176,24 @@ Giant_UnusedScreenColumnFlags:
 	cmpi.w	#0x2,d1	| 023210
 	beq.w	loc_023238	| 023214
 	ori.b	#0x2,0xB7(a6)	| 023218
-	move.l	#loc_023226,0xA4(a6)	| 02321E
-loc_023226:
+	move.l	#Giant_UnusedScreenColumnFlagsColumnTest,0xA4(a6)	| 02321E
+| Giant_UnusedScreenColumnFlagsColumnTest [I] tests where it is on the screen; after Giant_UnusedScreenColumnFlags (code read 2026-12-22)
+Giant_UnusedScreenColumnFlagsColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 023226
 	cmpi.w	#0x2,d1	| 02322A
 	bne.w	loc_023238	| 02322E
 	ori.b	#0x1,0xB7(a6)	| 023232
 loc_023238:
 	rts	| 023238
-dat_02323A:
-	dc.l	dat_023242
-	dc.l	dat_02324E
-dat_023242:
+| Giant_CartStartTable [I] pointer table read by Giant_CartStartSpawn (code read 2026-12-22)
+Giant_CartStartTable:
+	dc.l	Giant_CartStartValues
+	dc.l	Giant_CartStartValues2
+| Giant_CartStartValues [I] values read by Giant_CartStartTable (code read 2026-12-22)
+Giant_CartStartValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x07,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_02324E:
+| Giant_CartStartValues2 [I] values read by Giant_CartStartTable (code read 2026-12-22)
+Giant_CartStartValues2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x17,0x00,0x00,0x00,0x00,0xFF,0xFF
 | Axeman_Spawn63 [C] EnemySpawnTable entry 63, code $0D axeman, green (forced spawn in area 1, MAME snapshots, 2026-12-21)
 Axeman_Spawn63:
@@ -19169,7 +20240,8 @@ Axeman_Spawn65:
 	move.w	#0x0,0xF6(a6)	| 023346
 	move.b	#0x0,0xF9(a6)	| 02334C
 	move.b	#0x10,0xE4(a6)	| 023352
-loc_023358:
+| Axeman_Start65Palette [I] Axeman_Start65 with palettes $2E and $01 (code read 2026-12-22)
+Axeman_Start65Palette:
 	move.w	#0x2E01,0x20(a6)	| 023358
 	move.l	#Axeman_Start65,(a6)	| 02335E
 	bra.w	Axeman_Start65	| 023364
@@ -19181,16 +20253,18 @@ Axeman_Spawn67:
 	clr.b	0x71(a6)	| 02337C
 	move.w	#0x10,0x74(a6)	| 023380
 	andi.b	#0x7F,0x79(a6)	| 023386
-	move.l	#loc_023392,(a6)	| 02338C
-loc_023392:
+	move.l	#Axeman_Spawn67WaitWave,(a6)	| 02338C
+| Axeman_Spawn67WaitWave [I] waits for its wave; after Axeman_Spawn67 (code read 2026-12-22)
+Axeman_Spawn67WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 023392
 	beq.w	loc_02339E	| 023396
 	bra.w	loc_02384C	| 02339A
 loc_02339E:
 	move.b	#0x1,0xF8(a6)	| 02339E
 	jsr	(Obj_TakeScrollLock).w	| 0233A4
-	move.l	#loc_0233AE,(a6)	| 0233A8
-loc_0233AE:
+	move.l	#Axeman_Spawn67Anim,(a6)	| 0233A8
+| Axeman_Spawn67Anim [I] ends the object; until its animation ends; after Axeman_Spawn67WaitWave (code read 2026-12-22)
+Axeman_Spawn67Anim:
 	tst.b	0x79(a6)	| 0233AE
 	bpl.w	Axeman_FrameNoCollide	| 0233B2
 	jsr	(Obj_ReleaseScrollLock).w	| 0233B6
@@ -19214,168 +20288,201 @@ Axeman_ChooseMove:
 	jmp	(Axeman_NextState,pc)	| 0233EA
 | Axeman_MoveScripts [I] 16 Obj_NextState scripts, each a chain of the move blocks below ending in Axeman_PickByPlayer (code read)
 Axeman_MoveScripts:
-	dc.l	dat_02342E
-	dc.l	dat_0234D2
-	dc.l	dat_0234FE
-	dc.l	dat_02352A
-	dc.l	dat_023556
-	dc.l	dat_023592
-	dc.l	dat_0235D2
-	dc.l	dat_023602
-	dc.l	dat_02363E
-	dc.l	dat_02366E
-	dc.l	dat_0236BA
-	dc.l	dat_0236FE
-	dc.l	dat_02373E
-	dc.l	dat_02377E
-	dc.l	dat_0237AE
-	dc.l	dat_02380A
-dat_02342E:
+	dc.l	Axeman_MoveValues
+	dc.l	Axeman_MoveTable
+	dc.l	Axeman_MoveTable2
+	dc.l	Axeman_MoveTable3
+	dc.l	Axeman_MoveTable4
+	dc.l	Axeman_MoveTable5
+	dc.l	Axeman_MoveTable6
+	dc.l	Axeman_MoveTable7
+	dc.l	Axeman_MoveTable8
+	dc.l	Axeman_MoveTable9
+	dc.l	Axeman_MoveTable10
+	dc.l	Axeman_MoveTable11
+	dc.l	Axeman_MoveTable12
+	dc.l	Axeman_MoveTable13
+	dc.l	Axeman_MoveTable14
+	dc.l	Axeman_MoveTable15
+| Axeman_MoveValues [I] values read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_Script63 [I] Obj_NextState script of entry 63 (code read)
 Axeman_Script63:
-	dc.l	dat_02342E
+	dc.l	Axeman_MoveValues
 	dc.l	Axeman_Start63
 	dc.l	Axeman_PickByPlayer
-dat_02345A:
+| Axeman_Script64Values [I] values read by Axeman_Script64 (code read 2026-12-22)
+Axeman_Script64Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_Script64 [I] Obj_NextState script of entry 64 (code read)
 Axeman_Script64:
-	dc.l	dat_02345A
+	dc.l	Axeman_Script64Values
 	dc.l	Axeman_Start64
 	dc.l	Axeman_PickByPlayer
-dat_023486:
+| Axeman_Script65Values [I] values read by Axeman_Script65 (code read 2026-12-22)
+Axeman_Script65Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_Script65 [I] Obj_NextState script of entries 65 and 66 (code read)
 Axeman_Script65:
-	dc.l	dat_023486
+	dc.l	Axeman_Script65Values
 	dc.l	Axeman_Start65
 	dc.l	Axeman_PickByPlayer
-dat_0234B2:
+| Axeman_MoveValues2 [I] values read by Axeman_MoveTable (code read 2026-12-22)
+Axeman_MoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_0234D2:
-	dc.l	dat_0234B2
+| Axeman_MoveTable [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable:
+	dc.l	Axeman_MoveValues2
 	dc.l	Axeman_Wander
 	dc.l	Axeman_PickByPlayer
-dat_0234DE:
+| Axeman_MoveValues3 [I] values read by Axeman_MoveTable2 (code read 2026-12-22)
+Axeman_MoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_0234FE:
-	dc.l	dat_0234DE
+| Axeman_MoveTable2 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable2:
+	dc.l	Axeman_MoveValues3
 	dc.l	Axeman_ToDepth
 	dc.l	Axeman_PickByPlayer
-dat_02350A:
+| Axeman_MoveValues4 [I] values read by Axeman_MoveTable3 (code read 2026-12-22)
+Axeman_MoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_02352A:
-	dc.l	dat_02350A
+| Axeman_MoveTable3 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable3:
+	dc.l	Axeman_MoveValues4
 	dc.l	Axeman_Wait0A
 	dc.l	Axeman_PickByPlayer
-dat_023536:
+| Axeman_MoveValues5 [I] values read by Axeman_MoveTable4 (code read 2026-12-22)
+Axeman_MoveValues5:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_023556:
-	dc.l	dat_023536
+| Axeman_MoveTable4 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable4:
+	dc.l	Axeman_MoveValues5
 	dc.l	Axeman_Leap
 	dc.l	Axeman_PickByPlayer
-dat_023562:
+| Axeman_MoveValues6 [I] values read by Axeman_MoveTable5 (code read 2026-12-22)
+Axeman_MoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-dat_023592:
-	dc.l	dat_023562
+| Axeman_MoveTable5 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable5:
+	dc.l	Axeman_MoveValues6
 	dc.l	Axeman_Wait0C
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_PickByPlayer
-dat_0235A2:
+| Axeman_MoveValues7 [I] values read by Axeman_MoveTable6 (code read 2026-12-22)
+Axeman_MoveValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-dat_0235D2:
-	dc.l	dat_0235A2
+| Axeman_MoveTable6 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable6:
+	dc.l	Axeman_MoveValues7
 	dc.l	Axeman_Attack03
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_PickByPlayer
-dat_0235E2:
+| Axeman_MoveValues8 [I] values read by Axeman_MoveTable7 (code read 2026-12-22)
+Axeman_MoveValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_023602:
-	dc.l	dat_0235E2
+| Axeman_MoveTable7 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable7:
+	dc.l	Axeman_MoveValues8
 	dc.l	Axeman_Wait0B
 	dc.l	Axeman_PickByPlayer
-dat_02360E:
+| Axeman_MoveValues9 [I] values read by Axeman_MoveTable8 (code read 2026-12-22)
+Axeman_MoveValues9:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-dat_02363E:
-	dc.l	dat_02360E
+| Axeman_MoveTable8 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable8:
+	dc.l	Axeman_MoveValues9
 	dc.l	Axeman_Leap
 	dc.l	Axeman_Attack03
 	dc.l	Axeman_PickByPlayer
-dat_02364E:
+| Axeman_MoveValues10 [I] values read by Axeman_MoveTable9 (code read 2026-12-22)
+Axeman_MoveValues10:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_02366E:
-	dc.l	dat_02364E
+| Axeman_MoveTable9 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable9:
+	dc.l	Axeman_MoveValues10
 	dc.l	Axeman_BackStep
 	dc.l	Axeman_PickByPlayer
-dat_02367A:
+| Axeman_MoveValues11 [I] values read by Axeman_MoveTable10 (code read 2026-12-22)
+Axeman_MoveValues11:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
-dat_0236BA:
-	dc.l	dat_02367A
+| Axeman_MoveTable10 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable10:
+	dc.l	Axeman_MoveValues11
 	dc.l	Axeman_Leap
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_Attack03
 	dc.l	Axeman_PickByPlayer
-dat_0236CE:
+| Axeman_MoveValues12 [I] values read by Axeman_MoveTable11 (code read 2026-12-22)
+Axeman_MoveValues12:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-dat_0236FE:
-	dc.l	dat_0236CE
+| Axeman_MoveTable11 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable11:
+	dc.l	Axeman_MoveValues12
 	dc.l	Axeman_Wait0C
 	dc.l	Axeman_Leap
 	dc.l	Axeman_PickByPlayer
-dat_02370E:
+| Axeman_MoveValues13 [I] values read by Axeman_MoveTable12 (code read 2026-12-22)
+Axeman_MoveValues13:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-dat_02373E:
-	dc.l	dat_02370E
+| Axeman_MoveTable12 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable12:
+	dc.l	Axeman_MoveValues13
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_ToCentre
 	dc.l	Axeman_PickByPlayer
-dat_02374E:
+| Axeman_MoveValues14 [I] values read by Axeman_MoveTable13 (code read 2026-12-22)
+Axeman_MoveValues14:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-dat_02377E:
-	dc.l	dat_02374E
+| Axeman_MoveTable13 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable13:
+	dc.l	Axeman_MoveValues14
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_Attack03
 	dc.l	Axeman_PickByPlayer
-dat_02378E:
+| Axeman_MoveValues15 [I] values read by Axeman_MoveTable14 (code read 2026-12-22)
+Axeman_MoveValues15:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_0237AE:
-	dc.l	dat_02378E
+| Axeman_MoveTable14 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable14:
+	dc.l	Axeman_MoveValues15
 	dc.l	Axeman_LeapBack
 	dc.l	Axeman_PickByPlayer
-dat_0237BA:
+| Axeman_MoveValues16 [I] values read by Axeman_MoveTable15 (code read 2026-12-22)
+Axeman_MoveValues16:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x04,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
-dat_02380A:
-	dc.l	dat_0237BA
+| Axeman_MoveTable15 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+Axeman_MoveTable15:
+	dc.l	Axeman_MoveValues16
 	dc.l	Axeman_Wait0B
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_Attack03
@@ -19445,18 +20552,20 @@ loc_0238E4:
 	move.w	#0x2,0xB0(a6)	| 0238F2
 loc_0238F8:
 	tst.l	0x24(a6)	| 0238F8
-	beq.w	loc_023C62	| 0238FC
-	lea.l	(dat_02423E,pc),a0	| 023900
+	beq.w	Axeman_OnHitDispatch	| 0238FC
+	lea.l	(Axeman_OnHitTable,pc),a0	| 023900
 	nop	| 023904
 	move.w	0xB0(a6),d0	| 023906
 	add.w	d0,d0	| 02390A
 	add.w	d0,d0	| 02390C
 	movea.l	(a0,d0.w),a0	| 02390E
 	jmp	(a0)	| 023912
-loc_023914:
+| Axeman_HitInAir0Setup [I] prepares the next state; branched to from Axeman_HitInAir0 (code read 2026-12-22)
+Axeman_HitInAir0Setup:
 	move.w	0x20(a6),0xB0(a6)	| 023914
-	move.l	#loc_023920,(a6)	| 02391A
-loc_023920:
+	move.l	#Axeman_HitInAir0Blink,(a6)	| 02391A
+| Axeman_HitInAir0Blink [I] waits until the attacker is done with its hit; blinks; after Axeman_HitInAir0Setup (code read 2026-12-22)
+Axeman_HitInAir0Blink:
 	movea.l	0xA8(a6),a0	| 023920
 	tst.b	0x7B(a0)	| 023924
 	bpl.w	loc_023936	| 023928
@@ -19474,9 +20583,10 @@ Axeman_HitInAir0:
 	move.w	#0x28,d0	| 02394A
 	jsr	(Sound_PlayPanned).w	| 02394E
 	move.w	#0x12,0x74(a6)	| 023952
-	move.l	#loc_023962,0xA4(a6)	| 023958
-	bra.b	loc_023914	| 023960
-loc_023962:
+	move.l	#Axeman_HitInAir0SetSpeed,0xA4(a6)	| 023958
+	bra.b	Axeman_HitInAir0Setup	| 023960
+| Axeman_HitInAir0SetSpeed [I] sets its speed; after Axeman_HitInAir0 (code read 2026-12-22)
+Axeman_HitInAir0SetSpeed:
 	move.l	#0x0,0x64(a6)	| 023962
 	move.l	#0x8000,0x6A(a6)	| 02396A
 	move.l	#0x20000,0x5C(a6)	| 023972
@@ -19485,22 +20595,24 @@ loc_023962:
 	neg.l	0x5C(a6)	| 023984
 loc_023988:
 	move.w	0x20(a6),0xB0(a6)	| 023988
-	move.l	#loc_023994,(a6)	| 02398E
-loc_023994:
+	move.l	#Axeman_HitInAir0Move,(a6)	| 02398E
+| Axeman_HitInAir0Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Axeman_HitInAir0SetSpeed (code read 2026-12-22)
+Axeman_HitInAir0Move:
 	move.l	0x5C(a6),d0	| 023994
 	add.l	d0,0x50(a6)	| 023998
 	jsr	(Obj_ScreenColumn).w	| 02399C
 	tst.w	d0	| 0239A0
-	beq.w	loc_0239AC	| 0239A2
-	move.l	#loc_0239AC,(a6)	| 0239A6
-loc_0239AC:
+	beq.w	Axeman_HitInAir0Fall	| 0239A2
+	move.l	#Axeman_HitInAir0Fall,(a6)	| 0239A6
+| Axeman_HitInAir0Fall [I] moves up and down with gravity; blinks; after Axeman_HitInAir0Move (code read 2026-12-22)
+Axeman_HitInAir0Fall:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 0239AC
 	nop	| 0239B0
 	jsr	(Obj_ApplyGravity).w	| 0239B2
 	bne.w	Axeman_FrameNoCollide	| 0239B6
 	move.w	0xB0(a6),0x20(a6)	| 0239BA
-	move.l	#loc_023FD0,(a6)	| 0239C0
-	bra.w	loc_023FD0	| 0239C6
+	move.l	#Axeman_HitInAir0Sound,(a6)	| 0239C0
+	bra.w	Axeman_HitInAir0Sound	| 0239C6
 | Axeman_DieInAir0 [C] the last hit of Axeman_HitInAir0: no hits left (ran in MAME: coverage runs)
 Axeman_DieInAir0:
 	move.w	#0x29,d0	| 0239CA
@@ -19519,8 +20631,9 @@ Axeman_DieInAir0:
 	neg.l	0x60(a6)	| 023A12
 loc_023A16:
 	move.w	0x20(a6),0xB0(a6)	| 023A16
-	move.l	#loc_023A22,(a6)	| 023A1C
-loc_023A22:
+	move.l	#Axeman_DieInAir0Fall,(a6)	| 023A1C
+| Axeman_DieInAir0Fall [I] moves up and down with gravity; sets its speed; starts another routine and gives it the one to run next; moves with its speed; blinks; sub-action $14; after Axeman_DieInAir0 (code read 2026-12-22)
+Axeman_DieInAir0Fall:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023A22
 	nop	| 023A26
 	move.l	0x5C(a6),d0	| 023A28
@@ -19530,10 +20643,11 @@ loc_023A22:
 	move.w	0xB0(a6),0x20(a6)	| 023A38
 	move.w	#0x14,0x74(a6)	| 023A3E
 	move.w	#0x10,0xB0(a6)	| 023A44
-	move.l	#loc_023A5C,0xA4(a6)	| 023A4A
-	move.l	#loc_023FFC,(a6)	| 023A52
-	bra.w	loc_023FFC	| 023A58
-loc_023A5C:
+	move.l	#Axeman_DieInAir0End,0xA4(a6)	| 023A4A
+	move.l	#Axeman_DieInAir0Setup,(a6)	| 023A52
+	bra.w	Axeman_DieInAir0Setup	| 023A58
+| Axeman_DieInAir0End [I] ends the object; after Axeman_DieInAir0Fall (code read 2026-12-22)
+Axeman_DieInAir0End:
 	jsr	(Obj_ReleaseScrollLock).w	| 023A5C
 	jmp	(Task_Kill).l	| 023A60
 | Axeman_HitInAir1 [C] hit routine entry for a hit with +$E8 bit 6 set while in the air (+$24 height non-zero, docs/objects.md); one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
@@ -19541,14 +20655,16 @@ Axeman_HitInAir1:
 	move.w	#0x28,d0	| 023A66
 	jsr	(Sound_PlayPanned).w	| 023A6A
 	move.w	#0x13,0x74(a6)	| 023A6E
-	move.l	#loc_023A80,0xA4(a6)	| 023A74
-	bra.w	loc_023914	| 023A7C
-loc_023A80:
+	move.l	#Axeman_HitInAir1SetSpeed,0xA4(a6)	| 023A74
+	bra.w	Axeman_HitInAir0Setup	| 023A7C
+| Axeman_HitInAir1SetSpeed [I] sets its speed; after Axeman_HitInAir1 (code read 2026-12-22)
+Axeman_HitInAir1SetSpeed:
 	move.l	#0x0,0x64(a6)	| 023A80
 	move.l	#0x8000,0x6A(a6)	| 023A88
 	move.w	0x20(a6),0xB0(a6)	| 023A90
-	move.l	#loc_023A9C,(a6)	| 023A96
-loc_023A9C:
+	move.l	#Axeman_HitInAir1Fall,(a6)	| 023A96
+| Axeman_HitInAir1Fall [I] moves up and down with gravity; sound $29; blinks; reads or changes the hits left (+$86); after Axeman_HitInAir1SetSpeed (code read 2026-12-22)
+Axeman_HitInAir1Fall:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023A9C
 	nop	| 023AA0
 	jsr	(Obj_ApplyGravity).w	| 023AA2
@@ -19556,8 +20672,8 @@ loc_023A9C:
 	move.w	0xB0(a6),0x20(a6)	| 023AAA
 	tst.w	0x86(a6)	| 023AB0
 	beq.w	loc_023AC2	| 023AB4
-	move.l	#loc_023FD0,(a6)	| 023AB8
-	bra.w	loc_023FD0	| 023ABE
+	move.l	#Axeman_HitInAir0Sound,(a6)	| 023AB8
+	bra.w	Axeman_HitInAir0Sound	| 023ABE
 loc_023AC2:
 	move.w	#0x29,d0	| 023AC2
 	jsr	(Sound_PlayPanned).w	| 023AC6
@@ -19577,8 +20693,9 @@ Axeman_UnusedHitLeap:
 	neg.l	0x60(a6)	| 023B06
 loc_023B0A:
 	move.w	0x20(a6),0xB0(a6)	| 023B0A
-	move.l	#loc_023B16,(a6)	| 023B10
-loc_023B16:
+	move.l	#Axeman_UnusedHitLeapFall,(a6)	| 023B10
+| Axeman_UnusedHitLeapFall [I] moves up and down with gravity; sets its speed; starts another routine and gives it the one to run next; moves with its speed; blinks; sub-action $14; after Axeman_UnusedHitLeap (code read 2026-12-22)
+Axeman_UnusedHitLeapFall:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023B16
 	nop	| 023B1A
 	move.l	0x5C(a6),d0	| 023B1C
@@ -19588,10 +20705,11 @@ loc_023B16:
 	move.w	0xB0(a6),0x20(a6)	| 023B2C
 	move.w	#0x14,0x74(a6)	| 023B32
 	move.w	#0x10,0xB0(a6)	| 023B38
-	move.l	#loc_023B50,0xA4(a6)	| 023B3E
-	move.l	#loc_023FFC,(a6)	| 023B46
-	bra.w	loc_023FFC	| 023B4C
-loc_023B50:
+	move.l	#Axeman_UnusedHitLeapEnd,0xA4(a6)	| 023B3E
+	move.l	#Axeman_DieInAir0Setup,(a6)	| 023B46
+	bra.w	Axeman_DieInAir0Setup	| 023B4C
+| Axeman_UnusedHitLeapEnd [I] ends the object; after Axeman_UnusedHitLeapFall (code read 2026-12-22)
+Axeman_UnusedHitLeapEnd:
 	jsr	(Obj_ReleaseScrollLock).w	| 023B50
 	jmp	(Task_Kill).l	| 023B54
 | Axeman_HitInAir2 [C] hit routine entry for a hit while the attacker +$8E is $FF while in the air (+$24 height non-zero, docs/objects.md); one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
@@ -19599,11 +20717,12 @@ Axeman_HitInAir2:
 	move.w	#0x28,d0	| 023B5A
 	jsr	(Sound_PlayPanned).w	| 023B5E
 	move.w	#0xB,0x74(a6)	| 023B62
-	move.l	#loc_023B74,0xA4(a6)	| 023B68
-	bra.w	loc_023914	| 023B70
-loc_023B74:
+	move.l	#Axeman_HitInAir2Hit,0xA4(a6)	| 023B68
+	bra.w	Axeman_HitInAir0Setup	| 023B70
+| Axeman_HitInAir2Hit [I] sets its speed; reads or changes the hits left (+$86); after Axeman_HitInAir2 (code read 2026-12-22)
+Axeman_HitInAir2Hit:
 	tst.w	0x86(a6)	| 023B74
-	beq.w	loc_023BE0	| 023B78
+	beq.w	Axeman_HitInAir2Chain	| 023B78
 	move.l	#0x0,0x64(a6)	| 023B7C
 	move.l	#0x8000,0x6A(a6)	| 023B84
 	move.l	#0x48000,0x5C(a6)	| 023B8C
@@ -19612,44 +20731,50 @@ loc_023B74:
 	neg.l	0x5C(a6)	| 023B9E
 loc_023BA2:
 	move.w	0x20(a6),0xB0(a6)	| 023BA2
-	move.l	#loc_023BAE,(a6)	| 023BA8
-loc_023BAE:
+	move.l	#Axeman_HitInAir2Move,(a6)	| 023BA8
+| Axeman_HitInAir2Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Axeman_HitInAir2Hit (code read 2026-12-22)
+Axeman_HitInAir2Move:
 	move.l	0x5C(a6),d0	| 023BAE
 	add.l	d0,0x50(a6)	| 023BB2
 	jsr	(Obj_ScreenColumn).w	| 023BB6
 	cmpi.w	#0x2,d1	| 023BBA
-	bne.w	loc_023BC8	| 023BBE
-	move.l	#loc_023BC8,(a6)	| 023BC2
-loc_023BC8:
+	bne.w	Axeman_HitInAir2Fall	| 023BBE
+	move.l	#Axeman_HitInAir2Fall,(a6)	| 023BC2
+| Axeman_HitInAir2Fall [I] moves up and down with gravity; blinks; after Axeman_HitInAir2Move (code read 2026-12-22)
+Axeman_HitInAir2Fall:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023BC8
 	nop	| 023BCC
 	jsr	(Obj_ApplyGravity).w	| 023BCE
 	bne.w	Axeman_FrameNoCollide	| 023BD2
 	move.w	0xB0(a6),0x20(a6)	| 023BD6
-	bra.w	loc_024256	| 023BDC
-loc_023BE0:
+	bra.w	Axeman_HitInAir2Resume	| 023BDC
+| Axeman_HitInAir2Chain [I] sets its speed; starts another routine and gives it the one to run next; sound $29; branched to from Axeman_HitInAir2Hit (code read 2026-12-22)
+Axeman_HitInAir2Chain:
 	move.w	#0x29,d0	| 023BE0
 	jsr	(Sound_PlayPanned).w	| 023BE4
 	move.l	#0x0,0x5C(a6)	| 023BE8
-	move.l	#loc_023C2E,0xA4(a6)	| 023BF0
+	move.l	#Axeman_HitInAir2SetSpeed,0xA4(a6)	| 023BF0
 	btst.b	#0x3,0xB7(a6)	| 023BF8
 	beq.w	loc_023C0E	| 023BFE
 	neg.l	0x5C(a6)	| 023C02
-	move.l	#loc_023C3A,0xA4(a6)	| 023C06
+	move.l	#Axeman_HitInAir2End,0xA4(a6)	| 023C06
 loc_023C0E:
 	move.w	0x20(a6),0xB0(a6)	| 023C0E
-	move.l	#loc_023C1A,(a6)	| 023C14
-loc_023C1A:
+	move.l	#Axeman_HitInAir2Move2,(a6)	| 023C14
+| Axeman_HitInAir2Move2 [I] sets its speed; moves with its speed; blinks; after Axeman_HitInAir2Chain (code read 2026-12-22)
+Axeman_HitInAir2Move2:
 	move.l	0x5C(a6),d0	| 023C1A
 	add.l	d0,0x50(a6)	| 023C1E
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023C22
 	nop	| 023C26
 	movea.l	0xA4(a6),a0	| 023C28
 	jmp	(a0)	| 023C2C
-loc_023C2E:
+| Axeman_HitInAir2SetSpeed [I] sets its speed; after Axeman_HitInAir2Chain (code read 2026-12-22)
+Axeman_HitInAir2SetSpeed:
 	addi.l	#0x2000,0x5C(a6)	| 023C2E
 	bra.w	loc_023C46	| 023C36
-loc_023C3A:
+| Axeman_HitInAir2End [I] sets its speed; tests where it is on the screen; ends the object; after Axeman_HitInAir2Chain (code read 2026-12-22)
+Axeman_HitInAir2End:
 	subi.l	#0x2000,0x5C(a6)	| 023C3A
 	bra.w	loc_023C46	| 023C42
 loc_023C46:
@@ -19659,8 +20784,9 @@ loc_023C46:
 	move.w	0xB0(a6),0x20(a6)	| 023C52
 	jsr	(Obj_ReleaseScrollLock).w	| 023C58
 	jmp	(Task_Kill).l	| 023C5C
-loc_023C62:
-	lea.l	(dat_02424A,pc),a0	| 023C62
+| Axeman_OnHitDispatch [I] jumps through a table by +$B0; branched to from Axeman_OnHit (code read 2026-12-22)
+Axeman_OnHitDispatch:
+	lea.l	(Axeman_OnHitTable2,pc),a0	| 023C62
 	nop	| 023C66
 	move.w	0xB0(a6),d0	| 023C68
 	add.w	d0,d0	| 023C6C
@@ -19674,9 +20800,10 @@ Axeman_HitOnGround0:
 	move.w	#0x28,d0	| 023C7E
 	jsr	(Sound_PlayPanned).w	| 023C82
 	move.w	#0xD,0x74(a6)	| 023C86
-	move.l	#loc_023C98,0xA4(a6)	| 023C8C
-	bra.w	loc_023914	| 023C94
-loc_023C98:
+	move.l	#Axeman_HitOnGround0SetSpeed,0xA4(a6)	| 023C8C
+	bra.w	Axeman_HitInAir0Setup	| 023C94
+| Axeman_HitOnGround0SetSpeed [I] sets its speed; after Axeman_HitOnGround0 (code read 2026-12-22)
+Axeman_HitOnGround0SetSpeed:
 	move.l	#0x20000,0x5C(a6)	| 023C98
 	move.l	#0xFFFFC000,0x60(a6)	| 023CA0
 	btst.b	#0x3,0xB7(a6)	| 023CA8
@@ -19685,8 +20812,9 @@ loc_023C98:
 	neg.l	0x60(a6)	| 023CB6
 loc_023CBA:
 	move.w	0x20(a6),0xB0(a6)	| 023CBA
-	move.l	#loc_023CC6,(a6)	| 023CC0
-loc_023CC6:
+	move.l	#Axeman_HitOnGround0Move,(a6)	| 023CC0
+| Axeman_HitOnGround0Move [I] sets its speed; moves with its speed; blinks; after Axeman_HitOnGround0SetSpeed (code read 2026-12-22)
+Axeman_HitOnGround0Move:
 	move.l	0x5C(a6),d0	| 023CC6
 	add.l	d0,0x50(a6)	| 023CCA
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023CCE
@@ -19695,8 +20823,8 @@ loc_023CC6:
 	add.l	d0,0x5C(a6)	| 023CD8
 	bne.w	Axeman_FrameNoCollide	| 023CDC
 	move.w	0xB0(a6),0x20(a6)	| 023CE0
-	move.l	#loc_023FD0,(a6)	| 023CE6
-	bra.w	loc_023FD0	| 023CEC
+	move.l	#Axeman_HitInAir0Sound,(a6)	| 023CE6
+	bra.w	Axeman_HitInAir0Sound	| 023CEC
 | Axeman_DieOnGround0 [C] the last hit of Axeman_HitOnGround0: no hits left (ran in MAME: coverage runs)
 Axeman_DieOnGround0:
 	move.w	#0x29,d0	| 023CF0
@@ -19715,8 +20843,9 @@ Axeman_DieOnGround0:
 	neg.l	0x60(a6)	| 023D38
 loc_023D3C:
 	move.w	0x20(a6),0xB0(a6)	| 023D3C
-	move.l	#loc_023D48,(a6)	| 023D42
-loc_023D48:
+	move.l	#Axeman_DieOnGround0Fall,(a6)	| 023D42
+| Axeman_DieOnGround0Fall [I] moves up and down with gravity; sets its speed; moves with its speed; blinks; sub-action $14; after Axeman_DieOnGround0 (code read 2026-12-22)
+Axeman_DieOnGround0Fall:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023D48
 	nop	| 023D4C
 	move.l	0x5C(a6),d0	| 023D4E
@@ -19724,8 +20853,9 @@ loc_023D48:
 	jsr	(Obj_ApplyGravity).w	| 023D56
 	bne.w	Axeman_FrameNoCollide	| 023D5A
 	move.w	#0x14,0x74(a6)	| 023D5E
-	move.l	#loc_023D6A,(a6)	| 023D64
-loc_023D6A:
+	move.l	#Axeman_DieOnGround0Move,(a6)	| 023D64
+| Axeman_DieOnGround0Move [I] sets its speed; starts another routine and gives it the one to run next; moves with its speed; blinks; after Axeman_DieOnGround0Fall (code read 2026-12-22)
+Axeman_DieOnGround0Move:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023D6A
 	nop	| 023D6E
 	move.l	0x5C(a6),d0	| 023D70
@@ -19735,10 +20865,11 @@ loc_023D6A:
 	bne.w	Axeman_FrameNoCollide	| 023D80
 	move.w	0xB0(a6),0x20(a6)	| 023D84
 	move.w	#0x10,0xB0(a6)	| 023D8A
-	move.l	#loc_023DA2,0xA4(a6)	| 023D90
-	move.l	#loc_023FFC,(a6)	| 023D98
-	bra.w	loc_023FFC	| 023D9E
-loc_023DA2:
+	move.l	#Axeman_DieOnGround0End,0xA4(a6)	| 023D90
+	move.l	#Axeman_DieInAir0Setup,(a6)	| 023D98
+	bra.w	Axeman_DieInAir0Setup	| 023D9E
+| Axeman_DieOnGround0End [I] ends the object; after Axeman_DieOnGround0Move (code read 2026-12-22)
+Axeman_DieOnGround0End:
 	jsr	(Obj_ReleaseScrollLock).w	| 023DA2
 	jmp	(Task_Kill).l	| 023DA6
 | Axeman_HitOnGround1 [C] hit routine entry for a hit with +$E8 bit 6 set while on the ground (+$24 height zero); one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
@@ -19746,9 +20877,10 @@ Axeman_HitOnGround1:
 	move.w	#0x28,d0	| 023DAC
 	jsr	(Sound_PlayPanned).w	| 023DB0
 	move.w	#0xE,0x74(a6)	| 023DB4
-	move.l	#loc_023DC6,0xA4(a6)	| 023DBA
-	bra.w	loc_023914	| 023DC2
-loc_023DC6:
+	move.l	#Axeman_HitOnGround1SetSpeed,0xA4(a6)	| 023DBA
+	bra.w	Axeman_HitInAir0Setup	| 023DC2
+| Axeman_HitOnGround1SetSpeed [I] sets its speed; after Axeman_HitOnGround1 (code read 2026-12-22)
+Axeman_HitOnGround1SetSpeed:
 	move.l	#0x20000,0x5C(a6)	| 023DC6
 	move.l	#0xFFFFC000,0x60(a6)	| 023DCE
 	btst.b	#0x3,0xB7(a6)	| 023DD6
@@ -19757,8 +20889,9 @@ loc_023DC6:
 	neg.l	0x60(a6)	| 023DE4
 loc_023DE8:
 	move.w	0x20(a6),0xB0(a6)	| 023DE8
-	move.l	#loc_023DF4,(a6)	| 023DEE
-loc_023DF4:
+	move.l	#Axeman_HitOnGround1Move,(a6)	| 023DEE
+| Axeman_HitOnGround1Move [I] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Axeman_HitOnGround1SetSpeed (code read 2026-12-22)
+Axeman_HitOnGround1Move:
 	move.l	0x5C(a6),d0	| 023DF4
 	add.l	d0,0x50(a6)	| 023DF8
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023DFC
@@ -19769,8 +20902,8 @@ loc_023DF4:
 	move.w	0xB0(a6),0x20(a6)	| 023E0E
 	tst.w	0x86(a6)	| 023E14
 	beq.w	loc_023E26	| 023E18
-	move.l	#loc_023FD0,(a6)	| 023E1C
-	bra.w	loc_023FD0	| 023E22
+	move.l	#Axeman_HitInAir0Sound,(a6)	| 023E1C
+	bra.w	Axeman_HitInAir0Sound	| 023E22
 loc_023E26:
 	move.w	#0x29,d0	| 023E26
 	jsr	(Sound_PlayPanned).w	| 023E2A
@@ -19786,8 +20919,9 @@ Axeman_UnusedHitSlide:
 	neg.l	0x60(a6)	| 023E56
 loc_023E5A:
 	move.w	0x20(a6),0xB0(a6)	| 023E5A
-	move.l	#loc_023E66,(a6)	| 023E60
-loc_023E66:
+	move.l	#Axeman_UnusedHitSlideMove,(a6)	| 023E60
+| Axeman_UnusedHitSlideMove [I] sets its speed; starts another routine and gives it the one to run next; moves with its speed; blinks; after Axeman_UnusedHitSlide (code read 2026-12-22)
+Axeman_UnusedHitSlideMove:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023E66
 	nop	| 023E6A
 	move.l	0x5C(a6),d0	| 023E6C
@@ -19797,10 +20931,11 @@ loc_023E66:
 	bne.w	Axeman_FrameNoCollide	| 023E7C
 	move.w	0xB0(a6),0x20(a6)	| 023E80
 	move.w	#0x10,0xB0(a6)	| 023E86
-	move.l	#loc_023E9E,0xA4(a6)	| 023E8C
-	move.l	#loc_023FFC,(a6)	| 023E94
-	bra.w	loc_023FFC	| 023E9A
-loc_023E9E:
+	move.l	#Axeman_UnusedHitSlideEnd,0xA4(a6)	| 023E8C
+	move.l	#Axeman_DieInAir0Setup,(a6)	| 023E94
+	bra.w	Axeman_DieInAir0Setup	| 023E9A
+| Axeman_UnusedHitSlideEnd [I] ends the object; after Axeman_UnusedHitSlideMove (code read 2026-12-22)
+Axeman_UnusedHitSlideEnd:
 	jsr	(Obj_ReleaseScrollLock).w	| 023E9E
 	jmp	(Task_Kill).l	| 023EA2
 | Axeman_HitOnGround2 [I] hit routine entry for a hit while the attacker +$8E is $FF while on the ground (+$24 height zero); one hit less (+$86) (code read)
@@ -19808,65 +20943,74 @@ Axeman_HitOnGround2:
 	move.w	#0x28,d0	| 023EA8
 	jsr	(Sound_PlayPanned).w	| 023EAC
 	move.w	#0xB,0x74(a6)	| 023EB0
-	move.l	#loc_023EC2,0xA4(a6)	| 023EB6
-	bra.w	loc_023914	| 023EBE
-loc_023EC2:
+	move.l	#Axeman_HitOnGround2Hit,0xA4(a6)	| 023EB6
+	bra.w	Axeman_HitInAir0Setup	| 023EBE
+| Axeman_HitOnGround2Hit [I] sets its speed; starts another routine and gives it the one to run next; reads or changes the hits left (+$86); after Axeman_HitOnGround2 (code read 2026-12-22)
+Axeman_HitOnGround2Hit:
 	tst.w	0x86(a6)	| 023EC2
-	beq.w	loc_023F4E	| 023EC6
+	beq.w	Axeman_HitOnGround2Chain	| 023EC6
 	move.l	#0x40000,0x5C(a6)	| 023ECA
-	move.l	#loc_023F22,0xA4(a6)	| 023ED2
+	move.l	#Axeman_HitOnGround2SetSpeed,0xA4(a6)	| 023ED2
 	btst.b	#0x3,0xB7(a6)	| 023EDA
 	beq.w	loc_023EF0	| 023EE0
 	neg.l	0x5C(a6)	| 023EE4
-	move.l	#loc_023F38,0xA4(a6)	| 023EE8
+	move.l	#Axeman_HitOnGround2SetSpeed2,0xA4(a6)	| 023EE8
 loc_023EF0:
 	move.w	0x20(a6),0xB0(a6)	| 023EF0
-	move.l	#loc_023EFC,(a6)	| 023EF6
-loc_023EFC:
+	move.l	#Axeman_HitOnGround2Move,(a6)	| 023EF6
+| Axeman_HitOnGround2Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Axeman_HitOnGround2Hit (code read 2026-12-22)
+Axeman_HitOnGround2Move:
 	move.l	0x5C(a6),d0	| 023EFC
 	add.l	d0,0x50(a6)	| 023F00
 	jsr	(Obj_ScreenColumn).w	| 023F04
 	cmpi.w	#0x2,d1	| 023F08
-	bne.w	loc_023F16	| 023F0C
-	move.l	#loc_023F16,(a6)	| 023F10
-loc_023F16:
+	bne.w	Axeman_HitOnGround2Blink	| 023F0C
+	move.l	#Axeman_HitOnGround2Blink,(a6)	| 023F10
+| Axeman_HitOnGround2Blink [I] blinks; after Axeman_HitOnGround2Move (code read 2026-12-22)
+Axeman_HitOnGround2Blink:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023F16
 	nop	| 023F1A
 	movea.l	0xA4(a6),a0	| 023F1C
 	jmp	(a0)	| 023F20
-loc_023F22:
+| Axeman_HitOnGround2SetSpeed [I] sets its speed; after Axeman_HitOnGround2Hit (code read 2026-12-22)
+Axeman_HitOnGround2SetSpeed:
 	subi.l	#0x4000,0x5C(a6)	| 023F22
 	bne.w	Axeman_FrameNoCollide	| 023F2A
 	move.w	0xB0(a6),0x20(a6)	| 023F2E
-	bra.w	loc_024256	| 023F34
-loc_023F38:
+	bra.w	Axeman_HitInAir2Resume	| 023F34
+| Axeman_HitOnGround2SetSpeed2 [I] sets its speed; after Axeman_HitOnGround2Hit (code read 2026-12-22)
+Axeman_HitOnGround2SetSpeed2:
 	addi.l	#0x4000,0x5C(a6)	| 023F38
 	bne.w	Axeman_FrameNoCollide	| 023F40
 	move.w	0xB0(a6),0x20(a6)	| 023F44
-	bra.w	loc_024256	| 023F4A
-loc_023F4E:
+	bra.w	Axeman_HitInAir2Resume	| 023F4A
+| Axeman_HitOnGround2Chain [I] sets its speed; starts another routine and gives it the one to run next; sound $29; branched to from Axeman_HitOnGround2Hit (code read 2026-12-22)
+Axeman_HitOnGround2Chain:
 	move.w	#0x29,d0	| 023F4E
 	jsr	(Sound_PlayPanned).w	| 023F52
 	move.l	#0x0,0x5C(a6)	| 023F56
-	move.l	#loc_023F9C,0xA4(a6)	| 023F5E
+	move.l	#Axeman_HitOnGround2SetSpeed3,0xA4(a6)	| 023F5E
 	btst.b	#0x3,0xB7(a6)	| 023F66
 	beq.w	loc_023F7C	| 023F6C
 	neg.l	0x5C(a6)	| 023F70
-	move.l	#loc_023FA8,0xA4(a6)	| 023F74
+	move.l	#Axeman_HitOnGround2End,0xA4(a6)	| 023F74
 loc_023F7C:
 	move.w	0x20(a6),0xB0(a6)	| 023F7C
-	move.l	#loc_023F88,(a6)	| 023F82
-loc_023F88:
+	move.l	#Axeman_HitOnGround2Move2,(a6)	| 023F82
+| Axeman_HitOnGround2Move2 [I] sets its speed; moves with its speed; blinks; after Axeman_HitOnGround2Chain (code read 2026-12-22)
+Axeman_HitOnGround2Move2:
 	move.l	0x5C(a6),d0	| 023F88
 	add.l	d0,0x50(a6)	| 023F8C
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023F90
 	nop	| 023F94
 	movea.l	0xA4(a6),a0	| 023F96
 	jmp	(a0)	| 023F9A
-loc_023F9C:
+| Axeman_HitOnGround2SetSpeed3 [I] sets its speed; after Axeman_HitOnGround2Chain (code read 2026-12-22)
+Axeman_HitOnGround2SetSpeed3:
 	addi.l	#0x2000,0x5C(a6)	| 023F9C
 	bra.w	loc_023FB4	| 023FA4
-loc_023FA8:
+| Axeman_HitOnGround2End [I] sets its speed; tests where it is on the screen; ends the object; after Axeman_HitOnGround2Chain (code read 2026-12-22)
+Axeman_HitOnGround2End:
 	subi.l	#0x2000,0x5C(a6)	| 023FA8
 	bra.w	loc_023FB4	| 023FB0
 loc_023FB4:
@@ -19876,21 +21020,25 @@ loc_023FB4:
 	bne.w	Axeman_FrameNoCollide	| 023FC2
 	jsr	(Obj_ReleaseScrollLock).w	| 023FC6
 	jmp	(Task_Kill).l	| 023FCA
-loc_023FD0:
+| Axeman_HitInAir0Sound [I] sound $2A; sub-action $C; after Axeman_HitInAir0Fall (code read 2026-12-22)
+Axeman_HitInAir0Sound:
 	move.w	#0x2A,d0	| 023FD0
 	jsr	(Sound_PlayPanned).w	| 023FD4
 	move.w	#0xD,0x72(a6)	| 023FD8
 	move.w	#0xC,0x74(a6)	| 023FDE
 	move.w	#0x1E,0xB0(a6)	| 023FE4
-	move.l	#loc_023FF0,(a6)	| 023FEA
-loc_023FF0:
+	move.l	#Axeman_HitInAir0Wait,(a6)	| 023FEA
+| Axeman_HitInAir0Wait [I] waits +$B0 frames; after Axeman_HitInAir0Sound (code read 2026-12-22)
+Axeman_HitInAir0Wait:
 	subq.w	#0x1,0xB0(a6)	| 023FF0
 	bpl.w	Axeman_FrameNoCollide	| 023FF4
-	bra.w	loc_024256	| 023FF8
-loc_023FFC:
+	bra.w	Axeman_HitInAir2Resume	| 023FF8
+| Axeman_DieInAir0Setup [I] prepares the next state; after Axeman_DieInAir0Fall (code read 2026-12-22)
+Axeman_DieInAir0Setup:
 	move.w	0x20(a6),0xB2(a6)	| 023FFC
-	move.l	#loc_024008,(a6)	| 024002
-loc_024008:
+	move.l	#Axeman_DieInAir0BlinkWait,(a6)	| 024002
+| Axeman_DieInAir0BlinkWait [I] goes on with the saved routine; goes on with Axeman_FrameNoCollide; waits +$B0 frames; blinks; after Axeman_DieInAir0Setup (code read 2026-12-22)
+Axeman_DieInAir0BlinkWait:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 024008
 	nop	| 02400C
 	subq.w	#0x1,0xB0(a6)	| 02400E
@@ -19904,8 +21052,9 @@ Axeman_UnusedLand:
 	beq.w	loc_02404A	| 024028
 	move.l	#0x0,0x64(a6)	| 02402C
 	move.l	#0x8000,0x6A(a6)	| 024034
-	move.l	#loc_024042,(a6)	| 02403C
-loc_024042:
+	move.l	#Axeman_UnusedLandFall,(a6)	| 02403C
+| Axeman_UnusedLandFall [I] moves up and down with gravity; aims at a player; sub-action $11; after Axeman_UnusedLand (code read 2026-12-22)
+Axeman_UnusedLandFall:
 	jsr	(Obj_ApplyGravity).w	| 024042
 	bne.w	Axeman_FrameNoCollide	| 024046
 loc_02404A:
@@ -19913,21 +21062,24 @@ loc_02404A:
 	jsr	(Obj_AimAtP1).w	| 024050
 	move.l	a4,0x90(a6)	| 024054
 	jsr	(Obj_FaceTarget).w	| 024058
-	move.l	#loc_024062,(a6)	| 02405C
-loc_024062:
+	move.l	#Axeman_UnusedLandMove,(a6)	| 02405C
+| Axeman_UnusedLandMove [I] moves; sub-action $F; after Axeman_UnusedLandFall (code read 2026-12-22)
+Axeman_UnusedLandMove:
 	subq.w	#0x1,0x54(a6)	| 024062
 	cmpi.w	#0xB0,0x54(a6)	| 024066
 	bhi.w	Axeman_FrameNoCollide	| 02406C
 	move.w	#0xF,0x74(a6)	| 024070
 	andi.b	#0x7F,0x79(a6)	| 024076
-	move.l	#loc_024082,(a6)	| 02407C
-loc_024082:
+	move.l	#Axeman_UnusedLandAnim,(a6)	| 02407C
+| Axeman_UnusedLandAnim [I] sets its speed; until its animation ends; after Axeman_UnusedLandMove (code read 2026-12-22)
+Axeman_UnusedLandAnim:
 	tst.b	0x79(a6)	| 024082
 	bpl.w	Axeman_FrameNoCollide	| 024086
 	ori.b	#0x1,0x1E(a6)	| 02408A
 	move.l	#0x0,0x64(a6)	| 024090
-	move.l	#loc_02409E,(a6)	| 024098
-loc_02409E:
+	move.l	#Axeman_UnusedLandFall2,(a6)	| 024098
+| Axeman_UnusedLandFall2 [I] moves up and down with gravity; sets its speed; ends the object; after Axeman_UnusedLandAnim (code read 2026-12-22)
+Axeman_UnusedLandFall2:
 	move.l	0x64(a6),d0	| 02409E
 	subi.l	#0x4000,0x64(a6)	| 0240A2
 	add.l	d0,0x24(a6)	| 0240AA
@@ -19940,11 +21092,11 @@ Axeman_Action18Spawn:
 	move.w	#0x18,0x74(a6)	| 0240C2
 	andi.b	#0x7F,0x79(a6)	| 0240C8
 	jsr	(Anim_SetAction).w	| 0240CE
-	lea.l	(loc_02419E,pc),a0	| 0240D2
+	lea.l	(Axeman_Action18SpawnSetup2,pc),a0	| 0240D2
 	nop	| 0240D6
 	move.w	#0x3010,d0	| 0240D8
 	jsr	(Task_Spawn).l	| 0240DC
-	lea.l	(dat_024CD2,pc),a0	| 0240E2
+	lea.l	(Axeman_Action18SpawnTable,pc),a0	| 0240E2
 	nop	| 0240E6
 	move.w	#0x0,d0	| 0240E8
 	jsr	(Obj_SetFromTable).l	| 0240EC
@@ -19957,36 +21109,42 @@ Axeman_Action18Spawn:
 	jsr	(Task_Spawn).l	| 024112
 	move.l	a6,0x94(a1)	| 024118
 	move.w	#0x10,0xB0(a6)	| 02411C
-	move.l	#loc_024128,(a6)	| 024122
-loc_024128:
+	move.l	#Axeman_Action18SpawnWait,(a6)	| 024122
+| Axeman_Action18SpawnWait [I] waits +$B0 frames; after Axeman_Action18Spawn (code read 2026-12-22)
+Axeman_Action18SpawnWait:
 	subq.w	#0x1,0xB0(a6)	| 024128
 	bpl.w	loc_02384C	| 02412C
-	move.l	#loc_024136,(a6)	| 024130
-loc_024136:
+	move.l	#Axeman_Action18SpawnAnim,(a6)	| 024130
+| Axeman_Action18SpawnAnim [I] until its animation ends; after Axeman_Action18SpawnWait (code read 2026-12-22)
+Axeman_Action18SpawnAnim:
 	tst.b	0x79(a6)	| 024136
 	bpl.w	Axeman_FrameNoCollide	| 02413A
 	movea.l	0x98(a6),a0	| 02413E
 	ori.b	#0x20,0xB7(a0)	| 024142
 	andi.b	#0xDF,0xB7(a6)	| 024148
-	move.l	#loc_024154,(a6)	| 02414E
-loc_024154:
+	move.l	#Axeman_Action18SpawnSetup,(a6)	| 02414E
+| Axeman_Action18SpawnSetup [I] prepares the next state; after Axeman_Action18SpawnAnim (code read 2026-12-22)
+Axeman_Action18SpawnSetup:
 	btst.b	#0x5,0xB7(a6)	| 024154
 	beq.w	Axeman_FrameNoCollide	| 02415A
 	move.w	#0x1E,0xB0(a6)	| 02415E
-	move.l	#loc_02416A,(a6)	| 024164
-loc_02416A:
+	move.l	#Axeman_Action18SpawnWait2,(a6)	| 024164
+| Axeman_Action18SpawnWait2 [I] starts another routine and gives it the one to run next; waits +$B0 frames; after Axeman_Action18SpawnSetup (code read 2026-12-22)
+Axeman_Action18SpawnWait2:
 	subq.w	#0x1,0xB0(a6)	| 02416A
 	bpl.w	Axeman_FrameNoCollide	| 02416E
 	movea.l	0x98(a6),a0	| 024172
 	ori.b	#0x20,0xB7(a0)	| 024176
 	move.w	#0x10,0xB0(a6)	| 02417C
-	move.l	#loc_024194,0xA4(a6)	| 024182
-	move.l	#loc_023FFC,(a6)	| 02418A
-	bra.w	loc_023FFC	| 024190
-loc_024194:
+	move.l	#Axeman_Action18SpawnEnd,0xA4(a6)	| 024182
+	move.l	#Axeman_DieInAir0Setup,(a6)	| 02418A
+	bra.w	Axeman_DieInAir0Setup	| 024190
+| Axeman_Action18SpawnEnd [I] ends the object; after Axeman_Action18SpawnWait2 (code read 2026-12-22)
+Axeman_Action18SpawnEnd:
 	jsr	(Obj_ReleaseScrollLock).w	| 024194
 	jmp	(Task_Kill).l	| 024198
-loc_02419E:
+| Axeman_Action18SpawnSetup2 [I] prepares the next state; after Axeman_Action18Spawn (code read 2026-12-22)
+Axeman_Action18SpawnSetup2:
 	move.b	#0x0,0x1E(a6)	| 02419E
 	clr.b	0xB7(a6)	| 0241A4
 	clr.b	0x22(a6)	| 0241A8
@@ -20000,39 +21158,46 @@ loc_02419E:
 	ori.b	#0x1,0x22(a6)	| 0241D2
 loc_0241D8:
 	jsr	(Anim_SetAction).w	| 0241D8
-	move.l	#loc_0241E2,(a6)	| 0241DC
-loc_0241E2:
+	move.l	#Axeman_Action18SpawnSetup3,(a6)	| 0241DC
+| Axeman_Action18SpawnSetup3 [I] prepares the next state; after Axeman_Action18SpawnSetup2 (code read 2026-12-22)
+Axeman_Action18SpawnSetup3:
 	btst.b	#0x5,0xB7(a6)	| 0241E2
 	beq.w	loc_02384C	| 0241E8
 	andi.b	#0x7F,0x79(a6)	| 0241EC
-	move.l	#loc_0241F8,(a6)	| 0241F2
-loc_0241F8:
+	move.l	#Axeman_Action18SpawnAnim2,(a6)	| 0241F2
+| Axeman_Action18SpawnAnim2 [I] until its animation ends; after Axeman_Action18SpawnSetup3 (code read 2026-12-22)
+Axeman_Action18SpawnAnim2:
 	tst.b	0x79(a6)	| 0241F8
 	bpl.w	Axeman_FrameNoCollide	| 0241FC
 	movea.l	0x94(a6),a0	| 024200
 	ori.b	#0x20,0xB7(a0)	| 024204
 	andi.b	#0xDF,0xB7(a6)	| 02420A
-	move.l	#loc_024216,(a6)	| 024210
-loc_024216:
+	move.l	#Axeman_Action18SpawnChain,(a6)	| 024210
+| Axeman_Action18SpawnChain [I] starts another routine and gives it the one to run next; after Axeman_Action18SpawnAnim2 (code read 2026-12-22)
+Axeman_Action18SpawnChain:
 	btst.b	#0x5,0xB7(a6)	| 024216
 	beq.w	Axeman_FrameNoCollide	| 02421C
 	move.w	#0x10,0xB0(a6)	| 024220
-	move.l	#loc_024238,0xA4(a6)	| 024226
-	move.l	#loc_023FFC,(a6)	| 02422E
-	bra.w	loc_023FFC	| 024234
-loc_024238:
+	move.l	#Axeman_Action18SpawnEnd2,0xA4(a6)	| 024226
+	move.l	#Axeman_DieInAir0Setup,(a6)	| 02422E
+	bra.w	Axeman_DieInAir0Setup	| 024234
+| Axeman_Action18SpawnEnd2 [I] ends the object; after Axeman_Action18SpawnChain (code read 2026-12-22)
+Axeman_Action18SpawnEnd2:
 	jmp	(Task_Kill).l	| 024238
+| Axeman_OnHitTable [I] pointer table read by Axeman_OnHit (code read 2026-12-22)
 | row [C]: longs (read in MAME by $02390E)
-dat_02423E:
+Axeman_OnHitTable:
 	dc.l	Axeman_HitInAir0
 	dc.l	Axeman_HitInAir1
 	dc.l	Axeman_HitInAir2
+| Axeman_OnHitTable2 [I] pointer table read by Axeman_OnHitDispatch (code read 2026-12-22)
 | row [C]: longs (read in MAME by $023C70)
-dat_02424A:
+Axeman_OnHitTable2:
 	dc.l	Axeman_HitOnGround0
 	dc.l	Axeman_HitOnGround1
 	dc.l	Axeman_HitOnGround2
-loc_024256:
+| Axeman_HitInAir2Resume [I] goes on with the saved routine; goes on with Axeman_FrameEnd; sets or uses its hit routine; branched to from Axeman_HitInAir2Fall (code read 2026-12-22)
+Axeman_HitInAir2Resume:
 	clr.b	0xE8(a6)	| 024256
 	move.l	#Axeman_OnHit,0xEA(a6)	| 02425A
 	move.b	#0xF,0xF9(a6)	| 024262
@@ -20111,8 +21276,9 @@ Axeman_BackStep:
 	neg.l	0x5C(a6)	| 024364
 loc_024368:
 	move.w	#0x10,0xB0(a6)	| 024368
-	move.l	#loc_024374,(a6)	| 02436E
-loc_024374:
+	move.l	#Axeman_BackStepWait,(a6)	| 02436E
+| Axeman_BackStepWait [I] goes on with the saved routine; sets its speed; waits +$B0 frames; moves with its speed; after Axeman_BackStep (code read 2026-12-22)
+Axeman_BackStepWait:
 	move.l	0x5C(a6),d0	| 024374
 	add.l	d0,0x50(a6)	| 024378
 	subq.w	#0x1,0xB0(a6)	| 02437C
@@ -20137,8 +21303,9 @@ Axeman_Attack02:
 	jsr	(Obj_AimAtP1).w	| 0243C8
 	move.l	a4,0x90(a6)	| 0243CC
 	jsr	(Obj_FaceTarget).w	| 0243D0
-	move.l	#loc_0243DA,(a6)	| 0243D4
-loc_0243DA:
+	move.l	#Axeman_Attack02Anim,(a6)	| 0243D4
+| Axeman_Attack02Anim [I] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_Attack02 (code read 2026-12-22)
+Axeman_Attack02Anim:
 	tst.b	0x79(a6)	| 0243DA
 	bpl.w	Axeman_FrameEnd	| 0243DE
 	move.b	#0x1,0xF9(a6)	| 0243E2
@@ -20161,8 +21328,9 @@ Axeman_Attack03:
 	jsr	(Obj_AimAtP1).w	| 024420
 	move.l	a4,0x90(a6)	| 024424
 	jsr	(Obj_FaceTarget).w	| 024428
-	move.l	#loc_024432,(a6)	| 02442C
-loc_024432:
+	move.l	#Axeman_Attack03Anim,(a6)	| 02442C
+| Axeman_Attack03Anim [I] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_Attack03 (code read 2026-12-22)
+Axeman_Attack03Anim:
 	tst.b	0x79(a6)	| 024432
 	bpl.w	Axeman_FrameEnd	| 024436
 loc_02443A:
@@ -20172,12 +21340,14 @@ loc_02443A:
 | Axeman_Leap [C] sub-action 4 then 5: leaps at the target at 2 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Axeman_Leap:
 	move.w	#0x0,0xB0(a6)	| 024448
-loc_02444E:
+| Axeman_LeapAct4 [I] sub-action $4; after Axeman_Leap (code read 2026-12-22)
+Axeman_LeapAct4:
 	move.w	#0x4,0x74(a6)	| 02444E
 	andi.b	#0x7F,0x79(a6)	| 024454
 	jsr	(Obj_DepthScale).w	| 02445A
-	move.l	#loc_024464,(a6)	| 02445E
-loc_024464:
+	move.l	#Axeman_LeapAct4Anim,(a6)	| 02445E
+| Axeman_LeapAct4Anim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $5; after Axeman_LeapAct4 (code read 2026-12-22)
+Axeman_LeapAct4Anim:
 	tst.b	0x79(a6)	| 024464
 	bpl.w	Axeman_FrameEnd	| 024468
 	move.w	#0x5,0x74(a6)	| 02446C
@@ -20190,8 +21360,9 @@ loc_024464:
 	move.l	d0,0x5C(a6)	| 024494
 	move.l	d1,0x60(a6)	| 024498
 	jsr	(Obj_FaceMoveDirection).w	| 02449C
-	move.l	#loc_0244A6,(a6)	| 0244A0
-loc_0244A6:
+	move.l	#Axeman_LeapAct4Fall,(a6)	| 0244A0
+| Axeman_LeapAct4Fall [I] moves up and down with gravity; sets its speed; aims at a player; sound $27; moves with its speed; sub-action $6, $8; after Axeman_LeapAct4Anim (code read 2026-12-22)
+Axeman_LeapAct4Fall:
 	move.l	0x5C(a6),d0	| 0244A6
 	move.l	0x60(a6),d1	| 0244AA
 	add.l	d0,0x50(a6)	| 0244AE
@@ -20220,8 +21391,9 @@ loc_0244A6:
 	move.w	#0x8,0x74(a6)	| 024514
 	ori.b	#0x20,0xB7(a6)	| 02451A
 loc_024520:
-	move.l	#loc_024526,(a6)	| 024520
-loc_024526:
+	move.l	#Axeman_LeapAct4Fall2,(a6)	| 024520
+| Axeman_LeapAct4Fall2 [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $7, $9; after Axeman_LeapAct4Fall (code read 2026-12-22)
+Axeman_LeapAct4Fall2:
 	move.l	0x5C(a6),d0	| 024526
 	move.l	0x60(a6),d1	| 02452A
 	add.l	d0,0x50(a6)	| 02452E
@@ -20239,8 +21411,9 @@ loc_024526:
 	move.w	#0x9,0x74(a6)	| 024566
 loc_02456C:
 	andi.b	#0x7F,0x79(a6)	| 02456C
-	move.l	#loc_024578,(a6)	| 024572
-loc_024578:
+	move.l	#Axeman_LeapAct4Wait,(a6)	| 024572
+| Axeman_LeapAct4Wait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; until its animation ends; after Axeman_LeapAct4Fall2 (code read 2026-12-22)
+Axeman_LeapAct4Wait:
 	tst.b	0x79(a6)	| 024578
 	bpl.w	Axeman_FrameEnd	| 02457C
 	jsr	(Obj_AimAtP1).w	| 024580
@@ -20248,7 +21421,7 @@ loc_024578:
 	bcs.w	loc_0245A0	| 02458A
 	subq.w	#0x1,0xB0(a6)	| 02458E
 	bmi.w	loc_0245A0	| 024592
-	move.l	#loc_02444E,(a6)	| 024596
+	move.l	#Axeman_LeapAct4,(a6)	| 024596
 	bra.w	Axeman_FrameEnd	| 02459C
 loc_0245A0:
 	move.l	0xC(a6),(a6)	| 0245A0
@@ -20274,14 +21447,16 @@ loc_0245D6:
 	beq.w	loc_0245F6	| 0245EE
 	neg.l	0x5C(a6)	| 0245F2
 loc_0245F6:
-	move.l	#loc_0245FC,(a6)	| 0245F6
-loc_0245FC:
+	move.l	#Axeman_LeapBackAnim,(a6)	| 0245F6
+| Axeman_LeapBackAnim [I] sets its speed; until its animation ends; sub-action $5; after Axeman_LeapBack (code read 2026-12-22)
+Axeman_LeapBackAnim:
 	tst.b	0x79(a6)	| 0245FC
 	bpl.w	Axeman_FrameEnd	| 024600
 	move.w	#0x5,0x74(a6)	| 024604
 	move.l	#0xA0000,0x64(a6)	| 02460A
-	move.l	#loc_024618,(a6)	| 024612
-loc_024618:
+	move.l	#Axeman_LeapBackFall,(a6)	| 024612
+| Axeman_LeapBackFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $6; after Axeman_LeapBackAnim (code read 2026-12-22)
+Axeman_LeapBackFall:
 	move.l	0x5C(a6),d0	| 024618
 	add.l	d0,0x50(a6)	| 02461C
 	move.l	0x64(a6),d0	| 024620
@@ -20289,8 +21464,9 @@ loc_024618:
 	subi.l	#0x8000,0x64(a6)	| 024628
 	bpl.w	Axeman_FrameEnd	| 024630
 	move.w	#0x6,0x74(a6)	| 024634
-	move.l	#loc_024640,(a6)	| 02463A
-loc_024640:
+	move.l	#Axeman_LeapBackFall2,(a6)	| 02463A
+| Axeman_LeapBackFall2 [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $7; after Axeman_LeapBackFall (code read 2026-12-22)
+Axeman_LeapBackFall2:
 	move.l	0x5C(a6),d0	| 024640
 	add.l	d0,0x50(a6)	| 024644
 	move.l	0x64(a6),d0	| 024648
@@ -20300,8 +21476,9 @@ loc_024640:
 	jsr	(Sound_PlayScriptPanned).w	| 02465C
 	andi.b	#0x7F,0x79(a6)	| 024660
 	move.w	#0x7,0x74(a6)	| 024666
-	move.l	#loc_024672,(a6)	| 02466C
-loc_024672:
+	move.l	#Axeman_LeapBackAnim2,(a6)	| 02466C
+| Axeman_LeapBackAnim2 [I] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_LeapBackFall2 (code read 2026-12-22)
+Axeman_LeapBackAnim2:
 	tst.b	0x79(a6)	| 024672
 	bpl.w	Axeman_FrameEnd	| 024676
 	move.b	#0x0,0xF9(a6)	| 02467A
@@ -20321,8 +21498,9 @@ Axeman_UnusedNextB:
 Axeman_Wait0A:
 	move.w	#0xA,0x74(a6)	| 0246A4
 	move.w	#0x3C,0xB0(a6)	| 0246AA
-	move.l	#loc_0246B6,(a6)	| 0246B0
-loc_0246B6:
+	move.l	#Axeman_Wait0AWait,(a6)	| 0246B0
+| Axeman_Wait0AWait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; after Axeman_Wait0A (code read 2026-12-22)
+Axeman_Wait0AWait:
 	jsr	(Obj_AimAtP1).w	| 0246B6
 	move.l	a4,0x90(a6)	| 0246BA
 	jsr	(Obj_FaceTarget).w	| 0246BE
@@ -20335,8 +21513,9 @@ loc_0246B6:
 Axeman_Wait0B:
 	move.w	#0xB,0x74(a6)	| 0246D8
 	move.w	#0x3C,0xB0(a6)	| 0246DE
-	move.l	#loc_0246EA,(a6)	| 0246E4
-loc_0246EA:
+	move.l	#Axeman_Wait0BWait,(a6)	| 0246E4
+| Axeman_Wait0BWait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; after Axeman_Wait0B (code read 2026-12-22)
+Axeman_Wait0BWait:
 	jsr	(Obj_AimAtP1).w	| 0246EA
 	move.l	a4,0x90(a6)	| 0246EE
 	jsr	(Obj_FaceTarget).w	| 0246F2
@@ -20351,8 +21530,9 @@ Axeman_Wait0C:
 	move.w	#0x1E,0xB0(a6)	| 024712
 	move.w	#0x2A,d0	| 024718
 	jsr	(Sound_PlayPanned).w	| 02471C
-	move.l	#loc_024726,(a6)	| 024720
-loc_024726:
+	move.l	#Axeman_Wait0CWait,(a6)	| 024720
+| Axeman_Wait0CWait [I] goes on with the saved routine; goes on with Axeman_FrameEnd; waits +$B0 frames; after Axeman_Wait0C (code read 2026-12-22)
+Axeman_Wait0CWait:
 	subq.w	#0x1,0xB0(a6)	| 024726
 	bpl.w	Axeman_FrameEnd	| 02472A
 	move.b	#0x0,0xF9(a6)	| 02472E
@@ -20376,14 +21556,16 @@ loc_024746:
 loc_024772:
 	move.w	#0x4,0x74(a6)	| 024772
 	andi.b	#0x7F,0x79(a6)	| 024778
-	move.l	#loc_024784,(a6)	| 02477E
-loc_024784:
+	move.l	#Axeman_Start65Anim,(a6)	| 02477E
+| Axeman_Start65Anim [I] sets its speed; until its animation ends; sub-action $5; after Axeman_Start65 (code read 2026-12-22)
+Axeman_Start65Anim:
 	tst.b	0x79(a6)	| 024784
 	bpl.w	Axeman_FrameEnd	| 024788
 	move.w	#0x5,0x74(a6)	| 02478C
 	move.l	#0xA0000,0x64(a6)	| 024792
-	move.l	#loc_0247A0,(a6)	| 02479A
-loc_0247A0:
+	move.l	#Axeman_Start65Fall,(a6)	| 02479A
+| Axeman_Start65Fall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $6; after Axeman_Start65Anim (code read 2026-12-22)
+Axeman_Start65Fall:
 	move.l	0x5C(a6),d0	| 0247A0
 	add.l	d0,0x50(a6)	| 0247A4
 	move.l	0x64(a6),d0	| 0247A8
@@ -20391,8 +21573,9 @@ loc_0247A0:
 	subi.l	#0x8000,0x64(a6)	| 0247B0
 	bpl.w	Axeman_FrameEnd	| 0247B8
 	move.w	#0x6,0x74(a6)	| 0247BC
-	move.l	#loc_0247C8,(a6)	| 0247C2
-loc_0247C8:
+	move.l	#Axeman_Start65Fall2,(a6)	| 0247C2
+| Axeman_Start65Fall2 [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $7; after Axeman_Start65Fall (code read 2026-12-22)
+Axeman_Start65Fall2:
 	move.l	0x5C(a6),d0	| 0247C8
 	add.l	d0,0x50(a6)	| 0247CC
 	move.l	0x64(a6),d0	| 0247D0
@@ -20402,8 +21585,9 @@ loc_0247C8:
 	jsr	(Sound_PlayScriptPanned).w	| 0247E4
 	move.w	#0x7,0x74(a6)	| 0247E8
 	andi.b	#0x7F,0x79(a6)	| 0247EE
-	move.l	#loc_0247FA,(a6)	| 0247F4
-loc_0247FA:
+	move.l	#Axeman_Start65Anim2,(a6)	| 0247F4
+| Axeman_Start65Anim2 [I] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_Start65Fall2 (code read 2026-12-22)
+Axeman_Start65Anim2:
 	tst.b	0x79(a6)	| 0247FA
 	bpl.w	Axeman_FrameEnd	| 0247FE
 	move.b	#0x0,0xF9(a6)	| 024802
@@ -20413,8 +21597,9 @@ loc_0247FA:
 Axeman_UnusedAction4:
 	move.w	#0x4,0x74(a6)	| 024810
 	andi.b	#0x7F,0x79(a6)	| 024816
-	move.l	#loc_024822,(a6)	| 02481C
-loc_024822:
+	move.l	#Axeman_UnusedAction4Anim,(a6)	| 02481C
+| Axeman_UnusedAction4Anim [I] sets its speed; aims at a player; until its animation ends; sub-action $5; after Axeman_UnusedAction4 (code read 2026-12-22)
+Axeman_UnusedAction4Anim:
 	tst.b	0x79(a6)	| 024822
 	bpl.w	Axeman_FrameEnd	| 024826
 	andi.b	#0xFC,0xB7(a6)	| 02482A
@@ -20428,8 +21613,9 @@ loc_024822:
 	beq.w	loc_024860	| 024858
 	neg.l	0x5C(a6)	| 02485C
 loc_024860:
-	move.l	#loc_024866,(a6)	| 024860
-loc_024866:
+	move.l	#Axeman_UnusedAction4Fall,(a6)	| 024860
+| Axeman_UnusedAction4Fall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; ends the object; moves with its speed; after Axeman_UnusedAction4Anim (code read 2026-12-22)
+Axeman_UnusedAction4Fall:
 	move.l	0x64(a6),d0	| 024866
 	subi.l	#0x4000,0x64(a6)	| 02486A
 	add.l	d0,0x24(a6)	| 024872
@@ -20456,14 +21642,16 @@ Axeman_UnusedWalkOff:
 loc_0248C4:
 	andi.b	#0x7F,0x79(a6)	| 0248C4
 	move.w	#0x4,0x74(a6)	| 0248CA
-	move.l	#loc_0248D6,(a6)	| 0248D0
-loc_0248D6:
+	move.l	#Axeman_UnusedWalkOffAnim,(a6)	| 0248D0
+| Axeman_UnusedWalkOffAnim [I] sets its speed; until its animation ends; sub-action $5; after Axeman_UnusedWalkOff (code read 2026-12-22)
+Axeman_UnusedWalkOffAnim:
 	tst.b	0x79(a6)	| 0248D6
 	bpl.w	Axeman_FrameEnd	| 0248DA
 	move.w	#0x5,0x74(a6)	| 0248DE
 	move.l	#0x80000,0x64(a6)	| 0248E4
-	move.l	#loc_0248F2,(a6)	| 0248EC
-loc_0248F2:
+	move.l	#Axeman_UnusedWalkOffFall,(a6)	| 0248EC
+| Axeman_UnusedWalkOffFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $6; after Axeman_UnusedWalkOffAnim (code read 2026-12-22)
+Axeman_UnusedWalkOffFall:
 	move.l	0x5C(a6),d0	| 0248F2
 	add.l	d0,0x50(a6)	| 0248F6
 	move.l	0x64(a6),d0	| 0248FA
@@ -20471,8 +21659,9 @@ loc_0248F2:
 	subi.l	#0x8000,0x64(a6)	| 024902
 	bpl.w	Axeman_FrameEnd	| 02490A
 	move.w	#0x6,0x74(a6)	| 02490E
-	move.l	#loc_02491A,(a6)	| 024914
-loc_02491A:
+	move.l	#Axeman_UnusedWalkOffFall2,(a6)	| 024914
+| Axeman_UnusedWalkOffFall2 [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $7; after Axeman_UnusedWalkOffFall (code read 2026-12-22)
+Axeman_UnusedWalkOffFall2:
 	move.l	0x5C(a6),d0	| 02491A
 	add.l	d0,0x50(a6)	| 02491E
 	move.l	0x64(a6),d0	| 024922
@@ -20482,8 +21671,9 @@ loc_02491A:
 	jsr	(Sound_PlayScriptPanned).w	| 024936
 	andi.b	#0x7F,0x79(a6)	| 02493A
 	move.w	#0x7,0x74(a6)	| 024940
-	move.l	#loc_02494C,(a6)	| 024946
-loc_02494C:
+	move.l	#Axeman_UnusedWalkOffAnim2,(a6)	| 024946
+| Axeman_UnusedWalkOffAnim2 [I] goes on with the saved routine; tests where it is on the screen; until its animation ends; after Axeman_UnusedWalkOffFall2 (code read 2026-12-22)
+Axeman_UnusedWalkOffAnim2:
 	tst.b	0x79(a6)	| 02494C
 	bpl.w	Axeman_FrameEnd	| 024950
 	jsr	(Obj_UpdateScreenPos).w	| 024954
@@ -20514,14 +21704,16 @@ loc_024994:
 	move.l	#0x0,0x64(a6)	| 0249AA
 	move.l	#0xA000,0x6A(a6)	| 0249B2
 	ori.b	#0x1,0x22(a6)	| 0249BA
-	move.l	#loc_0249C6,(a6)	| 0249C0
-loc_0249C6:
+	move.l	#Axeman_Start63Fall,(a6)	| 0249C0
+| Axeman_Start63Fall [I] moves up and down with gravity; sub-action $7; after Axeman_Start63 (code read 2026-12-22)
+Axeman_Start63Fall:
 	jsr	(Obj_ApplyGravity).w	| 0249C6
 	bne.w	Axeman_FrameNoCollide	| 0249CA
 	move.w	#0x7,0x74(a6)	| 0249CE
 	andi.b	#0x7F,0x79(a6)	| 0249D4
-	move.l	#loc_0249E0,(a6)	| 0249DA
-loc_0249E0:
+	move.l	#Axeman_Start63Anim,(a6)	| 0249DA
+| Axeman_Start63Anim [I] goes on with the saved routine; goes on with Axeman_FrameNoCollide; until its animation ends; after Axeman_Start63Fall (code read 2026-12-22)
+Axeman_Start63Anim:
 	tst.b	0x79(a6)	| 0249E0
 	bpl.w	Axeman_FrameNoCollide	| 0249E4
 	move.b	#0x0,0xF9(a6)	| 0249E8
@@ -20536,12 +21728,13 @@ Axeman_Wander:
 	beq.w	loc_024A0E	| 024A06
 	neg.w	0xB2(a6)	| 024A0A
 loc_024A0E:
-	move.l	#loc_024A14,(a6)	| 024A0E
-loc_024A14:
+	move.l	#Axeman_WanderLaunch,(a6)	| 024A0E
+| Axeman_WanderLaunch [I] goes on with the saved routine; sets its speed; aims at a player; sets its speed toward the target; moves with its speed; after Axeman_Wander (code read 2026-12-22)
+Axeman_WanderLaunch:
 	jsr	(Obj_AimAtP1).l	| 024A14
 	move.l	a4,0x90(a6)	| 024A1A
 	jsr	(Obj_TargetDistanceBand).w	| 024A1E
-	lea.l	(dat_024A86,pc),a0	| 024A22
+	lea.l	(Axeman_WanderValues,pc),a0	| 024A22
 	nop	| 024A26
 	add.w	d0,d0	| 024A28
 	move.w	(a0,d0.w),0x74(a6)	| 024A2A
@@ -20565,8 +21758,9 @@ loc_024A14:
 	move.b	#0x0,0xF9(a6)	| 024A78
 	move.l	0xC(a6),(a6)	| 024A7E
 	bra.w	Axeman_FrameEnd	| 024A82
+| Axeman_WanderValues [I] values read by Axeman_WanderLaunch (code read 2026-12-22)
 | row [C]: words (read at $024A22)
-dat_024A86:
+Axeman_WanderValues:
 	dc.w	0x0001,0x0016,0x0015
 | Axeman_ToCentre [C] moves toward the screen centre, then sub-action 4 (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Axeman_ToCentre:
@@ -20587,25 +21781,28 @@ loc_024AC4:
 loc_024AC8:
 	andi.b	#0x7F,0x79(a6)	| 024AC8
 	move.w	#0x4,0x74(a6)	| 024ACE
-	move.l	#loc_024ADA,(a6)	| 024AD4
-loc_024ADA:
+	move.l	#Axeman_ToCentreAnim,(a6)	| 024AD4
+| Axeman_ToCentreAnim [I] sets its speed; until its animation ends; sub-action $5; after Axeman_ToCentre (code read 2026-12-22)
+Axeman_ToCentreAnim:
 	tst.b	0x79(a6)	| 024ADA
 	bpl.w	Axeman_FrameEnd	| 024ADE
 	move.w	#0x5,0x74(a6)	| 024AE2
 	move.l	#0xA0000,0x64(a6)	| 024AE8
-	move.l	#loc_024AF6,(a6)	| 024AF0
-loc_024AF6:
-	jsr	(sub_024B66,pc)	| 024AF6
+	move.l	#Axeman_ToCentreFall,(a6)	| 024AF0
+| Axeman_ToCentreFall [I] moves up and down with gravity; sets its speed; sub-action $6; after Axeman_ToCentreAnim (code read 2026-12-22)
+Axeman_ToCentreFall:
+	jsr	(Axeman_ToCentreLaunch,pc)	| 024AF6
 	nop	| 024AFA
 	move.l	0x64(a6),d0	| 024AFC
 	add.l	d0,0x24(a6)	| 024B00
 	subi.l	#0x8000,0x64(a6)	| 024B04
 	bpl.w	Axeman_FrameEnd	| 024B0C
 	move.w	#0x6,0x74(a6)	| 024B10
-	move.l	#loc_024B20,(a6)	| 024B16
+	move.l	#Axeman_ToCentreFall2,(a6)	| 024B16
 	bra.w	Axeman_FrameEnd	| 024B1C
-loc_024B20:
-	jsr	(sub_024B66,pc)	| 024B20
+| Axeman_ToCentreFall2 [I] moves up and down with gravity; sets its speed; sub-action $7; after Axeman_ToCentreFall (code read 2026-12-22)
+Axeman_ToCentreFall2:
+	jsr	(Axeman_ToCentreLaunch,pc)	| 024B20
 	nop	| 024B24
 	move.l	0x64(a6),d0	| 024B26
 	subi.l	#0x8000,0x64(a6)	| 024B2A
@@ -20614,14 +21811,16 @@ loc_024B20:
 	jsr	(Sound_PlayScriptPanned).w	| 024B3A
 	andi.b	#0x7F,0x79(a6)	| 024B3E
 	move.w	#0x7,0x74(a6)	| 024B44
-	move.l	#loc_024B50,(a6)	| 024B4A
-loc_024B50:
+	move.l	#Axeman_ToCentreAnim2,(a6)	| 024B4A
+| Axeman_ToCentreAnim2 [I] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_ToCentreFall2 (code read 2026-12-22)
+Axeman_ToCentreAnim2:
 	tst.b	0x79(a6)	| 024B50
 	bpl.w	Axeman_FrameEnd	| 024B54
 	move.b	#0x0,0xF9(a6)	| 024B58
 	move.l	0xC(a6),(a6)	| 024B5E
 	bra.w	Axeman_FrameEnd	| 024B62
-sub_024B66:
+| Axeman_ToCentreLaunch [I] sets its speed; sets its speed toward the target; moves; called by Axeman_ToCentreFall (code read 2026-12-22)
+Axeman_ToCentreLaunch:
 	move.l	#0x40000,0x80(a6)	| 024B66
 	jsr	(Obj_SpeedVector).w	| 024B6E
 	add.l	d0,0x50(a6)	| 024B72
@@ -20649,8 +21848,9 @@ loc_024B98:
 	beq.w	loc_024BCE	| 024BC6
 	neg.l	0x5C(a6)	| 024BCA
 loc_024BCE:
-	move.l	#loc_024BD4,(a6)	| 024BCE
-loc_024BD4:
+	move.l	#Axeman_Start64Move,(a6)	| 024BCE
+| Axeman_Start64Move [I] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after Axeman_Start64 (code read 2026-12-22)
+Axeman_Start64Move:
 	jsr	(Obj_UpdateScreenPos).w	| 024BD4
 	move.w	0x14(a6),d0	| 024BD8
 	move.w	#0x30,d1	| 024BDC
@@ -20724,17 +21924,20 @@ Axeman_UnusedScreenColumnFlags:
 	cmpi.w	#0x2,d1	| 024CA8
 	beq.w	loc_024CD0	| 024CAC
 	ori.b	#0x2,0xB7(a6)	| 024CB0
-	move.l	#loc_024CBE,0xA4(a6)	| 024CB6
-loc_024CBE:
+	move.l	#Axeman_UnusedScreenColumnFlagsColumnTest,0xA4(a6)	| 024CB6
+| Axeman_UnusedScreenColumnFlagsColumnTest [I] tests where it is on the screen; after Axeman_UnusedScreenColumnFlags (code read 2026-12-22)
+Axeman_UnusedScreenColumnFlagsColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 024CBE
 	cmpi.w	#0x2,d1	| 024CC2
 	bne.w	loc_024CD0	| 024CC6
 	ori.b	#0x1,0xB7(a6)	| 024CCA
 loc_024CD0:
 	rts	| 024CD0
-dat_024CD2:
-	dc.l	dat_024CD6
-dat_024CD6:
+| Axeman_Action18SpawnTable [I] pointer table read by Axeman_Action18Spawn (code read 2026-12-22)
+Axeman_Action18SpawnTable:
+	dc.l	Axeman_Action18SpawnValues
+| Axeman_Action18SpawnValues [I] values read by Axeman_Action18SpawnTable (code read 2026-12-22)
+Axeman_Action18SpawnValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x17,0x00,0x00,0x00,0x00,0xFF,0xFF
 | HorseSamurai_Spawn68 [C] EnemySpawnTable entry 68, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)
 HorseSamurai_Spawn68:
@@ -20745,21 +21948,23 @@ HorseSamurai_Spawn68:
 	move.b	#0x8,0xE6(a6)	| 024CFE
 	move.b	#0x1,0xF8(a6)	| 024D04
 	move.l	#Obj_Draw,0x38(a6)	| 024D0A
-	bsr.w	sub_025120	| 024D12
+	bsr.w	HorseSamurai_Spawn68Move	| 024D12
 	ori.b	#0x1,0x22(a6)	| 024D16
 	moveq	#0x0,d0	| 024D1C
 	move.b	0xBA(a6),d0	| 024D1E
 	move.w	d0,0xB0(a6)	| 024D22
 	move.w	#0xFFF6,0x5C(a6)	| 024D26
-	move.l	#loc_024D32,(a6)	| 024D2C
-loc_024D32:
+	move.l	#HorseSamurai_Spawn68WaitWave,(a6)	| 024D2C
+| HorseSamurai_Spawn68WaitWave [I] waits for its wave; after HorseSamurai_Spawn68 (code read 2026-12-22)
+HorseSamurai_Spawn68WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 024D32
 	beq.b	loc_024D3A	| 024D36
 	rts	| 024D38
 loc_024D3A:
 	jsr	(Obj_TakeScrollLock).w	| 024D3A
-	move.l	#loc_024D44,(a6)	| 024D3E
-loc_024D44:
+	move.l	#HorseSamurai_Spawn68Wait,(a6)	| 024D3E
+| HorseSamurai_Spawn68Wait [I] waits +$B0 frames; after HorseSamurai_Spawn68WaitWave (code read 2026-12-22)
+HorseSamurai_Spawn68Wait:
 	subq.w	#0x1,0xB0(a6)	| 024D44
 	bmi.b	loc_024D4C	| 024D48
 	rts	| 024D4A
@@ -20776,7 +21981,7 @@ HorseSamurai_NextState68:
 	jsr	(Obj_DropScrollLock).w	| 024D68
 	jmp	(Task_Kill).w	| 024D6C
 loc_024D70:
-	bra.w	loc_0250D4	| 024D70
+	bra.w	HorseSamurai_FrameAndCollide	| 024D70
 | HorseSamurai_Spawn69 [C] EnemySpawnTable entry 69, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)
 HorseSamurai_Spawn69:
 	move.w	#0x21,0x72(a6)	| 024D74
@@ -20786,35 +21991,38 @@ HorseSamurai_Spawn69:
 	move.b	#0x8,0xE6(a6)	| 024D90
 	move.b	#0x1,0xF8(a6)	| 024D96
 	move.l	#Obj_Draw,0x38(a6)	| 024D9C
-	bsr.w	sub_025120	| 024DA4
+	bsr.w	HorseSamurai_Spawn68Move	| 024DA4
 	moveq	#0x0,d0	| 024DA8
 	move.b	0xBA(a6),d0	| 024DAA
 	move.w	d0,0xB0(a6)	| 024DAE
 	move.w	#0x6,0x5C(a6)	| 024DB2
-	move.l	#loc_024DBE,(a6)	| 024DB8
-loc_024DBE:
+	move.l	#HorseSamurai_Spawn69WaitWave,(a6)	| 024DB8
+| HorseSamurai_Spawn69WaitWave [I] waits for its wave; after HorseSamurai_Spawn69 (code read 2026-12-22)
+HorseSamurai_Spawn69WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 024DBE
 	beq.b	loc_024DC6	| 024DC2
 	rts	| 024DC4
 loc_024DC6:
 	jsr	(Obj_TakeScrollLock).w	| 024DC6
-	move.l	#loc_024DD0,(a6)	| 024DCA
-loc_024DD0:
+	move.l	#HorseSamurai_Spawn69Wait,(a6)	| 024DCA
+| HorseSamurai_Spawn69Wait [I] waits +$B0 frames; after HorseSamurai_Spawn69WaitWave (code read 2026-12-22)
+HorseSamurai_Spawn69Wait:
 	subq.w	#0x1,0xB0(a6)	| 024DD0
 	bmi.b	loc_024DD8	| 024DD4
 	rts	| 024DD6
 loc_024DD8:
-	move.l	#loc_024DDE,(a6)	| 024DD8
-loc_024DDE:
+	move.l	#HorseSamurai_Spawn69Move,(a6)	| 024DD8
+| HorseSamurai_Spawn69Move [I] sets its speed; moves; after HorseSamurai_Spawn69Wait (code read 2026-12-22)
+HorseSamurai_Spawn69Move:
 	move.w	0x5C(a6),d0	| 024DDE
 	add.w	d0,0x50(a6)	| 024DE2
 	cmpi.w	#0x12,0x50(a6)	| 024DE6
-	ble.w	loc_0250FE	| 024DEC
+	ble.w	HorseSamurai_FrameNoCollide	| 024DEC
 	move.l	#HorseSamurai_NextState69,(a6)	| 024DF0
 | HorseSamurai_NextState69 [C] next-state routine (+$0C) of entry 69 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 HorseSamurai_NextState69:
 	move.w	#0x0,0x74(a6)	| 024DF6
-	bsr.w	sub_025030	| 024DFC
+	bsr.w	HorseSamurai_NextState69Dispatch	| 024DFC
 	bmi.w	loc_024E5A	| 024E00
 	jsr	(Rand_Byte).w	| 024E04
 	move.b	d0,0x5E(a6)	| 024E08
@@ -20834,7 +22042,7 @@ loc_024E36:
 	tst.w	0xAC(a6)	| 024E36
 	bpl.b	loc_024E42	| 024E3A
 loc_024E3C:
-	move.l	#loc_024FA0,(a6)	| 024E3C
+	move.l	#HorseSamurai_NextState69SetSpeed,(a6)	| 024E3C
 loc_024E42:
 	moveq	#0x3,d0	| 024E42
 	tst.w	0xAC(a6)	| 024E44
@@ -20844,18 +22052,19 @@ loc_024E4C:
 	swap	d0	| 024E4C
 	move.w	0x5E(a6),d0	| 024E4E
 	add.l	d0,0x50(a6)	| 024E52
-	bra.w	loc_0250D4	| 024E56
+	bra.w	HorseSamurai_FrameAndCollide	| 024E56
 loc_024E5A:
 	move.w	#0x4,0x5C(a6)	| 024E5A
-	move.l	#loc_024E66,(a6)	| 024E60
-loc_024E66:
+	move.l	#HorseSamurai_NextState69End,(a6)	| 024E60
+| HorseSamurai_NextState69End [I] sets its speed; ends the object; moves with its speed; after HorseSamurai_NextState69 (code read 2026-12-22)
+HorseSamurai_NextState69End:
 	move.l	0x5C(a6),d0	| 024E66
 	add.l	d0,0x50(a6)	| 024E6A
 	subi.l	#0x2000,0x5C(a6)	| 024E6E
 	move.w	0x50(a6),d0	| 024E76
 	sub.w	(CAMERA_X-A5_BASE,a5),d0	| 024E7A
 	cmpi.w	#0xFF80,d0	| 024E7E
-	bgt.w	loc_0250D4	| 024E82
+	bgt.w	HorseSamurai_FrameAndCollide	| 024E82
 	jsr	(Obj_DropScrollLock).w	| 024E86
 	jmp	(Task_Kill).w	| 024E8A
 | HorseSamurai_Spawn70 [C] EnemySpawnTable entry 70, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)
@@ -20867,30 +22076,32 @@ HorseSamurai_Spawn70:
 	move.b	#0x8,0xE6(a6)	| 024EAA
 	move.b	#0x1,0xF8(a6)	| 024EB0
 	move.l	#Obj_Draw,0x38(a6)	| 024EB6
-	bsr.w	sub_025120	| 024EBE
+	bsr.w	HorseSamurai_Spawn68Move	| 024EBE
 	moveq	#0x0,d0	| 024EC2
 	move.b	0xBA(a6),d0	| 024EC4
 	lsl.w	#0x3,d0	| 024EC8
 	move.w	d0,0xB2(a6)	| 024ECA
 	move.w	#0x6,0x5C(a6)	| 024ECE
-	move.l	#loc_024EDA,(a6)	| 024ED4
-loc_024EDA:
+	move.l	#HorseSamurai_Spawn70WaitWave,(a6)	| 024ED4
+| HorseSamurai_Spawn70WaitWave [I] waits for its wave; after HorseSamurai_Spawn70 (code read 2026-12-22)
+HorseSamurai_Spawn70WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 024EDA
 	beq.b	loc_024EE2	| 024EDE
 	rts	| 024EE0
 loc_024EE2:
 	jsr	(Obj_TakeScrollLock).w	| 024EE2
-	move.l	#loc_024EEC,(a6)	| 024EE6
-loc_024EEC:
+	move.l	#HorseSamurai_Spawn70Move,(a6)	| 024EE6
+| HorseSamurai_Spawn70Move [I] sets its speed; moves; after HorseSamurai_Spawn70WaitWave (code read 2026-12-22)
+HorseSamurai_Spawn70Move:
 	move.w	0x5C(a6),d0	| 024EEC
 	add.w	d0,0x50(a6)	| 024EF0
 	cmpi.w	#0x12,0x50(a6)	| 024EF4
-	ble.w	loc_0250FE	| 024EFA
+	ble.w	HorseSamurai_FrameNoCollide	| 024EFA
 	move.l	#HorseSamurai_NextState70,(a6)	| 024EFE
 | HorseSamurai_NextState70 [C] next-state routine (+$0C) of entry 70 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 HorseSamurai_NextState70:
 	move.w	#0x0,0x74(a6)	| 024F04
-	bsr.w	sub_025030	| 024F0A
+	bsr.w	HorseSamurai_NextState69Dispatch	| 024F0A
 	bmi.w	loc_024F6C	| 024F0E
 	jsr	(Rand_Byte).w	| 024F12
 	move.b	d0,0x5E(a6)	| 024F16
@@ -20910,7 +22121,7 @@ loc_024F44:
 	tst.w	0xAC(a6)	| 024F44
 	bpl.b	loc_024F50	| 024F48
 loc_024F4A:
-	move.l	#loc_024FA0,(a6)	| 024F4A
+	move.l	#HorseSamurai_NextState69SetSpeed,(a6)	| 024F4A
 loc_024F50:
 	moveq	#0x3,d0	| 024F50
 	tst.w	0xAC(a6)	| 024F52
@@ -20921,28 +22132,30 @@ loc_024F5A:
 	move.w	0x5E(a6),d0	| 024F5C
 	add.l	d0,0x50(a6)	| 024F60
 	subq.w	#0x1,0xB2(a6)	| 024F64
-	bpl.w	loc_0250D4	| 024F68
+	bpl.w	HorseSamurai_FrameAndCollide	| 024F68
 loc_024F6C:
 	move.w	#0x4,0x5C(a6)	| 024F6C
-	move.l	#loc_024F78,(a6)	| 024F72
-loc_024F78:
+	move.l	#HorseSamurai_NextState70End,(a6)	| 024F72
+| HorseSamurai_NextState70End [I] sets its speed; ends the object; moves with its speed; after HorseSamurai_NextState70 (code read 2026-12-22)
+HorseSamurai_NextState70End:
 	move.l	0x5C(a6),d0	| 024F78
 	add.l	d0,0x50(a6)	| 024F7C
 	subi.l	#0x2000,0x5C(a6)	| 024F80
 	move.w	0x50(a6),d0	| 024F88
 	sub.w	(CAMERA_X-A5_BASE,a5),d0	| 024F8C
 	cmpi.w	#0xFF80,d0	| 024F90
-	bgt.w	loc_0250D4	| 024F94
+	bgt.w	HorseSamurai_FrameAndCollide	| 024F94
 	jsr	(Obj_DropScrollLock).w	| 024F98
 	jmp	(Task_Kill).w	| 024F9C
-loc_024FA0:
+| HorseSamurai_NextState69SetSpeed [I] sets its speed; sub-action $1; after HorseSamurai_NextState69 (code read 2026-12-22)
+HorseSamurai_NextState69SetSpeed:
 	movea.l	0x90(a6),a4	| 024FA0
 	move.b	0xE4(a4),d0	| 024FA4
 	andi.w	#0xF,d0	| 024FA8
 	move.b	0xE4(a6),d1	| 024FAC
 	andi.w	#0xF,d1	| 024FB0
 	cmp.w	d0,d1	| 024FB4
-	bgt.w	loc_025002	| 024FB6
+	bgt.w	HorseSamurai_NextState69SetSpeed2	| 024FB6
 	move.w	#0x1,0x74(a6)	| 024FBA
 	move.b	0xE4(a6),d0	| 024FC0
 	andi.w	#0xF,d0	| 024FC4
@@ -20953,16 +22166,18 @@ loc_024FA0:
 	move.b	d0,0xE4(a6)	| 024FD0
 	clr.b	0x79(a6)	| 024FD4
 	move.l	#0x8000,0x5C(a6)	| 024FD8
-	move.l	#loc_024FE6,(a6)	| 024FE0
-loc_024FE6:
+	move.l	#HorseSamurai_NextState69Wait,(a6)	| 024FE0
+| HorseSamurai_NextState69Wait [I] goes on with the saved routine; sets its speed; waits +$B2 frames; until its animation ends; moves with its speed; after HorseSamurai_NextState69SetSpeed (code read 2026-12-22)
+HorseSamurai_NextState69Wait:
 	move.l	0x5C(a6),d0	| 024FE6
 	add.l	d0,0x50(a6)	| 024FEA
 	subq.w	#0x1,0xB2(a6)	| 024FEE
 	tst.b	0x79(a6)	| 024FF2
-	bpl.w	loc_0250D4	| 024FF6
+	bpl.w	HorseSamurai_FrameAndCollide	| 024FF6
 	move.l	0xC(a6),(a6)	| 024FFA
-	bra.w	loc_0250D4	| 024FFE
-loc_025002:
+	bra.w	HorseSamurai_FrameAndCollide	| 024FFE
+| HorseSamurai_NextState69SetSpeed2 [I] sets its speed; sub-action $2; branched to from HorseSamurai_NextState69SetSpeed (code read 2026-12-22)
+HorseSamurai_NextState69SetSpeed2:
 	move.w	#0x2,0x74(a6)	| 025002
 	move.b	0xE4(a6),d0	| 025008
 	andi.w	#0xF,d0	| 02500C
@@ -20972,10 +22187,11 @@ loc_025002:
 	or.w	d1,d0	| 025016
 	move.b	d0,0xE4(a6)	| 025018
 	clr.b	0x79(a6)	| 02501C
-	move.l	#loc_024FE6,(a6)	| 025020
+	move.l	#HorseSamurai_NextState69Wait,(a6)	| 025020
 	move.l	#0xFFFF8000,0x5C(a6)	| 025026
-	bra.b	loc_024FE6	| 02502E
-sub_025030:
+	bra.b	HorseSamurai_NextState69Wait	| 02502E
+| HorseSamurai_NextState69Dispatch [I] jumps through a table by +$E4; called by HorseSamurai_NextState69 (code read 2026-12-22)
+HorseSamurai_NextState69Dispatch:
 	move.b	0xE4(a6),d0	| 025030
 	andi.w	#0xF,d0	| 025034
 	add.w	d0,d0	| 025038
@@ -20984,20 +22200,22 @@ sub_025030:
 	jmp	(a0)	| 025040
 | row [C]: longs (read in MAME by $02503C)
 tbl_025042:
-	dc.l	loc_025056
-	dc.l	loc_025056
-	dc.l	loc_025064
-	dc.l	loc_02509A
-	dc.l	loc_02509A
-loc_025056:
+	dc.l	HorseSamurai_PickP2
+	dc.l	HorseSamurai_PickP2
+	dc.l	HorseSamurai_PickNearest
+	dc.l	HorseSamurai_PickP1
+	dc.l	HorseSamurai_PickP1
+| HorseSamurai_PickP2 [I] target: player 2 when he plays, else player 1 (code read 2026-12-22)
+HorseSamurai_PickP2:
 	lea.l	(P2_OBJ-A5_BASE,a5),a4	| 025056
 	tst.b	(a4)	| 02505A
 	bmi.w	loc_0250A8	| 02505C
-	bra.w	loc_0250AE	| 025060
-loc_025064:
+	bra.w	HorseSamurai_TargetP2	| 025060
+| HorseSamurai_PickNearest [I] target: the nearer player (code read 2026-12-22)
+HorseSamurai_PickNearest:
 	lea.l	(P1_OBJ-A5_BASE,a5),a4	| 025064
 	tst.b	(a4)	| 025068
-	bmi.b	loc_025056	| 02506A
+	bmi.b	HorseSamurai_PickP2	| 02506A
 	move.w	0x50(a4),d0	| 02506C
 	sub.w	0x50(a6),d0	| 025070
 	move.w	d0,d1	| 025074
@@ -21006,7 +22224,7 @@ loc_025064:
 loc_02507A:
 	lea.l	(P2_OBJ-A5_BASE,a5),a4	| 02507A
 	tst.b	(a4)	| 02507E
-	bmi.b	loc_02509A	| 025080
+	bmi.b	HorseSamurai_PickP1	| 025080
 	move.w	0x50(a4),d2	| 025082
 	sub.w	0x50(a6),d2	| 025086
 	move.w	d2,d3	| 02508A
@@ -21014,21 +22232,24 @@ loc_02507A:
 	neg.w	d3	| 02508E
 loc_025090:
 	cmp.w	d1,d3	| 025090
-	bls.w	loc_0250AE	| 025092
-	bra.w	loc_0250B4	| 025096
-loc_02509A:
+	bls.w	HorseSamurai_TargetP2	| 025092
+	bra.w	HorseSamurai_TargetP1	| 025096
+| HorseSamurai_PickP1 [I] target: player 1 when he plays, else player 2 (code read 2026-12-22)
+HorseSamurai_PickP1:
 	lea.l	(P1_OBJ-A5_BASE,a5),a4	| 02509A
 	tst.b	(a4)	| 02509E
 	bmi.w	loc_0250A8	| 0250A0
-	bra.w	loc_0250B4	| 0250A4
+	bra.w	HorseSamurai_TargetP1	| 0250A4
 loc_0250A8:
 	moveq	#-0x1,d0	| 0250A8
 	moveq	#-0x1,d1	| 0250AA
 	rts	| 0250AC
-loc_0250AE:
+| HorseSamurai_TargetP2 [I] takes player 2 as the target (code read 2026-12-22)
+HorseSamurai_TargetP2:
 	lea.l	(P2_OBJ-A5_BASE,a5),a4	| 0250AE
 	bra.b	loc_0250B8	| 0250B2
-loc_0250B4:
+| HorseSamurai_TargetP1 [I] takes player 1 as the target, stores the distance (code read 2026-12-22)
+HorseSamurai_TargetP1:
 	lea.l	(P1_OBJ-A5_BASE,a5),a4	| 0250B4
 loc_0250B8:
 	move.w	0x50(a4),d0	| 0250B8
@@ -21041,7 +22262,8 @@ loc_0250C6:
 	move.w	d0,0xAC(a6)	| 0250CA
 	move.w	d1,0xAE(a6)	| 0250CE
 	rts	| 0250D2
-loc_0250D4:
+| HorseSamurai_FrameAndCollide [I] frame end: animation, size, place on screen, collision lists A and B, draw list (code read 2026-12-22)
+HorseSamurai_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 0250D4
 	jsr	(Obj_SetShrink).w	| 0250D8
 	jsr	(Anim_FrameOfAction).w	| 0250DC
@@ -21050,30 +22272,33 @@ loc_0250D4:
 	move.w	0x54(a6),0xA(a6)	| 0250E8
 	jsr	(Collide_AddToListB).w	| 0250EE
 	jsr	(Collide_AddToListA).w	| 0250F2
-	bsr.w	sub_0253CA	| 0250F6
+	bsr.w	HorseSamurai_StepSound	| 0250F6
 	jmp	(DrawList_Add).w	| 0250FA
-loc_0250FE:
+| HorseSamurai_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+HorseSamurai_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 0250FE
 	jsr	(Obj_SetShrink).w	| 025102
 	jsr	(Anim_FrameOfAction).w	| 025106
 	move.l	a0,0x3C(a6)	| 02510A
 	jsr	(Obj_UpdateScreenPos).w	| 02510E
 	move.w	0x54(a6),0xA(a6)	| 025112
-	bsr.w	sub_0253CA	| 025118
+	bsr.w	HorseSamurai_StepSound	| 025118
 	jmp	(DrawList_Add).w	| 02511C
-sub_025120:
+| HorseSamurai_Spawn68Move [I] moves; called by HorseSamurai_Spawn68 (code read 2026-12-22)
+HorseSamurai_Spawn68Move:
 	move.w	0x54(a6),d0	| 025120
 	clr.w	0x54(a6)	| 025124
 	andi.w	#0x3,d0	| 025128
 	add.w	d0,d0	| 02512C
-	lea.l	(dat_025148,pc),a0	| 02512E
+	lea.l	(HorseSamurai_Spawn68Values,pc),a0	| 02512E
 	move.b	(a0,d0.w),0xE4(a6)	| 025132
 	move.b	0x1(a0,d0.w),0x55(a6)	| 025138
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 02513E
 	add.w	d0,0x54(a6)	| 025142
 	rts	| 025146
+| HorseSamurai_Spawn68Values [I] values read by HorseSamurai_Spawn68Move (code read 2026-12-22)
 | row [C]: bytes (read at $02512E)
-dat_025148:
+HorseSamurai_Spawn68Values:
 	dc.b	0x00,0xC2,0x02,0xCC,0x04,0xD6,0x00,0xC2
 | HorseSamurai_OnHit [C] hit routine (+$EA) of the code $21 riders (ran in MAME: forced hits 2026-12-22)
 HorseSamurai_OnHit:
@@ -21097,10 +22322,11 @@ HorseSamurai_HitKnockBack:
 	move.w	#0x19,0xB0(a6)	| 025188
 	clr.l	0x64(a6)	| 02518E
 	move.b	0x20(a6),0x21(a6)	| 025192
-	move.l	#loc_0251A6,(a6)	| 025198
+	move.l	#HorseSamurai_HitKnockBackWait,(a6)	| 025198
 	subq.w	#0x1,0x86(a6)	| 02519E
 	bmi.w	HorseSamurai_Die	| 0251A2
-loc_0251A6:
+| HorseSamurai_HitKnockBackWait [I] sets its speed; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after HorseSamurai_HitKnockBack (code read 2026-12-22)
+HorseSamurai_HitKnockBackWait:
 	move.l	#0xFFFF8000,d0	| 0251A6
 	btst.b	#0x0,0x22(a6)	| 0251AC
 	beq.b	loc_0251BA	| 0251B2
@@ -21115,7 +22341,7 @@ loc_0251BA:
 loc_0251CC:
 	move.b	d0,0x20(a6)	| 0251CC
 	subq.w	#0x1,0xB0(a6)	| 0251D0
-	bne.w	loc_0250FE	| 0251D4
+	bne.w	HorseSamurai_FrameNoCollide	| 0251D4
 	move.b	0x21(a6),0x20(a6)	| 0251D8
 	tst.w	0x86(a6)	| 0251DE
 	beq.w	HorseSamurai_Die	| 0251E2
@@ -21129,7 +22355,7 @@ HorseSamurai_UnusedHitFlash:
 loc_0251F8:
 	move.b	d0,0x20(a6)	| 0251F8
 	eori.w	#0x1,0xB0(a6)	| 0251FC
-	bra.w	loc_0250FE	| 025202
+	bra.w	HorseSamurai_FrameNoCollide	| 025202
 | HorseSamurai_HitRecover [C] end of the knock-back: back to sub-action 0 and its next state (ran in MAME: forced hits 2026-12-22)
 HorseSamurai_HitRecover:
 	move.w	#0x0,0x74(a6)	| 025206
@@ -21138,7 +22364,7 @@ HorseSamurai_HitRecover:
 	clr.b	0xE8(a6)	| 02521A
 	clr.b	0x79(a6)	| 02521E
 	move.l	0xC(a6),(a6)	| 025222
-	bra.w	loc_0250FE	| 025226
+	bra.w	HorseSamurai_FrameNoCollide	| 025226
 | HorseSamurai_IgnoreHit [C] hit without damage (+$E8 bit 7 clear): clears it and goes on (ran in MAME: forced hits 2026-12-22)
 HorseSamurai_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 02522A
@@ -21148,14 +22374,15 @@ HorseSamurai_IgnoreHit:
 	jmp	(a0)	| 02523C
 | HorseSamurai_HitNoDamage [C] Obj_PackStatus zero: no hit taken off, slides back while +$7A counts down (ran in MAME: forced hits 2026-12-22)
 HorseSamurai_HitNoDamage:
-	move.l	#loc_025252,(a6)	| 02523E
+	move.l	#HorseSamurai_HitNoDamageMove,(a6)	| 02523E
 	clr.b	0x71(a6)	| 025244
 	jsr	(Anim_SetAction).w	| 025248
 	move.b	#0xA,0x7A(a6)	| 02524C
-loc_025252:
+| HorseSamurai_HitNoDamageMove [I] waits until its own hit pause is over; goes on with the saved routine; moves; sets or uses its hit routine; after HorseSamurai_HitNoDamage (code read 2026-12-22)
+HorseSamurai_HitNoDamageMove:
 	subi.l	#0xC000,0x50(a6)	| 025252
 	tst.b	0x7A(a6)	| 02525A
-	bne.w	loc_0250FE	| 02525E
+	bne.w	HorseSamurai_FrameNoCollide	| 02525E
 	clr.b	0xE8(a6)	| 025262
 	move.b	#0x80,0x79(a6)	| 025266
 	move.l	0xEA(a6),(a6)	| 02526C
@@ -21176,46 +22403,51 @@ HorseSamurai_DieFall:
 	bne.w	HorseSamurai_DieFallB	| 02529E
 	move.w	#0x6,0x5C(a6)	| 0252A2
 	move.l	#0x4000,0x60(a6)	| 0252A8
-	move.l	#loc_0252B6,(a6)	| 0252B0
-loc_0252B6:
+	move.l	#HorseSamurai_DieFallSpawn,(a6)	| 0252B0
+| HorseSamurai_DieFallSpawn [I] spawns an object; acts on a given animation frame; after HorseSamurai_DieFall (code read 2026-12-22)
+HorseSamurai_DieFallSpawn:
 	btst.b	#0x3,0x79(a6)	| 0252B6
-	beq.b	loc_0252D4	| 0252BC
+	beq.b	HorseSamurai_DieFallEnd	| 0252BC
 	move.w	#0x3000,d0	| 0252BE
-	lea.l	(loc_02533E,pc),a0	| 0252C2
+	lea.l	(HorseSamurai_DieFallSetSpeed,pc),a0	| 0252C2
 	jsr	(Task_Spawn).w	| 0252C6
 	move.l	a6,0x94(a1)	| 0252CA
-	move.l	#loc_0252D4,(a6)	| 0252CE
-loc_0252D4:
+	move.l	#HorseSamurai_DieFallEnd,(a6)	| 0252CE
+| HorseSamurai_DieFallEnd [I] sets its speed; ends the object; moves with its speed; after HorseSamurai_DieFallSpawn (code read 2026-12-22)
+HorseSamurai_DieFallEnd:
 	move.l	0x5C(a6),d0	| 0252D4
 	add.l	d0,0x50(a6)	| 0252D8
 	sub.l	0x60(a6),d0	| 0252DC
 	move.l	d0,0x5C(a6)	| 0252E0
 	cmpi.w	#0xFF80,0x50(a6)	| 0252E4
-	bgt.w	loc_0250FE	| 0252EA
+	bgt.w	HorseSamurai_FrameNoCollide	| 0252EA
 	jsr	(Obj_ReleaseScrollLock).w	| 0252EE
 	jmp	(Task_Kill).w	| 0252F2
 | HorseSamurai_DieFallB [I] death with +$22 bit 0 set: same fall at half the speed (code read)
 HorseSamurai_DieFallB:
-	move.l	#loc_025306,(a6)	| 0252F6
+	move.l	#HorseSamurai_DieFallBSpawn,(a6)	| 0252F6
 	move.l	0x5C(a6),d0	| 0252FC
 	asr.l	#0x1,d0	| 025300
 	move.l	d0,0x5C(a6)	| 025302
-loc_025306:
+| HorseSamurai_DieFallBSpawn [I] spawns an object; acts on a given animation frame; after HorseSamurai_DieFallB (code read 2026-12-22)
+HorseSamurai_DieFallBSpawn:
 	btst.b	#0x3,0x79(a6)	| 025306
-	beq.b	loc_025324	| 02530C
+	beq.b	HorseSamurai_DieFallBEnd	| 02530C
 	move.w	#0x3000,d0	| 02530E
-	lea.l	(loc_02533E,pc),a0	| 025312
+	lea.l	(HorseSamurai_DieFallSetSpeed,pc),a0	| 025312
 	jsr	(Task_Spawn).w	| 025316
 	move.l	a6,0x94(a1)	| 02531A
-	move.l	#loc_025324,(a6)	| 02531E
-loc_025324:
+	move.l	#HorseSamurai_DieFallBEnd,(a6)	| 02531E
+| HorseSamurai_DieFallBEnd [I] sets its speed; ends the object; moves with its speed; after HorseSamurai_DieFallBSpawn (code read 2026-12-22)
+HorseSamurai_DieFallBEnd:
 	move.l	0x5C(a6),d0	| 025324
 	add.l	d0,0x50(a6)	| 025328
 	cmpi.w	#0xFF80,0x50(a6)	| 02532C
-	bgt.w	loc_0250FE	| 025332
+	bgt.w	HorseSamurai_FrameNoCollide	| 025332
 	jsr	(Obj_ReleaseScrollLock).w	| 025336
 	jmp	(Task_Kill).w	| 02533A
-loc_02533E:
+| HorseSamurai_DieFallSetSpeed [I] sets its speed; sub-action $7; after HorseSamurai_DieFallSpawn (code read 2026-12-22)
+HorseSamurai_DieFallSetSpeed:
 	move.l	#Obj_Draw,0x38(a6)	| 02533E
 	move.w	#0x21,0x72(a6)	| 025346
 	move.w	#0x7,0x74(a6)	| 02534C
@@ -21227,8 +22459,9 @@ loc_02533E:
 	move.w	#0x2,0x64(a6)	| 02536E
 	move.l	#0x3200,0x6A(a6)	| 025374
 	move.l	#0xFFFD8000,0x5C(a6)	| 02537C
-	move.l	#loc_02538A,(a6)	| 025384
-loc_02538A:
+	move.l	#HorseSamurai_DieFallFall,(a6)	| 025384
+| HorseSamurai_DieFallFall [I] moves up and down with gravity; sets its speed; ends the object; moves with its speed; after HorseSamurai_DieFallSetSpeed (code read 2026-12-22)
+HorseSamurai_DieFallFall:
 	move.l	0x5C(a6),d0	| 02538A
 	add.l	d0,0x50(a6)	| 02538E
 	jsr	(Obj_ApplyGravity).w	| 025392
@@ -21247,7 +22480,8 @@ loc_0253AC:
 	jsr	(Obj_UpdateScreenPos).w	| 0253BC
 	move.w	0x54(a6),0xA(a6)	| 0253C0
 	jmp	(DrawList_Add).w	| 0253C6
-sub_0253CA:
+| HorseSamurai_StepSound [I] sound $54 every 93 frames (77 at 50 Hz) (code read 2026-12-22)
+HorseSamurai_StepSound:
 	subq.w	#0x1,0xB4(a6)	| 0253CA
 	bmi.b	loc_0253D2	| 0253CE
 	rts	| 0253D0
@@ -21310,7 +22544,7 @@ Kitsune_Intro:
 Kitsune_IntroTitle:
 	subq.w	#0x1,0xB0(a6)	| 0254BE
 	bne.w	Kitsune_Draw	| 0254C2
-	bsr.w	sub_025660	| 0254C6
+	bsr.w	Kitsune_IntroTitleClearText	| 0254C6
 	moveq	#0x18,d0	| 0254CA
 	jsr	(Fix_DrawRegionBlock).w	| 0254CC
 	moveq	#0x19,d0	| 0254D0
@@ -21335,7 +22569,7 @@ Kitsune_Rise:
 loc_025518:
 	cmpi.w	#0x44,0x24(a6)	| 025518
 	bls.w	Kitsune_Draw	| 02551E
-	bsr.w	sub_025660	| 025522
+	bsr.w	Kitsune_IntroTitleClearText	| 025522
 	moveq	#0x1A,d0	| 025526
 	jsr	(Fix_DrawRegionBlock).w	| 025528
 	move.w	#0x97,d0	| 02552C
@@ -21350,7 +22584,7 @@ Kitsune_IntroEnd:
 	subq.w	#0x1,0xB0(a6)	| 02554C
 	bne.w	Kitsune_Ride	| 025550
 	move.w	#0x1,0xBC(a6)	| 025554
-	bsr.w	sub_025660	| 02555A
+	bsr.w	Kitsune_IntroTitleClearText	| 02555A
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 02555E
 	move.w	#0x2A,d0	| 025562
 	jsr	(Sound_Queue).w	| 025566
@@ -21374,7 +22608,7 @@ Kitsune_Dismount:
 	subq.w	#0x1,0xB0(a6)	| 0255A2
 	bne.b	loc_0255B6	| 0255A6
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 0255A8
-	bsr.w	sub_025660	| 0255AC
+	bsr.w	Kitsune_IntroTitleClearText	| 0255AC
 	move.l	#Kitsune_Drop,(a6)	| 0255B0
 loc_0255B6:
 	move.w	#0x3,0x74(a6)	| 0255B6
@@ -21392,8 +22626,9 @@ loc_0255D8:
 Kitsune_Drop:
 	move.w	#0xD,0x74(a6)	| 0255E8
 	move.l	#0x5000,0x6A(a6)	| 0255EE
-	move.l	#loc_0255FC,(a6)	| 0255F6
-loc_0255FC:
+	move.l	#Kitsune_DropFall,(a6)	| 0255F6
+| Kitsune_DropFall [I] moves up and down with gravity; goes on with Kitsune_Draw; sub-action $4; after Kitsune_Drop (code read 2026-12-22)
+Kitsune_DropFall:
 	jsr	(Obj_ApplyGravity).w	| 0255FC
 	bne.w	Kitsune_Draw	| 025600
 	move.l	#Kitsune_Think,(a6)	| 025604
@@ -21421,7 +22656,8 @@ Kitsune_Draw:
 	move.w	0x54(a6),0xA(a6)	| 025652
 	bsr.w	Kitsune_FlySound	| 025658
 	jmp	(DrawList_Add).w	| 02565C
-sub_025660:
+| Kitsune_IntroTitleClearText [I] goes on with Fix_FillRect; clears a fix text; called by Kitsune_IntroTitle (code read 2026-12-22)
+Kitsune_IntroTitleClearText:
 	move.w	#0x7016,d2	| 025660
 	moveq	#0x27,d0	| 025664
 	moveq	#0x4,d1	| 025666
@@ -21504,10 +22740,11 @@ Kitsune_MoveTable2:
 Kitsune_Melee:
 	jsr	(Obj_AimAtP1).w	| 02575E
 	move.l	a4,0x90(a6)	| 025762
-	move.l	#loc_025778,0xC(a6)	| 025766
+	move.l	#Kitsune_MeleeChain,0xC(a6)	| 025766
 	move.w	#0x5,0x74(a6)	| 02576E
 	bra.w	Kitsune_GetInDepth	| 025774
-loc_025778:
+| Kitsune_MeleeChain [I] goes on with Kitsune_SlashLow, Kitsune_Think; after Kitsune_Melee (code read 2026-12-22)
+Kitsune_MeleeChain:
 	move.l	#Kitsune_Think,0xC(a6)	| 025778
 	cmpi.w	#0x78,0xAE(a6)	| 025780
 	bgt.w	Kitsune_Swing	| 025786
@@ -21518,49 +22755,55 @@ loc_025778:
 Kitsune_DashSwing:
 	jsr	(Obj_AimAtP1).w	| 025798
 	move.l	a4,0x90(a6)	| 02579C
-	move.l	#loc_0257B2,0xC(a6)	| 0257A0
+	move.l	#Kitsune_DashSwingChain,0xC(a6)	| 0257A0
 	move.w	#0x5,0x74(a6)	| 0257A8
 	bra.w	Kitsune_GetInDepth	| 0257AE
-loc_0257B2:
+| Kitsune_DashSwingChain [I] goes on with Kitsune_Dash, Kitsune_Think; after Kitsune_DashSwing (code read 2026-12-22)
+Kitsune_DashSwingChain:
 	move.l	#Kitsune_Think,0xC(a6)	| 0257B2
 	cmpi.w	#0x5A,0xAE(a6)	| 0257BA
 	bls.w	Kitsune_Spin	| 0257C0
 	cmpi.w	#0x64,0xAE(a6)	| 0257C4
-	bls.b	loc_0257D8	| 0257CA
-	move.l	#loc_0257D8,0xC(a6)	| 0257CC
+	bls.b	Kitsune_DashSwingChain2	| 0257CA
+	move.l	#Kitsune_DashSwingChain2,0xC(a6)	| 0257CC
 	bra.w	Kitsune_Dash	| 0257D4
-loc_0257D8:
+| Kitsune_DashSwingChain2 [I] goes on with Kitsune_Swing, Kitsune_Think; after Kitsune_DashSwingChain (code read 2026-12-22)
+Kitsune_DashSwingChain2:
 	move.l	#Kitsune_Think,0xC(a6)	| 0257D8
 	bra.w	Kitsune_Swing	| 0257E0
 | Kitsune_HopSlash [C] Kitsune: closes in; within $5A px Kitsune_SlashHigh, past $64 Kitsune_Hop then Kitsune_SlashLow. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 Kitsune_HopSlash:
 	jsr	(Obj_AimAtP1).w	| 0257E4
 	move.l	a4,0x90(a6)	| 0257E8
-	move.l	#loc_0257FE,0xC(a6)	| 0257EC
+	move.l	#Kitsune_HopSlashChain,0xC(a6)	| 0257EC
 	move.w	#0x5,0x74(a6)	| 0257F4
 	bra.w	Kitsune_GetInDepth	| 0257FA
-loc_0257FE:
+| Kitsune_HopSlashChain [I] goes on with Kitsune_Hop, Kitsune_Think; after Kitsune_HopSlash (code read 2026-12-22)
+Kitsune_HopSlashChain:
 	move.l	#Kitsune_Think,0xC(a6)	| 0257FE
 	cmpi.w	#0x5A,0xAE(a6)	| 025806
 	bls.w	Kitsune_SlashHigh	| 02580C
 	cmpi.w	#0x64,0xAE(a6)	| 025810
-	bls.b	loc_025824	| 025816
-	move.l	#loc_025824,0xC(a6)	| 025818
+	bls.b	Kitsune_HopSlashChain2	| 025816
+	move.l	#Kitsune_HopSlashChain2,0xC(a6)	| 025818
 	bra.w	Kitsune_Hop	| 025820
-loc_025824:
+| Kitsune_HopSlashChain2 [I] goes on with Kitsune_SlashLow, Kitsune_Think; after Kitsune_HopSlashChain (code read 2026-12-22)
+Kitsune_HopSlashChain2:
 	move.l	#Kitsune_Think,0xC(a6)	| 025824
 	bra.w	Kitsune_SlashLow	| 02582C
 | Kitsune_SpinDash [C] Kitsune: Kitsune_Spin, closes in, then Kitsune_Dash. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $0C at $025708.
 Kitsune_SpinDash:
 	jsr	(Obj_AimAtP1).w	| 025830
 	move.l	a4,0x90(a6)	| 025834
-	move.l	#loc_025844,0xC(a6)	| 025838
+	move.l	#Kitsune_SpinDashChain,0xC(a6)	| 025838
 	bra.w	Kitsune_Spin	| 025840
-loc_025844:
-	move.l	#loc_025856,0xC(a6)	| 025844
+| Kitsune_SpinDashChain [I] goes on with Kitsune_GetInDepth; sub-action $5; after Kitsune_SpinDash (code read 2026-12-22)
+Kitsune_SpinDashChain:
+	move.l	#Kitsune_SpinDashChain2,0xC(a6)	| 025844
 	move.w	#0x5,0x74(a6)	| 02584C
 	bra.w	Kitsune_GetInDepth	| 025852
-loc_025856:
+| Kitsune_SpinDashChain2 [I] goes on with Kitsune_Dash, Kitsune_Think; after Kitsune_SpinDashChain (code read 2026-12-22)
+Kitsune_SpinDashChain2:
 	move.l	#Kitsune_Think,0xC(a6)	| 025856
 	bra.w	Kitsune_Dash	| 02585E
 | Kitsune_GlideSlash [C] Kitsune: within $64 px Kitsune_SlashHigh, else Kitsune_Glide then Kitsune_SlashHigh. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = 0 or $10 at $025708 (entry of Kitsune_MoveTable2).
@@ -21570,12 +22813,14 @@ Kitsune_GlideSlash:
 	move.l	#Kitsune_Think,0xC(a6)	| 02586A
 	cmpi.w	#0x64,0xAE(a6)	| 025872
 	bls.w	Kitsune_SlashHigh	| 025878
-	move.l	#loc_025888,0xC(a6)	| 02587C
+	move.l	#Kitsune_GlideSlashChain,0xC(a6)	| 02587C
 	bra.w	Kitsune_Glide	| 025884
-loc_025888:
-	move.l	#loc_025894,0xC(a6)	| 025888
+| Kitsune_GlideSlashChain [I] goes on with Kitsune_GetInDepth; after Kitsune_GlideSlash (code read 2026-12-22)
+Kitsune_GlideSlashChain:
+	move.l	#Kitsune_GlideSlashChain2,0xC(a6)	| 025888
 	bra.w	Kitsune_GetInDepth	| 025890
-loc_025894:
+| Kitsune_GlideSlashChain2 [I] goes on with Kitsune_SlashHigh, Kitsune_Think; after Kitsune_GlideSlashChain (code read 2026-12-22)
+Kitsune_GlideSlashChain2:
 	move.l	#Kitsune_Think,0xC(a6)	| 025894
 	bra.w	Kitsune_SlashHigh	| 02589C
 | Kitsune_OrbitMove [C] Kitsune: Kitsune_Orbit. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): d0 = $14 at $025708.
@@ -21612,8 +22857,9 @@ Kitsune_Swing:
 	move.w	#0x7,0x74(a6)	| 0258FE
 	clr.b	0x79(a6)	| 025904
 	clr.b	0x70(a6)	| 025908
-	move.l	#loc_025912,(a6)	| 02590C
-loc_025912:
+	move.l	#Kitsune_SwingAim,(a6)	| 02590C
+| Kitsune_SwingAim [I] aims at a player; spawns Kitsune_Wave; acts on a given animation frame; after Kitsune_Swing (code read 2026-12-22)
+Kitsune_SwingAim:
 	jsr	(Obj_FaceTarget).w	| 025912
 	btst.b	#0x3,0x79(a6)	| 025916
 	beq.w	Kitsune_DrawHit	| 02591C
@@ -21621,8 +22867,9 @@ loc_025912:
 	lea.l	(Kitsune_Wave,pc),a0	| 025924
 	jsr	(Task_Spawn).w	| 025928
 	move.l	a6,0x94(a1)	| 02592C
-	move.l	#loc_025936,(a6)	| 025930
-loc_025936:
+	move.l	#Kitsune_SwingAnim,(a6)	| 025930
+| Kitsune_SwingAnim [I] goes on with the saved routine; until its animation ends; after Kitsune_SwingAim (code read 2026-12-22)
+Kitsune_SwingAnim:
 	tst.b	0x79(a6)	| 025936
 	bpl.w	Kitsune_DrawHit	| 02593A
 	move.l	0xC(a6),(a6)	| 02593E
@@ -21634,8 +22881,9 @@ Kitsune_Spin:
 	move.b	0xF0(a4),0xBC(a6)	| 02594A
 	move.w	#0x9,0x74(a6)	| 025950
 	clr.b	0x79(a6)	| 025956
-	move.l	#loc_025960,(a6)	| 02595A
-loc_025960:
+	move.l	#Kitsune_SpinAnim,(a6)	| 02595A
+| Kitsune_SpinAnim [I] aims at a player; until its animation ends; after Kitsune_Spin (code read 2026-12-22)
+Kitsune_SpinAnim:
 	jsr	(Obj_FaceTarget).w	| 025960
 	tst.b	0x79(a6)	| 025964
 	bpl.w	Kitsune_DrawHit	| 025968
@@ -21647,8 +22895,9 @@ Kitsune_Guard:
 	jsr	(Rand_Byte).w	| 02597C
 	andi.w	#0x3F,d0	| 025980
 	add.w	d0,0xB0(a6)	| 025984
-	move.l	#loc_02598E,(a6)	| 025988
-loc_02598E:
+	move.l	#Kitsune_GuardWait,(a6)	| 025988
+| Kitsune_GuardWait [I] tests where it is on the screen; aims at a player; waits +$B0 frames; until its animation ends; after Kitsune_Guard (code read 2026-12-22)
+Kitsune_GuardWait:
 	jsr	(Obj_FaceTarget).w	| 02598E
 	movea.l	0x90(a6),a4	| 025992
 	cmpi.b	#0xFF,0xF0(a4)	| 025996
@@ -21668,8 +22917,9 @@ loc_0259B2:
 Kitsune_GuardEnd:
 	move.w	#0xB,0x74(a6)	| 0259C0
 	clr.b	0x79(a6)	| 0259C6
-	move.l	#loc_0259D0,(a6)	| 0259CA
-loc_0259D0:
+	move.l	#Kitsune_GuardEndAnim,(a6)	| 0259CA
+| Kitsune_GuardEndAnim [I] random choice; until its animation ends; after Kitsune_GuardEnd (code read 2026-12-22)
+Kitsune_GuardEndAnim:
 	jsr	(Rand_Byte).w	| 0259D0
 	andi.w	#0x7,d0	| 0259D4
 	bne.b	loc_0259F6	| 0259D8
@@ -21692,8 +22942,9 @@ Kitsune_Dash:
 	jsr	(Obj_FaceTarget).w	| 025A06
 	move.w	#0xC,0x74(a6)	| 025A0A
 	clr.b	0x79(a6)	| 025A10
-	move.l	#loc_025A1A,(a6)	| 025A14
-loc_025A1A:
+	move.l	#Kitsune_DashAnim,(a6)	| 025A14
+| Kitsune_DashAnim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $D; after Kitsune_Dash (code read 2026-12-22)
+Kitsune_DashAnim:
 	tst.b	0x79(a6)	| 025A1A
 	bpl.w	Kitsune_DrawHit	| 025A1E
 	move.w	#0xD,0x74(a6)	| 025A22
@@ -21706,14 +22957,16 @@ loc_025A1A:
 	jsr	(Obj_SpeedVector).w	| 025A48
 	move.l	d0,0x5C(a6)	| 025A4C
 	move.w	#0xA,0xB0(a6)	| 025A50
-	move.l	#loc_025A5C,(a6)	| 025A56
-loc_025A5C:
+	move.l	#Kitsune_DashWait,(a6)	| 025A56
+| Kitsune_DashWait [I] sets its speed; waits +$B0 frames; moves with its speed; after Kitsune_DashAnim (code read 2026-12-22)
+Kitsune_DashWait:
 	move.l	0x5C(a6),d0	| 025A5C
 	add.l	d0,0x50(a6)	| 025A60
 	subq.w	#0x1,0xB0(a6)	| 025A64
 	bpl.b	loc_025A90	| 025A68
-	move.l	#loc_025A70,(a6)	| 025A6A
-loc_025A70:
+	move.l	#Kitsune_DashMove,(a6)	| 025A6A
+| Kitsune_DashMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Kitsune_DashWait (code read 2026-12-22)
+Kitsune_DashMove:
 	move.l	0x5C(a6),d0	| 025A70
 	add.l	d0,0x50(a6)	| 025A74
 	movea.l	0x90(a6),a4	| 025A78
@@ -21738,14 +22991,16 @@ Kitsune_Hop:
 	jsr	(Obj_FaceTarget).w	| 025AAE
 	move.w	#0xC,0x74(a6)	| 025AB2
 	clr.b	0x79(a6)	| 025AB8
-	move.l	#loc_025AC2,(a6)	| 025ABC
-loc_025AC2:
+	move.l	#Kitsune_HopAnim,(a6)	| 025ABC
+| Kitsune_HopAnim [I] sets its speed; until its animation ends; sub-action $D; after Kitsune_Hop (code read 2026-12-22)
+Kitsune_HopAnim:
 	tst.b	0x79(a6)	| 025AC2
 	bpl.w	Kitsune_DrawHit	| 025AC6
 	move.w	#0xD,0x74(a6)	| 025ACA
 	move.l	#0x68000,0x80(a6)	| 025AD0
-	move.l	#loc_025ADE,(a6)	| 025AD8
-loc_025ADE:
+	move.l	#Kitsune_HopLaunch,(a6)	| 025AD8
+| Kitsune_HopLaunch [I] sets its speed; aims at a player; sets its speed toward the target; moves; after Kitsune_HopAnim (code read 2026-12-22)
+Kitsune_HopLaunch:
 	addq.w	#0x1,0x24(a6)	| 025ADE
 	cmpi.w	#0x20,0x24(a6)	| 025AE2
 	bls.w	loc_025B2C	| 025AE8
@@ -21763,8 +23018,9 @@ loc_025ADE:
 loc_025B16:
 	cmpi.w	#0x5A,d0	| 025B16
 	bhi.b	loc_025B2C	| 025B1A
-	move.l	#loc_025B22,(a6)	| 025B1C
-loc_025B22:
+	move.l	#Kitsune_HopChain,(a6)	| 025B1C
+| Kitsune_HopChain [I] goes on with Kitsune_DrawHit, Kitsune_Resume; after Kitsune_HopLaunch (code read 2026-12-22)
+Kitsune_HopChain:
 	subq.w	#0x1,0x24(a6)	| 025B22
 	bpl.b	loc_025B2C	| 025B26
 	bra.w	Kitsune_Resume	| 025B28
@@ -21776,14 +23032,16 @@ Kitsune_Glide:
 	jsr	(Obj_FaceTarget).w	| 025B34
 	move.w	#0xC,0x74(a6)	| 025B38
 	clr.b	0x79(a6)	| 025B3E
-	move.l	#loc_025B48,(a6)	| 025B42
-loc_025B48:
+	move.l	#Kitsune_GlideAnim,(a6)	| 025B42
+| Kitsune_GlideAnim [I] sets its speed; until its animation ends; sub-action $D; after Kitsune_Glide (code read 2026-12-22)
+Kitsune_GlideAnim:
 	tst.b	0x79(a6)	| 025B48
 	bpl.w	Kitsune_DrawHit	| 025B4C
 	move.w	#0xD,0x74(a6)	| 025B50
 	move.l	#0x68000,0x80(a6)	| 025B56
-	move.l	#loc_025B64,(a6)	| 025B5E
-loc_025B64:
+	move.l	#Kitsune_GlideLaunch,(a6)	| 025B5E
+| Kitsune_GlideLaunch [I] sets its speed; aims at a player; sets its speed toward the target; moves; after Kitsune_GlideAnim (code read 2026-12-22)
+Kitsune_GlideLaunch:
 	jsr	(Obj_AimAtP1).w	| 025B64
 	move.l	a4,0x90(a6)	| 025B68
 	move.w	0xAC(a6),0x84(a6)	| 025B6C
@@ -21804,8 +23062,9 @@ Kitsune_Orbit:
 	jsr	(Obj_FaceTarget).w	| 025B9A
 	move.w	#0xC,0x74(a6)	| 025B9E
 	clr.b	0x79(a6)	| 025BA4
-	move.l	#loc_025BAE,(a6)	| 025BA8
-loc_025BAE:
+	move.l	#Kitsune_OrbitAnim,(a6)	| 025BA8
+| Kitsune_OrbitAnim [I] sets its speed; until its animation ends; sub-action $D; after Kitsune_Orbit (code read 2026-12-22)
+Kitsune_OrbitAnim:
 	tst.b	0x79(a6)	| 025BAE
 	bpl.w	Kitsune_DrawHit	| 025BB2
 	move.w	#0xD,0x74(a6)	| 025BB6
@@ -21815,15 +23074,17 @@ loc_025BAE:
 	move.l	0x54(a6),0x60(a6)	| 025BCA
 	move.l	#0xC000,0x64(a6)	| 025BD0
 	move.w	#0xB4,0xB0(a6)	| 025BD8
-	move.l	#loc_025BE4,(a6)	| 025BDE
-loc_025BE4:
+	move.l	#Kitsune_OrbitMove2,(a6)	| 025BDE
+| Kitsune_OrbitMove2 [I] tests where it is on the screen; moves; after Kitsune_OrbitAnim (code read 2026-12-22)
+Kitsune_OrbitMove2:
 	jsr	(Obj_ScreenColumn).w	| 025BE4
 	sub.w	d0,0x50(a6)	| 025BE8
 	addq.w	#0x3,0x24(a6)	| 025BEC
 	cmpi.w	#0x28,0x24(a6)	| 025BF0
-	bls.b	loc_025BFE	| 025BF6
-	move.l	#loc_025BFE,(a6)	| 025BF8
-loc_025BFE:
+	bls.b	Kitsune_OrbitWait	| 025BF6
+	move.l	#Kitsune_OrbitWait,(a6)	| 025BF8
+| Kitsune_OrbitWait [I] sets its speed; tests where it is on the screen; sets its speed toward the target; waits +$B0 frames; after Kitsune_OrbitMove2 (code read 2026-12-22)
+Kitsune_OrbitWait:
 	move.l	0x64(a6),d0	| 025BFE
 	add.l	d0,0x80(a6)	| 025C02
 	addq.b	#0x4,0x85(a6)	| 025C06
@@ -21839,8 +23100,9 @@ loc_025BFE:
 	subq.w	#0x1,0xB0(a6)	| 025C2C
 	bpl.w	loc_025C82	| 025C30
 	move.w	#0xB4,0xB0(a6)	| 025C34
-	move.l	#loc_025C40,(a6)	| 025C3A
-loc_025C40:
+	move.l	#Kitsune_OrbitWait2,(a6)	| 025C3A
+| Kitsune_OrbitWait2 [I] sets its speed; sets its speed toward the target; waits +$B0 frames; after Kitsune_OrbitWait (code read 2026-12-22)
+Kitsune_OrbitWait2:
 	move.l	0x64(a6),d0	| 025C40
 	sub.l	d0,0x80(a6)	| 025C44
 	addq.b	#0x3,0x85(a6)	| 025C48
@@ -21853,8 +23115,9 @@ loc_025C40:
 	jsr	(Obj_ClampYToCamera).w	| 025C62
 	subq.w	#0x1,0xB0(a6)	| 025C66
 	bpl.w	loc_025C82	| 025C6A
-	move.l	#loc_025C74,(a6)	| 025C6E
-loc_025C74:
+	move.l	#Kitsune_OrbitChain,(a6)	| 025C6E
+| Kitsune_OrbitChain [I] goes on with Kitsune_DrawHit, Kitsune_Resume; after Kitsune_OrbitWait2 (code read 2026-12-22)
+Kitsune_OrbitChain:
 	subq.w	#0x2,0x24(a6)	| 025C74
 	bpl.b	loc_025C82	| 025C78
 	clr.l	0x24(a6)	| 025C7A
@@ -21882,9 +23145,10 @@ loc_025CAA:
 	rts	| 025CB2
 | Kitsune_GetInDepth [C] Kitsune: moves up or down to the player's depth (sub-action $13), then the next step (+$0C); reacts at once if the player's +$F0 is 3. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 Kitsune_GetInDepth:
-	move.l	#loc_025CC2,(a6)	| 025CB4
+	move.l	#Kitsune_GetInDepthLaunch,(a6)	| 025CB4
 	move.l	#0x9000,0x80(a6)	| 025CBA
-loc_025CC2:
+| Kitsune_GetInDepthLaunch [I] goes on with the saved routine; tests where it is on the screen; aims at a player; sets its speed toward the target; moves; sub-action $13; after Kitsune_GetInDepth (code read 2026-12-22)
+Kitsune_GetInDepthLaunch:
 	jsr	(Obj_AimAtP1).w	| 025CC2
 	move.l	a4,0x90(a6)	| 025CC6
 	move.w	0xAC(a6),0x84(a6)	| 025CCA
@@ -21924,8 +23188,9 @@ Kitsune_Reenter:
 	move.w	#0x12C,0x24(a6)	| 025D40
 	move.l	#0x6000,0x6A(a6)	| 025D46
 	clr.l	0x64(a6)	| 025D4E
-	move.l	#loc_025D58,(a6)	| 025D52
-loc_025D58:
+	move.l	#Kitsune_ReenterFall,(a6)	| 025D52
+| Kitsune_ReenterFall [I] moves up and down with gravity; goes on with Kitsune_DrawHit; after Kitsune_Reenter (code read 2026-12-22)
+Kitsune_ReenterFall:
 	jsr	(Obj_ApplyGravity).w	| 025D58
 	bne.w	Kitsune_DrawHit	| 025D5C
 	move.l	#Kitsune_Think,(a6)	| 025D60
@@ -21969,15 +23234,17 @@ Kitsune_HitGround:
 	move.w	#0x19,0xB0(a6)	| 025DDC
 	clr.l	0x64(a6)	| 025DE2
 	move.b	0x20(a6),0x21(a6)	| 025DE6
-	move.l	#loc_025DFA,(a6)	| 025DEC
+	move.l	#Kitsune_HitGroundHitHold,(a6)	| 025DEC
 	subq.w	#0x1,0x86(a6)	| 025DF2
 	bmi.w	Kitsune_Die	| 025DF6
-loc_025DFA:
+| Kitsune_HitGroundHitHold [I] waits until the attacker is done with its hit; after Kitsune_HitGround (code read 2026-12-22)
+Kitsune_HitGroundHitHold:
 	movea.l	0xA8(a6),a0	| 025DFA
 	tst.b	0x7B(a0)	| 025DFE
 	bmi.w	Kitsune_HitStop	| 025E02
-	move.l	#loc_025E0C,(a6)	| 025E06
-loc_025E0C:
+	move.l	#Kitsune_HitGroundWait,(a6)	| 025E06
+| Kitsune_HitGroundWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after Kitsune_HitGroundHitHold (code read 2026-12-22)
+Kitsune_HitGroundWait:
 	move.l	0x5C(a6),d0	| 025E0C
 	move.w	#0xE666,d1	| 025E10
 	jsr	(Math_MulFixed).w	| 025E14
@@ -22013,20 +23280,23 @@ Kitsune_HitAir:
 	move.w	#0x8,0xB0(a6)	| 025E72
 	move.w	#0x4,0x64(a6)	| 025E78
 	move.b	0x20(a6),0x21(a6)	| 025E7E
-	move.l	#loc_025E92,(a6)	| 025E84
+	move.l	#Kitsune_HitAirHitHold,(a6)	| 025E84
 	subq.w	#0x1,0x86(a6)	| 025E8A
 	bmi.w	Kitsune_Die	| 025E8E
-loc_025E92:
+| Kitsune_HitAirHitHold [I] waits until the attacker is done with its hit; after Kitsune_HitAir (code read 2026-12-22)
+Kitsune_HitAirHitHold:
 	movea.l	0xA8(a6),a0	| 025E92
 	tst.b	0x7B(a0)	| 025E96
 	bmi.w	Kitsune_HitStop	| 025E9A
-	move.l	#loc_025EA4,(a6)	| 025E9E
-loc_025EA4:
+	move.l	#Kitsune_HitAirWait,(a6)	| 025E9E
+| Kitsune_HitAirWait [I] waits +$B0 frames; after Kitsune_HitAirHitHold (code read 2026-12-22)
+Kitsune_HitAirWait:
 	subq.w	#0x1,0xB0(a6)	| 025EA4
 	bne.b	loc_025ECC	| 025EA8
 	move.b	0x21(a6),0x20(a6)	| 025EAA
-	move.l	#loc_025EB6,(a6)	| 025EB0
-loc_025EB6:
+	move.l	#Kitsune_HitAirMove,(a6)	| 025EB0
+| Kitsune_HitAirMove [I] sets its speed; moves with its speed; reads or changes the hits left (+$86); after Kitsune_HitAirWait (code read 2026-12-22)
+Kitsune_HitAirMove:
 	subq.w	#0x2,0x24(a6)	| 025EB6
 	bpl.b	loc_025ECC	| 025EBA
 	clr.l	0x24(a6)	| 025EBC
@@ -22064,7 +23334,7 @@ Kitsune_IgnoreHit:
 	jmp	(a0)	| 025F2E
 | Kitsune_Blocked [C] Kitsune: hit with no damage (Obj_PackStatus 0), pushed back, then resumes. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 Kitsune_Blocked:
-	move.l	#loc_025F70,(a6)	| 025F30
+	move.l	#Kitsune_BlockedHitHold,(a6)	| 025F30
 	move.l	0x5C(a6),0x40(a6)	| 025F36
 	clr.b	0x71(a6)	| 025F3C
 	jsr	(Anim_SetAction).w	| 025F40
@@ -22078,9 +23348,10 @@ loc_025F5E:
 	movea.l	0xA8(a6),a4	| 025F5E
 	move.w	0x50(a6),d0	| 025F62
 	cmp.w	0x50(a4),d0	| 025F66
-	bls.b	loc_025F70	| 025F6A
+	bls.b	Kitsune_BlockedHitHold	| 025F6A
 	neg.w	0x5C(a6)	| 025F6C
-loc_025F70:
+| Kitsune_BlockedHitHold [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after Kitsune_Blocked (code read 2026-12-22)
+Kitsune_BlockedHitHold:
 	move.l	0x5C(a6),d0	| 025F70
 	move.w	#0xCCCD,d1	| 025F74
 	jsr	(Math_MulFixed).w	| 025F78
@@ -22112,11 +23383,12 @@ loc_025FD4:
 	jsr	(Obj_FaceMoveDirection).w	| 025FDA
 	eori.b	#0x1,0x22(a6)	| 025FDE
 	move.w	#0xD,0x74(a6)	| 025FE4
-	move.l	#loc_025FFC,(a6)	| 025FEA
+	move.l	#Kitsune_PushedMove,(a6)	| 025FEA
 	tst.w	0x24(a6)	| 025FF0
-	bne.b	loc_025FFC	| 025FF4
+	bne.b	Kitsune_PushedMove	| 025FF4
 	move.w	#0xA,0x74(a6)	| 025FF6
-loc_025FFC:
+| Kitsune_PushedMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Kitsune_Pushed (code read 2026-12-22)
+Kitsune_PushedMove:
 	move.l	0x60(a6),d0	| 025FFC
 	add.l	d0,0x5C(a6)	| 026000
 	move.l	0x5C(a6),d0	| 026004
@@ -22124,8 +23396,9 @@ loc_025FFC:
 	jsr	(Obj_ScreenColumn).w	| 02600C
 	cmpi.b	#0x0,d1	| 026010
 	beq.w	Kitsune_Draw	| 026014
-	move.l	#loc_02601E,(a6)	| 026018
-loc_02601E:
+	move.l	#Kitsune_PushedFall,(a6)	| 026018
+| Kitsune_PushedFall [I] moves up and down with gravity; waits until the attacker is done with its hit; sets or uses its hit routine; after Kitsune_PushedMove (code read 2026-12-22)
+Kitsune_PushedFall:
 	jsr	(Obj_ApplyGravity).w	| 02601E
 	movea.l	0xA8(a6),a0	| 026022
 	movea.l	0x94(a0),a0	| 026026
@@ -22146,7 +23419,7 @@ Kitsune_Die:
 Kitsune_Fade:
 	subq.b	#0x3,0x69(a6)	| 02605E
 	subq.b	#0x3,0x68(a6)	| 026062
-	bcc.b	loc_0260C8	| 026066
+	bcc.b	Kitsune_FrameNoCollide	| 026066
 	moveq	#0x8,d6	| 026068
 loc_02606A:
 	lea.l	(Kitsune_Piece,pc),a0	| 02606A
@@ -22167,15 +23440,17 @@ Kitsune_DeathCry:
 	move.w	#0xA30,d0	| 0260A4
 	jsr	(Sound_Queue).w	| 0260A8
 	move.w	#0x46,0xB0(a6)	| 0260AC
-	move.l	#loc_0260B8,(a6)	| 0260B2
-loc_0260B8:
+	move.l	#Kitsune_DeathCryWait,(a6)	| 0260B2
+| Kitsune_DeathCryWait [I] waits +$B0 frames; after Kitsune_DeathCry (code read 2026-12-22)
+Kitsune_DeathCryWait:
 	subq.w	#0x1,0xB0(a6)	| 0260B8
 	beq.b	loc_0260C0	| 0260BC
 	rts	| 0260BE
 loc_0260C0:
 	move.l	#Ending_SetForms,(a6)	| 0260C0
 	rts	| 0260C6
-loc_0260C8:
+| Kitsune_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+Kitsune_FrameNoCollide:
 	btst.b	#0x0,0x69(a6)	| 0260C8
 	bne.b	loc_0260D2	| 0260CE
 	rts	| 0260D0
@@ -22207,18 +23482,20 @@ Kitsune_Piece:
 	asr.l	#0x1,d1	| 026146
 	move.l	d1,0x60(a6)	| 026148
 	jsr	(Obj_FaceMoveDirection).w	| 02614C
-	move.l	#loc_026156,(a6)	| 026150
-loc_026156:
+	move.l	#Kitsune_PieceFall,(a6)	| 026150
+| Kitsune_PieceFall [I] moves up and down with gravity; sets its speed; sub-action $11; after Kitsune_Piece (code read 2026-12-22)
+Kitsune_PieceFall:
 	jsr	(Obj_ApplyGravity).w	| 026156
-	bne.b	loc_02617C	| 02615A
-	move.l	#loc_02617C,(a6)	| 02615C
+	bne.b	Kitsune_PieceMove	| 02615A
+	move.l	#Kitsune_PieceMove,(a6)	| 02615C
 	move.w	#0x11,0x74(a6)	| 026162
 	clr.l	0x60(a6)	| 026168
 	addq.w	#0x2,0x5C(a6)	| 02616C
 	btst.b	#0x0,0x22(a6)	| 026170
-	beq.b	loc_02617C	| 026176
+	beq.b	Kitsune_PieceMove	| 026176
 	subq.w	#0x4,0x5C(a6)	| 026178
-loc_02617C:
+| Kitsune_PieceMove [I] sets its speed; goes on with Kitsune_Draw; moves with its speed; after Kitsune_PieceFall (code read 2026-12-22)
+Kitsune_PieceMove:
 	move.l	0x5C(a6),d0	| 02617C
 	add.l	d0,0x50(a6)	| 026180
 	move.l	0x60(a6),d0	| 026184
@@ -22352,8 +23629,9 @@ LionDog_LeapBack:
 	move.l	#0x50000,0x80(a6)	| 026386
 	move.w	#0x12,0x74(a6)	| 02638E
 	clr.b	0x79(a6)	| 026394
-	move.l	#loc_02639E,(a6)	| 026398
-loc_02639E:
+	move.l	#LionDog_LeapBackAnim,(a6)	| 026398
+| LionDog_LeapBackAnim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $13; after LionDog_LeapBack (code read 2026-12-22)
+LionDog_LeapBackAnim:
 	jsr	(Obj_FaceTarget).w	| 02639E
 	tst.b	0x79(a6)	| 0263A2
 	bpl.w	Kitsune_Draw	| 0263A6
@@ -22385,13 +23663,14 @@ LionDog_BiteEnd:
 	bpl.w	Kitsune_DrawHit	| 026412
 	movea.l	0x90(a6),a4	| 026416
 	tst.b	0xF0(a4)	| 02641A
-	bmi.b	loc_026430	| 02641E
+	bmi.b	LionDog_BiteEndChain	| 02641E
 	move.l	#LionDog_BiteAgain,0xC(a6)	| 026420
 	bra.w	LionDog_GetInDepth	| 026428
 | LionDog_BiteAgain [C] Red lion dog: back to LionDog_Bite. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): N flag cleared at $02641E.
 LionDog_BiteAgain:
 	bra.w	LionDog_Bite	| 02642C
-loc_026430:
+| LionDog_BiteEndChain [I] goes on with LionDog_Think; branched to from LionDog_BiteEnd (code read 2026-12-22)
+LionDog_BiteEndChain:
 	bra.w	LionDog_Think	| 026430
 | LionDog_Breath [C] Red lion dog: sub-action $16 for 20-83 frames, then sub-action $17 spits LionDog_Fireball (sound $57). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 LionDog_Breath:
@@ -22400,8 +23679,9 @@ LionDog_Breath:
 	andi.w	#0x3F,d0	| 02643E
 	addi.w	#0x14,d0	| 026442
 	move.w	d0,0xB0(a6)	| 026446
-	move.l	#loc_026450,(a6)	| 02644A
-loc_026450:
+	move.l	#LionDog_BreathWait,(a6)	| 02644A
+| LionDog_BreathWait [I] aims at a player; spawns LionDog_Fireball; sound $57; waits +$B0 frames; sub-action $17; after LionDog_Breath (code read 2026-12-22)
+LionDog_BreathWait:
 	jsr	(Obj_FaceTarget).w	| 026450
 	subq.w	#0x1,0xB0(a6)	| 026454
 	bne.w	Kitsune_DrawHit	| 026458
@@ -22412,8 +23692,9 @@ loc_026450:
 	move.l	a6,0x94(a1)	| 02646E
 	move.w	#0x57,d0	| 026472
 	jsr	(Sound_PlayPanned).w	| 026476
-	move.l	#loc_026480,(a6)	| 02647A
-loc_026480:
+	move.l	#LionDog_BreathAnim,(a6)	| 02647A
+| LionDog_BreathAnim [I] goes on with Kitsune_DrawHit; until its animation ends; after LionDog_BreathWait (code read 2026-12-22)
+LionDog_BreathAnim:
 	tst.b	0x79(a6)	| 026480
 	bpl.w	Kitsune_DrawHit	| 026484
 	move.l	#LionDog_Think,(a6)	| 026488
@@ -22457,15 +23738,17 @@ LionDog_HitGround:
 	move.w	#0x19,0xB0(a6)	| 026506
 	clr.l	0x64(a6)	| 02650C
 	move.b	0x20(a6),0x21(a6)	| 026510
-	move.l	#loc_026524,(a6)	| 026516
+	move.l	#LionDog_HitGroundHitHold,(a6)	| 026516
 	subq.w	#0x1,0x86(a6)	| 02651C
 	bmi.w	LionDog_Die	| 026520
-loc_026524:
+| LionDog_HitGroundHitHold [I] waits until the attacker is done with its hit; after LionDog_HitGround (code read 2026-12-22)
+LionDog_HitGroundHitHold:
 	movea.l	0xA8(a6),a0	| 026524
 	tst.b	0x7B(a0)	| 026528
 	bmi.w	LionDog_HitStop	| 02652C
-	move.l	#loc_026536,(a6)	| 026530
-loc_026536:
+	move.l	#LionDog_HitGroundWait,(a6)	| 026530
+| LionDog_HitGroundWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after LionDog_HitGroundHitHold (code read 2026-12-22)
+LionDog_HitGroundWait:
 	move.l	0x5C(a6),d0	| 026536
 	move.w	#0xE666,d1	| 02653A
 	jsr	(Math_MulFixed).w	| 02653E
@@ -22501,20 +23784,23 @@ LionDog_HitAir:
 	move.w	#0x8,0xB0(a6)	| 02659C
 	move.w	#0x4,0x64(a6)	| 0265A2
 	move.b	0x20(a6),0x21(a6)	| 0265A8
-	move.l	#loc_0265BC,(a6)	| 0265AE
+	move.l	#LionDog_HitAirHitHold,(a6)	| 0265AE
 	subq.w	#0x1,0x86(a6)	| 0265B4
 	bmi.w	LionDog_Die	| 0265B8
-loc_0265BC:
+| LionDog_HitAirHitHold [I] waits until the attacker is done with its hit; after LionDog_HitAir (code read 2026-12-22)
+LionDog_HitAirHitHold:
 	movea.l	0xA8(a6),a0	| 0265BC
 	tst.b	0x7B(a0)	| 0265C0
 	bmi.w	LionDog_HitStop	| 0265C4
-	move.l	#loc_0265CE,(a6)	| 0265C8
-loc_0265CE:
+	move.l	#LionDog_HitAirWait,(a6)	| 0265C8
+| LionDog_HitAirWait [I] waits +$B0 frames; after LionDog_HitAirHitHold (code read 2026-12-22)
+LionDog_HitAirWait:
 	subq.w	#0x1,0xB0(a6)	| 0265CE
 	bne.b	loc_0265F2	| 0265D2
 	move.b	0x21(a6),0x20(a6)	| 0265D4
-	move.l	#loc_0265E0,(a6)	| 0265DA
-loc_0265E0:
+	move.l	#LionDog_HitAirFall,(a6)	| 0265DA
+| LionDog_HitAirFall [I] moves up and down with gravity; sets its speed; moves with its speed; reads or changes the hits left (+$86); after LionDog_HitAirWait (code read 2026-12-22)
+LionDog_HitAirFall:
 	jsr	(Obj_ApplyGravity).w	| 0265E0
 	bne.b	loc_0265F2	| 0265E4
 	tst.w	0x86(a6)	| 0265E6
@@ -22546,7 +23832,7 @@ LionDog_IgnoreHit:
 	jmp	(a0)	| 02663E
 | LionDog_Blocked [C] Red lion dog: hit with no damage (Obj_PackStatus 0), pushed back, then resumes. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): N flag cleared at $0264A0 and Z flag set at $0264A4.
 LionDog_Blocked:
-	move.l	#loc_026674,(a6)	| 026640
+	move.l	#LionDog_BlockedHitHold,(a6)	| 026640
 	move.l	0x5C(a6),0x40(a6)	| 026646
 	clr.b	0x71(a6)	| 02664C
 	jsr	(Anim_SetAction).w	| 026650
@@ -22555,9 +23841,10 @@ LionDog_Blocked:
 	movea.l	0xA8(a6),a4	| 026660
 	move.w	0x50(a6),d0	| 026664
 	cmp.w	0x50(a4),d0	| 026668
-	bls.b	loc_026674	| 02666C
+	bls.b	LionDog_BlockedHitHold	| 02666C
 	move.w	#0x3,0x5C(a6)	| 02666E
-loc_026674:
+| LionDog_BlockedHitHold [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after LionDog_Blocked (code read 2026-12-22)
+LionDog_BlockedHitHold:
 	move.l	0x5C(a6),d0	| 026674
 	move.w	#0xCCCD,d1	| 026678
 	jsr	(Math_MulFixed).w	| 02667C
@@ -22584,8 +23871,9 @@ loc_0266CC:
 	move.l	0x60(a6),0x5C(a6)	| 0266CC
 	jsr	(Obj_FaceMoveDirection).w	| 0266D2
 	eori.b	#0x1,0x22(a6)	| 0266D6
-	move.l	#loc_0266E2,(a6)	| 0266DC
-loc_0266E2:
+	move.l	#LionDog_PushedFall,(a6)	| 0266DC
+| LionDog_PushedFall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; after LionDog_Pushed (code read 2026-12-22)
+LionDog_PushedFall:
 	move.l	0x60(a6),d0	| 0266E2
 	add.l	d0,0x5C(a6)	| 0266E6
 	move.l	0x5C(a6),d0	| 0266EA
@@ -22594,8 +23882,9 @@ loc_0266E2:
 	jsr	(Obj_ScreenColumn).w	| 0266F6
 	cmpi.b	#0x0,d1	| 0266FA
 	beq.w	Kitsune_Draw	| 0266FE
-	move.l	#loc_026708,(a6)	| 026702
-loc_026708:
+	move.l	#LionDog_PushedHitHold,(a6)	| 026702
+| LionDog_PushedHitHold [I] waits until the attacker is done with its hit; sets or uses its hit routine; after LionDog_PushedFall (code read 2026-12-22)
+LionDog_PushedHitHold:
 	movea.l	0xA8(a6),a0	| 026708
 	movea.l	0x94(a0),a0	| 02670C
 	cmpi.b	#0x7,0xF0(a0)	| 026710
@@ -22608,30 +23897,33 @@ LionDog_Die:
 	move.w	#0xF,0x74(a6)	| 02672A
 	clr.b	0x79(a6)	| 026730
 	clr.b	0x20(a6)	| 026734
-	move.l	#loc_02674A,(a6)	| 026738
+	move.l	#LionDog_DieZoom,(a6)	| 026738
 	move.w	#0x1A7E,d0	| 02673E
 	jsr	(Sound_Queue).w	| 026742
 	jsr	(Obj_ReleaseScrollLock).w	| 026746
-loc_02674A:
+| LionDog_DieZoom [I] changes its size; sub-action $1A; after LionDog_Die (code read 2026-12-22)
+LionDog_DieZoom:
 	subq.b	#0x3,0x68(a6)	| 02674A
 	subq.b	#0x3,0x69(a6)	| 02674E
 	bcc.b	loc_0267A8	| 026752
-	move.l	#loc_02677A,(a6)	| 026754
+	move.l	#LionDog_DieWait,(a6)	| 026754
 	move.b	#0xFF,0x68(a6)	| 02675A
 	move.b	#0xFF,0x69(a6)	| 026760
 	clr.w	0x20(a6)	| 026766
 	clr.b	0x22(a6)	| 02676A
 	move.w	#0x1A,0x74(a6)	| 02676E
 	move.w	#0x3C,0xB0(a6)	| 026774
-loc_02677A:
+| LionDog_DieWait [I] waits +$B0 frames; sub-action $F; after LionDog_DieZoom (code read 2026-12-22)
+LionDog_DieWait:
 	subq.w	#0x1,0xB0(a6)	| 02677A
 	bne.w	loc_0267A8	| 02677E
 	move.w	#0x19,0x72(a6)	| 026782
 	move.w	#0xF,0x74(a6)	| 026788
-	move.l	#loc_02679E,(a6)	| 02678E
+	move.l	#LionDog_FrameNoCollide,(a6)	| 02678E
 	movea.l	0x94(a6),a0	| 026794
 	move.w	#0xFFFF,0xBC(a0)	| 026798
-loc_02679E:
+| LionDog_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+LionDog_FrameNoCollide:
 	tst.b	0x79(a6)	| 02679E
 	bpl.b	loc_0267A8	| 0267A2
 	jmp	(Task_Kill).w	| 0267A4
@@ -22779,7 +24071,7 @@ Yoshitsune_Enter:
 Yoshitsune_IntroPose:
 	subq.w	#0x1,0xB0(a6)	| 0269C6
 	bne.w	Yoshitsune_Draw	| 0269CA
-	bsr.w	sub_026B2C	| 0269CE
+	bsr.w	Yoshitsune_IntroPoseClearText	| 0269CE
 	move.w	#0x2,0x74(a6)	| 0269D2
 	clr.b	0x79(a6)	| 0269D8
 	lea.l	(Yoshitsune_IntroFlash,pc),a0	| 0269DC
@@ -22846,7 +24138,7 @@ Yoshitsune_IntroTitle:
 Yoshitsune_IntroEnd:
 	subq.w	#0x1,0xB0(a6)	| 026ACA
 	bpl.w	Yoshitsune_Draw	| 026ACE
-	bsr.w	sub_026B2C	| 026AD2
+	bsr.w	Yoshitsune_IntroPoseClearText	| 026AD2
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 026AD6
 	move.w	#0x2B,d0	| 026ADA
 	jsr	(Sound_Queue).w	| 026ADE
@@ -22871,7 +24163,8 @@ Yoshitsune_Draw:
 	jsr	(Obj_UpdateScreenPos).w	| 026B1E
 	move.w	0x54(a6),0xA(a6)	| 026B22
 	jmp	(DrawList_Add).w	| 026B28
-sub_026B2C:
+| Yoshitsune_IntroPoseClearText [I] goes on with Fix_FillRect; clears a fix text; called by Yoshitsune_IntroPose (code read 2026-12-22)
+Yoshitsune_IntroPoseClearText:
 	move.w	#0x7016,d2	| 026B2C
 	moveq	#0x27,d0	| 026B30
 	moveq	#0x5,d1	| 026B32
@@ -22937,8 +24230,8 @@ Yoshitsune_MoveTable:
 	dc.l	Yoshitsune_PickNear
 	dc.l	Yoshitsune_PickFar
 	dc.l	Yoshitsune_JumpAway
-	dc.l	loc_026F28
-	dc.l	loc_026F2C
+	dc.l	Yoshitsune_Move04Chain
+	dc.l	Yoshitsune_Move05Chain
 	dc.l	Yoshitsune_JumpAway
 	dc.l	Yoshitsune_JumpAway
 | Yoshitsune_PickJumpSlash [C] Yoshitsune: past $5A px Yoshitsune_LeapAt, past $46 Yoshitsune_ApproachSlash, else Yoshitsune_HopBack. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): d0 = 0 at $026BDA.
@@ -22967,15 +24260,17 @@ loc_026C2A:
 	move.l	d1,0x60(a6)	| 026C5E
 	move.w	#0xA,0x74(a6)	| 026C62
 	clr.b	0x79(a6)	| 026C68
-	move.l	#loc_026C72,(a6)	| 026C6C
-loc_026C72:
+	move.l	#Yoshitsune_HopBackAnim,(a6)	| 026C6C
+| Yoshitsune_HopBackAnim [I] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_HopBack (code read 2026-12-22)
+Yoshitsune_HopBackAnim:
 	tst.b	0x79(a6)	| 026C72
 	bpl.w	Yoshitsune_DrawHit	| 026C76
 	move.w	#0xB,0x74(a6)	| 026C7A
 	move.l	#0x98000,0x64(a6)	| 026C80
 	move.l	#0x9000,0x6A(a6)	| 026C88
-	move.l	#loc_026C96,(a6)	| 026C90
-loc_026C96:
+	move.l	#Yoshitsune_HopBackFall,(a6)	| 026C90
+| Yoshitsune_HopBackFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $C; after Yoshitsune_HopBackAnim (code read 2026-12-22)
+Yoshitsune_HopBackFall:
 	move.l	0x5C(a6),d0	| 026C96
 	add.l	d0,0x50(a6)	| 026C9A
 	move.l	0x60(a6),d0	| 026C9E
@@ -22983,10 +24278,11 @@ loc_026C96:
 	jsr	(Obj_ClampYToCamera).w	| 026CA6
 	jsr	(Obj_ApplyGravity).w	| 026CAA
 	bne.w	Yoshitsune_DrawHit	| 026CAE
-	move.l	#loc_026CC2,(a6)	| 026CB2
+	move.l	#Yoshitsune_HopBackWait,(a6)	| 026CB2
 	move.w	#0xC,0x74(a6)	| 026CB8
 	clr.b	0x79(a6)	| 026CBE
-loc_026CC2:
+| Yoshitsune_HopBackWait [I] tests where it is on the screen; aims at a player; waits +$B2 frames; until its animation ends; after Yoshitsune_HopBackFall (code read 2026-12-22)
+Yoshitsune_HopBackWait:
 	tst.b	0x79(a6)	| 026CC2
 	bpl.w	Yoshitsune_DrawHit	| 026CC6
 	jsr	(Obj_FaceTarget).w	| 026CCA
@@ -23011,9 +24307,10 @@ Yoshitsune_UnusedSwing:
 	bra.w	Yoshitsune_Swing	| 026D04
 | Yoshitsune_ApproachSlash [C] Yoshitsune: gets in depth, then Yoshitsune_SlashLow. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): d0 = 0 at $026BDA and distance +$AE = $50 at $026C10.
 Yoshitsune_ApproachSlash:
-	move.l	#loc_026D14,0xC(a6)	| 026D08
+	move.l	#Yoshitsune_ApproachSlashChain,0xC(a6)	| 026D08
 	bra.w	Yoshitsune_GetInDepth	| 026D10
-loc_026D14:
+| Yoshitsune_ApproachSlashChain [I] goes on with Yoshitsune_SlashLow, Yoshitsune_Think; after Yoshitsune_ApproachSlash (code read 2026-12-22)
+Yoshitsune_ApproachSlashChain:
 	move.l	#Yoshitsune_Think,0xC(a6)	| 026D14
 	bra.w	Yoshitsune_SlashLow	| 026D1C
 | Yoshitsune_Reenter [C] Yoshitsune: when off screen, aims at player 1 and leaps at the player. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
@@ -23022,9 +24319,10 @@ Yoshitsune_Reenter:
 	move.l	a4,0x90(a6)	| 026D24
 | Yoshitsune_LeapAt [C] Yoshitsune: gets in depth, then leaps at the player (speed from the distance), then low slash and high slash. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
 Yoshitsune_LeapAt:
-	move.l	#loc_026D34,0xC(a6)	| 026D28
+	move.l	#Yoshitsune_LeapAtLaunch,0xC(a6)	| 026D28
 	bra.w	Yoshitsune_GetInDepth	| 026D30
-loc_026D34:
+| Yoshitsune_LeapAtLaunch [I] sets its speed; aims at a player; sets its speed toward the target; sub-action $A; after Yoshitsune_LeapAt (code read 2026-12-22)
+Yoshitsune_LeapAtLaunch:
 	movea.l	0x90(a6),a0	| 026D34
 	cmpi.w	#0xFFFF,0x6(a0)	| 026D38
 	bne.b	loc_026D4A	| 026D3E
@@ -23044,14 +24342,16 @@ loc_026D4A:
 	move.l	d1,0x60(a6)	| 026D6C
 	move.w	#0xA,0x74(a6)	| 026D70
 	clr.b	0x79(a6)	| 026D76
-	move.l	#loc_026D80,(a6)	| 026D7A
-loc_026D80:
+	move.l	#Yoshitsune_LeapAtAnim,(a6)	| 026D7A
+| Yoshitsune_LeapAtAnim [I] sets its speed; until its animation ends; after Yoshitsune_LeapAtLaunch (code read 2026-12-22)
+Yoshitsune_LeapAtAnim:
 	tst.b	0x79(a6)	| 026D80
 	bpl.w	Yoshitsune_DrawHit	| 026D84
 	move.l	#0x99000,0x64(a6)	| 026D88
 	move.l	#0x9000,0x6A(a6)	| 026D90
-	move.l	#loc_026D9E,(a6)	| 026D98
-loc_026D9E:
+	move.l	#Yoshitsune_LeapAtFall,(a6)	| 026D98
+| Yoshitsune_LeapAtFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $C; after Yoshitsune_LeapAtAnim (code read 2026-12-22)
+Yoshitsune_LeapAtFall:
 	move.l	0x5C(a6),d0	| 026D9E
 	add.l	d0,0x50(a6)	| 026DA2
 	move.l	0x60(a6),d0	| 026DA6
@@ -23059,18 +24359,21 @@ loc_026D9E:
 	jsr	(Obj_ClampYToCamera).w	| 026DAE
 	jsr	(Obj_ApplyGravity).w	| 026DB2
 	bne.w	Yoshitsune_DrawHit	| 026DB6
-	move.l	#loc_026DCA,(a6)	| 026DBA
+	move.l	#Yoshitsune_LeapAtAnim2,(a6)	| 026DBA
 	move.w	#0xC,0x74(a6)	| 026DC0
 	clr.b	0x79(a6)	| 026DC6
-loc_026DCA:
+| Yoshitsune_LeapAtAnim2 [I] goes on with Yoshitsune_GetInDepth; until its animation ends; after Yoshitsune_LeapAtFall (code read 2026-12-22)
+Yoshitsune_LeapAtAnim2:
 	tst.b	0x79(a6)	| 026DCA
 	bpl.w	Yoshitsune_DrawHit	| 026DCE
-	move.l	#loc_026DDE,0xC(a6)	| 026DD2
+	move.l	#Yoshitsune_LeapAtChain,0xC(a6)	| 026DD2
 	bra.w	Yoshitsune_GetInDepth	| 026DDA
-loc_026DDE:
-	move.l	#loc_026DEA,0xC(a6)	| 026DDE
+| Yoshitsune_LeapAtChain [I] goes on with Yoshitsune_SlashLow; after Yoshitsune_LeapAtAnim2 (code read 2026-12-22)
+Yoshitsune_LeapAtChain:
+	move.l	#Yoshitsune_LeapAtChain2,0xC(a6)	| 026DDE
 	bra.w	Yoshitsune_SlashLow	| 026DE6
-loc_026DEA:
+| Yoshitsune_LeapAtChain2 [I] goes on with Yoshitsune_SlashHigh, Yoshitsune_Think; after Yoshitsune_LeapAtChain (code read 2026-12-22)
+Yoshitsune_LeapAtChain2:
 	move.l	#Yoshitsune_Think,0xC(a6)	| 026DEA
 	bra.w	Yoshitsune_SlashHigh	| 026DF2
 | Yoshitsune_PickNear [C] Yoshitsune: like Yoshitsune_PickJumpSlash but past $5A px Yoshitsune_Waves. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
@@ -23088,8 +24391,9 @@ Yoshitsune_Waves:
 	andi.w	#0x3,d0	| 026E1A
 	addq.w	#0x3,d0	| 026E1E
 	move.w	d0,0xB8(a6)	| 026E20
-	move.l	#loc_026E2C,0xC(a6)	| 026E24
-loc_026E2C:
+	move.l	#Yoshitsune_WavesWait,0xC(a6)	| 026E24
+| Yoshitsune_WavesWait [I] goes on with Yoshitsune_DrawHit, Yoshitsune_Swing; waits +$B8 frames; after Yoshitsune_Waves (code read 2026-12-22)
+Yoshitsune_WavesWait:
 	subq.w	#0x1,0xB8(a6)	| 026E2C
 	beq.b	loc_026E36	| 026E30
 	bra.w	Yoshitsune_Swing	| 026E32
@@ -23121,15 +24425,17 @@ Yoshitsune_JumpAway:
 	move.l	d1,0x60(a6)	| 026E92
 	move.w	#0xA,0x74(a6)	| 026E96
 	clr.b	0x79(a6)	| 026E9C
-	move.l	#loc_026EA6,(a6)	| 026EA0
-loc_026EA6:
+	move.l	#Yoshitsune_JumpAwayAnim,(a6)	| 026EA0
+| Yoshitsune_JumpAwayAnim [I] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_JumpAway (code read 2026-12-22)
+Yoshitsune_JumpAwayAnim:
 	tst.b	0x79(a6)	| 026EA6
 	bpl.w	Yoshitsune_DrawHit	| 026EAA
 	move.w	#0xB,0x74(a6)	| 026EAE
 	move.l	#0x99000,0x64(a6)	| 026EB4
 	move.l	#0x9000,0x6A(a6)	| 026EBC
-	move.l	#loc_026ECA,(a6)	| 026EC4
-loc_026ECA:
+	move.l	#Yoshitsune_JumpAwayFall,(a6)	| 026EC4
+| Yoshitsune_JumpAwayFall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; sub-action $C; after Yoshitsune_JumpAwayAnim (code read 2026-12-22)
+Yoshitsune_JumpAwayFall:
 	move.l	0x5C(a6),d0	| 026ECA
 	add.l	d0,0x50(a6)	| 026ECE
 	move.l	0x60(a6),d0	| 026ED2
@@ -23146,25 +24452,29 @@ loc_026ECA:
 loc_026EF8:
 	jsr	(Obj_ApplyGravity).w	| 026EF8
 	bne.w	Yoshitsune_DrawHit	| 026EFC
-	move.l	#loc_026F10,(a6)	| 026F00
+	move.l	#Yoshitsune_JumpAwayAnim2,(a6)	| 026F00
 	move.w	#0xC,0x74(a6)	| 026F06
 	clr.b	0x79(a6)	| 026F0C
-loc_026F10:
+| Yoshitsune_JumpAwayAnim2 [I] goes on with Yoshitsune_Guard, Yoshitsune_Think; aims at a player; until its animation ends; after Yoshitsune_JumpAwayFall (code read 2026-12-22)
+Yoshitsune_JumpAwayAnim2:
 	tst.b	0x79(a6)	| 026F10
 	bpl.w	Yoshitsune_DrawHit	| 026F14
 	jsr	(Obj_FaceTarget).w	| 026F18
 	move.l	#Yoshitsune_Think,0xC(a6)	| 026F1C
 	bra.w	Yoshitsune_Guard	| 026F24
-loc_026F28:
+| Yoshitsune_Move04Chain [I] goes on with Yoshitsune_LeapAt; entry of Yoshitsune_MoveTable (code read 2026-12-22)
+Yoshitsune_Move04Chain:
 	bra.w	Yoshitsune_LeapAt	| 026F28
-loc_026F2C:
+| Yoshitsune_Move05Chain [I] goes on with Yoshitsune_JumpAway; entry of Yoshitsune_MoveTable (code read 2026-12-22)
+Yoshitsune_Move05Chain:
 	bra.w	Yoshitsune_JumpAway	| 026F2C
 | Yoshitsune_GetInDepth [C] Yoshitsune: moves up or down (sub-action $19) to the target's depth, then the next step (+$0C); turns to the nearest target in its depth. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
 Yoshitsune_GetInDepth:
-	move.l	#loc_026F44,(a6)	| 026F30
+	move.l	#Yoshitsune_GetInDepthAim,(a6)	| 026F30
 	move.l	#0x30000,0x80(a6)	| 026F36
 	move.w	#0x19,0x74(a6)	| 026F3E
-loc_026F44:
+| Yoshitsune_GetInDepthAim [I] goes on with Yoshitsune_Guard, Yoshitsune_Think; aims at a player; after Yoshitsune_GetInDepth (code read 2026-12-22)
+Yoshitsune_GetInDepthAim:
 	jsr	(Obj_AimNearestInList).w	| 026F44
 	tst.w	d1	| 026F48
 	bmi.b	loc_026F6E	| 026F4A
@@ -23196,8 +24506,9 @@ Yoshitsune_Vanish:
 	move.w	#0x1,0xBC(a6)	| 026FA0
 	move.w	#0xA,0x74(a6)	| 026FA6
 	clr.b	0x79(a6)	| 026FAC
-	move.l	#loc_026FB6,(a6)	| 026FB0
-loc_026FB6:
+	move.l	#Yoshitsune_VanishAnim,(a6)	| 026FB0
+| Yoshitsune_VanishAnim [I] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_Vanish (code read 2026-12-22)
+Yoshitsune_VanishAnim:
 	tst.b	0x79(a6)	| 026FB6
 	bpl.w	Yoshitsune_Draw	| 026FBA
 	move.w	#0xB,0x74(a6)	| 026FBE
@@ -23214,8 +24525,9 @@ Yoshitsune_Drop:
 	movea.l	0x98(a6),a0	| 026FF2
 	move.l	0x50(a0),0x50(a6)	| 026FF6
 	move.l	0x54(a0),0x54(a6)	| 026FFC
-	move.l	#loc_027008,(a6)	| 027002
-loc_027008:
+	move.l	#Yoshitsune_DropFall,(a6)	| 027002
+| Yoshitsune_DropFall [I] moves up and down with gravity; sub-action $C; after Yoshitsune_Drop (code read 2026-12-22)
+Yoshitsune_DropFall:
 	move.b	#0x2,0x1E(a6)	| 027008
 	jsr	(Obj_ApplyGravity).w	| 02700E
 	bne.w	Yoshitsune_Draw	| 027012
@@ -23232,13 +24544,14 @@ Yoshitsune_Dash:
 	andi.w	#0x3F,d0	| 02703E
 	addi.w	#0x3C,d0	| 027042
 	move.w	d0,0xB0(a6)	| 027046
-	move.l	#loc_027062,(a6)	| 02704A
+	move.l	#Yoshitsune_DashWait,(a6)	| 02704A
 	jsr	(Obj_ScreenColumn).w	| 027050
 	neg.w	d0	| 027054
 	move.w	d0,0x5C(a6)	| 027056
-	bne.b	loc_027062	| 02705A
+	bne.b	Yoshitsune_DashWait	| 02705A
 	move.w	#0xFFFF,0x5C(a6)	| 02705C
-loc_027062:
+| Yoshitsune_DashWait [I] sets its speed; tests where it is on the screen; aims at a player; sets its speed toward the target; waits +$B0 frames; moves; sub-action $A; after Yoshitsune_Dash (code read 2026-12-22)
+Yoshitsune_DashWait:
 	jsr	(Obj_ScreenColumn).w	| 027062
 	tst.w	d0	| 027066
 	beq.b	loc_027070	| 027068
@@ -23260,8 +24573,9 @@ loc_027070:
 	move.w	#0xA,0x74(a6)	| 0270A6
 	clr.b	0x79(a6)	| 0270AC
 	jsr	(Obj_FaceMoveDirection).w	| 0270B0
-	move.l	#loc_0270BA,(a6)	| 0270B4
-loc_0270BA:
+	move.l	#Yoshitsune_DashAnim,(a6)	| 0270B4
+| Yoshitsune_DashAnim [I] sets its speed; until its animation ends; after Yoshitsune_DashWait (code read 2026-12-22)
+Yoshitsune_DashAnim:
 	tst.b	0x79(a6)	| 0270BA
 	bpl.w	Yoshitsune_Draw	| 0270BE
 	move.l	#0x98000,0x64(a6)	| 0270C2
@@ -23276,10 +24590,11 @@ Yoshitsune_DashLeap:
 	jsr	(Obj_ClampYToCameraMin).w	| 0270E8
 	jsr	(Obj_ApplyGravity).w	| 0270EC
 	bne.w	Yoshitsune_Draw	| 0270F0
-	move.l	#loc_027104,(a6)	| 0270F4
+	move.l	#Yoshitsune_DashLeapAnim,(a6)	| 0270F4
 	move.w	#0xC,0x74(a6)	| 0270FA
 	clr.b	0x79(a6)	| 027100
-loc_027104:
+| Yoshitsune_DashLeapAnim [I] goes on with Yoshitsune_DrawHit; until its animation ends; after Yoshitsune_DashLeap (code read 2026-12-22)
+Yoshitsune_DashLeapAnim:
 	tst.b	0x79(a6)	| 027104
 	bpl.w	Yoshitsune_DrawHit	| 027108
 	move.l	#Yoshitsune_Think,(a6)	| 02710C
@@ -23292,8 +24607,9 @@ Yoshitsune_Guard:
 	addi.w	#0x1E,d0	| 027124
 	move.w	d0,0xB2(a6)	| 027128
 	clr.b	0x79(a6)	| 02712C
-	move.l	#loc_027136,(a6)	| 027130
-loc_027136:
+	move.l	#Yoshitsune_GuardWait,(a6)	| 027130
+| Yoshitsune_GuardWait [I] goes on with the saved routine; aims at a player; waits +$B2 frames; after Yoshitsune_Guard (code read 2026-12-22)
+Yoshitsune_GuardWait:
 	movea.l	0x90(a6),a0	| 027136
 	cmpi.w	#0xFFFF,0x6(a0)	| 02713A
 	beq.b	loc_027150	| 027140
@@ -23321,8 +24637,9 @@ Yoshitsune_Swing:
 	move.w	#0xD,0x74(a6)	| 02717C
 	clr.b	0x79(a6)	| 027182
 	clr.b	0x70(a6)	| 027186
-	move.l	#loc_027190,(a6)	| 02718A
-loc_027190:
+	move.l	#Yoshitsune_SwingAim,(a6)	| 02718A
+| Yoshitsune_SwingAim [I] aims at a player; spawns Yoshitsune_Wave; acts on a given animation frame; after Yoshitsune_Swing (code read 2026-12-22)
+Yoshitsune_SwingAim:
 	jsr	(Obj_FaceTarget).w	| 027190
 	btst.b	#0x3,0x79(a6)	| 027194
 	beq.b	Yoshitsune_AttackWait	| 02719A
@@ -23398,16 +24715,18 @@ Yoshitsune_HitGround:
 	move.w	#0x19,0xB0(a6)	| 02727E
 	clr.l	0x64(a6)	| 027284
 	move.b	0x20(a6),0x21(a6)	| 027288
-	move.l	#loc_0272A0,(a6)	| 02728E
+	move.l	#Yoshitsune_HitGroundHitHold,(a6)	| 02728E
 	subq.w	#0x1,0x86(a6)	| 027294
 	beq.w	Yoshitsune_Die	| 027298
 	bmi.w	Yoshitsune_Die	| 02729C
-loc_0272A0:
+| Yoshitsune_HitGroundHitHold [I] waits until the attacker is done with its hit; after Yoshitsune_HitGround (code read 2026-12-22)
+Yoshitsune_HitGroundHitHold:
 	movea.l	0xA8(a6),a0	| 0272A0
 	tst.b	0x7B(a0)	| 0272A4
 	bmi.w	Yoshitsune_HitStop	| 0272A8
-	move.l	#loc_0272B2,(a6)	| 0272AC
-loc_0272B2:
+	move.l	#Yoshitsune_HitGroundWait,(a6)	| 0272AC
+| Yoshitsune_HitGroundWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after Yoshitsune_HitGroundHitHold (code read 2026-12-22)
+Yoshitsune_HitGroundWait:
 	move.l	0x5C(a6),d0	| 0272B2
 	move.w	#0xEF36,d1	| 0272B6
 	jsr	(Math_MulFixed).w	| 0272BA
@@ -23443,20 +24762,23 @@ Yoshitsune_HitAir:
 	move.w	#0x4,0x64(a6)	| 027318
 	move.b	0x20(a6),0x21(a6)	| 02731E
 	move.w	#0x8,0xB0(a6)	| 027324
-	move.l	#loc_027338,(a6)	| 02732A
+	move.l	#Yoshitsune_HitAirHitHold,(a6)	| 02732A
 	subq.w	#0x1,0x86(a6)	| 027330
 	bmi.w	Yoshitsune_Die	| 027334
-loc_027338:
+| Yoshitsune_HitAirHitHold [I] waits until the attacker is done with its hit; after Yoshitsune_HitAir (code read 2026-12-22)
+Yoshitsune_HitAirHitHold:
 	movea.l	0xA8(a6),a0	| 027338
 	tst.b	0x7B(a0)	| 02733C
 	bmi.w	Yoshitsune_HitStop	| 027340
-	move.l	#loc_02734A,(a6)	| 027344
-loc_02734A:
+	move.l	#Yoshitsune_HitAirWait,(a6)	| 027344
+| Yoshitsune_HitAirWait [I] waits +$B0 frames; after Yoshitsune_HitAirHitHold (code read 2026-12-22)
+Yoshitsune_HitAirWait:
 	subq.w	#0x1,0xB0(a6)	| 02734A
 	bne.b	loc_02736E	| 02734E
 	move.b	0x21(a6),0x20(a6)	| 027350
-	move.l	#loc_02735C,(a6)	| 027356
-loc_02735C:
+	move.l	#Yoshitsune_HitAirFall,(a6)	| 027356
+| Yoshitsune_HitAirFall [I] moves up and down with gravity; sets its speed; moves with its speed; reads or changes the hits left (+$86); after Yoshitsune_HitAirWait (code read 2026-12-22)
+Yoshitsune_HitAirFall:
 	jsr	(Obj_ApplyGravity).w	| 02735C
 	bne.b	loc_02736E	| 027360
 	clr.l	0x24(a6)	| 027362
@@ -23497,7 +24819,7 @@ Yoshitsune_IgnoreHit:
 	jmp	(a0)	| 0273DE
 | Yoshitsune_Blocked [C] Yoshitsune: hit with no damage (Obj_PackStatus 0), pushed back, then resumes. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
 Yoshitsune_Blocked:
-	move.l	#loc_02740C,(a6)	| 0273E0
+	move.l	#Yoshitsune_BlockedHitHold,(a6)	| 0273E0
 	clr.b	0x71(a6)	| 0273E6
 	jsr	(Anim_SetAction).w	| 0273EA
 	move.w	#0xFFFD,0x5C(a6)	| 0273EE
@@ -23505,9 +24827,10 @@ Yoshitsune_Blocked:
 	movea.l	0xA8(a6),a4	| 0273FA
 	move.w	0x50(a6),d0	| 0273FE
 	cmp.w	0x50(a4),d0	| 027402
-	bls.b	loc_02740C	| 027406
+	bls.b	Yoshitsune_BlockedHitHold	| 027406
 	neg.w	0x5C(a6)	| 027408
-loc_02740C:
+| Yoshitsune_BlockedHitHold [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after Yoshitsune_Blocked (code read 2026-12-22)
+Yoshitsune_BlockedHitHold:
 	move.l	0x5C(a6),d0	| 02740C
 	move.w	#0xCFCD,d1	| 027410
 	jsr	(Math_MulFixed).w	| 027414
@@ -23534,11 +24857,12 @@ loc_02745E:
 	jsr	(Obj_FaceMoveDirection).w	| 027464
 	eori.b	#0x1,0x22(a6)	| 027468
 	move.w	#0xB,0x74(a6)	| 02746E
-	move.l	#loc_027486,(a6)	| 027474
+	move.l	#Yoshitsune_PushedMove,(a6)	| 027474
 	tst.l	0x24(a6)	| 02747A
-	bne.b	loc_027486	| 02747E
+	bne.b	Yoshitsune_PushedMove	| 02747E
 	move.w	#0x11,0x74(a6)	| 027480
-loc_027486:
+| Yoshitsune_PushedMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Yoshitsune_Pushed (code read 2026-12-22)
+Yoshitsune_PushedMove:
 	move.l	0x60(a6),d0	| 027486
 	add.l	d0,0x5C(a6)	| 02748A
 	move.l	0x5C(a6),d0	| 02748E
@@ -23546,8 +24870,9 @@ loc_027486:
 	jsr	(Obj_ScreenColumn).w	| 027496
 	cmpi.b	#0x0,d1	| 02749A
 	beq.w	Yoshitsune_Draw	| 02749E
-	move.l	#loc_0274A8,(a6)	| 0274A2
-loc_0274A8:
+	move.l	#Yoshitsune_PushedFall,(a6)	| 0274A2
+| Yoshitsune_PushedFall [I] moves up and down with gravity; waits until the attacker is done with its hit; sets or uses its hit routine; after Yoshitsune_PushedMove (code read 2026-12-22)
+Yoshitsune_PushedFall:
 	jsr	(Obj_ApplyGravity).w	| 0274A8
 	movea.l	0xA8(a6),a0	| 0274AC
 	movea.l	0x94(a0),a0	| 0274B0
@@ -23561,8 +24886,9 @@ Yoshitsune_Die:
 	move.w	#0xA,0x74(a6)	| 0274CE
 	clr.b	0x79(a6)	| 0274D4
 	move.w	#0x3,0xBC(a6)	| 0274D8
-	move.l	#loc_0274E4,(a6)	| 0274DE
-loc_0274E4:
+	move.l	#Yoshitsune_DieAnim,(a6)	| 0274DE
+| Yoshitsune_DieAnim [I] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_Die (code read 2026-12-22)
+Yoshitsune_DieAnim:
 	tst.b	0x79(a6)	| 0274E4
 	bpl.w	Yoshitsune_Draw	| 0274E8
 	move.w	#0x9,(SCENE_STEP-A5_BASE,a5)	| 0274EC
@@ -23570,8 +24896,9 @@ loc_0274E4:
 	move.w	#0xB,0x74(a6)	| 0274F6
 	move.l	#0x4000,0x6A(a6)	| 0274FC
 	move.l	#0xC0000,0x64(a6)	| 027504
-	move.l	#loc_027512,(a6)	| 02750C
-loc_027512:
+	move.l	#Yoshitsune_DieFall,(a6)	| 02750C
+| Yoshitsune_DieFall [I] moves up and down with gravity; after Yoshitsune_DieAnim (code read 2026-12-22)
+Yoshitsune_DieFall:
 	jsr	(Obj_ApplyGravity).w	| 027512
 	cmpi.w	#0xFA,0x24(a6)	| 027516
 	bls.w	Yoshitsune_Draw	| 02751C
@@ -23582,8 +24909,9 @@ loc_027512:
 	addi.w	#0xDC,d0	| 027530
 	move.w	d0,0x54(a6)	| 027534
 	move.b	#0x2,0x1E(a6)	| 027538
-	move.l	#loc_027544,(a6)	| 02753E
-loc_027544:
+	move.l	#Yoshitsune_DieFall2,(a6)	| 02753E
+| Yoshitsune_DieFall2 [I] moves up and down with gravity; sub-action $C; after Yoshitsune_DieFall (code read 2026-12-22)
+Yoshitsune_DieFall2:
 	jsr	(Obj_ApplyGravity).w	| 027544
 	bne.w	Yoshitsune_Draw	| 027548
 	move.w	#0xC,0x74(a6)	| 02754C
@@ -23596,8 +24924,9 @@ Yoshitsune_DeathPose:
 	move.b	#0x1,0x22(a6)	| 027564
 	move.w	#0x14,0x74(a6)	| 02756A
 	clr.b	0x79(a6)	| 027570
-	move.l	#loc_02757A,(a6)	| 027574
-loc_02757A:
+	move.l	#Yoshitsune_DeathPoseSpawn,(a6)	| 027574
+| Yoshitsune_DeathPoseSpawn [I] spawns Yoshitsune_Rift; acts on a given animation frame; after Yoshitsune_DeathPose (code read 2026-12-22)
+Yoshitsune_DeathPoseSpawn:
 	btst.b	#0x3,0x79(a6)	| 02757A
 	beq.w	Yoshitsune_Draw	| 027580
 	move.w	#0x3000,d0	| 027584
@@ -23615,17 +24944,18 @@ Yoshitsune_Quake:
 	move.w	#0xFF,d0	| 0275AC
 	jsr	(Sound_Queue).w	| 0275B0
 	move.w	#0xFFFE,0x24(a6)	| 0275B4
-	move.l	#loc_0275D2,(a6)	| 0275BA
+	move.l	#Yoshitsune_QuakeWait,(a6)	| 0275BA
 	move.w	#0xC8,0xB0(a6)	| 0275C0
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0275C6
-	beq.b	loc_0275D2	| 0275CA
+	beq.b	Yoshitsune_QuakeWait	| 0275CA
 	move.w	#0xA7,0xB0(a6)	| 0275CC
-loc_0275D2:
-	addi.w	#0x40,(SCROLL_SPEED-A5_BASE,a5)	| 0275D2
+| Yoshitsune_QuakeWait [I] waits +$B0 frames; sub-action $15; after Yoshitsune_Quake (code read 2026-12-22)
+Yoshitsune_QuakeWait:
+	addi.w	#0x40,(RASTER_STRENGTH-A5_BASE,a5)	| 0275D2
 	addi.l	#0x1000,(BG1_SPEED_X-A5_BASE,a5)	| 0275D8
 	subq.w	#0x1,0xB0(a6)	| 0275E0
 	bne.w	Yoshitsune_Draw	| 0275E4
-	bsr.w	sub_026B2C	| 0275E8
+	bsr.w	Yoshitsune_IntroPoseClearText	| 0275E8
 	move.w	#0x15,0x74(a6)	| 0275EC
 	clr.b	0x79(a6)	| 0275F2
 	move.l	#Yoshitsune_Transform,(a6)	| 0275F6
@@ -23640,8 +24970,9 @@ Yoshitsune_Transform:
 	lea.l	(Yoshitsune_Rise,pc),a0	| 027614
 	jsr	(Task_Spawn).w	| 027618
 	move.l	a1,0x9C(a6)	| 02761C
-	move.l	#loc_027626,(a6)	| 027620
-loc_027626:
+	move.l	#Yoshitsune_TransformSpawn,(a6)	| 027620
+| Yoshitsune_TransformSpawn [I] spawns BlueDragon_Start; ends the object; after Yoshitsune_Transform (code read 2026-12-22)
+Yoshitsune_TransformSpawn:
 	movea.l	0x9C(a6),a1	| 027626
 	move.l	0x24(a1),0x24(a6)	| 02762A
 	cmpi.w	#0xE6,0x24(a6)	| 027630
@@ -23674,12 +25005,13 @@ Yoshitsune_Rise:
 	move.w	d0,0x54(a6)	| 02769E
 	move.w	#0xC,0x64(a6)	| 0276A2
 	move.l	#0x4000,0x6A(a6)	| 0276A8
-	move.l	#loc_0276C6,(a6)	| 0276B0
+	move.l	#Yoshitsune_RiseFall,(a6)	| 0276B0
 	move.w	#0x1AC2,d0	| 0276B6
 	jsr	(Sound_Queue).w	| 0276BA
 	move.w	#0x1AC3,d0	| 0276BE
 	jsr	(Sound_Queue).w	| 0276C2
-loc_0276C6:
+| Yoshitsune_RiseFall [I] moves up and down with gravity; sets its speed; ends the object; after Yoshitsune_Rise (code read 2026-12-22)
+Yoshitsune_RiseFall:
 	jsr	(Obj_ApplyGravity).w	| 0276C6
 	beq.w	loc_0276EE	| 0276CA
 	cmpi.w	#0xF0,0x24(a6)	| 0276CE
@@ -23694,8 +25026,9 @@ loc_0276EE:
 Yoshitsune_SceneFade:
 	move.w	#0x8,0xB0(a6)	| 0276F2
 	move.w	#0x0,(FADE_LEVEL-A5_BASE,a5)	| 0276F8
-	move.l	#loc_027704,(a6)	| 0276FE
-loc_027704:
+	move.l	#Yoshitsune_SceneFadeWait,(a6)	| 0276FE
+| Yoshitsune_SceneFadeWait [I] loads a palette; waits +$B0 frames; after Yoshitsune_SceneFade (code read 2026-12-22)
+Yoshitsune_SceneFadeWait:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 027704
 	lea.l	(Yoshitsune_ScenePalette,pc),a0	| 02770A
 	nop	| 02770E
@@ -23705,7 +25038,7 @@ loc_027704:
 	beq.b	loc_027720	| 02771C
 	rts	| 02771E
 loc_027720:
-	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 027720
+	clr.b	(RASTER_ON-A5_BASE,a5)	| 027720
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 027724
 	move.w	#0x40,d0	| 027728
 	move.b	#0x20,d1	| 02772C
@@ -23718,18 +25051,20 @@ loc_027720:
 	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 02774E
 	move.w	#0xFFC0,(FADE_LEVEL-A5_BASE,a5)	| 027752
 	move.w	#0x28,0xB2(a6)	| 027758
-	move.l	#loc_027764,(a6)	| 02775E
-loc_027764:
+	move.l	#Yoshitsune_SceneFadePalette,(a6)	| 02775E
+| Yoshitsune_SceneFadePalette [I] loads a palette; after Yoshitsune_SceneFadeWait (code read 2026-12-22)
+Yoshitsune_SceneFadePalette:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 027764
 	lea.l	(Yoshitsune_ScenePalette,pc),a0	| 02776A
 	nop	| 02776E
 	addq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 027770
 	bne.b	loc_02777C	| 027774
-	move.l	#loc_027782,(a6)	| 027776
+	move.l	#Yoshitsune_SceneFadeSpawn,(a6)	| 027776
 loc_02777C:
 	jsr	(Palette_LoadArea).w	| 02777C
 	rts	| 027780
-loc_027782:
+| Yoshitsune_SceneFadeSpawn [I] spawns Yoshitsune_Fx5, Yoshitsune_Fx6, Yoshitsune_Fx7; ends the object; after Yoshitsune_SceneFadePalette (code read 2026-12-22)
+Yoshitsune_SceneFadeSpawn:
 	move.w	#0x2000,d0	| 027782
 	lea.l	(Yoshitsune_Fx5,pc),a0	| 027786
 	jsr	(Task_Spawn).w	| 02778A
@@ -23751,9 +25086,10 @@ Yoshitsune_Rift:
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 0277CA
 	addi.w	#0xE0,d0	| 0277CE
 	move.w	d0,0x54(a6)	| 0277D2
-	move.l	#loc_0277DE,(a6)	| 0277D6
+	move.l	#Yoshitsune_RiftSetup,(a6)	| 0277D6
 	bra.b	loc_02783C	| 0277DC
-loc_0277DE:
+| Yoshitsune_RiftSetup [I] prepares the next state; after Yoshitsune_Rift (code read 2026-12-22)
+Yoshitsune_RiftSetup:
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 0277DE
 	move.w	#0x1840,d0	| 0277E2
 	move.b	#0x20,d1	| 0277E6
@@ -23764,14 +25100,16 @@ loc_0277DE:
 	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 0277FE
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 027802
 	move.b	#0x83,(BG0_FLAGS-A5_BASE,a5)	| 027806
-	move.l	#loc_027812,(a6)	| 02780C
-loc_027812:
+	move.l	#Yoshitsune_RiftAnim,(a6)	| 02780C
+| Yoshitsune_RiftAnim [I] until its animation ends; after Yoshitsune_RiftSetup (code read 2026-12-22)
+Yoshitsune_RiftAnim:
 	tst.b	0x79(a6)	| 027812
 	bpl.b	loc_02783C	| 027816
 	movea.l	0x94(a6),a0	| 027818
 	move.w	#0xFFFF,0xBE(a0)	| 02781C
-	move.l	#loc_027828,(a6)	| 027822
-loc_027828:
+	move.l	#Yoshitsune_FrameNoCollide,(a6)	| 027822
+| Yoshitsune_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+Yoshitsune_FrameNoCollide:
 	movea.l	0x94(a6),a0	| 027828
 	move.l	0x24(a0),0x24(a6)	| 02782C
 	tst.w	0xBE(a0)	| 027832
@@ -23790,12 +25128,13 @@ Yoshitsune_Shadow:
 	move.w	#0x24,0x74(a6)	| 02785A
 	move.b	#0x1,0x1E(a6)	| 027860
 	move.l	#Obj_Draw,0x38(a6)	| 027866
-	move.l	#loc_027888,(a6)	| 02786E
+	move.l	#Yoshitsune_ShadowExit,(a6)	| 02786E
 	movea.l	0x94(a6),a0	| 027874
 	move.l	0x54(a0),0x54(a6)	| 027878
 	subq.w	#0x1,0x54(a6)	| 02787E
 	move.b	0x22(a0),0x22(a6)	| 027882
-loc_027888:
+| Yoshitsune_ShadowExit [I] goes on elsewhere; after Yoshitsune_Shadow (code read 2026-12-22)
+Yoshitsune_ShadowExit:
 	movea.l	0x94(a6),a4	| 027888
 	move.w	0xBC(a4),d0	| 02788C
 	lea.l	(Yoshitsune_ShadowTable,pc),a0	| 027890
@@ -23806,11 +25145,12 @@ loc_027888:
 | Yoshitsune_ShadowTable [C] Yoshitsune_Shadow: routine by the boss's +$BC. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
 | row [C]: longs (read in MAME by $027898)
 Yoshitsune_ShadowTable:
-	dc.l	loc_0278AE
+	dc.l	Yoshitsune_Shadow00Chain
 	dc.l	Yoshitsune_ShadowChase
-	dc.l	loc_0278F2
+	dc.l	Yoshitsune_Shadow02Chain
 	dc.l	Yoshitsune_ShadowLeave
-loc_0278AE:
+| Yoshitsune_Shadow00Chain [I] goes on with Yoshitsune_Draw; entry of Yoshitsune_ShadowTable (code read 2026-12-22)
+Yoshitsune_Shadow00Chain:
 	move.l	0x50(a4),0x50(a6)	| 0278AE
 	clr.l	0x80(a6)	| 0278B4
 	bra.w	Yoshitsune_Draw	| 0278B8
@@ -23829,7 +25169,8 @@ Yoshitsune_ShadowChase:
 loc_0278EA:
 	clr.l	0x80(a6)	| 0278EA
 	bra.w	Yoshitsune_Draw	| 0278EE
-loc_0278F2:
+| Yoshitsune_Shadow02Chain [I] goes on with Yoshitsune_Draw; entry of Yoshitsune_ShadowTable (code read 2026-12-22)
+Yoshitsune_Shadow02Chain:
 	bra.w	Yoshitsune_Draw	| 0278F2
 | Yoshitsune_ShadowLeave [C] Yoshitsune_Shadow: slides off to the left, then Task_Kill. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
 Yoshitsune_ShadowLeave:
@@ -23843,13 +25184,14 @@ Yoshitsune_IntroFlash:
 	move.w	#0x3D,0x74(a6)	| 027912
 	move.b	#0x1,0x1E(a6)	| 027918
 	move.l	#Obj_Draw,0x38(a6)	| 02791E
-	move.l	#loc_027946,(a6)	| 027926
+	move.l	#Yoshitsune_IntroFlashAnim,(a6)	| 027926
 	movea.l	0x94(a6),a0	| 02792C
 	move.l	0x50(a0),0x50(a6)	| 027930
 	move.l	0x54(a0),0x54(a6)	| 027936
 	addq.w	#0x1,0x54(a6)	| 02793C
 	move.b	0x22(a0),0x22(a6)	| 027940
-loc_027946:
+| Yoshitsune_IntroFlashAnim [I] ends the object; until its animation ends; after Yoshitsune_IntroFlash (code read 2026-12-22)
+Yoshitsune_IntroFlashAnim:
 	tst.b	0x79(a6)	| 027946
 	bpl.w	Yoshitsune_Draw	| 02794A
 	jmp	(Task_Kill).w	| 02794E
@@ -23859,14 +25201,15 @@ Yoshitsune_IntroGhost:
 	move.w	#0x1A,0x74(a6)	| 027958
 	move.b	#0x0,0x1E(a6)	| 02795E
 	move.l	#Obj_Draw,0x38(a6)	| 027964
-	move.l	#loc_027992,(a6)	| 02796C
+	move.l	#Yoshitsune_IntroGhostEnd,(a6)	| 02796C
 	movea.l	0x94(a6),a0	| 027972
 	move.l	0x50(a0),0x50(a6)	| 027976
 	move.l	0x54(a0),0x54(a6)	| 02797C
 	addq.w	#0x1,0x54(a6)	| 027982
 	move.w	#0x48,0x24(a6)	| 027986
 	move.b	0x22(a0),0x22(a6)	| 02798C
-loc_027992:
+| Yoshitsune_IntroGhostEnd [I] sound $1A7C; ends the object; after Yoshitsune_IntroGhost (code read 2026-12-22)
+Yoshitsune_IntroGhostEnd:
 	subq.w	#0x3,0x24(a6)	| 027992
 	bpl.w	Yoshitsune_Draw	| 027996
 	move.w	#0x1A7C,d0	| 02799A
@@ -23897,8 +25240,9 @@ loc_0279FC:
 	add.w	d1,0x50(a6)	| 027A00
 	move.w	#0x40,0x24(a6)	| 027A04
 	move.b	#0x10,0xE4(a6)	| 027A0A
-	move.l	#loc_027A16,(a6)	| 027A10
-loc_027A16:
+	move.l	#Yoshitsune_FrameAndCollide,(a6)	| 027A10
+| Yoshitsune_FrameAndCollide [I] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22)
+Yoshitsune_FrameAndCollide:
 	move.w	0x5C(a6),d0	| 027A16
 	add.w	d0,0x50(a6)	| 027A1A
 	jsr	(Anim_SetAction).w	| 027A1E
@@ -23951,7 +25295,7 @@ loc_027AB0:
 	move.b	#0x8,0xBC(a6)	| 027AB0
 	move.b	#0xC,0xBE(a6)	| 027AB6
 	move.b	#0x1,0xBF(a6)	| 027ABC
-	move.l	#loc_0303D6,(a6)	| 027AC2
+	move.l	#PaletteCycle_Init,(a6)	| 027AC2
 	rts	| 027AC8
 | Yoshitsune_ScenePalette [C] Yoshitsune_SceneFade: palette of the new scene. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
 | row [C]: words (read in MAME by $002414)
@@ -24195,35 +25539,41 @@ FinalHead_Think:
 FinalHead_AttackNear:
 	move.w	#0x2,0x74(a6)	| 027E92
 	clr.b	0x79(a6)	| 027E98
-	move.l	#loc_027EA2,(a6)	| 027E9C
-loc_027EA2:
+	move.l	#FinalHead_AttackNearAnim,(a6)	| 027E9C
+| FinalHead_AttackNearAnim [I] until its animation ends; sub-action $3; after FinalHead_AttackNear (code read 2026-12-22)
+FinalHead_AttackNearAnim:
 	tst.b	0x79(a6)	| 027EA2
 	bpl.w	FinalHead_DrawHit	| 027EA6
 	move.w	#0x3,0x74(a6)	| 027EAA
 	move.b	#0x1,0xBE(a6)	| 027EB0
-	move.l	#loc_027EBC,(a6)	| 027EB6
-loc_027EBC:
+	move.l	#FinalHead_AttackNearSetup,(a6)	| 027EB6
+| FinalHead_AttackNearSetup [I] prepares the next state; after FinalHead_AttackNearAnim (code read 2026-12-22)
+FinalHead_AttackNearSetup:
 	tst.b	0xBE(a6)	| 027EBC
 	bne.w	FinalHead_DrawHit	| 027EC0
 	move.b	#0x2,0xBE(a6)	| 027EC4
-	move.l	#loc_027ED0,(a6)	| 027ECA
-loc_027ED0:
+	move.l	#FinalHead_AttackNearSetup2,(a6)	| 027ECA
+| FinalHead_AttackNearSetup2 [I] prepares the next state; after FinalHead_AttackNearSetup (code read 2026-12-22)
+FinalHead_AttackNearSetup2:
 	tst.b	0xBE(a6)	| 027ED0
 	bne.w	FinalHead_DrawHit	| 027ED4
 	move.b	#0x2,0xBE(a6)	| 027ED8
-	move.l	#loc_027EE4,(a6)	| 027EDE
-loc_027EE4:
+	move.l	#FinalHead_AttackNearSetup3,(a6)	| 027EDE
+| FinalHead_AttackNearSetup3 [I] prepares the next state; after FinalHead_AttackNearSetup2 (code read 2026-12-22)
+FinalHead_AttackNearSetup3:
 	tst.b	0xBE(a6)	| 027EE4
 	bne.w	FinalHead_DrawHit	| 027EE8
 	move.b	#0x4,0xBE(a6)	| 027EEC
-	move.l	#loc_027EF8,(a6)	| 027EF2
-loc_027EF8:
+	move.l	#FinalHead_AttackNearAct4,(a6)	| 027EF2
+| FinalHead_AttackNearAct4 [I] sub-action $4; after FinalHead_AttackNearSetup3 (code read 2026-12-22)
+FinalHead_AttackNearAct4:
 	tst.b	0xBE(a6)	| 027EF8
 	bne.w	FinalHead_DrawHit	| 027EFC
 	move.w	#0x3C,0xB0(a6)	| 027F00
 	move.w	#0x4,0x74(a6)	| 027F06
-	move.l	#loc_027F12,(a6)	| 027F0C
-loc_027F12:
+	move.l	#FinalHead_AttackNearAct4Wait,(a6)	| 027F0C
+| FinalHead_AttackNearAct4Wait [I] goes on with FinalHead_Think; waits +$B0 frames; after FinalHead_AttackNearAct4 (code read 2026-12-22)
+FinalHead_AttackNearAct4Wait:
 	subq.w	#0x1,0xB0(a6)	| 027F12
 	bne.w	FinalHead_DrawHit	| 027F16
 	move.l	#FinalHead_Think,(a6)	| 027F1A
@@ -24232,8 +25582,9 @@ loc_027F12:
 FinalHead_AttackFar:
 	move.w	#0x2,0x74(a6)	| 027F24
 	clr.b	0x79(a6)	| 027F2A
-	move.l	#loc_027F34,(a6)	| 027F2E
-loc_027F34:
+	move.l	#FinalHead_AttackFarAnim,(a6)	| 027F2E
+| FinalHead_AttackFarAnim [I] random choice; until its animation ends; sub-action $3; after FinalHead_AttackFar (code read 2026-12-22)
+FinalHead_AttackFarAnim:
 	tst.b	0x79(a6)	| 027F34
 	bpl.w	FinalHead_DrawHit	| 027F38
 	move.w	#0x3,0x74(a6)	| 027F3C
@@ -24242,13 +25593,15 @@ loc_027F34:
 	andi.w	#0x3,d0	| 027F4C
 	add.b	(DIFFICULTY-A5_BASE,a5),d0	| 027F50
 	move.w	d0,0xB0(a6)	| 027F54
-	move.l	#loc_027F5E,(a6)	| 027F58
-loc_027F5E:
+	move.l	#FinalHead_AttackFarSetup,(a6)	| 027F58
+| FinalHead_AttackFarSetup [I] prepares the next state; after FinalHead_AttackFarAnim (code read 2026-12-22)
+FinalHead_AttackFarSetup:
 	tst.b	0xBE(a6)	| 027F5E
 	bne.w	FinalHead_DrawHit	| 027F62
 	move.b	#0x2,0xBE(a6)	| 027F66
-	move.l	#loc_027F72,(a6)	| 027F6C
-loc_027F72:
+	move.l	#FinalHead_AttackFarWait,(a6)	| 027F6C
+| FinalHead_AttackFarWait [I] waits +$B0 frames; after FinalHead_AttackFarSetup (code read 2026-12-22)
+FinalHead_AttackFarWait:
 	tst.b	0xBE(a6)	| 027F72
 	bne.w	FinalHead_DrawHit	| 027F76
 	subq.w	#0x1,0xB0(a6)	| 027F7A
@@ -24257,8 +25610,9 @@ loc_027F72:
 	bra.w	FinalHead_DrawHit	| 027F86
 loc_027F8A:
 	move.b	#0x4,0xBE(a6)	| 027F8A
-	move.l	#loc_027F96,(a6)	| 027F90
-loc_027F96:
+	move.l	#FinalHead_AttackFarRandom,(a6)	| 027F90
+| FinalHead_AttackFarRandom [I] random choice; after FinalHead_AttackFarWait (code read 2026-12-22)
+FinalHead_AttackFarRandom:
 	tst.b	0xBE(a6)	| 027F96
 	bne.w	FinalHead_DrawHit	| 027F9A
 	jsr	(Rand_Byte).w	| 027F9E
@@ -24268,8 +25622,9 @@ loc_027F96:
 	jsr	(Rand_Byte).w	| 027FAE
 	andi.w	#0x1,d0	| 027FB2
 	move.w	d0,0x74(a6)	| 027FB6
-	move.l	#loc_027FC0,(a6)	| 027FBA
-loc_027FC0:
+	move.l	#FinalHead_AttackFarWait2,(a6)	| 027FBA
+| FinalHead_AttackFarWait2 [I] goes on with FinalHead_Think; waits +$B0 frames; after FinalHead_AttackFarRandom (code read 2026-12-22)
+FinalHead_AttackFarWait2:
 	subq.w	#0x1,0xB0(a6)	| 027FC0
 	bne.w	FinalHead_DrawHit	| 027FC4
 	move.l	#FinalHead_Think,(a6)	| 027FC8
@@ -24331,7 +25686,8 @@ FinalSnake_Table:
 	dc.l	FinalSnake_UnusedWait
 	dc.l	FinalSnake_Back
 	dc.l	FinalSnake_Die
-loc_02808E:
+| FinalSnake_OutSetup [I] prepares the next state; branched to from FinalSnake_Out (code read 2026-12-22)
+FinalSnake_OutSetup:
 	movea.l	0x94(a6),a0	| 02808E
 	move.b	0xBE(a0),d0	| 028092
 	cmp.b	0xBE(a6),d0	| 028096
@@ -24354,16 +25710,17 @@ FinalSnake_Out:
 	cmp.w	0x50(a6),d0	| 0280D0
 	bgt.w	FinalSnake_Done	| 0280D4
 	subq.w	#0x2,0x50(a6)	| 0280D8
-	bra.w	loc_02808E	| 0280DC
+	bra.w	FinalSnake_OutSetup	| 0280DC
 | FinalSnake_Shoot [C] Green snake: sub-action 2; at animation flag bit 3 spits FinalSnake_Fireball (Rand_Byte + DIFFICULTY over $10, sound $18B9) or FinalSnake_Orb (sound $1AC6). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 FinalSnake_Shoot:
 	move.w	#0x2,0x74(a6)	| 0280E0
 	clr.b	0x79(a6)	| 0280E6
 	clr.b	0x70(a6)	| 0280EA
-	move.l	#loc_0280F4,(a6)	| 0280EE
-loc_0280F4:
+	move.l	#FinalSnake_ShootRandom,(a6)	| 0280EE
+| FinalSnake_ShootRandom [I] random choice; spawns FinalSnake_Fireball, FinalSnake_Orb; sound $18B9, $1AC6; acts on a given animation frame; after FinalSnake_Shoot (code read 2026-12-22)
+FinalSnake_ShootRandom:
 	btst.b	#0x3,0x79(a6)	| 0280F4
-	beq.w	loc_02808E	| 0280FA
+	beq.w	FinalSnake_OutSetup	| 0280FA
 	jsr	(Rand_Byte).w	| 0280FE
 	andi.w	#0x1F,d0	| 028102
 	add.b	(DIFFICULTY-A5_BASE,a5),d0	| 028106
@@ -24386,18 +25743,20 @@ loc_02812A:
 	move.w	#0x1AC6,d0	| 028146
 	jsr	(Sound_Queue).w	| 02814A
 loc_02814E:
-	move.l	#loc_028154,(a6)	| 02814E
-loc_028154:
+	move.l	#FinalSnake_ShootAnim,(a6)	| 02814E
+| FinalSnake_ShootAnim [I] goes on with FinalSnake_Done; until its animation ends; after FinalSnake_ShootRandom (code read 2026-12-22)
+FinalSnake_ShootAnim:
 	tst.b	0x79(a6)	| 028154
-	bpl.w	loc_02808E	| 028158
+	bpl.w	FinalSnake_OutSetup	| 028158
 	bra.w	FinalSnake_Done	| 02815C
 | FinalSnake_UnusedWait [I] Green snake: command 3, sub-action 1 for +$B0 frames; dead code: the head never sets +$BE = 3 (ROM searched).
 FinalSnake_UnusedWait:
 	move.w	#0x1,0x74(a6)	| 028160
-	move.l	#loc_02816C,(a6)	| 028166
-loc_02816C:
+	move.l	#FinalSnake_UnusedWaitWait,(a6)	| 028166
+| FinalSnake_UnusedWaitWait [I] goes on with FinalSnake_Done; waits +$B0 frames; after FinalSnake_UnusedWait (code read 2026-12-22)
+FinalSnake_UnusedWaitWait:
 	subq.w	#0x1,0xB0(a6)	| 02816C
-	bne.w	loc_02808E	| 028170
+	bne.w	FinalSnake_OutSetup	| 028170
 	bra.w	FinalSnake_Done	| 028174
 | FinalSnake_Back [C] Green snake: goes back into the mouth (camera X+$168). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 FinalSnake_Back:
@@ -24407,14 +25766,15 @@ FinalSnake_Back:
 	cmp.w	0x50(a6),d0	| 028186
 	bls.w	FinalSnake_Done	| 02818A
 	addq.w	#0x2,0x50(a6)	| 02818E
-	bra.w	loc_02808E	| 028192
+	bra.w	FinalSnake_OutSetup	| 028192
 | FinalSnake_Die [C] Green snake: command 5, explodes (code $06 sub-action $1C), then Task_Kill. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 FinalSnake_Die:
 	move.w	#0x6,0x72(a6)	| 028196
 	move.w	#0x1C,0x74(a6)	| 02819C
 	clr.b	0x79(a6)	| 0281A2
-	move.l	#loc_0281AC,(a6)	| 0281A6
-loc_0281AC:
+	move.l	#FinalSnake_DieAnim,(a6)	| 0281A6
+| FinalSnake_DieAnim [I] ends the object; until its animation ends; after FinalSnake_Die (code read 2026-12-22)
+FinalSnake_DieAnim:
 	tst.b	0x79(a6)	| 0281AC
 	bpl.w	FinalHead_Draw	| 0281B0
 	jmp	(Task_Kill).w	| 0281B4
@@ -24437,22 +25797,25 @@ FinalSnake_Orb:
 	subi.w	#0x48,0x50(a6)	| 0281F8
 	move.l	0x54(a0),0x54(a6)	| 0281FE
 	move.w	#0x14,0x24(a6)	| 028204
-	move.l	#loc_02821E,(a6)	| 02820A
+	move.l	#FinalSnake_OrbFall,(a6)	| 02820A
 	move.l	#0x2000,0x6A(a6)	| 028210
 	move.w	#0xB0B0,0x68(a6)	| 028218
-loc_02821E:
+| FinalSnake_OrbFall [I] moves up and down with gravity; moves; after FinalSnake_Orb (code read 2026-12-22)
+FinalSnake_OrbFall:
 	subi.l	#0x4000,0x50(a6)	| 02821E
 	jsr	(Obj_ApplyGravity).w	| 028226
 	bls.b	loc_028294	| 02822A
-	move.l	#loc_028232,(a6)	| 02822C
-loc_028232:
+	move.l	#FinalSnake_OrbSetup,(a6)	| 02822C
+| FinalSnake_OrbSetup [I] prepares the next state; after FinalSnake_OrbFall (code read 2026-12-22)
+FinalSnake_OrbSetup:
 	addq.w	#0x2,0x24(a6)	| 028232
 	cmpi.w	#0x70,0x24(a6)	| 028236
 	bls.b	loc_028294	| 02823C
 	move.w	#0x1,0xB0(a6)	| 02823E
 	clr.w	0xB2(a6)	| 028244
-	move.l	#loc_02824E,(a6)	| 028248
-loc_02824E:
+	move.l	#FinalSnake_OrbWait,(a6)	| 028248
+| FinalSnake_OrbWait [I] spawns FinalSnake_Whirl; sound $1AC7; ends the object; waits +$B2 frames; changes its size; after FinalSnake_OrbSetup (code read 2026-12-22)
+FinalSnake_OrbWait:
 	tst.w	0xB2(a6)	| 02824E
 	beq.b	loc_02825C	| 028252
 	subq.w	#0x1,0xB2(a6)	| 028254
@@ -24483,7 +25846,7 @@ loc_028294:
 | FinalSnake_Whirl [C] Piece of the cyan whirlwind (code $2E sub-action 4) at a height from FinalSnake_WhirlHeights, moving left 3 px per frame. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 FinalSnake_Whirl:
 	move.l	#Obj_Draw,0x38(a6)	| 0282AA
-	move.l	#loc_02832C,0xEA(a6)	| 0282B2
+	move.l	#FinalSnake_WhirlResume,0xEA(a6)	| 0282B2
 	move.w	#0x2E,0x72(a6)	| 0282BA
 	move.w	#0x4,0x74(a6)	| 0282C0
 	move.w	#0x1,0x24(a6)	| 0282C6
@@ -24498,8 +25861,9 @@ FinalSnake_Whirl:
 	move.w	d0,0x54(a6)	| 0282F0
 	movea.l	0x94(a6),a0	| 0282F4
 	move.l	0x50(a0),0x50(a6)	| 0282F8
-	move.l	#loc_028304,(a6)	| 0282FE
-loc_028304:
+	move.l	#FinalSnake_FrameAndCollide,(a6)	| 0282FE
+| FinalSnake_FrameAndCollide [I] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22)
+FinalSnake_FrameAndCollide:
 	subq.w	#0x3,0x50(a6)	| 028304
 	jsr	(Anim_SetAction).w	| 028308
 	jsr	(Anim_FrameOfAction).w	| 02830C
@@ -24509,10 +25873,11 @@ loc_028304:
 	move.w	0x54(a6),0xA(a6)	| 02831E
 	jsr	(Collide_AddToListA).w	| 028324
 	jmp	(DrawList_Add).w	| 028328
-loc_02832C:
+| FinalSnake_WhirlResume [I] goes on with the saved routine; sets or uses its hit routine; after FinalSnake_Whirl (code read 2026-12-22)
+FinalSnake_WhirlResume:
 	move.l	0xEA(a6),(a6)	| 02832C
 	clr.b	0xE8(a6)	| 028330
-	move.l	#loc_02832C,0xEA(a6)	| 028334
+	move.l	#FinalSnake_WhirlResume,0xEA(a6)	| 028334
 	movea.l	(a6),a0	| 02833C
 	jmp	(a0)	| 02833E
 | FinalSnake_WhirlHeights [C] FinalSnake_Whirl: heights. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
@@ -24536,16 +25901,18 @@ FinalHead_OnHit:
 | FinalHead_Hit [C] Giant head: damaging hit, blinks 25 frames, one hit less; FinalHead_Die at 0. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 FinalHead_Hit:
 	move.w	#0x19,0xB0(a6)	| 02837A
-	move.l	#loc_028392,(a6)	| 028380
+	move.l	#FinalHead_HitHitHold,(a6)	| 028380
 	subq.w	#0x1,0x86(a6)	| 028386
 	beq.w	FinalHead_Die	| 02838A
 	bmi.w	FinalHead_Die	| 02838E
-loc_028392:
+| FinalHead_HitHitHold [I] waits until the attacker is done with its hit; after FinalHead_Hit (code read 2026-12-22)
+FinalHead_HitHitHold:
 	movea.l	0xA8(a6),a0	| 028392
 	tst.b	0x7B(a0)	| 028396
 	bmi.w	FinalHead_HitStop	| 02839A
-	move.l	#loc_0283A4,(a6)	| 02839E
-loc_0283A4:
+	move.l	#FinalHead_HitWait,(a6)	| 02839E
+| FinalHead_HitWait [I] waits +$B0 frames; reads or changes the hits left (+$86); after FinalHead_HitHitHold (code read 2026-12-22)
+FinalHead_HitWait:
 	move.w	0xB0(a6),d0	| 0283A4
 	andi.w	#0x1,d0	| 0283A8
 	bne.b	loc_0283B2	| 0283AC
@@ -24557,7 +25924,7 @@ loc_0283B2:
 	move.b	0x21(a6),0x20(a6)	| 0283BE
 	tst.w	0x86(a6)	| 0283C4
 	beq.w	FinalHead_Die	| 0283C8
-	bra.w	loc_0283EC	| 0283CC
+	bra.w	FinalHead_HitChain	| 0283CC
 | FinalHead_HitStop [C] Giant head: blinks while the attacker's +$7B is negative. Forced in MAME 2026-12-20 (mame_force.lua): N flag set at $02839A.
 FinalHead_HitStop:
 	move.w	0xB0(a6),d0	| 0283D0
@@ -24568,7 +25935,8 @@ loc_0283DE:
 	move.b	d0,0x20(a6)	| 0283DE
 	eori.w	#0x1,0xB0(a6)	| 0283E2
 	bra.w	FinalHead_Draw	| 0283E8
-loc_0283EC:
+| FinalHead_HitChain [I] goes on with FinalHead_Draw; sets or uses its hit routine; branched to from FinalHead_HitWait (code read 2026-12-22)
+FinalHead_HitChain:
 	move.b	0x21(a6),0x20(a6)	| 0283EC
 	move.l	#FinalHead_OnHit,0xEA(a6)	| 0283F2
 	clr.b	0xE8(a6)	| 0283FA
@@ -24586,15 +25954,16 @@ FinalHead_IgnoreHit:
 FinalHead_Pushed:
 	movea.l	0xA8(a6),a0	| 028420
 	move.w	#0x4,0x74(a6)	| 028424
-	move.l	#loc_028430,(a6)	| 02842A
-loc_028430:
+	move.l	#FinalHead_PushedHitHold,(a6)	| 02842A
+| FinalHead_PushedHitHold [I] waits until the attacker is done with its hit; sets or uses its hit routine; after FinalHead_Pushed (code read 2026-12-22)
+FinalHead_PushedHitHold:
 	movea.l	0xA8(a6),a0	| 028430
 	movea.l	0x94(a0),a0	| 028434
 	cmpi.b	#0x7,0xF0(a0)	| 028438
 	beq.w	FinalHead_Draw	| 02843E
 	move.l	#FinalHead_OnHit,0xEA(a6)	| 028442
 	clr.b	0xE8(a6)	| 02844A
-	bra.w	loc_0283EC	| 02844E
+	bra.w	FinalHead_HitChain	| 02844E
 | FinalHead_Die [C] Giant head at 0 hits: sub-action 3, the snake dies (+$BE = 5), sound $E8, 8 FinalHead_Blast tasks and FinalHead_FireFace. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 FinalHead_Die:
 	move.w	#0x3,0x74(a6)	| 028452
@@ -24620,18 +25989,19 @@ loc_028472:
 FinalHead_Burn:
 	move.b	#0x5,0xBE(a6)	| 0284A0
 	btst.b	#0x0,(AREA_FRAMES_B-A5_BASE,a5)	| 0284A6
-	beq.b	loc_0284EA	| 0284AC
+	beq.b	FinalHead_FrameNoCollide	| 0284AC
 	cmpi.b	#0xC0,0x13(a6)	| 0284AE
 	bne.b	loc_0284BE	| 0284B4
 	move.w	#0xA20,d0	| 0284B6
 	jsr	(Sound_Queue).w	| 0284BA
 loc_0284BE:
 	addq.b	#0x1,0x13(a6)	| 0284BE
-	bcc.b	loc_0284EA	| 0284C2
+	bcc.b	FinalHead_FrameNoCollide	| 0284C2
 	move.w	#0xFFFF,0xBC(a6)	| 0284C4
 	move.w	#0x1E,0xB0(a6)	| 0284CA
-	move.l	#loc_0284D6,(a6)	| 0284D0
-loc_0284D6:
+	move.l	#FinalHead_BurnWait,(a6)	| 0284D0
+| FinalHead_BurnWait [I] waits +$B0 frames; after FinalHead_Burn (code read 2026-12-22)
+FinalHead_BurnWait:
 	subq.w	#0x1,0xB0(a6)	| 0284D6
 	beq.b	loc_0284DE	| 0284DA
 	rts	| 0284DC
@@ -24639,7 +26009,8 @@ loc_0284DE:
 	move.l	#Ending_SetForms,(a6)	| 0284DE
 	jsr	(Obj_ReleaseScrollLock).w	| 0284E4
 	rts	| 0284E8
-loc_0284EA:
+| FinalHead_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+FinalHead_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 0284EA
 	jsr	(Anim_FrameOfAction).w	| 0284EE
 	move.l	a0,0x3C(a6)	| 0284F2
@@ -24657,8 +26028,9 @@ FinalHead_Blast:
 	andi.w	#0x1F,d0	| 028524
 	addq.w	#0x8,d0	| 028528
 	move.w	d0,0xB0(a6)	| 02852A
-	move.l	#loc_028534,(a6)	| 02852E
-loc_028534:
+	move.l	#FinalHead_BlastWait,(a6)	| 02852E
+| FinalHead_BlastWait [I] random choice; sound $3E; waits +$B0 frames; moves; after FinalHead_Blast (code read 2026-12-22)
+FinalHead_BlastWait:
 	subq.w	#0x1,0xB0(a6)	| 028534
 	beq.b	loc_02853C	| 028538
 	rts	| 02853A
@@ -24680,8 +26052,9 @@ loc_02853C:
 	jsr	(Rand_Byte).w	| 028578
 	andi.w	#0x1F,d0	| 02857C
 	add.w	d0,0x24(a6)	| 028580
-	move.l	#loc_02858A,(a6)	| 028584
-loc_02858A:
+	move.l	#FinalHead_BlastAnim,(a6)	| 028584
+| FinalHead_BlastAnim [I] ends the object; until its animation ends; after FinalHead_BlastWait (code read 2026-12-22)
+FinalHead_BlastAnim:
 	tst.b	0x79(a6)	| 02858A
 	bpl.w	FinalHead_Draw	| 02858E
 	movea.l	0x94(a6),a4	| 028592
@@ -24703,13 +26076,15 @@ loc_0285D0:
 	clr.b	0x69(a6)	| 0285D4
 	move.b	#0xFF,0x68(a6)	| 0285D8
 	subq.w	#0x6,0x50(a6)	| 0285DE
-	move.l	#loc_0285E8,(a6)	| 0285E2
-loc_0285E8:
+	move.l	#FinalHead_FireFaceZoom,(a6)	| 0285E2
+| FinalHead_FireFaceZoom [I] changes its size; after FinalHead_FireFace (code read 2026-12-22)
+FinalHead_FireFaceZoom:
 	addq.b	#0x4,0x69(a6)	| 0285E8
 	bcc.b	loc_028618	| 0285EC
-	move.l	#loc_0285FA,(a6)	| 0285EE
+	move.l	#FinalHead_FireFaceWait,(a6)	| 0285EE
 	move.b	#0xFF,0x69(a6)	| 0285F4
-loc_0285FA:
+| FinalHead_FireFaceWait [I] ends the object; waits +$B8 frames; changes its size; after FinalHead_FireFaceZoom (code read 2026-12-22)
+FinalHead_FireFaceWait:
 	addq.w	#0x4,0x24(a6)	| 0285FA
 	subq.b	#0x2,0x68(a6)	| 0285FE
 	cmpi.w	#0xFA,0x24(a6)	| 028602
@@ -24739,8 +26114,9 @@ FinalSnake_Fireball:
 	move.l	#0x40000,0x64(a6)	| 028668
 	move.l	#0x5000,0x6A(a6)	| 028670
 	move.l	#0xFFFE8000,0x5C(a6)	| 028678
-	move.l	#loc_028686,(a6)	| 028680
-loc_028686:
+	move.l	#FinalSnake_FireballFall,(a6)	| 028680
+| FinalSnake_FireballFall [I] moves up and down with gravity; sets its speed; random choice; spawns FinalSnake_Spark; ends the object; moves with its speed; after FinalSnake_Fireball (code read 2026-12-22)
+FinalSnake_FireballFall:
 	move.l	0x5C(a6),d0	| 028686
 	add.l	d0,0x50(a6)	| 02868A
 	jsr	(Obj_ApplyGravity).w	| 02868E
@@ -24749,7 +26125,7 @@ loc_028686:
 	andi.w	#0x3,d0	| 02869A
 	add.w	d0,d0	| 02869E
 	add.w	d0,d0	| 0286A0
-	lea.l	(dat_0286D8,pc),a0	| 0286A2
+	lea.l	(FinalSnake_FireballValues,pc),a0	| 0286A2
 	move.l	(a0,d0.w),d5	| 0286A6
 	moveq	#0xF,d6	| 0286AA
 loc_0286AC:
@@ -24765,8 +26141,9 @@ loc_0286AC:
 	move.l	d5,0x80(a1)	| 0286CC
 	dbra	d6,loc_0286AC	| 0286D0
 	jmp	(Task_Kill).w	| 0286D4
+| FinalSnake_FireballValues [I] values read by FinalSnake_FireballFall (code read 2026-12-22)
 | row [C]: longs (read in MAME by $0286A6)
-dat_0286D8:
+FinalSnake_FireballValues:
 	dc.l	0x00010000,0x00020000,0x00018000,0x0000C000
 | FinalSnake_Spark [C] Fireball of the ring (code $14 sub-action 5): flies outward, ends with sub-action 6. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 FinalSnake_Spark:
@@ -24789,22 +26166,25 @@ FinalSnake_Spark:
 	move.l	d0,0x5C(a6)	| 02874C
 	asr.l	#0x2,d1	| 028750
 	move.l	d1,0x60(a6)	| 028752
-	move.l	#loc_02875C,(a6)	| 028756
-loc_02875C:
+	move.l	#FinalSnake_SparkFall,(a6)	| 028756
+| FinalSnake_SparkFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $6; after FinalSnake_Spark (code read 2026-12-22)
+FinalSnake_SparkFall:
 	move.l	0x5C(a6),d0	| 02875C
 	add.l	d0,0x50(a6)	| 028760
 	move.l	0x60(a6),d0	| 028764
 	add.l	d0,0x54(a6)	| 028768
 	jsr	(Obj_ClampYToCamera).w	| 02876C
 	jsr	(Obj_ApplyGravity).w	| 028770
-	bne.b	loc_02878E	| 028774
+	bne.b	FinalSnake_FrameAndCollide2	| 028774
 	move.w	#0x6,0x74(a6)	| 028776
-	move.l	#loc_028782,(a6)	| 02877C
-loc_028782:
+	move.l	#FinalSnake_SparkAnim,(a6)	| 02877C
+| FinalSnake_SparkAnim [I] ends the object; until its animation ends; after FinalSnake_SparkFall (code read 2026-12-22)
+FinalSnake_SparkAnim:
 	tst.b	0x79(a6)	| 028782
 	bpl.w	FinalHead_Draw	| 028786
 	jmp	(Task_Kill).w	| 02878A
-loc_02878E:
+| FinalSnake_FrameAndCollide2 [I] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22)
+FinalSnake_FrameAndCollide2:
 	jsr	(Anim_SetAction).w	| 02878E
 	jsr	(Anim_FrameOfAction).w	| 028792
 	move.l	a0,0x3C(a6)	| 028796
@@ -24822,7 +26202,7 @@ FinalSnake_SparkOnHit:
 	bmi.b	loc_0287D4	| 0287BE
 	move.l	0xEA(a6),(a6)	| 0287C0
 	clr.b	0xE8(a6)	| 0287C4
-	move.l	#loc_02832C,0xEA(a6)	| 0287C8
+	move.l	#FinalSnake_WhirlResume,0xEA(a6)	| 0287C8
 	movea.l	(a6),a0	| 0287D0
 	jmp	(a0)	| 0287D2
 loc_0287D4:
@@ -24898,153 +26278,185 @@ Spearman_ChooseMove:
 	jmp	(Spearman_NextState,pc)	| 028924
 | Spearman_MoveScripts [I] 18 Obj_NextState scripts, each a chain of move blocks ending in Spearman_PickByPlayer (code read)
 Spearman_MoveScripts:
-	dc.l	dat_028970
-	dc.l	dat_028A14
-	dc.l	dat_028A50
-	dc.l	dat_028A80
-	dc.l	dat_028AAC
-	dc.l	dat_028AD8
-	dc.l	dat_028B04
-	dc.l	dat_028B30
-	dc.l	dat_028970
-	dc.l	dat_028B6C
-	dc.l	dat_028970
-	dc.l	dat_028B9C
-	dc.l	dat_028BC8
-	dc.l	dat_028BF4
-	dc.l	dat_028C20
-	dc.l	dat_028C4C
-	dc.l	dat_028970
-	dc.l	dat_028C88
-dat_028970:
+	dc.l	Spearman_MoveValues
+	dc.l	Spearman_MoveTable
+	dc.l	Spearman_MoveTable2
+	dc.l	Spearman_MoveTable3
+	dc.l	Spearman_MoveTable4
+	dc.l	Spearman_MoveTable5
+	dc.l	Spearman_MoveTable6
+	dc.l	Spearman_MoveTable7
+	dc.l	Spearman_MoveValues
+	dc.l	Spearman_MoveTable8
+	dc.l	Spearman_MoveValues
+	dc.l	Spearman_MoveTable9
+	dc.l	Spearman_MoveTable10
+	dc.l	Spearman_MoveTable11
+	dc.l	Spearman_MoveTable12
+	dc.l	Spearman_MoveTable13
+	dc.l	Spearman_MoveValues
+	dc.l	Spearman_MoveTable14
+| Spearman_MoveValues [I] values read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_Script75 [I] Obj_NextState script of entry 75 (code read)
 Spearman_Script75:
-	dc.l	dat_028970
+	dc.l	Spearman_MoveValues
 	dc.l	Spearman_Start75
 	dc.l	Spearman_PickByPlayer
-dat_02899C:
+| Spearman_Script76Values [I] values read by Spearman_Script76 (code read 2026-12-22)
+Spearman_Script76Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_Script76 [I] Obj_NextState script of entry 76 (code read)
 Spearman_Script76:
-	dc.l	dat_02899C
+	dc.l	Spearman_Script76Values
 	dc.l	Spearman_Start76
 	dc.l	Spearman_PickByPlayer
-dat_0289C8:
+| Spearman_Script77Values [I] values read by Spearman_Script77 (code read 2026-12-22)
+Spearman_Script77Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_Script77 [I] Obj_NextState script of entry 77 (code read)
 Spearman_Script77:
-	dc.l	dat_0289C8
+	dc.l	Spearman_Script77Values
 	dc.l	Spearman_Start77
 	dc.l	Spearman_PickByPlayer
-dat_0289F4:
+| Spearman_MoveValues2 [I] values read by Spearman_MoveTable (code read 2026-12-22)
+Spearman_MoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_028A14:
-	dc.l	dat_0289F4
+| Spearman_MoveTable [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable:
+	dc.l	Spearman_MoveValues2
 	dc.l	Spearman_Wander
 	dc.l	Spearman_PickByPlayer
-dat_028A20:
+| Spearman_MoveValues3 [I] values read by Spearman_MoveTable2 (code read 2026-12-22)
+Spearman_MoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-dat_028A50:
-	dc.l	dat_028A20
+| Spearman_MoveTable2 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable2:
+	dc.l	Spearman_MoveValues3
 	dc.l	Spearman_Advance
 	dc.l	Spearman_Attack04
 	dc.l	Spearman_PickByPlayer
-dat_028A60:
+| Spearman_MoveValues4 [I] values read by Spearman_MoveTable3 (code read 2026-12-22)
+Spearman_MoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_028A80:
-	dc.l	dat_028A60
+| Spearman_MoveTable3 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable3:
+	dc.l	Spearman_MoveValues4
 	dc.l	Spearman_Attack04
 	dc.l	Spearman_PickByPlayer
-dat_028A8C:
+| Spearman_MoveValues5 [I] values read by Spearman_MoveTable4 (code read 2026-12-22)
+Spearman_MoveValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_028AAC:
-	dc.l	dat_028A8C
+| Spearman_MoveTable4 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable4:
+	dc.l	Spearman_MoveValues5
 	dc.l	Spearman_Wait0C
 	dc.l	Spearman_PickByPlayer
-dat_028AB8:
+| Spearman_MoveValues6 [I] values read by Spearman_MoveTable5 (code read 2026-12-22)
+Spearman_MoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_028AD8:
-	dc.l	dat_028AB8
+| Spearman_MoveTable5 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable5:
+	dc.l	Spearman_MoveValues6
 	dc.l	Spearman_Advance
 	dc.l	Spearman_PickByPlayer
-dat_028AE4:
+| Spearman_MoveValues7 [I] values read by Spearman_MoveTable6 (code read 2026-12-22)
+Spearman_MoveValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_028B04:
-	dc.l	dat_028AE4
+| Spearman_MoveTable6 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable6:
+	dc.l	Spearman_MoveValues7
 	dc.l	Spearman_Leap
 	dc.l	Spearman_PickByPlayer
-dat_028B10:
+| Spearman_MoveValues8 [I] values read by Spearman_MoveTable7 (code read 2026-12-22)
+Spearman_MoveValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_028B30:
-	dc.l	dat_028B10
+| Spearman_MoveTable7 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable7:
+	dc.l	Spearman_MoveValues8
 	dc.l	Spearman_BackStep
 	dc.l	Spearman_PickByPlayer
-dat_028B3C:
+| Spearman_MoveValues9 [I] values read by Spearman_MoveTable8 (code read 2026-12-22)
+Spearman_MoveValues9:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-dat_028B6C:
-	dc.l	dat_028B3C
+| Spearman_MoveTable8 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable8:
+	dc.l	Spearman_MoveValues9
 	dc.l	Spearman_Attack02
 	dc.l	Spearman_Attack04
 	dc.l	Spearman_PickByPlayer
-dat_028B7C:
+| Spearman_MoveValues10 [I] values read by Spearman_MoveTable9 (code read 2026-12-22)
+Spearman_MoveValues10:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_028B9C:
-	dc.l	dat_028B7C
+| Spearman_MoveTable9 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable9:
+	dc.l	Spearman_MoveValues10
 	dc.l	Spearman_ToDepth
 	dc.l	Spearman_PickByPlayer
-dat_028BA8:
+| Spearman_MoveValues11 [I] values read by Spearman_MoveTable10 (code read 2026-12-22)
+Spearman_MoveValues11:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_028BC8:
-	dc.l	dat_028BA8
+| Spearman_MoveTable10 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable10:
+	dc.l	Spearman_MoveValues11
 	dc.l	Spearman_Attack05
 	dc.l	Spearman_PickByPlayer
-dat_028BD4:
+| Spearman_MoveValues12 [I] values read by Spearman_MoveTable11 (code read 2026-12-22)
+Spearman_MoveValues12:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_028BF4:
-	dc.l	dat_028BD4
+| Spearman_MoveTable11 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable11:
+	dc.l	Spearman_MoveValues12
 	dc.l	Spearman_Attack01
 	dc.l	Spearman_PickByPlayer
-dat_028C00:
+| Spearman_MoveValues13 [I] values read by Spearman_MoveTable12 (code read 2026-12-22)
+Spearman_MoveValues13:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_028C20:
-	dc.l	dat_028C00
+| Spearman_MoveTable12 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable12:
+	dc.l	Spearman_MoveValues13
 	dc.l	Spearman_Action17
 	dc.l	Spearman_PickByPlayer
-dat_028C2C:
+| Spearman_MoveValues14 [I] values read by Spearman_MoveTable13 (code read 2026-12-22)
+Spearman_MoveValues14:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-dat_028C4C:
-	dc.l	dat_028C2C
+| Spearman_MoveTable13 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable13:
+	dc.l	Spearman_MoveValues14
 	dc.l	Spearman_Action16
 	dc.l	Spearman_PickByPlayer
-dat_028C58:
+| Spearman_MoveValues15 [I] values read by Spearman_MoveTable14 (code read 2026-12-22)
+Spearman_MoveValues15:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-dat_028C88:
-	dc.l	dat_028C58
+| Spearman_MoveTable14 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+Spearman_MoveTable14:
+	dc.l	Spearman_MoveValues15
 	dc.l	Spearman_Attack02
 	dc.l	Spearman_Leap
 	dc.l	Spearman_PickByPlayer
-loc_028C98:
+| Spearman_Start75Nothing [I] returns at once; branched to from Spearman_Start75Setup (code read 2026-12-22)
+Spearman_Start75Nothing:
 	rts	| 028C98
 | Spearman_FrameEnd [C] frame end with collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Spearman_FrameEnd:
@@ -25057,7 +26469,8 @@ Spearman_FrameEnd:
 	jsr	(Collide_AddToListB).w	| 028CB4
 	jsr	(Collide_AddToListA).w	| 028CB8
 	jmp	(DrawList_Add).w	| 028CBC
-loc_028CC0:
+| Spearman_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+Spearman_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 028CC0
 loc_028CC4:
 	jsr	(Obj_SetShrink).w	| 028CC4
@@ -25094,7 +26507,8 @@ Spearman_UnusedFrameNoShrink:
 	jsr	(Collide_AddToListB).w	| 028D2C
 	jsr	(Collide_AddToListA).w	| 028D30
 	jmp	(DrawList_Add).w	| 028D34
-loc_028D38:
+| Spearman_FrameNoCollide2 [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+Spearman_FrameNoCollide2:
 	jsr	(Anim_SetAction).w	| 028D38
 	jsr	(Anim_FrameOfAction).w	| 028D3C
 	move.l	a0,0x3C(a6)	| 028D40
@@ -25126,24 +26540,26 @@ loc_028D98:
 	move.w	#0x2,0xB0(a6)	| 028DA6
 loc_028DAC:
 	tst.l	0x24(a6)	| 028DAC
-	beq.w	loc_028F68	| 028DB0
-	lea.l	(dat_029114,pc),a0	| 028DB4
+	beq.w	Spearman_OnHitDispatch	| 028DB0
+	lea.l	(Spearman_OnHitTable,pc),a0	| 028DB4
 	nop	| 028DB8
 	move.w	0xB0(a6),d0	| 028DBA
 	add.w	d0,d0	| 028DBE
 	add.w	d0,d0	| 028DC0
 	movea.l	(a0,d0.w),a0	| 028DC2
 	jmp	(a0)	| 028DC6
-loc_028DC8:
+| Spearman_HitInAir0Setup [I] prepares the next state; branched to from Spearman_HitInAir0 (code read 2026-12-22)
+Spearman_HitInAir0Setup:
 	move.w	0x20(a6),0xB0(a6)	| 028DC8
-	move.l	#loc_028DD4,(a6)	| 028DCE
-loc_028DD4:
+	move.l	#Spearman_HitInAir0Blink,(a6)	| 028DCE
+| Spearman_HitInAir0Blink [I] waits until the attacker is done with its hit; blinks; after Spearman_HitInAir0Setup (code read 2026-12-22)
+Spearman_HitInAir0Blink:
 	movea.l	0xA8(a6),a0	| 028DD4
 	tst.b	0x7B(a0)	| 028DD8
 	bpl.w	loc_028DEA	| 028DDC
 	jsr	(Obj_SwapPalettes_02A17E,pc)	| 028DE0
 	nop	| 028DE4
-	bra.w	loc_028CC0	| 028DE6
+	bra.w	Spearman_FrameNoCollide	| 028DE6
 loc_028DEA:
 	move.w	0xB0(a6),0x20(a6)	| 028DEA
 	movea.l	0xA4(a6),a0	| 028DF0
@@ -25153,9 +26569,10 @@ Spearman_HitInAir0:
 	move.w	#0x28,d0	| 028DF6
 	jsr	(Sound_PlayPanned).w	| 028DFA
 	move.w	#0xE,0x74(a6)	| 028DFE
-	move.l	#loc_028E0E,0xA4(a6)	| 028E04
-	bra.b	loc_028DC8	| 028E0C
-loc_028E0E:
+	move.l	#Spearman_HitInAir0SetSpeed,0xA4(a6)	| 028E04
+	bra.b	Spearman_HitInAir0Setup	| 028E0C
+| Spearman_HitInAir0SetSpeed [I] sets its speed; after Spearman_HitInAir0 (code read 2026-12-22)
+Spearman_HitInAir0SetSpeed:
 	move.l	#0x0,0x64(a6)	| 028E0E
 	move.l	#0x8000,0x6A(a6)	| 028E16
 	move.l	#0x28000,0x5C(a6)	| 028E1E
@@ -25164,28 +26581,30 @@ loc_028E0E:
 	neg.l	0x5C(a6)	| 028E30
 loc_028E34:
 	move.w	0x20(a6),0xB0(a6)	| 028E34
-	move.l	#loc_028E40,(a6)	| 028E3A
-loc_028E40:
+	move.l	#Spearman_HitInAir0Fall,(a6)	| 028E3A
+| Spearman_HitInAir0Fall [I] moves up and down with gravity; sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitInAir0SetSpeed (code read 2026-12-22)
+Spearman_HitInAir0Fall:
 	move.l	0x5C(a6),d0	| 028E40
 	add.l	d0,0x50(a6)	| 028E44
 	jsr	(Obj_SwapPalettes_02A17E,pc)	| 028E48
 	nop	| 028E4C
 	jsr	(Obj_ApplyGravity).w	| 028E4E
-	bne.w	loc_028CC0	| 028E52
+	bne.w	Spearman_FrameNoCollide	| 028E52
 	move.w	0xB0(a6),0x20(a6)	| 028E56
 	tst.w	0x86(a6)	| 028E5C
-	bne.w	loc_02912C	| 028E60
+	bne.w	Spearman_HitInAir0Resume	| 028E60
 	move.w	#0x29,d0	| 028E64
 	jsr	(Sound_PlayPanned).w	| 028E68
-	bra.w	loc_0291BC	| 028E6C
+	bra.w	Spearman_HitInAir0Spawn	| 028E6C
 | Spearman_HitInAir1 [C] hit routine entry for a hit with +$E8 bit 6 set while in the air (+$24 height non-zero, docs/objects.md); one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
 Spearman_HitInAir1:
 	move.w	#0x28,d0	| 028E70
 	jsr	(Sound_PlayPanned).w	| 028E74
 	move.w	#0xE,0x74(a6)	| 028E78
-	move.l	#loc_028E8A,0xA4(a6)	| 028E7E
-	bra.w	loc_028DC8	| 028E86
-loc_028E8A:
+	move.l	#Spearman_HitInAir1SetSpeed,0xA4(a6)	| 028E7E
+	bra.w	Spearman_HitInAir0Setup	| 028E86
+| Spearman_HitInAir1SetSpeed [I] sets its speed; after Spearman_HitInAir1 (code read 2026-12-22)
+Spearman_HitInAir1SetSpeed:
 	move.l	#0x0,0x64(a6)	| 028E8A
 	move.l	#0x8000,0x6A(a6)	| 028E92
 	move.l	#0x38000,0x5C(a6)	| 028E9A
@@ -25194,28 +26613,30 @@ loc_028E8A:
 	neg.l	0x5C(a6)	| 028EAC
 loc_028EB0:
 	move.w	0x20(a6),0xB0(a6)	| 028EB0
-	move.l	#loc_028EBC,(a6)	| 028EB6
-loc_028EBC:
+	move.l	#Spearman_HitInAir1Fall,(a6)	| 028EB6
+| Spearman_HitInAir1Fall [I] moves up and down with gravity; sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitInAir1SetSpeed (code read 2026-12-22)
+Spearman_HitInAir1Fall:
 	move.l	0x5C(a6),d0	| 028EBC
 	add.l	d0,0x50(a6)	| 028EC0
 	jsr	(Obj_SwapPalettes_02A17E,pc)	| 028EC4
 	nop	| 028EC8
 	jsr	(Obj_ApplyGravity).w	| 028ECA
-	bne.w	loc_028CC0	| 028ECE
+	bne.w	Spearman_FrameNoCollide	| 028ECE
 	move.w	0xB0(a6),0x20(a6)	| 028ED2
 	tst.w	0x86(a6)	| 028ED8
-	bne.w	loc_02912C	| 028EDC
+	bne.w	Spearman_HitInAir0Resume	| 028EDC
 	move.w	#0x29,d0	| 028EE0
 	jsr	(Sound_PlayPanned).w	| 028EE4
-	bra.w	loc_029334	| 028EE8
+	bra.w	Spearman_HitInAir1Spawn	| 028EE8
 | Spearman_HitInAir2 [C] hit routine entry for a hit while the attacker +$8E is $FF while in the air (+$24 height non-zero, docs/objects.md); one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
 Spearman_HitInAir2:
 	move.w	#0x28,d0	| 028EEC
 	jsr	(Sound_PlayPanned).w	| 028EF0
 	move.w	#0xE,0x74(a6)	| 028EF4
-	move.l	#loc_028F06,0xA4(a6)	| 028EFA
-	bra.w	loc_028DC8	| 028F02
-loc_028F06:
+	move.l	#Spearman_HitInAir2SetSpeed,0xA4(a6)	| 028EFA
+	bra.w	Spearman_HitInAir0Setup	| 028F02
+| Spearman_HitInAir2SetSpeed [I] sets its speed; after Spearman_HitInAir2 (code read 2026-12-22)
+Spearman_HitInAir2SetSpeed:
 	move.l	#0x0,0x64(a6)	| 028F06
 	move.l	#0x8000,0x6A(a6)	| 028F0E
 	move.l	#0x48000,0x5C(a6)	| 028F16
@@ -25224,22 +26645,24 @@ loc_028F06:
 	neg.l	0x5C(a6)	| 028F28
 loc_028F2C:
 	move.w	0x20(a6),0xB0(a6)	| 028F2C
-	move.l	#loc_028F38,(a6)	| 028F32
-loc_028F38:
+	move.l	#Spearman_HitInAir2Fall,(a6)	| 028F32
+| Spearman_HitInAir2Fall [I] moves up and down with gravity; sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitInAir2SetSpeed (code read 2026-12-22)
+Spearman_HitInAir2Fall:
 	move.l	0x5C(a6),d0	| 028F38
 	add.l	d0,0x50(a6)	| 028F3C
 	jsr	(Obj_SwapPalettes_02A17E,pc)	| 028F40
 	nop	| 028F44
 	jsr	(Obj_ApplyGravity).w	| 028F46
-	bne.w	loc_028CC0	| 028F4A
+	bne.w	Spearman_FrameNoCollide	| 028F4A
 	move.w	0xB0(a6),0x20(a6)	| 028F4E
 	tst.w	0x86(a6)	| 028F54
-	bne.w	loc_02912C	| 028F58
+	bne.w	Spearman_HitInAir0Resume	| 028F58
 	move.w	#0x29,d0	| 028F5C
 	jsr	(Sound_PlayPanned).w	| 028F60
-	bra.w	loc_0291BC	| 028F64
-loc_028F68:
-	lea.l	(dat_029120,pc),a0	| 028F68
+	bra.w	Spearman_HitInAir0Spawn	| 028F64
+| Spearman_OnHitDispatch [I] jumps through a table by +$B0; branched to from Spearman_OnHit (code read 2026-12-22)
+Spearman_OnHitDispatch:
+	lea.l	(Spearman_OnHitTable2,pc),a0	| 028F68
 	nop	| 028F6C
 	move.w	0xB0(a6),d0	| 028F6E
 	add.w	d0,d0	| 028F72
@@ -25251,9 +26674,10 @@ Spearman_HitOnGround0:
 	move.w	#0x28,d0	| 028F7C
 	jsr	(Sound_PlayPanned).w	| 028F80
 	move.w	#0xD,0x74(a6)	| 028F84
-	move.l	#loc_028F96,0xA4(a6)	| 028F8A
-	bra.w	loc_028DC8	| 028F92
-loc_028F96:
+	move.l	#Spearman_HitOnGround0SetSpeed,0xA4(a6)	| 028F8A
+	bra.w	Spearman_HitInAir0Setup	| 028F92
+| Spearman_HitOnGround0SetSpeed [I] sets its speed; after Spearman_HitOnGround0 (code read 2026-12-22)
+Spearman_HitOnGround0SetSpeed:
 	move.l	#0x38000,0x5C(a6)	| 028F96
 	move.l	#0xFFFFC000,0x60(a6)	| 028F9E
 	btst.b	#0x3,0xB7(a6)	| 028FA6
@@ -25262,29 +26686,31 @@ loc_028F96:
 	neg.l	0x60(a6)	| 028FB4
 loc_028FB8:
 	move.w	0x20(a6),0xB0(a6)	| 028FB8
-	move.l	#loc_028FC4,(a6)	| 028FBE
-loc_028FC4:
+	move.l	#Spearman_HitOnGround0Move,(a6)	| 028FBE
+| Spearman_HitOnGround0Move [I] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitOnGround0SetSpeed (code read 2026-12-22)
+Spearman_HitOnGround0Move:
 	move.l	0x5C(a6),d0	| 028FC4
 	add.l	d0,0x50(a6)	| 028FC8
 	jsr	(Obj_SwapPalettes_02A17E,pc)	| 028FCC
 	nop	| 028FD0
 	move.l	0x60(a6),d0	| 028FD2
 	add.l	d0,0x5C(a6)	| 028FD6
-	bne.w	loc_028CC0	| 028FDA
+	bne.w	Spearman_FrameNoCollide	| 028FDA
 	move.w	0xB0(a6),0x20(a6)	| 028FDE
 	tst.w	0x86(a6)	| 028FE4
-	bne.w	loc_02912C	| 028FE8
+	bne.w	Spearman_HitInAir0Resume	| 028FE8
 	move.w	#0x29,d0	| 028FEC
 	jsr	(Sound_PlayPanned).w	| 028FF0
-	bra.w	loc_0291BC	| 028FF4
+	bra.w	Spearman_HitInAir0Spawn	| 028FF4
 | Spearman_HitOnGround1 [C] hit routine entry for a hit with +$E8 bit 6 set while on the ground (+$24 height zero); one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
 Spearman_HitOnGround1:
 	move.w	#0x28,d0	| 028FF8
 	jsr	(Sound_PlayPanned).w	| 028FFC
 	move.w	#0xD,0x74(a6)	| 029000
-	move.l	#loc_029012,0xA4(a6)	| 029006
-	bra.w	loc_028DC8	| 02900E
-loc_029012:
+	move.l	#Spearman_HitOnGround1SetSpeed,0xA4(a6)	| 029006
+	bra.w	Spearman_HitInAir0Setup	| 02900E
+| Spearman_HitOnGround1SetSpeed [I] sets its speed; after Spearman_HitOnGround1 (code read 2026-12-22)
+Spearman_HitOnGround1SetSpeed:
 	move.l	#0x50000,0x5C(a6)	| 029012
 	move.l	#0xFFFFC000,0x60(a6)	| 02901A
 	btst.b	#0x3,0xB7(a6)	| 029022
@@ -25293,29 +26719,31 @@ loc_029012:
 	neg.l	0x60(a6)	| 029030
 loc_029034:
 	move.w	0x20(a6),0xB0(a6)	| 029034
-	move.l	#loc_029040,(a6)	| 02903A
-loc_029040:
+	move.l	#Spearman_HitOnGround1Move,(a6)	| 02903A
+| Spearman_HitOnGround1Move [I] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitOnGround1SetSpeed (code read 2026-12-22)
+Spearman_HitOnGround1Move:
 	move.l	0x5C(a6),d0	| 029040
 	add.l	d0,0x50(a6)	| 029044
 	jsr	(Obj_SwapPalettes_02A17E,pc)	| 029048
 	nop	| 02904C
 	move.l	0x60(a6),d0	| 02904E
 	add.l	d0,0x5C(a6)	| 029052
-	bne.w	loc_028CC0	| 029056
+	bne.w	Spearman_FrameNoCollide	| 029056
 	move.w	0xB0(a6),0x20(a6)	| 02905A
 	tst.w	0x86(a6)	| 029060
-	bne.w	loc_02912C	| 029064
+	bne.w	Spearman_HitInAir0Resume	| 029064
 	move.w	#0x29,d0	| 029068
 	jsr	(Sound_PlayPanned).w	| 02906C
-	bra.w	loc_029334	| 029070
+	bra.w	Spearman_HitInAir1Spawn	| 029070
 | Spearman_HitOnGround2 [I] hit routine entry for a hit while the attacker +$8E is $FF while on the ground (+$24 height zero); one hit less (+$86) (code read)
 Spearman_HitOnGround2:
 	move.w	#0x28,d0	| 029074
 	jsr	(Sound_PlayPanned).w	| 029078
 	move.w	#0xC,0x74(a6)	| 02907C
-	move.l	#loc_02908E,0xA4(a6)	| 029082
-	bra.w	loc_028DC8	| 02908A
-loc_02908E:
+	move.l	#Spearman_HitOnGround2Aim,0xA4(a6)	| 029082
+	bra.w	Spearman_HitInAir0Setup	| 02908A
+| Spearman_HitOnGround2Aim [I] sets its speed; aims at a player; after Spearman_HitOnGround2 (code read 2026-12-22)
+Spearman_HitOnGround2Aim:
 	jsr	(Obj_AimAtP1).w	| 02908E
 	move.l	a4,0x90(a6)	| 029092
 	jsr	(Obj_FaceTarget).w	| 029096
@@ -25327,38 +26755,43 @@ loc_02908E:
 	neg.l	0x60(a6)	| 0290B8
 loc_0290BC:
 	move.w	0x20(a6),0xB0(a6)	| 0290BC
-	move.l	#loc_0290C8,(a6)	| 0290C2
-loc_0290C8:
+	move.l	#Spearman_HitOnGround2Move,(a6)	| 0290C2
+| Spearman_HitOnGround2Move [I] sets its speed; moves with its speed; blinks; after Spearman_HitOnGround2Aim (code read 2026-12-22)
+Spearman_HitOnGround2Move:
 	move.l	0x5C(a6),d0	| 0290C8
 	add.l	d0,0x50(a6)	| 0290CC
 	jsr	(Obj_SwapPalettes_02A17E,pc)	| 0290D0
 	nop	| 0290D4
 	move.l	0x60(a6),d0	| 0290D6
 	add.l	d0,0x5C(a6)	| 0290DA
-	bne.w	loc_028CC0	| 0290DE
+	bne.w	Spearman_FrameNoCollide	| 0290DE
 	move.w	0xB0(a6),0x20(a6)	| 0290E2
-	move.l	#loc_0290EE,(a6)	| 0290E8
-loc_0290EE:
+	move.l	#Spearman_HitOnGround2Hit,(a6)	| 0290E8
+| Spearman_HitOnGround2Hit [I] waits until the attacker is done with its hit; sound $29; reads or changes the hits left (+$86); after Spearman_HitOnGround2Move (code read 2026-12-22)
+Spearman_HitOnGround2Hit:
 	movea.l	0xA8(a6),a0	| 0290EE
 	movea.l	0x94(a0),a0	| 0290F2
 	cmpi.b	#0x7,0xF0(a0)	| 0290F6
-	beq.w	loc_028CC0	| 0290FC
+	beq.w	Spearman_FrameNoCollide	| 0290FC
 	tst.w	0x86(a6)	| 029100
-	bne.w	loc_02912C	| 029104
+	bne.w	Spearman_HitInAir0Resume	| 029104
 	move.w	#0x29,d0	| 029108
 	jsr	(Sound_PlayPanned).w	| 02910C
-	bra.w	loc_0291BC	| 029110
+	bra.w	Spearman_HitInAir0Spawn	| 029110
+| Spearman_OnHitTable [I] pointer table read by Spearman_OnHit (code read 2026-12-22)
 | row [C]: longs (read in MAME by $028DC2)
-dat_029114:
+Spearman_OnHitTable:
 	dc.l	Spearman_HitInAir0
 	dc.l	Spearman_HitInAir1
 	dc.l	Spearman_HitInAir2
+| Spearman_OnHitTable2 [I] pointer table read by Spearman_OnHitDispatch (code read 2026-12-22)
 | row [C]: longs (read in MAME by $028F76)
-dat_029120:
+Spearman_OnHitTable2:
 	dc.l	Spearman_HitOnGround0
 	dc.l	Spearman_HitOnGround1
 	dc.l	Spearman_HitOnGround2
-loc_02912C:
+| Spearman_HitInAir0Resume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Spearman_HitInAir0Fall (code read 2026-12-22)
+Spearman_HitInAir0Resume:
 	clr.b	0xE8(a6)	| 02912C
 	move.l	#Spearman_OnHit,0xEA(a6)	| 029130
 	move.b	#0xF,0xF9(a6)	| 029138
@@ -25368,26 +26801,29 @@ loc_02912C:
 | Spearman_UnusedFlash [I] Dead code: palette swap flash for +$B0 frames; nothing reaches it (ROM searched)
 Spearman_UnusedFlash:
 	move.w	0x20(a6),0xB2(a6)	| 029146
-	move.l	#loc_029152,(a6)	| 02914C
-loc_029152:
+	move.l	#Spearman_UnusedFlashBlinkWait,(a6)	| 02914C
+| Spearman_UnusedFlashBlinkWait [I] goes on with the saved routine; waits +$B0 frames; blinks; after Spearman_UnusedFlash (code read 2026-12-22)
+Spearman_UnusedFlashBlinkWait:
 	jsr	(Obj_SwapPalettes_02A17E,pc)	| 029152
 	nop	| 029156
 	subq.w	#0x1,0xB0(a6)	| 029158
-	bpl.w	loc_028CC0	| 02915C
+	bpl.w	Spearman_FrameNoCollide	| 02915C
 	move.w	0xB2(a6),0x20(a6)	| 029160
 	move.l	0xA4(a6),(a6)	| 029166
-	bra.w	loc_028CC0	| 02916A
-loc_02916E:
+	bra.w	Spearman_FrameNoCollide	| 02916A
+| Spearman_HitInAir0ActF [I] sub-action $F; after Spearman_HitInAir0Wait2 (code read 2026-12-22)
+Spearman_HitInAir0ActF:
 	clr.b	0x20(a6)	| 02916E
 	move.w	#0x19,0x72(a6)	| 029172
 	move.w	#0xF,0x74(a6)	| 029178
 	andi.b	#0x7F,0x79(a6)	| 02917E
-	move.l	#loc_02918A,(a6)	| 029184
-loc_02918A:
+	move.l	#Spearman_HitInAir0ActFAnim,(a6)	| 029184
+| Spearman_HitInAir0ActFAnim [I] goes on with the saved routine; until its animation ends; after Spearman_HitInAir0ActF (code read 2026-12-22)
+Spearman_HitInAir0ActFAnim:
 	tst.b	0x79(a6)	| 02918A
-	bpl.w	loc_028CC0	| 02918E
+	bpl.w	Spearman_FrameNoCollide	| 02918E
 	move.l	0xA4(a6),(a6)	| 029192
-	bra.w	loc_028CC0	| 029196
+	bra.w	Spearman_FrameNoCollide	| 029196
 | Spearman_HitStagger [C] +$E8 bit 5 hit: restarts the current action without damage (ran in MAME: forced hits 2026-12-22)
 Spearman_HitStagger:
 	clr.b	0x71(a6)	| 02919A
@@ -25398,16 +26834,17 @@ Spearman_HitStagger:
 	move.l	#Spearman_OnHit,0xEA(a6)	| 0291B0
 	movea.l	(a6),a0	| 0291B8
 	jmp	(a0)	| 0291BA
-loc_0291BC:
+| Spearman_HitInAir0Spawn [I] spawns an object; sub-action $10; branched to from Spearman_HitInAir0Fall (code read 2026-12-22)
+Spearman_HitInAir0Spawn:
 	move.w	#0x1,0x20(a6)	| 0291BC
 	move.w	#0x10,0x74(a6)	| 0291C2
 	andi.b	#0x7F,0x79(a6)	| 0291C8
 	jsr	(Anim_SetAction).w	| 0291CE
-	lea.l	(loc_029290,pc),a0	| 0291D2
+	lea.l	(Spearman_HitInAir0Move,pc),a0	| 0291D2
 	nop	| 0291D6
 	move.w	#0x3010,d0	| 0291D8
 	jsr	(Task_Spawn).l	| 0291DC
-	lea.l	(dat_02A1B8,pc),a0	| 0291E2
+	lea.l	(Spearman_HitInAir0Table,pc),a0	| 0291E2
 	nop	| 0291E6
 	move.w	#0x1,d0	| 0291E8
 	jsr	(Obj_SetFromTable).l	| 0291EC
@@ -25416,38 +26853,44 @@ loc_0291BC:
 	move.l	a6,0x94(a1)	| 029200
 	move.l	a1,0x98(a6)	| 029204
 	move.w	#0x1E,0xB0(a6)	| 029208
-	move.l	#loc_029214,(a6)	| 02920E
-loc_029214:
+	move.l	#Spearman_HitInAir0Wait,(a6)	| 02920E
+| Spearman_HitInAir0Wait [I] sound $62; waits +$B0 frames; after Spearman_HitInAir0Spawn (code read 2026-12-22)
+Spearman_HitInAir0Wait:
 	subq.w	#0x1,0xB0(a6)	| 029214
 	bpl.w	loc_028CC4	| 029218
 	move.w	#0x62,d0	| 02921C
 	jsr	(Sound_PlayPanned).w	| 029220
-	move.l	#loc_02922A,(a6)	| 029224
-loc_02922A:
+	move.l	#Spearman_HitInAir0Anim,(a6)	| 029224
+| Spearman_HitInAir0Anim [I] until its animation ends; after Spearman_HitInAir0Wait (code read 2026-12-22)
+Spearman_HitInAir0Anim:
 	tst.b	0x79(a6)	| 02922A
-	bpl.w	loc_028CC0	| 02922E
+	bpl.w	Spearman_FrameNoCollide	| 02922E
 	movea.l	0x98(a6),a0	| 029232
 	ori.b	#0x20,0xB7(a0)	| 029236
 	andi.b	#0xDF,0xB7(a6)	| 02923C
-	move.l	#loc_029248,(a6)	| 029242
-loc_029248:
+	move.l	#Spearman_HitInAir0Setup2,(a6)	| 029242
+| Spearman_HitInAir0Setup2 [I] prepares the next state; after Spearman_HitInAir0Anim (code read 2026-12-22)
+Spearman_HitInAir0Setup2:
 	btst.b	#0x5,0xB7(a6)	| 029248
-	beq.w	loc_028CC0	| 02924E
+	beq.w	Spearman_FrameNoCollide	| 02924E
 	move.w	#0x1E,0xB0(a6)	| 029252
-	move.l	#loc_02925E,(a6)	| 029258
-loc_02925E:
+	move.l	#Spearman_HitInAir0Wait2,(a6)	| 029258
+| Spearman_HitInAir0Wait2 [I] starts another routine and gives it the one to run next; waits +$B0 frames; after Spearman_HitInAir0Setup2 (code read 2026-12-22)
+Spearman_HitInAir0Wait2:
 	subq.w	#0x1,0xB0(a6)	| 02925E
-	bpl.w	loc_028CC0	| 029262
+	bpl.w	Spearman_FrameNoCollide	| 029262
 	movea.l	0x98(a6),a0	| 029266
 	ori.b	#0x20,0xB7(a0)	| 02926A
-	move.l	#loc_029286,0xA4(a6)	| 029270
+	move.l	#Spearman_HitInAir0End,0xA4(a6)	| 029270
 	clr.b	0x20(a6)	| 029278
-	move.l	#loc_02916E,(a6)	| 02927C
-	bra.w	loc_02916E	| 029282
-loc_029286:
+	move.l	#Spearman_HitInAir0ActF,(a6)	| 02927C
+	bra.w	Spearman_HitInAir0ActF	| 029282
+| Spearman_HitInAir0End [I] ends the object; after Spearman_HitInAir0Wait2 (code read 2026-12-22)
+Spearman_HitInAir0End:
 	jsr	(Obj_ReleaseScrollLock).w	| 029286
 	jmp	(Task_Kill).l	| 02928A
-loc_029290:
+| Spearman_HitInAir0Move [I] moves; after Spearman_HitInAir0Spawn (code read 2026-12-22)
+Spearman_HitInAir0Move:
 	move.b	#0x0,0x1E(a6)	| 029290
 	clr.b	0xB7(a6)	| 029296
 	clr.b	0x22(a6)	| 02929A
@@ -25462,48 +26905,55 @@ loc_029290:
 	beq.w	loc_0292D4	| 0292CA
 	ori.b	#0x1,0x22(a6)	| 0292CE
 loc_0292D4:
-	move.l	#loc_0292DA,(a6)	| 0292D4
-loc_0292DA:
+	move.l	#Spearman_HitInAir0SetSpeed2,(a6)	| 0292D4
+| Spearman_HitInAir0SetSpeed2 [I] sets its speed; after Spearman_HitInAir0Move (code read 2026-12-22)
+Spearman_HitInAir0SetSpeed2:
 	btst.b	#0x5,0xB7(a6)	| 0292DA
-	beq.w	loc_028CC0	| 0292E0
+	beq.w	Spearman_FrameNoCollide	| 0292E0
 	move.l	#0x0,0x64(a6)	| 0292E4
 	move.l	#0x8000,0x6A(a6)	| 0292EC
 	ori.b	#0x1,0x7C(a6)	| 0292F4
-	move.l	#loc_029300,(a6)	| 0292FA
-loc_029300:
+	move.l	#Spearman_HitInAir0Fall2,(a6)	| 0292FA
+| Spearman_HitInAir0Fall2 [I] moves up and down with gravity; sound $63; after Spearman_HitInAir0SetSpeed2 (code read 2026-12-22)
+Spearman_HitInAir0Fall2:
 	jsr	(Obj_ApplyGravity).w	| 029300
-	bne.w	loc_028CC0	| 029304
+	bne.w	Spearman_FrameNoCollide	| 029304
 	move.w	#0x63,d0	| 029308
 	jsr	(Sound_PlayPanned).w	| 02930C
 	movea.l	0x94(a6),a0	| 029310
 	ori.b	#0x20,0xB7(a0)	| 029314
 	andi.b	#0xDF,0xB7(a6)	| 02931A
-	move.l	#loc_029326,(a6)	| 029320
-loc_029326:
+	move.l	#Spearman_HitInAir0End2,(a6)	| 029320
+| Spearman_HitInAir0End2 [I] ends the object; after Spearman_HitInAir0Fall2 (code read 2026-12-22)
+Spearman_HitInAir0End2:
 	btst.b	#0x5,0xB7(a6)	| 029326
-	beq.w	loc_028CC0	| 02932C
+	beq.w	Spearman_FrameNoCollide	| 02932C
 	jmp	(Task_Kill).w	| 029330
-loc_029334:
+| Spearman_HitInAir1Spawn [I] spawns Effect_RiseFade11; sub-action $15; branched to from Spearman_HitInAir1Fall (code read 2026-12-22)
+Spearman_HitInAir1Spawn:
 	lea.l	(Effect_RiseFade11).l,a0	| 029334
 	move.w	#0x3015,d0	| 02933A
 	jsr	(Task_Spawn).l	| 02933E
 	move.l	a6,0x94(a1)	| 029344
 	move.w	#0x15,0x74(a6)	| 029348
 	andi.b	#0x7F,0x79(a6)	| 02934E
-	move.l	#loc_02935A,(a6)	| 029354
-loc_02935A:
+	move.l	#Spearman_HitInAir1Anim,(a6)	| 029354
+| Spearman_HitInAir1Anim [I] until its animation ends; after Spearman_HitInAir1Spawn (code read 2026-12-22)
+Spearman_HitInAir1Anim:
 	tst.b	0x79(a6)	| 02935A
-	bpl.w	loc_028CC0	| 02935E
+	bpl.w	Spearman_FrameNoCollide	| 02935E
 	move.w	#0x1E,0xB0(a6)	| 029362
-	move.l	#loc_02936E,(a6)	| 029368
-loc_02936E:
+	move.l	#Spearman_HitInAir1Wait,(a6)	| 029368
+| Spearman_HitInAir1Wait [I] starts another routine and gives it the one to run next; waits +$B0 frames; after Spearman_HitInAir1Anim (code read 2026-12-22)
+Spearman_HitInAir1Wait:
 	subq.w	#0x1,0xB0(a6)	| 02936E
-	bpl.w	loc_028CC0	| 029372
-	move.l	#loc_02938C,0xA4(a6)	| 029376
+	bpl.w	Spearman_FrameNoCollide	| 029372
+	move.l	#Spearman_HitInAir1End,0xA4(a6)	| 029376
 	clr.b	0x20(a6)	| 02937E
-	move.l	#loc_02916E,(a6)	| 029382
-	bra.w	loc_02916E	| 029388
-loc_02938C:
+	move.l	#Spearman_HitInAir0ActF,(a6)	| 029382
+	bra.w	Spearman_HitInAir0ActF	| 029388
+| Spearman_HitInAir1End [I] ends the object; after Spearman_HitInAir1Wait (code read 2026-12-22)
+Spearman_HitInAir1End:
 	jsr	(Obj_ReleaseScrollLock).w	| 02938C
 	jmp	(Task_Kill).l	| 029390
 | Spearman_IgnoreHit [C] hit without damage (+$E8 bit 7 clear): clears it and goes on (ran in MAME: forced hits 2026-12-22)
@@ -25565,8 +27015,9 @@ Spearman_ToDepth:
 	bcs.w	loc_02946E	| 029466
 	neg.l	0x60(a6)	| 02946A
 loc_02946E:
-	move.l	#loc_029474,(a6)	| 02946E
-loc_029474:
+	move.l	#Spearman_ToDepthMove,(a6)	| 02946E
+| Spearman_ToDepthMove [I] goes on with the saved routine; moves; after Spearman_ToDepth (code read 2026-12-22)
+Spearman_ToDepthMove:
 	move.l	0x60(a6),d0	| 029474
 	add.l	d0,0x54(a6)	| 029478
 	jsr	(Obj_ClampYToCamera).w	| 02947C
@@ -25587,8 +27038,9 @@ Spearman_UnusedWalkToCentre:
 loc_0294B4:
 	move.w	#0x10,0xB0(a6)	| 0294B4
 	move.w	#0x3C,0xB2(a6)	| 0294BA
-	move.l	#loc_0294C6,(a6)	| 0294C0
-loc_0294C6:
+	move.l	#Spearman_UnusedWalkToCentreWait,(a6)	| 0294C0
+| Spearman_UnusedWalkToCentreWait [I] sets its speed; aims at a player; waits +$B2 frames; moves with its speed; after Spearman_UnusedWalkToCentre (code read 2026-12-22)
+Spearman_UnusedWalkToCentreWait:
 	move.b	#0x0,0xF9(a6)	| 0294C6
 	jsr	(Obj_AimAtP1).w	| 0294CC
 	cmpi.w	#0x50,0xAE(a6)	| 0294D0
@@ -25626,8 +27078,9 @@ loc_02954C:
 Spearman_Leap:
 	move.w	#0x6,0x74(a6)	| 029550
 	andi.b	#0x7F,0x79(a6)	| 029556
-	move.l	#loc_029562,(a6)	| 02955C
-loc_029562:
+	move.l	#Spearman_LeapAnim,(a6)	| 02955C
+| Spearman_LeapAnim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $7; after Spearman_Leap (code read 2026-12-22)
+Spearman_LeapAnim:
 	tst.b	0x79(a6)	| 029562
 	bpl.w	Spearman_FrameEnd	| 029566
 	move.w	#0x7,0x74(a6)	| 02956A
@@ -25641,9 +27094,10 @@ loc_029562:
 	move.l	d0,0x5C(a6)	| 02959A
 	move.l	d1,0x60(a6)	| 02959E
 	jsr	(Obj_FaceMoveDirection).w	| 0295A2
-	move.l	#loc_0295AC,(a6)	| 0295A6
-loc_0295AC:
-	jsr	(sub_029608,pc)	| 0295AC
+	move.l	#Spearman_LeapFall,(a6)	| 0295A6
+| Spearman_LeapFall [I] moves up and down with gravity; sub-action $8; after Spearman_LeapAnim (code read 2026-12-22)
+Spearman_LeapFall:
+	jsr	(Spearman_LeapMove,pc)	| 0295AC
 	nop	| 0295B0
 	move.l	0x64(a6),d0	| 0295B2
 	add.l	d0,0x24(a6)	| 0295B6
@@ -25651,22 +27105,25 @@ loc_0295AC:
 	sub.l	d0,0x64(a6)	| 0295BE
 	bpl.w	Spearman_FrameEnd	| 0295C2
 	move.w	#0x8,0x74(a6)	| 0295C6
-	move.l	#loc_0295D2,(a6)	| 0295CC
-loc_0295D2:
-	jsr	(sub_029608,pc)	| 0295D2
+	move.l	#Spearman_LeapFall2,(a6)	| 0295CC
+| Spearman_LeapFall2 [I] moves up and down with gravity; sub-action $9; after Spearman_LeapFall (code read 2026-12-22)
+Spearman_LeapFall2:
+	jsr	(Spearman_LeapMove,pc)	| 0295D2
 	nop	| 0295D6
 	jsr	(Obj_ApplyGravity).w	| 0295D8
 	bne.w	Spearman_FrameEnd	| 0295DC
 	move.w	#0x9,0x74(a6)	| 0295E0
 	andi.b	#0x7F,0x79(a6)	| 0295E6
-	move.l	#loc_0295F2,(a6)	| 0295EC
-loc_0295F2:
+	move.l	#Spearman_LeapAnim2,(a6)	| 0295EC
+| Spearman_LeapAnim2 [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_LeapFall2 (code read 2026-12-22)
+Spearman_LeapAnim2:
 	tst.b	0x79(a6)	| 0295F2
 	bpl.w	Spearman_FrameEnd	| 0295F6
 	move.b	#0x0,0xF9(a6)	| 0295FA
 	move.l	0xC(a6),(a6)	| 029600
 	bra.w	Spearman_FrameEnd	| 029604
-sub_029608:
+| Spearman_LeapMove [I] sets its speed; moves with its speed; called by Spearman_LeapFall (code read 2026-12-22)
+Spearman_LeapMove:
 	move.l	0x5C(a6),d0	| 029608
 	move.l	0x60(a6),d1	| 02960C
 	add.l	d0,0x50(a6)	| 029610
@@ -25694,23 +27151,26 @@ loc_02964C:
 	beq.w	loc_02966C	| 029664
 	neg.l	0x5C(a6)	| 029668
 loc_02966C:
-	move.l	#loc_029672,(a6)	| 02966C
-loc_029672:
+	move.l	#Spearman_BackStepAnim,(a6)	| 02966C
+| Spearman_BackStepAnim [I] sets its speed; until its animation ends; sub-action $A; after Spearman_BackStep (code read 2026-12-22)
+Spearman_BackStepAnim:
 	tst.b	0x79(a6)	| 029672
 	bpl.w	Spearman_FrameEnd	| 029676
 	move.w	#0xA,0x74(a6)	| 02967A
 	move.l	#0x8000,0x6A(a6)	| 029680
 	move.l	#0x80000,0x64(a6)	| 029688
-	move.l	#loc_029696,(a6)	| 029690
-loc_029696:
+	move.l	#Spearman_BackStepFall,(a6)	| 029690
+| Spearman_BackStepFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $B; after Spearman_BackStepAnim (code read 2026-12-22)
+Spearman_BackStepFall:
 	move.l	0x5C(a6),d0	| 029696
 	add.l	d0,0x50(a6)	| 02969A
 	jsr	(Obj_ApplyGravity).w	| 02969E
 	bne.w	Spearman_FrameEnd	| 0296A2
 	andi.b	#0x7F,0x79(a6)	| 0296A6
 	move.w	#0xB,0x74(a6)	| 0296AC
-	move.l	#loc_0296B8,(a6)	| 0296B2
-loc_0296B8:
+	move.l	#Spearman_BackStepAnim2,(a6)	| 0296B2
+| Spearman_BackStepAnim2 [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_BackStepFall (code read 2026-12-22)
+Spearman_BackStepAnim2:
 	tst.b	0x79(a6)	| 0296B8
 	bpl.w	Spearman_FrameEnd	| 0296BC
 	move.b	#0x0,0xF9(a6)	| 0296C0
@@ -25724,8 +27184,9 @@ Spearman_Attack01:
 	jsr	(Obj_AimAtP1).w	| 0296DE
 	move.l	a4,0x90(a6)	| 0296E2
 	jsr	(Obj_FaceTarget).w	| 0296E6
-	move.l	#loc_0296F0,(a6)	| 0296EA
-loc_0296F0:
+	move.l	#Spearman_Attack01Anim,(a6)	| 0296EA
+| Spearman_Attack01Anim [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Attack01 (code read 2026-12-22)
+Spearman_Attack01Anim:
 	tst.b	0x79(a6)	| 0296F0
 	bpl.w	Spearman_FrameEnd	| 0296F4
 	move.b	#0x0,0xF9(a6)	| 0296F8
@@ -25739,8 +27200,9 @@ Spearman_Attack02:
 	jsr	(Obj_AimAtP1).w	| 029716
 	move.l	a4,0x90(a6)	| 02971A
 	jsr	(Obj_FaceTarget).w	| 02971E
-	move.l	#loc_029728,(a6)	| 029722
-loc_029728:
+	move.l	#Spearman_Attack02Anim,(a6)	| 029722
+| Spearman_Attack02Anim [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Attack02 (code read 2026-12-22)
+Spearman_Attack02Anim:
 	tst.b	0x79(a6)	| 029728
 	bpl.w	Spearman_FrameEnd	| 02972C
 	move.b	#0x0,0xF9(a6)	| 029730
@@ -25755,8 +27217,9 @@ Spearman_Attack04:
 	jsr	(Obj_AimAtP1).w	| 029754
 	move.l	a4,0x90(a6)	| 029758
 	jsr	(Obj_FaceTarget).w	| 02975C
-	move.l	#loc_029766,(a6)	| 029760
-loc_029766:
+	move.l	#Spearman_Attack04Anim,(a6)	| 029760
+| Spearman_Attack04Anim [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Attack04 (code read 2026-12-22)
+Spearman_Attack04Anim:
 	tst.b	0x79(a6)	| 029766
 	bpl.w	Spearman_FrameEnd	| 02976A
 	move.b	#0x0,0xF9(a6)	| 02976E
@@ -25771,8 +27234,9 @@ Spearman_Attack05:
 	jsr	(Obj_AimAtP1).w	| 029792
 	move.l	a4,0x90(a6)	| 029796
 	jsr	(Obj_FaceTarget).w	| 02979A
-	move.l	#loc_0297A4,(a6)	| 02979E
-loc_0297A4:
+	move.l	#Spearman_Attack05Anim,(a6)	| 02979E
+| Spearman_Attack05Anim [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Attack05 (code read 2026-12-22)
+Spearman_Attack05Anim:
 	tst.b	0x79(a6)	| 0297A4
 	bpl.w	Spearman_FrameEnd	| 0297A8
 	move.b	#0x0,0xF9(a6)	| 0297AC
@@ -25816,11 +27280,11 @@ loc_029828:
 	move.w	#0x0,0x74(a6)	| 029832
 	clr.b	0x22(a6)	| 029838
 	ori.b	#0x1,0x22(a6)	| 02983C
-	lea.l	(loc_0298E8,pc),a0	| 029842
+	lea.l	(Spearman_Start75Move2,pc),a0	| 029842
 	nop	| 029846
 	move.w	#0x3010,d0	| 029848
 	jsr	(Task_Spawn).l	| 02984C
-	lea.l	(dat_02A1B8,pc),a0	| 029852
+	lea.l	(Spearman_HitInAir0Table,pc),a0	| 029852
 	nop	| 029856
 	move.w	#0x0,d0	| 029858
 	jsr	(Obj_SetFromTable).l	| 02985C
@@ -25831,29 +27295,33 @@ loc_029828:
 	move.w	#0xFF,0x10(a6)	| 029878
 	move.w	#0x0,0x12(a6)	| 02987E
 	andi.b	#0xDF,0xB7(a6)	| 029884
-	move.l	#loc_029890,(a6)	| 02988A
-loc_029890:
+	move.l	#Spearman_Start75Setup,(a6)	| 02988A
+| Spearman_Start75Setup [I] prepares the next state; after Spearman_Start75 (code read 2026-12-22)
+Spearman_Start75Setup:
 	btst.b	#0x5,0xB7(a6)	| 029890
-	beq.w	loc_028C98	| 029896
-	move.l	#loc_0298A0,(a6)	| 02989A
-loc_0298A0:
+	beq.w	Spearman_Start75Nothing	| 029896
+	move.l	#Spearman_Start75Move,(a6)	| 02989A
+| Spearman_Start75Move [I] moves; sub-action $2; after Spearman_Start75Setup (code read 2026-12-22)
+Spearman_Start75Move:
 	addq.w	#0x1,0x50(a6)	| 0298A0
 	subq.w	#0x4,0x10(a6)	| 0298A4
-	bcc.w	loc_028D38	| 0298A8
+	bcc.w	Spearman_FrameNoCollide2	| 0298A8
 	clr.w	0x10(a6)	| 0298AC
 	move.w	#0x2D01,0x20(a6)	| 0298B0
 	move.w	#0x2,0x74(a6)	| 0298B6
 	andi.b	#0x7F,0x79(a6)	| 0298BC
 	movea.l	0x98(a6),a0	| 0298C2
 	ori.b	#0x20,0xB7(a0)	| 0298C6
-	move.l	#loc_0298D2,(a6)	| 0298CC
-loc_0298D2:
+	move.l	#Spearman_Start75Anim,(a6)	| 0298CC
+| Spearman_Start75Anim [I] goes on with the saved routine; until its animation ends; after Spearman_Start75Move (code read 2026-12-22)
+Spearman_Start75Anim:
 	tst.b	0x79(a6)	| 0298D2
-	bpl.w	loc_028CC0	| 0298D6
+	bpl.w	Spearman_FrameNoCollide	| 0298D6
 	move.b	#0x0,0xF9(a6)	| 0298DA
 	move.l	0xC(a6),(a6)	| 0298E0
-	bra.w	loc_028CC0	| 0298E4
-loc_0298E8:
+	bra.w	Spearman_FrameNoCollide	| 0298E4
+| Spearman_Start75Move2 [I] sound $1ACE; moves; changes its size; after Spearman_Start75 (code read 2026-12-22)
+Spearman_Start75Move2:
 	move.b	#0x0,0x1E(a6)	| 0298E8
 	clr.b	0xB7(a6)	| 0298EE
 	clr.b	0x22(a6)	| 0298F2
@@ -25865,22 +27333,25 @@ loc_0298E8:
 	clr.b	0x69(a6)	| 029910
 	move.w	#0x1ACE,d0	| 029914
 	jsr	(Sound_Queue).w	| 029918
-	move.l	#loc_029922,(a6)	| 02991C
-loc_029922:
+	move.l	#Spearman_Start75Zoom,(a6)	| 02991C
+| Spearman_Start75Zoom [I] changes its size; after Spearman_Start75Move2 (code read 2026-12-22)
+Spearman_Start75Zoom:
 	addq.b	#0x8,0x69(a6)	| 029922
-	bcc.w	loc_028CC0	| 029926
+	bcc.w	Spearman_FrameNoCollide	| 029926
 	move.b	#0xFF,0x69(a6)	| 02992A
 	movea.l	0x94(a6),a0	| 029930
 	ori.b	#0x20,0xB7(a0)	| 029934
 	andi.b	#0xDF,0xB7(a6)	| 02993A
-	move.l	#loc_029946,(a6)	| 029940
-loc_029946:
+	move.l	#Spearman_Start75Setup2,(a6)	| 029940
+| Spearman_Start75Setup2 [I] prepares the next state; after Spearman_Start75Zoom (code read 2026-12-22)
+Spearman_Start75Setup2:
 	btst.b	#0x5,0xB7(a6)	| 029946
-	beq.w	loc_028CC0	| 02994C
-	move.l	#loc_029956,(a6)	| 029950
-loc_029956:
+	beq.w	Spearman_FrameNoCollide	| 02994C
+	move.l	#Spearman_Start75End,(a6)	| 029950
+| Spearman_Start75End [I] ends the object; changes its size; after Spearman_Start75Setup2 (code read 2026-12-22)
+Spearman_Start75End:
 	subq.b	#0x8,0x69(a6)	| 029956
-	bcc.w	loc_028CC0	| 02995A
+	bcc.w	Spearman_FrameNoCollide	| 02995A
 	clr.b	0x69(a6)	| 02995E
 	jmp	(Task_Kill).w	| 029962
 | Spearman_UnusedRandom12 [I] Dead code: sub-action $12 then a random step; nothing reaches it (ROM searched)
@@ -25891,29 +27362,31 @@ Spearman_UnusedRandom12:
 	andi.b	#0x3,d0	| 029972
 	add.w	d0,d0	| 029976
 	add.w	d0,d0	| 029978
-	lea.l	(dat_029BDC,pc),a0	| 02997A
+	lea.l	(Spearman_UnusedRandom12Values,pc),a0	| 02997A
 	nop	| 02997E
 	move.l	(a0,d0.w),0xB0(a6)	| 029980
-	move.l	#loc_02998C,(a6)	| 029986
-loc_02998C:
-	jsr	(sub_029B82,pc)	| 02998C
+	move.l	#Spearman_UnusedRandom12Aim,(a6)	| 029986
+| Spearman_UnusedRandom12Aim [I] aims at a player; sub-action $2; after Spearman_UnusedRandom12 (code read 2026-12-22)
+Spearman_UnusedRandom12Aim:
+	jsr	(Spearman_UnusedRandom12Launch,pc)	| 02998C
 	nop	| 029990
 	cmpi.w	#0x4,0xAE(a6)	| 029992
-	bhi.w	loc_028CC0	| 029998
+	bhi.w	Spearman_FrameNoCollide	| 029998
 	move.w	#0x2,0x74(a6)	| 02999C
 	andi.b	#0x7F,0x79(a6)	| 0299A2
 	jsr	(Obj_AimAtP1).w	| 0299A8
 	move.l	a4,0x90(a6)	| 0299AC
 	jsr	(Obj_FaceTarget).w	| 0299B0
-	move.l	#loc_0299BA,(a6)	| 0299B4
-loc_0299BA:
+	move.l	#Spearman_UnusedRandom12Anim,(a6)	| 0299B4
+| Spearman_UnusedRandom12Anim [I] spawns an object; until its animation ends; after Spearman_UnusedRandom12Aim (code read 2026-12-22)
+Spearman_UnusedRandom12Anim:
 	tst.b	0x79(a6)	| 0299BA
-	bpl.w	loc_028CC0	| 0299BE
-	lea.l	(loc_029BF4,pc),a0	| 0299C2
+	bpl.w	Spearman_FrameNoCollide	| 0299BE
+	lea.l	(Spearman_UnusedRandom12Move4,pc),a0	| 0299C2
 	nop	| 0299C6
 	move.w	#0x3010,d0	| 0299C8
 	jsr	(Task_Spawn).l	| 0299CC
-	lea.l	(dat_02A1B8,pc),a0	| 0299D2
+	lea.l	(Spearman_HitInAir0Table,pc),a0	| 0299D2
 	nop	| 0299D6
 	move.w	#0x0,d0	| 0299D8
 	jsr	(Obj_SetFromTable).l	| 0299DC
@@ -25922,10 +27395,11 @@ loc_0299BA:
 	move.l	a6,0x94(a1)	| 0299F0
 	move.l	a1,0x98(a6)	| 0299F4
 	andi.b	#0xDF,0xB7(a6)	| 0299F8
-	move.l	#loc_029A04,(a6)	| 0299FE
-loc_029A04:
+	move.l	#Spearman_UnusedRandom12SetSpeed,(a6)	| 0299FE
+| Spearman_UnusedRandom12SetSpeed [I] sets its speed; after Spearman_UnusedRandom12Anim (code read 2026-12-22)
+Spearman_UnusedRandom12SetSpeed:
 	btst.b	#0x5,0xB7(a6)	| 029A04
-	beq.w	loc_028CC0	| 029A0A
+	beq.w	Spearman_FrameNoCollide	| 029A0A
 	move.l	#0x10000,0x5C(a6)	| 029A0E
 	btst.b	#0x0,0x22(a6)	| 029A16
 	beq.w	loc_029A24	| 029A1C
@@ -25933,21 +27407,23 @@ loc_029A04:
 loc_029A24:
 	clr.w	0x10(a6)	| 029A24
 	clr.w	0x12(a6)	| 029A28
-	move.l	#loc_029A32,(a6)	| 029A2C
-loc_029A32:
+	move.l	#Spearman_UnusedRandom12Move,(a6)	| 029A2C
+| Spearman_UnusedRandom12Move [I] sets its speed; moves with its speed; sub-action $0; after Spearman_UnusedRandom12SetSpeed (code read 2026-12-22)
+Spearman_UnusedRandom12Move:
 	move.l	0x5C(a6),d0	| 029A32
 	add.l	d0,0x50(a6)	| 029A36
 	addq.w	#0x4,0x10(a6)	| 029A3A
 	cmpi.w	#0xFF,0x10(a6)	| 029A3E
-	bcs.w	loc_028D38	| 029A44
+	bcs.w	Spearman_FrameNoCollide2	| 029A44
 	move.w	#0xFF,0x10(a6)	| 029A48
 	move.w	#0x0,0x74(a6)	| 029A4E
-	move.l	#loc_029A5A,(a6)	| 029A54
-loc_029A5A:
+	move.l	#Spearman_UnusedRandom12Random,(a6)	| 029A54
+| Spearman_UnusedRandom12Random [I] sets its speed; random choice; moves with its speed; after Spearman_UnusedRandom12Move (code read 2026-12-22)
+Spearman_UnusedRandom12Random:
 	move.l	0x5C(a6),d0	| 029A5A
 	add.l	d0,0x50(a6)	| 029A5E
 	subq.w	#0x4,0x10(a6)	| 029A62
-	bcc.w	loc_028D38	| 029A66
+	bcc.w	Spearman_FrameNoCollide2	| 029A66
 	clr.w	0x10(a6)	| 029A6A
 	movea.l	0x98(a6),a0	| 029A6E
 	ori.b	#0x20,0xB7(a0)	| 029A72
@@ -25955,18 +27431,19 @@ loc_029A5A:
 	jsr	(Rand_Byte).w	| 029A7E
 	andi.b	#0x7,d0	| 029A82
 	andi.w	#0xFF,d0	| 029A86
-	lea.l	(dat_029BEC,pc),a0	| 029A8A
+	lea.l	(Spearman_UnusedRandom12Values2,pc),a0	| 029A8A
 	nop	| 029A8E
 	clr.w	0xB0(a6)	| 029A90
 	move.b	(a0,d0.w),0xB1(a6)	| 029A94
 	move.w	#0x3,0xB2(a6)	| 029A9A
 	move.w	#0x7,0xB4(a6)	| 029AA0
-	move.l	#loc_029AB0,(a6)	| 029AA6
-	bra.w	loc_028CC0	| 029AAC
-loc_029AB0:
+	move.l	#Spearman_UnusedRandom12Wait,(a6)	| 029AA6
+	bra.w	Spearman_FrameNoCollide	| 029AAC
+| Spearman_UnusedRandom12Wait [I] sets its speed; sound $61; waits +$B0 frames; after Spearman_UnusedRandom12Random (code read 2026-12-22)
+Spearman_UnusedRandom12Wait:
 	subq.w	#0x1,0xB0(a6)	| 029AB0
 	bmi.w	loc_029B06	| 029AB4
-	lea.l	(dat_029BDC,pc),a0	| 029AB8
+	lea.l	(Spearman_UnusedRandom12Values,pc),a0	| 029AB8
 	nop	| 029ABC
 	move.w	0xB2(a6),d2	| 029ABE
 	add.w	d2,d2	| 029AC2
@@ -25983,10 +27460,10 @@ loc_029AB0:
 	jsr	(Sound_PlayPanned).w	| 029AEA
 	move.w	#0x7,0xB4(a6)	| 029AEE
 	subq.w	#0x1,0xB2(a6)	| 029AF4
-	bpl.w	loc_028CC0	| 029AF8
+	bpl.w	Spearman_FrameNoCollide	| 029AF8
 	move.w	#0x3,0xB2(a6)	| 029AFC
 loc_029B02:
-	bra.w	loc_028CC0	| 029B02
+	bra.w	Spearman_FrameNoCollide	| 029B02
 loc_029B06:
 	movea.l	0x98(a6),a0	| 029B06
 	ori.b	#0x20,0xB7(a0)	| 029B0A
@@ -25995,28 +27472,31 @@ loc_029B06:
 	move.l	0xBC(a6),0x5C(a6)	| 029B18
 	neg.l	0x5C(a6)	| 029B1E
 	eori.b	#0x1,0x22(a6)	| 029B22
-	move.l	#loc_029B32,(a6)	| 029B28
-	bra.w	loc_028D38	| 029B2E
-loc_029B32:
+	move.l	#Spearman_UnusedRandom12Move2,(a6)	| 029B28
+	bra.w	Spearman_FrameNoCollide2	| 029B2E
+| Spearman_UnusedRandom12Move2 [I] sets its speed; moves with its speed; sub-action $2; after Spearman_UnusedRandom12Wait (code read 2026-12-22)
+Spearman_UnusedRandom12Move2:
 	move.l	0x5C(a6),d0	| 029B32
 	add.l	d0,0x50(a6)	| 029B36
 	addq.w	#0x4,0x10(a6)	| 029B3A
 	cmpi.w	#0xFF,0x10(a6)	| 029B3E
-	bcs.w	loc_028D38	| 029B44
+	bcs.w	Spearman_FrameNoCollide2	| 029B44
 	move.w	#0xFF,0x10(a6)	| 029B48
 	move.w	#0x2,0x74(a6)	| 029B4E
 	andi.b	#0x7F,0x79(a6)	| 029B54
-	move.l	#loc_029B60,(a6)	| 029B5A
-loc_029B60:
+	move.l	#Spearman_UnusedRandom12Move3,(a6)	| 029B5A
+| Spearman_UnusedRandom12Move3 [I] sets its speed; moves with its speed; after Spearman_UnusedRandom12Move2 (code read 2026-12-22)
+Spearman_UnusedRandom12Move3:
 	move.l	0x5C(a6),d0	| 029B60
 	add.l	d0,0x50(a6)	| 029B64
 	subq.w	#0x4,0x10(a6)	| 029B68
-	bcc.w	loc_028D38	| 029B6C
+	bcc.w	Spearman_FrameNoCollide2	| 029B6C
 	clr.w	0x10(a6)	| 029B70
 	movea.l	0x98(a6),a0	| 029B74
 	ori.b	#0x20,0xB7(a0)	| 029B78
-	bra.w	loc_02912C	| 029B7E
-sub_029B82:
+	bra.w	Spearman_HitInAir0Resume	| 029B7E
+| Spearman_UnusedRandom12Launch [I] sets its speed; aims at a player; sets its speed toward the target; moves; called by Spearman_UnusedRandom12Aim (code read 2026-12-22)
+Spearman_UnusedRandom12Launch:
 	jsr	(Obj_AimAtP1).w	| 029B82
 	move.l	a4,0x90(a6)	| 029B86
 	move.l	0x50(a6),d0	| 029B8A
@@ -26041,12 +27521,15 @@ sub_029B82:
 	jsr	(Obj_ClampYToCamera).w	| 029BD2
 	jsr	(Obj_FaceTarget).w	| 029BD6
 	rts	| 029BDA
-dat_029BDC:
+| Spearman_UnusedRandom12Values [I] values read by Spearman_UnusedRandom12 (code read 2026-12-22)
+Spearman_UnusedRandom12Values:
 	dc.b	0x01,0x00,0x00,0xDF,0x00,0x20,0x00,0xB1,0x01,0x00,0x00,0xB1,0x00,0x20,0x00,0xDF
+| Spearman_UnusedRandom12Values2 [I] values read by Spearman_UnusedRandom12Random (code read 2026-12-22)
 | row [C]: bytes (read at $029A8A)
-dat_029BEC:
+Spearman_UnusedRandom12Values2:
 	dc.b	0x1E,0x23,0x28,0x2D,0x32,0x37,0x3C,0x41
-loc_029BF4:
+| Spearman_UnusedRandom12Move4 [I] sound $60; moves; changes its size; after Spearman_UnusedRandom12Anim (code read 2026-12-22)
+Spearman_UnusedRandom12Move4:
 	move.b	#0x0,0x1E(a6)	| 029BF4
 	clr.b	0xB7(a6)	| 029BFA
 	clr.b	0x22(a6)	| 029BFE
@@ -26065,18 +27548,20 @@ loc_029C3E:
 	clr.b	0x69(a6)	| 029C3E
 	move.w	#0x60,d0	| 029C42
 	jsr	(Sound_PlayPanned).w	| 029C46
-	move.l	#loc_029C50,(a6)	| 029C4A
-loc_029C50:
+	move.l	#Spearman_UnusedRandom12Zoom,(a6)	| 029C4A
+| Spearman_UnusedRandom12Zoom [I] changes its size; after Spearman_UnusedRandom12Move4 (code read 2026-12-22)
+Spearman_UnusedRandom12Zoom:
 	addq.b	#0x8,0x69(a6)	| 029C50
-	bcc.w	loc_028CC0	| 029C54
+	bcc.w	Spearman_FrameNoCollide	| 029C54
 	move.b	#0xFF,0x69(a6)	| 029C58
 	movea.l	0x94(a6),a0	| 029C5E
 	ori.b	#0x20,0xB7(a0)	| 029C62
 	andi.b	#0xDF,0xB7(a6)	| 029C68
-	move.l	#loc_029C74,(a6)	| 029C6E
-loc_029C74:
+	move.l	#Spearman_UnusedRandom12Fall,(a6)	| 029C6E
+| Spearman_UnusedRandom12Fall [I] moves up and down with gravity; sets its speed; after Spearman_UnusedRandom12Zoom (code read 2026-12-22)
+Spearman_UnusedRandom12Fall:
 	btst.b	#0x5,0xB7(a6)	| 029C74
-	beq.w	loc_028CC0	| 029C7A
+	beq.w	Spearman_FrameNoCollide	| 029C7A
 	movea.l	0x94(a6),a0	| 029C7E
 	move.l	0x50(a0),d0	| 029C82
 	move.l	0x54(a0),d1	| 029C86
@@ -26089,9 +27574,10 @@ loc_029C74:
 	move.l	d1,0x60(a6)	| 029CA0
 	move.l	d2,0x64(a6)	| 029CA4
 	andi.b	#0xDF,0xB7(a6)	| 029CA8
-	move.l	#loc_029CB8,(a6)	| 029CAE
-	bra.w	loc_028CC0	| 029CB4
-loc_029CB8:
+	move.l	#Spearman_UnusedRandom12Move5,(a6)	| 029CAE
+	bra.w	Spearman_FrameNoCollide	| 029CB4
+| Spearman_UnusedRandom12Move5 [I] sets its speed; moves with its speed; after Spearman_UnusedRandom12Fall (code read 2026-12-22)
+Spearman_UnusedRandom12Move5:
 	movea.l	0x94(a6),a0	| 029CB8
 	move.l	0x50(a0),0x50(a6)	| 029CBC
 	move.l	0x54(a0),0x54(a6)	| 029CC2
@@ -26103,13 +27589,14 @@ loc_029CB8:
 	add.l	d1,0x54(a6)	| 029CDE
 	add.l	d2,0x24(a6)	| 029CE2
 	btst.b	#0x5,0xB7(a6)	| 029CE6
-	beq.w	loc_028CC0	| 029CEC
+	beq.w	Spearman_FrameNoCollide	| 029CEC
 	eori.b	#0x1,0x22(a6)	| 029CF0
 	andi.b	#0xDF,0xB7(a6)	| 029CF6
-	move.l	#loc_029D02,(a6)	| 029CFC
-loc_029D02:
+	move.l	#Spearman_UnusedRandom12End,(a6)	| 029CFC
+| Spearman_UnusedRandom12End [I] ends the object; after Spearman_UnusedRandom12Move5 (code read 2026-12-22)
+Spearman_UnusedRandom12End:
 	btst.b	#0x5,0xB7(a6)	| 029D02
-	beq.w	loc_028CC0	| 029D08
+	beq.w	Spearman_FrameNoCollide	| 029D08
 	jmp	(Task_Kill).w	| 029D0C
 | Spearman_Action17 [C] sub-action $17 facing the target (ran in MAME: forced move 2026-12-22)
 Spearman_Action17:
@@ -26120,8 +27607,9 @@ Spearman_Action17:
 	jsr	(Obj_AimAtP1).w	| 029D26
 	move.l	a4,0x90(a6)	| 029D2A
 	jsr	(Obj_FaceTarget).w	| 029D2E
-	move.l	#loc_029D38,(a6)	| 029D32
-loc_029D38:
+	move.l	#Spearman_Action17Anim,(a6)	| 029D32
+| Spearman_Action17Anim [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Action17 (code read 2026-12-22)
+Spearman_Action17Anim:
 	tst.b	0x79(a6)	| 029D38
 	bpl.w	Spearman_FrameEnd	| 029D3C
 	move.b	#0x0,0xF9(a6)	| 029D40
@@ -26136,8 +27624,9 @@ Spearman_Action16:
 	jsr	(Obj_AimAtP1).w	| 029D64
 	move.l	a4,0x90(a6)	| 029D68
 	jsr	(Obj_FaceTarget).w	| 029D6C
-	move.l	#loc_029D76,(a6)	| 029D70
-loc_029D76:
+	move.l	#Spearman_Action16Anim,(a6)	| 029D70
+| Spearman_Action16Anim [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Action16 (code read 2026-12-22)
+Spearman_Action16Anim:
 	tst.b	0x79(a6)	| 029D76
 	bpl.w	Spearman_FrameEnd	| 029D7A
 	move.b	#0x0,0xF9(a6)	| 029D7E
@@ -26147,8 +27636,9 @@ loc_029D76:
 Spearman_Wait0C:
 	move.w	#0xC,0x74(a6)	| 029D8C
 	move.w	#0x3C,0xB0(a6)	| 029D92
-	move.l	#loc_029D9E,(a6)	| 029D98
-loc_029D9E:
+	move.l	#Spearman_Wait0CWait,(a6)	| 029D98
+| Spearman_Wait0CWait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; after Spearman_Wait0C (code read 2026-12-22)
+Spearman_Wait0CWait:
 	jsr	(Obj_AimAtP1).w	| 029D9E
 	move.l	a4,0x90(a6)	| 029DA2
 	jsr	(Obj_FaceTarget).w	| 029DA6
@@ -26166,12 +27656,13 @@ Spearman_Wander:
 	beq.w	loc_029DD8	| 029DD0
 	neg.w	0xB2(a6)	| 029DD4
 loc_029DD8:
-	move.l	#loc_029DDE,(a6)	| 029DD8
-loc_029DDE:
+	move.l	#Spearman_WanderLaunch,(a6)	| 029DD8
+| Spearman_WanderLaunch [I] goes on with the saved routine; sets its speed; aims at a player; sets its speed toward the target; moves with its speed; after Spearman_Wander (code read 2026-12-22)
+Spearman_WanderLaunch:
 	jsr	(Obj_AimAtP1).l	| 029DDE
 	move.l	a4,0x90(a6)	| 029DE4
 	jsr	(Obj_TargetDistanceBand).w	| 029DE8
-	lea.l	(dat_029E50,pc),a0	| 029DEC
+	lea.l	(Spearman_WanderValues,pc),a0	| 029DEC
 	nop	| 029DF0
 	add.w	d0,d0	| 029DF2
 	move.w	(a0,d0.w),0x74(a6)	| 029DF4
@@ -26195,8 +27686,9 @@ loc_029DDE:
 	move.b	#0x0,0xF9(a6)	| 029E42
 	move.l	0xC(a6),(a6)	| 029E48
 	bra.w	Spearman_FrameEnd	| 029E4C
+| Spearman_WanderValues [I] values read by Spearman_WanderLaunch (code read 2026-12-22)
 | row [C]: words (read at $029DEC)
-dat_029E50:
+Spearman_WanderValues:
 	dc.w	0x0003,0x0014,0x0013
 | Spearman_Start76 [C] first state of entry 76 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Spearman_Start76:
@@ -26215,8 +27707,9 @@ loc_029E60:
 	beq.w	loc_029E92	| 029E8A
 	neg.l	0x5C(a6)	| 029E8E
 loc_029E92:
-	move.l	#loc_029E98,(a6)	| 029E92
-loc_029E98:
+	move.l	#Spearman_Start76Move,(a6)	| 029E92
+| Spearman_Start76Move [I] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after Spearman_Start76 (code read 2026-12-22)
+Spearman_Start76Move:
 	move.l	0x5C(a6),d0	| 029E98
 	add.l	d0,0x50(a6)	| 029E9C
 	jsr	(Obj_UpdateScreenPos).w	| 029EA0
@@ -26247,15 +27740,17 @@ loc_029ED4:
 	beq.w	loc_029F0C	| 029F04
 	neg.l	0x5C(a6)	| 029F08
 loc_029F0C:
-	move.l	#loc_029F12,(a6)	| 029F0C
-loc_029F12:
+	move.l	#Spearman_Start77Anim,(a6)	| 029F0C
+| Spearman_Start77Anim [I] sets its speed; until its animation ends; sub-action $7; after Spearman_Start77 (code read 2026-12-22)
+Spearman_Start77Anim:
 	tst.b	0x79(a6)	| 029F12
 	bpl.w	Spearman_FrameEnd	| 029F16
 	move.w	#0x7,0x74(a6)	| 029F1A
 	move.l	#0x8000,0x6A(a6)	| 029F20
 	move.l	#0xC0000,0x64(a6)	| 029F28
-	move.l	#loc_029F36,(a6)	| 029F30
-loc_029F36:
+	move.l	#Spearman_Start77Fall,(a6)	| 029F30
+| Spearman_Start77Fall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $8; after Spearman_Start77Anim (code read 2026-12-22)
+Spearman_Start77Fall:
 	move.l	0x5C(a6),d0	| 029F36
 	add.l	d0,0x50(a6)	| 029F3A
 	move.l	0x64(a6),d0	| 029F3E
@@ -26264,17 +27759,19 @@ loc_029F36:
 	sub.l	d0,0x64(a6)	| 029F4A
 	bpl.w	Spearman_FrameEnd	| 029F4E
 	move.w	#0x8,0x74(a6)	| 029F52
-	move.l	#loc_029F62,(a6)	| 029F58
+	move.l	#Spearman_Start77Fall2,(a6)	| 029F58
 	bra.w	Spearman_FrameEnd	| 029F5E
-loc_029F62:
+| Spearman_Start77Fall2 [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $9; after Spearman_Start77Fall (code read 2026-12-22)
+Spearman_Start77Fall2:
 	move.l	0x5C(a6),d0	| 029F62
 	add.l	d0,0x50(a6)	| 029F66
 	jsr	(Obj_ApplyGravity).w	| 029F6A
 	bne.w	Spearman_FrameEnd	| 029F6E
 	move.w	#0x9,0x74(a6)	| 029F72
 	andi.b	#0x7F,0x79(a6)	| 029F78
-	move.l	#loc_029F84,(a6)	| 029F7E
-loc_029F84:
+	move.l	#Spearman_Start77Anim2,(a6)	| 029F7E
+| Spearman_Start77Anim2 [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Start77Fall2 (code read 2026-12-22)
+Spearman_Start77Anim2:
 	tst.b	0x79(a6)	| 029F84
 	bpl.w	Spearman_FrameEnd	| 029F88
 	move.b	#0x0,0xF9(a6)	| 029F8C
@@ -26293,7 +27790,7 @@ loc_029FB0:
 	jsr	(Obj_FaceTarget).w	| 029FB8
 	jsr	(Obj_TargetInDepth).w	| 029FBC
 	tst.w	d0	| 029FC0
-	bne.w	loc_02A01A	| 029FC2
+	bne.w	Spearman_PickByPlayerChain	| 029FC2
 	jsr	(Obj_TargetFormInfo).w	| 029FC6
 	moveq	#0x0,d0	| 029FCA
 	move.b	d4,d0	| 029FCC
@@ -26320,14 +27817,15 @@ Spearman_ReactTable:
 Spearman_PickBothSides:
 	jsr	(Spearman_DistanceBand,pc)	| 02A004
 	nop	| 02A008
-	lea.l	(dat_02A126,pc),a0	| 02A00A
+	lea.l	(Spearman_PickBothSidesValues,pc),a0	| 02A00A
 	nop	| 02A00E
 	move.b	(a0,d0.w),0xF9(a6)	| 02A010
 	bra.w	Spearman_ChooseMove	| 02A016
-loc_02A01A:
+| Spearman_PickByPlayerChain [I] goes on with Spearman_ChooseMove; branched to from Spearman_PickByPlayer (code read 2026-12-22)
+Spearman_PickByPlayerChain:
 	jsr	(Spearman_DistanceBand,pc)	| 02A01A
 	nop	| 02A01E
-	lea.l	(dat_02A12A,pc),a0	| 02A020
+	lea.l	(Spearman_PickByPlayerValues,pc),a0	| 02A020
 	nop	| 02A024
 	move.b	(a0,d0.w),0xF9(a6)	| 02A026
 	bra.w	Spearman_ChooseMove	| 02A02C
@@ -26335,14 +27833,14 @@ loc_02A01A:
 Spearman_ReactA:
 	jsr	(Spearman_DistanceBand,pc)	| 02A030
 	nop	| 02A034
-	lea.l	(dat_02A142,pc),a0	| 02A036
+	lea.l	(Spearman_ReactAValues,pc),a0	| 02A036
 	nop	| 02A03A
 	move.b	(a0,d0.w),0xF9(a6)	| 02A03C
 	bpl.w	Spearman_ChooseMove	| 02A042
 	moveq	#0x0,d0	| 02A046
 	jsr	(Rand_Byte).w	| 02A048
 	andi.b	#0x3,d0	| 02A04C
-	lea.l	(dat_02A146,pc),a0	| 02A050
+	lea.l	(Spearman_ReactAValues2,pc),a0	| 02A050
 	nop	| 02A054
 	move.b	(a0,d0.w),0xF9(a6)	| 02A056
 	bra.w	Spearman_ChooseMove	| 02A05C
@@ -26351,13 +27849,13 @@ Spearman_ReactB:
 	jsr	(Spearman_DistanceBand,pc)	| 02A060
 	nop	| 02A064
 	move.w	d0,d1	| 02A066
-	lea.l	(dat_02A114,pc),a1	| 02A068
+	lea.l	(Spearman_ReactBValues,pc),a1	| 02A068
 	nop	| 02A06C
 	moveq	#0x0,d0	| 02A06E
 	jsr	(Rand_Byte).w	| 02A070
 	andi.b	#0x1,d0	| 02A074
 	beq.w	loc_02A082	| 02A078
-	lea.l	(dat_02A118,pc),a1	| 02A07C
+	lea.l	(Spearman_ReactBValues2,pc),a1	| 02A07C
 	nop	| 02A080
 loc_02A082:
 	move.b	(a1,d1.w),0xF9(a6)	| 02A082
@@ -26365,7 +27863,7 @@ loc_02A082:
 	moveq	#0x0,d0	| 02A08C
 	jsr	(Rand_Byte).w	| 02A08E
 	andi.b	#0x1,d0	| 02A092
-	lea.l	(dat_02A11C,pc),a0	| 02A096
+	lea.l	(Spearman_ReactBValues3,pc),a0	| 02A096
 	nop	| 02A09A
 	move.b	(a0,d0.w),0xF9(a6)	| 02A09C
 	bra.w	Spearman_ChooseMove	| 02A0A2
@@ -26373,7 +27871,7 @@ loc_02A082:
 Spearman_ReactC:
 	jsr	(Spearman_DistanceBand,pc)	| 02A0A6
 	nop	| 02A0AA
-	lea.l	(dat_02A122,pc),a0	| 02A0AC
+	lea.l	(Spearman_ReactCValues,pc),a0	| 02A0AC
 	nop	| 02A0B0
 	move.b	(a0,d0.w),0xF9(a6)	| 02A0B2
 	bra.w	Spearman_ChooseMove	| 02A0B8
@@ -26381,7 +27879,7 @@ Spearman_ReactC:
 Spearman_ReactD:
 	jsr	(Spearman_DistanceBand,pc)	| 02A0BC
 	nop	| 02A0C0
-	lea.l	(dat_02A11E,pc),a0	| 02A0C2
+	lea.l	(Spearman_ReactDValues,pc),a0	| 02A0C2
 	nop	| 02A0C6
 	move.b	(a0,d0.w),0xF9(a6)	| 02A0C8
 	bra.w	Spearman_ChooseMove	| 02A0CE
@@ -26390,15 +27888,15 @@ Spearman_ReactE:
 	jsr	(Spearman_DistanceBand,pc)	| 02A0D2
 	nop	| 02A0D6
 	move.w	d0,d1	| 02A0D8
-	lea.l	(dat_02A132,pc),a1	| 02A0DA
+	lea.l	(Spearman_ReactEValues,pc),a1	| 02A0DA
 	nop	| 02A0DE
 	move.b	(a1,d1.w),0xF9(a6)	| 02A0E0
 	bpl.w	Spearman_ChooseMove	| 02A0E6
-	lea.l	(dat_02A136,pc),a1	| 02A0EA
+	lea.l	(Spearman_ReactEValues2,pc),a1	| 02A0EA
 	nop	| 02A0EE
 	cmpi.b	#0xFF,0xF9(a6)	| 02A0F0
 	beq.w	loc_02A100	| 02A0F6
-	lea.l	(dat_02A138,pc),a1	| 02A0FA
+	lea.l	(Spearman_ReactEValues3,pc),a1	| 02A0FA
 	nop	| 02A0FE
 loc_02A100:
 	moveq	#0x0,d0	| 02A100
@@ -26406,39 +27904,51 @@ loc_02A100:
 	andi.b	#0x1,d0	| 02A106
 	move.b	(a1,d0.w),0xF9(a6)	| 02A10A
 	bra.w	Spearman_ChooseMove	| 02A110
+| Spearman_ReactBValues [I] values read by Spearman_ReactB (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $02A082)
-dat_02A114:
+Spearman_ReactBValues:
 	dc.b	0x06,0x02,0x03,0x04
+| Spearman_ReactBValues2 [I] values read by Spearman_ReactB (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $02A082)
-dat_02A118:
+Spearman_ReactBValues2:
 	dc.b	0x05,0x06,0x07,0xFF
+| Spearman_ReactBValues3 [I] values read by Spearman_ReactB (code read 2026-12-22)
 | row [C]: bytes (read at $02A096)
-dat_02A11C:
+Spearman_ReactBValues3:
 	dc.b	0x04,0x03
+| Spearman_ReactDValues [I] values read by Spearman_ReactD (code read 2026-12-22)
 | row [C]: bytes (read at $02A0C2)
-dat_02A11E:
+Spearman_ReactDValues:
 	dc.b	0x06,0x02,0x09,0x07
+| Spearman_ReactCValues [I] values read by Spearman_ReactC (code read 2026-12-22)
 | row [C]: bytes (read at $02A0AC)
-dat_02A122:
+Spearman_ReactCValues:
 	dc.b	0x06,0x0B,0x0B,0x04
+| Spearman_PickBothSidesValues [I] values read by Spearman_PickBothSides (code read 2026-12-22)
 | row [C]: bytes (read at $02A00A)
-dat_02A126:
+Spearman_PickBothSidesValues:
 	dc.b	0x06,0x06,0x09,0x07
+| Spearman_PickByPlayerValues [I] values read by Spearman_PickByPlayerChain (code read 2026-12-22)
 | row [C]: bytes (read at $02A020)
-dat_02A12A:
+Spearman_PickByPlayerValues:
 	dc.b	0x01,0x01,0x01,0x01,0x0D,0x07,0x07,0x07
+| Spearman_ReactEValues [I] values read by Spearman_ReactE (code read 2026-12-22)
 | row [C]: bytes (read at $02A0DA)
-dat_02A132:
+Spearman_ReactEValues:
 	dc.b	0x06,0x06,0xFF,0xFE
-dat_02A136:
+| Spearman_ReactEValues2 [I] values read by Spearman_ReactE (code read 2026-12-22)
+Spearman_ReactEValues2:
 	dc.b	0x03,0x0E
-dat_02A138:
+| Spearman_ReactEValues3 [I] values read by Spearman_ReactE (code read 2026-12-22)
+Spearman_ReactEValues3:
 	dc.b	0x0E,0x0F,0x05,0xFF,0xFF,0xFF,0x03,0x0C,0x03,0x0C
+| Spearman_ReactAValues [I] values read by Spearman_ReactA (code read 2026-12-22)
 | row [C]: bytes (read at $02A036)
-dat_02A142:
+Spearman_ReactAValues:
 	dc.b	0x05,0x07,0xFF,0xFF
+| Spearman_ReactAValues2 [I] values read by Spearman_ReactA (code read 2026-12-22)
 | row [C]: bytes (read at $02A050)
-dat_02A146:
+Spearman_ReactAValues2:
 	dc.b	0x03,0x0C,0x03,0x0C
 | Spearman_DistanceBand [C] distance band 0-3 (over $8C, $64, ...) (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Spearman_DistanceBand:
@@ -26469,20 +27979,24 @@ Spearman_UnusedScreenColumnFlags:
 	cmpi.w	#0x2,d1	| 02A18E
 	beq.w	loc_02A1B6	| 02A192
 	ori.b	#0x2,0xB7(a6)	| 02A196
-	move.l	#loc_02A1A4,0xA4(a6)	| 02A19C
-loc_02A1A4:
+	move.l	#Spearman_UnusedScreenColumnFlagsColumnTest,0xA4(a6)	| 02A19C
+| Spearman_UnusedScreenColumnFlagsColumnTest [I] tests where it is on the screen; after Spearman_UnusedScreenColumnFlags (code read 2026-12-22)
+Spearman_UnusedScreenColumnFlagsColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 02A1A4
 	cmpi.w	#0x2,d1	| 02A1A8
 	bne.w	loc_02A1B6	| 02A1AC
 	ori.b	#0x1,0xB7(a6)	| 02A1B0
 loc_02A1B6:
 	rts	| 02A1B6
-dat_02A1B8:
-	dc.l	dat_02A1C0
-	dc.l	dat_02A1CC
-dat_02A1C0:
+| Spearman_HitInAir0Table [I] pointer table read by Spearman_HitInAir0Spawn (code read 2026-12-22)
+Spearman_HitInAir0Table:
+	dc.l	Spearman_HitInAir0Values
+	dc.l	Spearman_HitInAir0Values2
+| Spearman_HitInAir0Values [I] values read by Spearman_HitInAir0Table (code read 2026-12-22)
+Spearman_HitInAir0Values:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x11,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_02A1CC:
+| Spearman_HitInAir0Values2 [I] values read by Spearman_HitInAir0Table (code read 2026-12-22)
+Spearman_HitInAir0Values2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0F,0x00,0x00,0x00,0x00,0xFF,0xFF
 | Kunoichi_Setup78 [I] EnemySpawnTable entry 78: code $10 kunoichi, state table $02A5BE (Kunoichi_Start81 then Kunoichi_UnusedStart), idle Kunoichi_IdleA. Never used: no enemy-script record has entry 78 and nothing else spawns by table index (ROM searched)
 Kunoichi_Setup78:
@@ -26490,7 +28004,7 @@ Kunoichi_Setup78:
 	move.b	#0x0,0xE5(a6)	| 02A1E0
 	move.b	#0x0,0xE6(a6)	| 02A1E6
 	move.b	#0x2,0x1E(a6)	| 02A1EC
-	move.l	#dat_02A5BE,0xF2(a6)	| 02A1F2
+	move.l	#Kunoichi_Setup78Table,0xF2(a6)	| 02A1F2
 	move.l	#Kunoichi_NextState,0xC(a6)	| 02A1FA
 	move.l	#Obj_Draw,0x38(a6)	| 02A202
 	move.w	#0x0,0xF6(a6)	| 02A20A
@@ -26506,7 +28020,7 @@ Kunoichi_Setup79:
 	move.b	#0x0,0xE5(a6)	| 02A23C
 	move.b	#0x0,0xE6(a6)	| 02A242
 	move.b	#0x2,0x1E(a6)	| 02A248
-	move.l	#dat_02A5EE,0xF2(a6)	| 02A24E
+	move.l	#Kunoichi_Setup79Table,0xF2(a6)	| 02A24E
 	move.l	#Kunoichi_NextState,0xC(a6)	| 02A256
 	move.l	#Obj_Draw,0x38(a6)	| 02A25E
 	move.w	#0x0,0xF6(a6)	| 02A266
@@ -26522,7 +28036,7 @@ Kunoichi_Setup80:
 	move.b	#0x0,0xE5(a6)	| 02A298
 	move.b	#0x0,0xE6(a6)	| 02A29E
 	move.b	#0x2,0x1E(a6)	| 02A2A4
-	move.l	#dat_02A61A,0xF2(a6)	| 02A2AA
+	move.l	#Kunoichi_Setup80Table,0xF2(a6)	| 02A2AA
 	move.l	#Kunoichi_NextState,0xC(a6)	| 02A2B2
 	move.l	#Obj_Draw,0x38(a6)	| 02A2BA
 	move.w	#0x0,0xF6(a6)	| 02A2C2
@@ -26538,7 +28052,7 @@ Kunoichi_Setup81:
 	move.b	#0x0,0xE5(a6)	| 02A2F4
 	move.b	#0x0,0xE6(a6)	| 02A2FA
 	move.b	#0x2,0x1E(a6)	| 02A300
-	move.l	#dat_02A98C,0xF2(a6)	| 02A306
+	move.l	#Kunoichi_Setup81Table,0xF2(a6)	| 02A306
 	move.l	#Kunoichi_NextState,0xC(a6)	| 02A30E
 	move.l	#Obj_Draw,0x38(a6)	| 02A316
 	move.w	#0x0,0xF6(a6)	| 02A31E
@@ -26554,7 +28068,7 @@ Kunoichi_Setup82:
 	move.b	#0x0,0xE5(a6)	| 02A350
 	move.b	#0x0,0xE6(a6)	| 02A356
 	move.b	#0x2,0x1E(a6)	| 02A35C
-	move.l	#dat_02A9DC,0xF2(a6)	| 02A362
+	move.l	#Kunoichi_Setup82Table,0xF2(a6)	| 02A362
 	move.l	#Kunoichi_NextState,0xC(a6)	| 02A36A
 	move.l	#Obj_Draw,0x38(a6)	| 02A372
 	move.w	#0x0,0xF6(a6)	| 02A37A
@@ -26570,7 +28084,7 @@ Kunoichi_Setup83:
 	move.b	#0x0,0xE5(a6)	| 02A3AC
 	move.b	#0x0,0xE6(a6)	| 02A3B2
 	move.b	#0x2,0x1E(a6)	| 02A3B8
-	move.l	#dat_02AA20,0xF2(a6)	| 02A3BE
+	move.l	#Kunoichi_Setup83Table,0xF2(a6)	| 02A3BE
 	move.l	#Kunoichi_NextState,0xC(a6)	| 02A3C6
 	move.l	#Obj_Draw,0x38(a6)	| 02A3CE
 	move.w	#0x0,0xF6(a6)	| 02A3D6
@@ -26586,7 +28100,7 @@ Kunoichi_Setup84:
 	move.b	#0x8,0xE5(a6)	| 02A408
 	move.b	#0x8,0xE6(a6)	| 02A40E
 	move.b	#0x2,0x1E(a6)	| 02A414
-	move.l	#dat_02AA50,0xF2(a6)	| 02A41A
+	move.l	#Kunoichi_Setup84Table,0xF2(a6)	| 02A41A
 	move.l	#Kunoichi_NextState,0xC(a6)	| 02A422
 	move.l	#Obj_Draw,0x38(a6)	| 02A42A
 	move.w	#0x0,0xF6(a6)	| 02A432
@@ -26602,7 +28116,7 @@ Kunoichi_Setup85:
 	move.b	#0x8,0xE5(a6)	| 02A464
 	move.b	#0x8,0xE6(a6)	| 02A46A
 	move.b	#0x2,0x1E(a6)	| 02A470
-	move.l	#dat_02AA7C,0xF2(a6)	| 02A476
+	move.l	#Kunoichi_Setup85Table,0xF2(a6)	| 02A476
 	move.l	#Kunoichi_NextState,0xC(a6)	| 02A47E
 	move.l	#Obj_Draw,0x38(a6)	| 02A486
 	move.w	#0x0,0xF6(a6)	| 02A48E
@@ -26617,7 +28131,7 @@ Kunoichi_Setup86:
 	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02A4B8
 	move.b	#0x0,0xE5(a6)	| 02A4C0
 	move.b	#0x0,0xE6(a6)	| 02A4C6
-	move.l	#dat_02A636,0xF2(a6)	| 02A4CC
+	move.l	#Kunoichi_Setup86Table,0xF2(a6)	| 02A4CC
 	move.l	#Kunoichi_NextState,0xC(a6)	| 02A4D4
 	move.l	#Obj_Draw,0x38(a6)	| 02A4DC
 	move.w	#0x0,0xF6(a6)	| 02A4E4
@@ -26640,7 +28154,7 @@ Kunoichi_BackToIdle:
 	jmp	(a0)	| 02A522
 | Kunoichi_PickScriptA [C] +$F2 = Kunoichi_ScriptTableA[+$F9], +$F6 = 0, event +$F9 = 8, then Kunoichi_NextState (idle routines A and C). Seen in MAME 2026-12-20
 Kunoichi_PickScriptA:
-	lea.l	(dat_02A54A,pc),a0	| 02A524
+	lea.l	(Kunoichi_PickScriptATable,pc),a0	| 02A524
 	nop	| 02A528
 	moveq	#0x0,d0	| 02A52A
 	move.b	0xF9(a6),d0	| 02A52C
@@ -26650,233 +28164,274 @@ Kunoichi_PickScriptA:
 	move.w	#0x0,0xF6(a6)	| 02A53A
 	move.b	#0x8,0xF9(a6)	| 02A540
 	jmp	(Kunoichi_NextState,pc)	| 02A546
+| Kunoichi_PickScriptATable [I] pointer table read by Kunoichi_PickScriptA (code read 2026-12-22)
 | row [C]: longs (read in MAME by $02A534)
-dat_02A54A:
-	dc.l	dat_02A58E
-	dc.l	dat_02A65E
-	dc.l	dat_02A68A
-	dc.l	dat_02A6B6
-	dc.l	dat_02A6E2
-	dc.l	dat_02A70E
-	dc.l	dat_02A73A
-	dc.l	dat_02A766
-	dc.l	dat_02A7A2
-	dc.l	dat_02A7D2
-	dc.l	dat_02A7FE
-	dc.l	dat_02A82A
-	dc.l	dat_02A856
-	dc.l	dat_02A882
-	dc.l	dat_02A8AE
-	dc.l	dat_02A8DA
-	dc.l	dat_02A906
+Kunoichi_PickScriptATable:
+	dc.l	Kunoichi_PickScriptAValues
+	dc.l	Kunoichi_PickScriptATable2
+	dc.l	Kunoichi_PickScriptATable3
+	dc.l	Kunoichi_PickScriptATable4
+	dc.l	Kunoichi_PickScriptATable5
+	dc.l	Kunoichi_PickScriptATable6
+	dc.l	Kunoichi_PickScriptATable7
+	dc.l	Kunoichi_PickScriptATable8
+	dc.l	Kunoichi_PickScriptATable9
+	dc.l	Kunoichi_PickScriptATable10
+	dc.l	Kunoichi_PickScriptATable11
+	dc.l	Kunoichi_PickScriptATable12
+	dc.l	Kunoichi_PickScriptATable13
+	dc.l	Kunoichi_PickScriptATable14
+	dc.l	Kunoichi_PickScriptATable15
+	dc.l	Kunoichi_PickScriptATable16
+	dc.l	Kunoichi_PickScriptATable17
+| Kunoichi_PickScriptAValues [I] values read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A5BE)
-dat_02A58E:
+Kunoichi_PickScriptAValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
+| Kunoichi_Setup78Table [I] pointer table read by Kunoichi_Setup78 (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A5BE:
-	dc.l	dat_02A58E
+Kunoichi_Setup78Table:
+	dc.l	Kunoichi_PickScriptAValues
 tbl_02A5C2:
 	dc.l	Kunoichi_Start81
 	dc.l	Kunoichi_UnusedStart
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_Setup79Values [I] values read by Kunoichi_Setup79Table (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A5EE)
-dat_02A5CE:
+Kunoichi_Setup79Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_Setup79Table [I] pointer table read by Kunoichi_Setup79 (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A5EE:
-	dc.l	dat_02A5CE
+Kunoichi_Setup79Table:
+	dc.l	Kunoichi_Setup79Values
 tbl_02A5F2:
 	dc.l	Kunoichi_Start79
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_Setup80Values [I] values read by Kunoichi_Setup80Table (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A61A)
-dat_02A5FA:
+Kunoichi_Setup80Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_Setup80Table [I] pointer table read by Kunoichi_Setup80 (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A61A:
-	dc.l	dat_02A5FA
+Kunoichi_Setup80Table:
+	dc.l	Kunoichi_Setup80Values
 | row [C]: longs (read in MAME by $004D52)
 tbl_02A61E:
 	dc.l	Kunoichi_Start80
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_Setup86Values [I] values read by Kunoichi_Setup86Table (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A636)
-dat_02A626:
+Kunoichi_Setup86Values:
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #00
+| Kunoichi_Setup86Table [I] pointer table read by Kunoichi_Setup86 (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A636:
-	dc.l	dat_02A626
+Kunoichi_Setup86Table:
+	dc.l	Kunoichi_Setup86Values
 tbl_02A63A:
 	dc.l	Kunoichi_IdleC
+| Kunoichi_PickScriptAValues2 [I] values read by Kunoichi_PickScriptATable2 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A65E)
-dat_02A63E:
+Kunoichi_PickScriptAValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable2 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A65E:
-	dc.l	dat_02A63E
+Kunoichi_PickScriptATable2:
+	dc.l	Kunoichi_PickScriptAValues2
 tbl_02A662:
 	dc.l	Kunoichi_MoveA1
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues3 [I] values read by Kunoichi_PickScriptATable3 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A68A)
-dat_02A66A:
+Kunoichi_PickScriptAValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable3 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A68A:
-	dc.l	dat_02A66A
+Kunoichi_PickScriptATable3:
+	dc.l	Kunoichi_PickScriptAValues3
 tbl_02A68E:
 	dc.l	Kunoichi_MoveA2
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues4 [I] values read by Kunoichi_PickScriptATable4 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A6B6)
-dat_02A696:
+Kunoichi_PickScriptAValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable4 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A6B6:
-	dc.l	dat_02A696
+Kunoichi_PickScriptATable4:
+	dc.l	Kunoichi_PickScriptAValues4
 tbl_02A6BA:
 	dc.l	Kunoichi_MoveA3
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues5 [I] values read by Kunoichi_PickScriptATable5 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A6E2)
-dat_02A6C2:
+Kunoichi_PickScriptAValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable5 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A6E2:
-	dc.l	dat_02A6C2
+Kunoichi_PickScriptATable5:
+	dc.l	Kunoichi_PickScriptAValues5
 tbl_02A6E6:
 	dc.l	Kunoichi_MoveA4
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues6 [I] values read by Kunoichi_PickScriptATable6 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A70E)
-dat_02A6EE:
+Kunoichi_PickScriptAValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable6 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A70E:
-	dc.l	dat_02A6EE
+Kunoichi_PickScriptATable6:
+	dc.l	Kunoichi_PickScriptAValues6
 | row [C]: longs (read in MAME by $004D52)
 tbl_02A712:
 	dc.l	Kunoichi_MoveA5
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues7 [I] values read by Kunoichi_PickScriptATable7 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A73A)
-dat_02A71A:
+Kunoichi_PickScriptAValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable7 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A73A:
-	dc.l	dat_02A71A
+Kunoichi_PickScriptATable7:
+	dc.l	Kunoichi_PickScriptAValues7
 tbl_02A73E:
 	dc.l	Kunoichi_UnusedMoveA6
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues8 [I] values read by Kunoichi_PickScriptATable8 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A766)
-dat_02A746:
+Kunoichi_PickScriptAValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable8 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A766:
-	dc.l	dat_02A746
+Kunoichi_PickScriptATable8:
+	dc.l	Kunoichi_PickScriptAValues8
 tbl_02A76A:
 	dc.l	Kunoichi_MoveA7
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues9 [I] values read by Kunoichi_PickScriptATable9 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A7A2)
-dat_02A772:
+Kunoichi_PickScriptAValues9:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
+| Kunoichi_PickScriptATable9 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A7A2:
-	dc.l	dat_02A772
+Kunoichi_PickScriptATable9:
+	dc.l	Kunoichi_PickScriptAValues9
 tbl_02A7A6:
 	dc.l	Kunoichi_MoveA8
 	dc.l	Kunoichi_MoveA12
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues10 [I] values read by Kunoichi_PickScriptATable10 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A7D2)
-dat_02A7B2:
+Kunoichi_PickScriptAValues10:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable10 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A7D2:
-	dc.l	dat_02A7B2
+Kunoichi_PickScriptATable10:
+	dc.l	Kunoichi_PickScriptAValues10
 tbl_02A7D6:
 	dc.l	Kunoichi_MoveA9
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues11 [I] values read by Kunoichi_PickScriptATable11 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A7FE)
-dat_02A7DE:
+Kunoichi_PickScriptAValues11:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable11 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A7FE:
-	dc.l	dat_02A7DE
+Kunoichi_PickScriptATable11:
+	dc.l	Kunoichi_PickScriptAValues11
 tbl_02A802:
 	dc.l	Kunoichi_MoveA10
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues12 [I] values read by Kunoichi_PickScriptATable12 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A82A)
-dat_02A80A:
+Kunoichi_PickScriptAValues12:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable12 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A82A:
-	dc.l	dat_02A80A
+Kunoichi_PickScriptATable12:
+	dc.l	Kunoichi_PickScriptAValues12
 tbl_02A82E:
 	dc.l	Kunoichi_MoveA11
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues13 [I] values read by Kunoichi_PickScriptATable13 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A856)
-dat_02A836:
+Kunoichi_PickScriptAValues13:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable13 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A856:
-	dc.l	dat_02A836
+Kunoichi_PickScriptATable13:
+	dc.l	Kunoichi_PickScriptAValues13
 tbl_02A85A:
 	dc.l	Kunoichi_MoveA12
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues14 [I] values read by Kunoichi_PickScriptATable14 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A882)
-dat_02A862:
+Kunoichi_PickScriptAValues14:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable14 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A882:
-	dc.l	dat_02A862
+Kunoichi_PickScriptATable14:
+	dc.l	Kunoichi_PickScriptAValues14
 tbl_02A886:
 	dc.l	Kunoichi_MoveA13
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues15 [I] values read by Kunoichi_PickScriptATable15 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A8AE)
-dat_02A88E:
+Kunoichi_PickScriptAValues15:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable15 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A8AE:
-	dc.l	dat_02A88E
+Kunoichi_PickScriptATable15:
+	dc.l	Kunoichi_PickScriptAValues15
 tbl_02A8B2:
 	dc.l	Kunoichi_MoveA14
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues16 [I] values read by Kunoichi_PickScriptATable16 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A8DA)
-dat_02A8BA:
+Kunoichi_PickScriptAValues16:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable16 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A8DA:
-	dc.l	dat_02A8BA
+Kunoichi_PickScriptATable16:
+	dc.l	Kunoichi_PickScriptAValues16
 tbl_02A8DE:
 	dc.l	Kunoichi_MoveA15
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptAValues17 [I] values read by Kunoichi_PickScriptATable17 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A906)
-dat_02A8E6:
+Kunoichi_PickScriptAValues17:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptATable17 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A906:
-	dc.l	dat_02A8E6
+Kunoichi_PickScriptATable17:
+	dc.l	Kunoichi_PickScriptAValues17
 | row [C]: longs (read in MAME by $004D52)
 tbl_02A90A:
 	dc.l	Kunoichi_MoveA16
 	dc.l	Kunoichi_BackToIdle
 | Kunoichi_PickScriptB [C] same with Kunoichi_ScriptTableB (idle routine B). Seen in MAME 2026-12-20
 Kunoichi_PickScriptB:
-	lea.l	(dat_02A938,pc),a0	| 02A912
+	lea.l	(Kunoichi_PickScriptBTable,pc),a0	| 02A912
 	nop	| 02A916
 	moveq	#0x0,d0	| 02A918
 	move.b	0xF9(a6),d0	| 02A91A
@@ -26886,155 +28441,182 @@ Kunoichi_PickScriptB:
 	move.w	#0x0,0xF6(a6)	| 02A928
 	move.b	#0x8,0xF9(a6)	| 02A92E
 	jmp	(Kunoichi_NextState,pc)	| 02A934
+| Kunoichi_PickScriptBTable [I] pointer table read by Kunoichi_PickScriptB (code read 2026-12-22)
 | row [C]: longs (read in MAME by $02A922)
-dat_02A938:
-	dc.l	dat_02A58E
-	dc.l	dat_02AAA8
-	dc.l	dat_02AAD4
-	dc.l	dat_02AB10
-	dc.l	dat_02AB40
-	dc.l	dat_02AB6C
-	dc.l	dat_02AB98
-	dc.l	dat_02ABC4
-	dc.l	dat_02ABF0
+Kunoichi_PickScriptBTable:
+	dc.l	Kunoichi_PickScriptAValues
+	dc.l	Kunoichi_PickScriptBTable2
+	dc.l	Kunoichi_PickScriptBTable3
+	dc.l	Kunoichi_PickScriptBTable4
+	dc.l	Kunoichi_PickScriptBTable5
+	dc.l	Kunoichi_PickScriptBTable6
+	dc.l	Kunoichi_PickScriptBTable7
+	dc.l	Kunoichi_PickScriptBTable8
+	dc.l	Kunoichi_PickScriptBTable9
+| Kunoichi_Setup81Values [I] values read by Kunoichi_Setup81Table (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A98C)
-dat_02A95C:
+Kunoichi_Setup81Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
+| Kunoichi_Setup81Table [I] pointer table read by Kunoichi_Setup81 (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A98C:
-	dc.l	dat_02A95C
+Kunoichi_Setup81Table:
+	dc.l	Kunoichi_Setup81Values
 | row [C]: longs (read in MAME by $004D52)
 tbl_02A990:
 	dc.l	Kunoichi_Start81
 	dc.l	Kunoichi_BecomeCode23
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_Setup82Values [I] values read by Kunoichi_Setup82Table (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A9DC)
-dat_02A99C:
+Kunoichi_Setup82Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #02
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #03
+| Kunoichi_Setup82Table [I] pointer table read by Kunoichi_Setup82 (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02A9DC:
-	dc.l	dat_02A99C
+Kunoichi_Setup82Table:
+	dc.l	Kunoichi_Setup82Values
 tbl_02A9E0:
 	dc.l	Kunoichi_Start81
 	dc.l	Kunoichi_UnusedStart
 	dc.l	Kunoichi_BecomeCode23
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_Setup83Values [I] values read by Kunoichi_Setup83Table (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AA20)
-dat_02A9F0:
+Kunoichi_Setup83Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
+| Kunoichi_Setup83Table [I] pointer table read by Kunoichi_Setup83 (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02AA20:
-	dc.l	dat_02A9F0
+Kunoichi_Setup83Table:
+	dc.l	Kunoichi_Setup83Values
 tbl_02AA24:
 	dc.l	Kunoichi_Start80
 	dc.l	Kunoichi_BecomeCode23
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_Setup84Values [I] values read by Kunoichi_Setup84Table (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AA50)
-dat_02AA30:
+Kunoichi_Setup84Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_Setup84Table [I] pointer table read by Kunoichi_Setup84 (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02AA50:
-	dc.l	dat_02AA30
+Kunoichi_Setup84Table:
+	dc.l	Kunoichi_Setup84Values
 tbl_02AA54:
 	dc.l	Kunoichi_Start84
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_Setup85Values [I] values read by Kunoichi_Setup85Table (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AA7C)
-dat_02AA5C:
+Kunoichi_Setup85Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_Setup85Table [I] pointer table read by Kunoichi_Setup85 (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02AA7C:
-	dc.l	dat_02AA5C
+Kunoichi_Setup85Table:
+	dc.l	Kunoichi_Setup85Values
 tbl_02AA80:
 	dc.l	Kunoichi_Start85
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptBValues [I] values read by Kunoichi_PickScriptBTable2 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AAA8)
-dat_02AA88:
+Kunoichi_PickScriptBValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptBTable2 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02AAA8:
-	dc.l	dat_02AA88
+Kunoichi_PickScriptBTable2:
+	dc.l	Kunoichi_PickScriptBValues
 tbl_02AAAC:
 	dc.l	Kunoichi_MoveB1
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptBValues2 [I] values read by Kunoichi_PickScriptBTable3 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AAD4)
-dat_02AAB4:
+Kunoichi_PickScriptBValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptBTable3 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02AAD4:
-	dc.l	dat_02AAB4
+Kunoichi_PickScriptBTable3:
+	dc.l	Kunoichi_PickScriptBValues2
 tbl_02AAD8:
 	dc.l	Kunoichi_MoveB2
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptBValues3 [I] values read by Kunoichi_PickScriptBTable4 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AB10)
-dat_02AAE0:
+Kunoichi_PickScriptBValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
+| Kunoichi_PickScriptBTable4 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02AB10:
-	dc.l	dat_02AAE0
+Kunoichi_PickScriptBTable4:
+	dc.l	Kunoichi_PickScriptBValues3
 tbl_02AB14:
 	dc.l	Kunoichi_MoveB3
 	dc.l	Kunoichi_MoveB8
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptBValues4 [I] values read by Kunoichi_PickScriptBTable5 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AB40)
-dat_02AB20:
+Kunoichi_PickScriptBValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptBTable5 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02AB40:
-	dc.l	dat_02AB20
+Kunoichi_PickScriptBTable5:
+	dc.l	Kunoichi_PickScriptBValues4
 tbl_02AB44:
 	dc.l	Kunoichi_MoveB4
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptBValues5 [I] values read by Kunoichi_PickScriptBTable6 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AB6C)
-dat_02AB4C:
+Kunoichi_PickScriptBValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptBTable6 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02AB6C:
-	dc.l	dat_02AB4C
+Kunoichi_PickScriptBTable6:
+	dc.l	Kunoichi_PickScriptBValues5
 tbl_02AB70:
 	dc.l	Kunoichi_MoveB5
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptBValues6 [I] values read by Kunoichi_PickScriptBTable7 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AB98)
-dat_02AB78:
+Kunoichi_PickScriptBValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptBTable7 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02AB98:
-	dc.l	dat_02AB78
+Kunoichi_PickScriptBTable7:
+	dc.l	Kunoichi_PickScriptBValues6
 tbl_02AB9C:
 	dc.l	Kunoichi_MoveB6
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptBValues7 [I] values read by Kunoichi_PickScriptBTable8 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02ABC4)
-dat_02ABA4:
+Kunoichi_PickScriptBValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptBTable8 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02ABC4:
-	dc.l	dat_02ABA4
+Kunoichi_PickScriptBTable8:
+	dc.l	Kunoichi_PickScriptBValues7
 tbl_02ABC8:
 	dc.l	Kunoichi_MoveB7
 	dc.l	Kunoichi_BackToIdle
+| Kunoichi_PickScriptBValues8 [I] values read by Kunoichi_PickScriptBTable9 (code read 2026-12-22)
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02ABF0)
-dat_02ABD0:
+Kunoichi_PickScriptBValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
+| Kunoichi_PickScriptBTable9 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
-dat_02ABF0:
-	dc.l	dat_02ABD0
+Kunoichi_PickScriptBTable9:
+	dc.l	Kunoichi_PickScriptBValues8
 | row [C]: longs (read in MAME by $004D52)
 tbl_02ABF4:
 	dc.l	Kunoichi_MoveB8
@@ -27107,7 +28689,7 @@ loc_02ACBE:
 Kunoichi_OnHitDispatch:
 	tst.l	0x24(a6)	| 02ACD2
 	beq.w	Kunoichi_HitAir2Dispatch	| 02ACD6
-	lea.l	(dat_02B3F2,pc),a0	| 02ACDA
+	lea.l	(Kunoichi_OnHitDispatchTable,pc),a0	| 02ACDA
 	nop	| 02ACDE
 	move.w	0xB0(a6),d0	| 02ACE0
 	add.w	d0,d0	| 02ACE4
@@ -27117,8 +28699,9 @@ Kunoichi_OnHitDispatch:
 | Kunoichi_HitStop [C] flashes the palettes (Obj_SwapPalettes_02D04A) while the attacker +$7B is negative, then the reaction stored in +$A4. Seen in MAME 2026-12-20
 Kunoichi_HitStop:
 	move.w	0x20(a6),0xB0(a6)	| 02ACEE
-	move.l	#loc_02ACFA,(a6)	| 02ACF4
-loc_02ACFA:
+	move.l	#Kunoichi_HitStopBlink,(a6)	| 02ACF4
+| Kunoichi_HitStopBlink [I] waits until the attacker is done with its hit; goes on with Kunoichi_FrameNoCollide; blinks; after Kunoichi_HitStop (code read 2026-12-22)
+Kunoichi_HitStopBlink:
 	movea.l	0xA8(a6),a0	| 02ACFA
 	tst.b	0x7B(a0)	| 02ACFE
 	bpl.w	Kunoichi_HitStopDispatch	| 02AD02
@@ -27135,9 +28718,10 @@ Kunoichi_HitAir0:
 	move.w	#0x2E,d0	| 02AD1C
 	jsr	(Sound_PlayPanned).w	| 02AD20
 	move.w	#0x16,0x74(a6)	| 02AD24
-	move.l	#loc_02AD34,0xA4(a6)	| 02AD2A
+	move.l	#Kunoichi_HitAir0SetSpeed,0xA4(a6)	| 02AD2A
 	bra.b	Kunoichi_HitStop	| 02AD32
-loc_02AD34:
+| Kunoichi_HitAir0SetSpeed [I] sets its speed; after Kunoichi_HitAir0 (code read 2026-12-22)
+Kunoichi_HitAir0SetSpeed:
 	move.l	#0x0,0x64(a6)	| 02AD34
 	move.l	#0x8000,0x6A(a6)	| 02AD3C
 	move.l	#0x38000,0x5C(a6)	| 02AD44
@@ -27146,8 +28730,9 @@ loc_02AD34:
 	neg.l	0x5C(a6)	| 02AD56
 loc_02AD5A:
 	move.w	0x20(a6),0xB0(a6)	| 02AD5A
-	move.l	#loc_02AD66,(a6)	| 02AD60
-loc_02AD66:
+	move.l	#Kunoichi_HitAir0Move,(a6)	| 02AD60
+| Kunoichi_HitAir0Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Kunoichi_HitAir0SetSpeed (code read 2026-12-22)
+Kunoichi_HitAir0Move:
 	jsr	(Obj_UpdateScreenPos).w	| 02AD66
 	move.w	0x14(a6),d0	| 02AD6A
 	move.w	#0x0,d1	| 02AD6E
@@ -27155,11 +28740,12 @@ loc_02AD66:
 	jsr	(Range_Above).l	| 02AD76
 	tst.w	d0	| 02AD7C
 	beq.w	loc_02AD88	| 02AD7E
-	move.l	#loc_02AD90,(a6)	| 02AD82
+	move.l	#Kunoichi_HitAir0Fall,(a6)	| 02AD82
 loc_02AD88:
 	move.l	0x5C(a6),d0	| 02AD88
 	add.l	d0,0x50(a6)	| 02AD8C
-loc_02AD90:
+| Kunoichi_HitAir0Fall [I] moves up and down with gravity; blinks; reads or changes the hits left (+$86); sub-action $0, $E; after Kunoichi_HitAir0Move (code read 2026-12-22)
+Kunoichi_HitAir0Fall:
 	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02AD90
 	nop	| 02AD94
 	jsr	(Obj_ApplyGravity).w	| 02AD96
@@ -27170,15 +28756,17 @@ loc_02AD90:
 	bne.w	Kunoichi_HitRecover	| 02ADAE
 	move.w	#0xE,0x74(a6)	| 02ADB2
 	andi.b	#0x7F,0x79(a6)	| 02ADB8
-	move.l	#loc_02ADC4,(a6)	| 02ADBE
-loc_02ADC4:
+	move.l	#Kunoichi_HitAir0Anim,(a6)	| 02ADBE
+| Kunoichi_HitAir0Anim [I] goes on with Kunoichi_FlashThen; until its animation ends; after Kunoichi_HitAir0Fall (code read 2026-12-22)
+Kunoichi_HitAir0Anim:
 	tst.b	0x79(a6)	| 02ADC4
 	bpl.w	Kunoichi_FrameNoCollide	| 02ADC8
 	move.w	#0x10,0xB0(a6)	| 02ADCC
-	move.l	#loc_02ADE4,0xA4(a6)	| 02ADD2
+	move.l	#Kunoichi_HitAir0End,0xA4(a6)	| 02ADD2
 	move.l	#Kunoichi_FlashThen,(a6)	| 02ADDA
 	bra.w	Kunoichi_FlashThen	| 02ADE0
-loc_02ADE4:
+| Kunoichi_HitAir0End [I] ends the object; after Kunoichi_HitAir0Anim (code read 2026-12-22)
+Kunoichi_HitAir0End:
 	jsr	(Obj_ReleaseScrollLock).w	| 02ADE4
 	jmp	(Task_Kill).l	| 02ADE8
 | Kunoichi_HitAir1 [C] hit in the air, kind 1: knocked back and falls; last hit -> Kunoichi_Defeated, else lands (sub-actions 7, 8, 9) and Kunoichi_HitRecover. Seen in MAME 2026-12-20
@@ -27186,9 +28774,10 @@ Kunoichi_HitAir1:
 	move.w	#0x2E,d0	| 02ADEE
 	jsr	(Sound_PlayPanned).w	| 02ADF2
 	move.w	#0x16,0x74(a6)	| 02ADF6
-	move.l	#loc_02AE08,0xA4(a6)	| 02ADFC
+	move.l	#Kunoichi_HitAir1SetSpeed,0xA4(a6)	| 02ADFC
 	bra.w	Kunoichi_HitStop	| 02AE04
-loc_02AE08:
+| Kunoichi_HitAir1SetSpeed [I] sets its speed; after Kunoichi_HitAir1 (code read 2026-12-22)
+Kunoichi_HitAir1SetSpeed:
 	move.l	#0x0,0x64(a6)	| 02AE08
 	move.l	#0x8000,0x6A(a6)	| 02AE10
 	move.l	#0x38000,0x5C(a6)	| 02AE18
@@ -27197,8 +28786,9 @@ loc_02AE08:
 	neg.l	0x5C(a6)	| 02AE2A
 loc_02AE2E:
 	move.w	0x20(a6),0xB0(a6)	| 02AE2E
-	move.l	#loc_02AE3A,(a6)	| 02AE34
-loc_02AE3A:
+	move.l	#Kunoichi_HitAir1ColumnTest,(a6)	| 02AE34
+| Kunoichi_HitAir1ColumnTest [I] tests where it is on the screen; after Kunoichi_HitAir1SetSpeed (code read 2026-12-22)
+Kunoichi_HitAir1ColumnTest:
 	jsr	(Obj_UpdateScreenPos).w	| 02AE3A
 	move.w	0x14(a6),d0	| 02AE3E
 	move.w	#0x0,d1	| 02AE42
@@ -27219,7 +28809,7 @@ Kunoichi_HitAir1FallAnim07:
 	bne.w	Kunoichi_FrameNoCollide	| 02AE6E
 	move.w	0xB0(a6),0x20(a6)	| 02AE72
 	tst.w	0x86(a6)	| 02AE78
-	beq.w	loc_02AF2E	| 02AE7C
+	beq.w	Kunoichi_HitAir1FallAnim07Chain	| 02AE7C
 	andi.b	#0x7F,0x79(a6)	| 02AE80
 	move.w	#0x7,0x74(a6)	| 02AE86
 	jsr	(Obj_AimAtP1).w	| 02AE8C
@@ -27240,8 +28830,9 @@ Kunoichi_HitAir1WaitAnim08:
 	move.w	#0x8,0x74(a6)	| 02AEC2
 	move.l	#0x8000,0x6A(a6)	| 02AEC8
 	move.l	#0x80000,0x64(a6)	| 02AED0
-	move.l	#loc_02AEDE,(a6)	| 02AED8
-loc_02AEDE:
+	move.l	#Kunoichi_HitAir1WaitAnim08ColumnTest,(a6)	| 02AED8
+| Kunoichi_HitAir1WaitAnim08ColumnTest [I] tests where it is on the screen; after Kunoichi_HitAir1WaitAnim08 (code read 2026-12-22)
+Kunoichi_HitAir1WaitAnim08ColumnTest:
 	jsr	(Obj_UpdateScreenPos).w	| 02AEDE
 	move.w	0x14(a6),d0	| 02AEE2
 	move.w	#0x0,d1	| 02AEE6
@@ -27260,29 +28851,33 @@ Kunoichi_HitAir1FallAnim09:
 	bne.w	Kunoichi_FrameNoCollide	| 02AF0C
 	andi.b	#0x7F,0x79(a6)	| 02AF10
 	move.w	#0x9,0x74(a6)	| 02AF16
-	move.l	#loc_02AF22,(a6)	| 02AF1C
-loc_02AF22:
+	move.l	#Kunoichi_HitAir1FallAnim09Anim,(a6)	| 02AF1C
+| Kunoichi_HitAir1FallAnim09Anim [I] goes on with Kunoichi_HitRecover; until its animation ends; after Kunoichi_HitAir1FallAnim09 (code read 2026-12-22)
+Kunoichi_HitAir1FallAnim09Anim:
 	tst.b	0x79(a6)	| 02AF22
 	bpl.w	Kunoichi_FrameNoCollide	| 02AF26
 	bra.w	Kunoichi_HitRecover	| 02AF2A
-loc_02AF2E:
+| Kunoichi_HitAir1FallAnim07Chain [I] goes on with Kunoichi_Defeated; branched to from Kunoichi_HitAir1FallAnim07 (code read 2026-12-22)
+Kunoichi_HitAir1FallAnim07Chain:
 	bra.w	Kunoichi_Defeated	| 02AF2E
 | Kunoichi_HitAir2 [C] hit in the air, kind 2 (attacker +$8E = $FF): sub-action $16, flies off sideways, killed off screen. Forced in MAME 2026-12-20 from a saved state (+$B0 = 2 at $02ACD2)
 Kunoichi_HitAir2:
 	move.w	#0x2E,d0	| 02AF32
 	jsr	(Sound_PlayPanned).w	| 02AF36
 	move.w	#0x16,0x74(a6)	| 02AF3A
-	move.l	#loc_02AF4C,0xA4(a6)	| 02AF40
+	move.l	#Kunoichi_HitAir2SetSpeed,0xA4(a6)	| 02AF40
 	bra.w	Kunoichi_HitStop	| 02AF48
-loc_02AF4C:
+| Kunoichi_HitAir2SetSpeed [I] sets its speed; after Kunoichi_HitAir2 (code read 2026-12-22)
+Kunoichi_HitAir2SetSpeed:
 	clr.l	0x5C(a6)	| 02AF4C
 	move.l	#0x2000,0x60(a6)	| 02AF50
 	btst.b	#0x3,0xB7(a6)	| 02AF58
 	beq.w	loc_02AF66	| 02AF5E
 	neg.l	0x60(a6)	| 02AF62
 loc_02AF66:
-	move.l	#loc_02AF6C,(a6)	| 02AF66
-loc_02AF6C:
+	move.l	#Kunoichi_HitAir2End,(a6)	| 02AF66
+| Kunoichi_HitAir2End [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after Kunoichi_HitAir2SetSpeed (code read 2026-12-22)
+Kunoichi_HitAir2End:
 	move.l	0x5C(a6),d0	| 02AF6C
 	add.l	d0,0x50(a6)	| 02AF70
 	move.l	0x60(a6),d0	| 02AF74
@@ -27298,7 +28893,7 @@ loc_02AF6C:
 	jmp	(Task_Kill).l	| 02AF9C
 | Kunoichi_HitAir2Dispatch [C] state reached from Kunoichi_HitAir2; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_HitAir2Dispatch:
-	lea.l	(dat_02B3FE,pc),a0	| 02AFA2
+	lea.l	(Kunoichi_HitAir2DispatchTable,pc),a0	| 02AFA2
 	nop	| 02AFA6
 	move.w	0xB0(a6),d0	| 02AFA8
 	add.w	d0,d0	| 02AFAC
@@ -27310,9 +28905,10 @@ Kunoichi_HitGround0:
 	move.w	#0x2E,d0	| 02AFB6
 	jsr	(Sound_PlayPanned).w	| 02AFBA
 	move.w	#0xA,0x74(a6)	| 02AFBE
-	move.l	#loc_02AFD0,0xA4(a6)	| 02AFC4
+	move.l	#Kunoichi_HitGround0SetSpeed,0xA4(a6)	| 02AFC4
 	bra.w	Kunoichi_HitStop	| 02AFCC
-loc_02AFD0:
+| Kunoichi_HitGround0SetSpeed [I] sets its speed; after Kunoichi_HitGround0 (code read 2026-12-22)
+Kunoichi_HitGround0SetSpeed:
 	move.l	#0x40000,0x5C(a6)	| 02AFD0
 	move.l	#0xFFFFC000,0x60(a6)	| 02AFD8
 	btst.b	#0x3,0xB7(a6)	| 02AFE0
@@ -27345,23 +28941,26 @@ Kunoichi_HitGround0AimAnim06:
 	neg.l	0x5C(a6)	| 02B04E
 loc_02B052:
 	jsr	(Obj_FaceTarget).w	| 02B052
-	move.l	#loc_02B05C,(a6)	| 02B056
-loc_02B05C:
+	move.l	#Kunoichi_HitGround0AimAnim06Anim,(a6)	| 02B056
+| Kunoichi_HitGround0AimAnim06Anim [I] sets its speed; until its animation ends; moves with its speed; sub-action $E; after Kunoichi_HitGround0AimAnim06 (code read 2026-12-22)
+Kunoichi_HitGround0AimAnim06Anim:
 	move.l	0x5C(a6),d0	| 02B05C
 	add.l	d0,0x50(a6)	| 02B060
 	tst.b	0x79(a6)	| 02B064
 	bpl.w	Kunoichi_FrameNoCollide	| 02B068
 	move.w	#0xE,0x74(a6)	| 02B06C
 	andi.b	#0x7F,0x79(a6)	| 02B072
-	move.l	#loc_02B07E,(a6)	| 02B078
-loc_02B07E:
+	move.l	#Kunoichi_HitGround0AimAnim06Anim2,(a6)	| 02B078
+| Kunoichi_HitGround0AimAnim06Anim2 [I] goes on with Kunoichi_FlashThen; until its animation ends; after Kunoichi_HitGround0AimAnim06Anim (code read 2026-12-22)
+Kunoichi_HitGround0AimAnim06Anim2:
 	tst.b	0x79(a6)	| 02B07E
 	bpl.w	Kunoichi_FrameNoCollide	| 02B082
 	move.w	#0x10,0xB0(a6)	| 02B086
-	move.l	#loc_02B09E,0xA4(a6)	| 02B08C
+	move.l	#Kunoichi_HitGround0AimAnim06End,0xA4(a6)	| 02B08C
 	move.l	#Kunoichi_FlashThen,(a6)	| 02B094
 	bra.w	Kunoichi_FlashThen	| 02B09A
-loc_02B09E:
+| Kunoichi_HitGround0AimAnim06End [I] ends the object; after Kunoichi_HitGround0AimAnim06Anim2 (code read 2026-12-22)
+Kunoichi_HitGround0AimAnim06End:
 	jsr	(Obj_ReleaseScrollLock).w	| 02B09E
 	jmp	(Task_Kill).l	| 02B0A2
 | Kunoichi_HitGround1 [C] hit on the ground, kind 1: sub-action $0B, slides back; last hit -> sub-action $10 for 32 frames, Kunoichi_Defeated. Seen in MAME 2026-12-20
@@ -27369,9 +28968,10 @@ Kunoichi_HitGround1:
 	move.w	#0x2E,d0	| 02B0A8
 	jsr	(Sound_PlayPanned).w	| 02B0AC
 	move.w	#0xB,0x74(a6)	| 02B0B0
-	move.l	#loc_02B0C2,0xA4(a6)	| 02B0B6
+	move.l	#Kunoichi_HitGround1SetSpeed,0xA4(a6)	| 02B0B6
 	bra.w	Kunoichi_HitStop	| 02B0BE
-loc_02B0C2:
+| Kunoichi_HitGround1SetSpeed [I] sets its speed; after Kunoichi_HitGround1 (code read 2026-12-22)
+Kunoichi_HitGround1SetSpeed:
 	move.l	#0x38000,0x5C(a6)	| 02B0C2
 	move.l	#0xFFFFC000,0x60(a6)	| 02B0CA
 	btst.b	#0x3,0xB7(a6)	| 02B0D2
@@ -27403,8 +29003,9 @@ Kunoichi_HitGround1AimAnim10:
 	neg.l	0x5C(a6)	| 02B13C
 loc_02B140:
 	move.w	#0x20,0xB0(a6)	| 02B140
-	move.l	#loc_02B14C,(a6)	| 02B146
-loc_02B14C:
+	move.l	#Kunoichi_HitGround1AimAnim10ColumnTest,(a6)	| 02B146
+| Kunoichi_HitGround1AimAnim10ColumnTest [I] tests where it is on the screen; after Kunoichi_HitGround1AimAnim10 (code read 2026-12-22)
+Kunoichi_HitGround1AimAnim10ColumnTest:
 	jsr	(Obj_UpdateScreenPos).w	| 02B14C
 	move.w	0x14(a6),d0	| 02B150
 	move.w	#0x0,d1	| 02B154
@@ -27412,12 +29013,13 @@ loc_02B14C:
 	jsr	(Range_Above).l	| 02B15C
 	tst.w	d0	| 02B162
 	beq.w	Kunoichi_HitGround1AimAnim10Move	| 02B164
-	move.l	#loc_02B176,(a6)	| 02B168
+	move.l	#Kunoichi_HitGround1AimAnim10Wait,(a6)	| 02B168
 | Kunoichi_HitGround1AimAnim10Move [C] state reached from Kunoichi_HitGround1AimAnim10; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
 Kunoichi_HitGround1AimAnim10Move:
 	move.l	0x5C(a6),d0	| 02B16E
 	add.l	d0,0x50(a6)	| 02B172
-loc_02B176:
+| Kunoichi_HitGround1AimAnim10Wait [I] goes on with Kunoichi_Defeated; waits +$B0 frames; after Kunoichi_HitGround1AimAnim10ColumnTest (code read 2026-12-22)
+Kunoichi_HitGround1AimAnim10Wait:
 	subq.w	#0x1,0xB0(a6)	| 02B176
 	bpl.w	Kunoichi_FrameNoCollide	| 02B17A
 	bra.w	Kunoichi_Defeated	| 02B17E
@@ -27426,13 +29028,15 @@ Kunoichi_HitGround2:
 	move.w	#0x2E,d0	| 02B182
 	jsr	(Sound_PlayPanned).w	| 02B186
 	move.w	#0x16,0x74(a6)	| 02B18A
-	move.l	#loc_02B19C,0xA4(a6)	| 02B190
+	move.l	#Kunoichi_HitGround2SetSpeed,0xA4(a6)	| 02B190
 	bra.w	Kunoichi_HitStop	| 02B198
-loc_02B19C:
+| Kunoichi_HitGround2SetSpeed [I] sets its speed; after Kunoichi_HitGround2 (code read 2026-12-22)
+Kunoichi_HitGround2SetSpeed:
 	move.l	#0x40000,0x64(a6)	| 02B19C
 	move.l	#0x4000,0x6A(a6)	| 02B1A4
-	move.l	#loc_02B1B2,(a6)	| 02B1AC
-loc_02B1B2:
+	move.l	#Kunoichi_HitGround2Fall,(a6)	| 02B1AC
+| Kunoichi_HitGround2Fall [I] moves up and down with gravity; sets its speed; after Kunoichi_HitGround2SetSpeed (code read 2026-12-22)
+Kunoichi_HitGround2Fall:
 	move.l	0x64(a6),d0	| 02B1B2
 	add.l	d0,0x24(a6)	| 02B1B6
 	move.l	0x6A(a6),d0	| 02B1BA
@@ -27444,8 +29048,9 @@ loc_02B1B2:
 	beq.w	loc_02B1E0	| 02B1D8
 	neg.l	0x60(a6)	| 02B1DC
 loc_02B1E0:
-	move.l	#loc_02B1E6,(a6)	| 02B1E0
-loc_02B1E6:
+	move.l	#Kunoichi_HitGround2End,(a6)	| 02B1E0
+| Kunoichi_HitGround2End [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after Kunoichi_HitGround2Fall (code read 2026-12-22)
+Kunoichi_HitGround2End:
 	move.l	0x5C(a6),d0	| 02B1E6
 	add.l	d0,0x50(a6)	| 02B1EA
 	move.l	0x60(a6),d0	| 02B1EE
@@ -27464,11 +29069,11 @@ Kunoichi_Defeated:
 	move.w	#0xF,0x74(a6)	| 02B21C
 	andi.b	#0x7F,0x79(a6)	| 02B222
 	jsr	(Anim_SetAction).w	| 02B228
-	lea.l	(loc_02B2F8,pc),a0	| 02B22C
+	lea.l	(Kunoichi_DefeatedMove,pc),a0	| 02B22C
 	nop	| 02B230
 	move.w	#0x3010,d0	| 02B232
 	jsr	(Task_Spawn).l	| 02B236
-	lea.l	(dat_02D084,pc),a0	| 02B23C
+	lea.l	(Kunoichi_DefeatedTable,pc),a0	| 02B23C
 	nop	| 02B240
 	move.w	#0x1,d0	| 02B242
 	jsr	(Obj_SetFromTable).l	| 02B246
@@ -27481,24 +29086,28 @@ Kunoichi_Defeated:
 	jsr	(Task_Spawn).l	| 02B26C
 	move.l	a6,0x94(a1)	| 02B272
 	move.w	#0xC,0xB0(a6)	| 02B276
-	move.l	#loc_02B282,(a6)	| 02B27C
-loc_02B282:
+	move.l	#Kunoichi_DefeatedWait,(a6)	| 02B27C
+| Kunoichi_DefeatedWait [I] waits +$B0 frames; after Kunoichi_Defeated (code read 2026-12-22)
+Kunoichi_DefeatedWait:
 	subq.w	#0x1,0xB0(a6)	| 02B282
 	bpl.w	Kunoichi_DrawWaiting	| 02B286
 	movea.l	0x98(a6),a0	| 02B28A
 	ori.b	#0x20,0xB7(a0)	| 02B28E
 	andi.b	#0xDF,0xB7(a6)	| 02B294
-	move.l	#loc_02B2A0,(a6)	| 02B29A
-loc_02B2A0:
+	move.l	#Kunoichi_DefeatedSetup,(a6)	| 02B29A
+| Kunoichi_DefeatedSetup [I] prepares the next state; after Kunoichi_DefeatedWait (code read 2026-12-22)
+Kunoichi_DefeatedSetup:
 	btst.b	#0x5,0xB7(a6)	| 02B2A0
 	beq.w	Kunoichi_DrawWaiting	| 02B2A6
-	move.l	#loc_02B2B0,(a6)	| 02B2AA
-loc_02B2B0:
+	move.l	#Kunoichi_DefeatedAnim,(a6)	| 02B2AA
+| Kunoichi_DefeatedAnim [I] until its animation ends; after Kunoichi_DefeatedSetup (code read 2026-12-22)
+Kunoichi_DefeatedAnim:
 	tst.b	0x79(a6)	| 02B2B0
 	bpl.w	Kunoichi_FrameNoCollide	| 02B2B4
 	move.w	#0x14,0xB0(a6)	| 02B2B8
-	move.l	#loc_02B2C4,(a6)	| 02B2BE
-loc_02B2C4:
+	move.l	#Kunoichi_DefeatedWait2,(a6)	| 02B2BE
+| Kunoichi_DefeatedWait2 [I] goes on with Kunoichi_DefeatedEnd_1, Kunoichi_FlashThen; waits +$B0 frames; after Kunoichi_DefeatedAnim (code read 2026-12-22)
+Kunoichi_DefeatedWait2:
 	subq.w	#0x1,0xB0(a6)	| 02B2C4
 	bpl.w	Kunoichi_FrameNoCollide	| 02B2C8
 	movea.l	0x98(a6),a0	| 02B2CC
@@ -27511,7 +29120,8 @@ loc_02B2C4:
 Kunoichi_DefeatedEnd_1:
 	jsr	(Obj_ReleaseScrollLock).w	| 02B2EE
 	jmp	(Task_Kill).l	| 02B2F2
-loc_02B2F8:
+| Kunoichi_DefeatedMove [I] sets its speed; moves; after Kunoichi_Defeated (code read 2026-12-22)
+Kunoichi_DefeatedMove:
 	move.b	#0x0,0x1E(a6)	| 02B2F8
 	clr.b	0xB7(a6)	| 02B2FE
 	clr.b	0x22(a6)	| 02B302
@@ -27531,8 +29141,9 @@ loc_02B2F8:
 	subi.w	#0x10,0x50(a6)	| 02B34C
 loc_02B352:
 	jsr	(Anim_SetAction).w	| 02B352
-	move.l	#loc_02B35C,(a6)	| 02B356
-loc_02B35C:
+	move.l	#Kunoichi_DefeatedSetSpeed,(a6)	| 02B356
+| Kunoichi_DefeatedSetSpeed [I] sets its speed; after Kunoichi_DefeatedMove (code read 2026-12-22)
+Kunoichi_DefeatedSetSpeed:
 	btst.b	#0x5,0xB7(a6)	| 02B35C
 	beq.w	Kunoichi_DrawWaiting	| 02B362
 	move.l	#0x0,0x64(a6)	| 02B366
@@ -27549,15 +29160,17 @@ Kunoichi_DefeatedSoundAnim12:
 	jsr	(Sound_PlayPanned).w	| 02B396
 	move.w	#0x12,0x74(a6)	| 02B39A
 	andi.b	#0x7F,0x79(a6)	| 02B3A0
-	move.l	#loc_02B3AC,(a6)	| 02B3A6
-loc_02B3AC:
+	move.l	#Kunoichi_DefeatedSoundAnim12Anim,(a6)	| 02B3A6
+| Kunoichi_DefeatedSoundAnim12Anim [I] until its animation ends; after Kunoichi_DefeatedSoundAnim12 (code read 2026-12-22)
+Kunoichi_DefeatedSoundAnim12Anim:
 	tst.b	0x79(a6)	| 02B3AC
 	bpl.w	Kunoichi_FrameNoCollide	| 02B3B0
 	movea.l	0x94(a6),a0	| 02B3B4
 	ori.b	#0x20,0xB7(a0)	| 02B3B8
 	andi.b	#0xDF,0xB7(a6)	| 02B3BE
-	move.l	#loc_02B3CA,(a6)	| 02B3C4
-loc_02B3CA:
+	move.l	#Kunoichi_DefeatedSoundAnim12Chain,(a6)	| 02B3C4
+| Kunoichi_DefeatedSoundAnim12Chain [I] goes on with Kunoichi_DefeatedEnd_2, Kunoichi_FlashThen; after Kunoichi_DefeatedSoundAnim12Anim (code read 2026-12-22)
+Kunoichi_DefeatedSoundAnim12Chain:
 	btst.b	#0x5,0xB7(a6)	| 02B3CA
 	beq.w	Kunoichi_FrameNoCollide	| 02B3D0
 	move.w	#0x10,0xB0(a6)	| 02B3D4
@@ -27567,13 +29180,15 @@ loc_02B3CA:
 | Kunoichi_DefeatedEnd_2 [C] state reached from Kunoichi_Defeated; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
 Kunoichi_DefeatedEnd_2:
 	jmp	(Task_Kill).l	| 02B3EC
+| Kunoichi_OnHitDispatchTable [I] pointer table read by Kunoichi_OnHitDispatch (code read 2026-12-22)
 | row [C]: longs (read in MAME by $02ACE8)
-dat_02B3F2:
+Kunoichi_OnHitDispatchTable:
 	dc.l	Kunoichi_HitAir0
 	dc.l	Kunoichi_HitAir1
 	dc.l	Kunoichi_HitAir2
+| Kunoichi_HitAir2DispatchTable [I] pointer table read by Kunoichi_HitAir2Dispatch (code read 2026-12-22)
 | row [C]: longs (read in MAME by $02AFB0)
-dat_02B3FE:
+Kunoichi_HitAir2DispatchTable:
 	dc.l	Kunoichi_HitGround0
 	dc.l	Kunoichi_HitGround1
 	dc.l	Kunoichi_HitGround2
@@ -27587,8 +29202,9 @@ Kunoichi_HitRecover:
 | Kunoichi_FlashThen [C] flashes the palettes for +$B0 frames, then the routine in +$A4. Seen in MAME 2026-12-20
 Kunoichi_FlashThen:
 	move.w	0x20(a6),0xB2(a6)	| 02B424
-	move.l	#loc_02B430,(a6)	| 02B42A
-loc_02B430:
+	move.l	#Kunoichi_FlashThenBlinkWait,(a6)	| 02B42A
+| Kunoichi_FlashThenBlinkWait [I] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; waits +$B0 frames; blinks; after Kunoichi_FlashThen (code read 2026-12-22)
+Kunoichi_FlashThenBlinkWait:
 	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02B430
 	nop	| 02B434
 	subq.w	#0x1,0xB0(a6)	| 02B436
@@ -27601,8 +29217,9 @@ Kunoichi_UnusedSmokePuff:
 	move.w	#0x19,0x72(a6)	| 02B44C
 	move.w	#0xF,0x74(a6)	| 02B452
 	andi.b	#0x7F,0x79(a6)	| 02B458
-	move.l	#loc_02B464,(a6)	| 02B45E
-loc_02B464:
+	move.l	#Kunoichi_UnusedSmokePuffAnim,(a6)	| 02B45E
+| Kunoichi_UnusedSmokePuffAnim [I] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; until its animation ends; after Kunoichi_UnusedSmokePuff (code read 2026-12-22)
+Kunoichi_UnusedSmokePuffAnim:
 	tst.b	0x79(a6)	| 02B464
 	bpl.w	Kunoichi_FrameNoCollide	| 02B468
 	move.l	0xA4(a6),(a6)	| 02B46C
@@ -27649,8 +29266,9 @@ Kunoichi_Start81:
 	eori.b	#0x1,0x22(a6)	| 02B4FA
 loc_02B500:
 	jsr	(Obj_DepthScale).w	| 02B500
-	move.l	#loc_02B50A,(a6)	| 02B504
-loc_02B50A:
+	move.l	#Kunoichi_Start81WaitWave,(a6)	| 02B504
+| Kunoichi_Start81WaitWave [I] goes on with Kunoichi_DrawWaiting; waits for its wave; after Kunoichi_Start81 (code read 2026-12-22)
+Kunoichi_Start81WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02B50A
 	beq.w	loc_02B516	| 02B50E
 	bra.w	Kunoichi_DrawWaiting	| 02B512
@@ -27662,26 +29280,28 @@ loc_02B516:
 Kunoichi_Entrance81:
 	btst.b	#0x3,0x79(a6)	| 02B526
 	beq.w	Kunoichi_FrameNoCollide	| 02B52C
-	lea.l	(loc_02B584,pc),a0	| 02B530
+	lea.l	(Kunoichi_Entrance81Move,pc),a0	| 02B530
 	nop	| 02B534
 	move.w	#0x3010,d0	| 02B536
 	jsr	(Task_Spawn).l	| 02B53A
-	lea.l	(dat_02D084,pc),a0	| 02B540
+	lea.l	(Kunoichi_DefeatedTable,pc),a0	| 02B540
 	nop	| 02B544
 	move.w	#0x2,d0	| 02B546
 	jsr	(Obj_SetFromTable).l	| 02B54A
 	move.w	#0x10,0x72(a1)	| 02B550
 	move.l	#Obj_Draw,0x38(a1)	| 02B556
 	move.l	a6,0x94(a1)	| 02B55E
-	move.l	#loc_02B568,(a6)	| 02B562
-loc_02B568:
+	move.l	#Kunoichi_Entrance81Anim,(a6)	| 02B562
+| Kunoichi_Entrance81Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; until its animation ends; after Kunoichi_Entrance81 (code read 2026-12-22)
+Kunoichi_Entrance81Anim:
 	tst.b	0x79(a6)	| 02B568
 	bpl.w	Kunoichi_FrameNoCollide	| 02B56C
 	move.w	#0x8301,0x20(a6)	| 02B570
 	move.b	#0x0,0xF9(a6)	| 02B576
 	move.l	0xC(a6),(a6)	| 02B57C
 	bra.w	Kunoichi_FrameNoCollide	| 02B580
-loc_02B584:
+| Kunoichi_Entrance81Move [I] sets its speed; sound $78; moves; after Kunoichi_Entrance81 (code read 2026-12-22)
+Kunoichi_Entrance81Move:
 	move.w	#0x78,d0	| 02B584
 	jsr	(Sound_PlayPanned).w	| 02B588
 	move.b	#0x2,0x1E(a6)	| 02B58C
@@ -27742,8 +29362,9 @@ Kunoichi_MoveA6SoundAnim02:
 	move.b	#0x2,0xF1(a6)	| 02B674
 	move.w	#0x2,0x74(a6)	| 02B67A
 	andi.b	#0x7F,0x79(a6)	| 02B680
-	move.l	#loc_02B68C,(a6)	| 02B686
-loc_02B68C:
+	move.l	#Kunoichi_MoveA6SoundAnim02Anim,(a6)	| 02B686
+| Kunoichi_MoveA6SoundAnim02Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA6SoundAnim02 (code read 2026-12-22)
+Kunoichi_MoveA6SoundAnim02Anim:
 	tst.b	0x79(a6)	| 02B68C
 	bpl.w	Kunoichi_FrameAndCollide	| 02B690
 	move.b	#0x0,0xF9(a6)	| 02B694
@@ -27761,8 +29382,9 @@ Kunoichi_MoveA2:
 	jsr	(Obj_AimAtP1).w	| 02B6C6
 	move.l	a4,0x90(a6)	| 02B6CA
 	jsr	(Obj_FaceTarget).w	| 02B6CE
-	move.l	#loc_02B6D8,(a6)	| 02B6D2
-loc_02B6D8:
+	move.l	#Kunoichi_MoveA2Anim,(a6)	| 02B6D2
+| Kunoichi_MoveA2Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA2 (code read 2026-12-22)
+Kunoichi_MoveA2Anim:
 	tst.b	0x79(a6)	| 02B6D8
 	bpl.w	Kunoichi_FrameAndCollide	| 02B6DC
 	move.b	#0x0,0xF9(a6)	| 02B6E0
@@ -27805,8 +29427,9 @@ Kunoichi_MoveA1:
 	jsr	(Obj_AimAtP1).w	| 02B770
 	move.l	a4,0x90(a6)	| 02B774
 	jsr	(Obj_FaceTarget).w	| 02B778
-	move.l	#loc_02B782,(a6)	| 02B77C
-loc_02B782:
+	move.l	#Kunoichi_MoveA1Anim,(a6)	| 02B77C
+| Kunoichi_MoveA1Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA1 (code read 2026-12-22)
+Kunoichi_MoveA1Anim:
 	tst.b	0x79(a6)	| 02B782
 	bpl.w	Kunoichi_FrameAndCollide	| 02B786
 	move.b	#0x0,0xF9(a6)	| 02B78A
@@ -27868,20 +29491,22 @@ Kunoichi_MoveA7AimAnim08:
 	move.l	#Kunoichi_MoveA7FallAnim09,(a6)	| 02B872
 | Kunoichi_MoveA7FallAnim09 [C] state reached from Kunoichi_MoveA7; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_MoveA7FallAnim09:
-	jsr	(sub_02B8AE,pc)	| 02B878
+	jsr	(Kunoichi_MoveA7FallAnim09Move,pc)	| 02B878
 	nop	| 02B87C
 	jsr	(Obj_ApplyGravity).w	| 02B87E
 	bne.w	Kunoichi_FrameAndCollide	| 02B882
 	move.w	#0x9,0x74(a6)	| 02B886
 	andi.b	#0x7F,0x79(a6)	| 02B88C
-	move.l	#loc_02B898,(a6)	| 02B892
-loc_02B898:
+	move.l	#Kunoichi_MoveA7FallAnim09Anim,(a6)	| 02B892
+| Kunoichi_MoveA7FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA7FallAnim09 (code read 2026-12-22)
+Kunoichi_MoveA7FallAnim09Anim:
 	tst.b	0x79(a6)	| 02B898
 	bpl.w	Kunoichi_FrameAndCollide	| 02B89C
 	move.b	#0x0,0xF9(a6)	| 02B8A0
 	move.l	0xC(a6),(a6)	| 02B8A6
 	bra.w	Kunoichi_FrameAndCollide	| 02B8AA
-sub_02B8AE:
+| Kunoichi_MoveA7FallAnim09Move [I] sets its speed; moves with its speed; called by Kunoichi_MoveA7FallAnim09 (code read 2026-12-22)
+Kunoichi_MoveA7FallAnim09Move:
 	move.l	0x5C(a6),d0	| 02B8AE
 	move.l	0x60(a6),d1	| 02B8B2
 	add.l	d0,0x50(a6)	| 02B8B6
@@ -27927,8 +29552,9 @@ Kunoichi_MoveA3FallAnim09:
 	bne.w	Kunoichi_FrameAndCollide	| 02B94E
 	andi.b	#0x7F,0x79(a6)	| 02B952
 	move.w	#0x9,0x74(a6)	| 02B958
-	move.l	#loc_02B964,(a6)	| 02B95E
-loc_02B964:
+	move.l	#Kunoichi_MoveA3FallAnim09Anim,(a6)	| 02B95E
+| Kunoichi_MoveA3FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA3FallAnim09 (code read 2026-12-22)
+Kunoichi_MoveA3FallAnim09Anim:
 	tst.b	0x79(a6)	| 02B964
 	bpl.w	Kunoichi_FrameAndCollide	| 02B968
 	move.b	#0x0,0xF9(a6)	| 02B96C
@@ -27970,8 +29596,9 @@ Kunoichi_Start79FallAnim09:
 	bne.w	Kunoichi_FrameAndCollide	| 02B9F8
 	andi.b	#0x7F,0x79(a6)	| 02B9FC
 	move.w	#0x9,0x74(a6)	| 02BA02
-	move.l	#loc_02BA0E,(a6)	| 02BA08
-loc_02BA0E:
+	move.l	#Kunoichi_Start79FallAnim09Anim,(a6)	| 02BA08
+| Kunoichi_Start79FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_Start79FallAnim09 (code read 2026-12-22)
+Kunoichi_Start79FallAnim09Anim:
 	tst.b	0x79(a6)	| 02BA0E
 	bpl.w	Kunoichi_FrameAndCollide	| 02BA12
 	move.b	#0x0,0xF9(a6)	| 02BA16
@@ -28004,8 +29631,9 @@ Kunoichi_StartTailFallAnim09:
 	bne.w	Kunoichi_FrameNoCollide	| 02BA84
 	move.w	#0x9,0x74(a6)	| 02BA88
 	andi.b	#0x7F,0x79(a6)	| 02BA8E
-	move.l	#loc_02BA9A,(a6)	| 02BA94
-loc_02BA9A:
+	move.l	#Kunoichi_StartTailFallAnim09Anim,(a6)	| 02BA94
+| Kunoichi_StartTailFallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; until its animation ends; after Kunoichi_StartTailFallAnim09 (code read 2026-12-22)
+Kunoichi_StartTailFallAnim09Anim:
 	tst.b	0x79(a6)	| 02BA9A
 	bpl.w	Kunoichi_FrameNoCollide	| 02BA9E
 	move.b	#0x0,0xF9(a6)	| 02BAA2
@@ -28051,23 +29679,26 @@ Kunoichi_UnusedMoveAnim07:
 	bpl.w	loc_02BB48	| 02BB40
 	neg.l	0x5C(a6)	| 02BB44
 loc_02BB48:
-	move.l	#loc_02BB4E,(a6)	| 02BB48
-loc_02BB4E:
+	move.l	#Kunoichi_UnusedMoveAnim07Anim,(a6)	| 02BB48
+| Kunoichi_UnusedMoveAnim07Anim [I] sets its speed; until its animation ends; sub-action $8; after Kunoichi_UnusedMoveAnim07 (code read 2026-12-22)
+Kunoichi_UnusedMoveAnim07Anim:
 	tst.b	0x79(a6)	| 02BB4E
 	bpl.w	Kunoichi_FrameAndCollide	| 02BB52
 	move.w	#0x8,0x74(a6)	| 02BB56
 	move.l	#0x8000,0x6A(a6)	| 02BB5C
 	move.l	#0xA0000,0x64(a6)	| 02BB64
-	move.l	#loc_02BB72,(a6)	| 02BB6C
-loc_02BB72:
+	move.l	#Kunoichi_UnusedMoveAnim07Fall,(a6)	| 02BB6C
+| Kunoichi_UnusedMoveAnim07Fall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $9; after Kunoichi_UnusedMoveAnim07Anim (code read 2026-12-22)
+Kunoichi_UnusedMoveAnim07Fall:
 	move.l	0x5C(a6),d0	| 02BB72
 	add.l	d0,0x50(a6)	| 02BB76
 	jsr	(Obj_ApplyGravity).w	| 02BB7A
 	bne.w	Kunoichi_FrameAndCollide	| 02BB7E
 	andi.b	#0x7F,0x79(a6)	| 02BB82
 	move.w	#0x9,0x74(a6)	| 02BB88
-	move.l	#loc_02BB94,(a6)	| 02BB8E
-loc_02BB94:
+	move.l	#Kunoichi_UnusedMoveAnim07Anim2,(a6)	| 02BB8E
+| Kunoichi_UnusedMoveAnim07Anim2 [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_UnusedMoveAnim07Fall (code read 2026-12-22)
+Kunoichi_UnusedMoveAnim07Anim2:
 	tst.b	0x79(a6)	| 02BB94
 	bpl.w	Kunoichi_FrameAndCollide	| 02BB98
 	move.b	#0x0,0xF9(a6)	| 02BB9C
@@ -28133,7 +29764,7 @@ Kunoichi_MoveA11Aim_1:
 	jsr	(Obj_AimAtP1).l	| 02BC82
 	move.l	a4,0x90(a6)	| 02BC88
 	jsr	(Obj_TargetDistanceBand).w	| 02BC8C
-	lea.l	(dat_02BD14,pc),a0	| 02BC90
+	lea.l	(Kunoichi_MoveA11Aim_1Values,pc),a0	| 02BC90
 	nop	| 02BC94
 	add.w	d0,d0	| 02BC96
 	move.w	(a0,d0.w),0x74(a6)	| 02BC98
@@ -28149,11 +29780,11 @@ Kunoichi_MoveA11Aim_2:
 	jsr	(Obj_AimAtP1).l	| 02BCBA
 	move.l	a4,0x90(a6)	| 02BCC0
 	jsr	(Obj_TargetDistanceBand).w	| 02BCC4
-	lea.l	(dat_02BD14,pc),a0	| 02BCC8
+	lea.l	(Kunoichi_MoveA11Aim_1Values,pc),a0	| 02BCC8
 	nop	| 02BCCC
 	add.w	d0,d0	| 02BCCE
 	move.w	(a0,d0.w),0x74(a6)	| 02BCD0
-	jsr	(sub_02BCFC,pc)	| 02BCD6
+	jsr	(Kunoichi_MoveA11Aim_2ColumnTest,pc)	| 02BCD6
 	nop	| 02BCDA
 	tst.w	d0	| 02BCDC
 	bne.w	loc_02BCEE	| 02BCDE
@@ -28164,15 +29795,17 @@ loc_02BCEE:
 	move.b	#0x0,0xF9(a6)	| 02BCEE
 	move.l	0xC(a6),(a6)	| 02BCF4
 	bra.w	Kunoichi_FrameAndCollide	| 02BCF8
-sub_02BCFC:
+| Kunoichi_MoveA11Aim_2ColumnTest [I] tests where it is on the screen; called by Kunoichi_MoveA11Aim_2 (code read 2026-12-22)
+Kunoichi_MoveA11Aim_2ColumnTest:
 	jsr	(Obj_UpdateScreenPos).w	| 02BCFC
 	move.w	0x14(a6),d0	| 02BD00
 	move.w	#0x40,d1	| 02BD04
 	move.w	#0xC0,d2	| 02BD08
 	jsr	(Range_Above).l	| 02BD0C
 	rts	| 02BD12
+| Kunoichi_MoveA11Aim_1Values [I] values read by Kunoichi_MoveA11Aim_1 (code read 2026-12-22)
 | row [C]: words (read at $02BC90)
-dat_02BD14:
+Kunoichi_MoveA11Aim_1Values:
 	dc.w	0x0001,0x0014,0x0015
 | Kunoichi_MoveA12 [C] script A12 (also second state of A8): random, sub-action from dat_02BD14 by the aim height. Seen in MAME 2026-12-20
 Kunoichi_MoveA12:
@@ -28190,7 +29823,7 @@ Kunoichi_MoveA12Aim:
 	jsr	(Obj_AimAtP1).l	| 02BD3E
 	move.l	a4,0x90(a6)	| 02BD44
 	jsr	(Obj_TargetDistanceBand).w	| 02BD48
-	lea.l	(dat_02BD14,pc),a0	| 02BD4C
+	lea.l	(Kunoichi_MoveA11Aim_1Values,pc),a0	| 02BD4C
 	add.w	d0,d0	| 02BD50
 	move.w	(a0,d0.w),0x74(a6)	| 02BD52
 	move.l	#0x10000,0x80(a6)	| 02BD58
@@ -28247,8 +29880,9 @@ Kunoichi_MoveA8Fall:
 	bne.w	Kunoichi_FrameAndCollide	| 02BE2A
 	andi.b	#0x7F,0x79(a6)	| 02BE2E
 	move.w	0xB0(a6),0x74(a6)	| 02BE34
-	move.l	#loc_02BE40,(a6)	| 02BE3A
-loc_02BE40:
+	move.l	#Kunoichi_MoveA8FallAnim,(a6)	| 02BE3A
+| Kunoichi_MoveA8FallAnim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA8Fall (code read 2026-12-22)
+Kunoichi_MoveA8FallAnim:
 	tst.b	0x79(a6)	| 02BE40
 	bpl.w	Kunoichi_FrameAndCollide	| 02BE44
 	move.b	#0x0,0xF9(a6)	| 02BE48
@@ -28263,8 +29897,9 @@ Kunoichi_UnusedLandPose:
 	jsr	(Obj_AimAtP1).w	| 02BE6C
 	move.l	a4,0x90(a6)	| 02BE70
 	jsr	(Obj_FaceTarget).w	| 02BE74
-	move.l	#loc_02BE7E,(a6)	| 02BE78
-loc_02BE7E:
+	move.l	#Kunoichi_UnusedLandPoseAnim,(a6)	| 02BE78
+| Kunoichi_UnusedLandPoseAnim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_UnusedLandPose (code read 2026-12-22)
+Kunoichi_UnusedLandPoseAnim:
 	tst.b	0x79(a6)	| 02BE7E
 	bpl.w	Kunoichi_FrameAndCollide	| 02BE82
 	move.b	#0x0,0xF9(a6)	| 02BE86
@@ -28285,7 +29920,7 @@ Kunoichi_MoveA5WaitAnim08:
 	move.l	#0x80000,0x64(a6)	| 02BEC2
 	move.w	#0xA0,0xB0(a6)	| 02BECA
 	move.w	#0xC8,0xB2(a6)	| 02BED0
-	jsr	(sub_02BF26,pc)	| 02BED6
+	jsr	(Kunoichi_MoveA5WaitAnim08Launch,pc)	| 02BED6
 	nop	| 02BEDA
 	move.l	#Kunoichi_MoveA5FallAnim09,(a6)	| 02BEDC
 | Kunoichi_MoveA5FallAnim09 [C] state reached from Kunoichi_MoveA5; ran in MAME (forced move 5 of the kunoichi table A, 2026-12-22); name from what the code calls
@@ -28299,14 +29934,16 @@ Kunoichi_MoveA5FallAnim09:
 	bne.w	Kunoichi_FrameAndCollide	| 02BEFA
 	andi.b	#0x7F,0x79(a6)	| 02BEFE
 	move.w	#0x9,0x74(a6)	| 02BF04
-	move.l	#loc_02BF10,(a6)	| 02BF0A
-loc_02BF10:
+	move.l	#Kunoichi_MoveA5FallAnim09Anim,(a6)	| 02BF0A
+| Kunoichi_MoveA5FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA5FallAnim09 (code read 2026-12-22)
+Kunoichi_MoveA5FallAnim09Anim:
 	tst.b	0x79(a6)	| 02BF10
 	bpl.w	Kunoichi_FrameAndCollide	| 02BF14
 	move.b	#0x0,0xF9(a6)	| 02BF18
 	move.l	0xC(a6),(a6)	| 02BF1E
 	bra.w	Kunoichi_FrameAndCollide	| 02BF22
-sub_02BF26:
+| Kunoichi_MoveA5WaitAnim08Launch [I] sets its speed; aims at a player; sets its speed toward the target; called by Kunoichi_MoveA5WaitAnim08 (code read 2026-12-22)
+Kunoichi_MoveA5WaitAnim08Launch:
 	jsr	(Obj_AimAtP1).w	| 02BF26
 	move.l	a4,0x90(a6)	| 02BF2A
 	move.l	0x50(a6),d0	| 02BF2E
@@ -28378,8 +30015,9 @@ Kunoichi_MoveA15WaitAnim1F:
 	bpl.w	Kunoichi_MoveA15FallAnim09	| 02C028
 	move.w	#0x1F,0x74(a6)	| 02C02C
 	andi.b	#0x77,0x79(a6)	| 02C032
-	move.l	#loc_02C03E,(a6)	| 02C038
-loc_02C03E:
+	move.l	#Kunoichi_MoveA15WaitAnim1FFrame,(a6)	| 02C038
+| Kunoichi_MoveA15WaitAnim1FFrame [I] acts on a given animation frame; after Kunoichi_MoveA15WaitAnim1F (code read 2026-12-22)
+Kunoichi_MoveA15WaitAnim1FFrame:
 	btst.b	#0x3,0x79(a6)	| 02C03E
 	beq.w	Kunoichi_MoveA15FallAnim09	| 02C044
 	jsr	(Kunoichi_SpawnProjectile,pc)	| 02C048
@@ -28393,8 +30031,9 @@ Kunoichi_MoveA15FallAnim09:
 	bne.w	Kunoichi_FrameAndCollide	| 02C060
 	move.w	#0x9,0x74(a6)	| 02C064
 	andi.b	#0x7F,0x79(a6)	| 02C06A
-	move.l	#loc_02C076,(a6)	| 02C070
-loc_02C076:
+	move.l	#Kunoichi_MoveA15FallAnim09Anim,(a6)	| 02C070
+| Kunoichi_MoveA15FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA15FallAnim09 (code read 2026-12-22)
+Kunoichi_MoveA15FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C076
 	bpl.w	Kunoichi_FrameAndCollide	| 02C07A
 	move.b	#0x0,0xF9(a6)	| 02C07E
@@ -28406,7 +30045,7 @@ Kunoichi_SpawnProjectile:
 	nop	| 02C090
 	move.w	#0x3010,d0	| 02C092
 	jsr	(Task_Spawn).l	| 02C096
-	lea.l	(dat_02D084,pc),a0	| 02C09C
+	lea.l	(Kunoichi_DefeatedTable,pc),a0	| 02C09C
 	nop	| 02C0A0
 	move.w	#0x0,d0	| 02C0A2
 	jsr	(Obj_SetFromTable).l	| 02C0A6
@@ -28459,8 +30098,9 @@ KunoichiProj_StartMove:
 	move.w	#0x21,0x74(a6)	| 02C176
 	andi.b	#0x7F,0x79(a6)	| 02C17C
 	clr.l	0x24(a6)	| 02C182
-	move.l	#loc_02C18C,(a6)	| 02C186
-loc_02C18C:
+	move.l	#KunoichiProj_StartMoveAnim,(a6)	| 02C186
+| KunoichiProj_StartMoveAnim [I] until its animation ends; after KunoichiProj_StartMove (code read 2026-12-22)
+KunoichiProj_StartMoveAnim:
 	tst.b	0x79(a6)	| 02C18C
 	bpl.w	Kunoichi_FrameAndCollide	| 02C190
 | KunoichiProj_StartEnd [C] state reached from KunoichiProj_Start; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
@@ -28564,8 +30204,9 @@ Kunoichi_MoveA13FallAnim09:
 	bne.w	Kunoichi_FrameAndCollide	| 02C2DE
 	andi.b	#0x7F,0x79(a6)	| 02C2E2
 	move.w	#0x9,0x74(a6)	| 02C2E8
-	move.l	#loc_02C2F4,(a6)	| 02C2EE
-loc_02C2F4:
+	move.l	#Kunoichi_MoveA13FallAnim09Anim,(a6)	| 02C2EE
+| Kunoichi_MoveA13FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA13FallAnim09 (code read 2026-12-22)
+Kunoichi_MoveA13FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C2F4
 	bpl.w	Kunoichi_FrameAndCollide	| 02C2F8
 	move.b	#0x0,0xF9(a6)	| 02C2FC
@@ -28618,14 +30259,16 @@ Kunoichi_MoveA16MoveAnim1F:
 	bpl.w	Kunoichi_FrameAndCollide	| 02C3B4
 	move.w	#0x1F,0x74(a6)	| 02C3B8
 	andi.b	#0x77,0x79(a6)	| 02C3BE
-	move.l	#loc_02C3CA,(a6)	| 02C3C4
-loc_02C3CA:
+	move.l	#Kunoichi_MoveA16MoveAnim1FFrame,(a6)	| 02C3C4
+| Kunoichi_MoveA16MoveAnim1FFrame [I] acts on a given animation frame; after Kunoichi_MoveA16MoveAnim1F (code read 2026-12-22)
+Kunoichi_MoveA16MoveAnim1FFrame:
 	btst.b	#0x3,0x79(a6)	| 02C3CA
 	beq.w	Kunoichi_MoveA16FallAnim09	| 02C3D0
 	jsr	(Kunoichi_SpawnProjectile,pc)	| 02C3D4
 	move.w	#0x8,0xB0(a6)	| 02C3D8
-	move.l	#loc_02C3E4,(a6)	| 02C3DE
-loc_02C3E4:
+	move.l	#Kunoichi_MoveA16MoveAnim1FWait,(a6)	| 02C3DE
+| Kunoichi_MoveA16MoveAnim1FWait [I] waits +$B0 frames; after Kunoichi_MoveA16MoveAnim1FFrame (code read 2026-12-22)
+Kunoichi_MoveA16MoveAnim1FWait:
 	subq.w	#0x1,0xB0(a6)	| 02C3E4
 	bpl.w	Kunoichi_FrameAndCollide	| 02C3E8
 	move.l	#Kunoichi_MoveA16FallAnim09,(a6)	| 02C3EC
@@ -28637,8 +30280,9 @@ Kunoichi_MoveA16FallAnim09:
 	bne.w	Kunoichi_FrameAndCollide	| 02C3FE
 	move.w	#0x9,0x74(a6)	| 02C402
 	andi.b	#0x7F,0x79(a6)	| 02C408
-	move.l	#loc_02C414,(a6)	| 02C40E
-loc_02C414:
+	move.l	#Kunoichi_MoveA16FallAnim09Anim,(a6)	| 02C40E
+| Kunoichi_MoveA16FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA16FallAnim09 (code read 2026-12-22)
+Kunoichi_MoveA16FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C414
 	bpl.w	Kunoichi_FrameAndCollide	| 02C418
 	move.b	#0x0,0xF9(a6)	| 02C41C
@@ -28655,8 +30299,9 @@ Kunoichi_BecomeCode23:
 	jsr	(Obj_AimAtP1).w	| 02C44C
 	move.l	a4,0x90(a6)	| 02C450
 	jsr	(Obj_FaceTarget).w	| 02C454
-	move.l	#loc_02C45E,(a6)	| 02C458
-loc_02C45E:
+	move.l	#Kunoichi_BecomeCode23Anim,(a6)	| 02C458
+| Kunoichi_BecomeCode23Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; until its animation ends; after Kunoichi_BecomeCode23 (code read 2026-12-22)
+Kunoichi_BecomeCode23Anim:
 	tst.b	0x79(a6)	| 02C45E
 	bpl.w	Kunoichi_FrameNoCollide	| 02C462
 	move.b	#0x0,0xF9(a6)	| 02C466
@@ -28764,8 +30409,9 @@ Kunoichi_MoveB6FallAnim09:
 	bne.w	Kunoichi_FrameAndCollide	| 02C5F2
 	move.w	#0x9,0x74(a6)	| 02C5F6
 	andi.b	#0x7F,0x79(a6)	| 02C5FC
-	move.l	#loc_02C608,(a6)	| 02C602
-loc_02C608:
+	move.l	#Kunoichi_MoveB6FallAnim09Anim,(a6)	| 02C602
+| Kunoichi_MoveB6FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB6FallAnim09 (code read 2026-12-22)
+Kunoichi_MoveB6FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C608
 	bpl.w	Kunoichi_FrameAndCollide	| 02C60C
 	move.b	#0x0,0xF9(a6)	| 02C610
@@ -28807,8 +30453,9 @@ Kunoichi_Start84FallAnim09:
 	bne.w	Kunoichi_FrameAndCollide	| 02C69C
 	andi.b	#0x7F,0x79(a6)	| 02C6A0
 	move.w	#0x9,0x74(a6)	| 02C6A6
-	move.l	#loc_02C6B2,(a6)	| 02C6AC
-loc_02C6B2:
+	move.l	#Kunoichi_Start84FallAnim09Anim,(a6)	| 02C6AC
+| Kunoichi_Start84FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_Start84FallAnim09 (code read 2026-12-22)
+Kunoichi_Start84FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C6B2
 	bpl.w	Kunoichi_FrameAndCollide	| 02C6B6
 	move.b	#0x0,0xF9(a6)	| 02C6BA
@@ -28824,8 +30471,9 @@ Kunoichi_MoveB1:
 	jsr	(Obj_AimAtP1).w	| 02C6E4
 	move.l	a4,0x90(a6)	| 02C6E8
 	jsr	(Obj_FaceTarget).w	| 02C6EC
-	move.l	#loc_02C6F6,(a6)	| 02C6F0
-loc_02C6F6:
+	move.l	#Kunoichi_MoveB1Anim,(a6)	| 02C6F0
+| Kunoichi_MoveB1Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB1 (code read 2026-12-22)
+Kunoichi_MoveB1Anim:
 	tst.b	0x79(a6)	| 02C6F6
 	bpl.w	Kunoichi_FrameAndCollide	| 02C6FA
 	move.b	#0x0,0xF9(a6)	| 02C6FE
@@ -28861,8 +30509,9 @@ Kunoichi_MoveB4FallAnim09:
 	bne.w	Kunoichi_FrameAndCollide	| 02C776
 	move.w	#0x9,0x74(a6)	| 02C77A
 	andi.b	#0x7F,0x79(a6)	| 02C780
-	move.l	#loc_02C78C,(a6)	| 02C786
-loc_02C78C:
+	move.l	#Kunoichi_MoveB4FallAnim09Anim,(a6)	| 02C786
+| Kunoichi_MoveB4FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB4FallAnim09 (code read 2026-12-22)
+Kunoichi_MoveB4FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C78C
 	bpl.w	Kunoichi_FrameAndCollide	| 02C790
 	move.b	#0x0,0xF9(a6)	| 02C794
@@ -28879,12 +30528,13 @@ Kunoichi_UnusedFlyOff:
 	move.l	d0,0x5C(a6)	| 02C7C6
 	move.l	d1,0x60(a6)	| 02C7CA
 	jsr	(Obj_FaceMoveDirection).w	| 02C7CE
-	move.l	#loc_02C7D8,(a6)	| 02C7D2
-loc_02C7D8:
+	move.l	#Kunoichi_UnusedFlyOffSetSpeed,(a6)	| 02C7D2
+| Kunoichi_UnusedFlyOffSetSpeed [I] sets its speed; after Kunoichi_UnusedFlyOff (code read 2026-12-22)
+Kunoichi_UnusedFlyOffSetSpeed:
 	jsr	(Obj_ClampYToCamera).w	| 02C7D8
 	tst.w	d0	| 02C7DC
-	beq.w	loc_02C808	| 02C7DE
-	jsr	(sub_02C832,pc)	| 02C7E2
+	beq.w	Kunoichi_UnusedFlyOffEnd	| 02C7DE
+	jsr	(Kunoichi_UnusedFlyOffMove,pc)	| 02C7E2
 	nop	| 02C7E6
 	clr.l	0x60(a6)	| 02C7E8
 	move.l	#0x38000,0x5C(a6)	| 02C7EC
@@ -28892,9 +30542,10 @@ loc_02C7D8:
 	beq.w	loc_02C802	| 02C7FA
 	neg.l	0x5C(a6)	| 02C7FE
 loc_02C802:
-	move.l	#loc_02C808,(a6)	| 02C802
-loc_02C808:
-	jsr	(sub_02C832,pc)	| 02C808
+	move.l	#Kunoichi_UnusedFlyOffEnd,(a6)	| 02C802
+| Kunoichi_UnusedFlyOffEnd [I] tests where it is on the screen; ends the object; after Kunoichi_UnusedFlyOffSetSpeed (code read 2026-12-22)
+Kunoichi_UnusedFlyOffEnd:
+	jsr	(Kunoichi_UnusedFlyOffMove,pc)	| 02C808
 	nop	| 02C80C
 	jsr	(Obj_UpdateScreenPos).w	| 02C80E
 	move.w	0x14(a6),d0	| 02C812
@@ -28905,7 +30556,8 @@ loc_02C808:
 	beq.w	Kunoichi_FrameAndCollide	| 02C826
 	jsr	(Obj_DropScrollLock).w	| 02C82A
 	jmp	(Task_Kill).w	| 02C82E
-sub_02C832:
+| Kunoichi_UnusedFlyOffMove [I] sets its speed; moves with its speed; called by Kunoichi_UnusedFlyOffSetSpeed (code read 2026-12-22)
+Kunoichi_UnusedFlyOffMove:
 	move.l	0x5C(a6),d0	| 02C832
 	move.l	0x60(a6),d1	| 02C836
 	add.l	d0,0x50(a6)	| 02C83A
@@ -28950,8 +30602,9 @@ Kunoichi_MoveB2FallAnim09:
 	bne.w	Kunoichi_FrameAndCollide	| 02C8CE
 	andi.b	#0x7F,0x79(a6)	| 02C8D2
 	move.w	#0x9,0x74(a6)	| 02C8D8
-	move.l	#loc_02C8E4,(a6)	| 02C8DE
-loc_02C8E4:
+	move.l	#Kunoichi_MoveB2FallAnim09Anim,(a6)	| 02C8DE
+| Kunoichi_MoveB2FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB2FallAnim09 (code read 2026-12-22)
+Kunoichi_MoveB2FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C8E4
 	bpl.w	Kunoichi_FrameAndCollide	| 02C8E8
 	move.b	#0x0,0xF9(a6)	| 02C8EC
@@ -28973,7 +30626,7 @@ Kunoichi_MoveB8Aim:
 	jsr	(Obj_AimAtP1).l	| 02C91E
 	move.l	a4,0x90(a6)	| 02C924
 	jsr	(Obj_TargetDistanceBand).w	| 02C928
-	lea.l	(dat_02BD14,pc),a0	| 02C92C
+	lea.l	(Kunoichi_MoveA11Aim_1Values,pc),a0	| 02C92C
 	add.w	d0,d0	| 02C930
 	move.w	(a0,d0.w),0x74(a6)	| 02C932
 	move.l	#0x20000,0x80(a6)	| 02C938
@@ -29030,8 +30683,9 @@ Kunoichi_MoveB3Fall:
 	bne.w	Kunoichi_FrameAndCollide	| 02CA0A
 	andi.b	#0x7F,0x79(a6)	| 02CA0E
 	move.w	0xB0(a6),0x74(a6)	| 02CA14
-	move.l	#loc_02CA20,(a6)	| 02CA1A
-loc_02CA20:
+	move.l	#Kunoichi_MoveB3FallAnim,(a6)	| 02CA1A
+| Kunoichi_MoveB3FallAnim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB3Fall (code read 2026-12-22)
+Kunoichi_MoveB3FallAnim:
 	tst.b	0x79(a6)	| 02CA20
 	bpl.w	Kunoichi_FrameAndCollide	| 02CA24
 	move.b	#0x0,0xF9(a6)	| 02CA28
@@ -29045,7 +30699,7 @@ Kunoichi_IdleA:
 	move.w	#0x160,d2	| 02CA42
 	jsr	(Range_Above).l	| 02CA46
 	tst.w	d0	| 02CA4C
-	bne.w	loc_02CA92	| 02CA4E
+	bne.w	Kunoichi_IdleAChain	| 02CA4E
 	jsr	(Obj_AimAtP1).w	| 02CA52
 	move.l	a4,0x90(a6)	| 02CA56
 	jsr	(Obj_TargetFormInfo).w	| 02CA5A
@@ -29053,29 +30707,32 @@ Kunoichi_IdleA:
 	move.b	d4,0xB6(a6)	| 02CA60
 	jsr	(Kunoichi_DistanceA,pc)	| 02CA64
 	nop	| 02CA68
-	lea.l	(dat_02CA7A,pc),a0	| 02CA6A
+	lea.l	(Kunoichi_IdleATable,pc),a0	| 02CA6A
 	nop	| 02CA6E
 	add.w	d0,d0	| 02CA70
 	add.w	d0,d0	| 02CA72
 	movea.l	(a0,d0.w),a0	| 02CA74
 	jmp	(a0)	| 02CA78
+| Kunoichi_IdleATable [I] pointer table read by Kunoichi_IdleA (code read 2026-12-22)
 | row [C]: longs (read in MAME by $02CA74)
-dat_02CA7A:
-	dc.l	loc_02CA9C
+Kunoichi_IdleATable:
+	dc.l	Kunoichi_IdleA00Chain
 	dc.l	Kunoichi_IdleAPick
 	dc.l	Kunoichi_IdleAPick_2
 	dc.l	Kunoichi_IdleAPick_3
 	dc.l	Kunoichi_IdleAPick_4
-	dc.l	loc_02CC00
-loc_02CA92:
+	dc.l	Kunoichi_IdleA05Chain
+| Kunoichi_IdleAChain [I] goes on with Kunoichi_PickScriptA; branched to from Kunoichi_IdleA (code read 2026-12-22)
+Kunoichi_IdleAChain:
 	move.b	#0xD,0xF9(a6)	| 02CA92
 	bra.w	Kunoichi_PickScriptA	| 02CA98
-loc_02CA9C:
+| Kunoichi_IdleA00Chain [I] goes on with Kunoichi_PickScriptA; entry of Kunoichi_IdleATable (code read 2026-12-22)
+Kunoichi_IdleA00Chain:
 	move.b	#0xC,0xF9(a6)	| 02CA9C
 	bra.w	Kunoichi_PickScriptA	| 02CAA2
 | Kunoichi_IdleAPick [C] state reached from Kunoichi_IdleA; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_IdleAPick:
-	lea.l	(dat_02CAD8,pc),a0	| 02CAA6
+	lea.l	(Kunoichi_IdleAPickValues,pc),a0	| 02CAA6
 	nop	| 02CAAA
 	moveq	#0x0,d0	| 02CAAC
 	move.b	0xB6(a6),d0	| 02CAAE
@@ -29085,25 +30742,27 @@ Kunoichi_IdleAPick:
 	jsr	(Rand_Byte).w	| 02CABE
 	divu.w	#0x3,d0	| 02CAC2
 	swap	d0	| 02CAC6
-	lea.l	(dat_02CAE2,pc),a0	| 02CAC8
+	lea.l	(Kunoichi_IdleAPickValues2,pc),a0	| 02CAC8
 	nop	| 02CACC
 	move.b	(a0,d0.w),0xF9(a6)	| 02CACE
 	bra.w	Kunoichi_PickScriptA	| 02CAD4
+| Kunoichi_IdleAPickValues [I] values read by Kunoichi_IdleAPick (code read 2026-12-22)
 | row [C]: bytes (read at $02CAA6)
-dat_02CAD8:
+Kunoichi_IdleAPickValues:
 	dc.b	0xFF,0x04,0x04,0x04,0x01,0xFF,0x05,0x04,0x04,0xFF
+| Kunoichi_IdleAPickValues2 [I] values read by Kunoichi_IdleAPick (code read 2026-12-22)
 | row [C]: bytes (read at $02CAC8)
-dat_02CAE2:
+Kunoichi_IdleAPickValues2:
 	dc.b	0x01,0x02,0x03,0xFF
 | Kunoichi_IdleAPick_2 [C] state reached from Kunoichi_IdleA; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_IdleAPick_2:
-	lea.l	(dat_02CB54,pc),a0	| 02CAE6
+	lea.l	(Kunoichi_IdleAPick_2Values,pc),a0	| 02CAE6
 	nop	| 02CAEA
 	moveq	#0x0,d0	| 02CAEC
 	move.b	0xB6(a6),d0	| 02CAEE
 	move.b	(a0,d0.w),0xF9(a6)	| 02CAF2
 	bpl.w	Kunoichi_PickScriptA	| 02CAF8
-	lea.l	(dat_02CB5E,pc),a1	| 02CAFC
+	lea.l	(Kunoichi_IdleAPick_2Values2,pc),a1	| 02CAFC
 	nop	| 02CB00
 	cmpi.b	#0xFF,0xF9(a6)	| 02CB02
 	bne.w	Kunoichi_IdleAPick_2Pick	| 02CB08
@@ -29114,7 +30773,7 @@ Kunoichi_IdleAPick_2:
 	bra.w	loc_02CB4A	| 02CB18
 | Kunoichi_IdleAPick_2Pick [C] state reached from Kunoichi_IdleAPick_2; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
 Kunoichi_IdleAPick_2Pick:
-	lea.l	(dat_02CB62,pc),a1	| 02CB1C
+	lea.l	(Kunoichi_IdleAPick_2PickValues,pc),a1	| 02CB1C
 	nop	| 02CB20
 	cmpi.b	#0xFE,0xF9(a6)	| 02CB22
 	bne.w	loc_02CB3A	| 02CB28
@@ -29123,7 +30782,7 @@ Kunoichi_IdleAPick_2Pick:
 	andi.b	#0x1,d0	| 02CB32
 	bra.w	loc_02CB4A	| 02CB36
 loc_02CB3A:
-	lea.l	(dat_02CB64,pc),a1	| 02CB3A
+	lea.l	(Kunoichi_IdleAPick_2PickValues2,pc),a1	| 02CB3A
 	nop	| 02CB3E
 	moveq	#0x0,d0	| 02CB40
 	jsr	(Rand_Byte).w	| 02CB42
@@ -29131,25 +30790,29 @@ loc_02CB3A:
 loc_02CB4A:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CB4A
 	bra.w	Kunoichi_PickScriptA	| 02CB50
+| Kunoichi_IdleAPick_2Values [I] values read by Kunoichi_IdleAPick_2 (code read 2026-12-22)
 | row [C]: bytes (read at $02CAE6)
-dat_02CB54:
+Kunoichi_IdleAPick_2Values:
 	dc.b	0xFF,0xFE,0xFE,0xFE,0x01,0xFD,0x02,0xFE,0xFE,0xFF
+| Kunoichi_IdleAPick_2Values2 [I] values read by Kunoichi_IdleAPick_2 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $02CB4A)
-dat_02CB5E:
+Kunoichi_IdleAPick_2Values2:
 	dc.b	0x01,0x02,0x04,0xFF
-dat_02CB62:
+| Kunoichi_IdleAPick_2PickValues [I] values read by Kunoichi_IdleAPick_2Pick (code read 2026-12-22)
+Kunoichi_IdleAPick_2PickValues:
 	dc.b	0x03,0x01
-dat_02CB64:
+| Kunoichi_IdleAPick_2PickValues2 [I] values read by Kunoichi_IdleAPick_2Pick (code read 2026-12-22)
+Kunoichi_IdleAPick_2PickValues2:
 	dc.b	0x04,0x01
 | Kunoichi_IdleAPick_3 [C] state reached from Kunoichi_IdleA; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_IdleAPick_3:
-	lea.l	(dat_02CBB4,pc),a0	| 02CB66
+	lea.l	(Kunoichi_IdleAPick_3Values,pc),a0	| 02CB66
 	nop	| 02CB6A
 	moveq	#0x0,d0	| 02CB6C
 	move.b	0xB6(a6),d0	| 02CB6E
 	move.b	(a0,d0.w),0xF9(a6)	| 02CB72
 	bpl.w	Kunoichi_PickScriptA	| 02CB78
-	lea.l	(dat_02CBBE,pc),a1	| 02CB7C
+	lea.l	(Kunoichi_IdleAPick_3Values2,pc),a1	| 02CB7C
 	nop	| 02CB80
 	cmpi.b	#0xFF,0xF9(a6)	| 02CB82
 	bne.w	loc_02CB9A	| 02CB88
@@ -29158,7 +30821,7 @@ Kunoichi_IdleAPick_3:
 	andi.b	#0x1,d0	| 02CB92
 	bra.w	loc_02CBAA	| 02CB96
 loc_02CB9A:
-	lea.l	(dat_02CBC0,pc),a1	| 02CB9A
+	lea.l	(Kunoichi_IdleAPick_3Values3,pc),a1	| 02CB9A
 	nop	| 02CB9E
 	moveq	#0x0,d0	| 02CBA0
 	jsr	(Rand_Byte).w	| 02CBA2
@@ -29166,35 +30829,41 @@ loc_02CB9A:
 loc_02CBAA:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CBAA
 	bra.w	Kunoichi_PickScriptA	| 02CBB0
+| Kunoichi_IdleAPick_3Values [I] values read by Kunoichi_IdleAPick_3 (code read 2026-12-22)
 | row [C]: bytes (read at $02CB66)
-dat_02CBB4:
+Kunoichi_IdleAPick_3Values:
 	dc.b	0xFF,0x04,0x04,0xFF,0x08,0x09,0xFE,0x04,0x04,0xFF
-dat_02CBBE:
+| Kunoichi_IdleAPick_3Values2 [I] values read by Kunoichi_IdleAPick_3 (code read 2026-12-22)
+Kunoichi_IdleAPick_3Values2:
 	dc.b	0x01,0x07
-dat_02CBC0:
+| Kunoichi_IdleAPick_3Values3 [I] values read by Kunoichi_IdleAPick_3 (code read 2026-12-22)
+Kunoichi_IdleAPick_3Values3:
 	dc.b	0x05,0x01
 | Kunoichi_IdleAPick_4 [C] state reached from Kunoichi_IdleA; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_IdleAPick_4:
-	lea.l	(dat_02CBF2,pc),a0	| 02CBC2
+	lea.l	(Kunoichi_IdleAPick_4Values,pc),a0	| 02CBC2
 	nop	| 02CBC6
 	moveq	#0x0,d0	| 02CBC8
 	move.b	0xB6(a6),d0	| 02CBCA
 	move.b	(a0,d0.w),0xF9(a6)	| 02CBCE
 	bpl.w	Kunoichi_PickScriptA	| 02CBD4
-	lea.l	(dat_02CBFC,pc),a1	| 02CBD8
+	lea.l	(Kunoichi_IdleAPick_4Values2,pc),a1	| 02CBD8
 	nop	| 02CBDC
 	moveq	#0x0,d0	| 02CBDE
 	jsr	(Rand_Byte).w	| 02CBE0
 	andi.b	#0x3,d0	| 02CBE4
 	move.b	(a1,d0.w),0xF9(a6)	| 02CBE8
 	bra.w	Kunoichi_PickScriptA	| 02CBEE
+| Kunoichi_IdleAPick_4Values [I] values read by Kunoichi_IdleAPick_4 (code read 2026-12-22)
 | row [C]: bytes (read at $02CBC2)
-dat_02CBF2:
+Kunoichi_IdleAPick_4Values:
 	dc.b	0x0E,0xFF,0xFF,0xFF,0x0B,0x07,0x07,0xFF,0xFF,0xFF
+| Kunoichi_IdleAPick_4Values2 [I] values read by Kunoichi_IdleAPick_4 (code read 2026-12-22)
 | row [C]: bytes (read at $02CBD8)
-dat_02CBFC:
+Kunoichi_IdleAPick_4Values2:
 	dc.b	0x0A,0x0A,0x0A,0x0C
-loc_02CC00:
+| Kunoichi_IdleA05Chain [I] goes on with Kunoichi_PickScriptA; entry of Kunoichi_IdleATable (code read 2026-12-22)
+Kunoichi_IdleA05Chain:
 	move.b	#0x3,0xF9(a6)	| 02CC00
 	bra.w	Kunoichi_PickScriptA	| 02CC06
 | Kunoichi_DistanceA [C] 0 = player in another depth, 5 = under $10 px, 1 = under $20, 2 = under $38, 3 = under $70, 4 = farther. Seen in MAME 2026-12-20
@@ -29232,25 +30901,27 @@ Kunoichi_IdleB:
 	move.b	d4,0xB6(a6)	| 02CC64
 	jsr	(Kunoichi_DistanceB,pc)	| 02CC68
 	nop	| 02CC6C
-	lea.l	(dat_02CC7E,pc),a0	| 02CC6E
+	lea.l	(Kunoichi_IdleBTable,pc),a0	| 02CC6E
 	nop	| 02CC72
 	add.w	d0,d0	| 02CC74
 	add.w	d0,d0	| 02CC76
 	movea.l	(a0,d0.w),a0	| 02CC78
 	jmp	(a0)	| 02CC7C
+| Kunoichi_IdleBTable [I] pointer table read by Kunoichi_IdleB (code read 2026-12-22)
 | row [C]: longs (read in MAME by $02CC78)
-dat_02CC7E:
-	dc.l	loc_02CC92
+Kunoichi_IdleBTable:
+	dc.l	Kunoichi_IdleB00Chain
 	dc.l	Kunoichi_IdleBPick
 	dc.l	Kunoichi_IdleBPick_2
 	dc.l	Kunoichi_IdleBPick_3
 	dc.l	Kunoichi_IdleBPick_4
-loc_02CC92:
+| Kunoichi_IdleB00Chain [I] goes on with Kunoichi_PickScriptB; entry of Kunoichi_IdleBTable (code read 2026-12-22)
+Kunoichi_IdleB00Chain:
 	move.b	#0x8,0xF9(a6)	| 02CC92
 	bra.w	Kunoichi_PickScriptB	| 02CC98
 | Kunoichi_IdleBPick [C] state reached from Kunoichi_IdleB; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_IdleBPick:
-	lea.l	(dat_02CCCC,pc),a0	| 02CC9C
+	lea.l	(Kunoichi_IdleBPickValues,pc),a0	| 02CC9C
 	nop	| 02CCA0
 	moveq	#0x0,d0	| 02CCA2
 	move.b	0xB6(a6),d0	| 02CCA4
@@ -29259,25 +30930,27 @@ Kunoichi_IdleBPick:
 	moveq	#0x0,d0	| 02CCB2
 	jsr	(Rand_Byte).w	| 02CCB4
 	andi.b	#0x3,d0	| 02CCB8
-	lea.l	(dat_02CCD6,pc),a0	| 02CCBC
+	lea.l	(Kunoichi_IdleBPickValues2,pc),a0	| 02CCBC
 	nop	| 02CCC0
 	move.b	(a0,d0.w),0xF9(a6)	| 02CCC2
 	bra.w	Kunoichi_PickScriptB	| 02CCC8
+| Kunoichi_IdleBPickValues [I] values read by Kunoichi_IdleBPick (code read 2026-12-22)
 | row [C]: bytes (read at $02CC9C)
-dat_02CCCC:
+Kunoichi_IdleBPickValues:
 	dc.b	0xFF,0x02,0x02,0x03,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+| Kunoichi_IdleBPickValues2 [I] values read by Kunoichi_IdleBPick (code read 2026-12-22)
 | row [C]: bytes (read at $02CCBC)
-dat_02CCD6:
+Kunoichi_IdleBPickValues2:
 	dc.b	0x01,0x01,0x01,0x08
 | Kunoichi_IdleBPick_2 [C] state reached from Kunoichi_IdleB; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_IdleBPick_2:
-	lea.l	(dat_02CD28,pc),a0	| 02CCDA
+	lea.l	(Kunoichi_IdleBPick_2Values,pc),a0	| 02CCDA
 	nop	| 02CCDE
 	moveq	#0x0,d0	| 02CCE0
 	move.b	0xB6(a6),d0	| 02CCE2
 	move.b	(a0,d0.w),0xF9(a6)	| 02CCE6
 	bpl.w	Kunoichi_PickScriptB	| 02CCEC
-	lea.l	(dat_02CD32,pc),a1	| 02CCF0
+	lea.l	(Kunoichi_IdleBPick_2Values2,pc),a1	| 02CCF0
 	nop	| 02CCF4
 	cmpi.b	#0xFF,0xF9(a6)	| 02CCF6
 	bne.w	loc_02CD0E	| 02CCFC
@@ -29286,7 +30959,7 @@ Kunoichi_IdleBPick_2:
 	andi.b	#0x1,d0	| 02CD06
 	bra.w	loc_02CD1E	| 02CD0A
 loc_02CD0E:
-	lea.l	(dat_02CD34,pc),a1	| 02CD0E
+	lea.l	(Kunoichi_IdleBPick_2Values3,pc),a1	| 02CD0E
 	nop	| 02CD12
 	moveq	#0x0,d0	| 02CD14
 	jsr	(Rand_Byte).w	| 02CD16
@@ -29294,22 +30967,25 @@ loc_02CD0E:
 loc_02CD1E:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CD1E
 	bra.w	Kunoichi_PickScriptB	| 02CD24
+| Kunoichi_IdleBPick_2Values [I] values read by Kunoichi_IdleBPick_2 (code read 2026-12-22)
 | row [C]: bytes (read at $02CCDA)
-dat_02CD28:
+Kunoichi_IdleBPick_2Values:
 	dc.b	0x01,0xFF,0xFF,0x01,0x01,0xFE,0x01,0xFE,0xFE,0xFF
-dat_02CD32:
+| Kunoichi_IdleBPick_2Values2 [I] values read by Kunoichi_IdleBPick_2 (code read 2026-12-22)
+Kunoichi_IdleBPick_2Values2:
 	dc.b	0x02,0x01
-dat_02CD34:
+| Kunoichi_IdleBPick_2Values3 [I] values read by Kunoichi_IdleBPick_2 (code read 2026-12-22)
+Kunoichi_IdleBPick_2Values3:
 	dc.b	0x04,0x01
 | Kunoichi_IdleBPick_3 [C] state reached from Kunoichi_IdleB; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_IdleBPick_3:
-	lea.l	(dat_02CDA2,pc),a0	| 02CD36
+	lea.l	(Kunoichi_IdleBPick_3Values,pc),a0	| 02CD36
 	nop	| 02CD3A
 	moveq	#0x0,d0	| 02CD3C
 	move.b	0xB6(a6),d0	| 02CD3E
 	move.b	(a0,d0.w),0xF9(a6)	| 02CD42
 	bpl.w	Kunoichi_PickScriptB	| 02CD48
-	lea.l	(dat_02CDAC,pc),a1	| 02CD4C
+	lea.l	(Kunoichi_IdleBPick_3Values2,pc),a1	| 02CD4C
 	nop	| 02CD50
 	cmpi.b	#0xFF,0xF9(a6)	| 02CD52
 	bne.w	loc_02CD6A	| 02CD58
@@ -29318,7 +30994,7 @@ Kunoichi_IdleBPick_3:
 	andi.b	#0x3,d0	| 02CD62
 	bra.w	loc_02CD98	| 02CD66
 loc_02CD6A:
-	lea.l	(dat_02CDB0,pc),a1	| 02CD6A
+	lea.l	(Kunoichi_IdleBPick_3Values3,pc),a1	| 02CD6A
 	nop	| 02CD6E
 	cmpi.b	#0xFE,0xF9(a6)	| 02CD70
 	bne.w	loc_02CD88	| 02CD76
@@ -29327,7 +31003,7 @@ loc_02CD6A:
 	andi.b	#0x1,d0	| 02CD80
 	bra.w	loc_02CD98	| 02CD84
 loc_02CD88:
-	lea.l	(dat_02CDB2,pc),a1	| 02CD88
+	lea.l	(Kunoichi_IdleBPick_3Values4,pc),a1	| 02CD88
 	nop	| 02CD8C
 	moveq	#0x0,d0	| 02CD8E
 	jsr	(Rand_Byte).w	| 02CD90
@@ -29335,25 +31011,29 @@ loc_02CD88:
 loc_02CD98:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CD98
 	bra.w	Kunoichi_PickScriptB	| 02CD9E
+| Kunoichi_IdleBPick_3Values [I] values read by Kunoichi_IdleBPick_3 (code read 2026-12-22)
 | row [C]: bytes (read at $02CD36)
-dat_02CDA2:
+Kunoichi_IdleBPick_3Values:
 	dc.b	0x05,0x02,0xFF,0xFE,0x05,0xFD,0xFE,0x06,0x05,0xFF
+| Kunoichi_IdleBPick_3Values2 [I] values read by Kunoichi_IdleBPick_3 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $02CD98)
-dat_02CDAC:
+Kunoichi_IdleBPick_3Values2:
 	dc.b	0x03,0x03,0x04,0x01
-dat_02CDB0:
+| Kunoichi_IdleBPick_3Values3 [I] values read by Kunoichi_IdleBPick_3 (code read 2026-12-22)
+Kunoichi_IdleBPick_3Values3:
 	dc.b	0x06,0x01
-dat_02CDB2:
+| Kunoichi_IdleBPick_3Values4 [I] values read by Kunoichi_IdleBPick_3 (code read 2026-12-22)
+Kunoichi_IdleBPick_3Values4:
 	dc.b	0x07,0x08
 | Kunoichi_IdleBPick_4 [C] state reached from Kunoichi_IdleB; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_IdleBPick_4:
-	lea.l	(dat_02CE02,pc),a0	| 02CDB4
+	lea.l	(Kunoichi_IdleBPick_4Values,pc),a0	| 02CDB4
 	nop	| 02CDB8
 	moveq	#0x0,d0	| 02CDBA
 	move.b	0xB6(a6),d0	| 02CDBC
 	move.b	(a0,d0.w),0xF9(a6)	| 02CDC0
 	bpl.w	Kunoichi_PickScriptB	| 02CDC6
-	lea.l	(dat_02CE0C,pc),a1	| 02CDCA
+	lea.l	(Kunoichi_IdleBPick_4Values2,pc),a1	| 02CDCA
 	nop	| 02CDCE
 	cmpi.b	#0xFF,0xF9(a6)	| 02CDD0
 	bne.w	loc_02CDE8	| 02CDD6
@@ -29362,7 +31042,7 @@ Kunoichi_IdleBPick_4:
 	andi.b	#0x1,d0	| 02CDE0
 	bra.w	loc_02CDF8	| 02CDE4
 loc_02CDE8:
-	lea.l	(dat_02CE0E,pc),a1	| 02CDE8
+	lea.l	(Kunoichi_IdleBPick_4Values3,pc),a1	| 02CDE8
 	nop	| 02CDEC
 	moveq	#0x0,d0	| 02CDEE
 	jsr	(Rand_Byte).w	| 02CDF0
@@ -29370,13 +31050,16 @@ loc_02CDE8:
 loc_02CDF8:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CDF8
 	bra.w	Kunoichi_PickScriptB	| 02CDFE
+| Kunoichi_IdleBPick_4Values [I] values read by Kunoichi_IdleBPick_4 (code read 2026-12-22)
 | row [C]: bytes (read at $02CDB4)
-dat_02CE02:
+Kunoichi_IdleBPick_4Values:
 	dc.b	0x05,0xFE,0xFF,0x05,0x06,0x05,0x06,0xFF,0xFF,0xFF
-dat_02CE0C:
+| Kunoichi_IdleBPick_4Values2 [I] values read by Kunoichi_IdleBPick_4 (code read 2026-12-22)
+Kunoichi_IdleBPick_4Values2:
 	dc.b	0x08,0x06
+| Kunoichi_IdleBPick_4Values3 [I] values read by Kunoichi_IdleBPick_4 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $02CDF8)
-dat_02CE0E:
+Kunoichi_IdleBPick_4Values3:
 	dc.b	0x07,0x07,0x07,0x07,0x07,0x07,0x07,0x06
 | Kunoichi_DistanceB [C] 0 = other depth, 1 = under $20 px, 2 = under $40, 3 = under $78, 4 = farther. Seen in MAME 2026-12-20
 Kunoichi_DistanceB:
@@ -29409,7 +31092,7 @@ Kunoichi_IdleC:
 	move.w	#0x160,d2	| 02CE64
 	jsr	(Range_Above).l	| 02CE68
 	tst.w	d0	| 02CE6E
-	bne.w	loc_02CEB4	| 02CE70
+	bne.w	Kunoichi_IdleCChain	| 02CE70
 	jsr	(Obj_AimAtP1).w	| 02CE74
 	move.l	a4,0x90(a6)	| 02CE78
 	jsr	(Obj_TargetFormInfo).w	| 02CE7C
@@ -29417,87 +31100,96 @@ Kunoichi_IdleC:
 	move.b	d4,0xB6(a6)	| 02CE82
 	jsr	(Kunoichi_DistanceC,pc)	| 02CE86
 	nop	| 02CE8A
-	lea.l	(dat_02CE9C,pc),a0	| 02CE8C
+	lea.l	(Kunoichi_IdleCTable,pc),a0	| 02CE8C
 	nop	| 02CE90
 	add.w	d0,d0	| 02CE92
 	add.w	d0,d0	| 02CE94
 	movea.l	(a0,d0.w),a0	| 02CE96
 	jmp	(a0)	| 02CE9A
+| Kunoichi_IdleCTable [I] pointer table read by Kunoichi_IdleC (code read 2026-12-22)
 | row [C]: longs (read in MAME by $02CE96)
-dat_02CE9C:
-	dc.l	loc_02CEBE
-	dc.l	loc_02CEC8
+Kunoichi_IdleCTable:
+	dc.l	Kunoichi_IdleC00Chain
+	dc.l	Kunoichi_IdleC01Chain
 	dc.l	Kunoichi_IdleCPick_1
 	dc.l	Kunoichi_IdleCPick
 	dc.l	Kunoichi_IdleCPick_2
 	dc.l	Kunoichi_IdleCPick_4
-loc_02CEB4:
+| Kunoichi_IdleCChain [I] goes on with Kunoichi_PickScriptA; branched to from Kunoichi_IdleC (code read 2026-12-22)
+Kunoichi_IdleCChain:
 	move.b	#0xD,0xF9(a6)	| 02CEB4
 	bra.w	Kunoichi_PickScriptA	| 02CEBA
-loc_02CEBE:
+| Kunoichi_IdleC00Chain [I] goes on with Kunoichi_PickScriptA; entry of Kunoichi_IdleCTable (code read 2026-12-22)
+Kunoichi_IdleC00Chain:
 	move.b	#0xC,0xF9(a6)	| 02CEBE
 	bra.w	Kunoichi_PickScriptA	| 02CEC4
-loc_02CEC8:
-	lea.l	(dat_02CEDE,pc),a0	| 02CEC8
+| Kunoichi_IdleC01Chain [I] goes on with Kunoichi_PickScriptA; entry of Kunoichi_IdleCTable (code read 2026-12-22)
+Kunoichi_IdleC01Chain:
+	lea.l	(Kunoichi_IdleC01Values,pc),a0	| 02CEC8
 	nop	| 02CECC
 	moveq	#0x0,d0	| 02CECE
 	move.b	0xB6(a6),d0	| 02CED0
 	move.b	(a0,d0.w),0xF9(a6)	| 02CED4
 	bra.w	Kunoichi_PickScriptA	| 02CEDA
+| Kunoichi_IdleC01Values [I] values read by Kunoichi_IdleC01Chain (code read 2026-12-22)
 | row [C]: bytes (read at $02CEC8)
-dat_02CEDE:
+Kunoichi_IdleC01Values:
 	dc.b	0x01,0x03,0x03,0x03,0x01,0x04,0x03,0x03,0x03,0xFF
 | Kunoichi_IdleCPick_1 [C] state reached from Kunoichi_IdleC; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
 Kunoichi_IdleCPick_1:
-	lea.l	(dat_02CF18,pc),a0	| 02CEE8
+	lea.l	(Kunoichi_IdleCPick_1Values,pc),a0	| 02CEE8
 	nop	| 02CEEC
 	moveq	#0x0,d0	| 02CEEE
 	move.b	0xB6(a6),d0	| 02CEF0
 	move.b	(a0,d0.w),0xF9(a6)	| 02CEF4
 	bpl.w	Kunoichi_PickScriptA	| 02CEFA
-	lea.l	(dat_02CF22,pc),a1	| 02CEFE
+	lea.l	(Kunoichi_IdleCPick_1Values2,pc),a1	| 02CEFE
 	nop	| 02CF02
 	moveq	#0x0,d0	| 02CF04
 	jsr	(Rand_Byte).w	| 02CF06
 	andi.b	#0x3,d0	| 02CF0A
 	move.b	(a1,d0.w),0xF9(a6)	| 02CF0E
 	bra.w	Kunoichi_PickScriptA	| 02CF14
+| Kunoichi_IdleCPick_1Values [I] values read by Kunoichi_IdleCPick_1 (code read 2026-12-22)
 | row [C]: bytes (read at $02CEE8)
-dat_02CF18:
+Kunoichi_IdleCPick_1Values:
 	dc.b	0x01,0x03,0x03,0x01,0x01,0xFF,0xFF,0x03,0x03,0xFF
+| Kunoichi_IdleCPick_1Values2 [I] values read by Kunoichi_IdleCPick_1 (code read 2026-12-22)
 | row [C]: bytes (read at $02CEFE)
-dat_02CF22:
+Kunoichi_IdleCPick_1Values2:
 	dc.b	0x04,0x04,0x04,0x01
 | Kunoichi_IdleCPick [C] state reached from Kunoichi_IdleC; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_IdleCPick:
-	lea.l	(dat_02CF56,pc),a0	| 02CF26
+	lea.l	(Kunoichi_IdleCPickValues,pc),a0	| 02CF26
 	nop	| 02CF2A
 	moveq	#0x0,d0	| 02CF2C
 	move.b	0xB6(a6),d0	| 02CF2E
 	move.b	(a0,d0.w),0xF9(a6)	| 02CF32
 	bpl.w	Kunoichi_PickScriptA	| 02CF38
-	lea.l	(dat_02CF60,pc),a1	| 02CF3C
+	lea.l	(Kunoichi_IdleCPickValues2,pc),a1	| 02CF3C
 	nop	| 02CF40
 	moveq	#0x0,d0	| 02CF42
 	jsr	(Rand_Byte).w	| 02CF44
 	andi.b	#0x1,d0	| 02CF48
 	move.b	(a1,d0.w),0xF9(a6)	| 02CF4C
 	bra.w	Kunoichi_PickScriptA	| 02CF52
+| Kunoichi_IdleCPickValues [I] values read by Kunoichi_IdleCPick (code read 2026-12-22)
 | row [C]: bytes (read at $02CF26)
-dat_02CF56:
+Kunoichi_IdleCPickValues:
 	dc.b	0x04,0x03,0x03,0x0D,0x0F,0x0F,0xFF,0x0F,0x0F,0xFF
+| Kunoichi_IdleCPickValues2 [I] values read by Kunoichi_IdleCPick (code read 2026-12-22)
 | row [C]: bytes (read at $02CF3C)
-dat_02CF60:
+Kunoichi_IdleCPickValues2:
 	dc.b	0x05,0x02
 | Kunoichi_IdleCPick_2 [C] state reached from Kunoichi_IdleC; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_IdleCPick_2:
-	lea.l	(dat_02CFB0,pc),a0	| 02CF62
+	lea.l	(Kunoichi_IdleCPick_2Values,pc),a0	| 02CF62
 	nop	| 02CF66
 	moveq	#0x0,d0	| 02CF68
 	move.b	0xB6(a6),d0	| 02CF6A
 	move.b	(a0,d0.w),0xF9(a6)	| 02CF6E
 	bpl.w	Kunoichi_PickScriptA	| 02CF74
-	lea.l	(dat_02CFBA,pc),a1	| 02CF78
+	lea.l	(Kunoichi_IdleCPick_2Values2,pc),a1	| 02CF78
 	nop	| 02CF7C
 	cmpi.b	#0xFF,0xF9(a6)	| 02CF7E
 	bne.w	Kunoichi_IdleCPick_3	| 02CF84
@@ -29507,7 +31199,7 @@ Kunoichi_IdleCPick_2:
 	bra.w	loc_02CFA6	| 02CF92
 | Kunoichi_IdleCPick_3 [C] state reached from Kunoichi_IdleC; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_IdleCPick_3:
-	lea.l	(dat_02CFBE,pc),a1	| 02CF96
+	lea.l	(Kunoichi_IdleCPick_3Values,pc),a1	| 02CF96
 	nop	| 02CF9A
 	moveq	#0x0,d0	| 02CF9C
 	jsr	(Rand_Byte).w	| 02CF9E
@@ -29515,35 +31207,40 @@ Kunoichi_IdleCPick_3:
 loc_02CFA6:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CFA6
 	bra.w	Kunoichi_PickScriptA	| 02CFAC
+| Kunoichi_IdleCPick_2Values [I] values read by Kunoichi_IdleCPick_2 (code read 2026-12-22)
 | row [C]: bytes (read at $02CF62)
-dat_02CFB0:
+Kunoichi_IdleCPick_2Values:
 	dc.b	0xFF,0xFE,0xFE,0xFE,0x0D,0x0D,0x05,0x10,0x10,0xFF
+| Kunoichi_IdleCPick_2Values2 [I] values read by Kunoichi_IdleCPick_2 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $02CFA6)
-dat_02CFBA:
+Kunoichi_IdleCPick_2Values2:
 	dc.b	0x0A,0x0A,0x0C,0x10
+| Kunoichi_IdleCPick_3Values [I] values read by Kunoichi_IdleCPick_3 (code read 2026-12-22)
 | row [C]: bytes (read in MAME by $02CFA6)
-dat_02CFBE:
+Kunoichi_IdleCPick_3Values:
 	dc.b	0x10,0x10,0x10,0x0A
 | Kunoichi_IdleCPick_4 [C] state reached from Kunoichi_IdleC; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
 Kunoichi_IdleCPick_4:
-	lea.l	(dat_02CFF2,pc),a0	| 02CFC2
+	lea.l	(Kunoichi_IdleCPick_4Values,pc),a0	| 02CFC2
 	nop	| 02CFC6
 	moveq	#0x0,d0	| 02CFC8
 	move.b	0xB6(a6),d0	| 02CFCA
 	move.b	(a0,d0.w),0xF9(a6)	| 02CFCE
 	bpl.w	Kunoichi_PickScriptA	| 02CFD4
-	lea.l	(dat_02CFFC,pc),a1	| 02CFD8
+	lea.l	(Kunoichi_IdleCPick_4Values2,pc),a1	| 02CFD8
 	nop	| 02CFDC
 	moveq	#0x0,d0	| 02CFDE
 	jsr	(Rand_Byte).w	| 02CFE0
 	andi.b	#0x1,d0	| 02CFE4
 	move.b	(a1,d0.w),0xF9(a6)	| 02CFE8
 	bra.w	Kunoichi_PickScriptA	| 02CFEE
+| Kunoichi_IdleCPick_4Values [I] values read by Kunoichi_IdleCPick_4 (code read 2026-12-22)
 | row [C]: bytes (read at $02CFC2)
-dat_02CFF2:
+Kunoichi_IdleCPick_4Values:
 	dc.b	0xFF,0x0A,0x0A,0x0A,0xFF,0x09,0x09,0x10,0x0F,0xFF
+| Kunoichi_IdleCPick_4Values2 [I] values read by Kunoichi_IdleCPick_4 (code read 2026-12-22)
 | row [C]: bytes (read at $02CFD8)
-dat_02CFFC:
+Kunoichi_IdleCPick_4Values2:
 	dc.b	0x10,0x09
 | Kunoichi_DistanceC [C] 0 = other depth, 1 = under $20 px, 2 = under $36, 3 = under $70, 4 = under $78, 5 = farther. Executed in coverage (MAME trace)
 Kunoichi_DistanceC:
@@ -29583,23 +31280,28 @@ Kunoichi_UnusedScreenEdge:
 	cmpi.w	#0x2,d1	| 02D05A
 	beq.w	loc_02D082	| 02D05E
 	ori.b	#0x2,0xB7(a6)	| 02D062
-	move.l	#loc_02D070,0xA4(a6)	| 02D068
-loc_02D070:
+	move.l	#Kunoichi_UnusedScreenEdgeColumnTest,0xA4(a6)	| 02D068
+| Kunoichi_UnusedScreenEdgeColumnTest [I] tests where it is on the screen; after Kunoichi_UnusedScreenEdge (code read 2026-12-22)
+Kunoichi_UnusedScreenEdgeColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 02D070
 	cmpi.w	#0x2,d1	| 02D074
 	bne.w	loc_02D082	| 02D078
 	ori.b	#0x1,0xB7(a6)	| 02D07C
 loc_02D082:
 	rts	| 02D082
-dat_02D084:
-	dc.l	dat_02D090
-	dc.l	dat_02D09C
-	dc.l	dat_02D0A8
-dat_02D090:
+| Kunoichi_DefeatedTable [I] pointer table read by Kunoichi_Defeated (code read 2026-12-22)
+Kunoichi_DefeatedTable:
+	dc.l	Kunoichi_DefeatedValues
+	dc.l	Kunoichi_DefeatedValues2
+	dc.l	Kunoichi_DefeatedValues3
+| Kunoichi_DefeatedValues [I] values read by Kunoichi_DefeatedTable (code read 2026-12-22)
+Kunoichi_DefeatedValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x20,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_02D09C:
+| Kunoichi_DefeatedValues2 [I] values read by Kunoichi_DefeatedTable (code read 2026-12-22)
+Kunoichi_DefeatedValues2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x11,0x00,0x00,0x00,0x00,0xFF,0xFF
-dat_02D0A8:
+| Kunoichi_DefeatedValues3 [I] values read by Kunoichi_DefeatedTable (code read 2026-12-22)
+Kunoichi_DefeatedValues3:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x25,0x00,0x00,0x00,0x00,0xFF,0xFF
 | HannyaMask_Setup87 [C] EnemySpawnTable entry 87 (area 3 record $045790, 2-player games only: record condition 2): code $31 flying hannya mask, starts with HannyaMask_Start87. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)
 HannyaMask_Setup87:
@@ -29608,7 +31310,7 @@ HannyaMask_Setup87:
 	move.b	#0x0,0xE5(a6)	| 02D0C2
 	move.b	#0x0,0xE6(a6)	| 02D0C8
 	move.b	#0x2,0x1E(a6)	| 02D0CE
-	move.l	#dat_02D2E8,0xF2(a6)	| 02D0D4
+	move.l	#HannyaMask_Setup87Table,0xF2(a6)	| 02D0D4
 	move.l	#HannyaMask_UnusedNextState,0xC(a6)	| 02D0DC
 	move.l	#Obj_Draw,0x38(a6)	| 02D0E4
 	move.w	#0x0,0xF6(a6)	| 02D0EC
@@ -29624,7 +31326,7 @@ HannyaMask_Setup88:
 	move.b	#0x0,0xE5(a6)	| 02D11C
 	move.b	#0x0,0xE6(a6)	| 02D122
 	move.b	#0x2,0x1E(a6)	| 02D128
-	move.l	#dat_02D300,0xF2(a6)	| 02D12E
+	move.l	#HannyaMask_Setup88Table,0xF2(a6)	| 02D12E
 	move.l	#HannyaMask_UnusedNextState,0xC(a6)	| 02D136
 	move.l	#Obj_Draw,0x38(a6)	| 02D13E
 	move.w	#0x0,0xF6(a6)	| 02D146
@@ -29640,7 +31342,7 @@ HannyaMask_Setup89:
 	move.b	#0x0,0xE5(a6)	| 02D176
 	move.b	#0x0,0xE6(a6)	| 02D17C
 	move.b	#0x2,0x1E(a6)	| 02D182
-	move.l	#dat_02D318,0xF2(a6)	| 02D188
+	move.l	#HannyaMask_Setup89Table,0xF2(a6)	| 02D188
 	move.l	#HannyaMask_UnusedNextState,0xC(a6)	| 02D190
 	move.l	#Obj_Draw,0x38(a6)	| 02D198
 	move.w	#0x0,0xF6(a6)	| 02D1A0
@@ -29656,7 +31358,7 @@ HannyaMask_Setup90:
 	move.b	#0x0,0xE5(a6)	| 02D1D0
 	move.b	#0x0,0xE6(a6)	| 02D1D6
 	move.b	#0x2,0x1E(a6)	| 02D1DC
-	move.l	#dat_02D330,0xF2(a6)	| 02D1E2
+	move.l	#HannyaMask_Setup90Table,0xF2(a6)	| 02D1E2
 	move.l	#HannyaMask_UnusedNextState,0xC(a6)	| 02D1EA
 	move.l	#Obj_Draw,0x38(a6)	| 02D1F2
 	move.w	#0x0,0xF6(a6)	| 02D1FA
@@ -29672,7 +31374,7 @@ HannyaMask_Setup91:
 	move.b	#0x0,0xE5(a6)	| 02D22A
 	move.b	#0x0,0xE6(a6)	| 02D230
 	move.b	#0x2,0x1E(a6)	| 02D236
-	move.l	#dat_02D348,0xF2(a6)	| 02D23C
+	move.l	#HannyaMask_Setup91Table,0xF2(a6)	| 02D23C
 	move.l	#HannyaMask_UnusedNextState,0xC(a6)	| 02D244
 	move.l	#Obj_Draw,0x38(a6)	| 02D24C
 	move.w	#0x0,0xF6(a6)	| 02D254
@@ -29688,7 +31390,7 @@ HannyaMask_Setup92:
 	move.b	#0x0,0xE5(a6)	| 02D284
 	move.b	#0x0,0xE6(a6)	| 02D28A
 	move.b	#0x2,0x1E(a6)	| 02D290
-	move.l	#dat_02D360,0xF2(a6)	| 02D296
+	move.l	#HannyaMask_Setup92Table,0xF2(a6)	| 02D296
 	move.l	#HannyaMask_UnusedNextState,0xC(a6)	| 02D29E
 	move.l	#Obj_Draw,0x38(a6)	| 02D2A6
 	move.w	#0x0,0xF6(a6)	| 02D2AE
@@ -29702,35 +31404,47 @@ HannyaMask_UnusedNextState:
 	jsr	(Obj_NextState).w	| 02D2D0
 	movea.l	(a6),a0	| 02D2D4
 	jmp	(a0)	| 02D2D6
-dat_02D2D8:
+| HannyaMask_Setup87Values [I] values read by HannyaMask_Setup87Table (code read 2026-12-22)
+HannyaMask_Setup87Values:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
-dat_02D2E8:
-	dc.l	dat_02D2D8
+| HannyaMask_Setup87Table [I] pointer table read by HannyaMask_Setup87 (code read 2026-12-22)
+HannyaMask_Setup87Table:
+	dc.l	HannyaMask_Setup87Values
 	dc.l	HannyaMask_Start87
-dat_02D2F0:
+| HannyaMask_Setup88Values [I] values read by HannyaMask_Setup88Table (code read 2026-12-22)
+HannyaMask_Setup88Values:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
-dat_02D300:
-	dc.l	dat_02D2F0
+| HannyaMask_Setup88Table [I] pointer table read by HannyaMask_Setup88 (code read 2026-12-22)
+HannyaMask_Setup88Table:
+	dc.l	HannyaMask_Setup88Values
 	dc.l	HannyaMask_Start88
-dat_02D308:
+| HannyaMask_Setup89Values [I] values read by HannyaMask_Setup89Table (code read 2026-12-22)
+HannyaMask_Setup89Values:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
-dat_02D318:
-	dc.l	dat_02D308
+| HannyaMask_Setup89Table [I] pointer table read by HannyaMask_Setup89 (code read 2026-12-22)
+HannyaMask_Setup89Table:
+	dc.l	HannyaMask_Setup89Values
 	dc.l	HannyaMask_Start89
-dat_02D320:
+| HannyaMask_Setup90Values [I] values read by HannyaMask_Setup90Table (code read 2026-12-22)
+HannyaMask_Setup90Values:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
-dat_02D330:
-	dc.l	dat_02D320
+| HannyaMask_Setup90Table [I] pointer table read by HannyaMask_Setup90 (code read 2026-12-22)
+HannyaMask_Setup90Table:
+	dc.l	HannyaMask_Setup90Values
 	dc.l	HannyaMask_Start90
-dat_02D338:
+| HannyaMask_Setup91Values [I] values read by HannyaMask_Setup91Table (code read 2026-12-22)
+HannyaMask_Setup91Values:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
-dat_02D348:
-	dc.l	dat_02D338
+| HannyaMask_Setup91Table [I] pointer table read by HannyaMask_Setup91 (code read 2026-12-22)
+HannyaMask_Setup91Table:
+	dc.l	HannyaMask_Setup91Values
 	dc.l	HannyaMask_Start91
-dat_02D350:
+| HannyaMask_Setup92Values [I] values read by HannyaMask_Setup92Table (code read 2026-12-22)
+HannyaMask_Setup92Values:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
-dat_02D360:
-	dc.l	dat_02D350
+| HannyaMask_Setup92Table [I] pointer table read by HannyaMask_Setup92 (code read 2026-12-22)
+HannyaMask_Setup92Table:
+	dc.l	HannyaMask_Setup92Values
 	dc.l	HannyaMask_Start92
 | HannyaMask_FrameAndCollide [C] end of a mask state: animation, screen position, both collision lists, draw. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
 HannyaMask_FrameAndCollide:
@@ -29799,16 +31513,18 @@ loc_02D432:
 HannyaMask_OnHitDispatch_1:
 	tst.l	0x24(a6)	| 02D446
 	beq.w	HannyaMask_HitOnGround	| 02D44A
-	lea.l	(dat_02D668,pc),a0	| 02D44E
+	lea.l	(HannyaMask_HitKinds,pc),a0	| 02D44E
 	nop	| 02D452
 	move.w	0xB0(a6),d0	| 02D454
 	add.w	d0,d0	| 02D458
 	add.w	d0,d0	| 02D45A
 	movea.l	(a0,d0.w),a0	| 02D45C
 	jmp	(a0)	| 02D460
-loc_02D462:
-	move.l	#loc_02D468,(a6)	| 02D462
-loc_02D468:
+| HannyaMask_HitKind0Setup [I] prepares the next state; branched to from HannyaMask_HitKind0 (code read 2026-12-22)
+HannyaMask_HitKind0Setup:
+	move.l	#HannyaMask_HitKind0Blink,(a6)	| 02D462
+| HannyaMask_HitKind0Blink [I] waits until the attacker is done with its hit; goes on with HannyaMask_FrameNoCollide; blinks; after HannyaMask_HitKind0Setup (code read 2026-12-22)
+HannyaMask_HitKind0Blink:
 	movea.l	0xA8(a6),a0	| 02D468
 	tst.b	0x7B(a0)	| 02D46C
 	bpl.w	HannyaMask_OnHitDispatch_2	| 02D470
@@ -29821,57 +31537,66 @@ HannyaMask_OnHitDispatch_2:
 	jmp	(a0)	| 02D486
 | HannyaMask_HitKind0 [C] hit kind 0 in the air: hit stop, 16 flashing frames, then HannyaMask_Defeated or HannyaMask_HitResume. Forced in MAME 2026-12-20 from a saved state (+$B0 = 0 at $02D446)
 HannyaMask_HitKind0:
-	move.l	#loc_02D492,0xA4(a6)	| 02D488
-	bra.b	loc_02D462	| 02D490
-loc_02D492:
+	move.l	#HannyaMask_HitKind0Chain,0xA4(a6)	| 02D488
+	bra.b	HannyaMask_HitKind0Setup	| 02D490
+| HannyaMask_HitKind0Chain [I] goes on with HannyaMask_Flash; after HannyaMask_HitKind0 (code read 2026-12-22)
+HannyaMask_HitKind0Chain:
 	move.w	#0x10,0xB0(a6)	| 02D492
-	move.l	#loc_02D4AA,0xA4(a6)	| 02D498
+	move.l	#HannyaMask_HitKind0Hit,0xA4(a6)	| 02D498
 	move.l	#HannyaMask_Flash,(a6)	| 02D4A0
 	bra.w	HannyaMask_Flash	| 02D4A6
-loc_02D4AA:
+| HannyaMask_HitKind0Hit [I] goes on with HannyaMask_Defeated; reads or changes the hits left (+$86); after HannyaMask_HitKind0Chain (code read 2026-12-22)
+HannyaMask_HitKind0Hit:
 	tst.w	0x86(a6)	| 02D4AA
 	bne.w	HannyaMask_HitResume	| 02D4AE
 	bra.w	HannyaMask_Defeated	| 02D4B2
 | HannyaMask_HitKind1 [C] hit kind 1 in the air: same. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
 HannyaMask_HitKind1:
-	move.l	#loc_02D4C0,0xA4(a6)	| 02D4B6
-	bra.b	loc_02D462	| 02D4BE
-loc_02D4C0:
+	move.l	#HannyaMask_HitKind1Chain,0xA4(a6)	| 02D4B6
+	bra.b	HannyaMask_HitKind0Setup	| 02D4BE
+| HannyaMask_HitKind1Chain [I] goes on with HannyaMask_Flash; after HannyaMask_HitKind1 (code read 2026-12-22)
+HannyaMask_HitKind1Chain:
 	move.w	#0x10,0xB0(a6)	| 02D4C0
-	move.l	#loc_02D4D8,0xA4(a6)	| 02D4C6
+	move.l	#HannyaMask_HitKind1Hit,0xA4(a6)	| 02D4C6
 	move.l	#HannyaMask_Flash,(a6)	| 02D4CE
 	bra.w	HannyaMask_Flash	| 02D4D4
-loc_02D4D8:
+| HannyaMask_HitKind1Hit [I] goes on with HannyaMask_Defeated; reads or changes the hits left (+$86); after HannyaMask_HitKind1Chain (code read 2026-12-22)
+HannyaMask_HitKind1Hit:
 	tst.w	0x86(a6)	| 02D4D8
 	bne.w	HannyaMask_HitResume	| 02D4DC
 	bra.w	HannyaMask_Defeated	| 02D4E0
 | HannyaMask_HitKind2 [C] hit kind 2 in the air: same. Forced in MAME 2026-12-20 from a saved state (+$B0 = 2 at $02D446)
 HannyaMask_HitKind2:
-	move.l	#loc_02D4F0,0xA4(a6)	| 02D4E4
-	bra.w	loc_02D462	| 02D4EC
-loc_02D4F0:
+	move.l	#HannyaMask_HitKind2Chain,0xA4(a6)	| 02D4E4
+	bra.w	HannyaMask_HitKind0Setup	| 02D4EC
+| HannyaMask_HitKind2Chain [I] goes on with HannyaMask_Flash; after HannyaMask_HitKind2 (code read 2026-12-22)
+HannyaMask_HitKind2Chain:
 	move.w	#0x10,0xB0(a6)	| 02D4F0
-	move.l	#loc_02D508,0xA4(a6)	| 02D4F6
+	move.l	#HannyaMask_HitKind2Hit,0xA4(a6)	| 02D4F6
 	move.l	#HannyaMask_Flash,(a6)	| 02D4FE
 	bra.w	HannyaMask_Flash	| 02D504
-loc_02D508:
+| HannyaMask_HitKind2Hit [I] goes on with HannyaMask_Defeated; reads or changes the hits left (+$86); after HannyaMask_HitKind2Chain (code read 2026-12-22)
+HannyaMask_HitKind2Hit:
 	tst.w	0x86(a6)	| 02D508
 	bne.w	HannyaMask_HitResume	| 02D50C
 	bra.w	HannyaMask_Defeated	| 02D510
 | HannyaMask_HitOnGround [C] hit with height +$24 = 0: dat_02D674 points to three rts, so nothing happens. Forced in MAME 2026-12-20 from a saved state (+$24 = 0 at $02D446)
 HannyaMask_HitOnGround:
-	lea.l	(dat_02D674,pc),a0	| 02D514
+	lea.l	(HannyaMask_GroundKinds,pc),a0	| 02D514
 	nop	| 02D518
 	move.w	0xB0(a6),d0	| 02D51A
 	add.w	d0,d0	| 02D51E
 	add.w	d0,d0	| 02D520
 	movea.l	(a0,d0.w),a0	| 02D522
 	jmp	(a0)	| 02D526
-loc_02D528:
+| HannyaMask_GroundKind0 [I] returns at once (code read 2026-12-22)
+HannyaMask_GroundKind0:
 	rts	| 02D528
-loc_02D52A:
+| HannyaMask_GroundKind1 [I] returns at once (code read 2026-12-22)
+HannyaMask_GroundKind1:
 	rts	| 02D52A
-loc_02D52C:
+| HannyaMask_GroundKind2 [I] returns at once (code read 2026-12-22)
+HannyaMask_GroundKind2:
 	rts	| 02D52C
 | HannyaMask_Defeated [C] last hit: sound $55, spawns a second code $31 piece (HannyaMaskPiece_Start), both rise and leave the screen, Obj_ReleaseScrollLock. Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
 HannyaMask_Defeated:
@@ -29887,7 +31612,7 @@ HannyaMask_Defeated:
 	nop	| 02D550
 	move.w	#0x3010,d0	| 02D552
 	jsr	(Task_Spawn).l	| 02D556
-	lea.l	(dat_02E034,pc),a0	| 02D55C
+	lea.l	(HannyaMask_DefeatedTable,pc),a0	| 02D55C
 	nop	| 02D560
 	move.w	#0x0,d0	| 02D562
 	jsr	(Obj_SetFromTable).l	| 02D566
@@ -29913,8 +31638,9 @@ HannyaMask_DefeatedMove:
 	bpl.w	HannyaMask_FrameNoCollide	| 02D5BA
 	move.l	#0xA0000,0x64(a6)	| 02D5BE
 	move.w	#0x6,0xB0(a6)	| 02D5C6
-	move.l	#loc_02D5D2,(a6)	| 02D5CC
-loc_02D5D2:
+	move.l	#HannyaMask_DefeatedMoveWait,(a6)	| 02D5CC
+| HannyaMask_DefeatedMoveWait [I] waits +$B0 frames; after HannyaMask_DefeatedMove (code read 2026-12-22)
+HannyaMask_DefeatedMoveWait:
 	move.l	0x64(a6),d0	| 02D5D2
 	add.l	d0,0x24(a6)	| 02D5D6
 	subq.w	#0x1,0xB0(a6)	| 02D5DA
@@ -29939,8 +31665,9 @@ HannyaMaskPiece_Start:
 	move.l	0x50(a0),0x50(a6)	| 02D620
 	move.l	0x54(a0),0x54(a6)	| 02D626
 	move.l	0x24(a0),0x24(a6)	| 02D62C
-	move.l	#loc_02D638,(a6)	| 02D632
-loc_02D638:
+	move.l	#HannyaMaskPiece_StartSetSpeed,(a6)	| 02D632
+| HannyaMaskPiece_StartSetSpeed [I] sets its speed; after HannyaMaskPiece_Start (code read 2026-12-22)
+HannyaMaskPiece_StartSetSpeed:
 	btst.b	#0x5,0xB7(a6)	| 02D638
 	beq.w	HannyaMask_FrameNoCollide	| 02D63E
 	move.l	#0xA0000,0x64(a6)	| 02D642
@@ -29952,15 +31679,17 @@ HannyaMaskPiece_StartEnd:
 	cmpi.w	#0x100,0x24(a6)	| 02D658
 	blt.w	HannyaMask_FrameNoCollide	| 02D65E
 	jmp	(Task_Kill).l	| 02D662
+| HannyaMask_HitKinds [I] routine by kind of hit in the air (code read 2026-12-22)
 | row [C]: longs (read in MAME by $02D45C)
-dat_02D668:
+HannyaMask_HitKinds:
 	dc.l	HannyaMask_HitKind0
 	dc.l	HannyaMask_HitKind1
 	dc.l	HannyaMask_HitKind2
-dat_02D674:
-	dc.l	loc_02D528
-	dc.l	loc_02D52A
-	dc.l	loc_02D52C
+| HannyaMask_GroundKinds [I] routine by kind of hit on the ground, all three empty (code read 2026-12-22)
+HannyaMask_GroundKinds:
+	dc.l	HannyaMask_GroundKind0
+	dc.l	HannyaMask_GroundKind1
+	dc.l	HannyaMask_GroundKind2
 | HannyaMask_HitResume [C] not the last hit: restores +$B0 / +$B7 / +$A4 and the routine of the moment. Forced in MAME 2026-12-20 from a saved state (hits kept above 0 at $02D446)
 HannyaMask_HitResume:
 	move.w	0x40(a6),0xB0(a6)	| 02D680
@@ -29984,8 +31713,9 @@ HannyaMask_UnusedSmokePuff:
 	move.w	#0x19,0x72(a6)	| 02D6C0
 	move.w	#0xF,0x74(a6)	| 02D6C6
 	andi.b	#0x7F,0x79(a6)	| 02D6CC
-	move.l	#loc_02D6D8,(a6)	| 02D6D2
-loc_02D6D8:
+	move.l	#HannyaMask_UnusedSmokePuffAnim,(a6)	| 02D6D2
+| HannyaMask_UnusedSmokePuffAnim [I] goes on with the saved routine; goes on with HannyaMask_FrameNoCollide; until its animation ends; after HannyaMask_UnusedSmokePuff (code read 2026-12-22)
+HannyaMask_UnusedSmokePuffAnim:
 	tst.b	0x79(a6)	| 02D6D8
 	bpl.w	HannyaMask_FrameNoCollide	| 02D6DC
 	move.l	0xA4(a6),(a6)	| 02D6E0
@@ -30009,16 +31739,20 @@ HannyaMask_HitNoDamage:
 	move.l	#HannyaMask_OnHit,0xEA(a6)	| 02D724
 	movea.l	(a6),a0	| 02D72C
 	jmp	(a0)	| 02D72E
-dat_02D730:
+| HannyaMask_PickColourValues [I] values read by HannyaMask_PickColourTable (code read 2026-12-22)
+HannyaMask_PickColourValues:
 	dc.b	0x00,0x00,0x00,0x01,0x00,0x02,0x00,0x03
-dat_02D738:
+| HannyaMask_PickColourValues2 [I] values read by HannyaMask_PickColourTable (code read 2026-12-22)
+HannyaMask_PickColourValues2:
 	dc.b	0x00,0x04,0x00,0x05,0x00,0x06,0x00,0x07
-dat_02D740:
+| HannyaMask_PickColourValues3 [I] values read by HannyaMask_PickColourTable (code read 2026-12-22)
+HannyaMask_PickColourValues3:
 	dc.b	0x00,0x08,0x00,0x09,0x00,0x0A,0x00,0x0B
-dat_02D748:
-	dc.l	dat_02D730
-	dc.l	dat_02D738
-	dc.l	dat_02D740
+| HannyaMask_PickColourTable [I] pointer table read by HannyaMask_PickColour (code read 2026-12-22)
+HannyaMask_PickColourTable:
+	dc.l	HannyaMask_PickColourValues
+	dc.l	HannyaMask_PickColourValues2
+	dc.l	HannyaMask_PickColourValues3
 | HannyaMask_Start87 [C] entry 87: waits for its wave, sound $56, drops from the top to height $78, circles (HannyaMask_Circle), dashes across, then flies off. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)
 HannyaMask_Start87:
 	jsr	(HannyaMask_PickColour,pc)	| 02D754
@@ -30027,8 +31761,9 @@ HannyaMask_Start87:
 	jsr	(HannyaMask_SetAction,pc)	| 02D75E
 	nop	| 02D762
 	ori.b	#0x1,0x22(a6)	| 02D764
-	move.l	#loc_02D770,(a6)	| 02D76A
-loc_02D770:
+	move.l	#HannyaMask_Start87WaitWave,(a6)	| 02D76A
+| HannyaMask_Start87WaitWave [I] waits for its wave; after HannyaMask_Start87 (code read 2026-12-22)
+HannyaMask_Start87WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02D770
 	beq.w	HannyaMask_Start87Sound	| 02D774
 	rts	| 02D778
@@ -30048,15 +31783,17 @@ HannyaMask_Start87Sound:
 	eori.b	#0x1,0x22(a6)	| 02D7B2
 loc_02D7B8:
 	move.w	#0x100,0x24(a6)	| 02D7B8
-	move.l	#loc_02D7C4,(a6)	| 02D7BE
-loc_02D7C4:
+	move.l	#HannyaMask_Start87SoundSetup,(a6)	| 02D7BE
+| HannyaMask_Start87SoundSetup [I] prepares the next state; after HannyaMask_Start87Sound (code read 2026-12-22)
+HannyaMask_Start87SoundSetup:
 	jsr	(HannyaMask_Blink,pc)	| 02D7C4
 	nop	| 02D7C8
 	subq.w	#0x6,0x24(a6)	| 02D7CA
 	cmpi.w	#0x78,0x24(a6)	| 02D7CE
 	bhi.w	HannyaMask_FrameAndCollide	| 02D7D4
-	move.l	#loc_02D7DE,(a6)	| 02D7D8
-loc_02D7DE:
+	move.l	#HannyaMask_Start87SoundSetup2,(a6)	| 02D7D8
+| HannyaMask_Start87SoundSetup2 [I] prepares the next state; after HannyaMask_Start87SoundSetup (code read 2026-12-22)
+HannyaMask_Start87SoundSetup2:
 	jsr	(HannyaMask_Blink,pc)	| 02D7DE
 	nop	| 02D7E2
 	jsr	(HannyaMask_Circle,pc)	| 02D7E4
@@ -30067,8 +31804,9 @@ loc_02D7DE:
 	jsr	(HannyaMask_SetAction,pc)	| 02D7F4
 	nop	| 02D7F8
 	move.w	#0x20,0xB0(a6)	| 02D7FA
-	move.l	#loc_02D806,(a6)	| 02D800
-loc_02D806:
+	move.l	#HannyaMask_Start87SoundWait,(a6)	| 02D800
+| HannyaMask_Start87SoundWait [I] sets its speed; waits +$B0 frames; after HannyaMask_Start87SoundSetup2 (code read 2026-12-22)
+HannyaMask_Start87SoundWait:
 	jsr	(HannyaMask_Blink,pc)	| 02D806
 	nop	| 02D80A
 	jsr	(HannyaMask_Circle,pc)	| 02D80C
@@ -30082,8 +31820,9 @@ loc_02D806:
 loc_02D82E:
 	move.l	#0x40000,0x80(a6)	| 02D82E
 	move.w	#0x8,0xB0(a6)	| 02D836
-	move.l	#loc_02D842,(a6)	| 02D83C
-loc_02D842:
+	move.l	#HannyaMask_Start87SoundWait2,(a6)	| 02D83C
+| HannyaMask_Start87SoundWait2 [I] sets its speed; waits +$B0 frames; after HannyaMask_Start87SoundWait (code read 2026-12-22)
+HannyaMask_Start87SoundWait2:
 	jsr	(HannyaMask_Blink,pc)	| 02D842
 	nop	| 02D846
 	jsr	(HannyaMask_Circle,pc)	| 02D848
@@ -30111,8 +31850,9 @@ HannyaMask_Start87Move:
 	tst.w	d0	| 02D894
 	beq.w	HannyaMask_FrameAndCollide	| 02D896
 	move.w	#0x10,0xB0(a6)	| 02D89A
-	move.l	#loc_02D8A6,(a6)	| 02D8A0
-loc_02D8A6:
+	move.l	#HannyaMask_Start87MoveWait,(a6)	| 02D8A0
+| HannyaMask_Start87MoveWait [I] sets its speed; waits +$B0 frames; after HannyaMask_Start87Move (code read 2026-12-22)
+HannyaMask_Start87MoveWait:
 	jsr	(HannyaMask_Blink,pc)	| 02D8A6
 	nop	| 02D8AA
 	jsr	(HannyaMask_Circle,pc)	| 02D8AC
@@ -30158,8 +31898,9 @@ HannyaMask_Start88:
 	jsr	(HannyaMask_SetAction,pc)	| 02D92E
 	nop	| 02D932
 	ori.b	#0x1,0x22(a6)	| 02D934
-	move.l	#loc_02D940,(a6)	| 02D93A
-loc_02D940:
+	move.l	#HannyaMask_Start88WaitWave,(a6)	| 02D93A
+| HannyaMask_Start88WaitWave [I] sets its speed; waits for its wave; sound $56; after HannyaMask_Start88 (code read 2026-12-22)
+HannyaMask_Start88WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02D940
 	beq.w	loc_02D94A	| 02D944
 	rts	| 02D948
@@ -30179,8 +31920,9 @@ loc_02D94A:
 	neg.w	0xAC(a6)	| 02D98A
 	eori.b	#0x1,0x22(a6)	| 02D98E
 loc_02D994:
-	move.l	#loc_02D99A,(a6)	| 02D994
-loc_02D99A:
+	move.l	#HannyaMask_Start88Move,(a6)	| 02D994
+| HannyaMask_Start88Move [I] sets its speed; moves with its speed; after HannyaMask_Start88WaitWave (code read 2026-12-22)
+HannyaMask_Start88Move:
 	jsr	(HannyaMask_Blink,pc)	| 02D99A
 	nop	| 02D99E
 	move.l	0x5C(a6),d0	| 02D9A0
@@ -30203,9 +31945,10 @@ HannyaMask_Loop:
 loc_02D9DE:
 	move.b	#0xFF,0x68(a6)	| 02D9DE
 	move.b	#0xFF,0x69(a6)	| 02D9E4
-	move.l	#loc_02D9F4,(a6)	| 02D9EA
+	move.l	#HannyaMask_LoopMove,(a6)	| 02D9EA
 	bra.w	HannyaMask_FrameAndCollide	| 02D9F0
-loc_02D9F4:
+| HannyaMask_LoopMove [I] sets its speed; moves with its speed; after HannyaMask_Loop (code read 2026-12-22)
+HannyaMask_LoopMove:
 	jsr	(HannyaMask_Blink,pc)	| 02D9F4
 	nop	| 02D9F8
 	move.l	0x5C(a6),d0	| 02D9FA
@@ -30222,9 +31965,10 @@ loc_02D9F4:
 	jsr	(HannyaMask_SetAction,pc)	| 02DA22
 	nop	| 02DA26
 	move.w	#0x20,0xB0(a6)	| 02DA28
-	move.l	#loc_02DA38,(a6)	| 02DA2E
+	move.l	#HannyaMask_LoopWait,(a6)	| 02DA2E
 	bra.w	HannyaMask_FrameAndCollide	| 02DA34
-loc_02DA38:
+| HannyaMask_LoopWait [I] sets its speed; waits +$B0 frames; moves; changes its size; after HannyaMask_LoopMove (code read 2026-12-22)
+HannyaMask_LoopWait:
 	jsr	(HannyaMask_CircleDepth,pc)	| 02DA38
 	nop	| 02DA3C
 	subq.b	#0x1,0x68(a6)	| 02DA3E
@@ -30234,9 +31978,10 @@ loc_02DA38:
 	neg.l	0x5C(a6)	| 02DA4E
 	add.l	d0,0x50(a6)	| 02DA52
 	add.l	d0,0x50(a6)	| 02DA56
-	move.l	#loc_02DA64,(a6)	| 02DA5A
+	move.l	#HannyaMask_LoopMove2,(a6)	| 02DA5A
 	bra.w	HannyaMask_FrameNoCollide	| 02DA60
-loc_02DA64:
+| HannyaMask_LoopMove2 [I] sets its speed; moves with its speed; after HannyaMask_LoopWait (code read 2026-12-22)
+HannyaMask_LoopMove2:
 	move.l	0x5C(a6),d0	| 02DA64
 	add.l	d0,0x50(a6)	| 02DA68
 	jsr	(Obj_UpdateScreenPos).w	| 02DA6C
@@ -30248,9 +31993,10 @@ loc_02DA64:
 	tst.w	d0	| 02DA82
 	beq.w	HannyaMask_FrameNoCollide	| 02DA84
 	move.w	#0x20,0xB0(a6)	| 02DA88
-	move.l	#loc_02DA98,(a6)	| 02DA8E
+	move.l	#HannyaMask_LoopWait2,(a6)	| 02DA8E
 	bra.w	HannyaMask_FrameNoCollide	| 02DA94
-loc_02DA98:
+| HannyaMask_LoopWait2 [I] sets its speed; waits +$B0 frames; moves; changes its size; after HannyaMask_LoopMove2 (code read 2026-12-22)
+HannyaMask_LoopWait2:
 	jsr	(HannyaMask_CircleDepth,pc)	| 02DA98
 	nop	| 02DA9C
 	addq.b	#0x1,0x68(a6)	| 02DA9E
@@ -30281,8 +32027,9 @@ HannyaMask_Start89:
 	jsr	(HannyaMask_SetAction,pc)	| 02DAEE
 	nop	| 02DAF2
 	ori.b	#0x1,0x22(a6)	| 02DAF4
-	move.l	#loc_02DB00,(a6)	| 02DAFA
-loc_02DB00:
+	move.l	#HannyaMask_Start89WaitWave,(a6)	| 02DAFA
+| HannyaMask_Start89WaitWave [I] waits for its wave; after HannyaMask_Start89 (code read 2026-12-22)
+HannyaMask_Start89WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02DB00
 	beq.w	HannyaMask_Start89Sound	| 02DB04
 	rts	| 02DB08
@@ -30293,8 +32040,9 @@ HannyaMask_Start89Sound:
 	move.w	#0x56,d0	| 02DB14
 	jsr	(Sound_PlayPanned).w	| 02DB18
 	move.w	#0x100,0x24(a6)	| 02DB1C
-	move.l	#loc_02DB28,(a6)	| 02DB22
-loc_02DB28:
+	move.l	#HannyaMask_Start89SoundSetSpeed,(a6)	| 02DB22
+| HannyaMask_Start89SoundSetSpeed [I] sets its speed; after HannyaMask_Start89Sound (code read 2026-12-22)
+HannyaMask_Start89SoundSetSpeed:
 	jsr	(HannyaMask_Blink,pc)	| 02DB28
 	nop	| 02DB2C
 	subq.w	#0x4,0x24(a6)	| 02DB2E
@@ -30304,16 +32052,18 @@ loc_02DB28:
 	move.w	#0x40,0x84(a6)	| 02DB44
 	move.w	#0xFFF8,0xAC(a6)	| 02DB4A
 	move.w	#0x10,0xB0(a6)	| 02DB50
-	move.l	#loc_02DB5C,(a6)	| 02DB56
-loc_02DB5C:
+	move.l	#HannyaMask_Start89SoundWait,(a6)	| 02DB56
+| HannyaMask_Start89SoundWait [I] waits +$B0 frames; after HannyaMask_Start89SoundSetSpeed (code read 2026-12-22)
+HannyaMask_Start89SoundWait:
 	jsr	(HannyaMask_Blink,pc)	| 02DB5C
 	nop	| 02DB60
 	jsr	(HannyaMask_Circle89,pc)	| 02DB62
 	nop	| 02DB66
 	subq.w	#0x1,0xB0(a6)	| 02DB68
 	bne.w	HannyaMask_FrameAndCollide	| 02DB6C
-	move.l	#loc_02DB76,(a6)	| 02DB70
-loc_02DB76:
+	move.l	#HannyaMask_Start89SoundSetSpeed2,(a6)	| 02DB70
+| HannyaMask_Start89SoundSetSpeed2 [I] sets its speed; after HannyaMask_Start89SoundWait (code read 2026-12-22)
+HannyaMask_Start89SoundSetSpeed2:
 	jsr	(HannyaMask_Blink,pc)	| 02DB76
 	nop	| 02DB7A
 	addq.w	#0x4,0x24(a6)	| 02DB7C
@@ -30324,8 +32074,9 @@ loc_02DB76:
 	nop	| 02DB92
 	move.l	#0xFFFC0000,0x5C(a6)	| 02DB94
 	move.l	#0x20000,0x64(a6)	| 02DB9C
-	move.l	#loc_02DBAA,(a6)	| 02DBA4
-loc_02DBAA:
+	move.l	#HannyaMask_Start89SoundFall,(a6)	| 02DBA4
+| HannyaMask_Start89SoundFall [I] moves up and down with gravity; sets its speed; after HannyaMask_Start89SoundSetSpeed2 (code read 2026-12-22)
+HannyaMask_Start89SoundFall:
 	move.l	0x64(a6),d0	| 02DBAA
 	sub.l	d0,0x24(a6)	| 02DBAE
 	subi.l	#0x800,0x64(a6)	| 02DBB2
@@ -30363,8 +32114,9 @@ HannyaMask_Start90:
 	move.w	#0x0,d0	| 02DC1A
 	jsr	(HannyaMask_SetAction,pc)	| 02DC1E
 	nop	| 02DC22
-	move.l	#loc_02DC2A,(a6)	| 02DC24
-loc_02DC2A:
+	move.l	#HannyaMask_Start90WaitWave,(a6)	| 02DC24
+| HannyaMask_Start90WaitWave [I] waits for its wave; after HannyaMask_Start90 (code read 2026-12-22)
+HannyaMask_Start90WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02DC2A
 	beq.w	HannyaMask_Start90Sound	| 02DC2E
 	rts	| 02DC32
@@ -30413,8 +32165,9 @@ HannyaMask_Start91:
 	move.w	#0x0,d0	| 02DCD2
 	jsr	(HannyaMask_SetAction,pc)	| 02DCD6
 	nop	| 02DCDA
-	move.l	#loc_02DCE2,(a6)	| 02DCDC
-loc_02DCE2:
+	move.l	#HannyaMask_Start91WaitWave,(a6)	| 02DCDC
+| HannyaMask_Start91WaitWave [I] waits for its wave; after HannyaMask_Start91 (code read 2026-12-22)
+HannyaMask_Start91WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02DCE2
 	beq.w	HannyaMask_Start91Sound	| 02DCE6
 	rts	| 02DCEA
@@ -30434,10 +32187,11 @@ HannyaMask_Start91Sound:
 loc_02DD24:
 	move.w	#0x10,0x24(a6)	| 02DD24
 	move.l	#0x0,0x64(a6)	| 02DD2A
-	move.l	#loc_02DD44,0xA4(a6)	| 02DD32
+	move.l	#HannyaMask_Start91SoundChain,0xA4(a6)	| 02DD32
 	move.l	#HannyaMask_Bounce,(a6)	| 02DD3A
 	bra.w	HannyaMask_Bounce	| 02DD40
-loc_02DD44:
+| HannyaMask_Start91SoundChain [I] goes on with HannyaMask_Bounce; after HannyaMask_Start91Sound (code read 2026-12-22)
+HannyaMask_Start91SoundChain:
 	jsr	(Obj_UpdateScreenPos).w	| 02DD44
 	move.w	0x14(a6),d0	| 02DD48
 	move.w	#0x40,d1	| 02DD4C
@@ -30446,10 +32200,11 @@ loc_02DD44:
 	nop	| 02DD58
 	tst.w	d0	| 02DD5A
 	bne.w	HannyaMask_FrameAndCollide	| 02DD5C
-	move.l	#loc_02DD72,0xA4(a6)	| 02DD60
+	move.l	#HannyaMask_Start91SoundChain2,0xA4(a6)	| 02DD60
 	move.l	#HannyaMask_Bounce,(a6)	| 02DD68
 	bra.w	HannyaMask_Bounce	| 02DD6E
-loc_02DD72:
+| HannyaMask_Start91SoundChain2 [I] sets its speed; goes on with HannyaMask_Bounce, HannyaMask_Start91End; after HannyaMask_Start91SoundChain (code read 2026-12-22)
+HannyaMask_Start91SoundChain2:
 	jsr	(Obj_UpdateScreenPos).w	| 02DD72
 	move.w	0x14(a6),d0	| 02DD76
 	move.w	#0x30,d1	| 02DD7A
@@ -30497,8 +32252,9 @@ HannyaMask_Start92:
 	move.w	#0x2,d0	| 02DE0C
 	jsr	(HannyaMask_SetAction,pc)	| 02DE10
 	nop	| 02DE14
-	move.l	#loc_02DE1C,(a6)	| 02DE16
-loc_02DE1C:
+	move.l	#HannyaMask_Start92WaitWave,(a6)	| 02DE16
+| HannyaMask_Start92WaitWave [I] sets its speed; waits for its wave; sound $56; changes its size; after HannyaMask_Start92 (code read 2026-12-22)
+HannyaMask_Start92WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02DE1C
 	beq.w	loc_02DE26	| 02DE20
 	rts	| 02DE24
@@ -30514,8 +32270,9 @@ loc_02DE26:
 	move.w	#0x20,0x24(a6)	| 02DE54
 	move.b	#0xDF,0x68(a6)	| 02DE5A
 	move.b	#0xDF,0x69(a6)	| 02DE60
-	move.l	#loc_02DE6C,(a6)	| 02DE66
-loc_02DE6C:
+	move.l	#HannyaMask_Start92Move,(a6)	| 02DE66
+| HannyaMask_Start92Move [I] sets its speed; moves with its speed; after HannyaMask_Start92WaitWave (code read 2026-12-22)
+HannyaMask_Start92Move:
 	move.l	0x5C(a6),d0	| 02DE6C
 	add.l	d0,0x50(a6)	| 02DE70
 	jsr	(Obj_UpdateScreenPos).w	| 02DE74
@@ -30526,9 +32283,10 @@ loc_02DE6C:
 	nop	| 02DE88
 	tst.w	d0	| 02DE8A
 	bne.w	HannyaMask_FrameNoCollide	| 02DE8C
-	move.l	#loc_02DE9A,(a6)	| 02DE90
+	move.l	#HannyaMask_Start92Move2,(a6)	| 02DE90
 	bra.w	HannyaMask_FrameNoCollide	| 02DE96
-loc_02DE9A:
+| HannyaMask_Start92Move2 [I] sets its speed; moves with its speed; after HannyaMask_Start92Move (code read 2026-12-22)
+HannyaMask_Start92Move2:
 	move.l	0x5C(a6),d0	| 02DE9A
 	add.l	d0,0x50(a6)	| 02DE9E
 	jsr	(Obj_UpdateScreenPos).w	| 02DEA2
@@ -30540,16 +32298,18 @@ loc_02DE9A:
 	tst.w	d0	| 02DEB8
 	beq.w	HannyaMask_FrameNoCollide	| 02DEBA
 	move.w	#0x20,0xB0(a6)	| 02DEBE
-	move.l	#loc_02DECE,(a6)	| 02DEC4
+	move.l	#HannyaMask_Start92Zoom,(a6)	| 02DEC4
 	bra.w	HannyaMask_FrameNoCollide	| 02DECA
-loc_02DECE:
+| HannyaMask_Start92Zoom [I] changes its size; after HannyaMask_Start92Move2 (code read 2026-12-22)
+HannyaMask_Start92Zoom:
 	addq.b	#0x1,0x68(a6)	| 02DECE
 	addq.b	#0x1,0x69(a6)	| 02DED2
-	bcc.w	loc_02DEEC	| 02DED6
+	bcc.w	HannyaMask_Start92Wait	| 02DED6
 	move.b	#0xFF,0x68(a6)	| 02DEDA
 	move.b	#0xFF,0x69(a6)	| 02DEE0
-	move.l	#loc_02DEEC,(a6)	| 02DEE6
-loc_02DEEC:
+	move.l	#HannyaMask_Start92Wait,(a6)	| 02DEE6
+| HannyaMask_Start92Wait [I] sets its speed; waits +$B0 frames; moves; after HannyaMask_Start92Zoom (code read 2026-12-22)
+HannyaMask_Start92Wait:
 	jsr	(HannyaMask_CircleFacing,pc)	| 02DEEC
 	nop	| 02DEF0
 	subq.w	#0x1,0xB0(a6)	| 02DEF2
@@ -30557,24 +32317,27 @@ loc_02DEEC:
 	move.l	#0xFFFC0000,0x5C(a6)	| 02DEFA
 	add.l	d0,0x50(a6)	| 02DF02
 	add.l	d0,0x50(a6)	| 02DF06
-	move.l	#loc_02DF14,(a6)	| 02DF0A
+	move.l	#HannyaMask_Start92SetSpeed,(a6)	| 02DF0A
 	bra.w	HannyaMask_FrameNoCollide	| 02DF10
-loc_02DF14:
+| HannyaMask_Start92SetSpeed [I] sets its speed; after HannyaMask_Start92Wait (code read 2026-12-22)
+HannyaMask_Start92SetSpeed:
 	jsr	(HannyaMask_Blink,pc)	| 02DF14
 	nop	| 02DF18
 	addq.w	#0x4,0x24(a6)	| 02DF1A
 	cmpi.w	#0xA0,0x24(a6)	| 02DF1E
 	bcs.w	HannyaMask_FrameAndCollide	| 02DF24
 	move.l	#0x28000,0x64(a6)	| 02DF28
-	move.l	#loc_02DF3A,(a6)	| 02DF30
+	move.l	#HannyaMask_Start92Fall,(a6)	| 02DF30
 	bra.w	HannyaMask_FrameAndCollide	| 02DF36
-loc_02DF3A:
+| HannyaMask_Start92Fall [I] moves up and down with gravity; sets its speed; after HannyaMask_Start92SetSpeed (code read 2026-12-22)
+HannyaMask_Start92Fall:
 	move.l	0x64(a6),d0	| 02DF3A
 	sub.l	d0,0x24(a6)	| 02DF3E
 	subi.l	#0x800,0x64(a6)	| 02DF42
-	bpl.w	loc_02DF54	| 02DF4A
-	move.l	#loc_02DF54,(a6)	| 02DF4E
-loc_02DF54:
+	bpl.w	HannyaMask_Start92End	| 02DF4A
+	move.l	#HannyaMask_Start92End,(a6)	| 02DF4E
+| HannyaMask_Start92End [I] sets its speed; ends the object; moves with its speed; after HannyaMask_Start92Fall (code read 2026-12-22)
+HannyaMask_Start92End:
 	jsr	(HannyaMask_Blink,pc)	| 02DF54
 	nop	| 02DF58
 	move.l	0x5C(a6),d0	| 02DF5A
@@ -30604,7 +32367,7 @@ HannyaMask_CircleFacing:
 HannyaMask_PickColour:
 	moveq	#0x0,d0	| 02DFAC
 	move.b	0xBA(a6),d0	| 02DFAE
-	lea.l	(dat_02D748,pc),a0	| 02DFB2
+	lea.l	(HannyaMask_PickColourTable,pc),a0	| 02DFB2
 	add.w	d0,d0	| 02DFB6
 	add.w	d0,d0	| 02DFB8
 	movea.l	(a0,d0.w),a0	| 02DFBA
@@ -30636,8 +32399,9 @@ HannyaMask_UnusedScreenEdge:
 	cmpi.w	#0x2,d1	| 02DFFA
 	beq.w	loc_02E022	| 02DFFE
 	ori.b	#0x2,0xB7(a6)	| 02E002
-	move.l	#loc_02E010,0xA4(a6)	| 02E008
-loc_02E010:
+	move.l	#HannyaMask_UnusedScreenEdgeColumnTest,0xA4(a6)	| 02E008
+| HannyaMask_UnusedScreenEdgeColumnTest [I] tests where it is on the screen; after HannyaMask_UnusedScreenEdge (code read 2026-12-22)
+HannyaMask_UnusedScreenEdgeColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 02E010
 	cmpi.w	#0x2,d1	| 02E014
 	bne.w	loc_02E022	| 02E018
@@ -30654,9 +32418,11 @@ HannyaMask_OutsideRange:
 loc_02E030:
 	moveq	#0x1,d0	| 02E030
 	rts	| 02E032
-dat_02E034:
-	dc.l	dat_02E038
-dat_02E038:
+| HannyaMask_DefeatedTable [I] pointer table read by HannyaMask_Defeated (code read 2026-12-22)
+HannyaMask_DefeatedTable:
+	dc.l	HannyaMask_DefeatedValues
+| HannyaMask_DefeatedValues [I] values read by HannyaMask_DefeatedTable (code read 2026-12-22)
+HannyaMask_DefeatedValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x00,0xFF,0xFF
 | General_SetDefaultsWave [C] General as a wave enemy (code $2A, EnemySpawnTable entry 94, area 2 enemy script record $044B0C): +$BC = 0 (not the boss), waits for its wave. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C).
 General_SetDefaultsWave:
@@ -30728,8 +32494,9 @@ General_WaveCastWait:
 General_WaveCast:
 	move.w	#0x9,0x74(a6)	| 02E13C
 	clr.b	0x79(a6)	| 02E142
-	move.l	#loc_02E14C,(a6)	| 02E146
-loc_02E14C:
+	move.l	#General_WaveCastAnim,(a6)	| 02E146
+| General_WaveCastAnim [I] sets its speed; aims at a player; until its animation ends; sub-action $5; after General_WaveCast (code read 2026-12-22)
+General_WaveCastAnim:
 	tst.b	0x79(a6)	| 02E14C
 	bpl.w	General_DrawHit	| 02E150
 	move.l	#0x30000,0x80(a6)	| 02E154
@@ -30794,9 +32561,10 @@ General_IntroPose:
 	move.w	#0x320,d3	| 02E244
 	jsr	(Fix_FillRect).w	| 02E248
 	move.w	#0x3,0x74(a6)	| 02E24C
-	move.l	#loc_02E25C,(a6)	| 02E252
+	move.l	#General_IntroPoseAnim,(a6)	| 02E252
 	clr.b	0x79(a6)	| 02E258
-loc_02E25C:
+| General_IntroPoseAnim [I] until its animation ends; sub-action $0; after General_IntroPose (code read 2026-12-22)
+General_IntroPoseAnim:
 	tst.b	0x79(a6)	| 02E25C
 	bpl.w	General_Draw	| 02E260
 	movea.l	0x94(a6),a0	| 02E264
@@ -30869,22 +32637,24 @@ General_Approach:
 General_Retreat:
 	clr.b	0x79(a6)	| 02E34A
 	move.w	#0x9,0x74(a6)	| 02E34E
-	move.l	#loc_02E372,(a6)	| 02E354
+	move.l	#General_RetreatLaunch,(a6)	| 02E354
 	jsr	(Rand_Byte).w	| 02E35A
 	andi.w	#0x7,d0	| 02E35E
 	add.b	(DIFFICULTY-A5_BASE,a5),d0	| 02E362
 	cmpi.w	#0x7,d0	| 02E366
-	bls.b	loc_02E372	| 02E36A
+	bls.b	General_RetreatLaunch	| 02E36A
 	move.w	#0x4,0x74(a6)	| 02E36C
-loc_02E372:
+| General_RetreatLaunch [I] sets its speed; sets its speed toward the target; after General_Retreat (code read 2026-12-22)
+General_RetreatLaunch:
 	move.w	0xAC(a6),0x84(a6)	| 02E372
 	addi.b	#0x80,0x85(a6)	| 02E378
 	jsr	(Obj_SnapDirectionH).w	| 02E37E
 	move.l	#0x4000,0x80(a6)	| 02E382
 	jsr	(Obj_SpeedVector).w	| 02E38A
 	move.l	d0,0x5C(a6)	| 02E38E
-	move.l	#loc_02E398,(a6)	| 02E392
-loc_02E398:
+	move.l	#General_RetreatAnim,(a6)	| 02E392
+| General_RetreatAnim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; moves; sub-action $1; after General_RetreatLaunch (code read 2026-12-22)
+General_RetreatAnim:
 	jsr	(Anim_SetAction).w	| 02E398
 	jsr	(Obj_FaceTarget).w	| 02E39C
 	move.l	0x5C(a6),d0	| 02E3A0
@@ -30920,12 +32690,13 @@ loc_02E40A:
 General_Spell:
 	movea.l	0x40(a6),a0	| 02E414
 	move.w	(a0)+,d0	| 02E418
-	bmi.w	loc_02E454	| 02E41A
+	bmi.w	General_SpellChain	| 02E41A
 	move.l	a0,0x40(a6)	| 02E41E
 	move.w	d0,0x74(a6)	| 02E422
 	clr.b	0x79(a6)	| 02E426
-	move.l	#loc_02E430,(a6)	| 02E42A
-loc_02E430:
+	move.l	#General_SpellAnim,(a6)	| 02E42A
+| General_SpellAnim [I] aims at a player; until its animation ends; moves; after General_Spell (code read 2026-12-22)
+General_SpellAnim:
 	jsr	(Obj_FaceTarget).w	| 02E430
 	move.l	#0x1000,d0	| 02E434
 	btst.b	#0x0,0x22(a6)	| 02E43A
@@ -30936,26 +32707,31 @@ loc_02E444:
 	tst.b	0x79(a6)	| 02E448
 	bpl.w	General_DrawHit	| 02E44C
 	bra.w	General_Spell	| 02E450
-loc_02E454:
+| General_SpellChain [I] goes on with General_DrawHit; branched to from General_Spell (code read 2026-12-22)
+General_SpellChain:
 	move.l	#General_Think,(a6)	| 02E454
 	bra.w	General_DrawHit	| 02E45A
 | General_SpellTable [C] General: 4 pointers to sub-action sequences ending with -1. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
 General_SpellTable:
-	dc.l	dat_02E46E
-	dc.l	dat_02E476
-	dc.l	dat_02E47E
-	dc.l	dat_02E46E
-dat_02E46E:
+	dc.l	General_SpellValues
+	dc.l	General_SpellValues2
+	dc.l	General_SpellValues3
+	dc.l	General_SpellValues
+| General_SpellValues [I] values read by General_SpellTable (code read 2026-12-22)
+General_SpellValues:
 	dc.b	0x00,0x05,0x00,0x06,0x00,0x04,0xFF,0xFF
-dat_02E476:
+| General_SpellValues2 [I] values read by General_SpellTable (code read 2026-12-22)
+General_SpellValues2:
 	dc.b	0x00,0x04,0x00,0x06,0x00,0x04,0xFF,0xFF
-dat_02E47E:
+| General_SpellValues3 [I] values read by General_SpellTable (code read 2026-12-22)
+General_SpellValues3:
 	dc.b	0x00,0x06,0x00,0x05,0x00,0x06,0xFF,0xFF
 | General_GetInDepth [C] General: moves up or down (sub-action 1) to the player's depth, then the next step (+$0C). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
 General_GetInDepth:
-	move.l	#loc_02E494,(a6)	| 02E486
+	move.l	#General_GetInDepthLaunch,(a6)	| 02E486
 	move.l	#0x18000,0x80(a6)	| 02E48C
-loc_02E494:
+| General_GetInDepthLaunch [I] goes on with the saved routine; tests where it is on the screen; aims at a player; sets its speed toward the target; moves; sub-action $1; after General_GetInDepth (code read 2026-12-22)
+General_GetInDepthLaunch:
 	jsr	(Obj_AimAtP1).w	| 02E494
 	move.l	a4,0x90(a6)	| 02E498
 	move.w	0xAC(a6),0x84(a6)	| 02E49C
@@ -31012,16 +32788,18 @@ loc_02E53A:
 General_Hit:
 	move.w	#0x19,0xB0(a6)	| 02E546
 	clr.l	0x64(a6)	| 02E54C
-	move.l	#loc_02E562,(a6)	| 02E550
+	move.l	#General_HitHitHold,(a6)	| 02E550
 	subq.w	#0x1,0x86(a6)	| 02E556
 	beq.w	General_Die	| 02E55A
 	bmi.w	General_Die	| 02E55E
-loc_02E562:
+| General_HitHitHold [I] waits until the attacker is done with its hit; after General_Hit (code read 2026-12-22)
+General_HitHitHold:
 	movea.l	0xA8(a6),a0	| 02E562
 	tst.b	0x7B(a0)	| 02E566
 	bmi.w	General_HitStop	| 02E56A
-	move.l	#loc_02E574,(a6)	| 02E56E
-loc_02E574:
+	move.l	#General_HitWait,(a6)	| 02E56E
+| General_HitWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after General_HitHitHold (code read 2026-12-22)
+General_HitWait:
 	move.l	0x5C(a6),d0	| 02E574
 	move.w	#0xD666,d1	| 02E578
 	jsr	(Math_MulFixed).w	| 02E57C
@@ -31078,7 +32856,7 @@ General_IgnoreHit:
 	jmp	(a0)	| 02E62C
 | General_Blocked [C] General: hit with no damage (Obj_PackStatus 0), pushed back, then resumes. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
 General_Blocked:
-	move.l	#loc_02E658,(a6)	| 02E62E
+	move.l	#General_BlockedHitHold,(a6)	| 02E62E
 	clr.b	0x71(a6)	| 02E634
 	jsr	(Anim_SetAction).w	| 02E638
 	clr.b	0x7A(a6)	| 02E63C
@@ -31086,9 +32864,10 @@ General_Blocked:
 	movea.l	0xA8(a6),a4	| 02E646
 	move.w	0x50(a6),d0	| 02E64A
 	cmp.w	0x50(a4),d0	| 02E64E
-	bls.b	loc_02E658	| 02E652
+	bls.b	General_BlockedHitHold	| 02E652
 	neg.w	0x5C(a6)	| 02E654
-loc_02E658:
+| General_BlockedHitHold [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after General_Blocked (code read 2026-12-22)
+General_BlockedHitHold:
 	move.l	0x5C(a6),d0	| 02E658
 	move.w	#0xCCCD,d1	| 02E65C
 	jsr	(Math_MulFixed).w	| 02E660
@@ -31115,8 +32894,9 @@ loc_02E6AA:
 	jsr	(Obj_FaceMoveDirection).w	| 02E6B0
 	eori.b	#0x1,0x22(a6)	| 02E6B4
 	move.w	#0x0,0x74(a6)	| 02E6BA
-	move.l	#loc_02E6C6,(a6)	| 02E6C0
-loc_02E6C6:
+	move.l	#General_PushedMove,(a6)	| 02E6C0
+| General_PushedMove [I] sets its speed; tests where it is on the screen; moves with its speed; after General_Pushed (code read 2026-12-22)
+General_PushedMove:
 	move.l	0x60(a6),d0	| 02E6C6
 	add.l	d0,0x5C(a6)	| 02E6CA
 	move.l	0x5C(a6),d0	| 02E6CE
@@ -31124,8 +32904,9 @@ loc_02E6C6:
 	jsr	(Obj_ScreenColumn).w	| 02E6D6
 	cmpi.b	#0x0,d1	| 02E6DA
 	beq.w	General_Draw	| 02E6DE
-	move.l	#loc_02E6E8,(a6)	| 02E6E2
-loc_02E6E8:
+	move.l	#General_PushedHitHold,(a6)	| 02E6E2
+| General_PushedHitHold [I] waits until the attacker is done with its hit; sets or uses its hit routine; after General_PushedMove (code read 2026-12-22)
+General_PushedHitHold:
 	movea.l	0xA8(a6),a0	| 02E6E8
 	movea.l	0x94(a0),a0	| 02E6EC
 	cmpi.b	#0x7,0xF0(a0)	| 02E6F0
@@ -31146,15 +32927,17 @@ General_Die:
 	move.l	0x5C(a6),d0	| 02E72C
 	asr.l	#0x1,d0	| 02E730
 	move.l	d0,0x5C(a6)	| 02E732
-	move.l	#loc_02E73C,(a6)	| 02E736
-loc_02E73C:
+	move.l	#General_DieAnim,(a6)	| 02E736
+| General_DieAnim [I] sets its speed; until its animation ends; sub-action $C; after General_Die (code read 2026-12-22)
+General_DieAnim:
 	tst.b	0x79(a6)	| 02E73C
 	bpl.w	General_Draw	| 02E740
 	move.w	#0x3,0x64(a6)	| 02E744
 	move.l	#0x2000,0x6A(a6)	| 02E74A
 	move.w	#0xC,0x74(a6)	| 02E752
-	move.l	#loc_02E75E,(a6)	| 02E758
-loc_02E75E:
+	move.l	#General_DieFall,(a6)	| 02E758
+| General_DieFall [I] moves up and down with gravity; sets its speed; sound $46; moves with its speed; sub-action $D; after General_DieAnim (code read 2026-12-22)
+General_DieFall:
 	move.l	0x5C(a6),d0	| 02E75E
 	add.l	d0,0x50(a6)	| 02E762
 	jsr	(Obj_ApplyGravity).w	| 02E766
@@ -31164,8 +32947,9 @@ loc_02E75E:
 	move.w	#0xD,0x74(a6)	| 02E776
 	clr.b	0x79(a6)	| 02E77C
 	move.l	#0x4000,0x80(a6)	| 02E780
-	move.l	#loc_02E78E,(a6)	| 02E788
-loc_02E78E:
+	move.l	#General_DieAnim2,(a6)	| 02E788
+| General_DieAnim2 [I] until its animation ends; sub-action $A; after General_DieFall (code read 2026-12-22)
+General_DieAnim2:
 	tst.b	0x79(a6)	| 02E78E
 	bpl.w	General_Draw	| 02E792
 	move.w	#0xA,0x74(a6)	| 02E796
@@ -31207,10 +32991,11 @@ General_WaitMonarch:
 	jsr	(Task_Spawn).w	| 02E81C
 	move.l	a6,0x94(a1)	| 02E820
 	jsr	(Obj_HideColumns).w	| 02E824
-	move.l	#loc_02E83C,(a6)	| 02E828
+	move.l	#General_WaitMonarchEnd,(a6)	| 02E828
 	move.l	#Obj_DrawAlt,0x38(a6)	| 02E82E
 	move.w	#0x0,0x12(a6)	| 02E836
-loc_02E83C:
+| General_WaitMonarchEnd [I] ends the object; after General_WaitMonarch (code read 2026-12-22)
+General_WaitMonarchEnd:
 	moveq	#0x1,d0	| 02E83C
 	moveq	#0xA,d1	| 02E83E
 	jsr	(Obj_WipeIn).w	| 02E840
@@ -31224,8 +33009,9 @@ General_WalkOff:
 	move.w	#0x1,0x74(a6)	| 02E858
 	move.b	#0x1,0x22(a6)	| 02E85E
 	move.l	#0x20000,0x5C(a6)	| 02E864
-	move.l	#loc_02E872,(a6)	| 02E86C
-loc_02E872:
+	move.l	#General_WalkOffEnd,(a6)	| 02E86C
+| General_WalkOffEnd [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after General_WalkOff (code read 2026-12-22)
+General_WalkOffEnd:
 	move.l	0x5C(a6),d0	| 02E872
 	add.l	d0,0x50(a6)	| 02E876
 	jsr	(Obj_ScreenColumn).w	| 02E87A
@@ -31277,8 +33063,9 @@ Monarch_Intro:
 	move.w	#0xA,0x74(a6)	| 02E922
 	move.b	#0xFF,0xBD(a6)	| 02E928
 	clr.b	0x79(a6)	| 02E92E
-	move.l	#loc_02E938,(a6)	| 02E932
-loc_02E938:
+	move.l	#Monarch_IntroAnim,(a6)	| 02E932
+| Monarch_IntroAnim [I] sound $F4; until its animation ends; moves; sub-action $B; after Monarch_Intro (code read 2026-12-22)
+Monarch_IntroAnim:
 	tst.b	0x79(a6)	| 02E938
 	bpl.w	Monarch_Draw	| 02E93C
 	subi.w	#0x38,0x50(a6)	| 02E940
@@ -31302,8 +33089,9 @@ Monarch_ThrowCloak:
 	move.w	#0x1500,d0	| 02E98A
 	jsr	(Task_Spawn).w	| 02E98E
 	move.l	a6,0x94(a1)	| 02E992
-	move.l	#loc_02E99C,(a6)	| 02E996
-loc_02E99C:
+	move.l	#Monarch_ThrowCloakAnim,(a6)	| 02E996
+| Monarch_ThrowCloakAnim [I] until its animation ends; sub-action $0; after Monarch_ThrowCloak (code read 2026-12-22)
+Monarch_ThrowCloakAnim:
 	tst.b	0x79(a6)	| 02E99C
 	bpl.w	Monarch_Draw	| 02E9A0
 	move.w	#0x0,0x74(a6)	| 02E9A4
@@ -31312,7 +33100,7 @@ loc_02E99C:
 Monarch_IntroEnd:
 	subq.w	#0x1,0xB0(a6)	| 02E9B0
 	bpl.w	Monarch_Draw	| 02E9B4
-	bsr.w	sub_02EA16	| 02E9B8
+	bsr.w	Monarch_IntroEndClearText	| 02E9B8
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 02E9BC
 	movea.l	0x94(a6),a0	| 02E9C0
 	move.b	#0x0,0xBD(a0)	| 02E9C4
@@ -31340,7 +33128,8 @@ loc_02EA00:
 	jsr	(Obj_UpdateScreenPos).w	| 02EA08
 	move.w	0x54(a6),0xA(a6)	| 02EA0C
 	jmp	(DrawList_Add).w	| 02EA12
-sub_02EA16:
+| Monarch_IntroEndClearText [I] goes on with Fix_FillRect; clears a fix text; called by Monarch_IntroEnd (code read 2026-12-22)
+Monarch_IntroEndClearText:
 	move.w	#0x7016,d2	| 02EA16
 	moveq	#0x27,d0	| 02EA1A
 	moveq	#0x4,d1	| 02EA1C
@@ -31394,14 +33183,15 @@ loc_02EAAC:
 Monarch_Retreat:
 	clr.b	0x79(a6)	| 02EAD6
 	move.w	#0x6,0x74(a6)	| 02EADA
-	move.l	#loc_02EAFE,(a6)	| 02EAE0
+	move.l	#Monarch_RetreatLaunch,(a6)	| 02EAE0
 	jsr	(Rand_Byte).w	| 02EAE6
 	andi.w	#0x7,d0	| 02EAEA
 	add.b	(DIFFICULTY-A5_BASE,a5),d0	| 02EAEE
 	cmpi.w	#0x7,d0	| 02EAF2
-	bls.b	loc_02EAFE	| 02EAF6
+	bls.b	Monarch_RetreatLaunch	| 02EAF6
 	move.w	#0x1,0x74(a6)	| 02EAF8
-loc_02EAFE:
+| Monarch_RetreatLaunch [I] sets its speed; sets its speed toward the target; after Monarch_Retreat (code read 2026-12-22)
+Monarch_RetreatLaunch:
 	move.w	0xAC(a6),0x84(a6)	| 02EAFE
 	addi.b	#0x80,0x85(a6)	| 02EB04
 	jsr	(Obj_SnapDirectionH).w	| 02EB0A
@@ -31409,8 +33199,9 @@ loc_02EAFE:
 	jsr	(Obj_SpeedVector).w	| 02EB16
 	move.l	d0,0x5C(a6)	| 02EB1A
 	clr.l	0x60(a6)	| 02EB1E
-	move.l	#loc_02EB28,(a6)	| 02EB22
-loc_02EB28:
+	move.l	#Monarch_RetreatAnim,(a6)	| 02EB22
+| Monarch_RetreatAnim [I] sets its speed; goes on with Monarch_Leap, Monarch_Think; aims at a player; sets its speed toward the target; until its animation ends; moves; after Monarch_RetreatLaunch (code read 2026-12-22)
+Monarch_RetreatAnim:
 	jsr	(Anim_SetAction).w	| 02EB28
 	jsr	(Obj_FaceTarget).w	| 02EB2C
 	move.l	0x5C(a6),d0	| 02EB30
@@ -31432,29 +33223,33 @@ loc_02EB28:
 Monarch_Leap:
 	move.w	#0x3,0x74(a6)	| 02EB7E
 	clr.b	0x79(a6)	| 02EB84
-	move.l	#loc_02EB8E,(a6)	| 02EB88
-loc_02EB8E:
+	move.l	#Monarch_LeapAnim,(a6)	| 02EB88
+| Monarch_LeapAnim [I] until its animation ends; sub-action $4; after Monarch_Leap (code read 2026-12-22)
+Monarch_LeapAnim:
 	tst.b	0x79(a6)	| 02EB8E
 	bpl.w	Monarch_DrawHit	| 02EB92
 	move.w	#0x4,0x74(a6)	| 02EB96
-	move.l	#loc_02EBA2,(a6)	| 02EB9C
-loc_02EBA2:
+	move.l	#Monarch_LeapFall,(a6)	| 02EB9C
+| Monarch_LeapFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $5; after Monarch_LeapAnim (code read 2026-12-22)
+Monarch_LeapFall:
 	move.l	0x5C(a6),d0	| 02EBA2
 	add.l	d0,0x50(a6)	| 02EBA6
 	jsr	(Obj_ApplyGravity).w	| 02EBAA
 	bne.w	Monarch_DrawHit	| 02EBAE
 	move.w	#0x5,0x74(a6)	| 02EBB2
 	clr.b	0x79(a6)	| 02EBB8
-	move.l	#loc_02EBC2,(a6)	| 02EBBC
-loc_02EBC2:
+	move.l	#Monarch_LeapAnim2,(a6)	| 02EBBC
+| Monarch_LeapAnim2 [I] goes on with the saved routine; goes on with Monarch_DrawHit; until its animation ends; after Monarch_LeapFall (code read 2026-12-22)
+Monarch_LeapAnim2:
 	tst.b	0x79(a6)	| 02EBC2
 	bpl.w	Monarch_DrawHit	| 02EBC6
 	move.l	0xC(a6),(a6)	| 02EBCA
 	bra.w	Monarch_DrawHit	| 02EBCE
 | Monarch_Slash [C] Dark Monarch: steps forward while the slash plays. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
 Monarch_Slash:
-	move.l	#loc_02EBD8,(a6)	| 02EBD2
-loc_02EBD8:
+	move.l	#Monarch_SlashAnim,(a6)	| 02EBD2
+| Monarch_SlashAnim [I] aims at a player; until its animation ends; moves; after Monarch_Slash (code read 2026-12-22)
+Monarch_SlashAnim:
 	jsr	(Obj_FaceTarget).w	| 02EBD8
 	move.l	#0x800,d0	| 02EBDC
 	btst.b	#0x0,0x22(a6)	| 02EBE2
@@ -31468,9 +33263,10 @@ loc_02EBEC:
 	bra.w	Monarch_DrawHit	| 02EBFE
 | Monarch_GetInDepth [C] Dark Monarch: moves up or down (sub-action $12) to the player's depth, then the next step (+$0C). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
 Monarch_GetInDepth:
-	move.l	#loc_02EC10,(a6)	| 02EC02
+	move.l	#Monarch_GetInDepthLaunch,(a6)	| 02EC02
 	move.l	#0x10000,0x80(a6)	| 02EC08
-loc_02EC10:
+| Monarch_GetInDepthLaunch [I] goes on with the saved routine; tests where it is on the screen; aims at a player; sets its speed toward the target; moves; sub-action $12; after Monarch_GetInDepth (code read 2026-12-22)
+Monarch_GetInDepthLaunch:
 	jsr	(Obj_AimAtP1).w	| 02EC10
 	move.l	a4,0x90(a6)	| 02EC14
 	move.w	0xAC(a6),0x84(a6)	| 02EC18
@@ -31532,16 +33328,18 @@ loc_02ECC0:
 Monarch_Hit:
 	move.w	#0x19,0xB0(a6)	| 02ECD2
 	clr.l	0x64(a6)	| 02ECD8
-	move.l	#loc_02ECEE,(a6)	| 02ECDC
+	move.l	#Monarch_HitHitHold,(a6)	| 02ECDC
 	subq.w	#0x1,0x86(a6)	| 02ECE2
 	beq.w	Monarch_Die	| 02ECE6
 	bmi.w	Monarch_Die	| 02ECEA
-loc_02ECEE:
+| Monarch_HitHitHold [I] waits until the attacker is done with its hit; after Monarch_Hit (code read 2026-12-22)
+Monarch_HitHitHold:
 	movea.l	0xA8(a6),a0	| 02ECEE
 	tst.b	0x7B(a0)	| 02ECF2
 	bmi.w	Monarch_HitStop	| 02ECF6
-	move.l	#loc_02ED00,(a6)	| 02ECFA
-loc_02ED00:
+	move.l	#Monarch_HitFall,(a6)	| 02ECFA
+| Monarch_HitFall [I] moves up and down with gravity; sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after Monarch_HitHitHold (code read 2026-12-22)
+Monarch_HitFall:
 	jsr	(Obj_ApplyGravity).w	| 02ED00
 	move.l	0x5C(a6),d0	| 02ED04
 	move.w	#0xD666,d1	| 02ED08
@@ -31596,7 +33394,7 @@ Monarch_IgnoreHit:
 	jmp	(a0)	| 02EDB4
 | Monarch_Blocked [C] Dark Monarch: hit with no damage (Obj_PackStatus 0), pushed back, then resumes. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
 Monarch_Blocked:
-	move.l	#loc_02EDE0,(a6)	| 02EDB6
+	move.l	#Monarch_BlockedFall,(a6)	| 02EDB6
 	clr.b	0x71(a6)	| 02EDBC
 	jsr	(Anim_SetAction).w	| 02EDC0
 	clr.b	0x7A(a6)	| 02EDC4
@@ -31604,9 +33402,10 @@ Monarch_Blocked:
 	movea.l	0xA8(a6),a4	| 02EDCE
 	move.w	0x50(a6),d0	| 02EDD2
 	cmp.w	0x50(a4),d0	| 02EDD6
-	bls.b	loc_02EDE0	| 02EDDA
+	bls.b	Monarch_BlockedFall	| 02EDDA
 	neg.w	0x5C(a6)	| 02EDDC
-loc_02EDE0:
+| Monarch_BlockedFall [I] moves up and down with gravity; waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after Monarch_Blocked (code read 2026-12-22)
+Monarch_BlockedFall:
 	jsr	(Obj_ApplyGravity).w	| 02EDE0
 	move.l	0x5C(a6),d0	| 02EDE4
 	move.w	#0xCCCD,d1	| 02EDE8
@@ -31635,8 +33434,9 @@ loc_02EE3C:
 	jsr	(Obj_FaceMoveDirection).w	| 02EE42
 	eori.b	#0x1,0x22(a6)	| 02EE46
 	move.w	#0x0,0x74(a6)	| 02EE4C
-	move.l	#loc_02EE58,(a6)	| 02EE52
-loc_02EE58:
+	move.l	#Monarch_PushedFall,(a6)	| 02EE52
+| Monarch_PushedFall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; after Monarch_Pushed (code read 2026-12-22)
+Monarch_PushedFall:
 	jsr	(Obj_ApplyGravity).w	| 02EE58
 	move.l	0x60(a6),d0	| 02EE5C
 	add.l	d0,0x5C(a6)	| 02EE60
@@ -31645,8 +33445,9 @@ loc_02EE58:
 	jsr	(Obj_ScreenColumn).w	| 02EE6C
 	cmpi.b	#0x0,d1	| 02EE70
 	beq.w	Monarch_Draw	| 02EE74
-	move.l	#loc_02EE7E,(a6)	| 02EE78
-loc_02EE7E:
+	move.l	#Monarch_PushedHitHold,(a6)	| 02EE78
+| Monarch_PushedHitHold [I] waits until the attacker is done with its hit; sets or uses its hit routine; after Monarch_PushedFall (code read 2026-12-22)
+Monarch_PushedHitHold:
 	movea.l	0xA8(a6),a0	| 02EE7E
 	movea.l	0x94(a0),a0	| 02EE82
 	cmpi.b	#0x7,0xF0(a0)	| 02EE86
@@ -31667,16 +33468,18 @@ Monarch_Die:
 	move.l	d0,0x5C(a6)	| 02EEC0
 	tst.w	0x24(a6)	| 02EEC4
 	bne.w	loc_02EEDA	| 02EEC8
-	move.l	#loc_02EED2,(a6)	| 02EECC
-loc_02EED2:
+	move.l	#Monarch_DieAnim,(a6)	| 02EECC
+| Monarch_DieAnim [I] sets its speed; until its animation ends; sub-action $10; after Monarch_Die (code read 2026-12-22)
+Monarch_DieAnim:
 	tst.b	0x79(a6)	| 02EED2
 	bpl.w	Monarch_Draw	| 02EED6
 loc_02EEDA:
 	move.w	#0x3,0x64(a6)	| 02EEDA
 	move.l	#0x2000,0x6A(a6)	| 02EEE0
 	move.w	#0x10,0x74(a6)	| 02EEE8
-	move.l	#loc_02EEF4,(a6)	| 02EEEE
-loc_02EEF4:
+	move.l	#Monarch_DieFall,(a6)	| 02EEEE
+| Monarch_DieFall [I] moves up and down with gravity; sets its speed; sound $46; moves with its speed; sub-action $11; after Monarch_DieAnim (code read 2026-12-22)
+Monarch_DieFall:
 	move.l	0x5C(a6),d0	| 02EEF4
 	add.l	d0,0x50(a6)	| 02EEF8
 	jsr	(Obj_ApplyGravity).w	| 02EEFC
@@ -31686,8 +33489,9 @@ loc_02EEF4:
 	move.w	#0x11,0x74(a6)	| 02EF0C
 	clr.b	0x79(a6)	| 02EF12
 	move.l	#0x4000,0x80(a6)	| 02EF16
-	move.l	#loc_02EF24,(a6)	| 02EF1E
-loc_02EF24:
+	move.l	#Monarch_DieAnim2,(a6)	| 02EF1E
+| Monarch_DieAnim2 [I] until its animation ends; sub-action $E; after Monarch_DieFall (code read 2026-12-22)
+Monarch_DieAnim2:
 	tst.b	0x79(a6)	| 02EF24
 	bpl.w	Monarch_Draw	| 02EF28
 	move.w	#0xE,0x74(a6)	| 02EF2C
@@ -31729,10 +33533,11 @@ Monarch_BecomePuppet:
 	jsr	(Task_Spawn).w	| 02EFB2
 	move.l	a6,0x94(a1)	| 02EFB6
 	jsr	(Obj_HideColumns).w	| 02EFBA
-	move.l	#loc_02EFD2,(a6)	| 02EFBE
+	move.l	#Monarch_BecomePuppetEnd,(a6)	| 02EFBE
 	move.l	#Obj_DrawAlt,0x38(a6)	| 02EFC4
 	move.w	#0x0,0x12(a6)	| 02EFCC
-loc_02EFD2:
+| Monarch_BecomePuppetEnd [I] ends the object; after Monarch_BecomePuppet (code read 2026-12-22)
+Monarch_BecomePuppetEnd:
 	moveq	#-0x1,d0	| 02EFD2
 	moveq	#0xA,d1	| 02EFD4
 	jsr	(Obj_WipeIn).w	| 02EFD6
@@ -31748,7 +33553,7 @@ Monarch_Cloak:
 	move.w	#0x2F,0x72(a6)	| 02EFF6
 	move.w	#0xC,0x74(a6)	| 02EFFC
 	move.l	#Obj_Draw,0x38(a6)	| 02F002
-	move.l	#loc_02F044,(a6)	| 02F00A
+	move.l	#Monarch_CloakFall,(a6)	| 02F00A
 	movea.l	0x94(a6),a0	| 02F010
 	move.l	0x50(a0),0x50(a6)	| 02F014
 	move.l	0x54(a0),0x54(a6)	| 02F01A
@@ -31758,7 +33563,8 @@ Monarch_Cloak:
 	move.w	#0x4,0x5C(a6)	| 02F030
 	move.w	#0x2,0x64(a6)	| 02F036
 	move.l	#0x200,0x6A(a6)	| 02F03C
-loc_02F044:
+| Monarch_CloakFall [I] moves up and down with gravity; sets its speed; ends the object; waits +$B0 frames; moves; after Monarch_Cloak (code read 2026-12-22)
+Monarch_CloakFall:
 	move.w	0x5C(a6),d0	| 02F044
 	add.w	d0,0x50(a6)	| 02F048
 	jsr	(Obj_ApplyGravity).w	| 02F04C
@@ -31828,16 +33634,18 @@ Puppet_Init:
 	move.w	#0x0,0x74(a6)	| 02F134
 	move.b	#0x10,0xE4(a6)	| 02F13A
 	move.w	#0x3,0x86(a6)	| 02F140
-	move.l	#loc_02F14C,(a6)	| 02F146
-loc_02F14C:
+	move.l	#Puppet_InitZoom,(a6)	| 02F146
+| Puppet_InitZoom [I] changes its size; after Puppet_Init (code read 2026-12-22)
+Puppet_InitZoom:
 	subq.b	#0x2,0x69(a6)	| 02F14C
-	bcc.b	loc_02F1A6	| 02F150
+	bcc.b	Puppet_InitChain	| 02F150
 	move.b	#0x1,0x22(a6)	| 02F152
 	clr.b	0x69(a6)	| 02F158
-	move.l	#loc_02F162,(a6)	| 02F15C
-loc_02F162:
+	move.l	#Puppet_InitZoom2,(a6)	| 02F15C
+| Puppet_InitZoom2 [I] sets its speed; changes its size; after Puppet_InitZoom (code read 2026-12-22)
+Puppet_InitZoom2:
 	addq.b	#0x2,0x69(a6)	| 02F162
-	bcc.b	loc_02F1A6	| 02F166
+	bcc.b	Puppet_InitChain	| 02F166
 	move.b	#0xFF,0x69(a6)	| 02F168
 	move.l	#Puppet_Rise,(a6)	| 02F16E
 	move.l	#0x20000,0x5C(a6)	| 02F174
@@ -31854,7 +33662,8 @@ Puppet_Rise:
 loc_02F19E:
 	bsr.w	Puppet_Move	| 02F19E
 	bra.w	Puppet_Draw	| 02F1A2
-loc_02F1A6:
+| Puppet_InitChain [I] goes on with Puppet_Draw; branched to from Puppet_InitZoom (code read 2026-12-22)
+Puppet_InitChain:
 	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 02F1A6
 	add.b	0xBC(a6),d0	| 02F1AA
 	andi.w	#0x1,d0	| 02F1AE
@@ -31904,21 +33713,21 @@ loc_02F22E:
 | Puppet_OnHit [C] Puppet hit routine: Obj_PackStatus picks Puppet_IgnoreHit, Puppet_Pushed, Puppet_Blocked or a damaging hit (sub-action 4 or 5, sound $1C) that takes one of the head's hits. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 Puppet_OnHit:
 	tst.b	0xE8(a6)	| 02F238
-	bpl.w	loc_02F37E	| 02F23C
+	bpl.w	Puppet_OnHitResume	| 02F23C
 	clr.l	0x5C(a6)	| 02F240
 	clr.l	0x60(a6)	| 02F244
 	clr.l	0x64(a6)	| 02F248
 	jsr	(Obj_PackStatus).w	| 02F24C
 	move.w	d0,ccr	| 02F250
 	bmi.w	Puppet_Pushed	| 02F252
-	beq.w	loc_02F392	| 02F256
+	beq.w	Puppet_OnHitSetSpeed	| 02F256
 	move.l	#Puppet_OnHit,0xEA(a6)	| 02F25A
 	move.w	#0x4,d1	| 02F262
 	move.w	d0,ccr	| 02F266
 	bvc.b	loc_02F26E	| 02F268
 	move.w	#0x5,d1	| 02F26A
 loc_02F26E:
-	move.l	#loc_02F2A6,(a6)	| 02F26E
+	move.l	#Puppet_OnHitSetup,(a6)	| 02F26E
 	move.w	d1,0x74(a6)	| 02F274
 	move.w	#0x1C,d0	| 02F278
 	jsr	(Sound_PlayPanned).w	| 02F27C
@@ -31932,20 +33741,23 @@ loc_02F26E:
 loc_02F2A2:
 	movea.l	(a6),a0	| 02F2A2
 	jmp	(a0)	| 02F2A4
-loc_02F2A6:
+| Puppet_OnHitSetup [I] prepares the next state; after Puppet_OnHit (code read 2026-12-22)
+Puppet_OnHitSetup:
 	move.w	#0x14,0xB0(a6)	| 02F2A6
-	move.l	#loc_02F2C2,(a6)	| 02F2AC
+	move.l	#Puppet_OnHitHitHold,(a6)	| 02F2AC
 	movea.l	0x94(a6),a0	| 02F2B2
 	subq.w	#0x1,0x86(a0)	| 02F2B6
-	beq.w	loc_02F3FC	| 02F2BA
+	beq.w	Puppet_OnHitSetFA	| 02F2BA
 	bmi.w	Puppet_Die	| 02F2BE
-loc_02F2C2:
+| Puppet_OnHitHitHold [I] waits until the attacker is done with its hit; sets its speed; after Puppet_OnHitSetup (code read 2026-12-22)
+Puppet_OnHitHitHold:
 	movea.l	0xA8(a6),a0	| 02F2C2
 	tst.b	0x7B(a0)	| 02F2C6
 	bmi.w	Puppet_HitStop	| 02F2CA
 	move.l	0x48(a6),0x5C(a6)	| 02F2CE
-	move.l	#loc_02F2DA,(a6)	| 02F2D4
-loc_02F2DA:
+	move.l	#Puppet_OnHitWait,(a6)	| 02F2D4
+| Puppet_OnHitWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; after Puppet_OnHitHitHold (code read 2026-12-22)
+Puppet_OnHitWait:
 	move.l	0x5C(a6),d0	| 02F2DA
 	move.w	#0xD666,d1	| 02F2DE
 	jsr	(Math_MulFixed).w	| 02F2E2
@@ -31964,7 +33776,7 @@ loc_02F2FC:
 	movea.l	0x94(a6),a0	| 02F312
 	tst.w	0x86(a0)	| 02F316
 	beq.w	Puppet_Die	| 02F31A
-	bra.w	loc_02F33E	| 02F31E
+	bra.w	Puppet_OnHitAct0	| 02F31E
 | Puppet_HitStop [C] Puppet: blinks while the attacker's +$7B is negative. Forced in MAME 2026-12-20 (mame_force.lua): N flag set at $02F2CA.
 Puppet_HitStop:
 	move.w	0xB0(a6),d0	| 02F322
@@ -31975,7 +33787,8 @@ loc_02F330:
 	move.b	d0,0x20(a6)	| 02F330
 	eori.w	#0x1,0xB0(a6)	| 02F334
 	bra.w	Puppet_Draw	| 02F33A
-loc_02F33E:
+| Puppet_OnHitAct0 [I] sets or uses its hit routine; sub-action $0; branched to from Puppet_OnHitWait (code read 2026-12-22)
+Puppet_OnHitAct0:
 	move.b	0x21(a6),0x20(a6)	| 02F33E
 	move.l	#Puppet_OnHit,0xEA(a6)	| 02F344
 	clr.b	0xE8(a6)	| 02F34C
@@ -31990,19 +33803,22 @@ loc_02F36E:
 	move.l	#Puppet_GoHome,(a6)	| 02F36E
 	move.w	#0x5A,0xB0(a6)	| 02F374
 	bra.w	Puppet_Draw	| 02F37A
-loc_02F37E:
+| Puppet_OnHitResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Puppet_OnHit (code read 2026-12-22)
+Puppet_OnHitResume:
 	move.l	0xEA(a6),(a6)	| 02F37E
 	clr.b	0xE8(a6)	| 02F382
 	move.l	#Puppet_OnHit,0xEA(a6)	| 02F386
 	movea.l	(a6),a0	| 02F38E
 	jmp	(a0)	| 02F390
-loc_02F392:
-	move.l	#loc_02F3A8,(a6)	| 02F392
+| Puppet_OnHitSetSpeed [I] sets its speed; branched to from Puppet_OnHit (code read 2026-12-22)
+Puppet_OnHitSetSpeed:
+	move.l	#Puppet_OnHitHitHold2,(a6)	| 02F392
 	clr.l	0x5C(a6)	| 02F398
 	clr.b	0x71(a6)	| 02F39C
 	jsr	(Anim_SetAction).w	| 02F3A0
 	clr.b	0x7A(a6)	| 02F3A4
-loc_02F3A8:
+| Puppet_OnHitHitHold2 [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; sets or uses its hit routine; after Puppet_OnHitSetSpeed (code read 2026-12-22)
+Puppet_OnHitHitHold2:
 	tst.b	0x7A(a6)	| 02F3A8
 	bne.w	Puppet_Draw	| 02F3AC
 	clr.b	0xE8(a6)	| 02F3B0
@@ -32015,16 +33831,18 @@ loc_02F3A8:
 | Puppet_Pushed [C] Puppet: hit with Obj_PackStatus negative, sub-action 3 while the attacker's parent +$F0 is 7. Forced in MAME 2026-12-20 (mame_force.lua): N flag set at $02F252.
 Puppet_Pushed:
 	move.w	#0x3,0x74(a6)	| 02F3CE
-	move.l	#loc_02F3DA,(a6)	| 02F3D4
-loc_02F3DA:
+	move.l	#Puppet_PushedHitHold,(a6)	| 02F3D4
+| Puppet_PushedHitHold [I] waits until the attacker is done with its hit; sets or uses its hit routine; after Puppet_Pushed (code read 2026-12-22)
+Puppet_PushedHitHold:
 	movea.l	0xA8(a6),a0	| 02F3DA
 	movea.l	0x94(a0),a0	| 02F3DE
 	cmpi.b	#0x7,0xF0(a0)	| 02F3E2
 	beq.w	Puppet_Draw	| 02F3E8
 	move.l	#Puppet_OnHit,0xEA(a6)	| 02F3EC
 	clr.b	0xE8(a6)	| 02F3F4
-	bra.w	loc_02F33E	| 02F3F8
-loc_02F3FC:
+	bra.w	Puppet_OnHitAct0	| 02F3F8
+| Puppet_OnHitSetFA [I] sets +$FA to $18 (code read 2026-12-22)
+Puppet_OnHitSetFA:
 	move.b	#0x18,0xFA(a6)	| 02F3FC
 | Puppet_Die [C] Puppet: sub-action 4, falls, turns into green smoke (code $06 sub-action $3F, sound $52), sets its byte of the head to $FF, releases the scroll lock, Task_Kill. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 Puppet_Die:
@@ -32034,14 +33852,16 @@ Puppet_Die:
 	clr.l	0x5C(a6)	| 02F410
 	clr.l	0x60(a6)	| 02F414
 	clr.l	0x64(a6)	| 02F418
-	move.l	#loc_02F422,(a6)	| 02F41C
-loc_02F422:
+	move.l	#Puppet_DieAnim,(a6)	| 02F41C
+| Puppet_DieAnim [I] sets its speed; until its animation ends; after Puppet_Die (code read 2026-12-22)
+Puppet_DieAnim:
 	tst.b	0x79(a6)	| 02F422
 	bpl.w	Puppet_Draw	| 02F426
 	move.w	#0x1,0x64(a6)	| 02F42A
 	move.l	#0x2000,0x6A(a6)	| 02F430
-	move.l	#loc_02F43E,(a6)	| 02F438
-loc_02F43E:
+	move.l	#Puppet_DieFall,(a6)	| 02F438
+| Puppet_DieFall [I] moves up and down with gravity; sound $52; reads or changes the hits left (+$86); sub-action $3F; after Puppet_DieAnim (code read 2026-12-22)
+Puppet_DieFall:
 	jsr	(Obj_ApplyGravity).w	| 02F43E
 	bne.w	Puppet_Draw	| 02F442
 	move.w	#0x6,0x72(a6)	| 02F446
@@ -32049,11 +33869,12 @@ loc_02F43E:
 	clr.b	0x79(a6)	| 02F452
 	clr.b	0x22(a6)	| 02F456
 	move.w	#0xFFFF,0x86(a6)	| 02F45A
-	move.l	#loc_02F474,(a6)	| 02F460
+	move.l	#Puppet_DieAnim2,(a6)	| 02F460
 	move.w	#0x2626,0x20(a6)	| 02F466
 	move.w	#0x52,d0	| 02F46C
 	jsr	(Sound_PlayPanned).w	| 02F470
-loc_02F474:
+| Puppet_DieAnim2 [I] ends the object; until its animation ends; after Puppet_DieFall (code read 2026-12-22)
+Puppet_DieAnim2:
 	tst.b	0x79(a6)	| 02F474
 	bpl.w	Puppet_Draw	| 02F478
 	movea.l	0x94(a6),a0	| 02F47C
@@ -32074,9 +33895,10 @@ Puppet_Think:
 	bsr.w	Puppet_FindTarget	| 02F4B2
 	bmi.w	Puppet_GoHome	| 02F4B6
 	move.l	a4,0x90(a6)	| 02F4BA
-	move.l	#loc_02F4C8,(a6)	| 02F4BE
+	move.l	#Puppet_ThinkSetup,(a6)	| 02F4BE
 	bra.w	Puppet_DrawHit	| 02F4C4
-loc_02F4C8:
+| Puppet_ThinkSetup [I] prepares the next state; after Puppet_Think (code read 2026-12-22)
+Puppet_ThinkSetup:
 	move.w	#0x1E,0xB0(a6)	| 02F4C8
 	move.l	#Puppet_Chase,(a6)	| 02F4CE
 | Puppet_Chase [C] Puppet: flies at the target (speed 4.5) and to its height until $64 px away. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
@@ -32142,8 +33964,9 @@ loc_02F592:
 	addq.w	#0x1,d0	| 02F59A
 	move.w	d0,0x74(a6)	| 02F59C
 	clr.b	0x79(a6)	| 02F5A0
-	move.l	#loc_02F5AA,(a6)	| 02F5A4
-loc_02F5AA:
+	move.l	#Puppet_StrikeAnim,(a6)	| 02F5A4
+| Puppet_StrikeAnim [I] goes on with Puppet_Think; until its animation ends; after Puppet_Strike (code read 2026-12-22)
+Puppet_StrikeAnim:
 	tst.b	0x79(a6)	| 02F5AA
 	bpl.w	Puppet_DrawHit	| 02F5AE
 	move.l	#Puppet_Think,(a6)	| 02F5B2
@@ -32307,8 +34130,9 @@ PuppetNeck_Start:
 	clr.l	0x40(a6)	| 02F790
 	clr.l	0x44(a6)	| 02F794
 	clr.l	0x48(a6)	| 02F798
-	move.l	#loc_02F7A2,(a6)	| 02F79C
-loc_02F7A2:
+	move.l	#PuppetNeck_StartMove,(a6)	| 02F79C
+| PuppetNeck_StartMove [I] sets its speed; slows down; moves; after PuppetNeck_Start (code read 2026-12-22)
+PuppetNeck_StartMove:
 	move.l	0x40(a6),d0	| 02F7A2
 	move.w	#0xB800,d1	| 02F7A6
 	jsr	(Math_MulFixed).w	| 02F7AA
@@ -32350,21 +34174,24 @@ loc_02F80C:
 	jmp	(DrawList_Add).w	| 02F838
 | PuppetNeck_Burst [C] Neck segment when its puppet dies: bursts (code $06 sub-action $1B, sound $38). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 PuppetNeck_Burst:
-	move.l	#loc_02F842,(a6)	| 02F83C
-loc_02F842:
+	move.l	#PuppetNeck_BurstSound,(a6)	| 02F83C
+| PuppetNeck_BurstSound [I] sound $38; sub-action $1B; after PuppetNeck_Burst (code read 2026-12-22)
+PuppetNeck_BurstSound:
 	move.w	#0x6,0x72(a6)	| 02F842
 	move.w	#0x1B,0x74(a6)	| 02F848
 	clr.b	0x79(a6)	| 02F84E
 	move.w	#0x2525,0x20(a6)	| 02F852
 	move.w	#0x38,d0	| 02F858
 	jsr	(Sound_PlayPanned).w	| 02F85C
-	move.l	#loc_02F866,(a6)	| 02F860
-loc_02F866:
+	move.l	#PuppetNeck_BurstFrame,(a6)	| 02F860
+| PuppetNeck_BurstFrame [I] acts on a given animation frame; reads or changes the hits left (+$86); after PuppetNeck_BurstSound (code read 2026-12-22)
+PuppetNeck_BurstFrame:
 	btst.b	#0x3,0x79(a6)	| 02F866
 	beq.w	Puppet_Draw	| 02F86C
 	move.w	#0xFFFF,0x86(a6)	| 02F870
-	move.l	#loc_02F87C,(a6)	| 02F876
-loc_02F87C:
+	move.l	#PuppetNeck_BurstAnim,(a6)	| 02F876
+| PuppetNeck_BurstAnim [I] ends the object; until its animation ends; after PuppetNeck_BurstFrame (code read 2026-12-22)
+PuppetNeck_BurstAnim:
 	tst.b	0x79(a6)	| 02F87C
 	bpl.w	Puppet_Draw	| 02F880
 	jmp	(Task_Kill).w	| 02F884
@@ -32460,8 +34287,9 @@ BlueDragon_MoveTable:
 | BlueDragon_Breath [C] Blue dragon: moves to X $140 and height $40, then sub-action 1 spits BlueDragon_Wave at animation flag bit 3. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
 BlueDragon_Breath:
 	move.w	#0x0,0x74(a6)	| 02F9CE
-	move.l	#loc_02F9DA,(a6)	| 02F9D4
-loc_02F9DA:
+	move.l	#BlueDragon_BreathMove,(a6)	| 02F9D4
+| BlueDragon_BreathMove [I] moves; sub-action $1; after BlueDragon_Breath (code read 2026-12-22)
+BlueDragon_BreathMove:
 	moveq	#0x0,d0	| 02F9DA
 	subq.w	#0x4,0x50(a6)	| 02F9DC
 	cmpi.w	#0x140,0x50(a6)	| 02F9E0
@@ -32480,8 +34308,9 @@ loc_02FA04:
 	move.w	#0x1,0x74(a6)	| 02FA0C
 	clr.b	0x79(a6)	| 02FA12
 	clr.b	0x70(a6)	| 02FA16
-	move.l	#loc_02FA20,(a6)	| 02FA1A
-loc_02FA20:
+	move.l	#BlueDragon_BreathSpawn,(a6)	| 02FA1A
+| BlueDragon_BreathSpawn [I] spawns BlueDragon_Wave; acts on a given animation frame; after BlueDragon_BreathMove (code read 2026-12-22)
+BlueDragon_BreathSpawn:
 	btst.b	#0x3,0x79(a6)	| 02FA20
 	beq.w	BlueDragon_DrawHit	| 02FA26
 	move.w	#0x3000,d0	| 02FA2A
@@ -32499,8 +34328,9 @@ BlueDragon_BreathRest:
 	addi.w	#0x1E,d0	| 02FA50
 	move.w	d0,0xB0(a6)	| 02FA54
 	move.w	#0x0,0x74(a6)	| 02FA58
-	move.l	#loc_02FA64,(a6)	| 02FA5E
-loc_02FA64:
+	move.l	#BlueDragon_BreathRestWait,(a6)	| 02FA5E
+| BlueDragon_BreathRestWait [I] waits +$B0 frames; after BlueDragon_BreathRest (code read 2026-12-22)
+BlueDragon_BreathRestWait:
 	subq.w	#0x1,0x24(a6)	| 02FA64
 	cmpi.w	#0x30,0x24(a6)	| 02FA68
 	bgt.b	loc_02FA76	| 02FA6E
@@ -32513,8 +34343,9 @@ loc_02FA76:
 | BlueDragon_Rain [C] Blue dragon: moves to X $160 and height $20, spawns one BlueDragon_Fish, then rests 50-113 frames. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
 BlueDragon_Rain:
 	move.w	#0x0,0x74(a6)	| 02FA88
-	move.l	#loc_02FA94,(a6)	| 02FA8E
-loc_02FA94:
+	move.l	#BlueDragon_RainRandom,(a6)	| 02FA8E
+| BlueDragon_RainRandom [I] random choice; spawns BlueDragon_Fish; moves; after BlueDragon_Rain (code read 2026-12-22)
+BlueDragon_RainRandom:
 	moveq	#0x0,d0	| 02FA94
 	addq.w	#0x4,0x50(a6)	| 02FA96
 	cmpi.w	#0x160,0x50(a6)	| 02FA9A
@@ -32537,8 +34368,9 @@ loc_02FABE:
 	andi.w	#0x3F,d0	| 02FAD6
 	addi.w	#0x32,d0	| 02FADA
 	move.w	d0,0xB0(a6)	| 02FADE
-	move.l	#loc_02FAE8,(a6)	| 02FAE2
-loc_02FAE8:
+	move.l	#BlueDragon_RainWait,(a6)	| 02FAE2
+| BlueDragon_RainWait [I] waits +$B0 frames; after BlueDragon_RainRandom (code read 2026-12-22)
+BlueDragon_RainWait:
 	addq.w	#0x1,0x24(a6)	| 02FAE8
 	cmpi.w	#0x30,0x24(a6)	| 02FAEC
 	bls.b	loc_02FAFA	| 02FAF2
@@ -32552,16 +34384,20 @@ loc_02FAFA:
 BlueDragon_After3Hits:
 	move.l	#BlueDragon_Think,(a6)	| 02FB0C
 	bra.w	BlueDragon_DrawHit	| 02FB12
+| BlueDragon_UnusedRiseAndFish [I] rises to Y $AB, then sends fish for 60 frames; nothing reaches it (ROM searched) (code read 2026-12-22)
+BlueDragon_UnusedRiseAndFish:
 	move.w	#0x0,0x74(a6)	| 02FB16
-	move.l	#loc_02FB22,(a6)	| 02FB1C
-loc_02FB22:
+	move.l	#BlueDragon_UnusedRiseAndFishMove,(a6)	| 02FB1C
+| BlueDragon_UnusedRiseAndFishMove [I] moves; after BlueDragon_UnusedRiseAndFish (code read 2026-12-22)
+BlueDragon_UnusedRiseAndFishMove:
 	subq.w	#0x1,0x54(a6)	| 02FB22
 	cmpi.w	#0xAC,0x54(a6)	| 02FB26
 	bgt.w	BlueDragon_Draw	| 02FB2C
 	move.w	#0xAB,0x54(a6)	| 02FB30
 	move.w	#0x3C,0xB0(a6)	| 02FB36
-	move.l	#loc_02FB42,(a6)	| 02FB3C
-loc_02FB42:
+	move.l	#BlueDragon_UnusedRiseAndFishWait,(a6)	| 02FB3C
+| BlueDragon_UnusedRiseAndFishWait [I] spawns BlueDragon_Fish; waits +$B0 frames; after BlueDragon_UnusedRiseAndFishMove (code read 2026-12-22)
+BlueDragon_UnusedRiseAndFishWait:
 	subq.w	#0x1,0xB0(a6)	| 02FB42
 	beq.b	loc_02FB64	| 02FB46
 	move.w	0xB0(a6),d0	| 02FB48
@@ -32591,16 +34427,18 @@ BlueDragon_OnHit:
 | BlueDragon_Hit [C] Blue dragon: damaging hit, blinks 25 frames, one hit less; BlueDragon_Die at 0. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
 BlueDragon_Hit:
 	move.w	#0x19,0xB0(a6)	| 02FBA0
-	move.l	#loc_02FBB8,(a6)	| 02FBA6
+	move.l	#BlueDragon_HitHitHold,(a6)	| 02FBA6
 	subq.w	#0x1,0x86(a6)	| 02FBAC
 	beq.w	BlueDragon_Die	| 02FBB0
 	bmi.w	BlueDragon_Die	| 02FBB4
-loc_02FBB8:
+| BlueDragon_HitHitHold [I] waits until the attacker is done with its hit; after BlueDragon_Hit (code read 2026-12-22)
+BlueDragon_HitHitHold:
 	movea.l	0xA8(a6),a0	| 02FBB8
 	tst.b	0x7B(a0)	| 02FBBC
 	bmi.w	BlueDragon_HitStop	| 02FBC0
-	move.l	#loc_02FBCA,(a6)	| 02FBC4
-loc_02FBCA:
+	move.l	#BlueDragon_HitWait,(a6)	| 02FBC4
+| BlueDragon_HitWait [I] waits +$B0 frames; reads or changes the hits left (+$86); after BlueDragon_HitHitHold (code read 2026-12-22)
+BlueDragon_HitWait:
 	move.w	0xB0(a6),d0	| 02FBCA
 	andi.w	#0x1,d0	| 02FBCE
 	bne.b	loc_02FBD8	| 02FBD2
@@ -32649,8 +34487,9 @@ BlueDragon_IgnoreHit:
 BlueDragon_Pushed:
 	movea.l	0xA8(a6),a0	| 02FC60
 	move.w	#0x2,0x74(a6)	| 02FC64
-	move.l	#loc_02FC70,(a6)	| 02FC6A
-loc_02FC70:
+	move.l	#BlueDragon_PushedHitHold,(a6)	| 02FC6A
+| BlueDragon_PushedHitHold [I] waits until the attacker is done with its hit; sets or uses its hit routine; after BlueDragon_Pushed (code read 2026-12-22)
+BlueDragon_PushedHitHold:
 	movea.l	0xA8(a6),a0	| 02FC70
 	movea.l	0x94(a0),a0	| 02FC74
 	cmpi.b	#0x7,0xF0(a0)	| 02FC78
@@ -32669,8 +34508,9 @@ BlueDragon_Die:
 	move.w	#0xA30,d0	| 02FCAC
 	jsr	(Sound_Queue).w	| 02FCB0
 	move.w	#0x1,0x74(a6)	| 02FCB4
-	move.l	#loc_02FCC0,(a6)	| 02FCBA
-loc_02FCC0:
+	move.l	#BlueDragon_DieMove,(a6)	| 02FCBA
+| BlueDragon_DieMove [I] moves; after BlueDragon_Die (code read 2026-12-22)
+BlueDragon_DieMove:
 	addq.w	#0x4,0x50(a6)	| 02FCC0
 	subq.w	#0x2,0x24(a6)	| 02FCC4
 	cmpi.w	#0x1A4,0x50(a6)	| 02FCC8
@@ -32706,12 +34546,13 @@ BlueDragon_Fish:
 	move.w	#0xFFD0,0x24(a6)	| 02FD48
 	move.w	#0x8,0x64(a6)	| 02FD4E
 	move.l	#0x4800,0x6A(a6)	| 02FD54
-	move.l	#loc_02FD72,(a6)	| 02FD5C
+	move.l	#BlueDragon_FishWait,(a6)	| 02FD5C
 	jsr	(Rand_Byte).w	| 02FD62
 	andi.w	#0x1F,d0	| 02FD66
 	addi.w	#0xA,d0	| 02FD6A
 	move.w	d0,0xB0(a6)	| 02FD6E
-loc_02FD72:
+| BlueDragon_FishWait [I] sets its speed; sound $1AC5; waits +$B0 frames; after BlueDragon_Fish (code read 2026-12-22)
+BlueDragon_FishWait:
 	subq.w	#0x1,0xB0(a6)	| 02FD72
 	bmi.b	loc_02FD7A	| 02FD76
 	rts	| 02FD78
@@ -32719,8 +34560,9 @@ loc_02FD7A:
 	move.w	#0x1AC5,d0	| 02FD7A
 	jsr	(Sound_Queue).w	| 02FD7E
 	move.l	#0xFFFC8000,0x5C(a6)	| 02FD82
-	move.l	#loc_02FD90,(a6)	| 02FD8A
-loc_02FD90:
+	move.l	#BlueDragon_FishFall,(a6)	| 02FD8A
+| BlueDragon_FishFall [I] moves up and down with gravity; random choice; after BlueDragon_FishWait (code read 2026-12-22)
+BlueDragon_FishFall:
 	move.l	0x6A(a6),d0	| 02FD90
 	sub.l	d0,0x64(a6)	| 02FD94
 	move.l	0x64(a6),d0	| 02FD98
@@ -32733,16 +34575,18 @@ loc_02FD90:
 	andi.w	#0x3F,d0	| 02FDB6
 	addi.w	#0x1E,d0	| 02FDBA
 	move.w	d0,0xB0(a6)	| 02FDBE
-	move.l	#loc_02FDC8,(a6)	| 02FDC2
-loc_02FDC8:
+	move.l	#BlueDragon_FishWait2,(a6)	| 02FDC2
+| BlueDragon_FishWait2 [I] sets its speed; sound $1AC8; waits +$B0 frames; sub-action $7; after BlueDragon_FishFall (code read 2026-12-22)
+BlueDragon_FishWait2:
 	subq.w	#0x1,0xB0(a6)	| 02FDC8
 	bne.w	loc_02FEEE	| 02FDCC
 	move.w	#0x7,0x74(a6)	| 02FDD0
 	move.w	#0x1AC8,d0	| 02FDD6
 	jsr	(Sound_Queue).w	| 02FDDA
 	clr.l	0x64(a6)	| 02FDDE
-	move.l	#loc_02FDE8,(a6)	| 02FDE2
-loc_02FDE8:
+	move.l	#BlueDragon_FishMove,(a6)	| 02FDE2
+| BlueDragon_FishMove [I] sets its speed; moves with its speed; after BlueDragon_FishWait2 (code read 2026-12-22)
+BlueDragon_FishMove:
 	move.l	0x5C(a6),d0	| 02FDE8
 	add.l	d0,0x50(a6)	| 02FDEC
 	move.l	0x64(a6),d0	| 02FDF0
@@ -32778,13 +34622,14 @@ BlueDragon_Wave:
 	jsr	(Sound_Queue).w	| 02FE5A
 	move.b	#0x1,0xE5(a6)	| 02FE5E
 	move.b	#0x1,0xE6(a6)	| 02FE64
-	move.l	#loc_02FF0C,0xEA(a6)	| 02FE6A
+	move.l	#BlueDragon_WaveResume,0xEA(a6)	| 02FE6A
 	move.b	#0x1,0x22(a6)	| 02FE72
 	subi.w	#0x40,0x50(a6)	| 02FE78
 	move.w	#0x90,0x24(a6)	| 02FE7E
 	move.b	#0x60,0xE4(a6)	| 02FE84
-	move.l	#loc_02FE90,(a6)	| 02FE8A
-loc_02FE90:
+	move.l	#BlueDragon_WaveMove,(a6)	| 02FE8A
+| BlueDragon_WaveMove [I] moves; sub-action $4; after BlueDragon_Wave (code read 2026-12-22)
+BlueDragon_WaveMove:
 	subi.l	#0x10000,0x50(a6)	| 02FE90
 	subq.w	#0x4,0x24(a6)	| 02FE98
 	bpl.b	loc_02FEEE	| 02FE9C
@@ -32795,16 +34640,18 @@ loc_02FE90:
 	move.b	(DIFFICULTY-A5_BASE,a5),d0	| 02FEAE
 	add.w	d0,d0	| 02FEB2
 	move.w	(a0,d0.w),0xB0(a6)	| 02FEB4
-	move.l	#loc_02FEC0,(a6)	| 02FEBA
-loc_02FEC0:
+	move.l	#BlueDragon_WaveWait,(a6)	| 02FEBA
+| BlueDragon_WaveWait [I] sets its speed; sound $1AC9; waits +$B0 frames; sub-action $5; after BlueDragon_WaveMove (code read 2026-12-22)
+BlueDragon_WaveWait:
 	subq.w	#0x1,0xB0(a6)	| 02FEC0
 	bpl.b	loc_02FEEE	| 02FEC4
 	clr.l	0x5C(a6)	| 02FEC6
 	move.w	#0x5,0x74(a6)	| 02FECA
-	move.l	#loc_02FEDE,(a6)	| 02FED0
+	move.l	#BlueDragon_FrameAndCollide,(a6)	| 02FED0
 	move.w	#0x1AC9,d0	| 02FED6
 	jsr	(Sound_Queue).w	| 02FEDA
-loc_02FEDE:
+| BlueDragon_FrameAndCollide [I] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22)
+BlueDragon_FrameAndCollide:
 	move.w	0x5C(a6),d0	| 02FEDE
 	add.w	d0,0x50(a6)	| 02FEE2
 	subi.l	#0x2800,0x5C(a6)	| 02FEE6
@@ -32816,10 +34663,11 @@ loc_02FEEE:
 	jsr	(Obj_KillIfOffscreen).l	| 02FEFE
 	jsr	(Collide_AddToListA).w	| 02FF04
 	jmp	(DrawList_Add).w	| 02FF08
-loc_02FF0C:
+| BlueDragon_WaveResume [I] goes on with the saved routine; sets or uses its hit routine; after BlueDragon_Wave (code read 2026-12-22)
+BlueDragon_WaveResume:
 	move.l	0xEA(a6),(a6)	| 02FF0C
 	clr.b	0xE8(a6)	| 02FF10
-	move.l	#loc_02FF0C,0xEA(a6)	| 02FF14
+	move.l	#BlueDragon_WaveResume,0xEA(a6)	| 02FF14
 	movea.l	(a6),a0	| 02FF1C
 	jmp	(a0)	| 02FF1E
 | BlueDragon_WaveDelay [C] BlueDragon_Wave: wait before the sweep, one word per DIFFICULTY. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
@@ -32857,8 +34705,9 @@ Prop_SetDefaults:
 	move.l	#Obj_Draw,0x38(a6)	| 02FFB8
 	move.b	#0x2,0x7C(a6)	| 02FFC0
 	move.w	#0xFFFF,0xBC(a6)	| 02FFC6
-	move.l	#loc_02FFD2,(a6)	| 02FFCC
-loc_02FFD2:
+	move.l	#Prop_SetDefaultsWaitWave,(a6)	| 02FFCC
+| Prop_SetDefaultsWaitWave [I] tests where it is on the screen; waits for its wave; ends the object; after Prop_SetDefaults (code read 2026-12-22)
+Prop_SetDefaultsWaitWave:
 	move.w	(SCROLL_WAVE-A5_BASE,a5),d0	| 02FFD2
 	cmp.b	0xB8(a6),d0	| 02FFD6
 	bne.b	loc_02FFE0	| 02FFDA
@@ -32884,7 +34733,8 @@ loc_02FFF2:
 loc_03001C:
 	jsr	(Collide_AddToListB).w	| 03001C
 	jmp	(Collide_AddToListA).w	| 030020
-loc_030024:
+| Prop_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+Prop_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 030024
 	jsr	(Obj_SetShrink).w	| 030028
 	jsr	(Anim_FrameOfAction).w	| 03002C
@@ -32892,7 +34742,8 @@ loc_030024:
 	jsr	(Obj_UpdateScreenPos).w	| 030034
 	move.w	0x54(a6),0xA(a6)	| 030038
 	jmp	(DrawList_Add).w	| 03003E
-loc_030042:
+| Prop_FrameNoCollide2 [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+Prop_FrameNoCollide2:
 	jsr	(Anim_SetAction).w	| 030042
 	jsr	(Obj_SetShrink).w	| 030046
 	jsr	(Anim_FrameOfAction).w	| 03004A
@@ -32903,62 +34754,68 @@ loc_030042:
 Prop_OnHit:
 	jsr	(Obj_PackStatus).w	| 03005A
 	move.w	d0,ccr	| 03005E
-	bmi.w	loc_0300DE	| 030060
-	beq.w	loc_0300DE	| 030064
-	bvc.w	loc_0300DE	| 030068
+	bmi.w	Prop_OnHitResume	| 030060
+	beq.w	Prop_OnHitResume	| 030064
+	bvc.w	Prop_OnHitResume	| 030068
 	tst.w	0xBC(a6)	| 03006C
-	bne.w	loc_0300DE	| 030070
+	bne.w	Prop_OnHitResume	| 030070
 	cmpi.w	#0x44,0x74(a6)	| 030074
 	bne.b	loc_03008C	| 03007A
 	move.w	#0x2100,d0	| 03007C
-	lea.l	(loc_0300F2,pc),a0	| 030080
+	lea.l	(Prop_OnHitSpawn,pc),a0	| 030080
 	jsr	(Task_Spawn).w	| 030084
 	move.l	a6,0x94(a1)	| 030088
 loc_03008C:
 	addq.w	#0x1,0x74(a6)	| 03008C
 	jsr	(Obj_ReleaseScrollLock).w	| 030090
 	clr.b	0x79(a6)	| 030094
-	move.l	#loc_03009E,(a6)	| 030098
-loc_03009E:
+	move.l	#Prop_OnHitAnim,(a6)	| 030098
+| Prop_OnHitAnim [I] until its animation ends; after Prop_OnHit (code read 2026-12-22)
+Prop_OnHitAnim:
 	tst.b	0x79(a6)	| 03009E
-	bpl.w	loc_030024	| 0300A2
+	bpl.w	Prop_FrameNoCollide	| 0300A2
 	move.w	#0x1E,0xB0(a6)	| 0300A6
-	move.l	#loc_0300B2,(a6)	| 0300AC
-loc_0300B2:
+	move.l	#Prop_OnHitWait,(a6)	| 0300AC
+| Prop_OnHitWait [I] waits +$B0 frames; after Prop_OnHitAnim (code read 2026-12-22)
+Prop_OnHitWait:
 	subq.w	#0x1,0xB0(a6)	| 0300B2
-	bne.w	loc_030024	| 0300B6
+	bne.w	Prop_FrameNoCollide	| 0300B6
 	move.w	#0xA,0xB0(a6)	| 0300BA
-	move.l	#loc_0300C6,(a6)	| 0300C0
-loc_0300C6:
+	move.l	#Prop_OnHitWait2,(a6)	| 0300C0
+| Prop_OnHitWait2 [I] ends the object; waits +$B0 frames; after Prop_OnHitWait (code read 2026-12-22)
+Prop_OnHitWait2:
 	move.w	0xB0(a6),d0	| 0300C6
 	andi.w	#0x1,d0	| 0300CA
 	move.b	d0,0x20(a6)	| 0300CE
 	subq.w	#0x1,0xB0(a6)	| 0300D2
-	bne.w	loc_030024	| 0300D6
+	bne.w	Prop_FrameNoCollide	| 0300D6
 	jmp	(Task_Kill).w	| 0300DA
-loc_0300DE:
+| Prop_OnHitResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Prop_OnHit (code read 2026-12-22)
+Prop_OnHitResume:
 	move.l	0xEA(a6),(a6)	| 0300DE
 	clr.b	0xE8(a6)	| 0300E2
 	move.l	#Prop_OnHit,0xEA(a6)	| 0300E6
 	movea.l	(a6),a0	| 0300EE
 	jmp	(a0)	| 0300F0
-loc_0300F2:
+| Prop_OnHitSpawn [I] spawns an object; ends the object; after Prop_OnHit (code read 2026-12-22)
+Prop_OnHitSpawn:
 	moveq	#0x7,d3	| 0300F2
 loc_0300F4:
 	move.w	#0x2100,d0	| 0300F4
-	lea.l	(loc_030126,pc),a0	| 0300F8
+	lea.l	(Prop_OnHitRandom,pc),a0	| 0300F8
 	jsr	(Task_Spawn).w	| 0300FC
 	move.l	0x94(a6),0x94(a1)	| 030100
 	dbra	d3,loc_0300F4	| 030106
 	moveq	#0x7,d3	| 03010A
 loc_03010C:
 	move.w	#0x2100,d0	| 03010C
-	lea.l	(loc_0301B0,pc),a0	| 030110
+	lea.l	(Prop_OnHitRandom2,pc),a0	| 030110
 	jsr	(Task_Spawn).w	| 030114
 	move.l	0x94(a6),0x94(a1)	| 030118
 	dbra	d3,loc_03010C	| 03011E
 	jmp	(Task_Kill).w	| 030122
-loc_030126:
+| Prop_OnHitRandom [I] random choice; moves; sub-action $1B; after Prop_OnHitSpawn (code read 2026-12-22)
+Prop_OnHitRandom:
 	move.w	#0x6,0x72(a6)	| 030126
 	move.w	#0x1B,0x74(a6)	| 03012C
 	move.l	#Obj_Draw,0x38(a6)	| 030132
@@ -32980,20 +34837,23 @@ loc_030126:
 	jsr	(Rand_Byte).w	| 03017C
 	andi.w	#0x3F,d0	| 030180
 	move.w	d0,0xB0(a6)	| 030184
-	move.l	#loc_03018E,(a6)	| 030188
-loc_03018E:
+	move.l	#Prop_OnHitWait3,(a6)	| 030188
+| Prop_OnHitWait3 [I] sound $52; waits +$B0 frames; after Prop_OnHitRandom (code read 2026-12-22)
+Prop_OnHitWait3:
 	subq.w	#0x1,0xB0(a6)	| 03018E
 	bmi.b	loc_030196	| 030192
 	rts	| 030194
 loc_030196:
 	move.w	#0x52,d0	| 030196
 	jsr	(Sound_PlayPanned).w	| 03019A
-	move.l	#loc_0301A4,(a6)	| 03019E
-loc_0301A4:
+	move.l	#Prop_OnHitAnim2,(a6)	| 03019E
+| Prop_OnHitAnim2 [I] ends the object; until its animation ends; after Prop_OnHitWait3 (code read 2026-12-22)
+Prop_OnHitAnim2:
 	tst.b	0x79(a6)	| 0301A4
-	bpl.w	loc_030042	| 0301A8
+	bpl.w	Prop_FrameNoCollide2	| 0301A8
 	jmp	(Task_Kill).w	| 0301AC
-loc_0301B0:
+| Prop_OnHitRandom2 [I] random choice; sub-action $1A; after Prop_OnHitSpawn (code read 2026-12-22)
+Prop_OnHitRandom2:
 	move.w	#0x0,0x72(a6)	| 0301B0
 	move.w	#0x1A,0x74(a6)	| 0301B6
 	move.l	#Obj_Draw,0x38(a6)	| 0301BC
@@ -33004,8 +34864,9 @@ loc_0301B0:
 	jsr	(Rand_Byte).w	| 0301D6
 	andi.w	#0x3F,d0	| 0301DA
 	move.w	d0,0xB0(a6)	| 0301DE
-	move.l	#loc_0301E8,(a6)	| 0301E2
-loc_0301E8:
+	move.l	#Prop_OnHitWait4,(a6)	| 0301E2
+| Prop_OnHitWait4 [I] waits +$B0 frames; after Prop_OnHitRandom2 (code read 2026-12-22)
+Prop_OnHitWait4:
 	subq.w	#0x1,0xB0(a6)	| 0301E8
 	bmi.b	loc_0301F0	| 0301EC
 	rts	| 0301EE
@@ -33013,7 +34874,8 @@ loc_0301F0:
 	movea.l	0x94(a6),a0	| 0301F0
 	move.l	0x50(a0),0x50(a6)	| 0301F4
 	move.l	0x54(a0),0x54(a6)	| 0301FA
-loc_030200:
+| Debris_BounceInit [I] a piece of debris with random place and speed (table dat_01DF10) (code read 2026-12-22)
+Debris_BounceInit:
 	move.w	0xA(a0),0xA(a6)	| 030200
 	addq.w	#0x1,0xA(a6)	| 030206
 	jsr	(Rand_Byte).w	| 03020A
@@ -33035,8 +34897,9 @@ loc_030200:
 	andi.w	#0x3,d0	| 03024E
 	addq.w	#0x1,d0	| 030252
 	move.w	d0,0xB0(a6)	| 030254
-	move.l	#loc_03025E,(a6)	| 030258
-loc_03025E:
+	move.l	#Debris_BounceRun,(a6)	| 030258
+| Debris_BounceRun [I] falls, bounces with sound $70, then ends (code read 2026-12-22)
+Debris_BounceRun:
 	move.w	0x5C(a6),d0	| 03025E
 	add.w	d0,0x50(a6)	| 030262
 	jsr	(Obj_ApplyGravity).w	| 030266
@@ -33049,10 +34912,10 @@ loc_03025E:
 	jsr	(Math_MulFixed).w	| 030280
 	move.l	d0,0x64(a6)	| 030284
 	subq.w	#0x1,0xB0(a6)	| 030288
-	bne.w	loc_030024	| 03028C
+	bne.w	Prop_FrameNoCollide	| 03028C
 	jmp	(Task_Kill).w	| 030290
 loc_030294:
-	bra.w	loc_030024	| 030294
+	bra.w	Prop_FrameNoCollide	| 030294
 | SpikedWall_Spawn104 [C] EnemySpawnTable entry 104, code $00 sub-action $3E: spiked wall on wheels pushed in from the left; sets +$BC then shares entry 103's setup (forced spawn in area 1, MAME snapshots, 2026-12-21)
 SpikedWall_Spawn104:
 	move.w	#0xFFFF,0xBC(a6)	| 030298
@@ -33101,7 +34964,7 @@ loc_03031C:
 loc_030350:
 	cmpi.w	#0x160,d0	| 030350
 	bgt.b	loc_03035E	| 030354
-	bsr.w	sub_0303A8	| 030356
+	bsr.w	SpikedWall_MoveWait	| 030356
 	bra.w	loc_02FFF2	| 03035A
 loc_03035E:
 	move.w	#0x1442,d0	| 03035E
@@ -33110,14 +34973,15 @@ loc_03035E:
 	jsr	(Sound_Queue).w	| 03036A
 	jmp	(Task_Kill).w	| 03036E
 loc_030372:
-	move.l	#loc_030388,(a6)	| 030372
+	move.l	#SpikedWall_MoveEnd,(a6)	| 030372
 	move.w	#0x1442,d0	| 030378
 	jsr	(Sound_Queue).w	| 03037C
 	move.w	#0x1450,d0	| 030380
 	jsr	(Sound_Queue).w	| 030384
-loc_030388:
+| SpikedWall_MoveEnd [I] ends the object; changes its size; after SpikedWall_Move (code read 2026-12-22)
+SpikedWall_MoveEnd:
 	subq.b	#0x8,0x68(a6)	| 030388
-	bcc.w	loc_030024	| 03038C
+	bcc.w	Prop_FrameNoCollide	| 03038C
 	jmp	(Task_Kill).w	| 030390
 | SpikedWall_OnHit [C] hit routine (+$EA) of the spiked wall [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SpikedWall_OnHit:
@@ -33126,7 +34990,8 @@ SpikedWall_OnHit:
 	move.l	#SpikedWall_OnHit,0xEA(a6)	| 03039C
 	movea.l	(a6),a0	| 0303A4
 	jmp	(a0)	| 0303A6
-sub_0303A8:
+| SpikedWall_MoveWait [I] sound $1842, $1850; waits +$B0 frames; called by SpikedWall_Move (code read 2026-12-22)
+SpikedWall_MoveWait:
 	subq.w	#0x1,0xB0(a6)	| 0303A8
 	bmi.b	loc_0303B0	| 0303AC
 	rts	| 0303AE
@@ -33142,7 +35007,8 @@ loc_0303B0:
 loc_0303CE:
 	move.w	#0x32,0xB0(a6)	| 0303CE
 	rts	| 0303D4
-loc_0303D6:
+| PaletteCycle_Init [I] colour cycling of a palette list: used by events 25 and 26, the golden demon and Yoshitsune (code read 2026-12-22)
+PaletteCycle_Init:
 	move.w	0xB8(a6),d0	| 0303D6
 	lea.l	(dat_0497FC).l,a0	| 0303DA
 	add.w	d0,d0	| 0303E0
@@ -33151,8 +35017,9 @@ loc_0303D6:
 	move.l	a0,0xB8(a6)	| 0303E8
 	clr.b	0xB0(a6)	| 0303EC
 	clr.b	0xBD(a6)	| 0303F0
-	move.l	#loc_0303FA,(a6)	| 0303F4
-loc_0303FA:
+	move.l	#PaletteCycle_Run,(a6)	| 0303F4
+| PaletteCycle_Run [I] next palette of the list every +$BC frames (code read 2026-12-22)
+PaletteCycle_Run:
 	btst.b	#0x6,(DISPLAY_FLAGS-A5_BASE,a5)	| 0303FA
 	bne.b	loc_030424	| 030400
 	subq.b	#0x1,0xB0(a6)	| 030402
@@ -33191,7 +35058,8 @@ loc_03042E:
 	andi.b	#0xFE,(DISPLAY_FLAGS-A5_BASE,a5)	| 03045E
 loc_030464:
 	rts	| 030464
-loc_030466:
+| GameStart_ClearLayers [I] switches all the background layers off when a game starts (set by Game_Start) (code read 2026-12-22)
+GameStart_ClearLayers:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 030466
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 03046C
 	clr.b	(SCENE_MODE-A5_BASE,a5)	| 030472

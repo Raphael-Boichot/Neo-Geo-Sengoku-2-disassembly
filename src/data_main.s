@@ -3592,25 +3592,25 @@ dat_04A598:
 	dc.l	loc_04ADF0
 	dc.l	loc_04AE64
 loc_04A5A4:
-	lea.l	(loc_032A3E).l,a0	| 04A5A4
+	lea.l	(TextWriter_Blocks).l,a0	| 04A5A4
 	move.w	#0x2100,d0	| 04A5AA
 	jsr	(Task_Spawn).l	| 04A5AE
 	lea.l	(dat_04A574,pc),a2	| 04A5B4
 	rts	| 04A5B8
 loc_04A5BA:
-	lea.l	(loc_032B1C).l,a0	| 04A5BA
+	lea.l	(TextWriter_Letters).l,a0	| 04A5BA
 	move.w	#0x2100,d0	| 04A5C0
 	jsr	(Task_Spawn).l	| 04A5C4
 	lea.l	(dat_04A580,pc),a2	| 04A5CA
 	rts	| 04A5CE
 loc_04A5D0:
-	lea.l	(loc_032B1C).l,a0	| 04A5D0
+	lea.l	(TextWriter_Letters).l,a0	| 04A5D0
 	move.w	#0x2100,d0	| 04A5D6
 	jsr	(Task_Spawn).l	| 04A5DA
 	lea.l	(dat_04A58C,pc),a2	| 04A5E0
 	rts	| 04A5E4
 loc_04A5E6:
-	lea.l	(loc_032B1C).l,a0	| 04A5E6
+	lea.l	(TextWriter_Letters).l,a0	| 04A5E6
 	move.w	#0x2100,d0	| 04A5EC
 	jsr	(Task_Spawn).l	| 04A5F0
 	lea.l	(dat_04A598,pc),a2	| 04A5F6
@@ -4047,25 +4047,25 @@ dat_04BA98:
 	dc.l	loc_04BE14
 	dc.l	loc_04BE74
 loc_04BAA0:
-	lea.l	(loc_032A3E).l,a0	| 04BAA0
+	lea.l	(TextWriter_Blocks).l,a0	| 04BAA0
 	move.w	#0x2100,d0	| 04BAA6
 	jsr	(Task_Spawn).l	| 04BAAA
 	lea.l	(dat_04BA80,pc),a2	| 04BAB0
 	rts	| 04BAB4
 loc_04BAB6:
-	lea.l	(loc_032B1C).l,a0	| 04BAB6
+	lea.l	(TextWriter_Letters).l,a0	| 04BAB6
 	move.w	#0x2100,d0	| 04BABC
 	jsr	(Task_Spawn).l	| 04BAC0
 	lea.l	(dat_04BA88,pc),a2	| 04BAC6
 	rts	| 04BACA
 loc_04BACC:
-	lea.l	(loc_032B1C).l,a0	| 04BACC
+	lea.l	(TextWriter_Letters).l,a0	| 04BACC
 	move.w	#0x2100,d0	| 04BAD2
 	jsr	(Task_Spawn).l	| 04BAD6
 	lea.l	(dat_04BA90,pc),a2	| 04BADC
 	rts	| 04BAE0
 loc_04BAE2:
-	lea.l	(loc_032B1C).l,a0	| 04BAE2
+	lea.l	(TextWriter_Letters).l,a0	| 04BAE2
 	move.w	#0x2100,d0	| 04BAE8
 	jsr	(Task_Spawn).l	| 04BAEC
 	lea.l	(dat_04BA98,pc),a2	| 04BAF2
@@ -4816,25 +4816,25 @@ dat_04D10C:
 	dc.l	dat_04D7DA
 	dc.l	dat_04D71E
 loc_04D124:
-	lea.l	(loc_032A3E).l,a0	| 04D124
+	lea.l	(TextWriter_Blocks).l,a0	| 04D124
 	move.w	#0x2100,d0	| 04D12A
 	jsr	(Task_Spawn).l	| 04D12E
 	lea.l	(dat_04D0D0,pc),a2	| 04D134
 	rts	| 04D138
 loc_04D13A:
-	lea.l	(loc_032B1C).l,a0	| 04D13A
+	lea.l	(TextWriter_Letters).l,a0	| 04D13A
 	move.w	#0x2100,d0	| 04D140
 	jsr	(Task_Spawn).l	| 04D144
 	lea.l	(dat_04D0E4,pc),a2	| 04D14A
 	rts	| 04D14E
 loc_04D150:
-	lea.l	(loc_032B1C).l,a0	| 04D150
+	lea.l	(TextWriter_Letters).l,a0	| 04D150
 	move.w	#0x2100,d0	| 04D156
 	jsr	(Task_Spawn).l	| 04D15A
 	lea.l	(dat_04D0F8,pc),a2	| 04D160
 	rts	| 04D164
 loc_04D166:
-	lea.l	(loc_032B1C).l,a0	| 04D166
+	lea.l	(TextWriter_Letters).l,a0	| 04D166
 	move.w	#0x2100,d0	| 04D16C
 	jsr	(Task_Spawn).l	| 04D170
 	lea.l	(dat_04D10C,pc),a2	| 04D176
