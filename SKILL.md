@@ -194,6 +194,10 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   (`d@100B44=<record>` at $2B34): the script then runs on by itself, waves included.
 - **Rerun in other contexts:** a state that never ran in area 1 often runs in another area or with two
   players. Rerun the character's spawns in each saved area and player count before forcing states one by one.
+- **Move tables and tactic tables:** force every entry in turn with one bp at the instruction that scales
+  the index (`bpset <add.w d0,d0 address>,1,{d0=0xK;g}`) and keep the enemy alive; for a table chosen by the
+  player's form, set d0/d1 right after `Obj_TargetFormInfo`. Stay inside the table length (read it from the
+  listing), or the game jumps into garbage.
 - **Tile logs:** run each forced configuration with `TILELOG=`; a tile of
   `docs/unreached/unreached_labels.csv` seen there moves to `forced_only.csv`; rebuild both sheets
   with `tile_sheet.py X --unreached <csv>` and the README counts.

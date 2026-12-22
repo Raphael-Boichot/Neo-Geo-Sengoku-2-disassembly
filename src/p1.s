@@ -34492,18 +34492,20 @@ loc_02055A:
 ArmourWarrior_TacticForm1:
 	move.w	0xAE(a6),d0	| 02057C
 	cmpi.w	#0x78,d0	| 020580
-	bge.w	loc_02059C	| 020584
+	bge.w	ArmourWarrior_TacticForm1WaitAnim13_1	| 020584
 	cmpi.w	#0x64,d0	| 020588
-	bge.w	loc_02068E	| 02058C
+	bge.w	ArmourWarrior_TacticForm1AimAnim05_2	| 02058C
 	cmpi.w	#0x46,d0	| 020590
-	bge.w	loc_02075C	| 020594
-	bra.w	loc_020832	| 020598
-loc_02059C:
+	bge.w	ArmourWarrior_TacticForm1WaitAnim13_2	| 020594
+	bra.w	ArmourWarrior_TacticForm1AimAnim05_3	| 020598
+| ArmourWarrior_TacticForm1WaitAnim13_1 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1WaitAnim13_1:
 	move.w	#0x13,0x74(a6)	| 02059C
 	move.l	#loc_012000,0x80(a6)	| 0205A2
 	bsr.w	Enemy_AddSpeedByLevel	| 0205AA
-	move.l	#loc_0205B4,(a6)	| 0205AE
-loc_0205B4:
+	move.l	#ArmourWarrior_TacticForm1AimAnim05_1,(a6)	| 0205AE
+| ArmourWarrior_TacticForm1AimAnim05_1 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1AimAnim05_1:
 	jsr	(Obj_AimAtTarget).w	| 0205B4
 	move.w	0xAC(a6),0x84(a6)	| 0205B8
 	jsr	(Obj_SpeedVector).w	| 0205BE
@@ -34516,19 +34518,21 @@ loc_0205B4:
 	cmpi.w	#0x64,0xAE(a6)	| 0205DA
 	bge.w	ArmourWarrior_FrameEnd	| 0205E0
 	cmpi.w	#0x5,0x74(a6)	| 0205E4
-	beq.b	loc_0205FE	| 0205EA
+	beq.b	ArmourWarrior_TacticForm1SoundAnim08_1	| 0205EA
 	move.w	#0x5,0x74(a6)	| 0205EC
 	move.l	#0x2F000,0x80(a6)	| 0205F2
 	bsr.w	Enemy_AddSpeedByLevel	| 0205FA
-loc_0205FE:
+| ArmourWarrior_TacticForm1SoundAnim08_1 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1SoundAnim08_1:
 	cmpi.w	#0x50,0xAE(a6)	| 0205FE
 	bge.w	ArmourWarrior_FrameEnd	| 020604
 	move.w	#0x8,0x74(a6)	| 020608
 	move.w	#0x19,d0	| 02060E
 	jsr	(Sound_PlayPanned).w	| 020612
 	clr.b	0x79(a6)	| 020616
-	move.l	#loc_020620,(a6)	| 02061A
-loc_020620:
+	move.l	#ArmourWarrior_TacticForm1WaitAnim07,(a6)	| 02061A
+| ArmourWarrior_TacticForm1WaitAnim07 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1WaitAnim07:
 	jsr	(Obj_FaceTarget).w	| 020620
 	tst.b	0x79(a6)	| 020624
 	bpl.w	ArmourWarrior_FrameEnd	| 020628
@@ -34559,7 +34563,8 @@ loc_020678:
 	move.l	#0x15000,0x80(a6)	| 02067E
 	bsr.w	Enemy_AddSpeedByLevel	| 020686
 	bra.w	ArmourWarrior_BackOff	| 02068A
-loc_02068E:
+| ArmourWarrior_TacticForm1AimAnim05_2 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1AimAnim05_2:
 	move.w	#0x5,0x74(a6)	| 02068E
 	move.l	#loc_028000,0x80(a6)	| 020694
 	bsr.w	Enemy_AddSpeedByLevel	| 02069C
@@ -34569,42 +34574,48 @@ loc_02068E:
 	jsr	(Obj_SpeedVector).w	| 0206AE
 	move.l	d0,0x5C(a6)	| 0206B2
 	jsr	(Obj_FaceMoveDirection).w	| 0206B6
-	move.l	#loc_0206C0,(a6)	| 0206BA
-loc_0206C0:
+	move.l	#ArmourWarrior_TacticForm1Aim_1,(a6)	| 0206BA
+| ArmourWarrior_TacticForm1Aim_1 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1Aim_1:
 	jsr	(Obj_ScreenColumn).w	| 0206C0
 	cmpi.w	#0x2,d1	| 0206C4
 	beq.b	loc_0206D6	| 0206C8
 	jsr	(Obj_AimAtTarget).w	| 0206CA
 	cmpi.w	#0x28,0xAE(a6)	| 0206CE
-	bgt.b	loc_020716	| 0206D4
+	bgt.b	ArmourWarrior_TacticForm1Move_1	| 0206D4
 loc_0206D6:
-	move.l	#loc_0206DE,(a6)	| 0206D6
-	bra.b	loc_020716	| 0206DC
-loc_0206DE:
+	move.l	#ArmourWarrior_TacticForm1Aim_2,(a6)	| 0206D6
+	bra.b	ArmourWarrior_TacticForm1Move_1	| 0206DC
+| ArmourWarrior_TacticForm1Aim_2 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1Aim_2:
 	jsr	(Obj_ScreenColumn).w	| 0206DE
 	cmpi.w	#0x2,d1	| 0206E2
-	beq.b	loc_0206F4	| 0206E6
+	beq.b	ArmourWarrior_TacticForm1WaitAnim05_1	| 0206E6
 	jsr	(Obj_AimAtTarget).w	| 0206E8
 	cmpi.w	#0x3C,0xAE(a6)	| 0206EC
-	bls.b	loc_020716	| 0206F2
-loc_0206F4:
+	bls.b	ArmourWarrior_TacticForm1Move_1	| 0206F2
+| ArmourWarrior_TacticForm1WaitAnim05_1 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1WaitAnim05_1:
 	move.l	#0x15000,0x80(a6)	| 0206F4
 	bsr.w	Enemy_AddSpeedByLevel	| 0206FC
 	jsr	(Obj_FaceTarget).w	| 020700
-	move.l	#loc_020722,0xC(a6)	| 020704
+	move.l	#ArmourWarrior_TacticForm1SoundAnim08_2,0xC(a6)	| 020704
 	move.w	#0x5,0x74(a6)	| 02070C
 	bra.w	ArmourWarrior_ChaseDepth	| 020712
-loc_020716:
+| ArmourWarrior_TacticForm1Move_1 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1Move_1:
 	move.l	0x5C(a6),d0	| 020716
 	add.l	d0,0x50(a6)	| 02071A
 	bra.w	ArmourWarrior_FrameEnd	| 02071E
-loc_020722:
+| ArmourWarrior_TacticForm1SoundAnim08_2 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1SoundAnim08_2:
 	move.w	#0x8,0x74(a6)	| 020722
 	move.w	#0x19,d0	| 020728
 	jsr	(Sound_PlayPanned).w	| 02072C
 	clr.b	0x79(a6)	| 020730
-	move.l	#loc_02073A,(a6)	| 020734
-loc_02073A:
+	move.l	#ArmourWarrior_TacticForm1WaitAnim03_1,(a6)	| 020734
+| ArmourWarrior_TacticForm1WaitAnim03_1 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1WaitAnim03_1:
 	jsr	(Obj_FaceTarget).w	| 02073A
 	tst.b	0x79(a6)	| 02073E
 	bpl.w	ArmourWarrior_FrameEnd	| 020742
@@ -34612,12 +34623,14 @@ loc_02073A:
 	move.l	#0x18800,0x80(a6)	| 02074C
 	bsr.w	Enemy_AddSpeedByLevel	| 020754
 	bra.w	ArmourWarrior_BackOff	| 020758
-loc_02075C:
+| ArmourWarrior_TacticForm1WaitAnim13_2 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1WaitAnim13_2:
 	move.w	#0x13,0x74(a6)	| 02075C
 	move.l	#loc_018000,0x80(a6)	| 020762
 	bsr.w	Enemy_AddSpeedByLevel	| 02076A
-	move.l	#loc_020774,(a6)	| 02076E
-loc_020774:
+	move.l	#ArmourWarrior_TacticForm1Aim_3,(a6)	| 02076E
+| ArmourWarrior_TacticForm1Aim_3 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1Aim_3:
 	jsr	(Obj_AimAtTarget).w	| 020774
 	move.w	0xAC(a6),0x84(a6)	| 020778
 	jsr	(Obj_SpeedVector).w	| 02077E
@@ -34631,10 +34644,11 @@ loc_020774:
 	cmpi.b	#0x4,0xF0(a4)	| 02079E
 	beq.b	loc_0207DA	| 0207A4
 	tst.b	0xF0(a4)	| 0207A6
-	bpl.b	loc_0207B6	| 0207AA
+	bpl.b	ArmourWarrior_TacticForm1SoundAnim09_1	| 0207AA
 	cmpi.w	#0x46,0xAE(a6)	| 0207AC
 	bge.w	ArmourWarrior_FrameEnd	| 0207B2
-loc_0207B6:
+| ArmourWarrior_TacticForm1SoundAnim09_1 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1SoundAnim09_1:
 	move.w	#0x19,d0	| 0207B6
 	jsr	(Sound_PlayPanned).w	| 0207BA
 	move.w	#0x9,0x74(a6)	| 0207BE
@@ -34663,7 +34677,8 @@ loc_02081C:
 loc_02082A:
 	bsr.w	Enemy_AddSpeedByLevel	| 02082A
 	bra.w	ArmourWarrior_BackOff	| 02082E
-loc_020832:
+| ArmourWarrior_TacticForm1AimAnim05_3 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1AimAnim05_3:
 	move.w	#0x5,0x74(a6)	| 020832
 	move.l	#loc_028000,0x80(a6)	| 020838
 	bsr.w	Enemy_AddSpeedByLevel	| 020840
@@ -34673,42 +34688,48 @@ loc_020832:
 	jsr	(Obj_SpeedVector).w	| 020852
 	move.l	d0,0x5C(a6)	| 020856
 	jsr	(Obj_FaceMoveDirection).w	| 02085A
-	move.l	#loc_020864,(a6)	| 02085E
-loc_020864:
+	move.l	#ArmourWarrior_TacticForm1Aim_4,(a6)	| 02085E
+| ArmourWarrior_TacticForm1Aim_4 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1Aim_4:
 	jsr	(Obj_ScreenColumn).w	| 020864
 	cmpi.w	#0x2,d1	| 020868
 	beq.b	loc_02087A	| 02086C
 	jsr	(Obj_AimAtTarget).w	| 02086E
 	cmpi.w	#0x1E,0xAE(a6)	| 020872
-	bgt.b	loc_0208BA	| 020878
+	bgt.b	ArmourWarrior_TacticForm1Move_2	| 020878
 loc_02087A:
-	move.l	#loc_020882,(a6)	| 02087A
-	bra.b	loc_0208BA	| 020880
-loc_020882:
+	move.l	#ArmourWarrior_TacticForm1Aim_5,(a6)	| 02087A
+	bra.b	ArmourWarrior_TacticForm1Move_2	| 020880
+| ArmourWarrior_TacticForm1Aim_5 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1Aim_5:
 	jsr	(Obj_ScreenColumn).w	| 020882
 	cmpi.w	#0x2,d1	| 020886
-	beq.b	loc_020898	| 02088A
+	beq.b	ArmourWarrior_TacticForm1WaitAnim05_2	| 02088A
 	jsr	(Obj_AimAtTarget).w	| 02088C
 	cmpi.w	#0x3C,0xAE(a6)	| 020890
-	bls.b	loc_0208BA	| 020896
-loc_020898:
+	bls.b	ArmourWarrior_TacticForm1Move_2	| 020896
+| ArmourWarrior_TacticForm1WaitAnim05_2 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1WaitAnim05_2:
 	move.l	#loc_018000,0x80(a6)	| 020898
 	bsr.w	Enemy_AddSpeedByLevel	| 0208A0
 	jsr	(Obj_FaceTarget).w	| 0208A4
-	move.l	#loc_0208C6,0xC(a6)	| 0208A8
+	move.l	#ArmourWarrior_TacticForm1SoundAnim09_2,0xC(a6)	| 0208A8
 	move.w	#0x5,0x74(a6)	| 0208B0
 	bra.w	ArmourWarrior_ChaseDepth	| 0208B6
-loc_0208BA:
+| ArmourWarrior_TacticForm1Move_2 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1Move_2:
 	move.l	0x5C(a6),d0	| 0208BA
 	add.l	d0,0x50(a6)	| 0208BE
 	bra.w	ArmourWarrior_FrameEnd	| 0208C2
-loc_0208C6:
+| ArmourWarrior_TacticForm1SoundAnim09_2 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1SoundAnim09_2:
 	move.w	#0x9,0x74(a6)	| 0208C6
 	move.w	#0x19,d0	| 0208CC
 	jsr	(Sound_PlayPanned).w	| 0208D0
 	clr.b	0x79(a6)	| 0208D4
-	move.l	#loc_0208DE,(a6)	| 0208D8
-loc_0208DE:
+	move.l	#ArmourWarrior_TacticForm1WaitAnim03_2,(a6)	| 0208D8
+| ArmourWarrior_TacticForm1WaitAnim03_2 [C] state reached from ArmourWarrior_TacticForm1; ran in MAME (forced tactic for player form 1 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm1WaitAnim03_2:
 	jsr	(Obj_FaceTarget).w	| 0208DE
 	tst.b	0x79(a6)	| 0208E2
 	bpl.w	ArmourWarrior_FrameEnd	| 0208E6
@@ -34720,18 +34741,20 @@ loc_0208DE:
 ArmourWarrior_TacticForm3:
 	move.w	0xAE(a6),d0	| 020900
 	cmpi.w	#0x78,d0	| 020904
-	bge.w	loc_020920	| 020908
+	bge.w	ArmourWarrior_TacticForm3WaitAnim13	| 020908
 	cmpi.w	#0x64,d0	| 02090C
 	bge.w	loc_0209EE	| 020910
 	cmpi.w	#0x46,d0	| 020914
 	bge.w	loc_020A8C	| 020918
-	bra.w	loc_020B68	| 02091C
-loc_020920:
+	bra.w	ArmourWarrior_TacticForm3SoundAnim09	| 02091C
+| ArmourWarrior_TacticForm3WaitAnim13 [C] state reached from ArmourWarrior_TacticForm3; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm3WaitAnim13:
 	move.w	#0x13,0x74(a6)	| 020920
 	move.l	#0x14000,0x80(a6)	| 020926
 	bsr.w	Enemy_AddSpeedByLevel	| 02092E
-	move.l	#loc_020938,(a6)	| 020932
-loc_020938:
+	move.l	#ArmourWarrior_TacticForm3AimAnim05,(a6)	| 020932
+| ArmourWarrior_TacticForm3AimAnim05 [C] state reached from ArmourWarrior_TacticForm3; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm3AimAnim05:
 	jsr	(Obj_AimAtTarget).w	| 020938
 	move.w	0xAC(a6),0x84(a6)	| 02093C
 	jsr	(Obj_SpeedVector).w	| 020942
@@ -34744,35 +34767,38 @@ loc_020938:
 	cmpi.w	#0x64,0xAE(a6)	| 02095E
 	bge.w	ArmourWarrior_FrameEnd	| 020964
 	cmpi.w	#0x5,0x74(a6)	| 020968
-	beq.b	loc_020982	| 02096E
+	beq.b	ArmourWarrior_TacticForm3SoundAnim08	| 02096E
 	move.w	#0x5,0x74(a6)	| 020970
 	move.l	#0x2F000,0x80(a6)	| 020976
 	bsr.w	Enemy_AddSpeedByLevel	| 02097E
-loc_020982:
+| ArmourWarrior_TacticForm3SoundAnim08 [C] state reached from ArmourWarrior_TacticForm3; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm3SoundAnim08:
 	cmpi.w	#0x50,0xAE(a6)	| 020982
 	bge.w	ArmourWarrior_FrameEnd	| 020988
 	move.w	#0x8,0x74(a6)	| 02098C
 	move.w	#0x19,d0	| 020992
 	jsr	(Sound_PlayPanned).w	| 020996
 	clr.b	0x79(a6)	| 02099A
-	move.l	#loc_0209A4,(a6)	| 02099E
-loc_0209A4:
+	move.l	#ArmourWarrior_TacticForm3Aim_1,(a6)	| 02099E
+| ArmourWarrior_TacticForm3Aim_1 [C] state reached from ArmourWarrior_TacticForm3; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm3Aim_1:
 	jsr	(Obj_FaceTarget).w	| 0209A4
 	tst.b	0x79(a6)	| 0209A8
 	bpl.w	ArmourWarrior_FrameEnd	| 0209AC
 	jsr	(Obj_AimAtTarget).w	| 0209B0
 	cmpi.w	#0x5A,0xAE(a6)	| 0209B4
-	bhi.b	loc_0209D8	| 0209BA
+	bhi.b	ArmourWarrior_TacticForm3WaitAnim03_1	| 0209BA
 	jsr	(Obj_TargetFormInfo).w	| 0209BC
 	tst.b	d4	| 0209C0
-	bmi.b	loc_0209D8	| 0209C2
+	bmi.b	ArmourWarrior_TacticForm3WaitAnim03_1	| 0209C2
 	cmpi.b	#0x4,d4	| 0209C4
-	beq.b	loc_0209D8	| 0209C8
+	beq.b	ArmourWarrior_TacticForm3WaitAnim03_1	| 0209C8
 	jsr	(Obj_TargetInDepth).w	| 0209CA
-	bmi.b	loc_0209D8	| 0209CE
+	bmi.b	ArmourWarrior_TacticForm3WaitAnim03_1	| 0209CE
 	clr.b	0x70(a6)	| 0209D0
 	bra.w	ArmourWarrior_FrameEnd	| 0209D4
-loc_0209D8:
+| ArmourWarrior_TacticForm3WaitAnim03_1 [C] state reached from ArmourWarrior_TacticForm3; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm3WaitAnim03_1:
 	move.w	#0x3,0x74(a6)	| 0209D8
 	move.l	#0x15000,0x80(a6)	| 0209DE
 	bsr.w	Enemy_AddSpeedByLevel	| 0209E6
@@ -34862,30 +34888,34 @@ loc_020B52:
 	move.l	#loc_012000,0x80(a6)	| 020B58
 	bsr.w	Enemy_AddSpeedByLevel	| 020B60
 	bra.w	ArmourWarrior_BackOff	| 020B64
-loc_020B68:
+| ArmourWarrior_TacticForm3SoundAnim09 [C] state reached from ArmourWarrior_TacticForm3; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm3SoundAnim09:
 	move.w	#0x9,0x74(a6)	| 020B68
 	move.w	#0x19,d0	| 020B6E
 	jsr	(Sound_PlayPanned).w	| 020B72
-	move.l	#loc_020B80,(a6)	| 020B76
+	move.l	#ArmourWarrior_TacticForm3SoundAnim07_1,(a6)	| 020B76
 	bra.w	ArmourWarrior_FrameEnd	| 020B7C
-loc_020B80:
+| ArmourWarrior_TacticForm3SoundAnim07_1 [C] state reached from ArmourWarrior_TacticForm3; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm3SoundAnim07_1:
 	jsr	(Obj_FaceTarget).w	| 020B80
 	tst.b	0x79(a6)	| 020B84
 	bpl.w	ArmourWarrior_FrameEnd	| 020B88
 	move.w	#0x7,0x74(a6)	| 020B8C
 	move.w	#0x19,d0	| 020B92
 	jsr	(Sound_PlayPanned).w	| 020B96
-	move.l	#loc_020BA4,(a6)	| 020B9A
+	move.l	#ArmourWarrior_TacticForm3WaitAnim03_2,(a6)	| 020B9A
 	bra.w	ArmourWarrior_FrameEnd	| 020BA0
-loc_020BA4:
+| ArmourWarrior_TacticForm3WaitAnim03_2 [C] state reached from ArmourWarrior_TacticForm3; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm3WaitAnim03_2:
 	jsr	(Obj_FaceTarget).w	| 020BA4
 	tst.b	0x79(a6)	| 020BA8
 	bpl.w	ArmourWarrior_FrameEnd	| 020BAC
 	move.w	#0x3,0x74(a6)	| 020BB0
 	move.l	#loc_016800,0x80(a6)	| 020BB6
 	bsr.w	Enemy_AddSpeedByLevel	| 020BBE
-	move.l	#loc_020BC8,(a6)	| 020BC2
-loc_020BC8:
+	move.l	#ArmourWarrior_TacticForm3Aim_2,(a6)	| 020BC2
+| ArmourWarrior_TacticForm3Aim_2 [C] state reached from ArmourWarrior_TacticForm3; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm3Aim_2:
 	jsr	(Obj_AimAtTarget).w	| 020BC8
 	jsr	(Obj_FaceTarget).w	| 020BCC
 	move.w	0xAC(a6),0x84(a6)	| 020BD0
@@ -34895,15 +34925,17 @@ loc_020BC8:
 	add.l	d0,0x50(a6)	| 020BE4
 	jsr	(Obj_ScreenColumn).w	| 020BE8
 	cmpi.w	#0x2,d1	| 020BEC
-	beq.b	loc_020BFC	| 020BF0
+	beq.b	ArmourWarrior_TacticForm3SoundAnim07_2	| 020BF0
 	cmpi.w	#0x50,0xAE(a6)	| 020BF2
 	ble.w	ArmourWarrior_FrameEnd	| 020BF8
-loc_020BFC:
+| ArmourWarrior_TacticForm3SoundAnim07_2 [C] state reached from ArmourWarrior_TacticForm3; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm3SoundAnim07_2:
 	move.w	#0x7,0x74(a6)	| 020BFC
 	move.w	#0x19,d0	| 020C02
 	jsr	(Sound_PlayPanned).w	| 020C06
-	move.l	#loc_020C10,(a6)	| 020C0A
-loc_020C10:
+	move.l	#ArmourWarrior_TacticForm3WaitAnim03_3,(a6)	| 020C0A
+| ArmourWarrior_TacticForm3WaitAnim03_3 [C] state reached from ArmourWarrior_TacticForm3; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm3WaitAnim03_3:
 	tst.b	0x79(a6)	| 020C10
 	bpl.w	ArmourWarrior_FrameEnd	| 020C14
 	move.w	#0x3,0x74(a6)	| 020C18
@@ -34915,18 +34947,20 @@ ArmourWarrior_TacticForm2:
 	move.w	0xAE(a6),d0	| 020C2E
 	cmpi.w	#0x78,d0	| 020C32
 loc_020C36:
-	bge.w	loc_020C4E	| 020C36
+	bge.w	ArmourWarrior_TacticForm2WaitAnim04	| 020C36
 	cmpi.w	#0x64,d0	| 020C3A
-	bge.w	loc_020CC8	| 020C3E
+	bge.w	ArmourWarrior_TacticForm2AimAnim05_1	| 020C3E
 	cmpi.w	#0x46,d0	| 020C42
-	bge.w	loc_020D8C	| 020C46
-	bra.w	loc_020E12	| 020C4A
-loc_020C4E:
+	bge.w	ArmourWarrior_TacticForm2AimAnim05_2	| 020C46
+	bra.w	ArmourWarrior_TacticForm2AimAnim05_3	| 020C4A
+| ArmourWarrior_TacticForm2WaitAnim04 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2WaitAnim04:
 	move.w	#0x4,0x74(a6)	| 020C4E
 	move.l	#0x2C000,0x80(a6)	| 020C54
 	bsr.w	Enemy_AddSpeedByLevel	| 020C5C
-	move.l	#loc_020C66,(a6)	| 020C60
-loc_020C66:
+	move.l	#ArmourWarrior_TacticForm2Aim_1,(a6)	| 020C60
+| ArmourWarrior_TacticForm2Aim_1 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2Aim_1:
 	jsr	(Obj_AimAtTarget).w	| 020C66
 	move.w	0xAC(a6),0x84(a6)	| 020C6A
 	jsr	(Obj_SpeedVector).w	| 020C70
@@ -34947,7 +34981,8 @@ loc_020CB2:
 	move.l	#loc_018000,0x80(a6)	| 020CB8
 	bsr.w	Enemy_AddSpeedByLevel	| 020CC0
 	bra.w	ArmourWarrior_BackOff	| 020CC4
-loc_020CC8:
+| ArmourWarrior_TacticForm2AimAnim05_1 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2AimAnim05_1:
 	move.w	#0x5,0x74(a6)	| 020CC8
 	move.l	#Kunoichi_Setup84,0x80(a6)	| 020CCE
 	bsr.w	Enemy_AddSpeedByLevel	| 020CD6
@@ -34957,30 +34992,35 @@ loc_020CC8:
 	jsr	(Obj_SpeedVector).w	| 020CE8
 	move.l	d0,0x5C(a6)	| 020CEC
 	jsr	(Obj_FaceMoveDirection).w	| 020CF0
-	move.l	#loc_020CFA,(a6)	| 020CF4
-loc_020CFA:
+	move.l	#ArmourWarrior_TacticForm2Aim_2,(a6)	| 020CF4
+| ArmourWarrior_TacticForm2Aim_2 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2Aim_2:
 	jsr	(Obj_ScreenColumn).w	| 020CFA
 	cmpi.w	#0x2,d1	| 020CFE
-	beq.b	loc_020D10	| 020D02
+	beq.b	ArmourWarrior_TacticForm2WaitAnim05_1	| 020D02
 	jsr	(Obj_AimAtTarget).w	| 020D04
 	cmpi.w	#0x64,0xAE(a6)	| 020D08
-	bgt.b	loc_020D22	| 020D0E
-loc_020D10:
-	move.l	#loc_020D2E,0xC(a6)	| 020D10
+	bgt.b	ArmourWarrior_TacticForm2Move_1	| 020D0E
+| ArmourWarrior_TacticForm2WaitAnim05_1 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2WaitAnim05_1:
+	move.l	#ArmourWarrior_TacticForm2SoundAnim07,0xC(a6)	| 020D10
 	move.w	#0x5,0x74(a6)	| 020D18
 	bra.w	ArmourWarrior_ChaseDepth	| 020D1E
-loc_020D22:
+| ArmourWarrior_TacticForm2Move_1 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2Move_1:
 	move.l	0x5C(a6),d0	| 020D22
 loc_020D26:
 	add.l	d0,0x50(a6)	| 020D26
 	bra.w	ArmourWarrior_FrameEnd	| 020D2A
-loc_020D2E:
+| ArmourWarrior_TacticForm2SoundAnim07 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2SoundAnim07:
 	move.w	#0x7,0x74(a6)	| 020D2E
 	move.w	#0x19,d0	| 020D34
 	jsr	(Sound_PlayPanned).w	| 020D38
 	clr.b	0x79(a6)	| 020D3C
-	move.l	#loc_020D46,(a6)	| 020D40
-loc_020D46:
+	move.l	#ArmourWarrior_TacticForm2SoundAnim09,(a6)	| 020D40
+| ArmourWarrior_TacticForm2SoundAnim09 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2SoundAnim09:
 	jsr	(Obj_FaceTarget).w	| 020D46
 	tst.b	0x79(a6)	| 020D4A
 	bpl.w	ArmourWarrior_FrameEnd	| 020D4E
@@ -34988,8 +35028,9 @@ loc_020D46:
 	move.w	#0x19,d0	| 020D58
 	jsr	(Sound_PlayPanned).w	| 020D5C
 	clr.b	0x79(a6)	| 020D60
-	move.l	#loc_020D6A,(a6)	| 020D64
-loc_020D6A:
+	move.l	#ArmourWarrior_TacticForm2WaitAnim03_1,(a6)	| 020D64
+| ArmourWarrior_TacticForm2WaitAnim03_1 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2WaitAnim03_1:
 	jsr	(Obj_FaceTarget).w	| 020D6A
 	tst.b	0x79(a6)	| 020D6E
 	bpl.w	ArmourWarrior_FrameEnd	| 020D72
@@ -34997,7 +35038,8 @@ loc_020D6A:
 	move.l	#0x19800,0x80(a6)	| 020D7C
 	bsr.w	Enemy_AddSpeedByLevel	| 020D84
 	bra.w	ArmourWarrior_BackOff	| 020D88
-loc_020D8C:
+| ArmourWarrior_TacticForm2AimAnim05_2 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2AimAnim05_2:
 	move.w	#0x5,0x74(a6)	| 020D8C
 	move.l	#0x2A000,0x80(a6)	| 020D92
 	bsr.w	Enemy_AddSpeedByLevel	| 020D9A
@@ -35026,7 +35068,8 @@ loc_020DF0:
 	move.l	#loc_018000,0x80(a6)	| 020E02
 	bsr.w	Enemy_AddSpeedByLevel	| 020E0A
 	bra.w	ArmourWarrior_BackOff	| 020E0E
-loc_020E12:
+| ArmourWarrior_TacticForm2AimAnim05_3 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2AimAnim05_3:
 	move.w	#0x5,0x74(a6)	| 020E12
 	move.l	#Kunoichi_Setup84,0x80(a6)	| 020E18
 	bsr.w	Enemy_AddSpeedByLevel	| 020E20
@@ -35036,42 +35079,48 @@ loc_020E12:
 	jsr	(Obj_SpeedVector).w	| 020E32
 	move.l	d0,0x5C(a6)	| 020E36
 	jsr	(Obj_FaceMoveDirection).w	| 020E3A
-	move.l	#loc_020E44,(a6)	| 020E3E
-loc_020E44:
+	move.l	#ArmourWarrior_TacticForm2Aim_3,(a6)	| 020E3E
+| ArmourWarrior_TacticForm2Aim_3 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2Aim_3:
 	jsr	(Obj_ScreenColumn).w	| 020E44
 	cmpi.w	#0x2,d1	| 020E48
 	beq.b	loc_020E5A	| 020E4C
 	jsr	(Obj_AimAtTarget).w	| 020E4E
 	cmpi.w	#0x28,0xAE(a6)	| 020E52
-	bgt.b	loc_020E9A	| 020E58
+	bgt.b	ArmourWarrior_TacticForm2Move_2	| 020E58
 loc_020E5A:
-	move.l	#loc_020E62,(a6)	| 020E5A
-	bra.b	loc_020E9A	| 020E60
-loc_020E62:
+	move.l	#ArmourWarrior_TacticForm2Aim_4,(a6)	| 020E5A
+	bra.b	ArmourWarrior_TacticForm2Move_2	| 020E60
+| ArmourWarrior_TacticForm2Aim_4 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2Aim_4:
 	jsr	(Obj_ScreenColumn).w	| 020E62
 	cmpi.w	#0x2,d1	| 020E66
-	beq.b	loc_020E78	| 020E6A
+	beq.b	ArmourWarrior_TacticForm2WaitAnim05_2	| 020E6A
 	jsr	(Obj_AimAtTarget).w	| 020E6C
 	cmpi.w	#0x50,0xAE(a6)	| 020E70
-	bls.b	loc_020E9A	| 020E76
-loc_020E78:
+	bls.b	ArmourWarrior_TacticForm2Move_2	| 020E76
+| ArmourWarrior_TacticForm2WaitAnim05_2 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2WaitAnim05_2:
 	move.l	#0x1C000,0x80(a6)	| 020E78
 	bsr.w	Enemy_AddSpeedByLevel	| 020E80
 	jsr	(Obj_FaceTarget).w	| 020E84
-	move.l	#loc_020EA6,0xC(a6)	| 020E88
+	move.l	#ArmourWarrior_TacticForm2SoundAnim08,0xC(a6)	| 020E88
 	move.w	#0x5,0x74(a6)	| 020E90
 	bra.w	ArmourWarrior_ChaseDepth	| 020E96
-loc_020E9A:
+| ArmourWarrior_TacticForm2Move_2 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2Move_2:
 	move.l	0x5C(a6),d0	| 020E9A
 	add.l	d0,0x50(a6)	| 020E9E
 	bra.w	ArmourWarrior_FrameEnd	| 020EA2
-loc_020EA6:
+| ArmourWarrior_TacticForm2SoundAnim08 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2SoundAnim08:
 	move.w	#0x8,0x74(a6)	| 020EA6
 	move.w	#0x19,d0	| 020EAC
 	jsr	(Sound_PlayPanned).w	| 020EB0
 	clr.b	0x79(a6)	| 020EB4
-	move.l	#loc_020EBE,(a6)	| 020EB8
-loc_020EBE:
+	move.l	#ArmourWarrior_TacticForm2WaitAnim03_2,(a6)	| 020EB8
+| ArmourWarrior_TacticForm2WaitAnim03_2 [C] state reached from ArmourWarrior_TacticForm2; ran in MAME (forced tactic for player form 2 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm2WaitAnim03_2:
 	jsr	(Obj_FaceTarget).w	| 020EBE
 	tst.b	0x79(a6)	| 020EC2
 	bpl.w	ArmourWarrior_FrameEnd	| 020EC6
@@ -35091,9 +35140,10 @@ ArmourWarrior_TacticFlagBD:
 	move.l	d1,0x60(a6)	| 020F02
 	move.l	#0x90000,0x64(a6)	| 020F06
 	move.l	#loc_008000,0x6A(a6)	| 020F0E
-	move.l	#loc_020F22,0xC(a6)	| 020F16
+	move.l	#ArmourWarrior_TacticFlagBDAimAnim04,0xC(a6)	| 020F16
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020F1E
-loc_020F22:
+| ArmourWarrior_TacticFlagBDAimAnim04 [C] state reached from ArmourWarrior_TacticFlagBD; ran in MAME (forced tactic for player form 2 and +$BD=1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticFlagBDAimAnim04:
 	move.w	#0x4,0x74(a6)	| 020F22
 	move.l	#Kunoichi_Setup84,0x80(a6)	| 020F28
 	bsr.w	Enemy_AddSpeedByLevel	| 020F30
@@ -35103,42 +35153,48 @@ loc_020F22:
 	jsr	(Obj_SpeedVector).w	| 020F42
 	move.l	d0,0x5C(a6)	| 020F46
 	jsr	(Obj_FaceMoveDirection).w	| 020F4A
-	move.l	#loc_020F54,(a6)	| 020F4E
-loc_020F54:
+	move.l	#ArmourWarrior_TacticFlagBDAim_1,(a6)	| 020F4E
+| ArmourWarrior_TacticFlagBDAim_1 [C] state reached from ArmourWarrior_TacticFlagBD; ran in MAME (forced tactic for player form 2 and +$BD=1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticFlagBDAim_1:
 	jsr	(Obj_ScreenColumn).w	| 020F54
 	cmpi.w	#0x2,d1	| 020F58
 	beq.b	loc_020F6A	| 020F5C
 	jsr	(Obj_AimAtTarget).w	| 020F5E
 	cmpi.w	#0x28,0xAE(a6)	| 020F62
-	bgt.b	loc_020FAA	| 020F68
+	bgt.b	ArmourWarrior_TacticFlagBDMove	| 020F68
 loc_020F6A:
-	move.l	#loc_020F72,(a6)	| 020F6A
-	bra.b	loc_020FAA	| 020F70
-loc_020F72:
+	move.l	#ArmourWarrior_TacticFlagBDAim_2,(a6)	| 020F6A
+	bra.b	ArmourWarrior_TacticFlagBDMove	| 020F70
+| ArmourWarrior_TacticFlagBDAim_2 [C] state reached from ArmourWarrior_TacticFlagBD; ran in MAME (forced tactic for player form 2 and +$BD=1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticFlagBDAim_2:
 	jsr	(Obj_ScreenColumn).w	| 020F72
 	cmpi.w	#0x2,d1	| 020F76
-	beq.b	loc_020F88	| 020F7A
+	beq.b	ArmourWarrior_TacticFlagBDWaitAnim04	| 020F7A
 	jsr	(Obj_AimAtTarget).w	| 020F7C
 	cmpi.w	#0x3C,0xAE(a6)	| 020F80
-	bls.b	loc_020FAA	| 020F86
-loc_020F88:
+	bls.b	ArmourWarrior_TacticFlagBDMove	| 020F86
+| ArmourWarrior_TacticFlagBDWaitAnim04 [C] state reached from ArmourWarrior_TacticFlagBD; ran in MAME (forced tactic for player form 1 and +$BD=1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticFlagBDWaitAnim04:
 	move.l	#loc_01A000,0x80(a6)	| 020F88
 	bsr.w	Enemy_AddSpeedByLevel	| 020F90
 	jsr	(Obj_FaceTarget).w	| 020F94
-	move.l	#loc_020FB4,0xC(a6)	| 020F98
+	move.l	#ArmourWarrior_TacticFlagBDSoundAnim09,0xC(a6)	| 020F98
 	move.w	#0x4,0x74(a6)	| 020FA0
 	bra.w	ArmourWarrior_ChaseDepth	| 020FA6
-loc_020FAA:
+| ArmourWarrior_TacticFlagBDMove [C] state reached from ArmourWarrior_TacticFlagBD; ran in MAME (forced tactic for player form 2 and +$BD=1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticFlagBDMove:
 	move.l	0x5C(a6),d0	| 020FAA
 	add.l	d0,0x50(a6)	| 020FAE
-	bra.b	loc_020FEE	| 020FB2
-loc_020FB4:
+	bra.b	ArmourWarrior_TacticFlagBDWaitAnim09	| 020FB2
+| ArmourWarrior_TacticFlagBDSoundAnim09 [C] state reached from ArmourWarrior_TacticFlagBD; ran in MAME (forced tactic for player form 1 and +$BD=1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticFlagBDSoundAnim09:
 	move.w	#0x9,0x74(a6)	| 020FB4
 	move.w	#0x19,d0	| 020FBA
 	jsr	(Sound_PlayPanned).w	| 020FBE
 	clr.b	0x79(a6)	| 020FC2
-	move.l	#loc_020FCC,(a6)	| 020FC6
-loc_020FCC:
+	move.l	#ArmourWarrior_TacticFlagBDWaitAnim03,(a6)	| 020FC6
+| ArmourWarrior_TacticFlagBDWaitAnim03 [C] state reached from ArmourWarrior_TacticFlagBD; ran in MAME (forced tactic for player form 1 and +$BD=1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticFlagBDWaitAnim03:
 	jsr	(Obj_FaceTarget).w	| 020FCC
 	tst.b	0x79(a6)	| 020FD0
 	bpl.w	ArmourWarrior_FrameEnd	| 020FD4
@@ -35146,7 +35202,8 @@ loc_020FCC:
 	move.l	#0x19800,0x80(a6)	| 020FDE
 	bsr.w	Enemy_AddSpeedByLevel	| 020FE6
 	bra.w	ArmourWarrior_BackOff	| 020FEA
-loc_020FEE:
+| ArmourWarrior_TacticFlagBDWaitAnim09 [C] state reached from ArmourWarrior_TacticFlagBD; ran in MAME (forced tactic for player form 2 and +$BD=1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticFlagBDWaitAnim09:
 	jsr	(Obj_AimNearestInList).w	| 020FEE
 	bmi.w	ArmourWarrior_FrameEnd	| 020FF2
 	move.w	#0x9,0x74(a6)	| 020FF6
@@ -35413,20 +35470,21 @@ ArmourWarrior_WaitWave58SoundAnim1A:
 	bpl.w	ArmourWarrior_FrameEnd	| 021396
 	jsr	(Obj_AimAtTarget).w	| 02139A
 	cmpi.w	#0x5F,0xAE(a6)	| 02139E
-	bhi.b	loc_0213D0	| 0213A4
+	bhi.b	ArmourWarrior_WaitWave58SoundAnim1AAimAnim02	| 0213A4
 	jsr	(Obj_TargetFormInfo).w	| 0213A6
 	tst.b	d4	| 0213AA
-	bmi.b	loc_0213D0	| 0213AC
+	bmi.b	ArmourWarrior_WaitWave58SoundAnim1AAimAnim02	| 0213AC
 	cmpi.b	#0x4,d4	| 0213AE
-	beq.b	loc_0213D0	| 0213B2
+	beq.b	ArmourWarrior_WaitWave58SoundAnim1AAimAnim02	| 0213B2
 	jsr	(Obj_TargetInDepth).w	| 0213B4
-	bmi.b	loc_0213D0	| 0213B8
+	bmi.b	ArmourWarrior_WaitWave58SoundAnim1AAimAnim02	| 0213B8
 	move.w	#0x1A,0x74(a6)	| 0213BA
 	move.w	#0x19,d0	| 0213C0
 	jsr	(Sound_PlayPanned).w	| 0213C4
 	clr.b	0x70(a6)	| 0213C8
 	bra.w	ArmourWarrior_FrameEnd	| 0213CC
-loc_0213D0:
+| ArmourWarrior_WaitWave58SoundAnim1AAimAnim02 [C] state reached from ArmourWarrior_WaitWave58SoundAnim1A; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58SoundAnim1AAimAnim02:
 	move.w	#0x2,0x74(a6)	| 0213D0
 	move.l	#0x15000,0x80(a6)	| 0213D6
 	bsr.w	Enemy_AddSpeedByLevel	| 0213DE
@@ -35441,10 +35499,11 @@ loc_0213D0:
 	move.l	#loc_02140C,(a6)	| 021406
 loc_02140C:
 	subq.w	#0x1,0xB0(a6)	| 02140C
-	bpl.b	loc_02141C	| 021410
+	bpl.b	ArmourWarrior_WaitWave58SoundAnim1AEnd	| 021410
 	jsr	(Obj_ClearTargetSlots).w	| 021412
-	move.l	#loc_02141C,(a6)	| 021416
-loc_02141C:
+	move.l	#ArmourWarrior_WaitWave58SoundAnim1AEnd,(a6)	| 021416
+| ArmourWarrior_WaitWave58SoundAnim1AEnd [C] state reached from ArmourWarrior_WaitWave58SoundAnim1A; ran in MAME (forced tactic for player form 3 and +$BD=0, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58SoundAnim1AEnd:
 	move.l	0x5C(a6),d0	| 02141C
 	add.l	d0,0x50(a6)	| 021420
 	jsr	(Obj_ScreenColumn).w	| 021424
@@ -45812,8 +45871,9 @@ Kunoichi_UnusedMoveA6:
 	beq.w	loc_02B656	| 02B64E
 	neg.l	0x5C(a6)	| 02B652
 loc_02B656:
-	move.l	#loc_02B65C,(a6)	| 02B656
-loc_02B65C:
+	move.l	#Kunoichi_MoveA6SoundAnim02,(a6)	| 02B656
+| Kunoichi_MoveA6SoundAnim02 [C] state reached from Kunoichi_UnusedMoveA6; ran in MAME (forced move 6 of the kunoichi table A, 2026-12-22); name from what the code calls
+Kunoichi_MoveA6SoundAnim02:
 	move.l	0x5C(a6),d0	| 02B65C
 	add.l	d0,0x50(a6)	| 02B660
 	tst.b	0x79(a6)	| 02B664
@@ -46208,8 +46268,9 @@ loc_02BC6A:
 	bpl.w	loc_02BC7C	| 02BC72
 	move.w	#0xE0,0x84(a6)	| 02BC76
 loc_02BC7C:
-	move.l	#loc_02BC82,(a6)	| 02BC7C
-loc_02BC82:
+	move.l	#Kunoichi_MoveA11Aim_1,(a6)	| 02BC7C
+| Kunoichi_MoveA11Aim_1 [C] state reached from Kunoichi_MoveA11; ran in MAME (forced move 11 of the kunoichi table A, 2026-12-22); name from what the code calls
+Kunoichi_MoveA11Aim_1:
 	jsr	(Obj_AimAtP1).l	| 02BC82
 	move.l	a4,0x90(a6)	| 02BC88
 	jsr	(sub_005146).w	| 02BC8C
@@ -46223,8 +46284,9 @@ loc_02BC82:
 	jsr	(Obj_ClampYToCamera).w	| 02BCAA
 	tst.w	d0	| 02BCAE
 	beq.w	Kunoichi_FrameAndCollide	| 02BCB0
-	move.l	#loc_02BCBA,(a6)	| 02BCB4
-loc_02BCBA:
+	move.l	#Kunoichi_MoveA11Aim_2,(a6)	| 02BCB4
+| Kunoichi_MoveA11Aim_2 [C] state reached from Kunoichi_MoveA11; ran in MAME (forced move 11 of the kunoichi table A, 2026-12-22); name from what the code calls
+Kunoichi_MoveA11Aim_2:
 	jsr	(Obj_AimAtP1).l	| 02BCBA
 	move.l	a4,0x90(a6)	| 02BCC0
 	jsr	(sub_005146).w	| 02BCC4
@@ -46308,15 +46370,17 @@ Kunoichi_MoveA8:
 	neg.l	0x60(a6)	| 02BDE6
 	move.w	#0x1A,0xB0(a6)	| 02BDEA
 loc_02BDF0:
-	move.l	#loc_02BDF6,(a6)	| 02BDF0
-loc_02BDF6:
+	move.l	#Kunoichi_MoveA8WaitAnim08,(a6)	| 02BDF0
+| Kunoichi_MoveA8WaitAnim08 [C] state reached from Kunoichi_MoveA8; ran in MAME (forced move 8 of the kunoichi table A, 2026-12-22); name from what the code calls
+Kunoichi_MoveA8WaitAnim08:
 	tst.b	0x79(a6)	| 02BDF6
 	bpl.w	Kunoichi_FrameAndCollide	| 02BDFA
 	move.w	#0x8,0x74(a6)	| 02BDFE
 	move.l	#loc_008000,0x6A(a6)	| 02BE04
 	move.l	#0x40000,0x64(a6)	| 02BE0C
-	move.l	#loc_02BE1A,(a6)	| 02BE14
-loc_02BE1A:
+	move.l	#Kunoichi_MoveA8Fall,(a6)	| 02BE14
+| Kunoichi_MoveA8Fall [C] state reached from Kunoichi_MoveA8; ran in MAME (forced move 8 of the kunoichi table A, 2026-12-22); name from what the code calls
+Kunoichi_MoveA8Fall:
 	move.l	0x60(a6),d0	| 02BE1A
 	add.l	d0,0x54(a6)	| 02BE1E
 	jsr	(Obj_ClampYToCamera).w	| 02BE22
@@ -46352,8 +46416,9 @@ Kunoichi_MoveA5:
 	move.w	#0x10,0x72(a6)	| 02BE94
 	andi.b	#0x7F,0x79(a6)	| 02BE9A
 	move.w	#0x7,0x74(a6)	| 02BEA0
-	move.l	#loc_02BEAC,(a6)	| 02BEA6
-loc_02BEAC:
+	move.l	#Kunoichi_MoveA5WaitAnim08,(a6)	| 02BEA6
+| Kunoichi_MoveA5WaitAnim08 [C] state reached from Kunoichi_MoveA5; ran in MAME (forced move 5 of the kunoichi table A, 2026-12-22); name from what the code calls
+Kunoichi_MoveA5WaitAnim08:
 	tst.b	0x79(a6)	| 02BEAC
 	bpl.w	Kunoichi_FrameAndCollide	| 02BEB0
 	move.w	#0x8,0x74(a6)	| 02BEB4
@@ -46363,8 +46428,9 @@ loc_02BEAC:
 	move.w	#0xC8,0xB2(a6)	| 02BED0
 	jsr	(sub_02BF26,pc)	| 02BED6
 	nop	| 02BEDA
-	move.l	#loc_02BEE2,(a6)	| 02BEDC
-loc_02BEE2:
+	move.l	#Kunoichi_MoveA5FallAnim09,(a6)	| 02BEDC
+| Kunoichi_MoveA5FallAnim09 [C] state reached from Kunoichi_MoveA5; ran in MAME (forced move 5 of the kunoichi table A, 2026-12-22); name from what the code calls
+Kunoichi_MoveA5FallAnim09:
 	move.l	0x5C(a6),d0	| 02BEE2
 	move.l	0x60(a6),d1	| 02BEE6
 	add.l	d0,0x50(a6)	| 02BEEA
@@ -46418,20 +46484,23 @@ Kunoichi_MoveA15:
 	jsr	(Obj_AimAtP1).w	| 02BF9E
 	move.l	a4,0x90(a6)	| 02BFA2
 	jsr	(Obj_FaceTarget).w	| 02BFA6
-	move.l	#loc_02BFB0,(a6)	| 02BFAA
-loc_02BFB0:
+	move.l	#Kunoichi_MoveA15WaitAnim1C,(a6)	| 02BFAA
+| Kunoichi_MoveA15WaitAnim1C [C] state reached from Kunoichi_MoveA15; ran in MAME (forced move 15 of the kunoichi table A, 2026-12-22); name from what the code calls
+Kunoichi_MoveA15WaitAnim1C:
 	tst.b	0x79(a6)	| 02BFB0
 	bpl.w	Kunoichi_FrameAndCollide	| 02BFB4
 	move.w	#0x1C,0x74(a6)	| 02BFB8
 	move.w	#0x8,0xB0(a6)	| 02BFBE
-	move.l	#loc_02BFCA,(a6)	| 02BFC4
-loc_02BFCA:
+	move.l	#Kunoichi_MoveA15WaitAnim1D,(a6)	| 02BFC4
+| Kunoichi_MoveA15WaitAnim1D [C] state reached from Kunoichi_MoveA15; ran in MAME (forced move 15 of the kunoichi table A, 2026-12-22); name from what the code calls
+Kunoichi_MoveA15WaitAnim1D:
 	subq.w	#0x1,0xB0(a6)	| 02BFCA
 	bpl.w	Kunoichi_FrameAndCollide	| 02BFCE
 	move.w	#0x1D,0x74(a6)	| 02BFD2
 	andi.b	#0x7F,0x79(a6)	| 02BFD8
-	move.l	#loc_02BFE4,(a6)	| 02BFDE
-loc_02BFE4:
+	move.l	#Kunoichi_MoveA15WaitAnim1E,(a6)	| 02BFDE
+| Kunoichi_MoveA15WaitAnim1E [C] state reached from Kunoichi_MoveA15; ran in MAME (forced move 15 of the kunoichi table A, 2026-12-22); name from what the code calls
+Kunoichi_MoveA15WaitAnim1E:
 	tst.b	0x79(a6)	| 02BFE4
 	bpl.w	Kunoichi_FrameAndCollide	| 02BFE8
 	move.w	#0x1E,0x74(a6)	| 02BFEC
@@ -46443,20 +46512,22 @@ loc_02BFE4:
 	neg.l	0x5C(a6)	| 02C014
 loc_02C018:
 	move.w	#0x2,0xB0(a6)	| 02C018
-	move.l	#loc_02C024,(a6)	| 02C01E
-loc_02C024:
+	move.l	#Kunoichi_MoveA15WaitAnim1F,(a6)	| 02C01E
+| Kunoichi_MoveA15WaitAnim1F [C] state reached from Kunoichi_MoveA15; ran in MAME (forced move 15 of the kunoichi table A, 2026-12-22); name from what the code calls
+Kunoichi_MoveA15WaitAnim1F:
 	subq.w	#0x1,0xB0(a6)	| 02C024
-	bpl.w	loc_02C054	| 02C028
+	bpl.w	Kunoichi_MoveA15FallAnim09	| 02C028
 	move.w	#0x1F,0x74(a6)	| 02C02C
 	andi.b	#0x77,0x79(a6)	| 02C032
 	move.l	#loc_02C03E,(a6)	| 02C038
 loc_02C03E:
 	btst.b	#0x3,0x79(a6)	| 02C03E
-	beq.w	loc_02C054	| 02C044
+	beq.w	Kunoichi_MoveA15FallAnim09	| 02C044
 	jsr	(Kunoichi_SpawnProjectile,pc)	| 02C048
 	nop	| 02C04C
-	move.l	#loc_02C054,(a6)	| 02C04E
-loc_02C054:
+	move.l	#Kunoichi_MoveA15FallAnim09,(a6)	| 02C04E
+| Kunoichi_MoveA15FallAnim09 [C] state reached from Kunoichi_MoveA15; ran in MAME (forced move 15 of the kunoichi table A, 2026-12-22); name from what the code calls
+Kunoichi_MoveA15FallAnim09:
 	move.l	0x5C(a6),d0	| 02C054
 	add.l	d0,0x50(a6)	| 02C058
 	jsr	(Obj_ApplyGravity).w	| 02C05C
@@ -46737,8 +46808,9 @@ Kunoichi_MoveB7:
 	move.w	#0x23,0x72(a6)	| 02C474
 	move.w	#0x0,0x74(a6)	| 02C47A
 	move.w	#0x3C,0xB0(a6)	| 02C480
-	move.l	#loc_02C48C,(a6)	| 02C486
-loc_02C48C:
+	move.l	#Kunoichi_MoveB7Aim,(a6)	| 02C486
+| Kunoichi_MoveB7Aim [C] state reached from Kunoichi_MoveB7; ran in MAME (forced move 7 of the kunoichi table B, 2026-12-22); name from what the code calls
+Kunoichi_MoveB7Aim:
 	jsr	(Obj_AimAtP1).w	| 02C48C
 	move.l	a4,0x90(a6)	| 02C490
 	jsr	(Obj_FaceTarget).w	| 02C494
