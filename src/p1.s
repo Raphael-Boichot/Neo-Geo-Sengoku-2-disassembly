@@ -35075,13 +35075,14 @@ Giant_NextState:
 	jmp	(a0)	| 02185E
 dat_021860:
 	dc.b	0x00,0x02,0x18,0xCE
-	dc.l	loc_022DD4
+	dc.l	Giant_PickByPlayer
 	dc.l	loc_02303C
 loc_02186C:
 	move.l	0x40(a6),(a6)	| 02186C
 	movea.l	(a6),a0	| 021870
 	jmp	(a0)	| 021872
-loc_021874:
+| Giant_ChooseMove [C] loads a move script from +$F9, like Soldier_ChooseMove (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Giant_ChooseMove:
 	lea.l	(dat_02189A,pc),a0	| 021874
 	nop	| 021878
 	moveq	#0x0,d0	| 02187A
@@ -35187,7 +35188,8 @@ dat_02189A:
 	dc.b	0x1B,0x36
 	dc.l	loc_022AF8
 	dc.l	loc_02186C
-loc_021B62:
+| Giant_FrameEnd [C] frame end with collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Giant_FrameEnd:
 	jsr	(Anim_SetAction).w	| 021B62
 	jsr	(Obj_SetShrink).w	| 021B66
 	jsr	(Anim_FrameOfAction).w	| 021B6A
@@ -35197,7 +35199,8 @@ loc_021B62:
 	jsr	(Collide_AddToListB).w	| 021B7C
 	jsr	(Collide_AddToListA).w	| 021B80
 	jmp	(DrawList_Add).w	| 021B84
-loc_021B88:
+| Giant_FrameNoCollide [C] frame end without collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Giant_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 021B88
 loc_021B8C:
 	jsr	(Obj_SetShrink).w	| 021B8C
@@ -35206,6 +35209,8 @@ loc_021B8C:
 	jsr	(Obj_UpdateScreenPos).w	| 021B98
 	move.w	0x54(a6),0xA(a6)	| 021B9C
 	jmp	(DrawList_Add).w	| 021BA2
+| Giant_UnusedFrameEnd [I] Dead code: frame end variant with collision; nothing reaches it (ROM searched)
+Giant_UnusedFrameEnd:
 	jsr	(Anim_SetAction).w	| 021BA6
 	jsr	(Obj_SetShrink).w	| 021BAA
 	jsr	(Anim_FrameOfAction).w	| 021BAE
@@ -35261,7 +35266,7 @@ loc_021C56:
 	bpl.w	loc_021C6C	| 021C5E
 	jsr	(Obj_SwapPalettes_023200,pc)	| 021C62
 	nop	| 021C66
-	bra.w	loc_021B88	| 021C68
+	bra.w	Giant_FrameNoCollide	| 021C68
 loc_021C6C:
 	move.w	0xB0(a6),0x20(a6)	| 021C6C
 	movea.l	0xA4(a6),a0	| 021C72
@@ -35293,7 +35298,7 @@ loc_021CDA:
 	jsr	(Obj_SwapPalettes_023200,pc)	| 021CDA
 	nop	| 021CDE
 	jsr	(Obj_ApplyGravity).w	| 021CE0
-	bne.w	loc_021B88	| 021CE4
+	bne.w	Giant_FrameNoCollide	| 021CE4
 	move.w	0xB0(a6),0x20(a6)	| 021CE8
 	tst.w	0x86(a6)	| 021CEE
 	bne.w	loc_022282	| 021CF2
@@ -35304,7 +35309,7 @@ loc_021CDA:
 	move.l	#loc_021D10,(a6)	| 021D0A
 loc_021D10:
 	tst.b	0x79(a6)	| 021D10
-	bpl.w	loc_021B88	| 021D14
+	bpl.w	Giant_FrameNoCollide	| 021D14
 	addi.w	#0x30,0x50(a6)	| 021D18
 	btst.b	#0x0,0x22(a6)	| 021D1E
 	beq.w	loc_021D2E	| 021D24
@@ -35317,7 +35322,7 @@ loc_021D2E:
 	move.l	#loc_021D4A,(a6)	| 021D44
 loc_021D4A:
 	tst.b	0x79(a6)	| 021D4A
-	bpl.w	loc_021B88	| 021D4E
+	bpl.w	Giant_FrameNoCollide	| 021D4E
 	jsr	(Obj_ReleaseScrollLock).w	| 021D52
 	jmp	(Task_Kill).l	| 021D56
 loc_021D5C:
@@ -35335,7 +35340,7 @@ loc_021D92:
 	jsr	(Obj_SwapPalettes_023200,pc)	| 021D92
 	nop	| 021D96
 	jsr	(Obj_ApplyGravity).w	| 021D98
-	bne.w	loc_021B88	| 021D9C
+	bne.w	Giant_FrameNoCollide	| 021D9C
 	move.w	0xB0(a6),0x20(a6)	| 021DA0
 	tst.w	0x86(a6)	| 021DA6
 	bne.w	loc_022282	| 021DAA
@@ -35359,14 +35364,14 @@ loc_021DEA:
 	cmpi.w	#0x2,d1	| 021DF6
 	beq.w	loc_021E06	| 021DFA
 	subq.w	#0x1,0xB0(a6)	| 021DFE
-	bpl.w	loc_021B88	| 021E02
+	bpl.w	Giant_FrameNoCollide	| 021E02
 loc_021E06:
 	move.w	#0xF,0x74(a6)	| 021E06
 	andi.b	#0x7F,0x79(a6)	| 021E0C
 	move.l	#loc_021E18,(a6)	| 021E12
 loc_021E18:
 	tst.b	0x79(a6)	| 021E18
-	bpl.w	loc_021B88	| 021E1C
+	bpl.w	Giant_FrameNoCollide	| 021E1C
 	addi.w	#0x30,0x50(a6)	| 021E20
 	btst.b	#0x0,0x22(a6)	| 021E26
 	beq.w	loc_021E36	| 021E2C
@@ -35379,7 +35384,7 @@ loc_021E36:
 	move.l	#loc_021E52,(a6)	| 021E4C
 loc_021E52:
 	tst.b	0x79(a6)	| 021E52
-	bpl.w	loc_021B88	| 021E56
+	bpl.w	Giant_FrameNoCollide	| 021E56
 	jsr	(Obj_ReleaseScrollLock).w	| 021E5A
 	jmp	(Task_Kill).l	| 021E5E
 loc_021E64:
@@ -35411,7 +35416,7 @@ loc_021ED2:
 	jsr	(Obj_SwapPalettes_023200,pc)	| 021ED2
 	nop	| 021ED6
 	jsr	(Obj_ApplyGravity).w	| 021ED8
-	bne.w	loc_021B88	| 021EDC
+	bne.w	Giant_FrameNoCollide	| 021EDC
 	move.w	0xB0(a6),0x20(a6)	| 021EE0
 	bra.w	loc_022282	| 021EE6
 loc_021EEA:
@@ -35443,7 +35448,7 @@ loc_021F50:
 	move.w	0xB0(a6),0x20(a6)	| 021F50
 	jsr	(Obj_ScreenColumn).w	| 021F56
 	cmpi.w	#0x2,d1	| 021F5A
-	bne.w	loc_021B88	| 021F5E
+	bne.w	Giant_FrameNoCollide	| 021F5E
 	jsr	(Obj_ReleaseScrollLock).w	| 021F62
 	jmp	(Task_Kill).l	| 021F66
 loc_021F6C:
@@ -35477,7 +35482,7 @@ loc_021FC8:
 	nop	| 021FD4
 	move.l	0x60(a6),d0	| 021FD6
 	add.l	d0,0x5C(a6)	| 021FDA
-	bne.w	loc_021B88	| 021FDE
+	bne.w	Giant_FrameNoCollide	| 021FDE
 	move.w	0xB0(a6),0x20(a6)	| 021FE2
 	tst.w	0x86(a6)	| 021FE8
 	bne.w	loc_022282	| 021FEC
@@ -35488,7 +35493,7 @@ loc_021FC8:
 	move.l	#loc_02200A,(a6)	| 022004
 loc_02200A:
 	tst.b	0x79(a6)	| 02200A
-	bpl.w	loc_021B88	| 02200E
+	bpl.w	Giant_FrameNoCollide	| 02200E
 	addi.w	#0x30,0x50(a6)	| 022012
 	btst.b	#0x0,0x22(a6)	| 022018
 	beq.w	loc_022028	| 02201E
@@ -35501,7 +35506,7 @@ loc_022028:
 	move.l	#loc_022044,(a6)	| 02203E
 loc_022044:
 	tst.b	0x79(a6)	| 022044
-	bpl.w	loc_021B88	| 022048
+	bpl.w	Giant_FrameNoCollide	| 022048
 	jsr	(Obj_ReleaseScrollLock).w	| 02204C
 	jmp	(Task_Kill).l	| 022050
 loc_022056:
@@ -35527,7 +35532,7 @@ loc_02209E:
 	nop	| 0220AA
 	move.l	0x60(a6),d0	| 0220AC
 	add.l	d0,0x5C(a6)	| 0220B0
-	bne.w	loc_021B88	| 0220B4
+	bne.w	Giant_FrameNoCollide	| 0220B4
 	move.w	0xB0(a6),0x20(a6)	| 0220B8
 	tst.w	0x86(a6)	| 0220BE
 	bne.w	loc_022282	| 0220C2
@@ -35538,7 +35543,7 @@ loc_02209E:
 	move.l	#loc_0220E0,(a6)	| 0220DA
 loc_0220E0:
 	tst.b	0x79(a6)	| 0220E0
-	bpl.w	loc_021B88	| 0220E4
+	bpl.w	Giant_FrameNoCollide	| 0220E4
 	addi.w	#0x30,0x50(a6)	| 0220E8
 	btst.b	#0x0,0x22(a6)	| 0220EE
 	beq.w	loc_0220FE	| 0220F4
@@ -35551,7 +35556,7 @@ loc_0220FE:
 	move.l	#loc_02211A,(a6)	| 022114
 loc_02211A:
 	tst.b	0x79(a6)	| 02211A
-	bpl.w	loc_021B88	| 02211E
+	bpl.w	Giant_FrameNoCollide	| 02211E
 	jsr	(Obj_ReleaseScrollLock).w	| 022122
 	jmp	(Task_Kill).l	| 022126
 loc_02212C:
@@ -35593,14 +35598,14 @@ loc_0221B4:
 	nop	| 0221B8
 	move.l	0x60(a6),d0	| 0221BA
 	add.l	d0,0x5C(a6)	| 0221BE
-	bne.w	loc_021B88	| 0221C2
+	bne.w	Giant_FrameNoCollide	| 0221C2
 	move.w	0xB0(a6),0x20(a6)	| 0221C6
 	move.l	#loc_0221D2,(a6)	| 0221CC
 loc_0221D2:
 	movea.l	0xA8(a6),a0	| 0221D2
 	movea.l	0x94(a0),a0	| 0221D6
 	cmpi.b	#0x7,0xF0(a0)	| 0221DA
-	beq.w	loc_021B88	| 0221E0
+	beq.w	Giant_FrameNoCollide	| 0221E0
 	bra.w	loc_022282	| 0221E4
 loc_0221E8:
 	move.w	#0x29,d0	| 0221E8
@@ -35631,7 +35636,7 @@ loc_02224E:
 	move.w	0xB0(a6),0x20(a6)	| 02224E
 	jsr	(Obj_ScreenColumn).w	| 022254
 	cmpi.w	#0x2,d1	| 022258
-	bne.w	loc_021B88	| 02225C
+	bne.w	Giant_FrameNoCollide	| 02225C
 	jsr	(Obj_ReleaseScrollLock).w	| 022260
 	jmp	(Task_Kill).l	| 022264
 dat_02226A:
@@ -35647,12 +35652,12 @@ loc_022282:
 	move.l	#Giant_OnHit,0xEA(a6)	| 022286
 	move.b	#0xF,0xF9(a6)	| 02228E
 	move.l	0xC(a6),(a6)	| 022294
-	bra.w	loc_021B62	| 022298
+	bra.w	Giant_FrameEnd	| 022298
 loc_02229C:
 	clr.b	0xE8(a6)	| 02229C
 	move.l	0xEA(a6),(a6)	| 0222A0
 	move.l	#Giant_OnHit,0xEA(a6)	| 0222A4
-	bra.w	loc_021B62	| 0222AC
+	bra.w	Giant_FrameEnd	| 0222AC
 | Giant_CartStart [I] first state of entry 59 (code read)
 Giant_CartStart:
 	jsr	(Obj_IsCurrentWave).w	| 0222B0
@@ -35682,7 +35687,7 @@ loc_0222FA:
 	move.w	#0x80,d2	| 02230E
 	jsr	(Range_Above).l	| 022312
 	tst.w	d0	| 022318
-	bne.w	loc_021B88	| 02231A
+	bne.w	Giant_FrameNoCollide	| 02231A
 	move.w	#0x1442,d0	| 02231E
 	jsr	(Sound_Queue).w	| 022322
 	move.w	#0x7,0x74(a6)	| 022326
@@ -35690,7 +35695,7 @@ loc_0222FA:
 	move.l	#loc_022338,(a6)	| 022332
 loc_022338:
 	btst.b	#0x3,0x79(a6)	| 022338
-	beq.w	loc_021B88	| 02233E
+	beq.w	Giant_FrameNoCollide	| 02233E
 	andi.b	#0xDF,0xB7(a6)	| 022342
 	lea.l	(loc_022452,pc),a0	| 022348
 	nop	| 02234C
@@ -35715,7 +35720,7 @@ loc_022338:
 	move.l	#loc_0223B0,(a6)	| 0223AA
 loc_0223B0:
 	tst.b	0x79(a6)	| 0223B0
-	bpl.w	loc_021B88	| 0223B4
+	bpl.w	Giant_FrameNoCollide	| 0223B4
 	subi.w	#0x20,0x54(a6)	| 0223B8
 	move.l	#0x80000,0x64(a6)	| 0223BE
 	move.w	#0x3,0x74(a6)	| 0223C6
@@ -35738,7 +35743,7 @@ loc_022406:
 	move.l	0x64(a6),d0	| 02240E
 	subi.l	#loc_008000,0x64(a6)	| 022412
 	add.l	d0,0x24(a6)	| 02241A
-	bne.w	loc_021B88	| 02241E
+	bne.w	Giant_FrameNoCollide	| 02241E
 	move.w	#0x45,d0	| 022422
 	jsr	(Sound_PlayPanned).w	| 022426
 	move.w	#0x5,0x74(a6)	| 02242A
@@ -35746,10 +35751,10 @@ loc_022406:
 	move.l	#loc_02243C,(a6)	| 022436
 loc_02243C:
 	tst.b	0x79(a6)	| 02243C
-	bpl.w	loc_021B88	| 022440
+	bpl.w	Giant_FrameNoCollide	| 022440
 	move.b	#0x0,0xF9(a6)	| 022444
 	move.l	0xC(a6),(a6)	| 02244A
-	bra.w	loc_021B88	| 02244E
+	bra.w	Giant_FrameNoCollide	| 02244E
 loc_022452:
 	move.b	#0x2,0x1E(a6)	| 022452
 	andi.b	#0x7F,0x79(a6)	| 022458
@@ -35765,7 +35770,7 @@ loc_02248A:
 	move.l	#loc_022490,(a6)	| 02248A
 loc_022490:
 	tst.b	0x79(a6)	| 022490
-	bpl.w	loc_021B88	| 022494
+	bpl.w	Giant_FrameNoCollide	| 022494
 	move.w	#0x9,0x74(a6)	| 022498
 	jsr	(Anim_SetAction).w	| 02249E
 	move.l	#loc_0224A8,(a6)	| 0224A2
@@ -35785,7 +35790,7 @@ loc_0224C4:
 	move.w	#0x1E0,d2	| 0224D8
 	jsr	(Range_Above).l	| 0224DC
 	tst.w	d0	| 0224E2
-	beq.w	loc_021B88	| 0224E4
+	beq.w	Giant_FrameNoCollide	| 0224E4
 	move.w	#0x1442,d0	| 0224E8
 	jsr	(Sound_Queue).w	| 0224EC
 	jmp	(Task_Kill).l	| 0224F0
@@ -35810,16 +35815,16 @@ loc_022508:
 	move.l	#loc_022548,(a6)	| 022542
 loc_022548:
 	tst.b	0x79(a6)	| 022548
-	bpl.w	loc_021B62	| 02254C
+	bpl.w	Giant_FrameEnd	| 02254C
 	eori.b	#0x1,0x22(a6)	| 022550
 	move.w	#0x0,0x74(a6)	| 022556
 	move.l	#loc_022508,(a6)	| 02255C
 loc_022562:
 	subq.w	#0x1,0xB0(a6)	| 022562
-	bpl.w	loc_021B62	| 022566
+	bpl.w	Giant_FrameEnd	| 022566
 	move.b	#0x0,0xF9(a6)	| 02256A
 	move.l	0xC(a6),(a6)	| 022570
-	bra.w	loc_021B62	| 022574
+	bra.w	Giant_FrameEnd	| 022574
 loc_022578:
 	move.w	#0x2B,d0	| 022578
 	jsr	(Sound_PlayPanned).w	| 02257C
@@ -35833,10 +35838,10 @@ loc_022578:
 	move.l	#loc_0225A8,(a6)	| 0225A2
 loc_0225A8:
 	tst.b	0x79(a6)	| 0225A8
-	bpl.w	loc_021B62	| 0225AC
+	bpl.w	Giant_FrameEnd	| 0225AC
 	move.b	#0x0,0xF9(a6)	| 0225B0
 	move.l	0xC(a6),(a6)	| 0225B6
-	bra.w	loc_021B62	| 0225BA
+	bra.w	Giant_FrameEnd	| 0225BA
 loc_0225BE:
 	move.w	#0x2B,d0	| 0225BE
 	jsr	(Sound_PlayPanned).w	| 0225C2
@@ -35851,18 +35856,18 @@ loc_0225BE:
 	move.l	#loc_0225F4,(a6)	| 0225EE
 loc_0225F4:
 	tst.b	0x79(a6)	| 0225F4
-	bpl.w	loc_021B62	| 0225F8
+	bpl.w	Giant_FrameEnd	| 0225F8
 	move.w	#0x0,0x24(a6)	| 0225FC
 	move.b	#0x0,0xF9(a6)	| 022602
 	move.l	0xC(a6),(a6)	| 022608
-	bra.w	loc_021B62	| 02260C
+	bra.w	Giant_FrameEnd	| 02260C
 loc_022610:
 	move.w	#0x3,0x74(a6)	| 022610
 	andi.b	#0x7F,0x79(a6)	| 022616
 	move.l	#loc_022622,(a6)	| 02261C
 loc_022622:
 	tst.b	0x79(a6)	| 022622
-	bpl.w	loc_021B62	| 022626
+	bpl.w	Giant_FrameEnd	| 022626
 	move.w	#0x4,0x74(a6)	| 02262A
 	move.l	#0x80000,0x64(a6)	| 022630
 	move.l	#loc_02263E,(a6)	| 022638
@@ -35870,7 +35875,7 @@ loc_02263E:
 	move.l	0x64(a6),d0	| 02263E
 	subi.l	#loc_008000,0x64(a6)	| 022642
 	add.l	d0,0x24(a6)	| 02264A
-	bne.w	loc_021B62	| 02264E
+	bne.w	Giant_FrameEnd	| 02264E
 	move.w	#0x45,d0	| 022652
 	jsr	(Sound_PlayPanned).w	| 022656
 	move.w	#0x5,0x74(a6)	| 02265A
@@ -35878,17 +35883,17 @@ loc_02263E:
 	move.l	#loc_02266C,(a6)	| 022666
 loc_02266C:
 	tst.b	0x79(a6)	| 02266C
-	bpl.w	loc_021B62	| 022670
+	bpl.w	Giant_FrameEnd	| 022670
 	move.b	#0x0,0xF9(a6)	| 022674
 	move.l	0xC(a6),(a6)	| 02267A
-	bra.w	loc_021B62	| 02267E
+	bra.w	Giant_FrameEnd	| 02267E
 loc_022682:
 	move.w	#0x3,0x74(a6)	| 022682
 	andi.b	#0x7F,0x79(a6)	| 022688
 	move.l	#loc_022694,(a6)	| 02268E
 loc_022694:
 	tst.b	0x79(a6)	| 022694
-	bpl.w	loc_021B62	| 022698
+	bpl.w	Giant_FrameEnd	| 022698
 	move.w	#0x4,0x74(a6)	| 02269C
 	move.l	#0x80000,0x64(a6)	| 0226A2
 	jsr	(Obj_AimAtP1).w	| 0226AA
@@ -35909,7 +35914,7 @@ loc_0226D6:
 	move.l	0x64(a6),d0	| 0226EA
 	subi.l	#loc_008000,0x64(a6)	| 0226EE
 	add.l	d0,0x24(a6)	| 0226F6
-	bne.w	loc_021B62	| 0226FA
+	bne.w	Giant_FrameEnd	| 0226FA
 	move.w	#0x45,d0	| 0226FE
 	jsr	(Sound_PlayPanned).w	| 022702
 	move.w	#0x5,0x74(a6)	| 022706
@@ -35917,10 +35922,10 @@ loc_0226D6:
 	move.l	#loc_022718,(a6)	| 022712
 loc_022718:
 	tst.b	0x79(a6)	| 022718
-	bpl.w	loc_021B62	| 02271C
+	bpl.w	Giant_FrameEnd	| 02271C
 	move.b	#0x0,0xF9(a6)	| 022720
 	move.l	0xC(a6),(a6)	| 022726
-	bra.w	loc_021B62	| 02272A
+	bra.w	Giant_FrameEnd	| 02272A
 loc_02272E:
 	andi.b	#0x7F,0x79(a6)	| 02272E
 	move.w	#0x3,0x74(a6)	| 022734
@@ -35950,7 +35955,7 @@ loc_022794:
 	move.l	#loc_02279A,(a6)	| 022794
 loc_02279A:
 	tst.b	0x79(a6)	| 02279A
-	bpl.w	loc_021B62	| 02279E
+	bpl.w	Giant_FrameEnd	| 02279E
 	move.w	#0x4,0x74(a6)	| 0227A2
 	move.l	#0x80000,0x64(a6)	| 0227A8
 	move.l	#loc_0227B6,(a6)	| 0227B0
@@ -35963,7 +35968,7 @@ loc_0227B6:
 	move.l	0x64(a6),d0	| 0227CA
 	subi.l	#loc_008000,0x64(a6)	| 0227CE
 	add.l	d0,0x24(a6)	| 0227D6
-	bne.w	loc_021B62	| 0227DA
+	bne.w	Giant_FrameEnd	| 0227DA
 	move.w	#0x45,d0	| 0227DE
 	jsr	(Sound_PlayPanned).w	| 0227E2
 	andi.b	#0x7F,0x79(a6)	| 0227E6
@@ -35971,10 +35976,10 @@ loc_0227B6:
 	move.l	#loc_0227F8,(a6)	| 0227F2
 loc_0227F8:
 	tst.b	0x79(a6)	| 0227F8
-	bpl.w	loc_021B62	| 0227FC
+	bpl.w	Giant_FrameEnd	| 0227FC
 	move.b	#0x0,0xF9(a6)	| 022800
 	move.l	0xC(a6),(a6)	| 022806
-	bra.w	loc_021B62	| 02280A
+	bra.w	Giant_FrameEnd	| 02280A
 | Giant_CrouchStart [I] first state of entries 60 and 62 (code read)
 Giant_CrouchStart:
 	jsr	(Obj_IsCurrentWave).w	| 02280E
@@ -35996,7 +36001,7 @@ loc_022850:
 	move.l	#loc_022856,(a6)	| 022850
 loc_022856:
 	tst.b	0x79(a6)	| 022856
-	bpl.w	loc_021B62	| 02285A
+	bpl.w	Giant_FrameEnd	| 02285A
 	move.w	#0x4,0x74(a6)	| 02285E
 	move.l	#loc_008000,0x6A(a6)	| 022864
 	move.l	#0x80000,0x64(a6)	| 02286C
@@ -36005,7 +36010,7 @@ loc_02287A:
 	move.l	0x5C(a6),d0	| 02287A
 	add.l	d0,0x50(a6)	| 02287E
 	jsr	(Obj_ApplyGravity).w	| 022882
-	bne.w	loc_021B62	| 022886
+	bne.w	Giant_FrameEnd	| 022886
 	move.w	#0x45,d0	| 02288A
 	jsr	(Sound_PlayPanned).w	| 02288E
 	andi.b	#0x7F,0x79(a6)	| 022892
@@ -36013,16 +36018,18 @@ loc_02287A:
 	move.l	#loc_0228A4,(a6)	| 02289E
 loc_0228A4:
 	tst.b	0x79(a6)	| 0228A4
-	bpl.w	loc_021B62	| 0228A8
+	bpl.w	Giant_FrameEnd	| 0228A8
 	move.b	#0x0,0xF9(a6)	| 0228AC
 	move.l	0xC(a6),(a6)	| 0228B2
-	bra.w	loc_021B62	| 0228B6
+	bra.w	Giant_FrameEnd	| 0228B6
+| Giant_UnusedAction3 [I] Dead code: sub-action 3 once, then back to its frame end; nothing reaches it (ROM searched)
+Giant_UnusedAction3:
 	move.w	#0x3,0x74(a6)	| 0228BA
 	andi.b	#0x7F,0x79(a6)	| 0228C0
 	move.l	#loc_0228CC,(a6)	| 0228C6
 loc_0228CC:
 	tst.b	0x79(a6)	| 0228CC
-	bpl.w	loc_021B62	| 0228D0
+	bpl.w	Giant_FrameEnd	| 0228D0
 	andi.b	#0xFC,0xB7(a6)	| 0228D4
 	move.w	#0x4,0x74(a6)	| 0228DA
 	move.l	#0x80000,0x64(a6)	| 0228E0
@@ -36047,7 +36054,7 @@ loc_022910:
 	move.w	#0x1C0,d2	| 022934
 	jsr	(Range_Above).l	| 022938
 	tst.w	d0	| 02293E
-	beq.w	loc_021B62	| 022940
+	beq.w	Giant_FrameEnd	| 022940
 	jsr	(Obj_DropScrollLock).w	| 022944
 	jmp	(Task_Kill).l	| 022948
 loc_02294E:
@@ -36063,7 +36070,7 @@ loc_02294E:
 	jsr	(Obj_ClampYToCamera).w	| 02297A
 	move.b	#0x0,0xF9(a6)	| 02297E
 	move.l	0xC(a6),(a6)	| 022984
-	bra.w	loc_021B62	| 022988
+	bra.w	Giant_FrameEnd	| 022988
 loc_02298C:
 	move.w	#0x12,0x74(a6)	| 02298C
 	jsr	(Obj_AimAtP1).w	| 022992
@@ -36077,7 +36084,7 @@ loc_02298C:
 	jsr	(Obj_ClampYToCamera).w	| 0229B8
 	move.b	#0x0,0xF9(a6)	| 0229BC
 	move.l	0xC(a6),(a6)	| 0229C2
-	bra.w	loc_021B62	| 0229C6
+	bra.w	Giant_FrameEnd	| 0229C6
 loc_0229CA:
 	move.w	#0x12,0x74(a6)	| 0229CA
 	move.l	#0xFFFD8000,0x5C(a6)	| 0229D0
@@ -36094,17 +36101,17 @@ loc_0229FE:
 	move.l	0x5C(a6),d0	| 0229FE
 	add.l	d0,0x50(a6)	| 022A02
 	subq.w	#0x1,0xB0(a6)	| 022A06
-	bpl.w	loc_021B62	| 022A0A
+	bpl.w	Giant_FrameEnd	| 022A0A
 	move.b	#0x0,0xF9(a6)	| 022A0E
 	move.l	0xC(a6),(a6)	| 022A14
-	bra.w	loc_021B62	| 022A18
+	bra.w	Giant_FrameEnd	| 022A18
 loc_022A1C:
 	andi.b	#0x7F,0x79(a6)	| 022A1C
 	move.w	#0x3,0x74(a6)	| 022A22
 	move.l	#loc_022A2E,(a6)	| 022A28
 loc_022A2E:
 	tst.b	0x79(a6)	| 022A2E
-	bpl.w	loc_021B62	| 022A32
+	bpl.w	Giant_FrameEnd	| 022A32
 	move.w	#0x4,0x74(a6)	| 022A36
 	move.l	#loc_008000,0x6A(a6)	| 022A3C
 	move.l	#0x80000,0x64(a6)	| 022A44
@@ -36124,7 +36131,7 @@ loc_022A78:
 	add.l	d1,0x54(a6)	| 022A84
 	jsr	(Obj_ClampYToCamera).w	| 022A88
 	jsr	(Obj_ApplyGravity).w	| 022A8C
-	bne.w	loc_021B62	| 022A90
+	bne.w	Giant_FrameEnd	| 022A90
 	move.w	#0x45,d0	| 022A94
 	jsr	(Sound_PlayPanned).w	| 022A98
 	andi.b	#0x7F,0x79(a6)	| 022A9C
@@ -36132,10 +36139,10 @@ loc_022A78:
 	move.l	#loc_022AAE,(a6)	| 022AA8
 loc_022AAE:
 	tst.b	0x79(a6)	| 022AAE
-	bpl.w	loc_021B62	| 022AB2
+	bpl.w	Giant_FrameEnd	| 022AB2
 	move.b	#0x0,0xF9(a6)	| 022AB6
 	move.l	0xC(a6),(a6)	| 022ABC
-	bra.w	loc_021B62	| 022AC0
+	bra.w	Giant_FrameEnd	| 022AC0
 loc_022AC4:
 	move.w	#0x11,0x74(a6)	| 022AC4
 	move.w	#0x3C,0xB0(a6)	| 022ACA
@@ -36145,10 +36152,10 @@ loc_022AD6:
 	move.l	a4,0x90(a6)	| 022ADA
 	jsr	(Obj_FaceTarget).w	| 022ADE
 	subq.w	#0x1,0xB0(a6)	| 022AE2
-	bpl.w	loc_021B62	| 022AE6
+	bpl.w	Giant_FrameEnd	| 022AE6
 	move.b	#0x0,0xF9(a6)	| 022AEA
 	move.l	0xC(a6),(a6)	| 022AF0
-	bra.w	loc_021B62	| 022AF4
+	bra.w	Giant_FrameEnd	| 022AF4
 loc_022AF8:
 	move.w	#0x1,0xB0(a6)	| 022AF8
 	jsr	(Obj_AimAtP1).w	| 022AFE
@@ -36174,7 +36181,7 @@ loc_022B34:
 	move.l	#loc_022B46,(a6)	| 022B40
 loc_022B46:
 	tst.b	0x79(a6)	| 022B46
-	bpl.w	loc_021B62	| 022B4A
+	bpl.w	Giant_FrameEnd	| 022B4A
 	move.w	#0x4,0x74(a6)	| 022B4E
 	move.l	#0x50000,0x64(a6)	| 022B54
 	move.l	#loc_008000,0x6A(a6)	| 022B5C
@@ -36194,7 +36201,7 @@ loc_022B8A:
 	add.l	d1,0x54(a6)	| 022B96
 	jsr	(Obj_ClampYToCamera).w	| 022B9A
 	jsr	(Obj_ApplyGravity).w	| 022B9E
-	bne.w	loc_021B62	| 022BA2
+	bne.w	Giant_FrameEnd	| 022BA2
 	move.w	#0x45,d0	| 022BA6
 	jsr	(Sound_PlayPanned).w	| 022BAA
 	move.w	#0x5,0x74(a6)	| 022BAE
@@ -36202,13 +36209,13 @@ loc_022B8A:
 	move.l	#loc_022BC0,(a6)	| 022BBA
 loc_022BC0:
 	tst.b	0x79(a6)	| 022BC0
-	bpl.w	loc_021B62	| 022BC4
+	bpl.w	Giant_FrameEnd	| 022BC4
 	addq.l	#0x1,0xBC(a6)	| 022BC8
 	subq.w	#0x1,0xB0(a6)	| 022BCC
 	bpl.w	loc_022B34	| 022BD0
 	move.b	#0x0,0xF9(a6)	| 022BD4
 	move.l	0xC(a6),(a6)	| 022BDA
-	bra.w	loc_021B62	| 022BDE
+	bra.w	Giant_FrameEnd	| 022BDE
 loc_022BE2:
 	move.l	-(a0),(a0)+	| 022BE2
 	asr.b	d0,d0	| 022BE4
@@ -36239,7 +36246,7 @@ loc_022C32:
 	addi.l	#loc_008000,0x54(a6)	| 022C32
 	addq.b	#0x1,0x68(a6)	| 022C3A
 	addq.b	#0x1,0x69(a6)	| 022C3E
-	bcc.w	loc_021B88	| 022C42
+	bcc.w	Giant_FrameNoCollide	| 022C42
 	move.b	#0xFF,0x68(a6)	| 022C46
 	move.b	#0xFF,0x69(a6)	| 022C4C
 	move.l	#0x20000,0x64(a6)	| 022C52
@@ -36247,7 +36254,7 @@ loc_022C32:
 	move.l	#loc_022C68,(a6)	| 022C62
 loc_022C68:
 	jsr	(Obj_ApplyGravity).w	| 022C68
-	bne.w	loc_021B88	| 022C6C
+	bne.w	Giant_FrameNoCollide	| 022C6C
 	move.w	#0x45,d0	| 022C70
 	jsr	(Sound_PlayPanned).w	| 022C74
 	move.w	#0x15,0x74(a6)	| 022C78
@@ -36269,17 +36276,17 @@ loc_022C68:
 	move.l	#loc_022CCC,(a6)	| 022CC6
 loc_022CCC:
 	subq.w	#0x1,0xB0(a6)	| 022CCC
-	bpl.w	loc_021B88	| 022CD0
+	bpl.w	Giant_FrameNoCollide	| 022CD0
 	movea.l	0x98(a6),a0	| 022CD4
 	ori.b	#0x20,0xB7(a0)	| 022CD8
 	move.w	#0x18,0xB0(a6)	| 022CDE
 	move.l	#loc_022CEA,(a6)	| 022CE4
 loc_022CEA:
 	subq.w	#0x1,0xB0(a6)	| 022CEA
-	bpl.w	loc_021B88	| 022CEE
+	bpl.w	Giant_FrameNoCollide	| 022CEE
 	move.b	#0x0,0xF9(a6)	| 022CF2
 	move.l	0xC(a6),(a6)	| 022CF8
-	bra.w	loc_021B62	| 022CFC
+	bra.w	Giant_FrameEnd	| 022CFC
 loc_022D00:
 	jsr	(Obj_IsCurrentWave).w	| 022D00
 	beq.w	loc_022D0A	| 022D04
@@ -36301,7 +36308,7 @@ loc_022D38:
 	move.l	#loc_022D4E,(a6)	| 022D48
 loc_022D4E:
 	btst.b	#0x5,0xB7(a6)	| 022D4E
-	beq.w	loc_021B88	| 022D54
+	beq.w	Giant_FrameNoCollide	| 022D54
 	move.w	#0x2C,d0	| 022D58
 	jsr	(Sound_PlayPanned).w	| 022D5C
 	move.w	#0x18,0x74(a6)	| 022D60
@@ -36309,7 +36316,7 @@ loc_022D4E:
 	move.l	#loc_022D72,(a6)	| 022D6C
 loc_022D72:
 	tst.b	0x79(a6)	| 022D72
-	bpl.w	loc_021B88	| 022D76
+	bpl.w	Giant_FrameNoCollide	| 022D76
 	move.b	#0x2,0x1E(a6)	| 022D7A
 	move.l	#0xC0000,0x64(a6)	| 022D80
 	move.l	#loc_008000,0x6A(a6)	| 022D88
@@ -36320,62 +36327,67 @@ loc_022DA4:
 	move.l	0x60(a6),d0	| 022DA4
 	add.l	d0,0x54(a6)	| 022DA8
 	jsr	(Obj_ApplyGravity).w	| 022DAC
-	bne.w	loc_021B88	| 022DB0
+	bne.w	Giant_FrameNoCollide	| 022DB0
 	move.w	#0x1A,0x74(a6)	| 022DB4
 	andi.b	#0x7F,0x79(a6)	| 022DBA
 	move.l	#loc_022DC6,(a6)	| 022DC0
 loc_022DC6:
 	tst.b	0x79(a6)	| 022DC6
-	bpl.w	loc_021B88	| 022DCA
+	bpl.w	Giant_FrameNoCollide	| 022DCA
 	jmp	(Kunoichi_Setup86).l	| 022DCE
-loc_022DD4:
+| Giant_PickByPlayer [C] reads the target player's action +$F0 (Obj_TargetFormInfo d4) and its distance (sub_022FF0), then jumps through Giant_ReactTable (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Giant_PickByPlayer:
 	jsr	(Obj_UpdateScreenPos).w	| 022DD4
 	move.w	0x14(a6),d0	| 022DD8
 	move.w	#0xFFF0,d1	| 022DDC
 	move.w	#0x160,d2	| 022DE0
 	jsr	(Range_Above).l	| 022DE4
 	tst.w	d0	| 022DEA
-	bne.w	loc_022E30	| 022DEC
+	bne.w	Giant_OffScreenMove	| 022DEC
 	jsr	(Obj_AimAtP1).w	| 022DF0
 	move.l	a4,0x90(a6)	| 022DF4
 	jsr	(Obj_TargetFormInfo).w	| 022DF8
 	addq.b	#0x1,d4	| 022DFC
 	move.b	d4,0xB6(a6)	| 022DFE
-	jsr	(sub_022FF0,pc)	| 022E02
+	jsr	(Giant_DistanceBand,pc)	| 022E02
 	nop	| 022E06
-	lea.l	(dat_022E18,pc),a0	| 022E08
+	lea.l	(Giant_ReactTable,pc),a0	| 022E08
 	nop	| 022E0C
 	add.w	d0,d0	| 022E0E
 	add.w	d0,d0	| 022E10
 	movea.l	(a0,d0.w),a0	| 022E12
 	jmp	(a0)	| 022E16
-dat_022E18:
-	dc.l	loc_022E3A
-	dc.l	loc_022E58
-	dc.l	loc_022EB6
-	dc.l	loc_022F16
-	dc.l	loc_022F54
-	dc.l	loc_022F90
-loc_022E30:
+| Giant_ReactTable [I] 6 routine pointers by distance band from sub_022FF0, each picking a move (+$F9) from small tables, some by the player's action (code read)
+Giant_ReactTable:
+	dc.l	Giant_React0
+	dc.l	Giant_React1
+	dc.l	Giant_React2
+	dc.l	Giant_React3
+	dc.l	Giant_React4
+	dc.l	Giant_React5
+| Giant_OffScreenMove [I] off the play range: move $0C (code read)
+Giant_OffScreenMove:
 	move.b	#0xC,0xF9(a6)	| 022E30
-	bra.w	loc_021874	| 022E36
-loc_022E3A:
+	bra.w	Giant_ChooseMove	| 022E36
+| Giant_React0 [C] Giant_ReactTable entry 0: random move from dat_022E54 (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Giant_React0:
 	moveq	#0x0,d0	| 022E3A
 	jsr	(Rand_Byte).w	| 022E3C
 	andi.b	#0x3,d0	| 022E40
 	lea.l	(dat_022E54,pc),a0	| 022E44
 	nop	| 022E48
 	move.b	(a0,d0.w),0xF9(a6)	| 022E4A
-	bra.w	loc_021874	| 022E50
+	bra.w	Giant_ChooseMove	| 022E50
 dat_022E54:
 	dc.b	0x08,0x08,0x08,0x08
-loc_022E58:
+| Giant_React1 [C] Giant_ReactTable entry 1: move by the player's action (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Giant_React1:
 	lea.l	(dat_022EA6,pc),a0	| 022E58
 	nop	| 022E5C
 	moveq	#0x0,d0	| 022E5E
 	move.b	0xB6(a6),d0	| 022E60
 	move.b	(a0,d0.w),0xF9(a6)	| 022E64
-	bpl.w	loc_021874	| 022E6A
+	bpl.w	Giant_ChooseMove	| 022E6A
 	lea.l	(dat_022EB0,pc),a1	| 022E6E
 	nop	| 022E72
 	cmpi.b	#0xFF,0xF9(a6)	| 022E74
@@ -36392,20 +36404,21 @@ loc_022E8C:
 	andi.b	#0x1,d0	| 022E98
 loc_022E9C:
 	move.b	(a1,d0.w),0xF9(a6)	| 022E9C
-	bra.w	loc_021874	| 022EA2
+	bra.w	Giant_ChooseMove	| 022EA2
 dat_022EA6:
 	dc.b	0xFF,0x03,0x03,0x03,0xFF,0xFE,0xFF,0xFE,0xFE,0xFF
 dat_022EB0:
 	dc.b	0x01,0x01,0x01,0x02
 dat_022EB4:
 	dc.b	0x04,0x03
-loc_022EB6:
+| Giant_React2 [C] Giant_ReactTable entry 2: move by the player's action (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Giant_React2:
 	lea.l	(dat_022F04,pc),a0	| 022EB6
 	nop	| 022EBA
 	moveq	#0x0,d0	| 022EBC
 	move.b	0xB6(a6),d0	| 022EBE
 	move.b	(a0,d0.w),0xF9(a6)	| 022EC2
-	bpl.w	loc_021874	| 022EC8
+	bpl.w	Giant_ChooseMove	| 022EC8
 	lea.l	(dat_022F0E,pc),a1	| 022ECC
 	nop	| 022ED0
 	cmpi.b	#0xFF,0xF9(a6)	| 022ED2
@@ -36422,56 +36435,59 @@ loc_022EEA:
 	andi.b	#0x3,d0	| 022EF6
 loc_022EFA:
 	move.b	(a1,d0.w),0xF9(a6)	| 022EFA
-	bra.w	loc_021874	| 022F00
+	bra.w	Giant_ChooseMove	| 022F00
 dat_022F04:
 	dc.b	0xFF,0x06,0x03,0x06,0xFF,0xFE,0xFE,0xFF,0x03,0xFF
 dat_022F0E:
 	dc.b	0x01,0x01,0x01,0x05
 dat_022F12:
 	dc.b	0x02,0x02,0x02,0x01
-loc_022F16:
+| Giant_React3 [C] Giant_ReactTable entry 3: random move (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Giant_React3:
 	lea.l	(dat_022F46,pc),a0	| 022F16
 	nop	| 022F1A
 	moveq	#0x0,d0	| 022F1C
 	move.b	0xB6(a6),d0	| 022F1E
 	move.b	(a0,d0.w),0xF9(a6)	| 022F22
-	bpl.w	loc_021874	| 022F28
+	bpl.w	Giant_ChooseMove	| 022F28
 	lea.l	(dat_022F50,pc),a1	| 022F2C
 	nop	| 022F30
 	moveq	#0x0,d0	| 022F32
 	jsr	(Rand_Byte).w	| 022F34
 	andi.b	#0x3,d0	| 022F38
 	move.b	(a1,d0.w),0xF9(a6)	| 022F3C
-	bra.w	loc_021874	| 022F42
+	bra.w	Giant_ChooseMove	| 022F42
 dat_022F46:
 	dc.b	0xFF,0x02,0x02,0x06,0xFF,0x09,0x06,0x02,0x02,0xFF
 dat_022F50:
 	dc.b	0x05,0x05,0x01,0x01
-loc_022F54:
+| Giant_React4 [C] Giant_ReactTable entry 4: random move (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Giant_React4:
 	lea.l	(dat_022F84,pc),a0	| 022F54
 	nop	| 022F58
 	moveq	#0x0,d0	| 022F5A
 	move.b	0xB6(a6),d0	| 022F5C
 	move.b	(a0,d0.w),0xF9(a6)	| 022F60
-	bpl.w	loc_021874	| 022F66
+	bpl.w	Giant_ChooseMove	| 022F66
 	lea.l	(dat_022F8E,pc),a1	| 022F6A
 	nop	| 022F6E
 	moveq	#0x0,d0	| 022F70
 	jsr	(Rand_Byte).w	| 022F72
 	andi.b	#0x1,d0	| 022F76
 	move.b	(a1,d0.w),0xF9(a6)	| 022F7A
-	bra.w	loc_021874	| 022F80
+	bra.w	Giant_ChooseMove	| 022F80
 dat_022F84:
 	dc.b	0x08,0xFF,0xFF,0x0A,0x0A,0x08,0x01,0x09,0x09,0xFF
 dat_022F8E:
 	dc.b	0x09,0x08
-loc_022F90:
+| Giant_React5 [C] Giant_ReactTable entry 5: move by the player's action (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Giant_React5:
 	lea.l	(dat_022FDE,pc),a0	| 022F90
 	nop	| 022F94
 	moveq	#0x0,d0	| 022F96
 	move.b	0xB6(a6),d0	| 022F98
 	move.b	(a0,d0.w),0xF9(a6)	| 022F9C
-	bpl.w	loc_021874	| 022FA2
+	bpl.w	Giant_ChooseMove	| 022FA2
 	lea.l	(dat_022FE8,pc),a1	| 022FA6
 	nop	| 022FAA
 	cmpi.b	#0xFF,0xF9(a6)	| 022FAC
@@ -36488,14 +36504,15 @@ loc_022FC4:
 	andi.b	#0x3,d0	| 022FD0
 loc_022FD4:
 	move.b	(a1,d0.w),0xF9(a6)	| 022FD4
-	bra.w	loc_021874	| 022FDA
+	bra.w	Giant_ChooseMove	| 022FDA
 dat_022FDE:
 	dc.b	0x08,0xFF,0xFE,0xFF,0xFE,0x08,0x08,0xFE,0xFF,0xFF
 dat_022FE8:
 	dc.b	0x09,0x09,0x08,0x08
 dat_022FEC:
 	dc.b	0x0C,0x0C,0x08,0x08
-sub_022FF0:
+| Giant_DistanceBand [C] distance band 0-5 to the target, from depth and horizontal distance (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Giant_DistanceBand:
 	movea.l	0x90(a6),a4	| 022FF0
 	moveq	#0x0,d1	| 022FF4
 	jsr	(Obj_TargetInDepth).w	| 022FF6
@@ -36534,7 +36551,7 @@ loc_02303C:
 	jsr	(Obj_TargetFormInfo).w	| 023060
 	addq.b	#0x1,d4	| 023064
 	move.b	d4,0xB6(a6)	| 023066
-	jsr	(sub_022FF0,pc)	| 02306A
+	jsr	(Giant_DistanceBand,pc)	| 02306A
 	lea.l	(dat_02307E,pc),a0	| 02306E
 	nop	| 023072
 	add.w	d0,d0	| 023074
@@ -36550,17 +36567,17 @@ dat_02307E:
 	dc.l	loc_0231E0
 loc_023096:
 	move.b	#0xC,0xF9(a6)	| 023096
-	bra.w	loc_021874	| 02309C
+	bra.w	Giant_ChooseMove	| 02309C
 loc_0230A0:
 	move.b	#0x7,0xF9(a6)	| 0230A0
-	bra.w	loc_021874	| 0230A6
+	bra.w	Giant_ChooseMove	| 0230A6
 loc_0230AA:
 	lea.l	(dat_0230F8,pc),a0	| 0230AA
 	nop	| 0230AE
 	moveq	#0x0,d0	| 0230B0
 	move.b	0xB6(a6),d0	| 0230B2
 	move.b	(a0,d0.w),0xF9(a6)	| 0230B6
-	bpl.w	loc_021874	| 0230BC
+	bpl.w	Giant_ChooseMove	| 0230BC
 	lea.l	(dat_023102,pc),a1	| 0230C0
 	nop	| 0230C4
 	cmpi.b	#0xFF,0xF9(a6)	| 0230C6
@@ -36577,7 +36594,7 @@ loc_0230DE:
 	andi.b	#0x1,d0	| 0230EA
 loc_0230EE:
 	move.b	(a1,d0.w),0xF9(a6)	| 0230EE
-	bra.w	loc_021874	| 0230F4
+	bra.w	Giant_ChooseMove	| 0230F4
 dat_0230F8:
 	dc.b	0x02,0xFF,0x03,0xFF,0x01,0xFE,0x03,0xFF,0xFF,0xFF
 dat_023102:
@@ -36590,14 +36607,14 @@ loc_023106:
 	moveq	#0x0,d0	| 02310C
 	move.b	0xB6(a6),d0	| 02310E
 	move.b	(a0,d0.w),0xF9(a6)	| 023112
-	bpl.w	loc_021874	| 023118
+	bpl.w	Giant_ChooseMove	| 023118
 	lea.l	(dat_023140,pc),a1	| 02311C
 	nop	| 023120
 	moveq	#0x0,d0	| 023122
 	jsr	(Rand_Byte).w	| 023124
 	andi.b	#0x3,d0	| 023128
 	move.b	(a1,d0.w),0xF9(a6)	| 02312C
-	bra.w	loc_021874	| 023132
+	bra.w	Giant_ChooseMove	| 023132
 dat_023136:
 	dc.b	0x02,0x06,0x03,0x03,0x01,0xFF,0x01,0xFF,0xFF,0xFF
 dat_023140:
@@ -36608,7 +36625,7 @@ loc_023144:
 	moveq	#0x0,d0	| 02314A
 	move.b	0xB6(a6),d0	| 02314C
 	move.b	(a0,d0.w),0xF9(a6)	| 023150
-	bpl.w	loc_021874	| 023156
+	bpl.w	Giant_ChooseMove	| 023156
 	lea.l	(dat_02319C,pc),a1	| 02315A
 	nop	| 02315E
 	cmpi.b	#0xFF,0xF9(a6)	| 023160
@@ -36625,7 +36642,7 @@ loc_023178:
 	andi.b	#0x3,d0	| 023184
 loc_023188:
 	move.b	(a1,d0.w),0xF9(a6)	| 023188
-	bra.w	loc_021874	| 02318E
+	bra.w	Giant_ChooseMove	| 02318E
 dat_023192:
 	dc.b	0xFF,0x05,0x05,0x0B,0xFF,0xFE,0x01,0xFF,0xFE,0xFF
 dat_02319C:
@@ -36638,14 +36655,14 @@ loc_0231A4:
 	moveq	#0x0,d0	| 0231AA
 	move.b	0xB6(a6),d0	| 0231AC
 	move.b	(a0,d0.w),0xF9(a6)	| 0231B0
-	bpl.w	loc_021874	| 0231B6
+	bpl.w	Giant_ChooseMove	| 0231B6
 	lea.l	(dat_0231DE,pc),a1	| 0231BA
 	nop	| 0231BE
 	moveq	#0x0,d0	| 0231C0
 	jsr	(Rand_Byte).w	| 0231C2
 	andi.b	#0x1,d0	| 0231C6
 	move.b	(a1,d0.w),0xF9(a6)	| 0231CA
-	bra.w	loc_021874	| 0231D0
+	bra.w	Giant_ChooseMove	| 0231D0
 dat_0231D4:
 	dc.b	0x08,0xFF,0x0A,0xFF,0x0A,0x07,0x02,0x0A,0x0A,0xFF
 dat_0231DE:
@@ -36656,7 +36673,7 @@ loc_0231E0:
 	moveq	#0x0,d0	| 0231E6
 	move.b	0xB6(a6),d0	| 0231E8
 	move.b	(a0,d0.w),0xF9(a6)	| 0231EC
-	bra.w	loc_021874	| 0231F2
+	bra.w	Giant_ChooseMove	| 0231F2
 dat_0231F6:
 	dc.b	0x08,0x09,0x0C,0x09,0x0C,0x07,0x06,0x0C,0x0C,0xFF
 | Obj_SwapPalettes_023200 [I] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family
@@ -36665,6 +36682,8 @@ Obj_SwapPalettes_023200:
 	ror.w	#0x8,d0	| 023204
 	move.w	d0,0x20(a6)	| 023206
 	rts	| 02320A
+| Giant_UnusedScreenColumnFlags [I] Dead code: same as Unused_ScreenColumnFlags; nothing reaches it (ROM searched)
+Giant_UnusedScreenColumnFlags:
 	jsr	(Obj_ScreenColumn).w	| 02320C
 	cmpi.w	#0x2,d1	| 023210
 	beq.w	loc_023238	| 023214
@@ -36748,7 +36767,7 @@ loc_02339E:
 	move.l	#loc_0233AE,(a6)	| 0233A8
 loc_0233AE:
 	tst.b	0x79(a6)	| 0233AE
-	bpl.w	loc_023848	| 0233B2
+	bpl.w	Axeman_FrameNoCollide	| 0233B2
 	jsr	(Obj_ReleaseScrollLock).w	| 0233B6
 	jmp	(Task_Kill).l	| 0233BA
 | Axeman_NextState [I] next-state routine (+$0C) of entries 63-66 (code read)
@@ -36756,8 +36775,9 @@ Axeman_NextState:
 	jsr	(Obj_NextState).w	| 0233C0
 	movea.l	(a6),a0	| 0233C4
 	jmp	(a0)	| 0233C6
-loc_0233C8:
-	lea.l	(dat_0233EE,pc),a0	| 0233C8
+| Axeman_ChooseMove [C] loads a move script from Axeman_MoveScripts by +$F9 (16 moves), resets +$F9 to 8 (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_ChooseMove:
+	lea.l	(Axeman_MoveScripts,pc),a0	| 0233C8
 	nop	| 0233CC
 	moveq	#0x0,d0	| 0233CE
 	move.b	0xF9(a6),d0	| 0233D0
@@ -36767,7 +36787,8 @@ loc_0233C8:
 	move.w	#0x0,0xF6(a6)	| 0233DE
 	move.b	#0x8,0xF9(a6)	| 0233E4
 	jmp	(Axeman_NextState,pc)	| 0233EA
-dat_0233EE:
+| Axeman_MoveScripts [I] 16 Obj_NextState scripts, each a chain of the move blocks below ending in Axeman_PickByPlayer (code read)
+Axeman_MoveScripts:
 	dc.b	0x00,0x02,0x34,0x2E,0x00,0x02,0x34,0xD2,0x00,0x02,0x34,0xFE,0x00,0x02,0x35,0x2A
 	dc.b	0x00,0x02,0x35,0x56,0x00,0x02,0x35,0x92,0x00,0x02,0x35,0xD2,0x00,0x02,0x36,0x02
 	dc.b	0x00,0x02,0x36,0x3E,0x00,0x02,0x36,0x6E,0x00,0x02,0x36,0xBA,0x00,0x02,0x36,0xFE
@@ -36777,143 +36798,144 @@ dat_0233EE:
 	dc.l	loc_010002
 	dc.b	0x34,0x2E
 	dc.l	Axeman_Start63
-	dc.l	loc_024C0A
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x34,0x5A
 	dc.l	Axeman_Start64
-	dc.l	loc_024C0A
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x34,0x86
 	dc.l	Axeman_Start65
-	dc.l	loc_024C0A
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x34,0xB2
-	dc.l	loc_0249F6
-	dc.l	loc_024C0A
+	dc.l	Axeman_Wander
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x34,0xDE
-	dc.l	loc_0242E0
-	dc.l	loc_024C0A
+	dc.l	Axeman_ToDepth
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x35,0x0A
-	dc.l	loc_0246A4
-	dc.l	loc_024C0A
+	dc.l	Axeman_Wait0A
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x35,0x36
-	dc.l	loc_024448
-	dc.l	loc_024C0A
+	dc.l	Axeman_Leap
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0x35,0x62
-	dc.l	loc_02470C
-	dc.l	loc_024392
-	dc.l	loc_024C0A
+	dc.l	Axeman_Wait0C
+	dc.l	Axeman_Attack02
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0x35,0xA2
-	dc.l	loc_0243F0
-	dc.l	loc_024392
-	dc.l	loc_024C0A
+	dc.l	Axeman_Attack03
+	dc.l	Axeman_Attack02
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x35,0xE2
-	dc.l	loc_0246D8
-	dc.l	loc_024C0A
+	dc.l	Axeman_Wait0B
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x7D,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0x36,0x0E
-	dc.l	loc_024448
-	dc.l	loc_0243F0
-	dc.l	loc_024C0A
+	dc.l	Axeman_Leap
+	dc.l	Axeman_Attack03
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x36,0x4E
-	dc.l	loc_024340
-	dc.l	loc_024C0A
+	dc.l	Axeman_BackStep
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_030002
 	dc.b	0x36,0x7A
-	dc.l	loc_024448
-	dc.l	loc_024392
-	dc.l	loc_0243F0
-	dc.l	loc_024C0A
+	dc.l	Axeman_Leap
+	dc.l	Axeman_Attack02
+	dc.l	Axeman_Attack03
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0x36,0xCE
-	dc.l	loc_02470C
-	dc.l	loc_024448
-	dc.l	loc_024C0A
+	dc.l	Axeman_Wait0C
+	dc.l	Axeman_Leap
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x7D,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0x37,0x0E
-	dc.l	loc_024392
-	dc.l	loc_024A8C
-	dc.l	loc_024C0A
+	dc.l	Axeman_Attack02
+	dc.l	Axeman_ToCentre
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x7D,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0x37,0x4E
-	dc.l	loc_024392
-	dc.l	loc_0243F0
-	dc.l	loc_024C0A
+	dc.l	Axeman_Attack02
+	dc.l	Axeman_Attack03
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x37,0x8E
-	dc.l	loc_0245A8
-	dc.l	loc_024C0A
+	dc.l	Axeman_LeapBack
+	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x04,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x00,0x02,0x37,0xBA
-	dc.l	loc_0246D8
-	dc.l	loc_024392
-	dc.l	loc_0243F0
-	dc.l	loc_0245A8
-	dc.l	loc_024C0A
-loc_023822:
+	dc.l	Axeman_Wait0B
+	dc.l	Axeman_Attack02
+	dc.l	Axeman_Attack03
+	dc.l	Axeman_LeapBack
+	dc.l	Axeman_PickByPlayer
+| Axeman_FrameEnd [C] frame end with collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_FrameEnd:
 	jsr	(Anim_SetAction).w	| 023822
 	jsr	(Obj_SetShrink).w	| 023826
 	jsr	(Anim_FrameOfAction).w	| 02382A
@@ -36923,7 +36945,8 @@ loc_023822:
 	jsr	(Collide_AddToListB).w	| 02383C
 	jsr	(Collide_AddToListA).w	| 023840
 	jmp	(DrawList_Add).w	| 023844
-loc_023848:
+| Axeman_FrameNoCollide [C] frame end without collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 023848
 loc_02384C:
 	jsr	(Obj_SetShrink).w	| 02384C
@@ -36932,6 +36955,8 @@ loc_02384C:
 	jsr	(Obj_UpdateScreenPos).w	| 023858
 	move.w	0x54(a6),0xA(a6)	| 02385C
 	jmp	(DrawList_Add).w	| 023862
+| Axeman_UnusedFrameEnd [I] Dead code: frame end variant with collision; nothing reaches it (ROM searched)
+Axeman_UnusedFrameEnd:
 	jsr	(Anim_SetAction).w	| 023866
 	jsr	(Obj_SetShrink).w	| 02386A
 	jsr	(Anim_FrameOfAction).w	| 02386E
@@ -36940,6 +36965,8 @@ loc_02384C:
 	jsr	(Collide_AddToListB).w	| 02387A
 	jsr	(Collide_AddToListA).w	| 02387E
 	jmp	(DrawList_Add).w	| 023882
+| Axeman_UnusedFrameNoCollide [I] Dead code: frame end variant without collision; nothing reaches it (ROM searched)
+Axeman_UnusedFrameNoCollide:
 	jsr	(Anim_SetAction).w	| 023886
 	jsr	(Obj_SetShrink).w	| 02388A
 	jsr	(Anim_FrameOfAction).w	| 02388E
@@ -36988,7 +37015,7 @@ loc_023920:
 	bpl.w	loc_023936	| 023928
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 02392C
 	nop	| 023930
-	bra.w	loc_023848	| 023932
+	bra.w	Axeman_FrameNoCollide	| 023932
 loc_023936:
 	move.w	0xB0(a6),0x20(a6)	| 023936
 	movea.l	0xA4(a6),a0	| 02393C
@@ -37022,7 +37049,7 @@ loc_0239AC:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 0239AC
 	nop	| 0239B0
 	jsr	(Obj_ApplyGravity).w	| 0239B2
-	bne.w	loc_023848	| 0239B6
+	bne.w	Axeman_FrameNoCollide	| 0239B6
 	move.w	0xB0(a6),0x20(a6)	| 0239BA
 	move.l	#loc_023FD0,(a6)	| 0239C0
 	bra.w	loc_023FD0	| 0239C6
@@ -37050,7 +37077,7 @@ loc_023A22:
 	move.l	0x5C(a6),d0	| 023A28
 	add.l	d0,0x50(a6)	| 023A2C
 	jsr	(Obj_ApplyGravity).w	| 023A30
-	bne.w	loc_023848	| 023A34
+	bne.w	Axeman_FrameNoCollide	| 023A34
 	move.w	0xB0(a6),0x20(a6)	| 023A38
 	move.w	#0x14,0x74(a6)	| 023A3E
 	move.w	#0x10,0xB0(a6)	| 023A44
@@ -37075,7 +37102,7 @@ loc_023A9C:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023A9C
 	nop	| 023AA0
 	jsr	(Obj_ApplyGravity).w	| 023AA2
-	bne.w	loc_023848	| 023AA6
+	bne.w	Axeman_FrameNoCollide	| 023AA6
 	move.w	0xB0(a6),0x20(a6)	| 023AAA
 	tst.w	0x86(a6)	| 023AB0
 	beq.w	loc_023AC2	| 023AB4
@@ -37084,7 +37111,9 @@ loc_023A9C:
 loc_023AC2:
 	move.w	#0x29,d0	| 023AC2
 	jsr	(Sound_PlayPanned).w	| 023AC6
-	bra.w	loc_0240C2	| 023ACA
+	bra.w	Axeman_Action18Spawn	| 023ACA
+| Axeman_UnusedHitLeap [I] Dead code: sub-action $12, faces player 1 and is thrown back at 3 px per frame; nothing reaches it (ROM searched)
+Axeman_UnusedHitLeap:
 	move.w	#0x12,0x74(a6)	| 023ACE
 	jsr	(Obj_AimAtP1).w	| 023AD4
 	move.l	a4,0x90(a6)	| 023AD8
@@ -37105,7 +37134,7 @@ loc_023B16:
 	move.l	0x5C(a6),d0	| 023B1C
 	add.l	d0,0x50(a6)	| 023B20
 	jsr	(Obj_ApplyGravity).w	| 023B24
-	bne.w	loc_023848	| 023B28
+	bne.w	Axeman_FrameNoCollide	| 023B28
 	move.w	0xB0(a6),0x20(a6)	| 023B2C
 	move.w	#0x14,0x74(a6)	| 023B32
 	move.w	#0x10,0xB0(a6)	| 023B38
@@ -37143,7 +37172,7 @@ loc_023BC8:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023BC8
 	nop	| 023BCC
 	jsr	(Obj_ApplyGravity).w	| 023BCE
-	bne.w	loc_023848	| 023BD2
+	bne.w	Axeman_FrameNoCollide	| 023BD2
 	move.w	0xB0(a6),0x20(a6)	| 023BD6
 	bra.w	loc_024256	| 023BDC
 loc_023BE0:
@@ -37174,7 +37203,7 @@ loc_023C3A:
 loc_023C46:
 	jsr	(Obj_ScreenColumn).w	| 023C46
 	cmpi.w	#0x2,d1	| 023C4A
-	bne.w	loc_023848	| 023C4E
+	bne.w	Axeman_FrameNoCollide	| 023C4E
 	move.w	0xB0(a6),0x20(a6)	| 023C52
 	jsr	(Obj_ReleaseScrollLock).w	| 023C58
 	jmp	(Task_Kill).l	| 023C5C
@@ -37211,7 +37240,7 @@ loc_023CC6:
 	nop	| 023CD2
 	move.l	0x60(a6),d0	| 023CD4
 	add.l	d0,0x5C(a6)	| 023CD8
-	bne.w	loc_023848	| 023CDC
+	bne.w	Axeman_FrameNoCollide	| 023CDC
 	move.w	0xB0(a6),0x20(a6)	| 023CE0
 	move.l	#loc_023FD0,(a6)	| 023CE6
 	bra.w	loc_023FD0	| 023CEC
@@ -37239,7 +37268,7 @@ loc_023D48:
 	move.l	0x5C(a6),d0	| 023D4E
 	add.l	d0,0x50(a6)	| 023D52
 	jsr	(Obj_ApplyGravity).w	| 023D56
-	bne.w	loc_023848	| 023D5A
+	bne.w	Axeman_FrameNoCollide	| 023D5A
 	move.w	#0x14,0x74(a6)	| 023D5E
 	move.l	#loc_023D6A,(a6)	| 023D64
 loc_023D6A:
@@ -37249,7 +37278,7 @@ loc_023D6A:
 	add.l	d0,0x50(a6)	| 023D74
 	move.l	0x60(a6),d0	| 023D78
 	sub.l	d0,0x5C(a6)	| 023D7C
-	bne.w	loc_023848	| 023D80
+	bne.w	Axeman_FrameNoCollide	| 023D80
 	move.w	0xB0(a6),0x20(a6)	| 023D84
 	move.w	#0x10,0xB0(a6)	| 023D8A
 	move.l	#loc_023DA2,0xA4(a6)	| 023D90
@@ -37281,7 +37310,7 @@ loc_023DF4:
 	nop	| 023E00
 	move.l	0x60(a6),d0	| 023E02
 	add.l	d0,0x5C(a6)	| 023E06
-	bne.w	loc_023848	| 023E0A
+	bne.w	Axeman_FrameNoCollide	| 023E0A
 	move.w	0xB0(a6),0x20(a6)	| 023E0E
 	tst.w	0x86(a6)	| 023E14
 	beq.w	loc_023E26	| 023E18
@@ -37290,7 +37319,9 @@ loc_023DF4:
 loc_023E26:
 	move.w	#0x29,d0	| 023E26
 	jsr	(Sound_PlayPanned).w	| 023E2A
-	bra.w	loc_0240C2	| 023E2E
+	bra.w	Axeman_Action18Spawn	| 023E2E
+| Axeman_UnusedHitSlide [I] Dead code: sub-action $14, slides away at 3 px per frame; nothing reaches it (ROM searched)
+Axeman_UnusedHitSlide:
 	move.w	#0x14,0x74(a6)	| 023E32
 	move.l	#0x30000,0x5C(a6)	| 023E38
 	move.l	#0x2000,0x60(a6)	| 023E40
@@ -37308,7 +37339,7 @@ loc_023E66:
 	add.l	d0,0x50(a6)	| 023E70
 	move.l	0x60(a6),d0	| 023E74
 	sub.l	d0,0x5C(a6)	| 023E78
-	bne.w	loc_023848	| 023E7C
+	bne.w	Axeman_FrameNoCollide	| 023E7C
 	move.w	0xB0(a6),0x20(a6)	| 023E80
 	move.w	#0x10,0xB0(a6)	| 023E86
 	move.l	#0x23E9E,0xA4(a6)	| 023E8C
@@ -37348,12 +37379,12 @@ loc_023F16:
 	jmp	(a0)	| 023F20
 loc_023F22:
 	subi.l	#0x4000,0x5C(a6)	| 023F22
-	bne.w	loc_023848	| 023F2A
+	bne.w	Axeman_FrameNoCollide	| 023F2A
 	move.w	0xB0(a6),0x20(a6)	| 023F2E
 	bra.w	loc_024256	| 023F34
 loc_023F38:
 	addi.l	#0x4000,0x5C(a6)	| 023F38
-	bne.w	loc_023848	| 023F40
+	bne.w	Axeman_FrameNoCollide	| 023F40
 	move.w	0xB0(a6),0x20(a6)	| 023F44
 	bra.w	loc_024256	| 023F4A
 loc_023F4E:
@@ -37385,7 +37416,7 @@ loc_023FB4:
 	move.w	0xB0(a6),0x20(a6)	| 023FB4
 	jsr	(Obj_ScreenColumn).w	| 023FBA
 	cmpi.w	#0x2,d1	| 023FBE
-	bne.w	loc_023848	| 023FC2
+	bne.w	Axeman_FrameNoCollide	| 023FC2
 	jsr	(Obj_ReleaseScrollLock).w	| 023FC6
 	jmp	(Task_Kill).l	| 023FCA
 loc_023FD0:
@@ -37397,7 +37428,7 @@ loc_023FD0:
 	move.l	#loc_023FF0,(a6)	| 023FEA
 loc_023FF0:
 	subq.w	#0x1,0xB0(a6)	| 023FF0
-	bpl.w	loc_023848	| 023FF4
+	bpl.w	Axeman_FrameNoCollide	| 023FF4
 	bra.w	loc_024256	| 023FF8
 loc_023FFC:
 	move.w	0x20(a6),0xB2(a6)	| 023FFC
@@ -37406,10 +37437,12 @@ loc_024008:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 024008
 	nop	| 02400C
 	subq.w	#0x1,0xB0(a6)	| 02400E
-	bpl.w	loc_023848	| 024012
+	bpl.w	Axeman_FrameNoCollide	| 024012
 	move.w	0xB2(a6),0x20(a6)	| 024016
 	move.l	0xA4(a6),(a6)	| 02401C
-	bra.w	loc_023848	| 024020
+	bra.w	Axeman_FrameNoCollide	| 024020
+| Axeman_UnusedLand [I] Dead code: lands from a height (+$24) under gravity; nothing reaches it (ROM searched)
+Axeman_UnusedLand:
 	tst.l	0x24(a6)	| 024024
 	beq.w	loc_02404A	| 024028
 	move.l	#0x0,0x64(a6)	| 02402C
@@ -37417,7 +37450,7 @@ loc_024008:
 	move.l	#loc_024042,(a6)	| 02403C
 loc_024042:
 	jsr	(Obj_ApplyGravity).w	| 024042
-	bne.w	loc_023848	| 024046
+	bne.w	Axeman_FrameNoCollide	| 024046
 loc_02404A:
 	move.w	#0x11,0x74(a6)	| 02404A
 	jsr	(Obj_AimAtP1).w	| 024050
@@ -37427,13 +37460,13 @@ loc_02404A:
 loc_024062:
 	subq.w	#0x1,0x54(a6)	| 024062
 	cmpi.w	#0xB0,0x54(a6)	| 024066
-	bhi.w	loc_023848	| 02406C
+	bhi.w	Axeman_FrameNoCollide	| 02406C
 	move.w	#0xF,0x74(a6)	| 024070
 	andi.b	#0x7F,0x79(a6)	| 024076
 	move.l	#loc_024082,(a6)	| 02407C
 loc_024082:
 	tst.b	0x79(a6)	| 024082
-	bpl.w	loc_023848	| 024086
+	bpl.w	Axeman_FrameNoCollide	| 024086
 	ori.b	#0x1,0x1E(a6)	| 02408A
 	move.l	#0x0,0x64(a6)	| 024090
 	move.l	#loc_02409E,(a6)	| 024098
@@ -37442,10 +37475,11 @@ loc_02409E:
 	subi.l	#0x4000,0x64(a6)	| 0240A2
 	add.l	d0,0x24(a6)	| 0240AA
 	cmpi.w	#0xFF60,0x24(a6)	| 0240AE
-	bgt.w	loc_023848	| 0240B4
+	bgt.w	Axeman_FrameNoCollide	| 0240B4
 	jsr	(Obj_ReleaseScrollLock).w	| 0240B8
 	jmp	(Task_Kill).l	| 0240BC
-loc_0240C2:
+| Axeman_Action18Spawn [C] sub-action $18 and spawns a task at its position (after a hit) (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_Action18Spawn:
 	move.w	#0x18,0x74(a6)	| 0240C2
 	andi.b	#0x7F,0x79(a6)	| 0240C8
 	jsr	(Anim_SetAction).w	| 0240CE
@@ -37473,19 +37507,19 @@ loc_024128:
 	move.l	#loc_024136,(a6)	| 024130
 loc_024136:
 	tst.b	0x79(a6)	| 024136
-	bpl.w	loc_023848	| 02413A
+	bpl.w	Axeman_FrameNoCollide	| 02413A
 	movea.l	0x98(a6),a0	| 02413E
 	ori.b	#0x20,0xB7(a0)	| 024142
 	andi.b	#0xDF,0xB7(a6)	| 024148
 	move.l	#loc_024154,(a6)	| 02414E
 loc_024154:
 	btst.b	#0x5,0xB7(a6)	| 024154
-	beq.w	loc_023848	| 02415A
+	beq.w	Axeman_FrameNoCollide	| 02415A
 	move.w	#0x1E,0xB0(a6)	| 02415E
 	move.l	#loc_02416A,(a6)	| 024164
 loc_02416A:
 	subq.w	#0x1,0xB0(a6)	| 02416A
-	bpl.w	loc_023848	| 02416E
+	bpl.w	Axeman_FrameNoCollide	| 02416E
 	movea.l	0x98(a6),a0	| 024172
 	ori.b	#0x20,0xB7(a0)	| 024176
 	move.w	#0x10,0xB0(a6)	| 02417C
@@ -37517,14 +37551,14 @@ loc_0241E2:
 	move.l	#loc_0241F8,(a6)	| 0241F2
 loc_0241F8:
 	tst.b	0x79(a6)	| 0241F8
-	bpl.w	loc_023848	| 0241FC
+	bpl.w	Axeman_FrameNoCollide	| 0241FC
 	movea.l	0x94(a6),a0	| 024200
 	ori.b	#0x20,0xB7(a0)	| 024204
 	andi.b	#0xDF,0xB7(a6)	| 02420A
 	move.l	#loc_024216,(a6)	| 024210
 loc_024216:
 	btst.b	#0x5,0xB7(a6)	| 024216
-	beq.w	loc_023848	| 02421C
+	beq.w	Axeman_FrameNoCollide	| 02421C
 	move.w	#0x10,0xB0(a6)	| 024220
 	move.l	#loc_024238,0xA4(a6)	| 024226
 	move.l	#loc_023FFC,(a6)	| 02422E
@@ -37544,7 +37578,7 @@ loc_024256:
 	move.l	#Axeman_OnHit,0xEA(a6)	| 02425A
 	move.b	#0xF,0xF9(a6)	| 024262
 	move.l	0xC(a6),(a6)	| 024268
-	bra.w	loc_023822	| 02426C
+	bra.w	Axeman_FrameEnd	| 02426C
 loc_024270:
 	andi.b	#0x7F,0x79(a6)	| 024270
 	cmpi.w	#0xA,0x74(a6)	| 024276
@@ -37566,14 +37600,17 @@ loc_0242AC:
 	move.l	#Axeman_OnHit,0xEA(a6)	| 0242B4
 	movea.l	(a6),a0	| 0242BC
 	jmp	(a0)	| 0242BE
+| Axeman_UnusedFaceP1 [I] Dead code: sub-action 0, faces player 1, then its next state; nothing reaches it (ROM searched)
+Axeman_UnusedFaceP1:
 	move.w	#0x0,0x74(a6)	| 0242C0
 	jsr	(Obj_AimAtP1).w	| 0242C6
 	move.l	a4,0x90(a6)	| 0242CA
 	jsr	(Obj_FaceTarget).w	| 0242CE
 	move.b	#0x0,0xF9(a6)	| 0242D2
 	move.l	0xC(a6),(a6)	| 0242D8
-	bra.w	loc_023822	| 0242DC
-loc_0242E0:
+	bra.w	Axeman_FrameEnd	| 0242DC
+| Axeman_ToDepth [C] sub-action 1, moves to the target's depth (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_ToDepth:
 	move.w	#0x1,0x74(a6)	| 0242E0
 	jsr	(Obj_AimAtP1).w	| 0242E6
 	move.l	a4,0x90(a6)	| 0242EA
@@ -37600,8 +37637,9 @@ loc_024320:
 loc_024332:
 	move.b	#0x0,0xF9(a6)	| 024332
 	move.l	0xC(a6),(a6)	| 024338
-	bra.w	loc_023822	| 02433C
-loc_024340:
+	bra.w	Axeman_FrameEnd	| 02433C
+| Axeman_BackStep [I] sub-action 1, steps back at 2 px per frame for 16 frames (code read)
+Axeman_BackStep:
 	move.w	#0x1,0x74(a6)	| 024340
 	move.l	#0xFFFE0000,0x5C(a6)	| 024346
 	jsr	(Obj_AimAtP1).w	| 02434E
@@ -37617,11 +37655,12 @@ loc_024374:
 	move.l	0x5C(a6),d0	| 024374
 	add.l	d0,0x50(a6)	| 024378
 	subq.w	#0x1,0xB0(a6)	| 02437C
-	bpl.w	loc_023822	| 024380
+	bpl.w	Axeman_FrameEnd	| 024380
 	move.b	#0x0,0xF9(a6)	| 024384
 	move.l	0xC(a6),(a6)	| 02438A
-	bra.w	loc_023822	| 02438E
-loc_024392:
+	bra.w	Axeman_FrameEnd	| 02438E
+| Axeman_Attack02 [C] within $64 px: sub-action 2 (attack) (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_Attack02:
 	move.b	#0x0,0xF9(a6)	| 024392
 	jsr	(Obj_AimAtP1).w	| 024398
 	move.l	a4,0x90(a6)	| 02439C
@@ -37640,12 +37679,13 @@ loc_024392:
 	move.l	#loc_0243DA,(a6)	| 0243D4
 loc_0243DA:
 	tst.b	0x79(a6)	| 0243DA
-	bpl.w	loc_023822	| 0243DE
+	bpl.w	Axeman_FrameEnd	| 0243DE
 	move.b	#0x1,0xF9(a6)	| 0243E2
 loc_0243E8:
 	move.l	0xC(a6),(a6)	| 0243E8
-	bra.w	loc_023822	| 0243EC
-loc_0243F0:
+	bra.w	Axeman_FrameEnd	| 0243EC
+| Axeman_Attack03 [C] within $64 px: sub-action 3 (attack) (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_Attack03:
 	jsr	(Obj_AimAtP1).w	| 0243F0
 	move.l	a4,0x90(a6)	| 0243F4
 	jsr	(Obj_FaceTarget).w	| 0243F8
@@ -37663,12 +37703,13 @@ loc_0243F0:
 	move.l	#loc_024432,(a6)	| 02442C
 loc_024432:
 	tst.b	0x79(a6)	| 024432
-	bpl.w	loc_023822	| 024436
+	bpl.w	Axeman_FrameEnd	| 024436
 loc_02443A:
 	move.b	#0x0,0xF9(a6)	| 02443A
 	move.l	0xC(a6),(a6)	| 024440
-	bra.w	loc_023822	| 024444
-loc_024448:
+	bra.w	Axeman_FrameEnd	| 024444
+| Axeman_Leap [C] sub-action 4 then 5: leaps at the target at 2 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_Leap:
 	move.w	#0x0,0xB0(a6)	| 024448
 loc_02444E:
 	move.w	#0x4,0x74(a6)	| 02444E
@@ -37677,7 +37718,7 @@ loc_02444E:
 	move.l	#loc_024464,(a6)	| 02445E
 loc_024464:
 	tst.b	0x79(a6)	| 024464
-	bpl.w	loc_023822	| 024468
+	bpl.w	Axeman_FrameEnd	| 024468
 	move.w	#0x5,0x74(a6)	| 02446C
 	move.l	#0x80000,0x64(a6)	| 024472
 	jsr	(Obj_AimAtP1).w	| 02447A
@@ -37698,7 +37739,7 @@ loc_0244A6:
 	move.l	0x64(a6),d0	| 0244BA
 	add.l	d0,0x24(a6)	| 0244BE
 	subi.l	#loc_008000,0x64(a6)	| 0244C2
-	bpl.w	loc_023822	| 0244CA
+	bpl.w	Axeman_FrameEnd	| 0244CA
 	move.w	#0x6,0x74(a6)	| 0244CE
 	clr.b	0xB7(a6)	| 0244D4
 	move.b	#0x0,0xF9(a6)	| 0244D8
@@ -37729,7 +37770,7 @@ loc_024526:
 	move.l	0x64(a6),d0	| 02453E
 	subi.l	#loc_008000,0x64(a6)	| 024542
 	add.l	d0,0x24(a6)	| 02454A
-	bne.w	loc_023822	| 02454E
+	bne.w	Axeman_FrameEnd	| 02454E
 	jsr	(sub_00251E).w	| 024552
 	move.w	#0x7,0x74(a6)	| 024556
 	btst.b	#0x5,0xB7(a6)	| 02455C
@@ -37740,18 +37781,19 @@ loc_02456C:
 	move.l	#loc_024578,(a6)	| 024572
 loc_024578:
 	tst.b	0x79(a6)	| 024578
-	bpl.w	loc_023822	| 02457C
+	bpl.w	Axeman_FrameEnd	| 02457C
 	jsr	(Obj_AimAtP1).w	| 024580
 	cmpi.w	#0x50,0xAE(a6)	| 024584
 	bcs.w	loc_0245A0	| 02458A
 	subq.w	#0x1,0xB0(a6)	| 02458E
 	bmi.w	loc_0245A0	| 024592
 	move.l	#loc_02444E,(a6)	| 024596
-	bra.w	loc_023822	| 02459C
+	bra.w	Axeman_FrameEnd	| 02459C
 loc_0245A0:
 	move.l	0xC(a6),(a6)	| 0245A0
-	bra.w	loc_023822	| 0245A4
-loc_0245A8:
+	bra.w	Axeman_FrameEnd	| 0245A4
+| Axeman_LeapBack [C] sub-action 4, leaps back at 3 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_LeapBack:
 	andi.b	#0x7F,0x79(a6)	| 0245A8
 	move.w	#0x4,0x74(a6)	| 0245AE
 	move.l	#0xFFFD0000,0x5C(a6)	| 0245B4
@@ -37774,7 +37816,7 @@ loc_0245F6:
 	move.l	#loc_0245FC,(a6)	| 0245F6
 loc_0245FC:
 	tst.b	0x79(a6)	| 0245FC
-	bpl.w	loc_023822	| 024600
+	bpl.w	Axeman_FrameEnd	| 024600
 	move.w	#0x5,0x74(a6)	| 024604
 	move.l	#0xA0000,0x64(a6)	| 02460A
 	move.l	#loc_024618,(a6)	| 024612
@@ -37784,7 +37826,7 @@ loc_024618:
 	move.l	0x64(a6),d0	| 024620
 	add.l	d0,0x24(a6)	| 024624
 	subi.l	#loc_008000,0x64(a6)	| 024628
-	bpl.w	loc_023822	| 024630
+	bpl.w	Axeman_FrameEnd	| 024630
 	move.w	#0x6,0x74(a6)	| 024634
 	move.l	#loc_024640,(a6)	| 02463A
 loc_024640:
@@ -37793,24 +37835,29 @@ loc_024640:
 	move.l	0x64(a6),d0	| 024648
 	subi.l	#loc_008000,0x64(a6)	| 02464C
 	add.l	d0,0x24(a6)	| 024654
-	bne.w	loc_023822	| 024658
+	bne.w	Axeman_FrameEnd	| 024658
 	jsr	(sub_00251E).w	| 02465C
 	andi.b	#0x7F,0x79(a6)	| 024660
 	move.w	#0x7,0x74(a6)	| 024666
 	move.l	#loc_024672,(a6)	| 02466C
 loc_024672:
 	tst.b	0x79(a6)	| 024672
-	bpl.w	loc_023822	| 024676
+	bpl.w	Axeman_FrameEnd	| 024676
 	move.b	#0x0,0xF9(a6)	| 02467A
 	move.l	0xC(a6),(a6)	| 024680
-	bra.w	loc_023822	| 024684
+	bra.w	Axeman_FrameEnd	| 024684
+| Axeman_UnusedNextA [I] Dead code: clears +$F9 and goes to its next state; nothing reaches it (ROM searched)
+Axeman_UnusedNextA:
 	move.b	#0x0,0xF9(a6)	| 024688
 	move.l	0xC(a6),(a6)	| 02468E
-	bra.w	loc_023822	| 024692
+	bra.w	Axeman_FrameEnd	| 024692
+| Axeman_UnusedNextB [I] Dead code: same as Axeman_UnusedNextA; nothing reaches it (ROM searched)
+Axeman_UnusedNextB:
 	move.b	#0x0,0xF9(a6)	| 024696
 	move.l	0xC(a6),(a6)	| 02469C
-	bra.w	loc_023822	| 0246A0
-loc_0246A4:
+	bra.w	Axeman_FrameEnd	| 0246A0
+| Axeman_Wait0A [I] sub-action $0A for 60 frames (code read)
+Axeman_Wait0A:
 	move.w	#0xA,0x74(a6)	| 0246A4
 	move.w	#0x3C,0xB0(a6)	| 0246AA
 	move.l	#loc_0246B6,(a6)	| 0246B0
@@ -37819,11 +37866,12 @@ loc_0246B6:
 	move.l	a4,0x90(a6)	| 0246BA
 	jsr	(Obj_FaceTarget).w	| 0246BE
 	subq.w	#0x1,0xB0(a6)	| 0246C2
-	bpl.w	loc_023822	| 0246C6
+	bpl.w	Axeman_FrameEnd	| 0246C6
 	move.b	#0x0,0xF9(a6)	| 0246CA
 	move.l	0xC(a6),(a6)	| 0246D0
-	bra.w	loc_023822	| 0246D4
-loc_0246D8:
+	bra.w	Axeman_FrameEnd	| 0246D4
+| Axeman_Wait0B [C] sub-action $0B for 60 frames, then Axeman_Wait0C (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_Wait0B:
 	move.w	#0xB,0x74(a6)	| 0246D8
 	move.w	#0x3C,0xB0(a6)	| 0246DE
 	move.l	#loc_0246EA,(a6)	| 0246E4
@@ -37832,11 +37880,12 @@ loc_0246EA:
 	move.l	a4,0x90(a6)	| 0246EE
 	jsr	(Obj_FaceTarget).w	| 0246F2
 	subq.w	#0x1,0xB0(a6)	| 0246F6
-	bpl.w	loc_023822	| 0246FA
+	bpl.w	Axeman_FrameEnd	| 0246FA
 	move.b	#0x0,0xF9(a6)	| 0246FE
 	move.l	0xC(a6),(a6)	| 024704
-	bra.w	loc_023822	| 024708
-loc_02470C:
+	bra.w	Axeman_FrameEnd	| 024708
+| Axeman_Wait0C [I] sub-action $0C for 30 frames with a sound (code read)
+Axeman_Wait0C:
 	move.w	#0xC,0x74(a6)	| 02470C
 	move.w	#0x1E,0xB0(a6)	| 024712
 	move.w	#0x2A,d0	| 024718
@@ -37844,10 +37893,10 @@ loc_02470C:
 	move.l	#loc_024726,(a6)	| 024720
 loc_024726:
 	subq.w	#0x1,0xB0(a6)	| 024726
-	bpl.w	loc_023822	| 02472A
+	bpl.w	Axeman_FrameEnd	| 02472A
 	move.b	#0x0,0xF9(a6)	| 02472E
 	move.l	0xC(a6),(a6)	| 024734
-	bra.w	loc_023822	| 024738
+	bra.w	Axeman_FrameEnd	| 024738
 | Axeman_Start65 [I] first state of entries 65 and 66 (code read)
 Axeman_Start65:
 	jsr	(Obj_IsCurrentWave).w	| 02473C
@@ -37869,7 +37918,7 @@ loc_024772:
 	move.l	#loc_024784,(a6)	| 02477E
 loc_024784:
 	tst.b	0x79(a6)	| 024784
-	bpl.w	loc_023822	| 024788
+	bpl.w	Axeman_FrameEnd	| 024788
 	move.w	#0x5,0x74(a6)	| 02478C
 	move.l	#0xA0000,0x64(a6)	| 024792
 	move.l	#loc_0247A0,(a6)	| 02479A
@@ -37879,7 +37928,7 @@ loc_0247A0:
 	move.l	0x64(a6),d0	| 0247A8
 	add.l	d0,0x24(a6)	| 0247AC
 	subi.l	#loc_008000,0x64(a6)	| 0247B0
-	bpl.w	loc_023822	| 0247B8
+	bpl.w	Axeman_FrameEnd	| 0247B8
 	move.w	#0x6,0x74(a6)	| 0247BC
 	move.l	#loc_0247C8,(a6)	| 0247C2
 loc_0247C8:
@@ -37888,23 +37937,25 @@ loc_0247C8:
 	move.l	0x64(a6),d0	| 0247D0
 	subi.l	#loc_008000,0x64(a6)	| 0247D4
 	add.l	d0,0x24(a6)	| 0247DC
-	bne.w	loc_023822	| 0247E0
+	bne.w	Axeman_FrameEnd	| 0247E0
 	jsr	(sub_00251E).w	| 0247E4
 	move.w	#0x7,0x74(a6)	| 0247E8
 	andi.b	#0x7F,0x79(a6)	| 0247EE
 	move.l	#loc_0247FA,(a6)	| 0247F4
 loc_0247FA:
 	tst.b	0x79(a6)	| 0247FA
-	bpl.w	loc_023822	| 0247FE
+	bpl.w	Axeman_FrameEnd	| 0247FE
 	move.b	#0x0,0xF9(a6)	| 024802
 	move.l	0xC(a6),(a6)	| 024808
-	bra.w	loc_023822	| 02480C
+	bra.w	Axeman_FrameEnd	| 02480C
+| Axeman_UnusedAction4 [I] Dead code: sub-action 4 once; nothing reaches it (ROM searched)
+Axeman_UnusedAction4:
 	move.w	#0x4,0x74(a6)	| 024810
 	andi.b	#0x7F,0x79(a6)	| 024816
 	move.l	#loc_024822,(a6)	| 02481C
 loc_024822:
 	tst.b	0x79(a6)	| 024822
-	bpl.w	loc_023822	| 024826
+	bpl.w	Axeman_FrameEnd	| 024826
 	andi.b	#0xFC,0xB7(a6)	| 02482A
 	move.w	#0x5,0x74(a6)	| 024830
 	move.l	#0x80000,0x64(a6)	| 024836
@@ -37929,9 +37980,11 @@ loc_024866:
 	move.w	#0x1C0,d2	| 02488A
 	jsr	(Range_Above).l	| 02488E
 	tst.w	d0	| 024894
-	beq.w	loc_023822	| 024896
+	beq.w	Axeman_FrameEnd	| 024896
 	jsr	(Obj_DropScrollLock).w	| 02489A
 	jmp	(Task_Kill).w	| 02489E
+| Axeman_UnusedWalkOff [I] Dead code: walks off at 2 px per frame facing player 1; nothing reaches it (ROM searched)
+Axeman_UnusedWalkOff:
 	move.l	#0xFFFE0000,0x5C(a6)	| 0248A2
 	jsr	(Obj_AimAtP1).w	| 0248AA
 	move.l	a4,0x90(a6)	| 0248AE
@@ -37945,7 +37998,7 @@ loc_0248C4:
 	move.l	#loc_0248D6,(a6)	| 0248D0
 loc_0248D6:
 	tst.b	0x79(a6)	| 0248D6
-	bpl.w	loc_023822	| 0248DA
+	bpl.w	Axeman_FrameEnd	| 0248DA
 	move.w	#0x5,0x74(a6)	| 0248DE
 	move.l	#0x80000,0x64(a6)	| 0248E4
 	move.l	#loc_0248F2,(a6)	| 0248EC
@@ -37955,7 +38008,7 @@ loc_0248F2:
 	move.l	0x64(a6),d0	| 0248FA
 	add.l	d0,0x24(a6)	| 0248FE
 	subi.l	#loc_008000,0x64(a6)	| 024902
-	bpl.w	loc_023822	| 02490A
+	bpl.w	Axeman_FrameEnd	| 02490A
 	move.w	#0x6,0x74(a6)	| 02490E
 	move.l	#loc_02491A,(a6)	| 024914
 loc_02491A:
@@ -37964,14 +38017,14 @@ loc_02491A:
 	move.l	0x64(a6),d0	| 024922
 	subi.l	#loc_008000,0x64(a6)	| 024926
 	add.l	d0,0x24(a6)	| 02492E
-	bne.w	loc_023822	| 024932
+	bne.w	Axeman_FrameEnd	| 024932
 	jsr	(sub_00251E).w	| 024936
 	andi.b	#0x7F,0x79(a6)	| 02493A
 	move.w	#0x7,0x74(a6)	| 024940
 	move.l	#loc_02494C,(a6)	| 024946
 loc_02494C:
 	tst.b	0x79(a6)	| 02494C
-	bpl.w	loc_023822	| 024950
+	bpl.w	Axeman_FrameEnd	| 024950
 	jsr	(Obj_UpdateScreenPos).w	| 024954
 	move.w	0x14(a6),d0	| 024958
 	moveq	#0x20,d1	| 02495C
@@ -37981,10 +38034,12 @@ loc_02494C:
 	beq.w	loc_0248C4	| 02496A
 	move.b	#0x0,0xF9(a6)	| 02496E
 	move.l	0xC(a6),(a6)	| 024974
-	bra.w	loc_023822	| 024978
+	bra.w	Axeman_FrameEnd	| 024978
+| Axeman_UnusedNextC [I] Dead code: same as Axeman_UnusedNextA; nothing reaches it (ROM searched)
+Axeman_UnusedNextC:
 	move.b	#0x0,0xF9(a6)	| 02497C
 	move.l	0xC(a6),(a6)	| 024982
-	bra.w	loc_023822	| 024986
+	bra.w	Axeman_FrameEnd	| 024986
 | Axeman_Start63 [I] first state of entry 63 (code read)
 Axeman_Start63:
 	jsr	(Obj_IsCurrentWave).w	| 02498A
@@ -38001,17 +38056,18 @@ loc_024994:
 	move.l	#loc_0249C6,(a6)	| 0249C0
 loc_0249C6:
 	jsr	(Obj_ApplyGravity).w	| 0249C6
-	bne.w	loc_023848	| 0249CA
+	bne.w	Axeman_FrameNoCollide	| 0249CA
 	move.w	#0x7,0x74(a6)	| 0249CE
 	andi.b	#0x7F,0x79(a6)	| 0249D4
 	move.l	#loc_0249E0,(a6)	| 0249DA
 loc_0249E0:
 	tst.b	0x79(a6)	| 0249E0
-	bpl.w	loc_023848	| 0249E4
+	bpl.w	Axeman_FrameNoCollide	| 0249E4
 	move.b	#0x0,0xF9(a6)	| 0249E8
 	move.l	0xC(a6),(a6)	| 0249EE
-	bra.w	loc_023848	| 0249F2
-loc_0249F6:
+	bra.w	Axeman_FrameNoCollide	| 0249F2
+| Axeman_Wander [C] random sub-action, walks slowly (1 px per frame) toward a point near the target (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_Wander:
 	move.w	#0x40,0xB2(a6)	| 0249F6
 	moveq	#0x0,d0	| 0249FC
 	jsr	(Rand_Byte).w	| 0249FE
@@ -38044,13 +38100,14 @@ loc_024A14:
 	add.l	d0,0x50(a6)	| 024A6A
 	jsr	(Obj_TargetInDepth).w	| 024A6E
 	tst.w	d0	| 024A72
-	bmi.w	loc_023822	| 024A74
+	bmi.w	Axeman_FrameEnd	| 024A74
 	move.b	#0x0,0xF9(a6)	| 024A78
 	move.l	0xC(a6),(a6)	| 024A7E
-	bra.w	loc_023822	| 024A82
+	bra.w	Axeman_FrameEnd	| 024A82
 dat_024A86:
 	dc.b	0x00,0x01,0x00,0x16,0x00,0x15
-loc_024A8C:
+| Axeman_ToCentre [C] moves toward the screen centre, then sub-action 4 (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_ToCentre:
 	jsr	(Obj_UpdateScreenPos).w	| 024A8C
 	move.w	#0xC0,0x84(a6)	| 024A90
 	move.w	#0x2,0xAC(a6)	| 024A96
@@ -38071,7 +38128,7 @@ loc_024AC8:
 	move.l	#loc_024ADA,(a6)	| 024AD4
 loc_024ADA:
 	tst.b	0x79(a6)	| 024ADA
-	bpl.w	loc_023822	| 024ADE
+	bpl.w	Axeman_FrameEnd	| 024ADE
 	move.w	#0x5,0x74(a6)	| 024AE2
 	move.l	#0xA0000,0x64(a6)	| 024AE8
 	move.l	#loc_024AF6,(a6)	| 024AF0
@@ -38081,27 +38138,27 @@ loc_024AF6:
 	move.l	0x64(a6),d0	| 024AFC
 	add.l	d0,0x24(a6)	| 024B00
 	subi.l	#loc_008000,0x64(a6)	| 024B04
-	bpl.w	loc_023822	| 024B0C
+	bpl.w	Axeman_FrameEnd	| 024B0C
 	move.w	#0x6,0x74(a6)	| 024B10
 	move.l	#loc_024B20,(a6)	| 024B16
-	bra.w	loc_023822	| 024B1C
+	bra.w	Axeman_FrameEnd	| 024B1C
 loc_024B20:
 	jsr	(sub_024B66,pc)	| 024B20
 	nop	| 024B24
 	move.l	0x64(a6),d0	| 024B26
 	subi.l	#loc_008000,0x64(a6)	| 024B2A
 	add.l	d0,0x24(a6)	| 024B32
-	bne.w	loc_023822	| 024B36
+	bne.w	Axeman_FrameEnd	| 024B36
 	jsr	(sub_00251E).w	| 024B3A
 	andi.b	#0x7F,0x79(a6)	| 024B3E
 	move.w	#0x7,0x74(a6)	| 024B44
 	move.l	#loc_024B50,(a6)	| 024B4A
 loc_024B50:
 	tst.b	0x79(a6)	| 024B50
-	bpl.w	loc_023822	| 024B54
+	bpl.w	Axeman_FrameEnd	| 024B54
 	move.b	#0x0,0xF9(a6)	| 024B58
 	move.l	0xC(a6),(a6)	| 024B5E
-	bra.w	loc_023822	| 024B62
+	bra.w	Axeman_FrameEnd	| 024B62
 sub_024B66:
 	move.l	#0x40000,0x80(a6)	| 024B66
 	jsr	(Obj_SpeedVector).w	| 024B6E
@@ -38141,12 +38198,13 @@ loc_024BD4:
 	beq.w	loc_024BFC	| 024BEC
 	move.l	0x5C(a6),d0	| 024BF0
 	add.l	d0,0x50(a6)	| 024BF4
-	bra.w	loc_023822	| 024BF8
+	bra.w	Axeman_FrameEnd	| 024BF8
 loc_024BFC:
 	move.b	#0x0,0xF9(a6)	| 024BFC
 	move.l	0xC(a6),(a6)	| 024C02
-	bra.w	loc_023822	| 024C06
-loc_024C0A:
+	bra.w	Axeman_FrameEnd	| 024C06
+| Axeman_PickByPlayer [C] picks the next move (+$F9) from the player's action +$F0 (Obj_TargetFormInfo d4) and the distance (<$46, <$64, <$8C, farther) through Axeman_ReactNear/Mid/Far/VeryFar (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Axeman_PickByPlayer:
 	jsr	(Obj_AimAtP1).w	| 024C0A
 	move.l	a4,0x90(a6)	| 024C0E
 	jsr	(Obj_FaceTarget).w	| 024C12
@@ -38158,31 +38216,35 @@ loc_024C0A:
 	moveq	#0x0,d0	| 024C2A
 	move.b	d4,d0	| 024C2C
 	addq.b	#0x1,d0	| 024C2E
-	lea.l	(dat_024C70,pc),a0	| 024C30
+	lea.l	(Axeman_ReactNear,pc),a0	| 024C30
 	nop	| 024C34
 	cmpi.w	#0x46,0xAE(a6)	| 024C36
 	bcs.w	loc_024C66	| 024C3C
-	lea.l	(dat_024C7A,pc),a0	| 024C40
+	lea.l	(Axeman_ReactMid,pc),a0	| 024C40
 	nop	| 024C44
 	cmpi.w	#0x64,0xAE(a6)	| 024C46
 	bcs.w	loc_024C66	| 024C4C
-	lea.l	(dat_024C84,pc),a0	| 024C50
+	lea.l	(Axeman_ReactFar,pc),a0	| 024C50
 	nop	| 024C54
 	cmpi.w	#0x8C,0xAE(a6)	| 024C56
 	bcs.w	loc_024C66	| 024C5C
-	lea.l	(dat_024C8E,pc),a0	| 024C60
+	lea.l	(Axeman_ReactVeryFar,pc),a0	| 024C60
 	nop	| 024C64
 loc_024C66:
 	move.b	(a0,d0.w),0xF9(a6)	| 024C66
 loc_024C6C:
-	bra.w	loc_0233C8	| 024C6C
-dat_024C70:
+	bra.w	Axeman_ChooseMove	| 024C6C
+| Axeman_ReactNear [I] move by player action, under $46 px (code read)
+Axeman_ReactNear:
 	dc.b	0x0F,0x0C,0x0E,0x0C,0x09,0x0D,0x04,0x0E,0x0E,0xFF
-dat_024C7A:
+| Axeman_ReactMid [I] move by player action, $46-$63 px (code read)
+Axeman_ReactMid:
 	dc.b	0x06,0x0A,0x02,0x0A,0x09,0x04,0x0E,0x0C,0x0C,0xFF
-dat_024C84:
+| Axeman_ReactFar [I] move by player action, $64-$8B px (code read)
+Axeman_ReactFar:
 	dc.b	0x04,0x0B,0x06,0x0B,0x07,0x08,0x09,0x05,0x05,0xFF
-dat_024C8E:
+| Axeman_ReactVeryFar [I] move by player action, $8C px or more (code read)
+Axeman_ReactVeryFar:
 	dc.b	0x02,0x02,0x02,0x02,0x04,0x04,0x04,0x02,0x02,0xFF
 | Obj_SwapPalettes_024C98 [I] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family
 Obj_SwapPalettes_024C98:
@@ -38190,6 +38252,8 @@ Obj_SwapPalettes_024C98:
 	ror.w	#0x8,d0	| 024C9C
 	move.w	d0,0x20(a6)	| 024C9E
 	rts	| 024CA2
+| Axeman_UnusedScreenColumnFlags [I] Dead code: same as Unused_ScreenColumnFlags; nothing reaches it (ROM searched)
+Axeman_UnusedScreenColumnFlags:
 	jsr	(Obj_ScreenColumn).w	| 024CA4
 	cmpi.w	#0x2,d1	| 024CA8
 	beq.w	loc_024CD0	| 024CAC
@@ -38585,6 +38649,8 @@ loc_0251CC:
 	tst.w	0x86(a6)	| 0251DE
 	beq.w	loc_02527C	| 0251E2
 	bra.w	loc_025206	| 0251E6
+| HorseSamurai_UnusedHitFlash [I] Dead code: flashing palette step of a hit; nothing reaches it (ROM searched)
+HorseSamurai_UnusedHitFlash:
 	move.w	0xB0(a6),d0	| 0251EA
 	andi.w	#0x1,d0	| 0251EE
 	bne.b	loc_0251F8	| 0251F2
@@ -42344,8 +42410,9 @@ Spearman_NextState:
 	jsr	(Obj_NextState).w	| 0288FA
 	movea.l	(a6),a0	| 0288FE
 	jmp	(a0)	| 028900
-loc_028902:
-	lea.l	(dat_028928,pc),a0	| 028902
+| Spearman_ChooseMove [C] loads a move script from Spearman_MoveScripts by +$F9 (18 moves), resets +$F9 to 8 (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_ChooseMove:
+	lea.l	(Spearman_MoveScripts,pc),a0	| 028902
 	nop	| 028906
 	moveq	#0x0,d0	| 028908
 	move.b	0xF9(a6),d0	| 02890A
@@ -42355,7 +42422,8 @@ loc_028902:
 	move.w	#0x0,0xF6(a6)	| 028918
 	move.b	#0x8,0xF9(a6)	| 02891E
 	jmp	(Spearman_NextState,pc)	| 028924
-dat_028928:
+| Spearman_MoveScripts [I] 18 Obj_NextState scripts, each a chain of move blocks ending in Spearman_PickByPlayer (code read)
+Spearman_MoveScripts:
 	dc.b	0x00,0x02,0x89,0x70,0x00,0x02,0x8A,0x14,0x00,0x02,0x8A,0x50,0x00,0x02,0x8A,0x80
 	dc.b	0x00,0x02,0x8A,0xAC,0x00,0x02,0x8A,0xD8,0x00,0x02,0x8B,0x04,0x00,0x02,0x8B,0x30
 	dc.b	0x00,0x02,0x89,0x70,0x00,0x02,0x8B,0x6C,0x00,0x02,0x89,0x70,0x00,0x02,0x8B,0x9C
@@ -42366,128 +42434,129 @@ dat_028928:
 	dc.l	loc_010002
 	dc.b	0x89,0x70
 	dc.l	Spearman_Start75
-	dc.l	loc_029F9A
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x89,0x9C
 	dc.l	Spearman_Start76
-	dc.l	loc_029F9A
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x89,0xC8
 	dc.l	Spearman_Start77
-	dc.l	loc_029F9A
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x89,0xF4
-	dc.l	loc_029DC0
-	dc.l	loc_029F9A
+	dc.l	Spearman_Wander
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x7D,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0x8A,0x20
-	dc.l	loc_0293AA
-	dc.l	loc_02973E
-	dc.l	loc_029F9A
+	dc.l	Spearman_Advance
+	dc.l	Spearman_Attack04
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x8A,0x60
-	dc.l	loc_02973E
-	dc.l	loc_029F9A
+	dc.l	Spearman_Attack04
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x8A,0x8C
-	dc.l	loc_029D8C
-	dc.l	loc_029F9A
+	dc.l	Spearman_Wait0C
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x8A,0xB8
-	dc.l	loc_0293AA
-	dc.l	loc_029F9A
+	dc.l	Spearman_Advance
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x8A,0xE4
-	dc.l	loc_029550
-	dc.l	loc_029F9A
+	dc.l	Spearman_Leap
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x8B,0x10
-	dc.l	loc_02961E
-	dc.l	loc_029F9A
+	dc.l	Spearman_BackStep
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x7D,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0x8B,0x3C
-	dc.l	loc_029706
-	dc.l	loc_02973E
-	dc.l	loc_029F9A
+	dc.l	Spearman_Attack02
+	dc.l	Spearman_Attack04
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x8B,0x7C
-	dc.l	loc_029440
-	dc.l	loc_029F9A
+	dc.l	Spearman_ToDepth
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x8B,0xA8
-	dc.l	loc_02977C
-	dc.l	loc_029F9A
+	dc.l	Spearman_Attack05
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x8B,0xD4
-	dc.l	loc_0296CE
-	dc.l	loc_029F9A
+	dc.l	Spearman_Attack01
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x8C,0x00
-	dc.l	loc_029D10
-	dc.l	loc_029F9A
+	dc.l	Spearman_Action17
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_017D00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x8C,0x2C
-	dc.l	loc_029D4E
-	dc.l	loc_029F9A
+	dc.l	Spearman_Action16
+	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020200
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x7D,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
 	dc.b	0x8C,0x58
-	dc.l	loc_029706
-	dc.l	loc_029550
-	dc.l	loc_029F9A
+	dc.l	Spearman_Attack02
+	dc.l	Spearman_Leap
+	dc.l	Spearman_PickByPlayer
 loc_028C98:
 	rts	| 028C98
-loc_028C9A:
+| Spearman_FrameEnd [C] frame end with collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_FrameEnd:
 	jsr	(Anim_SetAction).w	| 028C9A
 	jsr	(Obj_SetShrink).w	| 028C9E
 	jsr	(Anim_FrameOfAction).w	| 028CA2
@@ -42506,6 +42575,8 @@ loc_028CC4:
 	jsr	(Obj_UpdateScreenPos).w	| 028CD0
 	move.w	0x54(a6),0xA(a6)	| 028CD4
 	jmp	(DrawList_Add).w	| 028CDA
+| Spearman_UnusedFrameEnd [I] Dead code: frame end variant with collision; nothing reaches it (ROM searched)
+Spearman_UnusedFrameEnd:
 	jsr	(Anim_SetAction).w	| 028CDE
 	jsr	(Obj_SetShrink).w	| 028CE2
 	jsr	(Anim_FrameOfAction).w	| 028CE6
@@ -42514,12 +42585,16 @@ loc_028CC4:
 	jsr	(Collide_AddToListB).w	| 028CF2
 	jsr	(Collide_AddToListA).w	| 028CF6
 	jmp	(DrawList_Add).w	| 028CFA
+| Spearman_UnusedFrameNoCollide [I] Dead code: frame end variant without collision; nothing reaches it (ROM searched)
+Spearman_UnusedFrameNoCollide:
 	jsr	(Anim_SetAction).w	| 028CFE
 	jsr	(Obj_SetShrink).w	| 028D02
 	jsr	(Anim_FrameOfAction).w	| 028D06
 	move.l	a0,0x3C(a6)	| 028D0A
 	jsr	(Obj_UpdateScreenPos).w	| 028D0E
 	jmp	(DrawList_Add).w	| 028D12
+| Spearman_UnusedFrameNoShrink [I] Dead code: frame end variant without shrink; nothing reaches it (ROM searched)
+Spearman_UnusedFrameNoShrink:
 	jsr	(Anim_SetAction).w	| 028D16
 	jsr	(Anim_FrameOfAction).w	| 028D1A
 	move.l	a0,0x3C(a6)	| 028D1E
@@ -42791,6 +42866,8 @@ loc_02912C:
 	move.l	0xC(a6),(a6)	| 02913E
 	movea.l	(a6),a0	| 029142
 	jmp	(a0)	| 029144
+| Spearman_UnusedFlash [I] Dead code: palette swap flash for +$B0 frames; nothing reaches it (ROM searched)
+Spearman_UnusedFlash:
 	move.w	0x20(a6),0xB2(a6)	| 029146
 	move.l	#loc_029152,(a6)	| 02914C
 loc_029152:
@@ -42935,7 +43012,8 @@ loc_029396:
 	move.l	#Spearman_OnHit,0xEA(a6)	| 02939E
 	movea.l	(a6),a0	| 0293A6
 	jmp	(a0)	| 0293A8
-loc_0293AA:
+| Spearman_Advance [C] sub-action 3, walks at the target at 2 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_Advance:
 	move.w	#0x3,0x74(a6)	| 0293AA
 	jsr	(Obj_AimAtP1).w	| 0293B0
 	move.l	a4,0x90(a6)	| 0293B4
@@ -42948,7 +43026,9 @@ loc_0293AA:
 	jsr	(Obj_ClampYToCamera).w	| 0293D6
 	move.b	#0x0,0xF9(a6)	| 0293DA
 	move.l	0xC(a6),(a6)	| 0293E0
-	bra.w	loc_028C9A	| 0293E4
+	bra.w	Spearman_FrameEnd	| 0293E4
+| Spearman_UnusedWalkOff [I] Dead code: sub-action 3, walks away from player 1 at 2 px per frame; nothing reaches it (ROM searched)
+Spearman_UnusedWalkOff:
 	move.w	#0x3,0x74(a6)	| 0293E8
 	jsr	(Obj_AimAtP1).w	| 0293EE
 	move.l	a4,0x90(a6)	| 0293F2
@@ -42970,8 +43050,9 @@ loc_029410:
 loc_029432:
 	move.b	#0x0,0xF9(a6)	| 029432
 	move.l	0xC(a6),(a6)	| 029438
-	bra.w	loc_028C9A	| 02943C
-loc_029440:
+	bra.w	Spearman_FrameEnd	| 02943C
+| Spearman_ToDepth [C] sub-action 3, moves to the target's depth at 2 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_ToDepth:
 	move.w	#0x3,0x74(a6)	| 029440
 	jsr	(Obj_AimAtP1).w	| 029446
 	move.l	a4,0x90(a6)	| 02944A
@@ -42989,11 +43070,13 @@ loc_029474:
 	add.l	d0,0x54(a6)	| 029478
 	jsr	(Obj_ClampYToCamera).w	| 02947C
 	tst.w	d0	| 029480
-	beq.w	loc_028C9A	| 029482
+	beq.w	Spearman_FrameEnd	| 029482
 loc_029486:
 	move.b	#0x0,0xF9(a6)	| 029486
 	move.l	0xC(a6),(a6)	| 02948C
-	bra.w	loc_028C9A	| 029490
+	bra.w	Spearman_FrameEnd	| 029490
+| Spearman_UnusedWalkToCentre [I] Dead code: sub-action 3, walks toward the screen centre at 2 px per frame; nothing reaches it (ROM searched)
+Spearman_UnusedWalkToCentre:
 	move.w	#0x3,0x74(a6)	| 029494
 	move.l	#0x20000,0x5C(a6)	| 02949A
 	jsr	(Obj_UpdateScreenPos).w	| 0294A2
@@ -43014,10 +43097,10 @@ loc_0294C6:
 	move.l	0x5C(a6),d0	| 0294E2
 	add.l	d0,0x50(a6)	| 0294E6
 	subq.w	#0x1,0xB0(a6)	| 0294EA
-	bpl.w	loc_028C9A	| 0294EE
+	bpl.w	Spearman_FrameEnd	| 0294EE
 	neg.l	0x5C(a6)	| 0294F2
 	move.w	#0x10,0xB0(a6)	| 0294F6
-	bra.w	loc_028C9A	| 0294FC
+	bra.w	Spearman_FrameEnd	| 0294FC
 loc_029500:
 	move.b	#0x0,0xF9(a6)	| 029500
 	jsr	(Obj_AimAtP1).w	| 029506
@@ -43037,14 +43120,15 @@ loc_029538:
 	bne.w	loc_02954C	| 029542
 	move.b	#0x4,0xF9(a6)	| 029546
 loc_02954C:
-	bra.w	loc_028902	| 02954C
-loc_029550:
+	bra.w	Spearman_ChooseMove	| 02954C
+| Spearman_Leap [C] sub-action 6 then 7: leaps at the target at 4 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_Leap:
 	move.w	#0x6,0x74(a6)	| 029550
 	andi.b	#0x7F,0x79(a6)	| 029556
 	move.l	#loc_029562,(a6)	| 02955C
 loc_029562:
 	tst.b	0x79(a6)	| 029562
-	bpl.w	loc_028C9A	| 029566
+	bpl.w	Spearman_FrameEnd	| 029566
 	move.w	#0x7,0x74(a6)	| 02956A
 	move.l	#0x80000,0x64(a6)	| 029570
 	move.l	#loc_008000,0x6A(a6)	| 029578
@@ -43064,23 +43148,23 @@ loc_0295AC:
 	add.l	d0,0x24(a6)	| 0295B6
 	move.l	0x6A(a6),d0	| 0295BA
 	sub.l	d0,0x64(a6)	| 0295BE
-	bpl.w	loc_028C9A	| 0295C2
+	bpl.w	Spearman_FrameEnd	| 0295C2
 	move.w	#0x8,0x74(a6)	| 0295C6
 	move.l	#loc_0295D2,(a6)	| 0295CC
 loc_0295D2:
 	jsr	(sub_029608,pc)	| 0295D2
 	nop	| 0295D6
 	jsr	(Obj_ApplyGravity).w	| 0295D8
-	bne.w	loc_028C9A	| 0295DC
+	bne.w	Spearman_FrameEnd	| 0295DC
 	move.w	#0x9,0x74(a6)	| 0295E0
 	andi.b	#0x7F,0x79(a6)	| 0295E6
 	move.l	#loc_0295F2,(a6)	| 0295EC
 loc_0295F2:
 	tst.b	0x79(a6)	| 0295F2
-	bpl.w	loc_028C9A	| 0295F6
+	bpl.w	Spearman_FrameEnd	| 0295F6
 	move.b	#0x0,0xF9(a6)	| 0295FA
 	move.l	0xC(a6),(a6)	| 029600
-	bra.w	loc_028C9A	| 029604
+	bra.w	Spearman_FrameEnd	| 029604
 sub_029608:
 	move.l	0x5C(a6),d0	| 029608
 	move.l	0x60(a6),d1	| 02960C
@@ -43088,7 +43172,8 @@ sub_029608:
 	add.l	d1,0x54(a6)	| 029614
 	jsr	(Obj_ClampYToCamera).w	| 029618
 	rts	| 02961C
-loc_02961E:
+| Spearman_BackStep [C] sub-action 6, moves back at 4 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_BackStep:
 	andi.b	#0x7F,0x79(a6)	| 02961E
 	move.w	#0x6,0x74(a6)	| 029624
 	jsr	(Obj_AimAtP1).w	| 02962A
@@ -43111,7 +43196,7 @@ loc_02966C:
 	move.l	#loc_029672,(a6)	| 02966C
 loc_029672:
 	tst.b	0x79(a6)	| 029672
-	bpl.w	loc_028C9A	| 029676
+	bpl.w	Spearman_FrameEnd	| 029676
 	move.w	#0xA,0x74(a6)	| 02967A
 	move.l	#loc_008000,0x6A(a6)	| 029680
 	move.l	#0x80000,0x64(a6)	| 029688
@@ -43120,17 +43205,18 @@ loc_029696:
 	move.l	0x5C(a6),d0	| 029696
 	add.l	d0,0x50(a6)	| 02969A
 	jsr	(Obj_ApplyGravity).w	| 02969E
-	bne.w	loc_028C9A	| 0296A2
+	bne.w	Spearman_FrameEnd	| 0296A2
 	andi.b	#0x7F,0x79(a6)	| 0296A6
 	move.w	#0xB,0x74(a6)	| 0296AC
 	move.l	#loc_0296B8,(a6)	| 0296B2
 loc_0296B8:
 	tst.b	0x79(a6)	| 0296B8
-	bpl.w	loc_028C9A	| 0296BC
+	bpl.w	Spearman_FrameEnd	| 0296BC
 	move.b	#0x0,0xF9(a6)	| 0296C0
 	move.l	0xC(a6),(a6)	| 0296C6
-	bra.w	loc_028C9A	| 0296CA
-loc_0296CE:
+	bra.w	Spearman_FrameEnd	| 0296CA
+| Spearman_Attack01 [I] sub-action 1 facing the target (code read)
+Spearman_Attack01:
 	clr.b	0x71(a6)	| 0296CE
 	move.w	#0x1,0x74(a6)	| 0296D2
 	andi.b	#0x7F,0x79(a6)	| 0296D8
@@ -43140,11 +43226,12 @@ loc_0296CE:
 	move.l	#loc_0296F0,(a6)	| 0296EA
 loc_0296F0:
 	tst.b	0x79(a6)	| 0296F0
-	bpl.w	loc_028C9A	| 0296F4
+	bpl.w	Spearman_FrameEnd	| 0296F4
 	move.b	#0x0,0xF9(a6)	| 0296F8
 	move.l	0xC(a6),(a6)	| 0296FE
-	bra.w	loc_028C9A	| 029702
-loc_029706:
+	bra.w	Spearman_FrameEnd	| 029702
+| Spearman_Attack02 [I] sub-action 2 (attack) facing the target (code read)
+Spearman_Attack02:
 	clr.b	0x71(a6)	| 029706
 	move.w	#0x2,0x74(a6)	| 02970A
 	andi.b	#0x7F,0x79(a6)	| 029710
@@ -43154,11 +43241,12 @@ loc_029706:
 	move.l	#loc_029728,(a6)	| 029722
 loc_029728:
 	tst.b	0x79(a6)	| 029728
-	bpl.w	loc_028C9A	| 02972C
+	bpl.w	Spearman_FrameEnd	| 02972C
 	move.b	#0x0,0xF9(a6)	| 029730
 	move.l	0xC(a6),(a6)	| 029736
-	bra.w	loc_028C9A	| 02973A
-loc_02973E:
+	bra.w	Spearman_FrameEnd	| 02973A
+| Spearman_Attack04 [C] sub-action 4 (attack) facing the target (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_Attack04:
 	move.b	#0x1,0xF1(a6)	| 02973E
 	clr.b	0x71(a6)	| 029744
 	move.w	#0x4,0x74(a6)	| 029748
@@ -43169,11 +43257,12 @@ loc_02973E:
 	move.l	#loc_029766,(a6)	| 029760
 loc_029766:
 	tst.b	0x79(a6)	| 029766
-	bpl.w	loc_028C9A	| 02976A
+	bpl.w	Spearman_FrameEnd	| 02976A
 	move.b	#0x0,0xF9(a6)	| 02976E
 	move.l	0xC(a6),(a6)	| 029774
-	bra.w	loc_028C9A	| 029778
-loc_02977C:
+	bra.w	Spearman_FrameEnd	| 029778
+| Spearman_Attack05 [C] sub-action 5 (attack) facing the target (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_Attack05:
 	move.b	#0x1,0xF1(a6)	| 02977C
 	clr.b	0x71(a6)	| 029782
 	move.w	#0x5,0x74(a6)	| 029786
@@ -43184,10 +43273,12 @@ loc_02977C:
 	move.l	#loc_0297A4,(a6)	| 02979E
 loc_0297A4:
 	tst.b	0x79(a6)	| 0297A4
-	bpl.w	loc_028C9A	| 0297A8
+	bpl.w	Spearman_FrameEnd	| 0297A8
 	move.b	#0x0,0xF9(a6)	| 0297AC
 	move.l	0xC(a6),(a6)	| 0297B2
-	bra.w	loc_028C9A	| 0297B6
+	bra.w	Spearman_FrameEnd	| 0297B6
+| Spearman_UnusedAction12 [I] Dead code: sub-action $12 facing player 1; nothing reaches it (ROM searched)
+Spearman_UnusedAction12:
 	move.w	#0x12,0x74(a6)	| 0297BA
 	jsr	(Obj_AimAtP1).w	| 0297C0
 	move.l	a4,0x90(a6)	| 0297C4
@@ -43212,7 +43303,7 @@ loc_029808:
 loc_029810:
 	move.b	#0x0,0xF9(a6)	| 029810
 	move.l	0xC(a6),(a6)	| 029816
-	bra.w	loc_028C9A	| 02981A
+	bra.w	Spearman_FrameEnd	| 02981A
 | Spearman_Start75 [I] first state of entry 75 (code read)
 Spearman_Start75:
 	jsr	(Obj_IsCurrentWave).w	| 02981E
@@ -43291,6 +43382,8 @@ loc_029956:
 	bcc.w	loc_028CC0	| 02995A
 	clr.b	0x69(a6)	| 02995E
 	jmp	(Task_Kill).w	| 029962
+| Spearman_UnusedRandom12 [I] Dead code: sub-action $12 then a random step; nothing reaches it (ROM searched)
+Spearman_UnusedRandom12:
 	move.w	#0x12,0x74(a6)	| 029966
 	moveq	#0x0,d0	| 02996C
 	jsr	(Rand_Byte).w	| 02996E
@@ -43516,7 +43609,8 @@ loc_029D02:
 	btst.b	#0x5,0xB7(a6)	| 029D02
 	beq.w	loc_028CC0	| 029D08
 	jmp	(Task_Kill).w	| 029D0C
-loc_029D10:
+| Spearman_Action17 [I] sub-action $17 facing the target (code read)
+Spearman_Action17:
 	move.b	#0x1,0xF1(a6)	| 029D10
 	clr.b	0x71(a6)	| 029D16
 	move.w	#0x17,0x74(a6)	| 029D1A
@@ -43527,11 +43621,12 @@ loc_029D10:
 	move.l	#loc_029D38,(a6)	| 029D32
 loc_029D38:
 	tst.b	0x79(a6)	| 029D38
-	bpl.w	loc_028C9A	| 029D3C
+	bpl.w	Spearman_FrameEnd	| 029D3C
 	move.b	#0x0,0xF9(a6)	| 029D40
 	move.l	0xC(a6),(a6)	| 029D46
-	bra.w	loc_028C9A	| 029D4A
-loc_029D4E:
+	bra.w	Spearman_FrameEnd	| 029D4A
+| Spearman_Action16 [I] sub-action $16 facing the target (code read)
+Spearman_Action16:
 	move.b	#0x1,0xF1(a6)	| 029D4E
 	clr.b	0x71(a6)	| 029D54
 	move.w	#0x16,0x74(a6)	| 029D58
@@ -43542,11 +43637,12 @@ loc_029D4E:
 	move.l	#loc_029D76,(a6)	| 029D70
 loc_029D76:
 	tst.b	0x79(a6)	| 029D76
-	bpl.w	loc_028C9A	| 029D7A
+	bpl.w	Spearman_FrameEnd	| 029D7A
 	move.b	#0x0,0xF9(a6)	| 029D7E
 	move.l	0xC(a6),(a6)	| 029D84
-	bra.w	loc_028C9A	| 029D88
-loc_029D8C:
+	bra.w	Spearman_FrameEnd	| 029D88
+| Spearman_Wait0C [C] sub-action $0C for 60 frames (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_Wait0C:
 	move.w	#0xC,0x74(a6)	| 029D8C
 	move.w	#0x3C,0xB0(a6)	| 029D92
 	move.l	#loc_029D9E,(a6)	| 029D98
@@ -43555,11 +43651,12 @@ loc_029D9E:
 	move.l	a4,0x90(a6)	| 029DA2
 	jsr	(Obj_FaceTarget).w	| 029DA6
 	subq.w	#0x1,0xB0(a6)	| 029DAA
-	bpl.w	loc_028C9A	| 029DAE
+	bpl.w	Spearman_FrameEnd	| 029DAE
 	move.b	#0x0,0xF9(a6)	| 029DB2
 	move.l	0xC(a6),(a6)	| 029DB8
-	bra.w	loc_028C9A	| 029DBC
-loc_029DC0:
+	bra.w	Spearman_FrameEnd	| 029DBC
+| Spearman_Wander [C] random sub-action, walks toward a point near the target (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_Wander:
 	move.w	#0x40,0xB2(a6)	| 029DC0
 	moveq	#0x0,d0	| 029DC6
 	jsr	(Rand_Byte).w	| 029DC8
@@ -43592,10 +43689,10 @@ loc_029DDE:
 	add.l	d0,0x50(a6)	| 029E34
 	jsr	(Obj_TargetInDepth).w	| 029E38
 	tst.w	d0	| 029E3C
-	bmi.w	loc_028C9A	| 029E3E
+	bmi.w	Spearman_FrameEnd	| 029E3E
 	move.b	#0x0,0xF9(a6)	| 029E42
 	move.l	0xC(a6),(a6)	| 029E48
-	bra.w	loc_028C9A	| 029E4C
+	bra.w	Spearman_FrameEnd	| 029E4C
 dat_029E50:
 	dc.l	loc_030014
 	dc.b	0x00,0x13
@@ -43626,10 +43723,10 @@ loc_029E98:
 	move.w	#0xE0,d2	| 029EAC
 	jsr	(Range_Above).l	| 029EB0
 	tst.w	d0	| 029EB6
-	bne.w	loc_028C9A	| 029EB8
+	bne.w	Spearman_FrameEnd	| 029EB8
 	move.b	#0x0,0xF9(a6)	| 029EBC
 	move.l	0xC(a6),(a6)	| 029EC2
-	bra.w	loc_028C9A	| 029EC6
+	bra.w	Spearman_FrameEnd	| 029EC6
 | Spearman_Start77 [I] first state of entry 77 (code read)
 Spearman_Start77:
 	jsr	(Obj_IsCurrentWave).w	| 029ECA
@@ -43651,7 +43748,7 @@ loc_029F0C:
 	move.l	#loc_029F12,(a6)	| 029F0C
 loc_029F12:
 	tst.b	0x79(a6)	| 029F12
-	bpl.w	loc_028C9A	| 029F16
+	bpl.w	Spearman_FrameEnd	| 029F16
 	move.w	#0x7,0x74(a6)	| 029F1A
 	move.l	#loc_008000,0x6A(a6)	| 029F20
 	move.l	#0xC0000,0x64(a6)	| 029F28
@@ -43663,30 +43760,31 @@ loc_029F36:
 	add.l	d0,0x24(a6)	| 029F42
 	move.l	0x6A(a6),d0	| 029F46
 	sub.l	d0,0x64(a6)	| 029F4A
-	bpl.w	loc_028C9A	| 029F4E
+	bpl.w	Spearman_FrameEnd	| 029F4E
 	move.w	#0x8,0x74(a6)	| 029F52
 	move.l	#loc_029F62,(a6)	| 029F58
-	bra.w	loc_028C9A	| 029F5E
+	bra.w	Spearman_FrameEnd	| 029F5E
 loc_029F62:
 	move.l	0x5C(a6),d0	| 029F62
 	add.l	d0,0x50(a6)	| 029F66
 	jsr	(Obj_ApplyGravity).w	| 029F6A
-	bne.w	loc_028C9A	| 029F6E
+	bne.w	Spearman_FrameEnd	| 029F6E
 	move.w	#0x9,0x74(a6)	| 029F72
 	andi.b	#0x7F,0x79(a6)	| 029F78
 	move.l	#loc_029F84,(a6)	| 029F7E
 loc_029F84:
 	tst.b	0x79(a6)	| 029F84
-	bpl.w	loc_028C9A	| 029F88
+	bpl.w	Spearman_FrameEnd	| 029F88
 	move.b	#0x0,0xF9(a6)	| 029F8C
 	move.l	0xC(a6),(a6)	| 029F92
-	bra.w	loc_028C9A	| 029F96
-loc_029F9A:
+	bra.w	Spearman_FrameEnd	| 029F96
+| Spearman_PickByPlayer [C] 2 players on both sides: Spearman_PickBothSides; else jumps through Spearman_ReactTable by the player's action +$F0 (Obj_TargetFormInfo d4) (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_PickByPlayer:
 	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 029F9A
 	bne.w	loc_029FB0	| 029FA0
 	jsr	(Obj_PlayersOnBothSides).l	| 029FA4
 	tst.w	d0	| 029FAA
-	bne.w	loc_02A004	| 029FAC
+	bne.w	Spearman_PickBothSides	| 029FAC
 loc_029FB0:
 	jsr	(Obj_AimAtP1).w	| 029FB0
 	move.l	a4,0x90(a6)	| 029FB4
@@ -43698,52 +43796,56 @@ loc_029FB0:
 	moveq	#0x0,d0	| 029FCA
 	move.b	d4,d0	| 029FCC
 	addq.b	#0x1,d0	| 029FCE
-	lea.l	(dat_029FE0,pc),a0	| 029FD0
+	lea.l	(Spearman_ReactTable,pc),a0	| 029FD0
 	nop	| 029FD4
 	add.w	d0,d0	| 029FD6
 	add.w	d0,d0	| 029FD8
 	movea.l	(a0,d0.w),a0	| 029FDA
 	jmp	(a0)	| 029FDE
-dat_029FE0:
-	dc.l	loc_02A030
-	dc.l	loc_02A060
-	dc.l	loc_02A060
-	dc.l	loc_02A030
-	dc.l	loc_02A0A6
-	dc.l	loc_02A0BC
-	dc.l	loc_02A0D2
-	dc.l	loc_02A060
-	dc.l	loc_02A060
-loc_02A004:
-	jsr	(sub_02A14A,pc)	| 02A004
+| Spearman_ReactTable [I] 9 routine pointers by player action -1..7 (code read)
+Spearman_ReactTable:
+	dc.l	Spearman_ReactA
+	dc.l	Spearman_ReactB
+	dc.l	Spearman_ReactB
+	dc.l	Spearman_ReactA
+	dc.l	Spearman_ReactC
+	dc.l	Spearman_ReactD
+	dc.l	Spearman_ReactE
+	dc.l	Spearman_ReactB
+	dc.l	Spearman_ReactB
+| Spearman_PickBothSides [C] both players on either side: move from dat_02A126 by distance band (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_PickBothSides:
+	jsr	(Spearman_DistanceBand,pc)	| 02A004
 	nop	| 02A008
 	lea.l	(dat_02A126,pc),a0	| 02A00A
 	nop	| 02A00E
 	move.b	(a0,d0.w),0xF9(a6)	| 02A010
-	bra.w	loc_028902	| 02A016
+	bra.w	Spearman_ChooseMove	| 02A016
 loc_02A01A:
-	jsr	(sub_02A14A,pc)	| 02A01A
+	jsr	(Spearman_DistanceBand,pc)	| 02A01A
 	nop	| 02A01E
 	lea.l	(dat_02A12A,pc),a0	| 02A020
 	nop	| 02A024
 	move.b	(a0,d0.w),0xF9(a6)	| 02A026
-	bra.w	loc_028902	| 02A02C
-loc_02A030:
-	jsr	(sub_02A14A,pc)	| 02A030
+	bra.w	Spearman_ChooseMove	| 02A02C
+| Spearman_ReactA [C] move by distance band, sometimes random (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_ReactA:
+	jsr	(Spearman_DistanceBand,pc)	| 02A030
 	nop	| 02A034
 	lea.l	(dat_02A142,pc),a0	| 02A036
 	nop	| 02A03A
 	move.b	(a0,d0.w),0xF9(a6)	| 02A03C
-	bpl.w	loc_028902	| 02A042
+	bpl.w	Spearman_ChooseMove	| 02A042
 	moveq	#0x0,d0	| 02A046
 	jsr	(Rand_Byte).w	| 02A048
 	andi.b	#0x3,d0	| 02A04C
 	lea.l	(dat_02A146,pc),a0	| 02A050
 	nop	| 02A054
 	move.b	(a0,d0.w),0xF9(a6)	| 02A056
-	bra.w	loc_028902	| 02A05C
-loc_02A060:
-	jsr	(sub_02A14A,pc)	| 02A060
+	bra.w	Spearman_ChooseMove	| 02A05C
+| Spearman_ReactB [C] move by distance band and a random roll (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_ReactB:
+	jsr	(Spearman_DistanceBand,pc)	| 02A060
 	nop	| 02A064
 	move.w	d0,d1	| 02A066
 	lea.l	(dat_02A114,pc),a1	| 02A068
@@ -43756,36 +43858,39 @@ loc_02A060:
 	nop	| 02A080
 loc_02A082:
 	move.b	(a1,d1.w),0xF9(a6)	| 02A082
-	bpl.w	loc_028902	| 02A088
+	bpl.w	Spearman_ChooseMove	| 02A088
 	moveq	#0x0,d0	| 02A08C
 	jsr	(Rand_Byte).w	| 02A08E
 	andi.b	#0x1,d0	| 02A092
 	lea.l	(dat_02A11C,pc),a0	| 02A096
 	nop	| 02A09A
 	move.b	(a0,d0.w),0xF9(a6)	| 02A09C
-	bra.w	loc_028902	| 02A0A2
-loc_02A0A6:
-	jsr	(sub_02A14A,pc)	| 02A0A6
+	bra.w	Spearman_ChooseMove	| 02A0A2
+| Spearman_ReactC [C] move by distance band (dat_02A122) (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_ReactC:
+	jsr	(Spearman_DistanceBand,pc)	| 02A0A6
 	nop	| 02A0AA
 	lea.l	(dat_02A122,pc),a0	| 02A0AC
 	nop	| 02A0B0
 	move.b	(a0,d0.w),0xF9(a6)	| 02A0B2
-	bra.w	loc_028902	| 02A0B8
-loc_02A0BC:
-	jsr	(sub_02A14A,pc)	| 02A0BC
+	bra.w	Spearman_ChooseMove	| 02A0B8
+| Spearman_ReactD [I] move by distance band (dat_02A11E) (code read)
+Spearman_ReactD:
+	jsr	(Spearman_DistanceBand,pc)	| 02A0BC
 	nop	| 02A0C0
 	lea.l	(dat_02A11E,pc),a0	| 02A0C2
 	nop	| 02A0C6
 	move.b	(a0,d0.w),0xF9(a6)	| 02A0C8
-	bra.w	loc_028902	| 02A0CE
-loc_02A0D2:
-	jsr	(sub_02A14A,pc)	| 02A0D2
+	bra.w	Spearman_ChooseMove	| 02A0CE
+| Spearman_ReactE [I] move by distance band, random (code read)
+Spearman_ReactE:
+	jsr	(Spearman_DistanceBand,pc)	| 02A0D2
 	nop	| 02A0D6
 	move.w	d0,d1	| 02A0D8
 	lea.l	(dat_02A132,pc),a1	| 02A0DA
 	nop	| 02A0DE
 	move.b	(a1,d1.w),0xF9(a6)	| 02A0E0
-	bpl.w	loc_028902	| 02A0E6
+	bpl.w	Spearman_ChooseMove	| 02A0E6
 	lea.l	(dat_02A136,pc),a1	| 02A0EA
 	nop	| 02A0EE
 	cmpi.b	#0xFF,0xF9(a6)	| 02A0F0
@@ -43797,7 +43902,7 @@ loc_02A100:
 	jsr	(Rand_Byte).w	| 02A102
 	andi.b	#0x1,d0	| 02A106
 	move.b	(a1,d0.w),0xF9(a6)	| 02A10A
-	bra.w	loc_028902	| 02A110
+	bra.w	Spearman_ChooseMove	| 02A110
 dat_02A114:
 	dc.b	0x06,0x02,0x03,0x04
 dat_02A118:
@@ -43822,7 +43927,8 @@ dat_02A142:
 	dc.b	0x05,0x07,0xFF,0xFF
 dat_02A146:
 	dc.b	0x03,0x0C,0x03,0x0C
-sub_02A14A:
+| Spearman_DistanceBand [C] distance band 0-3 (over $8C, $64, ...) (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+Spearman_DistanceBand:
 	jsr	(Obj_AimAtP1).w	| 02A14A
 	move.l	a4,0x90(a6)	| 02A14E
 	jsr	(Obj_FaceTarget).w	| 02A152
@@ -43844,6 +43950,8 @@ Obj_SwapPalettes_02A17E:
 	ror.w	#0x8,d0	| 02A182
 	move.w	d0,0x20(a6)	| 02A184
 	rts	| 02A188
+| Spearman_UnusedScreenColumnFlags [I] Dead code: same as Unused_ScreenColumnFlags; nothing reaches it (ROM searched)
+Spearman_UnusedScreenColumnFlags:
 	jsr	(Obj_ScreenColumn).w	| 02A18A
 	cmpi.w	#0x2,d1	| 02A18E
 	beq.w	loc_02A1B6	| 02A192

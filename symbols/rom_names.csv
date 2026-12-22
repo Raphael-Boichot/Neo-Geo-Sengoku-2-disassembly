@@ -1034,3 +1034,86 @@ addr,name,tag,note
 021024,ArmourWarrior_UnusedRushA,I,"Dead code: sub-action 5, rushes at the target at 2.77 px per frame, passes it and turns back; nothing reaches it (ROM searched)"
 0210DE,ArmourWarrior_UnusedRushB,I,"Dead code: same as ArmourWarrior_UnusedRushA with sub-action 4; nothing reaches it (ROM searched)"
 0211B0,ArmourWarrior_WaitWave58,C,"entry 58: waits for its wave (ran in MAME forced spawns 2026-12-22)"
+021B62,Giant_FrameEnd,C,frame end with collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+021B88,Giant_FrameNoCollide,C,frame end without collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+021BA6,Giant_UnusedFrameEnd,I,Dead code: frame end variant with collision; nothing reaches it (ROM searched)
+0228BA,Giant_UnusedAction3,I,"Dead code: sub-action 3 once, then back to its frame end; nothing reaches it (ROM searched)"
+02320C,Giant_UnusedScreenColumnFlags,I,Dead code: same as Unused_ScreenColumnFlags; nothing reaches it (ROM searched)
+021874,Giant_ChooseMove,C,"loads a move script from +$F9, like Soldier_ChooseMove (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+022DD4,Giant_PickByPlayer,C,"reads the target player's action +$F0 (Obj_TargetFormInfo d4) and its distance (sub_022FF0), then jumps through Giant_ReactTable (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+022E18,Giant_ReactTable,I,"6 routine pointers by distance band from sub_022FF0, each picking a move (+$F9) from small tables, some by the player's action (code read)"
+022E30,Giant_OffScreenMove,I,off the play range: move $0C (code read)
+022E3A,Giant_React0,C,Giant_ReactTable entry 0: random move from dat_022E54 (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+022E58,Giant_React1,C,Giant_ReactTable entry 1: move by the player's action (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+022EB6,Giant_React2,C,Giant_ReactTable entry 2: move by the player's action (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+022F16,Giant_React3,C,Giant_ReactTable entry 3: random move (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+022F54,Giant_React4,C,Giant_ReactTable entry 4: random move (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+022F90,Giant_React5,C,Giant_ReactTable entry 5: move by the player's action (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+022FF0,Giant_DistanceBand,C,"distance band 0-5 to the target, from depth and horizontal distance (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+023822,Axeman_FrameEnd,C,frame end with collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+023848,Axeman_FrameNoCollide,C,frame end without collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+023866,Axeman_UnusedFrameEnd,I,Dead code: frame end variant with collision; nothing reaches it (ROM searched)
+023886,Axeman_UnusedFrameNoCollide,I,Dead code: frame end variant without collision; nothing reaches it (ROM searched)
+023ACE,Axeman_UnusedHitLeap,I,"Dead code: sub-action $12, faces player 1 and is thrown back at 3 px per frame; nothing reaches it (ROM searched)"
+023E32,Axeman_UnusedHitSlide,I,"Dead code: sub-action $14, slides away at 3 px per frame; nothing reaches it (ROM searched)"
+024024,Axeman_UnusedLand,I,Dead code: lands from a height (+$24) under gravity; nothing reaches it (ROM searched)
+0242C0,Axeman_UnusedFaceP1,I,"Dead code: sub-action 0, faces player 1, then its next state; nothing reaches it (ROM searched)"
+024688,Axeman_UnusedNextA,I,Dead code: clears +$F9 and goes to its next state; nothing reaches it (ROM searched)
+024696,Axeman_UnusedNextB,I,Dead code: same as Axeman_UnusedNextA; nothing reaches it (ROM searched)
+024810,Axeman_UnusedAction4,I,Dead code: sub-action 4 once; nothing reaches it (ROM searched)
+0248A2,Axeman_UnusedWalkOff,I,Dead code: walks off at 2 px per frame facing player 1; nothing reaches it (ROM searched)
+02497C,Axeman_UnusedNextC,I,Dead code: same as Axeman_UnusedNextA; nothing reaches it (ROM searched)
+024CA4,Axeman_UnusedScreenColumnFlags,I,Dead code: same as Unused_ScreenColumnFlags; nothing reaches it (ROM searched)
+0233C8,Axeman_ChooseMove,C,"loads a move script from Axeman_MoveScripts by +$F9 (16 moves), resets +$F9 to 8 (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+0233EE,Axeman_MoveScripts,I,"16 Obj_NextState scripts, each a chain of the move blocks below ending in Axeman_PickByPlayer (code read)"
+024C0A,Axeman_PickByPlayer,C,"picks the next move (+$F9) from the player's action +$F0 (Obj_TargetFormInfo d4) and the distance (<$46, <$64, <$8C, farther) through Axeman_ReactNear/Mid/Far/VeryFar (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+024C70,Axeman_ReactNear,I,"move by player action, under $46 px (code read)"
+024C7A,Axeman_ReactMid,I,"move by player action, $46-$63 px (code read)"
+024C84,Axeman_ReactFar,I,"move by player action, $64-$8B px (code read)"
+024C8E,Axeman_ReactVeryFar,I,"move by player action, $8C px or more (code read)"
+0249F6,Axeman_Wander,C,"random sub-action, walks slowly (1 px per frame) toward a point near the target (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+0242E0,Axeman_ToDepth,C,"sub-action 1, moves to the target's depth (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+0246A4,Axeman_Wait0A,I,sub-action $0A for 60 frames (code read)
+024448,Axeman_Leap,C,sub-action 4 then 5: leaps at the target at 2 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+02470C,Axeman_Wait0C,I,sub-action $0C for 30 frames with a sound (code read)
+024392,Axeman_Attack02,C,within $64 px: sub-action 2 (attack) (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+0243F0,Axeman_Attack03,C,within $64 px: sub-action 3 (attack) (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+0246D8,Axeman_Wait0B,C,"sub-action $0B for 60 frames, then Axeman_Wait0C (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+024340,Axeman_BackStep,I,"sub-action 1, steps back at 2 px per frame for 16 frames (code read)"
+024A8C,Axeman_ToCentre,C,"moves toward the screen centre, then sub-action 4 (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+0245A8,Axeman_LeapBack,C,"sub-action 4, leaps back at 3 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+0240C2,Axeman_Action18Spawn,C,sub-action $18 and spawns a task at its position (after a hit) (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+0251EA,HorseSamurai_UnusedHitFlash,I,Dead code: flashing palette step of a hit; nothing reaches it (ROM searched)
+028C9A,Spearman_FrameEnd,C,frame end with collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+028CDE,Spearman_UnusedFrameEnd,I,Dead code: frame end variant with collision; nothing reaches it (ROM searched)
+028CFE,Spearman_UnusedFrameNoCollide,I,Dead code: frame end variant without collision; nothing reaches it (ROM searched)
+028D16,Spearman_UnusedFrameNoShrink,I,Dead code: frame end variant without shrink; nothing reaches it (ROM searched)
+029146,Spearman_UnusedFlash,I,Dead code: palette swap flash for +$B0 frames; nothing reaches it (ROM searched)
+0293E8,Spearman_UnusedWalkOff,I,"Dead code: sub-action 3, walks away from player 1 at 2 px per frame; nothing reaches it (ROM searched)"
+029494,Spearman_UnusedWalkToCentre,I,"Dead code: sub-action 3, walks toward the screen centre at 2 px per frame; nothing reaches it (ROM searched)"
+0297BA,Spearman_UnusedAction12,I,Dead code: sub-action $12 facing player 1; nothing reaches it (ROM searched)
+029966,Spearman_UnusedRandom12,I,Dead code: sub-action $12 then a random step; nothing reaches it (ROM searched)
+02A18A,Spearman_UnusedScreenColumnFlags,I,Dead code: same as Unused_ScreenColumnFlags; nothing reaches it (ROM searched)
+028902,Spearman_ChooseMove,C,"loads a move script from Spearman_MoveScripts by +$F9 (18 moves), resets +$F9 to 8 (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+028928,Spearman_MoveScripts,I,"18 Obj_NextState scripts, each a chain of move blocks ending in Spearman_PickByPlayer (code read)"
+029F9A,Spearman_PickByPlayer,C,2 players on both sides: Spearman_PickBothSides; else jumps through Spearman_ReactTable by the player's action +$F0 (Obj_TargetFormInfo d4) (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+029FE0,Spearman_ReactTable,I,9 routine pointers by player action -1..7 (code read)
+02A004,Spearman_PickBothSides,C,both players on either side: move from dat_02A126 by distance band (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+02A14A,Spearman_DistanceBand,C,"distance band 0-3 (over $8C, $64, ...) (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+02A030,Spearman_ReactA,C,"move by distance band, sometimes random (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+02A060,Spearman_ReactB,C,move by distance band and a random roll (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+02A0A6,Spearman_ReactC,C,move by distance band (dat_02A122) (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+02A0BC,Spearman_ReactD,I,move by distance band (dat_02A11E) (code read)
+02A0D2,Spearman_ReactE,I,"move by distance band, random (code read)"
+029DC0,Spearman_Wander,C,"random sub-action, walks toward a point near the target (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+0293AA,Spearman_Advance,C,"sub-action 3, walks at the target at 2 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+02973E,Spearman_Attack04,C,sub-action 4 (attack) facing the target (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+029D8C,Spearman_Wait0C,C,sub-action $0C for 60 frames (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+029550,Spearman_Leap,C,sub-action 6 then 7: leaps at the target at 4 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+02961E,Spearman_BackStep,C,"sub-action 6, moves back at 4 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+029706,Spearman_Attack02,I,sub-action 2 (attack) facing the target (code read)
+029440,Spearman_ToDepth,C,"sub-action 3, moves to the target's depth at 2 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
+02977C,Spearman_Attack05,C,sub-action 5 (attack) facing the target (ran in MAME: forced spawns 2026-12-22 or coverage runs)
+0296CE,Spearman_Attack01,I,sub-action 1 facing the target (code read)
+029D10,Spearman_Action17,I,sub-action $17 facing the target (code read)
+029D4E,Spearman_Action16,I,sub-action $16 facing the target (code read)
