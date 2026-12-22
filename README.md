@@ -19,12 +19,42 @@ This ends my human contribution, everything else is machine generated.
 
 ## Summary
 The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo Geo CD release, then
-an optional MVS to NGCD conversion guide. [SKILL.md](SKILL.md) is the working method (levels L0-L6,
-toolchain, pitfalls), adapted from the SP-S2 BIOS disassembly, the Sengoku 2 Red Blood hack and the
-Game Boy Camera disassembly.
+an optional MVS to NGCD conversion guide. The working notes are in [SKILL.md](SKILL.md) (levels L0-L6,
+toolchain, pitfalls, adapted from the SP-S2 BIOS disassembly, the Sengoku 2 Red Blood hack and the
+Game Boy Camera disassembly), the practical guide (install, dumps, commands, MAME harness, traps) in
+[HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md), what the dumps are in [docs/intake.md](docs/intake.md).
+The [King of the Monsters 2 disassembly](https://github.com/Raphael-Boichot/Neo-Geo-King-of-the-Monsters-2-disassembly)
+uses the same layout and tools.
 
-The practical guide (install, dumps, commands, MAME harness, traps) is
-[HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md).
+## Status
+The MVS cartridge and the AES home system run the same P ROM (the BIOS mode flag selects the AES
+paths: level select, limited continues, memory card), so they share one column.
+
+| Level | MVS / AES P ROM (`040-p1.p1`) | M1, S1, C, V ROMs | NGCD (`P040.PRG` and files) |
+|---|---|---|---|
+| L0 identical rebuild | done: `make check` gives the ROM's SHA-1 | not started | not started (files extracted from track 1, `.SPR` tiles mapped) |
+| L1 every byte typed | partial: code, data, free split; 309 data tables written as rows by their reader ([data_layout.csv](symbols/data_layout.csv)), the rest as bytes | not started | not started |
+| L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 24,809<!--f:covered--> addresses run in 17<!--f:coverage_runs--> [MAME runs](coverage/README.md) (whole game to the ending, AES menus, VS, card) | sound commands mapped by playing | not started (`neocdz` boots the game in MAME) |
+| L3 names | partial: 1,787<!--f:rom_names--> routines named, tagged C / I / ? | not started | not started (names to carry over from MVS by trace alignment) |
+| L4 RAM names applied | partial: 294<!--f:ram_names--> names, every address the code uses except `$108000`, the base of a5; [object blocks](docs/objects.md) | not started | not started |
+| L5 editable tree | not started (single `src/p1.s`) | not started | not started |
+| L6 understanding | partial: hidden content (area select, VS, ending variants by form), sound command map, characters, screen flow | not started | not started |
+
+The program is 44,936<!--f:instructions--> instructions with 7,952<!--f:labels--> labels.
+Each byte is code (194,348<!--f:bytes_code-->), data (669,899<!--f:bytes_data-->) or free `$FF` fill
+(184,329<!--f:bytes_free-->).
+
+### Names by tag
+
+C: confirmed (code read with MAME evidence, or seen running). I: inferred from the code alone. ?: doubt. "Ran in MAME": the address is in a traced run (`coverage/`); data, and code seen only in forced runs, do not count.
+
+| ROM area | Addresses | C | I | ? | Ran in MAME | Total |
+|---|---|---|---|---|---|---|
+| Engine: boot, objects, sprites, sound, areas | $000000-$00AC65 | 145<!--f:tag_eng_c--> | 1<!--f:tag_eng_i--> | 1<!--f:tag_eng_q--> | 129<!--f:tag_eng_r--> | 147<!--f:tag_eng_n--> |
+| Players (four forms) | $00AC66-$0119F7 | 5<!--f:tag_ply_c--> | 0<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 5<!--f:tag_ply_r--> | 5<!--f:tag_ply_n--> |
+| Enemies and bosses | $0119F8-$03049F | 1,462<!--f:tag_ene_c--> | 144<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 767<!--f:tag_ene_r--> | 1,606<!--f:tag_ene_n--> |
+| Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 26<!--f:tag_scr_c--> | 3<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 24<!--f:tag_scr_r--> | 29<!--f:tag_scr_n--> |
+| **All** | | 1,638<!--f:tag_all_c--> | 148<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 925<!--f:tag_all_r--> | 1,787<!--f:tag_all_n--> |
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): an object viewer, a VS mode, an area select, and endings that change with the players' forms
@@ -37,36 +67,12 @@ Findings so far:
 - [Objects](docs/objects.md): the task blocks and what each field holds
 - [Lots of Engrish](docs/engrish.md): spelling mistakes in the game's English and Spanish texts, because I like that
 
-## P ROM byte map
-![P ROM byte map: code, data, palettes, tile maps, text and never-run code](docs/rom_map.png)
+## Program byte map
+![Program byte map: code, data, palettes, tile maps, text and never-run code](docs/rom_map.png)
 
 There is plenty of room for adding additional code ^_^
 
-## Status (2026-12-15)
-The MVS cartridge and the AES home system run the same P ROM (the BIOS mode flag selects the AES
-paths: level select, limited continues, memory card), so they share one column.
-
-| Level | MVS / AES P ROM (`040-p1.p1`) | M1, S1, C, V ROMs | NGCD (`P040.PRG` and files) |
-|---|---|---|---|
-| L0 identical rebuild | done: `make check` gives the ROM's SHA-1 | not started | not started (files extracted from track 1, `.SPR` tiles mapped) |
-| L1 every byte typed | partial: data typed by reader in the ROM map, not yet in the source | not started | not started |
-| L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 24,809<!--f:covered--> addresses run in 17<!--f:coverage_runs--> MAME runs (whole game to the ending, AES menus, VS, card) | sound commands mapped by playing | not started (`neocdz` boots the game in MAME) |
-| L3 names | partial: 1,787<!--f:rom_names--> routines named, tagged C / I / ? | not started | not started (names to carry over from MVS by trace alignment) |
-| L4 RAM names applied | partial: 294<!--f:ram_names--> RAM names, [object block layout](docs/objects.md) | not started | not started |
-| L5 editable tree | not started (single `src/p1.s`) | not started | not started |
-| L6 understanding | partial: hidden content (area select, VS, ending variants by form), sound command map, characters, screen flow | not started | not started |
-
-### Names by tag
-
-C: confirmed (code read with MAME evidence, or seen running). I: inferred from the code alone. ?: doubt.
-
-| ROM area | Addresses | C | I | ? | Total |
-|---|---|---|---|---|---|
-| Engine: boot, objects, sprites, sound, areas | $000000-$00AC65 | 145<!--f:tag_eng_c--> | 1<!--f:tag_eng_i--> | 1<!--f:tag_eng_q--> | 147<!--f:tag_eng_n--> |
-| Players (four forms) | $00AC66-$0119F7 | 5<!--f:tag_ply_c--> | 0<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 5<!--f:tag_ply_n--> |
-| Enemies and bosses | $0119F8-$03049F | 1,462<!--f:tag_ene_c--> | 144<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 1,606<!--f:tag_ene_n--> |
-| Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 26<!--f:tag_scr_c--> | 3<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 29<!--f:tag_scr_n--> |
-| **All** | | 1,638<!--f:tag_all_c--> | 148<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 1,787<!--f:tag_all_n--> |
+No ROM, CD file or extracted asset is in this repository: they are SNK's. Use your own dumps.
 
 ## Sources and thanks
 

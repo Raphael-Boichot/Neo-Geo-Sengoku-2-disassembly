@@ -141,12 +141,18 @@ def facts():
         for t in tags.values():
             F[f'tag_{k}_{t}'] = 0
         F[f'tag_{k}_n'] = 0
+    ran = set()                          # addresses run in the traced MAME runs (coverage/*.txt)
+    for c in glob.glob('coverage/*.txt'):
+        ran |= {int(x, 16) for x in open(c).read().split()}
+    for k in areas:
+        F[f'tag_{k}_r'] = 0
     for r in csv.DictReader(open('symbols/rom_names.csv', newline='')):
         a = int(r['addr'], 16)
         for k, (lo, hi) in areas.items():
             if lo <= a < hi and r['tag'] in tags:
                 F[f'tag_{k}_{tags[r["tag"]]}'] += 1
                 F[f'tag_{k}_n'] += 1
+                F[f'tag_{k}_r'] += a in ran
     F['sound_commands'] = sum(1 for _ in csv.DictReader(open('docs/sound_commands.csv', newline='')))
     covs = sorted(glob.glob('coverage/*.txt'))
     seen = set()
