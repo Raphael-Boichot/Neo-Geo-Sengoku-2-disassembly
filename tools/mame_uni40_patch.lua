@@ -2,6 +2,13 @@
 -- (docs/undocumented.md). Run on the neogeo driver with -bios unibios40 and -state_directory holding
 -- STATE.sta. Env: STATE (name), ADDR (6 hex digits, default 10E1D1), VAL (2 hex digits, default 03),
 -- LAST (frames after the patch, default 9000), EVERY (snapshot period, default 300), SNAPALL (snapshot every step).
+-- Then KEYS (format of mame_inputs.lua, frames counted from the end of the patch) plays inputs, SNAPS="20:name,..." takes
+-- pictures at those frames instead of every EVERY frames, and READ="10E236,..." prints these words with each picture.
+local here = debug.getinfo(1, "S").source:match("@(.*/)") or "tools/"
+local inputs = os.getenv("KEYS") and dofile(here .. "mame_inputs.lua")
+local SNAPS
+for f, n in string.gmatch(os.getenv("SNAPS") or "", "(%d+):([^,]+)") do SNAPS = SNAPS or {}; SNAPS[tonumber(f)] = n end
+local sp = manager.machine.devices[":maincpu"].spaces["program"]
 local scr = manager.machine.screens[":screen"]
 local function field(name)
   for _, port in pairs(manager.machine.ioport.ports) do if port.fields[name] then return port.fields[name] end end
@@ -47,6 +54,14 @@ emu.register_frame_done(function()
     return
   end
   local m = n - t0 - #S * 30
-  if m % EVERY == 0 then scr:snapshot(string.format("after_%05d.png", m)) end
+  if inputs then inputs(m) end
+  if SNAPS then
+    if SNAPS[m] then
+      scr:snapshot("after_" .. SNAPS[m] .. ".png")
+      local t = {}
+      for a in string.gmatch(os.getenv("READ") or "", "%x+") do t[#t + 1] = string.format("%s=%04X", a, sp:read_u16(tonumber(a, 16))) end
+      print(SNAPS[m], table.concat(t, " "))
+    end
+  elseif m % EVERY == 0 then scr:snapshot(string.format("after_%05d.png", m)) end
   if m > LAST then manager.machine:exit() end
 end)

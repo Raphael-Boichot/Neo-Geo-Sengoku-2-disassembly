@@ -66,22 +66,49 @@ the tile sheets because the entry is forced.
 
 ## Palette editor
 
-With bit 1 of `$100001` set, the game pauses and `Debug_PaletteEditor` (`$034902`) opens a window over it:
-PAL_NO and the red, green and blue of its 16 colours. The change shows at once on the paused picture (window
-seen in MAME; the buttons below are read from the code). As for the object viewer, no code of the game sets the bit.
+A window that edits the palettes on screen while the game is paused (`Debug_PaletteEditor`, `$034902`, C). It opens as soon
+as bit 1 of `$100001` is set during play and closes when the bit is cleared; no code of the game sets the bit. It shows
+PAL_NO (palette 0 to 255, decimal) and the red, green and blue of its 16 colours (0 to F), each from `00` to `1F` in
+hexadecimal. A change shows at once.
 
-| Player 1 | Alone | With Select held |
+### Opening it with the Universe BIOS 4.0 (Patch Memory)
+
+Start a game first. The numbers are those of the pictures.
+
+1. Hold Start and press A+B+C: the In Game Menu. Press Down twice to PATCH MEMORY, then A.
+2. Set the address and the value, then patch:
+   - WR: the cursor starts on the high digit. Press Right, then A twice: `0x02`.
+   - MEMORY: press Right, then A once: `0x100000`. Press Right five times to the last digit, then A once: `0x100001`.
+   - Press Right twice: PATCH is highlighted and shows `0x02`.
+3. Press C twice: the game comes back paused, with the window open.
+4. Hold Select and push the stick to move the window off the character.
+5. Release Select, then press Right until PAL_NO is 016, the palette of Claude in area 1.
+6. Edit. Here colour 6 has A twice (`1E` wraps to `00`) and C once (`1F` to `00`), and colour 5 has C once and Select+B once:
+   the purple vest is now green.
+7. Select+D turns the keep flag on: PAL_NO is red, and changes are no longer put back.
+8. To close, open the In Game Menu again and patch the same address with WR = `0x00`.
+9. The game goes on with the new colours, until it loads that palette again.
+
+![Universe BIOS 4.0 palette editor: menu, patch $100001 = $02, window, window moved, palette 16, vest edited, keep flag, patch $00, game resumed](guide/Palette_editor_Unibios40.png)
+
+### Buttons (player 1, all tested in MAME)
+
+| | Alone | With Select held |
 |---|---|---|
-| Left / Right | previous / next palette | moves the window |
-| Up / Down | previous / next colour | moves the window |
-| A / B / C | red / green / blue +1 | red / green / blue -1 |
-| D | keeps the palette as it is now | keep flag on or off: when off, the palette is put back on leaving it |
+| Left / Right | previous / next palette (0 and 255 are neighbours); hold to repeat | moves the window |
+| Up / Down | previous / next colour; hold to repeat | moves the window |
+| A / B / C | red / green / blue +1 (`1F` goes to `00`) | red / green / blue -1 (`00` goes to `1F`) |
+| D | keeps the changes made so far to this palette | keep flag on or off |
 
-![Palette editor over area 1](screens/Palette_editor.png)
+Leaving a palette puts its old colours back, unless D was pressed after the change, the keep flag is on, or the window
+was moved after the change (moving it saves the palette again).
 
-With the Universe BIOS 4.0, follow [the steps of the object viewer](#opening-it-with-the-universe-bios-40-patch-memory)
-during play, with WR = `0x02` instead of `0x10`. In MAME's debugger: `b@100001 = 2`. I opened it in MAME by writing
-the byte from the debugger; the Universe BIOS route was not tried for this bit.
+Palettes to try at the start of area 1: 10 (portrait of player 1), 16 (Claude), 139 (green dragon), 144 (stone wall).
+
+### In MAME's debugger, and scripts
+
+`b@100001=2` opens it and `b@100001=0` closes it. `tools/mame_uni40_patch.lua` repeats the pictures above from a saved state
+(`ADDR=100001 VAL=02`, then `KEYS`, `SNAPS` and `READ`).
 
 ## VS mode (AES level select)
 

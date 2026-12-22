@@ -4792,46 +4792,46 @@ addr,name,tag,note
 034856,Fix_PrintTall,I,prints with FixFont_TallLetters (code read 2026-12-22)
 034894,NameEntry_Letters,I,"A to Z, dot, space (code read 2026-12-22)"
 0348B0,NameEntry_Blank,I,"a space that makes the letter blink, followed by an unused copy of the default ranking (code read 2026-12-22)"
-034902,Debug_PaletteEditor,I,"run each frame: bit 1 of $100001 opens a palette editor (PAL_NO, R, G, B) over the paused game, seen in MAME (code read 2026-12-22)"
-034B22,PalEdit2_Inc,I,"value + 1, wraps at 32 (code read 2026-12-22)"
-034B30,PalEdit2_Dec,I,"value - 1, wraps at 32 (code read 2026-12-22)"
-034B3C,PalEdit2_Moves,I,"routine by direction, Select not held (code read 2026-12-22)"
-034B7C,PalEdit2_NoMove,I,nothing (code read 2026-12-22)
-034B7E,PalEdit2_ResetRepeat,I,no direction: key repeat timers (code read 2026-12-22)
-034B92,PalEdit2_NextPalette,I,right (code read 2026-12-22)
-034BB4,PalEdit2_PrevPalette,I,left (code read 2026-12-22)
-034BD6,PalEdit2_Restore,I,puts the palette back unless the keep flag is set (code read 2026-12-22)
-034C00,PalEdit2_NextColour,I,down (code read 2026-12-22)
-034C38,PalEdit2_PrevColour,I,up (code read 2026-12-22)
-034C6C,PalEdit2_KeyRepeat,I,key repeat state (code read 2026-12-22)
-034CA0,PalEdit2_WindowMoves,I,"routine by direction, Select held (code read 2026-12-22)"
-034CE0,PalEdit2_WindowRight,I,moves the window (code read 2026-12-22)
-034CEC,PalEdit2_WindowLeft,I,moves the window (code read 2026-12-22)
-034CF8,PalEdit2_WindowDown,I,moves the window (code read 2026-12-22)
-034D04,PalEdit2_WindowUp,I,moves the window (code read 2026-12-22)
+034902,Debug_PaletteEditor,C,"run each frame: bit 1 of $100001 opens a palette editor (PAL_NO, R, G, B) over the paused game, seen in MAME (code read; used in MAME 2026-12-22)"
+034B22,PalEdit2_Inc,C,"value + 1, wraps at 32 (code read; used in MAME 2026-12-22)"
+034B30,PalEdit2_Dec,C,"value - 1, wraps at 32 (code read; used in MAME 2026-12-22)"
+034B3C,PalEdit2_Moves,C,"routine by direction, Select not held (code read; used in MAME 2026-12-22)"
+034B7C,PalEdit2_NoMove,C,nothing (code read; used in MAME 2026-12-22)
+034B7E,PalEdit2_ResetRepeat,C,no direction: key repeat timers (code read; used in MAME 2026-12-22)
+034B92,PalEdit2_NextPalette,C,right (code read; used in MAME 2026-12-22)
+034BB4,PalEdit2_PrevPalette,C,left (code read; used in MAME 2026-12-22)
+034BD6,PalEdit2_Restore,C,puts the palette back unless the keep flag is set (code read; used in MAME 2026-12-22)
+034C00,PalEdit2_NextColour,C,down (code read; used in MAME 2026-12-22)
+034C38,PalEdit2_PrevColour,C,up (code read; used in MAME 2026-12-22)
+034C6C,PalEdit2_KeyRepeat,C,key repeat state (code read; used in MAME 2026-12-22)
+034CA0,PalEdit2_WindowMoves,C,"routine by direction, Select held (code read; used in MAME 2026-12-22)"
+034CE0,PalEdit2_WindowRight,C,moves the window (code read; used in MAME 2026-12-22)
+034CEC,PalEdit2_WindowLeft,C,moves the window (code read; used in MAME 2026-12-22)
+034CF8,PalEdit2_WindowDown,C,moves the window (code read; used in MAME 2026-12-22)
+034D04,PalEdit2_WindowUp,C,moves the window (code read; used in MAME 2026-12-22)
 034D10,PalEdit2_WindowUpLeft,I,moves the window (code read 2026-12-22)
 034D1E,PalEdit2_WindowUpRight,I,moves the window (code read 2026-12-22)
 034D2C,PalEdit2_WindowDownLeft,I,moves the window (code read 2026-12-22)
 034D3A,PalEdit2_WindowDownRight,I,moves the window (code read 2026-12-22)
-034D80,PalEdit2_LoadPalette,I,saves the 16 colours and prints them (code read 2026-12-22)
-034E00,PalEdit2_GetBlue,I,5-bit blue of a colour word (code read 2026-12-22)
-034E1A,PalEdit2_GetGreen,I,5-bit green (code read 2026-12-22)
-034E2E,PalEdit2_GetRed,I,5-bit red (code read 2026-12-22)
-034E48,PalEdit2_ReadColour,I,"R, G, B of the selected colour (code read 2026-12-22)"
-034E70,PalEdit2_PrintColour,I,prints them (code read 2026-12-22)
-034EAE,PalEdit2_PackColour,I,"R, G, B back to a colour word (code read 2026-12-22)"
-034EEC,PalEdit2_PrintHex2,I,two hex digits at the cursor (code read 2026-12-22)
-034F2A,PalEdit2_Digits,I,digit characters (code read 2026-12-22)
-034F3A,PalEdit2_PrintDec3,I,palette number (code read 2026-12-22)
-034F8A,PalEdit2_CursorAddr,I,VRAM address of the cursor (code read 2026-12-22)
-034F9C,PalEdit2_PrintTitle,I,"PAL_NO= and R G B, other colour while the keep flag is set (code read 2026-12-22)"
-034FF0,PalEdit2_PrintText,I,text until $FF (code read 2026-12-22)
-035002,PalEdit2_PrintRows,I,"row numbers, the selected one in another colour (code read 2026-12-22)"
+034D80,PalEdit2_LoadPalette,C,saves the 16 colours and prints them (code read; used in MAME 2026-12-22)
+034E00,PalEdit2_GetBlue,C,5-bit blue of a colour word (code read; used in MAME 2026-12-22)
+034E1A,PalEdit2_GetGreen,C,5-bit green (code read; used in MAME 2026-12-22)
+034E2E,PalEdit2_GetRed,C,5-bit red (code read; used in MAME 2026-12-22)
+034E48,PalEdit2_ReadColour,C,"R, G, B of the selected colour (code read; used in MAME 2026-12-22)"
+034E70,PalEdit2_PrintColour,C,prints them (code read; used in MAME 2026-12-22)
+034EAE,PalEdit2_PackColour,C,"R, G, B back to a colour word (code read; used in MAME 2026-12-22)"
+034EEC,PalEdit2_PrintHex2,C,two hex digits at the cursor (code read; used in MAME 2026-12-22)
+034F2A,PalEdit2_Digits,C,digit characters (code read; used in MAME 2026-12-22)
+034F3A,PalEdit2_PrintDec3,C,palette number (code read; used in MAME 2026-12-22)
+034F8A,PalEdit2_CursorAddr,C,VRAM address of the cursor (code read; used in MAME 2026-12-22)
+034F9C,PalEdit2_PrintTitle,C,"PAL_NO= and R G B, other colour while the keep flag is set (code read; used in MAME 2026-12-22)"
+034FF0,PalEdit2_PrintText,C,text until $FF (code read; used in MAME 2026-12-22)
+035002,PalEdit2_PrintRows,C,"row numbers, the selected one in another colour (code read; used in MAME 2026-12-22)"
 03503A,Fix_ClearBox,I,"fills 18 columns of 10 fix tiles with tile $0320 (VRAM step $20) from the address computed by sub_034F8A, after copying $10E22C/$10E22E to $10E228/$10E22A"
-03507E,PalEdit2_PrintRowNumbers,I,0 to F (code read 2026-12-22)
-03509E,PalEdit2_TextPalNo,I,PAL_NO= (code read 2026-12-22)
-0350A6,PalEdit2_TextRgb,I,R G B (code read 2026-12-22)
-0350B0,PalEdit2_TextRows,I,0 to F (code read 2026-12-22)
+03507E,PalEdit2_PrintRowNumbers,C,0 to F (code read; used in MAME 2026-12-22)
+03509E,PalEdit2_TextPalNo,C,PAL_NO= (code read; used in MAME 2026-12-22)
+0350A6,PalEdit2_TextRgb,C,R G B (code read; used in MAME 2026-12-22)
+0350B0,PalEdit2_TextRows,C,0 to F (code read; used in MAME 2026-12-22)
 0350C2,Raster_Update,I,"chooses the line effect of the frame by RASTER_KIND, off when RASTER_ON is 0 (code read 2026-12-22)"
 0350E2,Raster_Kinds,I,routine by effect (code read 2026-12-22)
 0350FE,Raster_Wave,I,"kind 0: sine wave on one layer, every line (code read 2026-12-22)"

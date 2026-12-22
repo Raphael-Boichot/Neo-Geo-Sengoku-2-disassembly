@@ -53,8 +53,8 @@ C: confirmed (code read with MAME evidence, or seen running). I: inferred from t
 | Engine: boot, objects, sprites, sound, areas | $000000-$00AC65 | 145<!--f:tag_eng_c--> | 375<!--f:tag_eng_i--> | 1<!--f:tag_eng_q--> | 344<!--f:tag_eng_r--> | 521<!--f:tag_eng_n--> |
 | Players (four forms) | $00AC66-$0119F7 | 5<!--f:tag_ply_c--> | 493<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 275<!--f:tag_ply_r--> | 498<!--f:tag_ply_n--> |
 | Enemies and bosses | $0119F8-$03049F | 1,462<!--f:tag_ene_c--> | 2,003<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 1,311<!--f:tag_ene_r--> | 3,465<!--f:tag_ene_n--> |
-| Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 32<!--f:tag_scr_c--> | 358<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 227<!--f:tag_scr_r--> | 390<!--f:tag_scr_n--> |
-| **All** | | 1,644<!--f:tag_all_c--> | 3,229<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 2,157<!--f:tag_all_r--> | 4,874<!--f:tag_all_n--> |
+| Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 67<!--f:tag_scr_c--> | 323<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 227<!--f:tag_scr_r--> | 390<!--f:tag_scr_n--> |
+| **All** | | 1,679<!--f:tag_all_c--> | 3,194<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 2,157<!--f:tag_all_r--> | 4,874<!--f:tag_all_n--> |
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): an object viewer, a live palette editor, a VS mode, an area select, and endings that change with the players' forms

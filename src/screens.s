@@ -4679,7 +4679,7 @@ NameEntry_Blank:
 	dc.b	0x4F,0x20,0xF0,0x00,0x01
 	.ascii	"CUFO "
 	dc.b	0xF0,0x00,0x01,0x10,0x43,0x41,0x4E,0x20
-| Debug_PaletteEditor [I] run each frame: bit 1 of $100001 opens a palette editor (PAL_NO, R, G, B) over the paused game, seen in MAME (code read 2026-12-22)
+| Debug_PaletteEditor [C] run each frame: bit 1 of $100001 opens a palette editor (PAL_NO, R, G, B) over the paused game, seen in MAME (code read; used in MAME 2026-12-22)
 Debug_PaletteEditor:
 	btst.b	#0x1,(DEBUG_SWITCHES-A5_BASE,a5)	| 034902
 	bne.w	loc_034918	| 034908
@@ -4849,7 +4849,7 @@ loc_034B16:
 	clr.b	(PALEDIT2_FLAGS-A5_BASE,a5)	| 034B1C
 loc_034B20:
 	rts	| 034B20
-| PalEdit2_Inc [I] value + 1, wraps at 32 (code read 2026-12-22)
+| PalEdit2_Inc [C] value + 1, wraps at 32 (code read; used in MAME 2026-12-22)
 PalEdit2_Inc:
 	addq.b	#0x1,d7	| 034B22
 	cmpi.b	#0x20,d7	| 034B24
@@ -4857,14 +4857,14 @@ PalEdit2_Inc:
 	clr.b	d7	| 034B2C
 loc_034B2E:
 	rts	| 034B2E
-| PalEdit2_Dec [I] value - 1, wraps at 32 (code read 2026-12-22)
+| PalEdit2_Dec [C] value - 1, wraps at 32 (code read; used in MAME 2026-12-22)
 PalEdit2_Dec:
 	subq.b	#0x1,d7	| 034B30
 	bpl.w	loc_034B3A	| 034B32
 	move.b	#0x1F,d7	| 034B36
 loc_034B3A:
 	rts	| 034B3A
-| PalEdit2_Moves [I] routine by direction, Select not held (code read 2026-12-22)
+| PalEdit2_Moves [C] routine by direction, Select not held (code read; used in MAME 2026-12-22)
 PalEdit2_Moves:
 	dc.l	PalEdit2_ResetRepeat
 	dc.l	PalEdit2_PrevColour
@@ -4882,16 +4882,16 @@ PalEdit2_Moves:
 	dc.l	PalEdit2_NoMove
 	dc.l	PalEdit2_NoMove
 	dc.l	PalEdit2_NoMove
-| PalEdit2_NoMove [I] nothing (code read 2026-12-22)
+| PalEdit2_NoMove [C] nothing (code read; used in MAME 2026-12-22)
 PalEdit2_NoMove:
 	rts	| 034B7C
-| PalEdit2_ResetRepeat [I] no direction: key repeat timers (code read 2026-12-22)
+| PalEdit2_ResetRepeat [C] no direction: key repeat timers (code read; used in MAME 2026-12-22)
 PalEdit2_ResetRepeat:
 	move.b	#0xA,(PALEDIT2_REPEAT-A5_BASE,a5)	| 034B7E
 	move.b	#0x3,(PALEDIT2_RATE-A5_BASE,a5)	| 034B84
 	andi.b	#0xFC,(PALEDIT2_FLAGS-A5_BASE,a5)	| 034B8A
 	rts	| 034B90
-| PalEdit2_NextPalette [I] right (code read 2026-12-22)
+| PalEdit2_NextPalette [C] right (code read; used in MAME 2026-12-22)
 PalEdit2_NextPalette:
 	btst.b	#0x0,(PALEDIT2_FLAGS-A5_BASE,a5)	| 034B92
 	bne.w	loc_034BAC	| 034B98
@@ -4904,7 +4904,7 @@ loc_034BAC:
 	jsr	(PalEdit2_KeyRepeat,pc)	| 034BAC
 	nop	| 034BB0
 	rts	| 034BB2
-| PalEdit2_PrevPalette [I] left (code read 2026-12-22)
+| PalEdit2_PrevPalette [C] left (code read; used in MAME 2026-12-22)
 PalEdit2_PrevPalette:
 	btst.b	#0x0,(PALEDIT2_FLAGS-A5_BASE,a5)	| 034BB4
 	bne.w	loc_034BCE	| 034BBA
@@ -4917,7 +4917,7 @@ loc_034BCE:
 	jsr	(PalEdit2_KeyRepeat,pc)	| 034BCE
 	nop	| 034BD2
 	rts	| 034BD4
-| PalEdit2_Restore [I] puts the palette back unless the keep flag is set (code read 2026-12-22)
+| PalEdit2_Restore [C] puts the palette back unless the keep flag is set (code read; used in MAME 2026-12-22)
 PalEdit2_Restore:
 	btst.b	#0x2,(PALEDIT2_FLAGS-A5_BASE,a5)	| 034BD6
 	bne.w	loc_034BFE	| 034BDC
@@ -4933,7 +4933,7 @@ loc_034BF8:
 	dbra	d0,loc_034BF8	| 034BFA
 loc_034BFE:
 	rts	| 034BFE
-| PalEdit2_NextColour [I] down (code read 2026-12-22)
+| PalEdit2_NextColour [C] down (code read; used in MAME 2026-12-22)
 PalEdit2_NextColour:
 	subq.b	#0x1,(PALEDIT2_RATE-A5_BASE,a5)	| 034C00
 	bne.w	loc_034C36	| 034C04
@@ -4952,7 +4952,7 @@ loc_034C30:
 	nop	| 034C34
 loc_034C36:
 	rts	| 034C36
-| PalEdit2_PrevColour [I] up (code read 2026-12-22)
+| PalEdit2_PrevColour [C] up (code read; used in MAME 2026-12-22)
 PalEdit2_PrevColour:
 	subq.b	#0x1,(PALEDIT2_RATE-A5_BASE,a5)	| 034C38
 	bne.w	loc_034C6A	| 034C3C
@@ -4970,7 +4970,7 @@ loc_034C64:
 	nop	| 034C68
 loc_034C6A:
 	rts	| 034C6A
-| PalEdit2_KeyRepeat [I] key repeat state (code read 2026-12-22)
+| PalEdit2_KeyRepeat [C] key repeat state (code read; used in MAME 2026-12-22)
 PalEdit2_KeyRepeat:
 	btst.b	#0x1,(PALEDIT2_FLAGS-A5_BASE,a5)	| 034C6C
 	bne.w	loc_034C9E	| 034C72
@@ -4985,7 +4985,7 @@ loc_034C98:
 	ori.b	#0x1,(PALEDIT2_FLAGS-A5_BASE,a5)	| 034C98
 loc_034C9E:
 	rts	| 034C9E
-| PalEdit2_WindowMoves [I] routine by direction, Select held (code read 2026-12-22)
+| PalEdit2_WindowMoves [C] routine by direction, Select held (code read; used in MAME 2026-12-22)
 PalEdit2_WindowMoves:
 	dc.l	PalEdit2_NoMove
 	dc.l	PalEdit2_WindowUp
@@ -5003,25 +5003,25 @@ PalEdit2_WindowMoves:
 	dc.l	PalEdit2_NoMove
 	dc.l	PalEdit2_NoMove
 	dc.l	PalEdit2_NoMove
-| PalEdit2_WindowRight [I] moves the window (code read 2026-12-22)
+| PalEdit2_WindowRight [C] moves the window (code read; used in MAME 2026-12-22)
 PalEdit2_WindowRight:
 	jsr	(Fix_ClearBox,pc)	| 034CE0
 	nop	| 034CE4
 	addq.w	#0x1,d6	| 034CE6
 	bra.w	loc_034D48	| 034CE8
-| PalEdit2_WindowLeft [I] moves the window (code read 2026-12-22)
+| PalEdit2_WindowLeft [C] moves the window (code read; used in MAME 2026-12-22)
 PalEdit2_WindowLeft:
 	jsr	(Fix_ClearBox,pc)	| 034CEC
 	nop	| 034CF0
 	subq.w	#0x1,d6	| 034CF2
 	bra.w	loc_034D48	| 034CF4
-| PalEdit2_WindowDown [I] moves the window (code read 2026-12-22)
+| PalEdit2_WindowDown [C] moves the window (code read; used in MAME 2026-12-22)
 PalEdit2_WindowDown:
 	jsr	(Fix_ClearBox,pc)	| 034CF8
 	nop	| 034CFC
 	addq.w	#0x1,d7	| 034CFE
 	bra.w	loc_034D48	| 034D00
-| PalEdit2_WindowUp [I] moves the window (code read 2026-12-22)
+| PalEdit2_WindowUp [C] moves the window (code read; used in MAME 2026-12-22)
 PalEdit2_WindowUp:
 	jsr	(Fix_ClearBox,pc)	| 034D04
 	nop	| 034D08
@@ -5075,7 +5075,7 @@ loc_034D6C:
 	jsr	(PalEdit2_PrintRowNumbers,pc)	| 034D78
 	nop	| 034D7C
 	rts	| 034D7E
-| PalEdit2_LoadPalette [I] saves the 16 colours and prints them (code read 2026-12-22)
+| PalEdit2_LoadPalette [C] saves the 16 colours and prints them (code read; used in MAME 2026-12-22)
 PalEdit2_LoadPalette:
 	lea.l	(0x400000).l,a0	| 034D80
 	moveq	#0x0,d0	| 034D86
@@ -5117,7 +5117,7 @@ loc_034DBC:
 	addq.w	#0x1,(PALEDIT2_Y-A5_BASE,a5)	| 034DF6
 	dbra	d0,loc_034DBC	| 034DFA
 	rts	| 034DFE
-| PalEdit2_GetBlue [I] 5-bit blue of a colour word (code read 2026-12-22)
+| PalEdit2_GetBlue [C] 5-bit blue of a colour word (code read; used in MAME 2026-12-22)
 PalEdit2_GetBlue:
 	move.w	d1,d2	| 034E00
 	move.w	d1,d7	| 034E02
@@ -5129,7 +5129,7 @@ PalEdit2_GetBlue:
 	add.w	d2,d2	| 034E14
 	or.w	d5,d2	| 034E16
 	rts	| 034E18
-| PalEdit2_GetGreen [I] 5-bit green (code read 2026-12-22)
+| PalEdit2_GetGreen [C] 5-bit green (code read; used in MAME 2026-12-22)
 PalEdit2_GetGreen:
 	move.w	d1,d3	| 034E1A
 	andi.w	#0xF0,d3	| 034E1C
@@ -5139,7 +5139,7 @@ PalEdit2_GetGreen:
 	andi.w	#0x1,d5	| 034E26
 	or.w	d5,d3	| 034E2A
 	rts	| 034E2C
-| PalEdit2_GetRed [I] 5-bit red (code read 2026-12-22)
+| PalEdit2_GetRed [C] 5-bit red (code read; used in MAME 2026-12-22)
 PalEdit2_GetRed:
 	move.w	d1,d4	| 034E2E
 	andi.w	#0xF00,d4	| 034E30
@@ -5152,7 +5152,7 @@ PalEdit2_GetRed:
 	andi.w	#0x1,d5	| 034E40
 	or.w	d5,d4	| 034E44
 	rts	| 034E46
-| PalEdit2_ReadColour [I] R, G, B of the selected colour (code read 2026-12-22)
+| PalEdit2_ReadColour [C] R, G, B of the selected colour (code read; used in MAME 2026-12-22)
 PalEdit2_ReadColour:
 	lea.l	(0x400000).l,a0	| 034E48
 	moveq	#0x0,d0	| 034E4E
@@ -5167,7 +5167,7 @@ PalEdit2_ReadColour:
 	jsr	(PalEdit2_GetGreen,pc)	| 034E66
 	jsr	(PalEdit2_GetRed,pc)	| 034E6A
 	rts	| 034E6E
-| PalEdit2_PrintColour [I] prints them (code read 2026-12-22)
+| PalEdit2_PrintColour [C] prints them (code read; used in MAME 2026-12-22)
 PalEdit2_PrintColour:
 	move.w	(PALEDIT2_WIN_X-A5_BASE,a5),(PALEDIT2_X-A5_BASE,a5)	| 034E70
 	move.w	(PALEDIT2_WIN_Y-A5_BASE,a5),(PALEDIT2_Y-A5_BASE,a5)	| 034E76
@@ -5187,7 +5187,7 @@ PalEdit2_PrintColour:
 	jsr	(PalEdit2_PrintHex2,pc)	| 034EA6
 	nop	| 034EAA
 	rts	| 034EAC
-| PalEdit2_PackColour [I] R, G, B back to a colour word (code read 2026-12-22)
+| PalEdit2_PackColour [C] R, G, B back to a colour word (code read; used in MAME 2026-12-22)
 PalEdit2_PackColour:
 	move.w	d2,d5	| 034EAE
 	lsr.w	#0x1,d2	| 034EB0
@@ -5214,7 +5214,7 @@ loc_034EE2:
 	or.w	d3,d1	| 034EE6
 	or.w	d4,d1	| 034EE8
 	rts	| 034EEA
-| PalEdit2_PrintHex2 [I] two hex digits at the cursor (code read 2026-12-22)
+| PalEdit2_PrintHex2 [C] two hex digits at the cursor (code read; used in MAME 2026-12-22)
 PalEdit2_PrintHex2:
 	move.w	(PALEDIT2_X-A5_BASE,a5),d5	| 034EEC
 	lsl.w	#0x5,d5	| 034EF0
@@ -5233,10 +5233,10 @@ PalEdit2_PrintHex2:
 	addi.l	#0x200000,d5	| 034F1C
 	move.l	d5,(REG_VRAMADDR).l	| 034F22
 	rts	| 034F28
-| PalEdit2_Digits [I] digit characters (code read 2026-12-22)
+| PalEdit2_Digits [C] digit characters (code read; used in MAME 2026-12-22)
 PalEdit2_Digits:
 	dc.b	0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x41,0x42,0x43,0x44,0x45,0x46
-| PalEdit2_PrintDec3 [I] palette number (code read 2026-12-22)
+| PalEdit2_PrintDec3 [C] palette number (code read; used in MAME 2026-12-22)
 PalEdit2_PrintDec3:
 	move.w	(PALEDIT2_X-A5_BASE,a5),d5	| 034F3A
 	lsl.w	#0x5,d5	| 034F3E
@@ -5259,7 +5259,7 @@ PalEdit2_PrintDec3:
 	addi.l	#0x200000,d5	| 034F7C
 	move.l	d5,(REG_VRAMADDR).l	| 034F82
 	rts	| 034F88
-| PalEdit2_CursorAddr [I] VRAM address of the cursor (code read 2026-12-22)
+| PalEdit2_CursorAddr [C] VRAM address of the cursor (code read; used in MAME 2026-12-22)
 PalEdit2_CursorAddr:
 	move.w	(PALEDIT2_X-A5_BASE,a5),d0	| 034F8A
 	lsl.w	#0x5,d0	| 034F8E
@@ -5267,7 +5267,7 @@ PalEdit2_CursorAddr:
 	addi.w	#0x7002,d0	| 034F94
 	swap	d0	| 034F98
 	rts	| 034F9A
-| PalEdit2_PrintTitle [I] PAL_NO= and R G B, other colour while the keep flag is set (code read 2026-12-22)
+| PalEdit2_PrintTitle [C] PAL_NO= and R G B, other colour while the keep flag is set (code read; used in MAME 2026-12-22)
 PalEdit2_PrintTitle:
 	move.w	(PALEDIT2_WIN_X-A5_BASE,a5),(PALEDIT2_X-A5_BASE,a5)	| 034F9C
 	move.w	(PALEDIT2_WIN_Y-A5_BASE,a5),(PALEDIT2_Y-A5_BASE,a5)	| 034FA2
@@ -5291,7 +5291,7 @@ loc_034FC4:
 	jsr	(PalEdit2_PrintText,pc)	| 034FE8
 	nop	| 034FEC
 	rts	| 034FEE
-| PalEdit2_PrintText [I] text until $FF (code read 2026-12-22)
+| PalEdit2_PrintText [C] text until $FF (code read; used in MAME 2026-12-22)
 PalEdit2_PrintText:
 	move.b	(a0)+,d0	| 034FF0
 	bmi.w	loc_035000	| 034FF2
@@ -5300,7 +5300,7 @@ PalEdit2_PrintText:
 	bra.b	PalEdit2_PrintText	| 034FFE
 loc_035000:
 	rts	| 035000
-| PalEdit2_PrintRows [I] row numbers, the selected one in another colour (code read 2026-12-22)
+| PalEdit2_PrintRows [C] row numbers, the selected one in another colour (code read; used in MAME 2026-12-22)
 PalEdit2_PrintRows:
 	jsr	(PalEdit2_CursorAddr,pc)	| 035002
 	move.w	(PALEDIT2_COLOUR-A5_BASE,a5),(PALEDIT2_ROW-A5_BASE,a5)	| 035006
@@ -5339,7 +5339,7 @@ loc_035066:
 	move.w	d0,(REG_VRAMADDR).l	| 035072
 	dbra	d1,loc_035062	| 035078
 	rts	| 03507C
-| PalEdit2_PrintRowNumbers [I] 0 to F (code read 2026-12-22)
+| PalEdit2_PrintRowNumbers [C] 0 to F (code read; used in MAME 2026-12-22)
 PalEdit2_PrintRowNumbers:
 	move.w	(PALEDIT2_WIN_X-A5_BASE,a5),(PALEDIT2_X-A5_BASE,a5)	| 03507E
 	move.w	(PALEDIT2_WIN_Y-A5_BASE,a5),(PALEDIT2_Y-A5_BASE,a5)	| 035084
@@ -5348,15 +5348,15 @@ PalEdit2_PrintRowNumbers:
 	move.l	#0x10000,d1	| 035092
 	jsr	(PalEdit2_PrintRows,pc)	| 035098
 	rts	| 03509C
-| PalEdit2_TextPalNo [I] PAL_NO= (code read 2026-12-22)
+| PalEdit2_TextPalNo [C] PAL_NO= (code read; used in MAME 2026-12-22)
 PalEdit2_TextPalNo:
 	.ascii	"PAL_NO="
 	dc.b	0xFF
-| PalEdit2_TextRgb [I] R G B (code read 2026-12-22)
+| PalEdit2_TextRgb [C] R G B (code read; used in MAME 2026-12-22)
 PalEdit2_TextRgb:
 	.ascii	"  R  G  B"
 	dc.b	0xFF
-| PalEdit2_TextRows [I] 0 to F (code read 2026-12-22)
+| PalEdit2_TextRows [C] 0 to F (code read; used in MAME 2026-12-22)
 PalEdit2_TextRows:
 	dc.b	0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x41,0x42,0x43,0x44,0x45,0x46
 	dc.b	0xFF,0xFF

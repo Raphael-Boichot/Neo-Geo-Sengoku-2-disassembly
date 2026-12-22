@@ -10,7 +10,7 @@ stays 0 from frame 25 on through the attract loop and play (C). The bits look li
 | Bit | Read at | What the code does when the bit is set |
 |---|---|---|
 | 0 | `$0012FE`, `$001328`, `$001360` | pause (`$1001A4`) on Select even when `$100192` bit 1 forbids it; prints the text at `$001FC3`; while paused calls `$001E68` |
-| 1 | `$00134E`, `$00159E`, `$034902` | a [live palette editor](undocumented.md#palette-editor) (`Debug_PaletteEditor`, `$034902`) opens over the game, which stays paused (seen in MAME) |
+| 1 | `$00134E`, `$00159E`, `$034902` | a [live palette editor](undocumented.md#palette-editor) (`Debug_PaletteEditor`, `$034902`) opens over the game, which stays paused until the bit is cleared (seen in MAME) |
 | 2 | `$001F3E` | draws the values of `$10D78C`- on the fix layer (a RAM monitor) |
 | 3 | `$005256` | the task routine `$005256` returns at once |
 | 4 | `$009350`, `$032F66` | area select at the start of a game (below); title screen: C opens the object viewer `$0336B0`, D the program card copy `$033518` |
