@@ -59,9 +59,11 @@ C: confirmed (code read with MAME evidence, or seen running). I: inferred from t
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): an object viewer, a VS mode, an area select, and endings that change with the players' forms
 - [Enemies and bosses](docs/enemies.md): the 110 spawn-table entries, an armoured warrior that fights differently against each player form, and complete moves that nothing reaches
+- [Dead code](docs/dead_code.md): 63<!--f:dead_blocks--> blocks that nothing in the ROM reaches, listed by owner
 - [Characters](docs/characters.md): every character code with its frames from the game's own viewer
 - [Unreached tiles](docs/unreached/README.md): 2,029<!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 41<!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
-- [MVS and AES paths](docs/mvs_aes.md): what the AES flag changes, how the game keeps the inputs, the AES memory card save
+- [MVS and AES paths](docs/mvs_aes.md): what the AES flag changes and how the game keeps the inputs
+- [Memory card](docs/memory_card.md): the AES save screen from the second area on, and the load screen that resumes there
 - [Debug switches](docs/debug_switches.md): the bits of `$100001` the code reads and what each one does
 - [Sound](docs/sound.md): the sound commands the program sends
 - [Objects](docs/objects.md): the task blocks and what each field holds

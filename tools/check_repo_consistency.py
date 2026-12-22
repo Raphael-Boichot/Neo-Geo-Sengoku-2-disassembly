@@ -141,6 +141,7 @@ def facts():
         for t in tags.values():
             F[f'tag_{k}_{t}'] = 0
         F[f'tag_{k}_n'] = 0
+    F['dead_blocks'] = sum('_Unused' in r['name'] for r in csv.DictReader(open('symbols/rom_names.csv', newline='')))
     ran = set()                          # addresses run in the traced MAME runs (coverage/*.txt)
     for c in glob.glob('coverage/*.txt'):
         ran |= {int(x, 16) for x in open(c).read().split()}
@@ -343,6 +344,13 @@ if A.roundtrip:
                 bad('source', 'src/ is not what gen_source.py writes: ' + ', '.join(sorted(diff)))
             else:
                 ok('source', 'src/ is fresh')
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, 'dead_code.md')
+            subprocess.run([sys.executable, 'tools/dead_code.py', out], capture_output=True, text=True)
+            if os.path.exists(out) and filecmp.cmp(out, 'docs/dead_code.md', shallow=False):
+                ok('dead_code', 'docs/dead_code.md is fresh')
+            else:
+                bad('dead_code', 'docs/dead_code.md is not what tools/dead_code.py writes (make dead-code)')
         r = subprocess.run(['make', '-s', 'check'], capture_output=True, text=True)
         if r.returncode or 'OK' not in r.stdout:
             bad('source', 'make check: ' + (r.stdout + r.stderr)[-300:])
