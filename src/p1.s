@@ -19466,7 +19466,7 @@ loc_012520:
 	move.l	#0x80000,0x64(a6)	| 012528
 	move.l	#loc_007400,0x6A(a6)	| 012530
 	move.l	#Monk_Think,0xC(a6)	| 012538
-	bra.w	loc_012BAE	| 012540
+	bra.w	Monk_TeleportWaitAnim00Aim	| 012540
 loc_012544:
 	move.l	#0x36000,0x80(a6)	| 012544
 	move.l	#0x50000,0x64(a6)	| 01254C
@@ -19885,8 +19885,9 @@ Monk_Teleport:
 	beq.b	Monk_TeleportPick	| 012ADA
 	move.w	#0x2B,0x74(a6)	| 012ADC
 	clr.b	0x79(a6)	| 012AE2
-	move.l	#loc_012AEC,(a6)	| 012AE6
-loc_012AEC:
+	move.l	#Monk_TeleportWaitAnim0F,(a6)	| 012AE6
+| Monk_TeleportWaitAnim0F [C] state reached from Monk_Teleport; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+Monk_TeleportWaitAnim0F:
 	tst.b	0x79(a6)	| 012AEC
 	bpl.w	Monk_FrameAndCollide	| 012AF0
 	move.b	#0x53,0x20(a6)	| 012AF4
@@ -19939,7 +19940,8 @@ loc_012BA0:
 	move.b	#0x1,0xBC(a6)	| 012BA0
 	clr.b	0xBD(a6)	| 012BA6
 	bra.w	Monk_ScriptAttackBAim_2	| 012BAA
-loc_012BAE:
+| Monk_TeleportWaitAnim00Aim [C] state reached from Monk_TeleportWaitAnim00; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+Monk_TeleportWaitAnim00Aim:
 	jsr	(Obj_AimAtP1).w	| 012BAE
 	move.l	a4,0x90(a6)	| 012BB2
 	move.w	0xAC(a6),0x84(a6)	| 012BB6
@@ -19950,7 +19952,7 @@ loc_012BAE:
 	move.l	d0,0x5C(a6)	| 012BCE
 	move.l	d1,0x60(a6)	| 012BD2
 	jsr	(Obj_FaceTarget).w	| 012BD6
-	move.l	#loc_012C8C,(a6)	| 012BDA
+	move.l	#Monk_SlideKickFallAnim0BWaitAnim18,(a6)	| 012BDA
 	bra.w	Monk_FrameAndCollide	| 012BE0
 | Monk_TeleportWaitAnim09 [C] state reached from Monk_Teleport; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
 Monk_TeleportWaitAnim09:
@@ -20004,7 +20006,8 @@ loc_012C7E:
 	move.l	0xC(a6),(a6)	| 012C84
 loc_012C88:
 	bra.w	Monk_FrameAndCollide	| 012C88
-loc_012C8C:
+| Monk_SlideKickFallAnim0BWaitAnim18 [C] state reached from Monk_SlideKickFallAnim0B; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+Monk_SlideKickFallAnim0BWaitAnim18:
 	move.w	#0x18,0x74(a6)	| 012C8C
 	clr.b	0x40(a6)	| 012C92
 	move.l	#Monk_FallBack,(a6)	| 012C96
@@ -20081,9 +20084,10 @@ loc_012D88:
 	move.l	#loc_012D8E,(a6)	| 012D88
 loc_012D8E:
 	cmpi.b	#0x3,(SCROLL_LOCKS-A5_BASE,a5)	| 012D8E
-	bls.b	loc_012D98	| 012D94
+	bls.b	Monk_AppearInSmokeEnterAnim0F	| 012D94
 	rts	| 012D96
-loc_012D98:
+| Monk_AppearInSmokeEnterAnim0F [C] state reached from Monk_AppearInSmoke; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+Monk_AppearInSmokeEnterAnim0F:
 	jsr	(Obj_TakeScrollLock).w	| 012D98
 	move.b	#0x53,0x20(a6)	| 012D9C
 	move.w	#0x19,0x72(a6)	| 012DA2
@@ -20137,9 +20141,10 @@ loc_012E46:
 	move.l	#loc_012E4C,(a6)	| 012E46
 loc_012E4C:
 	cmpi.b	#0x3,(SCROLL_LOCKS-A5_BASE,a5)	| 012E4C
-	bls.b	loc_012E56	| 012E52
+	bls.b	Monk_CloakedStartEnter	| 012E52
 	rts	| 012E54
-loc_012E56:
+| Monk_CloakedStartEnter [C] state reached from Monk_CloakedStart; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+Monk_CloakedStartEnter:
 	move.w	#0xF1F1,0x68(a6)	| 012E56
 	jsr	(Obj_TakeScrollLock).w	| 012E5C
 	move.b	0xBA(a6),0xB1(a6)	| 012E60
@@ -20477,7 +20482,7 @@ Monk_OnHitWaitAnim1F:
 	move.l	#Monk_OnHitSoundAnim20,(a6)	| 0132E8
 	tst.w	0x86(a6)	| 0132EE
 	beq.b	Monk_OnHitSoundAnim20	| 0132F2
-	move.l	#loc_0133BA,0xEA(a6)	| 0132F4
+	move.l	#Monk_OnHitMove_4TakeHitAnim21,0xEA(a6)	| 0132F4
 	move.l	#Monk_OnHitSoundAnim20_2,(a6)	| 0132FC
 	bra.w	Monk_OnHitSoundAnim20_2	| 013302
 | Monk_OnHitSoundAnim20 [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
@@ -20487,9 +20492,10 @@ Monk_OnHitSoundAnim20:
 	move.w	#0x46,d0	| 01330C
 	jsr	(Sound_PlayPanned).w	| 013310
 	move.w	#0x20,0x74(a6)	| 013314
-	move.l	#loc_013324,(a6)	| 01331A
+	move.l	#Monk_OnHitSoundAnim20Move,(a6)	| 01331A
 	clr.b	0x79(a6)	| 013320
-loc_013324:
+| Monk_OnHitSoundAnim20Move [C] state reached from Monk_OnHitSoundAnim20; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+Monk_OnHitSoundAnim20Move:
 	move.l	0x5C(a6),d0	| 013324
 	move.w	#0xCE5C,d1	| 013328
 	jsr	(Math_MulFixed).w	| 01332C
@@ -20536,7 +20542,8 @@ Monk_OnHitMove_4:
 	add.l	d0,0x50(a6)	| 0133AC
 	move.b	0x21(a6),0x20(a6)	| 0133B0
 	bra.w	Monk_FrameAndCollide	| 0133B6
-loc_0133BA:
+| Monk_OnHitMove_4TakeHitAnim21 [C] state reached from Monk_OnHitMove_4; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+Monk_OnHitMove_4TakeHitAnim21:
 	jsr	(Obj_PackStatus).w	| 0133BA
 	move.b	0x21(a6),0x20(a6)	| 0133BE
 	move.w	#0x21,0x74(a6)	| 0133C4
@@ -20553,8 +20560,9 @@ loc_0133BA:
 loc_0133FA:
 	eori.b	#0x1,d0	| 0133FA
 	move.b	d0,0x22(a6)	| 0133FE
-	move.l	#loc_013408,(a6)	| 013402
-loc_013408:
+	move.l	#Monk_OnHitMove_4SoundAnim20,(a6)	| 013402
+| Monk_OnHitMove_4SoundAnim20 [C] state reached from Monk_OnHitMove_4; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+Monk_OnHitMove_4SoundAnim20:
 	jsr	(Obj_ApplyGravity).w	| 013408
 	move.l	0x5C(a6),d0	| 01340C
 	move.w	#0xCEED,d1	| 013410
@@ -20585,12 +20593,13 @@ Monk_OnHitSoundAnim2A:
 	move.w	#0x2A,0x74(a6)	| 013466
 	clr.b	0x79(a6)	| 01346C
 	move.b	0x21(a6),0x20(a6)	| 013470
-	move.l	#loc_01348E,(a6)	| 013476
+	move.l	#Monk_OnHitSoundAnim2AMove,(a6)	| 013476
 	move.w	#0x3,0x5C(a6)	| 01347C
 	btst.b	#0x0,0x22(a6)	| 013482
-	bne.b	loc_01348E	| 013488
+	bne.b	Monk_OnHitSoundAnim2AMove	| 013488
 	neg.w	0x5C(a6)	| 01348A
-loc_01348E:
+| Monk_OnHitSoundAnim2AMove [C] state reached from Monk_OnHitSoundAnim2A; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+Monk_OnHitSoundAnim2AMove:
 	move.l	0x5C(a6),d0	| 01348E
 	add.l	d0,0x50(a6)	| 013492
 	tst.b	0x79(a6)	| 013496
@@ -33283,8 +33292,9 @@ loc_01F540:
 	bne.b	loc_01F512	| 01F544
 	addq.w	#0x3,0x64(a6)	| 01F546
 	move.b	0x21(a6),0x20(a6)	| 01F54A
-	move.l	#loc_01F556,(a6)	| 01F550
-loc_01F556:
+	move.l	#ArmourWarrior_OnHitMove_3Fall,(a6)	| 01F550
+| ArmourWarrior_OnHitMove_3Fall [C] state reached from ArmourWarrior_OnHitMove_3; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitMove_3Fall:
 	jsr	(Obj_ApplyGravity).w	| 01F556
 	bne.w	ArmourWarrior_OnHitMove_3	| 01F55A
 	btst.b	#0x6,0x40(a6)	| 01F55E
@@ -33479,7 +33489,7 @@ ArmourWarrior_OnHitPickAnim0B:
 	move.w	#0xB,0x74(a6)	| 01F7E0
 	move.l	#loc_01F7F4,(a6)	| 01F7E6
 	tst.w	0x24(a6)	| 01F7EC
-	bne.w	loc_01F874	| 01F7F0
+	bne.w	ArmourWarrior_OnHitWaitAnim0DSoundAnim0C	| 01F7F0
 loc_01F7F4:
 	movea.l	0x40(a6),a0	| 01F7F4
 	tst.b	0x7B(a0)	| 01F7F8
@@ -33514,7 +33524,8 @@ loc_01F854:
 	clr.b	0xE8(a6)	| 01F868
 	clr.b	0x7B(a6)	| 01F86C
 	bra.w	ArmourWarrior_OnHitWaitAnim03	| 01F870
-loc_01F874:
+| ArmourWarrior_OnHitWaitAnim0DSoundAnim0C [C] state reached from ArmourWarrior_OnHitWaitAnim0D; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitWaitAnim0DSoundAnim0C:
 	move.w	#0x1B,d0	| 01F874
 	jsr	(Sound_PlayPanned).w	| 01F878
 	move.w	#0xC,0x74(a6)	| 01F87C
@@ -34015,7 +34026,7 @@ ArmourWarrior_PickByDistance:
 	cmpi.w	#0x50,d0	| 01FF1E
 	bge.w	ArmourWarrior_PickByDistanceWaitAnim13	| 01FF22
 	cmpi.w	#0x3C,d0	| 01FF26
-	bge.w	loc_020056	| 01FF2A
+	bge.w	ArmourWarrior_PickByDistanceAim_1WaitAnim09	| 01FF2A
 	bra.w	ArmourWarrior_PickByDistanceAim_2	| 01FF2E
 | ArmourWarrior_PickByDistanceWaitAnim04 [C] state reached from ArmourWarrior_PickByDistance; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
 ArmourWarrior_PickByDistanceWaitAnim04:
@@ -34046,28 +34057,30 @@ loc_01FF92:
 	jsr	(Obj_FaceTarget).w	| 01FF92
 	tst.b	0x79(a6)	| 01FF96
 	bpl.w	ArmourWarrior_FrameEnd	| 01FF9A
-loc_01FF9E:
+| ArmourWarrior_PickByDistanceSoundAnim09Aim [C] state reached from ArmourWarrior_PickByDistanceSoundAnim09; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+ArmourWarrior_PickByDistanceSoundAnim09Aim:
 	jsr	(Obj_AimAtTarget).w	| 01FF9E
 loc_01FFA2:
 	cmpi.w	#0x6E,0xAE(a6)	| 01FFA2
-	bhi.b	loc_01FFC6	| 01FFA8
+	bhi.b	ArmourWarrior_PickByDistanceSoundAnim09WaitAnim03	| 01FFA8
 loc_01FFAA:
 	jsr	(Obj_TargetFormInfo).w	| 01FFAA
 	tst.b	d4	| 01FFAE
 loc_01FFB0:
-	bmi.b	loc_01FFC6	| 01FFB0
+	bmi.b	ArmourWarrior_PickByDistanceSoundAnim09WaitAnim03	| 01FFB0
 	cmpi.b	#0x4,d4	| 01FFB2
 loc_01FFB6:
-	beq.b	loc_01FFC6	| 01FFB6
+	beq.b	ArmourWarrior_PickByDistanceSoundAnim09WaitAnim03	| 01FFB6
 loc_01FFB8:
 	jsr	(Obj_TargetInDepth).w	| 01FFB8
 loc_01FFBC:
-	bmi.b	loc_01FFC6	| 01FFBC
+	bmi.b	ArmourWarrior_PickByDistanceSoundAnim09WaitAnim03	| 01FFBC
 loc_01FFBE:
 	clr.b	0x70(a6)	| 01FFBE
 loc_01FFC2:
 	bra.w	ArmourWarrior_FrameEnd	| 01FFC2
-loc_01FFC6:
+| ArmourWarrior_PickByDistanceSoundAnim09WaitAnim03 [C] state reached from ArmourWarrior_PickByDistanceSoundAnim09; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+ArmourWarrior_PickByDistanceSoundAnim09WaitAnim03:
 	move.w	#0x3,0x74(a6)	| 01FFC6
 	move.l	#0x16000,0x80(a6)	| 01FFCC
 	bsr.w	Enemy_AddSpeedByLevel	| 01FFD4
@@ -34112,30 +34125,34 @@ loc_020040:
 	move.l	#loc_017000,0x80(a6)	| 020046
 	bsr.w	Enemy_AddSpeedByLevel	| 02004E
 	bra.w	ArmourWarrior_BackOff	| 020052
-loc_020056:
+| ArmourWarrior_PickByDistanceAim_1WaitAnim09 [C] state reached from ArmourWarrior_PickByDistanceAim_1; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+ArmourWarrior_PickByDistanceAim_1WaitAnim09:
 	move.w	#0x9,0x74(a6)	| 020056
-loc_02005C:
+| ArmourWarrior_PickByDistanceAim_1Sound [C] state reached from ArmourWarrior_PickByDistanceAim_1; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+ArmourWarrior_PickByDistanceAim_1Sound:
 	move.w	#0x19,d0	| 02005C
 	jsr	(Sound_PlayPanned).w	| 020060
-	move.l	#loc_02006E,(a6)	| 020064
+	move.l	#ArmourWarrior_PickByDistanceAim_1Aim,(a6)	| 020064
 	bra.w	ArmourWarrior_FrameEnd	| 02006A
-loc_02006E:
+| ArmourWarrior_PickByDistanceAim_1Aim [C] state reached from ArmourWarrior_PickByDistanceAim_1; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+ArmourWarrior_PickByDistanceAim_1Aim:
 	jsr	(Obj_FaceTarget).w	| 02006E
 	tst.b	0x79(a6)	| 020072
 	bpl.w	ArmourWarrior_FrameEnd	| 020076
 	jsr	(Obj_AimAtTarget).w	| 02007A
 	cmpi.w	#0x6E,0xAE(a6)	| 02007E
-	bhi.b	loc_0200A2	| 020084
+	bhi.b	ArmourWarrior_PickByDistanceAim_1WaitAnim03	| 020084
 	jsr	(Obj_TargetFormInfo).w	| 020086
 	tst.b	d4	| 02008A
-	bmi.b	loc_0200A2	| 02008C
+	bmi.b	ArmourWarrior_PickByDistanceAim_1WaitAnim03	| 02008C
 	cmpi.b	#0x4,d4	| 02008E
-	beq.b	loc_0200A2	| 020092
+	beq.b	ArmourWarrior_PickByDistanceAim_1WaitAnim03	| 020092
 	jsr	(Obj_TargetInDepth).w	| 020094
-	bmi.b	loc_0200A2	| 020098
+	bmi.b	ArmourWarrior_PickByDistanceAim_1WaitAnim03	| 020098
 	clr.b	0x70(a6)	| 02009A
 	bra.w	ArmourWarrior_FrameEnd	| 02009E
-loc_0200A2:
+| ArmourWarrior_PickByDistanceAim_1WaitAnim03 [C] state reached from ArmourWarrior_PickByDistanceAim_1; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+ArmourWarrior_PickByDistanceAim_1WaitAnim03:
 	move.w	#0x3,0x74(a6)	| 0200A2
 	move.l	#loc_016400,0x80(a6)	| 0200A8
 	bsr.w	Enemy_AddSpeedByLevel	| 0200B0
@@ -34190,7 +34207,7 @@ loc_020152:
 	bge.w	ArmourWarrior_TacticForm0PickAnim04	| 020162
 	cmpi.w	#0x3C,d0	| 020166
 	bge.w	ArmourWarrior_TacticForm0Aim_4	| 02016A
-	bra.w	loc_020478	| 02016E
+	bra.w	ArmourWarrior_TacticForm0Aim_4AimAnim05	| 02016E
 | ArmourWarrior_TacticForm0WaitAnim05 [C] state reached from ArmourWarrior_TacticForm0; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
 ArmourWarrior_TacticForm0WaitAnim05:
 	move.w	#0x5,0x74(a6)	| 020172
@@ -34258,8 +34275,9 @@ ArmourWarrior_TacticForm0PickAnim04:
 	move.w	#0x4,0x74(a6)	| 02024A
 	move.l	#0x24000,0x80(a6)	| 020250
 	bsr.w	Enemy_AddSpeedByLevel	| 020258
-	move.l	#loc_020262,(a6)	| 02025C
-loc_020262:
+	move.l	#ArmourWarrior_TacticForm0PickAnim04Aim_1,(a6)	| 02025C
+| ArmourWarrior_TacticForm0PickAnim04Aim_1 [C] state reached from ArmourWarrior_TacticForm0PickAnim04; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0PickAnim04Aim_1:
 	jsr	(Obj_AimAtTarget).w	| 020262
 	move.w	0xAC(a6),0x84(a6)	| 020266
 	jsr	(Obj_SpeedVector).w	| 02026C
@@ -34270,7 +34288,7 @@ loc_020262:
 	jsr	(Obj_ClampYToCamera).w	| 020280
 	jsr	(Obj_FaceMoveDirection).w	| 020284
 	cmpi.w	#0x5A,0xAE(a6)	| 020288
-	bls.b	loc_0202B4	| 02028E
+	bls.b	ArmourWarrior_TacticForm0PickAnim04SoundAnim09	| 02028E
 	cmpi.w	#0x8C,0xAE(a6)	| 020290
 	bhi.w	ArmourWarrior_FrameEnd	| 020296
 	jsr	(Obj_TargetFormInfo).w	| 02029A
@@ -34280,39 +34298,43 @@ loc_020262:
 	beq.w	ArmourWarrior_FrameEnd	| 0202A8
 	jsr	(Obj_TargetInDepth).w	| 0202AC
 	bmi.w	ArmourWarrior_FrameEnd	| 0202B0
-loc_0202B4:
+| ArmourWarrior_TacticForm0PickAnim04SoundAnim09 [C] state reached from ArmourWarrior_TacticForm0PickAnim04; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0PickAnim04SoundAnim09:
 	move.w	#0x9,0x74(a6)	| 0202B4
 	move.w	#0x19,d0	| 0202BA
 	jsr	(Sound_PlayPanned).w	| 0202BE
-	move.l	#loc_0202CC,(a6)	| 0202C2
+	move.l	#ArmourWarrior_TacticForm0PickAnim04SoundAnim07,(a6)	| 0202C2
 	bra.w	ArmourWarrior_FrameEnd	| 0202C8
-loc_0202CC:
+| ArmourWarrior_TacticForm0PickAnim04SoundAnim07 [C] state reached from ArmourWarrior_TacticForm0PickAnim04; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0PickAnim04SoundAnim07:
 	jsr	(Obj_FaceTarget).w	| 0202CC
 	tst.b	0x79(a6)	| 0202D0
 	bpl.w	ArmourWarrior_FrameEnd	| 0202D4
 	move.w	#0x7,0x74(a6)	| 0202D8
 	move.w	#0x19,d0	| 0202DE
 	jsr	(Sound_PlayPanned).w	| 0202E2
-	move.l	#loc_0202F0,(a6)	| 0202E6
+	move.l	#ArmourWarrior_TacticForm0PickAnim04Aim_2,(a6)	| 0202E6
 	bra.w	ArmourWarrior_FrameEnd	| 0202EC
-loc_0202F0:
+| ArmourWarrior_TacticForm0PickAnim04Aim_2 [C] state reached from ArmourWarrior_TacticForm0PickAnim04; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0PickAnim04Aim_2:
 	jsr	(Obj_FaceTarget).w	| 0202F0
 	tst.b	0x79(a6)	| 0202F4
 	bpl.w	ArmourWarrior_FrameEnd	| 0202F8
 	jsr	(Obj_AimAtTarget).w	| 0202FC
 loc_020300:
 	cmpi.w	#0x82,0xAE(a6)	| 020300
-	bhi.b	loc_020324	| 020306
+	bhi.b	ArmourWarrior_TacticForm0PickAnim04WaitAnim03	| 020306
 	jsr	(Obj_TargetFormInfo).w	| 020308
 	tst.b	d4	| 02030C
-	bmi.b	loc_020324	| 02030E
+	bmi.b	ArmourWarrior_TacticForm0PickAnim04WaitAnim03	| 02030E
 	cmpi.b	#0x4,d4	| 020310
-	beq.b	loc_020324	| 020314
+	beq.b	ArmourWarrior_TacticForm0PickAnim04WaitAnim03	| 020314
 	jsr	(Obj_TargetInDepth).w	| 020316
-	bmi.b	loc_020324	| 02031A
+	bmi.b	ArmourWarrior_TacticForm0PickAnim04WaitAnim03	| 02031A
 	clr.b	0x70(a6)	| 02031C
 	bra.w	ArmourWarrior_FrameEnd	| 020320
-loc_020324:
+| ArmourWarrior_TacticForm0PickAnim04WaitAnim03 [C] state reached from ArmourWarrior_TacticForm0PickAnim04; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0PickAnim04WaitAnim03:
 	move.w	#0x3,0x74(a6)	| 020324
 	move.l	#0x15000,0x80(a6)	| 02032A
 	bsr.w	Enemy_AddSpeedByLevel	| 020332
@@ -34393,7 +34415,8 @@ loc_020456:
 	bsr.w	Enemy_AddSpeedByLevel	| 020468
 	move.l	#loc_016800,0x80(a6)	| 02046C
 	bra.w	ArmourWarrior_BackOff	| 020474
-loc_020478:
+| ArmourWarrior_TacticForm0Aim_4AimAnim05 [C] state reached from ArmourWarrior_TacticForm0Aim_4; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0Aim_4AimAnim05:
 	move.w	#0x5,0x74(a6)	| 020478
 	move.l	#loc_028000,0x80(a6)	| 02047E
 	bsr.w	Enemy_AddSpeedByLevel	| 020486
@@ -34403,8 +34426,9 @@ loc_020478:
 	jsr	(Obj_SpeedVector).w	| 020498
 	move.l	d0,0x5C(a6)	| 02049C
 	jsr	(Obj_FaceMoveDirection).w	| 0204A0
-	move.l	#loc_0204AA,(a6)	| 0204A4
-loc_0204AA:
+	move.l	#ArmourWarrior_TacticForm0Aim_4Aim_1,(a6)	| 0204A4
+| ArmourWarrior_TacticForm0Aim_4Aim_1 [C] state reached from ArmourWarrior_TacticForm0Aim_4; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0Aim_4Aim_1:
 	jsr	(Obj_AimAtTarget).w	| 0204AA
 	move.w	0xAC(a6),0x84(a6)	| 0204AE
 	jsr	(Obj_SnapDirectionH).w	| 0204B4
@@ -34414,35 +34438,40 @@ loc_0204AA:
 	cmpi.w	#0x2,d1	| 0204C4
 	beq.b	loc_0204D2	| 0204C8
 	cmpi.w	#0x28,0xAE(a6)	| 0204CA
-	bgt.b	loc_020512	| 0204D0
+	bgt.b	ArmourWarrior_TacticForm0Aim_4Move	| 0204D0
 loc_0204D2:
-	move.l	#loc_0204DA,(a6)	| 0204D2
-	bra.b	loc_020512	| 0204D8
-loc_0204DA:
+	move.l	#ArmourWarrior_TacticForm0Aim_4Aim_2,(a6)	| 0204D2
+	bra.b	ArmourWarrior_TacticForm0Aim_4Move	| 0204D8
+| ArmourWarrior_TacticForm0Aim_4Aim_2 [C] state reached from ArmourWarrior_TacticForm0Aim_4; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0Aim_4Aim_2:
 	jsr	(Obj_ScreenColumn).w	| 0204DA
 	cmpi.w	#0x2,d1	| 0204DE
-	beq.b	loc_0204F0	| 0204E2
+	beq.b	ArmourWarrior_TacticForm0Aim_4WaitAnim05	| 0204E2
 	jsr	(Obj_AimAtTarget).w	| 0204E4
 	cmpi.w	#0x58,0xAE(a6)	| 0204E8
-	bls.b	loc_020512	| 0204EE
-loc_0204F0:
+	bls.b	ArmourWarrior_TacticForm0Aim_4Move	| 0204EE
+| ArmourWarrior_TacticForm0Aim_4WaitAnim05 [C] state reached from ArmourWarrior_TacticForm0Aim_4; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0Aim_4WaitAnim05:
 	move.l	#0x15000,0x80(a6)	| 0204F0
 	bsr.w	Enemy_AddSpeedByLevel	| 0204F8
 	jsr	(Obj_FaceTarget).w	| 0204FC
-	move.l	#loc_02051E,0xC(a6)	| 020500
+	move.l	#ArmourWarrior_TacticForm0Aim_4SoundAnim08,0xC(a6)	| 020500
 	move.w	#0x5,0x74(a6)	| 020508
 	bra.w	ArmourWarrior_ChaseDepth	| 02050E
-loc_020512:
+| ArmourWarrior_TacticForm0Aim_4Move [C] state reached from ArmourWarrior_TacticForm0Aim_4; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0Aim_4Move:
 	move.l	0x5C(a6),d0	| 020512
 	add.l	d0,0x50(a6)	| 020516
 	bra.w	ArmourWarrior_FrameEnd	| 02051A
-loc_02051E:
+| ArmourWarrior_TacticForm0Aim_4SoundAnim08 [C] state reached from ArmourWarrior_TacticForm0Aim_4; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0Aim_4SoundAnim08:
 	move.w	#0x8,0x74(a6)	| 02051E
 	move.w	#0x19,d0	| 020524
 	jsr	(Sound_PlayPanned).w	| 020528
 	clr.b	0x79(a6)	| 02052C
-	move.l	#loc_020536,(a6)	| 020530
-loc_020536:
+	move.l	#ArmourWarrior_TacticForm0Aim_4SoundAnim07,(a6)	| 020530
+| ArmourWarrior_TacticForm0Aim_4SoundAnim07 [C] state reached from ArmourWarrior_TacticForm0Aim_4; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0Aim_4SoundAnim07:
 	jsr	(Obj_FaceTarget).w	| 020536
 	tst.b	0x79(a6)	| 02053A
 	bpl.w	ArmourWarrior_FrameEnd	| 02053E
@@ -35269,9 +35298,10 @@ ArmourWarrior_WaitWave58Pick:
 	movea.l	(a0,d0.w),a0	| 021216
 	jmp	(a0)	| 02121A
 dat_02121C:
-	dc.l	loc_021224
+	dc.l	ArmourWarrior_WaitWave58PickPickAnim00
 	dc.l	ArmourWarrior_WaitWave58PickAnim02
-loc_021224:
+| ArmourWarrior_WaitWave58PickPickAnim00 [C] state reached from ArmourWarrior_WaitWave58Pick; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58PickPickAnim00:
 	jsr	(Rand_Byte).w	| 021224
 	andi.w	#0x7F,d0	| 021228
 	addi.w	#0x1E,d0	| 02122C
@@ -35280,7 +35310,8 @@ loc_021224:
 	move.l	#loc_021240,(a6)	| 02123A
 loc_021240:
 	jsr	(sub_004B54).w	| 021240
-loc_021244:
+| ArmourWarrior_WaitWave58PickWaitAnim13 [C] state reached from ArmourWarrior_WaitWave58Pick; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58PickWaitAnim13:
 	bmi.w	loc_021258	| 021244
 	move.l	#ArmourWarrior_Engage,(a6)	| 021248
 	move.w	#0x13,0x74(a6)	| 02124E
@@ -35554,9 +35585,10 @@ loc_0215D8:
 	bra.w	ArmourWarrior_FrameEnd	| 0215E4
 | ArmourWarrior_ChaseDepth [C] moves to the target's depth before the next move (ran in MAME forced spawns 2026-12-22)
 ArmourWarrior_ChaseDepth:
-	move.l	#loc_0215F2,(a6)	| 0215E8
+	move.l	#ArmourWarrior_ChaseDepthAim,(a6)	| 0215E8
 	bsr.w	Enemy_AddSpeedByLevel	| 0215EE
-loc_0215F2:
+| ArmourWarrior_ChaseDepthAim [C] state reached from ArmourWarrior_ChaseDepth; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+ArmourWarrior_ChaseDepthAim:
 	jsr	(Obj_AimAtTarget).w	| 0215F2
 	move.w	0xAC(a6),0x84(a6)	| 0215F6
 	jsr	(Obj_TurnVertical).w	| 0215FC
@@ -45373,8 +45405,9 @@ loc_02AFD0:
 	neg.l	0x60(a6)	| 02AFEE
 loc_02AFF2:
 	move.w	0x20(a6),0xB0(a6)	| 02AFF2
-	move.l	#loc_02AFFE,(a6)	| 02AFF8
-loc_02AFFE:
+	move.l	#Kunoichi_HitGround0AimAnim06,(a6)	| 02AFF8
+| Kunoichi_HitGround0AimAnim06 [C] state reached from Kunoichi_HitGround0; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+Kunoichi_HitGround0AimAnim06:
 	move.l	0x5C(a6),d0	| 02AFFE
 	add.l	d0,0x50(a6)	| 02B002
 	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02B006
@@ -45462,9 +45495,10 @@ loc_02B14C:
 	move.w	#0x140,d2	| 02B158
 	jsr	(Range_Above).l	| 02B15C
 	tst.w	d0	| 02B162
-	beq.w	loc_02B16E	| 02B164
+	beq.w	Kunoichi_HitGround1AimAnim10Move	| 02B164
 	move.l	#loc_02B176,(a6)	| 02B168
-loc_02B16E:
+| Kunoichi_HitGround1AimAnim10Move [C] state reached from Kunoichi_HitGround1AimAnim10; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+Kunoichi_HitGround1AimAnim10Move:
 	move.l	0x5C(a6),d0	| 02B16E
 	add.l	d0,0x50(a6)	| 02B172
 loc_02B176:
@@ -45554,10 +45588,11 @@ loc_02B2C4:
 	movea.l	0x98(a6),a0	| 02B2CC
 	ori.b	#0x20,0xB7(a0)	| 02B2D0
 	move.w	#0x10,0xB0(a6)	| 02B2D6
-	move.l	#loc_02B2EE,0xA4(a6)	| 02B2DC
+	move.l	#Kunoichi_DefeatedEnd_1,0xA4(a6)	| 02B2DC
 	move.l	#Kunoichi_FlashThen,(a6)	| 02B2E4
 	bra.w	Kunoichi_FlashThen	| 02B2EA
-loc_02B2EE:
+| Kunoichi_DefeatedEnd_1 [C] state reached from Kunoichi_Defeated; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+Kunoichi_DefeatedEnd_1:
 	jsr	(Obj_ReleaseScrollLock).w	| 02B2EE
 	jmp	(Task_Kill).l	| 02B2F2
 loc_02B2F8:
@@ -45587,8 +45622,9 @@ loc_02B35C:
 	move.l	#0x0,0x64(a6)	| 02B366
 	move.l	#loc_008000,0x6A(a6)	| 02B36E
 	ori.b	#0x1,0x7C(a6)	| 02B376
-	move.l	#loc_02B382,(a6)	| 02B37C
-loc_02B382:
+	move.l	#Kunoichi_DefeatedSoundAnim12,(a6)	| 02B37C
+| Kunoichi_DefeatedSoundAnim12 [C] state reached from Kunoichi_Defeated; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+Kunoichi_DefeatedSoundAnim12:
 	move.l	0x5C(a6),d0	| 02B382
 	add.l	d0,0x50(a6)	| 02B386
 	jsr	(Obj_ApplyGravity).w	| 02B38A
@@ -45609,10 +45645,11 @@ loc_02B3CA:
 	btst.b	#0x5,0xB7(a6)	| 02B3CA
 	beq.w	Kunoichi_FrameNoCollide	| 02B3D0
 	move.w	#0x10,0xB0(a6)	| 02B3D4
-	move.l	#loc_02B3EC,0xA4(a6)	| 02B3DA
+	move.l	#Kunoichi_DefeatedEnd_2,0xA4(a6)	| 02B3DA
 	move.l	#Kunoichi_FlashThen,(a6)	| 02B3E2
 	bra.w	Kunoichi_FlashThen	| 02B3E8
-loc_02B3EC:
+| Kunoichi_DefeatedEnd_2 [C] state reached from Kunoichi_Defeated; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
+Kunoichi_DefeatedEnd_2:
 	jmp	(Task_Kill).l	| 02B3EC
 dat_02B3F2:
 	dc.l	Kunoichi_HitAir0
@@ -46070,8 +46107,9 @@ Kunoichi_MoveA9:
 	neg.l	0x5C(a6)	| 02BAE2
 loc_02BAE6:
 	jsr	(Obj_FaceTarget).w	| 02BAE6
-	move.l	#loc_02BAF0,(a6)	| 02BAEA
-loc_02BAF0:
+	move.l	#Kunoichi_MoveA9Move,(a6)	| 02BAEA
+| Kunoichi_MoveA9Move [C] state reached from Kunoichi_MoveA9; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+Kunoichi_MoveA9Move:
 	move.l	0x5C(a6),d0	| 02BAF0
 	add.l	d0,0x50(a6)	| 02BAF4
 	tst.b	0x79(a6)	| 02BAF8
@@ -47134,13 +47172,14 @@ Kunoichi_IdleAPick_2:
 	lea.l	(dat_02CB5E,pc),a1	| 02CAFC
 	nop	| 02CB00
 	cmpi.b	#0xFF,0xF9(a6)	| 02CB02
-	bne.w	loc_02CB1C	| 02CB08
+	bne.w	Kunoichi_IdleAPick_2Pick	| 02CB08
 	moveq	#0x0,d0	| 02CB0C
 	jsr	(Rand_Byte).w	| 02CB0E
 	divu.w	#0x3,d0	| 02CB12
 	swap	d0	| 02CB16
 	bra.w	loc_02CB4A	| 02CB18
-loc_02CB1C:
+| Kunoichi_IdleAPick_2Pick [C] state reached from Kunoichi_IdleAPick_2; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+Kunoichi_IdleAPick_2Pick:
 	lea.l	(dat_02CB62,pc),a1	| 02CB1C
 	nop	| 02CB20
 	cmpi.b	#0xFE,0xF9(a6)	| 02CB22
@@ -47440,7 +47479,7 @@ Kunoichi_IdleC:
 dat_02CE9C:
 	dc.l	loc_02CEBE
 	dc.l	loc_02CEC8
-	dc.l	loc_02CEE8
+	dc.l	Kunoichi_IdleCPick_1
 	dc.l	Kunoichi_IdleCPick
 	dc.l	Kunoichi_IdleCPick_2
 	dc.l	Kunoichi_IdleCPick_4
@@ -47459,7 +47498,8 @@ loc_02CEC8:
 	bra.w	Kunoichi_PickScriptA	| 02CEDA
 dat_02CEDE:
 	dc.b	0x01,0x03,0x03,0x03,0x01,0x04,0x03,0x03,0x03,0xFF
-loc_02CEE8:
+| Kunoichi_IdleCPick_1 [C] state reached from Kunoichi_IdleC; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
+Kunoichi_IdleCPick_1:
 	lea.l	(dat_02CF18,pc),a0	| 02CEE8
 	nop	| 02CEEC
 	moveq	#0x0,d0	| 02CEEE
@@ -47762,9 +47802,10 @@ HannyaMask_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 02D3F6
 	movea.l	0xA8(a6),a0	| 02D3FC
 	btst.b	#0x0,0x22(a0)	| 02D400
-	beq.w	loc_02D410	| 02D406
+	beq.w	HannyaMask_OnHitTakeHit	| 02D406
 	ori.b	#0x8,0xB7(a6)	| 02D40A
-loc_02D410:
+| HannyaMask_OnHitTakeHit [C] state reached from HannyaMask_OnHit; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_OnHitTakeHit:
 	tst.b	0xE8(a6)	| 02D410
 	bpl.w	HannyaMask_HitNoDamage	| 02D414
 	subq.w	#0x1,0x86(a6)	| 02D418
@@ -47776,9 +47817,10 @@ loc_02D410:
 loc_02D432:
 	movea.l	0xA8(a6),a0	| 02D432
 	cmpi.b	#0xFF,0x8E(a0)	| 02D436
-	bne.w	loc_02D446	| 02D43C
+	bne.w	HannyaMask_OnHitDispatch_1	| 02D43C
 	move.w	#0x2,0xB0(a6)	| 02D440
-loc_02D446:
+| HannyaMask_OnHitDispatch_1 [C] state reached from HannyaMask_OnHit; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_OnHitDispatch_1:
 	tst.l	0x24(a6)	| 02D446
 	beq.w	HannyaMask_HitOnGround	| 02D44A
 	lea.l	(dat_02D668,pc),a0	| 02D44E
@@ -47793,10 +47835,11 @@ loc_02D462:
 loc_02D468:
 	movea.l	0xA8(a6),a0	| 02D468
 	tst.b	0x7B(a0)	| 02D46C
-	bpl.w	loc_02D47E	| 02D470
+	bpl.w	HannyaMask_OnHitDispatch_2	| 02D470
 	eori.b	#0x1,0x20(a6)	| 02D474
 	bra.w	HannyaMask_FrameNoCollide	| 02D47A
-loc_02D47E:
+| HannyaMask_OnHitDispatch_2 [C] state reached from HannyaMask_OnHit; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_OnHitDispatch_2:
 	clr.b	0x20(a6)	| 02D47E
 	movea.l	0xA4(a6),a0	| 02D482
 	jmp	(a0)	| 02D486
@@ -47881,9 +47924,10 @@ HannyaMask_Defeated:
 	move.l	a1,0x98(a6)	| 02D588
 	move.l	#0xFFFE0000,0x5C(a6)	| 02D58C
 	move.w	#0x2,0xB0(a6)	| 02D594
-	move.l	#loc_02D5A4,(a6)	| 02D59A
+	move.l	#HannyaMask_DefeatedMove,(a6)	| 02D59A
 	bra.w	HannyaMask_FrameNoCollide	| 02D5A0
-loc_02D5A4:
+| HannyaMask_DefeatedMove [C] state reached from HannyaMask_Defeated; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_DefeatedMove:
 	move.l	0x5C(a6),d0	| 02D5A4
 	add.l	d0,0x50(a6)	| 02D5A8
 	neg.l	d0	| 02D5AC
@@ -47901,8 +47945,9 @@ loc_02D5D2:
 	bpl.w	HannyaMask_FrameNoCollide	| 02D5DE
 	movea.l	0x98(a6),a0	| 02D5E2
 	ori.b	#0x20,0xB7(a0)	| 02D5E6
-	move.l	#loc_02D5F2,(a6)	| 02D5EC
-loc_02D5F2:
+	move.l	#HannyaMask_DefeatedEnd,(a6)	| 02D5EC
+| HannyaMask_DefeatedEnd [C] state reached from HannyaMask_Defeated; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_DefeatedEnd:
 	move.l	0x64(a6),d0	| 02D5F2
 	add.l	d0,0x24(a6)	| 02D5F6
 	cmpi.w	#0x100,0x24(a6)	| 02D5FA
@@ -47923,8 +47968,9 @@ loc_02D638:
 	btst.b	#0x5,0xB7(a6)	| 02D638
 	beq.w	HannyaMask_FrameNoCollide	| 02D63E
 	move.l	#0xA0000,0x64(a6)	| 02D642
-	move.l	#loc_02D650,(a6)	| 02D64A
-loc_02D650:
+	move.l	#HannyaMaskPiece_StartEnd,(a6)	| 02D64A
+| HannyaMaskPiece_StartEnd [C] state reached from HannyaMaskPiece_Start; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMaskPiece_StartEnd:
 	move.l	0x64(a6),d0	| 02D650
 	add.l	d0,0x24(a6)	| 02D654
 	cmpi.w	#0x100,0x24(a6)	| 02D658
@@ -48003,9 +48049,10 @@ HannyaMask_Start87:
 	move.l	#loc_02D770,(a6)	| 02D76A
 loc_02D770:
 	jsr	(Obj_IsCurrentWave).w	| 02D770
-	beq.w	loc_02D77A	| 02D774
+	beq.w	HannyaMask_Start87Sound	| 02D774
 	rts	| 02D778
-loc_02D77A:
+| HannyaMask_Start87Sound [C] state reached from HannyaMask_Start87; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_Start87Sound:
 	move.b	#0x1,0xF8(a6)	| 02D77A
 	jsr	(Obj_TakeScrollLock).w	| 02D780
 	move.w	#0x56,d0	| 02D784
@@ -48067,8 +48114,9 @@ loc_02D842:
 	bpl.w	loc_02D86A	| 02D862
 	neg.l	0x5C(a6)	| 02D866
 loc_02D86A:
-	move.l	#loc_02D870,(a6)	| 02D86A
-loc_02D870:
+	move.l	#HannyaMask_Start87Move,(a6)	| 02D86A
+| HannyaMask_Start87Move [C] state reached from HannyaMask_Start87; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_Start87Move:
 	jsr	(HannyaMask_Blink,pc)	| 02D870
 	nop	| 02D874
 	move.l	0x5C(a6),d0	| 02D876
@@ -48095,8 +48143,9 @@ loc_02D8A6:
 	bpl.w	loc_02D8CE	| 02D8C6
 	neg.l	0x5C(a6)	| 02D8CA
 loc_02D8CE:
-	move.l	#loc_02D8D4,(a6)	| 02D8CE
-loc_02D8D4:
+	move.l	#HannyaMask_Start87End,(a6)	| 02D8CE
+| HannyaMask_Start87End [C] state reached from HannyaMask_Start87; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_Start87End:
 	jsr	(HannyaMask_Blink,pc)	| 02D8D4
 	nop	| 02D8D8
 	move.l	0x5C(a6),d0	| 02D8DA
@@ -48254,9 +48303,10 @@ HannyaMask_Start89:
 	move.l	#loc_02DB00,(a6)	| 02DAFA
 loc_02DB00:
 	jsr	(Obj_IsCurrentWave).w	| 02DB00
-	beq.w	loc_02DB0A	| 02DB04
+	beq.w	HannyaMask_Start89Sound	| 02DB04
 	rts	| 02DB08
-loc_02DB0A:
+| HannyaMask_Start89Sound [C] state reached from HannyaMask_Start89; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_Start89Sound:
 	move.b	#0x1,0xF8(a6)	| 02DB0A
 	jsr	(Obj_TakeScrollLock).w	| 02DB10
 	move.w	#0x56,d0	| 02DB14
@@ -48298,9 +48348,10 @@ loc_02DBAA:
 	move.l	0x64(a6),d0	| 02DBAA
 	sub.l	d0,0x24(a6)	| 02DBAE
 	subi.l	#0x800,0x64(a6)	| 02DBB2
-	bpl.w	loc_02DBC4	| 02DBBA
-	move.l	#loc_02DBC4,(a6)	| 02DBBE
-loc_02DBC4:
+	bpl.w	HannyaMask_Start89End	| 02DBBA
+	move.l	#HannyaMask_Start89End,(a6)	| 02DBBE
+| HannyaMask_Start89End [C] state reached from HannyaMask_Start89; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_Start89End:
 	jsr	(HannyaMask_Blink,pc)	| 02DBC4
 	nop	| 02DBC8
 	move.l	0x5C(a6),d0	| 02DBCA
@@ -48334,9 +48385,10 @@ HannyaMask_Start90:
 	move.l	#loc_02DC2A,(a6)	| 02DC24
 loc_02DC2A:
 	jsr	(Obj_IsCurrentWave).w	| 02DC2A
-	beq.w	loc_02DC34	| 02DC2E
+	beq.w	HannyaMask_Start90Sound	| 02DC2E
 	rts	| 02DC32
-loc_02DC34:
+| HannyaMask_Start90Sound [C] state reached from HannyaMask_Start90; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_Start90Sound:
 	move.b	#0x1,0xF8(a6)	| 02DC34
 	jsr	(Obj_TakeScrollLock).w	| 02DC3A
 	move.w	#0x56,d0	| 02DC3E
@@ -48383,9 +48435,10 @@ HannyaMask_Start91:
 	move.l	#loc_02DCE2,(a6)	| 02DCDC
 loc_02DCE2:
 	jsr	(Obj_IsCurrentWave).w	| 02DCE2
-	beq.w	loc_02DCEC	| 02DCE6
+	beq.w	HannyaMask_Start91Sound	| 02DCE6
 	rts	| 02DCEA
-loc_02DCEC:
+| HannyaMask_Start91Sound [C] state reached from HannyaMask_Start91; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_Start91Sound:
 	move.b	#0x1,0xF8(a6)	| 02DCEC
 	jsr	(Obj_TakeScrollLock).w	| 02DCF2
 	move.w	#0x56,d0	| 02DCF6
@@ -48430,10 +48483,11 @@ loc_02DD72:
 	neg.l	0x5C(a6)	| 02DD98
 	eori.b	#0x1,0x22(a6)	| 02DD9C
 	move.l	#0x0,0x64(a6)	| 02DDA2
-	move.l	#loc_02DDBC,0xA4(a6)	| 02DDAA
+	move.l	#HannyaMask_Start91End,0xA4(a6)	| 02DDAA
 	move.l	#HannyaMask_Bounce,(a6)	| 02DDB2
 	bra.w	HannyaMask_Bounce	| 02DDB8
-loc_02DDBC:
+| HannyaMask_Start91End [C] state reached from HannyaMask_Start91; ran in MAME (forced spawn, area 3 run from record $045776, 2026-12-22); name from what the code calls
+HannyaMask_Start91End:
 	jsr	(Obj_UpdateScreenPos).w	| 02DDBC
 	move.w	0x14(a6),d0	| 02DDC0
 	move.w	#0xFFC0,d1	| 02DDC4
@@ -71050,7 +71104,7 @@ dat_080004:
 	dc.b	0x2A,0xAE,0x00,0x08,0x2A,0xF4,0x00,0x08,0x2B,0x82,0x00,0x08,0x2C,0x1E,0x00,0x08
 	dc.b	0x2C,0xBA,0x00,0x08,0x2C,0xFE,0x00,0x08,0x2D,0x54,0x00,0x08,0x2D,0x5C,0x00,0x08
 	dc.b	0x2D,0x9C,0x00,0x08,0x2D,0xDA,0x00,0x08,0x2D,0xDA,0xFF,0xFF
-	dc.l	loc_02005C
+	dc.l	ArmourWarrior_PickByDistanceAim_1Sound
 	dc.b	0x0B,0x15,0x06,0x08,0x2A,0xCC,0x06,0x08,0x2A,0xD6,0x06,0x08,0x2A,0xE0,0x06,0x08
 	dc.b	0x2A,0xEA,0xFF,0xFF,0x00,0x06,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x98,0x00,0x00
 	dc.b	0x00,0x00
@@ -71058,7 +71112,7 @@ dat_080004:
 	dc.b	0x00,0x99,0x00,0x01,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x9A,0x00,0x02,0x00,0x00
 	dc.l	loc_01FFBE
 	dc.b	0x00,0x98,0x00,0x03,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02005C
+	dc.l	ArmourWarrior_PickByDistanceAim_1Sound
 	dc.b	0x0B,0x15,0xFF,0xFF,0x00,0x04,0x26,0x68,0x21,0x1F,0x03,0x08,0x2B,0x3C,0x03,0x08
 	dc.b	0x2B,0x46,0x03,0x08,0x2B,0x50,0xFF,0xFF,0x00,0x05,0x00,0x07,0x00,0x00,0xFF,0xFF
 	dc.l	loc_010100
@@ -71069,7 +71123,7 @@ dat_080004:
 	dc.b	0x00,0x98,0x00,0x0A,0x00,0x00,0x00,0x01,0xFF,0xD0,0x00,0x98,0x00,0x0B,0x00,0x00
 	dc.b	0x00,0x01,0xFF,0xC0,0x00,0x98,0x00,0x0C,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x98
 	dc.b	0x00,0x0C,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02005C
+	dc.l	ArmourWarrior_PickByDistanceAim_1Sound
 	dc.b	0x0B,0x15,0xFF,0xFF,0x00,0x04,0x24,0x61,0x29,0x17,0x03,0x08,0x2B,0xCE,0x03,0x08
 	dc.b	0x2B,0xD8,0x03,0x08,0x2B,0xE2,0x03,0x08,0x2B,0xEC,0x03,0x08,0x2B,0xF6,0xFF,0xFF
 	dc.b	0x00,0x05,0x00,0x07,0x00,0x00,0xFF,0xFF
@@ -71081,7 +71135,7 @@ dat_080004:
 	dc.b	0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x98,0x00,0x0E,0x00,0x00,0x00,0x01,0xFF,0xD0
 	dc.b	0x00,0x98,0x00,0x0F,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x98,0x00,0x10,0x00,0x00
 	dc.b	0x00,0x01,0xFF,0xC0,0x00,0x98,0x00,0x10,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02005C
+	dc.l	ArmourWarrior_PickByDistanceAim_1Sound
 	dc.b	0x0B,0x15,0xFF,0xFF,0x00,0x04,0xEC,0x69,0x1C,0x15,0x03,0x08,0x2C,0x6A,0x03,0x08
 	dc.b	0x2C,0x74,0x03,0x08,0x2C,0x7E,0xFF,0xFF,0x00,0x05,0x00,0x07,0x00,0x00,0xFF,0xFF
 	dc.l	loc_010100
@@ -71093,7 +71147,7 @@ dat_080004:
 	dc.b	0x00,0x19,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x98,0x00,0x19,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0xC0,0x00,0x98,0x00,0x11,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x98,0x00,0x08
 	dc.b	0x00,0x00,0xFF,0xFF
-	dc.l	loc_02005C
+	dc.l	ArmourWarrior_PickByDistanceAim_1Sound
 	dc.b	0x0B,0x15,0x06,0x08,0x2C,0xD6,0x06,0x08,0x2C,0xE0,0x06,0x08,0x2C,0xEA,0x06,0x08
 	dc.b	0x2C,0xF4,0xFF,0xFF,0x00,0x07,0x00,0x01,0xFF,0xC0,0x00,0x98,0x00,0x14,0x00,0x00
 	dc.b	0x00,0x01,0xFF,0xC0,0x00,0x78,0x00,0x15,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x78
@@ -71514,7 +71568,7 @@ dat_080004:
 	dc.b	0x00,0x06,0x00,0x00,0xFF,0xFF,0x00,0x02,0x01,0x41,0x09,0x15,0x02,0x08,0x42,0x0A
 	dc.b	0x02,0x08,0x42,0x14,0x02,0x08,0x42,0x1E,0x02,0x08,0x42,0x28,0xFF,0xFF,0x00,0x06
 	dc.b	0x00,0x00,0xFF,0xFF
-	dc.l	loc_021244
+	dc.l	ArmourWarrior_WaitWave58PickWaitAnim13
 	dc.b	0x19,0x19,0x06,0x08,0x42,0x3C,0x06,0x08,0x42,0x46,0x06,0x08,0x42,0x50,0x06,0x08
 	dc.b	0x42,0x5A,0x06,0x08,0x42,0x64,0xFF,0xFF,0x00,0x06,0x00,0x03
 	dc.l	loc_00FFD0
@@ -73049,7 +73103,7 @@ dat_080004:
 	dc.b	0x8B,0xF8,0x05,0x08,0x8C,0x02,0x05,0x08,0x8C,0x0C,0x05,0x08,0x8C,0x16,0x05,0x08
 	dc.b	0x8C,0x20,0xFF,0xFF,0x00,0x07,0x00,0x01,0xFF,0xC0,0x00,0x88,0x81,0x63,0x00,0x00
 	dc.b	0x00,0x01,0xFF,0xC0,0x00,0x83,0x82,0x4F,0x00,0x00
-	dc.l	loc_01FFC6
+	dc.l	ArmourWarrior_PickByDistanceSoundAnim09WaitAnim03
 	dc.b	0x00,0x80,0x80,0x91,0x00,0x00,0x00,0x01,0xFF,0xD5,0x00,0x82,0x80,0x94,0x00,0x00
 	dc.b	0x00,0x01,0xFF,0xD0,0x00,0x80,0x82,0x4E,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x80
 	dc.b	0x80,0x8D,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x78,0x80,0x83,0x00,0x00,0x00,0x01
@@ -73362,7 +73416,7 @@ dat_080004:
 	dc.b	0x00,0x7C,0x82,0x5D,0x00,0x00,0x00,0x01,0xFF,0xA0,0x00,0x7C,0x82,0x5E,0x00,0x00
 	dc.b	0x00,0x01,0xFF,0xA0,0x00,0x7C,0x82,0x5F,0x00,0x00,0x00,0x01,0xFF,0xA0,0x00,0x7C
 	dc.b	0x82,0x60,0x00,0x00
-	dc.l	loc_01FF9E
+	dc.l	ArmourWarrior_PickByDistanceSoundAnim09Aim
 	dc.b	0x00,0x7C,0x82,0x61,0x00,0x00,0x00,0x01,0xFF,0xA4,0x00,0x7D,0x82,0x62,0x00,0x00
 	dc.b	0x00,0x01,0xFF,0xA4,0x00,0x7D,0x82,0x63,0x00,0x00,0x08,0x08,0x9D,0xF0,0xFF,0xFF
 	dc.b	0x00,0x07,0x00,0x08,0x9D,0xFA,0x00,0x08,0x9D,0xF0,0x00,0x08,0x9D,0xFA,0x00,0x08
@@ -74429,9 +74483,9 @@ dat_080004:
 	dc.b	0x00,0x01,0xFF,0xA0,0x00,0x80,0x83,0x72,0x00,0x00,0x00,0x01,0xFF,0xA0,0x00,0x80
 	dc.b	0x83,0x73,0x00,0x00,0x00,0x01,0xFF,0xA0,0x00,0x80,0x83,0x74,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0xA0,0x00,0x80,0x83,0x75,0x00,0x00
-	dc.l	loc_01FF9E
+	dc.l	ArmourWarrior_PickByDistanceSoundAnim09Aim
 	dc.b	0x00,0x80,0x83,0x76,0x00,0x00
-	dc.l	loc_01FF9E
+	dc.l	ArmourWarrior_PickByDistanceSoundAnim09Aim
 	dc.b	0x00,0x80,0x83,0x77,0x00,0x00,0xFF,0xFF
 	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0xFF,0xFF,0x00,0x04,0x54,0x35,0x1E,0x15,0x04,0x08,0xD2,0x80,0x04,0x08

@@ -189,6 +189,11 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   frame-end routines.
 - **Enemies that wait for the screen:** some (hannya masks) check their own screen X each frame; spawning
   their area record elsewhere works, but most of their states need their area (here area 3) and its waves.
+  Make an area save state with the area select (`SAVE=1 UPS=n SAVEAT=6500 STNAME=a3`, add `P2=1` for two
+  players; UPS=0 is area 1, UPS=2 area 3), then set the script pointer to the first record of the group
+  (`d@100B44=<record>` at $2B34): the script then runs on by itself, waves included.
+- **Rerun in other contexts:** a state that never ran in area 1 often runs in another area or with two
+  players. Rerun the character's spawns in each saved area and player count before forcing states one by one.
 - **Tile logs:** run each forced configuration with `TILELOG=`; a tile of
   `docs/unreached/unreached_labels.csv` seen there moves to `forced_only.csv`; rebuild both sheets
   with `tile_sheet.py X --unreached <csv>` and the README counts.
