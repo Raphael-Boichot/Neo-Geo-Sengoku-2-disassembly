@@ -21695,7 +21695,8 @@ BigFish_MoveScripts:
 	dc.b	0x00,0x01,0x48,0xA8
 	dc.l	BigFish_Move8Leap
 	dc.l	loc_0146F6
-loc_0148D4:
+| BigFish_FrameEnd [C] state; calls: frameend (ran in MAME: forced move 1/2/3/4/5/6/7/8, 2026-12-22)
+BigFish_FrameEnd:
 	jsr	(Anim_SetAction).w	| 0148D4
 	jsr	(Obj_SetShrink).w	| 0148D8
 	jsr	(Anim_FrameOfAction).w	| 0148DC
@@ -21810,19 +21811,22 @@ loc_014A76:
 	move.w	#0x74,d0	| 014A76
 	jsr	(Sound_PlayPanned).w	| 014A7A
 	move.w	#0xF,0x74(a6)	| 014A7E
-	move.l	#loc_014A90,0xA4(a6)	| 014A84
+	move.l	#BigFish_Move5CurlWalkJumpMove,0xA4(a6)	| 014A84
 	bra.w	loc_0149D6	| 014A8C
-loc_014A90:
+| BigFish_Move5CurlWalkJumpMove [C] state; calls: jump, move (ran in MAME: forced move 5, 2026-12-22)
+BigFish_Move5CurlWalkJumpMove:
 	move.l	#0x0,0x64(a6)	| 014A90
 	move.l	#loc_008000,0x6A(a6)	| 014A98
 	move.l	#0x20000,0x5C(a6)	| 014AA0
 	btst.b	#0x3,0xB7(a6)	| 014AA8
-	beq.w	loc_014AB6	| 014AAE
+	beq.w	BigFish_Move5CurlWalkStep	| 014AAE
 	neg.l	0x5C(a6)	| 014AB2
-loc_014AB6:
+| BigFish_Move5CurlWalkStep [C] state; calls: none of note (ran in MAME: forced move 5, 2026-12-22)
+BigFish_Move5CurlWalkStep:
 	move.w	0x20(a6),0xB0(a6)	| 014AB6
-	move.l	#loc_014AC2,(a6)	| 014ABC
-loc_014AC2:
+	move.l	#BigFish_Move5CurlWalkFall,(a6)	| 014ABC
+| BigFish_Move5CurlWalkFall [C] state; calls: fall (ran in MAME: forced move 5, 2026-12-22)
+BigFish_Move5CurlWalkFall:
 	move.l	0x5C(a6),d0	| 014AC2
 	add.l	d0,0x50(a6)	| 014AC6
 	jsr	(Obj_SwapPalettes_01593A,pc)	| 014ACA
@@ -22134,10 +22138,10 @@ loc_014F92:
 	move.w	#0x100,d2	| 014FA6
 	jsr	(Range_Above).l	| 014FAA
 	tst.w	d0	| 014FB0
-	bne.w	loc_0148D4	| 014FB2
+	bne.w	BigFish_FrameEnd	| 014FB2
 	move.b	#0x0,0xF9(a6)	| 014FB6
 	move.l	0xC(a6),(a6)	| 014FBC
-	bra.w	loc_0148D4	| 014FC0
+	bra.w	BigFish_FrameEnd	| 014FC0
 | BigFish_Move1Curl [C] move 1: snapshots show it curled into a ball, then gone from the screen (forced move in MAME 2026-12-22)
 BigFish_Move1Curl:
 	move.w	#0x1,0xB0(a6)	| 014FC4
@@ -22146,44 +22150,49 @@ BigFish_Move1Curl:
 	jsr	(Obj_FaceTarget).w	| 014FD2
 	move.l	#loc_018000,0x5C(a6)	| 014FD6
 	btst.b	#0x0,0x22(a6)	| 014FDE
-	beq.w	loc_014FEC	| 014FE4
+	beq.w	BigFish_Move1CurlStepSub02	| 014FE4
 	neg.l	0x5C(a6)	| 014FE8
-loc_014FEC:
+| BigFish_Move1CurlStepSub02 [C] state sub-action $2; calls: none of note (ran in MAME: forced move 1, 2026-12-22)
+BigFish_Move1CurlStepSub02:
 	move.w	#0x2,0x74(a6)	| 014FEC
 	andi.b	#0x7F,0x79(a6)	| 014FF2
-	move.l	#loc_014FFE,(a6)	| 014FF8
-loc_014FFE:
+	move.l	#BigFish_Move1CurlStepSub03,(a6)	| 014FF8
+| BigFish_Move1CurlStepSub03 [C] state sub-action $3; calls: none of note (ran in MAME: forced move 1, 2026-12-22)
+BigFish_Move1CurlStepSub03:
 	tst.b	0x79(a6)	| 014FFE
-	bpl.w	loc_0148D4	| 015002
+	bpl.w	BigFish_FrameEnd	| 015002
 	jsr	(sub_0150EC,pc)	| 015006
 	nop	| 01500A
 	move.l	#loc_008000,0x6A(a6)	| 01500C
 	move.w	#0x3,0x74(a6)	| 015014
 	andi.b	#0x7F,0x79(a6)	| 01501A
-	move.l	#loc_015026,(a6)	| 015020
-loc_015026:
+	move.l	#BigFish_Move1CurlFall,(a6)	| 015020
+| BigFish_Move1CurlFall [C] state; calls: fall (ran in MAME: forced move 1, 2026-12-22)
+BigFish_Move1CurlFall:
 	jsr	(sub_0150E2,pc)	| 015026
 	nop	| 01502A
 	jsr	(Obj_ApplyGravity).w	| 01502C
 	tst.b	0x79(a6)	| 015030
-	bpl.w	loc_0148D4	| 015034
+	bpl.w	BigFish_FrameEnd	| 015034
 loc_015038:
 	move.w	#0x4,0x74(a6)	| 015038
 	andi.b	#0x7F,0x79(a6)	| 01503E
-	move.l	#loc_01504A,(a6)	| 015044
-loc_01504A:
+	move.l	#BigFish_Move1CurlSoundFallSub06,(a6)	| 015044
+| BigFish_Move1CurlSoundFallSub06 [C] state sub-action $6; calls: sound, fall (ran in MAME: forced move 1, 2026-12-22)
+BigFish_Move1CurlSoundFallSub06:
 	jsr	(sub_0150E2,pc)	| 01504A
 	nop	| 01504E
 	jsr	(Obj_ApplyGravity).w	| 015050
-	bne.w	loc_0148D4	| 015054
+	bne.w	BigFish_FrameEnd	| 015054
 	move.w	#0x45,d0	| 015058
 	jsr	(Sound_PlayPanned).w	| 01505C
 	move.w	#0x6,0x74(a6)	| 015060
 	andi.b	#0x7F,0x79(a6)	| 015066
-	move.l	#loc_015072,(a6)	| 01506C
-loc_015072:
+	move.l	#BigFish_Move1CurlJumpWaitSub05,(a6)	| 01506C
+| BigFish_Move1CurlJumpWaitSub05 [C] state sub-action $5; calls: jump, wait (ran in MAME: forced move 1, 2026-12-22)
+BigFish_Move1CurlJumpWaitSub05:
 	tst.b	0x79(a6)	| 015072
-	bpl.w	loc_0148D4	| 015076
+	bpl.w	BigFish_FrameEnd	| 015076
 	subq.w	#0x1,0xB0(a6)	| 01507A
 	jsr	(sub_0150EC,pc)	| 01507E
 	nop	| 015082
@@ -22192,23 +22201,25 @@ loc_015072:
 	move.w	#0x5,0x74(a6)	| 01508A
 	andi.b	#0x7F,0x79(a6)	| 015090
 	move.l	#0x80000,0x64(a6)	| 015096
-	move.l	#loc_0150A4,(a6)	| 01509E
-loc_0150A4:
+	move.l	#BigFish_Move1CurlSoundFallSub07,(a6)	| 01509E
+| BigFish_Move1CurlSoundFallSub07 [C] state sub-action $7; calls: sound, fall (ran in MAME: forced move 1, 2026-12-22)
+BigFish_Move1CurlSoundFallSub07:
 	jsr	(sub_0150E2,pc)	| 0150A4
 	nop	| 0150A8
 	jsr	(Obj_ApplyGravity).w	| 0150AA
-	bne.w	loc_0148D4	| 0150AE
+	bne.w	BigFish_FrameEnd	| 0150AE
 	move.w	#0x45,d0	| 0150B2
 	jsr	(Sound_PlayPanned).w	| 0150B6
 	move.w	#0x7,0x74(a6)	| 0150BA
 	andi.b	#0x7F,0x79(a6)	| 0150C0
-	move.l	#loc_0150CC,(a6)	| 0150C6
-loc_0150CC:
+	move.l	#BigFish_Move1CurlStep,(a6)	| 0150C6
+| BigFish_Move1CurlStep [C] state; calls: none of note (ran in MAME: forced move 1, 2026-12-22)
+BigFish_Move1CurlStep:
 	tst.b	0x79(a6)	| 0150CC
-	bpl.w	loc_0148D4	| 0150D0
+	bpl.w	BigFish_FrameEnd	| 0150D0
 	move.b	#0x0,0xF9(a6)	| 0150D4
 	move.l	0xC(a6),(a6)	| 0150DA
-	bra.w	loc_0148D4	| 0150DE
+	bra.w	BigFish_FrameEnd	| 0150DE
 sub_0150E2:
 	move.l	0x5C(a6),d0	| 0150E2
 	add.l	d0,0x50(a6)	| 0150E6
@@ -22236,39 +22247,43 @@ BigFish_Move5CurlWalk:
 	move.l	d1,0x60(a6)	| 015132
 	move.w	#0x2,0x74(a6)	| 015136
 	andi.b	#0x7F,0x79(a6)	| 01513C
-	move.l	#loc_015148,(a6)	| 015142
-loc_015148:
+	move.l	#BigFish_Move5CurlWalkStepSub03,(a6)	| 015142
+| BigFish_Move5CurlWalkStepSub03 [C] state sub-action $3; calls: none of note (ran in MAME: forced move 5, 2026-12-22)
+BigFish_Move5CurlWalkStepSub03:
 	tst.b	0x79(a6)	| 015148
-	bpl.w	loc_0148D4	| 01514C
+	bpl.w	BigFish_FrameEnd	| 01514C
 	jsr	(sub_015242,pc)	| 015150
 	nop	| 015154
 	move.l	#loc_008000,0x6A(a6)	| 015156
 	move.w	#0x3,0x74(a6)	| 01515E
 	andi.b	#0x7F,0x79(a6)	| 015164
-	move.l	#loc_015170,(a6)	| 01516A
-loc_015170:
+	move.l	#BigFish_Move5CurlWalkFall_2,(a6)	| 01516A
+| BigFish_Move5CurlWalkFall_2 [C] state; calls: fall (ran in MAME: forced move 5, 2026-12-22)
+BigFish_Move5CurlWalkFall_2:
 	jsr	(sub_01522C,pc)	| 015170
 	nop	| 015174
 	jsr	(Obj_ApplyGravity).w	| 015176
 	tst.b	0x79(a6)	| 01517A
-	bpl.w	loc_0148D4	| 01517E
+	bpl.w	BigFish_FrameEnd	| 01517E
 loc_015182:
 	move.w	#0x4,0x74(a6)	| 015182
 	andi.b	#0x7F,0x79(a6)	| 015188
-	move.l	#loc_015194,(a6)	| 01518E
-loc_015194:
+	move.l	#BigFish_Move5CurlWalkSoundFallSub06,(a6)	| 01518E
+| BigFish_Move5CurlWalkSoundFallSub06 [C] state sub-action $6; calls: sound, fall (ran in MAME: forced move 5, 2026-12-22)
+BigFish_Move5CurlWalkSoundFallSub06:
 	jsr	(sub_01522C,pc)	| 015194
 	nop	| 015198
 	jsr	(Obj_ApplyGravity).w	| 01519A
-	bne.w	loc_0148D4	| 01519E
+	bne.w	BigFish_FrameEnd	| 01519E
 	move.w	#0x45,d0	| 0151A2
 	jsr	(Sound_PlayPanned).w	| 0151A6
 	move.w	#0x6,0x74(a6)	| 0151AA
 	andi.b	#0x7F,0x79(a6)	| 0151B0
-	move.l	#loc_0151BC,(a6)	| 0151B6
-loc_0151BC:
+	move.l	#BigFish_Move5CurlWalkJumpWaitSub05,(a6)	| 0151B6
+| BigFish_Move5CurlWalkJumpWaitSub05 [C] state sub-action $5; calls: jump, wait (ran in MAME: forced move 5, 2026-12-22)
+BigFish_Move5CurlWalkJumpWaitSub05:
 	tst.b	0x79(a6)	| 0151BC
-	bpl.w	loc_0148D4	| 0151C0
+	bpl.w	BigFish_FrameEnd	| 0151C0
 	subq.w	#0x1,0xB0(a6)	| 0151C4
 	jsr	(sub_015242,pc)	| 0151C8
 	nop	| 0151CC
@@ -22277,23 +22292,25 @@ loc_0151BC:
 	move.w	#0x5,0x74(a6)	| 0151D4
 	andi.b	#0x7F,0x79(a6)	| 0151DA
 	move.l	#0x80000,0x64(a6)	| 0151E0
-	move.l	#loc_0151EE,(a6)	| 0151E8
-loc_0151EE:
+	move.l	#BigFish_Move5CurlWalkSoundFallSub07,(a6)	| 0151E8
+| BigFish_Move5CurlWalkSoundFallSub07 [C] state sub-action $7; calls: sound, fall (ran in MAME: forced move 5, 2026-12-22)
+BigFish_Move5CurlWalkSoundFallSub07:
 	jsr	(sub_01522C,pc)	| 0151EE
 	nop	| 0151F2
 	jsr	(Obj_ApplyGravity).w	| 0151F4
-	bne.w	loc_0148D4	| 0151F8
+	bne.w	BigFish_FrameEnd	| 0151F8
 	move.w	#0x45,d0	| 0151FC
 	jsr	(Sound_PlayPanned).w	| 015200
 	move.w	#0x7,0x74(a6)	| 015204
 	andi.b	#0x7F,0x79(a6)	| 01520A
-	move.l	#loc_015216,(a6)	| 015210
-loc_015216:
+	move.l	#BigFish_Move5CurlWalkStep_2,(a6)	| 015210
+| BigFish_Move5CurlWalkStep_2 [C] state; calls: none of note (ran in MAME: forced move 5, 2026-12-22)
+BigFish_Move5CurlWalkStep_2:
 	tst.b	0x79(a6)	| 015216
-	bpl.w	loc_0148D4	| 01521A
+	bpl.w	BigFish_FrameEnd	| 01521A
 	move.b	#0x0,0xF9(a6)	| 01521E
 	move.l	0xC(a6),(a6)	| 015224
-	bra.w	loc_0148D4	| 015228
+	bra.w	BigFish_FrameEnd	| 015228
 sub_01522C:
 	move.l	0x5C(a6),d0	| 01522C
 	move.l	0x60(a6),d1	| 015230
@@ -22322,43 +22339,46 @@ BigFish_Move3Leap:
 	jsr	(Obj_FaceTarget).w	| 015284
 	eori.b	#0x1,0x22(a6)	| 015288
 	btst.b	#0x0,0x22(a6)	| 01528E
-	beq.w	loc_0152A0	| 015294
+	beq.w	BigFish_Move3LeapMove	| 015294
 	move.l	#loc_015320,0xBC(a6)	| 015298
-loc_0152A0:
+| BigFish_Move3LeapMove [C] state; calls: move (ran in MAME: forced move 3, 2026-12-22)
+BigFish_Move3LeapMove:
 	movea.l	0xBC(a6),a0	| 0152A0
 	move.w	(a0),0x84(a6)	| 0152A4
 	jsr	(Obj_SpeedVector).w	| 0152A8
 	move.l	d0,0x5C(a6)	| 0152AC
 	move.l	d1,0x60(a6)	| 0152B0
-	move.l	#loc_0152BA,(a6)	| 0152B4
-loc_0152BA:
+	move.l	#BigFish_Move3LeapStep,(a6)	| 0152B4
+| BigFish_Move3LeapStep [C] state; calls: none of note (ran in MAME: forced move 3, 2026-12-22)
+BigFish_Move3LeapStep:
 	jsr	(Obj_UpdateScreenPos).w	| 0152BA
 	move.w	0x14(a6),d0	| 0152BE
 	move.w	#0x20,d1	| 0152C2
 	move.w	#0x100,d2	| 0152C6
 	jsr	(Range_Above).l	| 0152CA
 	tst.w	d0	| 0152D0
-	bne.w	loc_015302	| 0152D2
+	bne.w	BigFish_Move3LeapAim	| 0152D2
 	move.l	0x5C(a6),d0	| 0152D6
 	move.l	0x60(a6),d1	| 0152DA
 	add.l	d0,0x50(a6)	| 0152DE
 	add.l	d1,0x54(a6)	| 0152E2
 	jsr	(Obj_ClampYToCamera).w	| 0152E6
 	tst.w	d0	| 0152EA
-	beq.w	loc_0148D4	| 0152EC
+	beq.w	BigFish_FrameEnd	| 0152EC
 	moveq	#0x0,d0	| 0152F0
 	move.w	0xB0(a6),d0	| 0152F2
 	ext.l	d0	| 0152F6
 	add.l	d0,0xBC(a6)	| 0152F8
 	neg.w	0xB0(a6)	| 0152FC
-	bra.b	loc_0152A0	| 015300
-loc_015302:
+	bra.b	BigFish_Move3LeapMove	| 015300
+| BigFish_Move3LeapAim [C] state; calls: aim (ran in MAME: forced move 3, 2026-12-22)
+BigFish_Move3LeapAim:
 	jsr	(Obj_AimAtP1).w	| 015302
 	move.l	a4,0x90(a6)	| 015306
 	jsr	(Obj_FaceTarget).w	| 01530A
 	move.b	#0x0,0xF9(a6)	| 01530E
 	move.l	0xC(a6),(a6)	| 015314
-	bra.w	loc_0148D4	| 015318
+	bra.w	BigFish_FrameEnd	| 015318
 loc_01531C:
 	ori.b	#0xE0,-(a0)	| 01531C
 loc_015320:
@@ -22377,11 +22397,12 @@ BigFish_Move2LeapAtP1:
 	move.l	d0,0x5C(a6)	| 015354
 	move.l	d1,0x60(a6)	| 015358
 	andi.b	#0xDF,0xB7(a6)	| 01535C
-	move.l	#loc_015368,(a6)	| 015362
-loc_015368:
+	move.l	#BigFish_Move2LeapAtP1Move,(a6)	| 015362
+| BigFish_Move2LeapAtP1Move [C] state; calls: move (ran in MAME: forced move 2, 2026-12-22)
+BigFish_Move2LeapAtP1Move:
 	jsr	(Obj_ClampYToCamera).w	| 015368
 	tst.w	d0	| 01536C
-	beq.w	loc_015398	| 01536E
+	beq.w	BigFish_Move2LeapAtP1Aim	| 01536E
 	jsr	(sub_015438,pc)	| 015372
 	nop	| 015376
 	clr.l	0x60(a6)	| 015378
@@ -22390,28 +22411,30 @@ loc_015368:
 	beq.w	loc_015392	| 01538A
 	neg.l	0x5C(a6)	| 01538E
 loc_015392:
-	move.l	#loc_015398,(a6)	| 015392
-loc_015398:
+	move.l	#BigFish_Move2LeapAtP1Aim,(a6)	| 015392
+| BigFish_Move2LeapAtP1Aim [C] state; calls: aim (ran in MAME: forced move 2, 2026-12-22)
+BigFish_Move2LeapAtP1Aim:
 	jsr	(sub_015404,pc)	| 015398
 	nop	| 01539C
 	jsr	(sub_015416,pc)	| 01539E
 	nop	| 0153A2
 	btst.b	#0x5,0xB7(a6)	| 0153A4
-	beq.w	loc_0153C8	| 0153AA
+	beq.w	BigFish_Move2LeapAtP1Step	| 0153AA
 	jsr	(Obj_AimAtP1).w	| 0153AE
 	move.w	0x50(a6),d0	| 0153B2
 	sub.w	0x50(a4),d0	| 0153B6
 	jsr	(Math_Abs).l	| 0153BA
 	cmpi.w	#0x78,d0	| 0153C0
 	bhi.w	loc_0153E4	| 0153C4
-loc_0153C8:
+| BigFish_Move2LeapAtP1Step [C] state; calls: none of note (ran in MAME: forced move 2, 2026-12-22)
+BigFish_Move2LeapAtP1Step:
 	jsr	(Obj_UpdateScreenPos).w	| 0153C8
 	move.w	0x14(a6),d0	| 0153CC
 	move.w	#0x20,d1	| 0153D0
 	move.w	#0x100,d2	| 0153D4
 	jsr	(Range_Above).l	| 0153D8
 	tst.w	d0	| 0153DE
-	beq.w	loc_0148D4	| 0153E0
+	beq.w	BigFish_FrameEnd	| 0153E0
 loc_0153E4:
 	jsr	(Obj_AimAtP1).w	| 0153E4
 	move.l	a4,0x90(a6)	| 0153E8
@@ -22419,7 +22442,7 @@ loc_0153E4:
 	andi.b	#0xBF,0xB7(a6)	| 0153F0
 	move.b	#0x0,0xF9(a6)	| 0153F6
 	move.l	0xC(a6),(a6)	| 0153FC
-	bra.w	loc_0148D4	| 015400
+	bra.w	BigFish_FrameEnd	| 015400
 sub_015404:
 	move.l	0x5C(a6),d0	| 015404
 	move.l	0x60(a6),d1	| 015408
@@ -22451,71 +22474,79 @@ BigFish_Move7CurlBounce:
 	move.l	#loc_008000,0x6A(a6)	| 015458
 	move.l	#loc_018000,0x5C(a6)	| 015460
 	btst.b	#0x0,0x22(a6)	| 015468
-	beq.w	loc_015476	| 01546E
+	beq.w	BigFish_Move7CurlBounceStepSub02	| 01546E
 	neg.l	0x5C(a6)	| 015472
-loc_015476:
+| BigFish_Move7CurlBounceStepSub02 [C] state sub-action $2; calls: none of note (ran in MAME: forced move 7, 2026-12-22)
+BigFish_Move7CurlBounceStepSub02:
 	move.w	#0x2,0x74(a6)	| 015476
 	andi.b	#0x7F,0x79(a6)	| 01547C
-	move.l	#loc_015488,(a6)	| 015482
-loc_015488:
+	move.l	#BigFish_Move7CurlBounceStep,(a6)	| 015482
+| BigFish_Move7CurlBounceStep [C] state; calls: none of note (ran in MAME: forced move 7, 2026-12-22)
+BigFish_Move7CurlBounceStep:
 	tst.b	0x79(a6)	| 015488
-	bpl.w	loc_0148D4	| 01548C
-loc_015490:
+	bpl.w	BigFish_FrameEnd	| 01548C
+| BigFish_Move7CurlBounceJumpSub03 [C] state sub-action $3; calls: jump (ran in MAME: forced move 7, 2026-12-22)
+BigFish_Move7CurlBounceJumpSub03:
 	move.l	#0xA0000,0x64(a6)	| 015490
 	move.w	#0x3,0x74(a6)	| 015498
 	andi.b	#0x7F,0x79(a6)	| 01549E
-	move.l	#loc_0154AA,(a6)	| 0154A4
-loc_0154AA:
+	move.l	#BigFish_Move7CurlBounceFallSub04,(a6)	| 0154A4
+| BigFish_Move7CurlBounceFallSub04 [C] state sub-action $4; calls: fall (ran in MAME: forced move 7, 2026-12-22)
+BigFish_Move7CurlBounceFallSub04:
 	jsr	(sub_01557A,pc)	| 0154AA
 	nop	| 0154AE
 	jsr	(Obj_ApplyGravity).w	| 0154B0
 	tst.b	0x79(a6)	| 0154B4
-	bpl.w	loc_0148D4	| 0154B8
+	bpl.w	BigFish_FrameEnd	| 0154B8
 	move.w	#0x4,0x74(a6)	| 0154BC
 	andi.b	#0x7F,0x79(a6)	| 0154C2
-	move.l	#loc_0154CE,(a6)	| 0154C8
-loc_0154CE:
+	move.l	#BigFish_Move7CurlBounceSoundFallSub06,(a6)	| 0154C8
+| BigFish_Move7CurlBounceSoundFallSub06 [C] state sub-action $6; calls: sound, fall (ran in MAME: forced move 7, 2026-12-22)
+BigFish_Move7CurlBounceSoundFallSub06:
 	jsr	(sub_01557A,pc)	| 0154CE
 	nop	| 0154D2
 	jsr	(Obj_ApplyGravity).w	| 0154D4
-	bne.w	loc_0148D4	| 0154D8
+	bne.w	BigFish_FrameEnd	| 0154D8
 	move.w	#0x45,d0	| 0154DC
 	jsr	(Sound_PlayPanned).w	| 0154E0
 	move.w	#0x6,0x74(a6)	| 0154E4
 	andi.b	#0x7F,0x79(a6)	| 0154EA
-	move.l	#loc_0154F6,(a6)	| 0154F0
-loc_0154F6:
+	move.l	#BigFish_Move7CurlBounceJumpSub05,(a6)	| 0154F0
+| BigFish_Move7CurlBounceJumpSub05 [C] state sub-action $5; calls: jump (ran in MAME: forced move 7, 2026-12-22)
+BigFish_Move7CurlBounceJumpSub05:
 	jsr	(Anim_SetAction).w	| 0154F6
 	tst.b	0x79(a6)	| 0154FA
-	bpl.w	loc_0148D4	| 0154FE
+	bpl.w	BigFish_FrameEnd	| 0154FE
 	move.l	#0x60000,0x64(a6)	| 015502
 	move.w	#0x5,0x74(a6)	| 01550A
 	andi.b	#0x7F,0x79(a6)	| 015510
-	move.l	#loc_01551C,(a6)	| 015516
-loc_01551C:
+	move.l	#BigFish_Move7CurlBounceSoundFallSub07,(a6)	| 015516
+| BigFish_Move7CurlBounceSoundFallSub07 [C] state sub-action $7; calls: sound, fall (ran in MAME: forced move 7, 2026-12-22)
+BigFish_Move7CurlBounceSoundFallSub07:
 	jsr	(sub_01557A,pc)	| 01551C
 	nop	| 015520
 	jsr	(Obj_ApplyGravity).w	| 015522
-	bne.w	loc_0148D4	| 015526
+	bne.w	BigFish_FrameEnd	| 015526
 	move.w	#0x45,d0	| 01552A
 	jsr	(Sound_PlayPanned).w	| 01552E
 	move.w	#0x7,0x74(a6)	| 015532
 	andi.b	#0x7F,0x79(a6)	| 015538
-	move.l	#loc_015544,(a6)	| 01553E
-loc_015544:
+	move.l	#BigFish_Move7CurlBounceStep_2,(a6)	| 01553E
+| BigFish_Move7CurlBounceStep_2 [C] state; calls: none of note (ran in MAME: forced move 7, 2026-12-22)
+BigFish_Move7CurlBounceStep_2:
 	jsr	(Anim_SetAction).w	| 015544
 	tst.b	0x79(a6)	| 015548
-	bpl.w	loc_0148D4	| 01554C
+	bpl.w	BigFish_FrameEnd	| 01554C
 	jsr	(Obj_UpdateScreenPos).w	| 015550
 	move.w	0x14(a6),d0	| 015554
 	move.w	#0x20,d1	| 015558
 	move.w	#0x100,d2	| 01555C
 	jsr	(Range_Above).l	| 015560
 	tst.w	d0	| 015566
-	beq.w	loc_015490	| 015568
+	beq.w	BigFish_Move7CurlBounceJumpSub03	| 015568
 	move.b	#0x0,0xF9(a6)	| 01556C
 	move.l	0xC(a6),(a6)	| 015572
-	bra.w	loc_0148D4	| 015576
+	bra.w	BigFish_FrameEnd	| 015576
 sub_01557A:
 	move.l	0x5C(a6),d0	| 01557A
 	add.l	d0,0x50(a6)	| 01557E
@@ -22529,64 +22560,71 @@ BigFish_Move4CurlLeap:
 	move.l	#loc_008000,0x6A(a6)	| 015596
 	move.l	#loc_018000,0x5C(a6)	| 01559E
 	btst.b	#0x0,0x22(a6)	| 0155A6
-	beq.w	loc_0155B4	| 0155AC
+	beq.w	BigFish_Move4CurlLeapStepSub02	| 0155AC
 	neg.l	0x5C(a6)	| 0155B0
-loc_0155B4:
+| BigFish_Move4CurlLeapStepSub02 [C] state sub-action $2; calls: none of note (ran in MAME: forced move 4, 2026-12-22)
+BigFish_Move4CurlLeapStepSub02:
 	move.w	#0x2,0x74(a6)	| 0155B4
 	andi.b	#0x7F,0x79(a6)	| 0155BA
-	move.l	#loc_0155C6,(a6)	| 0155C0
-loc_0155C6:
+	move.l	#BigFish_Move4CurlLeapJumpSub03,(a6)	| 0155C0
+| BigFish_Move4CurlLeapJumpSub03 [C] state sub-action $3; calls: jump (ran in MAME: forced move 4, 2026-12-22)
+BigFish_Move4CurlLeapJumpSub03:
 	tst.b	0x79(a6)	| 0155C6
-	bpl.w	loc_0148D4	| 0155CA
+	bpl.w	BigFish_FrameEnd	| 0155CA
 	move.l	#0xA0000,0x64(a6)	| 0155CE
 	move.w	#0x3,0x74(a6)	| 0155D6
 	andi.b	#0x7F,0x79(a6)	| 0155DC
-	move.l	#loc_0155E8,(a6)	| 0155E2
-loc_0155E8:
+	move.l	#BigFish_Move4CurlLeapFallSub04,(a6)	| 0155E2
+| BigFish_Move4CurlLeapFallSub04 [C] state sub-action $4; calls: fall (ran in MAME: forced move 4, 2026-12-22)
+BigFish_Move4CurlLeapFallSub04:
 	jsr	(sub_0156A0,pc)	| 0155E8
 	nop	| 0155EC
 	jsr	(Obj_ApplyGravity).w	| 0155EE
 	tst.b	0x79(a6)	| 0155F2
-	bpl.w	loc_0148D4	| 0155F6
+	bpl.w	BigFish_FrameEnd	| 0155F6
 	move.w	#0x4,0x74(a6)	| 0155FA
 	andi.b	#0x7F,0x79(a6)	| 015600
-	move.l	#loc_01560C,(a6)	| 015606
-loc_01560C:
+	move.l	#BigFish_Move4CurlLeapSoundFallSub06,(a6)	| 015606
+| BigFish_Move4CurlLeapSoundFallSub06 [C] state sub-action $6; calls: sound, fall (ran in MAME: forced move 4, 2026-12-22)
+BigFish_Move4CurlLeapSoundFallSub06:
 	jsr	(sub_0156A0,pc)	| 01560C
 	nop	| 015610
 	jsr	(Obj_ApplyGravity).w	| 015612
-	bne.w	loc_0148D4	| 015616
+	bne.w	BigFish_FrameEnd	| 015616
 	move.w	#0x45,d0	| 01561A
 	jsr	(Sound_PlayPanned).w	| 01561E
 	move.w	#0x6,0x74(a6)	| 015622
 	andi.b	#0x7F,0x79(a6)	| 015628
-	move.l	#loc_015634,(a6)	| 01562E
-loc_015634:
+	move.l	#BigFish_Move4CurlLeapJumpSub05,(a6)	| 01562E
+| BigFish_Move4CurlLeapJumpSub05 [C] state sub-action $5; calls: jump (ran in MAME: forced move 4, 2026-12-22)
+BigFish_Move4CurlLeapJumpSub05:
 	tst.b	0x79(a6)	| 015634
-	bpl.w	loc_0148D4	| 015638
+	bpl.w	BigFish_FrameEnd	| 015638
 	move.l	#0x60000,0x64(a6)	| 01563C
 	move.w	#0x5,0x74(a6)	| 015644
 	andi.b	#0x7F,0x79(a6)	| 01564A
-	move.l	#loc_015656,(a6)	| 015650
-loc_015656:
+	move.l	#BigFish_Move4CurlLeapSoundFallSub07,(a6)	| 015650
+| BigFish_Move4CurlLeapSoundFallSub07 [C] state sub-action $7; calls: sound, fall (ran in MAME: forced move 4, 2026-12-22)
+BigFish_Move4CurlLeapSoundFallSub07:
 	jsr	(sub_0156A0,pc)	| 015656
 	nop	| 01565A
 	jsr	(Obj_ApplyGravity).w	| 01565C
-	bne.w	loc_0148D4	| 015660
+	bne.w	BigFish_FrameEnd	| 015660
 	move.w	#0x45,d0	| 015664
 	jsr	(Sound_PlayPanned).w	| 015668
 	move.w	#0x7,0x74(a6)	| 01566C
 	andi.b	#0x7F,0x79(a6)	| 015672
-	move.l	#loc_01567E,(a6)	| 015678
-loc_01567E:
+	move.l	#BigFish_Move4CurlLeapWait,(a6)	| 015678
+| BigFish_Move4CurlLeapWait [C] state; calls: wait (ran in MAME: forced move 4, 2026-12-22)
+BigFish_Move4CurlLeapWait:
 	tst.b	0x79(a6)	| 01567E
-	bpl.w	loc_0148D4	| 015682
+	bpl.w	BigFish_FrameEnd	| 015682
 	neg.l	0x5C(a6)	| 015686
 	subq.w	#0x1,0xB0(a6)	| 01568A
-	bpl.w	loc_0155B4	| 01568E
+	bpl.w	BigFish_Move4CurlLeapStepSub02	| 01568E
 	move.b	#0x0,0xF9(a6)	| 015692
 	move.l	0xC(a6),(a6)	| 015698
-	bra.w	loc_0148D4	| 01569C
+	bra.w	BigFish_FrameEnd	| 01569C
 sub_0156A0:
 	move.l	0x5C(a6),d0	| 0156A0
 	add.l	d0,0x50(a6)	| 0156A4
@@ -22594,8 +22632,9 @@ sub_0156A0:
 | BigFish_Move8Leap [C] move 8, the default after each pick (+$F9 reset to 8): leaps at player 1 (forced move in MAME 2026-12-22)
 BigFish_Move8Leap:
 	move.w	#0x1,0x74(a6)	| 0156AA
-	move.l	#loc_0156B6,(a6)	| 0156B0
-loc_0156B6:
+	move.l	#BigFish_Move8LeapMoveAim,(a6)	| 0156B0
+| BigFish_Move8LeapMoveAim [C] state; calls: move, aim (ran in MAME: forced move 8, 2026-12-22)
+BigFish_Move8LeapMoveAim:
 	jsr	(Obj_AimAtP1).w	| 0156B6
 	move.l	a4,0x90(a6)	| 0156BA
 	jsr	(Obj_FaceTarget).w	| 0156BE
@@ -22608,24 +22647,25 @@ loc_0156B6:
 	add.l	d0,0x50(a6)	| 0156E0
 	add.l	d1,0x54(a6)	| 0156E4
 	cmpi.w	#0x4,0xAE(a6)	| 0156E8
-	bhi.w	loc_0148D4	| 0156EE
+	bhi.w	BigFish_FrameEnd	| 0156EE
 	move.b	#0x0,0xF9(a6)	| 0156F2
 	move.l	0xC(a6),(a6)	| 0156F8
-	bra.w	loc_0148D4	| 0156FC
+	bra.w	BigFish_FrameEnd	| 0156FC
 | BigFish_Move6Stand [C] move 6: stands at the right edge (forced move in MAME 2026-12-22)
 BigFish_Move6Stand:
 	move.w	#0x0,0x74(a6)	| 015700
 	move.w	#0x3C,0xB0(a6)	| 015706
-	move.l	#loc_015712,(a6)	| 01570C
-loc_015712:
+	move.l	#BigFish_Move6StandAimWait,(a6)	| 01570C
+| BigFish_Move6StandAimWait [C] state; calls: aim, wait (ran in MAME: forced move 6, 2026-12-22)
+BigFish_Move6StandAimWait:
 	jsr	(Obj_AimAtP1).w	| 015712
 	move.l	a4,0x90(a6)	| 015716
 	jsr	(Obj_FaceTarget).w	| 01571A
 	subq.w	#0x1,0xB0(a6)	| 01571E
-	bpl.w	loc_0148D4	| 015722
+	bpl.w	BigFish_FrameEnd	| 015722
 	move.b	#0x0,0xF9(a6)	| 015726
 	move.l	0xC(a6),(a6)	| 01572C
-	bra.w	loc_0148D4	| 015730
+	bra.w	BigFish_FrameEnd	| 015730
 loc_015734:
 	move.b	#0x5,0xF9(a6)	| 015734
 	jsr	(Obj_UpdateScreenPos).w	| 01573A
@@ -22879,7 +22919,8 @@ SkullFace_MoveScripts:
 	dc.b	0x00,0x01,0x5A,0x16
 loc_015BC4:
 	rts	| 015BC4
-loc_015BC6:
+| SkullFace_FrameEnd [C] state; calls: frameend (ran in MAME: forced move 2/3/6/7, 2026-12-22)
+SkullFace_FrameEnd:
 	jsr	(Anim_SetAction).w	| 015BC6
 	jsr	(Obj_SetShrink).w	| 015BCA
 	jsr	(Anim_FrameOfAction).w	| 015BCE
@@ -23447,10 +23488,10 @@ loc_01649A:
 	bra.w	loc_016BFC	| 01654E
 loc_016552:
 	btst.b	#0x5,0xB7(a6)	| 016552
-	beq.w	loc_015BC6	| 016558
+	beq.w	SkullFace_FrameEnd	| 016558
 	move.b	#0x0,0xF9(a6)	| 01655C
 	move.l	0xC(a6),(a6)	| 016562
-	bra.w	loc_015BC6	| 016566
+	bra.w	SkullFace_FrameEnd	| 016566
 loc_01656A:
 	move.l	#loc_0165CE,0xC(a6)	| 01656A
 	clr.b	0xB7(a6)	| 016572
@@ -23661,8 +23702,9 @@ loc_01683E:
 	add.l	d0,0x24(a6)	| 016842
 	cmpi.w	#0xFFD0,0x24(a6)	| 016846
 	blt.w	loc_015BEC	| 01684C
-	move.l	#loc_016856,(a6)	| 016850
-loc_016856:
+	move.l	#SkullFace_StepSub0A,(a6)	| 016850
+| SkullFace_StepSub0A [C] state sub-action $A; calls: none of note (ran in MAME: forced move 2/3/6/7, 2026-12-22)
+SkullFace_StepSub0A:
 	move.l	0x64(a6),d0	| 016856
 	sub.l	d0,0x24(a6)	| 01685A
 	move.w	0x24(a6),d0	| 01685E
@@ -23790,9 +23832,9 @@ loc_016BD2:
 	move.w	#0x200,d2	| 016BE4
 	jsr	(Range_Above).l	| 016BE8
 	tst.w	d0	| 016BEE
-	beq.w	loc_015BC6	| 016BF0
+	beq.w	SkullFace_FrameEnd	| 016BF0
 	move.l	0xA4(a6),(a6)	| 016BF4
-	bra.w	loc_015BC6	| 016BF8
+	bra.w	SkullFace_FrameEnd	| 016BF8
 loc_016BFC:
 	move.l	0x5C(a6),d0	| 016BFC
 	add.l	d0,0x50(a6)	| 016C00
@@ -23802,17 +23844,18 @@ loc_016BFC:
 	move.w	#0xC0,d2	| 016C0E
 	jsr	(Range_Above).l	| 016C12
 	tst.w	d0	| 016C18
-	bne.w	loc_015BC6	| 016C1A
+	bne.w	SkullFace_FrameEnd	| 016C1A
 	move.l	0xA4(a6),(a6)	| 016C1E
-	bra.w	loc_015BC6	| 016C22
+	bra.w	SkullFace_FrameEnd	| 016C22
 | SkullFace_Move6 [C] move 6: the face floats at the top left of the screen (forced move in MAME 2026-12-22)
 SkullFace_Move6:
 	move.w	#0x4,0x74(a6)	| 016C26
 	andi.b	#0xDF,0xB7(a6)	| 016C2C
-	move.l	#loc_016C44,0xA4(a6)	| 016C32
+	move.l	#SkullFace_Move6MoveRandom,0xA4(a6)	| 016C32
 	move.l	#loc_016BAE,(a6)	| 016C3A
 	bra.w	loc_016BAE	| 016C40
-loc_016C44:
+| SkullFace_Move6MoveRandom [C] state; calls: move, random (ran in MAME: forced move 6, 2026-12-22)
+SkullFace_Move6MoveRandom:
 	btst.b	#0x5,0xB7(a6)	| 016C44
 	beq.w	loc_015BEC	| 016C4A
 	move.b	#0x1,0x44(a6)	| 016C4E
@@ -23840,18 +23883,19 @@ loc_016C8A:
 	bra.w	loc_016BFC	| 016CB2
 loc_016CB6:
 	btst.b	#0x5,0xB7(a6)	| 016CB6
-	beq.w	loc_015BC6	| 016CBC
+	beq.w	SkullFace_FrameEnd	| 016CBC
 	move.b	#0x0,0xF9(a6)	| 016CC0
 	move.l	0xC(a6),(a6)	| 016CC6
-	bra.w	loc_015BC6	| 016CCA
+	bra.w	SkullFace_FrameEnd	| 016CCA
 | SkullFace_Move7 [C] move 7: the face floats at the top left, mouth open (forced move in MAME 2026-12-22)
 SkullFace_Move7:
 	move.w	#0x4,0x74(a6)	| 016CCE
 	andi.b	#0xDF,0xB7(a6)	| 016CD4
-	move.l	#loc_016CEC,0xA4(a6)	| 016CDA
+	move.l	#SkullFace_Move7MoveAim,0xA4(a6)	| 016CDA
 	move.l	#loc_016BAE,(a6)	| 016CE2
 	bra.w	loc_016BAE	| 016CE8
-loc_016CEC:
+| SkullFace_Move7MoveAim [C] state; calls: move, aim (ran in MAME: forced move 7, 2026-12-22)
+SkullFace_Move7MoveAim:
 	btst.b	#0x5,0xB7(a6)	| 016CEC
 	beq.w	loc_015BEC	| 016CF2
 	move.b	#0x2,0x44(a6)	| 016CF6
@@ -23879,34 +23923,37 @@ loc_016D38:
 	bra.w	loc_016BFC	| 016D5C
 loc_016D60:
 	btst.b	#0x5,0xB7(a6)	| 016D60
-	beq.w	loc_015BC6	| 016D66
+	beq.w	SkullFace_FrameEnd	| 016D66
 	move.b	#0x0,0xF9(a6)	| 016D6A
 	move.l	0xC(a6),(a6)	| 016D70
-	bra.w	loc_015BC6	| 016D74
+	bra.w	SkullFace_FrameEnd	| 016D74
 | SkullFace_Move3 [C] move 3: the face floats at the top left of the screen (forced move in MAME 2026-12-22)
 SkullFace_Move3:
 	move.w	#0x4,0x74(a6)	| 016D78
 	move.l	#0xFFFF0000,0x5C(a6)	| 016D7E
 	btst.b	#0x0,0x22(a6)	| 016D86
-	beq.w	loc_016D94	| 016D8C
+	beq.w	SkullFace_Move3Step	| 016D8C
 	neg.l	0x5C(a6)	| 016D90
-loc_016D94:
-	move.l	#loc_016D9A,(a6)	| 016D94
-loc_016D9A:
+| SkullFace_Move3Step [C] state; calls: none of note (ran in MAME: forced move 3, 2026-12-22)
+SkullFace_Move3Step:
+	move.l	#SkullFace_Move3Step_2,(a6)	| 016D94
+| SkullFace_Move3Step_2 [C] state; calls: none of note (ran in MAME: forced move 3, 2026-12-22)
+SkullFace_Move3Step_2:
 	jsr	(Obj_UpdateScreenPos).w	| 016D9A
 	move.w	0x14(a6),d0	| 016D9E
 	moveq	#0x20,d1	| 016DA2
 	move.w	#0x100,d2	| 016DA4
 	jsr	(Range_Above).l	| 016DA8
 	tst.w	d0	| 016DAE
-	bne.w	loc_016DC0	| 016DB0
+	bne.w	SkullFace_Move3Step_3	| 016DB0
 	move.l	0x5C(a6),d0	| 016DB4
 	add.l	d0,0x50(a6)	| 016DB8
-	bra.w	loc_015BC6	| 016DBC
-loc_016DC0:
+	bra.w	SkullFace_FrameEnd	| 016DBC
+| SkullFace_Move3Step_3 [C] state; calls: none of note (ran in MAME: forced move 3, 2026-12-22)
+SkullFace_Move3Step_3:
 	move.b	#0x0,0xF9(a6)	| 016DC0
 	move.l	0xC(a6),(a6)	| 016DC6
-	bra.w	loc_015BC6	| 016DCA
+	bra.w	SkullFace_FrameEnd	| 016DCA
 loc_016DCE:
 	jsr	(Obj_IsCurrentWave).w	| 016DCE
 	beq.w	loc_016DD8	| 016DD2
@@ -23945,7 +23992,7 @@ loc_016E30:
 	move.w	#0x1A0,d2	| 016E64
 	jsr	(Range_Above).l	| 016E68
 	tst.w	d0	| 016E6E
-	beq.w	loc_015BC6	| 016E70
+	beq.w	SkullFace_FrameEnd	| 016E70
 	bra.b	loc_016E16	| 016E74
 loc_016E76:
 	move.l	#loc_01640A,(a6)	| 016E76
@@ -24471,10 +24518,10 @@ loc_01752E:
 	move.l	0x60(a6),d0	| 01752E
 	add.l	d0,0x54(a6)	| 017532
 	jsr	(Obj_ClampYToCamera).w	| 017536
-	bra.w	loc_015BC6	| 01753A
+	bra.w	SkullFace_FrameEnd	| 01753A
 loc_01753E:
 	move.l	0xA4(a6),(a6)	| 01753E
-	bra.w	loc_015BC6	| 017542
+	bra.w	SkullFace_FrameEnd	| 017542
 	jsr	(Obj_ScreenColumn).w	| 017546
 	cmpi.w	#0x2,d1	| 01754A
 	beq.w	loc_017572	| 01754E
@@ -24507,7 +24554,7 @@ dat_017600:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0D,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x1C,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x19,0x00,0x00
 	dc.b	0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x0E,0x00,0x00,0x00,0x00,0xFF,0xFF
-| PuppetWarrior_Spawn31 [C] EnemySpawnTable entry 31, code $12: blond warrior in armour with two swords; +$B6 = $FF, enters by PuppetWarrior_Aim (forced spawn in area 1, MAME snapshots, 2026-12-21)
+| PuppetWarrior_Spawn31 [C] EnemySpawnTable entry 31, code $12: the same armoured samurai holding a blond woman (viewer sheet 12 and MAME snapshots 2026-12-22; was described as a blond warrior); +$B6 = $FF, enters by PuppetWarrior_Aim (forced spawn in area 1, MAME snapshots, 2026-12-21)
 PuppetWarrior_Spawn31:
 	move.w	#0x12,0x72(a6)	| 017670
 	st.b	0xB6(a6)	| 017676
@@ -24564,7 +24611,7 @@ PuppetWarrior_WaitColumn31:
 	add.l	d0,0x50(a6)	| 017730
 	jsr	(Obj_ScreenColumn).w	| 017734
 	cmpi.w	#0x0,d1	| 017738
-	bne.w	loc_017CEC	| 01773C
+	bne.w	PuppetWarrior_FrameNoCollide	| 01773C
 	move.l	#loc_017746,(a6)	| 017740
 loc_017746:
 	moveq	#0x2,d0	| 017746
@@ -24584,7 +24631,7 @@ loc_017764:
 	jsr	(Obj_TargetDepthSide).w	| 01776C
 	addi.w	#0x0,d0	| 017770
 	move.w	d0,0x74(a6)	| 017774
-	bra.w	loc_017CEC	| 017778
+	bra.w	PuppetWarrior_FrameNoCollide	| 017778
 | PuppetWarrior_WaitWave [I] entry 30: waits for its wave and takes a scroll lock
 PuppetWarrior_WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01777C
@@ -24640,28 +24687,28 @@ loc_0177F8:
 	jsr	(Obj_TargetDepthSide).w	| 017822
 	addq.w	#0x3,d0	| 017826
 	move.w	d0,0x74(a6)	| 017828
-	bra.w	loc_017CEC	| 01782C
+	bra.w	PuppetWarrior_FrameNoCollide	| 01782C
 | PuppetWarrior_Think [C] aims at the nearest player (Obj_AimNearestInList), gets to its depth (ran in MAME: forced spawns 2026-12-22)
 PuppetWarrior_Think:
 	clr.b	0xE8(a6)	| 017830
 	tst.b	0xB6(a6)	| 017834
-	bne.w	loc_0178BE	| 017838
+	bne.w	PuppetWarrior_ThinkAim	| 017838
 	jsr	(Obj_AimNearestInList).w	| 01783C
-	bmi.b	loc_0178BE	| 017840
+	bmi.b	PuppetWarrior_ThinkAim	| 017840
 	move.l	a4,0x90(a6)	| 017842
 	jsr	(Obj_TargetInDepth).w	| 017846
-	bmi.b	loc_0178BE	| 01784A
+	bmi.b	PuppetWarrior_ThinkAim	| 01784A
 	move.w	0x50(a6),d0	| 01784C
 	sub.w	0x50(a4),d0	| 017850
 	andi.w	#0x8000,d0	| 017854
 	rol.w	#0x1,d0	| 017858
 	move.b	0x22(a4),d1	| 01785A
 	eor.b	d1,d0	| 01785E
-	bne.b	loc_0178BE	| 017860
+	bne.b	PuppetWarrior_ThinkAim	| 017860
 	tst.w	0x94(a4)	| 017862
 	beq.b	loc_017888	| 017866
 	cmpi.w	#0xA0,0xAE(a6)	| 017868
-	bgt.b	loc_0178BE	| 01786E
+	bgt.b	PuppetWarrior_ThinkAim	| 01786E
 loc_017870:
 	jsr	(Obj_FaceTarget).w	| 017870
 	jsr	(Rand_Byte).w	| 017874
@@ -24671,9 +24718,9 @@ loc_017870:
 	bra.w	loc_017B8C	| 017884
 loc_017888:
 	cmpi.w	#0x80,0xAE(a6)	| 017888
-	bgt.w	loc_0178BE	| 01788E
+	bgt.w	PuppetWarrior_ThinkAim	| 01788E
 	cmpi.w	#0x5A,0xAE(a6)	| 017892
-	bgt.w	loc_017950	| 017898
+	bgt.w	PuppetWarrior_RandomAction	| 017898
 	jsr	(Obj_TargetFormInfo).w	| 01789C
 	cmpi.w	#0x5,d4	| 0178A0
 	beq.b	loc_017870	| 0178A4
@@ -24682,7 +24729,8 @@ loc_017888:
 	beq.w	loc_017B8C	| 0178B0
 	move.w	#0x13,0x74(a6)	| 0178B4
 	bra.w	loc_017B8C	| 0178BA
-loc_0178BE:
+| PuppetWarrior_ThinkAim [C] aims at player 1 and picks how to close in (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_ThinkAim:
 	jsr	(Obj_AimAtP1).w	| 0178BE
 	move.l	a4,0x90(a6)	| 0178C2
 	move.w	0xAC(a6),0x84(a6)	| 0178C6
@@ -24691,7 +24739,7 @@ loc_0178BE:
 	tst.w	0xB4(a6)	| 0178D8
 	bmi.b	loc_0178E8	| 0178DC
 	cmpi.w	#0x50,0xAE(a6)	| 0178DE
-	ble.w	loc_017BDA	| 0178E4
+	ble.w	PuppetWarrior_PickDirection	| 0178E4
 loc_0178E8:
 	jsr	(Obj_TargetInDepth).w	| 0178E8
 	bmi.b	loc_017922	| 0178EC
@@ -24714,7 +24762,7 @@ loc_017922:
 	bra.b	loc_017932	| 017926
 loc_017928:
 	cmpi.w	#0x64,0xAE(a6)	| 017928
-	bls.w	loc_017950	| 01792E
+	bls.w	PuppetWarrior_RandomAction	| 01792E
 loc_017932:
 	jsr	(Obj_TargetDepthSide).w	| 017932
 	addq.w	#0x3,d0	| 017936
@@ -24723,8 +24771,9 @@ loc_017932:
 	add.l	d0,0x50(a6)	| 017940
 	add.l	d1,0x54(a6)	| 017944
 	jsr	(Obj_ClampYToCamera).w	| 017948
-	bra.w	loc_017CC6	| 01794C
-loc_017950:
+	bra.w	PuppetWarrior_FrameEnd	| 01794C
+| PuppetWarrior_RandomAction [C] random sub-action, then PuppetWarrior_Step (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_RandomAction:
 	clr.w	0xB4(a6)	| 017950
 	jsr	(Rand_Byte).w	| 017954
 	andi.w	#0x3,d0	| 017958
@@ -24738,7 +24787,7 @@ PuppetWarrior_Step:
 	bsr.w	sub_0184A0	| 017970
 	jsr	(Obj_FaceTarget).w	| 017974
 	tst.b	0x79(a6)	| 017978
-	bpl.w	loc_017CC6	| 01797C
+	bpl.w	PuppetWarrior_FrameEnd	| 01797C
 	move.l	#PuppetWarrior_Think,(a6)	| 017980
 	bra.w	PuppetWarrior_Think	| 017986
 loc_01798A:
@@ -24754,7 +24803,7 @@ loc_0179A2:
 	move.l	#loc_0179B8,(a6)	| 0179B2
 loc_0179B8:
 	tst.b	0x79(a6)	| 0179B8
-	bpl.w	loc_017CC6	| 0179BC
+	bpl.w	PuppetWarrior_FrameEnd	| 0179BC
 	move.l	#PuppetWarrior_Think,(a6)	| 0179C0
 	bra.w	PuppetWarrior_Think	| 0179C6
 loc_0179CA:
@@ -24765,7 +24814,7 @@ loc_0179CA:
 | PuppetWarrior_Jump [C] sub-action $B, jumps (gravity $70000); snapshots show the jump (ran in MAME: forced spawns 2026-12-22)
 PuppetWarrior_Jump:
 	tst.b	0x79(a6)	| 0179DE
-	bpl.w	loc_017CC6	| 0179E2
+	bpl.w	PuppetWarrior_FrameEnd	| 0179E2
 	move.l	#PuppetWarrior_Think,(a6)	| 0179E6
 	bra.w	PuppetWarrior_Think	| 0179EC
 loc_0179F0:
@@ -24786,37 +24835,41 @@ loc_0179F0:
 | PuppetWarrior_JumpSlash [C] sub-actions $C, $D, $14 and $E in turn, ending in a jump (ran in MAME: forced spawns 2026-12-22)
 PuppetWarrior_JumpSlash:
 	tst.b	0x79(a6)	| 017A30
-	bpl.w	loc_017CC6	| 017A34
+	bpl.w	PuppetWarrior_FrameEnd	| 017A34
 	move.w	#0xC,0x74(a6)	| 017A38
-	move.l	#loc_017A44,(a6)	| 017A3E
-loc_017A44:
+	move.l	#PuppetWarrior_JumpSlash2,(a6)	| 017A3E
+| PuppetWarrior_JumpSlash2 [C] jump slash: sub-action $D facing player 1 (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_JumpSlash2:
 	jsr	(Obj_AimAtP1).w	| 017A44
 	cmpi.w	#0x64,0xAE(a6)	| 017A48
-	bgt.b	loc_017A5C	| 017A4E
+	bgt.b	PuppetWarrior_JumpSlash3	| 017A4E
 	move.w	#0xD,0x74(a6)	| 017A50
-	move.l	#loc_017A5C,(a6)	| 017A56
-loc_017A5C:
+	move.l	#PuppetWarrior_JumpSlash3,(a6)	| 017A56
+| PuppetWarrior_JumpSlash3 [C] jump slash: gets to the target's depth, sub-action $14 (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_JumpSlash3:
 	jsr	(Obj_AimNearestInList).w	| 017A5C
-	bmi.b	loc_017A78	| 017A60
+	bmi.b	PuppetWarrior_JumpSlashFall	| 017A60
 	move.l	a4,0x90(a6)	| 017A62
 	jsr	(Obj_TargetInDepth).w	| 017A66
-	bmi.b	loc_017A78	| 017A6A
+	bmi.b	PuppetWarrior_JumpSlashFall	| 017A6A
 	move.w	#0x14,0x74(a6)	| 017A6C
-	move.l	#loc_017A78,(a6)	| 017A72
-loc_017A78:
+	move.l	#PuppetWarrior_JumpSlashFall,(a6)	| 017A72
+| PuppetWarrior_JumpSlashFall [C] jump slash: falls with gravity, then sub-action $E (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_JumpSlashFall:
 	move.l	0x5C(a6),d0	| 017A78
 	add.l	d0,0x50(a6)	| 017A7C
 	move.l	0x60(a6),d0	| 017A80
 	add.l	d0,0x54(a6)	| 017A84
 	jsr	(Obj_ClampYToCamera).w	| 017A88
 	jsr	(Obj_ApplyGravity).w	| 017A8C
-	bne.w	loc_017CC6	| 017A90
+	bne.w	PuppetWarrior_FrameEnd	| 017A90
 	move.w	#0xE,0x74(a6)	| 017A94
 	clr.b	0x79(a6)	| 017A9A
-	move.l	#loc_017AA4,(a6)	| 017A9E
-loc_017AA4:
+	move.l	#PuppetWarrior_JumpSlashEnd,(a6)	| 017A9E
+| PuppetWarrior_JumpSlashEnd [C] jump slash over: back to PuppetWarrior_Think (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_JumpSlashEnd:
 	tst.b	0x79(a6)	| 017AA4
-	bpl.w	loc_017CC6	| 017AA8
+	bpl.w	PuppetWarrior_FrameEnd	| 017AA8
 	tst.b	0xB7(a6)	| 017AAC
 	bne.w	loc_0179CA	| 017AB0
 	move.l	#PuppetWarrior_Think,(a6)	| 017AB4
@@ -24839,37 +24892,40 @@ loc_017ABE:
 | PuppetWarrior_SlashCombo [C] sub-actions $F, $10, $11; snapshots show sword slashes; then a random next move (ran in MAME: forced spawns 2026-12-22)
 PuppetWarrior_SlashCombo:
 	tst.b	0x79(a6)	| 017AFE
-	bpl.w	loc_017CC6	| 017B02
+	bpl.w	PuppetWarrior_FrameEnd	| 017B02
 	move.w	#0xF,0x74(a6)	| 017B06
-	move.l	#loc_017B12,(a6)	| 017B0C
-loc_017B12:
+	move.l	#PuppetWarrior_SlashCombo2,(a6)	| 017B0C
+| PuppetWarrior_SlashCombo2 [C] slash combo: sub-action $10 facing player 1 (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_SlashCombo2:
 	jsr	(Obj_AimAtP1).w	| 017B12
 	cmpi.w	#0x64,0xAE(a6)	| 017B16
 	bgt.b	loc_017B2A	| 017B1C
 	move.w	#0x10,0x74(a6)	| 017B1E
-	move.l	#loc_017B46,(a6)	| 017B24
+	move.l	#PuppetWarrior_SlashComboFall,(a6)	| 017B24
 loc_017B2A:
 	jsr	(Obj_AimNearestInList).w	| 017B2A
-	bmi.b	loc_017B46	| 017B2E
+	bmi.b	PuppetWarrior_SlashComboFall	| 017B2E
 	move.l	a4,0x90(a6)	| 017B30
 	jsr	(Obj_TargetInDepth).w	| 017B34
-	bmi.b	loc_017B46	| 017B38
+	bmi.b	PuppetWarrior_SlashComboFall	| 017B38
 	move.w	#0x14,0x74(a6)	| 017B3A
-	move.l	#loc_017B46,(a6)	| 017B40
-loc_017B46:
+	move.l	#PuppetWarrior_SlashComboFall,(a6)	| 017B40
+| PuppetWarrior_SlashComboFall [C] slash combo: falls with gravity, then sub-action $11 (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_SlashComboFall:
 	move.l	0x5C(a6),d0	| 017B46
 	add.l	d0,0x50(a6)	| 017B4A
 	move.l	0x60(a6),d0	| 017B4E
 	add.l	d0,0x54(a6)	| 017B52
 	jsr	(Obj_ClampYToCamera).w	| 017B56
 	jsr	(Obj_ApplyGravity).w	| 017B5A
-	bne.w	loc_017CC6	| 017B5E
+	bne.w	PuppetWarrior_FrameEnd	| 017B5E
 	move.w	#0x11,0x74(a6)	| 017B62
 	clr.b	0x79(a6)	| 017B68
-	move.l	#loc_017B72,(a6)	| 017B6C
-loc_017B72:
+	move.l	#PuppetWarrior_SlashComboEnd,(a6)	| 017B6C
+| PuppetWarrior_SlashComboEnd [C] slash combo over: back to PuppetWarrior_Think (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_SlashComboEnd:
 	tst.b	0x79(a6)	| 017B72
-	bpl.w	loc_017CC6	| 017B76
+	bpl.w	PuppetWarrior_FrameEnd	| 017B76
 	tst.b	0xB7(a6)	| 017B7A
 	bne.w	loc_0179CA	| 017B7E
 	move.l	#PuppetWarrior_Think,(a6)	| 017B82
@@ -24894,11 +24950,12 @@ loc_017BBE:
 	clr.b	0x7A(a6)	| 017BBE
 	andi.b	#0x7F,0x79(a6)	| 017BC2
 	subq.w	#0x1,0xB0(a6)	| 017BC8
-	bne.w	loc_017CC6	| 017BCC
+	bne.w	PuppetWarrior_FrameEnd	| 017BCC
 loc_017BD0:
 	move.l	#PuppetWarrior_Think,(a6)	| 017BD0
-	bra.w	loc_017CC6	| 017BD6
-loc_017BDA:
+	bra.w	PuppetWarrior_FrameEnd	| 017BD6
+| PuppetWarrior_PickDirection [C] direction to the target (Math_DirectionTo), then PuppetWarrior_Approach (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_PickDirection:
 	move.l	0x50(a6),d2	| 017BDA
 	move.l	0x54(a6),d3	| 017BDE
 	move.l	0x44(a6),d0	| 017BE2
@@ -24967,8 +25024,9 @@ loc_017CB0:
 	jsr	(Obj_TargetDepthSide).w	| 017CB8
 	addq.w	#0x3,d0	| 017CBC
 	move.w	d0,0x74(a6)	| 017CBE
-	bra.w	loc_017CC6	| 017CC2
-loc_017CC6:
+	bra.w	PuppetWarrior_FrameEnd	| 017CC2
+| PuppetWarrior_FrameEnd [C] frame end with collision (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_FrameEnd:
 	jsr	(Anim_SetAction).w	| 017CC6
 	jsr	(Obj_SetShrink).w	| 017CCA
 	jsr	(Anim_FrameOfAction).w	| 017CCE
@@ -24978,7 +25036,8 @@ loc_017CC6:
 	jsr	(Collide_AddToListB).w	| 017CE0
 	jsr	(Collide_AddToListA).w	| 017CE4
 	jmp	(DrawList_Add).w	| 017CE8
-loc_017CEC:
+| PuppetWarrior_FrameNoCollide [C] frame end without collision (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 017CEC
 	jsr	(Obj_SetShrink).w	| 017CF0
 	jsr	(Anim_FrameOfAction).w	| 017CF4
@@ -25004,7 +25063,7 @@ PuppetWarrior_OnHit:
 	btst.b	#0x3,d0	| 017D40
 	bne.w	loc_018334	| 017D44
 	tst.b	d0	| 017D48
-	bpl.w	loc_0180F6	| 017D4A
+	bpl.w	PuppetWarrior_HitResume	| 017D4A
 	tst.b	0xB6(a6)	| 017D4E
 	beq.b	loc_017D72	| 017D52
 	clr.b	0xB6(a6)	| 017D54
@@ -25017,9 +25076,10 @@ PuppetWarrior_OnHit:
 loc_017D72:
 	move.l	#0x1B0019,d1	| 017D72
 	andi.w	#0x40,d0	| 017D78
-	beq.w	loc_017D86	| 017D7C
+	beq.w	PuppetWarrior_HitPick	| 017D7C
 	move.l	#0x1C001A,d1	| 017D80
-loc_017D86:
+| PuppetWarrior_HitPick [C] damaging hit: knock-back or knocked up (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_HitPick:
 	move.l	#PuppetWarrior_HitKnockBack,(a6)	| 017D86
 	tst.w	0x24(a6)	| 017D8C
 	beq.b	loc_017D9A	| 017D90
@@ -25048,8 +25108,8 @@ PuppetWarrior_HitKnockBack:
 	clr.l	0x64(a6)	| 017DDC
 	move.l	#loc_017DF2,(a6)	| 017DE0
 	subq.w	#0x1,0x86(a6)	| 017DE6
-	bmi.w	loc_017F66	| 017DEA
-	beq.w	loc_017F66	| 017DEE
+	bmi.w	PuppetWarrior_Die	| 017DEA
+	beq.w	PuppetWarrior_Die	| 017DEE
 loc_017DF2:
 	movea.l	0xA8(a6),a0	| 017DF2
 	tst.b	0x7B(a0)	| 017DF6
@@ -25068,20 +25128,20 @@ loc_017E04:
 loc_017E26:
 	move.b	d0,0x20(a6)	| 017E26
 	subq.w	#0x1,0xB0(a6)	| 017E2A
-	bne.w	loc_017CEC	| 017E2E
+	bne.w	PuppetWarrior_FrameNoCollide	| 017E2E
 	move.b	0x21(a6),0x20(a6)	| 017E32
 	move.l	#PuppetWarrior_HitFall,(a6)	| 017E38
 | PuppetWarrior_HitFall [C] hit in the air: falls with gravity (ran in MAME: forced spawns 2026-12-22)
 PuppetWarrior_HitFall:
 	tst.b	0x79(a6)	| 017E3E
-	bpl.w	loc_017CEC	| 017E42
+	bpl.w	PuppetWarrior_FrameNoCollide	| 017E42
 	move.b	0x21(a6),0x20(a6)	| 017E46
 	move.l	#loc_017E52,(a6)	| 017E4C
 loc_017E52:
 	jsr	(Obj_ApplyGravity).w	| 017E52
-	bne.w	loc_017CEC	| 017E56
+	bne.w	PuppetWarrior_FrameNoCollide	| 017E56
 	tst.w	0x86(a6)	| 017E5A
-	beq.w	loc_017F66	| 017E5E
+	beq.w	PuppetWarrior_Die	| 017E5E
 	bra.w	loc_01806A	| 017E62
 loc_017E66:
 	move.w	0xB0(a6),d0	| 017E66
@@ -25091,30 +25151,33 @@ loc_017E66:
 loc_017E74:
 	move.b	d0,0x20(a6)	| 017E74
 	eori.w	#0x1,0xB0(a6)	| 017E78
-	bra.w	loc_017CEC	| 017E7E
+	bra.w	PuppetWarrior_FrameNoCollide	| 017E7E
 | PuppetWarrior_KnockedUp [C] knocked up (gravity $40000) for 12 frames, then sub-action $19 (ran in MAME: forced spawns 2026-12-22)
 PuppetWarrior_KnockedUp:
 	move.w	#0xC,0xB0(a6)	| 017E82
 	move.l	#0x40000,0x64(a6)	| 017E88
 	move.l	#loc_017E9E,(a6)	| 017E90
 	subq.w	#0x1,0x86(a6)	| 017E96
-	bmi.w	loc_017F66	| 017E9A
+	bmi.w	PuppetWarrior_Die	| 017E9A
 loc_017E9E:
 	movea.l	0xA8(a6),a0	| 017E9E
 	tst.b	0x7B(a0)	| 017EA2
 	bmi.w	loc_017E66	| 017EA6
-	move.l	#loc_017EB0,(a6)	| 017EAA
-loc_017EB0:
+	move.l	#PuppetWarrior_KnockedUpWait,(a6)	| 017EAA
+| PuppetWarrior_KnockedUpWait [C] knocked up: counts +$B0 down (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_KnockedUpWait:
 	subq.w	#0x1,0xB0(a6)	| 017EB0
 	bne.b	loc_017EFE	| 017EB4
 	move.b	0x21(a6),0x20(a6)	| 017EB6
-	move.l	#loc_017EC2,(a6)	| 017EBC
-loc_017EC2:
+	move.l	#PuppetWarrior_KnockedUpFall,(a6)	| 017EBC
+| PuppetWarrior_KnockedUpFall [C] knocked up: falls, sub-action $19 (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_KnockedUpFall:
 	jsr	(Obj_ApplyGravity).w	| 017EC2
 	bne.b	loc_017EF6	| 017EC6
 	move.w	#0x19,0x74(a6)	| 017EC8
-	move.l	#loc_017ED4,(a6)	| 017ECE
-loc_017ED4:
+	move.l	#PuppetWarrior_KnockedUpLand,(a6)	| 017ECE
+| PuppetWarrior_KnockedUpLand [C] knocked up: landing (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_KnockedUpLand:
 	move.l	0x5C(a6),d0	| 017ED4
 	move.w	#0xDD83,d1	| 017ED8
 	jsr	(Math_MulFixed).w	| 017EDC
@@ -25134,7 +25197,7 @@ loc_017EFE:
 	move.b	0x21(a6),d0	| 017F08
 loc_017F0C:
 	move.b	d0,0x20(a6)	| 017F0C
-	bra.w	loc_017CEC	| 017F10
+	bra.w	PuppetWarrior_FrameNoCollide	| 017F10
 loc_017F14:
 	move.w	#0xA,0xB0(a6)	| 017F14
 	movea.l	0xA8(a6),a0	| 017F1A
@@ -25151,15 +25214,16 @@ loc_017F42:
 	jsr	(Obj_ApplyGravity).w	| 017F42
 	bne.w	loc_017EF6	| 017F46
 	btst.b	#0x6,0xF0(a6)	| 017F4A
-	bne.b	loc_017F66	| 017F50
+	bne.b	PuppetWarrior_Die	| 017F50
 	move.w	#0x14,0xB2(a6)	| 017F52
 	move.l	#loc_017F5E,(a6)	| 017F58
 loc_017F5E:
 	subq.w	#0x1,0xB2(a6)	| 017F5E
 	bne.w	loc_017EF6	| 017F62
-loc_017F66:
+| PuppetWarrior_Die [C] no hits left: sound $1E, releases the scroll lock; with code $12 the woman runs off (MAME snapshots) (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_Die:
 	btst.b	#0x1,0xF0(a6)	| 017F66
-	bne.w	loc_017FC6	| 017F6C
+	bne.w	PuppetWarrior_DieFall	| 017F6C
 	move.w	#0x1E,d0	| 017F70
 	jsr	(Sound_PlayPanned).w	| 017F74
 	jsr	(Obj_ReleaseScrollLock).w	| 017F78
@@ -25186,7 +25250,8 @@ loc_017FAE:
 	jsr	(Obj_SetShrink).w	| 017FBA
 	jsr	(Obj_UpdateScreenPos).w	| 017FBE
 	jmp	(DrawList_Add).w	| 017FC2
-loc_017FC6:
+| PuppetWarrior_DieFall [C] death: sub-action $1D, thrown back (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_DieFall:
 	move.w	#0x1D,0x74(a6)	| 017FC6
 	move.l	#loc_008000,d0	| 017FCC
 	btst.b	#0x0,0x22(a6)	| 017FD2
@@ -25194,13 +25259,14 @@ loc_017FC6:
 	move.l	#0xFFFF8000,d0	| 017FDA
 loc_017FE0:
 	move.l	d0,0x5C(a6)	| 017FE0
-	move.l	#loc_017FF0,(a6)	| 017FE4
+	move.l	#PuppetWarrior_DieWait,(a6)	| 017FE4
 	move.w	#0x5A,0xB0(a6)	| 017FEA
-loc_017FF0:
+| PuppetWarrior_DieWait [C] death: counts +$B0 down (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_DieWait:
 	move.l	0x5C(a6),d0	| 017FF0
 	add.l	d0,0x50(a6)	| 017FF4
 	subq.w	#0x1,0xB0(a6)	| 017FF8
-	bpl.w	loc_017CEC	| 017FFC
+	bpl.w	PuppetWarrior_FrameNoCollide	| 017FFC
 loc_018000:
 	clr.b	0x79(a6)	| 018000
 	move.w	#0x1E,0x74(a6)	| 018004
@@ -25208,14 +25274,16 @@ loc_018000:
 	lea.l	(loc_004EDA).l,a0	| 01800E
 	jsr	(Task_Spawn).w	| 018014
 	move.l	a6,0x94(a1)	| 018018
-	move.l	#loc_01802A,(a6)	| 01801C
+	move.l	#PuppetWarrior_DieFade,(a6)	| 01801C
 	move.w	#0x1E,d0	| 018022
 	jsr	(Sound_PlayPanned).w	| 018026
-loc_01802A:
+| PuppetWarrior_DieFade [C] death: fades out (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_DieFade:
 	tst.b	0x79(a6)	| 01802A
-	bpl.w	loc_017CEC	| 01802E
-	move.l	#loc_018038,(a6)	| 018032
-loc_018038:
+	bpl.w	PuppetWarrior_FrameNoCollide	| 01802E
+	move.l	#PuppetWarrior_DieEnd,(a6)	| 018032
+| PuppetWarrior_DieEnd [C] death: last state, removed (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_DieEnd:
 	move.b	0x21(a6),0x20(a6)	| 018038
 	move.l	a6,d0	| 01803E
 	swap	d0	| 018040
@@ -25228,7 +25296,7 @@ loc_018038:
 loc_018056:
 	subq.b	#0x3,0x68(a6)	| 018056
 	subq.b	#0x4,0x69(a6)	| 01805A
-	bcc.w	loc_017CEC	| 01805E
+	bcc.w	PuppetWarrior_FrameNoCollide	| 01805E
 	jsr	(Obj_ReleaseScrollLock).w	| 018062
 	jmp	(Task_Kill).w	| 018066
 loc_01806A:
@@ -25257,7 +25325,7 @@ loc_0180A2:
 PuppetWarrior_PickByPlayer:
 	jsr	(sub_004D70).w	| 0180B4
 	tst.b	0x79(a6)	| 0180B8
-	bpl.w	loc_017CC6	| 0180BC
+	bpl.w	PuppetWarrior_FrameEnd	| 0180BC
 	jsr	(sub_004C16).w	| 0180C0
 	cmpi.w	#0x50,0xAE(a6)	| 0180C4
 	bhi.b	loc_0180E8	| 0180CA
@@ -25272,10 +25340,11 @@ PuppetWarrior_PickByPlayer:
 	bra.w	loc_018078	| 0180E4
 loc_0180E8:
 	move.l	#PuppetWarrior_Think,(a6)	| 0180E8
-	bra.w	loc_017CC6	| 0180EE
+	bra.w	PuppetWarrior_FrameEnd	| 0180EE
 loc_0180F2:
 	dc.w	0x0607,0x0809	| 0180F2: addi.b #$9, d7
-loc_0180F6:
+| PuppetWarrior_HitResume [C] hit over: hit routine reset, back to its state (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_HitResume:
 	move.l	0xEA(a6),(a6)	| 0180F6
 	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 0180FA
 	movea.l	(a6),a0	| 018102
@@ -25284,7 +25353,7 @@ loc_0180F6:
 	move.b	#0x1,0x7A(a6)	| 01810E
 	jmp	(a0)	| 018114
 loc_018116:
-	move.l	#loc_018144,(a6)	| 018116
+	move.l	#PuppetWarrior_PushedBack,(a6)	| 018116
 	clr.b	0x71(a6)	| 01811C
 	jsr	(Anim_SetAction).w	| 018120
 	move.b	#0xA,0x7A(a6)	| 018124
@@ -25292,9 +25361,10 @@ loc_018116:
 	movea.l	0xA8(a6),a4	| 018130
 	move.w	0x50(a6),d0	| 018134
 	cmp.w	0x50(a4),d0	| 018138
-	bls.b	loc_018144	| 01813C
+	bls.b	PuppetWarrior_PushedBack	| 01813C
 	move.w	#0x3,0x5C(a6)	| 01813E
-loc_018144:
+| PuppetWarrior_PushedBack [C] pushed back without damage (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_PushedBack:
 	move.l	0x5C(a6),d0	| 018144
 	move.w	#0xCECD,d1	| 018148
 	jsr	(Math_MulFixed).w	| 01814C
@@ -25302,7 +25372,7 @@ loc_018144:
 	add.l	0x50(a6),d0	| 018154
 	move.l	d0,0x50(a6)	| 018158
 	tst.b	0x7A(a6)	| 01815C
-	bne.w	loc_017CEC	| 018160
+	bne.w	PuppetWarrior_FrameNoCollide	| 018160
 	clr.b	0xE8(a6)	| 018164
 	move.b	#0x80,0x79(a6)	| 018168
 	move.l	0xEA(a6),(a6)	| 01816E
@@ -25348,7 +25418,7 @@ loc_0181F0:
 	move.w	0x54(a0),0x54(a6)	| 0181FA
 	subq.w	#0x1,0x54(a6)	| 018200
 	subq.w	#0x1,0xB4(a6)	| 018204
-	bne.w	loc_017CEC	| 018208
+	bne.w	PuppetWarrior_FrameNoCollide	| 018208
 	move.w	#0x1F,0x74(a6)	| 01820C
 	clr.b	0xE8(a6)	| 018212
 	clr.b	0x79(a6)	| 018216
@@ -25358,7 +25428,7 @@ loc_0181F0:
 	move.l	#loc_018230,(a6)	| 01822A
 loc_018230:
 	tst.b	0x79(a6)	| 018230
-	bpl.w	loc_017CC6	| 018234
+	bpl.w	PuppetWarrior_FrameEnd	| 018234
 	move.b	#0xC,0xE5(a6)	| 018238
 	move.b	#0xC,0xE6(a6)	| 01823E
 	clr.b	0xE8(a6)	| 018244
@@ -25383,7 +25453,7 @@ loc_01827A:
 loc_01828C:
 	movea.l	0x4C(a6),a0	| 01828C
 	tst.b	0x7B(a0)	| 018290
-	bne.w	loc_017CEC	| 018294
+	bne.w	PuppetWarrior_FrameNoCollide	| 018294
 	clr.b	0xE8(a6)	| 018298
 	move.w	#0xFFFD,0x5C(a6)	| 01829C
 	btst.b	#0x0,0x22(a6)	| 0182A2
@@ -25408,8 +25478,9 @@ loc_0182D0:
 loc_0182DA:
 	add.w	0x50(a0),d0	| 0182DA
 	move.w	d0,0x50(a6)	| 0182DE
-	move.l	#loc_0182E8,(a6)	| 0182E2
-loc_0182E8:
+	move.l	#PuppetWarrior_HitEnd,(a6)	| 0182E2
+| PuppetWarrior_HitEnd [C] end of a hit reaction, back to PuppetWarrior_Think (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_HitEnd:
 	movea.l	0x4C(a6),a0	| 0182E8
 	tst.b	0x7B(a0)	| 0182EC
 	bne.b	loc_0182FE	| 0182F0
@@ -25437,7 +25508,7 @@ loc_018322:
 loc_018326:
 	move.w	0x54(a0),0x54(a6)	| 018326
 	subq.w	#0x1,0x54(a6)	| 01832C
-	bra.w	loc_017CEC	| 018330
+	bra.w	PuppetWarrior_FrameNoCollide	| 018330
 loc_018334:
 	move.l	0xA8(a6),0x4C(a6)	| 018334
 	move.w	#0x17,0x74(a6)	| 01833A
@@ -25455,7 +25526,7 @@ loc_018350:
 loc_01836A:
 	movea.l	0x4C(a6),a0	| 01836A
 	tst.b	0x7B(a0)	| 01836E
-	bne.w	loc_017CEC	| 018372
+	bne.w	PuppetWarrior_FrameNoCollide	| 018372
 	move.w	#0x19,0x74(a6)	| 018376
 	clr.b	0x7B(a6)	| 01837C
 	move.w	#0xFFFC,0x5C(a6)	| 018380
@@ -25494,17 +25565,17 @@ loc_018402:
 	jsr	(Obj_ApplyGravity).w	| 018402
 	movea.l	0xA8(a6),a0	| 018406
 	cmpi.b	#0x7,0xF0(a0)	| 01840A
-	beq.w	loc_017CEC	| 018410
+	beq.w	PuppetWarrior_FrameNoCollide	| 018410
 	move.l	#loc_01841E,(a6)	| 018414
-	bra.w	loc_017CEC	| 01841A
+	bra.w	PuppetWarrior_FrameNoCollide	| 01841A
 loc_01841E:
 	jsr	(Obj_ApplyGravity).w	| 01841E
 	tst.l	0x24(a6)	| 018422
-	bne.w	loc_017CEC	| 018426
+	bne.w	PuppetWarrior_FrameNoCollide	| 018426
 	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 01842A
 	clr.b	0xE8(a6)	| 018432
 	move.l	#PuppetWarrior_Think,(a6)	| 018436
-	bra.w	loc_017CEC	| 01843C
+	bra.w	PuppetWarrior_FrameNoCollide	| 01843C
 loc_018440:
 	move.w	#0x71,d0	| 018440
 	jsr	(Sound_PlayPanned).w	| 018444
@@ -25526,7 +25597,7 @@ PuppetWarrior_LeaveScreen:
 	add.l	d0,0x50(a6)	| 01848C
 	jsr	(Obj_ScreenColumn).w	| 018490
 	cmpi.b	#0x2,d1	| 018494
-	bne.w	loc_017CEC	| 018498
+	bne.w	PuppetWarrior_FrameNoCollide	| 018498
 	jmp	(Task_Kill).w	| 01849C
 sub_0184A0:
 	move.l	(a7)+,d7	| 0184A0
