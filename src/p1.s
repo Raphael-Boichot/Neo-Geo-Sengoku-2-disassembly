@@ -35120,73 +35120,73 @@ dat_02189A:
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x19,0x52
-	dc.l	loc_0225BE
+	dc.l	Giant_ArmSwing
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x19,0x7E
-	dc.l	loc_0229CA
+	dc.l	Giant_Hop
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x19,0xAA
-	dc.l	loc_02272E
+	dc.l	Giant_JumpAtP1
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x19,0xD6
-	dc.l	loc_022A1C
+	dc.l	Giant_LeapAtP1
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x1A,0x02
-	dc.l	loc_022578
+	dc.l	Giant_Charge
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x1A,0x2E
-	dc.l	loc_022AC4
+	dc.l	Giant_Pose11
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x1A,0x5A
-	dc.l	loc_02294E
+	dc.l	Giant_WalkToP1
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x1A,0x86
-	dc.l	loc_02298C
+	dc.l	Giant_StepToP1
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x1A,0xB2
-	dc.l	loc_0224F6
+	dc.l	Giant_Wait
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x1A,0xDE
-	dc.l	loc_022682
+	dc.l	Giant_LeapAtP1B
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x1B,0x0A
-	dc.l	loc_022610
+	dc.l	Giant_LeapInPlace
 	dc.l	loc_02186C
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_010002
 	dc.b	0x1B,0x36
-	dc.l	loc_022AF8
+	dc.l	Giant_WaitRandom
 	dc.l	loc_02186C
 | Giant_FrameEnd [C] frame end with collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Giant_FrameEnd:
@@ -35794,7 +35794,8 @@ loc_0224C4:
 	move.w	#0x1442,d0	| 0224E8
 	jsr	(Sound_Queue).w	| 0224EC
 	jmp	(Task_Kill).l	| 0224F0
-loc_0224F6:
+| Giant_Wait [C] move 9: stands (sub-action 0) 60 frames facing player 1 (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)
+Giant_Wait:
 	move.w	#0x0,0x74(a6)	| 0224F6
 	move.w	#0x3C,0xB0(a6)	| 0224FC
 	move.l	#loc_022508,(a6)	| 022502
@@ -35825,7 +35826,8 @@ loc_022562:
 	move.b	#0x0,0xF9(a6)	| 02256A
 	move.l	0xC(a6),(a6)	| 022570
 	bra.w	Giant_FrameEnd	| 022574
-loc_022578:
+| Giant_Charge [C] move 5: sound, sub-action 1; snapshots show a low horizontal charge (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)
+Giant_Charge:
 	move.w	#0x2B,d0	| 022578
 	jsr	(Sound_PlayPanned).w	| 02257C
 	clr.b	0x71(a6)	| 022580
@@ -35842,7 +35844,8 @@ loc_0225A8:
 	move.b	#0x0,0xF9(a6)	| 0225B0
 	move.l	0xC(a6),(a6)	| 0225B6
 	bra.w	Giant_FrameEnd	| 0225BA
-loc_0225BE:
+| Giant_ArmSwing [C] move 1: sound, sub-action 2, aimed at player 1; snapshots show an arm swing from a short leap (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)
+Giant_ArmSwing:
 	move.w	#0x2B,d0	| 0225BE
 	jsr	(Sound_PlayPanned).w	| 0225C2
 	move.w	#0x1,0x24(a6)	| 0225C6
@@ -35861,7 +35864,8 @@ loc_0225F4:
 	move.b	#0x0,0xF9(a6)	| 022602
 	move.l	0xC(a6),(a6)	| 022608
 	bra.w	Giant_FrameEnd	| 02260C
-loc_022610:
+| Giant_LeapInPlace [I] move $0B: crouch then leap (sub-action 4) with no speed vector; forcing move $0B logged nothing (code read)
+Giant_LeapInPlace:
 	move.w	#0x3,0x74(a6)	| 022610
 	andi.b	#0x7F,0x79(a6)	| 022616
 	move.l	#loc_022622,(a6)	| 02261C
@@ -35887,7 +35891,8 @@ loc_02266C:
 	move.b	#0x0,0xF9(a6)	| 022674
 	move.l	0xC(a6),(a6)	| 02267A
 	bra.w	Giant_FrameEnd	| 02267E
-loc_022682:
+| Giant_LeapAtP1B [C] move $0A: crouch then leap with a speed vector, snapshots (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)
+Giant_LeapAtP1B:
 	move.w	#0x3,0x74(a6)	| 022682
 	andi.b	#0x7F,0x79(a6)	| 022688
 	move.l	#loc_022694,(a6)	| 02268E
@@ -35926,7 +35931,8 @@ loc_022718:
 	move.b	#0x0,0xF9(a6)	| 022720
 	move.l	0xC(a6),(a6)	| 022726
 	bra.w	Giant_FrameEnd	| 02272A
-loc_02272E:
+| Giant_JumpAtP1 [C] move 3: crouch (sub-action 3) then a high jump toward player 1, snapshots (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)
+Giant_JumpAtP1:
 	andi.b	#0x7F,0x79(a6)	| 02272E
 	move.w	#0x3,0x74(a6)	| 022734
 	move.l	#0xFFFC8000,0x5C(a6)	| 02273A
@@ -36057,7 +36063,8 @@ loc_022910:
 	beq.w	Giant_FrameEnd	| 022940
 	jsr	(Obj_DropScrollLock).w	| 022944
 	jmp	(Task_Kill).l	| 022948
-loc_02294E:
+| Giant_WalkToP1 [C] move 7: walks toward player 1 (sub-action 0, speed vector) (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)
+Giant_WalkToP1:
 	move.w	#0x0,0x74(a6)	| 02294E
 	jsr	(Obj_AimAtP1).w	| 022954
 	move.l	a4,0x90(a6)	| 022958
@@ -36071,7 +36078,8 @@ loc_02294E:
 	move.b	#0x0,0xF9(a6)	| 02297E
 	move.l	0xC(a6),(a6)	| 022984
 	bra.w	Giant_FrameEnd	| 022988
-loc_02298C:
+| Giant_StepToP1 [C] move 8: sub-action $12 step toward player 1 (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)
+Giant_StepToP1:
 	move.w	#0x12,0x74(a6)	| 02298C
 	jsr	(Obj_AimAtP1).w	| 022992
 	move.l	a4,0x90(a6)	| 022996
@@ -36085,7 +36093,8 @@ loc_02298C:
 	move.b	#0x0,0xF9(a6)	| 0229BC
 	move.l	0xC(a6),(a6)	| 0229C2
 	bra.w	Giant_FrameEnd	| 0229C6
-loc_0229CA:
+| Giant_Hop [C] move 2: sub-action $12 with a small upward speed for 16 frames (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)
+Giant_Hop:
 	move.w	#0x12,0x74(a6)	| 0229CA
 	move.l	#0xFFFD8000,0x5C(a6)	| 0229D0
 	jsr	(Obj_AimAtP1).w	| 0229D8
@@ -36105,7 +36114,8 @@ loc_0229FE:
 	move.b	#0x0,0xF9(a6)	| 022A0E
 	move.l	0xC(a6),(a6)	| 022A14
 	bra.w	Giant_FrameEnd	| 022A18
-loc_022A1C:
+| Giant_LeapAtP1 [C] move 4: crouch, then leap (sub-action 4, gravity +$64) with a speed vector, snapshots (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)
+Giant_LeapAtP1:
 	andi.b	#0x7F,0x79(a6)	| 022A1C
 	move.w	#0x3,0x74(a6)	| 022A22
 	move.l	#loc_022A2E,(a6)	| 022A28
@@ -36143,7 +36153,8 @@ loc_022AAE:
 	move.b	#0x0,0xF9(a6)	| 022AB6
 	move.l	0xC(a6),(a6)	| 022ABC
 	bra.w	Giant_FrameEnd	| 022AC0
-loc_022AC4:
+| Giant_Pose11 [C] move 6: sub-action $11 held 60 frames facing player 1 (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)
+Giant_Pose11:
 	move.w	#0x11,0x74(a6)	| 022AC4
 	move.w	#0x3C,0xB0(a6)	| 022ACA
 	move.l	#loc_022AD6,(a6)	| 022AD0
@@ -36156,7 +36167,8 @@ loc_022AD6:
 	move.b	#0x0,0xF9(a6)	| 022AEA
 	move.l	0xC(a6),(a6)	| 022AF0
 	bra.w	Giant_FrameEnd	| 022AF4
-loc_022AF8:
+| Giant_WaitRandom [C] move $0C: waits, then a random choice (Rand_Byte) (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)
+Giant_WaitRandom:
 	move.w	#0x1,0xB0(a6)	| 022AF8
 	jsr	(Obj_AimAtP1).w	| 022AFE
 	move.l	a4,0x90(a6)	| 022B02
@@ -43215,7 +43227,7 @@ loc_0296B8:
 	move.b	#0x0,0xF9(a6)	| 0296C0
 	move.l	0xC(a6),(a6)	| 0296C6
 	bra.w	Spearman_FrameEnd	| 0296CA
-| Spearman_Attack01 [I] sub-action 1 facing the target (code read)
+| Spearman_Attack01 [C] sub-action 1 facing the target (ran in MAME: forced move 2026-12-22)
 Spearman_Attack01:
 	clr.b	0x71(a6)	| 0296CE
 	move.w	#0x1,0x74(a6)	| 0296D2
@@ -43230,7 +43242,7 @@ loc_0296F0:
 	move.b	#0x0,0xF9(a6)	| 0296F8
 	move.l	0xC(a6),(a6)	| 0296FE
 	bra.w	Spearman_FrameEnd	| 029702
-| Spearman_Attack02 [I] sub-action 2 (attack) facing the target (code read)
+| Spearman_Attack02 [C] sub-action 2 (attack) facing the target (ran in MAME: forced move 2026-12-22)
 Spearman_Attack02:
 	clr.b	0x71(a6)	| 029706
 	move.w	#0x2,0x74(a6)	| 02970A
@@ -43609,7 +43621,7 @@ loc_029D02:
 	btst.b	#0x5,0xB7(a6)	| 029D02
 	beq.w	loc_028CC0	| 029D08
 	jmp	(Task_Kill).w	| 029D0C
-| Spearman_Action17 [I] sub-action $17 facing the target (code read)
+| Spearman_Action17 [C] sub-action $17 facing the target (ran in MAME: forced move 2026-12-22)
 Spearman_Action17:
 	move.b	#0x1,0xF1(a6)	| 029D10
 	clr.b	0x71(a6)	| 029D16
@@ -43625,7 +43637,7 @@ loc_029D38:
 	move.b	#0x0,0xF9(a6)	| 029D40
 	move.l	0xC(a6),(a6)	| 029D46
 	bra.w	Spearman_FrameEnd	| 029D4A
-| Spearman_Action16 [I] sub-action $16 facing the target (code read)
+| Spearman_Action16 [C] sub-action $16 facing the target (ran in MAME: forced move 2026-12-22)
 Spearman_Action16:
 	move.b	#0x1,0xF1(a6)	| 029D4E
 	clr.b	0x71(a6)	| 029D54

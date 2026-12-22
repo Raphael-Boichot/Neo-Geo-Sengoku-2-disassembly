@@ -1111,9 +1111,21 @@ addr,name,tag,note
 029D8C,Spearman_Wait0C,C,sub-action $0C for 60 frames (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 029550,Spearman_Leap,C,sub-action 6 then 7: leaps at the target at 4 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 02961E,Spearman_BackStep,C,"sub-action 6, moves back at 4 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
-029706,Spearman_Attack02,I,sub-action 2 (attack) facing the target (code read)
+029706,Spearman_Attack02,C,sub-action 2 (attack) facing the target (ran in MAME: forced move 2026-12-22)
 029440,Spearman_ToDepth,C,"sub-action 3, moves to the target's depth at 2 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
 02977C,Spearman_Attack05,C,sub-action 5 (attack) facing the target (ran in MAME: forced spawns 2026-12-22 or coverage runs)
-0296CE,Spearman_Attack01,I,sub-action 1 facing the target (code read)
-029D10,Spearman_Action17,I,sub-action $17 facing the target (code read)
-029D4E,Spearman_Action16,I,sub-action $16 facing the target (code read)
+0296CE,Spearman_Attack01,C,sub-action 1 facing the target (ran in MAME: forced move 2026-12-22)
+029D10,Spearman_Action17,C,sub-action $17 facing the target (ran in MAME: forced move 2026-12-22)
+029D4E,Spearman_Action16,C,sub-action $16 facing the target (ran in MAME: forced move 2026-12-22)
+0225BE,Giant_ArmSwing,C,"move 1: sound, sub-action 2, aimed at player 1; snapshots show an arm swing from a short leap (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)"
+0229CA,Giant_Hop,C,"move 2: sub-action $12 with a small upward speed for 16 frames (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)"
+02272E,Giant_JumpAtP1,C,"move 3: crouch (sub-action 3) then a high jump toward player 1, snapshots (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)"
+022A1C,Giant_LeapAtP1,C,"move 4: crouch, then leap (sub-action 4, gravity +$64) with a speed vector, snapshots (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)"
+022578,Giant_Charge,C,"move 5: sound, sub-action 1; snapshots show a low horizontal charge (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)"
+022AC4,Giant_Pose11,C,"move 6: sub-action $11 held 60 frames facing player 1 (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)"
+02294E,Giant_WalkToP1,C,"move 7: walks toward player 1 (sub-action 0, speed vector) (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)"
+02298C,Giant_StepToP1,C,"move 8: sub-action $12 step toward player 1 (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)"
+0224F6,Giant_Wait,C,"move 9: stands (sub-action 0) 60 frames facing player 1 (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)"
+022682,Giant_LeapAtP1B,C,"move $0A: crouch then leap with a speed vector, snapshots (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)"
+022610,Giant_LeapInPlace,I,"move $0B: crouch then leap (sub-action 4) with no speed vector; forcing move $0B logged nothing (code read)"
+022AF8,Giant_WaitRandom,C,"move $0C: waits, then a random choice (Rand_Byte) (forced move in MAME, Giant_ChooseMove +$F9, 2026-12-22)"
