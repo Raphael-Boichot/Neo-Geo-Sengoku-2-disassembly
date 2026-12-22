@@ -225,6 +225,15 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   transition row at $FF; that found the $0E face's moves 1, 4, 5 (+193 instructions, 2026-12-22).
   Check a forced address that crashes or never shows a label against the listing first.
 
+## Naming the RAM (L4)
+
+- `python3 tools/ram_access.py src/p1.s build/ram_access.csv build/ram_map.csv` lists every work RAM
+  address the code uses by its absolute address (or `a5`-relative), with its readers and writers.
+- Name each from what reads and writes it (tag I); fields of the fixed object blocks take the block's
+  name and the field (`P1_OBJ` $102C6C + $14 = `P1_SCREEN_X`, layer 0 $10AE6C + $73 = `BG0_FLAGS`).
+  BIOS addresses keep their `symbols/bios/ram.csv` names. Run `make source` and check that no `ram_`
+  label is left in `build/ram_map.csv`.
+
 ## Discipline
 
 - Tags: C (code read or seen in MAME; say "forced" for a forced run), W (public reference or the

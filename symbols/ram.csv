@@ -66,3 +66,230 @@ addr,name,tag,note
 10FD91,SOFTDIP_CONTINUE,C,"soft DIP list 8 (list 7 is the blank NEXT PAGE): CONTINUE without / with"
 10FD92,SOFTDIP_LANGUAGE,C,"soft DIP list 9, European header only: ENGLISH / SPANISH"
 100B4A,SCROLL_WAVE,C,"wave of the area: + 1 each time SCROLL_LOCKS falls to 0 (pc $004E96, seen in MAME 2026-12-15, WWATCH), cleared at $0053A0, low byte also loaded from the area data at $00556E; compared with the object field +$B8 (Obj_IsCurrentWave, I)"
+100002,FRAME_TOGGLE,I,"word: incremented and masked to bit 0 in Area_Show / DemoArea_Show, read by User_Demo"
+100004,TABLE_100004,I,long buffer start taken with lea by the ending routines $0325EA-$0346A6
+100084,VBLANK_TICKS,I,"long: +1 each VBlankHandler, cleared in User_Init"
+100190,SYSTEM_FLAGS,I,"byte/word flags: bit 7 set by sub_00140E, tested by sub_005096 and sub_007204"
+100193,VBLANK_DONE,I,"set to 1 by VBlankHandler, tested and cleared by User_Demo (frame sync)"
+100194,DISPLAY_BUSY,I,"counter raised and lowered around Fix_Clear, Sprite_ClearAll and sprite builds"
+100195,USER_DEMO_FLAG,I,cleared by User_Demo
+100196,AREA_FRAMES,I,"long: +1 each VBlankHandler, cleared by Area_Show"
+100198,AREA_FRAMES_W,I,"low word of AREA_FRAMES: read 39 times as a running counter (animations, flashes)"
+100199,AREA_FRAMES_B,I,"low byte of AREA_FRAMES: bit 0 = odd frame (players, sub_00FB64)"
+10019C,PLAYERS_IN_PLAY,I,"bit 0 P1, bit 1 P2 in the game (cleared by GameOver_Wait, set by PLAYER_START)"
+1001A0,P1_CONTINUE_TIMER,I,"compared with 100 and counted down: continue countdown of P1 (PLAYER_START, PlayerFormRun)"
+1001A1,P2_CONTINUE_TIMER,I,same for P2
+1001A2,GAME_RUNNING,I,"set to 1 / cleared by PlayerFormRun, Ending_SetForms, GameOver_Wait"
+1001AE,P1_LIVES_W,I,word holding P1_LIVES (low byte); taken with lea by the score routines
+1001B0,P2_LIVES_W,I,word holding P2_LIVES
+1001BA,SCORE_ADD,I,score value to add (lea by sub_005096 and sub_0050FC)
+1001BE,SCORE_BUF_A,I,long written by sub_0078E8 and sub_007932
+1001C2,SCORE_BUF_B,I,long written by sub_0078E8
+1001C6,SCORE_BUF_FLAG,I,byte cleared by sub_0078E8 and sub_007932
+1001C7,SCORE_BUF_FLAG2,I,byte cleared by sub_0078E8
+1001CC,SCENE_STEP,I,"word: step counter of the area scene scripts sub_00E336 / sub_00FB64 (written 56 times, compared with small values)"
+1001CE,P1_PREV_HELD,I,previous joystick byte of P1 (sub_00169E)
+1001CF,P1_INPUT_A,I,byte kept by Input_UpdatePlayer for P1
+1001D0,P1_INPUT_B,I,second byte kept by Input_UpdatePlayer for P1
+1001D1,P1_INPUT_C,I,byte written by sub_00169E
+1001D2,P1_INPUT_D,I,byte written by Input_UpdatePlayer
+1001D3,P1_INPUT_E,I,byte written by Input_UpdatePlayer
+1001D7,P1_INPUT_BLOCK,I,input block of P1 taken with lea by sub_00169E
+1001D8,P1_INPUT_F,I,read by sub_0303A8 (demo / title)
+1001E2,P2_INPUT_BLOCK,I,input block of P2 taken with lea by Input_UpdatePlayer
+1001E3,P2_INPUT_F,I,read by sub_0303A8
+1001ED,STATUS_HELD_OR,I,"OR of held buttons, copied from P1_HELD (Input_UpdatePlayer)"
+1001EE,ANY_PRESSED,I,OR of pressed buttons of both players: bits tested by AreaChange_Run and sub_0303A8
+1001EF,ANY_RELEASED,I,"OR of released buttons, copied from P1_RELEASED"
+1001FA,FADE_RED,I,"colour step of the fade (AreaChange_Run, Palette_LoadArea), copied to +$20 of a palette object"
+1001FC,FADE_GREEN,I,second colour step of the fade
+1001FE,FADE_BLUE,I,third colour step of the fade
+100200,AREA_PALETTE_SET,C,palette set index used by Palette_LoadArea (dat_050000); written by the scene scripts
+100282,SCENE_MODE,I,"byte written 37 times by AreaChange_Run, GameOver_Init, sub_0303A8: mode of the scene being shown"
+100284,FIX_SCROLL_A,I,word written with VRAM addresses ($2880...) by sub_00180C and the demo setups
+100286,FIX_SCROLL_B,I,second VRAM address word of sub_00180C ($3980...)
+100288,FIX_SCROLL_C,I,third word of sub_00180C (values $54 / $64)
+10028C,SPRITE_COLUMN,I,"word used by sub_0033D2, sub_0036C2 and Sprite_BuildPiece"
+10028E,FIX_SCROLL_D,I,word of sub_00180C ($840...)
+100290,FIX_SCROLL_E,I,word of sub_00180C ($1040...)
+100292,FIX_SCROLL_F,I,word of sub_00180C ($20...)
+100296,SPRITE_COLUMN_B,I,second word of sub_0033D2 / sub_0036C2
+100898,SPRITE_TABLE_A,I,buffer taken with lea by sub_00180C and Sprite_BuildPiece
+100998,SPRITE_TABLE_B,I,second buffer of sub_00180C
+100A9C,CAMERA_MIN_X,I,left limit added in Obj_ClampXToCamera ($38 in the demo stages)
+100A9E,CAMERA_MAX_X,I,"right limit used by Obj_ClampXToCamera ($80, $D8, $108)"
+100AA0,CAMERA_MIN_Y,I,upper limit added in Obj_ClampYToCamera ($DF)
+100AA2,CAMERA_MAX_Y,I,"lower limit used by Obj_ClampYToCamera ($B0, $C8)"
+100AA4,CAMERA_ORIGIN_X,I,"long cleared by the area setups, added to the screen X by Obj_UpdateScreenPos"
+100AA8,CAMERA_ORIGIN_Y,I,"long cleared by the area setups, added to the screen Y by Obj_UpdateScreenPos"
+100AAC,BG_COLUMN_X,I,word of sub_0047D6 / sub_0048C8 (background column)
+100AAE,BG_COLUMN_STEP,I,"word: + $40, masked with $7C0 (column address in VRAM) by sub_0048C8"
+100AB0,BG_COLUMN_BUF,I,buffer taken with lea by sub_0047D6 / sub_0048C8
+100B38,SCROLL_PUSH_SAVE,I,"word copied and cleared by sub_003E80, tbl_0053B2"
+100B3A,SCROLL_PUSH_SET,I,value (1 or 2) copied to SCROLL_PUSH each frame by Game_Frame
+100B3D,SCROLL_LOCKS_COPY,I,copy of SCROLL_LOCKS made by Camera_Scroll
+100B3E,AMBIENCE_FLAGS,I,"bit 0 = ambient sound on (Ambience_SoundLoop), set and cleared by the scripts"
+100B40,SCRIPT_BLOCK,C,enemy script block reached (CAMERA_X/16 compared with it at $2B34; forced runs)
+100B44,SCRIPT_PTR,C,enemy script pointer (forced runs set it to start a record)
+100B4B,SCRIPT_BYTE,I,byte read from the enemy script by tbl_0053B2
+100B50,TEXT_MODE,I,"byte 0/4/8 set by sub_001F3E, Title_Wait"
+100B51,TEXT_STATE,I,"state of the text writer sub_002110 / sub_03279E (0, 1, 2)"
+100B52,PALETTE_PTR,I,"pointer to the palette to load (Palette_LoadArea, sub_0025C6)"
+100B5A,PALETTE_BUF,I,palette buffer; $FFFF at its end marks it empty (VBlankHandler)
+102B5C,TARGET_SLOT_A,C,"object pointer slot (Obj_ClearTargetSlots, Obj_InTargetSlots), $FFFFFFFF = empty"
+102B60,TARGET_SLOT_B,C,second slot
+102C6C,P1_OBJ,C,"object block of P1 (P1_X = +$50, P1_HEALTH = +$87)"
+102C80,P1_SCREEN_X,I,P1 +$14
+102C8E,P1_FLAGS,I,P1 +$22 (bit 0 facing left)
+102C90,P1_HEIGHT,I,P1 +$24 height above the ground
+102CC0,P1_Y,I,P1 +$54 world Y
+102CD0,P1_SPEED_Y,I,P1 +$64
+102CD4,P1_SCALE,I,P1 +$68 depth scale
+102CD5,P1_SCALE_V,I,P1 +$69
+102CFA,P1_FORM,C,P1 +$8E player form (docs/objects.md)
+102D1C,P1_FIELD_B0,I,P1 +$B0 (set to 6 / $B4 by Ending_SetForms)
+102D67,P1_FIELD_FB,I,P1 +$FB (4 or 0 in sub_00FB64)
+102D6B,P1_FIELD_FF,I,P1 +$FF tested by Ending_SetForms
+102D6C,P2_OBJ,C,object block of P2
+102D6E,P2_OBJ_END_TEST,I,"P2 +$02, compared with a2 by sub_005964 (end of the player blocks)"
+102D80,P2_SCREEN_X,I,P2 +$14
+102D8E,P2_FLAGS,I,P2 +$22
+102D90,P2_HEIGHT,I,P2 +$24
+102DC0,P2_Y,I,P2 +$54
+102DD0,P2_SPEED_Y,I,P2 +$64
+102DD4,P2_SCALE,I,P2 +$68
+102DD5,P2_SCALE_V,I,P2 +$69
+102DFA,P2_FORM,C,P2 +$8E
+102E1C,P2_FIELD_B0,I,P2 +$B0
+102E67,P2_FIELD_FB,I,P2 +$FB
+102E6B,P2_FIELD_FF,I,P2 +$FF
+102F6C,TASK_BLOCK_PLAYERS,I,start of the task blocks handed out by Task_ListInit
+10306C,TASK_BLOCKS,C,126 task blocks of $100 bytes (Task_ListInit)
+10AE84,BG0_OFS_X,I,"layer 0 +$18, subtracted by Obj_ScreenPosOnLayer0"
+10AE86,BG0_OFS_Y,I,layer 0 +$1A
+10AE88,BG0_FIELD_1C,I,layer 0 +$1C ($20 or 0)
+10AEBC,BG0_X,I,layer 0 +$50 world X
+10AEC0,BG0_Y,I,layer 0 +$54 world Y
+10AEC8,BG0_SPEED_X,I,layer 0 +$5C
+10AECC,BG0_SPEED_Y,I,layer 0 +$60
+10AEDF,BG0_FLAGS,I,"layer 0 +$73: bit flags (bit 0, 1, 2, 7) set by the scene scripts"
+10AF84,BG1_OFS_X,I,layer 1 +$18
+10AF86,BG1_OFS_Y,I,layer 1 +$1A
+10AF88,BG1_FIELD_1C,I,layer 1 +$1C
+10AFBC,BG1_X,I,layer 1 +$50
+10AFC0,BG1_Y,I,layer 1 +$54
+10AFC8,BG1_SPEED_X,I,layer 1 +$5C (Yoshitsune_Quake shakes it)
+10AFCC,BG1_SPEED_Y,I,layer 1 +$60
+10AFDF,BG1_FLAGS,I,layer 1 +$73
+10B0C0,BG2_Y,I,layer 2 +$54
+10B0C8,BG2_SPEED_X,I,layer 2 +$5C
+10B0CC,BG2_SPEED_Y,I,layer 2 +$60
+10B0DF,BG2_FLAGS,I,layer 2 +$73
+10B1C8,BG3_SPEED_X,I,layer 3 +$5C
+10B1CC,BG3_SPEED_Y,I,layer 3 +$60
+10B1DF,BG3_FLAGS,I,layer 3 +$73
+10B2C8,BG4_SPEED_X,I,layer 4 +$5C
+10B2CC,BG4_SPEED_Y,I,layer 4 +$60
+10B2DF,BG4_FLAGS,I,layer 4 +$73
+10B3DF,BG5_FLAGS,I,layer 5 +$73
+10B4DF,BG6_FLAGS,I,layer 6 +$73
+10B5DF,BG7_FLAGS,I,layer 7 +$73
+10B66C,DRAW_BUFFER,I,"buffer reset by DrawList_Clear, filled by DrawList_Run"
+10D62C,DRAW_BUFFER_END,I,end of DRAW_BUFFER (DrawList_AddGhost)
+10D80C,SOUND_QUEUE_PUT,I,"write index of SOUND_QUEUE (+2, masked $7E; Sound_Queue)"
+10D80E,SOUND_QUEUE_TAKE,I,read index of SOUND_QUEUE
+10D812,COIN_SOUND_COUNT,I,"counter raised by COIN_SOUND, lowered by User_Demo"
+10D814,VBLANK_JMP,I,$4EF9 (jmp opcode) written by VBlankHandler: a jump patched in RAM
+10D816,VBLANK_JMP_TARGET,I,"target of VBLANK_JMP: routines $0354F6, $035542, $035890 (ending text)"
+10D81A,VBLANK_HOOK_B,I,"second routine pointer of the ending text (tbl_0350E2, sub_035272)"
+10D81E,SCENE_TIMER,I,word: timer of the scene scripts and AreaChange_Run ($B3...)
+10D820,SCENE_VALUE,I,word written by sub_00164E
+10D822,SCENE_PHASE,I,"word 1 / 2: phase of the scene (AreaChange_Run, sub_00FB64)"
+10D824,TEXT_INDEX,I,word +2 each step: index of the ending text writer (sub_0353FC)
+10D826,TEXT_TIMER,I,"word counted down by sub_0353FC ($20, $30, $E0)"
+10D828,SCENE_KIND,I,"word 0/2/4 written by AreaChange_Run, sub_00FB64, sub_03149E"
+10D82A,TEXT_ON,I,byte 0/1 and word: text writer active (tbl_0350E2)
+10D82C,TEXT_VRAM,I,VRAM address of the text cursor (REG_VRAMADDR; sub_0353FC)
+10D82E,TEXT_VRAM_B,I,second VRAM address word of the text writer
+10D830,TEXT_VRAM_C,I,third word of the text writer
+10D832,TEXT_VRAM_D,I,fourth word of the text writer
+10D834,TEXT_VRAM_E,I,fifth word of the text writer
+10D836,TEXT_PTR,I,long: text pointer of sub_0353FC / sub_035272
+10D838,TEXT_WORD,I,word written by sub_035272
+10D83A,TEXT_PTR_B,I,second text pointer
+10D83C,TEXT_VRAM_F,I,VRAM address word of sub_035272
+10D83E,TEXT_VRAM_G,I,word of sub_0353FC / sub_035272
+10D84C,SCROLL_SPEED,I,"long subtracted from positions by Ending_Text, AreaChange_Run, sub_03149E (scrolling scenes)"
+10D850,STAFF_SCROLL,I,long set to $FFFF0000 by StaffRoll_Start
+10D854,SCENE_ACTIVE,I,byte 0/1 written 32 times by the scene scripts and AreaChange_Run
+10D855,LSPC_FLAG,I,byte written by sub_00164E (REG_LSPCMODE)
+10D856,TEXT_BUFFER,I,buffer of the ending text writer
+10DD56,CARD_BUFFER,I,"memory card data block (a6 for sub_0060FC, sub_0061C8)"
+10DD6A,CARD_BUFFER_B,I,second card block
+10DF40,DEMO_INPUT_PTR,I,"pointer moved by sub_00169E, set by Area_Show / DemoArea_Show ($200000, $46F1C): attract demo inputs"
+10DF44,DEMO_PLAYING,C,1 in the attract demos (MAME log; Enemy_AddSpeedByLevel)
+10DF45,DEMO_COUNTER,I,counter of User_Demo
+10DF46,PRINT_ON,I,flag of the printer sub_001E68 (Fix_PrintText)
+10DF47,PRINT_STEP,I,step of sub_001E68 (up to 4)
+10DF48,PRINT_X,I,column of sub_001E68
+10DF49,PRINT_Y,I,byte cleared by sub_001E68
+10DF4A,PRINT_VRAM,I,VRAM word kept by Fix_PrintText
+10DF4C,PRINT_ATTR,I,second word kept by Fix_PrintText
+10DF4E,SPR_X,I,"word read 14 times by Sprite_BuildPiece, sub_003B20, sub_0033D2: X of the piece being built"
+10DF50,SPR_Y,I,Y of the piece being built
+10DF51,SPR_Y_B,I,low byte of SPR_Y
+10DF52,SPR_SHRINK,I,shrink byte / word of the piece
+10DF53,SPR_SHRINK_V,I,second shrink byte
+10DF54,SPR_STEP,I,word added to a4 by sub_0033D2 / sub_0036C2
+10DF56,SPR_WIDTH,I,word of Sprite_BuildPiece / sub_003B20
+10DF58,SPR_INDEX,I,"next sprite (+$40 per sprite, -2(a3) store)"
+10DF5C,DRAW_GHOSTS,I,counter of DrawList_AddGhost
+10DF5E,DRAW_LIST_END,I,end pointer of the draw list ($00FFFE when empty)
+10DF60,GHOST_DEPTH,I,depth key compared by DrawList_AddGhost
+10DF62,DRAW_PUT,I,write pointer into DRAW_BUFFER
+10DF64,GHOST_STEP,I,word + $40 in DrawList_AddGhost
+10DF66,SPR_TABLE_PTR,I,pointer of sub_0033D2
+10DF6A,SPR_LEFT,I,word of sub_0033D2 / sub_0036C2
+10DF6C,SPR_FLIP,I,flip byte of the piece
+10DF6D,SPR_FLIP_B,I,second flip byte (eor)
+10DF6E,SCRIPT_SPEED,I,"long: speed set by the enemy script reader tbl_0053B2 ($2000, $1000, $10000)"
+10DF72,SCRIPT_ARG,I,byte read from the script by tbl_0053B2
+10DF73,PLAYER_MODE,I,"1, 2 or 3 compared by Player_Spawn and DrawList_Run"
+10DF74,ENEMY_ALIVE,I,flag 1/0 set by sub_0051D8 and Obj_ReleaseScrollLock
+10DF76,COLLIDE_COUNT_A,C,count of the list Collide_AddToListA
+10DF78,COLLIDE_COUNT_B,C,count of the list Collide_AddToListB
+10DF7A,COLLIDE_INDEX_D,I,"ring index (+2, masked $1E) of the list at $10E186"
+10DF7C,COLLIDE_INDEX_C,C,ring index of the list Collide_AddToListC
+10DF7E,COLLIDE_LIST_A,C,list of Collide_AddToListA
+10E082,COLLIDE_LIST_B,C,list of Collide_AddToListB
+10E186,COLLIDE_LIST_D,I,ring of 16 words (Obj_AimNearestInList)
+10E1AA,COLLIDE_LIST_C,C,ring of 16 words of Collide_AddToListC
+10E1CE,GAMESTART_WORD,I,word read by tbl_009520 and cleared by GameStart_Show
+10E1CF,GAMESTART_BYTE,I,byte read from a table by tbl_009520
+10E1D1,ENDING_FORMS_B,I,bits 0 and 1 tested by StaffRoll_Start / StaffRoll_End (low byte of ENDING_FORMS)
+10E1D4,AES_MENU_ON,I,"$FF / 0: AES menu shown (sub_0303A8, sub_0307D0, sub_030938)"
+10E1D6,AES_MENU_KEYS,I,bits tested by sub_030806
+10E1D9,AES_MENU_KEYS_B,I,bits 4-7 tested by sub_030806
+10E1DE,AES_MENU_BLINK,I,not.w each frame (sub_0303A8)
+10E1E2,AES_MENU_FLAG,I,flag of sub_030938
+10E1E3,AES_MENU_VALUE,I,value read by sub_030806
+10E1E4,AES_MENU_FLAG_B,I,flag $FF / 0
+10E1E5,AES_MENU_FLAG_C,I,flag $FF / 0
+10E1E6,AES_MENU_SEL,I,selection kept by sub_030806
+10E1E7,AES_MENU_SEL_B,I,second selection byte
+10E1E8,AES_MENU_TABLE,I,table taken with lea by sub_030806
+10E228,STAFF_X,I,word moved by sub_034D80 / sub_034E70 (staff roll and ending objects)
+10E22A,STAFF_Y,I,second word of sub_034D80
+10E22C,STAFF_BASE_X,I,word of sub_034902
+10E22E,STAFF_BASE_Y,I,word of sub_034902
+10E230,STAFF_COUNT,I,word compared with $10 by sub_034BD6
+10E232,STAFF_STEP,I,word of sub_035002
+10E234,STAFF_TIMER,I,byte counted down from $0A
+10E235,STAFF_TIMER_B,I,byte counted down from 3
+10E236,STAFF_INDEX,I,byte index of sub_034902 / sub_034D80
+10E238,STAFF_TABLE,I,table taken with lea by sub_034902
+10E258,STAFF_FLAGS,I,bit flags (0-2) of sub_034902 / sub_034C6C
+10E25A,TEXT_LINE_A,I,buffer of tbl_0350E2 / sub_0353FC
+10E29A,TEXT_LINE_B,I,buffer of sub_035384
+10E35A,TEXT_LINE_C,I,buffer of sub_0353FC
+10E61E,TEXT_LINE_D,I,buffer of sub_035384

@@ -77,10 +77,10 @@ loc_000F80:
 	beq.w	loc_001030	| 000F84
 	tst.b	(BIOS_USER_MODE-A5_BASE,a5)	| 000F88
 	beq.w	loc_001030	| 000F8C
-	tst.b	(ram_1001A2-A5_BASE,a5)	| 000F90
+	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 000F90
 loc_000F94:
 	beq.w	loc_001030	| 000F94
-	tst.b	(ram_10019C-A5_BASE,a5)	| 000F98
+	tst.b	(PLAYERS_IN_PLAY-A5_BASE,a5)	| 000F98
 	bne.w	loc_00103C	| 000F9C
 loc_000FA0:
 	cmpi.b	#0x1,(BIOS_USER_MODE-A5_BASE,a5)	| 000FA0
@@ -106,17 +106,17 @@ loc_000FD4:
 	cmpi.b	#0x2,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 000FD4
 	bne.w	loc_000FF6	| 000FDA
 loc_000FDE:
-	tst.b	(ram_1001A0-A5_BASE,a5)	| 000FDE
+	tst.b	(P1_CONTINUE_TIMER-A5_BASE,a5)	| 000FDE
 loc_000FE2:
 	bne.b	loc_000FEA	| 000FE2
 loc_000FE4:
 	andi.w	#0x1FE,d0	| 000FE4
 	bra.b	loc_000FF6	| 000FE8
 loc_000FEA:
-	cmpi.b	#0x64,(ram_1001A0-A5_BASE,a5)	| 000FEA
+	cmpi.b	#0x64,(P1_CONTINUE_TIMER-A5_BASE,a5)	| 000FEA
 	beq.b	loc_000FF6	| 000FF0
 loc_000FF2:
-	subq.b	#0x1,(ram_1001A0-A5_BASE,a5)	| 000FF2
+	subq.b	#0x1,(P1_CONTINUE_TIMER-A5_BASE,a5)	| 000FF2
 loc_000FF6:
 	move.w	d1,ccr	| 000FF6
 	bvc.b	loc_001028	| 000FF8
@@ -130,15 +130,15 @@ loc_001008:
 	cmpi.b	#0x2,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 001008
 	bne.b	loc_001028	| 00100E
 loc_001010:
-	tst.b	(ram_1001A1-A5_BASE,a5)	| 001010
+	tst.b	(P2_CONTINUE_TIMER-A5_BASE,a5)	| 001010
 	bne.b	loc_00101C	| 001014
 loc_001016:
 	andi.w	#0xFD,d0	| 001016
 	bra.b	loc_001028	| 00101A
 loc_00101C:
-	cmpi.b	#0x64,(ram_1001A1-A5_BASE,a5)	| 00101C
+	cmpi.b	#0x64,(P2_CONTINUE_TIMER-A5_BASE,a5)	| 00101C
 	beq.b	loc_001028	| 001022
-	subq.b	#0x1,(ram_1001A1-A5_BASE,a5)	| 001024
+	subq.b	#0x1,(P2_CONTINUE_TIMER-A5_BASE,a5)	| 001024
 loc_001028:
 	and.b	d1,d0	| 001028
 	move.b	d0,(BIOS_START_FLAG-A5_BASE,a5)	| 00102A
@@ -146,7 +146,7 @@ loc_001028:
 loc_001030:
 	clr.b	(BIOS_START_FLAG-A5_BASE,a5)	| 001030
 loc_001034:
-	move.b	(BIOS_START_FLAG-A5_BASE,a5),(ram_10019C-A5_BASE,a5)	| 001034
+	move.b	(BIOS_START_FLAG-A5_BASE,a5),(PLAYERS_IN_PLAY-A5_BASE,a5)	| 001034
 	rts	| 00103A
 loc_00103C:
 	clr.b	(BIOS_START_FLAG-A5_BASE,a5)	| 00103C
@@ -154,12 +154,12 @@ loc_00103C:
 	rts	| 001046
 | DEMO_END [C] cartridge header jump at $12E: clears $10019C and the debug bit 1
 DEMO_END:
-	clr.b	(ram_10019C-A5_BASE,a5)	| 001048
+	clr.b	(PLAYERS_IN_PLAY-A5_BASE,a5)	| 001048
 	bclr.b	#0x1,(DEBUG_SWITCHES-A5_BASE,a5)	| 00104C
 	rts	| 001052
 | COIN_SOUND [C] cartridge header jump at $134: counts coins in $10D812 for the sound
 COIN_SOUND:
-	addq.b	#0x1,(ram_10D812).l	| 001054
+	addq.b	#0x1,(COIN_SOUND_COUNT).l	| 001054
 	rts	| 00105A
 | USER [C] cartridge header jump at $122: dispatches BIOS_USER_REQUEST through UserRequestTable
 USER:
@@ -188,15 +188,15 @@ UserRequestTable:
 User_Init:
 	lea.l	(ram_108000).l,a5	| 001092
 loc_001098:
-	clr.b	(ram_10D812-A5_BASE,a5)	| 001098
+	clr.b	(COIN_SOUND_COUNT-A5_BASE,a5)	| 001098
 	clr.b	(BIOS_USER_MODE-A5_BASE,a5)	| 00109C
 	move.w	#0x7,(REG_IRQACK).l	| 0010A0
 loc_0010A8:
 	bclr.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 0010A8
 	bsr.w	sub_001E58	| 0010AE
 	clr.w	(GAME_FLAGS-A5_BASE,a5)	| 0010B2
-	clr.l	(ram_100084-A5_BASE,a5)	| 0010B6
-	lea.l	(ram_10019C-A5_BASE,a5),a0	| 0010BA
+	clr.l	(VBLANK_TICKS-A5_BASE,a5)	| 0010B6
+	lea.l	(PLAYERS_IN_PLAY-A5_BASE,a5),a0	| 0010BA
 	move.w	#0x6FFF,d0	| 0010BE
 	moveq	#0x0,d1	| 0010C2
 loc_0010C4:
@@ -247,12 +247,12 @@ User_Demo:
 	bclr.b	#0x1,(DEBUG_SWITCHES-A5_BASE,a5)	| 00114C
 	clr.w	(RAND_INDEX-A5_BASE,a5)	| 001152
 loc_001156:
-	addq.w	#0x1,(ram_100002-A5_BASE,a5)	| 001156
+	addq.w	#0x1,(FRAME_TOGGLE-A5_BASE,a5)	| 001156
 loc_00115A:
-	andi.w	#0x1,(ram_100002-A5_BASE,a5)	| 00115A
+	andi.w	#0x1,(FRAME_TOGGLE-A5_BASE,a5)	| 00115A
 	move.l	#Demo_Start,(FRAME_ROUTINE-A5_BASE,a5)	| 001160
 loc_001168:
-	lea.l	(ram_10019C-A5_BASE,a5),a0	| 001168
+	lea.l	(PLAYERS_IN_PLAY-A5_BASE,a5),a0	| 001168
 loc_00116C:
 	move.w	#0x6FFF,d0	| 00116C
 loc_001170:
@@ -278,18 +278,18 @@ loc_0011AA:
 	beq.b	loc_0011B4	| 0011AE
 	move.b	#0x64,d0	| 0011B0
 loc_0011B4:
-	move.b	d0,(ram_1001A0-A5_BASE,a5)	| 0011B4
-	move.b	d0,(ram_1001A1-A5_BASE,a5)	| 0011B8
+	move.b	d0,(P1_CONTINUE_TIMER-A5_BASE,a5)	| 0011B4
+	move.b	d0,(P2_CONTINUE_TIMER-A5_BASE,a5)	| 0011B8
 loc_0011BC:
 	move.b	(SOFTDIP_DIFFICULTY-A5_BASE,a5),(DIFFICULTY-A5_BASE,a5)	| 0011BC
 loc_0011C2:
 	move.b	(BIOS_MVS_FLAG-A5_BASE,a5),(AES_FLAG-A5_BASE,a5)	| 0011C2
 	bne.b	loc_0011D6	| 0011C8
-	move.b	#0x4,(ram_1001A0-A5_BASE,a5)	| 0011CA
-	move.b	#0x4,(ram_1001A1-A5_BASE,a5)	| 0011D0
+	move.b	#0x4,(P1_CONTINUE_TIMER-A5_BASE,a5)	| 0011CA
+	move.b	#0x4,(P2_CONTINUE_TIMER-A5_BASE,a5)	| 0011D0
 loc_0011D6:
-	move.b	#0x1,(ram_1001A2-A5_BASE,a5)	| 0011D6
-	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 0011DC
+	move.b	#0x1,(GAME_RUNNING-A5_BASE,a5)	| 0011D6
+	lea.l	(P1_OBJ-A5_BASE,a5),a6	| 0011DC
 	jsr	(sub_0078E8).w	| 0011E0
 loc_0011E4:
 	move.b	#0x1,0x8D(a6)	| 0011E4
@@ -299,7 +299,7 @@ loc_0011E4:
 loc_0011FA:
 	jsr	(Fix_Clear).w	| 0011FA
 	jsr	(Sprite_ClearAll).w	| 0011FE
-	move.b	#0x1,(ram_100193-A5_BASE,a5)	| 001202
+	move.b	#0x1,(VBLANK_DONE-A5_BASE,a5)	| 001202
 loc_001208:
 	move.w	#0x0,(0x401FFE).l	| 001208
 loc_001210:
@@ -311,49 +311,49 @@ loc_00121E:
 loc_001222:
 	move.l	d0,(REG_TIMERHIGH).l	| 001222
 loc_001228:
-	clr.b	(ram_10D854-A5_BASE,a5)	| 001228
-	clr.b	(ram_10D855-A5_BASE,a5)	| 00122C
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 001228
+	clr.b	(LSPC_FLAG-A5_BASE,a5)	| 00122C
 	clr.b	(PAUSED-A5_BASE,a5)	| 001230
-	clr.b	(ram_100194-A5_BASE,a5)	| 001234
-	clr.b	(ram_100195-A5_BASE,a5)	| 001238
-	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 00123C
-	move.w	#0x0,(ram_10D81E-A5_BASE,a5)	| 001242
+	clr.b	(DISPLAY_BUSY-A5_BASE,a5)	| 001234
+	clr.b	(USER_DEMO_FLAG-A5_BASE,a5)	| 001238
+	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 00123C
+	move.w	#0x0,(SCENE_TIMER-A5_BASE,a5)	| 001242
 loc_001248:
-	move.w	#0x400,(ram_10D84C-A5_BASE,a5)	| 001248
-	move.b	#0x0,(ram_10D82A-A5_BASE,a5)	| 00124E
-	move.w	#0x0,(ram_10D828-A5_BASE,a5)	| 001254
-	move.w	#0xFFFF,(ram_100B5A-A5_BASE,a5)	| 00125A
-	move.l	#ram_100B5A,(ram_100B52-A5_BASE,a5)	| 001260
+	move.w	#0x400,(SCROLL_SPEED-A5_BASE,a5)	| 001248
+	move.b	#0x0,(TEXT_ON-A5_BASE,a5)	| 00124E
+	move.w	#0x0,(SCENE_KIND-A5_BASE,a5)	| 001254
+	move.w	#0xFFFF,(PALETTE_BUF-A5_BASE,a5)	| 00125A
+	move.l	#PALETTE_BUF,(PALETTE_PTR-A5_BASE,a5)	| 001260
 loc_001268:
-	move.l	#loc_035890,(ram_10D81A-A5_BASE,a5)	| 001268
+	move.l	#loc_035890,(VBLANK_HOOK_B-A5_BASE,a5)	| 001268
 	jsr	(DrawList_Clear).w	| 001270
-	clr.b	(ram_10E258-A5_BASE,a5)	| 001274
+	clr.b	(STAFF_FLAGS-A5_BASE,a5)	| 001274
 loc_001278:
 	ori.b	#0x80,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 001278
 	move.b	#0x0,(DISPLAY_FLAGS-A5_BASE,a5)	| 00127E
 loc_001284:
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 001284
-	clr.w	(ram_100190-A5_BASE,a5)	| 00128A
-	clr.b	(ram_10DF44-A5_BASE,a5)	| 00128E
+	clr.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 00128A
+	clr.b	(DEMO_PLAYING-A5_BASE,a5)	| 00128E
 loc_001292:
-	move.l	#0x200000,(ram_10DF40-A5_BASE,a5)	| 001292
+	move.l	#0x200000,(DEMO_INPUT_PTR-A5_BASE,a5)	| 001292
 loc_00129A:
 	lea.l	(ram_108000).l,a5	| 00129A
-	tst.b	(ram_10D812-A5_BASE,a5)	| 0012A0
+	tst.b	(COIN_SOUND_COUNT-A5_BASE,a5)	| 0012A0
 	beq.b	loc_0012B2	| 0012A4
 	move.w	#0x7F,d0	| 0012A6
 	jsr	(Sound_Queue).w	| 0012AA
-	subq.b	#0x1,(ram_10D812-A5_BASE,a5)	| 0012AE
+	subq.b	#0x1,(COIN_SOUND_COUNT-A5_BASE,a5)	| 0012AE
 loc_0012B2:
 	move.b	#0x1,(BIOS_CREDIT_DEC1-A5_BASE,a5)	| 0012B2
 	move.b	#0x1,(BIOS_CREDIT_DEC2-A5_BASE,a5)	| 0012B8
 	clr.b	(REG_NOSHADOW).l	| 0012BE
-	move.b	#0x1,(ram_100193-A5_BASE,a5)	| 0012C4
+	move.b	#0x1,(VBLANK_DONE-A5_BASE,a5)	| 0012C4
 	moveq	#0x0,d0	| 0012CA
 loc_0012CC:
 	addq.w	#0x1,d0	| 0012CC
 loc_0012CE:
-	tst.b	(ram_100193-A5_BASE,a5)	| 0012CE
+	tst.b	(VBLANK_DONE-A5_BASE,a5)	| 0012CE
 	bne.b	loc_0012CC	| 0012D2
 loc_0012D4:
 	move.b	(GAME_FLAGS-A5_BASE,a5),d1	| 0012D4
@@ -425,7 +425,7 @@ loc_001392:
 	beq.b	loc_0013CE	| 001392
 	move.l	#TASK_LIST_HEAD,d0	| 001394
 loc_00139A:
-	clr.b	(ram_10DF45-A5_BASE,a5)	| 00139A
+	clr.b	(DEMO_COUNTER-A5_BASE,a5)	| 00139A
 loc_00139E:
 	movea.l	d0,a6	| 00139E
 	movea.l	(a6),a0	| 0013A0
@@ -434,7 +434,7 @@ loc_00139E:
 loc_0013A8:
 	move.l	a6,d0	| 0013A8
 	move.w	0x4(a6),d0	| 0013AA
-	addq.b	#0x1,(ram_10DF45-A5_BASE,a5)	| 0013AE
+	addq.b	#0x1,(DEMO_COUNTER-A5_BASE,a5)	| 0013AE
 	cmpi.w	#0xFFFF,d0	| 0013B2
 	bne.b	loc_00139E	| 0013B6
 	move.b	(GAME_FLAGS-A5_BASE,a5),d0	| 0013B8
@@ -442,7 +442,7 @@ loc_0013A8:
 	bne.b	loc_0013CE	| 0013BE
 	moveq	#0x0,d0	| 0013C0
 loc_0013C2:
-	move.b	(ram_10DF45-A5_BASE,a5),d0	| 0013C2
+	move.b	(DEMO_COUNTER-A5_BASE,a5),d0	| 0013C2
 	lea.l	(0x704B).w,a0	| 0013C6
 	jsr	(sub_002110).w	| 0013CA
 loc_0013CE:
@@ -462,9 +462,9 @@ dat_001404:
 	.ascii	"PAUSE"
 	dc.b	0xFF,0xFF
 sub_00140E:
-	move.b	(ram_10019C-A5_BASE,a5),d0	| 00140E
+	move.b	(PLAYERS_IN_PLAY-A5_BASE,a5),d0	| 00140E
 	beq.w	loc_0014C4	| 001412
-	tst.w	(ram_100190-A5_BASE,a5)	| 001416
+	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 001416
 	bmi.w	loc_0014C6	| 00141A
 	move.w	#0x401,d0	| 00141E
 	jsr	(Sound_Queue).w	| 001422
@@ -474,12 +474,12 @@ sub_00140E:
 	jsr	(Sound_Queue).w	| 001432
 	move.w	#0x107,d0	| 001436
 	jsr	(Sound_Queue).w	| 00143A
-	clr.b	(ram_10DF44-A5_BASE,a5)	| 00143E
-	move.b	(ram_10019C-A5_BASE,a5),d0	| 001442
-	ori.b	#0x80,(ram_100190-A5_BASE,a5)	| 001446
+	clr.b	(DEMO_PLAYING-A5_BASE,a5)	| 00143E
+	move.b	(PLAYERS_IN_PLAY-A5_BASE,a5),d0	| 001442
+	ori.b	#0x80,(SYSTEM_FLAGS-A5_BASE,a5)	| 001446
 	move.b	d0,(PLAYERS_JOINED-A5_BASE,a5)	| 00144C
 loc_001450:
-	clr.b	(ram_10019C-A5_BASE,a5)	| 001450
+	clr.b	(PLAYERS_IN_PLAY-A5_BASE,a5)	| 001450
 loc_001454:
 	move.b	(SOFTDIP_DIFFICULTY-A5_BASE,a5),(DIFFICULTY-A5_BASE,a5)	| 001454
 	clr.w	(AREA-A5_BASE,a5)	| 00145A
@@ -502,16 +502,16 @@ loc_001480:
 loc_001484:
 	beq.b	loc_001496	| 001484
 loc_001486:
-	clr.w	(ram_1001AE-A5_BASE,a5)	| 001486
+	clr.w	(P1_LIVES_W-A5_BASE,a5)	| 001486
 loc_00148A:
 	move.b	(SOFTDIP_HERO-A5_BASE,a5),(P1_LIVES-A5_BASE,a5)	| 00148A
-	move.b	#0x3,(ram_1001A0-A5_BASE,a5)	| 001490
+	move.b	#0x3,(P1_CONTINUE_TIMER-A5_BASE,a5)	| 001490
 loc_001496:
 	move.b	d1,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 001496
 	beq.b	loc_0014AC	| 00149A
-	clr.w	(ram_1001B0-A5_BASE,a5)	| 00149C
+	clr.w	(P2_LIVES_W-A5_BASE,a5)	| 00149C
 	move.b	(SOFTDIP_HERO-A5_BASE,a5),(P2_LIVES-A5_BASE,a5)	| 0014A0
-	move.b	#0x3,(ram_1001A1-A5_BASE,a5)	| 0014A6
+	move.b	#0x3,(P2_CONTINUE_TIMER-A5_BASE,a5)	| 0014A6
 loc_0014AC:
 	tst.b	(AES_FLAG-A5_BASE,a5)	| 0014AC
 	beq.b	loc_0014C4	| 0014B0
@@ -519,20 +519,20 @@ loc_0014AC:
 	beq.b	loc_0014BC	| 0014B6
 	move.b	#0x64,d0	| 0014B8
 loc_0014BC:
-	move.b	d0,(ram_1001A0-A5_BASE,a5)	| 0014BC
-	move.b	d0,(ram_1001A1-A5_BASE,a5)	| 0014C0
+	move.b	d0,(P1_CONTINUE_TIMER-A5_BASE,a5)	| 0014BC
+	move.b	d0,(P2_CONTINUE_TIMER-A5_BASE,a5)	| 0014C0
 loc_0014C4:
 	rts	| 0014C4
 loc_0014C6:
 	move.w	d0,ccr	| 0014C6
 	bcc.b	loc_0014F4	| 0014C8
 	ori.b	#0x1,(PLAYERS_JOINED-A5_BASE,a5)	| 0014CA
-	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 0014D0
+	lea.l	(P1_OBJ-A5_BASE,a5),a6	| 0014D0
 	jsr	(sub_0078E8).w	| 0014D4
-	andi.b	#0xFE,(ram_10019C-A5_BASE,a5)	| 0014D8
+	andi.b	#0xFE,(PLAYERS_IN_PLAY-A5_BASE,a5)	| 0014D8
 loc_0014DE:
 	clr.l	(P1_SCORE-A5_BASE,a5)	| 0014DE
-	clr.w	(ram_1001AE-A5_BASE,a5)	| 0014E2
+	clr.w	(P1_LIVES_W-A5_BASE,a5)	| 0014E2
 	move.b	(SOFTDIP_HERO-A5_BASE,a5),(P1_LIVES-A5_BASE,a5)	| 0014E6
 	move.b	#0x1,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 0014EC
 	rts	| 0014F2
@@ -541,12 +541,12 @@ loc_0014F4:
 loc_0014F6:
 	bvc.b	loc_001526	| 0014F6
 	ori.b	#0x2,(PLAYERS_JOINED-A5_BASE,a5)	| 0014F8
-	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 0014FE
+	lea.l	(P2_OBJ-A5_BASE,a5),a6	| 0014FE
 	move.b	#0x1,0x8D(a6)	| 001502
 	jsr	(sub_0078E8).w	| 001508
-	andi.b	#0xFD,(ram_10019C-A5_BASE,a5)	| 00150C
+	andi.b	#0xFD,(PLAYERS_IN_PLAY-A5_BASE,a5)	| 00150C
 	clr.l	(P2_SCORE-A5_BASE,a5)	| 001512
-	clr.w	(ram_1001B0-A5_BASE,a5)	| 001516
+	clr.w	(P2_LIVES_W-A5_BASE,a5)	| 001516
 	move.b	(SOFTDIP_HERO-A5_BASE,a5),(P2_LIVES-A5_BASE,a5)	| 00151A
 	move.b	#0x1,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 001520
 loc_001526:
@@ -560,10 +560,10 @@ loc_001536:
 	ori.w	#0x700,sr	| 001536
 	movem.l	d0-d7/a0-a6,-(a7)	| 00153A
 	lea.l	(ram_108000).l,a5	| 00153E
-	move.w	#0x4EF9,(ram_10D814-A5_BASE,a5)	| 001544
-	move.l	(ram_10D81A-A5_BASE,a5),(ram_10D816-A5_BASE,a5)	| 00154A
+	move.w	#0x4EF9,(VBLANK_JMP-A5_BASE,a5)	| 001544
+	move.l	(VBLANK_HOOK_B-A5_BASE,a5),(VBLANK_JMP_TARGET-A5_BASE,a5)	| 00154A
 	moveq	#0x0,d0	| 001550
-	move.w	(ram_10D81E-A5_BASE,a5),d0	| 001552
+	move.w	(SCENE_TIMER-A5_BASE,a5),d0	| 001552
 	lsl.l	#0x7,d0	| 001556
 loc_001558:
 	move.l	d0,d1	| 001558
@@ -574,15 +574,15 @@ loc_00155A:
 	addi.l	#0x3AE7,d0	| 001566
 	add.l	(PAL_TIMING-A5_BASE,a5),d0	| 00156C
 	move.l	d0,(REG_TIMERHIGH).l	| 001570
-	addq.l	#0x1,(ram_100084-A5_BASE,a5)	| 001576
+	addq.l	#0x1,(VBLANK_TICKS-A5_BASE,a5)	| 001576
 loc_00157A:
-	tst.b	(ram_100193-A5_BASE,a5)	| 00157A
+	tst.b	(VBLANK_DONE-A5_BASE,a5)	| 00157A
 	beq.b	loc_0015F8	| 00157E
 	move.b	(DISPLAY_FLAGS-A5_BASE,a5),d0	| 001580
 	bmi.b	loc_0015F8	| 001584
-	clr.b	(ram_100193-A5_BASE,a5)	| 001586
-	addq.l	#0x1,(ram_100196-A5_BASE,a5)	| 00158A
-	tst.b	(ram_100194-A5_BASE,a5)	| 00158E
+	clr.b	(VBLANK_DONE-A5_BASE,a5)	| 001586
+	addq.l	#0x1,(AREA_FRAMES-A5_BASE,a5)	| 00158A
+	tst.b	(DISPLAY_BUSY-A5_BASE,a5)	| 00158E
 	bne.b	loc_0015F8	| 001592
 	jsr	(sub_034902).l	| 001594
 	bsr.w	sub_001904	| 00159A
@@ -603,10 +603,10 @@ loc_0015BE:
 loc_0015CA:
 	move.w	d0,ccr	| 0015CA
 	bcs.b	loc_0015E0	| 0015CC
-	lea.l	(ram_100B5A-A5_BASE,a5),a0	| 0015CE
-	move.l	a0,(ram_100B52-A5_BASE,a5)	| 0015D2
+	lea.l	(PALETTE_BUF-A5_BASE,a5),a0	| 0015CE
+	move.l	a0,(PALETTE_PTR-A5_BASE,a5)	| 0015D2
 	jsr	(Palette_Copy).w	| 0015D6
-	move.w	#0xFFFF,(ram_100B5A-A5_BASE,a5)	| 0015DA
+	move.w	#0xFFFF,(PALETTE_BUF-A5_BASE,a5)	| 0015DA
 loc_0015E0:
 	clr.b	(REG_PALBANK0).l	| 0015E0
 	btst.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 0015E6
@@ -625,11 +625,11 @@ loc_0015F8:
 	rte	| 001620
 sub_001622:
 	lea.l	(SOUND_QUEUE-A5_BASE,a5),a0	| 001622
-	move.w	(ram_10D80E-A5_BASE,a5),d0	| 001626
+	move.w	(SOUND_QUEUE_TAKE-A5_BASE,a5),d0	| 001626
 	move.w	(a0,d0.w),d1	| 00162A
 	bmi.b	loc_00164C	| 00162E
-	addq.w	#0x2,(ram_10D80E-A5_BASE,a5)	| 001630
-	andi.w	#0x7E,(ram_10D80E-A5_BASE,a5)	| 001634
+	addq.w	#0x2,(SOUND_QUEUE_TAKE-A5_BASE,a5)	| 001630
+	andi.w	#0x7E,(SOUND_QUEUE_TAKE-A5_BASE,a5)	| 001634
 	move.b	#0xFF,(a0,d0.w)	| 00163A
 	cmpi.b	#0x1,d1	| 001640
 loc_001644:
@@ -641,20 +641,20 @@ loc_00164C:
 sub_00164E:
 	move.w	#0x800,(REG_LSPCMODE).l	| 00164E
 loc_001656:
-	move.b	(ram_10D854-A5_BASE,a5),d0	| 001656
+	move.b	(SCENE_ACTIVE-A5_BASE,a5),d0	| 001656
 loc_00165A:
 	move.w	#0x5854,(0xFDF00000).l	| 00165A
-	move.b	d0,(ram_10D855-A5_BASE,a5)	| 001662
+	move.b	d0,(LSPC_FLAG-A5_BASE,a5)	| 001662
 	beq.b	loc_001692	| 001666
-	clr.w	(ram_10D824-A5_BASE,a5)	| 001668
-	move.w	(ram_10D822-A5_BASE,a5),d0	| 00166C
+	clr.w	(TEXT_INDEX-A5_BASE,a5)	| 001668
+	move.w	(SCENE_PHASE-A5_BASE,a5),d0	| 00166C
 loc_001670:
 	lsl.w	#0x7,d0	| 001670
 	move.w	d0,d1	| 001672
 	add.w	d0,d0	| 001674
 loc_001676:
 	add.w	d1,d0	| 001676
-	move.w	d0,(ram_10D820-A5_BASE,a5)	| 001678
+	move.w	d0,(SCENE_VALUE-A5_BASE,a5)	| 001678
 	move.w	#0x8D0,(REG_LSPCMODE).l	| 00167C
 	move.w	#0x0,(REG_TIMERHIGH).l	| 001684
 	move.w	d0,(REG_TIMERLOW).l	| 00168C
@@ -664,30 +664,30 @@ loc_001692:
 sub_00169E:
 	move.b	(REG_P1CNT).l,d0	| 00169E
 	move.b	(REG_P2CNT).l,d3	| 0016A4
-	tst.b	(ram_10DF44-A5_BASE,a5)	| 0016AA
+	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 0016AA
 	beq.b	loc_0016CC	| 0016AE
-	movea.l	(ram_10DF40-A5_BASE,a5),a0	| 0016B0
+	movea.l	(DEMO_INPUT_PTR-A5_BASE,a5),a0	| 0016B0
 loc_0016B4:
-	tst.b	(ram_10DF44-A5_BASE,a5)	| 0016B4
+	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 0016B4
 	bpl.b	loc_0016C4	| 0016B8
 loc_0016BA:
 	move.b	d0,(a0)+	| 0016BA
 	move.b	d3,(a0)+	| 0016BC
 loc_0016BE:
-	move.l	a0,(ram_10DF40-A5_BASE,a5)	| 0016BE
+	move.l	a0,(DEMO_INPUT_PTR-A5_BASE,a5)	| 0016BE
 	bra.b	loc_0016CC	| 0016C2
 loc_0016C4:
 	move.b	(a0)+,d0	| 0016C4
 loc_0016C6:
 	move.b	(a0)+,d3	| 0016C6
-	move.l	a0,(ram_10DF40-A5_BASE,a5)	| 0016C8
+	move.l	a0,(DEMO_INPUT_PTR-A5_BASE,a5)	| 0016C8
 loc_0016CC:
 	not.b	d0	| 0016CC
 loc_0016CE:
-	move.b	(ram_1001CE-A5_BASE,a5),d1	| 0016CE
-	move.b	d0,(ram_1001CE-A5_BASE,a5)	| 0016D2
+	move.b	(P1_PREV_HELD-A5_BASE,a5),d1	| 0016CE
+	move.b	d0,(P1_PREV_HELD-A5_BASE,a5)	| 0016D2
 loc_0016D6:
-	move.b	d1,(ram_1001D1-A5_BASE,a5)	| 0016D6
+	move.b	d1,(P1_INPUT_C-A5_BASE,a5)	| 0016D6
 	move.b	d1,d2	| 0016DA
 	and.b	d0,d1	| 0016DC
 	move.b	d1,(P1_HELD-A5_BASE,a5)	| 0016DE
@@ -698,7 +698,7 @@ loc_0016E4:
 loc_0016E6:
 	and.b	d1,d2	| 0016E6
 	move.b	d2,(P1_RELEASED-A5_BASE,a5)	| 0016E8
-	lea.l	(ram_1001D7-A5_BASE,a5),a0	| 0016EC
+	lea.l	(P1_INPUT_BLOCK-A5_BASE,a5),a0	| 0016EC
 loc_0016F0:
 	and.b	d1,d0	| 0016F0
 | Input_UpdatePlayer [C] shifts a player's 4-frame input history at (a0): held (OR of the history), pressed, released
@@ -716,9 +716,9 @@ loc_001716:
 	move.b	d0,(a0)	| 00171A
 	move.b	d3,d0	| 00171C
 	not.b	d0	| 00171E
-	move.b	(ram_1001CF-A5_BASE,a5),d1	| 001720
-	move.b	d0,(ram_1001CF-A5_BASE,a5)	| 001724
-	move.b	d1,(ram_1001D2-A5_BASE,a5)	| 001728
+	move.b	(P1_INPUT_A-A5_BASE,a5),d1	| 001720
+	move.b	d0,(P1_INPUT_A-A5_BASE,a5)	| 001724
+	move.b	d1,(P1_INPUT_D-A5_BASE,a5)	| 001728
 	move.b	d1,d2	| 00172C
 	and.b	d0,d1	| 00172E
 	move.b	d1,(P2_HELD-A5_BASE,a5)	| 001730
@@ -726,7 +726,7 @@ loc_001716:
 	eor.b	d0,d1	| 001736
 	and.b	d1,d2	| 001738
 	move.b	d2,(P2_RELEASED-A5_BASE,a5)	| 00173A
-	lea.l	(ram_1001E2-A5_BASE,a5),a0	| 00173E
+	lea.l	(P2_INPUT_BLOCK-A5_BASE,a5),a0	| 00173E
 loc_001742:
 	and.b	d1,d0	| 001742
 loc_001744:
@@ -744,9 +744,9 @@ loc_00176C:
 	move.b	(REG_STATUS_B).l,d0	| 00176E
 loc_001774:
 	not.b	d0	| 001774
-	move.b	(ram_1001D0-A5_BASE,a5),d1	| 001776
-	move.b	d0,(ram_1001D0-A5_BASE,a5)	| 00177A
-	move.b	d1,(ram_1001D3-A5_BASE,a5)	| 00177E
+	move.b	(P1_INPUT_B-A5_BASE,a5),d1	| 001776
+	move.b	d0,(P1_INPUT_B-A5_BASE,a5)	| 00177A
+	move.b	d1,(P1_INPUT_E-A5_BASE,a5)	| 00177E
 	move.b	d1,d2	| 001782
 	and.b	d0,d1	| 001784
 	move.b	d1,(STATUS_HELD-A5_BASE,a5)	| 001786
@@ -756,57 +756,57 @@ loc_001774:
 	move.b	d2,(STATUS_RELEASED-A5_BASE,a5)	| 001790
 	and.b	d1,d0	| 001794
 	move.b	d0,(STATUS_PRESSED-A5_BASE,a5)	| 001796
-	clr.b	(ram_1001ED-A5_BASE,a5)	| 00179A
-	clr.b	(ram_1001EE-A5_BASE,a5)	| 00179E
-	clr.b	(ram_1001EF-A5_BASE,a5)	| 0017A2
+	clr.b	(STATUS_HELD_OR-A5_BASE,a5)	| 00179A
+	clr.b	(ANY_PRESSED-A5_BASE,a5)	| 00179E
+	clr.b	(ANY_RELEASED-A5_BASE,a5)	| 0017A2
 	move.b	(PLAYERS_JOINED-A5_BASE,a5),d0	| 0017A6
 	beq.b	loc_0017E0	| 0017AA
 	move.w	d0,ccr	| 0017AC
 loc_0017AE:
 	bcc.b	loc_0017C2	| 0017AE
 loc_0017B0:
-	move.b	(P1_HELD-A5_BASE,a5),(ram_1001ED-A5_BASE,a5)	| 0017B0
-	move.b	(P1_PRESSED-A5_BASE,a5),(ram_1001EE-A5_BASE,a5)	| 0017B6
-	move.b	(P1_RELEASED-A5_BASE,a5),(ram_1001EF-A5_BASE,a5)	| 0017BC
+	move.b	(P1_HELD-A5_BASE,a5),(STATUS_HELD_OR-A5_BASE,a5)	| 0017B0
+	move.b	(P1_PRESSED-A5_BASE,a5),(ANY_PRESSED-A5_BASE,a5)	| 0017B6
+	move.b	(P1_RELEASED-A5_BASE,a5),(ANY_RELEASED-A5_BASE,a5)	| 0017BC
 loc_0017C2:
 	move.w	d0,ccr	| 0017C2
 	bvc.b	loc_0017DE	| 0017C4
 	move.b	(P2_HELD-A5_BASE,a5),d0	| 0017C6
 loc_0017CA:
-	or.b	d0,(ram_1001ED-A5_BASE,a5)	| 0017CA
+	or.b	d0,(STATUS_HELD_OR-A5_BASE,a5)	| 0017CA
 loc_0017CE:
 	move.b	(P2_PRESSED-A5_BASE,a5),d0	| 0017CE
 loc_0017D2:
-	or.b	d0,(ram_1001EE-A5_BASE,a5)	| 0017D2
+	or.b	d0,(ANY_PRESSED-A5_BASE,a5)	| 0017D2
 	move.b	(P2_RELEASED-A5_BASE,a5),d0	| 0017D6
-	or.b	d0,(ram_1001EF-A5_BASE,a5)	| 0017DA
+	or.b	d0,(ANY_RELEASED-A5_BASE,a5)	| 0017DA
 loc_0017DE:
 	rts	| 0017DE
 loc_0017E0:
-	move.b	(P1_HELD-A5_BASE,a5),(ram_1001ED-A5_BASE,a5)	| 0017E0
-	move.b	(P1_PRESSED-A5_BASE,a5),(ram_1001EE-A5_BASE,a5)	| 0017E6
-	move.b	(P1_RELEASED-A5_BASE,a5),(ram_1001EF-A5_BASE,a5)	| 0017EC
+	move.b	(P1_HELD-A5_BASE,a5),(STATUS_HELD_OR-A5_BASE,a5)	| 0017E0
+	move.b	(P1_PRESSED-A5_BASE,a5),(ANY_PRESSED-A5_BASE,a5)	| 0017E6
+	move.b	(P1_RELEASED-A5_BASE,a5),(ANY_RELEASED-A5_BASE,a5)	| 0017EC
 	move.b	(P2_HELD-A5_BASE,a5),d0	| 0017F2
-	or.b	d0,(ram_1001ED-A5_BASE,a5)	| 0017F6
+	or.b	d0,(STATUS_HELD_OR-A5_BASE,a5)	| 0017F6
 	move.b	(P2_PRESSED-A5_BASE,a5),d0	| 0017FA
 loc_0017FE:
-	or.b	d0,(ram_1001EE-A5_BASE,a5)	| 0017FE
+	or.b	d0,(ANY_PRESSED-A5_BASE,a5)	| 0017FE
 	move.b	(P2_RELEASED-A5_BASE,a5),d0	| 001802
-	or.b	d0,(ram_1001EF-A5_BASE,a5)	| 001806
+	or.b	d0,(ANY_RELEASED-A5_BASE,a5)	| 001806
 	rts	| 00180A
 sub_00180C:
 	move.w	#0x1,(REG_VRAMMOD).l	| 00180C
 	lea.l	(REG_VRAMADDR).l,a1	| 001814
-	move.b	(ram_100282-A5_BASE,a5),d7	| 00181A
+	move.b	(SCENE_MODE-A5_BASE,a5),d7	| 00181A
 	beq.w	loc_001872	| 00181E
 	move.w	d7,ccr	| 001822
 	bcc.b	loc_00184A	| 001824
-	move.w	(ram_100286-A5_BASE,a5),d0	| 001826
-	move.w	(ram_100284-A5_BASE,a5),(ram_100286-A5_BASE,a5)	| 00182A
-	move.w	d0,(ram_100284-A5_BASE,a5)	| 001830
+	move.w	(FIX_SCROLL_B-A5_BASE,a5),d0	| 001826
+	move.w	(FIX_SCROLL_A-A5_BASE,a5),(FIX_SCROLL_B-A5_BASE,a5)	| 00182A
+	move.w	d0,(FIX_SCROLL_A-A5_BASE,a5)	| 001830
 	lsr.w	#0x6,d0	| 001834
-	move.w	(ram_100288-A5_BASE,a5),d3	| 001836
-	lea.l	(ram_100898-A5_BASE,a5),a0	| 00183A
+	move.w	(FIX_SCROLL_C-A5_BASE,a5),d3	| 001836
+	lea.l	(SPRITE_TABLE_A-A5_BASE,a5),a0	| 00183A
 	move.w	d0,d2	| 00183E
 loc_001840:
 	addi.w	#0x8200,d2	| 001840
@@ -816,13 +816,13 @@ loc_00184A:
 	move.w	d7,ccr	| 00184A
 loc_00184C:
 	bvc.b	loc_001872	| 00184C
-	move.w	(ram_100290-A5_BASE,a5),d0	| 00184E
-	move.w	(ram_10028E-A5_BASE,a5),(ram_100290-A5_BASE,a5)	| 001852
-	move.w	d0,(ram_10028E-A5_BASE,a5)	| 001858
+	move.w	(FIX_SCROLL_E-A5_BASE,a5),d0	| 00184E
+	move.w	(FIX_SCROLL_D-A5_BASE,a5),(FIX_SCROLL_E-A5_BASE,a5)	| 001852
+	move.w	d0,(FIX_SCROLL_D-A5_BASE,a5)	| 001858
 loc_00185C:
 	lsr.w	#0x6,d0	| 00185C
-	move.w	(ram_100292-A5_BASE,a5),d3	| 00185E
-	lea.l	(ram_100998-A5_BASE,a5),a0	| 001862
+	move.w	(FIX_SCROLL_F-A5_BASE,a5),d3	| 00185E
+	lea.l	(SPRITE_TABLE_B-A5_BASE,a5),a0	| 001862
 	move.w	d0,d2	| 001866
 loc_001868:
 	addi.w	#0x8200,d2	| 001868
@@ -830,20 +830,20 @@ loc_00186C:
 	move.w	d2,(a1)	| 00186C
 	bsr.w	sub_0019E4	| 00186E
 loc_001872:
-	clr.w	(ram_10028C-A5_BASE,a5)	| 001872
-	clr.w	(ram_100296-A5_BASE,a5)	| 001876
+	clr.w	(SPRITE_COLUMN-A5_BASE,a5)	| 001872
+	clr.w	(SPRITE_COLUMN_B-A5_BASE,a5)	| 001876
 	rts	| 00187A
 sub_00187C:
 	lea.l	(REG_VRAMADDR).l,a1	| 00187C
 loc_001882:
 	move.w	#0x1,(REG_VRAMMOD).l	| 001882
-	move.b	(ram_100282-A5_BASE,a5),d7	| 00188A
+	move.b	(SCENE_MODE-A5_BASE,a5),d7	| 00188A
 	beq.w	loc_001872	| 00188E
 	ori.b	#0x8,(DISPLAY_FLAGS-A5_BASE,a5)	| 001892
 loc_001898:
 	move.w	d7,ccr	| 001898
 	bcc.b	loc_0018CA	| 00189A
-	move.w	(ram_100286-A5_BASE,a5),d0	| 00189C
+	move.w	(FIX_SCROLL_B-A5_BASE,a5),d0	| 00189C
 loc_0018A0:
 	move.w	d0,d2	| 0018A0
 loc_0018A2:
@@ -855,12 +855,12 @@ loc_0018A8:
 loc_0018AA:
 	moveq	#0x0,d2	| 0018AA
 loc_0018AC:
-	move.w	(ram_100288-A5_BASE,a5),d3	| 0018AC
+	move.w	(FIX_SCROLL_C-A5_BASE,a5),d3	| 0018AC
 	moveq	#0x0,d0	| 0018B0
 	bsr.w	sub_001BF4	| 0018B2
 	moveq	#0x0,d0	| 0018B6
 	moveq	#0xF,d1	| 0018B8
-	lea.l	(ram_100898-A5_BASE,a5),a0	| 0018BA
+	lea.l	(SPRITE_TABLE_A-A5_BASE,a5),a0	| 0018BA
 loc_0018BE:
 	move.l	d0,(a0)+	| 0018BE
 	move.l	d0,(a0)+	| 0018C0
@@ -873,20 +873,20 @@ loc_0018CA:
 loc_0018CC:
 	bvc.b	loc_0018FC	| 0018CC
 loc_0018CE:
-	move.w	(ram_100290-A5_BASE,a5),d0	| 0018CE
+	move.w	(FIX_SCROLL_E-A5_BASE,a5),d0	| 0018CE
 	move.w	d0,d2	| 0018D2
 	lsr.w	#0x6,d2	| 0018D4
 	addi.w	#0x8200,d2	| 0018D6
 loc_0018DA:
 	move.w	d2,(a1)	| 0018DA
 	moveq	#0x0,d2	| 0018DC
-	move.w	(ram_100292-A5_BASE,a5),d3	| 0018DE
+	move.w	(FIX_SCROLL_F-A5_BASE,a5),d3	| 0018DE
 	moveq	#0x0,d0	| 0018E2
 	bsr.w	sub_001BF4	| 0018E4
 loc_0018E8:
 	moveq	#0x0,d0	| 0018E8
 	moveq	#0xF,d1	| 0018EA
-	lea.l	(ram_100998-A5_BASE,a5),a0	| 0018EC
+	lea.l	(SPRITE_TABLE_B-A5_BASE,a5),a0	| 0018EC
 loc_0018F0:
 	move.l	d0,(a0)+	| 0018F0
 	move.l	d0,(a0)+	| 0018F2
@@ -1345,9 +1345,9 @@ loc_001E48:
 	move.l	d0,(a0)+	| 001E48
 	move.l	d0,(a0)+	| 001E4A
 	move.l	d0,(a0)+	| 001E4C
-	clr.w	(ram_10D80C-A5_BASE,a5)	| 001E4E
+	clr.w	(SOUND_QUEUE_PUT-A5_BASE,a5)	| 001E4E
 loc_001E52:
-	clr.w	(ram_10D80E-A5_BASE,a5)	| 001E52
+	clr.w	(SOUND_QUEUE_TAKE-A5_BASE,a5)	| 001E52
 	rts	| 001E56
 sub_001E58:
 	lea.l	(FRAME_ROUTINE-A5_BASE,a5),a0	| 001E58
@@ -1360,7 +1360,7 @@ loc_001E5E:
 loc_001E66:
 	rts	| 001E66
 sub_001E68:
-	tst.b	(ram_10DF46-A5_BASE,a5)	| 001E68
+	tst.b	(PRINT_ON-A5_BASE,a5)	| 001E68
 	bne.w	loc_001E8C	| 001E6C
 loc_001E70:
 	lea.l	(dat_001FA4,pc),a0	| 001E70
@@ -1368,11 +1368,11 @@ loc_001E70:
 loc_001E76:
 	jsr	(Fix_PrintText).w	| 001E76
 loc_001E7A:
-	move.b	#0x1,(ram_10DF46-A5_BASE,a5)	| 001E7A
-	clr.b	(ram_10DF47-A5_BASE,a5)	| 001E80
+	move.b	#0x1,(PRINT_ON-A5_BASE,a5)	| 001E7A
+	clr.b	(PRINT_STEP-A5_BASE,a5)	| 001E80
 loc_001E84:
-	clr.b	(ram_10DF48-A5_BASE,a5)	| 001E84
-	clr.b	(ram_10DF49-A5_BASE,a5)	| 001E88
+	clr.b	(PRINT_X-A5_BASE,a5)	| 001E84
+	clr.b	(PRINT_Y-A5_BASE,a5)	| 001E88
 loc_001E8C:
 	move.b	(P1_PRESSED-A5_BASE,a5),d0	| 001E8C
 	moveq	#0x10,d1	| 001E90
@@ -1384,7 +1384,7 @@ loc_001E96:
 	bne.b	loc_001EA2	| 001E9E
 	moveq	#0x0,d1	| 001EA0
 loc_001EA2:
-	add.b	d1,(ram_10DF48-A5_BASE,a5)	| 001EA2
+	add.b	d1,(PRINT_X-A5_BASE,a5)	| 001EA2
 loc_001EA6:
 	moveq	#0x1,d1	| 001EA6
 	btst.b	#0x3,d0	| 001EA8
@@ -1394,7 +1394,7 @@ loc_001EA6:
 	bne.b	loc_001EB8	| 001EB4
 	moveq	#0x0,d1	| 001EB6
 loc_001EB8:
-	move.b	(ram_10DF48-A5_BASE,a5),d2	| 001EB8
+	move.b	(PRINT_X-A5_BASE,a5),d2	| 001EB8
 	move.b	d2,d3	| 001EBC
 	andi.w	#0xF0,d2	| 001EBE
 loc_001EC2:
@@ -1403,38 +1403,38 @@ loc_001EC2:
 loc_001EC8:
 	andi.w	#0xF,d3	| 001EC8
 	or.w	d2,d3	| 001ECC
-	move.b	d3,(ram_10DF48-A5_BASE,a5)	| 001ECE
+	move.b	d3,(PRINT_X-A5_BASE,a5)	| 001ECE
 loc_001ED2:
 	btst.b	#0x5,d0	| 001ED2
 	beq.b	loc_001EE8	| 001ED6
-	addq.b	#0x1,(ram_10DF47-A5_BASE,a5)	| 001ED8
-	cmpi.b	#0x4,(ram_10DF47-A5_BASE,a5)	| 001EDC
+	addq.b	#0x1,(PRINT_STEP-A5_BASE,a5)	| 001ED8
+	cmpi.b	#0x4,(PRINT_STEP-A5_BASE,a5)	| 001EDC
 	bls.b	loc_001EE8	| 001EE2
 loc_001EE4:
-	clr.b	(ram_10DF47-A5_BASE,a5)	| 001EE4
+	clr.b	(PRINT_STEP-A5_BASE,a5)	| 001EE4
 loc_001EE8:
 	btst.b	#0x4,d0	| 001EE8
 	beq.b	loc_001F12	| 001EEC
 	moveq	#0x0,d0	| 001EEE
-	move.b	(ram_10DF47-A5_BASE,a5),d0	| 001EF0
+	move.b	(PRINT_STEP-A5_BASE,a5),d0	| 001EF0
 	lea.l	(dat_001F38,pc),a0	| 001EF4
 	move.b	(a0,d0.w),d0	| 001EF8
 	jsr	(Sound_Queue).w	| 001EFC
-	cmpi.b	#0x4,(ram_10DF47-A5_BASE,a5)	| 001F00
+	cmpi.b	#0x4,(PRINT_STEP-A5_BASE,a5)	| 001F00
 	beq.b	loc_001F12	| 001F06
 	moveq	#0x0,d0	| 001F08
-	move.b	(ram_10DF48-A5_BASE,a5),d0	| 001F0A
+	move.b	(PRINT_X-A5_BASE,a5),d0	| 001F0A
 	jsr	(Sound_Queue).w	| 001F0E
 loc_001F12:
 	lea.l	(dat_001F90,pc),a0	| 001F12
 	moveq	#0x0,d0	| 001F16
-	move.b	(ram_10DF47-A5_BASE,a5),d0	| 001F18
+	move.b	(PRINT_STEP-A5_BASE,a5),d0	| 001F18
 	add.w	d0,d0	| 001F1C
 	add.w	d0,d0	| 001F1E
 	movea.l	(a0,d0.w),a0	| 001F20
 	jsr	(Fix_PrintText).w	| 001F24
 	moveq	#0x0,d1	| 001F28
-	move.b	(ram_10DF48-A5_BASE,a5),d1	| 001F2A
+	move.b	(PRINT_X-A5_BASE,a5),d1	| 001F2A
 	move.w	#0x7219,d2	| 001F2E
 	jsr	(sub_002212).w	| 001F32
 	rts	| 001F36
@@ -1454,16 +1454,16 @@ loc_001F54:
 	move.w	d5,d2	| 001F54
 	moveq	#0x7,d7	| 001F56
 loc_001F58:
-	clr.b	(ram_100B50-A5_BASE,a5)	| 001F58
+	clr.b	(TEXT_MODE-A5_BASE,a5)	| 001F58
 loc_001F5C:
 	tst.b	(a4)+	| 001F5C
 	bmi.b	loc_001F66	| 001F5E
-	move.b	#0x4,(ram_100B50-A5_BASE,a5)	| 001F60
+	move.b	#0x4,(TEXT_MODE-A5_BASE,a5)	| 001F60
 loc_001F66:
-	cmp.w	(ram_10D80E-A5_BASE,a5),d4	| 001F66
+	cmp.w	(SOUND_QUEUE_TAKE-A5_BASE,a5),d4	| 001F66
 loc_001F6A:
 	bne.b	loc_001F72	| 001F6A
-	move.b	#0x8,(ram_100B50-A5_BASE,a5)	| 001F6C
+	move.b	#0x8,(TEXT_MODE-A5_BASE,a5)	| 001F6C
 loc_001F72:
 	move.b	(a4)+,d1	| 001F72
 	jsr	(sub_002212).w	| 001F74
@@ -1474,7 +1474,7 @@ loc_001F7A:
 	dbra	d7,loc_001F58	| 001F80
 	addq.w	#0x1,d5	| 001F84
 	dbra	d6,loc_001F54	| 001F86
-	clr.b	(ram_100B50-A5_BASE,a5)	| 001F8A
+	clr.b	(TEXT_MODE-A5_BASE,a5)	| 001F8A
 	rts	| 001F8E
 dat_001F90:
 	dc.b	0x00,0x00,0x1F,0xE6,0x00,0x00,0x1F,0xF7,0x00,0x00,0x20,0x08,0x00,0x00,0x20,0x19
@@ -1570,14 +1570,14 @@ loc_0020C8:
 dat_0020CE:
 	dc.b	0xFF,0x40,0xC0,0xFF,0x80,0x70,0x90,0xFF,0x00,0x10,0xF0,0xFF,0xFF,0xFF,0xFF,0xFF
 sub_0020DE:
-	clr.b	(ram_100B51-A5_BASE,a5)	| 0020DE
+	clr.b	(TEXT_STATE-A5_BASE,a5)	| 0020DE
 	swap	d0	| 0020E2
 loc_0020E4:
 	jsr	(sub_0020F8,pc)	| 0020E4
 	swap	d0	| 0020E8
-	tst.b	(ram_100B51-A5_BASE,a5)	| 0020EA
+	tst.b	(TEXT_STATE-A5_BASE,a5)	| 0020EA
 	bne.b	loc_002128	| 0020EE
-	move.b	#0x2,(ram_100B51-A5_BASE,a5)	| 0020F0
+	move.b	#0x2,(TEXT_STATE-A5_BASE,a5)	| 0020F0
 loc_0020F6:
 	bra.b	loc_002128	| 0020F6
 sub_0020F8:
@@ -1590,14 +1590,14 @@ sub_0020F8:
 	swap	d4	| 00210A
 	bra.w	loc_0021B6	| 00210C
 sub_002110:
-	clr.b	(ram_100B51-A5_BASE,a5)	| 002110
+	clr.b	(TEXT_STATE-A5_BASE,a5)	| 002110
 	swap	d0	| 002114
 	jsr	(loc_002128,pc)	| 002116
 loc_00211A:
 	swap	d0	| 00211A
-	tst.b	(ram_100B51-A5_BASE,a5)	| 00211C
+	tst.b	(TEXT_STATE-A5_BASE,a5)	| 00211C
 	bne.b	loc_002128	| 002120
-	move.b	#0x2,(ram_100B51-A5_BASE,a5)	| 002122
+	move.b	#0x2,(TEXT_STATE-A5_BASE,a5)	| 002122
 loc_002128:
 	move.w	d0,d1	| 002128
 loc_00212A:
@@ -1615,13 +1615,13 @@ loc_002142:
 	move.w	a0,d4	| 002148
 	swap	d4	| 00214A
 loc_00214C:
-	cmpi.b	#0x1,(ram_100B51-A5_BASE,a5)	| 00214C
+	cmpi.b	#0x1,(TEXT_STATE-A5_BASE,a5)	| 00214C
 	beq.b	loc_002162	| 002152
 	move.w	#0x320,d4	| 002154
 loc_002158:
 	tst.w	d3	| 002158
 	beq.b	loc_00216E	| 00215A
-	move.b	#0x1,(ram_100B51-A5_BASE,a5)	| 00215C
+	move.b	#0x1,(TEXT_STATE-A5_BASE,a5)	| 00215C
 loc_002162:
 	move.w	#0x0,d4	| 002162
 	move.b	(a1,d3.w),d4	| 002166
@@ -1631,13 +1631,13 @@ loc_00216E:
 	move.l	d4,(REG_VRAMADDR).l	| 00216E
 	adda.w	#0x20,a0	| 002174
 	addi.l	#0x200000,d4	| 002178
-	cmpi.b	#0x1,(ram_100B51-A5_BASE,a5)	| 00217E
+	cmpi.b	#0x1,(TEXT_STATE-A5_BASE,a5)	| 00217E
 	beq.b	loc_002194	| 002184
 loc_002186:
 	move.w	#0x320,d4	| 002186
 	tst.w	d2	| 00218A
 	beq.b	loc_0021A0	| 00218C
-	move.b	#0x1,(ram_100B51-A5_BASE,a5)	| 00218E
+	move.b	#0x1,(TEXT_STATE-A5_BASE,a5)	| 00218E
 loc_002194:
 	move.w	#0x0,d4	| 002194
 loc_002198:
@@ -1647,14 +1647,14 @@ loc_0021A0:
 	move.l	d4,(REG_VRAMADDR).l	| 0021A0
 	adda.w	#0x20,a0	| 0021A6
 	addi.l	#0x200000,d4	| 0021AA
-	tst.b	(ram_100B51-A5_BASE,a5)	| 0021B0
+	tst.b	(TEXT_STATE-A5_BASE,a5)	| 0021B0
 loc_0021B4:
 	bne.b	loc_0021C4	| 0021B4
 loc_0021B6:
 	move.w	#0x320,d4	| 0021B6
 	tst.w	d1	| 0021BA
 	beq.b	loc_0021D0	| 0021BC
-	move.b	#0x1,(ram_100B51-A5_BASE,a5)	| 0021BE
+	move.b	#0x1,(TEXT_STATE-A5_BASE,a5)	| 0021BE
 loc_0021C4:
 	move.w	#0x0,d4	| 0021C4
 loc_0021C8:
@@ -1664,13 +1664,13 @@ loc_0021D0:
 	move.l	d4,(REG_VRAMADDR).l	| 0021D0
 	adda.w	#0x20,a0	| 0021D6
 	addi.l	#0x200000,d4	| 0021DA
-	tst.b	(ram_100B51-A5_BASE,a5)	| 0021E0
+	tst.b	(TEXT_STATE-A5_BASE,a5)	| 0021E0
 loc_0021E4:
 	bne.b	loc_0021F4	| 0021E4
 	move.w	#0x320,d4	| 0021E6
 	tst.w	d0	| 0021EA
 	beq.b	loc_002200	| 0021EC
-	move.b	#0x1,(ram_100B51-A5_BASE,a5)	| 0021EE
+	move.b	#0x1,(TEXT_STATE-A5_BASE,a5)	| 0021EE
 loc_0021F4:
 	move.w	#0x0,d4	| 0021F4
 loc_0021F8:
@@ -1691,7 +1691,7 @@ loc_00221C:
 	lsr.w	#0x4,d1	| 00221C
 loc_00221E:
 	moveq	#0x0,d3	| 00221E
-	move.b	(ram_100B50-A5_BASE,a5),d3	| 002220
+	move.b	(TEXT_MODE-A5_BASE,a5),d3	| 002220
 	andi.w	#0xF,d3	| 002224
 	ror.w	#0x4,d3	| 002228
 	addi.w	#0x300,d3	| 00222A
@@ -1746,14 +1746,14 @@ dat_0022C0:
 | Fix_Clear [C] whole fix map ($7000-$77FF) set to tile $320, then Fix_MaskBorders
 Fix_Clear:
 	move.w	#0x320,d1	| 002300
-	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 002304
+	addq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 002304
 	move.w	#0x7000,d2	| 002308
 	move.w	#0x7FF,d0	| 00230C
 	bsr.w	VRAM_Fill	| 002310
 loc_002314:
 	bsr.w	Fix_MaskBorders	| 002314
 loc_002318:
-	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 002318
+	subq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 002318
 	rts	| 00231C
 | Fix_MaskBorders [C] fix rows at $7000 and $701E (top and bottom of every column) set to $5020 through sub_002056
 Fix_MaskBorders:
@@ -1771,7 +1771,7 @@ loc_00232E:
 	rts	| 00233E
 | Sprite_ClearAll [C] VRAM_Fill: SCB1 from $0040 cleared, then SCB2 ($8000) of 380 sprites set to $0FFF (full size); $100194 busy count around it [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Sprite_ClearAll:
-	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 002340
+	addq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 002340
 	move.w	#0x54,d2	| 002344
 	move.w	#0x17B,d0	| 002348
 	move.w	#0x0,d1	| 00234C
@@ -1787,7 +1787,7 @@ loc_00236C:
 	move.w	#0xFFF,d1	| 00236C
 	bsr.w	VRAM_Fill	| 002370
 	move.l	#0x8400C800,(REG_VRAMADDR).l	| 002374
-	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 00237E
+	subq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 00237E
 	rts	| 002382
 sub_002384:
 	andi.w	#0xF,d0	| 002384
@@ -1818,19 +1818,19 @@ Palette_LoadArea:
 	move.w	d0,d1	| 0023DC
 	asr.w	#0x1,d1	| 0023DE
 loc_0023E0:
-	move.w	d1,(ram_1001FA-A5_BASE,a5)	| 0023E0
-	move.w	d1,(ram_1001FC-A5_BASE,a5)	| 0023E4
-	move.w	d1,(ram_1001FE-A5_BASE,a5)	| 0023E8
+	move.w	d1,(FADE_RED-A5_BASE,a5)	| 0023E0
+	move.w	d1,(FADE_GREEN-A5_BASE,a5)	| 0023E4
+	move.w	d1,(FADE_BLUE-A5_BASE,a5)	| 0023E8
 loc_0023EC:
 	ori.b	#0x1,(DISPLAY_FLAGS-A5_BASE,a5)	| 0023EC
-	move.w	(ram_100200-A5_BASE,a5),d1	| 0023F2
+	move.w	(AREA_PALETTE_SET-A5_BASE,a5),d1	| 0023F2
 	bmi.b	loc_002406	| 0023F6
 	lea.l	(dat_050000).l,a0	| 0023F8
 	add.w	d1,d1	| 0023FE
 	add.w	d1,d1	| 002400
 	movea.l	(a0,d1.w),a0	| 002402
 loc_002406:
-	movea.l	(ram_100B52-A5_BASE,a5),a1	| 002406
+	movea.l	(PALETTE_PTR-A5_BASE,a5),a1	| 002406
 loc_00240A:
 	move.w	(a0)+,d1	| 00240A
 	move.w	d1,(a1)+	| 00240C
@@ -1849,7 +1849,7 @@ loc_002414:
 	add.w	d2,d2	| 00242A
 	or.w	d5,d2	| 00242C
 loc_00242E:
-	sub.w	(ram_1001FA-A5_BASE,a5),d2	| 00242E
+	sub.w	(FADE_RED-A5_BASE,a5),d2	| 00242E
 	bpl.b	loc_002438	| 002432
 loc_002434:
 	moveq	#0x0,d2	| 002434
@@ -1874,7 +1874,7 @@ loc_002450:
 	move.w	d7,d5	| 00245A
 	andi.w	#0x1,d5	| 00245C
 	or.w	d5,d3	| 002460
-	sub.w	(ram_1001FE-A5_BASE,a5),d3	| 002462
+	sub.w	(FADE_BLUE-A5_BASE,a5),d3	| 002462
 	bpl.b	loc_00246C	| 002466
 	moveq	#0x0,d3	| 002468
 	bra.b	loc_002488	| 00246A
@@ -1901,7 +1901,7 @@ loc_002498:
 	move.w	d7,d5	| 002498
 	andi.w	#0x1,d5	| 00249A
 	or.w	d5,d4	| 00249E
-	sub.w	(ram_1001FC-A5_BASE,a5),d4	| 0024A0
+	sub.w	(FADE_GREEN-A5_BASE,a5),d4	| 0024A0
 	bpl.b	loc_0024AA	| 0024A4
 	moveq	#0x0,d4	| 0024A6
 	bra.b	loc_0024C6	| 0024A8
@@ -1929,7 +1929,7 @@ loc_0024C6:
 	bra.w	loc_00240A	| 0024D4
 loc_0024D8:
 	subq.w	#0x2,a1	| 0024D8
-	move.l	a1,(ram_100B52-A5_BASE,a5)	| 0024DA
+	move.l	a1,(PALETTE_PTR-A5_BASE,a5)	| 0024DA
 	andi.b	#0xFE,(DISPLAY_FLAGS-A5_BASE,a5)	| 0024DE
 	rts	| 0024E4
 | Obj_ApplyGravity [C] subtracts the gravity +$6A from the vertical speed +$64 and adds the speed to the height +$24 [ran in MAME: coverage or forced runs, checked 2026-12-22]
@@ -1960,7 +1960,7 @@ loc_002518:
 sub_00251E:
 	movem.l	d0-d2/a0-a1,-(a7)	| 00251E
 	moveq	#0x0,d0	| 002522
-	move.b	(ram_10DF72-A5_BASE,a5),d0	| 002524
+	move.b	(SCRIPT_ARG-A5_BASE,a5),d0	| 002524
 	lea.l	(loc_00253A,pc),a0	| 002528
 	move.b	(a0,d0.w),d0	| 00252C
 	bsr.w	Sound_PlayPanned	| 002530
@@ -2023,14 +2023,14 @@ loc_0025B0:
 	bra.b	loc_002586	| 0025B2
 loc_0025B4:
 	rts	| 0025B4
-	movea.l	(ram_100B52-A5_BASE,a5),a1	| 0025B6
+	movea.l	(PALETTE_PTR-A5_BASE,a5),a1	| 0025B6
 	ori.b	#0x1,(DISPLAY_FLAGS-A5_BASE,a5)	| 0025BA
 	move.w	d0,(a1)+	| 0025C0
 loc_0025C2:
 	move.w	(a0)+,(a1)+	| 0025C2
 	bra.b	loc_0025D6	| 0025C4
 sub_0025C6:
-	movea.l	(ram_100B52-A5_BASE,a5),a1	| 0025C6
+	movea.l	(PALETTE_PTR-A5_BASE,a5),a1	| 0025C6
 loc_0025CA:
 	ori.b	#0x1,(DISPLAY_FLAGS-A5_BASE,a5)	| 0025CA
 loc_0025D0:
@@ -2048,7 +2048,7 @@ loc_0025DA:
 	move.l	(a0)+,(a1)+	| 0025E2
 	bra.b	loc_0025D0	| 0025E4
 loc_0025E6:
-	move.l	a1,(ram_100B52-A5_BASE,a5)	| 0025E6
+	move.l	a1,(PALETTE_PTR-A5_BASE,a5)	| 0025E6
 	move.w	#0xFFFF,(a1)	| 0025EA
 loc_0025EE:
 	andi.b	#0xFE,(DISPLAY_FLAGS-A5_BASE,a5)	| 0025EE
@@ -2097,7 +2097,7 @@ Sound_Queue:
 	move.b	(a7),d0	| 002646
 	addq.l	#0x2,a7	| 002648
 	lea.l	(SOUND_QUEUE-A5_BASE,a5),a0	| 00264A
-	move.w	(ram_10D80C-A5_BASE,a5),d1	| 00264E
+	move.w	(SOUND_QUEUE_PUT-A5_BASE,a5),d1	| 00264E
 	tst.w	d0	| 002652
 	beq.b	loc_00266E	| 002654
 	tst.b	(a0,d1.w)	| 002656
@@ -2105,10 +2105,10 @@ loc_00265A:
 	beq.b	loc_00268A	| 00265A
 	move.w	d0,(a0,d1.w)	| 00265C
 loc_002660:
-	addq.w	#0x2,(ram_10D80C-A5_BASE,a5)	| 002660
+	addq.w	#0x2,(SOUND_QUEUE_PUT-A5_BASE,a5)	| 002660
 loc_002664:
-	andi.w	#0x7E,(ram_10D80C-A5_BASE,a5)	| 002664
-	move.w	(ram_10D80C-A5_BASE,a5),d1	| 00266A
+	andi.w	#0x7E,(SOUND_QUEUE_PUT-A5_BASE,a5)	| 002664
+	move.w	(SOUND_QUEUE_PUT-A5_BASE,a5),d1	| 00266A
 loc_00266E:
 	swap	d0	| 00266E
 	tst.w	d0	| 002670
@@ -2116,8 +2116,8 @@ loc_00266E:
 	tst.b	(a0,d1.w)	| 002674
 	beq.b	loc_00268A	| 002678
 	move.w	d0,(a0,d1.w)	| 00267A
-	addq.w	#0x2,(ram_10D80C-A5_BASE,a5)	| 00267E
-	andi.w	#0x7E,(ram_10D80C-A5_BASE,a5)	| 002682
+	addq.w	#0x2,(SOUND_QUEUE_PUT-A5_BASE,a5)	| 00267E
+	andi.w	#0x7E,(SOUND_QUEUE_PUT-A5_BASE,a5)	| 002682
 	moveq	#0x0,d0	| 002688
 loc_00268A:
 	rts	| 00268A
@@ -2212,18 +2212,18 @@ loc_002714:
 loc_002716:
 	clr.b	d0	| 002716
 loc_002718:
-	move.w	d2,(ram_10DF4A-A5_BASE,a5)	| 002718
-	move.w	d0,(ram_10DF4C-A5_BASE,a5)	| 00271C
+	move.w	d2,(PRINT_VRAM-A5_BASE,a5)	| 002718
+	move.w	d0,(PRINT_ATTR-A5_BASE,a5)	| 00271C
 loc_002720:
 	moveq	#0x0,d1	| 002720
 loc_002722:
 	move.b	(a0)+,d1	| 002722
 	cmpi.b	#0xD,d1	| 002724
 	bne.b	loc_002736	| 002728
-	move.w	(ram_10DF4A-A5_BASE,a5),d2	| 00272A
+	move.w	(PRINT_VRAM-A5_BASE,a5),d2	| 00272A
 	addq.w	#0x1,d2	| 00272E
 loc_002730:
-	move.w	(ram_10DF4C-A5_BASE,a5),d0	| 002730
+	move.w	(PRINT_ATTR-A5_BASE,a5),d0	| 002730
 	bra.b	loc_002718	| 002734
 loc_002736:
 	cmpi.b	#0xFE,d1	| 002736
@@ -2372,7 +2372,7 @@ loc_00285E:
 Task_ListInit:
 	lea.l	(TASK_LIST_HEAD-A5_BASE,a5),a0	| 002860
 	move.l	#loc_00285E,(a0)	| 002864
-	move.l	#ram_102F6C,d0	| 00286A
+	move.l	#TASK_BLOCK_PLAYERS,d0	| 00286A
 loc_002870:
 	move.w	d0,0x4(a0)	| 002870
 loc_002874:
@@ -2383,7 +2383,7 @@ loc_002874:
 	move.l	#TASK_LIST_HEAD,d0	| 00288C
 	move.w	d0,0x106(a0)	| 002892
 	move.w	#0xFFFF,0x108(a0)	| 002896
-	move.l	#ram_10306C,d0	| 00289C
+	move.l	#TASK_BLOCKS,d0	| 00289C
 	move.w	#0x7D,d1	| 0028A2
 	lea.l	(TASK_FREE_LIST-A5_BASE,a5),a0	| 0028A6
 loc_0028AA:
@@ -2817,13 +2817,13 @@ Obj_UpdateScreenPos:
 	move.w	0x54(a6),d0	| 002D02
 	sub.w	0x24(a6),d0	| 002D06
 	sub.w	(CAMERA_Y-A5_BASE,a5),d0	| 002D0A
-	add.w	(ram_100AA8-A5_BASE,a5),d0	| 002D0E
+	add.w	(CAMERA_ORIGIN_Y-A5_BASE,a5),d0	| 002D0E
 	addi.w	#0x10,d0	| 002D12
 	move.w	d0,0x16(a6)	| 002D16
 loc_002D1A:
 	move.w	0x50(a6),d0	| 002D1A
 	sub.w	(CAMERA_X-A5_BASE,a5),d0	| 002D1E
-	add.w	(ram_100AA4-A5_BASE,a5),d0	| 002D22
+	add.w	(CAMERA_ORIGIN_X-A5_BASE,a5),d0	| 002D22
 	move.w	d0,0x14(a6)	| 002D26
 	rts	| 002D2A
 | Obj_ScreenPosOnLayer0 [C] screen position (+$14/+$16) relative to the background layer block BG_LAYER_0
@@ -2831,30 +2831,30 @@ Obj_ScreenPosOnLayer0:
 	move.w	0x54(a6),d0	| 002D2C
 	sub.w	0x24(a6),d0	| 002D30
 loc_002D34:
-	sub.w	(ram_10AEC0-A5_BASE,a5),d0	| 002D34
-	sub.w	(ram_10AE86-A5_BASE,a5),d0	| 002D38
+	sub.w	(BG0_Y-A5_BASE,a5),d0	| 002D34
+	sub.w	(BG0_OFS_Y-A5_BASE,a5),d0	| 002D38
 	addi.w	#0x10,d0	| 002D3C
 	move.w	d0,0x16(a6)	| 002D40
 	move.w	0x50(a6),d0	| 002D44
-	sub.w	(ram_10AEBC-A5_BASE,a5),d0	| 002D48
+	sub.w	(BG0_X-A5_BASE,a5),d0	| 002D48
 loc_002D4C:
-	sub.w	(ram_10AE84-A5_BASE,a5),d0	| 002D4C
+	sub.w	(BG0_OFS_X-A5_BASE,a5),d0	| 002D4C
 	move.w	d0,0x14(a6)	| 002D50
 	rts	| 002D54
 | Obj_ScreenPosOnLayer1 [C] screen position (+$14/+$16) relative to BG_LAYER_1
 Obj_ScreenPosOnLayer1:
 	move.w	0x54(a6),d0	| 002D56
 	sub.w	0x24(a6),d0	| 002D5A
-	sub.w	(ram_10AFC0-A5_BASE,a5),d0	| 002D5E
+	sub.w	(BG1_Y-A5_BASE,a5),d0	| 002D5E
 loc_002D62:
-	sub.w	(ram_10AF86-A5_BASE,a5),d0	| 002D62
+	sub.w	(BG1_OFS_Y-A5_BASE,a5),d0	| 002D62
 	addi.w	#0x10,d0	| 002D66
 	move.w	d0,0x16(a6)	| 002D6A
 	move.w	0x50(a6),d0	| 002D6E
 loc_002D72:
-	sub.w	(ram_10AFBC-A5_BASE,a5),d0	| 002D72
+	sub.w	(BG1_X-A5_BASE,a5),d0	| 002D72
 loc_002D76:
-	sub.w	(ram_10AF84-A5_BASE,a5),d0	| 002D76
+	sub.w	(BG1_OFS_X-A5_BASE,a5),d0	| 002D76
 loc_002D7A:
 	move.w	d0,0x14(a6)	| 002D7A
 	rts	| 002D7E
@@ -3069,17 +3069,17 @@ loc_002F5A:
 	move.l	d0,(a0)+	| 002F66
 	move.l	d0,(a0)+	| 002F68
 	dbra	d1,loc_002F5A	| 002F6A
-	move.l	#ram_10B66C,(ram_10DF62-A5_BASE,a5)	| 002F6E
-	move.l	#loc_00FFFE,(ram_10DF5E-A5_BASE,a5)	| 002F76
+	move.l	#DRAW_BUFFER,(DRAW_PUT-A5_BASE,a5)	| 002F6E
+	move.l	#loc_00FFFE,(DRAW_LIST_END-A5_BASE,a5)	| 002F76
 	clr.w	(DRAW_COUNT-A5_BASE,a5)	| 002F7E
 	rts	| 002F82
 | DrawList_Run [C] for each queued object: its shadow (every other frame, when in the air and +$1E bit 1) then its draw routine +$38
 DrawList_Run:
-	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 002F84
+	addq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 002F84
 	tst.w	(DRAW_COUNT-A5_BASE,a5)	| 002F88
 	beq.w	loc_00301A	| 002F8C
 	lea.l	(DRAW_LIST-A5_BASE,a5),a4	| 002F90
-	adda.l	(ram_10DF5E-A5_BASE,a5),a4	| 002F94
+	adda.l	(DRAW_LIST_END-A5_BASE,a5),a4	| 002F94
 loc_002F98:
 	moveq	#0x0,d0	| 002F98
 	move.w	(a4)+,d0	| 002F9A
@@ -3090,10 +3090,10 @@ loc_002F9C:
 	adda.l	d0,a6	| 002FAA
 	move.l	a4,-(a7)	| 002FAC
 	clr.b	(a6)	| 002FAE
-	move.b	(ram_100B3E-A5_BASE,a5),d0	| 002FB0
+	move.b	(AMBIENCE_FLAGS-A5_BASE,a5),d0	| 002FB0
 	move.w	d0,ccr	| 002FB4
 	bcs.b	loc_00300A	| 002FB6
-	cmpi.b	#0x2,(ram_10DF73-A5_BASE,a5)	| 002FB8
+	cmpi.b	#0x2,(PLAYER_MODE-A5_BASE,a5)	| 002FB8
 	beq.b	loc_00300A	| 002FBE
 	tst.w	0x24(a6)	| 002FC0
 	ble.b	loc_00300A	| 002FC4
@@ -3101,7 +3101,7 @@ loc_002F9C:
 	beq.b	loc_00300A	| 002FCC
 	move.w	a6,-(a7)	| 002FCE
 	move.b	(a7)+,d0	| 002FD0
-	add.w	(ram_100198-A5_BASE,a5),d0	| 002FD2
+	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 002FD2
 	andi.w	#0x1,d0	| 002FD6
 	beq.b	loc_00300A	| 002FDA
 	movea.l	a6,a1	| 002FDC
@@ -3125,10 +3125,10 @@ loc_00300A:
 	subq.w	#0x1,(DRAW_COUNT-A5_BASE,a5)	| 003012
 	bne.w	loc_002F98	| 003016
 loc_00301A:
-	move.l	#ram_10B66C,(ram_10DF62-A5_BASE,a5)	| 00301A
-	move.l	#loc_00FFFE,(ram_10DF5E-A5_BASE,a5)	| 003022
-	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 00302A
-	clr.w	(ram_10DF5C-A5_BASE,a5)	| 00302E
+	move.l	#DRAW_BUFFER,(DRAW_PUT-A5_BASE,a5)	| 00301A
+	move.l	#loc_00FFFE,(DRAW_LIST_END-A5_BASE,a5)	| 003022
+	subq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 00302A
+	clr.w	(DRAW_GHOSTS-A5_BASE,a5)	| 00302E
 	rts	| 003032
 | DrawList_Add [C] inserts the object into DRAW_LIST, ordered by its depth key +$0A
 DrawList_Add:
@@ -3143,14 +3143,14 @@ DrawList_AddGhost:
 	move.b	0x20(a6),d3	| 003048
 	move.l	0x22(a6),d4	| 00304C
 	move.w	0xA(a6),d5	| 003050
-	movea.l	(ram_10DF62-A5_BASE,a5),a3	| 003054
-	cmpa.l	#ram_10D62C,a3	| 003058
+	movea.l	(DRAW_PUT-A5_BASE,a5),a3	| 003054
+	cmpa.l	#DRAW_BUFFER_END,a3	| 003058
 	ble.b	loc_003064	| 00305E
 	moveq	#-0x1,d6	| 003060
 	rts	| 003062
 loc_003064:
 	move.b	#0xFF,(a3)	| 003064
-	addi.w	#0x40,(ram_10DF64-A5_BASE,a5)	| 003068
+	addi.w	#0x40,(GHOST_STEP-A5_BASE,a5)	| 003068
 	move.l	d0,0x10(a3)	| 00306E
 	move.l	d1,0x14(a3)	| 003072
 	move.b	d2,0x1E(a3)	| 003076
@@ -3174,9 +3174,9 @@ loc_00309C:
 	move.w	0xA(a1),d3	| 0030AC
 	cmp.w	d3,d5	| 0030B0
 	bhi.b	loc_0030C6	| 0030B2
-	cmp.w	(ram_10DF60-A5_BASE,a5),d0	| 0030B4
+	cmp.w	(GHOST_DEPTH-A5_BASE,a5),d0	| 0030B4
 	bhi.b	loc_0030BE	| 0030B8
-	move.w	d0,(ram_10DF60-A5_BASE,a5)	| 0030BA
+	move.w	d0,(GHOST_DEPTH-A5_BASE,a5)	| 0030BA
 loc_0030BE:
 	move.w	d1,(a0,d0.w)	| 0030BE
 	move.w	d2,d1	| 0030C2
@@ -3185,13 +3185,13 @@ loc_0030C6:
 	addq.w	#0x2,d0	| 0030C6
 	bra.b	loc_00309C	| 0030C8
 loc_0030CA:
-	cmp.w	(ram_10DF60-A5_BASE,a5),d0	| 0030CA
+	cmp.w	(GHOST_DEPTH-A5_BASE,a5),d0	| 0030CA
 	bhi.b	loc_0030D4	| 0030CE
-	move.w	d0,(ram_10DF60-A5_BASE,a5)	| 0030D0
+	move.w	d0,(GHOST_DEPTH-A5_BASE,a5)	| 0030D0
 loc_0030D4:
 	move.w	d1,(a0,d0.w)	| 0030D4
 	addq.w	#0x1,(DRAW_COUNT-A5_BASE,a5)	| 0030D8
-	addq.w	#0x1,(ram_10DF5C-A5_BASE,a5)	| 0030DC
+	addq.w	#0x1,(DRAW_GHOSTS-A5_BASE,a5)	| 0030DC
 	clr.w	d6	| 0030E0
 	rts	| 0030E2
 | Obj_Draw [C] the default draw routine (+$38) of objects
@@ -3256,23 +3256,23 @@ Sprite_BuildPiece:
 	andi.w	#0xE0,d0	| 0031A0
 loc_0031A4:
 	rol.b	#0x2,d0	| 0031A4
-	move.w	(ram_100198-A5_BASE,a5),(0x9F00000).l	| 0031A6
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),(0x9F00000).l	| 0031A6
 	move.b	d0,0x23(a6)	| 0031AE
 	move.l	a0,d0	| 0031B2
 	andi.l	#0x1FFFFF,d0	| 0031B4
 loc_0031BA:
 	movea.l	d0,a0	| 0031BA
-	move.w	(a0)+,(ram_10DF52-A5_BASE,a5)	| 0031BC
+	move.w	(a0)+,(SPR_SHRINK-A5_BASE,a5)	| 0031BC
 	move.w	(a0)+,0x18(a6)	| 0031C0
 	move.w	(a0)+,0x1A(a6)	| 0031C4
-	clr.b	(ram_10DF6D-A5_BASE,a5)	| 0031C8
+	clr.b	(SPR_FLIP_B-A5_BASE,a5)	| 0031C8
 loc_0031CC:
 	move.w	(a0)+,d6	| 0031CC
 	bpl.b	loc_0031DA	| 0031CE
 	andi.w	#0x7FFF,d6	| 0031D0
-	move.b	#0x1,(ram_10DF6D-A5_BASE,a5)	| 0031D4
+	move.b	#0x1,(SPR_FLIP_B-A5_BASE,a5)	| 0031D4
 loc_0031DA:
-	move.w	(ram_10DF52-A5_BASE,a5),d0	| 0031DA
+	move.w	(SPR_SHRINK-A5_BASE,a5),d0	| 0031DA
 	add.w	d0,d0	| 0031DE
 loc_0031E0:
 	add.w	d0,d0	| 0031E0
@@ -3284,25 +3284,25 @@ loc_0031EC:
 loc_0031F0:
 	movea.l	(a4,d6.w),a4	| 0031F0
 loc_0031F4:
-	move.w	(a4)+,(ram_10DF4E-A5_BASE,a5)	| 0031F4
+	move.w	(a4)+,(SPR_X-A5_BASE,a5)	| 0031F4
 	move.w	(a4)+,d0	| 0031F8
-	move.w	d0,(ram_10DF50-A5_BASE,a5)	| 0031FA
+	move.w	d0,(SPR_Y-A5_BASE,a5)	| 0031FA
 	swap	d0	| 0031FE
 loc_003200:
-	tst.b	(ram_10DF6D-A5_BASE,a5)	| 003200
+	tst.b	(SPR_FLIP_B-A5_BASE,a5)	| 003200
 	beq.b	loc_003224	| 003204
 	exg	d1,a0	| 003206
 loc_003208:
 	lea.l	(dat_004370,pc),a0	| 003208
 loc_00320C:
 	nop	| 00320C
-	move.w	(ram_10DF52-A5_BASE,a5),d0	| 00320E
+	move.w	(SPR_SHRINK-A5_BASE,a5),d0	| 00320E
 	add.w	d0,d0	| 003212
 	adda.w	d0,a0	| 003214
 loc_003216:
 	move.w	(a0),d0	| 003216
 loc_003218:
-	sub.w	(ram_10DF4E-A5_BASE,a5),d0	| 003218
+	sub.w	(SPR_X-A5_BASE,a5),d0	| 003218
 	lsl.w	#0x4,d0	| 00321C
 	sub.w	(a4)+,d0	| 00321E
 loc_003220:
@@ -3320,11 +3320,11 @@ loc_003232:
 	move.w	d0,d1	| 003232
 	add.w	d1,d1	| 003234
 	add.w	d1,d1	| 003236
-	move.w	d1,(ram_10DF54-A5_BASE,a5)	| 003238
+	move.w	d1,(SPR_STEP-A5_BASE,a5)	| 003238
 	add.w	d1,d1	| 00323C
 	add.w	d1,d1	| 00323E
 loc_003240:
-	move.w	d1,(ram_10DF56-A5_BASE,a5)	| 003240
+	move.w	d1,(SPR_WIDTH-A5_BASE,a5)	| 003240
 loc_003244:
 	move.w	0x12(a6),d2	| 003244
 	mulu.w	d0,d2	| 003248
@@ -3345,38 +3345,38 @@ loc_00326A:
 	andi.w	#0x1F0,d1	| 00326E
 	lsr.w	#0x4,d1	| 003272
 	move.w	d1,(0xA9F00000).l	| 003274
-	move.b	d1,(ram_10DF52-A5_BASE,a5)	| 00327A
+	move.b	d1,(SPR_SHRINK-A5_BASE,a5)	| 00327A
 loc_00327E:
-	move.b	d0,(ram_10DF53-A5_BASE,a5)	| 00327E
-	lea.l	(ram_100898-A5_BASE,a5),a2	| 003282
-	move.w	(ram_100288-A5_BASE,a5),d0	| 003286
+	move.b	d0,(SPR_SHRINK_V-A5_BASE,a5)	| 00327E
+	lea.l	(SPRITE_TABLE_A-A5_BASE,a5),a2	| 003282
+	move.w	(FIX_SCROLL_C-A5_BASE,a5),d0	| 003286
 loc_00328A:
 	move.w	d0,d6	| 00328A
 loc_00328C:
 	swap	d6	| 00328C
 loc_00328E:
-	move.w	(ram_10028C-A5_BASE,a5),d6	| 00328E
-	move.w	(ram_100286-A5_BASE,a5),d7	| 003292
+	move.w	(SPRITE_COLUMN-A5_BASE,a5),d6	| 00328E
+	move.w	(FIX_SCROLL_B-A5_BASE,a5),d7	| 003292
 	move.b	0x1E(a6),d1	| 003296
 	move.w	d1,ccr	| 00329A
 	bcc.b	loc_0032B2	| 00329C
-	lea.l	(ram_100998-A5_BASE,a5),a2	| 00329E
-	move.w	(ram_100292-A5_BASE,a5),d0	| 0032A2
+	lea.l	(SPRITE_TABLE_B-A5_BASE,a5),a2	| 00329E
+	move.w	(FIX_SCROLL_F-A5_BASE,a5),d0	| 0032A2
 	move.w	d0,d6	| 0032A6
 	swap	d6	| 0032A8
-	move.w	(ram_100296-A5_BASE,a5),d6	| 0032AA
-	move.w	(ram_100290-A5_BASE,a5),d7	| 0032AE
+	move.w	(SPRITE_COLUMN_B-A5_BASE,a5),d6	| 0032AA
+	move.w	(FIX_SCROLL_E-A5_BASE,a5),d7	| 0032AE
 loc_0032B2:
 	move.w	d7,d1	| 0032B2
 	swap	d7	| 0032B4
 	move.w	d1,d7	| 0032B6
 loc_0032B8:
 	lsr.w	#0x6,d7	| 0032B8
-	sub.w	(ram_10DF4E-A5_BASE,a5),d0	| 0032BA
+	sub.w	(SPR_X-A5_BASE,a5),d0	| 0032BA
 	bmi.w	loc_0036BA	| 0032BE
 	cmp.w	d0,d6	| 0032C2
 	bhi.w	loc_0036BA	| 0032C4
-	move.w	(ram_10DF56-A5_BASE,a5),d0	| 0032C8
+	move.w	(SPR_WIDTH-A5_BASE,a5),d0	| 0032C8
 	neg.w	d0	| 0032CC
 	add.w	0x16(a6),d0	| 0032CE
 	cmpi.w	#0xFEE0,d0	| 0032D2
@@ -3389,12 +3389,12 @@ loc_0032E6:
 	move.b	0x23(a6),d1	| 0032E6
 	eor.b	d2,d1	| 0032EA
 loc_0032EC:
-	move.b	d1,(ram_10DF6C-A5_BASE,a5)	| 0032EC
+	move.b	d1,(SPR_FLIP-A5_BASE,a5)	| 0032EC
 	andi.w	#0x1,d1	| 0032F0
 loc_0032F4:
 	beq.b	loc_003304	| 0032F4
 loc_0032F6:
-	move.w	(ram_10DF4E-A5_BASE,a5),d1	| 0032F6
+	move.w	(SPR_X-A5_BASE,a5),d1	| 0032F6
 	lsl.w	#0x4,d1	| 0032FA
 	neg.w	d1	| 0032FC
 	sub.w	0x18(a6),d1	| 0032FE
@@ -3445,11 +3445,11 @@ loc_003358:
 	addi.w	#0x8400,d5	| 00335A
 	swap	d5	| 00335E
 	move.l	d5,-0x2(a3)	| 003360
-	move.b	(ram_10DF6C-A5_BASE,a5),d2	| 003364
+	move.b	(SPR_FLIP-A5_BASE,a5),d2	| 003364
 loc_003368:
 	andi.w	#0x2,d2	| 003368
 	beq.b	loc_003378	| 00336C
-	move.w	(ram_10DF56-A5_BASE,a5),d1	| 00336E
+	move.w	(SPR_WIDTH-A5_BASE,a5),d1	| 00336E
 	sub.w	0x1A(a6),d1	| 003372
 loc_003376:
 	bra.b	loc_00337E	| 003376
@@ -3484,14 +3484,14 @@ loc_0033A8:
 	sub.w	0x16(a6),d1	| 0033AA
 	sub.w	d0,d1	| 0033AE
 	lsl.w	#0x7,d1	| 0033B0
-	move.b	(ram_10DF52-A5_BASE,a5),d2	| 0033B2
+	move.b	(SPR_SHRINK-A5_BASE,a5),d2	| 0033B2
 	move.w	d6,d5	| 0033B6
 loc_0033B8:
 	add.w	d5,d5	| 0033B8
 	adda.w	d5,a2	| 0033BA
 	or.b	d2,d1	| 0033BC
 	move.w	d1,(a2)+	| 0033BE
-	move.w	(ram_10DF4E-A5_BASE,a5),d0	| 0033C0
+	move.w	(SPR_X-A5_BASE,a5),d0	| 0033C0
 loc_0033C4:
 	subq.w	#0x2,d0	| 0033C4
 	bmi.b	loc_0033D0	| 0033C6
@@ -3502,32 +3502,32 @@ loc_0033D0:
 	rts	| 0033D0
 sub_0033D2:
 	lea.l	(dat_003EF8,pc),a1	| 0033D2
-	move.w	(ram_10DF50-A5_BASE,a5),d0	| 0033D6
+	move.w	(SPR_Y-A5_BASE,a5),d0	| 0033D6
 	subq.w	#0x1,d0	| 0033DA
 	add.w	d0,d0	| 0033DC
 loc_0033DE:
 	add.w	d0,d0	| 0033DE
 	movea.l	(a1,d0.w),a1	| 0033E0
-	move.b	(ram_10DF6C-A5_BASE,a5),d3	| 0033E4
-	eor.b	d3,(ram_10DF6D-A5_BASE,a5)	| 0033E8
-	move.b	(ram_10DF6D-A5_BASE,a5),d3	| 0033EC
+	move.b	(SPR_FLIP-A5_BASE,a5),d3	| 0033E4
+	eor.b	d3,(SPR_FLIP_B-A5_BASE,a5)	| 0033E8
+	move.b	(SPR_FLIP_B-A5_BASE,a5),d3	| 0033EC
 loc_0033F0:
 	swap	d7	| 0033F0
 	move.w	d6,d5	| 0033F2
 	lsl.w	#0x6,d5	| 0033F4
 	add.w	d7,d5	| 0033F6
-	move.w	d5,(ram_10DF58-A5_BASE,a5)	| 0033F8
+	move.w	d5,(SPR_INDEX-A5_BASE,a5)	| 0033F8
 	move.w	d3,ccr	| 0033FC
 	bcc.b	loc_003410	| 0033FE
-	move.w	(ram_10DF4E-A5_BASE,a5),d4	| 003400
+	move.w	(SPR_X-A5_BASE,a5),d4	| 003400
 	subq.w	#0x1,d4	| 003404
-	move.w	(ram_10DF54-A5_BASE,a5),d2	| 003406
+	move.w	(SPR_STEP-A5_BASE,a5),d2	| 003406
 	mulu.w	d2,d4	| 00340A
-	move.w	d4,(ram_10DF6A-A5_BASE,a5)	| 00340C
+	move.w	d4,(SPR_LEFT-A5_BASE,a5)	| 00340C
 loc_003410:
-	tst.b	(ram_10D855-A5_BASE,a5)	| 003410
+	tst.b	(LSPC_FLAG-A5_BASE,a5)	| 003410
 	beq.w	loc_003530	| 003414
-	move.w	(ram_10DF4E-A5_BASE,a5),d0	| 003418
+	move.w	(SPR_X-A5_BASE,a5),d0	| 003418
 	subq.w	#0x1,d0	| 00341C
 	lea.l	(dat_003520,pc),a2	| 00341E
 	tst.b	0x20(a6)	| 003422
@@ -3538,24 +3538,24 @@ loc_00342A:
 	bvs.b	loc_003430	| 00342C
 	addq.w	#0x4,a2	| 00342E
 loc_003430:
-	move.l	(a2),(ram_10DF66-A5_BASE,a5)	| 003430
+	move.l	(a2),(SPR_TABLE_PTR-A5_BASE,a5)	| 003430
 loc_003434:
-	move.w	(ram_10DF50-A5_BASE,a5),d1	| 003434
+	move.w	(SPR_Y-A5_BASE,a5),d1	| 003434
 	subq.w	#0x1,d1	| 003438
-	move.w	(ram_10DF58-A5_BASE,a5),d5	| 00343A
-	addi.w	#0x40,(ram_10DF58-A5_BASE,a5)	| 00343E
+	move.w	(SPR_INDEX-A5_BASE,a5),d5	| 00343A
+	addi.w	#0x40,(SPR_INDEX-A5_BASE,a5)	| 00343E
 	swap	d5	| 003444
 	move.l	a4,-(a7)	| 003446
 loc_003448:
 	move.w	d3,ccr	| 003448
 	bcc.b	loc_003458	| 00344A
-	adda.w	(ram_10DF6A-A5_BASE,a5),a4	| 00344C
-	move.w	(ram_10DF54-A5_BASE,a5),d4	| 003450
-	sub.w	d4,(ram_10DF6A-A5_BASE,a5)	| 003454
+	adda.w	(SPR_LEFT-A5_BASE,a5),a4	| 00344C
+	move.w	(SPR_STEP-A5_BASE,a5),d4	| 003450
+	sub.w	d4,(SPR_LEFT-A5_BASE,a5)	| 003454
 loc_003458:
 	moveq	#0x0,d2	| 003458
 	move.l	#0x10000,d4	| 00345A
-	movea.l	(ram_10DF66-A5_BASE,a5),a2	| 003460
+	movea.l	(SPR_TABLE_PTR-A5_BASE,a5),a2	| 003460
 loc_003464:
 	jmp	(a2)	| 003464
 loc_003466:
@@ -3616,14 +3616,14 @@ loc_0034E2:
 	movea.l	(a7)+,a4	| 0034E2
 	move.w	d3,ccr	| 0034E4
 	bcs.b	loc_0034EC	| 0034E6
-	adda.w	(ram_10DF54-A5_BASE,a5),a4	| 0034E8
+	adda.w	(SPR_STEP-A5_BASE,a5),a4	| 0034E8
 loc_0034EC:
 	move.w	0x12(a6),d1	| 0034EC
 	beq.b	loc_00350E	| 0034F0
 	addq.b	#0x1,d1	| 0034F2
 	beq.b	loc_00350E	| 0034F4
 	moveq	#0x0,d1	| 0034F6
-	move.b	(ram_10DF53-A5_BASE,a5),d1	| 0034F8
+	move.b	(SPR_SHRINK_V-A5_BASE,a5),d1	| 0034F8
 	clr.w	d5	| 0034FC
 loc_0034FE:
 	move.l	d5,-0x2(a3)	| 0034FE
@@ -3646,9 +3646,9 @@ dat_003520:
 	dc.l	loc_0034AC
 	dc.l	loc_0034CC
 loc_003530:
-	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 003530
+	addq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 003530
 	move.w	#0x1,0x2(a3)	| 003534
-	move.w	(ram_10DF4E-A5_BASE,a5),d0	| 00353A
+	move.w	(SPR_X-A5_BASE,a5),d0	| 00353A
 	subq.w	#0x1,d0	| 00353E
 loc_003540:
 	lea.l	(dat_00361C,pc),a2	| 003540
@@ -3660,24 +3660,24 @@ loc_00354C:
 	bvs.b	loc_003552	| 00354E
 	addq.w	#0x4,a2	| 003550
 loc_003552:
-	move.l	(a2),(ram_10DF66-A5_BASE,a5)	| 003552
+	move.l	(a2),(SPR_TABLE_PTR-A5_BASE,a5)	| 003552
 loc_003556:
-	move.w	(ram_10DF50-A5_BASE,a5),d1	| 003556
+	move.w	(SPR_Y-A5_BASE,a5),d1	| 003556
 	subq.w	#0x1,d1	| 00355A
-	move.w	(ram_10DF58-A5_BASE,a5),-0x2(a3)	| 00355C
-	addi.w	#0x40,(ram_10DF58-A5_BASE,a5)	| 003562
+	move.w	(SPR_INDEX-A5_BASE,a5),-0x2(a3)	| 00355C
+	addi.w	#0x40,(SPR_INDEX-A5_BASE,a5)	| 003562
 loc_003568:
 	move.l	a4,-(a7)	| 003568
 	move.w	d3,ccr	| 00356A
 	bcc.b	loc_00357A	| 00356C
-	adda.w	(ram_10DF6A-A5_BASE,a5),a4	| 00356E
+	adda.w	(SPR_LEFT-A5_BASE,a5),a4	| 00356E
 loc_003572:
-	move.w	(ram_10DF54-A5_BASE,a5),d4	| 003572
-	sub.w	d4,(ram_10DF6A-A5_BASE,a5)	| 003576
+	move.w	(SPR_STEP-A5_BASE,a5),d4	| 003572
+	sub.w	d4,(SPR_LEFT-A5_BASE,a5)	| 003576
 loc_00357A:
 	moveq	#0x0,d2	| 00357A
 	move.w	0x20(a6),d5	| 00357C
-	movea.l	(ram_10DF66-A5_BASE,a5),a2	| 003580
+	movea.l	(SPR_TABLE_PTR-A5_BASE,a5),a2	| 003580
 	jmp	(a2)	| 003584
 loc_003586:
 	move.b	(a1,d1.w),d2	| 003586
@@ -3730,12 +3730,12 @@ loc_0035DE:
 	movea.l	(a7)+,a4	| 0035DE
 	move.w	d3,ccr	| 0035E0
 	bcs.b	loc_0035E8	| 0035E2
-	adda.w	(ram_10DF54-A5_BASE,a5),a4	| 0035E4
+	adda.w	(SPR_STEP-A5_BASE,a5),a4	| 0035E4
 loc_0035E8:
 	tst.w	0x12(a6)	| 0035E8
 	beq.b	loc_003600	| 0035EC
 	moveq	#0x0,d2	| 0035EE
-	move.b	(ram_10DF53-A5_BASE,a5),d2	| 0035F0
+	move.b	(SPR_SHRINK_V-A5_BASE,a5),d2	| 0035F0
 loc_0035F4:
 	move.w	#0x0,(a3)	| 0035F4
 	move.w	#0x0,(a3)	| 0035F8
@@ -3746,11 +3746,11 @@ loc_003600:
 	swap	d2	| 003604
 	cmp.w	d2,d6	| 003606
 	bls.b	loc_003612	| 003608
-	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 00360A
+	subq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 00360A
 	bra.w	loc_0036BA	| 00360E
 loc_003612:
 	dbra	d0,loc_003556	| 003612
-	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 003616
+	subq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 003616
 	rts	| 00361A
 dat_00361C:
 	dc.l	loc_003586
@@ -3758,17 +3758,17 @@ dat_00361C:
 	dc.l	loc_0035B8
 	dc.l	loc_0035D0
 loc_00362C:
-	move.w	(ram_10DF4E-A5_BASE,a5),d0	| 00362C
+	move.w	(SPR_X-A5_BASE,a5),d0	| 00362C
 	subq.w	#0x1,d0	| 003630
 	move.l	#0x10000,d4	| 003632
 	btst.b	#0x0,0x1E(a6)	| 003638
 	bne.b	loc_00364A	| 00363E
-	move.w	(ram_10028C-A5_BASE,a5),d1	| 003640
-	move.w	d6,(ram_10028C-A5_BASE,a5)	| 003644
+	move.w	(SPRITE_COLUMN-A5_BASE,a5),d1	| 003640
+	move.w	d6,(SPRITE_COLUMN-A5_BASE,a5)	| 003644
 	bra.b	loc_003652	| 003648
 loc_00364A:
-	move.w	(ram_100296-A5_BASE,a5),d1	| 00364A
-	move.w	d6,(ram_100296-A5_BASE,a5)	| 00364E
+	move.w	(SPRITE_COLUMN_B-A5_BASE,a5),d1	| 00364A
+	move.w	d6,(SPRITE_COLUMN_B-A5_BASE,a5)	| 00364E
 loc_003652:
 	lea.l	(dat_003F58,pc),a1	| 003652
 	swap	d7	| 003656
@@ -3822,18 +3822,18 @@ loc_0036BA:
 	andi.b	#0x7F,0x1E(a6)	| 0036BA
 	rts	| 0036C0
 sub_0036C2:
-	move.w	(ram_10DF4E-A5_BASE,a5),d0	| 0036C2
+	move.w	(SPR_X-A5_BASE,a5),d0	| 0036C2
 	subq.w	#0x1,d0	| 0036C6
 loc_0036C8:
 	move.l	#0x10000,d4	| 0036C8
 	btst.b	#0x0,0x1E(a6)	| 0036CE
 	bne.b	loc_0036E0	| 0036D4
-	move.w	(ram_10028C-A5_BASE,a5),d1	| 0036D6
-	move.w	d6,(ram_10028C-A5_BASE,a5)	| 0036DA
+	move.w	(SPRITE_COLUMN-A5_BASE,a5),d1	| 0036D6
+	move.w	d6,(SPRITE_COLUMN-A5_BASE,a5)	| 0036DA
 	bra.b	loc_0036E8	| 0036DE
 loc_0036E0:
-	move.w	(ram_100296-A5_BASE,a5),d1	| 0036E0
-	move.w	d6,(ram_100296-A5_BASE,a5)	| 0036E4
+	move.w	(SPRITE_COLUMN_B-A5_BASE,a5),d1	| 0036E0
+	move.w	d6,(SPRITE_COLUMN_B-A5_BASE,a5)	| 0036E4
 loc_0036E8:
 	lea.l	0x41(a6),a1	| 0036E8
 	swap	d7	| 0036EC
@@ -3878,31 +3878,31 @@ loc_00370E:
 	dc.b	0x5F,0x50,0x53,0x40,0xD0,0x40,0xD0,0x40,0x26,0x73,0x00,0x00,0x30,0x2D,0x5F,0x4E
 loc_003800:
 	subq.w	#0x1,d0	| 003800
-	move.b	(ram_10DF6C-A5_BASE,a5),d3	| 003802
+	move.b	(SPR_FLIP-A5_BASE,a5),d3	| 003802
 	swap	d7	| 003806
 	move.w	d6,d5	| 003808
 	lsl.w	#0x6,d5	| 00380A
 	add.w	d7,d5	| 00380C
-	move.w	d5,(ram_10DF58-A5_BASE,a5)	| 00380E
+	move.w	d5,(SPR_INDEX-A5_BASE,a5)	| 00380E
 	move.w	d3,ccr	| 003812
 	bcc.b	loc_003822	| 003814
 	move.w	d0,d4	| 003816
-	move.w	(ram_10DF54-A5_BASE,a5),d2	| 003818
+	move.w	(SPR_STEP-A5_BASE,a5),d2	| 003818
 	mulu.w	d2,d4	| 00381C
-	move.w	d4,(ram_10DF6A-A5_BASE,a5)	| 00381E
+	move.w	d4,(SPR_LEFT-A5_BASE,a5)	| 00381E
 loc_003822:
-	move.w	(ram_10DF50-A5_BASE,a5),d1	| 003822
+	move.w	(SPR_Y-A5_BASE,a5),d1	| 003822
 	subq.w	#0x1,d1	| 003826
-	move.w	(ram_10DF58-A5_BASE,a5),d5	| 003828
-	addi.w	#0x40,(ram_10DF58-A5_BASE,a5)	| 00382C
+	move.w	(SPR_INDEX-A5_BASE,a5),d5	| 003828
+	addi.w	#0x40,(SPR_INDEX-A5_BASE,a5)	| 00382C
 	swap	d5	| 003832
 	move.l	a4,-(a7)	| 003834
 	move.w	d3,ccr	| 003836
 	bcc.b	loc_003846	| 003838
-	adda.w	(ram_10DF6A-A5_BASE,a5),a4	| 00383A
+	adda.w	(SPR_LEFT-A5_BASE,a5),a4	| 00383A
 loc_00383E:
-	move.w	(ram_10DF54-A5_BASE,a5),d4	| 00383E
-	sub.w	d4,(ram_10DF6A-A5_BASE,a5)	| 003842
+	move.w	(SPR_STEP-A5_BASE,a5),d4	| 00383E
+	sub.w	d4,(SPR_LEFT-A5_BASE,a5)	| 003842
 loc_003846:
 	moveq	#0x0,d2	| 003846
 	move.l	#0x10000,d4	| 003848
@@ -3965,7 +3965,7 @@ loc_0038E8:
 	movea.l	(a7)+,a4	| 0038E8
 	move.w	d3,ccr	| 0038EA
 	bcs.b	loc_0038F2	| 0038EC
-	adda.w	(ram_10DF54-A5_BASE,a5),a4	| 0038EE
+	adda.w	(SPR_STEP-A5_BASE,a5),a4	| 0038EE
 loc_0038F2:
 	addq.w	#0x1,d6	| 0038F2
 	move.l	d6,d1	| 0038F4
@@ -4030,16 +4030,16 @@ sub_003B20:
 loc_003B34:
 	andi.l	#0x1FFFFF,d0	| 003B34
 	movea.l	d0,a0	| 003B3A
-	move.w	(a0)+,(ram_10DF52-A5_BASE,a5)	| 003B3C
+	move.w	(a0)+,(SPR_SHRINK-A5_BASE,a5)	| 003B3C
 	move.w	(a0)+,0x18(a6)	| 003B40
 	move.w	(a0)+,0x1A(a6)	| 003B44
-	clr.b	(ram_10DF6D-A5_BASE,a5)	| 003B48
+	clr.b	(SPR_FLIP_B-A5_BASE,a5)	| 003B48
 	move.w	(a0)+,d6	| 003B4C
 	bpl.b	loc_003B5A	| 003B4E
 	andi.w	#0x7FFF,d6	| 003B50
-	move.b	#0x1,(ram_10DF6D-A5_BASE,a5)	| 003B54
+	move.b	#0x1,(SPR_FLIP_B-A5_BASE,a5)	| 003B54
 loc_003B5A:
-	move.w	(ram_10DF52-A5_BASE,a5),d0	| 003B5A
+	move.w	(SPR_SHRINK-A5_BASE,a5),d0	| 003B5A
 	add.w	d0,d0	| 003B5E
 	add.w	d0,d0	| 003B60
 	movea.l	(dat_080000).l,a4	| 003B62
@@ -4048,22 +4048,22 @@ loc_003B68:
 	add.w	d6,d6	| 003B6C
 	add.w	d6,d6	| 003B6E
 	movea.l	(a4,d6.w),a4	| 003B70
-	move.w	(a4)+,(ram_10DF4E-A5_BASE,a5)	| 003B74
+	move.w	(a4)+,(SPR_X-A5_BASE,a5)	| 003B74
 	move.w	(a4)+,d0	| 003B78
-	move.w	d0,(ram_10DF50-A5_BASE,a5)	| 003B7A
+	move.w	d0,(SPR_Y-A5_BASE,a5)	| 003B7A
 	swap	d0	| 003B7E
 loc_003B80:
-	tst.b	(ram_10DF6D-A5_BASE,a5)	| 003B80
+	tst.b	(SPR_FLIP_B-A5_BASE,a5)	| 003B80
 loc_003B84:
 	beq.b	loc_003BA4	| 003B84
 	exg	d1,a0	| 003B86
 	lea.l	(dat_004370,pc),a0	| 003B88
 	nop	| 003B8C
-	move.w	(ram_10DF52-A5_BASE,a5),d0	| 003B8E
+	move.w	(SPR_SHRINK-A5_BASE,a5),d0	| 003B8E
 loc_003B92:
 	add.w	d0,d0	| 003B92
 	move.w	(a0,d0.w),d0	| 003B94
-	sub.w	(ram_10DF4E-A5_BASE,a5),d0	| 003B98
+	sub.w	(SPR_X-A5_BASE,a5),d0	| 003B98
 	lsl.w	#0x4,d0	| 003B9C
 	sub.w	(a4)+,d0	| 003B9E
 	exg	d1,a0	| 003BA0
@@ -4079,54 +4079,54 @@ loc_003BAA:
 	move.w	d0,d1	| 003BB2
 	add.w	d1,d1	| 003BB4
 	add.w	d1,d1	| 003BB6
-	move.w	d1,(ram_10DF54-A5_BASE,a5)	| 003BB8
+	move.w	d1,(SPR_STEP-A5_BASE,a5)	| 003BB8
 	add.w	d1,d1	| 003BBC
 	add.w	d1,d1	| 003BBE
-	move.w	d1,(ram_10DF56-A5_BASE,a5)	| 003BC0
+	move.w	d1,(SPR_WIDTH-A5_BASE,a5)	| 003BC0
 	moveq	#0x10,d0	| 003BC4
-	sub.b	(ram_10DF51-A5_BASE,a5),d0	| 003BC6
-	move.b	(ram_10DF51-A5_BASE,a5),(ram_10DF52-A5_BASE,a5)	| 003BCA
-	move.b	d0,(ram_10DF53-A5_BASE,a5)	| 003BD0
-	lea.l	(ram_100898-A5_BASE,a5),a2	| 003BD4
-	move.w	(ram_100288-A5_BASE,a5),d0	| 003BD8
+	sub.b	(SPR_Y_B-A5_BASE,a5),d0	| 003BC6
+	move.b	(SPR_Y_B-A5_BASE,a5),(SPR_SHRINK-A5_BASE,a5)	| 003BCA
+	move.b	d0,(SPR_SHRINK_V-A5_BASE,a5)	| 003BD0
+	lea.l	(SPRITE_TABLE_A-A5_BASE,a5),a2	| 003BD4
+	move.w	(FIX_SCROLL_C-A5_BASE,a5),d0	| 003BD8
 loc_003BDC:
 	move.w	d0,d6	| 003BDC
 	swap	d6	| 003BDE
-	move.w	(ram_10028C-A5_BASE,a5),d6	| 003BE0
+	move.w	(SPRITE_COLUMN-A5_BASE,a5),d6	| 003BE0
 loc_003BE4:
-	move.w	(ram_100286-A5_BASE,a5),d7	| 003BE4
+	move.w	(FIX_SCROLL_B-A5_BASE,a5),d7	| 003BE4
 	move.b	0x1E(a6),d1	| 003BE8
 	move.w	d1,ccr	| 003BEC
 	bcc.b	loc_003C04	| 003BEE
-	lea.l	(ram_100998-A5_BASE,a5),a2	| 003BF0
-	move.w	(ram_100292-A5_BASE,a5),d0	| 003BF4
+	lea.l	(SPRITE_TABLE_B-A5_BASE,a5),a2	| 003BF0
+	move.w	(FIX_SCROLL_F-A5_BASE,a5),d0	| 003BF4
 	move.w	d0,d6	| 003BF8
 	swap	d6	| 003BFA
-	move.w	(ram_100296-A5_BASE,a5),d6	| 003BFC
+	move.w	(SPRITE_COLUMN_B-A5_BASE,a5),d6	| 003BFC
 loc_003C00:
-	move.w	(ram_100290-A5_BASE,a5),d7	| 003C00
+	move.w	(FIX_SCROLL_E-A5_BASE,a5),d7	| 003C00
 loc_003C04:
 	move.w	d7,d1	| 003C04
 	swap	d7	| 003C06
 loc_003C08:
 	move.w	d1,d7	| 003C08
 	lsr.w	#0x6,d7	| 003C0A
-	sub.w	(ram_10DF4E-A5_BASE,a5),d0	| 003C0C
+	sub.w	(SPR_X-A5_BASE,a5),d0	| 003C0C
 	bmi.w	loc_0036BA	| 003C10
 	cmp.w	d0,d6	| 003C14
 loc_003C16:
 	bhi.w	loc_0036BA	| 003C16
 loc_003C1A:
-	move.w	(ram_10DF56-A5_BASE,a5),d0	| 003C1A
+	move.w	(SPR_WIDTH-A5_BASE,a5),d0	| 003C1A
 	neg.w	d0	| 003C1E
 	add.w	0x16(a6),d0	| 003C20
 	move.b	0x22(a6),d2	| 003C24
 	move.b	0x23(a6),d1	| 003C28
 	eor.b	d2,d1	| 003C2C
-	move.b	d1,(ram_10DF6C-A5_BASE,a5)	| 003C2E
+	move.b	d1,(SPR_FLIP-A5_BASE,a5)	| 003C2E
 	andi.w	#0x1,d1	| 003C32
 	beq.b	loc_003C46	| 003C36
-	move.w	(ram_10DF4E-A5_BASE,a5),d1	| 003C38
+	move.w	(SPR_X-A5_BASE,a5),d1	| 003C38
 loc_003C3C:
 	lsl.w	#0x4,d1	| 003C3C
 	neg.w	d1	| 003C3E
@@ -4152,7 +4152,7 @@ loc_003C5C:
 loc_003C62:
 	addi.w	#0x8400,d5	| 003C62
 	swap	d5	| 003C66
-	move.w	(ram_10DF4E-A5_BASE,a5),d2	| 003C68
+	move.w	(SPR_X-A5_BASE,a5),d2	| 003C68
 loc_003C6C:
 	subq.w	#0x1,d2	| 003C6C
 loc_003C6E:
@@ -4165,7 +4165,7 @@ loc_003C72:
 	add.w	d5,d5	| 003C82
 	adda.w	d5,a2	| 003C84
 loc_003C86:
-	move.w	(ram_10DF4E-A5_BASE,a5),d2	| 003C86
+	move.w	(SPR_X-A5_BASE,a5),d2	| 003C86
 	subq.w	#0x1,d2	| 003C8A
 loc_003C8C:
 	move.l	a0,-(a7)	| 003C8C
@@ -4173,10 +4173,10 @@ loc_003C8E:
 	lea.l	0x41(a6),a0	| 003C8E
 loc_003C92:
 	move.w	d2,-(a7)	| 003C92
-	move.b	(ram_10DF6C-A5_BASE,a5),d2	| 003C94
+	move.b	(SPR_FLIP-A5_BASE,a5),d2	| 003C94
 	andi.w	#0x2,d2	| 003C98
 	beq.b	loc_003CA8	| 003C9C
-	move.w	(ram_10DF56-A5_BASE,a5),d1	| 003C9E
+	move.w	(SPR_WIDTH-A5_BASE,a5),d1	| 003C9E
 	sub.w	0x1A(a6),d1	| 003CA2
 	bra.b	loc_003CAE	| 003CA6
 loc_003CA8:
@@ -4209,7 +4209,7 @@ loc_003CD6:
 	sub.w	0x16(a6),d1	| 003CD8
 	sub.w	d0,d1	| 003CDC
 	lsl.w	#0x7,d1	| 003CDE
-	move.b	(ram_10DF52-A5_BASE,a5),d2	| 003CE0
+	move.b	(SPR_SHRINK-A5_BASE,a5),d2	| 003CE0
 	or.b	d2,d1	| 003CE4
 loc_003CE6:
 	move.w	d1,(a2)+	| 003CE6
@@ -4228,8 +4228,8 @@ Shadow_Draw:
 loc_003D06:
 	rts	| 003D06
 sub_003D08:
-	move.w	#0x2,(ram_10DF4E-A5_BASE,a5)	| 003D08
-	move.w	#0x1,(ram_10DF50-A5_BASE,a5)	| 003D0E
+	move.w	#0x2,(SPR_X-A5_BASE,a5)	| 003D08
+	move.w	#0x1,(SPR_Y-A5_BASE,a5)	| 003D0E
 loc_003D14:
 	moveq	#0x10,d1	| 003D14
 	move.w	0x12(a6),d2	| 003D16
@@ -4252,25 +4252,25 @@ loc_003D3A:
 	andi.w	#0x1F0,d1	| 003D3E
 loc_003D42:
 	lsr.w	#0x4,d1	| 003D42
-	move.b	d1,(ram_10DF52-A5_BASE,a5)	| 003D44
-	move.b	d0,(ram_10DF53-A5_BASE,a5)	| 003D48
-	lea.l	(ram_100898-A5_BASE,a5),a2	| 003D4C
-	move.w	(ram_100288-A5_BASE,a5),d0	| 003D50
+	move.b	d1,(SPR_SHRINK-A5_BASE,a5)	| 003D44
+	move.b	d0,(SPR_SHRINK_V-A5_BASE,a5)	| 003D48
+	lea.l	(SPRITE_TABLE_A-A5_BASE,a5),a2	| 003D4C
+	move.w	(FIX_SCROLL_C-A5_BASE,a5),d0	| 003D50
 	move.w	d0,d6	| 003D54
 	swap	d6	| 003D56
-	move.w	(ram_10028C-A5_BASE,a5),d6	| 003D58
+	move.w	(SPRITE_COLUMN-A5_BASE,a5),d6	| 003D58
 loc_003D5C:
-	move.w	(ram_100286-A5_BASE,a5),d7	| 003D5C
+	move.w	(FIX_SCROLL_B-A5_BASE,a5),d7	| 003D5C
 	move.b	0x1E(a6),d1	| 003D60
 	move.w	d1,ccr	| 003D64
 	bcc.b	loc_003D7C	| 003D66
 loc_003D68:
-	lea.l	(ram_100998-A5_BASE,a5),a2	| 003D68
-	move.w	(ram_100292-A5_BASE,a5),d0	| 003D6C
+	lea.l	(SPRITE_TABLE_B-A5_BASE,a5),a2	| 003D68
+	move.w	(FIX_SCROLL_F-A5_BASE,a5),d0	| 003D6C
 	move.w	d0,d6	| 003D70
 	swap	d6	| 003D72
-	move.w	(ram_100296-A5_BASE,a5),d6	| 003D74
-	move.w	(ram_100290-A5_BASE,a5),d7	| 003D78
+	move.w	(SPRITE_COLUMN_B-A5_BASE,a5),d6	| 003D74
+	move.w	(FIX_SCROLL_E-A5_BASE,a5),d7	| 003D78
 loc_003D7C:
 	move.w	d7,d1	| 003D7C
 loc_003D7E:
@@ -4330,7 +4330,7 @@ loc_003E08:
 	sub.w	0x16(a6),d1	| 003E0A
 	sub.w	d0,d1	| 003E0E
 	lsl.w	#0x7,d1	| 003E10
-	move.b	(ram_10DF52-A5_BASE,a5),d2	| 003E12
+	move.b	(SPR_SHRINK-A5_BASE,a5),d2	| 003E12
 loc_003E16:
 	move.w	d6,d5	| 003E16
 	add.w	d5,d5	| 003E18
@@ -4343,11 +4343,11 @@ loc_003E16:
 loc_003E28:
 	lsl.w	#0x6,d5	| 003E28
 	add.w	d7,d5	| 003E2A
-	move.w	d5,(ram_10DF58-A5_BASE,a5)	| 003E2C
-	move.w	(ram_10DF50-A5_BASE,a5),d1	| 003E30
+	move.w	d5,(SPR_INDEX-A5_BASE,a5)	| 003E2C
+	move.w	(SPR_Y-A5_BASE,a5),d1	| 003E30
 	subq.w	#0x1,d1	| 003E34
-	move.w	(ram_10DF58-A5_BASE,a5),d5	| 003E36
-	addi.w	#0x40,(ram_10DF58-A5_BASE,a5)	| 003E3A
+	move.w	(SPR_INDEX-A5_BASE,a5),d5	| 003E36
+	addi.w	#0x40,(SPR_INDEX-A5_BASE,a5)	| 003E3A
 	swap	d5	| 003E40
 	move.l	#0x10000,d4	| 003E42
 	move.w	#0x7A9,d5	| 003E48
@@ -4357,7 +4357,7 @@ loc_003E28:
 	move.l	d5,-0x2(a3)	| 003E56
 	add.l	d4,d5	| 003E5A
 	jsr	(sub_003E80,pc)	| 003E5C
-	move.w	(ram_10DF58-A5_BASE,a5),d5	| 003E60
+	move.w	(SPR_INDEX-A5_BASE,a5),d5	| 003E60
 	swap	d5	| 003E64
 loc_003E66:
 	move.w	#0x7A9,d5	| 003E66
@@ -4375,7 +4375,7 @@ sub_003E80:
 	beq.b	loc_003EA2	| 003E88
 loc_003E8A:
 	moveq	#0x0,d1	| 003E8A
-	move.b	(ram_10DF53-A5_BASE,a5),d1	| 003E8C
+	move.b	(SPR_SHRINK_V-A5_BASE,a5),d1	| 003E8C
 	clr.w	d5	| 003E90
 loc_003E92:
 	move.l	d5,-0x2(a3)	| 003E92
@@ -4516,7 +4516,7 @@ loc_004404:
 	add.l	d0,0x50(a1)	| 004404
 loc_004408:
 	moveq	#0x0,d0	| 004408
-	move.w	(ram_100B38-A5_BASE,a5),d0	| 00440A
+	move.w	(SCROLL_PUSH_SAVE-A5_BASE,a5),d0	| 00440A
 	swap	d0	| 00440E
 	moveq	#0x0,d1	| 004410
 	move.b	0x83(a1),d1	| 004412
@@ -4555,7 +4555,7 @@ loc_004460:
 	nop	| 004466
 loc_004468:
 	moveq	#0x0,d0	| 004468
-	move.w	(ram_100B38-A5_BASE,a5),d0	| 00446A
+	move.w	(SCROLL_PUSH_SAVE-A5_BASE,a5),d0	| 00446A
 	swap	d0	| 00446E
 	moveq	#0x0,d1	| 004470
 	move.b	0x83(a1),d1	| 004472
@@ -4576,7 +4576,7 @@ loc_004484:
 	jsr	(Math_MulFixed).w	| 004494
 	add.l	d0,0x50(a1)	| 004498
 	moveq	#0x0,d0	| 00449C
-	move.w	(ram_100B38-A5_BASE,a5),d0	| 00449E
+	move.w	(SCROLL_PUSH_SAVE-A5_BASE,a5),d0	| 00449E
 	swap	d0	| 0044A2
 	moveq	#0x0,d1	| 0044A4
 	move.w	0x60(a1),d1	| 0044A6
@@ -4778,13 +4778,13 @@ loc_0046A6:
 | Camera_Scroll [C] scroll step $100B36 from $100B32 / $100B34, held while SCROLL_LOCKS ($100B3C) is not 0 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Camera_Scroll:
 	clr.w	(SCROLL_STEP-A5_BASE,a5)	| 0046A8
-	move.b	(ram_100B3E-A5_BASE,a5),d0	| 0046AC
+	move.b	(AMBIENCE_FLAGS-A5_BASE,a5),d0	| 0046AC
 	move.w	d0,ccr	| 0046B0
 loc_0046B2:
 	bcs.w	loc_0046E8	| 0046B2
 	move.b	(SCROLL_LOCKS-A5_BASE,a5),d0	| 0046B6
-	or.b	(ram_100B3D-A5_BASE,a5),d0	| 0046BA
-	move.b	(SCROLL_LOCKS-A5_BASE,a5),(ram_100B3D-A5_BASE,a5)	| 0046BE
+	or.b	(SCROLL_LOCKS_COPY-A5_BASE,a5),d0	| 0046BA
+	move.b	(SCROLL_LOCKS-A5_BASE,a5),(SCROLL_LOCKS_COPY-A5_BASE,a5)	| 0046BE
 loc_0046C4:
 	tst.b	d0	| 0046C4
 	beq.w	loc_0046D6	| 0046C6
@@ -4910,16 +4910,16 @@ loc_0047E6:
 	move.w	0x54(a1),d2	| 0047E6
 	jsr	(sub_0049A8,pc)	| 0047EA
 	add.w	d3,d0	| 0047EE
-	move.w	d0,(ram_100AAC-A5_BASE,a5)	| 0047F0
+	move.w	d0,(BG_COLUMN_X-A5_BASE,a5)	| 0047F0
 loc_0047F4:
-	move.w	d4,(ram_100AAE-A5_BASE,a5)	| 0047F4
+	move.w	d4,(BG_COLUMN_STEP-A5_BASE,a5)	| 0047F4
 	jsr	(sub_0049C0,pc)	| 0047F8
 loc_0047FC:
 	adda.w	d1,a3	| 0047FC
 loc_0047FE:
 	moveq	#0x13,d6	| 0047FE
 loc_004800:
-	lea.l	(ram_100AB0-A5_BASE,a5),a2	| 004800
+	lea.l	(BG_COLUMN_BUF-A5_BASE,a5),a2	| 004800
 loc_004804:
 	move.w	(a3,d2.w),(a2)+	| 004804
 	addq.w	#0x2,d2	| 004808
@@ -4947,16 +4947,16 @@ loc_004822:
 loc_004832:
 	dbra	d6,loc_004804	| 004832
 loc_004836:
-	lea.l	(ram_100AB0-A5_BASE,a5),a0	| 004836
+	lea.l	(BG_COLUMN_BUF-A5_BASE,a5),a0	| 004836
 loc_00483A:
 	lea.l	(dat_040582).l,a2	| 00483A
 	moveq	#0x13,d6	| 004840
-	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 004842
+	addq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 004842
 loc_004846:
-	move.w	(ram_100AAC-A5_BASE,a5),d3	| 004846
-	add.w	(ram_100AAE-A5_BASE,a5),d3	| 00484A
+	move.w	(BG_COLUMN_X-A5_BASE,a5),d3	| 004846
+	add.w	(BG_COLUMN_STEP-A5_BASE,a5),d3	| 00484A
 	move.l	#0x10000,d5	| 00484E
-	move.w	(ram_100AAC-A5_BASE,a5),d2	| 004854
+	move.w	(BG_COLUMN_X-A5_BASE,a5),d2	| 004854
 	sub.w	0x70(a1),d2	| 004858
 	lsr.w	#0x6,d2	| 00485C
 	addq.w	#0x1,d2	| 00485E
@@ -4997,7 +4997,7 @@ loc_0048A6:
 loc_0048AA:
 	dbra	d6,loc_004868	| 0048AA
 loc_0048AE:
-	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 0048AE
+	subq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 0048AE
 loc_0048B2:
 	rts	| 0048B2
 sub_0048B4:
@@ -5013,13 +5013,13 @@ loc_0048D8:
 	move.w	0x50(a1),d1	| 0048D8
 	jsr	(sub_0049A8,pc)	| 0048DC
 	add.w	d4,d0	| 0048E0
-	move.w	d0,(ram_100AAC-A5_BASE,a5)	| 0048E2
-	move.w	d3,(ram_100AAE-A5_BASE,a5)	| 0048E6
+	move.w	d0,(BG_COLUMN_X-A5_BASE,a5)	| 0048E2
+	move.w	d3,(BG_COLUMN_STEP-A5_BASE,a5)	| 0048E6
 	jsr	(sub_0049C0,pc)	| 0048EA
 loc_0048EE:
 	adda.w	d2,a3	| 0048EE
 	moveq	#0x19,d6	| 0048F0
-	lea.l	(ram_100AB0-A5_BASE,a5),a2	| 0048F2
+	lea.l	(BG_COLUMN_BUF-A5_BASE,a5),a2	| 0048F2
 loc_0048F6:
 	move.w	(a3,d1.w),(a2)+	| 0048F6
 	addi.w	#0x20,d1	| 0048FA
@@ -5047,16 +5047,16 @@ loc_00492A:
 loc_00492C:
 	dbra	d6,loc_0048F6	| 00492C
 loc_004930:
-	lea.l	(ram_100AB0-A5_BASE,a5),a0	| 004930
+	lea.l	(BG_COLUMN_BUF-A5_BASE,a5),a0	| 004930
 	lea.l	(dat_040582).l,a2	| 004934
 	moveq	#0x19,d6	| 00493A
-	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 00493C
+	addq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 00493C
 	move.l	#0x10000,d5	| 004940
 loc_004946:
-	move.w	(ram_100AAC-A5_BASE,a5),d3	| 004946
-	add.w	(ram_100AAE-A5_BASE,a5),d3	| 00494A
+	move.w	(BG_COLUMN_X-A5_BASE,a5),d3	| 004946
+	add.w	(BG_COLUMN_STEP-A5_BASE,a5),d3	| 00494A
 loc_00494E:
-	move.w	(ram_100AAE-A5_BASE,a5),d2	| 00494E
+	move.w	(BG_COLUMN_STEP-A5_BASE,a5),d2	| 00494E
 loc_004952:
 	lsr.w	#0x6,d2	| 004952
 	addq.w	#0x1,d2	| 004954
@@ -5086,12 +5086,12 @@ loc_004988:
 loc_004990:
 	addq.l	#0x2,a0	| 004990
 loc_004992:
-	addi.w	#0x40,(ram_100AAE-A5_BASE,a5)	| 004992
+	addi.w	#0x40,(BG_COLUMN_STEP-A5_BASE,a5)	| 004992
 loc_004998:
-	andi.w	#0x7C0,(ram_100AAE-A5_BASE,a5)	| 004998
+	andi.w	#0x7C0,(BG_COLUMN_STEP-A5_BASE,a5)	| 004998
 	dbra	d6,loc_004946	| 00499E
 loc_0049A2:
-	subq.b	#0x1,(ram_100194-A5_BASE,a5)	| 0049A2
+	subq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 0049A2
 	rts	| 0049A6
 sub_0049A8:
 	move.w	0x70(a1),d0	| 0049A8
@@ -5177,7 +5177,7 @@ loc_004A5E:
 | Obj_AimAtP1 [C] angle and distance from the object to player 1 ($102C6C) into +$AC / +$AE (+$AE = -1 when P1 is not active)
 Obj_AimAtP1:
 	move.w	#0xFFFF,0xAE(a6)	| 004A64
-	lea.l	(ram_102C6C-A5_BASE,a5),a1	| 004A6A
+	lea.l	(P1_OBJ-A5_BASE,a5),a1	| 004A6A
 	tst.b	(a1)	| 004A6E
 	bmi.b	loc_004A92	| 004A70
 	move.l	0x50(a6),d0	| 004A72
@@ -5190,7 +5190,7 @@ Obj_AimAtP1:
 	move.w	d0,0xAC(a6)	| 004A8C
 	lea.l	(a1),a4	| 004A90
 loc_004A92:
-	lea.l	(ram_102D6C-A5_BASE,a5),a1	| 004A92
+	lea.l	(P2_OBJ-A5_BASE,a5),a1	| 004A92
 	tst.b	(a1)	| 004A96
 	bmi.b	loc_004AC0	| 004A98
 	move.l	0x50(a6),d0	| 004A9A
@@ -5212,10 +5212,10 @@ loc_004AC0:
 | Obj_AimNearestInList [C] aims at the nearest object of the $FFFF-ended word list at $10E1AA (second entry $004ADC: list $10E186) into +$AC / +$AE and returns it in a4, the distance in d1; empty list: aims at SHADOW_OBJ, d1 = -1 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_AimNearestInList:
 	move.w	#0xFFFF,0xAE(a6)	| 004AD0
-	lea.l	(ram_10E1AA-A5_BASE,a5),a2	| 004AD6
+	lea.l	(COLLIDE_LIST_C-A5_BASE,a5),a2	| 004AD6
 	bra.b	loc_004AE6	| 004ADA
 	move.w	#0xFFFF,0xAE(a6)	| 004ADC
-	lea.l	(ram_10E186-A5_BASE,a5),a2	| 004AE2
+	lea.l	(COLLIDE_LIST_D-A5_BASE,a5),a2	| 004AE2
 loc_004AE6:
 	cmpi.w	#0xFFFF,(a2)	| 004AE6
 	beq.w	loc_004B2A	| 004AEA
@@ -5254,10 +5254,10 @@ loc_004B2A:
 	rts	| 004B52
 sub_004B54:
 	move.w	#0xFFFF,0xAE(a6)	| 004B54
-	lea.l	(ram_102C6C-A5_BASE,a5),a1	| 004B5A
+	lea.l	(P1_OBJ-A5_BASE,a5),a1	| 004B5A
 	tst.b	(a1)	| 004B5E
 	bmi.b	loc_004B8C	| 004B60
-	cmpi.l	#0xFFFFFFFF,(ram_102B5C-A5_BASE,a5)	| 004B62
+	cmpi.l	#0xFFFFFFFF,(TARGET_SLOT_A-A5_BASE,a5)	| 004B62
 	bne.b	loc_004B8C	| 004B6A
 	move.l	0x50(a6),d0	| 004B6C
 	move.l	0x54(a6),d1	| 004B70
@@ -5269,10 +5269,10 @@ sub_004B54:
 	move.w	d0,0xAC(a6)	| 004B86
 	lea.l	(a1),a4	| 004B8A
 loc_004B8C:
-	lea.l	(ram_102D6C-A5_BASE,a5),a1	| 004B8C
+	lea.l	(P2_OBJ-A5_BASE,a5),a1	| 004B8C
 	tst.b	(a1)	| 004B90
 	bmi.b	loc_004BC4	| 004B92
-	cmpi.l	#0xFFFFFFFF,(ram_102B60-A5_BASE,a5)	| 004B94
+	cmpi.l	#0xFFFFFFFF,(TARGET_SLOT_B-A5_BASE,a5)	| 004B94
 	bne.b	loc_004BC4	| 004B9C
 	move.l	0x50(a6),d0	| 004B9E
 	move.l	0x54(a6),d1	| 004BA2
@@ -5288,7 +5288,7 @@ loc_004B8C:
 loc_004BC4:
 	cmpi.w	#0xFFFF,0xAE(a6)	| 004BC4
 	beq.w	loc_004B2A	| 004BCA
-	lea.l	(ram_102B5C-A5_BASE,a5),a0	| 004BCE
+	lea.l	(TARGET_SLOT_A-A5_BASE,a5),a0	| 004BCE
 	moveq	#0x0,d0	| 004BD2
 	move.b	0x8D(a4),d0	| 004BD4
 	add.w	d0,d0	| 004BD8
@@ -5328,24 +5328,24 @@ loc_004C40:
 	rts	| 004C40
 | Obj_ClearTargetSlots [C] clears the target slots $102B5C / $102B60 that point to this object [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_ClearTargetSlots:
-	cmpa.l	(ram_102B5C-A5_BASE,a5),a6	| 004C42
+	cmpa.l	(TARGET_SLOT_A-A5_BASE,a5),a6	| 004C42
 	bne.b	loc_004C50	| 004C46
 loc_004C48:
-	move.l	#0xFFFFFFFF,(ram_102B5C-A5_BASE,a5)	| 004C48
+	move.l	#0xFFFFFFFF,(TARGET_SLOT_A-A5_BASE,a5)	| 004C48
 loc_004C50:
-	cmpa.l	(ram_102B60-A5_BASE,a5),a6	| 004C50
+	cmpa.l	(TARGET_SLOT_B-A5_BASE,a5),a6	| 004C50
 	bne.b	loc_004C5E	| 004C54
-	move.l	#0xFFFFFFFF,(ram_102B60-A5_BASE,a5)	| 004C56
+	move.l	#0xFFFFFFFF,(TARGET_SLOT_B-A5_BASE,a5)	| 004C56
 loc_004C5E:
 	rts	| 004C5E
 | Obj_InTargetSlots [C] d0 = 0 when $102B5C or $102B60 points to this object, else -1 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_InTargetSlots:
 	moveq	#-0x1,d0	| 004C60
-	cmpa.l	(ram_102B5C-A5_BASE,a5),a6	| 004C62
+	cmpa.l	(TARGET_SLOT_A-A5_BASE,a5),a6	| 004C62
 	bne.b	loc_004C6A	| 004C66
 	moveq	#0x0,d0	| 004C68
 loc_004C6A:
-	cmpa.l	(ram_102B60-A5_BASE,a5),a6	| 004C6A
+	cmpa.l	(TARGET_SLOT_B-A5_BASE,a5),a6	| 004C6A
 	bne.b	loc_004C72	| 004C6E
 	moveq	#0x0,d0	| 004C70
 loc_004C72:
@@ -5521,11 +5521,11 @@ Obj_ClampYToCamera:
 	move.l	0x54(a6),d1	| 004E00
 	swap	d1	| 004E04
 	move.w	(CAMERA_Y-A5_BASE,a5),d2	| 004E06
-	add.w	(ram_100AA2-A5_BASE,a5),d2	| 004E0A
+	add.w	(CAMERA_MAX_Y-A5_BASE,a5),d2	| 004E0A
 	cmp.w	d2,d1	| 004E0E
 	blt.b	loc_004E1E	| 004E10
 	move.w	(CAMERA_Y-A5_BASE,a5),d2	| 004E12
-	add.w	(ram_100AA0-A5_BASE,a5),d2	| 004E16
+	add.w	(CAMERA_MIN_Y-A5_BASE,a5),d2	| 004E16
 	cmp.w	d2,d1	| 004E1A
 	blt.b	loc_004E22	| 004E1C
 loc_004E1E:
@@ -5540,7 +5540,7 @@ sub_004E2A:
 	move.l	0x54(a6),d1	| 004E2C
 	swap	d1	| 004E30
 	move.w	(CAMERA_Y-A5_BASE,a5),d2	| 004E32
-	add.w	(ram_100AA0-A5_BASE,a5),d2	| 004E36
+	add.w	(CAMERA_MIN_Y-A5_BASE,a5),d2	| 004E36
 	cmp.w	d2,d1	| 004E3A
 	blt.b	loc_004E42	| 004E3C
 	move.l	d2,d1	| 004E3E
@@ -5580,7 +5580,7 @@ loc_004E78:
 	bmi.b	loc_004EC4	| 004E92
 	bne.b	loc_004EA0	| 004E94
 	addq.w	#0x1,(SCROLL_WAVE-A5_BASE,a5)	| 004E96
-	move.b	#0x1,(ram_10DF74-A5_BASE,a5)	| 004E9A
+	move.b	#0x1,(ENEMY_ALIVE-A5_BASE,a5)	| 004E9A
 loc_004EA0:
 	rts	| 004EA0
 | Obj_DropScrollLock [C] same as the end of Obj_ReleaseScrollLock without the removal: clears +$86; when the object held a scroll lock (+$F8), clears it and decrements SCROLL_LOCKS; at 0 the next wave starts (SCROLL_WAVE + 1, $10DF74 = 1) [ran in MAME: coverage or forced runs, checked 2026-12-22]
@@ -5593,7 +5593,7 @@ Obj_DropScrollLock:
 	bmi.b	loc_004EC4	| 004EB4
 	bne.b	loc_004EC2	| 004EB6
 	addq.w	#0x1,(SCROLL_WAVE-A5_BASE,a5)	| 004EB8
-	move.b	#0x1,(ram_10DF74-A5_BASE,a5)	| 004EBC
+	move.b	#0x1,(ENEMY_ALIVE-A5_BASE,a5)	| 004EBC
 loc_004EC2:
 	rts	| 004EC2
 loc_004EC4:
@@ -5640,7 +5640,7 @@ loc_004F42:
 	jmp	(Task_Kill).w	| 004F54
 loc_004F58:
 	move.w	0xB0(a6),d0	| 004F58
-	add.w	(ram_100198-A5_BASE,a5),d0	| 004F5C
+	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 004F5C
 	andi.w	#0x1,d0	| 004F60
 	bne.b	loc_004F68	| 004F64
 	rts	| 004F66
@@ -5735,25 +5735,25 @@ loc_00507E:
 loc_005092:
 	jmp	(Task_Kill).w	| 005092
 sub_005096:
-	tst.w	(ram_100190-A5_BASE,a5)	| 005096
+	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 005096
 loc_00509A:
 	bne.b	loc_00509E	| 00509A
 	rts	| 00509C
 loc_00509E:
 	lea.l	(P2_SCORE-A5_BASE,a5),a0	| 00509E
 loc_0050A2:
-	lea.l	(ram_1001AE-A5_BASE,a5),a1	| 0050A2
+	lea.l	(P1_LIVES_W-A5_BASE,a5),a1	| 0050A2
 loc_0050A6:
 	tst.b	0x8D(a4)	| 0050A6
 	beq.b	loc_0050B4	| 0050AA
-	lea.l	(ram_1001BA-A5_BASE,a5),a0	| 0050AC
-	lea.l	(ram_1001B0-A5_BASE,a5),a1	| 0050B0
+	lea.l	(SCORE_ADD-A5_BASE,a5),a0	| 0050AC
+	lea.l	(P2_LIVES_W-A5_BASE,a5),a1	| 0050B0
 loc_0050B4:
 	tst.w	(a1)	| 0050B4
 	bne.b	loc_0050BA	| 0050B6
 	rts	| 0050B8
 loc_0050BA:
-	lea.l	(ram_1001BA-A5_BASE,a5),a1	| 0050BA
+	lea.l	(SCORE_ADD-A5_BASE,a5),a1	| 0050BA
 	move.l	#loc_001000,(a1)+	| 0050BE
 loc_0050C4:
 	move.w	#0x0,ccr	| 0050C4
@@ -5770,18 +5770,18 @@ dat_0050D8:
 dat_0050F8:
 	dc.b	0x66,0x60,0x65,0xFF
 sub_0050FC:
-	tst.w	(ram_100190-A5_BASE,a5)	| 0050FC
+	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 0050FC
 loc_005100:
 	bne.b	loc_005104	| 005100
 	rts	| 005102
 loc_005104:
 	lea.l	(P2_SCORE-A5_BASE,a5),a0	| 005104
 loc_005108:
-	lea.l	(ram_1001AE-A5_BASE,a5),a1	| 005108
+	lea.l	(P1_LIVES_W-A5_BASE,a5),a1	| 005108
 	tst.b	0x8D(a4)	| 00510C
 	beq.b	loc_00511A	| 005110
-	lea.l	(ram_1001BA-A5_BASE,a5),a0	| 005112
-	lea.l	(ram_1001B0-A5_BASE,a5),a1	| 005116
+	lea.l	(SCORE_ADD-A5_BASE,a5),a0	| 005112
+	lea.l	(P2_LIVES_W-A5_BASE,a5),a1	| 005116
 loc_00511A:
 	tst.w	(a1)	| 00511A
 	bne.b	loc_005120	| 00511C
@@ -5903,18 +5903,18 @@ loc_005234:
 	move.w	#0xB4,0xB0(a6)	| 00523A
 	move.w	#0x258,0xB2(a6)	| 005240
 	move.w	#0x2A30,0xB4(a6)	| 005246
-	clr.b	(ram_10DF74-A5_BASE,a5)	| 00524C
+	clr.b	(ENEMY_ALIVE-A5_BASE,a5)	| 00524C
 	move.l	#loc_005256,(a6)	| 005250
 loc_005256:
 	btst.b	#0x3,(DEBUG_SWITCHES-A5_BASE,a5)	| 005256
 	beq.b	loc_005260	| 00525C
 	rts	| 00525E
 loc_005260:
-	tst.w	(ram_1001CC-A5_BASE,a5)	| 005260
+	tst.w	(SCENE_STEP-A5_BASE,a5)	| 005260
 	beq.b	loc_005268	| 005264
 	rts	| 005266
 loc_005268:
-	tst.b	(ram_100B3E-A5_BASE,a5)	| 005268
+	tst.b	(AMBIENCE_FLAGS-A5_BASE,a5)	| 005268
 	beq.b	loc_005270	| 00526C
 	rts	| 00526E
 loc_005270:
@@ -5930,11 +5930,11 @@ loc_005288:
 	rts	| 005294
 loc_005296:
 	clr.w	0xB0(a6)	| 005296
-	move.w	(ram_100198-A5_BASE,a5),d0	| 00529A
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 00529A
 	andi.w	#0x10,d0	| 00529E
 	beq.b	loc_0052BA	| 0052A2
 	jsr	(DrawList_Add).w	| 0052A4
-	move.w	(ram_100198-A5_BASE,a5),d0	| 0052A8
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 0052A8
 	andi.w	#0xF,d0	| 0052AC
 	bne.b	loc_0052BA	| 0052B0
 	move.w	#0x61,d0	| 0052B2
@@ -5948,10 +5948,10 @@ loc_0052C2:
 	lea.l	(SpikedWall_Spawn103).l,a0	| 0052C8
 	bra.w	loc_0052F6	| 0052CE
 loc_0052D2:
-	tst.b	(ram_10DF74-A5_BASE,a5)	| 0052D2
+	tst.b	(ENEMY_ALIVE-A5_BASE,a5)	| 0052D2
 	beq.b	loc_0052E2	| 0052D6
 	move.w	#0x2A30,0xB4(a6)	| 0052D8
-	clr.b	(ram_10DF74-A5_BASE,a5)	| 0052DE
+	clr.b	(ENEMY_ALIVE-A5_BASE,a5)	| 0052DE
 loc_0052E2:
 	subq.w	#0x1,0xB4(a6)	| 0052E2
 	bmi.b	loc_0052EA	| 0052E6
@@ -5961,7 +5961,7 @@ loc_0052EA:
 loc_0052F0:
 	lea.l	(SpikedWall_Spawn104).l,a0	| 0052F0
 loc_0052F6:
-	cmpi.b	#0x3,(ram_10DF73-A5_BASE,a5)	| 0052F6
+	cmpi.b	#0x3,(PLAYER_MODE-A5_BASE,a5)	| 0052F6
 	bne.b	loc_005304	| 0052FC
 	lea.l	(Fish_SpawnGold27).l,a0	| 0052FE
 loc_005304:
@@ -5981,10 +5981,10 @@ sub_005326:
 	add.w	d0,d0	| 00532C
 loc_00532E:
 	add.w	d0,d0	| 00532E
-	move.l	(a0,d0.w),(ram_100B44-A5_BASE,a5)	| 005330
-	clr.l	(ram_100B40-A5_BASE,a5)	| 005336
+	move.l	(a0,d0.w),(SCRIPT_PTR-A5_BASE,a5)	| 005330
+	clr.l	(SCRIPT_BLOCK-A5_BASE,a5)	| 005336
 	clr.b	(SCROLL_LOCKS-A5_BASE,a5)	| 00533A
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 00533E
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 00533E
 	jsr	(sub_00539C,pc)	| 005342
 	move.w	#0x1000,d0	| 005346
 loc_00534A:
@@ -5994,16 +5994,16 @@ loc_00534A:
 sub_005354:
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 005354
 	lsr.w	#0x4,d0	| 005358
-	cmp.w	(ram_100B40-A5_BASE,a5),d0	| 00535A
+	cmp.w	(SCRIPT_BLOCK-A5_BASE,a5),d0	| 00535A
 	bls.b	loc_005368	| 00535E
-	addq.w	#0x1,(ram_100B40-A5_BASE,a5)	| 005360
+	addq.w	#0x1,(SCRIPT_BLOCK-A5_BASE,a5)	| 005360
 	jsr	(sub_00539C,pc)	| 005364
 loc_005368:
 	move.b	(GAME_FLAGS-A5_BASE,a5),d0	| 005368
 	move.w	d0,ccr	| 00536C
 	bne.b	loc_00539A	| 00536E
 	moveq	#0x0,d0	| 005370
-	move.w	(ram_100B40-A5_BASE,a5),d0	| 005372
+	move.w	(SCRIPT_BLOCK-A5_BASE,a5),d0	| 005372
 	lea.l	(0x7009).w,a0	| 005376
 	jsr	(sub_002110).w	| 00537A
 	moveq	#0x0,d0	| 00537E
@@ -6017,7 +6017,7 @@ loc_005368:
 loc_00539A:
 	rts	| 00539A
 sub_00539C:
-	movea.l	(ram_100B44-A5_BASE,a5),a4	| 00539C
+	movea.l	(SCRIPT_PTR-A5_BASE,a5),a4	| 00539C
 	clr.w	(SCROLL_WAVE-A5_BASE,a5)	| 0053A0
 loc_0053A4:
 	moveq	#0x0,d0	| 0053A4
@@ -6041,13 +6041,13 @@ tbl_0053B2:
 	dc.l	loc_005592
 	dc.l	loc_00559A
 loc_0053DE:
-	move.l	a4,(ram_100B44-A5_BASE,a5)	| 0053DE
+	move.l	a4,(SCRIPT_PTR-A5_BASE,a5)	| 0053DE
 loc_0053E2:
 	moveq	#0x0,d0	| 0053E2
 	rts	| 0053E4
 loc_0053E6:
 	move.b	(a4)+,d0	| 0053E6
-	move.l	a4,(ram_100B44-A5_BASE,a5)	| 0053E8
+	move.l	a4,(SCRIPT_PTR-A5_BASE,a5)	| 0053E8
 	tst.b	d0	| 0053EC
 	rts	| 0053EE
 loc_0053F0:
@@ -6114,14 +6114,14 @@ loc_0054B6:
 	beq.b	loc_0054EC	| 0054C4
 	subq.w	#0x1,d0	| 0054C6
 	bne.b	loc_0054DC	| 0054C8
-	tst.w	(ram_100190-A5_BASE,a5)	| 0054CA
+	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 0054CA
 	beq.b	loc_0054EC	| 0054CE
 	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 0054D0
 loc_0054D6:
 	bne.b	loc_0054EC	| 0054D6
 	bra.w	loc_005566	| 0054D8
 loc_0054DC:
-	tst.b	(ram_10DF44-A5_BASE,a5)	| 0054DC
+	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 0054DC
 	bne.b	loc_0054EC	| 0054E0
 	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 0054E2
 	bne.w	loc_005566	| 0054E8
@@ -6164,7 +6164,7 @@ loc_005566:
 	lea.l	0xC(a4),a4	| 005566
 	bra.w	loc_0053A4	| 00556A
 loc_00556E:
-	move.b	(a4)+,(ram_100B4B-A5_BASE,a5)	| 00556E
+	move.b	(a4)+,(SCRIPT_BYTE-A5_BASE,a5)	| 00556E
 	bra.w	loc_0053A4	| 005572
 loc_005576:
 	moveq	#0x0,d0	| 005576
@@ -6176,10 +6176,10 @@ loc_005580:
 	jsr	(Sound_Queue).w	| 005582
 	bra.w	loc_0053A4	| 005586
 loc_00558A:
-	move.b	(a4)+,(ram_10DF72-A5_BASE,a5)	| 00558A
+	move.b	(a4)+,(SCRIPT_ARG-A5_BASE,a5)	| 00558A
 	bra.w	loc_0053A4	| 00558E
 loc_005592:
-	move.b	(a4)+,(ram_10DF73-A5_BASE,a5)	| 005592
+	move.b	(a4)+,(PLAYER_MODE-A5_BASE,a5)	| 005592
 	bra.w	loc_0053A4	| 005596
 loc_00559A:
 	lea.l	(loc_0056C4,pc),a0	| 00559A
@@ -6191,9 +6191,9 @@ loc_00559A:
 	move.b	(a4)+,0xBB(a1)	| 0055B2
 	bra.w	loc_0053A4	| 0055B6
 loc_0055BA:
-	ori.b	#0x1,(ram_100B3E-A5_BASE,a5)	| 0055BA
-	move.w	(ram_1001CC-A5_BASE,a5),0xBC(a6)	| 0055C0
-	move.w	#0x1,(ram_1001CC-A5_BASE,a5)	| 0055C6
+	ori.b	#0x1,(AMBIENCE_FLAGS-A5_BASE,a5)	| 0055BA
+	move.w	(SCENE_STEP-A5_BASE,a5),0xBC(a6)	| 0055C0
+	move.w	#0x1,(SCENE_STEP-A5_BASE,a5)	| 0055C6
 	move.b	0xBB(a6),d0	| 0055CC
 	ext.w	d0	| 0055D0
 	move.l	#loc_005636,(a6)	| 0055D2
@@ -6201,30 +6201,30 @@ loc_0055BA:
 	bmi.b	loc_005636	| 0055DC
 	move.l	#loc_0055E4,(a6)	| 0055DE
 loc_0055E4:
-	move.l	#0x10000,(ram_10DF6E-A5_BASE,a5)	| 0055E4
+	move.l	#0x10000,(SCRIPT_SPEED-A5_BASE,a5)	| 0055E4
 	move.w	#0x1A9A,d0	| 0055EC
 	jsr	(Sound_Queue).w	| 0055F0
 	move.w	#0x1A9B,d0	| 0055F4
 	jsr	(Sound_Queue).w	| 0055F8
 	move.l	#loc_005602,(a6)	| 0055FC
 loc_005602:
-	addi.l	#0x2000,(ram_10DF6E-A5_BASE,a5)	| 005602
-	move.w	(ram_10DF6E-A5_BASE,a5),d0	| 00560A
+	addi.l	#0x2000,(SCRIPT_SPEED-A5_BASE,a5)	| 005602
+	move.w	(SCRIPT_SPEED-A5_BASE,a5),d0	| 00560A
 	cmp.w	0xBA(a6),d0	| 00560E
 	bls.b	loc_005620	| 005612
-	move.w	0xBA(a6),(ram_10DF6E-A5_BASE,a5)	| 005614
+	move.w	0xBA(a6),(SCRIPT_SPEED-A5_BASE,a5)	| 005614
 	move.l	#loc_005620,(a6)	| 00561A
 loc_005620:
-	move.w	(ram_10DF6E-A5_BASE,a5),d0	| 005620
+	move.w	(SCRIPT_SPEED-A5_BASE,a5),d0	| 005620
 	sub.w	d0,0xB8(a6)	| 005624
 	bgt.w	loc_0056BC	| 005628
 	move.w	0xB8(a6),d0	| 00562C
-	add.w	d0,(ram_10DF6E-A5_BASE,a5)	| 005630
+	add.w	d0,(SCRIPT_SPEED-A5_BASE,a5)	| 005630
 	bra.b	loc_00569C	| 005634
 loc_005636:
 	swap	d0	| 005636
 	clr.w	d0	| 005638
-	move.l	d0,(ram_10DF6E-A5_BASE,a5)	| 00563A
+	move.l	d0,(SCRIPT_SPEED-A5_BASE,a5)	| 00563A
 	move.w	#0xFFFF,0xBA(a6)	| 00563E
 	move.l	#loc_00566C,(a6)	| 005644
 	cmpi.w	#0x3,(AREA-A5_BASE,a5)	| 00564A
@@ -6238,29 +6238,29 @@ loc_00565C:
 	move.w	#0x1A99,d0	| 005664
 	jsr	(Sound_Queue).w	| 005668
 loc_00566C:
-	addi.l	#loc_001000,(ram_10DF6E-A5_BASE,a5)	| 00566C
-	move.w	(ram_10DF6E-A5_BASE,a5),d0	| 005674
+	addi.l	#loc_001000,(SCRIPT_SPEED-A5_BASE,a5)	| 00566C
+	move.w	(SCRIPT_SPEED-A5_BASE,a5),d0	| 005674
 	cmpi.w	#0xFFFE,d0	| 005678
 	ble.b	loc_00568A	| 00567C
-	move.w	#0xFFFE,(ram_10DF6E-A5_BASE,a5)	| 00567E
+	move.w	#0xFFFE,(SCRIPT_SPEED-A5_BASE,a5)	| 00567E
 	move.l	#loc_00568A,(a6)	| 005684
 loc_00568A:
-	move.w	(ram_10DF6E-A5_BASE,a5),d0	| 00568A
+	move.w	(SCRIPT_SPEED-A5_BASE,a5),d0	| 00568A
 	add.w	d0,0xB8(a6)	| 00568E
 	bgt.b	loc_0056BC	| 005692
 	move.w	0xB8(a6),d0	| 005694
-	sub.w	d0,(ram_10DF6E-A5_BASE,a5)	| 005698
+	sub.w	d0,(SCRIPT_SPEED-A5_BASE,a5)	| 005698
 loc_00569C:
 	move.l	#loc_0056A4,(a6)	| 00569C
 	bra.b	loc_0056BC	| 0056A2
 loc_0056A4:
-	andi.b	#0xFE,(ram_100B3E-A5_BASE,a5)	| 0056A4
-	move.w	0xBC(a6),(ram_1001CC-A5_BASE,a5)	| 0056AA
-	clr.l	(ram_10DF6E-A5_BASE,a5)	| 0056B0
-	clr.w	(ram_100B38-A5_BASE,a5)	| 0056B4
+	andi.b	#0xFE,(AMBIENCE_FLAGS-A5_BASE,a5)	| 0056A4
+	move.w	0xBC(a6),(SCENE_STEP-A5_BASE,a5)	| 0056AA
+	clr.l	(SCRIPT_SPEED-A5_BASE,a5)	| 0056B0
+	clr.w	(SCROLL_PUSH_SAVE-A5_BASE,a5)	| 0056B4
 	jsr	(Task_Kill).w	| 0056B8
 loc_0056BC:
-	move.w	(ram_10DF6E-A5_BASE,a5),(ram_100B38-A5_BASE,a5)	| 0056BC
+	move.w	(SCRIPT_SPEED-A5_BASE,a5),(SCROLL_PUSH_SAVE-A5_BASE,a5)	| 0056BC
 	rts	| 0056C2
 loc_0056C4:
 	move.w	0xB8(a6),d0	| 0056C4
@@ -6284,7 +6284,7 @@ loc_0056F6:
 	dbra	d1,loc_0056EE	| 0056FA
 	ror.w	#0x1,d0	| 0056FE
 	bcc.b	loc_005706	| 005700
-	move.w	d2,(ram_100AA8-A5_BASE,a5)	| 005702
+	move.w	d2,(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 005702
 loc_005706:
 	addq.w	#0x1,0xB2(a6)	| 005706
 	andi.w	#0x7,0xB2(a6)	| 00570A
@@ -6299,26 +6299,26 @@ loc_00571C:
 dat_005720:
 	dc.b	0x00,0x00,0xFF,0xFF,0x00,0x00,0xFF,0xFF,0xFF,0xFE,0xFF,0xFF,0x00,0x00,0x00,0x00
 sub_005730:
-	clr.w	(ram_10DF76-A5_BASE,a5)	| 005730
-	clr.w	(ram_10DF78-A5_BASE,a5)	| 005734
-	clr.w	(ram_10DF7A-A5_BASE,a5)	| 005738
-	clr.w	(ram_10DF7C-A5_BASE,a5)	| 00573C
+	clr.w	(COLLIDE_COUNT_A-A5_BASE,a5)	| 005730
+	clr.w	(COLLIDE_COUNT_B-A5_BASE,a5)	| 005734
+	clr.w	(COLLIDE_INDEX_D-A5_BASE,a5)	| 005738
+	clr.w	(COLLIDE_INDEX_C-A5_BASE,a5)	| 00573C
 loc_005740:
 	moveq	#-0x1,d0	| 005740
 loc_005742:
-	lea.l	(ram_10DF7E-A5_BASE,a5),a0	| 005742
+	lea.l	(COLLIDE_LIST_A-A5_BASE,a5),a0	| 005742
 	moveq	#0x3,d1	| 005746
 loc_005748:
 	jsr	(sub_005770,pc)	| 005748
 	dbra	d1,loc_005748	| 00574C
 	move.l	d0,(a0)+	| 005750
-	lea.l	(ram_10E082-A5_BASE,a5),a0	| 005752
+	lea.l	(COLLIDE_LIST_B-A5_BASE,a5),a0	| 005752
 	moveq	#0x3,d1	| 005756
 loc_005758:
 	jsr	(sub_005770,pc)	| 005758
 	dbra	d1,loc_005758	| 00575C
 	move.l	d0,(a0)+	| 005760
-	lea.l	(ram_10E186-A5_BASE,a5),a0	| 005762
+	lea.l	(COLLIDE_LIST_D-A5_BASE,a5),a0	| 005762
 loc_005766:
 	jsr	(sub_005770,pc)	| 005766
 	move.l	d0,(a0)+	| 00576A
@@ -6349,9 +6349,9 @@ loc_005774:
 Collide_AddToListB:
 	tst.b	0xE8(a6)	| 005792
 	bne.b	loc_0057FE	| 005796
-	move.l	#ram_10E082,d0	| 005798
-	add.w	(ram_10DF78-A5_BASE,a5),d0	| 00579E
-	addq.w	#0x2,(ram_10DF78-A5_BASE,a5)	| 0057A2
+	move.l	#COLLIDE_LIST_B,d0	| 005798
+	add.w	(COLLIDE_COUNT_B-A5_BASE,a5),d0	| 00579E
+	addq.w	#0x2,(COLLIDE_COUNT_B-A5_BASE,a5)	| 0057A2
 	exg	d0,a0	| 0057A6
 	move.w	a6,(a0)	| 0057A8
 	rts	| 0057AA
@@ -6362,9 +6362,9 @@ Collide_AddToListA:
 	move.b	0x79(a6),d0	| 0057B2
 	move.w	d0,ccr	| 0057B6
 	bcc.b	loc_005802	| 0057B8
-	move.l	#ram_10DF7E,d0	| 0057BA
-	add.w	(ram_10DF76-A5_BASE,a5),d0	| 0057C0
-	addq.w	#0x2,(ram_10DF76-A5_BASE,a5)	| 0057C4
+	move.l	#COLLIDE_LIST_A,d0	| 0057BA
+	add.w	(COLLIDE_COUNT_A-A5_BASE,a5),d0	| 0057C0
+	addq.w	#0x2,(COLLIDE_COUNT_A-A5_BASE,a5)	| 0057C4
 	exg	d0,a0	| 0057C8
 	move.w	a6,(a0)	| 0057CA
 	rts	| 0057CC
@@ -6377,10 +6377,10 @@ Collide_AddToListC:
 	bne.b	loc_0057FE	| 0057DA
 	tst.b	0x7A(a6)	| 0057DC
 	bne.b	loc_005802	| 0057E0
-	move.l	#ram_10E1AA,d0	| 0057E2
-	add.w	(ram_10DF7C-A5_BASE,a5),d0	| 0057E8
-	addq.w	#0x2,(ram_10DF7C-A5_BASE,a5)	| 0057EC
-	andi.w	#0x1E,(ram_10DF7C-A5_BASE,a5)	| 0057F0
+	move.l	#COLLIDE_LIST_C,d0	| 0057E2
+	add.w	(COLLIDE_INDEX_C-A5_BASE,a5),d0	| 0057E8
+	addq.w	#0x2,(COLLIDE_INDEX_C-A5_BASE,a5)	| 0057EC
+	andi.w	#0x1E,(COLLIDE_INDEX_C-A5_BASE,a5)	| 0057F0
 	exg	d0,a0	| 0057F6
 	move.w	a6,(a0)	| 0057F8
 	rts	| 0057FA
@@ -6394,24 +6394,24 @@ loc_005802:
 sub_005804:
 	tst.b	0xE8(a6)	| 005804
 	bne.b	loc_0057FE	| 005808
-	move.l	#ram_10E186,d0	| 00580A
-	add.w	(ram_10DF7A-A5_BASE,a5),d0	| 005810
-	addq.w	#0x2,(ram_10DF7A-A5_BASE,a5)	| 005814
-	andi.w	#0x1E,(ram_10DF7A-A5_BASE,a5)	| 005818
+	move.l	#COLLIDE_LIST_D,d0	| 00580A
+	add.w	(COLLIDE_INDEX_D-A5_BASE,a5),d0	| 005810
+	addq.w	#0x2,(COLLIDE_INDEX_D-A5_BASE,a5)	| 005814
+	andi.w	#0x1E,(COLLIDE_INDEX_D-A5_BASE,a5)	| 005818
 	exg	d0,a0	| 00581E
 	move.w	a6,(a0)	| 005820
 	rts	| 005822
 sub_005824:
 	jsr	(sub_00583E,pc)	| 005824
 	jsr	(sub_0058B6,pc)	| 005828
-	clr.w	(ram_10DF76-A5_BASE,a5)	| 00582C
-	clr.w	(ram_10DF78-A5_BASE,a5)	| 005830
-	clr.w	(ram_10DF7A-A5_BASE,a5)	| 005834
-	clr.w	(ram_10DF7C-A5_BASE,a5)	| 005838
+	clr.w	(COLLIDE_COUNT_A-A5_BASE,a5)	| 00582C
+	clr.w	(COLLIDE_COUNT_B-A5_BASE,a5)	| 005830
+	clr.w	(COLLIDE_INDEX_D-A5_BASE,a5)	| 005834
+	clr.w	(COLLIDE_INDEX_C-A5_BASE,a5)	| 005838
 	rts	| 00583C
 sub_00583E:
-	lea.l	(ram_10E1AA-A5_BASE,a5),a4	| 00583E
-	lea.l	(ram_10E082-A5_BASE,a5),a3	| 005842
+	lea.l	(COLLIDE_LIST_C-A5_BASE,a5),a4	| 00583E
+	lea.l	(COLLIDE_LIST_B-A5_BASE,a5),a3	| 005842
 loc_005846:
 	move.l	#0x100000,d0	| 005846
 	move.w	(a4)+,d0	| 00584C
@@ -6423,7 +6423,7 @@ loc_005846:
 	jsr	(sub_00587A,pc)	| 005860
 	bra.b	loc_005846	| 005864
 loc_005866:
-	lea.l	(ram_10E082-A5_BASE,a5),a0	| 005866
+	lea.l	(COLLIDE_LIST_B-A5_BASE,a5),a0	| 005866
 	moveq	#-0x1,d0	| 00586A
 	moveq	#0x3,d1	| 00586C
 loc_00586E:
@@ -6432,7 +6432,7 @@ loc_00586E:
 	move.l	d0,(a0)+	| 005876
 	rts	| 005878
 sub_00587A:
-	lea.l	(ram_10E082-A5_BASE,a5),a3	| 00587A
+	lea.l	(COLLIDE_LIST_B-A5_BASE,a5),a3	| 00587A
 	tst.b	0xE8(a1)	| 00587E
 	bne.b	loc_0058B4	| 005882
 loc_005884:
@@ -6453,7 +6453,7 @@ loc_005884:
 loc_0058B4:
 	rts	| 0058B4
 sub_0058B6:
-	lea.l	(ram_10DF7E-A5_BASE,a5),a4	| 0058B6
+	lea.l	(COLLIDE_LIST_A-A5_BASE,a5),a4	| 0058B6
 loc_0058BA:
 	move.l	#0x100000,d0	| 0058BA
 	move.w	(a4)+,d0	| 0058C0
@@ -6472,12 +6472,12 @@ loc_0058E4:
 	jsr	(sub_0058FA,pc)	| 0058E8
 	bra.b	loc_0058BA	| 0058EC
 loc_0058EE:
-	lea.l	(ram_10E186-A5_BASE,a5),a0	| 0058EE
+	lea.l	(COLLIDE_LIST_D-A5_BASE,a5),a0	| 0058EE
 	moveq	#-0x1,d0	| 0058F2
 	jsr	(sub_005770,pc)	| 0058F4
 	rts	| 0058F8
 sub_0058FA:
-	lea.l	(ram_10E186-A5_BASE,a5),a3	| 0058FA
+	lea.l	(COLLIDE_LIST_D-A5_BASE,a5),a3	| 0058FA
 loc_0058FE:
 	move.l	#0x100000,d0	| 0058FE
 	move.w	(a3)+,d0	| 005904
@@ -6536,7 +6536,7 @@ loc_005984:
 	tst.b	0xE8(a2)	| 005984
 	bne.w	loc_005E10	| 005988
 loc_00598C:
-	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 00598C
+	cmpi.b	#0x1,(PLAYER_MODE-A5_BASE,a5)	| 00598C
 	beq.b	loc_0059BA	| 005992
 	moveq	#0x0,d5	| 005994
 	moveq	#0x0,d0	| 005996
@@ -6588,7 +6588,7 @@ loc_005A12:
 loc_005A16:
 	beq.w	loc_005A86	| 005A16
 loc_005A1A:
-	cmpa.l	#ram_102D6E,a2	| 005A1A
+	cmpa.l	#P2_OBJ_END_TEST,a2	| 005A1A
 loc_005A20:
 	bls.w	loc_005AA8	| 005A20
 	move.w	0x50(a1),d0	| 005A24
@@ -6761,7 +6761,7 @@ loc_005C32:
 	and.b	0x79(a2),d0	| 005C32
 	andi.w	#0x4,d0	| 005C36
 	beq.b	loc_005C62	| 005C3A
-	cmpa.l	#ram_102D6E,a2	| 005C3C
+	cmpa.l	#P2_OBJ_END_TEST,a2	| 005C3C
 	bls.b	loc_005C62	| 005C42
 loc_005C44:
 	jsr	(sub_005D7A,pc)	| 005C44
@@ -6849,7 +6849,7 @@ sub_005D14:
 	bvc.w	loc_005E10	| 005D1A
 	tst.w	0x86(a2)	| 005D1E
 	bmi.b	loc_005D3E	| 005D22
-	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 005D24
+	cmpi.b	#0x1,(PLAYER_MODE-A5_BASE,a5)	| 005D24
 	beq.b	loc_005D3E	| 005D2A
 	move.b	0x22(a2),d0	| 005D2C
 	move.b	0x22(a1),d1	| 005D30
@@ -6882,7 +6882,7 @@ sub_005D7A:
 	move.b	0x79(a2),d0	| 005D7A
 	move.w	d0,ccr	| 005D7E
 	bcc.w	loc_005E10	| 005D80
-	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 005D84
+	cmpi.b	#0x1,(PLAYER_MODE-A5_BASE,a5)	| 005D84
 	beq.b	loc_005D9E	| 005D8A
 	move.b	0x22(a2),d0	| 005D8C
 	move.b	0x22(a1),d1	| 005D90
@@ -7117,7 +7117,7 @@ dat_006062:
 	dc.b	0x00,0x08,0x00,0x09,0x00,0x51,0x00,0x7B
 sub_00606A:
 	moveq	#0x0,d0	| 00606A
-	cmpa.l	#ram_102D6C,a6	| 00606C
+	cmpa.l	#P2_OBJ,a6	| 00606C
 	bhi.b	loc_006076	| 006072
 	moveq	#0x2,d0	| 006074
 loc_006076:
@@ -7146,7 +7146,7 @@ loc_0060B4:
 	tst.b	(CARD_PRESENT).l	| 0060BA
 	beq.w	loc_0060F4	| 0060C0
 	move.w	#0x40,(BIOS_CRDNGH).l	| 0060C4
-	lea.l	(ram_10DD56).l,a6	| 0060CC
+	lea.l	(CARD_BUFFER).l,a6	| 0060CC
 	move.l	a6,(BIOS_CRDPTR).l	| 0060D2
 	jsr	(Card_SetSaveHeader,pc)	| 0060D8
 	move.b	#0x4,(BIOS_CRDF).l	| 0060DC
@@ -7162,7 +7162,7 @@ sub_0060FC:
 	tst.b	(CARD_PRESENT).l	| 006106
 	beq.w	loc_0061C0	| 00610C
 	move.w	#0x40,(BIOS_CRDNGH).l	| 006110
-	lea.l	(ram_10DD56).l,a6	| 006118
+	lea.l	(CARD_BUFFER).l,a6	| 006118
 	move.l	a6,(BIOS_CRDPTR).l	| 00611E
 	jsr	(Card_SetSaveHeader,pc)	| 006124
 	move.w	(AREA).l,(a6)+	| 006128
@@ -7181,7 +7181,7 @@ sub_0060FC:
 	move.b	#0x4,(BIOS_CRDF).l	| 006172
 	jsr	(CARD).l	| 00617A
 	move.w	#0x40,(BIOS_CRDNGH).l	| 006180
-	lea.l	(ram_10DD56).l,a6	| 006188
+	lea.l	(CARD_BUFFER).l,a6	| 006188
 	move.l	a6,(BIOS_CRDPTR).l	| 00618E
 	jsr	(Card_SetSaveHeader,pc)	| 006194
 	move.w	#0x18,(BIOS_CRDSIZE).l	| 006198
@@ -7201,7 +7201,7 @@ sub_0061C8:
 	beq.w	loc_006276	| 0061D8
 	clr.b	(CARD_PRESENT).l	| 0061DC
 	move.w	#0x40,(BIOS_CRDNGH).l	| 0061E2
-	lea.l	(ram_10DD56).l,a6	| 0061EA
+	lea.l	(CARD_BUFFER).l,a6	| 0061EA
 	jsr	(Card_SetSaveHeader,pc)	| 0061F0
 	moveq	#0x0,d0	| 0061F4
 	move.b	(BIOS_CRDFILE).l,d0	| 0061F6
@@ -7216,13 +7216,13 @@ loc_006218:
 	btst.l	d0,d1	| 00621E
 	beq.w	loc_006276	| 006220
 	move.w	#0x40,(BIOS_CRDNGH).l	| 006224
-	lea.l	(ram_10DD56).l,a6	| 00622C
+	lea.l	(CARD_BUFFER).l,a6	| 00622C
 	move.l	a6,(BIOS_CRDPTR).l	| 006232
 	jsr	(Card_SetSaveHeader,pc)	| 006238
 	move.w	#0x18,(BIOS_CRDSIZE).l	| 00623C
 	move.b	#0x2,(BIOS_CRDF).l	| 006244
 	jsr	(CARD).l	| 00624C
-	lea.l	(ram_10DD6A).l,a6	| 006252
+	lea.l	(CARD_BUFFER_B).l,a6	| 006252
 	move.w	(a6)+,d0	| 006258
 	move.w	(a6)+,d1	| 00625A
 	eori.w	#0x57,d1	| 00625C
@@ -7242,7 +7242,7 @@ sub_006284:
 	beq.b	loc_006276	| 006294
 	clr.b	(CARD_PRESENT).l	| 006296
 	move.w	#0x40,(BIOS_CRDNGH).l	| 00629C
-	lea.l	(ram_10DD56).l,a6	| 0062A4
+	lea.l	(CARD_BUFFER).l,a6	| 0062A4
 loc_0062AA:
 	move.l	a6,(BIOS_CRDPTR).l	| 0062AA
 	jsr	(Card_SetSaveHeader,pc)	| 0062B0
@@ -7251,7 +7251,7 @@ loc_0062AA:
 	jsr	(CARD).l	| 0062C4
 	tst.b	(BIOS_CRDRESULT).l	| 0062CA
 	bne.w	loc_0062FC	| 0062D0
-	lea.l	(ram_10DD6A).l,a6	| 0062D4
+	lea.l	(CARD_BUFFER_B).l,a6	| 0062D4
 	move.w	(a6)+,d0	| 0062DA
 	move.w	(a6)+,d1	| 0062DC
 	eori.w	#0x57,d1	| 0062DE
@@ -7283,7 +7283,7 @@ sub_00633C:
 	move.b	#0xFF,0x8F(a6)	| 00633C
 	btst.b	#0x6,(GAME_FLAGS-A5_BASE,a5)	| 006342
 	bne.b	loc_006368	| 006348
-	tst.w	(ram_1001CC-A5_BASE,a5)	| 00634A
+	tst.w	(SCENE_STEP-A5_BASE,a5)	| 00634A
 	bne.b	loc_006368	| 00634E
 	cmpi.b	#0x2,0xBD(a6)	| 006350
 	bhi.b	loc_006368	| 006356
@@ -7328,7 +7328,7 @@ loc_0063CC:
 	tst.b	(a6)	| 0063CC
 	bmi.b	loc_0063DC	| 0063CE
 	jsr	(sub_0020DE).w	| 0063D0
-	move.w	(ram_1001CC-A5_BASE,a5),d0	| 0063D4
+	move.w	(SCENE_STEP-A5_BASE,a5),d0	| 0063D4
 	bne.w	loc_0068DC	| 0063D8
 loc_0063DC:
 	movea.l	(a6),a0	| 0063DC
@@ -7340,7 +7340,7 @@ loc_0063DC:
 	jsr	(Collide_AddToListC).w	| 0063EA
 	tst.w	0xB0(a6)	| 0063EE
 	bne.b	loc_00640A	| 0063F2
-	tst.w	(ram_1001CC-A5_BASE,a5)	| 0063F4
+	tst.w	(SCENE_STEP-A5_BASE,a5)	| 0063F4
 	bne.b	loc_00640A	| 0063F8
 	jsr	(sub_005804).w	| 0063FA
 	btst.b	#0x3,(GAME_FLAGS-A5_BASE,a5)	| 0063FE
@@ -7490,9 +7490,9 @@ loc_0065BC:
 	addq.w	#0x2,d1	| 0065E8
 loc_0065EA:
 	move.w	(a0,d1.w),d0	| 0065EA
-	tst.w	(ram_100190-A5_BASE,a5)	| 0065EE
+	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 0065EE
 	beq.b	loc_006604	| 0065F2
-	tst.b	(ram_10DF44-A5_BASE,a5)	| 0065F4
+	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 0065F4
 	bmi.b	loc_006604	| 0065F8
 	sub.w	d0,0x86(a6)	| 0065FA
 	bcc.b	loc_006604	| 0065FE
@@ -7503,7 +7503,7 @@ loc_006604:
 	move.b	0x8E(a6),d0	| 006608
 	add.w	d0,d0	| 00660C
 	add.w	d0,d0	| 00660E
-	move.b	(ram_10DF73-A5_BASE,a5),d1	| 006610
+	move.b	(PLAYER_MODE-A5_BASE,a5),d1	| 006610
 	lsl.w	#0x4,d1	| 006614
 	add.w	d1,d0	| 006616
 	lea.l	(dat_006622,pc),a0	| 006618
@@ -7582,22 +7582,22 @@ Obj_ClampXToCamera:
 	swap	d1	| 0066EC
 	moveq	#0x0,d2	| 0066EE
 	move.w	(CAMERA_X-A5_BASE,a5),d2	| 0066F0
-	add.w	(ram_100A9C-A5_BASE,a5),d2	| 0066F4
+	add.w	(CAMERA_MIN_X-A5_BASE,a5),d2	| 0066F4
 	cmp.w	d2,d0	| 0066F8
 	blt.b	loc_006708	| 0066FA
 	move.w	(CAMERA_X-A5_BASE,a5),d2	| 0066FC
-	add.w	(ram_100A9E-A5_BASE,a5),d2	| 006700
+	add.w	(CAMERA_MAX_X-A5_BASE,a5),d2	| 006700
 	cmp.w	d2,d0	| 006704
 	blt.b	loc_00670A	| 006706
 loc_006708:
 	move.l	d2,d0	| 006708
 loc_00670A:
 	move.w	(CAMERA_Y-A5_BASE,a5),d2	| 00670A
-	add.w	(ram_100AA2-A5_BASE,a5),d2	| 00670E
+	add.w	(CAMERA_MAX_Y-A5_BASE,a5),d2	| 00670E
 	cmp.w	d2,d1	| 006712
 	blt.b	loc_006722	| 006714
 	move.w	(CAMERA_Y-A5_BASE,a5),d2	| 006716
-	add.w	(ram_100AA0-A5_BASE,a5),d2	| 00671A
+	add.w	(CAMERA_MIN_Y-A5_BASE,a5),d2	| 00671A
 	cmp.w	d2,d1	| 00671E
 	blt.b	loc_006724	| 006720
 loc_006722:
@@ -7643,7 +7643,7 @@ dat_0067A8:
 	dc.b	0x78,0xF0,0x64,0xF0,0x50,0xF0,0x46,0xF0,0x3C,0xF0,0x37,0xF0,0x32,0xF0,0x2D,0xF0
 loc_0067B8:
 	jsr	(sub_007204,pc)	| 0067B8
-	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 0067BC
+	cmpi.b	#0x1,(PLAYER_MODE-A5_BASE,a5)	| 0067BC
 	bne.w	loc_006836	| 0067C2
 	move.w	#0x2000,d0	| 0067C6
 	lea.l	(loc_0075CA,pc),a0	| 0067CA
@@ -7686,7 +7686,7 @@ loc_006886:
 	moveq	#0x64,d0	| 006886
 	moveq	#-0x1C,d1	| 006888
 loc_00688A:
-	tst.w	(ram_100190-A5_BASE,a5)	| 00688A
+	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 00688A
 	beq.b	loc_00689E	| 00688E
 	moveq	#0x0,d0	| 006890
 	move.b	0x8D(a6),d0	| 006892
@@ -7758,7 +7758,7 @@ loc_00696C:
 	add.w	d0,d0	| 006976
 	lea.l	(PlayerFormActions,pc),a0	| 006978
 	move.w	(a0,d0.w),0x74(a6)	| 00697C
-	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 006982
+	cmpi.b	#0x1,(PLAYER_MODE-A5_BASE,a5)	| 006982
 	bne.b	loc_0069D8	| 006988
 	move.w	0x8(a0,d0.w),0x72(a6)	| 00698A
 	move.w	#0x30,0x24(a6)	| 006990
@@ -8161,7 +8161,7 @@ loc_006FB4:
 	move.b	#0xFF,(a6)	| 006FB4
 	rts	| 006FB8
 loc_006FBA:
-	tst.w	(ram_100190-A5_BASE,a5)	| 006FBA
+	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 006FBA
 	beq.b	loc_006FD8	| 006FBE
 	moveq	#0x3,d1	| 006FC0
 loc_006FC2:
@@ -8170,10 +8170,10 @@ loc_006FC2:
 	cmpi.b	#0x2,(a3)	| 006FC8
 	beq.b	loc_00701A	| 006FCC
 	moveq	#0x0,d1	| 006FCE
-	tst.b	(ram_1001A2-A5_BASE,a5)	| 006FD0
+	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 006FD0
 	beq.w	loc_007004	| 006FD4
 loc_006FD8:
-	move.b	(ram_100199-A5_BASE,a5),d1	| 006FD8
+	move.b	(AREA_FRAMES_B-A5_BASE,a5),d1	| 006FD8
 	andi.w	#0x20,d1	| 006FDC
 	beq.b	loc_007004	| 006FE0
 	moveq	#0x1,d1	| 006FE2
@@ -8205,11 +8205,11 @@ loc_00701C:
 	moveq	#0x0,d0	| 00701C
 	move.b	0x8D(a6),d0	| 00701E
 	move.b	#0xFF,0xF0(a6)	| 007022
-	lea.l	(ram_1001AE-A5_BASE,a5),a0	| 007028
+	lea.l	(P1_LIVES_W-A5_BASE,a5),a0	| 007028
 	add.w	d0,d0	| 00702C
 	subq.w	#0x1,(a0,d0.w)	| 00702E
 	bne.b	loc_007094	| 007032
-	move.b	#0x1,(ram_10DF74-A5_BASE,a5)	| 007034
+	move.b	#0x1,(ENEMY_ALIVE-A5_BASE,a5)	| 007034
 	bsr.w	sub_007204	| 00703A
 	moveq	#0x0,d0	| 00703E
 	move.b	0x8D(a6),d0	| 007040
@@ -8226,7 +8226,7 @@ loc_007048:
 loc_007064:
 	lea.l	(BIOS_PLAYER_MOD1-A5_BASE,a5),a0	| 007064
 loc_007068:
-	lea.l	(ram_1001A0-A5_BASE,a5),a1	| 007068
+	lea.l	(P1_CONTINUE_TIMER-A5_BASE,a5),a1	| 007068
 	moveq	#0x0,d1	| 00706C
 	move.b	0x8D(a6),d1	| 00706E
 	moveq	#0x3,d2	| 007072
@@ -8242,7 +8242,7 @@ loc_007088:
 loc_007094:
 	bra.w	sub_007204	| 007094
 loc_007098:
-	tst.b	(ram_1001A2-A5_BASE,a5)	| 007098
+	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 007098
 	beq.w	loc_007126	| 00709C
 	move.b	#0x9,0xB6(a6)	| 0070A0
 	move.b	#0x3C,0xB7(a6)	| 0070A6
@@ -8250,7 +8250,7 @@ loc_007098:
 	lea.l	(dat_0467B8).l,a3	| 0070B2
 	moveq	#0x0,d5	| 0070B8
 	move.b	0x8D(a6),d5	| 0070BA
-	lea.l	(ram_1001A0-A5_BASE,a5),a0	| 0070BE
+	lea.l	(P1_CONTINUE_TIMER-A5_BASE,a5),a0	| 0070BE
 loc_0070C2:
 	move.b	(a0,d5.w),d6	| 0070C2
 	lsl.w	#0x3,d5	| 0070C6
@@ -8274,7 +8274,7 @@ loc_0070FC:
 	beq.b	loc_007106	| 007100
 	clr.b	0xB7(a6)	| 007102
 loc_007106:
-	tst.b	(ram_1001A2-A5_BASE,a5)	| 007106
+	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 007106
 loc_00710A:
 	beq.b	loc_007126	| 00710A
 	subq.b	#0x1,0xB7(a6)	| 00710C
@@ -8334,7 +8334,7 @@ loc_0071A4:
 	bne.b	loc_0071CC	| 0071BA
 	moveq	#0x0,d0	| 0071BC
 	move.b	0x8D(a6),d0	| 0071BE
-	lea.l	(ram_1001A0-A5_BASE,a5),a0	| 0071C2
+	lea.l	(P1_CONTINUE_TIMER-A5_BASE,a5),a0	| 0071C2
 	tst.b	(a0,d0.w)	| 0071C6
 	beq.b	loc_0071FA	| 0071CA
 loc_0071CC:
@@ -8414,7 +8414,7 @@ loc_0072A2:
 	move.l	#loc_007220,(a6)	| 0072B6
 	bra.b	loc_007302	| 0072BC
 loc_0072BE:
-	move.w	(ram_100198-A5_BASE,a5),d0	| 0072BE
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 0072BE
 	andi.w	#0x1,d0	| 0072C2
 	beq.w	loc_00732C	| 0072C6
 	move.w	#0x6,0x72(a6)	| 0072CA
@@ -8456,7 +8456,7 @@ loc_00733E:
 loc_007348:
 	tst.b	(a4)	| 007348
 	bmi.w	loc_007368	| 00734A
-	tst.w	(ram_100190-A5_BASE,a5)	| 00734E
+	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 00734E
 	beq.w	loc_007368	| 007352
 	lea.l	(dat_046AA8).l,a0	| 007356
 	add.w	d0,d0	| 00735C
@@ -8470,7 +8470,7 @@ loc_007368:
 	adda.w	d0,a3	| 007372
 	cmpi.b	#0x1,(a3)	| 007374
 	bne.w	loc_006FBA	| 007378
-	tst.w	(ram_100190-A5_BASE,a5)	| 00737C
+	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 00737C
 	beq.w	loc_006FBA	| 007380
 	tst.b	(a4)	| 007384
 	bmi.w	loc_007498	| 007386
@@ -8485,7 +8485,7 @@ loc_007368:
 	move.b	0x8E(a6),d1	| 0073A4
 	bne.b	loc_0073B8	| 0073A8
 	addi.w	#0x18,d0	| 0073AA
-	tst.b	(ram_10DF73-A5_BASE,a5)	| 0073AE
+	tst.b	(PLAYER_MODE-A5_BASE,a5)	| 0073AE
 	beq.b	loc_0073D2	| 0073B2
 	addq.w	#0x8,d0	| 0073B4
 	bra.b	loc_0073D2	| 0073B6
@@ -8495,7 +8495,7 @@ loc_0073B8:
 	bgt.b	loc_0073D2	| 0073C0
 loc_0073C2:
 	moveq	#0x0,d1	| 0073C2
-	move.w	(ram_100198-A5_BASE,a5),d1	| 0073C4
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d1	| 0073C4
 	andi.w	#0x20,d1	| 0073C8
 	lsr.w	#0x2,d1	| 0073CC
 	addq.w	#0x8,d1	| 0073CE
@@ -8539,7 +8539,7 @@ loc_00743A:
 	swap	d0	| 00743A
 	move.w	#0xE5F,d0	| 00743C
 	move.l	d0,(REG_VRAMADDR).l	| 007440
-	lea.l	(ram_1001AE-A5_BASE,a5),a0	| 007446
+	lea.l	(P1_LIVES_W-A5_BASE,a5),a0	| 007446
 	add.w	d1,d1	| 00744A
 	move.w	(a0,d1.w),d1	| 00744C
 	subq.w	#0x1,d1	| 007450
@@ -8603,7 +8603,7 @@ loc_0074FA:
 	rts	| 00750A
 loc_00750C:
 	movea.l	0x94(a6),a4	| 00750C
-	move.w	(ram_100198-A5_BASE,a5),d0	| 007510
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 007510
 	andi.w	#0x1,d0	| 007514
 	beq.b	loc_00751C	| 007518
 	rts	| 00751A
@@ -8614,7 +8614,7 @@ loc_00751C:
 	jsr	(Obj_UpdateScreenPos).w	| 007528
 	jmp	(DrawList_Add).w	| 00752C
 sub_007530:
-	tst.w	(ram_1001CC-A5_BASE,a5)	| 007530
+	tst.w	(SCENE_STEP-A5_BASE,a5)	| 007530
 	bne.b	loc_00756C	| 007534
 	btst.b	#0x4,(GAME_FLAGS-A5_BASE,a5)	| 007536
 	bne.b	loc_00756C	| 00753C
@@ -8633,7 +8633,7 @@ sub_007530:
 	bpl.b	loc_00756C	| 007566
 	clr.b	(a0,d0.w)	| 007568
 loc_00756C:
-	tst.w	(ram_1001CC-A5_BASE,a5)	| 00756C
+	tst.w	(SCENE_STEP-A5_BASE,a5)	| 00756C
 	bne.b	loc_0075C8	| 007570
 	tst.b	0xF6(a4)	| 007572
 	beq.b	loc_00757E	| 007576
@@ -8748,7 +8748,7 @@ loc_0076E0:
 	bpl.w	loc_007780	| 0076E8
 	tst.b	0xB8(a6)	| 0076EC
 	bne.b	loc_00770A	| 0076F0
-	move.w	(ram_100198-A5_BASE,a5),d0	| 0076F2
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 0076F2
 	andi.w	#0xF,d0	| 0076F6
 	bne.w	loc_007788	| 0076FA
 	move.w	#0x1865,d0	| 0076FE
@@ -8825,7 +8825,7 @@ loc_0077E4:
 	jsr	(Collide_AddToListC).w	| 007802
 	move.w	a6,-(a7)	| 007806
 	move.b	(a7)+,d0	| 007808
-	add.w	(ram_100198-A5_BASE,a5),d0	| 00780A
+	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 00780A
 	andi.w	#0x1,d0	| 00780E
 	beq.b	loc_00782E	| 007812
 	jsr	(Anim_SetAction).w	| 007814
@@ -8849,7 +8849,7 @@ Task_SpawnChild:
 	rts	| 007854
 sub_007856:
 	move.w	#0xFFFF,0xAE(a6)	| 007856
-	lea.l	(ram_10E082-A5_BASE,a5),a2	| 00785C
+	lea.l	(COLLIDE_LIST_B-A5_BASE,a5),a2	| 00785C
 	cmpi.w	#0xFFFF,(a2)	| 007860
 	beq.w	loc_0078BE	| 007864
 loc_007868:
@@ -8902,28 +8902,28 @@ sub_0078E8:
 	move.l	(tbl_007910,pc,d0.w),d0	| 0078F2
 	tst.b	0x8D(a6)	| 0078F6
 	beq.b	loc_007906	| 0078FA
-	move.l	d0,(ram_1001C2-A5_BASE,a5)	| 0078FC
-	clr.b	(ram_1001C7-A5_BASE,a5)	| 007900
+	move.l	d0,(SCORE_BUF_B-A5_BASE,a5)	| 0078FC
+	clr.b	(SCORE_BUF_FLAG2-A5_BASE,a5)	| 007900
 	rts	| 007904
 loc_007906:
-	move.l	d0,(ram_1001BE-A5_BASE,a5)	| 007906
-	clr.b	(ram_1001C6-A5_BASE,a5)	| 00790A
+	move.l	d0,(SCORE_BUF_A-A5_BASE,a5)	| 007906
+	clr.b	(SCORE_BUF_FLAG-A5_BASE,a5)	| 00790A
 	rts	| 00790E
 tbl_007910:
 	dc.b	0x00,0x05,0x00,0x00,0x00,0x06,0x00,0x00,0x00,0x12,0x00,0x00
 sub_00791C:
-	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 00791C
+	lea.l	(P1_OBJ-A5_BASE,a5),a6	| 00791C
 	tst.b	(a6)	| 007920
 	bmi.b	loc_007928	| 007922
 	bsr.w	sub_007932	| 007924
 loc_007928:
-	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 007928
+	lea.l	(P2_OBJ-A5_BASE,a5),a6	| 007928
 	tst.b	(a6)	| 00792C
 	bpl.b	sub_007932	| 00792E
 	rts	| 007930
 sub_007932:
 	moveq	#0x0,d0	| 007932
-	lea.l	(ram_1001C6-A5_BASE,a5),a2	| 007934
+	lea.l	(SCORE_BUF_FLAG-A5_BASE,a5),a2	| 007934
 	move.b	0x8D(a6),d0	| 007938
 	adda.w	d0,a2	| 00793C
 	move.b	(SOFTDIP_BONUS-A5_BASE,a5),d0	| 00793E
@@ -8941,7 +8941,7 @@ loc_007954:
 	add.w	d0,d0	| 00795E
 	lea.l	(P1_SCORE-A5_BASE,a5),a0	| 007960
 	adda.w	d0,a0	| 007964
-	lea.l	(ram_1001BE-A5_BASE,a5),a1	| 007966
+	lea.l	(SCORE_BUF_A-A5_BASE,a5),a1	| 007966
 	adda.w	d0,a1	| 00796A
 	move.l	(a0),d1	| 00796C
 	cmp.l	(a1),d1	| 00796E
@@ -8958,7 +8958,7 @@ loc_007954:
 	abcd	-(a0),-(a1)	| 007988
 	abcd	-(a0),-(a1)	| 00798A
 	abcd	-(a0),-(a1)	| 00798C
-	lea.l	(ram_1001AE-A5_BASE,a5),a0	| 00798E
+	lea.l	(P1_LIVES_W-A5_BASE,a5),a0	| 00798E
 	adda.w	d2,a0	| 007992
 	addq.w	#0x1,(a0)	| 007994
 	addq.b	#0x1,(a2)	| 007996
@@ -9035,21 +9035,21 @@ loc_007A30:
 	rts	| 007A32
 loc_007A34:
 	move.w	#0x2080,(0x65F00000).l	| 007A34
-	move.w	#0x0,(ram_100196-A5_BASE,a5)	| 007A3C
+	move.w	#0x0,(AREA_FRAMES-A5_BASE,a5)	| 007A3C
 	rts	| 007A42
 | DemoArea_Init [C] attract: sets up a demo stage (AREA 6 or 7), then fades in; MAME frame log
 DemoArea_Init:
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 007A44
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 007A4A
-	clr.b	(ram_100282-A5_BASE,a5)	| 007A50
-	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 007A54
-	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 007A5A
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 007A60
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 007A66
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 007A6C
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007A72
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007A78
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007A7E
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 007A50
+	move.b	#0x0,(BG0_FLAGS-A5_BASE,a5)	| 007A54
+	move.b	#0x0,(BG1_FLAGS-A5_BASE,a5)	| 007A5A
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 007A60
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 007A66
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 007A6C
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 007A72
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 007A78
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 007A7E
 	jsr	(Fix_Clear).w	| 007A84
 	jsr	(Sprite_ClearAll).w	| 007A88
 	move.l	#DemoArea_Show,0xC(a6)	| 007A8C
@@ -9064,16 +9064,16 @@ DemoArea_Show:
 	lea.l	(dat_046E98).l,a0	| 007AB0
 loc_007AB6:
 	jsr	(Fix_DrawBlock).w	| 007AB6
-	move.w	(ram_100002-A5_BASE,a5),d0	| 007ABA
+	move.w	(FRAME_TOGGLE-A5_BASE,a5),d0	| 007ABA
 	addq.w	#0x6,d0	| 007ABE
 	move.w	d0,(AREA-A5_BASE,a5)	| 007AC0
-	move.l	#0x46F1C,(ram_10DF40-A5_BASE,a5)	| 007AC4
-	tst.w	(ram_100002-A5_BASE,a5)	| 007ACC
+	move.l	#0x46F1C,(DEMO_INPUT_PTR-A5_BASE,a5)	| 007AC4
+	tst.w	(FRAME_TOGGLE-A5_BASE,a5)	| 007ACC
 	beq.b	loc_007ADA	| 007AD0
-	move.l	#0x47F1C,(ram_10DF40-A5_BASE,a5)	| 007AD2
+	move.l	#0x47F1C,(DEMO_INPUT_PTR-A5_BASE,a5)	| 007AD2
 loc_007ADA:
-	move.b	#0x1,(ram_10DF44-A5_BASE,a5)	| 007ADA
-	clr.w	(ram_100190-A5_BASE,a5)	| 007AE0
+	move.b	#0x1,(DEMO_PLAYING-A5_BASE,a5)	| 007ADA
+	clr.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 007AE0
 	move.b	#0x0,(DIFFICULTY-A5_BASE,a5)	| 007AE4
 	bclr.b	#0x5,(DEBUG_SWITCHES-A5_BASE,a5)	| 007AEA
 	bra.b	Area_Show	| 007AF0
@@ -9081,15 +9081,15 @@ loc_007ADA:
 Area_Init:
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 007AF2
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 007AF8
-	clr.b	(ram_100282-A5_BASE,a5)	| 007AFE
-	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 007B02
-	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 007B08
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 007B0E
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 007B14
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 007B1A
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007B20
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007B26
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007B2C
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 007AFE
+	move.b	#0x0,(BG0_FLAGS-A5_BASE,a5)	| 007B02
+	move.b	#0x0,(BG1_FLAGS-A5_BASE,a5)	| 007B08
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 007B0E
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 007B14
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 007B1A
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 007B20
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 007B26
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 007B2C
 	jsr	(Fix_Clear).w	| 007B32
 	jsr	(Sprite_ClearAll).w	| 007B36
 	move.l	#Area_Show,0xC(a6)	| 007B3A
@@ -9101,20 +9101,20 @@ Area_Show:
 	cmpi.w	#0x8,(AREA-A5_BASE,a5)	| 007B52
 	beq.b	loc_007B62	| 007B58
 	clr.w	(RAND_INDEX-A5_BASE,a5)	| 007B5A
-	clr.l	(ram_100196-A5_BASE,a5)	| 007B5E
+	clr.l	(AREA_FRAMES-A5_BASE,a5)	| 007B5E
 loc_007B62:
 	move.w	#0x7F8,0xB0(a6)	| 007B62
-	tst.w	(ram_100190-A5_BASE,a5)	| 007B68
+	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 007B68
 	beq.b	loc_007B9E	| 007B6C
 	andi.b	#0xFD,(DISPLAY_FLAGS-A5_BASE,a5)	| 007B6E
 	btst.b	#0x5,(DEBUG_SWITCHES-A5_BASE,a5)	| 007B74
 	beq.b	loc_007B9E	| 007B7A
 	move.b	#0x0,(DIFFICULTY-A5_BASE,a5)	| 007B7C
-	move.l	#0x46F1C,(ram_10DF40-A5_BASE,a5)	| 007B82
-	move.b	#0xFF,(ram_10DF44-A5_BASE,a5)	| 007B8A
-	tst.w	(ram_100002-A5_BASE,a5)	| 007B90
+	move.l	#0x46F1C,(DEMO_INPUT_PTR-A5_BASE,a5)	| 007B82
+	move.b	#0xFF,(DEMO_PLAYING-A5_BASE,a5)	| 007B8A
+	tst.w	(FRAME_TOGGLE-A5_BASE,a5)	| 007B90
 	beq.b	loc_007B9E	| 007B94
-	move.l	#0x47F1C,(ram_10DF40-A5_BASE,a5)	| 007B96
+	move.l	#0x47F1C,(DEMO_INPUT_PTR-A5_BASE,a5)	| 007B96
 loc_007B9E:
 	jsr	(Task_ListInit).w	| 007B9E
 	jsr	(DrawList_Clear).w	| 007BA2
@@ -9128,12 +9128,12 @@ loc_007B9E:
 loc_007BBC:
 	lea.l	(dat_046C66).l,a0	| 007BBC
 	jsr	(Fix_PrintText).w	| 007BC2
-	clr.b	(ram_10D854-A5_BASE,a5)	| 007BC6
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 007BC6
 	lea.l	(loc_0087FE,pc),a0	| 007BCA
 	move.w	#0x7000,d0	| 007BCE
 	jsr	(Task_Spawn).w	| 007BD2
-	move.l	#0xFFFFFFFF,(ram_102B5C-A5_BASE,a5)	| 007BD6
-	move.l	#0xFFFFFFFF,(ram_102B60-A5_BASE,a5)	| 007BDE
+	move.l	#0xFFFFFFFF,(TARGET_SLOT_A-A5_BASE,a5)	| 007BD6
+	move.l	#0xFFFFFFFF,(TARGET_SLOT_B-A5_BASE,a5)	| 007BDE
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 007BE6
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 007BEC
 	rts	| 007BF2
@@ -9158,12 +9158,12 @@ DemoStage6_Setup:
 	move.l	#loc_0043EE,(BG_LAYER_5-A5_BASE,a5)	| 007C40
 	move.l	#loc_0043EE,(BG_LAYER_6-A5_BASE,a5)	| 007C48
 	move.l	#loc_0043EE,(BG_LAYER_7-A5_BASE,a5)	| 007C50
-	move.w	(loc_007A34+2,pc),(ram_100284-A5_BASE,a5)	| 007C58
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 007C5E
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 007C64
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 007C6A
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 007C70
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 007C76
+	move.w	(loc_007A34+2,pc),(FIX_SCROLL_A-A5_BASE,a5)	| 007C58
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 007C5E
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 007C64
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 007C6A
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 007C70
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 007C76
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 007C7C
 	move.w	#0x1840,d0	| 007C80
 	move.b	#0x20,d1	| 007C84
@@ -9176,25 +9176,25 @@ DemoStage6_Setup:
 	move.w	#0xA,d2	| 007CA0
 	jsr	(BgLayer_Init).w	| 007CA4
 	jsr	(BgLayer_LoadNextPicture).w	| 007CA8
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 007CAC
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 007CB2
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 007CB8
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007CBE
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007CC4
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007CCA
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 007CAC
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 007CB2
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 007CB8
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 007CBE
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 007CC4
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 007CCA
 	jsr	(Players_SpawnBoth,pc)	| 007CD0
 	nop	| 007CD4
-	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 007CD6
+	move.b	#0x3,(SCENE_MODE-A5_BASE,a5)	| 007CD6
 	moveq	#0x7,d0	| 007CDC
 	jsr	(sub_005326).w	| 007CDE
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 007CE2
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 007CE6
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 007CEA
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 007CEE
-	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 007CF2
-	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 007CF8
-	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 007CFE
-	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 007D04
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 007CEA
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 007CEE
+	move.w	#0x38,(CAMERA_MIN_X-A5_BASE,a5)	| 007CF2
+	move.w	#0x108,(CAMERA_MAX_X-A5_BASE,a5)	| 007CF8
+	move.w	#0xB0,(CAMERA_MAX_Y-A5_BASE,a5)	| 007CFE
+	move.w	#0xDF,(CAMERA_MIN_Y-A5_BASE,a5)	| 007D04
 	move.l	#Game_Frame,(FRAME_ROUTINE-A5_BASE,a5)	| 007D0A
 	rts	| 007D12
 | DemoStage7_Setup [C] set-up of the attract demo stage AREA 7 (AreaSetupTable)
@@ -9207,12 +9207,12 @@ DemoStage7_Setup:
 	move.l	#loc_0043EE,(BG_LAYER_5-A5_BASE,a5)	| 007D3C
 	move.l	#loc_0043EE,(BG_LAYER_6-A5_BASE,a5)	| 007D44
 	move.l	#loc_0043EE,(BG_LAYER_7-A5_BASE,a5)	| 007D4C
-	move.w	(loc_007A34+2,pc),(ram_100284-A5_BASE,a5)	| 007D54
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 007D5A
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 007D60
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 007D66
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 007D6C
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 007D72
+	move.w	(loc_007A34+2,pc),(FIX_SCROLL_A-A5_BASE,a5)	| 007D54
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 007D5A
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 007D60
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 007D66
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 007D6C
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 007D72
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 007D78
 	move.w	#0x1840,d0	| 007D7C
 	move.b	#0x20,d1	| 007D80
@@ -9227,38 +9227,38 @@ DemoStage7_Setup:
 	jsr	(BgLayer_LoadNextPicture).w	| 007DA4
 	move.w	#0xE667,0x5C(a1)	| 007DA8
 	move.w	#0x0,0x60(a1)	| 007DAE
-	move.b	#0x52,(ram_10AEDF-A5_BASE,a5)	| 007DB4
-	move.b	#0x82,(ram_10AFDF-A5_BASE,a5)	| 007DBA
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 007DC0
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 007DC6
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 007DCC
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007DD2
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007DD8
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007DDE
+	move.b	#0x52,(BG0_FLAGS-A5_BASE,a5)	| 007DB4
+	move.b	#0x82,(BG1_FLAGS-A5_BASE,a5)	| 007DBA
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 007DC0
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 007DC6
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 007DCC
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 007DD2
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 007DD8
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 007DDE
 	jsr	(Players_SpawnBoth,pc)	| 007DE4
 	nop	| 007DE8
-	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 007DEA
+	move.b	#0x3,(SCENE_MODE-A5_BASE,a5)	| 007DEA
 	moveq	#0x8,d0	| 007DF0
 	jsr	(sub_005326).w	| 007DF2
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 007DF6
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 007DFA
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 007DFE
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 007E02
-	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 007E06
-	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 007E0C
-	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 007E12
-	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 007E18
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 007DFE
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 007E02
+	move.w	#0x38,(CAMERA_MIN_X-A5_BASE,a5)	| 007E06
+	move.w	#0x108,(CAMERA_MAX_X-A5_BASE,a5)	| 007E0C
+	move.w	#0xB0,(CAMERA_MAX_Y-A5_BASE,a5)	| 007E12
+	move.w	#0xDF,(CAMERA_MIN_Y-A5_BASE,a5)	| 007E18
 	move.l	#Game_Frame,(FRAME_ROUTINE-A5_BASE,a5)	| 007E1E
 	rts	| 007E26
 | Area1_Setup [C] set-up of area 1 (AREA 0): background layer blocks $10AE6C-$10B56C (AreaSetupTable)
 Area1_Setup:
 	movea.l	(a7)+,a0	| 007E28
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 007E2A
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 007E30
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 007E36
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 007E3C
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 007E42
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 007E48
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 007E2A
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 007E30
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 007E36
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 007E3C
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 007E42
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 007E48
 	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 007E4E
 	move.l	#loc_0043EE,(BG_LAYER_1-A5_BASE,a5)	| 007E56
 	move.l	#loc_0043EE,(BG_LAYER_2-A5_BASE,a5)	| 007E5E
@@ -9267,18 +9267,18 @@ Area1_Setup:
 	move.l	#loc_0043EE,(BG_LAYER_5-A5_BASE,a5)	| 007E76
 	move.l	#loc_0043EE,(BG_LAYER_6-A5_BASE,a5)	| 007E7E
 	move.l	#loc_0043EE,(BG_LAYER_7-A5_BASE,a5)	| 007E86
-	move.w	(loc_007A34+2,pc),(ram_100284-A5_BASE,a5)	| 007E8E
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 007E94
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 007E9A
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 007EA0
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 007EA6
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 007EAC
+	move.w	(loc_007A34+2,pc),(FIX_SCROLL_A-A5_BASE,a5)	| 007E8E
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 007E94
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 007E9A
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 007EA0
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 007EA6
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 007EAC
 	move.l	#Area_FirstStart,(FRAME_ROUTINE-A5_BASE,a5)	| 007EB2
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 007EBA
 	rts	| 007EC0
 | Area_FirstStart [C] game, area 1 only: one frame between Area_Show and Game_Frame; MAME frame log [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Area_FirstStart:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 007EC2
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 007EC2
 	lea.l	(dat_011068).l,a0	| 007EC8
 	move.w	#0x3F,(FADE_LEVEL-A5_BASE,a5)	| 007ECE
 	jsr	(Palette_LoadArea).w	| 007ED4
@@ -9303,7 +9303,7 @@ loc_007F00:
 	jsr	(BgLayer_LoadNextPicture).w	| 007F18
 	jsr	(Players_SpawnBoth,pc)	| 007F1C
 	nop	| 007F20
-	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 007F22
+	move.b	#0x3,(SCENE_MODE-A5_BASE,a5)	| 007F22
 	lea.l	(loc_0088CC,pc),a0	| 007F28
 	move.w	#0x3000,d0	| 007F2C
 	jsr	(Task_Spawn).w	| 007F30
@@ -9312,12 +9312,12 @@ loc_007F00:
 	jsr	(sub_005326).w	| 007F3C
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 007F40
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 007F44
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 007F48
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 007F4C
-	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 007F50
-	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 007F56
-	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 007F5C
-	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 007F62
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 007F48
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 007F4C
+	move.w	#0x38,(CAMERA_MIN_X-A5_BASE,a5)	| 007F50
+	move.w	#0x108,(CAMERA_MAX_X-A5_BASE,a5)	| 007F56
+	move.w	#0xB0,(CAMERA_MAX_Y-A5_BASE,a5)	| 007F5C
+	move.w	#0xDF,(CAMERA_MIN_Y-A5_BASE,a5)	| 007F62
 	move.l	#Game_Frame,(FRAME_ROUTINE-A5_BASE,a5)	| 007F68
 	bra.w	loc_007BBC	| 007F70
 | Area2_Setup [C] set-up of area 2 (AREA 1) (AreaSetupTable)
@@ -9330,12 +9330,12 @@ Area2_Setup:
 	move.l	#loc_0043EE,(BG_LAYER_5-A5_BASE,a5)	| 007F9C
 	move.l	#loc_0043EE,(BG_LAYER_6-A5_BASE,a5)	| 007FA4
 	move.l	#loc_0043EE,(BG_LAYER_7-A5_BASE,a5)	| 007FAC
-	move.w	(loc_007A34+2,pc),(ram_100284-A5_BASE,a5)	| 007FB4
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 007FBA
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 007FC0
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 007FC6
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 007FCC
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 007FD2
+	move.w	(loc_007A34+2,pc),(FIX_SCROLL_A-A5_BASE,a5)	| 007FB4
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 007FBA
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 007FC0
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 007FC6
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 007FCC
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 007FD2
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 007FD8
 	move.w	#0x1840,d0	| 007FDC
 	move.b	#0x20,d1	| 007FE0
@@ -9350,20 +9350,20 @@ loc_008000:
 	jsr	(BgLayer_Init).w	| 008000
 	jsr	(BgLayer_LoadNextPicture).w	| 008004
 loc_008008:
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 008008
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 008008
 loc_00800E:
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 00800E
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 00800E
 loc_008014:
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 008014
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 00801A
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 008014
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 00801A
 loc_008020:
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 008020
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 008026
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 008020
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 008026
 loc_00802C:
 	jsr	(Players_SpawnBoth,pc)	| 00802C
 loc_008030:
 	nop	| 008030
-	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 008032
+	move.b	#0x3,(SCENE_MODE-A5_BASE,a5)	| 008032
 	lea.l	(loc_0088CC,pc),a0	| 008038
 	move.w	#0x3000,d0	| 00803C
 	jsr	(Task_Spawn).w	| 008040
@@ -9371,12 +9371,12 @@ loc_008030:
 	jsr	(sub_005326).w	| 008046
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 00804A
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 00804E
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 008052
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 008056
-	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 00805A
-	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 008060
-	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 008066
-	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 00806C
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 008052
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 008056
+	move.w	#0x38,(CAMERA_MIN_X-A5_BASE,a5)	| 00805A
+	move.w	#0x108,(CAMERA_MAX_X-A5_BASE,a5)	| 008060
+	move.w	#0xB0,(CAMERA_MAX_Y-A5_BASE,a5)	| 008066
+	move.w	#0xDF,(CAMERA_MIN_Y-A5_BASE,a5)	| 00806C
 	move.l	#Game_Frame,(FRAME_ROUTINE-A5_BASE,a5)	| 008072
 	rts	| 00807A
 | Area3_Setup [C] set-up of area 3 (AREA 2) (AreaSetupTable)
@@ -9389,12 +9389,12 @@ Area3_Setup:
 	move.l	#loc_0043EE,(BG_LAYER_5-A5_BASE,a5)	| 0080A4
 	move.l	#loc_0043EE,(BG_LAYER_6-A5_BASE,a5)	| 0080AC
 	move.l	#loc_0043EE,(BG_LAYER_7-A5_BASE,a5)	| 0080B4
-	move.w	(loc_007A34+2,pc),(ram_100284-A5_BASE,a5)	| 0080BC
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 0080C2
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 0080C8
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 0080CE
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 0080D4
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 0080DA
+	move.w	(loc_007A34+2,pc),(FIX_SCROLL_A-A5_BASE,a5)	| 0080BC
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 0080C2
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 0080C8
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 0080CE
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 0080D4
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 0080DA
 loc_0080E0:
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 0080E0
 	move.w	#0x1840,d0	| 0080E4
@@ -9412,19 +9412,19 @@ loc_008104:
 	jsr	(BgLayer_LoadNextPicture).w	| 00810C
 	move.w	#0xE667,0x5C(a1)	| 008110
 	move.w	#0x0,0x60(a1)	| 008116
-	move.b	#0x52,(ram_10AEDF-A5_BASE,a5)	| 00811C
-	move.b	#0x82,(ram_10AFDF-A5_BASE,a5)	| 008122
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 008128
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 00812E
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 008134
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 00813A
+	move.b	#0x52,(BG0_FLAGS-A5_BASE,a5)	| 00811C
+	move.b	#0x82,(BG1_FLAGS-A5_BASE,a5)	| 008122
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 008128
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 00812E
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 008134
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 00813A
 loc_008140:
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 008140
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 008146
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 008140
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 008146
 	jsr	(Players_SpawnBoth,pc)	| 00814C
 loc_008150:
 	nop	| 008150
-	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 008152
+	move.b	#0x3,(SCENE_MODE-A5_BASE,a5)	| 008152
 	lea.l	(loc_0088CC,pc),a0	| 008158
 loc_00815C:
 	move.w	#0x3000,d0	| 00815C
@@ -9435,23 +9435,23 @@ loc_008166:
 	jsr	(sub_005326).w	| 008166
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 00816A
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 00816E
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 008172
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 008176
-	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 00817A
-	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 008180
-	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 008186
-	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 00818C
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 008172
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 008176
+	move.w	#0x38,(CAMERA_MIN_X-A5_BASE,a5)	| 00817A
+	move.w	#0x108,(CAMERA_MAX_X-A5_BASE,a5)	| 008180
+	move.w	#0xB0,(CAMERA_MAX_Y-A5_BASE,a5)	| 008186
+	move.w	#0xDF,(CAMERA_MIN_Y-A5_BASE,a5)	| 00818C
 	move.l	#Game_Frame,(FRAME_ROUTINE-A5_BASE,a5)	| 008192
 	rts	| 00819A
 | Area4_Setup [C] set-up of area 4 (AREA 3) (AreaSetupTable)
 Area4_Setup:
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 00819C
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 00819C
 loc_0081A2:
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 0081A2
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 0081A8
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 0081A2
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 0081A8
 loc_0081AE:
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 0081AE
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0081B4
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 0081AE
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 0081B4
 	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 0081BA
 	move.l	#loc_0043EE,(BG_LAYER_1-A5_BASE,a5)	| 0081C2
 	move.l	#loc_0043EE,(BG_LAYER_2-A5_BASE,a5)	| 0081CA
@@ -9462,12 +9462,12 @@ loc_0081E2:
 loc_0081EA:
 	move.l	#loc_0043EE,(BG_LAYER_6-A5_BASE,a5)	| 0081EA
 	move.l	#loc_0043EE,(BG_LAYER_7-A5_BASE,a5)	| 0081F2
-	move.w	#0x2880,(ram_100284-A5_BASE,a5)	| 0081FA
-	move.w	#0x3D80,(ram_100286-A5_BASE,a5)	| 008200
-	move.w	#0x54,(ram_100288-A5_BASE,a5)	| 008206
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 00820C
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 008212
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 008218
+	move.w	#0x2880,(FIX_SCROLL_A-A5_BASE,a5)	| 0081FA
+	move.w	#0x3D80,(FIX_SCROLL_B-A5_BASE,a5)	| 008200
+	move.w	#0x54,(FIX_SCROLL_C-A5_BASE,a5)	| 008206
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 00820C
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 008212
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 008218
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 00821E
 	move.w	#0x1840,d0	| 008222
 	move.b	#0x20,d1	| 008226
@@ -9487,7 +9487,7 @@ loc_0081EA:
 	jsr	(BgLayer_Init).w	| 00825E
 	jsr	(Players_SpawnBoth,pc)	| 008262
 	nop	| 008266
-	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 008268
+	move.b	#0x3,(SCENE_MODE-A5_BASE,a5)	| 008268
 	lea.l	(loc_0088CC,pc),a0	| 00826E
 	move.w	#0x3000,d0	| 008272
 	jsr	(Task_Spawn).w	| 008276
@@ -9495,12 +9495,12 @@ loc_0081EA:
 	jsr	(sub_005326).w	| 00827C
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 008280
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 008284
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 008288
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 00828C
-	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 008290
-	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 008296
-	move.w	#0xB0,(ram_100AA2-A5_BASE,a5)	| 00829C
-	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 0082A2
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 008288
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 00828C
+	move.w	#0x38,(CAMERA_MIN_X-A5_BASE,a5)	| 008290
+	move.w	#0x108,(CAMERA_MAX_X-A5_BASE,a5)	| 008296
+	move.w	#0xB0,(CAMERA_MAX_Y-A5_BASE,a5)	| 00829C
+	move.w	#0xDF,(CAMERA_MIN_Y-A5_BASE,a5)	| 0082A2
 	move.l	#Game_Frame,(FRAME_ROUTINE-A5_BASE,a5)	| 0082A8
 	rts	| 0082B0
 | VsStage_Setup [C] set-up of the VS stage (AREA 8) (AreaSetupTable)
@@ -9514,12 +9514,12 @@ VsStage_Setup:
 	move.l	#loc_0043EE,(BG_LAYER_6-A5_BASE,a5)	| 0082E2
 	move.l	#loc_0043EE,(BG_LAYER_7-A5_BASE,a5)	| 0082EA
 	move.b	#0x0,(DIFFICULTY-A5_BASE,a5)	| 0082F2
-	move.w	(loc_007A34+2,pc),(ram_100284-A5_BASE,a5)	| 0082F8
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 0082FE
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 008304
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 00830A
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 008310
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 008316
+	move.w	(loc_007A34+2,pc),(FIX_SCROLL_A-A5_BASE,a5)	| 0082F8
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 0082FE
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 008304
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 00830A
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 008310
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 008316
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 00831C
 	move.w	#0x40,d0	| 008320
 	move.b	#0x20,d1	| 008324
@@ -9528,35 +9528,35 @@ VsStage_Setup:
 	jsr	(BgLayer_LoadAnimPicture).w	| 008330
 	move.b	#0x87,0x73(a1)	| 008334
 	move.b	#0x2,0x82(a1)	| 00833A
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 008340
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 008346
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 00834C
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 008352
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 008358
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 00835E
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 008340
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 008346
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 00834C
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 008352
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 008358
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 00835E
 	jsr	(Players_SpawnBoth,pc)	| 008364
 	nop	| 008368
-	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 00836A
+	move.b	#0x1,(SCENE_MODE-A5_BASE,a5)	| 00836A
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 008370
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 008374
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 008378
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 00837C
-	move.w	#0x38,(ram_100A9C-A5_BASE,a5)	| 008380
-	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 008386
-	move.w	#0xC8,(ram_100AA2-A5_BASE,a5)	| 00838C
-	move.w	#0xDF,(ram_100AA0-A5_BASE,a5)	| 008392
-	move.b	#0x0,(ram_10D82A-A5_BASE,a5)	| 008398
-	move.w	#0x4,(ram_10D828-A5_BASE,a5)	| 00839E
-	move.w	#0xB3,(ram_10D81E-A5_BASE,a5)	| 0083A4
-	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 0083AA
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 008378
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 00837C
+	move.w	#0x38,(CAMERA_MIN_X-A5_BASE,a5)	| 008380
+	move.w	#0x108,(CAMERA_MAX_X-A5_BASE,a5)	| 008386
+	move.w	#0xC8,(CAMERA_MAX_Y-A5_BASE,a5)	| 00838C
+	move.w	#0xDF,(CAMERA_MIN_Y-A5_BASE,a5)	| 008392
+	move.b	#0x0,(TEXT_ON-A5_BASE,a5)	| 008398
+	move.w	#0x4,(SCENE_KIND-A5_BASE,a5)	| 00839E
+	move.w	#0xB3,(SCENE_TIMER-A5_BASE,a5)	| 0083A4
+	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 0083AA
 	bset.b	#0x3,(GAME_FLAGS-A5_BASE,a5)	| 0083B0
 	move.l	#loc_008406,(FRAME_ROUTINE-A5_BASE,a5)	| 0083B6
 loc_0083BE:
 	lea.l	(loc_008528,pc),a0	| 0083BE
 	move.w	#0x1500,d0	| 0083C2
 	jsr	(Task_Spawn).w	| 0083C6
-	clr.w	(ram_1001A0-A5_BASE,a5)	| 0083CA
-	move.w	(ram_100198-A5_BASE,a5),d0	| 0083CE
+	clr.w	(P1_CONTINUE_TIMER-A5_BASE,a5)	| 0083CA
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 0083CE
 	andi.w	#0xF,d0	| 0083D2
 	add.w	d0,d0	| 0083D6
 	lea.l	(dat_0083E6,pc),a0	| 0083D8
@@ -9573,22 +9573,22 @@ loc_008406:
 	addi.w	#0xA0,0x50(a0)	| 008416
 	addi.w	#0xC8,0x54(a0)	| 00841C
 	move.b	#0x40,0xE4(a0)	| 008422
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 008428
-	move.w	(ram_100198-A5_BASE,a5),d0	| 00842E
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 008428
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 00842E
 	andi.w	#0x1,d0	| 008432
 	beq.b	loc_008452	| 008436
 	move.l	a6,-(a7)	| 008438
-	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 00843A
+	lea.l	(P2_OBJ-A5_BASE,a5),a6	| 00843A
 	jsr	(sub_00633C).l	| 00843E
-	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 008444
+	lea.l	(P1_OBJ-A5_BASE,a5),a6	| 008444
 	jsr	(sub_00633C).l	| 008448
 	movea.l	(a7)+,a6	| 00844E
 	bra.b	loc_00846A	| 008450
 loc_008452:
 	move.l	a6,-(a7)	| 008452
-	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 008454
+	lea.l	(P1_OBJ-A5_BASE,a5),a6	| 008454
 	jsr	(sub_00633C).l	| 008458
-	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 00845E
+	lea.l	(P2_OBJ-A5_BASE,a5),a6	| 00845E
 	jsr	(sub_00633C).l	| 008462
 	movea.l	(a7)+,a6	| 008468
 loc_00846A:
@@ -9621,26 +9621,26 @@ loc_00849C:
 loc_0084B8:
 	move.w	(SCROLL_STEP-A5_BASE,a5),d0	| 0084B8
 	add.w	d0,(CAMERA_X-A5_BASE,a5)	| 0084BC
-	sub.w	d0,(ram_102C80-A5_BASE,a5)	| 0084C0
-	sub.w	d0,(ram_102D80-A5_BASE,a5)	| 0084C4
-	move.w	#0xFFFF,(ram_102CD4-A5_BASE,a5)	| 0084C8
-	move.w	#0xFFFF,(ram_102DD4-A5_BASE,a5)	| 0084CE
+	sub.w	d0,(P1_SCREEN_X-A5_BASE,a5)	| 0084C0
+	sub.w	d0,(P2_SCREEN_X-A5_BASE,a5)	| 0084C4
+	move.w	#0xFFFF,(P1_SCALE-A5_BASE,a5)	| 0084C8
+	move.w	#0xFFFF,(P2_SCALE-A5_BASE,a5)	| 0084CE
 	move.w	#0xFF,d1	| 0084D4
-	sub.w	(ram_102CC0-A5_BASE,a5),d1	| 0084D8
+	sub.w	(P1_Y-A5_BASE,a5),d1	| 0084D8
 	subi.b	#0x1F,d1	| 0084DC
 	asr.b	#0x2,d1	| 0084E0
-	sub.b	d1,(ram_102CD4-A5_BASE,a5)	| 0084E2
-	sub.b	d1,(ram_102CD5-A5_BASE,a5)	| 0084E6
+	sub.b	d1,(P1_SCALE-A5_BASE,a5)	| 0084E2
+	sub.b	d1,(P1_SCALE_V-A5_BASE,a5)	| 0084E6
 	move.w	#0xFF,d1	| 0084EA
-	sub.w	(ram_102DC0-A5_BASE,a5),d1	| 0084EE
+	sub.w	(P2_Y-A5_BASE,a5),d1	| 0084EE
 	subi.b	#0x1F,d1	| 0084F2
 	asr.b	#0x2,d1	| 0084F6
-	sub.b	d1,(ram_102DD4-A5_BASE,a5)	| 0084F8
-	sub.b	d1,(ram_102DD5-A5_BASE,a5)	| 0084FC
+	sub.b	d1,(P2_SCALE-A5_BASE,a5)	| 0084F8
+	sub.b	d1,(P2_SCALE_V-A5_BASE,a5)	| 0084FC
 	swap	d0	| 008500
 	clr.w	d0	| 008502
 	asl.l	#0x6,d0	| 008504
-	move.l	d0,(ram_10D84C-A5_BASE,a5)	| 008506
+	move.l	d0,(SCROLL_SPEED-A5_BASE,a5)	| 008506
 	jsr	(sub_0353FC).l	| 00850A
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 008510
 	moveq	#0x7,d7	| 008514
@@ -9757,24 +9757,24 @@ Game_Frame:
 	addi.w	#0xC8,0x54(a0)	| 0086A0
 	move.b	#0x40,0xE4(a0)	| 0086A6
 	move.l	a6,-(a7)	| 0086AC
-	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 0086AE
+	lea.l	(P1_OBJ-A5_BASE,a5),a6	| 0086AE
 	jsr	(sub_00633C).l	| 0086B2
-	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 0086B8
+	lea.l	(P2_OBJ-A5_BASE,a5),a6	| 0086B8
 	jsr	(sub_00633C).l	| 0086BC
 	movea.l	(a7)+,a6	| 0086C2
-	cmpi.w	#0x6,(ram_1001CC-A5_BASE,a5)	| 0086C4
+	cmpi.w	#0x6,(SCENE_STEP-A5_BASE,a5)	| 0086C4
 	beq.b	loc_0086D4	| 0086CA
-	cmpi.w	#0xD,(ram_1001CC-A5_BASE,a5)	| 0086CC
+	cmpi.w	#0xD,(SCENE_STEP-A5_BASE,a5)	| 0086CC
 	bne.b	loc_0086E0	| 0086D2
 loc_0086D4:
-	move.w	(ram_100B3A-A5_BASE,a5),(SCROLL_PUSH-A5_BASE,a5)	| 0086D4
+	move.w	(SCROLL_PUSH_SET-A5_BASE,a5),(SCROLL_PUSH-A5_BASE,a5)	| 0086D4
 	move.w	#0x2,(SCROLL_ROOM-A5_BASE,a5)	| 0086DA
 loc_0086E0:
 	jsr	(Camera_Scroll).w	| 0086E0
 	move.w	(SCROLL_STEP-A5_BASE,a5),d0	| 0086E4
 	add.w	d0,(CAMERA_X-A5_BASE,a5)	| 0086E8
-	sub.w	d0,(ram_102C80-A5_BASE,a5)	| 0086EC
-	sub.w	d0,(ram_102D80-A5_BASE,a5)	| 0086F0
+	sub.w	d0,(P1_SCREEN_X-A5_BASE,a5)	| 0086EC
+	sub.w	d0,(P2_SCREEN_X-A5_BASE,a5)	| 0086F0
 	jsr	(sub_005354).w	| 0086F4
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 0086F8
 	moveq	#0x7,d7	| 0086FC
@@ -9785,7 +9785,7 @@ loc_0086FE:
 	lea.l	0x100(a1),a1	| 008704
 	move.w	(a7)+,d7	| 008708
 	dbra	d7,loc_0086FE	| 00870A
-	move.l	(ram_100004-A5_BASE,a5),d0	| 00870E
+	move.l	(TABLE_100004-A5_BASE,a5),d0	| 00870E
 	cmp.l	(P1_SCORE-A5_BASE,a5),d0	| 008712
 	bgt.b	loc_00871C	| 008716
 	move.l	(P1_SCORE-A5_BASE,a5),d0	| 008718
@@ -9796,7 +9796,7 @@ loc_00871C:
 loc_008726:
 	lea.l	(0x7283).w,a0	| 008726
 	jsr	(sub_0020DE).w	| 00872A
-	tst.b	(ram_10DF44-A5_BASE,a5)	| 00872E
+	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 00872E
 	bne.b	loc_008736	| 008732
 	rts	| 008734
 loc_008736:
@@ -9808,10 +9808,10 @@ loc_00873E:
 	rts	| 008746
 | GameOver_Init [C] after END (and at a game over): GAME OVER text; MAME frame log
 GameOver_Init:
-	clr.b	(ram_1001A2-A5_BASE,a5)	| 008748
+	clr.b	(GAME_RUNNING-A5_BASE,a5)	| 008748
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 00874C
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 008752
-	clr.b	(ram_100282-A5_BASE,a5)	| 008758
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 008758
 	jsr	(Fix_Clear).w	| 00875C
 	jsr	(Sprite_ClearAll).w	| 008760
 	jsr	(sub_00609A).l	| 008764
@@ -9832,7 +9832,7 @@ loc_008790:
 	jsr	(sub_0060FC).l	| 00879C
 	movea.l	(a7)+,a6	| 0087A2
 loc_0087A4:
-	clr.b	(ram_100282-A5_BASE,a5)	| 0087A4
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 0087A4
 	moveq	#0x3A,d0	| 0087A8
 	jsr	(Fix_DrawRegionBlock).w	| 0087AA
 	move.w	#0x42,d0	| 0087AE
@@ -9864,17 +9864,17 @@ loc_0087F4:
 	rts	| 0087FC
 loc_0087FE:
 	move.l	a6,-(a7)	| 0087FE
-	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 008800
+	lea.l	(P1_OBJ-A5_BASE,a5),a6	| 008800
 	jsr	(sub_007856).l	| 008804
 	move.l	a4,0x90(a6)	| 00880A
-	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 00880E
+	lea.l	(P2_OBJ-A5_BASE,a5),a6	| 00880E
 	jsr	(sub_007856).l	| 008812
 	move.l	a4,0x90(a6)	| 008818
 	movea.l	(a7)+,a6	| 00881C
 	jsr	(sub_005824).w	| 00881E
-	tst.b	(ram_10DF44-A5_BASE,a5)	| 008822
+	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 008822
 	bne.w	loc_008870	| 008826
-	tst.b	(ram_10019C-A5_BASE,a5)	| 00882A
+	tst.b	(PLAYERS_IN_PLAY-A5_BASE,a5)	| 00882A
 	beq.b	loc_008832	| 00882E
 	rts	| 008830
 loc_008832:
@@ -9892,7 +9892,7 @@ loc_008848:
 	bhi.b	loc_008856	| 008852
 	rts	| 008854
 loc_008856:
-	clr.b	(ram_1001A2-A5_BASE,a5)	| 008856
+	clr.b	(GAME_RUNNING-A5_BASE,a5)	| 008856
 	move.b	#0x3,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 00885A
 	move.b	#0x3,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 008860
 	move.l	#GameOver_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 008866
@@ -9911,8 +9911,8 @@ loc_008888:
 	lea.l	(dat_046C38).l,a0	| 008888
 	movea.l	(a0,d0.w),a0	| 00888E
 	jsr	(Fix_PrintText).w	| 008892
-	clr.b	(ram_1001A2-A5_BASE,a5)	| 008896
-	move.w	#0x2,(ram_1001CC-A5_BASE,a5)	| 00889A
+	clr.b	(GAME_RUNNING-A5_BASE,a5)	| 008896
+	move.w	#0x2,(SCENE_STEP-A5_BASE,a5)	| 00889A
 	move.l	#loc_0088AE,(a6)	| 0088A0
 	move.w	#0x258,0xB0(a6)	| 0088A6
 	rts	| 0088AC
@@ -10092,7 +10092,7 @@ loc_008AE8:
 | Players_SpawnBoth [C] Player_Spawn for P1 ($102C6C) and P2 ($102D6C), each with its two helper tasks (loc_007220, loc_00749A) pointing back at it in +$94
 Players_SpawnBoth:
 	move.l	a6,-(a7)	| 008AFA
-	lea.l	(ram_102C6C-A5_BASE,a5),a6	| 008AFC
+	lea.l	(P1_OBJ-A5_BASE,a5),a6	| 008AFC
 	moveq	#0x0,d1	| 008B00
 	jsr	(Player_Spawn).l	| 008B02
 	lea.l	(loc_007220,pc),a0	| 008B08
@@ -10103,7 +10103,7 @@ Players_SpawnBoth:
 	move.w	#0x1000,d0	| 008B1C
 	jsr	(Task_Spawn).w	| 008B20
 	move.l	a6,0x94(a1)	| 008B24
-	lea.l	(ram_102D6C-A5_BASE,a5),a6	| 008B28
+	lea.l	(P2_OBJ-A5_BASE,a5),a6	| 008B28
 	moveq	#0x1,d1	| 008B2C
 	jsr	(Player_Spawn).l	| 008B2E
 	lea.l	(loc_007220,pc),a0	| 008B34
@@ -10119,16 +10119,16 @@ Players_SpawnBoth:
 | GameStart_Init [C] game start and each area change: fades, then GameStart_Show; MAME frame log
 GameStart_Init:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 008B58
-	clr.b	(ram_100282-A5_BASE,a5)	| 008B5E
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 008B5E
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 008B62
-	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 008B68
-	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 008B6E
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 008B74
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 008B7A
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 008B80
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 008B86
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 008B8C
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 008B92
+	move.b	#0x0,(BG0_FLAGS-A5_BASE,a5)	| 008B68
+	move.b	#0x0,(BG1_FLAGS-A5_BASE,a5)	| 008B6E
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 008B74
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 008B7A
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 008B80
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 008B86
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 008B8C
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 008B92
 	jsr	(Fix_Clear).w	| 008B98
 	jsr	(Sprite_ClearAll).w	| 008B9C
 	move.l	#GameStart_Show,0xC(a6)	| 008BA0
@@ -10137,19 +10137,19 @@ GameStart_Init:
 | GameStart_Show [C] first frame after the fade; MAME frame log
 GameStart_Show:
 	ori.b	#0x80,(DISPLAY_FLAGS-A5_BASE,a5)	| 008BB2
-	clr.w	(ram_100B38-A5_BASE,a5)	| 008BB8
+	clr.w	(SCROLL_PUSH_SAVE-A5_BASE,a5)	| 008BB8
 	clr.w	(SCROLL_STEP-A5_BASE,a5)	| 008BBC
-	clr.w	(ram_10E1CE-A5_BASE,a5)	| 008BC0
+	clr.w	(GAMESTART_WORD-A5_BASE,a5)	| 008BC0
 	jsr	(Task_ListInit).w	| 008BC4
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 008BC8
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 008BCE
-	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 008BD4
-	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 008BDA
-	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 008BE0
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 008BC8
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 008BCE
+	move.b	#0x80,(BG2_FLAGS-A5_BASE,a5)	| 008BD4
+	move.b	#0x80,(BG3_FLAGS-A5_BASE,a5)	| 008BDA
+	move.b	#0x80,(BG4_FLAGS-A5_BASE,a5)	| 008BE0
 loc_008BE6:
-	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 008BE6
-	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 008BEC
-	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 008BF2
+	move.b	#0x80,(BG5_FLAGS-A5_BASE,a5)	| 008BE6
+	move.b	#0x80,(BG6_FLAGS-A5_BASE,a5)	| 008BEC
+	move.b	#0x80,(BG7_FLAGS-A5_BASE,a5)	| 008BF2
 	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 008BF8
 	move.l	#loc_00442E,(BG_LAYER_1-A5_BASE,a5)	| 008C00
 	move.l	#loc_0043EE,(BG_LAYER_2-A5_BASE,a5)	| 008C08
@@ -10160,9 +10160,9 @@ loc_008BE6:
 	move.l	#loc_0043EE,(BG_LAYER_7-A5_BASE,a5)	| 008C30
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 008C38
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 008C3C
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 008C40
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 008C44
-	clr.b	(ram_10D854-A5_BASE,a5)	| 008C48
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 008C40
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 008C44
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 008C48
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 008C4C
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 008C52
 	lea.l	(loc_009348,pc),a0	| 008C58
@@ -10189,18 +10189,18 @@ GameStart_Run:
 	move.l	#loc_0098C2,(FRAME_ROUTINE-A5_BASE,a5)	| 008CA2
 	rts	| 008CAA
 loc_008CAC:
-	clr.b	(ram_1001A2-A5_BASE,a5)	| 008CAC
+	clr.b	(GAME_RUNNING-A5_BASE,a5)	| 008CAC
 	move.l	#Ending_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 008CB0
 	rts	| 008CB8
 loc_008CBA:
-	clr.b	(ram_1001A2-A5_BASE,a5)	| 008CBA
+	clr.b	(GAME_RUNNING-A5_BASE,a5)	| 008CBA
 	move.l	#StaffRoll_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 008CBE
 	rts	| 008CC6
 loc_008CC8:
-	move.w	#0x1280,(ram_100284-A5_BASE,a5)	| 008CC8
-	move.w	#0x2B80,(ram_100286-A5_BASE,a5)	| 008CCE
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 008CD4
-	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 008CDA
+	move.w	#0x1280,(FIX_SCROLL_A-A5_BASE,a5)	| 008CC8
+	move.w	#0x2B80,(FIX_SCROLL_B-A5_BASE,a5)	| 008CCE
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 008CD4
+	move.b	#0x1,(SCENE_MODE-A5_BASE,a5)	| 008CDA
 	lea.l	(loc_0093E6,pc),a0	| 008CE0
 	move.w	#0x2000,d0	| 008CE4
 	jsr	(Task_Spawn).w	| 008CE8
@@ -10224,13 +10224,13 @@ AreaChange_Run:
 	move.b	#0x20,d1	| 008D30
 	move.w	#0xC,d2	| 008D34
 	jsr	(BgLayer_Init).w	| 008D38
-	move.b	#0x87,(ram_10AFDF-A5_BASE,a5)	| 008D3C
+	move.b	#0x87,(BG1_FLAGS-A5_BASE,a5)	| 008D3C
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 008D42
 	move.w	#0x40,d0	| 008D46
 	move.b	#0x14,d1	| 008D4A
 	move.w	#0x2,d2	| 008D4E
 	jsr	(BgLayer_Init).w	| 008D52
-	move.b	#0x82,(ram_10AEDF-A5_BASE,a5)	| 008D56
+	move.b	#0x82,(BG0_FLAGS-A5_BASE,a5)	| 008D56
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 008D5C
 	lea.l	(dat_009334,pc),a4	| 008D60
 	moveq	#0x0,d0	| 008D64
@@ -10251,24 +10251,24 @@ AreaChange_Run:
 	moveq	#0x14,d1	| 008D8C
 	moveq	#0x0,d2	| 008D8E
 	jsr	(BgLayer_LoadPicture).w	| 008D90
-	move.w	#0x2,(ram_10D828-A5_BASE,a5)	| 008D94
-	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 008D9A
-	move.w	#0x2,(ram_10D81E-A5_BASE,a5)	| 008DA0
-	move.w	#0x100,(ram_10D82A-A5_BASE,a5)	| 008DA6
-	move.l	#loc_012000,(ram_10AFCC-A5_BASE,a5)	| 008DAC
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 008DB4
+	move.w	#0x2,(SCENE_KIND-A5_BASE,a5)	| 008D94
+	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 008D9A
+	move.w	#0x2,(SCENE_TIMER-A5_BASE,a5)	| 008DA0
+	move.w	#0x100,(TEXT_ON-A5_BASE,a5)	| 008DA6
+	move.l	#loc_012000,(BG1_SPEED_Y-A5_BASE,a5)	| 008DAC
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 008DB4
 	jsr	(sub_035272).l	| 008DBA
-	clr.l	(ram_10AFC8-A5_BASE,a5)	| 008DC0
+	clr.l	(BG1_SPEED_X-A5_BASE,a5)	| 008DC0
 loc_008DC4:
 	tst.b	0x14(a6)	| 008DC4
 	beq.w	loc_0092F6	| 008DC8
-	clr.b	(ram_10D854-A5_BASE,a5)	| 008DCC
-	move.b	#0x81,(ram_10AFDF-A5_BASE,a5)	| 008DD0
-	move.b	#0x81,(ram_10AEDF-A5_BASE,a5)	| 008DD6
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 008DCC
+	move.b	#0x81,(BG1_FLAGS-A5_BASE,a5)	| 008DD0
+	move.b	#0x81,(BG0_FLAGS-A5_BASE,a5)	| 008DD6
 	jsr	(Sprite_ClearAll).w	| 008DDC
-	move.w	#0x20,(ram_1001FC-A5_BASE,a5)	| 008DE0
-	move.w	#0xFFDB,(ram_1001FE-A5_BASE,a5)	| 008DE6
-	move.w	#0xFFD6,(ram_1001FA-A5_BASE,a5)	| 008DEC
+	move.w	#0x20,(FADE_GREEN-A5_BASE,a5)	| 008DE0
+	move.w	#0xFFDB,(FADE_BLUE-A5_BASE,a5)	| 008DE6
+	move.w	#0xFFD6,(FADE_RED-A5_BASE,a5)	| 008DEC
 	lea.l	(dat_0495AE).l,a0	| 008DF2
 	moveq	#0x0,d0	| 008DF8
 	move.w	(AREA-A5_BASE,a5),d0	| 008DFA
@@ -10276,7 +10276,7 @@ loc_008DC4:
 	add.w	d0,d0	| 008E00
 	movea.l	(a0,d0.w),a0	| 008E02
 	move.l	a0,0x16(a6)	| 008E06
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 008E0A
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 008E0A
 	jsr	(sub_0023D4).w	| 008E10
 	move.l	#loc_008E20,(FRAME_ROUTINE-A5_BASE,a5)	| 008E14
 	bra.w	loc_0092F6	| 008E1C
@@ -10292,7 +10292,7 @@ loc_008E20:
 	move.w	(a4),d2	| 008E3A
 	jsr	(BgLayer_Init).w	| 008E3C
 	jsr	(BgLayer_LoadNextPicture).w	| 008E40
-	move.b	#0x86,(ram_10AEDF-A5_BASE,a5)	| 008E44
+	move.b	#0x86,(BG0_FLAGS-A5_BASE,a5)	| 008E44
 	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 008E4A
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 008E52
 	move.w	#0x840,d0	| 008E56
@@ -10300,7 +10300,7 @@ loc_008E20:
 	move.w	0x2(a4),d2	| 008E5E
 	jsr	(BgLayer_Init).w	| 008E62
 	jsr	(BgLayer_LoadNextPicture).w	| 008E66
-	clr.b	(ram_10AFDF-A5_BASE,a5)	| 008E6A
+	clr.b	(BG1_FLAGS-A5_BASE,a5)	| 008E6A
 	move.l	#loc_0043EE,(BG_LAYER_1-A5_BASE,a5)	| 008E6E
 	lea.l	(BG_LAYER_2-A5_BASE,a5),a1	| 008E76
 	move.w	#0xD40,d0	| 008E7A
@@ -10311,44 +10311,44 @@ loc_008E20:
 	moveq	#0x14,d1	| 008E8C
 	moveq	#0x0,d2	| 008E8E
 	jsr	(BgLayer_LoadPicture).w	| 008E90
-	move.w	#0x10,(ram_10B0C0-A5_BASE,a5)	| 008E94
+	move.w	#0x10,(BG2_Y-A5_BASE,a5)	| 008E94
 	lea.l	(loc_00950A,pc),a0	| 008E9A
 	move.w	#0x2000,d0	| 008E9E
 	jsr	(Task_Spawn).w	| 008EA2
 	move.l	a6,0x94(a1)	| 008EA6
 	clr.b	0x14(a6)	| 008EAA
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 008EAE
-	move.w	#0x6,(ram_10D828-A5_BASE,a5)	| 008EB4
-	move.w	#0x8000,(ram_10D84C-A5_BASE,a5)	| 008EBA
-	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 008EC0
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 008EAE
+	move.w	#0x6,(SCENE_KIND-A5_BASE,a5)	| 008EB4
+	move.w	#0x8000,(SCROLL_SPEED-A5_BASE,a5)	| 008EBA
+	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 008EC0
 loc_008EC6:
-	move.w	#0x0,(ram_10D82A-A5_BASE,a5)	| 008EC6
-	move.w	#0x1,(ram_10D81E-A5_BASE,a5)	| 008ECC
+	move.w	#0x0,(TEXT_ON-A5_BASE,a5)	| 008EC6
+	move.w	#0x1,(SCENE_TIMER-A5_BASE,a5)	| 008ECC
 	move.l	#loc_008EDA,(FRAME_ROUTINE-A5_BASE,a5)	| 008ED2
 loc_008EDA:
-	move.w	(ram_100198-A5_BASE,a5),d0	| 008EDA
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 008EDA
 	andi.w	#0x3,d0	| 008EDE
 	bne.b	loc_008F02	| 008EE2
 	movea.l	0x16(a6),a0	| 008EE4
-	addq.w	#0x1,(ram_1001FA-A5_BASE,a5)	| 008EE8
-	addq.w	#0x1,(ram_1001FE-A5_BASE,a5)	| 008EEC
-	subq.w	#0x1,(ram_1001FC-A5_BASE,a5)	| 008EF0
+	addq.w	#0x1,(FADE_RED-A5_BASE,a5)	| 008EE8
+	addq.w	#0x1,(FADE_BLUE-A5_BASE,a5)	| 008EEC
+	subq.w	#0x1,(FADE_GREEN-A5_BASE,a5)	| 008EF0
 	bne.b	loc_008EFE	| 008EF4
 	move.l	#loc_008F02,(FRAME_ROUTINE-A5_BASE,a5)	| 008EF6
 loc_008EFE:
 	jsr	(sub_0023D4).w	| 008EFE
 loc_008F02:
-	subi.w	#0x80,(ram_10D84C-A5_BASE,a5)	| 008F02
-	cmpi.w	#0x100,(ram_10D84C-A5_BASE,a5)	| 008F08
+	subi.w	#0x80,(SCROLL_SPEED-A5_BASE,a5)	| 008F02
+	cmpi.w	#0x100,(SCROLL_SPEED-A5_BASE,a5)	| 008F08
 	bhi.b	loc_008F1E	| 008F0E
-	move.w	#0x100,(ram_10D84C-A5_BASE,a5)	| 008F10
+	move.w	#0x100,(SCROLL_SPEED-A5_BASE,a5)	| 008F10
 	move.l	#loc_008F1E,(FRAME_ROUTINE-A5_BASE,a5)	| 008F16
 loc_008F1E:
 	tst.b	0x14(a6)	| 008F1E
 	beq.w	loc_0092F6	| 008F22
-	move.w	(ram_1001FA-A5_BASE,a5),0x20(a6)	| 008F26
-	move.w	(ram_1001FC-A5_BASE,a5),0x22(a6)	| 008F2C
-	move.w	(ram_1001FE-A5_BASE,a5),0x24(a6)	| 008F32
+	move.w	(FADE_RED-A5_BASE,a5),0x20(a6)	| 008F26
+	move.w	(FADE_GREEN-A5_BASE,a5),0x22(a6)	| 008F2C
+	move.w	(FADE_BLUE-A5_BASE,a5),0x24(a6)	| 008F32
 	move.w	#0x0,0x26(a6)	| 008F38
 	move.l	#loc_008F46,(FRAME_ROUTINE-A5_BASE,a5)	| 008F3E
 loc_008F46:
@@ -10357,9 +10357,9 @@ loc_008F46:
 	addq.w	#0x1,0x22(a6)	| 008F4E
 	addq.w	#0x1,0x24(a6)	| 008F52
 	addq.w	#0x1,0x26(a6)	| 008F56
-	move.w	0x20(a6),(ram_1001FA-A5_BASE,a5)	| 008F5A
-	move.w	0x22(a6),(ram_1001FC-A5_BASE,a5)	| 008F60
-	move.w	0x24(a6),(ram_1001FE-A5_BASE,a5)	| 008F66
+	move.w	0x20(a6),(FADE_RED-A5_BASE,a5)	| 008F5A
+	move.w	0x22(a6),(FADE_GREEN-A5_BASE,a5)	| 008F60
+	move.w	0x24(a6),(FADE_BLUE-A5_BASE,a5)	| 008F66
 	jsr	(sub_0023D4).w	| 008F6C
 	lea.l	(dat_0495C6).l,a0	| 008F70
 	move.w	0x26(a6),(FADE_LEVEL-A5_BASE,a5)	| 008F76
@@ -10367,19 +10367,19 @@ loc_008F46:
 	cmpi.w	#0x3F,(FADE_LEVEL-A5_BASE,a5)	| 008F80
 	bls.w	loc_0092F6	| 008F86
 	move.l	#loc_008FB0,(FRAME_ROUTINE-A5_BASE,a5)	| 008F8A
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 008F92
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 008F98
-	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 008F9E
-	clr.b	(ram_100282-A5_BASE,a5)	| 008FA4
-	clr.b	(ram_10D854-A5_BASE,a5)	| 008FA8
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 008F92
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 008F98
+	move.b	#0x80,(BG2_FLAGS-A5_BASE,a5)	| 008F9E
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 008FA4
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 008FA8
 	bra.w	loc_0092F6	| 008FAC
 loc_008FB0:
 	cmpi.w	#0x2,(AREA-A5_BASE,a5)	| 008FB0
 	beq.w	loc_00918A	| 008FB6
-	move.w	#0x2880,(ram_100284-A5_BASE,a5)	| 008FBA
-	move.w	#0x4180,(ram_100286-A5_BASE,a5)	| 008FC0
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 008FC6
-	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 008FCC
+	move.w	#0x2880,(FIX_SCROLL_A-A5_BASE,a5)	| 008FBA
+	move.w	#0x4180,(FIX_SCROLL_B-A5_BASE,a5)	| 008FC0
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 008FC6
+	move.b	#0x1,(SCENE_MODE-A5_BASE,a5)	| 008FCC
 	clr.b	0x14(a6)	| 008FD2
 	move.l	#loc_00442E,d0	| 008FD6
 	move.l	d0,(BG_LAYER_0-A5_BASE,a5)	| 008FDC
@@ -10436,19 +10436,19 @@ loc_00907A:
 	move.b	#0x83,0x73(a1)	| 0090BC
 	move.w	#0x10,0x1C(a1)	| 0090C2
 	move.w	#0x20,0x54(a1)	| 0090C8
-	move.l	#0xFFFF8000,(ram_10AEC8-A5_BASE,a5)	| 0090CE
-	move.l	#0xFFFFA000,(ram_10AFC8-A5_BASE,a5)	| 0090D6
-	move.l	#0xFFFFC000,(ram_10B0C8-A5_BASE,a5)	| 0090DE
-	move.l	#0xFFFFE000,(ram_10B1C8-A5_BASE,a5)	| 0090E6
-	clr.l	(ram_10B2C8-A5_BASE,a5)	| 0090EE
-	move.b	#0x83,(ram_10AEDF-A5_BASE,a5)	| 0090F2
-	move.b	#0x83,(ram_10AFDF-A5_BASE,a5)	| 0090F8
-	move.b	#0x83,(ram_10B0DF-A5_BASE,a5)	| 0090FE
-	move.l	#0xFFFFD000,(ram_10AECC-A5_BASE,a5)	| 009104
-	move.l	#0xFFFFD000,(ram_10AFCC-A5_BASE,a5)	| 00910C
-	move.l	#0xFFFFD000,(ram_10B0CC-A5_BASE,a5)	| 009114
-	move.l	#0xFFFFD000,(ram_10B1CC-A5_BASE,a5)	| 00911C
-	move.l	#0xFFFFD000,(ram_10B2CC-A5_BASE,a5)	| 009124
+	move.l	#0xFFFF8000,(BG0_SPEED_X-A5_BASE,a5)	| 0090CE
+	move.l	#0xFFFFA000,(BG1_SPEED_X-A5_BASE,a5)	| 0090D6
+	move.l	#0xFFFFC000,(BG2_SPEED_X-A5_BASE,a5)	| 0090DE
+	move.l	#0xFFFFE000,(BG3_SPEED_X-A5_BASE,a5)	| 0090E6
+	clr.l	(BG4_SPEED_X-A5_BASE,a5)	| 0090EE
+	move.b	#0x83,(BG0_FLAGS-A5_BASE,a5)	| 0090F2
+	move.b	#0x83,(BG1_FLAGS-A5_BASE,a5)	| 0090F8
+	move.b	#0x83,(BG2_FLAGS-A5_BASE,a5)	| 0090FE
+	move.l	#0xFFFFD000,(BG0_SPEED_Y-A5_BASE,a5)	| 009104
+	move.l	#0xFFFFD000,(BG1_SPEED_Y-A5_BASE,a5)	| 00910C
+	move.l	#0xFFFFD000,(BG2_SPEED_Y-A5_BASE,a5)	| 009114
+	move.l	#0xFFFFD000,(BG3_SPEED_Y-A5_BASE,a5)	| 00911C
+	move.l	#0xFFFFD000,(BG4_SPEED_Y-A5_BASE,a5)	| 009124
 	move.w	#0x2000,d0	| 00912C
 	lea.l	(loc_009738,pc),a0	| 009130
 	jsr	(Task_Spawn).w	| 009134
@@ -10462,15 +10462,15 @@ loc_00907A:
 loc_009158:
 	tst.b	0x14(a6)	| 009158
 	beq.w	loc_0092F6	| 00915C
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 009160
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 009166
-	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 00916C
-	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 009172
-	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 009178
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 009160
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 009166
+	move.b	#0x80,(BG2_FLAGS-A5_BASE,a5)	| 00916C
+	move.b	#0x80,(BG3_FLAGS-A5_BASE,a5)	| 009172
+	move.b	#0x80,(BG4_FLAGS-A5_BASE,a5)	| 009178
 	move.l	#loc_009218,(FRAME_ROUTINE-A5_BASE,a5)	| 00917E
 	bra.w	loc_0092F6	| 009186
 loc_00918A:
-	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 00918A
+	move.b	#0x1,(SCENE_MODE-A5_BASE,a5)	| 00918A
 	clr.b	0x14(a6)	| 009190
 	move.l	#loc_0043EE,d0	| 009194
 	move.l	d0,(BG_LAYER_0-A5_BASE,a5)	| 00919A
@@ -10501,17 +10501,17 @@ loc_00918A:
 loc_0091FE:
 	tst.b	0x14(a6)	| 0091FE
 	beq.w	loc_0092F6	| 009202
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 009206
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 009206
 	move.l	#loc_009218,(FRAME_ROUTINE-A5_BASE,a5)	| 00920C
 	bra.w	loc_0092F6	| 009214
 loc_009218:
-	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 009218
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 00921E
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 009224
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 00922A
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 009230
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 009236
-	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 00923C
+	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 009218
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 00921E
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 009224
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 00922A
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 009230
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 009236
+	move.b	#0x3,(SCENE_MODE-A5_BASE,a5)	| 00923C
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 009242
 	move.w	#0x1840,d0	| 009246
 	move.b	#0x14,d1	| 00924A
@@ -10571,7 +10571,7 @@ loc_0092FC:
 	move.w	(a7)+,d7	| 009306
 	dbra	d7,loc_0092FC	| 009308
 loc_00930C:
-	move.b	(ram_1001EE-A5_BASE,a5),d0	| 00930C
+	move.b	(ANY_PRESSED-A5_BASE,a5),d0	| 00930C
 	andi.w	#0xF0,d0	| 009310
 	bne.b	loc_0092CC	| 009314
 loc_009316:
@@ -10589,7 +10589,7 @@ loc_009348:
 	bne.w	loc_0093D2	| 00934C
 	btst.b	#0x4,(DEBUG_SWITCHES-A5_BASE,a5)	| 009350
 	beq.w	loc_0093D2	| 009356
-	move.w	(ram_100198-A5_BASE,a5),d0	| 00935A
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 00935A
 	andi.w	#0x3,d0	| 00935E
 	move.w	d0,(ENDING_FORMS-A5_BASE,a5)	| 009362
 	lea.l	(dat_0497EC).l,a0	| 009366
@@ -10597,7 +10597,7 @@ loc_009348:
 	clr.w	0xB8(a6)	| 009370
 	move.l	#loc_00937A,(a6)	| 009374
 loc_00937A:
-	move.b	(ram_1001EE-A5_BASE,a5),d0	| 00937A
+	move.b	(ANY_PRESSED-A5_BASE,a5),d0	| 00937A
 	andi.w	#0x9,d0	| 00937E
 	beq.b	loc_009396	| 009382
 	addq.w	#0x1,(AREA-A5_BASE,a5)	| 009384
@@ -10605,7 +10605,7 @@ loc_00937A:
 	bls.b	loc_009396	| 00938E
 	move.w	#0x0,(AREA-A5_BASE,a5)	| 009390
 loc_009396:
-	move.b	(ram_1001EE-A5_BASE,a5),d0	| 009396
+	move.b	(ANY_PRESSED-A5_BASE,a5),d0	| 009396
 	andi.w	#0x6,d0	| 00939A
 	beq.b	loc_0093AC	| 00939E
 	subq.w	#0x1,(AREA-A5_BASE,a5)	| 0093A0
@@ -10620,7 +10620,7 @@ loc_0093AC:
 	movea.l	(a1,d0.w),a0	| 0093BC
 	move.w	#0x722C,d2	| 0093C0
 	jsr	(sub_002774).w	| 0093C4
-	move.b	(ram_1001EE-A5_BASE,a5),d0	| 0093C8
+	move.b	(ANY_PRESSED-A5_BASE,a5),d0	| 0093C8
 	andi.w	#0xF0,d0	| 0093CC
 	beq.b	loc_0093E4	| 0093D0
 loc_0093D2:
@@ -10763,7 +10763,7 @@ loc_0095B4:
 	bls.b	loc_0095C0	| 0095BA
 	jsr	(Task_Kill).w	| 0095BC
 loc_0095C0:
-	move.w	(ram_100198-A5_BASE,a5),d0	| 0095C0
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 0095C0
 	addq.w	#0x1,0x14(a6)	| 0095C4
 	andi.w	#0x2,d0	| 0095C8
 	beq.b	loc_0095D2	| 0095CC
@@ -10793,7 +10793,7 @@ loc_009622:
 	move.l	d0,0x50(a6)	| 009630
 	move.l	d1,0x54(a6)	| 009634
 loc_009638:
-	move.w	(ram_100198-A5_BASE,a5),d0	| 009638
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 009638
 	andi.w	#0x1,d0	| 00963C
 	bne.b	loc_00968A	| 009640
 	subq.w	#0x1,0x84(a6)	| 009642
@@ -10817,7 +10817,7 @@ loc_00967E:
 	jsr	(Task_Kill).w	| 009686
 loc_00968A:
 	jsr	(Obj_UpdateScreenPos).w	| 00968A
-	move.w	(ram_100198-A5_BASE,a5),d0	| 00968E
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 00968E
 	addq.w	#0x1,0x14(a6)	| 009692
 	andi.w	#0x2,d0	| 009696
 	beq.b	loc_0096A0	| 00969A
@@ -10858,7 +10858,7 @@ loc_009716:
 loc_00971A:
 	jsr	(Anim_FrameOfAction).w	| 00971A
 	move.l	a0,0x3C(a6)	| 00971E
-	move.w	(ram_100198-A5_BASE,a5),d0	| 009722
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 009722
 	addq.w	#0x1,0x14(a6)	| 009726
 	andi.w	#0x2,d0	| 00972A
 	beq.b	loc_009734	| 00972E
@@ -10937,8 +10937,8 @@ loc_009848:
 	movea.l	0xB8(a6),a4	| 009848
 loc_00984C:
 	moveq	#0x0,d0	| 00984C
-	clr.w	(ram_10E1CE-A5_BASE,a5)	| 00984E
-	move.b	(a4)+,(ram_10E1CF-A5_BASE,a5)	| 009852
+	clr.w	(GAMESTART_WORD-A5_BASE,a5)	| 00984E
+	move.b	(a4)+,(GAMESTART_BYTE-A5_BASE,a5)	| 009852
 	move.b	(a4)+,d0	| 009856
 	jsr	(Fix_DrawRegionBlock).w	| 009858
 	moveq	#0x0,d0	| 00985C
@@ -10978,13 +10978,13 @@ loc_009890:
 loc_0098C0:
 	rts	| 0098C0
 loc_0098C2:
-	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 0098C2
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 0098C8
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 0098CE
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 0098D4
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 0098DA
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 0098E0
-	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 0098E6
+	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 0098C2
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 0098C8
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 0098CE
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 0098D4
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 0098DA
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 0098E0
+	move.b	#0x3,(SCENE_MODE-A5_BASE,a5)	| 0098E6
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 0098EC
 	move.w	#0x40,d0	| 0098F0
 	move.b	#0x20,d1	| 0098F4
@@ -10997,8 +10997,8 @@ loc_0098C2:
 	jsr	(BgLayer_Init).w	| 009910
 	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 009914
 	move.l	#loc_0043EE,(BG_LAYER_1-A5_BASE,a5)	| 00991C
-	move.b	#0x83,(ram_10AEDF-A5_BASE,a5)	| 009924
-	move.b	#0x83,(ram_10AFDF-A5_BASE,a5)	| 00992A
+	move.b	#0x83,(BG0_FLAGS-A5_BASE,a5)	| 009924
+	move.b	#0x83,(BG1_FLAGS-A5_BASE,a5)	| 00992A
 	moveq	#0x30,d0	| 009930
 	moveq	#0x14,d1	| 009932
 	moveq	#0x0,d2	| 009934
@@ -11173,7 +11173,7 @@ loc_009B90:
 	move.w	#0x64,0xB0(a6)	| 009BC6
 loc_009BCC:
 	subq.w	#0x2,0x16(a6)	| 009BCC
-	subi.l	#0x4000,(ram_10AEC0-A5_BASE,a5)	| 009BD0
+	subi.l	#0x4000,(BG0_Y-A5_BASE,a5)	| 009BD0
 	subq.w	#0x1,0xB0(a6)	| 009BD8
 	bpl.b	loc_009BEC	| 009BDC
 	movea.l	0x94(a6),a0	| 009BDE
@@ -11233,7 +11233,7 @@ loc_009CA4:
 	movea.l	0x94(a6),a0	| 009CA4
 	tst.b	0x14(a0)	| 009CA8
 	bmi.w	loc_009D14	| 009CAC
-	move.w	(ram_10E1CE-A5_BASE,a5),d0	| 009CB0
+	move.w	(GAMESTART_WORD-A5_BASE,a5),d0	| 009CB0
 	bne.b	loc_009CB8	| 009CB4
 	rts	| 009CB6
 loc_009CB8:
@@ -11281,21 +11281,21 @@ loc_009D56:
 	jmp	(Task_Kill).w	| 009D62
 | Ending_SetForms [C] last fight won: ENDING_FORMS = (P1 form + P2 form) & 3; docs/undocumented.md
 Ending_SetForms:
-	move.w	#0x3,(ram_1001CC-A5_BASE,a5)	| 009D66
+	move.w	#0x3,(SCENE_STEP-A5_BASE,a5)	| 009D66
 	move.w	#0x3C,0xB0(a6)	| 009D6C
 	move.l	#loc_009D88,(a6)	| 009D72
-	move.b	(ram_102CFA-A5_BASE,a5),d0	| 009D78
-	add.b	(ram_102DFA-A5_BASE,a5),d0	| 009D7C
+	move.b	(P1_FORM-A5_BASE,a5),d0	| 009D78
+	add.b	(P2_FORM-A5_BASE,a5),d0	| 009D7C
 	andi.w	#0x3,d0	| 009D80
 	move.w	d0,(ENDING_FORMS-A5_BASE,a5)	| 009D84
 loc_009D88:
-	move.w	#0x6,(ram_102D1C-A5_BASE,a5)	| 009D88
-	move.w	#0x6,(ram_102E1C-A5_BASE,a5)	| 009D8E
+	move.w	#0x6,(P1_FIELD_B0-A5_BASE,a5)	| 009D88
+	move.w	#0x6,(P2_FIELD_B0-A5_BASE,a5)	| 009D8E
 	subq.w	#0x1,0xB0(a6)	| 009D94
 	beq.b	loc_009D9C	| 009D98
 	rts	| 009D9A
 loc_009D9C:
-	move.w	#0x7,(ram_1001CC-A5_BASE,a5)	| 009D9C
+	move.w	#0x7,(SCENE_STEP-A5_BASE,a5)	| 009D9C
 	bclr.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 009DA2
 	move.l	#loc_009DCC,(a6)	| 009DA8
 	move.w	#0x10E,0xB0(a6)	| 009DAE
@@ -11303,12 +11303,12 @@ loc_009D9C:
 	cmpi.w	#0x3,(AREA-A5_BASE,a5)	| 009DB8
 	bne.b	loc_009DC8	| 009DBE
 	move.w	#0x31,d0	| 009DC0
-	clr.b	(ram_1001A2-A5_BASE,a5)	| 009DC4
+	clr.b	(GAME_RUNNING-A5_BASE,a5)	| 009DC4
 loc_009DC8:
 	jsr	(Sound_Queue).w	| 009DC8
 loc_009DCC:
-	move.w	#0x6,(ram_102D1C-A5_BASE,a5)	| 009DCC
-	move.w	#0x6,(ram_102E1C-A5_BASE,a5)	| 009DD2
+	move.w	#0x6,(P1_FIELD_B0-A5_BASE,a5)	| 009DCC
+	move.w	#0x6,(P2_FIELD_B0-A5_BASE,a5)	| 009DD2
 	subq.w	#0x1,0xB0(a6)	| 009DD8
 	beq.b	loc_009DE0	| 009DDC
 	rts	| 009DDE
@@ -11322,9 +11322,9 @@ loc_009DE0:
 	move.l	(a0,d0.w),0xBC(a6)	| 009DF8
 	move.l	#loc_009E04,(a6)	| 009DFE
 loc_009E04:
-	move.w	#0x6,(ram_102D1C-A5_BASE,a5)	| 009E04
-	move.w	#0x6,(ram_102E1C-A5_BASE,a5)	| 009E0A
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 009E10
+	move.w	#0x6,(P1_FIELD_B0-A5_BASE,a5)	| 009E04
+	move.w	#0x6,(P2_FIELD_B0-A5_BASE,a5)	| 009E0A
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 009E10
 	movea.l	0xBC(a6),a0	| 009E16
 	move.w	0xB8(a6),(FADE_LEVEL-A5_BASE,a5)	| 009E1A
 	jsr	(Palette_LoadArea).w	| 009E20
@@ -11336,18 +11336,18 @@ loc_009E04:
 	rts	| 009E3A
 loc_009E3C:
 	move.l	#loc_009E50,(a6)	| 009E3C
-	tst.b	(ram_1001A2-A5_BASE,a5)	| 009E42
+	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 009E42
 	bne.b	loc_009E50	| 009E46
-	move.w	#0xE,(ram_1001CC-A5_BASE,a5)	| 009E48
+	move.w	#0xE,(SCENE_STEP-A5_BASE,a5)	| 009E48
 	rts	| 009E4E
 loc_009E50:
-	move.w	#0x6,(ram_102D1C-A5_BASE,a5)	| 009E50
-	move.w	#0x6,(ram_102E1C-A5_BASE,a5)	| 009E56
-	tst.b	(ram_102D6B-A5_BASE,a5)	| 009E5C
+	move.w	#0x6,(P1_FIELD_B0-A5_BASE,a5)	| 009E50
+	move.w	#0x6,(P2_FIELD_B0-A5_BASE,a5)	| 009E56
+	tst.b	(P1_FIELD_FF-A5_BASE,a5)	| 009E5C
 	bpl.b	loc_009E64	| 009E60
 	rts	| 009E62
 loc_009E64:
-	tst.b	(ram_102E6B-A5_BASE,a5)	| 009E64
+	tst.b	(P2_FIELD_FF-A5_BASE,a5)	| 009E64
 	bpl.b	loc_009E6C	| 009E68
 	rts	| 009E6A
 loc_009E6C:
@@ -11367,16 +11367,16 @@ loc_009E80:
 StaffRoll_Init:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 009E96
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 009E9C
-	clr.b	(ram_100282-A5_BASE,a5)	| 009EA2
-	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 009EA6
-	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 009EAC
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 009EB2
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 009EB8
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 009EBE
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 009EC4
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 009ECA
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 009EA2
+	move.b	#0x0,(BG0_FLAGS-A5_BASE,a5)	| 009EA6
+	move.b	#0x0,(BG1_FLAGS-A5_BASE,a5)	| 009EAC
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 009EB2
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 009EB8
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 009EBE
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 009EC4
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 009ECA
 loc_009ED0:
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 009ED0
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 009ED0
 	jsr	(Fix_Clear).w	| 009ED6
 	jsr	(Sprite_ClearAll).w	| 009EDA
 	move.l	#StaffRoll_Show,0xC(a6)	| 009EDE
@@ -11388,7 +11388,7 @@ StaffRoll_Show:
 	lea.l	(dat_00A536,pc),a0	| 009EF6
 loc_009EFA:
 	nop	| 009EFA
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 009EFC
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 009EFC
 loc_009F02:
 	move.w	#0xA,(FADE_LEVEL-A5_BASE,a5)	| 009F02
 	jsr	(Palette_LoadArea).w	| 009F08
@@ -11397,23 +11397,23 @@ loc_009F02:
 loc_009F14:
 	nop	| 009F14
 	jsr	(Palette_LoadArea).w	| 009F16
-	clr.w	(ram_100B38-A5_BASE,a5)	| 009F1A
+	clr.w	(SCROLL_PUSH_SAVE-A5_BASE,a5)	| 009F1A
 	clr.w	(SCROLL_STEP-A5_BASE,a5)	| 009F1E
 loc_009F22:
 	move.w	#0x41,d0	| 009F22
 	jsr	(Sound_Queue).w	| 009F26
 	jsr	(Task_ListInit).w	| 009F2A
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 009F2E
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 009F2E
 loc_009F34:
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 009F34
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 009F34
 loc_009F3A:
-	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 009F3A
-	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 009F40
-	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 009F46
-	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 009F4C
-	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 009F52
+	move.b	#0x80,(BG2_FLAGS-A5_BASE,a5)	| 009F3A
+	move.b	#0x80,(BG3_FLAGS-A5_BASE,a5)	| 009F40
+	move.b	#0x80,(BG4_FLAGS-A5_BASE,a5)	| 009F46
+	move.b	#0x80,(BG5_FLAGS-A5_BASE,a5)	| 009F4C
+	move.b	#0x80,(BG6_FLAGS-A5_BASE,a5)	| 009F52
 loc_009F58:
-	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 009F58
+	move.b	#0x80,(BG7_FLAGS-A5_BASE,a5)	| 009F58
 	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 009F5E
 loc_009F66:
 	move.l	#loc_00442E,(BG_LAYER_1-A5_BASE,a5)	| 009F66
@@ -11428,20 +11428,20 @@ loc_009F7E:
 loc_009F9E:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 009F9E
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 009FA2
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 009FA6
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 009FAA
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 009FA6
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 009FAA
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 009FAE
 	move.l	#StaffRoll_Start,(FRAME_ROUTINE-A5_BASE,a5)	| 009FB4
 	rts	| 009FBC
 | StaffRoll_Start [C] one frame before the scroll; MAME frame log
 StaffRoll_Start:
 	ori.b	#0x80,(DISPLAY_FLAGS-A5_BASE,a5)	| 009FBE
-	btst.b	#0x0,(ram_10E1D1-A5_BASE,a5)	| 009FC4
+	btst.b	#0x0,(ENDING_FORMS_B-A5_BASE,a5)	| 009FC4
 	bne.w	StaffRoll_StartBlossoms	| 009FCA
-	move.b	#0x0,(ram_100282-A5_BASE,a5)	| 009FCE
-	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 009FD4
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 009FDA
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 009FE0
+	move.b	#0x0,(SCENE_MODE-A5_BASE,a5)	| 009FCE
+	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 009FD4
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 009FDA
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 009FE0
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 009FE6
 	move.w	#0x40,d0	| 009FEA
 	move.b	#0x20,d1	| 009FEE
@@ -11475,13 +11475,13 @@ loc_00A03E:
 	move.w	#0x10,0x24(a6)	| 00A05C
 	move.l	#0xA65A,0x26(a6)	| 00A062
 	clr.w	0x1C(a1)	| 00A06A
-	clr.b	(ram_10D82A-A5_BASE,a5)	| 00A06E
-	move.w	#0x1,(ram_10D828-A5_BASE,a5)	| 00A072
-	move.w	#0x68,(ram_10D81E-A5_BASE,a5)	| 00A078
-	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 00A07E
-	move.w	#0x90,(ram_10D84C-A5_BASE,a5)	| 00A084
-	move.l	#0xFFFF0000,(ram_10D850-A5_BASE,a5)	| 00A08A
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 00A092
+	clr.b	(TEXT_ON-A5_BASE,a5)	| 00A06E
+	move.w	#0x1,(SCENE_KIND-A5_BASE,a5)	| 00A072
+	move.w	#0x68,(SCENE_TIMER-A5_BASE,a5)	| 00A078
+	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 00A07E
+	move.w	#0x90,(SCROLL_SPEED-A5_BASE,a5)	| 00A084
+	move.l	#0xFFFF0000,(STAFF_SCROLL-A5_BASE,a5)	| 00A08A
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 00A092
 	jsr	(sub_0351DE).l	| 00A098
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 00A09E
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 00A0A4
@@ -11507,11 +11507,11 @@ StaffRoll_Scroll:
 	move.b	#0x86,0x73(a1)	| 00A0F4
 | StaffRoll_Crew [C] staff roll over the clouds (THE CREW, about 1,300 frames); MAME frame log
 StaffRoll_Crew:
-	cmpi.w	#0x280,(ram_10AEC0-A5_BASE,a5)	| 00A0FA
+	cmpi.w	#0x280,(BG0_Y-A5_BASE,a5)	| 00A0FA
 	bls.b	loc_00A11E	| 00A100
 	move.l	#StaffRoll_End,(FRAME_ROUTINE-A5_BASE,a5)	| 00A102
-	move.b	#0x81,(ram_10AEDF-A5_BASE,a5)	| 00A10A
-	move.b	#0x81,(ram_10AFDF-A5_BASE,a5)	| 00A110
+	move.b	#0x81,(BG0_FLAGS-A5_BASE,a5)	| 00A10A
+	move.b	#0x81,(BG1_FLAGS-A5_BASE,a5)	| 00A110
 	move.l	#0xA65A,0x26(a6)	| 00A116
 loc_00A11E:
 	moveq	#0x2,d7	| 00A11E
@@ -11526,11 +11526,11 @@ loc_00A124:
 	rts	| 00A134
 | StaffRoll_StartBlossoms [C] bit 0 of ENDING_FORMS: staff roll over cherry blossoms (pictures $76/$77); forced run
 StaffRoll_StartBlossoms:
-	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 00A136
+	move.b	#0x1,(SCENE_MODE-A5_BASE,a5)	| 00A136
 	jsr	(sub_0353DE).l	| 00A13C
-	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 00A142
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 00A148
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 00A14E
+	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 00A142
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 00A148
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 00A14E
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 00A154
 	move.w	#0x40,d0	| 00A158
 	move.b	#0x20,d1	| 00A15C
@@ -11562,12 +11562,12 @@ loc_00A1B2:
 	move.w	#0x0,0x22(a6)	| 00A1C4
 	move.w	#0x10,0x24(a6)	| 00A1CA
 	move.l	#0xA65A,0x26(a6)	| 00A1D0
-	move.b	#0x1,(ram_10D82A-A5_BASE,a5)	| 00A1D8
-	move.w	#0x4,(ram_10D828-A5_BASE,a5)	| 00A1DE
-	move.w	#0xB0,(ram_10D81E-A5_BASE,a5)	| 00A1E4
-	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 00A1EA
-	move.l	#0x2000000,(ram_10D84C-A5_BASE,a5)	| 00A1F0
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 00A1F8
+	move.b	#0x1,(TEXT_ON-A5_BASE,a5)	| 00A1D8
+	move.w	#0x4,(SCENE_KIND-A5_BASE,a5)	| 00A1DE
+	move.w	#0xB0,(SCENE_TIMER-A5_BASE,a5)	| 00A1E4
+	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 00A1EA
+	move.l	#0x2000000,(SCROLL_SPEED-A5_BASE,a5)	| 00A1F0
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 00A1F8
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 00A1FE
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 00A204
 	lea.l	(loc_00A3C2,pc),a0	| 00A20A
@@ -11593,24 +11593,24 @@ loc_00A220:
 	clr.l	0x54(a1)	| 00A25C
 	move.b	#0x86,0x73(a1)	| 00A260
 loc_00A266:
-	cmpi.w	#0x280,(ram_10AEC0-A5_BASE,a5)	| 00A266
+	cmpi.w	#0x280,(BG0_Y-A5_BASE,a5)	| 00A266
 	bls.b	loc_00A28A	| 00A26C
 	move.l	#StaffRoll_End,(FRAME_ROUTINE-A5_BASE,a5)	| 00A26E
-	move.b	#0x81,(ram_10AEDF-A5_BASE,a5)	| 00A276
-	move.b	#0x81,(ram_10AFDF-A5_BASE,a5)	| 00A27C
+	move.b	#0x81,(BG0_FLAGS-A5_BASE,a5)	| 00A276
+	move.b	#0x81,(BG1_FLAGS-A5_BASE,a5)	| 00A27C
 	move.l	#0xA65A,0x26(a6)	| 00A282
 loc_00A28A:
 	jsr	(sub_0353FC).l	| 00A28A
 	bra.w	loc_00A11E	| 00A290
 | StaffRoll_End [C] end of the staff roll; MAME frame log
 StaffRoll_End:
-	clr.b	(ram_10D854-A5_BASE,a5)	| 00A294
-	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 00A298
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 00A294
+	move.b	#0x1,(SCENE_MODE-A5_BASE,a5)	| 00A298
 	moveq	#0x3B,d0	| 00A29E
 	jsr	(Fix_DrawRegionBlock).w	| 00A2A0
 	move.w	#0x3C,0xB0(a6)	| 00A2A4
 	move.l	#End_Show,(FRAME_ROUTINE-A5_BASE,a5)	| 00A2AA
-	btst.b	#0x1,(ram_10E1D1-A5_BASE,a5)	| 00A2B2
+	btst.b	#0x1,(ENDING_FORMS_B-A5_BASE,a5)	| 00A2B2
 	bne.b	EndMonks_Spawn	| 00A2B8
 	rts	| 00A2BA
 | EndMonks_Spawn [C] bit 1 of ENDING_FORMS: two objects, the row of monks under END; forced run
@@ -11936,7 +11936,7 @@ dat_00ABF0:
 	dc.b	0xA7,0x83,0xA7,0x84,0xA7,0x85
 | Player_Hero [C] main routine of form 0, the hero (Claude Yamamoto for P1, Jack Stone for P2 (character $02; P1 routine $00AC66-$00AFC0 in MAME) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Player_Hero:
-	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 00AC66
+	cmpi.b	#0x1,(PLAYER_MODE-A5_BASE,a5)	| 00AC66
 	beq.w	loc_00BA4A	| 00AC6C
 	move.b	#0x10,0xE4(a6)	| 00AC70
 	bsr.w	sub_00B65C	| 00AC76
@@ -12325,9 +12325,9 @@ loc_00B168:
 loc_00B16E:
 	clr.b	0x20(a6)	| 00B16E
 	move.w	#0x2,0xB0(a6)	| 00B172
-	tst.b	(ram_1001A2-A5_BASE,a5)	| 00B178
+	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 00B178
 	beq.w	loc_00ADA0	| 00B17C
-	tst.w	(ram_1001CC-A5_BASE,a5)	| 00B180
+	tst.w	(SCENE_STEP-A5_BASE,a5)	| 00B180
 	bne.w	loc_00ADA0	| 00B184
 	move.w	#0xE,0x74(a6)	| 00B188
 	move.w	#0x18EF,d0	| 00B18E
@@ -13095,7 +13095,7 @@ loc_00BBF2:
 	andi.w	#0xF,d0	| 00BBF6
 	move.w	d0,d1	| 00BBFA
 	addq.w	#0x1,d1	| 00BBFC
-	btst.b	#0x0,(ram_100199-A5_BASE,a5)	| 00BBFE
+	btst.b	#0x0,(AREA_FRAMES_B-A5_BASE,a5)	| 00BBFE
 loc_00BC04:
 	beq.b	loc_00BC08	| 00BC04
 	subq.w	#0x2,d1	| 00BC06
@@ -13712,9 +13712,9 @@ loc_00C482:
 loc_00C488:
 	move.b	0x21(a6),0x20(a6)	| 00C488
 	move.w	#0x2,0xB0(a6)	| 00C48E
-	tst.b	(ram_1001A2-A5_BASE,a5)	| 00C494
+	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 00C494
 	beq.w	loc_00BF40	| 00C498
-	tst.w	(ram_1001CC-A5_BASE,a5)	| 00C49C
+	tst.w	(SCENE_STEP-A5_BASE,a5)	| 00C49C
 	bne.w	loc_00BF40	| 00C4A0
 	move.w	#0xE,0x74(a6)	| 00C4A4
 	move.w	#0x18EF,d0	| 00C4AA
@@ -14029,7 +14029,7 @@ loc_00C984:
 	jsr	(Collide_AddToListC).w	| 00C984
 	jsr	(Obj_UpdateScreenPos).w	| 00C988
 	move.w	0x54(a6),0xA(a6)	| 00C98C
-	move.w	(ram_100198-A5_BASE,a5),d0	| 00C992
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 00C992
 	andi.w	#0x1,d0	| 00C996
 	move.b	d0,0x20(a6)	| 00C99A
 	jmp	(DrawList_Add).w	| 00C99E
@@ -14587,9 +14587,9 @@ loc_00D290:
 loc_00D296:
 	move.b	0x21(a6),0x20(a6)	| 00D296
 	move.w	#0x2,0xB0(a6)	| 00D29C
-	tst.b	(ram_1001A2-A5_BASE,a5)	| 00D2A2
+	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 00D2A2
 	beq.w	loc_00CE86	| 00D2A6
-	tst.w	(ram_1001CC-A5_BASE,a5)	| 00D2AA
+	tst.w	(SCENE_STEP-A5_BASE,a5)	| 00D2AA
 	bne.w	loc_00CE86	| 00D2AE
 	move.w	#0x21,0x74(a6)	| 00D2B2
 	move.w	#0x18EF,d0	| 00D2B8
@@ -15166,12 +15166,12 @@ loc_00DB42:
 loc_00DB54:
 	tst.b	0x23(a6)	| 00DB54
 	bmi.b	loc_00DB78	| 00DB58
-	move.w	(ram_100198-A5_BASE,a5),d0	| 00DB5A
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 00DB5A
 	andi.w	#0x1F,d0	| 00DB5E
 	bne.b	loc_00DB78	| 00DB62
 	move.w	#0xD,0x74(a6)	| 00DB64
 	jsr	(Rand_Byte).w	| 00DB6A
-	add.w	(ram_100198-A5_BASE,a5),d0	| 00DB6E
+	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 00DB6E
 	andi.w	#0xF,d0	| 00DB72
 	beq.b	loc_00DB90	| 00DB76
 loc_00DB78:
@@ -15438,9 +15438,9 @@ loc_00DF1C:
 loc_00DF22:
 	move.b	0x21(a6),0x20(a6)	| 00DF22
 	move.w	#0x2,0xB0(a6)	| 00DF28
-	tst.b	(ram_1001A2-A5_BASE,a5)	| 00DF2E
+	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 00DF2E
 	beq.w	loc_00DC02	| 00DF32
-	tst.w	(ram_1001CC-A5_BASE,a5)	| 00DF36
+	tst.w	(SCENE_STEP-A5_BASE,a5)	| 00DF36
 	bne.w	loc_00DC02	| 00DF3A
 	move.w	#0x1D,0x74(a6)	| 00DF3E
 	move.w	#0x18EE,d0	| 00DF44
@@ -15964,7 +15964,7 @@ loc_00E726:
 	jsr	(Collide_AddToListC).w	| 00E72A
 	move.w	a6,-(a7)	| 00E72E
 	move.b	(a7)+,d0	| 00E730
-	add.w	(ram_100198-A5_BASE,a5),d0	| 00E732
+	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 00E732
 	andi.w	#0x1,d0	| 00E736
 	bne.b	loc_00E73E	| 00E73A
 	rts	| 00E73C
@@ -16043,7 +16043,7 @@ loc_00E844:
 	jsr	(Obj_SetShrink).w	| 00E856
 	move.w	0x54(a6),0xA(a6)	| 00E85A
 loc_00E860:
-	cmpi.w	#0xD,(ram_1001CC-A5_BASE,a5)	| 00E860
+	cmpi.w	#0xD,(SCENE_STEP-A5_BASE,a5)	| 00E860
 	bne.b	loc_00E86C	| 00E866
 	jmp	(Task_Kill).w	| 00E868
 loc_00E86C:
@@ -16154,36 +16154,36 @@ loc_00E9DE:
 	ori.b	#0x16,(a5)	| 00E9DE
 	ori.b	#0x16,(a5)	| 00E9E2
 loc_00E9E6:
-	move.w	#0x5,(ram_1001CC-A5_BASE,a5)	| 00E9E6
+	move.w	#0x5,(SCENE_STEP-A5_BASE,a5)	| 00E9E6
 	move.l	#loc_00E9F2,(a6)	| 00E9EC
 loc_00E9F2:
 	move.b	(PLAYERS_JOINED-A5_BASE,a5),d0	| 00E9F2
 	move.w	d0,ccr	| 00E9F6
 	bcc.b	loc_00EA04	| 00E9F8
-	cmpi.w	#0x50,(ram_102C80-A5_BASE,a5)	| 00E9FA
+	cmpi.w	#0x50,(P1_SCREEN_X-A5_BASE,a5)	| 00E9FA
 	bgt.b	loc_00EA52	| 00EA00
 	move.w	d0,ccr	| 00EA02
 loc_00EA04:
 	bvc.b	loc_00EA0E	| 00EA04
-	cmpi.w	#0x50,(ram_102D80-A5_BASE,a5)	| 00EA06
+	cmpi.w	#0x50,(P2_SCREEN_X-A5_BASE,a5)	| 00EA06
 	bgt.b	loc_00EA52	| 00EA0C
 loc_00EA0E:
-	move.w	#0x6,(ram_1001CC-A5_BASE,a5)	| 00EA0E
-	move.w	#0x2,(ram_100B3A-A5_BASE,a5)	| 00EA14
+	move.w	#0x6,(SCENE_STEP-A5_BASE,a5)	| 00EA0E
+	move.w	#0x2,(SCROLL_PUSH_SET-A5_BASE,a5)	| 00EA14
 	move.l	#loc_00EA20,(a6)	| 00EA1A
 loc_00EA20:
 	cmpi.w	#0x1,(SCROLL_WAVE-A5_BASE,a5)	| 00EA20
 	bne.b	loc_00EA52	| 00EA26
-	move.w	#0xD,(ram_1001CC-A5_BASE,a5)	| 00EA28
+	move.w	#0xD,(SCENE_STEP-A5_BASE,a5)	| 00EA28
 	move.l	#loc_00EA34,(a6)	| 00EA2E
 loc_00EA34:
-	cmpi.w	#0x1,(ram_1001CC-A5_BASE,a5)	| 00EA34
+	cmpi.w	#0x1,(SCENE_STEP-A5_BASE,a5)	| 00EA34
 	bne.b	loc_00EA52	| 00EA3A
 	move.l	#loc_00EA42,(a6)	| 00EA3C
 loc_00EA42:
-	cmpi.w	#0x1,(ram_1001CC-A5_BASE,a5)	| 00EA42
+	cmpi.w	#0x1,(SCENE_STEP-A5_BASE,a5)	| 00EA42
 	beq.b	loc_00EA52	| 00EA48
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 00EA4A
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 00EA4A
 	jmp	(Task_Kill).w	| 00EA4E
 loc_00EA52:
 	rts	| 00EA52
@@ -16265,36 +16265,36 @@ loc_00EB82:
 	rts	| 00EB8C
 loc_00EB8E:
 	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 00EB8E
-	clr.l	(ram_10AECC-A5_BASE,a5)	| 00EB96
-	move.l	#0x80000,(ram_10AEC8-A5_BASE,a5)	| 00EB9A
-	move.b	#0x0,(ram_10D82A-A5_BASE,a5)	| 00EBA2
-	clr.w	(ram_10D828-A5_BASE,a5)	| 00EBA8
-	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 00EBAC
-	move.w	#0x83,(ram_10D81E-A5_BASE,a5)	| 00EBB2
-	ori.b	#0x1,(ram_10AEDF-A5_BASE,a5)	| 00EBB8
-	move.l	#0x30000000,(ram_10D84C-A5_BASE,a5)	| 00EBBE
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 00EBC6
+	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00EB96
+	move.l	#0x80000,(BG0_SPEED_X-A5_BASE,a5)	| 00EB9A
+	move.b	#0x0,(TEXT_ON-A5_BASE,a5)	| 00EBA2
+	clr.w	(SCENE_KIND-A5_BASE,a5)	| 00EBA8
+	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 00EBAC
+	move.w	#0x83,(SCENE_TIMER-A5_BASE,a5)	| 00EBB2
+	ori.b	#0x1,(BG0_FLAGS-A5_BASE,a5)	| 00EBB8
+	move.l	#0x30000000,(SCROLL_SPEED-A5_BASE,a5)	| 00EBBE
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 00EBC6
 	move.l	#loc_00EBD2,(a6)	| 00EBCC
 loc_00EBD2:
 	movea.l	0x94(a6),a4	| 00EBD2
 	tst.w	0xBA(a4)	| 00EBD6
 	bmi.b	loc_00EC0A	| 00EBDA
-	clr.b	(ram_10D854-A5_BASE,a5)	| 00EBDC
-	move.w	#0x20,(ram_10AE88-A5_BASE,a5)	| 00EBE0
-	clr.l	(ram_10AEC8-A5_BASE,a5)	| 00EBE6
-	clr.l	(ram_10AECC-A5_BASE,a5)	| 00EBEA
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 00EBDC
+	move.w	#0x20,(BG0_FIELD_1C-A5_BASE,a5)	| 00EBE0
+	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 00EBE6
+	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00EBEA
 	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 00EBEE
 	move.l	#loc_0043EE,(BG_LAYER_1-A5_BASE,a5)	| 00EBF6
-	clr.l	(ram_10AFC8-A5_BASE,a5)	| 00EBFE
-	clr.l	(ram_10AFCC-A5_BASE,a5)	| 00EC02
+	clr.l	(BG1_SPEED_X-A5_BASE,a5)	| 00EBFE
+	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 00EC02
 	jmp	(Task_Kill).w	| 00EC06
 loc_00EC0A:
-	clr.w	(ram_10AE88-A5_BASE,a5)	| 00EC0A
-	ori.b	#0x4,(ram_10AEDF-A5_BASE,a5)	| 00EC0E
-	move.w	(ram_100198-A5_BASE,a5),d0	| 00EC14
+	clr.w	(BG0_FIELD_1C-A5_BASE,a5)	| 00EC0A
+	ori.b	#0x4,(BG0_FLAGS-A5_BASE,a5)	| 00EC0E
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 00EC14
 	andi.w	#0x1,d0	| 00EC18
 	beq.b	loc_00EC24	| 00EC1C
-	move.w	#0x20,(ram_10AE88-A5_BASE,a5)	| 00EC1E
+	move.w	#0x20,(BG0_FIELD_1C-A5_BASE,a5)	| 00EC1E
 loc_00EC24:
 	rts	| 00EC24
 loc_00EC26:
@@ -16323,7 +16323,7 @@ loc_00EC66:
 	rts	| 00EC74
 loc_00EC76:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00EC76
-	move.w	#0x3,(ram_1001CC-A5_BASE,a5)	| 00EC7A
+	move.w	#0x3,(SCENE_STEP-A5_BASE,a5)	| 00EC7A
 	move.w	#0x3C,0xB0(a6)	| 00EC80
 	move.l	#loc_00EC8C,(a6)	| 00EC86
 loc_00EC8C:
@@ -16331,7 +16331,7 @@ loc_00EC8C:
 	beq.b	loc_00EC94	| 00EC90
 	rts	| 00EC92
 loc_00EC94:
-	move.w	#0x7,(ram_1001CC-A5_BASE,a5)	| 00EC94
+	move.w	#0x7,(SCENE_STEP-A5_BASE,a5)	| 00EC94
 	move.w	#0x3C,0xB0(a6)	| 00EC9A
 	move.w	#0xA30,d0	| 00ECA0
 	jsr	(Sound_Queue).w	| 00ECA4
@@ -16350,7 +16350,7 @@ loc_00ECB6:
 	move.l	a1,0x98(a6)	| 00ECCE
 	clr.w	0xB8(a6)	| 00ECD2
 	move.l	#loc_00ECE6,(a6)	| 00ECD6
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 00ECDC
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 00ECDC
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 00ECE2
 loc_00ECE6:
 	movea.l	0xBC(a6),a4	| 00ECE6
@@ -16361,13 +16361,13 @@ loc_00ECE6:
 	bhi.b	loc_00ECFE	| 00ECFA
 	rts	| 00ECFC
 loc_00ECFE:
-	move.w	#0xA,(ram_1001CC-A5_BASE,a5)	| 00ECFE
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 00ED04
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 00ED0A
-	clr.l	(ram_10AEBC-A5_BASE,a5)	| 00ED10
-	clr.l	(ram_10AFBC-A5_BASE,a5)	| 00ED14
-	clr.l	(ram_10AEC0-A5_BASE,a5)	| 00ED18
-	clr.l	(ram_10AFC0-A5_BASE,a5)	| 00ED1C
+	move.w	#0xA,(SCENE_STEP-A5_BASE,a5)	| 00ECFE
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 00ED04
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 00ED0A
+	clr.l	(BG0_X-A5_BASE,a5)	| 00ED10
+	clr.l	(BG1_X-A5_BASE,a5)	| 00ED14
+	clr.l	(BG0_Y-A5_BASE,a5)	| 00ED18
+	clr.l	(BG1_Y-A5_BASE,a5)	| 00ED1C
 	move.w	#0x3C,0xB0(a6)	| 00ED20
 	move.l	#loc_00ED2C,(a6)	| 00ED26
 loc_00ED2C:
@@ -16403,12 +16403,12 @@ loc_00ED8A:
 	move.w	#0x1,0xB8(a6)	| 00ED94
 	move.l	#loc_00EDAE,(a6)	| 00ED9A
 loc_00EDA0:
-	move.b	0xB1(a6),(ram_102CD5-A5_BASE,a5)	| 00EDA0
-	move.b	0xB1(a6),(ram_102DD5-A5_BASE,a5)	| 00EDA6
+	move.b	0xB1(a6),(P1_SCALE_V-A5_BASE,a5)	| 00EDA0
+	move.b	0xB1(a6),(P2_SCALE_V-A5_BASE,a5)	| 00EDA6
 	rts	| 00EDAC
 loc_00EDAE:
-	move.b	#0x83,(ram_10AEDF-A5_BASE,a5)	| 00EDAE
-	move.b	#0x83,(ram_10AFDF-A5_BASE,a5)	| 00EDB4
+	move.b	#0x83,(BG0_FLAGS-A5_BASE,a5)	| 00EDAE
+	move.b	#0x83,(BG1_FLAGS-A5_BASE,a5)	| 00EDB4
 	move.w	#0xFFFF,0xBA(a6)	| 00EDBA
 	move.w	#0x2500,d0	| 00EDC0
 	lea.l	(loc_00F768,pc),a0	| 00EDC4
@@ -16425,27 +16425,27 @@ loc_00EDE2:
 	rts	| 00EDEC
 loc_00EDEE:
 	move.w	#0x8C,(P1_X-A5_BASE,a5)	| 00EDEE
-	move.w	#0xC8,(ram_102CC0-A5_BASE,a5)	| 00EDF4
-	move.w	#0xC8,(ram_102C90-A5_BASE,a5)	| 00EDFA
-	clr.b	(ram_102C8E-A5_BASE,a5)	| 00EE00
+	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 00EDF4
+	move.w	#0xC8,(P1_HEIGHT-A5_BASE,a5)	| 00EDFA
+	clr.b	(P1_FLAGS-A5_BASE,a5)	| 00EE00
 	move.w	#0x78,(P2_X-A5_BASE,a5)	| 00EE04
-	move.w	#0xDC,(ram_102DC0-A5_BASE,a5)	| 00EE0A
-	move.w	#0xC8,(ram_102D90-A5_BASE,a5)	| 00EE10
-	clr.b	(ram_102D8E-A5_BASE,a5)	| 00EE16
+	move.w	#0xDC,(P2_Y-A5_BASE,a5)	| 00EE0A
+	move.w	#0xC8,(P2_HEIGHT-A5_BASE,a5)	| 00EE10
+	clr.b	(P2_FLAGS-A5_BASE,a5)	| 00EE16
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 00EE1A
 	add.w	d0,(P1_X-A5_BASE,a5)	| 00EE1E
 	add.w	d0,(P2_X-A5_BASE,a5)	| 00EE22
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 00EE26
-	add.w	d0,(ram_102CC0-A5_BASE,a5)	| 00EE2A
-	add.w	d0,(ram_102DC0-A5_BASE,a5)	| 00EE2E
-	move.w	#0x1,(ram_1001CC-A5_BASE,a5)	| 00EE32
-	move.b	#0xFF,(ram_102CD5-A5_BASE,a5)	| 00EE38
-	move.b	#0xFF,(ram_102DD5-A5_BASE,a5)	| 00EE3E
+	add.w	d0,(P1_Y-A5_BASE,a5)	| 00EE2A
+	add.w	d0,(P2_Y-A5_BASE,a5)	| 00EE2E
+	move.w	#0x1,(SCENE_STEP-A5_BASE,a5)	| 00EE32
+	move.b	#0xFF,(P1_SCALE_V-A5_BASE,a5)	| 00EE38
+	move.b	#0xFF,(P2_SCALE_V-A5_BASE,a5)	| 00EE3E
 	move.w	#0x3C,0xB0(a6)	| 00EE44
 	move.l	#loc_00EE52,(a6)	| 00EE4A
 	rts	| 00EE50
 loc_00EE52:
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 00EE52
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 00EE52
 	subq.w	#0x1,0xB0(a6)	| 00EE56
 	beq.b	loc_00EE5E	| 00EE5A
 	rts	| 00EE5C
@@ -16471,7 +16471,7 @@ loc_00EE92:
 	bne.b	loc_00EE9A	| 00EE96
 	rts	| 00EE98
 loc_00EE9A:
-	move.w	#0x3,(ram_1001CC-A5_BASE,a5)	| 00EE9A
+	move.w	#0x3,(SCENE_STEP-A5_BASE,a5)	| 00EE9A
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00EEA0
 	move.w	#0x3C,0xB0(a6)	| 00EEA4
 	move.l	#loc_00EEB0,(a6)	| 00EEAA
@@ -16480,7 +16480,7 @@ loc_00EEB0:
 	bmi.b	loc_00EEB8	| 00EEB4
 	rts	| 00EEB6
 loc_00EEB8:
-	move.w	#0x7,(ram_1001CC-A5_BASE,a5)	| 00EEB8
+	move.w	#0x7,(SCENE_STEP-A5_BASE,a5)	| 00EEB8
 	move.w	#0x3C,0xB0(a6)	| 00EEBE
 	move.w	#0xA30,d0	| 00EEC4
 	jsr	(Sound_Queue).w	| 00EEC8
@@ -16509,13 +16509,13 @@ loc_00EF04:
 	bhi.b	loc_00EF1E	| 00EF1A
 	rts	| 00EF1C
 loc_00EF1E:
-	move.w	#0xB,(ram_1001CC-A5_BASE,a5)	| 00EF1E
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 00EF24
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 00EF2A
-	clr.l	(ram_10AEBC-A5_BASE,a5)	| 00EF30
-	clr.l	(ram_10AFBC-A5_BASE,a5)	| 00EF34
-	clr.l	(ram_10AEC0-A5_BASE,a5)	| 00EF38
-	clr.l	(ram_10AFC0-A5_BASE,a5)	| 00EF3C
+	move.w	#0xB,(SCENE_STEP-A5_BASE,a5)	| 00EF1E
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 00EF24
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 00EF2A
+	clr.l	(BG0_X-A5_BASE,a5)	| 00EF30
+	clr.l	(BG1_X-A5_BASE,a5)	| 00EF34
+	clr.l	(BG0_Y-A5_BASE,a5)	| 00EF38
+	clr.l	(BG1_Y-A5_BASE,a5)	| 00EF3C
 	move.w	#0x3C,0xB0(a6)	| 00EF40
 	clr.w	0xBA(a6)	| 00EF46
 	move.l	#loc_00EF50,(a6)	| 00EF4A
@@ -16551,23 +16551,23 @@ loc_00EF76:
 	move.l	a6,0x94(a1)	| 00EFB2
 	move.l	a1,0x98(a6)	| 00EFB6
 	clr.w	0xB8(a6)	| 00EFBA
-	move.w	#0xA,(ram_1001CC-A5_BASE,a5)	| 00EFBE
+	move.w	#0xA,(SCENE_STEP-A5_BASE,a5)	| 00EFBE
 	move.w	#0x8C,(P1_X-A5_BASE,a5)	| 00EFC4
-	move.w	#0xC8,(ram_102CC0-A5_BASE,a5)	| 00EFCA
-	clr.l	(ram_102C90-A5_BASE,a5)	| 00EFD0
-	clr.b	(ram_102C8E-A5_BASE,a5)	| 00EFD4
+	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 00EFCA
+	clr.l	(P1_HEIGHT-A5_BASE,a5)	| 00EFD0
+	clr.b	(P1_FLAGS-A5_BASE,a5)	| 00EFD4
 	move.w	#0x78,(P2_X-A5_BASE,a5)	| 00EFD8
-	move.w	#0xDC,(ram_102DC0-A5_BASE,a5)	| 00EFDE
-	clr.l	(ram_102D90-A5_BASE,a5)	| 00EFE4
-	clr.b	(ram_102D8E-A5_BASE,a5)	| 00EFE8
+	move.w	#0xDC,(P2_Y-A5_BASE,a5)	| 00EFDE
+	clr.l	(P2_HEIGHT-A5_BASE,a5)	| 00EFE4
+	clr.b	(P2_FLAGS-A5_BASE,a5)	| 00EFE8
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 00EFEC
 	add.w	d0,(P1_X-A5_BASE,a5)	| 00EFF0
 	add.w	d0,(P2_X-A5_BASE,a5)	| 00EFF4
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 00EFF8
-	add.w	d0,(ram_102CC0-A5_BASE,a5)	| 00EFFC
-	add.w	d0,(ram_102DC0-A5_BASE,a5)	| 00F000
-	clr.b	(ram_102CD5-A5_BASE,a5)	| 00F004
-	clr.b	(ram_102DD5-A5_BASE,a5)	| 00F008
+	add.w	d0,(P1_Y-A5_BASE,a5)	| 00EFFC
+	add.w	d0,(P2_Y-A5_BASE,a5)	| 00F000
+	clr.b	(P1_SCALE_V-A5_BASE,a5)	| 00F004
+	clr.b	(P2_SCALE_V-A5_BASE,a5)	| 00F008
 	move.l	#loc_00F016,(a6)	| 00F00C
 	jsr	(sub_00539C).w	| 00F012
 loc_00F016:
@@ -16578,13 +16578,13 @@ loc_00F016:
 loc_00F022:
 	move.l	#loc_00F028,(a6)	| 00F022
 loc_00F028:
-	addq.b	#0x2,(ram_102CD5-A5_BASE,a5)	| 00F028
-	addq.b	#0x2,(ram_102DD5-A5_BASE,a5)	| 00F02C
+	addq.b	#0x2,(P1_SCALE_V-A5_BASE,a5)	| 00F028
+	addq.b	#0x2,(P2_SCALE_V-A5_BASE,a5)	| 00F02C
 	bcs.b	loc_00F034	| 00F030
 	rts	| 00F032
 loc_00F034:
-	move.b	#0xFF,(ram_102CD5-A5_BASE,a5)	| 00F034
-	move.b	#0xFF,(ram_102DD5-A5_BASE,a5)	| 00F03A
+	move.b	#0xFF,(P1_SCALE_V-A5_BASE,a5)	| 00F034
+	move.b	#0xFF,(P2_SCALE_V-A5_BASE,a5)	| 00F03A
 	move.w	#0x3C,0xB0(a6)	| 00F040
 	move.w	#0xA30,d0	| 00F046
 	jsr	(Sound_Queue).w	| 00F04A
@@ -16595,7 +16595,7 @@ loc_00F054:
 	rts	| 00F05A
 loc_00F05C:
 	move.w	#0x1,0xB8(a6)	| 00F05C
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 00F062
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 00F062
 	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00F066
 	jsr	(sub_00539C).w	| 00F06A
 	jmp	(Task_Kill).w	| 00F06E
@@ -16617,18 +16617,18 @@ loc_00F0F8:
 	move.w	#0x2500,d0	| 00F0FC
 	jsr	(Task_Spawn).w	| 00F100
 	move.l	0x94(a6),0x94(a1)	| 00F104
-	clr.w	(ram_10AF88-A5_BASE,a5)	| 00F10A
+	clr.w	(BG1_FIELD_1C-A5_BASE,a5)	| 00F10A
 	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 00F10E
-	clr.l	(ram_10AECC-A5_BASE,a5)	| 00F116
-	move.l	#0x80000,(ram_10AEC8-A5_BASE,a5)	| 00F11A
+	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00F116
+	move.l	#0x80000,(BG0_SPEED_X-A5_BASE,a5)	| 00F11A
 	move.l	#loc_00F128,(a6)	| 00F122
 loc_00F128:
 	movea.l	0x94(a6),a4	| 00F128
 	tst.w	0xBA(a4)	| 00F12C
 	bmi.b	loc_00F14C	| 00F130
-	move.w	#0x20,(ram_10AF88-A5_BASE,a5)	| 00F132
-	clr.l	(ram_10AEC8-A5_BASE,a5)	| 00F138
-	clr.l	(ram_10AECC-A5_BASE,a5)	| 00F13C
+	move.w	#0x20,(BG1_FIELD_1C-A5_BASE,a5)	| 00F132
+	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 00F138
+	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00F13C
 	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 00F140
 	jmp	(Task_Kill).w	| 00F148
 loc_00F14C:
@@ -16643,18 +16643,18 @@ loc_00F15A:
 	move.w	#0x2500,d0	| 00F15E
 	jsr	(Task_Spawn).w	| 00F162
 	move.l	0x94(a6),0x94(a1)	| 00F166
-	clr.w	(ram_10AF88-A5_BASE,a5)	| 00F16C
+	clr.w	(BG1_FIELD_1C-A5_BASE,a5)	| 00F16C
 	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 00F170
-	clr.l	(ram_10AECC-A5_BASE,a5)	| 00F178
-	move.l	#0x80000,(ram_10AEC8-A5_BASE,a5)	| 00F17C
+	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00F178
+	move.l	#0x80000,(BG0_SPEED_X-A5_BASE,a5)	| 00F17C
 	move.l	#loc_00F18A,(a6)	| 00F184
 loc_00F18A:
 	movea.l	0x94(a6),a4	| 00F18A
 	tst.w	0xBA(a4)	| 00F18E
 	bmi.b	loc_00F1D4	| 00F192
-	move.w	#0x20,(ram_10AF88-A5_BASE,a5)	| 00F194
-	clr.l	(ram_10AEC8-A5_BASE,a5)	| 00F19A
-	clr.l	(ram_10AECC-A5_BASE,a5)	| 00F19E
+	move.w	#0x20,(BG1_FIELD_1C-A5_BASE,a5)	| 00F194
+	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 00F19A
+	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00F19E
 	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 00F1A2
 	lea.l	(BG_LAYER_2-A5_BASE,a5),a1	| 00F1AA
 	move.w	#0x2040,d0	| 00F1AE
@@ -16754,7 +16754,7 @@ loc_00F2EC:
 	rts	| 00F2FA
 loc_00F2FC:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00F2FC
-	move.w	#0x3,(ram_1001CC-A5_BASE,a5)	| 00F300
+	move.w	#0x3,(SCENE_STEP-A5_BASE,a5)	| 00F300
 	move.w	#0x3C,0xB0(a6)	| 00F306
 	move.l	#loc_00F312,(a6)	| 00F30C
 loc_00F312:
@@ -16762,7 +16762,7 @@ loc_00F312:
 	beq.b	loc_00F31A	| 00F316
 	rts	| 00F318
 loc_00F31A:
-	move.w	#0x7,(ram_1001CC-A5_BASE,a5)	| 00F31A
+	move.w	#0x7,(SCENE_STEP-A5_BASE,a5)	| 00F31A
 	move.w	#0x3C,0xB0(a6)	| 00F320
 	move.w	#0xA30,d0	| 00F326
 	jsr	(Sound_Queue).w	| 00F32A
@@ -16781,7 +16781,7 @@ loc_00F33C:
 	move.l	a1,0x98(a6)	| 00F354
 	clr.w	0xB8(a6)	| 00F358
 	move.l	#loc_00F36C,(a6)	| 00F35C
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 00F362
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 00F362
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 00F368
 loc_00F36C:
 	movea.l	0xBC(a6),a4	| 00F36C
@@ -16792,13 +16792,13 @@ loc_00F36C:
 	bhi.b	loc_00F384	| 00F380
 	rts	| 00F382
 loc_00F384:
-	move.w	#0xA,(ram_1001CC-A5_BASE,a5)	| 00F384
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 00F38A
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 00F390
-	clr.l	(ram_10AEBC-A5_BASE,a5)	| 00F396
-	clr.l	(ram_10AFBC-A5_BASE,a5)	| 00F39A
-	clr.l	(ram_10AEC0-A5_BASE,a5)	| 00F39E
-	clr.l	(ram_10AFC0-A5_BASE,a5)	| 00F3A2
+	move.w	#0xA,(SCENE_STEP-A5_BASE,a5)	| 00F384
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 00F38A
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 00F390
+	clr.l	(BG0_X-A5_BASE,a5)	| 00F396
+	clr.l	(BG1_X-A5_BASE,a5)	| 00F39A
+	clr.l	(BG0_Y-A5_BASE,a5)	| 00F39E
+	clr.l	(BG1_Y-A5_BASE,a5)	| 00F3A2
 	move.w	#0x3C,0xB0(a6)	| 00F3A6
 	move.l	#loc_00F3B2,(a6)	| 00F3AC
 loc_00F3B2:
@@ -16834,23 +16834,23 @@ loc_00F410:
 	move.w	#0x1,0xB8(a6)	| 00F41A
 	move.l	#loc_00F434,(a6)	| 00F420
 loc_00F426:
-	move.b	0xB1(a6),(ram_102CD5-A5_BASE,a5)	| 00F426
-	move.b	0xB1(a6),(ram_102DD5-A5_BASE,a5)	| 00F42C
+	move.b	0xB1(a6),(P1_SCALE_V-A5_BASE,a5)	| 00F426
+	move.b	0xB1(a6),(P2_SCALE_V-A5_BASE,a5)	| 00F42C
 	rts	| 00F432
 loc_00F434:
-	move.b	#0x83,(ram_10AEDF-A5_BASE,a5)	| 00F434
-	move.b	#0x83,(ram_10AFDF-A5_BASE,a5)	| 00F43A
+	move.b	#0x83,(BG0_FLAGS-A5_BASE,a5)	| 00F434
+	move.b	#0x83,(BG1_FLAGS-A5_BASE,a5)	| 00F43A
 	move.w	#0xFFFF,0xBA(a6)	| 00F440
-	move.b	#0xFF,(ram_102CD5-A5_BASE,a5)	| 00F446
-	move.b	#0xFF,(ram_102DD5-A5_BASE,a5)	| 00F44C
+	move.b	#0xFF,(P1_SCALE_V-A5_BASE,a5)	| 00F446
+	move.b	#0xFF,(P2_SCALE_V-A5_BASE,a5)	| 00F44C
 	move.w	#0x3C,0xB0(a6)	| 00F452
-	move.w	#0x8,(ram_1001CC-A5_BASE,a5)	| 00F458
-	move.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 00F45E
+	move.w	#0x8,(SCENE_STEP-A5_BASE,a5)	| 00F458
+	move.b	#0x1,(PLAYER_MODE-A5_BASE,a5)	| 00F45E
 	move.l	#loc_00F470,(a6)	| 00F464
 	jsr	(sub_00539C).w	| 00F46A
 	rts	| 00F46E
 loc_00F470:
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 00F470
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 00F470
 	subq.w	#0x1,0xB0(a6)	| 00F474
 	beq.b	loc_00F47C	| 00F478
 	rts	| 00F47A
@@ -16908,20 +16908,20 @@ loc_00F50A:
 	bhi.b	loc_00F524	| 00F520
 	rts	| 00F522
 loc_00F524:
-	move.w	#0xC,(ram_1001CC-A5_BASE,a5)	| 00F524
-	clr.b	(ram_10DF73-A5_BASE,a5)	| 00F52A
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 00F52E
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 00F534
-	clr.l	(ram_10AEBC-A5_BASE,a5)	| 00F53A
-	clr.l	(ram_10AFBC-A5_BASE,a5)	| 00F53E
-	clr.l	(ram_10AEC0-A5_BASE,a5)	| 00F542
-	clr.l	(ram_10AFC0-A5_BASE,a5)	| 00F546
+	move.w	#0xC,(SCENE_STEP-A5_BASE,a5)	| 00F524
+	clr.b	(PLAYER_MODE-A5_BASE,a5)	| 00F52A
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 00F52E
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 00F534
+	clr.l	(BG0_X-A5_BASE,a5)	| 00F53A
+	clr.l	(BG1_X-A5_BASE,a5)	| 00F53E
+	clr.l	(BG0_Y-A5_BASE,a5)	| 00F542
+	clr.l	(BG1_Y-A5_BASE,a5)	| 00F546
 	move.w	#0x3C,0xB0(a6)	| 00F54A
 	clr.w	0xBA(a6)	| 00F550
 	move.l	#loc_00F55C,(a6)	| 00F554
 	rts	| 00F55A
 loc_00F55C:
-	move.w	#0xB,(ram_1001CC-A5_BASE,a5)	| 00F55C
+	move.w	#0xB,(SCENE_STEP-A5_BASE,a5)	| 00F55C
 	subq.w	#0x1,0xB0(a6)	| 00F562
 	beq.b	loc_00F56A	| 00F566
 	rts	| 00F568
@@ -16953,23 +16953,23 @@ loc_00F588:
 	move.l	a6,0x94(a1)	| 00F5C4
 	move.l	a1,0x98(a6)	| 00F5C8
 	clr.w	0xB8(a6)	| 00F5CC
-	move.w	#0xA,(ram_1001CC-A5_BASE,a5)	| 00F5D0
+	move.w	#0xA,(SCENE_STEP-A5_BASE,a5)	| 00F5D0
 	move.w	#0x8C,(P1_X-A5_BASE,a5)	| 00F5D6
-	move.w	#0xC8,(ram_102CC0-A5_BASE,a5)	| 00F5DC
-	clr.l	(ram_102C90-A5_BASE,a5)	| 00F5E2
-	clr.b	(ram_102C8E-A5_BASE,a5)	| 00F5E6
+	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 00F5DC
+	clr.l	(P1_HEIGHT-A5_BASE,a5)	| 00F5E2
+	clr.b	(P1_FLAGS-A5_BASE,a5)	| 00F5E6
 	move.w	#0x78,(P2_X-A5_BASE,a5)	| 00F5EA
-	move.w	#0xDC,(ram_102DC0-A5_BASE,a5)	| 00F5F0
-	clr.l	(ram_102D90-A5_BASE,a5)	| 00F5F6
-	clr.b	(ram_102D8E-A5_BASE,a5)	| 00F5FA
+	move.w	#0xDC,(P2_Y-A5_BASE,a5)	| 00F5F0
+	clr.l	(P2_HEIGHT-A5_BASE,a5)	| 00F5F6
+	clr.b	(P2_FLAGS-A5_BASE,a5)	| 00F5FA
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 00F5FE
 	add.w	d0,(P1_X-A5_BASE,a5)	| 00F602
 	add.w	d0,(P2_X-A5_BASE,a5)	| 00F606
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 00F60A
-	add.w	d0,(ram_102CC0-A5_BASE,a5)	| 00F60E
-	add.w	d0,(ram_102DC0-A5_BASE,a5)	| 00F612
-	clr.b	(ram_102CD5-A5_BASE,a5)	| 00F616
-	clr.b	(ram_102DD5-A5_BASE,a5)	| 00F61A
+	add.w	d0,(P1_Y-A5_BASE,a5)	| 00F60E
+	add.w	d0,(P2_Y-A5_BASE,a5)	| 00F612
+	clr.b	(P1_SCALE_V-A5_BASE,a5)	| 00F616
+	clr.b	(P2_SCALE_V-A5_BASE,a5)	| 00F61A
 	move.l	#loc_00F628,(a6)	| 00F61E
 	jsr	(sub_00539C).w	| 00F624
 loc_00F628:
@@ -16980,13 +16980,13 @@ loc_00F628:
 loc_00F634:
 	move.l	#loc_00F63A,(a6)	| 00F634
 loc_00F63A:
-	addq.b	#0x2,(ram_102CD5-A5_BASE,a5)	| 00F63A
-	addq.b	#0x2,(ram_102DD5-A5_BASE,a5)	| 00F63E
+	addq.b	#0x2,(P1_SCALE_V-A5_BASE,a5)	| 00F63A
+	addq.b	#0x2,(P2_SCALE_V-A5_BASE,a5)	| 00F63E
 	bcs.b	loc_00F646	| 00F642
 	rts	| 00F644
 loc_00F646:
-	move.b	#0xFF,(ram_102CD5-A5_BASE,a5)	| 00F646
-	move.b	#0xFF,(ram_102DD5-A5_BASE,a5)	| 00F64C
+	move.b	#0xFF,(P1_SCALE_V-A5_BASE,a5)	| 00F646
+	move.b	#0xFF,(P2_SCALE_V-A5_BASE,a5)	| 00F64C
 	move.w	#0x3C,0xB0(a6)	| 00F652
 	move.w	#0xA30,d0	| 00F658
 	jsr	(Sound_Queue).w	| 00F65C
@@ -16997,7 +16997,7 @@ loc_00F666:
 	rts	| 00F66C
 loc_00F66E:
 	move.w	#0x1,0xB8(a6)	| 00F66E
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 00F674
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 00F674
 	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00F678
 	jsr	(sub_00539C).w	| 00F67C
 	jmp	(Task_Kill).w	| 00F680
@@ -17446,7 +17446,7 @@ loc_00FE86:
 	move.w	0x54(a6),0xA(a6)	| 00FEAA
 	move.l	#loc_00FEB6,(a6)	| 00FEB0
 loc_00FEB6:
-	move.w	(ram_100B38-A5_BASE,a5),d0	| 00FEB6
+	move.w	(SCROLL_PUSH_SAVE-A5_BASE,a5),d0	| 00FEB6
 	sub.w	d0,0x54(a6)	| 00FEBA
 	addq.w	#0x1,0x50(a6)	| 00FEBE
 	move.w	0x50(a6),0x14(a6)	| 00FEC2
@@ -17466,7 +17466,7 @@ loc_00FF00:
 	move.l	#Obj_Draw,0x38(a6)	| 00FF00
 	move.l	#loc_00FF0E,(a6)	| 00FF08
 loc_00FF0E:
-	move.b	(ram_100B3E-A5_BASE,a5),d0	| 00FF0E
+	move.b	(AMBIENCE_FLAGS-A5_BASE,a5),d0	| 00FF0E
 	andi.w	#0x1,d0	| 00FF12
 	bne.b	loc_00FF74	| 00FF16
 	move.w	#0xE3,d0	| 00FF18
@@ -17500,7 +17500,7 @@ loc_00FF76:
 	clr.b	0x1E(a6)	| 00FF86
 	move.l	#Obj_Draw,0x38(a6)	| 00FF8A
 	move.l	#loc_00FFAE,0xC(a6)	| 00FF92
-	move.w	#0x80,(ram_100A9E-A5_BASE,a5)	| 00FF9A
+	move.w	#0x80,(CAMERA_MAX_X-A5_BASE,a5)	| 00FF9A
 loc_00FFA0:
 	move.l	#loc_010CEC,(a6)	| 00FFA0
 	jsr	(Obj_SetShrink).w	| 00FFA6
@@ -17513,12 +17513,12 @@ loc_00FFB4:
 loc_00FFBC:
 	move.w	#0x2000,d0	| 00FFBC
 	jsr	(Task_Spawn).w	| 00FFC0
-	move.w	(ram_10AEBC-A5_BASE,a5),d0	| 00FFC4
+	move.w	(BG0_X-A5_BASE,a5),d0	| 00FFC4
 	addi.w	#0xE0,d0	| 00FFC8
 loc_00FFCC:
 	move.w	d0,0x50(a1)	| 00FFCC
 loc_00FFD0:
-	move.w	(ram_10AEC0-A5_BASE,a5),d0	| 00FFD0
+	move.w	(BG0_Y-A5_BASE,a5),d0	| 00FFD0
 	addi.w	#0xF6,d0	| 00FFD4
 loc_00FFD8:
 	move.w	d0,0x54(a1)	| 00FFD8
@@ -17684,8 +17684,8 @@ loc_01023C:
 	lea.l	(loc_0055BA).l,a0	| 010246
 	move.w	#0x1000,d0	| 01024C
 	jsr	(Task_Spawn).w	| 010250
-	move.w	#0x108,(ram_100A9E-A5_BASE,a5)	| 010254
-	ori.b	#0x1,(ram_100B3E-A5_BASE,a5)	| 01025A
+	move.w	#0x108,(CAMERA_MAX_X-A5_BASE,a5)	| 010254
+	ori.b	#0x1,(AMBIENCE_FLAGS-A5_BASE,a5)	| 01025A
 	clr.l	0xB8(a1)	| 010260
 	move.w	#0x1E0,0xB8(a1)	| 010264
 	move.b	#0x10,0xBB(a1)	| 01026A
@@ -17732,7 +17732,7 @@ loc_010308:
 	move.w	#0x0,(FADE_LEVEL-A5_BASE,a5)	| 010314
 	move.l	#loc_010320,(a6)	| 01031A
 loc_010320:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 010320
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010320
 	lea.l	(dat_01116C,pc),a0	| 010326
 	nop	| 01032A
 	subq.w	#0x8,(FADE_LEVEL-A5_BASE,a5)	| 01032C
@@ -17749,9 +17749,9 @@ loc_010320:
 	jsr	(BgLayer_Init).w	| 010354
 	jsr	(BgLayer_LoadNextPicture).w	| 010358
 	move.l	#loc_00442E,(BG_LAYER_1-A5_BASE,a5)	| 01035C
-	move.l	#0x2000,(ram_10AFC8-A5_BASE,a5)	| 010364
-	clr.l	(ram_10AFCC-A5_BASE,a5)	| 01036C
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 010370
+	move.l	#0x2000,(BG1_SPEED_X-A5_BASE,a5)	| 010364
+	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 01036C
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 010370
 	move.l	#loc_01038A,(a6)	| 010376
 loc_01037C:
 	subq.w	#0x8,0x50(a6)	| 01037C
@@ -17772,15 +17772,15 @@ loc_01038A:
 	move.l	#loc_010412,(a6)	| 0103BC
 	move.w	#0xFFC0,(FADE_LEVEL-A5_BASE,a5)	| 0103C2
 	move.w	#0x8C,(P1_X-A5_BASE,a5)	| 0103C8
-	move.w	#0xC8,(ram_102CC0-A5_BASE,a5)	| 0103CE
-	clr.l	(ram_102C90-A5_BASE,a5)	| 0103D4
-	clr.l	(ram_102CD0-A5_BASE,a5)	| 0103D8
-	clr.b	(ram_102C8E-A5_BASE,a5)	| 0103DC
+	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 0103CE
+	clr.l	(P1_HEIGHT-A5_BASE,a5)	| 0103D4
+	clr.l	(P1_SPEED_Y-A5_BASE,a5)	| 0103D8
+	clr.b	(P1_FLAGS-A5_BASE,a5)	| 0103DC
 	move.w	#0x78,(P2_X-A5_BASE,a5)	| 0103E0
-	move.w	#0xDC,(ram_102DC0-A5_BASE,a5)	| 0103E6
-	clr.l	(ram_102D90-A5_BASE,a5)	| 0103EC
-	clr.l	(ram_102DD0-A5_BASE,a5)	| 0103F0
-	clr.b	(ram_102D8E-A5_BASE,a5)	| 0103F4
+	move.w	#0xDC,(P2_Y-A5_BASE,a5)	| 0103E6
+	clr.l	(P2_HEIGHT-A5_BASE,a5)	| 0103EC
+	clr.l	(P2_SPEED_Y-A5_BASE,a5)	| 0103F0
+	clr.b	(P2_FLAGS-A5_BASE,a5)	| 0103F4
 	move.w	#0x28,0xB2(a6)	| 0103F8
 	lea.l	(loc_0105C6,pc),a0	| 0103FE
 	move.w	#0x2000,d0	| 010402
@@ -17788,7 +17788,7 @@ loc_01038A:
 	move.w	#0x2F,d0	| 01040A
 	jsr	(Sound_Queue).w	| 01040E
 loc_010412:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 010412
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010412
 	lea.l	(dat_01116C,pc),a0	| 010418
 	nop	| 01041C
 	addq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 01041E
@@ -17800,7 +17800,7 @@ loc_01042A:
 	nop	| 010432
 	jsr	(Palette_LoadArea).w	| 010434
 loc_010438:
-	move.w	#0x2,(ram_1001CC-A5_BASE,a5)	| 010438
+	move.w	#0x2,(SCENE_STEP-A5_BASE,a5)	| 010438
 	addq.w	#0x1,(CAMERA_Y-A5_BASE,a5)	| 01043E
 	bne.b	loc_010458	| 010442
 	move.l	#loc_010458,(a6)	| 010444
@@ -17808,15 +17808,15 @@ loc_010438:
 	move.w	#0x1500,d0	| 010450
 	jsr	(Task_Spawn).w	| 010454
 loc_010458:
-	tst.w	(ram_1001CC-A5_BASE,a5)	| 010458
+	tst.w	(SCENE_STEP-A5_BASE,a5)	| 010458
 	bne.b	loc_010464	| 01045C
 	move.l	#loc_01047C,(a6)	| 01045E
 loc_010464:
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 010464
-	move.w	#0xC8,(ram_102CC0-A5_BASE,a5)	| 010468
-	move.w	#0xDC,(ram_102DC0-A5_BASE,a5)	| 01046E
-	sub.w	d0,(ram_102CC0-A5_BASE,a5)	| 010474
-	sub.w	d0,(ram_102DC0-A5_BASE,a5)	| 010478
+	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 010468
+	move.w	#0xDC,(P2_Y-A5_BASE,a5)	| 01046E
+	sub.w	d0,(P1_Y-A5_BASE,a5)	| 010474
+	sub.w	d0,(P2_Y-A5_BASE,a5)	| 010478
 loc_01047C:
 	subq.w	#0x1,0xB2(a6)	| 01047C
 	bpl.b	loc_0104DA	| 010480
@@ -17853,7 +17853,7 @@ loc_0104DA:
 	andi.w	#0x3F,d0	| 0104F2
 	add.w	d0,d0	| 0104F6
 	lea.l	(dat_010506,pc),a0	| 0104F8
-	move.w	(a0,d0.w),(ram_100AA8-A5_BASE,a5)	| 0104FC
+	move.w	(a0,d0.w),(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 0104FC
 	jmp	(DrawList_Add).w	| 010502
 dat_010506:
 	dc.b	0x00,0x00
@@ -17923,10 +17923,10 @@ loc_010670:
 	bra.w	loc_010CEC	| 010698
 loc_01069C:
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 01069C
-	move.b	#0x83,(ram_10AFDF-A5_BASE,a5)	| 0106A0
+	move.b	#0x83,(BG1_FLAGS-A5_BASE,a5)	| 0106A0
 	move.l	#loc_0044BE,(BG_LAYER_1-A5_BASE,a5)	| 0106A6
-	move.l	#0x40000,(ram_10AFC8-A5_BASE,a5)	| 0106AE
-	clr.l	(ram_10AFCC-A5_BASE,a5)	| 0106B6
+	move.l	#0x40000,(BG1_SPEED_X-A5_BASE,a5)	| 0106AE
+	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 0106B6
 	jmp	(Task_Kill).w	| 0106BA
 loc_0106BE:
 	move.l	#loc_0106C4,(a6)	| 0106BE
@@ -17940,7 +17940,7 @@ loc_0106C4:
 	beq.b	loc_0106E4	| 0106DC
 	move.w	#0x2A,0xB0(a6)	| 0106DE
 loc_0106E4:
-	cmpi.w	#0x64,(ram_100B40-A5_BASE,a5)	| 0106E4
+	cmpi.w	#0x64,(SCRIPT_BLOCK-A5_BASE,a5)	| 0106E4
 	beq.b	loc_0106EE	| 0106EA
 	rts	| 0106EC
 loc_0106EE:
@@ -17949,22 +17949,22 @@ loc_0106EE:
 	jmp	(Task_Kill).w	| 0106F6
 loc_0106FA:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 0106FA
-	move.w	#0x2,(ram_1001CC-A5_BASE,a5)	| 0106FE
+	move.w	#0x2,(SCENE_STEP-A5_BASE,a5)	| 0106FE
 	move.b	#0x1,0x22(a6)	| 010704
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 01070A
-	move.w	#0x0,(ram_10D828-A5_BASE,a5)	| 010710
-	move.w	#0x2,(ram_10D822-A5_BASE,a5)	| 010716
-	move.w	#0x0,(ram_10D81E-A5_BASE,a5)	| 01071C
-	move.b	#0x0,(ram_10D82A-A5_BASE,a5)	| 010722
-	move.w	#0x1000,(ram_10D84C-A5_BASE,a5)	| 010728
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 01070A
+	move.w	#0x0,(SCENE_KIND-A5_BASE,a5)	| 010710
+	move.w	#0x2,(SCENE_PHASE-A5_BASE,a5)	| 010716
+	move.w	#0x0,(SCENE_TIMER-A5_BASE,a5)	| 01071C
+	move.b	#0x0,(TEXT_ON-A5_BASE,a5)	| 010722
+	move.w	#0x1000,(SCROLL_SPEED-A5_BASE,a5)	| 010728
 	move.w	#0x102,(P1_X-A5_BASE,a5)	| 01072E
-	move.w	#0xC8,(ram_102CC0-A5_BASE,a5)	| 010734
-	move.b	#0x1,(ram_102C8E-A5_BASE,a5)	| 01073A
-	move.b	#0x4,(ram_102D67-A5_BASE,a5)	| 010740
+	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 010734
+	move.b	#0x1,(P1_FLAGS-A5_BASE,a5)	| 01073A
+	move.b	#0x4,(P1_FIELD_FB-A5_BASE,a5)	| 010740
 	move.w	#0x10C,(P2_X-A5_BASE,a5)	| 010746
-	move.w	#0xDC,(ram_102DC0-A5_BASE,a5)	| 01074C
-	move.b	#0x1,(ram_102D8E-A5_BASE,a5)	| 010752
-	move.b	#0x4,(ram_102E67-A5_BASE,a5)	| 010758
+	move.w	#0xDC,(P2_Y-A5_BASE,a5)	| 01074C
+	move.b	#0x1,(P2_FLAGS-A5_BASE,a5)	| 010752
+	move.b	#0x4,(P2_FIELD_FB-A5_BASE,a5)	| 010758
 	move.l	#Obj_Draw,0x38(a6)	| 01075E
 	move.w	#0x5,0x72(a6)	| 010766
 	move.w	#0x23,0x74(a6)	| 01076C
@@ -17976,15 +17976,15 @@ loc_0106FA:
 	jsr	(Palette_LoadArea).w	| 01078A
 	move.l	#loc_010794,(a6)	| 01078E
 loc_010794:
-	clr.w	(ram_102D1C-A5_BASE,a5)	| 010794
-	clr.w	(ram_102E1C-A5_BASE,a5)	| 010798
-	subi.w	#0x40,(ram_10D84C-A5_BASE,a5)	| 01079C
+	clr.w	(P1_FIELD_B0-A5_BASE,a5)	| 010794
+	clr.w	(P2_FIELD_B0-A5_BASE,a5)	| 010798
+	subi.w	#0x40,(SCROLL_SPEED-A5_BASE,a5)	| 01079C
 	subq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 0107A2
 	bne.b	loc_0107B2	| 0107A6
 	move.l	#loc_0107E8,(a6)	| 0107A8
-	clr.b	(ram_10D854-A5_BASE,a5)	| 0107AE
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 0107AE
 loc_0107B2:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 0107B2
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 0107B2
 	lea.l	(dat_011068,pc),a0	| 0107B8
 	nop	| 0107BC
 	jsr	(Palette_LoadArea).w	| 0107BE
@@ -17992,12 +17992,12 @@ loc_0107B2:
 	nop	| 0107C6
 	jsr	(Palette_LoadArea).w	| 0107C8
 	move.w	#0x102,(P1_X-A5_BASE,a5)	| 0107CC
-	move.w	#0xC8,(ram_102CC0-A5_BASE,a5)	| 0107D2
+	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 0107D2
 	move.w	#0x10C,(P2_X-A5_BASE,a5)	| 0107D8
-	move.w	#0xDC,(ram_102DC0-A5_BASE,a5)	| 0107DE
+	move.w	#0xDC,(P2_Y-A5_BASE,a5)	| 0107DE
 	bra.w	loc_0108DE	| 0107E4
 loc_0107E8:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 0107E8
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 0107E8
 	lea.l	(dat_01112A,pc),a0	| 0107EE
 	nop	| 0107F2
 	jsr	(Palette_LoadArea).w	| 0107F4
@@ -18011,51 +18011,51 @@ loc_010800:
 	move.w	#0x2000,d0	| 01080C
 	lea.l	(loc_0108F2,pc),a0	| 010810
 	jsr	(Task_Spawn).w	| 010814
-	move.l	#ram_102C6C,0x94(a1)	| 010818
+	move.l	#P1_OBJ,0x94(a1)	| 010818
 	move.l	a6,0x90(a1)	| 010820
 	move.w	#0x2000,d0	| 010824
 	lea.l	(loc_0108F2,pc),a0	| 010828
 	jsr	(Task_Spawn).w	| 01082C
-	move.l	#ram_102D6C,0x94(a1)	| 010830
+	move.l	#P2_OBJ,0x94(a1)	| 010830
 	move.l	a6,0x90(a1)	| 010838
 	clr.w	0xB8(a6)	| 01083C
 	move.l	#loc_010846,(a6)	| 010840
 loc_010846:
 	move.w	#0x102,(P1_X-A5_BASE,a5)	| 010846
-	move.w	#0xC8,(ram_102CC0-A5_BASE,a5)	| 01084C
+	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 01084C
 	move.w	#0x10C,(P2_X-A5_BASE,a5)	| 010852
-	move.w	#0xDC,(ram_102DC0-A5_BASE,a5)	| 010858
+	move.w	#0xDC,(P2_Y-A5_BASE,a5)	| 010858
 	tst.w	0xB8(a6)	| 01085E
 	beq.b	loc_0108DE	| 010862
-	move.w	#0xB4,(ram_102D1C-A5_BASE,a5)	| 010864
-	move.w	#0xB4,(ram_102E1C-A5_BASE,a5)	| 01086A
-	clr.b	(ram_102D67-A5_BASE,a5)	| 010870
-	clr.b	(ram_102E67-A5_BASE,a5)	| 010874
-	clr.b	(ram_102C8E-A5_BASE,a5)	| 010878
-	clr.b	(ram_102D8E-A5_BASE,a5)	| 01087C
+	move.w	#0xB4,(P1_FIELD_B0-A5_BASE,a5)	| 010864
+	move.w	#0xB4,(P2_FIELD_B0-A5_BASE,a5)	| 01086A
+	clr.b	(P1_FIELD_FB-A5_BASE,a5)	| 010870
+	clr.b	(P2_FIELD_FB-A5_BASE,a5)	| 010874
+	clr.b	(P1_FLAGS-A5_BASE,a5)	| 010878
+	clr.b	(P2_FLAGS-A5_BASE,a5)	| 01087C
 	move.w	#0x7016,d2	| 010880
 	moveq	#0x27,d0	| 010884
 	moveq	#0x4,d1	| 010886
 	move.w	#0x320,d3	| 010888
 	jsr	(sub_002056).w	| 01088C
 	clr.b	(SCROLL_LOCKS-A5_BASE,a5)	| 010890
-	move.w	#0x6,(ram_1001CC-A5_BASE,a5)	| 010894
-	move.w	#0x2,(ram_100B3A-A5_BASE,a5)	| 01089A
+	move.w	#0x6,(SCENE_STEP-A5_BASE,a5)	| 010894
+	move.w	#0x2,(SCROLL_PUSH_SET-A5_BASE,a5)	| 01089A
 	move.l	#loc_0108A6,(a6)	| 0108A0
 loc_0108A6:
 	cmpi.w	#0x1,(SCROLL_WAVE-A5_BASE,a5)	| 0108A6
 	bne.b	loc_0108DE	| 0108AC
-	move.w	#0x1,(ram_100B3A-A5_BASE,a5)	| 0108AE
-	move.w	#0xD,(ram_1001CC-A5_BASE,a5)	| 0108B4
+	move.w	#0x1,(SCROLL_PUSH_SET-A5_BASE,a5)	| 0108AE
+	move.w	#0xD,(SCENE_STEP-A5_BASE,a5)	| 0108B4
 	move.l	#loc_0108C0,(a6)	| 0108BA
 loc_0108C0:
-	cmpi.w	#0x1,(ram_1001CC-A5_BASE,a5)	| 0108C0
+	cmpi.w	#0x1,(SCENE_STEP-A5_BASE,a5)	| 0108C0
 	bne.b	loc_0108DE	| 0108C6
 	move.l	#loc_0108CE,(a6)	| 0108C8
 loc_0108CE:
-	cmpi.w	#0x1,(ram_1001CC-A5_BASE,a5)	| 0108CE
+	cmpi.w	#0x1,(SCENE_STEP-A5_BASE,a5)	| 0108CE
 	beq.b	loc_0108DE	| 0108D4
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 0108D6
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 0108D6
 	jmp	(Task_Kill).w	| 0108DA
 loc_0108DE:
 	jsr	(Anim_SetAction).w	| 0108DE
@@ -18099,7 +18099,7 @@ loc_01093E:
 	movea.l	0x94(a6),a0	| 01096E
 	tst.b	(a0)	| 010972
 	bmi.b	loc_01099C	| 010974
-	move.w	(ram_100198-A5_BASE,a5),d0	| 010976
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 010976
 	add.b	0x8D(a0),d0	| 01097A
 	andi.w	#0x1,d0	| 01097E
 	bne.b	loc_01099C	| 010982
@@ -18138,7 +18138,7 @@ loc_010A00:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 010A0C
 	move.l	#loc_010A16,(a6)	| 010A10
 loc_010A16:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 010A16
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010A16
 	lea.l	(dat_010F46,pc),a0	| 010A1C
 	nop	| 010A20
 	subq.w	#0x4,(FADE_LEVEL-A5_BASE,a5)	| 010A22
@@ -18156,8 +18156,8 @@ loc_010A32:
 	jsr	(BgLayer_Init).w	| 010A4A
 	jsr	(BgLayer_LoadNextPicture).w	| 010A4E
 	move.l	#loc_0043EE,(BG_LAYER_1-A5_BASE,a5)	| 010A52
-	clr.l	(ram_10AFC8-A5_BASE,a5)	| 010A5A
-	clr.l	(ram_10AFCC-A5_BASE,a5)	| 010A5E
+	clr.l	(BG1_SPEED_X-A5_BASE,a5)	| 010A5A
+	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 010A5E
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 010A62
 	move.w	#0x1840,d0	| 010A66
 	move.b	#0x20,d1	| 010A6A
@@ -18165,14 +18165,14 @@ loc_010A32:
 	jsr	(BgLayer_Init).w	| 010A72
 	jsr	(BgLayer_LoadNextPicture).w	| 010A76
 	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 010A7A
-	clr.l	(ram_10AEC8-A5_BASE,a5)	| 010A82
-	clr.l	(ram_10AECC-A5_BASE,a5)	| 010A86
+	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 010A82
+	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 010A86
 	move.w	#0xFFC0,(FADE_LEVEL-A5_BASE,a5)	| 010A8A
 	move.w	#0x28,0xB2(a6)	| 010A90
-	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 010A96
+	move.w	#0x9,(SCENE_STEP-A5_BASE,a5)	| 010A96
 	move.l	#loc_010AA2,(a6)	| 010A9C
 loc_010AA2:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 010AA2
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010AA2
 	lea.l	(dat_010F46,pc),a0	| 010AA8
 	nop	| 010AAC
 	addq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 010AAE
@@ -18192,7 +18192,7 @@ loc_010AD2:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 010ADE
 	move.l	#loc_010AE8,(a6)	| 010AE2
 loc_010AE8:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 010AE8
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010AE8
 	lea.l	(dat_010DE4,pc),a0	| 010AEE
 	nop	| 010AF2
 	subq.w	#0x8,(FADE_LEVEL-A5_BASE,a5)	| 010AF4
@@ -18213,9 +18213,9 @@ loc_010B0E:
 	jsr	(BgLayer_Init).w	| 010B26
 	jsr	(BgLayer_LoadAnimPicture).w	| 010B2A
 	move.l	#loc_00442E,(BG_LAYER_1-A5_BASE,a5)	| 010B2E
-	move.l	#0x2000,(ram_10AFC8-A5_BASE,a5)	| 010B36
-	move.b	#0x87,(ram_10AFDF-A5_BASE,a5)	| 010B3E
-	clr.l	(ram_10AFCC-A5_BASE,a5)	| 010B44
+	move.l	#0x2000,(BG1_SPEED_X-A5_BASE,a5)	| 010B36
+	move.b	#0x87,(BG1_FLAGS-A5_BASE,a5)	| 010B3E
+	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 010B44
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 010B48
 	move.w	#0x1840,d0	| 010B4C
 	move.b	#0x20,d1	| 010B50
@@ -18223,30 +18223,30 @@ loc_010B0E:
 	jsr	(BgLayer_Init).w	| 010B58
 	jsr	(BgLayer_LoadNextPicture).w	| 010B5C
 	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 010B60
-	clr.l	(ram_10AEC8-A5_BASE,a5)	| 010B68
-	clr.l	(ram_10AECC-A5_BASE,a5)	| 010B6C
-	move.b	#0x83,(ram_10AEDF-A5_BASE,a5)	| 010B70
+	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 010B68
+	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 010B6C
+	move.b	#0x83,(BG0_FLAGS-A5_BASE,a5)	| 010B70
 	move.w	#0xFFC0,(FADE_LEVEL-A5_BASE,a5)	| 010B76
 	move.w	#0x8C,(P1_X-A5_BASE,a5)	| 010B7C
-	move.w	#0xC8,(ram_102CC0-A5_BASE,a5)	| 010B82
-	clr.b	(ram_102C8E-A5_BASE,a5)	| 010B88
+	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 010B82
+	clr.b	(P1_FLAGS-A5_BASE,a5)	| 010B88
 	move.w	#0x78,(P2_X-A5_BASE,a5)	| 010B8C
-	move.w	#0xDC,(ram_102DC0-A5_BASE,a5)	| 010B92
-	clr.b	(ram_102D8E-A5_BASE,a5)	| 010B98
+	move.w	#0xDC,(P2_Y-A5_BASE,a5)	| 010B92
+	clr.b	(P2_FLAGS-A5_BASE,a5)	| 010B98
 	move.w	#0x28,0xB2(a6)	| 010B9C
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 010BA2
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 010BA6
-	move.w	#0x2,(ram_1001CC-A5_BASE,a5)	| 010BAA
-	clr.b	(ram_10DF73-A5_BASE,a5)	| 010BB0
+	move.w	#0x2,(SCENE_STEP-A5_BASE,a5)	| 010BAA
+	clr.b	(PLAYER_MODE-A5_BASE,a5)	| 010BB0
 	move.l	#loc_010BDE,(a6)	| 010BB4
-	move.w	#0x0,(ram_10D81E-A5_BASE,a5)	| 010BBA
-	move.w	#0x0,(ram_10D828-A5_BASE,a5)	| 010BC0
-	move.b	#0x1,(ram_10D82A-A5_BASE,a5)	| 010BC6
-	move.w	#0x2,(ram_10D822-A5_BASE,a5)	| 010BCC
-	move.w	#0x100,(ram_10D84C-A5_BASE,a5)	| 010BD2
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 010BD8
+	move.w	#0x0,(SCENE_TIMER-A5_BASE,a5)	| 010BBA
+	move.w	#0x0,(SCENE_KIND-A5_BASE,a5)	| 010BC0
+	move.b	#0x1,(TEXT_ON-A5_BASE,a5)	| 010BC6
+	move.w	#0x2,(SCENE_PHASE-A5_BASE,a5)	| 010BCC
+	move.w	#0x100,(SCROLL_SPEED-A5_BASE,a5)	| 010BD2
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 010BD8
 loc_010BDE:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 010BDE
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010BDE
 	lea.l	(dat_010DE4,pc),a0	| 010BE4
 	nop	| 010BE8
 	addq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 010BEA
@@ -18300,7 +18300,7 @@ loc_010C8A:
 	bhi.b	loc_010CBE	| 010CA6
 	btst.b	#0x6,(DISPLAY_FLAGS-A5_BASE,a5)	| 010CA8
 	bne.b	loc_010CC8	| 010CAE
-	btst.b	#0x0,(ram_100199-A5_BASE,a5)	| 010CB0
+	btst.b	#0x0,(AREA_FRAMES_B-A5_BASE,a5)	| 010CB0
 	beq.b	loc_010CBA	| 010CB6
 	rts	| 010CB8
 loc_010CBA:
@@ -18700,13 +18700,13 @@ dat_0119EC:
 	dc.b	0x29,0x27,0x29,0x28,0x29,0x29,0x29,0x2A,0x29,0x2B,0x29,0x2C
 | Ambience_SoundLoop [C] EnemySpawnTable entries 0 and 1: no sprite; while ram_100B3E is set, queues sound $1ABE every $37 frames ($2E with PAL_TIMING), then dies when the flag clears (forced spawn seen running in MAME, 2026-12-21) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Ambience_SoundLoop:
-	tst.b	(ram_100B3E-A5_BASE,a5)	| 0119F8
+	tst.b	(AMBIENCE_FLAGS-A5_BASE,a5)	| 0119F8
 	bne.b	loc_011A00	| 0119FC
 	rts	| 0119FE
 loc_011A00:
 	move.l	#loc_011A06,(a6)	| 011A00
 loc_011A06:
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 011A06
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 011A06
 	bsr.w	Ambience_SoundTick	| 011A0A
 	tst.w	(SCROLL_LOCKS-A5_BASE,a5)	| 011A0E
 	beq.b	loc_011A16	| 011A12
@@ -18719,14 +18719,14 @@ loc_011A1E:
 	move.l	#loc_011A24,(a6)	| 011A1E
 loc_011A24:
 	bsr.w	Ambience_SoundTick	| 011A24
-	tst.b	(ram_100B3E-A5_BASE,a5)	| 011A28
+	tst.b	(AMBIENCE_FLAGS-A5_BASE,a5)	| 011A28
 	beq.b	loc_011A30	| 011A2C
 	rts	| 011A2E
 loc_011A30:
 	jmp	(Task_Kill).w	| 011A30
 | Ambience_SoundTick [I] Ambience_SoundLoop: the sound timer
 Ambience_SoundTick:
-	tst.b	(ram_100B3E-A5_BASE,a5)	| 011A34
+	tst.b	(AMBIENCE_FLAGS-A5_BASE,a5)	| 011A34
 	bne.b	loc_011A3C	| 011A38
 	rts	| 011A3A
 loc_011A3C:
@@ -24900,7 +24900,7 @@ PuppetWarrior_WaitColumn31:
 	move.l	#loc_017746,(a6)	| 017740
 loc_017746:
 	moveq	#0x2,d0	| 017746
-	tst.b	(ram_10DF44-A5_BASE,a5)	| 017748
+	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 017748
 	bne.b	loc_017756	| 01774C
 	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 01774E
 	bne.b	loc_017758	| 017754
@@ -24947,7 +24947,7 @@ PuppetWarrior_RiseIn:
 	move.l	#loc_0177DA,(a6)	| 0177D4
 loc_0177DA:
 	moveq	#0x2,d0	| 0177DA
-	tst.b	(ram_10DF44-A5_BASE,a5)	| 0177DC
+	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 0177DC
 	bne.b	loc_0177EA	| 0177E0
 	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 0177E2
 	bne.b	loc_0177EC	| 0177E8
@@ -25521,7 +25521,7 @@ loc_017F82:
 	swap	d0	| 017F8A
 	move.w	d0,-(a7)	| 017F8C
 	move.b	(a7)+,d0	| 017F8E
-	add.w	(ram_100198-A5_BASE,a5),d0	| 017F90
+	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 017F90
 	andi.w	#0x1,d0	| 017F94
 	beq.b	loc_017FA0	| 017F98
 	move.b	#0x1,0x20(a6)	| 017F9A
@@ -25576,7 +25576,7 @@ PuppetWarrior_DieEnd:
 	swap	d0	| 018040
 	move.w	d0,-(a7)	| 018042
 	move.b	(a7)+,d0	| 018044
-	add.w	(ram_100198-A5_BASE,a5),d0	| 018046
+	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 018046
 	andi.w	#0x1,d0	| 01804A
 	beq.b	loc_018056	| 01804E
 	move.b	#0x1,0x20(a6)	| 018050
@@ -25941,7 +25941,7 @@ loc_01853C:
 	move.l	d7,-(a7)	| 01853C
 	rts	| 01853E
 sub_018540:
-	tst.b	(ram_10DF44-A5_BASE,a5)	| 018540
+	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 018540
 	beq.b	loc_018548	| 018544
 	rts	| 018546
 loc_018548:
@@ -26056,7 +26056,7 @@ loc_0186F0:
 	add.l	d1,0x54(a6)	| 0186F8
 | GoldenDemon_FadeFrame [C] Golden demon frame end while fading in: drawn every other frame. Executed in coverage/bot_area1_s3 (MAME trace)
 GoldenDemon_FadeFrame:
-	move.w	(ram_100198-A5_BASE,a5),d0	| 0186FC
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 0186FC
 	andi.w	#0x1,d0	| 018700
 	bne.b	loc_018708	| 018704
 	rts	| 018706
@@ -26385,7 +26385,7 @@ loc_018BAE:
 loc_018BDA:
 	jsr	(Obj_AimAtP1).w	| 018BDA
 	move.l	a4,0x90(a6)	| 018BDE
-	move.w	(ram_100198-A5_BASE,a5),d0	| 018BE2
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 018BE2
 	andi.w	#0x7,d0	| 018BE6
 	bne.w	loc_018C04	| 018BEA
 	move.w	0xAC(a6),0x84(a6)	| 018BEE
@@ -26716,7 +26716,7 @@ loc_019090:
 	jsr	(Obj_SetShrink).w	| 0190A2
 	jsr	(Anim_FrameOfAction).w	| 0190A6
 	move.l	a0,0x3C(a6)	| 0190AA
-	move.w	(ram_100198-A5_BASE,a5),d0	| 0190AE
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 0190AE
 	andi.w	#0x1,d0	| 0190B2
 	beq.b	loc_0190BA	| 0190B6
 	rts	| 0190B8
@@ -29537,7 +29537,7 @@ SwordGuard_FadeOutFlying:
 	swap	d0	| 01BB26
 	move.w	d0,-(a7)	| 01BB28
 	move.b	(a7)+,d0	| 01BB2A
-	add.w	(ram_100198-A5_BASE,a5),d0	| 01BB2C
+	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 01BB2C
 	andi.w	#0x1,d0	| 01BB30
 	beq.b	loc_01BB3C	| 01BB34
 	move.b	#0x1,0x20(a6)	| 01BB36
@@ -29570,7 +29570,7 @@ SwordGuard_FadeOut:
 	swap	d0	| 01BB88
 	move.w	d0,-(a7)	| 01BB8A
 	move.b	(a7)+,d0	| 01BB8C
-	add.w	(ram_100198-A5_BASE,a5),d0	| 01BB8E
+	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 01BB8E
 	andi.w	#0x1,d0	| 01BB92
 	beq.b	SwordGuard_FadeOutEnd	| 01BB96
 	move.b	#0x1,0x20(a6)	| 01BB98
@@ -29665,7 +29665,7 @@ Kojiro_SetDefaults:
 	move.w	#0xF8F8,0x68(a6)	| 01BCF2
 	move.w	#0x127,0x50(a6)	| 01BCF8
 	move.w	#0xE0,0x54(a6)	| 01BCFE
-	move.w	#0x2,(ram_1001CC-A5_BASE,a5)	| 01BD04
+	move.w	#0x2,(SCENE_STEP-A5_BASE,a5)	| 01BD04
 	move.b	#0x1,0x22(a6)	| 01BD0A
 	clr.w	0xBC(a6)	| 01BD10
 	move.w	#0xFFFF,0xBE(a6)	| 01BD14
@@ -29753,7 +29753,7 @@ Kojiro_IntroLand:
 loc_01BE72:
 	subq.w	#0x1,0xB0(a6)	| 01BE72
 	bne.w	Kojiro_FrameNoCollide	| 01BE76
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 01BE7A
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 01BE7A
 	move.l	#Kojiro_Think,(a6)	| 01BE7E
 	move.w	#0x23,d0	| 01BE84
 	jsr	(Sound_Queue).w	| 01BE88
@@ -32547,7 +32547,7 @@ Dragon_Appear:
 	clr.l	0x98(a6)	| 01E9A8
 	move.w	#0x16,0x74(a6)	| 01E9AC
 	move.w	#0x3F,(FADE_LEVEL-A5_BASE,a5)	| 01E9B2
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 01E9B8
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 01E9B8
 	lea.l	(Dragon_Palette,pc),a0	| 01E9BE
 	nop	| 01E9C2
 	jsr	(Palette_LoadArea).w	| 01E9C4
@@ -33319,7 +33319,7 @@ loc_01F59A:
 	swap	d0	| 01F5A2
 	move.w	d0,-(a7)	| 01F5A4
 	move.b	(a7)+,d0	| 01F5A6
-	add.w	(ram_100198-A5_BASE,a5),d0	| 01F5A8
+	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 01F5A8
 	andi.w	#0x1,d0	| 01F5AC
 	beq.b	loc_01F5B8	| 01F5B0
 	move.b	#0x1,0x20(a6)	| 01F5B2
@@ -33360,7 +33360,7 @@ loc_01F61E:
 	swap	d0	| 01F626
 	move.w	d0,-(a7)	| 01F628
 	move.b	(a7)+,d0	| 01F62A
-	add.w	(ram_100198-A5_BASE,a5),d0	| 01F62C
+	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 01F62C
 	andi.w	#0x1,d0	| 01F630
 	beq.b	ArmourWarrior_OnHitEnd	| 01F634
 	move.b	#0x1,0x20(a6)	| 01F636
@@ -35700,7 +35700,7 @@ loc_0216BC:
 	bra.w	loc_01F310	| 0216C2
 | Enemy_AddSpeedByLevel [C] unless $10DF44 is set (it is 1 in the attract demos: MAME log, no change there), adds (DIFFICULTY x 2 + AREA x 18) x $400 to the speed +$80; 66 calls from enemy set-ups [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Enemy_AddSpeedByLevel:
-	tst.b	(ram_10DF44-A5_BASE,a5)	| 0216C6
+	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 0216C6
 	beq.b	loc_0216CE	| 0216CA
 	rts	| 0216CC
 loc_0216CE:
@@ -39288,12 +39288,12 @@ tbl_025042:
 	dc.l	loc_02509A
 	dc.l	loc_02509A
 loc_025056:
-	lea.l	(ram_102D6C-A5_BASE,a5),a4	| 025056
+	lea.l	(P2_OBJ-A5_BASE,a5),a4	| 025056
 	tst.b	(a4)	| 02505A
 	bmi.w	loc_0250A8	| 02505C
 	bra.w	loc_0250AE	| 025060
 loc_025064:
-	lea.l	(ram_102C6C-A5_BASE,a5),a4	| 025064
+	lea.l	(P1_OBJ-A5_BASE,a5),a4	| 025064
 	tst.b	(a4)	| 025068
 	bmi.b	loc_025056	| 02506A
 	move.w	0x50(a4),d0	| 02506C
@@ -39302,7 +39302,7 @@ loc_025064:
 	bpl.b	loc_02507A	| 025076
 	neg.w	d1	| 025078
 loc_02507A:
-	lea.l	(ram_102D6C-A5_BASE,a5),a4	| 02507A
+	lea.l	(P2_OBJ-A5_BASE,a5),a4	| 02507A
 	tst.b	(a4)	| 02507E
 	bmi.b	loc_02509A	| 025080
 	move.w	0x50(a4),d2	| 025082
@@ -39315,7 +39315,7 @@ loc_025090:
 	bls.w	loc_0250AE	| 025092
 	bra.w	loc_0250B4	| 025096
 loc_02509A:
-	lea.l	(ram_102C6C-A5_BASE,a5),a4	| 02509A
+	lea.l	(P1_OBJ-A5_BASE,a5),a4	| 02509A
 	tst.b	(a4)	| 02509E
 	bmi.w	loc_0250A8	| 0250A0
 	bra.w	loc_0250B4	| 0250A4
@@ -39324,10 +39324,10 @@ loc_0250A8:
 	moveq	#-0x1,d1	| 0250AA
 	rts	| 0250AC
 loc_0250AE:
-	lea.l	(ram_102D6C-A5_BASE,a5),a4	| 0250AE
+	lea.l	(P2_OBJ-A5_BASE,a5),a4	| 0250AE
 	bra.b	loc_0250B8	| 0250B2
 loc_0250B4:
-	lea.l	(ram_102C6C-A5_BASE,a5),a4	| 0250B4
+	lea.l	(P1_OBJ-A5_BASE,a5),a4	| 0250B4
 loc_0250B8:
 	move.w	0x50(a4),d0	| 0250B8
 	sub.w	0x50(a6),d0	| 0250BC
@@ -39585,7 +39585,7 @@ Kitsune_Start:
 	move.l	a1,0x98(a6)	| 025466
 	move.w	#0xFFFF,0xBC(a6)	| 02546A
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 025470
-	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 025474
+	move.w	#0x9,(SCENE_STEP-A5_BASE,a5)	| 025474
 	move.w	#0x4C,0xB0(a6)	| 02547A
 	move.l	#Kitsune_Intro,(a6)	| 025480
 | Kitsune_Intro [C] Kitsune: fix block $17 and music $95, then 90 frames (75 PAL). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
@@ -39648,7 +39648,7 @@ Kitsune_IntroEnd:
 	bne.w	Kitsune_Ride	| 025550
 	move.w	#0x1,0xBC(a6)	| 025554
 	bsr.w	sub_025660	| 02555A
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 02555E
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 02555E
 	move.w	#0x2A,d0	| 025562
 	jsr	(Sound_Queue).w	| 025566
 	move.l	#Kitsune_Ride,(a6)	| 02556A
@@ -39657,7 +39657,7 @@ Kitsune_Ride:
 	tst.w	0xBC(a6)	| 025570
 	bpl.b	loc_0255D8	| 025574
 	move.l	#Kitsune_Dismount,(a6)	| 025576
-	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 02557C
+	move.w	#0x9,(SCENE_STEP-A5_BASE,a5)	| 02557C
 	moveq	#0x1B,d0	| 025582
 	jsr	(Fix_DrawRegionBlock).w	| 025584
 	move.w	#0x1849,d0	| 025588
@@ -39670,7 +39670,7 @@ Kitsune_Ride:
 Kitsune_Dismount:
 	subq.w	#0x1,0xB0(a6)	| 0255A2
 	bne.b	loc_0255B6	| 0255A6
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 0255A8
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 0255A8
 	bsr.w	sub_025660	| 0255AC
 	move.l	#Kitsune_Drop,(a6)	| 0255B0
 loc_0255B6:
@@ -39769,7 +39769,7 @@ loc_025704:
 	add.w	d0,d0	| 025704
 	add.w	d0,d0	| 025706
 	lea.l	(Kitsune_MoveTable,pc),a0	| 025708
-	btst.b	#0x0,(ram_100199-A5_BASE,a5)	| 02570C
+	btst.b	#0x0,(AREA_FRAMES_B-A5_BASE,a5)	| 02570C
 	beq.b	loc_025718	| 025712
 	lea.l	(Kitsune_MoveTable2,pc),a0	| 025714
 loc_025718:
@@ -40167,7 +40167,7 @@ loc_025C94:
 	beq.b	loc_025C9E	| 025C9A
 	rts	| 025C9C
 loc_025C9E:
-	move.w	(ram_100198-A5_BASE,a5),d0	| 025C9E
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 025C9E
 	andi.w	#0xF,d0	| 025CA2
 	beq.b	loc_025CAA	| 025CA6
 	rts	| 025CA8
@@ -41143,7 +41143,7 @@ Yoshitsune_IntroEnd:
 	subq.w	#0x1,0xB0(a6)	| 026ACA
 	bpl.w	Yoshitsune_Draw	| 026ACE
 	bsr.w	sub_026B2C	| 026AD2
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 026AD6
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 026AD6
 	move.w	#0x2B,d0	| 026ADA
 	jsr	(Sound_Queue).w	| 026ADE
 	move.l	#Yoshitsune_Think,(a6)	| 026AE2
@@ -41859,7 +41859,7 @@ Yoshitsune_Die:
 loc_0274E4:
 	tst.b	0x79(a6)	| 0274E4
 	bpl.w	Yoshitsune_Draw	| 0274E8
-	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 0274EC
+	move.w	#0x9,(SCENE_STEP-A5_BASE,a5)	| 0274EC
 	clr.b	0x1E(a6)	| 0274F2
 	move.w	#0xB,0x74(a6)	| 0274F6
 	move.l	#0x4000,0x6A(a6)	| 0274FC
@@ -41915,8 +41915,8 @@ Yoshitsune_Quake:
 	beq.b	loc_0275D2	| 0275CA
 	move.w	#0xA7,0xB0(a6)	| 0275CC
 loc_0275D2:
-	addi.w	#0x40,(ram_10D84C-A5_BASE,a5)	| 0275D2
-	addi.l	#loc_001000,(ram_10AFC8-A5_BASE,a5)	| 0275D8
+	addi.w	#0x40,(SCROLL_SPEED-A5_BASE,a5)	| 0275D2
+	addi.l	#loc_001000,(BG1_SPEED_X-A5_BASE,a5)	| 0275D8
 	subq.w	#0x1,0xB0(a6)	| 0275E0
 	bne.w	Yoshitsune_Draw	| 0275E4
 	bsr.w	sub_026B2C	| 0275E8
@@ -41944,8 +41944,8 @@ loc_027626:
 	clr.b	0xB9(a6)	| 02763E
 	jsr	(Obj_ReleaseScrollLock).w	| 027642
 	move.l	#Yoshitsune_EndNop,(a6)	| 027646
-	move.w	#0x0,(ram_1001CC-A5_BASE,a5)	| 02764C
-	move.w	#0xD8,(ram_100A9E-A5_BASE,a5)	| 027652
+	move.w	#0x0,(SCENE_STEP-A5_BASE,a5)	| 02764C
+	move.w	#0xD8,(CAMERA_MAX_X-A5_BASE,a5)	| 027652
 	move.w	#0x1500,d0	| 027658
 	lea.l	(BlueDragon_Start).l,a0	| 02765C
 	jsr	(Task_Spawn).w	| 027662
@@ -41990,7 +41990,7 @@ Yoshitsune_SceneFade:
 	move.w	#0x0,(FADE_LEVEL-A5_BASE,a5)	| 0276F8
 	move.l	#loc_027704,(a6)	| 0276FE
 loc_027704:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 027704
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 027704
 	lea.l	(Yoshitsune_ScenePalette,pc),a0	| 02770A
 	nop	| 02770E
 	subq.w	#0x8,(FADE_LEVEL-A5_BASE,a5)	| 027710
@@ -41999,7 +41999,7 @@ loc_027704:
 	beq.b	loc_027720	| 02771C
 	rts	| 02771E
 loc_027720:
-	clr.b	(ram_10D854-A5_BASE,a5)	| 027720
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 027720
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 027724
 	move.w	#0x40,d0	| 027728
 	move.b	#0x20,d1	| 02772C
@@ -42007,14 +42007,14 @@ loc_027720:
 	jsr	(BgLayer_Init).w	| 027734
 	jsr	(BgLayer_LoadNextPicture).w	| 027738
 	move.l	#loc_00442E,(BG_LAYER_1-A5_BASE,a5)	| 02773C
-	move.b	#0x83,(ram_10AFDF-A5_BASE,a5)	| 027744
-	clr.l	(ram_10AFC8-A5_BASE,a5)	| 02774A
-	clr.l	(ram_10AFCC-A5_BASE,a5)	| 02774E
+	move.b	#0x83,(BG1_FLAGS-A5_BASE,a5)	| 027744
+	clr.l	(BG1_SPEED_X-A5_BASE,a5)	| 02774A
+	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 02774E
 	move.w	#0xFFC0,(FADE_LEVEL-A5_BASE,a5)	| 027752
 	move.w	#0x28,0xB2(a6)	| 027758
 	move.l	#loc_027764,(a6)	| 02775E
 loc_027764:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 027764
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 027764
 	lea.l	(Yoshitsune_ScenePalette,pc),a0	| 02776A
 	nop	| 02776E
 	addq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 027770
@@ -42055,9 +42055,9 @@ loc_0277DE:
 	jsr	(BgLayer_Init).w	| 0277EE
 	jsr	(BgLayer_LoadNextPicture).w	| 0277F2
 	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 0277F6
-	clr.l	(ram_10AEC8-A5_BASE,a5)	| 0277FE
-	clr.l	(ram_10AECC-A5_BASE,a5)	| 027802
-	move.b	#0x83,(ram_10AEDF-A5_BASE,a5)	| 027806
+	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 0277FE
+	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 027802
+	move.b	#0x83,(BG0_FLAGS-A5_BASE,a5)	| 027806
 	move.l	#loc_027812,(a6)	| 02780C
 loc_027812:
 	tst.b	0x79(a6)	| 027812
@@ -42286,9 +42286,9 @@ Area4Boss_WaitWave:
 	beq.b	loc_027BD6	| 027BD2
 	rts	| 027BD4
 loc_027BD6:
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 027BD6
-	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 027BDC
-	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 027BE2
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 027BD6
+	move.b	#0x80,(BG2_FLAGS-A5_BASE,a5)	| 027BDC
+	move.w	#0x9,(SCENE_STEP-A5_BASE,a5)	| 027BE2
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 027BE8
 	cmpi.b	#0x3,(PLAYERS_JOINED-A5_BASE,a5)	| 027BEC
 	beq.w	Area4Boss_HeadArrive	| 027BF2
@@ -42314,7 +42314,7 @@ Area4Boss_HeadArrive:
 	move.w	#0x2F,0x72(a6)	| 027C26
 	move.w	#0xD,0x74(a6)	| 027C2C
 	move.l	#Obj_Draw,0x38(a6)	| 027C32
-	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 027C3A
+	move.w	#0x9,(SCENE_STEP-A5_BASE,a5)	| 027C3A
 	move.b	#0x1,0x22(a6)	| 027C40
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 027C46
 	addi.w	#0x190,d0	| 027C4A
@@ -42404,7 +42404,7 @@ FinalHead_Start:
 	addi.w	#0xE0,d0	| 027D5C
 	move.w	d0,0x54(a6)	| 027D60
 	move.w	#0x44,0xB0(a6)	| 027D64
-	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 027D6A
+	move.w	#0x9,(SCENE_STEP-A5_BASE,a5)	| 027D6A
 	move.l	#FinalHead_SlideIn,(a6)	| 027D70
 | FinalHead_SlideIn [C] Giant head: slides in for 68 frames, sets $100A9E = $BE. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 FinalHead_SlideIn:
@@ -42413,7 +42413,7 @@ FinalHead_SlideIn:
 	bpl.w	Area4Boss_Draw	| 027D7E
 	move.b	#0x8,0xE5(a6)	| 027D82
 	move.b	#0x8,0xE6(a6)	| 027D88
-	move.w	#0xBE,(ram_100A9E-A5_BASE,a5)	| 027D8E
+	move.w	#0xBE,(CAMERA_MAX_X-A5_BASE,a5)	| 027D8E
 	move.l	#FinalHead_WaitPuppets,(a6)	| 027D94
 	clr.w	0xBC(a6)	| 027D9A
 | FinalHead_WaitPuppets [C] Giant head: waits for +$BC, then the puppet fight: the two puppets share its 10 hits (+$86). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
@@ -42426,14 +42426,14 @@ FinalHead_WaitPuppets:
 	move.w	#0x320,d3	| 027DAE
 	jsr	(sub_002056).w	| 027DB2
 	move.w	#0xA,0x86(a6)	| 027DB6
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 027DBC
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 027DBC
 	move.l	#FinalHead_WaitBothDead,(a6)	| 027DC0
 | FinalHead_WaitBothDead [C] Giant head: waits until both puppets have set their byte (+$BC, +$BD) to $FF, then sub-action 2. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 FinalHead_WaitBothDead:
 	cmpi.w	#0xFFFF,0xBC(a6)	| 027DC6
 	bne.w	Area4Boss_Draw	| 027DCC
 	move.w	#0x2,0x74(a6)	| 027DD0
-	move.w	#0x9,(ram_1001CC-A5_BASE,a5)	| 027DD6
+	move.w	#0x9,(SCENE_STEP-A5_BASE,a5)	| 027DD6
 	move.l	#FinalHead_Awaken,(a6)	| 027DDC
 | FinalHead_Awaken [C] Giant head, second form: 10 new hits, spawns FinalSnake_Start (the green snake in its mouth), hit routine FinalHead_OnHit. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 FinalHead_Awaken:
@@ -42441,7 +42441,7 @@ FinalHead_Awaken:
 	bpl.w	FinalHead_Draw	| 027DE6
 	move.w	#0xA,0x86(a6)	| 027DEA
 	move.b	#0x11,0xFA(a6)	| 027DF0
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 027DF6
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 027DF6
 	move.w	#0x1,0x74(a6)	| 027DFA
 	move.l	#FinalHead_Think,(a6)	| 027E00
 	move.w	#0x1500,d0	| 027E06
@@ -42898,8 +42898,8 @@ loc_028430:
 FinalHead_Die:
 	move.w	#0x3,0x74(a6)	| 028452
 	move.b	#0x5,0xBE(a6)	| 028458
-	clr.b	(ram_1001A2-A5_BASE,a5)	| 02845E
-	move.w	#0x3,(ram_1001CC-A5_BASE,a5)	| 028462
+	clr.b	(GAME_RUNNING-A5_BASE,a5)	| 02845E
+	move.w	#0x3,(SCENE_STEP-A5_BASE,a5)	| 028462
 	move.w	#0xE8,d0	| 028468
 	jsr	(Sound_Queue).w	| 02846C
 	moveq	#0x7,d6	| 028470
@@ -42918,7 +42918,7 @@ loc_028472:
 | FinalHead_Burn [C] Giant head: shrinks every other frame (+$13), sound $A20 at $C0; when done stops the blasts, waits 30 frames, Ending_SetForms. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 FinalHead_Burn:
 	move.b	#0x5,0xBE(a6)	| 0284A0
-	btst.b	#0x0,(ram_100199-A5_BASE,a5)	| 0284A6
+	btst.b	#0x0,(AREA_FRAMES_B-A5_BASE,a5)	| 0284A6
 	beq.b	loc_0284EA	| 0284AC
 	cmpi.b	#0xC0,0x13(a6)	| 0284AE
 	bne.b	loc_0284BE	| 0284B4
@@ -43017,7 +43017,7 @@ loc_0285FA:
 	bne.w	loc_0285D0	| 028610
 	jmp	(Task_Kill).w	| 028614
 loc_028618:
-	btst.b	#0x0,(ram_100199-A5_BASE,a5)	| 028618
+	btst.b	#0x0,(AREA_FRAMES_B-A5_BASE,a5)	| 028618
 	bne.b	loc_028622	| 02861E
 	rts	| 028620
 loc_028622:
@@ -43058,7 +43058,7 @@ loc_0286AC:
 	move.l	a6,0x94(a1)	| 0286B8
 	move.w	d6,d0	| 0286BC
 	lsl.w	#0x4,d0	| 0286BE
-	add.w	(ram_100198-A5_BASE,a5),d0	| 0286C0
+	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 0286C0
 	andi.w	#0xFF,d0	| 0286C4
 	move.w	d0,0x84(a1)	| 0286C8
 	move.l	d5,0x80(a1)	| 0286CC
@@ -46610,7 +46610,7 @@ KunoichiProj_StartEnd:
 | KunoichiProj_Aim [C] direction to the nearer of the two players (ram_102C6C / ram_102D6C) into +$AC / +$AE. Executed in coverage (MAME trace)
 KunoichiProj_Aim:
 	move.w	#0xFFFF,0xAE(a6)	| 02C19A
-	lea.l	(ram_102C6C-A5_BASE,a5),a1	| 02C1A0
+	lea.l	(P1_OBJ-A5_BASE,a5),a1	| 02C1A0
 	tst.b	(a1)	| 02C1A4
 	bmi.b	loc_02C1C8	| 02C1A6
 	move.l	0x50(a6),d0	| 02C1A8
@@ -46623,7 +46623,7 @@ KunoichiProj_Aim:
 	move.w	d0,0xAC(a6)	| 02C1C2
 	lea.l	(a1),a4	| 02C1C6
 loc_02C1C8:
-	lea.l	(ram_102D6C-A5_BASE,a5),a1	| 02C1C8
+	lea.l	(P2_OBJ-A5_BASE,a5),a1	| 02C1C8
 	tst.b	(a1)	| 02C1CC
 	bmi.b	KunoichiProj_AimAim	| 02C1CE
 	move.l	0x50(a6),d0	| 02C1D0
@@ -48897,7 +48897,7 @@ General_WaitStart:
 	movea.l	0x94(a6),a0	| 02E278
 	tst.b	0xBC(a0)	| 02E27C
 	beq.w	General_Draw	| 02E280
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 02E284
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 02E284
 	move.l	#General_Think,(a6)	| 02E288
 	bra.w	General_Draw	| 02E28E
 | General_DrawHit [C] General: draw and add to both collision lists. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
@@ -49395,7 +49395,7 @@ Monarch_IntroEnd:
 	subq.w	#0x1,0xB0(a6)	| 02E9B0
 	bpl.w	Monarch_Draw	| 02E9B4
 	bsr.w	sub_02EA16	| 02E9B8
-	clr.w	(ram_1001CC-A5_BASE,a5)	| 02E9BC
+	clr.w	(SCENE_STEP-A5_BASE,a5)	| 02E9BC
 	movea.l	0x94(a6),a0	| 02E9C0
 	move.b	#0x0,0xBD(a0)	| 02E9C4
 	move.l	#Monarch_Think,(a6)	| 02E9CA
@@ -49938,7 +49938,7 @@ loc_02F19E:
 	bsr.w	Puppet_Move	| 02F19E
 	bra.w	Puppet_Draw	| 02F1A2
 loc_02F1A6:
-	move.w	(ram_100198-A5_BASE,a5),d0	| 02F1A6
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 02F1A6
 	add.b	0xBC(a6),d0	| 02F1AA
 	andi.w	#0x1,d0	| 02F1AE
 	beq.b	loc_02F1B6	| 02F1B2
@@ -50283,7 +50283,7 @@ loc_02F648:
 | Puppet_FindTarget [C] Puppet: nearest of the two players inside its lane, else the shadow object. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 Puppet_FindTarget:
 	move.w	#0xFFFF,0xAE(a6)	| 02F650
-	lea.l	(ram_102C6C-A5_BASE,a5),a1	| 02F656
+	lea.l	(P1_OBJ-A5_BASE,a5),a1	| 02F656
 	tst.b	(a1)	| 02F65A
 	bmi.b	loc_02F684	| 02F65C
 	bsr.w	Puppet_InLane	| 02F65E
@@ -50298,7 +50298,7 @@ Puppet_FindTarget:
 	move.w	d0,0xAC(a6)	| 02F67E
 	lea.l	(a1),a4	| 02F682
 loc_02F684:
-	lea.l	(ram_102D6C-A5_BASE,a5),a1	| 02F684
+	lea.l	(P2_OBJ-A5_BASE,a5),a1	| 02F684
 	tst.b	(a1)	| 02F688
 	bmi.b	loc_02F6B8	| 02F68A
 	bsr.w	Puppet_InLane	| 02F68C
@@ -51177,7 +51177,7 @@ SpikedWall_Move:
 	bne.w	loc_03031C	| 030308
 	tst.w	(SCROLL_LOCKS-A5_BASE,a5)	| 03030C
 	bne.w	loc_030372	| 030310
-	tst.w	(ram_1001CC-A5_BASE,a5)	| 030314
+	tst.w	(SCENE_STEP-A5_BASE,a5)	| 030314
 	bne.w	loc_030372	| 030318
 loc_03031C:
 	move.l	0x5C(a6),d0	| 03031C
@@ -51270,7 +51270,7 @@ loc_03042E:
 	lsl.w	#0x5,d0	| 03042E
 	movea.l	0xB8(a6),a0	| 030430
 	adda.w	d0,a0	| 030434
-	movea.l	(ram_100B52-A5_BASE,a5),a1	| 030436
+	movea.l	(PALETTE_PTR-A5_BASE,a5),a1	| 030436
 	ori.b	#0x1,(DISPLAY_FLAGS-A5_BASE,a5)	| 03043A
 	move.w	(a0),d0	| 030440
 	bmi.w	loc_030464	| 030442
@@ -51282,7 +51282,7 @@ loc_03042E:
 	move.l	(a0)+,(a1)+	| 030450
 	move.l	(a0)+,(a1)+	| 030452
 	move.l	(a0)+,(a1)+	| 030454
-	move.l	a1,(ram_100B52-A5_BASE,a5)	| 030456
+	move.l	a1,(PALETTE_PTR-A5_BASE,a5)	| 030456
 	move.w	#0xFFFF,(a1)	| 03045A
 	andi.b	#0xFE,(DISPLAY_FLAGS-A5_BASE,a5)	| 03045E
 loc_030464:
@@ -51290,15 +51290,15 @@ loc_030464:
 loc_030466:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 030466
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 03046C
-	clr.b	(ram_100282-A5_BASE,a5)	| 030472
-	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 030476
-	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 03047C
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 030482
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 030488
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 03048E
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 030494
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 03049A
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0304A0
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 030472
+	move.b	#0x0,(BG0_FLAGS-A5_BASE,a5)	| 030476
+	move.b	#0x0,(BG1_FLAGS-A5_BASE,a5)	| 03047C
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 030482
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 030488
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 03048E
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 030494
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 03049A
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 0304A0
 	jsr	(Fix_Clear).w	| 0304A6
 	jsr	(Sprite_ClearAll).w	| 0304AA
 	move.l	#loc_0304C0,0xC(a6)	| 0304AE
@@ -51307,14 +51307,14 @@ loc_030466:
 loc_0304C0:
 	ori.b	#0x82,(DISPLAY_FLAGS-A5_BASE,a5)	| 0304C0
 	jsr	(Task_ListInit).w	| 0304C6
-	clr.b	(ram_10D854-A5_BASE,a5)	| 0304CA
-	clr.b	(ram_10AFDF-A5_BASE,a5)	| 0304CE
-	clr.b	(ram_10B0DF-A5_BASE,a5)	| 0304D2
-	clr.b	(ram_10B1DF-A5_BASE,a5)	| 0304D6
-	clr.b	(ram_10B2DF-A5_BASE,a5)	| 0304DA
-	clr.b	(ram_10B3DF-A5_BASE,a5)	| 0304DE
-	clr.b	(ram_10B4DF-A5_BASE,a5)	| 0304E2
-	clr.b	(ram_10B5DF-A5_BASE,a5)	| 0304E6
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 0304CA
+	clr.b	(BG1_FLAGS-A5_BASE,a5)	| 0304CE
+	clr.b	(BG2_FLAGS-A5_BASE,a5)	| 0304D2
+	clr.b	(BG3_FLAGS-A5_BASE,a5)	| 0304D6
+	clr.b	(BG4_FLAGS-A5_BASE,a5)	| 0304DA
+	clr.b	(BG5_FLAGS-A5_BASE,a5)	| 0304DE
+	clr.b	(BG6_FLAGS-A5_BASE,a5)	| 0304E2
+	clr.b	(BG7_FLAGS-A5_BASE,a5)	| 0304E6
 	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 0304EA
 	move.l	#loc_0043EE,(BG_LAYER_1-A5_BASE,a5)	| 0304F2
 	move.l	#loc_0043EE,(BG_LAYER_2-A5_BASE,a5)	| 0304FA
@@ -51323,13 +51323,13 @@ loc_0304C0:
 	move.l	#loc_0043EE,(BG_LAYER_5-A5_BASE,a5)	| 030512
 	move.l	#loc_0043EE,(BG_LAYER_6-A5_BASE,a5)	| 03051A
 	move.l	#loc_0043EE,(BG_LAYER_7-A5_BASE,a5)	| 030522
-	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 03052A
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 030530
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 030536
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 03053C
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 030542
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 030548
-	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 03054E
+	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 03052A
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 030530
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 030536
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 03053C
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 030542
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 030548
+	move.b	#0x3,(SCENE_MODE-A5_BASE,a5)	| 03054E
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 030554
 	move.w	#0x1840,d0	| 030558
 	move.b	#0x20,d1	| 03055C
@@ -51344,13 +51344,13 @@ loc_0304C0:
 	moveq	#0xC,d1	| 03057C
 	move.w	#0x500,d2	| 03057E
 	jsr	(BgLayer_LoadPicture).w	| 030582
-	move.b	#0x87,(ram_10AEDF-A5_BASE,a5)	| 030586
+	move.b	#0x87,(BG0_FLAGS-A5_BASE,a5)	| 030586
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 03058C
 	move.w	#0x0,d0	| 030590
 	move.b	#0x20,d1	| 030594
 	move.w	#0xB,d2	| 030598
 	jsr	(BgLayer_Init).w	| 03059C
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 0305A0
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 0305A0
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 0305A6
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 0305AC
 	move.l	#loc_0305CE,(FRAME_ROUTINE-A5_BASE,a5)	| 0305B2
@@ -51360,13 +51360,13 @@ loc_0304C0:
 	jsr	(Task_Spawn).w	| 0305C8
 	rts	| 0305CC
 loc_0305CE:
-	move.w	#0x4,(ram_10D828-A5_BASE,a5)	| 0305CE
-	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 0305D4
+	move.w	#0x4,(SCENE_KIND-A5_BASE,a5)	| 0305CE
+	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 0305D4
 	jsr	(sub_0353DE).l	| 0305DA
-	move.b	#0x0,(ram_10D82A-A5_BASE,a5)	| 0305E0
-	move.l	#0x4000000,(ram_10D84C-A5_BASE,a5)	| 0305E6
-	move.w	#0x1,(ram_10D81E-A5_BASE,a5)	| 0305EE
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 0305F4
+	move.b	#0x0,(TEXT_ON-A5_BASE,a5)	| 0305E0
+	move.l	#0x4000000,(SCROLL_SPEED-A5_BASE,a5)	| 0305E6
+	move.w	#0x1,(SCENE_TIMER-A5_BASE,a5)	| 0305EE
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 0305F4
 	clr.w	(AES_MENU_LINE-A5_BASE,a5)	| 0305FA
 	move.l	#loc_030604,(a6)	| 0305FE
 loc_030604:
@@ -51378,7 +51378,7 @@ loc_030604:
 	lea.l	(dat_04A3B0).l,a0	| 030614
 	movea.l	(a0,d0.w),a0	| 03061A
 	jsr	(Fix_PrintText).w	| 03061E
-	move.b	(ram_1001EE-A5_BASE,a5),d0	| 030622
+	move.b	(ANY_PRESSED-A5_BASE,a5),d0	| 030622
 	andi.w	#0x2,d0	| 030626
 	beq.b	loc_030646	| 03062A
 	move.w	#0x62,d0	| 03062C
@@ -51388,7 +51388,7 @@ loc_030604:
 	bls.b	loc_030646	| 03063E
 	move.w	#0x0,0x10(a6)	| 030640
 loc_030646:
-	move.b	(ram_1001EE-A5_BASE,a5),d0	| 030646
+	move.b	(ANY_PRESSED-A5_BASE,a5),d0	| 030646
 	andi.w	#0x1,d0	| 03064A
 	beq.b	loc_030664	| 03064E
 	move.w	#0x62,d0	| 030650
@@ -51407,7 +51407,7 @@ loc_030670:
 	add.w	d0,d0	| 03067C
 	movea.l	(a0,d0.w),a0	| 03067E
 	jsr	(Fix_PrintText).w	| 030682
-	move.b	(ram_1001EE-A5_BASE,a5),d0	| 030686
+	move.b	(ANY_PRESSED-A5_BASE,a5),d0	| 030686
 	andi.w	#0xF0,d0	| 03068A
 	beq.b	loc_0306D6	| 03068E
 	move.w	#0x63,d0	| 030690
@@ -51472,7 +51472,7 @@ loc_030738:
 	beq.b	loc_03074E	| 03074A
 	rts	| 03074C
 loc_03074E:
-	move.b	(ram_1001D8-A5_BASE,a5),d0	| 03074E
+	move.b	(P1_INPUT_F-A5_BASE,a5),d0	| 03074E
 	andi.w	#0x5,d0	| 030752
 	cmpi.w	#0x5,d0	| 030756
 	beq.b	loc_03075E	| 03075A
@@ -51486,7 +51486,7 @@ loc_030764:
 	beq.b	loc_030774	| 030770
 	rts	| 030772
 loc_030774:
-	move.b	(ram_1001E3-A5_BASE,a5),d0	| 030774
+	move.b	(P2_INPUT_F-A5_BASE,a5),d0	| 030774
 	andi.w	#0xA,d0	| 030778
 	cmpi.w	#0xA,d0	| 03077C
 	beq.b	loc_030784	| 030780
@@ -51499,26 +51499,26 @@ loc_03078A:
 	tst.b	(DEBUG_SWITCHES).l	| 030792
 	bpl.w	loc_030C28	| 030798
 	movem.l	d0-d4/a0,-(a7)	| 03079C
-	not.w	(ram_10E1DE).l	| 0307A0
+	not.w	(AES_MENU_BLINK).l	| 0307A0
 	bra.b	loc_0307B2	| 0307A6
 loc_0307A8:
 	tst.b	(DEBUG_SWITCHES).l	| 0307A8
 	bpl.w	loc_030952	| 0307AE
 loc_0307B2:
-	tst.w	(ram_10E1D4).l	| 0307B2
+	tst.w	(AES_MENU_ON).l	| 0307B2
 	bne.w	loc_0307C6	| 0307B8
-	not.w	(ram_10E1DE).l	| 0307BC
+	not.w	(AES_MENU_BLINK).l	| 0307BC
 	bsr.w	sub_0307D0	| 0307C2
 loc_0307C6:
 	bsr.w	sub_030806	| 0307C6
 	bsr.w	sub_030938	| 0307CA
 	bra.b	loc_0307A8	| 0307CE
 sub_0307D0:
-	move.w	#0xFF,(ram_10E1D4).l	| 0307D0
-	clr.b	(ram_10E1E6).l	| 0307D8
-	clr.b	(ram_10E1E7).l	| 0307DE
-	move.b	#0xFF,(ram_10E1E4).l	| 0307E4
-	clr.b	(ram_10E1E5).l	| 0307EC
+	move.w	#0xFF,(AES_MENU_ON).l	| 0307D0
+	clr.b	(AES_MENU_SEL).l	| 0307D8
+	clr.b	(AES_MENU_SEL_B).l	| 0307DE
+	move.b	#0xFF,(AES_MENU_FLAG_B).l	| 0307E4
+	clr.b	(AES_MENU_FLAG_C).l	| 0307EC
 	lea.l	(dat_03097C,pc),a0	| 0307F2
 	nop	| 0307F6
 	move.w	#0x70FB,d0	| 0307F8
@@ -51526,95 +51526,95 @@ sub_0307D0:
 	bsr.w	sub_030ACC	| 030800
 	rts	| 030804
 sub_030806:
-	move.b	(ram_10E1E3).l,d0	| 030806
+	move.b	(AES_MENU_VALUE).l,d0	| 030806
 	andi.w	#0x7,d0	| 03080C
 	bne.w	loc_03084C	| 030810
-	move.w	(ram_10E1D6).l,d0	| 030814
-	move.b	(ram_10E1E6).l,d1	| 03081A
+	move.w	(AES_MENU_KEYS).l,d0	| 030814
+	move.b	(AES_MENU_SEL).l,d1	| 03081A
 	andi.w	#0xF,d0	| 030820
 	beq.w	loc_03084C	| 030824
 	lea.l	(dat_0309EC,pc),a0	| 030828
 	nop	| 03082C
 	add.b	(a0,d0.w),d1	| 03082E
-	move.b	d1,(ram_10E1E6).l	| 030832
+	move.b	d1,(AES_MENU_SEL).l	| 030832
 	move.w	#0x731B,d0	| 030838
 	bsr.w	sub_030B02	| 03083C
-	move.b	#0xFF,(ram_10E1E4).l	| 030840
+	move.b	#0xFF,(AES_MENU_FLAG_B).l	| 030840
 	bra.w	loc_030936	| 030848
 loc_03084C:
-	btst.b	#0x4,(ram_10E1D9).l	| 03084C
+	btst.b	#0x4,(AES_MENU_KEYS_B).l	| 03084C
 	beq.w	loc_030880	| 030854
-	move.b	(ram_10E1E7).l,d1	| 030858
+	move.b	(AES_MENU_SEL_B).l,d1	| 030858
 	addq.b	#0x1,d1	| 03085E
-	btst.b	#0x0,(ram_10E1D6).l	| 030860
+	btst.b	#0x0,(AES_MENU_KEYS).l	| 030860
 	beq.w	loc_03086E	| 030868
 	subq.b	#0x2,d1	| 03086C
 loc_03086E:
 	andi.b	#0xF,d1	| 03086E
-	move.b	d1,(ram_10E1E7).l	| 030872
+	move.b	d1,(AES_MENU_SEL_B).l	| 030872
 	move.w	#0x73BB,d0	| 030878
 	bsr.w	sub_030B2E	| 03087C
 loc_030880:
-	lea.l	(ram_10E1E8).l,a1	| 030880
+	lea.l	(AES_MENU_TABLE).l,a1	| 030880
 	moveq	#0x0,d0	| 030886
-	move.b	(ram_10E1E7).l,d0	| 030888
+	move.b	(AES_MENU_SEL_B).l,d0	| 030888
 	lsl.w	#0x2,d0	| 03088E
 	adda.w	d0,a1	| 030890
 	move.b	(a1),d1	| 030892
-	btst.b	#0x5,(ram_10E1D9).l	| 030894
+	btst.b	#0x5,(AES_MENU_KEYS_B).l	| 030894
 	beq.w	loc_0308BE	| 03089C
 	addq.b	#0x1,d1	| 0308A0
-	btst.b	#0x0,(ram_10E1D6).l	| 0308A2
+	btst.b	#0x0,(AES_MENU_KEYS).l	| 0308A2
 	beq.w	loc_0308B0	| 0308AA
 	subq.b	#0x2,d1	| 0308AE
 loc_0308B0:
 	andi.b	#0x1F,d1	| 0308B0
 	move.b	d1,(a1)	| 0308B4
-	move.b	#0xFF,(ram_10E1E5).l	| 0308B6
+	move.b	#0xFF,(AES_MENU_FLAG_C).l	| 0308B6
 loc_0308BE:
 	move.w	#0x72FC,d0	| 0308BE
 	bsr.w	sub_030B2E	| 0308C2
 	move.b	0x1(a1),d1	| 0308C6
-	btst.b	#0x6,(ram_10E1D9).l	| 0308CA
+	btst.b	#0x6,(AES_MENU_KEYS_B).l	| 0308CA
 	beq.w	loc_0308F6	| 0308D2
 	addq.b	#0x1,d1	| 0308D6
-	btst.b	#0x0,(ram_10E1D6).l	| 0308D8
+	btst.b	#0x0,(AES_MENU_KEYS).l	| 0308D8
 	beq.w	loc_0308E6	| 0308E0
 	subq.b	#0x2,d1	| 0308E4
 loc_0308E6:
 	andi.b	#0x1F,d1	| 0308E6
 	move.b	d1,0x1(a1)	| 0308EA
-	move.b	#0xFF,(ram_10E1E5).l	| 0308EE
+	move.b	#0xFF,(AES_MENU_FLAG_C).l	| 0308EE
 loc_0308F6:
 	move.w	#0x739C,d0	| 0308F6
 	bsr.w	sub_030B2E	| 0308FA
 	move.b	0x2(a1),d1	| 0308FE
-	btst.b	#0x7,(ram_10E1D9).l	| 030902
+	btst.b	#0x7,(AES_MENU_KEYS_B).l	| 030902
 	beq.w	loc_03092E	| 03090A
 	addq.b	#0x1,d1	| 03090E
-	btst.b	#0x0,(ram_10E1D6).l	| 030910
+	btst.b	#0x0,(AES_MENU_KEYS).l	| 030910
 	beq.w	loc_03091E	| 030918
 	subq.b	#0x2,d1	| 03091C
 loc_03091E:
 	andi.b	#0x1F,d1	| 03091E
 	move.b	d1,0x2(a1)	| 030922
-	move.b	#0xFF,(ram_10E1E5).l	| 030926
+	move.b	#0xFF,(AES_MENU_FLAG_C).l	| 030926
 loc_03092E:
 	move.w	#0x743C,d0	| 03092E
 	bsr.w	sub_030B2E	| 030932
 loc_030936:
 	rts	| 030936
 sub_030938:
-	move.b	#0x1,(ram_100193).l	| 030938
-	move.b	#0xFF,(ram_10E1E2).l	| 030940
+	move.b	#0x1,(VBLANK_DONE).l	| 030938
+	move.b	#0xFF,(AES_MENU_FLAG).l	| 030940
 loc_030948:
-	tst.b	(ram_10E1E2).l	| 030948
+	tst.b	(AES_MENU_FLAG).l	| 030948
 	bne.b	loc_030948	| 03094E
 	rts	| 030950
 loc_030952:
-	clr.w	(ram_10E1D4).l	| 030952
-	clr.b	(ram_10E1E4).l	| 030958
-	clr.b	(ram_10E1E5).l	| 03095E
+	clr.w	(AES_MENU_ON).l	| 030952
+	clr.b	(AES_MENU_FLAG_B).l	| 030958
+	clr.b	(AES_MENU_FLAG_C).l	| 03095E
 	lea.l	(dat_0309B4,pc),a0	| 030964
 	nop	| 030968
 	move.w	#0x70FB,d0	| 03096A
@@ -51756,15 +51756,15 @@ loc_030C64:
 	tst.b	(AES_FLAG-A5_BASE,a5)	| 030C64
 	bne.w	loc_030D3E	| 030C68
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 030C6C
-	clr.b	(ram_100282-A5_BASE,a5)	| 030C72
-	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 030C76
-	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 030C7C
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 030C82
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 030C88
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 030C8E
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 030C94
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 030C9A
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 030CA0
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 030C72
+	move.b	#0x0,(BG0_FLAGS-A5_BASE,a5)	| 030C76
+	move.b	#0x0,(BG1_FLAGS-A5_BASE,a5)	| 030C7C
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 030C82
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 030C88
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 030C8E
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 030C94
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 030C9A
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 030CA0
 	jsr	(Fix_Clear).w	| 030CA6
 	jsr	(Sprite_ClearAll).w	| 030CAA
 	move.l	#loc_030CC0,0xC(a6)	| 030CAE
@@ -51773,18 +51773,18 @@ loc_030C64:
 loc_030CC0:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 030CC0
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 030CC4
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 030CC8
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 030CCC
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 030CC8
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 030CCC
 	ori.b	#0x82,(DISPLAY_FLAGS-A5_BASE,a5)	| 030CD0
 	jsr	(Task_ListInit).w	| 030CD6
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 030CDA
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 030CE0
-	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 030CE6
-	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 030CEC
-	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 030CF2
-	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 030CF8
-	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 030CFE
-	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 030D04
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 030CDA
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 030CE0
+	move.b	#0x80,(BG2_FLAGS-A5_BASE,a5)	| 030CE6
+	move.b	#0x80,(BG3_FLAGS-A5_BASE,a5)	| 030CEC
+	move.b	#0x80,(BG4_FLAGS-A5_BASE,a5)	| 030CF2
+	move.b	#0x80,(BG5_FLAGS-A5_BASE,a5)	| 030CF8
+	move.b	#0x80,(BG6_FLAGS-A5_BASE,a5)	| 030CFE
+	move.b	#0x80,(BG7_FLAGS-A5_BASE,a5)	| 030D04
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 030D0A
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 030D10
 	jsr	(sub_030D50,pc)	| 030D16
@@ -51807,10 +51807,10 @@ loc_030D3E:
 	rts	| 030D4E
 sub_030D50:
 	clr.w	(0x401FFE).l	| 030D50
-	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 030D56
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 030D5C
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 030D62
-	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 030D68
+	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 030D56
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 030D5C
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 030D62
+	move.b	#0x1,(SCENE_MODE-A5_BASE,a5)	| 030D68
 	lea.l	(loc_030D88,pc),a0	| 030D6E
 	nop	| 030D72
 	move.w	#0x2000,d0	| 030D74
@@ -51820,7 +51820,7 @@ sub_030D50:
 loc_030D86:
 	rts	| 030D86
 loc_030D88:
-	clr.b	(ram_10AEDF-A5_BASE,a5)	| 030D88
+	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 030D88
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 030D8C
 	move.w	#0x840,d0	| 030D90
 	move.b	#0x20,d1	| 030D94
@@ -51873,7 +51873,7 @@ loc_030E18:
 	rts	| 030E4C
 loc_030E4E:
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 030E4E
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 030E52
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 030E52
 	move.l	#loc_030E70,0xC(a6)	| 030E58
 	move.l	#loc_030E66,(a6)	| 030E60
 loc_030E66:
@@ -51889,7 +51889,7 @@ loc_030E70:
 	movea.l	(a7)+,a6	| 030E88
 	move.l	#loc_030E90,(a6)	| 030E8A
 loc_030E90:
-	clr.b	(ram_10AEDF-A5_BASE,a5)	| 030E90
+	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 030E90
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 030E94
 	move.w	#0x840,d0	| 030E98
 	move.b	#0x20,d1	| 030E9C
@@ -51901,7 +51901,7 @@ loc_030E90:
 	jsr	(BgLayer_LoadPicture).l	| 030EB0
 	jsr	(Fix_Clear).l	| 030EB6
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 030EBC
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 030EC0
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 030EC0
 	lea.l	(dat_04A542).l,a0	| 030EC6
 	jsr	(Palette_LoadArea).l	| 030ECC
 	lea.l	(loc_0310B6,pc),a0	| 030ED2
@@ -51930,7 +51930,7 @@ loc_030E90:
 	move.l	#loc_030D86,(a6)	| 030F2C
 	rts	| 030F32
 loc_030F34:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 030F34
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 030F34
 	move.l	#loc_030F52,0xC(a6)	| 030F3A
 	move.l	#loc_030F48,(a6)	| 030F42
 loc_030F48:
@@ -51939,7 +51939,7 @@ loc_030F48:
 loc_030F52:
 	jsr	(Fix_Clear).l	| 030F52
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 030F58
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 030F5C
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 030F5C
 	lea.l	(dat_04A542).l,a0	| 030F62
 	jsr	(Palette_LoadArea).l	| 030F68
 	lea.l	(dat_031026,pc),a3	| 030F6E
@@ -52071,15 +52071,15 @@ loc_031154:
 HowToPlay_Init:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 031186
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 03118C
-	clr.b	(ram_100282-A5_BASE,a5)	| 031192
-	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 031196
-	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 03119C
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 0311A2
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 0311A8
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 0311AE
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 0311B4
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 0311BA
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0311C0
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 031192
+	move.b	#0x0,(BG0_FLAGS-A5_BASE,a5)	| 031196
+	move.b	#0x0,(BG1_FLAGS-A5_BASE,a5)	| 03119C
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 0311A2
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 0311A8
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 0311AE
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 0311B4
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 0311BA
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 0311C0
 	jsr	(Fix_Clear).w	| 0311C6
 	jsr	(Sprite_ClearAll).w	| 0311CA
 	move.l	#HowToPlay_Show,0xC(a6)	| 0311CE
@@ -52089,20 +52089,20 @@ HowToPlay_Init:
 HowToPlay_Show:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 0311E0
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 0311E4
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 0311E8
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 0311EC
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 0311E8
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 0311EC
 	ori.b	#0x82,(DISPLAY_FLAGS-A5_BASE,a5)	| 0311F0
 	jsr	(Task_ListInit).w	| 0311F6
-	clr.b	(ram_10D854-A5_BASE,a5)	| 0311FA
-	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 0311FE
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 031204
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 03120A
-	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 031210
-	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 031216
-	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 03121C
-	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 031222
-	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 031228
-	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 03122E
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 0311FA
+	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 0311FE
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 031204
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 03120A
+	move.b	#0x80,(BG2_FLAGS-A5_BASE,a5)	| 031210
+	move.b	#0x80,(BG3_FLAGS-A5_BASE,a5)	| 031216
+	move.b	#0x80,(BG4_FLAGS-A5_BASE,a5)	| 03121C
+	move.b	#0x80,(BG5_FLAGS-A5_BASE,a5)	| 031222
+	move.b	#0x80,(BG6_FLAGS-A5_BASE,a5)	| 031228
+	move.b	#0x80,(BG7_FLAGS-A5_BASE,a5)	| 03122E
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 031234
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 03123A
 	jsr	(sub_031250,pc)	| 031240
@@ -52113,10 +52113,10 @@ HowToPlay_Run:
 	rts	| 03124E
 sub_031250:
 	clr.w	(0x401FFE).l	| 031250
-	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 031256
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 03125C
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 031262
-	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 031268
+	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 031256
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 03125C
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 031262
+	move.b	#0x1,(SCENE_MODE-A5_BASE,a5)	| 031268
 	lea.l	(loc_03129E,pc),a0	| 03126E
 	nop	| 031272
 	move.w	#0x2000,d0	| 031274
@@ -52124,7 +52124,7 @@ sub_031250:
 	jsr	(sub_002A4E).l	| 03127E
 	rts	| 031284
 loc_031286:
-	move.b	(ram_1001EE-A5_BASE,a5),d0	| 031286
+	move.b	(ANY_PRESSED-A5_BASE,a5),d0	| 031286
 	andi.b	#0xF0,d0	| 03128A
 	beq.w	loc_03129A	| 03128E
 	move.l	#GameStart_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 031292
@@ -52153,7 +52153,7 @@ loc_0312C8:
 loc_0312DE:
 	jsr	(sub_031420,pc)	| 0312DE
 	nop	| 0312E2
-	btst.b	#0x4,(ram_1001EE-A5_BASE,a5)	| 0312E4
+	btst.b	#0x4,(ANY_PRESSED-A5_BASE,a5)	| 0312E4
 	beq.w	loc_031310	| 0312EA
 	move.w	#0x63,d0	| 0312EE
 	jsr	(Sound_Queue).w	| 0312F2
@@ -52195,7 +52195,7 @@ loc_031356:
 	movem.l	d0-d7/a0-a6,-(a7)	| 031356
 	jsr	(sub_006284).w	| 03135A
 	movem.l	(a7)+,d0-d7/a0-a6	| 03135E
-	clr.b	(ram_1001EE-A5_BASE,a5)	| 031362
+	clr.b	(ANY_PRESSED-A5_BASE,a5)	| 031362
 	tst.b	(CARD_PRESENT-A5_BASE,a5)	| 031366
 	beq.w	loc_031522	| 03136A
 	move.l	#GameStart_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 03136E
@@ -52239,7 +52239,7 @@ loc_0313E0:
 	move.w	#0x3C,0xB6(a6)	| 031418
 	rts	| 03141E
 sub_031420:
-	btst.b	#0x2,(ram_1001EE-A5_BASE,a5)	| 031420
+	btst.b	#0x2,(ANY_PRESSED-A5_BASE,a5)	| 031420
 	beq.w	loc_031460	| 031426
 	lea.l	(dat_04C7FC).l,a0	| 03142A
 	move.w	#0x72B1,d2	| 031430
@@ -52255,7 +52255,7 @@ sub_031420:
 loc_03145C:
 	bra.w	loc_03149C	| 03145C
 loc_031460:
-	btst.b	#0x3,(ram_1001EE-A5_BASE,a5)	| 031460
+	btst.b	#0x3,(ANY_PRESSED-A5_BASE,a5)	| 031460
 	beq.w	loc_03149C	| 031466
 	lea.l	(dat_04C7FC).l,a0	| 03146A
 	move.w	#0x7251,d2	| 031470
@@ -52292,7 +52292,7 @@ loc_0314CE:
 	rts	| 0314E0
 loc_0314E2:
 	jsr	(sub_031420,pc)	| 0314E2
-	btst.b	#0x4,(ram_1001EE-A5_BASE,a5)	| 0314E6
+	btst.b	#0x4,(ANY_PRESSED-A5_BASE,a5)	| 0314E6
 	beq.w	loc_0314FE	| 0314EC
 	move.w	#0x63,d0	| 0314F0
 	jsr	(Sound_Queue).w	| 0314F4
@@ -52319,7 +52319,7 @@ loc_031522:
 	move.w	#0x2FFF,d0	| 031534
 	jsr	(Task_Spawn).l	| 031538
 	jsr	(sub_002A4E).l	| 03153E
-	clr.b	(ram_10AEDF-A5_BASE,a5)	| 031544
+	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 031544
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 031548
 	move.w	#0x1040,d0	| 03154C
 	move.b	#0x20,d1	| 031550
@@ -52343,13 +52343,13 @@ loc_03158C:
 	jsr	(Sound_Queue).w	| 031590
 	clr.w	0xB2(a6)	| 031594
 	move.w	#0x3F,(FADE_LEVEL-A5_BASE,a5)	| 031598
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 03159E
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 03159E
 	lea.l	(dat_04B06A).l,a0	| 0315A4
 	jsr	(Palette_LoadArea).w	| 0315AA
 	move.l	#loc_0315B6,(a6)	| 0315AE
 	rts	| 0315B4
 loc_0315B6:
-	clr.b	(ram_10AFDF-A5_BASE,a5)	| 0315B6
+	clr.b	(BG1_FLAGS-A5_BASE,a5)	| 0315B6
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 0315BA
 	move.w	#0x840,d0	| 0315BE
 	move.b	#0x20,d1	| 0315C2
@@ -52359,7 +52359,7 @@ loc_0315B6:
 	moveq	#0x14,d1	| 0315D0
 	moveq	#0x0,d2	| 0315D2
 	jsr	(BgLayer_LoadPicture).l	| 0315D4
-	clr.b	(ram_10AEDF-A5_BASE,a5)	| 0315DA
+	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 0315DA
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 0315DE
 	move.w	#0x1040,d0	| 0315E2
 	move.b	#0x20,d1	| 0315E6
@@ -52403,11 +52403,11 @@ loc_03167E:
 	move.l	#loc_032924,(a6)	| 031686
 	bra.w	loc_032924	| 03168C
 loc_031690:
-	move.w	#0x0,(ram_10D828-A5_BASE,a5)	| 031690
-	move.b	#0x0,(ram_10D82A-A5_BASE,a5)	| 031696
-	move.w	#0x0,(ram_10D84C-A5_BASE,a5)	| 03169C
-	ori.b	#0x4,(ram_10AEDF-A5_BASE,a5)	| 0316A2
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 0316A8
+	move.w	#0x0,(SCENE_KIND-A5_BASE,a5)	| 031690
+	move.b	#0x0,(TEXT_ON-A5_BASE,a5)	| 031696
+	move.w	#0x0,(SCROLL_SPEED-A5_BASE,a5)	| 03169C
+	ori.b	#0x4,(BG0_FLAGS-A5_BASE,a5)	| 0316A2
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 0316A8
 	move.w	#0xF0,0xB0(a6)	| 0316AE
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0316B4
 	beq.w	loc_0316C2	| 0316B8
@@ -52415,7 +52415,7 @@ loc_031690:
 loc_0316C2:
 	move.l	#loc_0316C8,(a6)	| 0316C2
 loc_0316C8:
-	addi.w	#0x4,(ram_10D84C-A5_BASE,a5)	| 0316C8
+	addi.w	#0x4,(SCROLL_SPEED-A5_BASE,a5)	| 0316C8
 	subq.w	#0x1,0xB0(a6)	| 0316CE
 	bpl.w	loc_0316DC	| 0316D2
 	move.l	#loc_0316DE,(a6)	| 0316D6
@@ -52439,17 +52439,17 @@ loc_0316DE:
 loc_031722:
 	move.l	#loc_031728,(a6)	| 031722
 loc_031728:
-	addi.w	#0x4,(ram_10D84C-A5_BASE,a5)	| 031728
+	addi.w	#0x4,(SCROLL_SPEED-A5_BASE,a5)	| 031728
 	subq.w	#0x1,0xB0(a6)	| 03172E
 	bpl.w	loc_03174E	| 031732
 	move.w	#0x1,0xB2(a6)	| 031736
-	andi.b	#0xFD,(ram_10AEDF-A5_BASE,a5)	| 03173C
-	andi.b	#0xFD,(ram_10AFDF-A5_BASE,a5)	| 031742
+	andi.b	#0xFD,(BG0_FLAGS-A5_BASE,a5)	| 03173C
+	andi.b	#0xFD,(BG1_FLAGS-A5_BASE,a5)	| 031742
 	move.l	#loc_031750,(a6)	| 031748
 loc_03174E:
 	rts	| 03174E
 loc_031750:
-	clr.b	(ram_10D854-A5_BASE,a5)	| 031750
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 031750
 	lea.l	(dat_04B10C).l,a0	| 031754
 	jsr	(Fix_DrawBlock).l	| 03175A
 	move.w	#0x78,0xB0(a6)	| 031760
@@ -52464,7 +52464,7 @@ loc_031786:
 	move.l	#loc_03178C,(a6)	| 031786
 loc_03178C:
 	jsr	(Fix_Clear).l	| 03178C
-	clr.b	(ram_10AEDF-A5_BASE,a5)	| 031792
+	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 031792
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 031796
 	move.w	#0x840,d0	| 03179A
 	move.b	#0x20,d1	| 03179E
@@ -52474,7 +52474,7 @@ loc_03178C:
 	moveq	#0x14,d1	| 0317AC
 	moveq	#0x0,d2	| 0317AE
 	jsr	(BgLayer_LoadPicture).l	| 0317B0
-	clr.b	(ram_10AFDF-A5_BASE,a5)	| 0317B6
+	clr.b	(BG1_FLAGS-A5_BASE,a5)	| 0317B6
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 0317BA
 	move.w	#0x1040,d0	| 0317BE
 	move.b	#0x20,d1	| 0317C2
@@ -52484,11 +52484,11 @@ loc_03178C:
 	moveq	#0x14,d1	| 0317D0
 	moveq	#0x0,d2	| 0317D2
 	jsr	(BgLayer_LoadPicture).l	| 0317D4
-	ori.b	#0x4,(ram_10AEDF-A5_BASE,a5)	| 0317DA
-	move.w	#0x0,(ram_10D828-A5_BASE,a5)	| 0317E0
-	move.b	#0x0,(ram_10D82A-A5_BASE,a5)	| 0317E6
-	move.w	#0x400,(ram_10D84C-A5_BASE,a5)	| 0317EC
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 0317F2
+	ori.b	#0x4,(BG0_FLAGS-A5_BASE,a5)	| 0317DA
+	move.w	#0x0,(SCENE_KIND-A5_BASE,a5)	| 0317E0
+	move.b	#0x0,(TEXT_ON-A5_BASE,a5)	| 0317E6
+	move.w	#0x400,(SCROLL_SPEED-A5_BASE,a5)	| 0317EC
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 0317F2
 	moveq	#0x0,d0	| 0317F8
 	move.b	(REGION-A5_BASE,a5),d0	| 0317FA
 	add.w	d0,d0	| 0317FE
@@ -52991,7 +52991,7 @@ loc_031FFE:
 	move.w	#0x2FFF,d0	| 03201A
 	jsr	(Task_Spawn).l	| 03201E
 	jsr	(sub_002A4E).l	| 032024
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 03202A
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 03202A
 	clr.w	(0x401FFE).l	| 032030
 	rts	| 032036
 loc_032038:
@@ -53289,16 +53289,16 @@ sub_0324D0:
 | Ranking_Init [C] attract: ranking screen; MAME frame log
 Ranking_Init:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 0324EE
-	clr.b	(ram_100282-A5_BASE,a5)	| 0324F4
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 0324F4
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 0324F8
-	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 0324FE
-	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 032504
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 03250A
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 032510
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 032516
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 03251C
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 032522
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 032528
+	move.b	#0x0,(BG0_FLAGS-A5_BASE,a5)	| 0324FE
+	move.b	#0x0,(BG1_FLAGS-A5_BASE,a5)	| 032504
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 03250A
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 032510
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 032516
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 03251C
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 032522
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 032528
 	jsr	(Fix_Clear).w	| 03252E
 	jsr	(Sprite_ClearAll).w	| 032532
 	move.l	#Ranking_Show,0xC(a6)	| 032536
@@ -53308,24 +53308,24 @@ Ranking_Init:
 Ranking_Show:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 032548
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 03254C
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 032550
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 032554
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 032550
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 032554
 	ori.b	#0x80,(DISPLAY_FLAGS-A5_BASE,a5)	| 032558
 	jsr	(Task_ListInit).w	| 03255E
-	clr.b	(ram_10D854-A5_BASE,a5)	| 032562
-	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 032566
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 03256C
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 032572
-	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 032578
-	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 03257E
-	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 032584
-	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 03258A
-	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 032590
-	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 032596
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 032562
+	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 032566
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 03256C
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 032572
+	move.b	#0x80,(BG2_FLAGS-A5_BASE,a5)	| 032578
+	move.b	#0x80,(BG3_FLAGS-A5_BASE,a5)	| 03257E
+	move.b	#0x80,(BG4_FLAGS-A5_BASE,a5)	| 032584
+	move.b	#0x80,(BG5_FLAGS-A5_BASE,a5)	| 03258A
+	move.b	#0x80,(BG6_FLAGS-A5_BASE,a5)	| 032590
+	move.b	#0x80,(BG7_FLAGS-A5_BASE,a5)	| 032596
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 03259C
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 0325A2
-	clr.w	(ram_10D84C-A5_BASE,a5)	| 0325A8
-	clr.b	(ram_10D854-A5_BASE,a5)	| 0325AC
+	clr.w	(SCROLL_SPEED-A5_BASE,a5)	| 0325A8
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 0325AC
 	jsr	(sub_0325EA,pc)	| 0325B0
 	nop	| 0325B4
 	clr.b	0x10(a6)	| 0325B6
@@ -53341,15 +53341,15 @@ loc_0325CC:
 	rts	| 0325D8
 | Ranking_End [C] attract: fades out to DemoArea_Init; MAME frame log
 Ranking_End:
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 0325DA
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 0325DA
 	move.l	#DemoArea_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 0325E0
 	rts	| 0325E8
 sub_0325EA:
 	clr.w	(0x401FFE).l	| 0325EA
-	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 0325F0
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 0325F6
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 0325FC
-	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 032602
+	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 0325F0
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 0325F6
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 0325FC
+	move.b	#0x1,(SCENE_MODE-A5_BASE,a5)	| 032602
 	lea.l	(loc_032620,pc),a0	| 032608
 	nop	| 03260C
 	move.w	#0x2000,d0	| 03260E
@@ -53360,7 +53360,7 @@ sub_0325EA:
 loc_032620:
 	move.w	#0xF1,d0	| 032620
 	jsr	(Sound_Queue).w	| 032624
-	clr.b	(ram_10AEDF-A5_BASE,a5)	| 032628
+	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 032628
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 03262C
 	move.w	#0x840,d0	| 032630
 	move.b	#0x20,d1	| 032634
@@ -53381,7 +53381,7 @@ loc_032620:
 	move.l	a6,0x94(a1)	| 032672
 	lea.l	(dat_04C85A).l,a0	| 032676
 	jsr	(Fix_DrawBlock).l	| 03267C
-	lea.l	(ram_100004-A5_BASE,a5),a4	| 032682
+	lea.l	(TABLE_100004-A5_BASE,a5),a4	| 032682
 	moveq	#0x9,d7	| 032686
 	move.w	#0xA,0x50(a6)	| 032688
 	move.w	#0x7,0x54(a6)	| 03268E
@@ -53460,13 +53460,13 @@ loc_032772:
 	dbra	d6,loc_032758	| 03277E
 	rts	| 032782
 sub_032784:
-	clr.b	(ram_100B51-A5_BASE,a5)	| 032784
+	clr.b	(TEXT_STATE-A5_BASE,a5)	| 032784
 	swap	d0	| 032788
 	jsr	(sub_03279E,pc)	| 03278A
 	swap	d0	| 03278E
-	tst.b	(ram_100B51-A5_BASE,a5)	| 032790
+	tst.b	(TEXT_STATE-A5_BASE,a5)	| 032790
 	bne.b	loc_0327CC	| 032794
-	move.b	#0x2,(ram_100B51-A5_BASE,a5)	| 032796
+	move.b	#0x2,(TEXT_STATE-A5_BASE,a5)	| 032796
 	bra.b	loc_0327CC	| 03279C
 sub_03279E:
 	move.w	d0,d1	| 03279E
@@ -53475,13 +53475,13 @@ sub_03279E:
 	lsr.w	#0x4,d1	| 0327A8
 	lea.l	(dat_04C850).l,a1	| 0327AA
 	bra.w	loc_032854	| 0327B0
-	clr.b	(ram_100B51-A5_BASE,a5)	| 0327B4
+	clr.b	(TEXT_STATE-A5_BASE,a5)	| 0327B4
 	swap	d0	| 0327B8
 	jsr	(loc_0327CC,pc)	| 0327BA
 	swap	d0	| 0327BE
-	tst.b	(ram_100B51-A5_BASE,a5)	| 0327C0
+	tst.b	(TEXT_STATE-A5_BASE,a5)	| 0327C0
 	bne.b	loc_0327CC	| 0327C4
-	move.b	#0x2,(ram_100B51-A5_BASE,a5)	| 0327C6
+	move.b	#0x2,(TEXT_STATE-A5_BASE,a5)	| 0327C6
 loc_0327CC:
 	move.w	d0,d1	| 0327CC
 	move.w	d0,d2	| 0327CE
@@ -53494,12 +53494,12 @@ loc_0327CC:
 	andi.w	#0xF000,d3	| 0327E2
 	rol.w	#0x4,d3	| 0327E6
 	lea.l	(dat_04C850).l,a1	| 0327E8
-	cmpi.b	#0x1,(ram_100B51-A5_BASE,a5)	| 0327EE
+	cmpi.b	#0x1,(TEXT_STATE-A5_BASE,a5)	| 0327EE
 	beq.b	loc_032804	| 0327F4
 	move.w	#0x320,d4	| 0327F6
 	tst.w	d3	| 0327FA
 	beq.b	loc_03280E	| 0327FC
-	move.b	#0x1,(ram_100B51-A5_BASE,a5)	| 0327FE
+	move.b	#0x1,(TEXT_STATE-A5_BASE,a5)	| 0327FE
 loc_032804:
 	moveq	#0x0,d4	| 032804
 	move.b	(a1,d3.w),d4	| 032806
@@ -53508,13 +53508,13 @@ loc_03280E:
 	move.w	a0,(REG_VRAMADDR).l	| 03280E
 	move.w	d4,(REG_VRAMRW).l	| 032814
 	adda.w	#0x20,a0	| 03281A
-	cmpi.b	#0x1,(ram_100B51-A5_BASE,a5)	| 03281E
+	cmpi.b	#0x1,(TEXT_STATE-A5_BASE,a5)	| 03281E
 	beq.b	loc_032834	| 032824
 	move.w	#0x320,d4	| 032826
 loc_03282A:
 	tst.w	d2	| 03282A
 	beq.b	loc_03283E	| 03282C
-	move.b	#0x1,(ram_100B51-A5_BASE,a5)	| 03282E
+	move.b	#0x1,(TEXT_STATE-A5_BASE,a5)	| 03282E
 loc_032834:
 	moveq	#0x0,d4	| 032834
 	move.b	(a1,d2.w),d4	| 032836
@@ -53523,13 +53523,13 @@ loc_03283E:
 	move.w	a0,(REG_VRAMADDR).l	| 03283E
 	move.w	d4,(REG_VRAMRW).l	| 032844
 	adda.w	#0x20,a0	| 03284A
-	tst.b	(ram_100B51-A5_BASE,a5)	| 03284E
+	tst.b	(TEXT_STATE-A5_BASE,a5)	| 03284E
 	bne.b	loc_032862	| 032852
 loc_032854:
 	move.w	#0x320,d4	| 032854
 	tst.w	d1	| 032858
 	beq.b	loc_03286C	| 03285A
-	move.b	#0x1,(ram_100B51-A5_BASE,a5)	| 03285C
+	move.b	#0x1,(TEXT_STATE-A5_BASE,a5)	| 03285C
 loc_032862:
 	moveq	#0x0,d4	| 032862
 	move.b	(a1,d1.w),d4	| 032864
@@ -53538,12 +53538,12 @@ loc_03286C:
 	move.w	a0,(REG_VRAMADDR).l	| 03286C
 	move.w	d4,(REG_VRAMRW).l	| 032872
 	adda.w	#0x20,a0	| 032878
-	tst.b	(ram_100B51-A5_BASE,a5)	| 03287C
+	tst.b	(TEXT_STATE-A5_BASE,a5)	| 03287C
 	bne.b	loc_032890	| 032880
 	move.w	#0x320,d4	| 032882
 	tst.w	d0	| 032886
 	beq.b	loc_03289C	| 032888
-	move.b	#0x1,(ram_100B51-A5_BASE,a5)	| 03288A
+	move.b	#0x1,(TEXT_STATE-A5_BASE,a5)	| 03288A
 loc_032890:
 	moveq	#0x0,d4	| 032890
 	moveq	#0x0,d4	| 032892
@@ -53867,7 +53867,7 @@ dat_032C60:
 	dc.b	0x0E,0xF4,0x0E,0xF5,0x0E,0xE0,0x0E,0xF6,0x0E,0xF7,0x0E,0xF8
 loc_032D4C:
 	ori.b	#0x82,(DISPLAY_FLAGS-A5_BASE,a5)	| 032D4C
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 032D52
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 032D52
 	lea.l	(dat_04CA52).l,a0	| 032D58
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 032D5E
 	jsr	(Palette_LoadArea).w	| 032D62
@@ -53877,15 +53877,15 @@ loc_032D4C:
 | SnkLogo_Init [C] attract: SNK logo; MAME frame log
 SnkLogo_Init:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 032D70
-	clr.b	(ram_100282-A5_BASE,a5)	| 032D76
-	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 032D7A
-	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 032D80
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 032D86
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 032D8C
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 032D92
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 032D98
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 032D9E
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 032DA4
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 032D76
+	move.b	#0x0,(BG0_FLAGS-A5_BASE,a5)	| 032D7A
+	move.b	#0x0,(BG1_FLAGS-A5_BASE,a5)	| 032D80
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 032D86
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 032D8C
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 032D92
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 032D98
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 032D9E
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 032DA4
 	jsr	(Fix_Clear).w	| 032DAA
 	jsr	(Sprite_ClearAll).w	| 032DAE
 	move.l	#SnkLogo_Show,0xC(a6)	| 032DB2
@@ -53897,24 +53897,24 @@ SnkLogo_Show:
 loc_032DCA:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 032DCA
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 032DCE
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 032DD2
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 032DD6
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 032DD2
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 032DD6
 	jsr	(Task_ListInit).w	| 032DDA
 	jsr	(sub_0334B4,pc)	| 032DDE
 	jsr	(Debug_HexMonitor,pc)	| 032DE2
-	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 032DE6
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 032DEC
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 032DF2
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 032DF8
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 032DFE
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 032E04
-	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 032E0A
-	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 032E10
-	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 032E16
-	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 032E1C
-	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 032E22
-	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 032E28
-	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 032E2E
+	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 032DE6
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 032DEC
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 032DF2
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 032DF8
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 032DFE
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 032E04
+	move.b	#0x3,(SCENE_MODE-A5_BASE,a5)	| 032E0A
+	move.b	#0x80,(BG2_FLAGS-A5_BASE,a5)	| 032E10
+	move.b	#0x80,(BG3_FLAGS-A5_BASE,a5)	| 032E16
+	move.b	#0x80,(BG4_FLAGS-A5_BASE,a5)	| 032E1C
+	move.b	#0x80,(BG5_FLAGS-A5_BASE,a5)	| 032E22
+	move.b	#0x80,(BG6_FLAGS-A5_BASE,a5)	| 032E28
+	move.b	#0x80,(BG7_FLAGS-A5_BASE,a5)	| 032E2E
 	move.l	#loc_0043EE,(BG_LAYER_2-A5_BASE,a5)	| 032E34
 	move.l	#loc_0043EE,(BG_LAYER_3-A5_BASE,a5)	| 032E3C
 	move.l	#loc_0043EE,(BG_LAYER_4-A5_BASE,a5)	| 032E44
@@ -53949,11 +53949,11 @@ loc_032E74:
 	jsr	(BgLayer_LoadNextPicture).w	| 032EBA
 	move.w	#0x4,0x60(a1)	| 032EBE
 	clr.w	0x1C(a1)	| 032EC4
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 032EC8
-	move.w	#0x3,(ram_10D828-A5_BASE,a5)	| 032ECE
-	move.w	#0x2,(ram_10D822-A5_BASE,a5)	| 032ED4
-	move.w	#0x0,(ram_10D81E-A5_BASE,a5)	| 032EDA
-	move.l	#0x3C000,(ram_10D84C-A5_BASE,a5)	| 032EE0
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 032EC8
+	move.w	#0x3,(SCENE_KIND-A5_BASE,a5)	| 032ECE
+	move.w	#0x2,(SCENE_PHASE-A5_BASE,a5)	| 032ED4
+	move.w	#0x0,(SCENE_TIMER-A5_BASE,a5)	| 032EDA
+	move.l	#0x3C000,(SCROLL_SPEED-A5_BASE,a5)	| 032EE0
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 032EE8
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 032EEE
 	move.l	#SnkLogo_Wait,(FRAME_ROUTINE-A5_BASE,a5)	| 032EF4
@@ -53962,22 +53962,22 @@ loc_032E74:
 	bne.b	loc_032F0A	| 032F06
 	rts	| 032F08
 loc_032F0A:
-	move.l	#0xFFFB3333,(ram_10AECC-A5_BASE,a5)	| 032F0A
-	move.l	#0x4CCCD,(ram_10AFCC-A5_BASE,a5)	| 032F12
+	move.l	#0xFFFB3333,(BG0_SPEED_Y-A5_BASE,a5)	| 032F0A
+	move.l	#0x4CCCD,(BG1_SPEED_Y-A5_BASE,a5)	| 032F12
 	move.w	#0xD5,0x10(a6)	| 032F1A
 	rts	| 032F20
 | SnkLogo_Wait [C] attract: SNK CORPORATION (c)1993 shown 256 frames; MAME frame log
 SnkLogo_Wait:
 	subq.w	#0x1,0x10(a6)	| 032F22
 	bne.b	TitleFlash_Run	| 032F26
-	clr.b	(ram_10D854-A5_BASE,a5)	| 032F28
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 032F28
 	move.l	#TitleFlash_Run,(a6)	| 032F2C
 	lea.l	(loc_032F9A,pc),a0	| 032F32
 	move.w	#0x2000,d0	| 032F36
 	jsr	(Task_Spawn).w	| 032F3A
 	clr.w	0xBC(a1)	| 032F3E
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 032F42
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 032F48
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 032F42
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 032F48
 	rts	| 032F4E
 | TitleFlash_Run [C] attract: SENGOKU 2 logo flashing in white, 206 frames; MAME frame log
 TitleFlash_Run:
@@ -54162,7 +54162,7 @@ loc_0331C6:
 	beq.b	loc_0331EA	| 0331E2
 	move.w	#0xD,0xB0(a6)	| 0331E4
 loc_0331EA:
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 0331EA
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 0331EA
 	lea.l	(dat_04CA52).l,a0	| 0331F0
 	subq.w	#0x4,(FADE_LEVEL-A5_BASE,a5)	| 0331F6
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0331FA
@@ -54214,15 +54214,15 @@ loc_033276:
 | Title_Init [C] USER request 3: title screen; MAME frame log
 Title_Init:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 0332A2
-	clr.b	(ram_100282-A5_BASE,a5)	| 0332A8
-	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 0332AC
-	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 0332B2
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 0332B8
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 0332BE
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 0332C4
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 0332CA
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 0332D0
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 0332D6
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 0332A8
+	move.b	#0x0,(BG0_FLAGS-A5_BASE,a5)	| 0332AC
+	move.b	#0x0,(BG1_FLAGS-A5_BASE,a5)	| 0332B2
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 0332B8
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 0332BE
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 0332C4
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 0332CA
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 0332D0
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 0332D6
 	jsr	(Fix_Clear).w	| 0332DC
 	jsr	(Sprite_ClearAll).w	| 0332E0
 	move.l	#Title_Show,0xC(a6)	| 0332E4
@@ -54249,24 +54249,24 @@ loc_033320:
 loc_033330:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 033330
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 033334
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 033338
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 03333C
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 033338
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 03333C
 	jsr	(Task_ListInit).w	| 033340
 	jsr	(sub_0334B4,pc)	| 033344
 	jsr	(Debug_HexMonitor,pc)	| 033348
-	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 03334C
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 033352
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 033358
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 03335E
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 033364
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 03336A
-	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 033370
-	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 033376
-	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 03337C
-	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 033382
-	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 033388
-	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 03338E
-	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 033394
+	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 03334C
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 033352
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 033358
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 03335E
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 033364
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 03336A
+	move.b	#0x3,(SCENE_MODE-A5_BASE,a5)	| 033370
+	move.b	#0x80,(BG2_FLAGS-A5_BASE,a5)	| 033376
+	move.b	#0x80,(BG3_FLAGS-A5_BASE,a5)	| 03337C
+	move.b	#0x80,(BG4_FLAGS-A5_BASE,a5)	| 033382
+	move.b	#0x80,(BG5_FLAGS-A5_BASE,a5)	| 033388
+	move.b	#0x80,(BG6_FLAGS-A5_BASE,a5)	| 03338E
+	move.b	#0x80,(BG7_FLAGS-A5_BASE,a5)	| 033394
 	move.l	#loc_0043EE,(BG_LAYER_2-A5_BASE,a5)	| 03339A
 	move.l	#loc_0043EE,(BG_LAYER_3-A5_BASE,a5)	| 0333A2
 	move.l	#loc_0043EE,(BG_LAYER_4-A5_BASE,a5)	| 0333AA
@@ -54300,7 +54300,7 @@ Title_Wait:
 	jsr	(Fix_PrintText).w	| 033426
 	moveq	#0x0,d1	| 03342A
 	move.b	(BIOS_SELECT_TIMER).l,d1	| 03342C
-	move.b	#0x0,(ram_100B50-A5_BASE,a5)	| 033432
+	move.b	#0x0,(TEXT_MODE-A5_BASE,a5)	| 033432
 	jsr	(sub_002212).l	| 033438
 	rts	| 03343E
 loc_033440:
@@ -54364,10 +54364,10 @@ loc_033508:
 	rts	| 033516
 loc_033518:
 	jsr	(Fix_Clear).w	| 033518
-	clr.b	(ram_1001A2-A5_BASE,a5)	| 03351C
-	clr.b	(ram_10D854-A5_BASE,a5)	| 033520
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 033524
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 03352A
+	clr.b	(GAME_RUNNING-A5_BASE,a5)	| 03351C
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 033520
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 033524
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 03352A
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 033530
 loc_033536:
 	lea.l	(dat_04CBEC).l,a0	| 033536
@@ -54479,34 +54479,34 @@ loc_0336B0:
 	jsr	(Fix_Clear).w	| 0336B6
 	jsr	(Sprite_ClearAll).w	| 0336BA
 	jsr	(Task_ListInit).w	| 0336BE
-	clr.b	(ram_10AEDF-A5_BASE,a5)	| 0336C2
-	clr.b	(ram_10B0DF-A5_BASE,a5)	| 0336C6
-	clr.b	(ram_10B1DF-A5_BASE,a5)	| 0336CA
-	clr.b	(ram_10B2DF-A5_BASE,a5)	| 0336CE
-	clr.b	(ram_10B3DF-A5_BASE,a5)	| 0336D2
-	clr.b	(ram_10B4DF-A5_BASE,a5)	| 0336D6
-	clr.b	(ram_10B5DF-A5_BASE,a5)	| 0336DA
+	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 0336C2
+	clr.b	(BG2_FLAGS-A5_BASE,a5)	| 0336C6
+	clr.b	(BG3_FLAGS-A5_BASE,a5)	| 0336CA
+	clr.b	(BG4_FLAGS-A5_BASE,a5)	| 0336CE
+	clr.b	(BG5_FLAGS-A5_BASE,a5)	| 0336D2
+	clr.b	(BG6_FLAGS-A5_BASE,a5)	| 0336D6
+	clr.b	(BG7_FLAGS-A5_BASE,a5)	| 0336DA
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 0336DE
 	move.w	#0x40,d0	| 0336E2
 	move.b	#0x14,d1	| 0336E6
 	move.w	#0xC,d2	| 0336EA
 	jsr	(BgLayer_Init).w	| 0336EE
-	move.w	#0x2080,(ram_100284-A5_BASE,a5)	| 0336F2
-	move.w	#0x3980,(ram_100286-A5_BASE,a5)	| 0336F8
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 0336FE
-	move.w	#0x840,(ram_10028E-A5_BASE,a5)	| 033704
-	move.w	#0x1040,(ram_100290-A5_BASE,a5)	| 03370A
-	move.w	#0x20,(ram_100292-A5_BASE,a5)	| 033710
-	move.b	#0x3,(ram_100282-A5_BASE,a5)	| 033716
+	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 0336F2
+	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 0336F8
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 0336FE
+	move.w	#0x840,(FIX_SCROLL_D-A5_BASE,a5)	| 033704
+	move.w	#0x1040,(FIX_SCROLL_E-A5_BASE,a5)	| 03370A
+	move.w	#0x20,(FIX_SCROLL_F-A5_BASE,a5)	| 033710
+	move.b	#0x3,(SCENE_MODE-A5_BASE,a5)	| 033716
 	lea.l	(loc_0337AC,pc),a0	| 03371C
 	move.w	#0x2000,d0	| 033720
 	jsr	(Task_Spawn).w	| 033724
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 033728
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 03372C
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 033730
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 033734
-	clr.w	(ram_10D84C-A5_BASE,a5)	| 033738
-	clr.b	(ram_10D854-A5_BASE,a5)	| 03373C
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 033730
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 033734
+	clr.w	(SCROLL_SPEED-A5_BASE,a5)	| 033738
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 03373C
 	lea.l	(dat_04CB87).l,a0	| 033740
 	jsr	(Fix_PrintText).w	| 033746
 	move.l	#loc_033764,(FRAME_ROUTINE-A5_BASE,a5)	| 03374A
@@ -54757,16 +54757,16 @@ loc_0339E2:
 | Ending_Init [C] GameStart_Run with AREA 4: the ending, fades; MAME frame log
 Ending_Init:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 033AB6
-	clr.b	(ram_100282-A5_BASE,a5)	| 033ABC
+	clr.b	(SCENE_MODE-A5_BASE,a5)	| 033ABC
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 033AC0
-	move.b	#0x0,(ram_10AEDF-A5_BASE,a5)	| 033AC6
-	move.b	#0x0,(ram_10AFDF-A5_BASE,a5)	| 033ACC
-	move.b	#0x0,(ram_10B0DF-A5_BASE,a5)	| 033AD2
-	move.b	#0x0,(ram_10B1DF-A5_BASE,a5)	| 033AD8
-	move.b	#0x0,(ram_10B2DF-A5_BASE,a5)	| 033ADE
-	move.b	#0x0,(ram_10B3DF-A5_BASE,a5)	| 033AE4
-	move.b	#0x0,(ram_10B4DF-A5_BASE,a5)	| 033AEA
-	move.b	#0x0,(ram_10B5DF-A5_BASE,a5)	| 033AF0
+	move.b	#0x0,(BG0_FLAGS-A5_BASE,a5)	| 033AC6
+	move.b	#0x0,(BG1_FLAGS-A5_BASE,a5)	| 033ACC
+	move.b	#0x0,(BG2_FLAGS-A5_BASE,a5)	| 033AD2
+	move.b	#0x0,(BG3_FLAGS-A5_BASE,a5)	| 033AD8
+	move.b	#0x0,(BG4_FLAGS-A5_BASE,a5)	| 033ADE
+	move.b	#0x0,(BG5_FLAGS-A5_BASE,a5)	| 033AE4
+	move.b	#0x0,(BG6_FLAGS-A5_BASE,a5)	| 033AEA
+	move.b	#0x0,(BG7_FLAGS-A5_BASE,a5)	| 033AF0
 	jsr	(Fix_Clear).w	| 033AF6
 	jsr	(Sprite_ClearAll).w	| 033AFA
 	move.l	#Ending_Show,0xC(a6)	| 033AFE
@@ -54776,20 +54776,20 @@ Ending_Init:
 Ending_Show:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 033B10
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 033B14
-	clr.l	(ram_100AA4-A5_BASE,a5)	| 033B18
-	clr.l	(ram_100AA8-A5_BASE,a5)	| 033B1C
+	clr.l	(CAMERA_ORIGIN_X-A5_BASE,a5)	| 033B18
+	clr.l	(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 033B1C
 	ori.b	#0x80,(DISPLAY_FLAGS-A5_BASE,a5)	| 033B20
 	jsr	(Task_ListInit).w	| 033B26
-	clr.b	(ram_10D854-A5_BASE,a5)	| 033B2A
-	move.w	#0x1,(ram_10D822-A5_BASE,a5)	| 033B2E
-	move.b	#0x80,(ram_10AEDF-A5_BASE,a5)	| 033B34
-	move.b	#0x80,(ram_10AFDF-A5_BASE,a5)	| 033B3A
-	move.b	#0x80,(ram_10B0DF-A5_BASE,a5)	| 033B40
-	move.b	#0x80,(ram_10B1DF-A5_BASE,a5)	| 033B46
-	move.b	#0x80,(ram_10B2DF-A5_BASE,a5)	| 033B4C
-	move.b	#0x80,(ram_10B3DF-A5_BASE,a5)	| 033B52
-	move.b	#0x80,(ram_10B4DF-A5_BASE,a5)	| 033B58
-	move.b	#0x80,(ram_10B5DF-A5_BASE,a5)	| 033B5E
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 033B2A
+	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 033B2E
+	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 033B34
+	move.b	#0x80,(BG1_FLAGS-A5_BASE,a5)	| 033B3A
+	move.b	#0x80,(BG2_FLAGS-A5_BASE,a5)	| 033B40
+	move.b	#0x80,(BG3_FLAGS-A5_BASE,a5)	| 033B46
+	move.b	#0x80,(BG4_FLAGS-A5_BASE,a5)	| 033B4C
+	move.b	#0x80,(BG5_FLAGS-A5_BASE,a5)	| 033B52
+	move.b	#0x80,(BG6_FLAGS-A5_BASE,a5)	| 033B58
+	move.b	#0x80,(BG7_FLAGS-A5_BASE,a5)	| 033B5E
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 033B64
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 033B6A
 	jsr	(sub_033B80,pc)	| 033B70
@@ -54800,10 +54800,10 @@ Ending_Scene:
 	rts	| 033B7E
 sub_033B80:
 	clr.w	(0x401FFE).l	| 033B80
-	move.w	#0x1080,(ram_100284-A5_BASE,a5)	| 033B86
-	move.w	#0x2980,(ram_100286-A5_BASE,a5)	| 033B8C
-	move.w	#0x64,(ram_100288-A5_BASE,a5)	| 033B92
-	move.b	#0x1,(ram_100282-A5_BASE,a5)	| 033B98
+	move.w	#0x1080,(FIX_SCROLL_A-A5_BASE,a5)	| 033B86
+	move.w	#0x2980,(FIX_SCROLL_B-A5_BASE,a5)	| 033B8C
+	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 033B92
+	move.b	#0x1,(SCENE_MODE-A5_BASE,a5)	| 033B98
 	lea.l	(loc_033BB8,pc),a0	| 033B9E
 	nop	| 033BA2
 	move.w	#0x2000,d0	| 033BA4
@@ -54870,7 +54870,7 @@ loc_033C8A:
 	bra.w	loc_032924	| 033C9E
 loc_033CA2:
 	move.w	#0x3F,(FADE_LEVEL-A5_BASE,a5)	| 033CA2
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 033CA8
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 033CA8
 	lea.l	(dat_04CEDC).l,a0	| 033CAE
 	jsr	(Palette_LoadArea).w	| 033CB4
 	move.l	#loc_033CC0,(a6)	| 033CB8
@@ -54878,7 +54878,7 @@ loc_033CA2:
 loc_033CC0:
 	move.w	#0x44,d0	| 033CC0
 	jsr	(Sound_Queue).w	| 033CC4
-	clr.b	(ram_10AEDF-A5_BASE,a5)	| 033CC8
+	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 033CC8
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 033CCC
 	move.w	#0x40,d0	| 033CD0
 	move.b	#0x20,d1	| 033CD4
@@ -54945,14 +54945,14 @@ loc_033DBA:
 	rts	| 033DC0
 loc_033DC2:
 	move.w	#0x3F,(FADE_LEVEL-A5_BASE,a5)	| 033DC2
-	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 033DC8
+	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 033DC8
 	lea.l	(dat_04CF68).l,a0	| 033DCE
 	jsr	(Palette_LoadArea).w	| 033DD4
 	move.l	#loc_033DE0,(a6)	| 033DD8
 	rts	| 033DDE
 loc_033DE0:
 	andi.b	#0xFE,0xB7(a6)	| 033DE0
-	clr.b	(ram_10AEDF-A5_BASE,a5)	| 033DE6
+	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 033DE6
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 033DEA
 	move.w	#0x40,d0	| 033DEE
 	move.b	#0x20,d1	| 033DF2
@@ -54962,7 +54962,7 @@ loc_033DE0:
 	moveq	#0x14,d1	| 033E00
 	moveq	#0x0,d2	| 033E02
 	jsr	(BgLayer_LoadPicture).l	| 033E04
-	clr.b	(ram_10AFDF-A5_BASE,a5)	| 033E0A
+	clr.b	(BG1_FLAGS-A5_BASE,a5)	| 033E0A
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 033E0E
 	move.w	#0x840,d0	| 033E12
 	move.b	#0x20,d1	| 033E16
@@ -55001,11 +55001,11 @@ loc_033E70:
 	move.l	a6,0x94(a1)	| 033EA6
 	addq.w	#0x1,0xB0(a6)	| 033EAA
 loc_033EAE:
-	move.w	#0x0,(ram_10D828-A5_BASE,a5)	| 033EAE
-	move.b	#0x1,(ram_10D82A-A5_BASE,a5)	| 033EB4
-	move.w	#0x400,(ram_10D84C-A5_BASE,a5)	| 033EBA
-	ori.b	#0x4,(ram_10AFDF-A5_BASE,a5)	| 033EC0
-	move.b	#0x1,(ram_10D854-A5_BASE,a5)	| 033EC6
+	move.w	#0x0,(SCENE_KIND-A5_BASE,a5)	| 033EAE
+	move.b	#0x1,(TEXT_ON-A5_BASE,a5)	| 033EB4
+	move.w	#0x400,(SCROLL_SPEED-A5_BASE,a5)	| 033EBA
+	ori.b	#0x4,(BG1_FLAGS-A5_BASE,a5)	| 033EC0
+	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 033EC6
 	move.l	#0x40000,0xB8(a6)	| 033ECC
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 033ED4
 	beq.w	loc_033EE4	| 033ED8
@@ -55015,7 +55015,7 @@ loc_033EE4:
 	move.l	#loc_033EF2,(a6)	| 033EEC
 loc_033EF2:
 	move.l	0xB8(a6),d0	| 033EF2
-	sub.l	d0,(ram_10D84C-A5_BASE,a5)	| 033EF6
+	sub.l	d0,(SCROLL_SPEED-A5_BASE,a5)	| 033EF6
 	lea.l	(dat_04CF64).l,a0	| 033EFA
 	bra.w	loc_032984	| 033F00
 	move.l	#0x20000,0xB8(a6)	| 033F04
@@ -55026,12 +55026,12 @@ loc_033F1C:
 	move.l	#loc_033F22,(a6)	| 033F1C
 loc_033F22:
 	move.l	0xB8(a6),d0	| 033F22
-	sub.l	d0,(ram_10D84C-A5_BASE,a5)	| 033F26
+	sub.l	d0,(SCROLL_SPEED-A5_BASE,a5)	| 033F26
 	bmi.w	loc_033F30	| 033F2A
 	rts	| 033F2E
 loc_033F30:
-	clr.w	(ram_10D84C-A5_BASE,a5)	| 033F30
-	clr.b	(ram_10D854-A5_BASE,a5)	| 033F34
+	clr.w	(SCROLL_SPEED-A5_BASE,a5)	| 033F30
+	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 033F34
 	ori.b	#0x1,0xB7(a6)	| 033F38
 	move.l	#loc_033BB6,(a6)	| 033F3E
 	rts	| 033F44
@@ -55432,7 +55432,7 @@ loc_0345A4:
 	beq.w	loc_0328BC	| 0345AA
 	bra.w	loc_0328EC	| 0345AE
 sub_0345B2:
-	lea.l	(ram_100004-A5_BASE,a5),a0	| 0345B2
+	lea.l	(TABLE_100004-A5_BASE,a5),a0	| 0345B2
 	lea.l	(dat_0345E4,pc),a1	| 0345B6
 	move.l	(a1)+,(a0)+	| 0345BA
 	move.l	(a1)+,(a0)+	| 0345BC
@@ -55464,8 +55464,8 @@ dat_0345E4:
 	.ascii	"CUFO "
 	dc.b	0x00,0x00,0x01,0x10,0x43,0x41,0x4E,0x20
 sub_034634:
-	lea.l	(ram_100004-A5_BASE,a5),a4	| 034634
-	lea.l	(ram_100004-A5_BASE,a5),a0	| 034638
+	lea.l	(TABLE_100004-A5_BASE,a5),a4	| 034634
+	lea.l	(TABLE_100004-A5_BASE,a5),a0	| 034638
 	tst.b	0x8D(a6)	| 03463C
 	beq.b	loc_034646	| 034640
 	lea.l	0xE(a4),a4	| 034642
@@ -55499,8 +55499,8 @@ loc_034668:
 	move.w	d7,d1	| 0346A2
 	rts	| 0346A4
 sub_0346A6:
-	lea.l	(ram_100004-A5_BASE,a5),a4	| 0346A6
-	lea.l	(ram_100004-A5_BASE,a5),a0	| 0346AA
+	lea.l	(TABLE_100004-A5_BASE,a5),a4	| 0346A6
+	lea.l	(TABLE_100004-A5_BASE,a5),a0	| 0346AA
 	tst.b	0x8D(a6)	| 0346AE
 	beq.b	loc_0346B8	| 0346B2
 	lea.l	0xE(a4),a4	| 0346B4
@@ -55514,7 +55514,7 @@ loc_0346BA:
 loc_0346C4:
 	rts	| 0346C4
 sub_0346C6:
-	lea.l	(ram_100004-A5_BASE,a5),a4	| 0346C6
+	lea.l	(TABLE_100004-A5_BASE,a5),a4	| 0346C6
 	move.b	(P1_PRESSED-A5_BASE,a5),d6	| 0346CA
 	lea.l	(P1_SCORE-A5_BASE,a5),a3	| 0346CE
 	tst.b	0x8D(a6)	| 0346D2
@@ -55593,7 +55593,7 @@ loc_0347A4:
 	lea.l	0x56(a4),a0	| 0347B0
 	move.b	#0xFF,0x3(a0)	| 0347B4
 	bsr.w	sub_034856	| 0347BA
-	move.w	(ram_100198-A5_BASE,a5),d0	| 0347BE
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 0347BE
 	andi.w	#0x6,d0	| 0347C2
 	bne.b	loc_0347E2	| 0347C6
 	move.w	0x52(a4),d0	| 0347C8
@@ -55624,7 +55624,7 @@ loc_03480E:
 	moveq	#0x1,d0	| 034812
 	rts	| 034814
 sub_034816:
-	lea.l	(ram_100004-A5_BASE,a5),a0	| 034816
+	lea.l	(TABLE_100004-A5_BASE,a5),a0	| 034816
 	moveq	#0x9,d2	| 03481A
 	sub.w	d1,d2	| 03481C
 	lsl.w	#0x3,d2	| 03481E
@@ -55690,32 +55690,32 @@ dat_0348B0:
 sub_034902:
 	btst.b	#0x1,(DEBUG_SWITCHES-A5_BASE,a5)	| 034902
 	bne.w	loc_034918	| 034908
-	tst.b	(ram_10E258-A5_BASE,a5)	| 03490C
+	tst.b	(STAFF_FLAGS-A5_BASE,a5)	| 03490C
 	bmi.w	loc_034B16	| 034910
 	bra.w	loc_034B20	| 034914
 loc_034918:
-	tst.b	(ram_10E258-A5_BASE,a5)	| 034918
+	tst.b	(STAFF_FLAGS-A5_BASE,a5)	| 034918
 	bmi.w	loc_034954	| 03491C
 	clr.w	(REG_VRAMMOD).l	| 034920
-	move.w	#0x6,(ram_10E22C-A5_BASE,a5)	| 034926
-	move.w	#0x6,(ram_10E22E-A5_BASE,a5)	| 03492C
-	move.b	#0x0,(ram_10E236-A5_BASE,a5)	| 034932
+	move.w	#0x6,(STAFF_BASE_X-A5_BASE,a5)	| 034926
+	move.w	#0x6,(STAFF_BASE_Y-A5_BASE,a5)	| 03492C
+	move.b	#0x0,(STAFF_INDEX-A5_BASE,a5)	| 034932
 	jsr	(sub_034F9C,pc)	| 034938
 	nop	| 03493C
 	jsr	(sub_034D80,pc)	| 03493E
 	nop	| 034942
-	clr.w	(ram_10E230-A5_BASE,a5)	| 034944
+	clr.w	(STAFF_COUNT-A5_BASE,a5)	| 034944
 	jsr	(sub_03507E,pc)	| 034948
 	nop	| 03494C
-	ori.b	#0x80,(ram_10E258-A5_BASE,a5)	| 03494E
+	ori.b	#0x80,(STAFF_FLAGS-A5_BASE,a5)	| 03494E
 loc_034954:
 	clr.w	(REG_VRAMMOD).l	| 034954
 	lea.l	(dat_034B3C,pc),a0	| 03495A
 	btst.b	#0x1,(REG_STATUS_B).l	| 03495E
 	bne.w	loc_034976	| 034966
 	lea.l	(dat_034CA0,pc),a0	| 03496A
-	move.w	(ram_10E22C-A5_BASE,a5),d6	| 03496E
-	move.w	(ram_10E22E-A5_BASE,a5),d7	| 034972
+	move.w	(STAFF_BASE_X-A5_BASE,a5),d6	| 03496E
+	move.w	(STAFF_BASE_Y-A5_BASE,a5),d7	| 034972
 loc_034976:
 	moveq	#0x0,d0	| 034976
 	move.b	(P1_HELD-A5_BASE,a5),d0	| 034978
@@ -55776,10 +55776,10 @@ loc_034A1A:
 	beq.w	loc_034B14	| 034A20
 	lea.l	(0x400000).l,a0	| 034A24
 	moveq	#0x0,d0	| 034A2A
-	move.b	(ram_10E236-A5_BASE,a5),d0	| 034A2C
+	move.b	(STAFF_INDEX-A5_BASE,a5),d0	| 034A2C
 	lsl.w	#0x5,d0	| 034A30
 	adda.l	d0,a0	| 034A32
-	lea.l	(ram_10E238-A5_BASE,a5),a1	| 034A34
+	lea.l	(STAFF_TABLE-A5_BASE,a5),a1	| 034A34
 	move.w	#0xF,d0	| 034A38
 loc_034A3C:
 	move.w	(a0)+,(a1)+	| 034A3C
@@ -55833,15 +55833,15 @@ loc_034A9E:
 loc_034ACA:
 	btst.b	#0x7,(P1_PRESSED-A5_BASE,a5)	| 034ACA
 	beq.w	loc_034B14	| 034AD0
-	eori.b	#0x4,(ram_10E258-A5_BASE,a5)	| 034AD4
-	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 034ADA
-	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 034AE0
+	eori.b	#0x4,(STAFF_FLAGS-A5_BASE,a5)	| 034AD4
+	move.w	(STAFF_BASE_X-A5_BASE,a5),(STAFF_X-A5_BASE,a5)	| 034ADA
+	move.w	(STAFF_BASE_Y-A5_BASE,a5),(STAFF_Y-A5_BASE,a5)	| 034AE0
 	jsr	(sub_034F8A,pc)	| 034AE6
 	nop	| 034AEA
 	lea.l	(dat_03509E,pc),a0	| 034AEC
 	nop	| 034AF0
 	move.w	#0x8300,d0	| 034AF2
-	btst.b	#0x2,(ram_10E258-A5_BASE,a5)	| 034AF6
+	btst.b	#0x2,(STAFF_FLAGS-A5_BASE,a5)	| 034AF6
 	bne.w	loc_034B04	| 034AFC
 	move.w	#0x300,d0	| 034B00
 loc_034B04:
@@ -55854,7 +55854,7 @@ loc_034B14:
 loc_034B16:
 	jsr	(Fix_ClearBox,pc)	| 034B16
 	nop	| 034B1A
-	clr.b	(ram_10E258-A5_BASE,a5)	| 034B1C
+	clr.b	(STAFF_FLAGS-A5_BASE,a5)	| 034B1C
 loc_034B20:
 	rts	| 034B20
 sub_034B22:
@@ -55890,16 +55890,16 @@ dat_034B3C:
 loc_034B7C:
 	rts	| 034B7C
 loc_034B7E:
-	move.b	#0xA,(ram_10E234-A5_BASE,a5)	| 034B7E
-	move.b	#0x3,(ram_10E235-A5_BASE,a5)	| 034B84
-	andi.b	#0xFC,(ram_10E258-A5_BASE,a5)	| 034B8A
+	move.b	#0xA,(STAFF_TIMER-A5_BASE,a5)	| 034B7E
+	move.b	#0x3,(STAFF_TIMER_B-A5_BASE,a5)	| 034B84
+	andi.b	#0xFC,(STAFF_FLAGS-A5_BASE,a5)	| 034B8A
 	rts	| 034B90
 loc_034B92:
-	btst.b	#0x0,(ram_10E258-A5_BASE,a5)	| 034B92
+	btst.b	#0x0,(STAFF_FLAGS-A5_BASE,a5)	| 034B92
 	bne.w	loc_034BAC	| 034B98
 	jsr	(sub_034BD6,pc)	| 034B9C
 	nop	| 034BA0
-	addq.b	#0x1,(ram_10E236-A5_BASE,a5)	| 034BA2
+	addq.b	#0x1,(STAFF_INDEX-A5_BASE,a5)	| 034BA2
 	jsr	(sub_034D80,pc)	| 034BA6
 	nop	| 034BAA
 loc_034BAC:
@@ -55907,11 +55907,11 @@ loc_034BAC:
 	nop	| 034BB0
 	rts	| 034BB2
 loc_034BB4:
-	btst.b	#0x0,(ram_10E258-A5_BASE,a5)	| 034BB4
+	btst.b	#0x0,(STAFF_FLAGS-A5_BASE,a5)	| 034BB4
 	bne.w	loc_034BCE	| 034BBA
 	jsr	(sub_034BD6,pc)	| 034BBE
 	nop	| 034BC2
-	subq.b	#0x1,(ram_10E236-A5_BASE,a5)	| 034BC4
+	subq.b	#0x1,(STAFF_INDEX-A5_BASE,a5)	| 034BC4
 	jsr	(sub_034D80,pc)	| 034BC8
 	nop	| 034BCC
 loc_034BCE:
@@ -55919,14 +55919,14 @@ loc_034BCE:
 	nop	| 034BD2
 	rts	| 034BD4
 sub_034BD6:
-	btst.b	#0x2,(ram_10E258-A5_BASE,a5)	| 034BD6
+	btst.b	#0x2,(STAFF_FLAGS-A5_BASE,a5)	| 034BD6
 	bne.w	loc_034BFE	| 034BDC
 	lea.l	(0x400000).l,a0	| 034BE0
 	moveq	#0x0,d0	| 034BE6
-	move.b	(ram_10E236-A5_BASE,a5),d0	| 034BE8
+	move.b	(STAFF_INDEX-A5_BASE,a5),d0	| 034BE8
 	lsl.w	#0x5,d0	| 034BEC
 	adda.l	d0,a0	| 034BEE
-	lea.l	(ram_10E238-A5_BASE,a5),a1	| 034BF0
+	lea.l	(STAFF_TABLE-A5_BASE,a5),a1	| 034BF0
 	move.w	#0xF,d0	| 034BF4
 loc_034BF8:
 	move.w	(a1)+,(a0)+	| 034BF8
@@ -55934,15 +55934,15 @@ loc_034BF8:
 loc_034BFE:
 	rts	| 034BFE
 loc_034C00:
-	subq.b	#0x1,(ram_10E235-A5_BASE,a5)	| 034C00
+	subq.b	#0x1,(STAFF_TIMER_B-A5_BASE,a5)	| 034C00
 	bne.w	loc_034C36	| 034C04
-	move.b	#0x3,(ram_10E235-A5_BASE,a5)	| 034C08
-	btst.b	#0x0,(ram_10E258-A5_BASE,a5)	| 034C0E
+	move.b	#0x3,(STAFF_TIMER_B-A5_BASE,a5)	| 034C08
+	btst.b	#0x0,(STAFF_FLAGS-A5_BASE,a5)	| 034C0E
 	bne.w	loc_034C30	| 034C14
-	addq.w	#0x1,(ram_10E230-A5_BASE,a5)	| 034C18
-	cmpi.w	#0x10,(ram_10E230-A5_BASE,a5)	| 034C1C
+	addq.w	#0x1,(STAFF_COUNT-A5_BASE,a5)	| 034C18
+	cmpi.w	#0x10,(STAFF_COUNT-A5_BASE,a5)	| 034C1C
 	bcs.w	loc_034C2A	| 034C22
-	clr.w	(ram_10E230-A5_BASE,a5)	| 034C26
+	clr.w	(STAFF_COUNT-A5_BASE,a5)	| 034C26
 loc_034C2A:
 	jsr	(sub_03507E,pc)	| 034C2A
 	nop	| 034C2E
@@ -55952,14 +55952,14 @@ loc_034C30:
 loc_034C36:
 	rts	| 034C36
 loc_034C38:
-	subq.b	#0x1,(ram_10E235-A5_BASE,a5)	| 034C38
+	subq.b	#0x1,(STAFF_TIMER_B-A5_BASE,a5)	| 034C38
 	bne.w	loc_034C6A	| 034C3C
-	move.b	#0x3,(ram_10E235-A5_BASE,a5)	| 034C40
-	btst.b	#0x0,(ram_10E258-A5_BASE,a5)	| 034C46
+	move.b	#0x3,(STAFF_TIMER_B-A5_BASE,a5)	| 034C40
+	btst.b	#0x0,(STAFF_FLAGS-A5_BASE,a5)	| 034C46
 	bne.w	loc_034C64	| 034C4C
-	subq.w	#0x1,(ram_10E230-A5_BASE,a5)	| 034C50
+	subq.w	#0x1,(STAFF_COUNT-A5_BASE,a5)	| 034C50
 	bpl.w	loc_034C5E	| 034C54
-	move.w	#0xF,(ram_10E230-A5_BASE,a5)	| 034C58
+	move.w	#0xF,(STAFF_COUNT-A5_BASE,a5)	| 034C58
 loc_034C5E:
 	jsr	(sub_03507E,pc)	| 034C5E
 	nop	| 034C62
@@ -55969,17 +55969,17 @@ loc_034C64:
 loc_034C6A:
 	rts	| 034C6A
 sub_034C6C:
-	btst.b	#0x1,(ram_10E258-A5_BASE,a5)	| 034C6C
+	btst.b	#0x1,(STAFF_FLAGS-A5_BASE,a5)	| 034C6C
 	bne.w	loc_034C9E	| 034C72
-	btst.b	#0x0,(ram_10E258-A5_BASE,a5)	| 034C76
+	btst.b	#0x0,(STAFF_FLAGS-A5_BASE,a5)	| 034C76
 	beq.w	loc_034C98	| 034C7C
-	subq.b	#0x1,(ram_10E234-A5_BASE,a5)	| 034C80
+	subq.b	#0x1,(STAFF_TIMER-A5_BASE,a5)	| 034C80
 	bne.w	loc_034C9E	| 034C84
-	andi.b	#0xFE,(ram_10E258-A5_BASE,a5)	| 034C88
-	ori.b	#0x2,(ram_10E258-A5_BASE,a5)	| 034C8E
+	andi.b	#0xFE,(STAFF_FLAGS-A5_BASE,a5)	| 034C88
+	ori.b	#0x2,(STAFF_FLAGS-A5_BASE,a5)	| 034C8E
 	bra.w	loc_034C9E	| 034C94
 loc_034C98:
-	ori.b	#0x1,(ram_10E258-A5_BASE,a5)	| 034C98
+	ori.b	#0x1,(STAFF_FLAGS-A5_BASE,a5)	| 034C98
 loc_034C9E:
 	rts	| 034C9E
 dat_034CA0:
@@ -56048,13 +56048,13 @@ loc_034D48:
 	subi.w	#0x4,d3	| 034D4A
 	subi.w	#0x16,d3	| 034D4E
 	bhi.w	loc_034D5A	| 034D52
-	move.w	d6,(ram_10E22C-A5_BASE,a5)	| 034D56
+	move.w	d6,(STAFF_BASE_X-A5_BASE,a5)	| 034D56
 loc_034D5A:
 	move.w	d7,d3	| 034D5A
 	subi.w	#0x4,d3	| 034D5C
 	subi.w	#0x3,d3	| 034D60
 	bhi.w	loc_034D6C	| 034D64
-	move.w	d7,(ram_10E22E-A5_BASE,a5)	| 034D68
+	move.w	d7,(STAFF_BASE_Y-A5_BASE,a5)	| 034D68
 loc_034D6C:
 	jsr	(sub_034F9C,pc)	| 034D6C
 	nop	| 034D70
@@ -56066,19 +56066,19 @@ loc_034D6C:
 sub_034D80:
 	lea.l	(0x400000).l,a0	| 034D80
 	moveq	#0x0,d0	| 034D86
-	move.b	(ram_10E236-A5_BASE,a5),d0	| 034D88
+	move.b	(STAFF_INDEX-A5_BASE,a5),d0	| 034D88
 	lsl.w	#0x5,d0	| 034D8C
 	adda.l	d0,a0	| 034D8E
-	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 034D90
-	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 034D96
-	addq.w	#0x7,(ram_10E228-A5_BASE,a5)	| 034D9C
+	move.w	(STAFF_BASE_X-A5_BASE,a5),(STAFF_X-A5_BASE,a5)	| 034D90
+	move.w	(STAFF_BASE_Y-A5_BASE,a5),(STAFF_Y-A5_BASE,a5)	| 034D96
+	addq.w	#0x7,(STAFF_X-A5_BASE,a5)	| 034D9C
 	moveq	#0x0,d7	| 034DA0
-	move.b	(ram_10E236-A5_BASE,a5),d7	| 034DA2
+	move.b	(STAFF_INDEX-A5_BASE,a5),d7	| 034DA2
 	jsr	(sub_034F3A,pc)	| 034DA6
 	nop	| 034DAA
-	subq.w	#0x5,(ram_10E228-A5_BASE,a5)	| 034DAC
-	addq.w	#0x2,(ram_10E22A-A5_BASE,a5)	| 034DB0
-	lea.l	(ram_10E238-A5_BASE,a5),a1	| 034DB4
+	subq.w	#0x5,(STAFF_X-A5_BASE,a5)	| 034DAC
+	addq.w	#0x2,(STAFF_Y-A5_BASE,a5)	| 034DB0
+	lea.l	(STAFF_TABLE-A5_BASE,a5),a1	| 034DB4
 	move.w	#0xF,d0	| 034DB8
 loc_034DBC:
 	move.w	(a0)+,d1	| 034DBC
@@ -56092,16 +56092,16 @@ loc_034DBC:
 	move.w	d4,d7	| 034DD2
 	jsr	(sub_034EEC,pc)	| 034DD4
 	nop	| 034DD8
-	addq.w	#0x3,(ram_10E228-A5_BASE,a5)	| 034DDA
+	addq.w	#0x3,(STAFF_X-A5_BASE,a5)	| 034DDA
 	move.w	d3,d7	| 034DDE
 	jsr	(sub_034EEC,pc)	| 034DE0
 	nop	| 034DE4
-	addq.w	#0x3,(ram_10E228-A5_BASE,a5)	| 034DE6
+	addq.w	#0x3,(STAFF_X-A5_BASE,a5)	| 034DE6
 	move.w	d2,d7	| 034DEA
 	jsr	(sub_034EEC,pc)	| 034DEC
 	nop	| 034DF0
-	subq.w	#0x6,(ram_10E228-A5_BASE,a5)	| 034DF2
-	addq.w	#0x1,(ram_10E22A-A5_BASE,a5)	| 034DF6
+	subq.w	#0x6,(STAFF_X-A5_BASE,a5)	| 034DF2
+	addq.w	#0x1,(STAFF_Y-A5_BASE,a5)	| 034DF6
 	dbra	d0,loc_034DBC	| 034DFA
 	rts	| 034DFE
 sub_034E00:
@@ -56139,10 +56139,10 @@ sub_034E2E:
 sub_034E48:
 	lea.l	(0x400000).l,a0	| 034E48
 	moveq	#0x0,d0	| 034E4E
-	move.b	(ram_10E236-A5_BASE,a5),d0	| 034E50
+	move.b	(STAFF_INDEX-A5_BASE,a5),d0	| 034E50
 	lsl.w	#0x5,d0	| 034E54
 	adda.l	d0,a0	| 034E56
-	move.w	(ram_10E230-A5_BASE,a5),d0	| 034E58
+	move.w	(STAFF_COUNT-A5_BASE,a5),d0	| 034E58
 	add.w	d0,d0	| 034E5C
 	adda.l	d0,a0	| 034E5E
 	move.w	(a0),d1	| 034E60
@@ -56151,20 +56151,20 @@ sub_034E48:
 	jsr	(sub_034E2E,pc)	| 034E6A
 	rts	| 034E6E
 sub_034E70:
-	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 034E70
-	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 034E76
-	addq.w	#0x2,(ram_10E228-A5_BASE,a5)	| 034E7C
-	addq.w	#0x2,(ram_10E22A-A5_BASE,a5)	| 034E80
-	move.w	(ram_10E230-A5_BASE,a5),d0	| 034E84
-	add.w	d0,(ram_10E22A-A5_BASE,a5)	| 034E88
+	move.w	(STAFF_BASE_X-A5_BASE,a5),(STAFF_X-A5_BASE,a5)	| 034E70
+	move.w	(STAFF_BASE_Y-A5_BASE,a5),(STAFF_Y-A5_BASE,a5)	| 034E76
+	addq.w	#0x2,(STAFF_X-A5_BASE,a5)	| 034E7C
+	addq.w	#0x2,(STAFF_Y-A5_BASE,a5)	| 034E80
+	move.w	(STAFF_COUNT-A5_BASE,a5),d0	| 034E84
+	add.w	d0,(STAFF_Y-A5_BASE,a5)	| 034E88
 	move.w	d4,d7	| 034E8C
 	jsr	(sub_034EEC,pc)	| 034E8E
 	nop	| 034E92
-	addq.w	#0x3,(ram_10E228-A5_BASE,a5)	| 034E94
+	addq.w	#0x3,(STAFF_X-A5_BASE,a5)	| 034E94
 	move.w	d3,d7	| 034E98
 	jsr	(sub_034EEC,pc)	| 034E9A
 	nop	| 034E9E
-	addq.w	#0x3,(ram_10E228-A5_BASE,a5)	| 034EA0
+	addq.w	#0x3,(STAFF_X-A5_BASE,a5)	| 034EA0
 	move.w	d2,d7	| 034EA4
 	jsr	(sub_034EEC,pc)	| 034EA6
 	nop	| 034EAA
@@ -56196,9 +56196,9 @@ loc_034EE2:
 	or.w	d4,d1	| 034EE8
 	rts	| 034EEA
 sub_034EEC:
-	move.w	(ram_10E228-A5_BASE,a5),d5	| 034EEC
+	move.w	(STAFF_X-A5_BASE,a5),d5	| 034EEC
 	lsl.w	#0x5,d5	| 034EF0
-	add.w	(ram_10E22A-A5_BASE,a5),d5	| 034EF2
+	add.w	(STAFF_Y-A5_BASE,a5),d5	| 034EF2
 	addi.w	#0x7002,d5	| 034EF6
 	swap	d5	| 034EFA
 	clr.w	d5	| 034EFC
@@ -56216,9 +56216,9 @@ sub_034EEC:
 tbl_034F2A:
 	dc.b	0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x41,0x42,0x43,0x44,0x45,0x46
 sub_034F3A:
-	move.w	(ram_10E228-A5_BASE,a5),d5	| 034F3A
+	move.w	(STAFF_X-A5_BASE,a5),d5	| 034F3A
 	lsl.w	#0x5,d5	| 034F3E
-	add.w	(ram_10E22A-A5_BASE,a5),d5	| 034F40
+	add.w	(STAFF_Y-A5_BASE,a5),d5	| 034F40
 	addi.w	#0x7002,d5	| 034F44
 	swap	d5	| 034F48
 	clr.w	d5	| 034F4A
@@ -56238,27 +56238,27 @@ sub_034F3A:
 	move.l	d5,(REG_VRAMADDR).l	| 034F82
 	rts	| 034F88
 sub_034F8A:
-	move.w	(ram_10E228-A5_BASE,a5),d0	| 034F8A
+	move.w	(STAFF_X-A5_BASE,a5),d0	| 034F8A
 	lsl.w	#0x5,d0	| 034F8E
-	add.w	(ram_10E22A-A5_BASE,a5),d0	| 034F90
+	add.w	(STAFF_Y-A5_BASE,a5),d0	| 034F90
 	addi.w	#0x7002,d0	| 034F94
 	swap	d0	| 034F98
 	rts	| 034F9A
 sub_034F9C:
-	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 034F9C
-	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 034FA2
+	move.w	(STAFF_BASE_X-A5_BASE,a5),(STAFF_X-A5_BASE,a5)	| 034F9C
+	move.w	(STAFF_BASE_Y-A5_BASE,a5),(STAFF_Y-A5_BASE,a5)	| 034FA2
 	jsr	(sub_034F8A,pc)	| 034FA8
 	lea.l	(dat_03509E,pc),a0	| 034FAC
 	nop	| 034FB0
 	move.w	#0x300,d0	| 034FB2
-	btst.b	#0x2,(ram_10E258-A5_BASE,a5)	| 034FB6
+	btst.b	#0x2,(STAFF_FLAGS-A5_BASE,a5)	| 034FB6
 	beq.w	loc_034FC4	| 034FBC
 	move.w	#0x8300,d0	| 034FC0
 loc_034FC4:
 	move.l	#0x200000,d1	| 034FC4
 	jsr	(sub_034FF0,pc)	| 034FCA
 	nop	| 034FCE
-	addq.w	#0x1,(ram_10E22A-A5_BASE,a5)	| 034FD0
+	addq.w	#0x1,(STAFF_Y-A5_BASE,a5)	| 034FD0
 	jsr	(sub_034F8A,pc)	| 034FD4
 	lea.l	(dat_0350A6,pc),a0	| 034FD8
 	nop	| 034FDC
@@ -56277,13 +56277,13 @@ loc_035000:
 	rts	| 035000
 sub_035002:
 	jsr	(sub_034F8A,pc)	| 035002
-	move.w	(ram_10E230-A5_BASE,a5),(ram_10E232-A5_BASE,a5)	| 035006
-	addq.w	#0x1,(ram_10E232-A5_BASE,a5)	| 03500C
+	move.w	(STAFF_COUNT-A5_BASE,a5),(STAFF_STEP-A5_BASE,a5)	| 035006
+	addq.w	#0x1,(STAFF_STEP-A5_BASE,a5)	| 03500C
 loc_035010:
 	move.b	(a0)+,d0	| 035010
 	bmi.w	loc_035038	| 035012
 	ori.w	#0x300,d0	| 035016
-	subq.w	#0x1,(ram_10E232-A5_BASE,a5)	| 03501A
+	subq.w	#0x1,(STAFF_STEP-A5_BASE,a5)	| 03501A
 	bne.w	loc_03502A	| 03501E
 	andi.w	#0xFFF,d0	| 035022
 	ori.w	#0x8000,d0	| 035026
@@ -56296,8 +56296,8 @@ loc_035038:
 	rts	| 035038
 | Fix_ClearBox [I] fills 18 columns of 10 fix tiles with tile $0320 (VRAM step $20) from the address computed by sub_034F8A, after copying $10E22C/$10E22E to $10E228/$10E22A
 Fix_ClearBox:
-	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 03503A
-	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 035040
+	move.w	(STAFF_BASE_X-A5_BASE,a5),(STAFF_X-A5_BASE,a5)	| 03503A
+	move.w	(STAFF_BASE_Y-A5_BASE,a5),(STAFF_Y-A5_BASE,a5)	| 035040
 	jsr	(sub_034F8A,pc)	| 035046
 	swap	d0	| 03504A
 	move.w	d0,(REG_VRAMADDR).l	| 03504C
@@ -56314,9 +56314,9 @@ loc_035066:
 	dbra	d1,loc_035062	| 035078
 	rts	| 03507C
 sub_03507E:
-	move.w	(ram_10E22C-A5_BASE,a5),(ram_10E228-A5_BASE,a5)	| 03507E
-	move.w	(ram_10E22E-A5_BASE,a5),(ram_10E22A-A5_BASE,a5)	| 035084
-	addq.w	#0x2,(ram_10E22A-A5_BASE,a5)	| 03508A
+	move.w	(STAFF_BASE_X-A5_BASE,a5),(STAFF_X-A5_BASE,a5)	| 03507E
+	move.w	(STAFF_BASE_Y-A5_BASE,a5),(STAFF_Y-A5_BASE,a5)	| 035084
+	addq.w	#0x2,(STAFF_Y-A5_BASE,a5)	| 03508A
 	lea.l	(dat_0350B0,pc),a0	| 03508E
 	move.l	#0x10000,d1	| 035092
 	jsr	(sub_035002,pc)	| 035098
@@ -56331,15 +56331,15 @@ dat_0350B0:
 	dc.b	0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x41,0x42,0x43,0x44,0x45,0x46
 	dc.b	0xFF,0xFF
 sub_0350C2:
-	tst.b	(ram_10D854-A5_BASE,a5)	| 0350C2
+	tst.b	(SCENE_ACTIVE-A5_BASE,a5)	| 0350C2
 	beq.w	loc_0350D8	| 0350C6
-	move.w	(ram_10D828-A5_BASE,a5),d0	| 0350CA
+	move.w	(SCENE_KIND-A5_BASE,a5),d0	| 0350CA
 	add.w	d0,d0	| 0350CE
 	add.w	d0,d0	| 0350D0
 	movea.l	(tbl_0350E2,pc,d0.w),a0	| 0350D2
 	jmp	(a0)	| 0350D6
 loc_0350D8:
-	move.l	#loc_035890,(ram_10D81A-A5_BASE,a5)	| 0350D8
+	move.l	#loc_035890,(VBLANK_HOOK_B-A5_BASE,a5)	| 0350D8
 	rts	| 0350E0
 tbl_0350E2:
 	dc.l	loc_0350FE
@@ -56350,9 +56350,9 @@ tbl_0350E2:
 	dc.l	loc_035360
 	dc.l	loc_035450
 loc_0350FE:
-	move.l	#loc_0354D6,(ram_10D81A-A5_BASE,a5)	| 0350FE
-	lea.l	(ram_10E25A-A5_BASE,a5),a1	| 035106
-	move.w	(ram_10D84C-A5_BASE,a5),d4	| 03510A
+	move.l	#loc_0354D6,(VBLANK_HOOK_B-A5_BASE,a5)	| 0350FE
+	lea.l	(TEXT_LINE_A-A5_BASE,a5),a1	| 035106
+	move.w	(SCROLL_SPEED-A5_BASE,a5),d4	| 03510A
 	swap	d4	| 03510E
 	clr.w	d4	| 035110
 	moveq	#0x0,d5	| 035112
@@ -56367,25 +56367,25 @@ loc_035116:
 	move.w	d0,0x1E(a1)	| 035124
 	addq.b	#0x8,d5	| 035128
 	dbra	d6,loc_035116	| 03512A
-	move.w	(ram_10D82A-A5_BASE,a5),d0	| 03512E
+	move.w	(TEXT_ON-A5_BASE,a5),d0	| 03512E
 	clr.b	d0	| 035132
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a0	| 035134
 	adda.w	d0,a0	| 035138
 	move.w	0x70(a0),d0	| 03513A
 	lsr.w	#0x6,d0	| 03513E
 	addi.w	#0x8400,d0	| 035140
-	move.w	d0,(ram_10D82C-A5_BASE,a5)	| 035144
+	move.w	d0,(TEXT_VRAM-A5_BASE,a5)	| 035144
 	move.w	0x50(a0),d6	| 035148
 	sub.w	0x18(a0),d6	| 03514C
 	neg.w	d6	| 035150
 	lsl.w	#0x7,d6	| 035152
-	move.w	(ram_100198-A5_BASE,a5),d1	| 035154
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d1	| 035154
 	add.w	0x54(a0),d1	| 035158
 	andi.w	#0x1F,d1	| 03515C
 	add.w	d1,d1	| 035160
 	move.w	#0xFF,d2	| 035162
-	lea.l	(ram_10E25A-A5_BASE,a5),a0	| 035166
-	lea.l	(ram_10D856-A5_BASE,a5),a1	| 03516A
+	lea.l	(TEXT_LINE_A-A5_BASE,a5),a0	| 035166
+	lea.l	(TEXT_BUFFER-A5_BASE,a5),a1	| 03516A
 loc_03516E:
 	move.w	d6,d3	| 03516E
 	add.w	(a0,d1.w),d3	| 035170
@@ -56395,8 +56395,8 @@ loc_03516E:
 	dbra	d2,loc_03516E	| 03517C
 	rts	| 035180
 loc_035182:
-	move.l	#loc_03552E,(ram_10D81A-A5_BASE,a5)	| 035182
-	move.w	(ram_10D82A-A5_BASE,a5),d0	| 03518A
+	move.l	#loc_03552E,(VBLANK_HOOK_B-A5_BASE,a5)	| 035182
+	move.w	(TEXT_ON-A5_BASE,a5),d0	| 03518A
 	clr.b	d0	| 03518E
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a0	| 035190
 	adda.w	d0,a0	| 035194
@@ -56404,31 +56404,31 @@ loc_035182:
 	lsr.w	#0x6,d0	| 03519A
 	move.w	d0,d1	| 03519C
 	addi.w	#0x8400,d0	| 03519E
-	move.w	d0,(ram_10D82C-A5_BASE,a5)	| 0351A2
+	move.w	d0,(TEXT_VRAM-A5_BASE,a5)	| 0351A2
 	subi.w	#0x200,d0	| 0351A6
-	move.w	d0,(ram_10D82E-A5_BASE,a5)	| 0351AA
+	move.w	d0,(TEXT_VRAM_B-A5_BASE,a5)	| 0351AA
 	addi.w	#0x8000,d1	| 0351AE
-	move.w	d1,(ram_10D834-A5_BASE,a5)	| 0351B2
+	move.w	d1,(TEXT_VRAM_E-A5_BASE,a5)	| 0351B2
 	move.w	0x50(a0),d6	| 0351B6
 	sub.w	0x18(a0),d6	| 0351BA
 	neg.w	d6	| 0351BE
 	lsl.w	#0x7,d6	| 0351C0
-	move.w	d6,(ram_10D832-A5_BASE,a5)	| 0351C2
+	move.w	d6,(TEXT_VRAM_D-A5_BASE,a5)	| 0351C2
 	move.w	0x54(a0),d6	| 0351C6
 	add.w	0x1A(a0),d6	| 0351CA
 	subi.w	#0x10,d6	| 0351CE
 	lsl.w	#0x7,d6	| 0351D2
 	ori.w	#0x20,d6	| 0351D4
-	move.w	d6,(ram_10D830-A5_BASE,a5)	| 0351D8
+	move.w	d6,(TEXT_VRAM_C-A5_BASE,a5)	| 0351D8
 	rts	| 0351DC
 sub_0351DE:
 	moveq	#0x0,d0	| 0351DE
-	move.w	(ram_10D84C-A5_BASE,a5),d0	| 0351E0
+	move.w	(SCROLL_SPEED-A5_BASE,a5),d0	| 0351E0
 	swap	d0	| 0351E4
-	move.l	(ram_10D850-A5_BASE,a5),d1	| 0351E6
-	lea.l	(ram_10D856-A5_BASE,a5),a0	| 0351EA
+	move.l	(STAFF_SCROLL-A5_BASE,a5),d1	| 0351E6
+	lea.l	(TEXT_BUFFER-A5_BASE,a5),a0	| 0351EA
 	lea.l	(dat_039A9A,pc),a1	| 0351EE
-	move.w	(ram_10D81E-A5_BASE,a5),d7	| 0351F2
+	move.w	(SCENE_TIMER-A5_BASE,a5),d7	| 0351F2
 	move.w	#0x87,d6	| 0351F6
 loc_0351FA:
 	move.l	d0,d2	| 0351FA
@@ -56459,8 +56459,8 @@ loc_035222:
 	dbra	d6,loc_0351FA	| 03522E
 	rts	| 035232
 loc_035234:
-	move.l	#loc_0355C6,(ram_10D81A-A5_BASE,a5)	| 035234
-	move.w	(ram_10D82A-A5_BASE,a5),d0	| 03523C
+	move.l	#loc_0355C6,(VBLANK_HOOK_B-A5_BASE,a5)	| 035234
+	move.w	(TEXT_ON-A5_BASE,a5),d0	| 03523C
 	clr.b	d0	| 035240
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a0	| 035242
 	adda.w	d0,a0	| 035246
@@ -56468,19 +56468,19 @@ loc_035234:
 	lsr.w	#0x6,d0	| 03524C
 	move.w	d0,d1	| 03524E
 	addi.w	#0x8400,d0	| 035250
-	move.w	d0,(ram_10D82C-A5_BASE,a5)	| 035254
+	move.w	d0,(TEXT_VRAM-A5_BASE,a5)	| 035254
 	addi.w	#0x8000,d1	| 035258
-	move.w	d1,(ram_10D82E-A5_BASE,a5)	| 03525C
+	move.w	d1,(TEXT_VRAM_B-A5_BASE,a5)	| 03525C
 	move.w	0x50(a0),d6	| 035260
 	sub.w	0x18(a0),d6	| 035264
 	neg.w	d6	| 035268
 	lsl.w	#0x7,d6	| 03526A
-	move.w	d6,(ram_10D830-A5_BASE,a5)	| 03526C
+	move.w	d6,(TEXT_VRAM_C-A5_BASE,a5)	| 03526C
 	rts	| 035270
 sub_035272:
 	moveq	#0x0,d0	| 035272
 	move.l	#loc_021000,d1	| 035274
-	lea.l	(ram_10D856-A5_BASE,a5),a0	| 03527A
+	lea.l	(TEXT_BUFFER-A5_BASE,a5),a0	| 03527A
 	move.w	#0x2F,d6	| 03527E
 loc_035282:
 	move.l	d0,d2	| 035282
@@ -56503,45 +56503,45 @@ loc_0352A6:
 	dbra	d6,loc_0352A6	| 0352A8
 	rts	| 0352AC
 loc_0352AE:
-	move.l	#loc_035720,(ram_10D81A-A5_BASE,a5)	| 0352AE
+	move.l	#loc_035720,(VBLANK_HOOK_B-A5_BASE,a5)	| 0352AE
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a0	| 0352B6
 	move.w	0x70(a0),d0	| 0352BA
 	lsr.w	#0x6,d0	| 0352BE
 	move.w	d0,d1	| 0352C0
 	addi.w	#0x8400,d0	| 0352C2
-	move.w	d0,(ram_10D82C-A5_BASE,a5)	| 0352C6
+	move.w	d0,(TEXT_VRAM-A5_BASE,a5)	| 0352C6
 	addi.w	#0x8000,d1	| 0352CA
-	move.w	d1,(ram_10D82E-A5_BASE,a5)	| 0352CE
+	move.w	d1,(TEXT_VRAM_B-A5_BASE,a5)	| 0352CE
 	move.w	0x50(a0),d6	| 0352D2
 	sub.w	0x18(a0),d6	| 0352D6
 	neg.w	d6	| 0352DA
 	lsl.w	#0x7,d6	| 0352DC
-	move.w	d6,(ram_10D830-A5_BASE,a5)	| 0352DE
+	move.w	d6,(TEXT_VRAM_C-A5_BASE,a5)	| 0352DE
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a0	| 0352E2
 	move.w	0x70(a0),d0	| 0352E6
 	lsr.w	#0x6,d0	| 0352EA
 	move.w	d0,d1	| 0352EC
 	move.w	d0,d2	| 0352EE
 	addi.w	#0x8400,d0	| 0352F0
-	move.w	d0,(ram_10D836-A5_BASE,a5)	| 0352F4
+	move.w	d0,(TEXT_PTR-A5_BASE,a5)	| 0352F4
 	addi.w	#0x8000,d1	| 0352F8
-	move.w	d1,(ram_10D838-A5_BASE,a5)	| 0352FC
+	move.w	d1,(TEXT_WORD-A5_BASE,a5)	| 0352FC
 	addi.w	#0x8200,d2	| 035300
-	move.w	d2,(ram_10D83C-A5_BASE,a5)	| 035304
+	move.w	d2,(TEXT_VRAM_F-A5_BASE,a5)	| 035304
 	move.w	0x50(a0),d6	| 035308
 	sub.w	0x18(a0),d6	| 03530C
 	neg.w	d6	| 035310
 	lsl.w	#0x7,d6	| 035312
-	move.w	d6,(ram_10D83A-A5_BASE,a5)	| 035314
+	move.w	d6,(TEXT_PTR_B-A5_BASE,a5)	| 035314
 	move.w	0x54(a0),d6	| 035318
 	add.w	0x1A(a0),d6	| 03531C
 	subi.w	#0x10,d6	| 035320
 	lsl.w	#0x7,d6	| 035324
 	addi.w	#0x20,d6	| 035326
-	move.w	d6,(ram_10D83E-A5_BASE,a5)	| 03532A
+	move.w	d6,(TEXT_VRAM_G-A5_BASE,a5)	| 03532A
 	move.w	#0x0,d0	| 03532E
-	move.l	(ram_10D84C-A5_BASE,a5),d1	| 035332
-	lea.l	(ram_10D856-A5_BASE,a5),a0	| 035336
+	move.l	(SCROLL_SPEED-A5_BASE,a5),d1	| 035332
+	lea.l	(TEXT_BUFFER-A5_BASE,a5),a0	| 035336
 	move.w	#0x33,d6	| 03533A
 loc_03533E:
 	move.l	d0,d2	| 03533E
@@ -56560,20 +56560,20 @@ loc_035350:
 	dbra	d6,loc_035350	| 03535A
 	rts	| 03535E
 loc_035360:
-	move.l	#loc_0354D6,(ram_10D81A-A5_BASE,a5)	| 035360
-	move.w	(ram_10D82A-A5_BASE,a5),d0	| 035368
+	move.l	#loc_0354D6,(VBLANK_HOOK_B-A5_BASE,a5)	| 035360
+	move.w	(TEXT_ON-A5_BASE,a5),d0	| 035368
 	clr.b	d0	| 03536C
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a0	| 03536E
 	adda.w	d0,a0	| 035372
 	move.w	0x70(a0),d0	| 035374
 	lsr.w	#0x6,d0	| 035378
 	addi.w	#0x8400,d0	| 03537A
-	move.w	d0,(ram_10D82C-A5_BASE,a5)	| 03537E
+	move.w	d0,(TEXT_VRAM-A5_BASE,a5)	| 03537E
 	rts	| 035382
 sub_035384:
-	move.l	(ram_10D84C-A5_BASE,a5),d0	| 035384
-	lea.l	(ram_10E29A-A5_BASE,a5),a0	| 035388
-	lea.l	(ram_10E61E-A5_BASE,a5),a1	| 03538C
+	move.l	(SCROLL_SPEED-A5_BASE,a5),d0	| 035384
+	lea.l	(TEXT_LINE_B-A5_BASE,a5),a0	| 035388
+	lea.l	(TEXT_LINE_D-A5_BASE,a5),a1	| 03538C
 	move.w	#0xFFFF,d6	| 035390
 	moveq	#0x6F,d7	| 035394
 loc_035396:
@@ -56581,10 +56581,10 @@ loc_035396:
 	sub.l	d0,-(a1)	| 035398
 	move.w	d6,d1	| 03539A
 	subi.w	#0x249,d6	| 03539C
-	move.l	(ram_10D84C-A5_BASE,a5),d0	| 0353A0
+	move.l	(SCROLL_SPEED-A5_BASE,a5),d0	| 0353A0
 	jsr	(Math_MulFixed).w	| 0353A4
 	dbra	d7,loc_035396	| 0353A8
-	move.w	(ram_10D82A-A5_BASE,a5),d0	| 0353AC
+	move.w	(TEXT_ON-A5_BASE,a5),d0	| 0353AC
 	clr.b	d0	| 0353B0
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a0	| 0353B2
 	adda.w	d0,a0	| 0353B6
@@ -56592,8 +56592,8 @@ loc_035396:
 	sub.w	0x18(a0),d6	| 0353BC
 	neg.w	d6	| 0353C0
 	lsl.w	#0x7,d6	| 0353C2
-	lea.l	(ram_10E29A-A5_BASE,a5),a0	| 0353C4
-	lea.l	(ram_10D856-A5_BASE,a5),a1	| 0353C8
+	lea.l	(TEXT_LINE_B-A5_BASE,a5),a0	| 0353C4
+	lea.l	(TEXT_BUFFER-A5_BASE,a5),a1	| 0353C8
 	move.w	#0xDF,d0	| 0353CC
 loc_0353D0:
 	move.w	d6,d1	| 0353D0
@@ -56603,7 +56603,7 @@ loc_0353D0:
 	dbra	d0,loc_0353D0	| 0353D8
 	rts	| 0353DC
 sub_0353DE:
-	lea.l	(ram_10E29A-A5_BASE,a5),a0	| 0353DE
+	lea.l	(TEXT_LINE_B-A5_BASE,a5),a0	| 0353DE
 	move.w	#0x1F,d0	| 0353E2
 loc_0353E6:
 	clr.l	(a0)+	| 0353E6
@@ -56617,18 +56617,18 @@ loc_0353E6:
 	dbra	d0,loc_0353E6	| 0353F6
 	rts	| 0353FA
 sub_0353FC:
-	move.l	(ram_10D84C-A5_BASE,a5),d0	| 0353FC
-	lea.l	(ram_10E35A-A5_BASE,a5),a1	| 035400
+	move.l	(SCROLL_SPEED-A5_BASE,a5),d0	| 0353FC
+	lea.l	(TEXT_LINE_C-A5_BASE,a5),a1	| 035400
 	move.w	#0xFFFF,d6	| 035404
 	moveq	#0x2F,d7	| 035408
 loc_03540A:
 	sub.l	d0,-(a1)	| 03540A
 	move.w	d6,d1	| 03540C
 	subi.w	#0x555,d6	| 03540E
-	move.l	(ram_10D84C-A5_BASE,a5),d0	| 035412
+	move.l	(SCROLL_SPEED-A5_BASE,a5),d0	| 035412
 	jsr	(Math_MulFixed).w	| 035416
 	dbra	d7,loc_03540A	| 03541A
-	move.w	(ram_10D82A-A5_BASE,a5),d0	| 03541E
+	move.w	(TEXT_ON-A5_BASE,a5),d0	| 03541E
 	clr.b	d0	| 035422
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a0	| 035424
 	adda.w	d0,a0	| 035428
@@ -56636,8 +56636,8 @@ loc_03540A:
 	sub.w	0x18(a0),d6	| 03542E
 	neg.w	d6	| 035432
 	lsl.w	#0x7,d6	| 035434
-	lea.l	(ram_10E29A-A5_BASE,a5),a0	| 035436
-	lea.l	(ram_10D856-A5_BASE,a5),a1	| 03543A
+	lea.l	(TEXT_LINE_B-A5_BASE,a5),a0	| 035436
+	lea.l	(TEXT_BUFFER-A5_BASE,a5),a1	| 03543A
 	move.w	#0x2F,d0	| 03543E
 loc_035442:
 	move.w	d6,d1	| 035442
@@ -56648,9 +56648,9 @@ loc_035448:
 	dbra	d0,loc_035442	| 03544A
 	rts	| 03544E
 loc_035450:
-	move.l	#loc_0354D6,(ram_10D81A-A5_BASE,a5)	| 035450
-	lea.l	(ram_10E25A-A5_BASE,a5),a1	| 035458
-	move.w	(ram_10D84C-A5_BASE,a5),d4	| 03545C
+	move.l	#loc_0354D6,(VBLANK_HOOK_B-A5_BASE,a5)	| 035450
+	lea.l	(TEXT_LINE_A-A5_BASE,a5),a1	| 035458
+	move.w	(SCROLL_SPEED-A5_BASE,a5),d4	| 03545C
 	swap	d4	| 035460
 	clr.w	d4	| 035462
 	moveq	#0x0,d5	| 035464
@@ -56666,25 +56666,25 @@ loc_035468:
 	addq.b	#0x8,d5	| 03547A
 	neg.l	d4	| 03547C
 	dbra	d6,loc_035468	| 03547E
-	move.w	(ram_10D82A-A5_BASE,a5),d0	| 035482
+	move.w	(TEXT_ON-A5_BASE,a5),d0	| 035482
 	clr.b	d0	| 035486
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a0	| 035488
 	adda.w	d0,a0	| 03548C
 	move.w	0x70(a0),d0	| 03548E
 	lsr.w	#0x6,d0	| 035492
 	addi.w	#0x8400,d0	| 035494
-	move.w	d0,(ram_10D82C-A5_BASE,a5)	| 035498
+	move.w	d0,(TEXT_VRAM-A5_BASE,a5)	| 035498
 	move.w	0x50(a0),d6	| 03549C
 	sub.w	0x18(a0),d6	| 0354A0
 	neg.w	d6	| 0354A4
 	lsl.w	#0x7,d6	| 0354A6
-	move.w	(ram_100198-A5_BASE,a5),d1	| 0354A8
+	move.w	(AREA_FRAMES_W-A5_BASE,a5),d1	| 0354A8
 	add.w	0x54(a0),d1	| 0354AC
 	andi.w	#0x1F,d1	| 0354B0
 	add.w	d1,d1	| 0354B4
 	move.w	#0xFF,d2	| 0354B6
-	lea.l	(ram_10E25A-A5_BASE,a5),a0	| 0354BA
-	lea.l	(ram_10D856-A5_BASE,a5),a1	| 0354BE
+	lea.l	(TEXT_LINE_A-A5_BASE,a5),a0	| 0354BA
+	lea.l	(TEXT_BUFFER-A5_BASE,a5),a1	| 0354BE
 loc_0354C2:
 	move.w	d6,d3	| 0354C2
 	add.w	(a0,d1.w),d3	| 0354C4
@@ -56694,10 +56694,10 @@ loc_0354C2:
 	dbra	d2,loc_0354C2	| 0354D0
 	rts	| 0354D4
 loc_0354D6:
-	move.l	#loc_0354F6,(ram_10D816).l	| 0354D6
-	move.w	#0xE0,(ram_10D826).l	| 0354E0
+	move.l	#loc_0354F6,(VBLANK_JMP_TARGET).l	| 0354D6
+	move.w	#0xE0,(TEXT_TIMER).l	| 0354E0
 	move.l	a0,-(a7)	| 0354E8
-	lea.l	(ram_10D856).l,a0	| 0354EA
+	lea.l	(TEXT_BUFFER).l,a0	| 0354EA
 	move	a0,usp	| 0354F0
 	movea.l	(a7)+,a0	| 0354F2
 	bra.b	loc_035524	| 0354F4
@@ -56705,20 +56705,20 @@ loc_0354F6:
 	movem.l	d0/a0/a5,-(a7)	| 0354F6
 	lea.l	(ram_108000).l,a5	| 0354FA
 	move	usp,a0	| 035500
-	move.w	(ram_10D82C-A5_BASE,a5),(REG_VRAMADDR).l	| 035502
+	move.w	(TEXT_VRAM-A5_BASE,a5),(REG_VRAMADDR).l	| 035502
 	move.w	(a0)+,(REG_VRAMRW).l	| 03550A
 	move	a0,usp	| 035510
-	subq.w	#0x1,(ram_10D826-A5_BASE,a5)	| 035512
+	subq.w	#0x1,(TEXT_TIMER-A5_BASE,a5)	| 035512
 	bne.b	loc_035520	| 035516
-	move.l	#loc_035890,(ram_10D816-A5_BASE,a5)	| 035518
+	move.l	#loc_035890,(VBLANK_JMP_TARGET-A5_BASE,a5)	| 035518
 loc_035520:
 	movem.l	(a7)+,d0/a0/a5	| 035520
 loc_035524:
 	move.w	#0x2,(REG_IRQACK).l	| 035524
 	rte	| 03552C
 loc_03552E:
-	move.l	#loc_035542,(ram_10D816).l	| 03552E
-	lea.l	(ram_10D856-A5_BASE,a5),a0	| 035538
+	move.l	#loc_035542,(VBLANK_JMP_TARGET).l	| 03552E
+	lea.l	(TEXT_BUFFER-A5_BASE,a5),a0	| 035538
 	move	a0,usp	| 03553C
 	bra.w	loc_0355BC	| 03553E
 loc_035542:
@@ -56728,19 +56728,19 @@ loc_035542:
 	move	usp,a0	| 035552
 	move.l	(a0)+,d1	| 035554
 	move	a0,usp	| 035556
-	move.w	(ram_10D82E-A5_BASE,a5),-0x2(a1)	| 035558
-	add.w	(ram_10D830-A5_BASE,a5),d1	| 03555E
+	move.w	(TEXT_VRAM_B-A5_BASE,a5),-0x2(a1)	| 035558
+	add.w	(TEXT_VRAM_C-A5_BASE,a5),d1	| 03555E
 	move.w	d1,(a1)	| 035562
 	swap	d1	| 035564
 	move.w	d1,d0	| 035566
 	lea.l	(dat_03989A,pc),a0	| 035568
 	move.w	(a0,d0.w),d1	| 03556C
-	add.w	(ram_10D832-A5_BASE,a5),d1	| 035570
-	move.w	(ram_10D82C-A5_BASE,a5),-0x2(a1)	| 035574
+	add.w	(TEXT_VRAM_D-A5_BASE,a5),d1	| 035570
+	move.w	(TEXT_VRAM-A5_BASE,a5),-0x2(a1)	| 035574
 	move.w	d1,(a1)	| 03557A
 	lsl.w	#0x5,d0	| 03557C
 	lea.l	(dat_03589A,pc),a0	| 03557E
-	move.w	(ram_10D834-A5_BASE,a5),-0x2(a1)	| 035582
+	move.w	(TEXT_VRAM_E-A5_BASE,a5),-0x2(a1)	| 035582
 	move.w	#0x1,0x2(a1)	| 035588
 	adda.w	d0,a0	| 03558E
 	move.w	(a0)+,(a1)	| 035590
@@ -56768,23 +56768,23 @@ loc_0355BC:
 	move.w	#0x2,(REG_IRQACK).l	| 0355BC
 	rte	| 0355C4
 loc_0355C6:
-	move.l	#loc_0355DC,(ram_10D816).l	| 0355C6
-	move.w	#0x30,(ram_10D826).l	| 0355D0
+	move.l	#loc_0355DC,(VBLANK_JMP_TARGET).l	| 0355C6
+	move.w	#0x30,(TEXT_TIMER).l	| 0355D0
 	bra.w	loc_0356E8	| 0355D8
 loc_0355DC:
 	movem.l	d0-d1/a0/a5,-(a7)	| 0355DC
 	lea.l	(ram_108000).l,a5	| 0355E0
-	lea.l	(ram_10D856-A5_BASE,a5),a0	| 0355E6
-	move.w	(ram_10D824-A5_BASE,a5),d0	| 0355EA
-	move.w	(ram_10D82C-A5_BASE,a5),(REG_VRAMADDR).l	| 0355EE
+	lea.l	(TEXT_BUFFER-A5_BASE,a5),a0	| 0355E6
+	move.w	(TEXT_INDEX-A5_BASE,a5),d0	| 0355EA
+	move.w	(TEXT_VRAM-A5_BASE,a5),(REG_VRAMADDR).l	| 0355EE
 	move.w	(a0,d0.w),d0	| 0355F6
 	lea.l	(dat_03989A,pc),a0	| 0355FA
 	move.w	(a0,d0.w),d1	| 0355FE
-	add.w	(ram_10D830-A5_BASE,a5),d1	| 035602
+	add.w	(TEXT_VRAM_C-A5_BASE,a5),d1	| 035602
 	move.w	d1,(REG_VRAMRW).l	| 035606
 	lsl.w	#0x5,d0	| 03560C
 	lea.l	(dat_03589A,pc),a0	| 03560E
-	move.w	(ram_10D82E-A5_BASE,a5),(REG_VRAMADDR).l	| 035612
+	move.w	(TEXT_VRAM_B-A5_BASE,a5),(REG_VRAMADDR).l	| 035612
 	move.w	#0x1,(REG_VRAMMOD).l	| 03561A
 	adda.w	d0,a0	| 035622
 	move.w	(a0)+,(REG_VRAMRW).l	| 035624
@@ -56807,18 +56807,18 @@ loc_0355DC:
 	move.w	(a0)+,(REG_VRAMRW).l	| 03568A
 	move.w	(a0)+,(REG_VRAMRW).l	| 035690
 	move.w	(a0)+,(REG_VRAMRW).l	| 035696
-	addq.w	#0x2,(ram_10D824-A5_BASE,a5)	| 03569C
-	subq.w	#0x1,(ram_10D826-A5_BASE,a5)	| 0356A0
+	addq.w	#0x2,(TEXT_INDEX-A5_BASE,a5)	| 03569C
+	subq.w	#0x1,(TEXT_TIMER-A5_BASE,a5)	| 0356A0
 	bpl.b	loc_0356E4	| 0356A4
-	move.w	(ram_10D82C-A5_BASE,a5),d0	| 0356A6
+	move.w	(TEXT_VRAM-A5_BASE,a5),d0	| 0356A6
 	move.w	d0,(REG_VRAMADDR).l	| 0356AA
 	move.w	#0x9EC0,(REG_VRAMRW).l	| 0356B0
 	subi.w	#0x200,d0	| 0356B8
 	move.w	d0,(REG_VRAMADDR).l	| 0356BC
-	move.w	#0x20,(ram_10D826-A5_BASE,a5)	| 0356C2
-	move.l	#loc_0356F2,(ram_10D816-A5_BASE,a5)	| 0356C8
-	move.w	d0,(ram_10D832-A5_BASE,a5)	| 0356D0
-	move.w	(REG_VRAMADDR).l,(ram_10D834-A5_BASE,a5)	| 0356D4
+	move.w	#0x20,(TEXT_TIMER-A5_BASE,a5)	| 0356C2
+	move.l	#loc_0356F2,(VBLANK_JMP_TARGET-A5_BASE,a5)	| 0356C8
+	move.w	d0,(TEXT_VRAM_D-A5_BASE,a5)	| 0356D0
+	move.w	(REG_VRAMADDR).l,(TEXT_VRAM_E-A5_BASE,a5)	| 0356D4
 	move.w	#0x0,(REG_VRAMRW).l	| 0356DC
 loc_0356E4:
 	movem.l	(a7)+,d0-d1/a0/a5	| 0356E4
@@ -56826,36 +56826,36 @@ loc_0356E8:
 	move.w	#0x2,(REG_IRQACK).l	| 0356E8
 	rte	| 0356F0
 loc_0356F2:
-	subq.w	#0x1,(ram_10D826).l	| 0356F2
+	subq.w	#0x1,(TEXT_TIMER).l	| 0356F2
 	bne.b	loc_035716	| 0356F8
-	move.l	(ram_10D832).l,(REG_VRAMADDR).l	| 0356FA
-	move.l	#loc_0355DC,(ram_10D816).l	| 035704
-	move.w	#0x30,(ram_10D826).l	| 03570E
+	move.l	(TEXT_VRAM_D).l,(REG_VRAMADDR).l	| 0356FA
+	move.l	#loc_0355DC,(VBLANK_JMP_TARGET).l	| 035704
+	move.w	#0x30,(TEXT_TIMER).l	| 03570E
 loc_035716:
 	move.w	#0x2,(REG_IRQACK).l	| 035716
 	rte	| 03571E
 loc_035720:
-	move.w	(ram_10D83C).l,(REG_VRAMADDR).l	| 035720
-	move.l	#loc_035752,(ram_10D816).l	| 03572A
-	move.w	#0x34,(ram_10D826).l	| 035734
-	move.w	(REG_VRAMADDR).l,(ram_10D83E).l	| 03573C
+	move.w	(TEXT_VRAM_F).l,(REG_VRAMADDR).l	| 035720
+	move.l	#loc_035752,(VBLANK_JMP_TARGET).l	| 03572A
+	move.w	#0x34,(TEXT_TIMER).l	| 035734
+	move.w	(REG_VRAMADDR).l,(TEXT_VRAM_G).l	| 03573C
 	move.w	#0x0,(REG_VRAMRW).l	| 035746
 	bra.w	loc_0357DA	| 03574E
 loc_035752:
 	movem.l	d0-d1/a0-a1/a5,-(a7)	| 035752
 	lea.l	(ram_108000).l,a5	| 035756
 	lea.l	(REG_VRAMRW).l,a1	| 03575C
-	lea.l	(ram_10D856-A5_BASE,a5),a0	| 035762
-	move.w	(ram_10D824-A5_BASE,a5),d0	| 035766
-	move.w	(ram_10D82C-A5_BASE,a5),-0x2(a1)	| 03576A
+	lea.l	(TEXT_BUFFER-A5_BASE,a5),a0	| 035762
+	move.w	(TEXT_INDEX-A5_BASE,a5),d0	| 035766
+	move.w	(TEXT_VRAM-A5_BASE,a5),-0x2(a1)	| 03576A
 	move.w	(a0,d0.w),d0	| 035770
 	lea.l	(dat_03989A,pc),a0	| 035774
 	move.w	(a0,d0.w),d1	| 035778
-	add.w	(ram_10D830-A5_BASE,a5),d1	| 03577C
+	add.w	(TEXT_VRAM_C-A5_BASE,a5),d1	| 03577C
 	move.w	d1,(a1)	| 035780
 	lsl.w	#0x5,d0	| 035782
 	lea.l	(dat_03589A,pc),a0	| 035784
-	move.w	(ram_10D82E-A5_BASE,a5),-0x2(a1)	| 035788
+	move.w	(TEXT_VRAM_B-A5_BASE,a5),-0x2(a1)	| 035788
 	move.w	#0x1,0x2(a1)	| 03578E
 	adda.w	d0,a0	| 035794
 	move.w	(a0)+,(a1)	| 035796
@@ -56878,11 +56878,11 @@ loc_035752:
 	move.w	(a0)+,(a1)	| 0357B8
 	move.w	(a0)+,(a1)	| 0357BA
 	move.w	(a0)+,(a1)	| 0357BC
-	addq.w	#0x2,(ram_10D824-A5_BASE,a5)	| 0357BE
-	subq.w	#0x1,(ram_10D826-A5_BASE,a5)	| 0357C2
+	addq.w	#0x2,(TEXT_INDEX-A5_BASE,a5)	| 0357BE
+	subq.w	#0x1,(TEXT_TIMER-A5_BASE,a5)	| 0357C2
 	bpl.b	loc_0357D6	| 0357C6
-	move.l	#loc_0357E4,(ram_10D816-A5_BASE,a5)	| 0357C8
-	move.w	#0x8,(ram_10D826-A5_BASE,a5)	| 0357D0
+	move.l	#loc_0357E4,(VBLANK_JMP_TARGET-A5_BASE,a5)	| 0357C8
+	move.w	#0x8,(TEXT_TIMER-A5_BASE,a5)	| 0357D0
 loc_0357D6:
 	movem.l	(a7)+,d0-d1/a0-a1/a5	| 0357D6
 loc_0357DA:
@@ -56890,30 +56890,30 @@ loc_0357DA:
 	rte	| 0357E2
 loc_0357E4:
 	move.l	d0,-(a7)	| 0357E4
-	move.w	(ram_10D82C).l,d0	| 0357E6
+	move.w	(TEXT_VRAM).l,d0	| 0357E6
 	move.w	d0,(REG_VRAMADDR).l	| 0357EC
 	move.w	#0x9EC0,(REG_VRAMRW).l	| 0357F2
 	subi.w	#0x200,d0	| 0357FA
 	move.w	d0,(REG_VRAMADDR).l	| 0357FE
 	move.w	#0x0,(REG_VRAMRW).l	| 035804
-	move.l	(ram_10D836).l,d0	| 03580C
-	move.l	(ram_10D82C).l,(ram_10D836).l	| 035812
-	move.l	d0,(ram_10D82C).l	| 03581C
-	move.l	(ram_10D83A).l,d0	| 035822
-	move.l	(ram_10D830).l,(ram_10D83A).l	| 035828
-	move.l	d0,(ram_10D830).l	| 035832
-	move.w	(ram_10D83E).l,d0	| 035838
+	move.l	(TEXT_PTR).l,d0	| 03580C
+	move.l	(TEXT_VRAM).l,(TEXT_PTR).l	| 035812
+	move.l	d0,(TEXT_VRAM).l	| 03581C
+	move.l	(TEXT_PTR_B).l,d0	| 035822
+	move.l	(TEXT_VRAM_C).l,(TEXT_PTR_B).l	| 035828
+	move.l	d0,(TEXT_VRAM_C).l	| 035832
+	move.w	(TEXT_VRAM_G).l,d0	| 035838
 	ori.w	#0x20,d0	| 03583E
-	move.w	(ram_10D834).l,(ram_10D83E).l	| 035842
-	move.w	d0,(ram_10D834).l	| 03584C
+	move.w	(TEXT_VRAM_E).l,(TEXT_VRAM_G).l	| 035842
+	move.w	d0,(TEXT_VRAM_E).l	| 03584C
 	move.l	(a7)+,d0	| 035852
-	move.l	#loc_03585E,(ram_10D816).l	| 035854
+	move.l	#loc_03585E,(VBLANK_JMP_TARGET).l	| 035854
 loc_03585E:
-	subq.w	#0x1,(ram_10D826).l	| 03585E
+	subq.w	#0x1,(TEXT_TIMER).l	| 03585E
 	bne.b	loc_035886	| 035864
-	move.l	(ram_10D832).l,(REG_VRAMADDR).l	| 035866
-	move.l	#loc_035752,(ram_10D816).l	| 035870
-	move.w	#0x34,(ram_10D826).l	| 03587A
+	move.l	(TEXT_VRAM_D).l,(REG_VRAMADDR).l	| 035866
+	move.l	#loc_035752,(VBLANK_JMP_TARGET).l	| 035870
+	move.w	#0x34,(TEXT_TIMER).l	| 03587A
 	bra.w	loc_035752	| 035882
 loc_035886:
 	move.w	#0x2,(REG_IRQACK).l	| 035886

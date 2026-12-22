@@ -80,23 +80,32 @@ Each stage ends with a measurable result and a status line in the README. Levels
 
 ## Next steps, by payoff
 
-Ordered by what each step unlocks per hour of work (owner's goal: a guide the community can reuse).
+Owner's order (2026-12-22, from the King of the Monsters 2 project): stop confirming enemy names one by one
+in MAME; first finish the work that makes the whole program readable and movable, then name the remaining
+routines from the code in batches (tag I) and check them in MAME together at the end. The tools come from
+the [King of the Monsters 2 disassembly](https://github.com/Raphael-Boichot/Neo-Geo-King-of-the-Monsters-2-disassembly)
+(itself adapted from this repository).
 
-1. **Done (2026-12-14):** the game finished by the search bot, with continues and without losing a
-   life (1P and 2P, health held); no credit-based ending in the code ([docs/undocumented.md](docs/undocumented.md)).
-2. **L4 work RAM map: started** (`tools/ram_access.py`, `symbols/ram.csv`, [docs/objects.md](docs/objects.md));
-   go on naming the variables and the object fields per routine family.
-3. **L3 engine names: started** (screen flow, fades, tasks, input, palettes, sound, animation, camera,
-   player forms: [docs/screens.md](docs/screens.md)); go on with the sprite builder `$002B34-$0035FF`,
-   picture drawers `$0045B4+`, text printers, collision.
-3b. **Later: characters and enemies.** Check the names matched from the Red Blood palettes with the
-   owner ([docs/characters.md](docs/characters.md), 29 of 51 codes); locate each palette of
-   `Run_conversion_MVS.m` in the P ROM to tie a character to its code exactly; then name the state
-   chains of each enemy family from its spawn sites.
-4. **NGCD P040.PRG**: trace it at its load address, traced runs in `neocdz` (works today), then the
-   name port by instruction alignment. Doing it early keeps the MVS -> NGCD guide honest.
-5. **M1 rebuild** (z80asm) and track names with the owner from the clips.
-6. **L5 relocation test** once L4 is in: insert NOPs early, replay attract and area 1.
+1. **RAM names (L4): pass 1 done (2026-12-22).** Every work RAM address that the code uses by its
+   absolute address has a name (`symbols/ram.csv`; only `$108000`, the `a5` base, and a BIOS buffer are
+   left). Next: object fields per routine family ([docs/objects.md](docs/objects.md)), checks of the I names.
+2. **Data as readable tables (L1):** `tools/layout.py` and `symbols/data_layout.csv` from King of the
+   Monsters 2: each data table typed by its reader (row width, pointers, words) in the source, instead
+   of `dc.b` runs.
+3. **Other ROMs rebuilt (L0-L1 for M1, S1, C, V):** `gen_m1.py` / `z80dis.py` (sound program rebuilt with
+   z80asm), `gfx.py` (S1 and C ROMs as PNG sheets and back), `samples.py` (V ROMs cut by the sample
+   table, rebuilt).
+4. **Source split into movable files (L5):** one file per module, no numeric ROM address left, then
+   `make relocate` (`tools/relocate.py`): a build with every module moved, played in MAME
+   (`tools/mame_blockcov.lua` for fast coverage).
+5. **Remaining routines named from the code (L3):** in batches (players' four forms first: 5 names for
+   $00AC66-$0119F7), tagged I.
+6. **One MAME check at the end:** the I names that run, retagged C together (fast coverage with
+   `mame_blockcov.lua`), as in the 2026-12-22 retag pass.
+
+Done before this order: the game finished by the bot (2026-12-14); the 110 spawn-table entries and
+their states named with forced MAME runs (2026-12-21/22, [SKILL.md](SKILL.md)). Later: the NGCD
+`P040.PRG` port and the MVS -> NGCD guide (stages 4-5).
 
 ### Stage 2. MVS P ROM: names, RAM, editable tree (L3-L5)
 
