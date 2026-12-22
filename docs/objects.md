@@ -58,3 +58,25 @@ Fields with many uses and no meaning yet: +$0C (379, the screen task: routine af
 +$B0 (807), +$B7 (225), +$E8 (222), +$F9 (321). +$EA (272) is the routine run when the object is hit (`Monk_OnHit`, I).
 They differ per object kind (the block is shared by unrelated routines), so
 each needs reading per routine family before it gets a name.
+
+## Player fields
+
+Read in the code of the four forms (2026-12-22, I unless noted). a4 points to the player's pad block: byte 0 held,
+1 new attack press (bit 4 A, 5 B, 6 C), 3 copy of held, 7 new press with D.
+
+| Offset | Field |
+|---|---|
+| +$7A / +$7B | own attack connected / guard flags |
+| +$A8 | opponent |
+| +$B2 | frames left of a power-up |
+| +$B8 / +$BF | side / stage of the slash combo |
+| +$BD | power level of the energy shot (1, 2 or 3) |
+| +$BE | charge counter of the energy shot |
+| +$F0 / +$F1 | current action and its variant (read by the axeman, spearman and giant to choose their move) |
+| +$F2 to +$F5 | power left of each form, drained in use and recovered by the others (`Player_DrainPower`) |
+| +$F6 / +$F8 | recovery timer / drain timer |
+| +$FB | bit 0 form menu open, bit 1 changing form |
+| +$FD | direction chosen in the form menu |
+
+While `SCENE_STEP` (`$1001CC`) is not 0, `Player_SceneStep` moves the players instead of the pad (`PlayerSceneSteps`, 14 steps:
+stand, walk to a mark, rise, leave...). Players on horseback run `Rider_*` ([area scripts](stage_scripts.md)).

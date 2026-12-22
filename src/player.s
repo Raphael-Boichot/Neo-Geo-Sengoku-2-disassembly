@@ -4,11 +4,11 @@
 | Player_Hero [C] main routine of form 0, the hero (Claude Yamamoto for P1, Jack Stone for P2 (character $02; P1 routine $00AC66-$00AFC0 in MAME) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Player_Hero:
 	cmpi.b	#0x1,(PLAYER_MODE-A5_BASE,a5)	| 00AC66
-	beq.w	loc_00BA4A	| 00AC6C
+	beq.w	Rider_Ride	| 00AC6C
 	move.b	#0x10,0xE4(a6)	| 00AC70
-	bsr.w	sub_00B65C	| 00AC76
+	bsr.w	Hero_SetDefaults	| 00AC76
 	tst.w	0x86(a6)	| 00AC7A
-	beq.w	loc_00B168	| 00AC7E
+	beq.w	Hero_Dead	| 00AC7E
 	move.w	#0x18,0x80(a6)	| 00AC82
 	clr.b	0xBE(a6)	| 00AC88
 	clr.b	0xB9(a6)	| 00AC8C
@@ -17,10 +17,11 @@ Player_Hero:
 	clr.b	0xF1(a6)	| 00AC9A
 	btst.b	#0x0,0xFB(a6)	| 00AC9E
 	bne.w	loc_00AD08	| 00ACA4
-	move.l	#loc_00ACAE,(a6)	| 00ACA8
-loc_00ACAE:
-	bsr.w	sub_00B65C	| 00ACAE
-	jsr	(sub_0066A0).l	| 00ACB2
+	move.l	#Hero_Walk,(a6)	| 00ACA8
+| Hero_Walk [I] stands and walks, reads the buttons: A or B slash, C jump, A+B guard, A+B+C charge (code read 2026-12-22)
+Hero_Walk:
+	bsr.w	Hero_SetDefaults	| 00ACAE
+	jsr	(Player_FaceTarget).l	| 00ACB2
 	move.b	d0,0x23(a6)	| 00ACB8
 	move.b	(a4),d6	| 00ACBC
 	move.w	d6,d0	| 00ACBE
@@ -33,24 +34,24 @@ loc_00ACAE:
 	beq.b	loc_00ACE6	| 00ACD8
 	andi.b	#0x30,d2	| 00ACDA
 	cmpi.b	#0x30,d2	| 00ACDE
-	beq.w	loc_00B1BE	| 00ACE2
+	beq.w	Hero_Guard	| 00ACE2
 loc_00ACE6:
 	move.b	0x1(a4),d2	| 00ACE6
 	lsr.w	#0x4,d2	| 00ACEA
 	move.w	d2,ccr	| 00ACEC
-	bcs.w	loc_00ADF0	| 00ACEE
-	bvs.w	loc_00AE22	| 00ACF2
+	bcs.w	Hero_SlashA	| 00ACEE
+	bvs.w	Hero_SlashB	| 00ACF2
 	bne.b	loc_00AD02	| 00ACF6
 	asr.l	#0x1,d0	| 00ACF8
 	move.l	d0,0x5C(a6)	| 00ACFA
-	bra.w	loc_00AF46	| 00ACFE
+	bra.w	Hero_Jump	| 00ACFE
 loc_00AD02:
 	move.b	0x7(a4),d2	| 00AD02
 	bpl.b	loc_00AD16	| 00AD06
 loc_00AD08:
 	clr.w	0x74(a6)	| 00AD08
-	move.l	#loc_00640C,(a6)	| 00AD0C
-	bra.w	loc_00ADA0	| 00AD12
+	move.l	#FormMenu_Open,(a6)	| 00AD0C
+	bra.w	Hero_AnimAndDraw	| 00AD12
 loc_00AD16:
 	move.w	#0x0,0x74(a6)	| 00AD16
 	moveq	#0x0,d2	| 00AD1C
@@ -71,17 +72,17 @@ loc_00AD2E:
 loc_00AD4C:
 	move.w	#0x11,0x74(a6)	| 00AD4C
 	cmpi.b	#0x12,0xBE(a6)	| 00AD52
-	bls.b	loc_00ADA0	| 00AD58
+	bls.b	Hero_AnimAndDraw	| 00AD58
 	move.w	#0x12,0x74(a6)	| 00AD5A
-	bra.b	loc_00ADA0	| 00AD60
+	bra.b	Hero_AnimAndDraw	| 00AD60
 loc_00AD62:
 	cmpi.b	#0x12,0xBE(a6)	| 00AD62
 	bls.b	loc_00AD6E	| 00AD68
-	bra.w	loc_00AF00	| 00AD6A
+	bra.w	Hero_ChargeShot	| 00AD6A
 loc_00AD6E:
 	move.l	d0,d2	| 00AD6E
 	or.l	d1,d2	| 00AD70
-	beq.b	loc_00ADA0	| 00AD72
+	beq.b	Hero_AnimAndDraw	| 00AD72
 	move.w	#0x1,0x74(a6)	| 00AD74
 	moveq	#0x0,d2	| 00AD7A
 	move.b	0x23(a6),d2	| 00AD7C
@@ -95,7 +96,8 @@ loc_00AD8C:
 	jsr	(Obj_ClampXToCamera,pc)	| 00AD94
 	move.l	d0,0x50(a6)	| 00AD98
 	move.l	d1,0x54(a6)	| 00AD9C
-loc_00ADA0:
+| Hero_AnimAndDraw [I] common end of the states: animation step, then draw (code read 2026-12-22)
+Hero_AnimAndDraw:
 	jsr	(Anim_SetAction).w	| 00ADA0
 loc_00ADA4:
 	jsr	(Obj_SetShrink).w	| 00ADA4
@@ -105,11 +107,12 @@ loc_00ADA4:
 	jsr	(Obj_UpdateScreenPos).w	| 00ADB8
 	move.w	0x54(a6),0xA(a6)	| 00ADBC
 	jmp	(DrawList_Add).l	| 00ADC2
-sub_00ADC8:
-	lea.l	(loc_00B934,pc),a0	| 00ADC8
+| Hero_SpawnBladeWave [I] power level 1 or 2: the slash sends a wave (code read 2026-12-22)
+Hero_SpawnBladeWave:
+	lea.l	(HeroBlade1_Init,pc),a0	| 00ADC8
 	cmpi.b	#0x1,0xBD(a6)	| 00ADCC
 	beq.b	loc_00ADE2	| 00ADD2
-	lea.l	(loc_00B9E8,pc),a0	| 00ADD4
+	lea.l	(HeroBlade2_Init,pc),a0	| 00ADD4
 	cmpi.b	#0x2,0xBD(a6)	| 00ADD8
 	beq.b	loc_00ADE2	| 00ADDE
 	rts	| 00ADE0
@@ -118,35 +121,40 @@ loc_00ADE2:
 	jsr	(Task_SpawnChild).w	| 00ADE6
 	move.l	a6,0x94(a1)	| 00ADEA
 	rts	| 00ADEE
-loc_00ADF0:
+| Hero_SlashA [I] button A (code read 2026-12-22)
+Hero_SlashA:
 	cmpi.b	#0x3,0xBD(a6)	| 00ADF0
-	beq.w	loc_00B368	| 00ADF6
+	beq.w	Hero_SuperAttack	| 00ADF6
 	move.w	#0x11,d0	| 00ADFA
 	jsr	(Sound_PlayPanned).w	| 00ADFE
-	bsr.b	sub_00ADC8	| 00AE02
+	bsr.b	Hero_SpawnBladeWave	| 00AE02
 	move.b	#0x1,0xF1(a6)	| 00AE04
 	move.b	#0x1,0xF0(a6)	| 00AE0A
-	lea.l	(dat_00AE16,pc),a0	| 00AE10
+	lea.l	(HeroSlashA_Anims,pc),a0	| 00AE10
 	bra.b	loc_00AE5A	| 00AE14
-dat_00AE16:
+| HeroSlashA_Anims [I] sub-actions of slash A by stage and side (code read 2026-12-22)
+HeroSlashA_Anims:
 	dc.b	0x00,0x02,0x00,0x03,0x00,0x14,0x00,0x14,0x00,0x04,0x00,0x04
-loc_00AE22:
+| Hero_SlashB [I] button B (code read 2026-12-22)
+Hero_SlashB:
 	cmpi.b	#0x3,0xBD(a6)	| 00AE22
-	beq.w	loc_00B368	| 00AE28
+	beq.w	Hero_SuperAttack	| 00AE28
 	move.b	#0x2,0xF1(a6)	| 00AE2C
 	move.b	#0x0,0xF0(a6)	| 00AE32
 	move.w	#0x11,d0	| 00AE38
 	jsr	(Sound_PlayPanned).w	| 00AE3C
-	bsr.b	sub_00ADC8	| 00AE40
+	bsr.b	Hero_SpawnBladeWave	| 00AE40
 	move.b	#0x1,0xF0(a6)	| 00AE42
-	lea.l	(dat_00AE4E,pc),a0	| 00AE48
+	lea.l	(HeroSlashB_Anims,pc),a0	| 00AE48
 	bra.b	loc_00AE5A	| 00AE4C
-dat_00AE4E:
+| HeroSlashB_Anims [I] sub-actions of slash B by stage and side (code read 2026-12-22)
+HeroSlashB_Anims:
 	dc.b	0x00,0x05,0x00,0x06,0x00,0x14,0x00,0x14,0x00,0x15,0x00,0x15
 loc_00AE5A:
 	move.l	a0,0xA4(a6)	| 00AE5A
 	clr.b	0xBF(a6)	| 00AE5E
-loc_00AE62:
+| Hero_SlashStart [I] picks the sub-action, next time the other side (code read 2026-12-22)
+Hero_SlashStart:
 	movea.l	0xA4(a6),a0	| 00AE62
 	moveq	#0x0,d0	| 00AE66
 	move.b	0xBF(a6),d0	| 00AE68
@@ -157,9 +165,10 @@ loc_00AE62:
 	move.w	(a0,d0.w),0x74(a6)	| 00AE78
 	addq.b	#0x1,0xB8(a6)	| 00AE7E
 	andi.b	#0x1,0xB8(a6)	| 00AE82
-	move.l	#loc_00AE92,(a6)	| 00AE88
-	bra.w	loc_00ADA0	| 00AE8E
-loc_00AE92:
+	move.l	#Hero_Slash,(a6)	| 00AE88
+	bra.w	Hero_AnimAndDraw	| 00AE8E
+| Hero_Slash [I] slash under way; a hit on an enemy with few hits left goes to a finishing stage; a held button chains the next one (code read 2026-12-22)
+Hero_Slash:
 	move.b	0x7(a4),d2	| 00AE92
 	andi.w	#0xF0,d2	| 00AE96
 	beq.b	loc_00AEA0	| 00AE9A
@@ -173,58 +182,63 @@ loc_00AEA0:
 	move.b	0x3(a4),d2	| 00AEB2
 	lsr.w	#0x4,d2	| 00AEB6
 	move.w	d2,ccr	| 00AEB8
-	bcs.w	loc_00ADF0	| 00AEBA
-	bvs.w	loc_00AE22	| 00AEBE
+	bcs.w	Hero_SlashA	| 00AEBA
+	bvs.w	Hero_SlashB	| 00AEBE
 	move.l	#Player_Hero,(a6)	| 00AEC2
-	bra.w	loc_00ADA0	| 00AEC8
+	bra.w	Hero_AnimAndDraw	| 00AEC8
 loc_00AECC:
 	tst.b	0x7A(a6)	| 00AECC
-	beq.w	loc_00ADA0	| 00AED0
+	beq.w	Hero_AnimAndDraw	| 00AED0
 	clr.b	0x7A(a6)	| 00AED4
 	movea.l	0xA8(a6),a0	| 00AED8
 	tst.w	0x86(a0)	| 00AEDC
-	bmi.w	loc_00ADA0	| 00AEE0
+	bmi.w	Hero_AnimAndDraw	| 00AEE0
 	cmpi.w	#0x1,0x86(a0)	| 00AEE4
 	ble.b	loc_00AEF0	| 00AEEA
-	bra.w	loc_00ADA0	| 00AEEC
+	bra.w	Hero_AnimAndDraw	| 00AEEC
 loc_00AEF0:
 	move.b	#0x2,0xBF(a6)	| 00AEF0
 	move.b	#0x80,0x7B(a6)	| 00AEF6
-	bra.w	loc_00AE62	| 00AEFC
-loc_00AF00:
+	bra.w	Hero_SlashStart	| 00AEFC
+| Hero_ChargeShot [I] charge released: energy shot (code read 2026-12-22)
+Hero_ChargeShot:
 	move.w	#0x13,0x74(a6)	| 00AF00
-	move.l	#loc_00AF10,(a6)	| 00AF06
-	bra.w	loc_00ADA0	| 00AF0C
-loc_00AF10:
+	move.l	#Hero_ChargeShotFire,(a6)	| 00AF06
+	bra.w	Hero_AnimAndDraw	| 00AF0C
+| Hero_ChargeShotFire [I] spawns HeroShot_Init on the marked frame (code read 2026-12-22)
+Hero_ChargeShotFire:
 	move.b	0x79(a6),d0	| 00AF10
 	move.w	d0,ccr	| 00AF14
-	bpl.w	loc_00ADA0	| 00AF16
+	bpl.w	Hero_AnimAndDraw	| 00AF16
 	clr.b	0x79(a6)	| 00AF1A
 	move.w	#0x1300,d0	| 00AF1E
-	lea.l	(loc_00B6FA,pc),a0	| 00AF22
+	lea.l	(HeroShot_Init,pc),a0	| 00AF22
 	jsr	(Task_SpawnChild).w	| 00AF26
 	move.l	a6,0x94(a1)	| 00AF2A
-	move.l	#loc_00AF34,(a6)	| 00AF2E
-loc_00AF34:
+	move.l	#Hero_ChargeShotEnd,(a6)	| 00AF2E
+| Hero_ChargeShotEnd [I] end of the animation (code read 2026-12-22)
+Hero_ChargeShotEnd:
 	tst.b	0x79(a6)	| 00AF34
-	bpl.w	loc_00ADA0	| 00AF38
+	bpl.w	Hero_AnimAndDraw	| 00AF38
 	move.l	#Player_Hero,(a6)	| 00AF3C
-	bra.w	loc_00ADA0	| 00AF42
-loc_00AF46:
+	bra.w	Hero_AnimAndDraw	| 00AF42
+| Hero_Jump [I] button C (code read 2026-12-22)
+Hero_Jump:
 	move.w	#0x7,0x74(a6)	| 00AF46
 	move.b	#0x5,0xF0(a6)	| 00AF4C
 	move.w	#0x20,0x80(a6)	| 00AF52
-	move.l	#loc_00AF62,(a6)	| 00AF58
-	bra.w	loc_00ADA0	| 00AF5E
-loc_00AF62:
+	move.l	#Hero_JumpCrouch,(a6)	| 00AF58
+	bra.w	Hero_AnimAndDraw	| 00AF5E
+| Hero_JumpCrouch [I] crouch before the jump, takes the stick direction (code read 2026-12-22)
+Hero_JumpCrouch:
 	tst.b	0x79(a6)	| 00AF62
 	bpl.b	loc_00AF8E	| 00AF66
 	move.w	#0x8,0x74(a6)	| 00AF68
 	move.l	#0x60000,0x64(a6)	| 00AF6E
 	move.l	#0x7000,0x6A(a6)	| 00AF76
 	move.w	#0xA,0xBA(a6)	| 00AF7E
-	move.l	#loc_00AFA4,(a6)	| 00AF84
-	bra.w	loc_00ADA0	| 00AF8A
+	move.l	#Hero_JumpRise,(a6)	| 00AF84
+	bra.w	Hero_AnimAndDraw	| 00AF8A
 loc_00AF8E:
 	move.b	(a4),d0	| 00AF8E
 	jsr	(Table_ByteOfNibble).w	| 00AF90
@@ -233,25 +247,27 @@ loc_00AF8E:
 	move.l	d0,0x5C(a6)	| 00AF98
 	jsr	(Obj_FaceFromSign,pc)	| 00AF9C
 loc_00AFA0:
-	bra.w	loc_00ADA0	| 00AFA0
-loc_00AFA4:
+	bra.w	Hero_AnimAndDraw	| 00AFA0
+| Hero_JumpRise [I] C held: jumps higher (code read 2026-12-22)
+Hero_JumpRise:
 	subq.w	#0x1,0xBA(a6)	| 00AFA4
 	bpl.b	loc_00AFB8	| 00AFA8
 	move.w	#0x17,0x74(a6)	| 00AFAA
-	move.l	#loc_00AFC0,(a6)	| 00AFB0
-	bra.b	loc_00AFC0	| 00AFB6
+	move.l	#Hero_JumpAir,(a6)	| 00AFB0
+	bra.b	Hero_JumpAir	| 00AFB6
 loc_00AFB8:
 	move.l	#0x60000,0x64(a6)	| 00AFB8
-loc_00AFC0:
+| Hero_JumpAir [I] in the air, A or B slashes (code read 2026-12-22)
+Hero_JumpAir:
 	move.b	0x1(a4),d0	| 00AFC0
 	andi.b	#0x30,d0	| 00AFC4
 	beq.w	loc_00B07C	| 00AFC8
 	move.b	#0x1,0xF1(a6)	| 00AFCC
-	move.l	#loc_00B012,(a6)	| 00AFD2
+	move.l	#Hero_AirSlash,(a6)	| 00AFD2
 	move.w	d0,-(a7)	| 00AFD8
 	move.w	#0x11,d0	| 00AFDA
 	jsr	(Sound_PlayPanned).w	| 00AFDE
-	bsr.w	sub_00ADC8	| 00AFE2
+	bsr.w	Hero_SpawnBladeWave	| 00AFE2
 	move.w	(a7)+,d0	| 00AFE6
 	move.b	#0x5,0xF0(a6)	| 00AFE8
 	move.b	#0x2,0xF1(a6)	| 00AFEE
@@ -261,33 +277,35 @@ loc_00AFC0:
 	move.w	#0xA,0x74(a6)	| 00B002
 	move.b	#0x1,0xF1(a6)	| 00B008
 	bra.w	loc_00B09C	| 00B00E
-loc_00B012:
+| Hero_AirSlash [I] slash in the air (code read 2026-12-22)
+Hero_AirSlash:
 	tst.b	0x7A(a6)	| 00B012
 	beq.b	loc_00B03C	| 00B016
 	move.b	#0x80,0x7B(a6)	| 00B018
 	movea.l	0xA8(a6),a0	| 00B01E
 	cmpi.b	#0x1,0xF1(a6)	| 00B022
-	bne.w	loc_00ADA0	| 00B028
-	move.l	#loc_00B054,(a6)	| 00B02C
+	bne.w	Hero_AnimAndDraw	| 00B028
+	move.l	#Hero_AirSlashHit,(a6)	| 00B02C
 	clr.l	0x5C(a6)	| 00B032
 	clr.l	0x64(a6)	| 00B036
-	bra.b	loc_00B054	| 00B03A
+	bra.b	Hero_AirSlashHit	| 00B03A
 loc_00B03C:
 	tst.b	0x79(a6)	| 00B03C
 	bpl.w	loc_00B09C	| 00B040
-	move.l	#loc_00AFC0,(a6)	| 00B044
+	move.l	#Hero_JumpAir,(a6)	| 00B044
 	move.w	#0x8,0x74(a6)	| 00B04A
 	bra.w	loc_00B07C	| 00B050
-loc_00B054:
+| Hero_AirSlashHit [I] the slash has hit: falls with it (code read 2026-12-22)
+Hero_AirSlashHit:
 	move.l	0x5C(a6),d0	| 00B054
 	add.l	0x50(a6),d0	| 00B058
 	jsr	(Obj_ClampXToCamera,pc)	| 00B05C
 	move.l	d0,0x50(a6)	| 00B060
 	jsr	(Obj_ApplyGravity).w	| 00B064
-	bne.w	loc_00ADA0	| 00B068
+	bne.w	Hero_AnimAndDraw	| 00B068
 	move.w	#0xB,0x74(a6)	| 00B06C
-	move.l	#loc_00B0F2,(a6)	| 00B072
-	bra.w	loc_00ADA0	| 00B078
+	move.l	#Hero_LandSlash,(a6)	| 00B072
+	bra.w	Hero_AnimAndDraw	| 00B078
 loc_00B07C:
 	move.b	(a4),d0	| 00B07C
 	jsr	(Table_ByteOfNibble).w	| 00B07E
@@ -309,122 +327,135 @@ loc_00B09C:
 	jsr	(Obj_ApplyGravity).w	| 00B0AC
 	bne.b	loc_00B0BE	| 00B0B0
 	move.w	#0x9,0x74(a6)	| 00B0B2
-	move.l	#loc_00B0C2,(a6)	| 00B0B8
+	move.l	#Hero_Land,(a6)	| 00B0B8
 loc_00B0BE:
-	bra.w	loc_00ADA0	| 00B0BE
-loc_00B0C2:
-	bsr.w	sub_00B65C	| 00B0C2
+	bra.w	Hero_AnimAndDraw	| 00B0BE
+| Hero_Land [I] landing, C jumps again (code read 2026-12-22)
+Hero_Land:
+	bsr.w	Hero_SetDefaults	| 00B0C2
 	clr.b	0x7B(a6)	| 00B0C6
 	btst.b	#0x6,0x3(a4)	| 00B0CA
-	bne.w	loc_00AF46	| 00B0D0
+	bne.w	Hero_Jump	| 00B0D0
 	tst.b	0x79(a6)	| 00B0D4
 	bpl.b	loc_00B0EE	| 00B0D8
 	move.w	#0x0,0x74(a6)	| 00B0DA
 	clr.l	0x64(a6)	| 00B0E0
 	move.l	#Player_Hero,(a6)	| 00B0E4
-	bra.w	loc_00ADA0	| 00B0EA
+	bra.w	Hero_AnimAndDraw	| 00B0EA
 loc_00B0EE:
-	bra.w	loc_00ADA0	| 00B0EE
-loc_00B0F2:
-	bsr.w	sub_00B65C	| 00B0F2
+	bra.w	Hero_AnimAndDraw	| 00B0EE
+| Hero_LandSlash [I] landing after a slash that hit (code read 2026-12-22)
+Hero_LandSlash:
+	bsr.w	Hero_SetDefaults	| 00B0F2
 	move.b	(a4),d2	| 00B0F6
 	andi.b	#0x30,d2	| 00B0F8
 	cmpi.b	#0x30,d2	| 00B0FC
-	beq.w	loc_00B1BE	| 00B100
+	beq.w	Hero_Guard	| 00B100
 	tst.b	0x79(a6)	| 00B104
-	bpl.b	loc_00B130	| 00B108
+	bpl.b	Hero_Shout	| 00B108
 	move.b	0x7B(a6),d0	| 00B10A
 	clr.b	0x7B(a6)	| 00B10E
 	tst.b	d0	| 00B112
 	beq.b	loc_00B120	| 00B114
 	move.w	#0x16,0x74(a6)	| 00B116
-	bra.w	loc_00ADA0	| 00B11C
+	bra.w	Hero_AnimAndDraw	| 00B11C
 loc_00B120:
 	move.w	#0x0,0x74(a6)	| 00B120
 	clr.l	0x64(a6)	| 00B126
 	move.l	#Player_Hero,(a6)	| 00B12A
-loc_00B130:
-	bra.w	loc_00ADA0	| 00B130
+| Hero_Shout [I] sub-action $22 with sound $185D (code read 2026-12-22)
+Hero_Shout:
+	bra.w	Hero_AnimAndDraw	| 00B130
 	move.w	#0x22,0x74(a6)	| 00B134
 	move.b	#0xFF,0xF0(a6)	| 00B13A
 	clr.b	0x79(a6)	| 00B140
-	move.l	#loc_00B152,(a6)	| 00B144
+	move.l	#Hero_ShoutEnd,(a6)	| 00B144
 	move.w	#0x185D,d0	| 00B14A
 	jsr	(Sound_Queue).w	| 00B14E
-loc_00B152:
+| Hero_ShoutEnd [I] end of the animation (code read 2026-12-22)
+Hero_ShoutEnd:
 	tst.b	0x79(a6)	| 00B152
-	bpl.w	loc_00ADA0	| 00B156
+	bpl.w	Hero_AnimAndDraw	| 00B156
 	move.l	#Player_Hero,(a6)	| 00B15A
-	jsr	(sub_00B65C,pc)	| 00B160
-	bra.w	loc_00ADA0	| 00B164
-loc_00B168:
-	move.l	#loc_00B16E,(a6)	| 00B168
-loc_00B16E:
+	jsr	(Hero_SetDefaults,pc)	| 00B160
+	bra.w	Hero_AnimAndDraw	| 00B164
+| Hero_Dead [I] no energy left (code read 2026-12-22)
+Hero_Dead:
+	move.l	#Hero_DeathStart,(a6)	| 00B168
+| Hero_DeathStart [I] death animation $0E, sound $18EF (code read 2026-12-22)
+Hero_DeathStart:
 	clr.b	0x20(a6)	| 00B16E
 	move.w	#0x2,0xB0(a6)	| 00B172
 	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 00B178
-	beq.w	loc_00ADA0	| 00B17C
+	beq.w	Hero_AnimAndDraw	| 00B17C
 	tst.w	(SCENE_STEP-A5_BASE,a5)	| 00B180
-	bne.w	loc_00ADA0	| 00B184
+	bne.w	Hero_AnimAndDraw	| 00B184
 	move.w	#0xE,0x74(a6)	| 00B188
 	move.w	#0x18EF,d0	| 00B18E
 	jsr	(Sound_Queue).w	| 00B192
-	move.l	#loc_00B1A0,(a6)	| 00B196
-	bra.w	loc_00ADA0	| 00B19C
-loc_00B1A0:
+	move.l	#Hero_DeathEnd,(a6)	| 00B196
+	bra.w	Hero_AnimAndDraw	| 00B19C
+| Hero_DeathEnd [I] then Player_LoseLife (code read 2026-12-22)
+Hero_DeathEnd:
 	clr.b	0x20(a6)	| 00B1A0
 	move.w	#0x2,0xB0(a6)	| 00B1A4
 	tst.b	0x79(a6)	| 00B1AA
-	bpl.w	loc_00ADA0	| 00B1AE
+	bpl.w	Hero_AnimAndDraw	| 00B1AE
 	move.b	0x8D(a6),d1	| 00B1B2
 	jsr	(Player_Spawn).w	| 00B1B6
-	bra.w	loc_00701C	| 00B1BA
-loc_00B1BE:
+	bra.w	Player_LoseLife	| 00B1BA
+| Hero_Guard [I] A+B: guard, sub-action $21 (code read 2026-12-22)
+Hero_Guard:
 	move.w	#0x21,0x74(a6)	| 00B1BE
 	move.b	#0x4,0xF0(a6)	| 00B1C4
 	clr.b	0x7B(a6)	| 00B1CA
-	move.l	#loc_00B1D4,(a6)	| 00B1CE
-loc_00B1D4:
+	move.l	#Hero_GuardHold,(a6)	| 00B1CE
+| Hero_GuardHold [I] while A+B are held (code read 2026-12-22)
+Hero_GuardHold:
 	tst.b	0x79(a6)	| 00B1D4
-	bmi.b	loc_00B1F6	| 00B1D8
+	bmi.b	Hero_GuardPushed	| 00B1D8
 	jsr	(Obj_FaceFromSign,pc)	| 00B1DA
 	move.b	(a4),d2	| 00B1DE
 	andi.b	#0x30,d2	| 00B1E0
 	cmpi.b	#0x30,d2	| 00B1E4
-	beq.w	loc_00ADA0	| 00B1E8
+	beq.w	Hero_AnimAndDraw	| 00B1E8
 	move.l	#Player_Hero,(a6)	| 00B1EC
-	bra.w	loc_00ADA0	| 00B1F2
-loc_00B1F6:
+	bra.w	Hero_AnimAndDraw	| 00B1F2
+| Hero_GuardPushed [I] the guard took a hit (code read 2026-12-22)
+Hero_GuardPushed:
 	move.b	#0xC,0x7A(a6)	| 00B1F6
 	clr.b	0x79(a6)	| 00B1FC
-	move.l	#loc_00B206,(a6)	| 00B200
-loc_00B206:
+	move.l	#Hero_GuardPushedEnd,(a6)	| 00B200
+| Hero_GuardPushedEnd [I] short delay (code read 2026-12-22)
+Hero_GuardPushedEnd:
 	tst.b	0x7A(a6)	| 00B206
-	bne.w	loc_00ADA0	| 00B20A
+	bne.w	Hero_AnimAndDraw	| 00B20A
 	move.l	#Player_Hero,(a6)	| 00B20E
-	bra.w	loc_00ADA0	| 00B214
-loc_00B218:
+	bra.w	Hero_AnimAndDraw	| 00B214
+| Hero_Clash [I] two blades meet: weapons locked with the attacker (code read 2026-12-22)
+Hero_Clash:
 	btst.b	#0x2,0x7B(a6)	| 00B218
-	bne.w	loc_00B3B4	| 00B21E
+	bne.w	Hero_ClashWon	| 00B21E
 	move.w	#0x15,d0	| 00B222
 	jsr	(Sound_PlayPanned).w	| 00B226
 	move.w	#0xF,0x74(a6)	| 00B22A
 	move.b	#0xFF,0xF0(a6)	| 00B230
-	move.l	#loc_0065BC,0xEA(a6)	| 00B236
+	move.l	#Player_OnHit,0xEA(a6)	| 00B236
 	jsr	(Anim_SetAction).w	| 00B23E
 	movea.l	0xA8(a6),a0	| 00B242
 	tst.w	0x24(a0)	| 00B246
-	bne.w	loc_00B31E	| 00B24A
-	move.l	#loc_00B26E,(a6)	| 00B24E
+	bne.w	Hero_ClashWonAir	| 00B24A
+	move.l	#Hero_ClashPush,(a6)	| 00B24E
 	move.w	#0x14,0xB4(a6)	| 00B254
 	move.w	#0x1,0x5C(a6)	| 00B25A
 	btst.b	#0x0,0x22(a6)	| 00B260
-	beq.b	loc_00B26E	| 00B266
+	beq.b	Hero_ClashPush	| 00B266
 	move.w	#0xFFFF,0x5C(a6)	| 00B268
-loc_00B26E:
+| Hero_ClashPush [I] mashing pushes (code read 2026-12-22)
+Hero_ClashPush:
 	movea.l	0xA8(a6),a0	| 00B26E
 	tst.b	0x7B(a0)	| 00B272
-	beq.b	loc_00B2A6	| 00B276
+	beq.b	Hero_ClashEnd	| 00B276
 	move.b	0x1(a4),d0	| 00B278
 	btst.b	#0x6,d0	| 00B27C
 	beq.b	loc_00B296	| 00B280
@@ -432,7 +463,7 @@ loc_00B26E:
 	movea.l	0xA8(a6),a0	| 00B286
 	clr.b	0x7B(a0)	| 00B28A
 	clr.b	0xE8(a6)	| 00B28E
-	bra.w	loc_00AF46	| 00B292
+	bra.w	Hero_Jump	| 00B292
 loc_00B296:
 	moveq	#0x0,d1	| 00B296
 	move.b	0x22(a6),d1	| 00B298
@@ -440,82 +471,92 @@ loc_00B296:
 	addq.w	#0x2,d1	| 00B2A0
 	btst.l	d1,d0	| 00B2A2
 	beq.b	loc_00B2C0	| 00B2A4
-loc_00B2A6:
+| Hero_ClashEnd [I] the clash is over (code read 2026-12-22)
+Hero_ClashEnd:
 	clr.b	0x7B(a6)	| 00B2A6
 	movea.l	0xA8(a6),a0	| 00B2AA
 	clr.b	0x7B(a0)	| 00B2AE
 	clr.b	0xE8(a6)	| 00B2B2
 	move.l	#Player_Hero,(a6)	| 00B2B6
-	bra.w	loc_00ADA0	| 00B2BC
+	bra.w	Hero_AnimAndDraw	| 00B2BC
 loc_00B2C0:
 	andi.w	#0x30,d0	| 00B2C0
 	beq.w	loc_00ADA4	| 00B2C4
 	subq.w	#0x1,0xB4(a6)	| 00B2C8
-	beq.b	loc_00B2E2	| 00B2CC
+	beq.b	Hero_ClashLost	| 00B2CC
 	clr.b	0x78(a6)	| 00B2CE
 	move.w	0x5C(a6),d0	| 00B2D2
 	add.w	d0,0x50(a6)	| 00B2D6
-	bra.w	loc_00ADA0	| 00B2DA
+	bra.w	Hero_AnimAndDraw	| 00B2DA
 	dc.b	0x60,0x00,0xFA,0xC4
-loc_00B2E2:
+| Hero_ClashLost [I] pushed back (code read 2026-12-22)
+Hero_ClashLost:
 	move.w	#0x10,0x74(a6)	| 00B2E2
 	clr.b	0xE8(a6)	| 00B2E8
 	clr.b	0x79(a6)	| 00B2EC
 	clr.b	0x7B(a6)	| 00B2F0
 	move.b	#0x0,0xE5(a6)	| 00B2F4
 	move.b	#0x0,0xE6(a6)	| 00B2FA
-	move.l	#loc_00B306,(a6)	| 00B300
-loc_00B306:
+	move.l	#Hero_ClashLostEnd,(a6)	| 00B300
+| Hero_ClashLostEnd [I] end of the animation (code read 2026-12-22)
+Hero_ClashLostEnd:
 	tst.b	0x79(a6)	| 00B306
-	bpl.w	loc_00ADA0	| 00B30A
+	bpl.w	Hero_AnimAndDraw	| 00B30A
 	move.b	#0xC,0xE5(a6)	| 00B30E
 	move.b	#0xC,0xE6(a6)	| 00B314
-	bra.w	loc_00B2A6	| 00B31A
-loc_00B31E:
+	bra.w	Hero_ClashEnd	| 00B31A
+| Hero_ClashWonAir [I] counter against an attacker in the air (code read 2026-12-22)
+Hero_ClashWonAir:
 	move.w	#0x23,0x74(a6)	| 00B31E
 	clr.b	0x79(a6)	| 00B324
-	move.l	#loc_00B32E,(a6)	| 00B328
-loc_00B32E:
+	move.l	#Hero_ClashWonAirSlash,(a6)	| 00B328
+| Hero_ClashWonAirSlash [I] slash (code read 2026-12-22)
+Hero_ClashWonAirSlash:
 	tst.b	0x79(a6)	| 00B32E
-	bpl.w	loc_00ADA0	| 00B332
+	bpl.w	Hero_AnimAndDraw	| 00B332
 	move.w	#0x24,0x74(a6)	| 00B336
 	clr.b	0x79(a6)	| 00B33C
-	move.l	#loc_00B346,(a6)	| 00B340
-loc_00B346:
+	move.l	#Hero_ClashWonAirEnd,(a6)	| 00B340
+| Hero_ClashWonAirEnd [I] end of the animation (code read 2026-12-22)
+Hero_ClashWonAirEnd:
 	tst.b	0x79(a6)	| 00B346
-	bpl.w	loc_00ADA0	| 00B34A
+	bpl.w	Hero_AnimAndDraw	| 00B34A
 	clr.b	0x7B(a6)	| 00B34E
 	movea.l	0xA8(a6),a0	| 00B352
 	clr.b	0x7B(a0)	| 00B356
 	clr.b	0xE8(a6)	| 00B35A
 	move.l	#Player_Hero,(a6)	| 00B35E
-	bra.w	loc_00ADA0	| 00B364
-loc_00B368:
+	bra.w	Hero_AnimAndDraw	| 00B364
+| Hero_SuperAttack [I] power level 3: spawns SuperAttack_Init (code read 2026-12-22)
+Hero_SuperAttack:
 	move.w	#0x0,0x74(a6)	| 00B368
 	move.b	#0xFF,0xBF(a6)	| 00B36E
 	move.w	#0x1300,d0	| 00B374
-	lea.l	(loc_00769C).l,a0	| 00B378
+	lea.l	(SuperAttack_Init).l,a0	| 00B378
 	jsr	(Task_SpawnChild).w	| 00B37E
 	move.l	a6,0x94(a1)	| 00B382
 	move.l	a1,0x98(a6)	| 00B386
-	move.l	#loc_00B394,(a6)	| 00B38A
-	bra.w	loc_00ADA0	| 00B390
-loc_00B394:
+	move.l	#Hero_SuperAttackWait,(a6)	| 00B38A
+	bra.w	Hero_AnimAndDraw	| 00B390
+| Hero_SuperAttackWait [I] waits for D (code read 2026-12-22)
+Hero_SuperAttackWait:
 	move.b	0x7(a4),d0	| 00B394
 	andi.w	#0xF0,d0	| 00B398
-	beq.w	loc_00ADA0	| 00B39C
+	beq.w	Hero_AnimAndDraw	| 00B39C
 	movea.l	0x98(a6),a1	| 00B3A0
 	move.b	#0x1,0xB8(a1)	| 00B3A4
 	move.l	#Player_Hero,(a6)	| 00B3AA
-	bra.w	loc_00ADA0	| 00B3B0
-loc_00B3B4:
+	bra.w	Hero_AnimAndDraw	| 00B3B0
+| Hero_ClashWon [I] moving counter (code read 2026-12-22)
+Hero_ClashWon:
 	move.w	#0x25,0x74(a6)	| 00B3B4
 	move.l	0x50(a6),0x5C(a6)	| 00B3BA
-	move.l	#loc_00B3D8,(a6)	| 00B3C0
+	move.l	#Hero_ClashWonMove,(a6)	| 00B3C0
 	move.b	#0xFF,0xF0(a6)	| 00B3C6
-	move.l	#loc_0065BC,0xEA(a6)	| 00B3CC
-	bra.w	loc_00ADA0	| 00B3D4
-loc_00B3D8:
+	move.l	#Player_OnHit,0xEA(a6)	| 00B3CC
+	bra.w	Hero_AnimAndDraw	| 00B3D4
+| Hero_ClashWonMove [I] moves by HeroClashWonOffsets (code read 2026-12-22)
+Hero_ClashWonMove:
 	tst.b	0x79(a6)	| 00B3D8
 	bpl.b	loc_00B3F8	| 00B3DC
 	clr.b	0x7B(a6)	| 00B3DE
@@ -523,7 +564,7 @@ loc_00B3D8:
 	clr.b	0x7B(a0)	| 00B3E6
 	clr.b	0xE8(a6)	| 00B3EA
 	move.l	#Player_Hero,(a6)	| 00B3EE
-	bra.w	loc_00ADA0	| 00B3F4
+	bra.w	Hero_AnimAndDraw	| 00B3F4
 loc_00B3F8:
 	jsr	(Anim_SetAction).w	| 00B3F8
 	move.w	d0,d4	| 00B3FC
@@ -531,7 +572,7 @@ loc_00B3F8:
 	swap	d0	| 00B402
 	move.w	0x76(a6),d1	| 00B404
 	add.w	d1,d1	| 00B408
-	lea.l	(dat_00B430,pc),a0	| 00B40A
+	lea.l	(HeroClashWonOffsets,pc),a0	| 00B40A
 	move.w	(a0,d1.w),d1	| 00B40E
 	move.b	0x22(a6),d2	| 00B412
 	andi.w	#0x1,d2	| 00B416
@@ -544,29 +585,31 @@ loc_00B41E:
 	move.l	d0,0x50(a6)	| 00B426
 	tst.w	d4	| 00B42A
 	bra.w	loc_00ADA4	| 00B42C
+| HeroClashWonOffsets [I] X offset per animation step (code read 2026-12-22)
 | row [C]: words (read at $00B40A)
-dat_00B430:
+HeroClashWonOffsets:
 	dc.w	0x0000,0x0000,0x0000,0x0010,0x0000,0x0000,0x0010,0x0010
 	dc.w	0x0000,0x0000,0x0020,0x0000,0x0000,0x0020,0x0020,0x0000
 	dc.w	0x0000,0x0030,0x0000,0x0000,0x0030,0x0030,0x0000,0x0000
 	dc.w	0x0040,0x0000,0x0000,0x0040,0x0040,0x0000,0x0000,0x0050
 	dc.w	0x0000,0x0000,0x0050,0x0050,0x0000,0x0000,0x0060,0x0000
 	dc.w	0x0000,0x0060
-loc_00B484:
+| Hero_OnHit [I] hit routine of form 0 (code read 2026-12-22)
+Hero_OnHit:
 	move.b	#0xC,0xE5(a6)	| 00B484
 	move.b	#0xC,0xE6(a6)	| 00B48A
 	move.b	0xE8(a6),d7	| 00B490
 	btst.b	#0x5,d7	| 00B494
 	bne.w	loc_00B528	| 00B498
 	btst.b	#0x4,d7	| 00B49C
-	bne.w	loc_00B218	| 00B4A0
+	bne.w	Hero_Clash	| 00B4A0
 	tst.b	0xE8(a6)	| 00B4A4
 	bpl.b	loc_00B50A	| 00B4A8
 	move.w	#0x17,d0	| 00B4AA
 	jsr	(Sound_PlayPanned).w	| 00B4AE
 	move.w	#0x5A,0xB0(a6)	| 00B4B2
 	tst.w	0x24(a6)	| 00B4B8
-	bne.w	loc_00B5B6	| 00B4BC
+	bne.w	Hero_HitAir	| 00B4BC
 	clr.l	0x24(a6)	| 00B4C0
 	clr.l	0x64(a6)	| 00B4C4
 	movea.l	0xA8(a6),a4	| 00B4C8
@@ -579,24 +622,24 @@ loc_00B484:
 	move.l	#0x1E000D,d1	| 00B4E2
 loc_00B4E8:
 	move.b	0xE8(a6),d0	| 00B4E8
-	move.l	#loc_0065BC,0xEA(a6)	| 00B4EC
+	move.l	#Player_OnHit,0xEA(a6)	| 00B4EC
 	andi.b	#0x40,d0	| 00B4F4
 	beq.b	loc_00B4FC	| 00B4F8
 	swap	d1	| 00B4FA
 loc_00B4FC:
 	move.w	d1,0x74(a6)	| 00B4FC
-	move.l	#loc_00B598,(a6)	| 00B500
-	bra.w	loc_00ADA0	| 00B506
+	move.l	#Hero_HitEnd,(a6)	| 00B500
+	bra.w	Hero_AnimAndDraw	| 00B506
 loc_00B50A:
 	move.b	#0xA,0x7A(a6)	| 00B50A
 	clr.b	0xE8(a6)	| 00B510
 	move.l	0xEA(a6),(a6)	| 00B514
-	move.l	#loc_0065BC,0xEA(a6)	| 00B518
+	move.l	#Player_OnHit,0xEA(a6)	| 00B518
 	movea.l	(a6),a0	| 00B520
 	jmp	(a0)	| 00B522
 	dc.b	0x60,0x00,0xF8,0x7A
 loc_00B528:
-	move.l	#loc_00B556,(a6)	| 00B528
+	move.l	#Hero_PushedBack,(a6)	| 00B528
 	clr.b	0x71(a6)	| 00B52E
 	jsr	(Anim_SetAction).w	| 00B532
 	move.b	#0xA,0x7A(a6)	| 00B536
@@ -604,9 +647,10 @@ loc_00B528:
 	movea.l	0xA8(a6),a4	| 00B542
 	move.w	0x50(a6),d0	| 00B546
 	cmp.w	0x50(a4),d0	| 00B54A
-	bls.b	loc_00B556	| 00B54E
+	bls.b	Hero_PushedBack	| 00B54E
 	move.w	#0x6,0x5C(a6)	| 00B550
-loc_00B556:
+| Hero_PushedBack [I] slides back, guard kept (code read 2026-12-22)
+Hero_PushedBack:
 	move.l	0x5C(a6),d0	| 00B556
 	move.w	#0xCFF8,d1	| 00B55A
 	jsr	(Math_MulFixed).w	| 00B55E
@@ -615,64 +659,69 @@ loc_00B556:
 	jsr	(Obj_ClampXToCamera,pc)	| 00B56A
 	move.l	d0,0x50(a6)	| 00B56E
 	tst.b	0x7A(a6)	| 00B572
-	bne.w	loc_00ADA0	| 00B576
+	bne.w	Hero_AnimAndDraw	| 00B576
 	clr.b	0xE8(a6)	| 00B57A
 	move.b	#0x80,0x79(a6)	| 00B57E
 	move.l	0xEA(a6),(a6)	| 00B584
-	move.l	#loc_0065BC,0xEA(a6)	| 00B588
+	move.l	#Player_OnHit,0xEA(a6)	| 00B588
 	clr.l	0x5C(a6)	| 00B590
-	bra.w	loc_00ADA0	| 00B594
-loc_00B598:
+	bra.w	Hero_AnimAndDraw	| 00B594
+| Hero_HitEnd [I] end of the hit animation, or death (code read 2026-12-22)
+Hero_HitEnd:
 	tst.b	0x79(a6)	| 00B598
-	bpl.w	loc_00ADA0	| 00B59C
+	bpl.w	Hero_AnimAndDraw	| 00B59C
 	clr.b	0xE8(a6)	| 00B5A0
 	tst.w	0x86(a6)	| 00B5A4
-	beq.w	loc_00B168	| 00B5A8
+	beq.w	Hero_Dead	| 00B5A8
 	move.l	#Player_Hero,(a6)	| 00B5AC
-	bra.w	loc_00ADA0	| 00B5B2
-loc_00B5B6:
+	bra.w	Hero_AnimAndDraw	| 00B5B2
+| Hero_HitAir [I] hit in the air (code read 2026-12-22)
+Hero_HitAir:
 	move.w	#0x1C,0x74(a6)	| 00B5B6
 	move.w	#0x96,0xB0(a6)	| 00B5BC
 	clr.l	0x64(a6)	| 00B5C2
-	move.l	#loc_0065BC,0xEA(a6)	| 00B5C6
+	move.l	#Player_OnHit,0xEA(a6)	| 00B5C6
 	move.b	0xE8(a6),d0	| 00B5CE
 	andi.b	#0x42,d0	| 00B5D2
 	beq.b	loc_00B5DE	| 00B5D6
 	move.w	#0x1F,0x74(a6)	| 00B5D8
 loc_00B5DE:
-	move.l	#loc_00B5FE,(a6)	| 00B5DE
+	move.l	#Hero_HitAirFall,(a6)	| 00B5DE
 	move.w	#0xFFFD,0x5C(a6)	| 00B5E4
 	movea.l	0xA8(a6),a4	| 00B5EA
 	move.w	0x50(a6),d0	| 00B5EE
 	cmp.w	0x50(a4),d0	| 00B5F2
-	bls.b	loc_00B5FE	| 00B5F6
+	bls.b	Hero_HitAirFall	| 00B5F6
 	move.w	#0x3,0x5C(a6)	| 00B5F8
-loc_00B5FE:
+| Hero_HitAirFall [I] falls (code read 2026-12-22)
+Hero_HitAirFall:
 	move.l	0x5C(a6),d0	| 00B5FE
 	add.l	0x50(a6),d0	| 00B602
 	jsr	(Obj_ClampXToCamera,pc)	| 00B606
 	move.l	d0,0x50(a6)	| 00B60A
 	jsr	(Obj_ApplyGravity).w	| 00B60E
-	bne.w	loc_00ADA0	| 00B612
+	bne.w	Hero_AnimAndDraw	| 00B612
 	tst.w	0x86(a6)	| 00B616
-	beq.w	loc_00B168	| 00B61A
+	beq.w	Hero_Dead	| 00B61A
 	move.w	#0x20,0x74(a6)	| 00B61E
-	move.l	#loc_00B62E,(a6)	| 00B624
-	bra.w	loc_00ADA0	| 00B62A
-loc_00B62E:
+	move.l	#Hero_GetUp,(a6)	| 00B624
+	bra.w	Hero_AnimAndDraw	| 00B62A
+| Hero_GetUp [I] on the ground, a button gets up faster (code read 2026-12-22)
+Hero_GetUp:
 	move.b	0x7(a4),d0	| 00B62E
 	andi.w	#0xF0,d0	| 00B632
 	beq.b	loc_00B63C	| 00B636
 	jsr	(Anim_SetAction).w	| 00B638
 loc_00B63C:
 	tst.b	0x79(a6)	| 00B63C
-	bpl.w	loc_00ADA0	| 00B640
+	bpl.w	Hero_AnimAndDraw	| 00B640
 	move.w	#0x0,0x74(a6)	| 00B644
 	clr.l	0x64(a6)	| 00B64A
 	clr.b	0xE8(a6)	| 00B64E
 	move.l	#Player_Hero,(a6)	| 00B652
-	bra.w	loc_00ADA0	| 00B658
-sub_00B65C:
+	bra.w	Hero_AnimAndDraw	| 00B658
+| Hero_SetDefaults [I] power level taken over, boxes, form 0, code $02 or $04 (code read 2026-12-22)
+Hero_SetDefaults:
 	tst.b	0xBC(a6)	| 00B65C
 	beq.b	loc_00B66E	| 00B660
 	move.b	0xBC(a6),0xBD(a6)	| 00B662
@@ -691,7 +740,8 @@ loc_00B68C:
 	move.w	d0,0x72(a6)	| 00B68C
 	clr.b	0x21(a6)	| 00B690
 	rts	| 00B694
-loc_00B696:
+| HeroShot_Fly [I] a shot moves, animates, joins the collision list (code read 2026-12-22)
+HeroShot_Fly:
 	move.w	0x5C(a6),d0	| 00B696
 	add.w	d0,0x50(a6)	| 00B69A
 	jsr	(Anim_SetAction).w	| 00B69E
@@ -702,7 +752,8 @@ loc_00B696:
 	move.w	0x54(a6),0xA(a6)	| 00B6B4
 	jsr	(Collide_AddToListC).w	| 00B6BA
 	jmp	(DrawList_Add).w	| 00B6BE
-loc_00B6C2:
+| HeroShot_OnHit [I] sent back when the blade hits it, else gone (code read 2026-12-22)
+HeroShot_OnHit:
 	tst.b	0xE8(a6)	| 00B6C2
 	bpl.b	loc_00B6CC	| 00B6C6
 	jmp	(Task_Kill).w	| 00B6C8
@@ -714,11 +765,12 @@ loc_00B6CC:
 	andi.b	#0xFE,0x79(a6)	| 00B6DE
 loc_00B6E4:
 	move.l	0xEA(a6),(a6)	| 00B6E4
-	move.l	#loc_00B6C2,0xEA(a6)	| 00B6E8
+	move.l	#HeroShot_OnHit,0xEA(a6)	| 00B6E8
 	clr.b	0xE8(a6)	| 00B6F0
 	clr.b	0x7A(a6)	| 00B6F4
-	bra.b	loc_00B696	| 00B6F8
-loc_00B6FA:
+	bra.b	HeroShot_Fly	| 00B6F8
+| HeroShot_Init [I] energy shot: player 1 two turning balls, player 2 one shot each side (code read 2026-12-22)
+HeroShot_Init:
 	move.w	#0x1868,d0	| 00B6FA
 	jsr	(Sound_Queue).w	| 00B6FE
 	movea.l	0x94(a6),a4	| 00B702
@@ -732,25 +784,25 @@ loc_00B6FA:
 	tst.b	0x8D(a4)	| 00B732
 	beq.b	loc_00B76E	| 00B736
 	move.w	#0x1300,d0	| 00B738
-	lea.l	(loc_00B8DC,pc),a0	| 00B73C
+	lea.l	(HeroShot_WaveInit,pc),a0	| 00B73C
 	jsr	(Task_SpawnChild).w	| 00B740
 	move.l	a6,0x94(a1)	| 00B744
 	move.w	#0xFFF8,0x5C(a1)	| 00B748
 	move.b	#0x1,0x22(a1)	| 00B74E
 	move.w	#0x1300,d0	| 00B754
-	lea.l	(loc_00B8DC,pc),a0	| 00B758
+	lea.l	(HeroShot_WaveInit,pc),a0	| 00B758
 	jsr	(Task_SpawnChild).w	| 00B75C
 	move.l	a6,0x94(a1)	| 00B760
 	move.w	#0x8,0x5C(a1)	| 00B764
 	jmp	(Task_Kill).w	| 00B76A
 loc_00B76E:
 	move.w	#0x1300,d0	| 00B76E
-	lea.l	(loc_00B7CE,pc),a0	| 00B772
+	lea.l	(HeroShot_BallInit,pc),a0	| 00B772
 	jsr	(Task_SpawnChild).w	| 00B776
 	move.l	a6,0x94(a1)	| 00B77A
 	move.w	#0x0,0x84(a1)	| 00B77E
 	move.w	#0x1300,d0	| 00B784
-	lea.l	(loc_00B7CE,pc),a0	| 00B788
+	lea.l	(HeroShot_BallInit,pc),a0	| 00B788
 	jsr	(Task_SpawnChild).w	| 00B78C
 	move.l	a6,0x94(a1)	| 00B790
 	move.w	#0x80,0x84(a1)	| 00B794
@@ -760,8 +812,9 @@ loc_00B76E:
 	moveq	#-0x8,d0	| 00B7A4
 loc_00B7A6:
 	move.w	d0,0x5C(a6)	| 00B7A6
-	move.l	#loc_00B7B0,(a6)	| 00B7AA
-loc_00B7B0:
+	move.l	#HeroShot_Lead,(a6)	| 00B7AA
+| HeroShot_Lead [I] invisible centre of player 1's shot (code read 2026-12-22)
+HeroShot_Lead:
 	move.w	0x5C(a6),d0	| 00B7B0
 	add.w	d0,0x50(a6)	| 00B7B4
 	jsr	(Obj_UpdateScreenPos).w	| 00B7B8
@@ -771,7 +824,8 @@ loc_00B7B0:
 loc_00B7C6:
 	move.w	#0xFFFF,0xB8(a6)	| 00B7C6
 	rts	| 00B7CC
-loc_00B7CE:
+| HeroShot_BallInit [I] one turning ball (code read 2026-12-22)
+HeroShot_BallInit:
 	movea.l	0x94(a6),a4	| 00B7CE
 	move.l	#Obj_Draw,0x38(a6)	| 00B7D2
 	move.w	#0x6,0x72(a6)	| 00B7DA
@@ -782,16 +836,18 @@ loc_00B7CE:
 	move.b	0x22(a4),0x22(a6)	| 00B7F8
 	move.b	#0x9,0xE5(a6)	| 00B7FE
 	move.b	#0x9,0xE6(a6)	| 00B804
-	move.l	#loc_00B88C,0xEA(a6)	| 00B80A
+	move.l	#HeroShot_BallOnHit,0xEA(a6)	| 00B80A
 	move.b	#0x10,0xE4(a6)	| 00B812
 	move.l	#0x80000,0x80(a6)	| 00B818
-	move.l	#loc_00B826,(a6)	| 00B820
-loc_00B826:
+	move.l	#HeroShot_BallGrow,(a6)	| 00B820
+| HeroShot_BallGrow [I] the circle grows (code read 2026-12-22)
+HeroShot_BallGrow:
 	addi.l	#0x18000,0x80(a6)	| 00B826
 	cmpi.l	#0x180000,0x80(a6)	| 00B82E
-	bls.b	loc_00B83E	| 00B836
-	move.l	#loc_00B83E,(a6)	| 00B838
-loc_00B83E:
+	bls.b	HeroShot_BallTurn	| 00B836
+	move.l	#HeroShot_BallTurn,(a6)	| 00B838
+| HeroShot_BallTurn [I] turns around the centre (code read 2026-12-22)
+HeroShot_BallTurn:
 	movea.l	0x94(a6),a4	| 00B83E
 	tst.w	0xB8(a4)	| 00B842
 	bmi.b	loc_00B892	| 00B846
@@ -810,7 +866,8 @@ loc_00B83E:
 	move.w	0x54(a6),0xA(a6)	| 00B87E
 	jsr	(Collide_AddToListC).w	| 00B884
 	jmp	(DrawList_Add).w	| 00B888
-loc_00B88C:
+| HeroShot_BallOnHit [I] as HeroShot_OnHit (code read 2026-12-22)
+HeroShot_BallOnHit:
 	tst.b	0xE8(a6)	| 00B88C
 	bpl.b	loc_00B896	| 00B890
 loc_00B892:
@@ -822,18 +879,19 @@ loc_00B896:
 	move.w	0x5C(a4),d0	| 00B8A2
 	neg.w	d0	| 00B8A6
 	move.w	d0,0x5C(a6)	| 00B8A8
-	move.l	#loc_00B6C2,0xEA(a6)	| 00B8AC
+	move.l	#HeroShot_OnHit,0xEA(a6)	| 00B8AC
 	andi.b	#0xFE,0x79(a6)	| 00B8B4
 	clr.b	0xE8(a6)	| 00B8BA
-	move.l	#loc_00B696,(a6)	| 00B8BE
-	bra.w	loc_00B696	| 00B8C4
+	move.l	#HeroShot_Fly,(a6)	| 00B8BE
+	bra.w	HeroShot_Fly	| 00B8C4
 loc_00B8C8:
 	move.l	0xEA(a6),(a6)	| 00B8C8
-	move.l	#loc_00B88C,0xEA(a6)	| 00B8CC
+	move.l	#HeroShot_BallOnHit,0xEA(a6)	| 00B8CC
 	clr.b	0xE8(a6)	| 00B8D4
 	movea.l	(a6),a0	| 00B8D8
 	jmp	(a0)	| 00B8DA
-loc_00B8DC:
+| HeroShot_WaveInit [I] player 2: one shot (code read 2026-12-22)
+HeroShot_WaveInit:
 	move.l	#Obj_Draw,0x38(a6)	| 00B8DC
 	movea.l	0x94(a6),a4	| 00B8E4
 	move.w	#0x6,0x72(a6)	| 00B8E8
@@ -845,11 +903,12 @@ loc_00B8DC:
 	addi.w	#0x18,0x24(a6)	| 00B90A
 	move.b	#0x9,0xE5(a6)	| 00B910
 	move.b	#0x9,0xE6(a6)	| 00B916
-	move.l	#loc_00B6C2,0xEA(a6)	| 00B91C
+	move.l	#HeroShot_OnHit,0xEA(a6)	| 00B91C
 	move.b	#0x10,0xE4(a6)	| 00B924
-	move.l	#loc_00B696,(a6)	| 00B92A
-	bra.w	loc_00B696	| 00B930
-loc_00B934:
+	move.l	#HeroShot_Fly,(a6)	| 00B92A
+	bra.w	HeroShot_Fly	| 00B930
+| HeroBlade1_Init [I] slash effect of power level 1 (code read 2026-12-22)
+HeroBlade1_Init:
 	move.l	#Obj_Draw,0x38(a6)	| 00B934
 	move.w	#0x6,0x72(a6)	| 00B93C
 	move.w	#0x16,0x74(a6)	| 00B942
@@ -860,9 +919,9 @@ loc_00B934:
 	addq.w	#0x1,0x54(a6)	| 00B95E
 	move.b	#0x9,0xE5(a6)	| 00B962
 	move.b	#0x9,0xE6(a6)	| 00B968
-	move.l	#loc_00B9D4,0xEA(a6)	| 00B96E
+	move.l	#HeroBlade_OnHit,0xEA(a6)	| 00B96E
 	move.b	#0x10,0xE4(a6)	| 00B976
-	move.l	#loc_00B99E,(a6)	| 00B97C
+	move.l	#HeroBlade_Run,(a6)	| 00B97C
 	move.w	#0x3,0x5C(a6)	| 00B982
 	moveq	#0x20,d0	| 00B988
 	move.b	0x22(a4),0x22(a6)	| 00B98A
@@ -871,7 +930,8 @@ loc_00B934:
 	moveq	#-0x20,d0	| 00B998
 loc_00B99A:
 	add.w	d0,0x50(a6)	| 00B99A
-loc_00B99E:
+| HeroBlade_Run [I] moves for one animation (code read 2026-12-22)
+HeroBlade_Run:
 	move.w	0x5C(a6),d0	| 00B99E
 	add.w	d0,0x50(a6)	| 00B9A2
 	tst.b	0x79(a6)	| 00B9A6
@@ -886,13 +946,15 @@ loc_00B9B0:
 	move.w	0x54(a6),0xA(a6)	| 00B9C6
 	jsr	(Collide_AddToListC).w	| 00B9CC
 	jmp	(DrawList_Add).w	| 00B9D0
-loc_00B9D4:
+| HeroBlade_OnHit [I] goes on after a hit (code read 2026-12-22)
+HeroBlade_OnHit:
 	move.l	0xEA(a6),(a6)	| 00B9D4
-	move.l	#loc_00B9D4,0xEA(a6)	| 00B9D8
+	move.l	#HeroBlade_OnHit,0xEA(a6)	| 00B9D8
 	clr.b	0xE8(a6)	| 00B9E0
 	movea.l	(a6),a0	| 00B9E4
 	jmp	(a0)	| 00B9E6
-loc_00B9E8:
+| HeroBlade2_Init [I] slash effect of power level 2 (code read 2026-12-22)
+HeroBlade2_Init:
 	move.l	#Obj_Draw,0x38(a6)	| 00B9E8
 	move.w	#0x6,0x72(a6)	| 00B9F0
 	move.w	#0x17,0x74(a6)	| 00B9F6
@@ -903,20 +965,21 @@ loc_00B9E8:
 	move.l	0x24(a4),0x24(a6)	| 00BA10
 	move.b	#0x9,0xE5(a6)	| 00BA16
 	move.b	#0x9,0xE6(a6)	| 00BA1C
-	move.l	#loc_00B9D4,0xEA(a6)	| 00BA22
+	move.l	#HeroBlade_OnHit,0xEA(a6)	| 00BA22
 	move.b	#0x10,0xE4(a6)	| 00BA2A
-	move.l	#loc_00B99E,(a6)	| 00BA30
+	move.l	#HeroBlade_Run,(a6)	| 00BA30
 	moveq	#0x20,d0	| 00BA36
 	move.b	0x22(a4),0x22(a6)	| 00BA38
 	beq.b	loc_00BA42	| 00BA3E
 	moveq	#-0x20,d0	| 00BA40
 loc_00BA42:
 	add.w	d0,0x50(a6)	| 00BA42
-	bra.w	loc_00B99E	| 00BA46
-loc_00BA4A:
-	bsr.w	sub_00BD7E	| 00BA4A
+	bra.w	HeroBlade_Run	| 00BA46
+| Rider_Ride [I] on horseback (player mode 1): default state (code read 2026-12-22)
+Rider_Ride:
+	bsr.w	Rider_SetDefaults	| 00BA4A
 	tst.w	0x86(a6)	| 00BA4E
-	beq.w	loc_00BCFA	| 00BA52
+	beq.w	Rider_Fall	| 00BA52
 	movea.l	0xA0(a6),a0	| 00BA56
 	clr.w	0xB8(a0)	| 00BA5A
 	clr.w	0x20(a6)	| 00BA5E
@@ -928,8 +991,9 @@ loc_00BA4A:
 	clr.b	0xF1(a6)	| 00BA7A
 	move.b	#0x8,0xE5(a6)	| 00BA7E
 	move.b	#0x8,0xE6(a6)	| 00BA84
-	move.l	#loc_00BA90,(a6)	| 00BA8A
-loc_00BA90:
+	move.l	#Rider_Control,(a6)	| 00BA8A
+| Rider_Control [I] moves left and right; A and B slash to either side, A+B guards (code read 2026-12-22)
+Rider_Control:
 	clr.b	0x22(a6)	| 00BA90
 	move.b	(a4),d6	| 00BA94
 	move.w	d6,d0	| 00BA96
@@ -939,12 +1003,12 @@ loc_00BA90:
 	move.b	0x3(a4),d2	| 00BAA4
 	andi.b	#0x30,d2	| 00BAA8
 	cmpi.b	#0x30,d2	| 00BAAC
-	beq.w	loc_00BAFE	| 00BAB0
+	beq.w	Rider_Guard	| 00BAB0
 	move.b	0x1(a4),d2	| 00BAB4
 	lsr.w	#0x4,d2	| 00BAB8
 	move.w	d2,ccr	| 00BABA
-	bcs.w	loc_00BB68	| 00BABC
-	bvs.w	loc_00BB9A	| 00BAC0
+	bcs.w	Rider_SlashA	| 00BABC
+	bvs.w	Rider_SlashB	| 00BAC0
 	move.w	#0x0,0x74(a6)	| 00BAC4
 	add.l	0x50(a6),d0	| 00BACA
 	jsr	(Obj_ClampXToCamera,pc)	| 00BACE
@@ -958,40 +1022,45 @@ loc_00BAD6:
 	jsr	(Obj_UpdateScreenPos).w	| 00BAEE
 	move.w	0x54(a6),0xA(a6)	| 00BAF2
 	jmp	(DrawList_Add).l	| 00BAF8
-loc_00BAFE:
+| Rider_Guard [I] A+B (code read 2026-12-22)
+Rider_Guard:
 	move.w	#0x5,0x74(a6)	| 00BAFE
 	move.b	#0x4,0xF0(a6)	| 00BB04
-	move.l	#loc_00BB10,(a6)	| 00BB0A
-loc_00BB10:
+	move.l	#Rider_GuardHold,(a6)	| 00BB0A
+| Rider_GuardHold [I] while A+B are held (code read 2026-12-22)
+Rider_GuardHold:
 	move.b	(a4),d0	| 00BB10
 	jsr	(Table_ByteOfNibble).w	| 00BB12
 	move.l	d0,0x5C(a6)	| 00BB16
 	add.l	0x50(a6),d0	| 00BB1A
 	jsr	(Obj_ClampXToCamera,pc)	| 00BB1E
 	tst.b	0x79(a6)	| 00BB22
-	bmi.b	loc_00BB44	| 00BB26
+	bmi.b	Rider_GuardEnd	| 00BB26
 	move.l	d0,0x50(a6)	| 00BB28
 	move.b	(a4),d0	| 00BB2C
 	andi.w	#0x30,d0	| 00BB2E
 	cmpi.b	#0x30,d0	| 00BB32
 	beq.w	loc_00BAD6	| 00BB36
-	move.l	#loc_00BA4A,(a6)	| 00BB3A
+	move.l	#Rider_Ride,(a6)	| 00BB3A
 	bra.w	loc_00BAD6	| 00BB40
-loc_00BB44:
+| Rider_GuardEnd [I] short delay (code read 2026-12-22)
+Rider_GuardEnd:
 	move.b	#0x8,0x7A(a6)	| 00BB44
 	andi.b	#0x7F,0x79(a6)	| 00BB4A
-	move.l	#loc_00BB56,(a6)	| 00BB50
-loc_00BB56:
+	move.l	#Rider_GuardEndWait,(a6)	| 00BB50
+| Rider_GuardEndWait [I] then back to the ride (code read 2026-12-22)
+Rider_GuardEndWait:
 	tst.b	0x7A(a6)	| 00BB56
 	bne.w	loc_00BAD6	| 00BB5A
-	move.l	#loc_00BA4A,(a6)	| 00BB5E
+	move.l	#Rider_Ride,(a6)	| 00BB5E
 	bra.w	loc_00BAD6	| 00BB64
-loc_00BB68:
+| Rider_SlashA [I] button A (code read 2026-12-22)
+Rider_SlashA:
 	move.b	#0x1,0xF1(a6)	| 00BB68
 	move.b	#0x0,0xF0(a6)	| 00BB6E
 	move.w	#0x11,d0	| 00BB74
 	jsr	(Sound_PlayPanned).w	| 00BB78
-	lea.l	(dat_00BB96,pc),a0	| 00BB7C
+	lea.l	(RiderSlashA_Anims,pc),a0	| 00BB7C
 	move.b	0xE4(a6),d0	| 00BB80
 	andi.w	#0xF,d0	| 00BB84
 	move.w	d0,d1	| 00BB88
@@ -1000,14 +1069,16 @@ loc_00BB68:
 	or.w	d1,d0	| 00BB8E
 	move.b	d0,0xE4(a6)	| 00BB90
 	bra.b	loc_00BBCC	| 00BB94
-dat_00BB96:
+| RiderSlashA_Anims [I] sub-actions (code read 2026-12-22)
+RiderSlashA_Anims:
 	dc.b	0x00,0x01,0x00,0x02
-loc_00BB9A:
+| Rider_SlashB [I] button B (code read 2026-12-22)
+Rider_SlashB:
 	move.b	#0x2,0xF1(a6)	| 00BB9A
 	move.b	#0x0,0xF0(a6)	| 00BBA0
 	move.w	#0x11,d0	| 00BBA6
 	jsr	(Sound_PlayPanned).w	| 00BBAA
-	lea.l	(dat_00BBC8,pc),a0	| 00BBAE
+	lea.l	(RiderSlashB_Anims,pc),a0	| 00BBAE
 	move.b	0xE4(a6),d0	| 00BBB2
 	andi.w	#0xF,d0	| 00BBB6
 	move.w	d0,d1	| 00BBBA
@@ -1016,7 +1087,8 @@ loc_00BB9A:
 	or.w	d1,d0	| 00BBC0
 	move.b	d0,0xE4(a6)	| 00BBC2
 	bra.b	loc_00BBCC	| 00BBC6
-dat_00BBC8:
+| RiderSlashB_Anims [I] sub-actions (code read 2026-12-22)
+RiderSlashB_Anims:
 	dc.b	0x00,0x03,0x00,0x03
 loc_00BBCC:
 	moveq	#0x0,d0	| 00BBCC
@@ -1026,9 +1098,10 @@ loc_00BBCC:
 	move.w	(a0,d0.w),0x74(a6)	| 00BBD8
 	addq.b	#0x1,0xB8(a6)	| 00BBDE
 	andi.b	#0x1,0xB8(a6)	| 00BBE2
-	move.l	#loc_00BBF2,(a6)	| 00BBE8
+	move.l	#Rider_Slash,(a6)	| 00BBE8
 	bra.w	loc_00BAD6	| 00BBEE
-loc_00BBF2:
+| Rider_Slash [I] slash under way; reaches one lane to the side (code read 2026-12-22)
+Rider_Slash:
 	move.b	0xE4(a6),d0	| 00BBF2
 	andi.w	#0xF,d0	| 00BBF6
 	move.w	d0,d1	| 00BBFA
@@ -1042,7 +1115,7 @@ loc_00BC08:
 	move.b	d0,0xE4(a6)	| 00BC0C
 	tst.b	0x79(a6)	| 00BC10
 	bpl.b	loc_00BC20	| 00BC14
-	move.l	#loc_00BA4A,(a6)	| 00BC16
+	move.l	#Rider_Ride,(a6)	| 00BC16
 	bra.w	loc_00BAD6	| 00BC1C
 loc_00BC20:
 	move.b	(a4),d0	| 00BC20
@@ -1052,7 +1125,8 @@ loc_00BC20:
 	jsr	(Obj_ClampXToCamera,pc)	| 00BC2E
 	move.l	d0,0x50(a6)	| 00BC32
 	bra.w	loc_00BAD6	| 00BC36
-loc_00BC3A:
+| Rider_OnHit [I] hit routine on horseback (code read 2026-12-22)
+Rider_OnHit:
 	move.b	0xE8(a6),d7	| 00BC3A
 	btst.b	#0x5,d7	| 00BC3E
 	bne.w	loc_00BCA2	| 00BC42
@@ -1072,45 +1146,49 @@ loc_00BC3A:
 	move.w	#0x7,d1	| 00BC76
 loc_00BC7A:
 	move.w	d1,0x74(a6)	| 00BC7A
-	move.l	#loc_00BCD8,(a6)	| 00BC7E
-	bra.w	loc_00ADA0	| 00BC84
+	move.l	#Rider_HitEnd,(a6)	| 00BC7E
+	bra.w	Hero_AnimAndDraw	| 00BC84
 loc_00BC88:
 	move.b	#0xA,0x7A(a6)	| 00BC88
 	clr.b	0xE8(a6)	| 00BC8E
 	move.l	0xEA(a6),(a6)	| 00BC92
-	move.l	#loc_0065BC,0xEA(a6)	| 00BC96
+	move.l	#Player_OnHit,0xEA(a6)	| 00BC96
 	movea.l	(a6),a0	| 00BC9E
 	jmp	(a0)	| 00BCA0
 loc_00BCA2:
-	move.l	#loc_00BCB6,(a6)	| 00BCA2
+	move.l	#Rider_PushedBack,(a6)	| 00BCA2
 	clr.b	0x71(a6)	| 00BCA8
 	jsr	(Anim_SetAction).w	| 00BCAC
 	move.b	#0xA,0x7A(a6)	| 00BCB0
-loc_00BCB6:
+| Rider_PushedBack [I] guard took a hit (code read 2026-12-22)
+Rider_PushedBack:
 	tst.b	0x7A(a6)	| 00BCB6
 	bne.w	loc_00BAD6	| 00BCBA
 	clr.b	0xE8(a6)	| 00BCBE
 	move.b	#0x80,0x79(a6)	| 00BCC2
 	move.l	0xEA(a6),(a6)	| 00BCC8
-	move.l	#loc_0065BC,0xEA(a6)	| 00BCCC
+	move.l	#Player_OnHit,0xEA(a6)	| 00BCCC
 	bra.w	loc_00BAD6	| 00BCD4
-loc_00BCD8:
+| Rider_HitEnd [I] end of the hit, or falls (code read 2026-12-22)
+Rider_HitEnd:
 	tst.b	0x79(a6)	| 00BCD8
-	bpl.w	loc_00ADA0	| 00BCDC
-	move.l	#loc_0065BC,0xEA(a6)	| 00BCE0
+	bpl.w	Hero_AnimAndDraw	| 00BCDC
+	move.l	#Player_OnHit,0xEA(a6)	| 00BCE0
 	tst.w	0x86(a6)	| 00BCE8
-	beq.w	loc_00BCFA	| 00BCEC
-	move.l	#loc_00BA4A,(a6)	| 00BCF0
+	beq.w	Rider_Fall	| 00BCEC
+	move.l	#Rider_Ride,(a6)	| 00BCF0
 	bra.w	loc_00BAD6	| 00BCF6
-loc_00BCFA:
+| Rider_Fall [I] no energy left: falls behind (code read 2026-12-22)
+Rider_Fall:
 	move.w	#0x8,0x74(a6)	| 00BCFA
-	move.l	#loc_00BD24,(a6)	| 00BD00
+	move.l	#Rider_FallBehind,(a6)	| 00BD00
 	clr.b	0x20(a6)	| 00BD06
 	move.w	#0x2,0xB0(a6)	| 00BD0A
 	move.l	#0x4,0x5C(a6)	| 00BD10
 	move.l	#0x3000,0x60(a6)	| 00BD18
 	bra.w	loc_00BAD6	| 00BD20
-loc_00BD24:
+| Rider_FallBehind [I] leaves on the left, then Player_LoseLife (code read 2026-12-22)
+Rider_FallBehind:
 	clr.b	0x20(a6)	| 00BD24
 	move.w	#0x2,0xB0(a6)	| 00BD28
 	move.l	0x5C(a6),d0	| 00BD2E
@@ -1121,19 +1199,22 @@ loc_00BD24:
 	bgt.w	loc_00BAD6	| 00BD44
 	move.b	0x8D(a6),d1	| 00BD48
 	jsr	(Player_Spawn).w	| 00BD4C
-	bra.w	loc_00701C	| 00BD50
-loc_00BD54:
+	bra.w	Player_LoseLife	| 00BD50
+| Rider_Enter [I] rides in for 60 frames (code read 2026-12-22)
+Rider_Enter:
 	move.w	#0x3C,0xB4(a6)	| 00BD54
 	clr.b	0x22(a6)	| 00BD5A
-	bsr.w	sub_00BD7E	| 00BD5E
-	move.l	#loc_00BD68,(a6)	| 00BD62
-loc_00BD68:
+	bsr.w	Rider_SetDefaults	| 00BD5E
+	move.l	#Rider_EnterMove,(a6)	| 00BD62
+| Rider_EnterMove [I] 4 pixels per frame (code read 2026-12-22)
+Rider_EnterMove:
 	addq.w	#0x4,0x50(a6)	| 00BD68
 	subq.w	#0x1,0xB4(a6)	| 00BD6C
 	bne.w	loc_00BAD6	| 00BD70
-	move.l	#loc_00BA4A,(a6)	| 00BD74
+	move.l	#Rider_Ride,(a6)	| 00BD74
 	bra.w	loc_00BAD6	| 00BD7A
-sub_00BD7E:
+| Rider_SetDefaults [I] code $1F (Claude) or $26 (Jack), lane and depth (code read 2026-12-22)
+Rider_SetDefaults:
 	move.w	#0x1F,0x72(a6)	| 00BD7E
 	move.w	#0xD0,0x54(a6)	| 00BD84
 	move.b	#0x3,0xE4(a6)	| 00BD8A
@@ -1162,19 +1243,20 @@ loc_00BDCE:
 	move.b	#0xFF,0xF0(a6)	| 00BDE6
 	clr.b	0xF1(a6)	| 00BDEC
 	tst.w	0x86(a6)	| 00BDF0
-	beq.w	loc_00C482	| 00BDF4
+	beq.w	Mike_Dead	| 00BDF4
 	btst.b	#0x0,0xFB(a6)	| 00BDF8
 	bne.w	loc_00BE88	| 00BDFE
-	move.l	#loc_00BE08,(a6)	| 00BE02
-loc_00BE08:
-	bsr.w	sub_00C800	| 00BE08
+	move.l	#Mike_Walk,(a6)	| 00BE02
+| Mike_Walk [I] stands and walks, reads the buttons (code read 2026-12-22)
+Mike_Walk:
+	bsr.w	Mike_TakePowerUp	| 00BE08
 	tst.b	0xF3(a6)	| 00BE0C
 	bne.b	loc_00BE22	| 00BE10
 	move.w	#0x0,0x74(a6)	| 00BE12
-	move.l	#loc_00658C,(a6)	| 00BE18
-	bra.w	loc_00BF40	| 00BE1E
+	move.l	#Player_ForceForm0,(a6)	| 00BE18
+	bra.w	Mike_AnimAndDraw	| 00BE1E
 loc_00BE22:
-	jsr	(sub_0066A0).l	| 00BE22
+	jsr	(Player_FaceTarget).l	| 00BE22
 	move.b	d0,0x23(a6)	| 00BE28
 	move.b	(a4),d6	| 00BE2C
 	move.w	d6,d0	| 00BE2E
@@ -1187,28 +1269,28 @@ loc_00BE22:
 	beq.b	loc_00BE66	| 00BE48
 	andi.b	#0x30,d2	| 00BE4A
 	cmpi.b	#0x30,d2	| 00BE4E
-	beq.w	loc_00BF68	| 00BE52
+	beq.w	Mike_Guard	| 00BE52
 	move.b	0x3(a4),d2	| 00BE56
 	andi.b	#0x60,d2	| 00BE5A
 	cmpi.b	#0x60,d2	| 00BE5E
-	beq.w	loc_00C3F2	| 00BE62
+	beq.w	Mike_DashMove	| 00BE62
 loc_00BE66:
 	move.b	0x1(a4),d2	| 00BE66
 	lsr.w	#0x4,d2	| 00BE6A
 	move.w	d2,ccr	| 00BE6C
-	bcs.w	loc_00BF9E	| 00BE6E
-	bvs.w	loc_00BFD8	| 00BE72
+	bcs.w	Mike_AttackA	| 00BE6E
+	bvs.w	Mike_AttackB	| 00BE72
 	bne.b	loc_00BE82	| 00BE76
 	asr.l	#0x1,d0	| 00BE78
 	move.l	d0,0x5C(a6)	| 00BE7A
-	bra.w	loc_00C182	| 00BE7E
+	bra.w	Mike_Jump	| 00BE7E
 loc_00BE82:
 	move.b	0x7(a4),d2	| 00BE82
 	bpl.b	loc_00BE98	| 00BE86
 loc_00BE88:
 	move.w	#0x0,0x74(a6)	| 00BE88
-	move.l	#loc_00640C,(a6)	| 00BE8E
-	bra.w	loc_00BF40	| 00BE94
+	move.l	#FormMenu_Open,(a6)	| 00BE8E
+	bra.w	Mike_AnimAndDraw	| 00BE94
 loc_00BE98:
 	move.w	#0x15,d2	| 00BE98
 	cmpi.w	#0x1,0x74(a6)	| 00BE9C
@@ -1238,13 +1320,13 @@ loc_00BEC6:
 loc_00BEE8:
 	move.w	#0x16,0x74(a6)	| 00BEE8
 	cmpi.b	#0xA,0xBE(a6)	| 00BEEE
-	bls.b	loc_00BF40	| 00BEF4
+	bls.b	Mike_AnimAndDraw	| 00BEF4
 	move.w	#0x17,0x74(a6)	| 00BEF6
-	bra.b	loc_00BF40	| 00BEFC
+	bra.b	Mike_AnimAndDraw	| 00BEFC
 loc_00BEFE:
 	cmpi.b	#0xA,0xBE(a6)	| 00BEFE
 	bls.b	loc_00BF0A	| 00BF04
-	bra.w	loc_00C4E0	| 00BF06
+	bra.w	Mike_ChargeShot	| 00BF06
 loc_00BF0A:
 	move.l	d0,d2	| 00BF0A
 	or.l	d1,d2	| 00BF0C
@@ -1263,7 +1345,8 @@ loc_00BF2C:
 	jsr	(Obj_ClampXToCamera,pc)	| 00BF34
 	move.l	d0,0x50(a6)	| 00BF38
 	move.l	d1,0x54(a6)	| 00BF3C
-loc_00BF40:
+| Mike_AnimAndDraw [I] common end of the states (code read 2026-12-22)
+Mike_AnimAndDraw:
 	jsr	(Anim_SetAction).w	| 00BF40
 loc_00BF44:
 	jsr	(Obj_SetShrink).w	| 00BF44
@@ -1273,47 +1356,52 @@ loc_00BF44:
 	jsr	(Obj_UpdateScreenPos).w	| 00BF58
 	move.w	0x54(a6),0xA(a6)	| 00BF5C
 	jmp	(DrawList_Add).l	| 00BF62
-loc_00BF68:
+| Mike_Guard [I] A+B: sub-action $1E (code read 2026-12-22)
+Mike_Guard:
 	move.w	#0x1E,0x74(a6)	| 00BF68
 	move.b	#0x4,0xF0(a6)	| 00BF6E
-	move.l	#loc_00BF7A,(a6)	| 00BF74
-loc_00BF7A:
+	move.l	#Mike_GuardHold,(a6)	| 00BF74
+| Mike_GuardHold [I] while A+B are held (code read 2026-12-22)
+Mike_GuardHold:
 	tst.b	0x79(a6)	| 00BF7A
 	bmi.b	loc_00BF94	| 00BF7E
 	jsr	(Obj_FaceFromSign).l	| 00BF80
 	move.b	(a4),d2	| 00BF86
 	andi.b	#0x30,d2	| 00BF88
 	cmpi.b	#0x30,d2	| 00BF8C
-	beq.w	loc_00BF40	| 00BF90
+	beq.w	Mike_AnimAndDraw	| 00BF90
 loc_00BF94:
 	move.l	#Player_MikeWalsh,(a6)	| 00BF94
-	bra.w	loc_00BF40	| 00BF9A
-loc_00BF9E:
+	bra.w	Mike_AnimAndDraw	| 00BF9A
+| Mike_AttackA [I] button A; power level 1, 2 or 3 changes the move (code read 2026-12-22)
+Mike_AttackA:
 	cmpi.b	#0x3,0xBD(a6)	| 00BF9E
-	beq.w	loc_00C5A4	| 00BFA4
+	beq.w	Mike_SuperAttack	| 00BFA4
 	cmpi.b	#0x2,0xBD(a6)	| 00BFA8
-	beq.w	loc_00C518	| 00BFAE
+	beq.w	Mike_Power2Attack	| 00BFAE
 	tst.b	0xBD(a6)	| 00BFB2
-	bne.w	loc_00C12C	| 00BFB6
+	bne.w	Mike_Shot	| 00BFB6
 	move.b	#0x1,0xF1(a6)	| 00BFBA
 	move.b	#0x0,0xF0(a6)	| 00BFC0
-	lea.l	(dat_00BFCC,pc),a0	| 00BFC6
+	lea.l	(MikeAttackA_Anims,pc),a0	| 00BFC6
 	bra.b	loc_00C012	| 00BFCA
-dat_00BFCC:
+| MikeAttackA_Anims [I] sub-actions by stage and side (code read 2026-12-22)
+MikeAttackA_Anims:
 	dc.b	0x00,0x18,0x00,0x19,0x00,0x18,0x00,0x18,0x00,0x03,0x00,0x03
-loc_00BFD8:
+| Mike_AttackB [I] button B (code read 2026-12-22)
+Mike_AttackB:
 	cmpi.b	#0x3,0xBD(a6)	| 00BFD8
-	beq.w	loc_00C5A4	| 00BFDE
+	beq.w	Mike_SuperAttack	| 00BFDE
 	cmpi.b	#0x2,0xBD(a6)	| 00BFE2
-	beq.w	loc_00C518	| 00BFE8
+	beq.w	Mike_Power2Attack	| 00BFE8
 	tst.b	0xBD(a6)	| 00BFEC
-	bne.w	loc_00C12C	| 00BFF0
+	bne.w	Mike_Shot	| 00BFF0
 	move.b	#0x2,0xF1(a6)	| 00BFF4
 	move.b	#0x0,0xF0(a6)	| 00BFFA
-loc_00C000:
-	lea.l	(dat_00C006,pc),a0	| 00C000
+	lea.l	(MikeAttackB_Anims,pc),a0	| 00C000
 	bra.b	loc_00C012	| 00C004
-dat_00C006:
+| MikeAttackB_Anims [I] sub-actions by stage and side (code read 2026-12-22)
+MikeAttackB_Anims:
 	dc.b	0x00,0x04,0x00,0x2B,0x00,0x04,0x00,0x2B,0x00,0x04,0x00,0x2B
 loc_00C012:
 	move.l	a0,0xA4(a6)	| 00C012
@@ -1329,9 +1417,10 @@ loc_00C01A:
 	move.w	(a0,d0.w),0x74(a6)	| 00C030
 	addq.b	#0x1,0xB8(a6)	| 00C036
 	andi.b	#0x1,0xB8(a6)	| 00C03A
-	move.l	#loc_00C04A,(a6)	| 00C040
-	bra.w	loc_00BF40	| 00C046
-loc_00C04A:
+	move.l	#Mike_Attack,(a6)	| 00C040
+	bra.w	Mike_AnimAndDraw	| 00C046
+| Mike_Attack [I] attack under way, finishing stage on a hit, chain (code read 2026-12-22)
+Mike_Attack:
 	move.b	0x7(a4),d2	| 00C04A
 	andi.w	#0xF0,d2	| 00C04E
 	beq.b	loc_00C058	| 00C052
@@ -1345,21 +1434,21 @@ loc_00C058:
 	move.b	0x3(a4),d2	| 00C06A
 	lsr.w	#0x4,d2	| 00C06E
 	move.w	d2,ccr	| 00C070
-	bcs.w	loc_00BF9E	| 00C072
-	bvs.w	loc_00BFD8	| 00C076
+	bcs.w	Mike_AttackA	| 00C072
+	bvs.w	Mike_AttackB	| 00C076
 	move.l	#Player_MikeWalsh,(a6)	| 00C07A
-	bra.w	loc_00BF40	| 00C080
+	bra.w	Mike_AnimAndDraw	| 00C080
 loc_00C084:
 	tst.b	0x7A(a6)	| 00C084
-	beq.w	loc_00BF40	| 00C088
+	beq.w	Mike_AnimAndDraw	| 00C088
 	clr.b	0x7A(a6)	| 00C08C
 	movea.l	0xA8(a6),a0	| 00C090
 	cmpi.b	#0x2,0xF1(a6)	| 00C094
-	beq.w	loc_00BF40	| 00C09A
+	beq.w	Mike_AnimAndDraw	| 00C09A
 	cmpi.w	#0x1,0x86(a0)	| 00C09E
 	ble.b	loc_00C0C0	| 00C0A4
 	cmpi.w	#0x4,0x86(a0)	| 00C0A6
-	ble.w	loc_00BF40	| 00C0AC
+	ble.w	Mike_AnimAndDraw	| 00C0AC
 	move.b	#0x80,0x7B(a6)	| 00C0B0
 	move.b	#0x1,0xBF(a6)	| 00C0B6
 	bra.w	loc_00C01A	| 00C0BC
@@ -1367,52 +1456,59 @@ loc_00C0C0:
 	move.b	#0x2,0xBF(a6)	| 00C0C0
 	move.b	#0x80,0x7B(a6)	| 00C0C6
 	bra.w	loc_00C01A	| 00C0CC
-loc_00C0D0:
+| Mike_AirShot [I] power level 1, in the air (code read 2026-12-22)
+Mike_AirShot:
 	move.b	#0x6,0xF0(a6)	| 00C0D0
 	move.b	#0x1,0xF1(a6)	| 00C0D6
 	move.w	#0x29,0x74(a6)	| 00C0DC
 	clr.b	0x71(a6)	| 00C0E2
-	move.l	#loc_00C0F0,(a6)	| 00C0E6
+	move.l	#Mike_AirShotFire,(a6)	| 00C0E6
 	bra.w	loc_00C2FC	| 00C0EC
-loc_00C0F0:
+| Mike_AirShotFire [I] spawns MikeShot_Init on the marked frame (code read 2026-12-22)
+Mike_AirShotFire:
 	move.b	0x79(a6),d0	| 00C0F0
 	move.w	d0,ccr	| 00C0F4
 	bpl.w	loc_00C2FC	| 00C0F6
 	clr.b	0x79(a6)	| 00C0FA
 	move.w	#0x1300,d0	| 00C0FE
-	lea.l	(loc_00C818,pc),a0	| 00C102
+	lea.l	(MikeShot_Init,pc),a0	| 00C102
 	jsr	(Task_SpawnChild).w	| 00C106
 	move.l	a6,0x94(a1)	| 00C10A
-	move.l	#loc_00C114,(a6)	| 00C10E
-loc_00C114:
+	move.l	#Mike_AirShotEnd,(a6)	| 00C10E
+| Mike_AirShotEnd [I] then falls (code read 2026-12-22)
+Mike_AirShotEnd:
 	tst.b	0x79(a6)	| 00C114
 	bpl.w	loc_00C2FC	| 00C118
-	move.l	#loc_00C244,(a6)	| 00C11C
+	move.l	#Mike_JumpAir,(a6)	| 00C11C
 	move.w	#0x8,0x74(a6)	| 00C122
 	bra.w	loc_00C2FC	| 00C128
-loc_00C12C:
+| Mike_Shot [I] power level 1 on the ground (code read 2026-12-22)
+Mike_Shot:
 	move.b	#0x6,0xF0(a6)	| 00C12C
 	move.b	#0x1,0xF1(a6)	| 00C132
 	move.w	#0x2,0x74(a6)	| 00C138
 	clr.b	0x71(a6)	| 00C13E
-	move.l	#loc_00C14C,(a6)	| 00C142
-	bra.w	loc_00BF40	| 00C148
-loc_00C14C:
+	move.l	#Mike_ShotFire,(a6)	| 00C142
+	bra.w	Mike_AnimAndDraw	| 00C148
+| Mike_ShotFire [I] spawns MikeShot_Init on the marked frame (code read 2026-12-22)
+Mike_ShotFire:
 	move.b	0x79(a6),d0	| 00C14C
 	move.w	d0,ccr	| 00C150
-	bpl.w	loc_00BF40	| 00C152
+	bpl.w	Mike_AnimAndDraw	| 00C152
 	clr.b	0x79(a6)	| 00C156
 	move.w	#0x1300,d0	| 00C15A
-	lea.l	(loc_00C818,pc),a0	| 00C15E
+	lea.l	(MikeShot_Init,pc),a0	| 00C15E
 	jsr	(Task_SpawnChild).w	| 00C162
 	move.l	a6,0x94(a1)	| 00C166
-	move.l	#loc_00C170,(a6)	| 00C16A
-loc_00C170:
+	move.l	#Mike_ShotEnd,(a6)	| 00C16A
+| Mike_ShotEnd [I] end of the animation (code read 2026-12-22)
+Mike_ShotEnd:
 	tst.b	0x79(a6)	| 00C170
-	bpl.w	loc_00BF40	| 00C174
+	bpl.w	Mike_AnimAndDraw	| 00C174
 	move.l	#Player_MikeWalsh,(a6)	| 00C178
-	bra.w	loc_00BF40	| 00C17E
-loc_00C182:
+	bra.w	Mike_AnimAndDraw	| 00C17E
+| Mike_Jump [I] button C (code read 2026-12-22)
+Mike_Jump:
 	eori.w	#0x1,0xB6(a6)	| 00C182
 	andi.w	#0x1,0xB6(a6)	| 00C188
 	beq.b	loc_00C198	| 00C18E
@@ -1421,22 +1517,23 @@ loc_00C182:
 loc_00C198:
 	move.w	#0x7,0x74(a6)	| 00C198
 	move.b	#0x5,0xF0(a6)	| 00C19E
-	move.l	#loc_00C1B8,(a6)	| 00C1A4
+	move.l	#Mike_JumpCrouch,(a6)	| 00C1A4
 	move.w	#0x30,0x80(a6)	| 00C1AA
 	clr.b	0x79(a6)	| 00C1B0
-	bra.w	loc_00BF40	| 00C1B4
-loc_00C1B8:
+	bra.w	Mike_AnimAndDraw	| 00C1B4
+| Mike_JumpCrouch [I] before the jump (code read 2026-12-22)
+Mike_JumpCrouch:
 	tst.b	0x79(a6)	| 00C1B8
 	bpl.b	loc_00C1F2	| 00C1BC
 	move.w	#0x8,0x74(a6)	| 00C1BE
 	move.l	#0x50000,0x64(a6)	| 00C1C4
 	move.l	#0x3800,0x6A(a6)	| 00C1CC
 	move.w	#0xA,0xBA(a6)	| 00C1D4
-	move.l	#loc_00C20C,(a6)	| 00C1DA
+	move.l	#Mike_JumpRise,(a6)	| 00C1DA
 	tst.w	0x5C(a6)	| 00C1E0
-	beq.w	loc_00BF40	| 00C1E4
+	beq.w	Mike_AnimAndDraw	| 00C1E4
 	move.w	#0x6,0x74(a6)	| 00C1E8
-	bra.w	loc_00BF40	| 00C1EE
+	bra.w	Mike_AnimAndDraw	| 00C1EE
 loc_00C1F2:
 	move.b	(a4),d0	| 00C1F2
 	jsr	(Table_ByteOfNibble).w	| 00C1F4
@@ -1446,8 +1543,9 @@ loc_00C1F2:
 	clr.l	0x60(a6)	| 00C200
 	jsr	(Obj_FaceFromSign,pc)	| 00C204
 loc_00C208:
-	bra.w	loc_00BF40	| 00C208
-loc_00C20C:
+	bra.w	Mike_AnimAndDraw	| 00C208
+| Mike_JumpRise [I] C held: jumps higher (code read 2026-12-22)
+Mike_JumpRise:
 	btst.b	#0x6,0x2(a4)	| 00C20C
 	bne.b	loc_00C22C	| 00C212
 	btst.b	#0x6,(a4)	| 00C214
@@ -1458,41 +1556,45 @@ loc_00C20C:
 	bne.b	loc_00C22C	| 00C224
 	move.w	#0x1D,0x74(a6)	| 00C226
 loc_00C22C:
-	move.l	#loc_00C244,(a6)	| 00C22C
-	bra.b	loc_00C244	| 00C232
+	move.l	#Mike_JumpAir,(a6)	| 00C22C
+	bra.b	Mike_JumpAir	| 00C232
 loc_00C234:
 	move.b	(a4),d0	| 00C234
 	andi.b	#0x40,d0	| 00C236
-	beq.b	loc_00C244	| 00C23A
+	beq.b	Mike_JumpAir	| 00C23A
 	move.l	#0x60000,0x64(a6)	| 00C23C
-loc_00C244:
+| Mike_JumpAir [I] in the air, A or B attacks (code read 2026-12-22)
+Mike_JumpAir:
 	move.b	0x1(a4),d0	| 00C244
 	andi.b	#0x30,d0	| 00C248
 	beq.w	loc_00C2FC	| 00C24C
 	cmpi.b	#0x1,0xBD(a6)	| 00C250
 	bne.w	loc_00C264	| 00C256
-	move.l	#loc_00C0D0,(a6)	| 00C25A
-	bra.w	loc_00C0D0	| 00C260
+	move.l	#Mike_AirShot,(a6)	| 00C25A
+	bra.w	Mike_AirShot	| 00C260
 loc_00C264:
 	move.w	#0x1A,0x74(a6)	| 00C264
 	andi.b	#0x10,d0	| 00C26A
-	bne.w	loc_00C382	| 00C26E
-	move.l	#loc_00C296,(a6)	| 00C272
+	bne.w	Mike_AirAttackA	| 00C26E
+	move.l	#Mike_AirAttackB,(a6)	| 00C272
 	move.w	#0xB,0x74(a6)	| 00C278
 	move.b	#0x2,0xF1(a6)	| 00C27E
 	tst.w	0x5C(a6)	| 00C284
 	bne.w	loc_00C330	| 00C288
 	move.w	#0xA,0x74(a6)	| 00C28C
 	bra.w	loc_00C330	| 00C292
-loc_00C296:
+| Mike_AirAttackB [I] button B in the air (code read 2026-12-22)
+Mike_AirAttackB:
 	tst.b	0x7A(a6)	| 00C296
 	beq.w	loc_00C2EA	| 00C29A
-	move.l	#loc_00C2A4,(a6)	| 00C29E
-loc_00C2A4:
+	move.l	#Mike_AirAttackBHit,(a6)	| 00C29E
+| Mike_AirAttackBHit [I] it has hit (code read 2026-12-22)
+Mike_AirAttackBHit:
 	clr.b	0x7A(a6)	| 00C2A4
 	tst.b	0x79(a6)	| 00C2A8
-	bpl.w	loc_00BF40	| 00C2AC
-loc_00C2B0:
+	bpl.w	Mike_AnimAndDraw	| 00C2AC
+| Mike_BounceOff [I] bounces back from the enemy (code read 2026-12-22)
+Mike_BounceOff:
 	move.b	#0x8,0x7A(a6)	| 00C2B0
 	tst.w	0x5C(a6)	| 00C2B6
 	beq.b	loc_00C2F0	| 00C2BA
@@ -1501,17 +1603,18 @@ loc_00C2B0:
 	neg.w	0x5C(a6)	| 00C2C8
 	move.w	#0x13,d0	| 00C2CC
 	jsr	(Sound_PlayPanned).w	| 00C2D0
-	move.l	#loc_00C2DA,(a6)	| 00C2D4
-loc_00C2DA:
+	move.l	#Mike_BounceOffWait,(a6)	| 00C2D4
+| Mike_BounceOffWait [I] short delay (code read 2026-12-22)
+Mike_BounceOffWait:
 	tst.b	0x7A(a6)	| 00C2DA
-	bne.w	loc_00BF40	| 00C2DE
+	bne.w	Mike_AnimAndDraw	| 00C2DE
 	clr.b	0x7B(a6)	| 00C2E2
 	clr.b	0xE8(a6)	| 00C2E6
 loc_00C2EA:
 	tst.b	0x79(a6)	| 00C2EA
 	bpl.b	loc_00C330	| 00C2EE
 loc_00C2F0:
-	move.l	#loc_00C244,(a6)	| 00C2F0
+	move.l	#Mike_JumpAir,(a6)	| 00C2F0
 	move.w	#0x8,0x74(a6)	| 00C2F6
 loc_00C2FC:
 	move.b	(a4),d0	| 00C2FC
@@ -1541,43 +1644,48 @@ loc_00C330:
 	jsr	(Obj_ApplyGravity).w	| 00C340
 	bne.b	loc_00C352	| 00C344
 	move.w	#0x9,0x74(a6)	| 00C346
-	move.l	#loc_00C356,(a6)	| 00C34C
+	move.l	#Mike_Land,(a6)	| 00C34C
 loc_00C352:
-	bra.w	loc_00BF40	| 00C352
-loc_00C356:
-	bsr.w	sub_00C800	| 00C356
+	bra.w	Mike_AnimAndDraw	| 00C352
+| Mike_Land [I] landing, C jumps again (code read 2026-12-22)
+Mike_Land:
+	bsr.w	Mike_TakePowerUp	| 00C356
 	btst.b	#0x6,0x3(a4)	| 00C35A
-	bne.w	loc_00C182	| 00C360
+	bne.w	Mike_Jump	| 00C360
 	tst.b	0x79(a6)	| 00C364
 	bpl.b	loc_00C37E	| 00C368
 	move.w	#0x0,0x74(a6)	| 00C36A
 	clr.l	0x64(a6)	| 00C370
 	move.l	#Player_MikeWalsh,(a6)	| 00C374
-	bra.w	loc_00BF40	| 00C37A
+	bra.w	Mike_AnimAndDraw	| 00C37A
 loc_00C37E:
-	bra.w	loc_00BF40	| 00C37E
-loc_00C382:
-	move.l	#loc_00C38E,(a6)	| 00C382
+	bra.w	Mike_AnimAndDraw	| 00C37E
+| Mike_AirAttackA [I] button A in the air (code read 2026-12-22)
+Mike_AirAttackA:
+	move.l	#Mike_AirAttackAWait,(a6)	| 00C382
 	move.b	#0x1,0xF1(a6)	| 00C388
-loc_00C38E:
+| Mike_AirAttackAWait [I] until it hits (code read 2026-12-22)
+Mike_AirAttackAWait:
 	tst.b	0x7A(a6)	| 00C38E
-	beq.b	loc_00C3A8	| 00C392
+	beq.b	Mike_AirAttackAHit	| 00C392
 	move.b	#0x80,0x7B(a6)	| 00C394
-	move.l	#loc_00C3A8,(a6)	| 00C39A
+	move.l	#Mike_AirAttackAHit,(a6)	| 00C39A
 	clr.l	0x5C(a6)	| 00C3A0
 	clr.l	0x64(a6)	| 00C3A4
-loc_00C3A8:
+| Mike_AirAttackAHit [I] stops in the air, then drops (code read 2026-12-22)
+Mike_AirAttackAHit:
 	move.l	0x5C(a6),d0	| 00C3A8
 	add.l	0x50(a6),d0	| 00C3AC
 	jsr	(Obj_ClampXToCamera,pc)	| 00C3B0
 	move.l	d0,0x50(a6)	| 00C3B4
 	jsr	(Obj_ApplyGravity).w	| 00C3B8
-	bne.w	loc_00BF40	| 00C3BC
+	bne.w	Mike_AnimAndDraw	| 00C3BC
 	clr.b	0x7B(a6)	| 00C3C0
 	move.w	#0x1B,0x74(a6)	| 00C3C4
-	move.l	#loc_00C3D4,(a6)	| 00C3CA
-	bra.w	loc_00BF40	| 00C3D0
-loc_00C3D4:
+	move.l	#Mike_AirAttackALand,(a6)	| 00C3CA
+	bra.w	Mike_AnimAndDraw	| 00C3D0
+| Mike_AirAttackALand [I] landing (code read 2026-12-22)
+Mike_AirAttackALand:
 	tst.b	0x79(a6)	| 00C3D4
 	bpl.b	loc_00C3EE	| 00C3D8
 	clr.b	0x7B(a6)	| 00C3DA
@@ -1585,20 +1693,22 @@ loc_00C3D4:
 	clr.l	0x64(a6)	| 00C3E4
 	move.l	#Player_MikeWalsh,(a6)	| 00C3E8
 loc_00C3EE:
-	bra.w	loc_00BF40	| 00C3EE
-loc_00C3F2:
+	bra.w	Mike_AnimAndDraw	| 00C3EE
+| Mike_DashMove [I] B+C: moving attack (code read 2026-12-22)
+Mike_DashMove:
 	move.w	#0x5,0x74(a6)	| 00C3F2
 	move.l	0x50(a6),0x5C(a6)	| 00C3F8
-	move.l	#loc_00C416,(a6)	| 00C3FE
+	move.l	#Mike_DashMoveRun,(a6)	| 00C3FE
 	move.b	#0x2,0xF0(a6)	| 00C404
 	move.w	#0x13,d0	| 00C40A
 	jsr	(Sound_PlayPanned).w	| 00C40E
-	bra.w	loc_00BF40	| 00C412
-loc_00C416:
+	bra.w	Mike_AnimAndDraw	| 00C412
+| Mike_DashMoveRun [I] moves by MikeDashOffsets (code read 2026-12-22)
+Mike_DashMoveRun:
 	tst.b	0x79(a6)	| 00C416
 	bpl.b	loc_00C426	| 00C41A
 	move.l	#Player_MikeWalsh,(a6)	| 00C41C
-	bra.w	loc_00BF40	| 00C422
+	bra.w	Mike_AnimAndDraw	| 00C422
 loc_00C426:
 	jsr	(Anim_SetAction).w	| 00C426
 	move.w	d0,d4	| 00C42A
@@ -1606,7 +1716,7 @@ loc_00C426:
 	swap	d0	| 00C430
 	move.w	0x76(a6),d1	| 00C432
 	add.w	d1,d1	| 00C436
-	lea.l	(dat_00C45E,pc),a0	| 00C438
+	lea.l	(MikeDashOffsets,pc),a0	| 00C438
 	move.w	(a0,d1.w),d1	| 00C43C
 	move.b	0x22(a6),d2	| 00C440
 	andi.w	#0x1,d2	| 00C444
@@ -1619,129 +1729,144 @@ loc_00C44C:
 	move.l	d0,0x50(a6)	| 00C454
 	tst.w	d4	| 00C458
 	bra.w	loc_00BF44	| 00C45A
+| MikeDashOffsets [I] X offset per animation step (code read 2026-12-22)
 | row [C]: words (read at $00C438)
-dat_00C45E:
+MikeDashOffsets:
 	dc.w	0x0000,0x0000,0x0000,0x0000,0x0000,0x0010,0x0000,0x0000
 	dc.w	0x0000,0x0000,0x0040,0x0000,0x0000,0x0040,0x0058,0x0058
 	dc.w	0x0060,0x0060
-loc_00C482:
-	move.l	#loc_00C488,(a6)	| 00C482
-loc_00C488:
+| Mike_Dead [I] no energy left (code read 2026-12-22)
+Mike_Dead:
+	move.l	#Mike_DeathStart,(a6)	| 00C482
+| Mike_DeathStart [I] death animation, sound $18EF (code read 2026-12-22)
+Mike_DeathStart:
 	move.b	0x21(a6),0x20(a6)	| 00C488
 	move.w	#0x2,0xB0(a6)	| 00C48E
 	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 00C494
-	beq.w	loc_00BF40	| 00C498
+	beq.w	Mike_AnimAndDraw	| 00C498
 	tst.w	(SCENE_STEP-A5_BASE,a5)	| 00C49C
-	bne.w	loc_00BF40	| 00C4A0
+	bne.w	Mike_AnimAndDraw	| 00C4A0
 	move.w	#0xE,0x74(a6)	| 00C4A4
 	move.w	#0x18EF,d0	| 00C4AA
 	jsr	(Sound_Queue).w	| 00C4AE
-	move.l	#loc_00C4BC,(a6)	| 00C4B2
-	bra.w	loc_00BF40	| 00C4B8
-loc_00C4BC:
+	move.l	#Mike_DeathEnd,(a6)	| 00C4B2
+	bra.w	Mike_AnimAndDraw	| 00C4B8
+| Mike_DeathEnd [I] then Player_LoseLife (code read 2026-12-22)
+Mike_DeathEnd:
 	move.b	0x21(a6),0x20(a6)	| 00C4BC
 	move.w	#0x2,0xB0(a6)	| 00C4C2
 	tst.b	0x79(a6)	| 00C4C8
-	bpl.w	loc_00BF40	| 00C4CC
+	bpl.w	Mike_AnimAndDraw	| 00C4CC
 	move.b	0x8D(a6),d1	| 00C4D0
 	jsr	(Player_Spawn).l	| 00C4D4
-	jmp	(loc_00701C).l	| 00C4DA
-loc_00C4E0:
+	jmp	(Player_LoseLife).l	| 00C4DA
+| Mike_ChargeShot [I] charge released: spawns MikeCharge_Init (code read 2026-12-22)
+Mike_ChargeShot:
 	move.w	#0x1300,d0	| 00C4E0
-	lea.l	(loc_00C8DC,pc),a0	| 00C4E4
+	lea.l	(MikeCharge_Init,pc),a0	| 00C4E4
 	jsr	(Task_SpawnChild).w	| 00C4E8
 	move.l	a6,0x94(a1)	| 00C4EC
 	move.l	a1,0x98(a6)	| 00C4F0
 	move.w	#0x16,0x74(a6)	| 00C4F4
 	move.w	#0xA,0xB6(a6)	| 00C4FA
-	move.l	#loc_00C506,(a6)	| 00C500
-loc_00C506:
+	move.l	#Mike_ChargeShotEnd,(a6)	| 00C500
+| Mike_ChargeShotEnd [I] short delay (code read 2026-12-22)
+Mike_ChargeShotEnd:
 	subq.w	#0x1,0xB6(a6)	| 00C506
-	bpl.w	loc_00BF40	| 00C50A
+	bpl.w	Mike_AnimAndDraw	| 00C50A
 	move.l	#Player_MikeWalsh,(a6)	| 00C50E
-	bra.w	loc_00BF40	| 00C514
-loc_00C518:
+	bra.w	Mike_AnimAndDraw	| 00C514
+| Mike_Power2Attack [I] power level 2: spawns MikePower2_Init (code read 2026-12-22)
+Mike_Power2Attack:
 	move.b	#0x7,0xF0(a6)	| 00C518
 	move.w	#0x11,0x74(a6)	| 00C51E
-	move.l	#loc_00C55E,(a6)	| 00C524
+	move.l	#Mike_Power2Raise,(a6)	| 00C524
 	move.w	#0x1894,d0	| 00C52A
 	jsr	(Sound_Queue).w	| 00C52E
 	move.w	#0x1895,d0	| 00C532
 	jsr	(Sound_Queue).w	| 00C536
 	move.w	#0x1300,d0	| 00C53A
-	lea.l	(loc_00CA5E,pc),a0	| 00C53E
+	lea.l	(MikePower2_Init,pc),a0	| 00C53E
 	jsr	(Task_SpawnChild).w	| 00C542
 	move.l	a6,0x94(a1)	| 00C546
 	move.l	a1,0x98(a6)	| 00C54A
 	move.w	#0x13,0x74(a6)	| 00C54E
 	move.b	#0x80,0xBF(a6)	| 00C554
 	clr.b	0x79(a6)	| 00C55A
-loc_00C55E:
+| Mike_Power2Raise [I] raises his arms (code read 2026-12-22)
+Mike_Power2Raise:
 	tst.b	0x79(a6)	| 00C55E
-	bpl.w	loc_00BF40	| 00C562
-	move.l	#loc_00C56C,(a6)	| 00C566
-loc_00C56C:
+	bpl.w	Mike_AnimAndDraw	| 00C562
+	move.l	#Mike_Power2Release,(a6)	| 00C566
+| Mike_Power2Release [I] tells the object to burst (code read 2026-12-22)
+Mike_Power2Release:
 	movea.l	0x98(a6),a4	| 00C56C
 	cmpi.w	#0xFFFF,0x6(a4)	| 00C570
 	beq.b	loc_00C59A	| 00C576
 	tst.w	0xB8(a4)	| 00C578
-	bne.w	loc_00BF40	| 00C57C
+	bne.w	Mike_AnimAndDraw	| 00C57C
 	move.b	#0x1,0xB8(a4)	| 00C580
 	move.w	#0x94,0xB6(a6)	| 00C586
-	move.l	#loc_00C592,(a6)	| 00C58C
-loc_00C592:
+	move.l	#Mike_Power2End,(a6)	| 00C58C
+| Mike_Power2End [I] 148 frames (code read 2026-12-22)
+Mike_Power2End:
 	subq.w	#0x1,0xB6(a6)	| 00C592
-	bpl.w	loc_00BF40	| 00C596
+	bpl.w	Mike_AnimAndDraw	| 00C596
 loc_00C59A:
 	move.l	#Player_MikeWalsh,(a6)	| 00C59A
-	bra.w	loc_00BF40	| 00C5A0
-loc_00C5A4:
+	bra.w	Mike_AnimAndDraw	| 00C5A0
+| Mike_SuperAttack [I] power level 3: spawns SuperAttack_Init (code read 2026-12-22)
+Mike_SuperAttack:
 	move.w	#0x0,0x74(a6)	| 00C5A4
 	move.b	#0xFF,0xBF(a6)	| 00C5AA
 	move.w	#0x1300,d0	| 00C5B0
-	lea.l	(loc_00769C).l,a0	| 00C5B4
+	lea.l	(SuperAttack_Init).l,a0	| 00C5B4
 	jsr	(Task_SpawnChild).w	| 00C5BA
 	move.l	a6,0x94(a1)	| 00C5BE
 	move.l	a1,0x98(a6)	| 00C5C2
-	move.l	#loc_00C5D0,(a6)	| 00C5C6
-	bra.w	loc_00BF40	| 00C5CC
-loc_00C5D0:
+	move.l	#Mike_SuperAttackWait,(a6)	| 00C5C6
+	bra.w	Mike_AnimAndDraw	| 00C5CC
+| Mike_SuperAttackWait [I] waits for D (code read 2026-12-22)
+Mike_SuperAttackWait:
 	move.b	0x7(a4),d0	| 00C5D0
 	andi.w	#0xF0,d0	| 00C5D4
-	beq.w	loc_00BF40	| 00C5D8
+	beq.w	Mike_AnimAndDraw	| 00C5D8
 	movea.l	0x98(a6),a1	| 00C5DC
 	move.b	#0x1,0xB8(a1)	| 00C5E0
 	move.l	#Player_MikeWalsh,(a6)	| 00C5E6
-	bra.w	loc_00BF40	| 00C5EC
-loc_00C5F0:
+	bra.w	Mike_AnimAndDraw	| 00C5EC
+| Mike_HitClash [I] hit during a clash (code read 2026-12-22)
+Mike_HitClash:
 	move.w	#0xF,0x74(a6)	| 00C5F0
 	move.b	#0xFF,0xF0(a6)	| 00C5F6
-	move.l	#loc_0065BC,0xEA(a6)	| 00C5FC
+	move.l	#Player_OnHit,0xEA(a6)	| 00C5FC
 	clr.b	0x79(a6)	| 00C604
 	jsr	(Anim_SetAction).w	| 00C608
-	move.l	#loc_00C612,(a6)	| 00C60C
-loc_00C612:
+	move.l	#Mike_HitClashEnd,(a6)	| 00C60C
+| Mike_HitClashEnd [I] then bounces off (code read 2026-12-22)
+Mike_HitClashEnd:
 	tst.b	0x79(a6)	| 00C612
-	bpl.w	loc_00BF40	| 00C616
+	bpl.w	Mike_AnimAndDraw	| 00C616
 	move.w	#0x3,0x5C(a6)	| 00C61A
 	move.w	#0x10,0x24(a6)	| 00C620
 	btst.b	#0x0,0x22(a6)	| 00C626
-	beq.w	loc_00C2B0	| 00C62C
+	beq.w	Mike_BounceOff	| 00C62C
 	move.w	#0xFFFD,0x5C(a6)	| 00C630
-	bra.w	loc_00C2B0	| 00C636
-loc_00C63A:
+	bra.w	Mike_BounceOff	| 00C636
+| Mike_OnHit [I] hit routine of form 1 (code read 2026-12-22)
+Mike_OnHit:
 	move.b	0xE8(a6),d7	| 00C63A
 	btst.b	#0x5,d7	| 00C63E
 	bne.w	loc_00C6EA	| 00C642
 	btst.b	#0x3,d7	| 00C646
-	bne.w	loc_00C5F0	| 00C64A
+	bne.w	Mike_HitClash	| 00C64A
 	tst.b	d7	| 00C64E
 	bpl.b	loc_00C6B2	| 00C650
 	move.w	#0x17,d0	| 00C652
 	jsr	(Sound_PlayPanned).w	| 00C656
 	move.w	#0x5A,0xB0(a6)	| 00C65A
 	tst.w	0x24(a6)	| 00C660
-	bne.w	loc_00C75A	| 00C664
+	bne.w	Mike_HitAir	| 00C664
 	clr.l	0x24(a6)	| 00C668
 	clr.l	0x64(a6)	| 00C66C
 	movea.l	0xA8(a6),a4	| 00C670
@@ -1754,31 +1879,32 @@ loc_00C63A:
 	move.l	#0xD000D,d1	| 00C68A
 loc_00C690:
 	move.b	0xE8(a6),d0	| 00C690
-	move.l	#loc_0065BC,0xEA(a6)	| 00C694
+	move.l	#Player_OnHit,0xEA(a6)	| 00C694
 	andi.b	#0x40,d0	| 00C69C
 	beq.b	loc_00C6A4	| 00C6A0
 	swap	d1	| 00C6A2
 loc_00C6A4:
 	move.w	d1,0x74(a6)	| 00C6A4
-	move.l	#loc_00C6CC,(a6)	| 00C6A8
-	bra.w	loc_00BF40	| 00C6AE
+	move.l	#Mike_HitEnd,(a6)	| 00C6A8
+	bra.w	Mike_AnimAndDraw	| 00C6AE
 loc_00C6B2:
 	move.b	#0x1,0x7A(a6)	| 00C6B2
 	clr.b	0xE8(a6)	| 00C6B8
 	move.l	0xEA(a6),(a6)	| 00C6BC
-	move.l	#loc_0065BC,0xEA(a6)	| 00C6C0
+	move.l	#Player_OnHit,0xEA(a6)	| 00C6C0
 	movea.l	(a6),a0	| 00C6C8
 	jmp	(a0)	| 00C6CA
-loc_00C6CC:
+| Mike_HitEnd [I] end of the hit animation, or death (code read 2026-12-22)
+Mike_HitEnd:
 	tst.b	0x79(a6)	| 00C6CC
-	bpl.w	loc_00BF40	| 00C6D0
+	bpl.w	Mike_AnimAndDraw	| 00C6D0
 	clr.b	0xE8(a6)	| 00C6D4
 	tst.w	0x86(a6)	| 00C6D8
-	beq.w	loc_00C482	| 00C6DC
+	beq.w	Mike_Dead	| 00C6DC
 	move.l	#Player_MikeWalsh,(a6)	| 00C6E0
-	bra.w	loc_00BF40	| 00C6E6
+	bra.w	Mike_AnimAndDraw	| 00C6E6
 loc_00C6EA:
-	move.l	#loc_00C718,(a6)	| 00C6EA
+	move.l	#Mike_PushedBack,(a6)	| 00C6EA
 	clr.b	0x71(a6)	| 00C6F0
 	jsr	(Anim_SetAction).w	| 00C6F4
 	move.b	#0xA,0x7A(a6)	| 00C6F8
@@ -1786,9 +1912,10 @@ loc_00C6EA:
 	movea.l	0xA8(a6),a4	| 00C704
 	move.w	0x50(a6),d0	| 00C708
 	cmp.w	0x50(a4),d0	| 00C70C
-	bls.b	loc_00C718	| 00C710
+	bls.b	Mike_PushedBack	| 00C710
 	move.w	#0x3,0x5C(a6)	| 00C712
-loc_00C718:
+| Mike_PushedBack [I] slides back, guard kept (code read 2026-12-22)
+Mike_PushedBack:
 	move.l	0x5C(a6),d0	| 00C718
 	move.w	#0x999A,d1	| 00C71C
 	jsr	(Math_MulFixed).w	| 00C720
@@ -1797,56 +1924,60 @@ loc_00C718:
 	jsr	(Obj_ClampXToCamera,pc)	| 00C72C
 	move.l	d0,0x50(a6)	| 00C730
 	tst.b	0x7A(a6)	| 00C734
-	bne.w	loc_00BF40	| 00C738
+	bne.w	Mike_AnimAndDraw	| 00C738
 	clr.b	0xE8(a6)	| 00C73C
 	move.b	#0x80,0x79(a6)	| 00C740
 	move.l	0xEA(a6),(a6)	| 00C746
-	move.l	#loc_0065BC,0xEA(a6)	| 00C74A
+	move.l	#Player_OnHit,0xEA(a6)	| 00C74A
 	clr.l	0x5C(a6)	| 00C752
-	bra.w	loc_00BF40	| 00C756
-loc_00C75A:
+	bra.w	Mike_AnimAndDraw	| 00C756
+| Mike_HitAir [I] hit in the air (code read 2026-12-22)
+Mike_HitAir:
 	move.w	#0x21,0x74(a6)	| 00C75A
 	move.w	#0x96,0xB0(a6)	| 00C760
 	clr.l	0x64(a6)	| 00C766
-	move.l	#loc_0065BC,0xEA(a6)	| 00C76A
+	move.l	#Player_OnHit,0xEA(a6)	| 00C76A
 	move.b	0xE8(a6),d0	| 00C772
 	andi.b	#0x40,d0	| 00C776
 	beq.b	loc_00C782	| 00C77A
 	move.w	#0x22,0x74(a6)	| 00C77C
 loc_00C782:
-	move.l	#loc_00C7A2,(a6)	| 00C782
+	move.l	#Mike_HitAirFall,(a6)	| 00C782
 	move.w	#0xFFFD,0x5C(a6)	| 00C788
 	movea.l	0xA8(a6),a4	| 00C78E
 	move.w	0x50(a6),d0	| 00C792
 	cmp.w	0x50(a4),d0	| 00C796
-	bls.b	loc_00C7A2	| 00C79A
+	bls.b	Mike_HitAirFall	| 00C79A
 	move.w	#0x3,0x5C(a6)	| 00C79C
-loc_00C7A2:
+| Mike_HitAirFall [I] falls (code read 2026-12-22)
+Mike_HitAirFall:
 	move.l	0x5C(a6),d0	| 00C7A2
 	add.l	0x50(a6),d0	| 00C7A6
 	jsr	(Obj_ClampXToCamera,pc)	| 00C7AA
 	move.l	d0,0x50(a6)	| 00C7AE
 	jsr	(Obj_ApplyGravity).w	| 00C7B2
-	bne.w	loc_00BF40	| 00C7B6
+	bne.w	Mike_AnimAndDraw	| 00C7B6
 	tst.w	0x86(a6)	| 00C7BA
-	beq.w	loc_00C482	| 00C7BE
+	beq.w	Mike_Dead	| 00C7BE
 	move.w	#0x14,0x74(a6)	| 00C7C2
-	move.l	#loc_00C7D2,(a6)	| 00C7C8
-	bra.w	loc_00BF40	| 00C7CE
-loc_00C7D2:
+	move.l	#Mike_GetUp,(a6)	| 00C7C8
+	bra.w	Mike_AnimAndDraw	| 00C7CE
+| Mike_GetUp [I] on the ground, a button gets up faster (code read 2026-12-22)
+Mike_GetUp:
 	move.b	0x7(a4),d0	| 00C7D2
 	andi.w	#0xF0,d0	| 00C7D6
 	beq.b	loc_00C7E0	| 00C7DA
 	jsr	(Anim_SetAction).w	| 00C7DC
 loc_00C7E0:
 	tst.b	0x79(a6)	| 00C7E0
-	bpl.w	loc_00BF40	| 00C7E4
+	bpl.w	Mike_AnimAndDraw	| 00C7E4
 	move.w	#0x0,0x74(a6)	| 00C7E8
 	clr.l	0x64(a6)	| 00C7EE
 	clr.b	0xE8(a6)	| 00C7F2
 	move.l	#Player_MikeWalsh,(a6)	| 00C7F6
-	bra.w	loc_00BF40	| 00C7FC
-sub_00C800:
+	bra.w	Mike_AnimAndDraw	| 00C7FC
+| Mike_TakePowerUp [I] power level taken over (code read 2026-12-22)
+Mike_TakePowerUp:
 	tst.b	0xBC(a6)	| 00C800
 	beq.b	loc_00C812	| 00C804
 	move.b	0xBC(a6),0xBD(a6)	| 00C806
@@ -1855,7 +1986,8 @@ sub_00C800:
 loc_00C812:
 	clr.b	0xBC(a6)	| 00C812
 	rts	| 00C816
-loc_00C818:
+| MikeShot_Init [I] shot of power level 1 (code read 2026-12-22)
+MikeShot_Init:
 	move.w	#0x1892,d0	| 00C818
 	jsr	(Sound_Queue).w	| 00C81C
 	movea.l	0x94(a6),a4	| 00C820
@@ -1868,15 +2000,16 @@ loc_00C818:
 	move.b	#0x1,0xE5(a6)	| 00C84A
 	move.b	#0x1,0xE6(a6)	| 00C850
 	moveq	#0xA,d0	| 00C856
-	move.l	#loc_00C8AE,0xEA(a6)	| 00C858
+	move.l	#MikeShot_OnHit,0xEA(a6)	| 00C858
 	move.b	0x22(a4),0x22(a6)	| 00C860
 	beq.b	loc_00C86A	| 00C866
 	moveq	#-0xA,d0	| 00C868
 loc_00C86A:
 	move.w	d0,0x5C(a6)	| 00C86A
 	move.b	#0x10,0xE4(a6)	| 00C86E
-	move.l	#loc_00C87A,(a6)	| 00C874
-loc_00C87A:
+	move.l	#MikeShot_Fly,(a6)	| 00C874
+| MikeShot_Fly [I] until it leaves the screen (code read 2026-12-22)
+MikeShot_Fly:
 	move.w	0x5C(a6),d0	| 00C87A
 	add.w	d0,0x50(a6)	| 00C87E
 	jsr	(Anim_SetAction).w	| 00C882
@@ -1891,19 +2024,21 @@ loc_00C8A0:
 	move.w	0x54(a6),0xA(a6)	| 00C8A0
 	jsr	(Collide_AddToListC).w	| 00C8A6
 	jmp	(DrawList_Add).w	| 00C8AA
-loc_00C8AE:
+| MikeShot_OnHit [I] sent back, or gone (code read 2026-12-22)
+MikeShot_OnHit:
 	btst.b	#0x5,0xE8(a6)	| 00C8AE
 	beq.w	loc_00C8D8	| 00C8B4
 	neg.w	0x5C(a6)	| 00C8B8
 	eori.b	#0x1,0x22(a6)	| 00C8BC
 	move.l	0xEA(a6),(a6)	| 00C8C2
-	move.l	#loc_00C8AE,0xEA(a6)	| 00C8C6
+	move.l	#MikeShot_OnHit,0xEA(a6)	| 00C8C6
 	clr.b	0xE8(a6)	| 00C8CE
 	clr.b	0x7A(a6)	| 00C8D2
-	bra.b	loc_00C87A	| 00C8D6
+	bra.b	MikeShot_Fly	| 00C8D6
 loc_00C8D8:
 	jmp	(Task_Kill).w	| 00C8D8
-loc_00C8DC:
+| MikeCharge_Init [I] charge shot (code read 2026-12-22)
+MikeCharge_Init:
 	move.w	#0x6D,d0	| 00C8DC
 	jsr	(Sound_PlayPanned).w	| 00C8E0
 	movea.l	0x94(a6),a4	| 00C8E4
@@ -1914,7 +2049,7 @@ loc_00C8DC:
 	move.l	0x54(a4),0x54(a6)	| 00C8FE
 	move.b	#0x9,0xE5(a6)	| 00C904
 	move.b	#0x9,0xE6(a6)	| 00C90A
-	move.l	#loc_00C9A2,0xEA(a6)	| 00C910
+	move.l	#MikeCharge_OnHit,0xEA(a6)	| 00C910
 	move.b	#0x10,0xE4(a6)	| 00C918
 	move.w	#0xFFFF,0x8A(a6)	| 00C91E
 	moveq	#0x0,d0	| 00C924
@@ -1934,8 +2069,9 @@ loc_00C938:
 	move.l	#0x80000,0x80(a6)	| 00C958
 	jsr	(Obj_SpeedVector).w	| 00C960
 	move.l	d0,0x5C(a6)	| 00C964
-	move.l	#loc_00C96E,(a6)	| 00C968
-loc_00C96E:
+	move.l	#MikeCharge_Fly,(a6)	| 00C968
+| MikeCharge_Fly [I] until it leaves the screen (code read 2026-12-22)
+MikeCharge_Fly:
 	move.l	0x5C(a6),d0	| 00C96E
 	add.l	d0,0x50(a6)	| 00C972
 	jsr	(Obj_ScreenColumn).w	| 00C976
@@ -1950,10 +2086,11 @@ loc_00C984:
 	andi.w	#0x1,d0	| 00C996
 	move.b	d0,0x20(a6)	| 00C99A
 	jmp	(DrawList_Add).w	| 00C99E
-loc_00C9A2:
+| MikeCharge_OnHit [I] stays on the enemy it hits, sound $6E (code read 2026-12-22)
+MikeCharge_OnHit:
 	movea.l	0xA8(a6),a4	| 00C9A2
 	move.l	a4,0x98(a6)	| 00C9A6
-	move.l	#loc_00CA46,0xEA(a6)	| 00C9AA
+	move.l	#MikeCharge_OnHitAgain,0xEA(a6)	| 00C9AA
 	move.l	0x50(a4),0x50(a6)	| 00C9B2
 	move.l	0x54(a4),0x54(a6)	| 00C9B8
 	move.w	0x54(a6),0xA(a6)	| 00C9BE
@@ -1967,8 +2104,9 @@ loc_00C9A2:
 	clr.w	0x8A(a6)	| 00C9E4
 	move.w	#0x6E,d0	| 00C9E8
 	jsr	(Sound_PlayPanned).w	| 00C9EC
-	move.l	#loc_00C9F6,(a6)	| 00C9F0
-loc_00C9F6:
+	move.l	#MikeCharge_Grow,(a6)	| 00C9F0
+| MikeCharge_Grow [I] grows on the enemy (code read 2026-12-22)
+MikeCharge_Grow:
 	movea.l	0x98(a6),a4	| 00C9F6
 	move.l	0x50(a4),0x50(a6)	| 00C9FA
 	move.l	0x54(a4),0x54(a6)	| 00CA00
@@ -1976,11 +2114,12 @@ loc_00C9F6:
 	addq.b	#0x8,0x69(a6)	| 00CA0C
 	bcc.b	loc_00CA1E	| 00CA10
 	move.b	#0xFF,0x69(a6)	| 00CA12
-	move.l	#loc_00CA24,(a6)	| 00CA18
+	move.l	#MikeCharge_Burn,(a6)	| 00CA18
 loc_00CA1E:
 	jsr	(Obj_SetShrink).w	| 00CA1E
 	bra.b	loc_00CA3A	| 00CA22
-loc_00CA24:
+| MikeCharge_Burn [I] plays its animation on the enemy (code read 2026-12-22)
+MikeCharge_Burn:
 	jsr	(Anim_SetAction).w	| 00CA24
 	jsr	(Anim_FrameOfAction).w	| 00CA28
 	move.l	a0,0x3C(a6)	| 00CA2C
@@ -1991,14 +2130,16 @@ loc_00CA3A:
 	jsr	(Obj_UpdateScreenPos).w	| 00CA3A
 	jsr	(Collide_AddToListC).w	| 00CA3E
 	jmp	(DrawList_Add).w	| 00CA42
-loc_00CA46:
+| MikeCharge_OnHitAgain [I] goes on after a hit (code read 2026-12-22)
+MikeCharge_OnHitAgain:
 	move.l	0xEA(a6),(a6)	| 00CA46
-	move.l	#loc_00CA46,0xEA(a6)	| 00CA4A
+	move.l	#MikeCharge_OnHitAgain,0xEA(a6)	| 00CA4A
 	clr.b	0xE8(a6)	| 00CA52
 	clr.b	0x7A(a6)	| 00CA56
 	movea.l	(a6),a0	| 00CA5A
 	jmp	(a0)	| 00CA5C
-loc_00CA5E:
+| MikePower2_Init [I] object of power level 2 (code read 2026-12-22)
+MikePower2_Init:
 	movea.l	0x94(a6),a4	| 00CA5E
 	move.l	#Obj_Draw,0x38(a6)	| 00CA62
 	move.w	#0x6,0x72(a6)	| 00CA6A
@@ -2013,8 +2154,9 @@ loc_00CA5E:
 	move.l	a0,0x3C(a6)	| 00CA9A
 	clr.w	0x68(a6)	| 00CA9E
 	move.w	#0x1,0xB8(a6)	| 00CAA2
-	move.l	#loc_00CAAE,(a6)	| 00CAA8
-loc_00CAAE:
+	move.l	#MikePower2_Grow,(a6)	| 00CAA8
+| MikePower2_Grow [I] grows (code read 2026-12-22)
+MikePower2_Grow:
 	movea.l	0x94(a6),a4	| 00CAAE
 	tst.w	0x86(a4)	| 00CAB2
 	beq.w	loc_00CB58	| 00CAB6
@@ -2022,8 +2164,9 @@ loc_00CAAE:
 	bcc.w	loc_00CB5C	| 00CAC0
 	clr.w	0xB8(a6)	| 00CAC4
 	move.w	#0xFFFF,0x68(a6)	| 00CAC8
-	move.l	#loc_00CAD4,(a6)	| 00CACE
-loc_00CAD4:
+	move.l	#MikePower2_Wait,(a6)	| 00CACE
+| MikePower2_Wait [I] waits, then starts 4 children (MikePower2_PieceInit) (code read 2026-12-22)
+MikePower2_Wait:
 	movea.l	0x94(a6),a4	| 00CAD4
 	tst.b	0xBF(a4)	| 00CAD8
 	bpl.b	loc_00CB58	| 00CADC
@@ -2034,14 +2177,15 @@ loc_00CAD4:
 	moveq	#0x3,d2	| 00CAEA
 loc_00CAEC:
 	move.w	#0x1300,d0	| 00CAEC
-	lea.l	(Player_UnusedAnim06,pc),a0	| 00CAF0
+	lea.l	(MikePower2_PieceInit,pc),a0	| 00CAF0
 	jsr	(Task_SpawnChild).w	| 00CAF4
 	move.l	a6,0x94(a1)	| 00CAF8
 	move.w	d2,0xB8(a1)	| 00CAFC
 	dbra	d2,loc_00CAEC	| 00CB00
-	move.l	#loc_00CB10,(a6)	| 00CB04
+	move.l	#MikePower2_Burst,(a6)	| 00CB04
 	move.w	#0x94,0xB0(a6)	| 00CB0A
-loc_00CB10:
+| MikePower2_Burst [I] 148 frames, sounds $1896 and $1897 (code read 2026-12-22)
+MikePower2_Burst:
 	movea.l	0x94(a6),a4	| 00CB10
 	tst.b	0xBF(a4)	| 00CB14
 	bpl.b	loc_00CB58	| 00CB18
@@ -2074,8 +2218,8 @@ loc_00CB5C:
 	jsr	(Obj_UpdateScreenPos).w	| 00CB6C
 	jmp	(DrawList_Add).w	| 00CB70
 	dc.b	0x4E,0x75
-| Player_UnusedAnim06 [I] sets code 6, sub-action +$B8 + 9 and a picture of its own table; nothing reaches it (ROM searched)
-Player_UnusedAnim06:
+| MikePower2_PieceInit [I] one of the 4 pieces: sets code 6, sub-action +$B8 + 9 and a picture of its own table; started by MikePower2_Wait (code read 2026-12-22)
+MikePower2_PieceInit:
 	move.w	#0x6,0x72(a6)	| 00CB76
 	move.w	0xB8(a6),d0	| 00CB7C
 	move.w	d0,0x74(a6)	| 00CB80
@@ -2083,7 +2227,7 @@ Player_UnusedAnim06:
 	addi.w	#0x9,0x74(a6)	| 00CB8A
 	move.l	#Obj_Draw,0x38(a6)	| 00CB90
 	clr.w	0x84(a6)	| 00CB98
-	lea.l	(dat_00CD04,pc),a0	| 00CB9C
+	lea.l	(MikePower2PieceAngles,pc),a0	| 00CB9C
 	move.b	(a0,d0.w),0x85(a6)	| 00CBA0
 	move.l	#0x400000,0x80(a6)	| 00CBA6
 	movea.l	0x94(a6),a4	| 00CBAE
@@ -2094,14 +2238,15 @@ Player_UnusedAnim06:
 	beq.b	loc_00CBCE	| 00CBC8
 	neg.w	0xB8(a6)	| 00CBCA
 loc_00CBCE:
-	move.l	#loc_00CCEC,0xEA(a6)	| 00CBCE
+	move.l	#MikePower2_PieceOnHit,0xEA(a6)	| 00CBCE
 	move.w	#0x10,0x24(a6)	| 00CBD6
 	move.b	#0x20,0xE4(a6)	| 00CBDC
 	move.b	#0x1,0xE5(a6)	| 00CBE2
 	move.b	#0x1,0xE6(a6)	| 00CBE8
 	move.w	#0x40,0xB0(a6)	| 00CBEE
-	move.l	#loc_00CBFA,(a6)	| 00CBF4
-loc_00CBFA:
+	move.l	#MikePower2_PieceTurn,(a6)	| 00CBF4
+| MikePower2_PieceTurn [I] a piece circles around Mike (code read 2026-12-22)
+MikePower2_PieceTurn:
 	move.w	0xB8(a6),d0	| 00CBFA
 	add.w	d0,0x84(a6)	| 00CBFE
 	jsr	(Obj_SpeedVector).w	| 00CC02
@@ -2128,8 +2273,9 @@ loc_00CC36:
 	move.l	d0,0x5C(a6)	| 00CC64
 	asr.l	#0x2,d1	| 00CC68
 	move.l	d1,0x60(a6)	| 00CC6A
-	move.l	#loc_00CC74,(a6)	| 00CC6E
-loc_00CC74:
+	move.l	#MikePower2_PieceBounce,(a6)	| 00CC6E
+| MikePower2_PieceBounce [I] a piece bounces away (code read 2026-12-22)
+MikePower2_PieceBounce:
 	move.l	0x5C(a6),d0	| 00CC74
 	add.l	d0,0x50(a6)	| 00CC78
 	move.l	0x60(a6),d0	| 00CC7C
@@ -2170,19 +2316,21 @@ loc_00CCBE:
 	jmp	(DrawList_Add).w	| 00CCE6
 loc_00CCEA:
 	rts	| 00CCEA
-loc_00CCEC:
+| MikePower2_PieceOnHit [I] goes on after a hit (code read 2026-12-22)
+MikePower2_PieceOnHit:
 	move.l	0xEA(a6),(a6)	| 00CCEC
-	move.l	#loc_00CCEC,0xEA(a6)	| 00CCF0
+	move.l	#MikePower2_PieceOnHit,0xEA(a6)	| 00CCF0
 	clr.b	0xE8(a6)	| 00CCF8
 	clr.b	0x7A(a6)	| 00CCFC
 	movea.l	(a6),a0	| 00CD00
 	jmp	(a0)	| 00CD02
-dat_00CD04:
+| MikePower2PieceAngles [I] start angles (code read 2026-12-22)
+MikePower2PieceAngles:
 	dc.b	0x00,0x40,0x80,0xC0,0x80,0xAA
 | Player_CrowTenguGod [C] main routine of form 2, Crow Tengu God (character $16) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Player_CrowTenguGod:
 	move.b	#0x10,0xE4(a6)	| 00CD0A
-	bsr.w	sub_00D5E2	| 00CD10
+	bsr.w	Tengu_SetDefaults	| 00CD10
 	move.w	#0xF,0x80(a6)	| 00CD14
 	move.b	#0x2,0x8E(a6)	| 00CD1A
 	clr.b	0xBE(a6)	| 00CD20
@@ -2191,19 +2339,20 @@ Player_CrowTenguGod:
 	move.b	#0xFF,0xF0(a6)	| 00CD2C
 	clr.b	0xF1(a6)	| 00CD32
 	tst.w	0x86(a6)	| 00CD36
-	beq.w	loc_00D290	| 00CD3A
+	beq.w	Tengu_Dead	| 00CD3A
 	btst.b	#0x0,0xFB(a6)	| 00CD3E
 	bne.w	loc_00CDD4	| 00CD44
-	move.l	#loc_00CD4E,(a6)	| 00CD48
-loc_00CD4E:
-	bsr.w	sub_00D5E2	| 00CD4E
+	move.l	#Tengu_Walk,(a6)	| 00CD48
+| Tengu_Walk [I] stands and walks, reads the buttons (code read 2026-12-22)
+Tengu_Walk:
+	bsr.w	Tengu_SetDefaults	| 00CD4E
 	tst.b	0xF4(a6)	| 00CD52
 	bne.b	loc_00CD68	| 00CD56
 	move.w	#0x0,0x74(a6)	| 00CD58
-	move.l	#loc_00658C,(a6)	| 00CD5E
-	bra.w	loc_00CE86	| 00CD64
+	move.l	#Player_ForceForm0,(a6)	| 00CD5E
+	bra.w	Tengu_AnimAndDraw	| 00CD64
 loc_00CD68:
-	jsr	(sub_0066A0).l	| 00CD68
+	jsr	(Player_FaceTarget).l	| 00CD68
 	move.b	d0,0x23(a6)	| 00CD6E
 	move.b	(a4),d6	| 00CD72
 	move.w	d6,d0	| 00CD74
@@ -2216,30 +2365,30 @@ loc_00CD68:
 	beq.b	loc_00CDB2	| 00CD8E
 	andi.b	#0x30,d2	| 00CD90
 	cmpi.b	#0x30,d2	| 00CD94
-	beq.w	loc_00D25A	| 00CD98
+	beq.w	Tengu_Guard	| 00CD98
 	tst.b	0xBD(a6)	| 00CD9C
 	bne.b	loc_00CDB2	| 00CDA0
 	move.b	0x3(a4),d2	| 00CDA2
 	andi.b	#0x60,d2	| 00CDA6
 	cmpi.b	#0x60,d2	| 00CDAA
-	beq.w	loc_00D232	| 00CDAE
+	beq.w	Tengu_Move09	| 00CDAE
 loc_00CDB2:
 	move.b	0x1(a4),d2	| 00CDB2
 	lsr.w	#0x4,d2	| 00CDB6
 	move.w	d2,ccr	| 00CDB8
-	bcs.w	loc_00CEAE	| 00CDBA
-	bvs.w	loc_00CEF0	| 00CDBE
+	bcs.w	Tengu_AttackA	| 00CDBA
+	bvs.w	Tengu_AttackB	| 00CDBE
 	bne.b	loc_00CDCE	| 00CDC2
 	asr.l	#0x1,d0	| 00CDC4
 	move.l	d0,0x5C(a6)	| 00CDC6
-	bra.w	loc_00D01A	| 00CDCA
+	bra.w	Tengu_Jump	| 00CDCA
 loc_00CDCE:
 	move.b	0x7(a4),d2	| 00CDCE
 	bpl.b	loc_00CDE2	| 00CDD2
 loc_00CDD4:
 	clr.w	0x74(a6)	| 00CDD4
-	move.l	#loc_00640C,(a6)	| 00CDD8
-	bra.w	loc_00CE86	| 00CDDE
+	move.l	#FormMenu_Open,(a6)	| 00CDD8
+	bra.w	Tengu_AnimAndDraw	| 00CDDE
 loc_00CDE2:
 	move.w	#0x0,0x74(a6)	| 00CDE2
 	moveq	#0x0,d2	| 00CDE8
@@ -2268,13 +2417,13 @@ loc_00CE1E:
 loc_00CE30:
 	move.w	#0x17,0x74(a6)	| 00CE30
 	cmpi.b	#0xA,0xBE(a6)	| 00CE36
-	bls.w	loc_00CE86	| 00CE3C
+	bls.w	Tengu_AnimAndDraw	| 00CE3C
 	jsr	(Anim_SetAction).w	| 00CE40
-	bra.w	loc_00CE86	| 00CE44
+	bra.w	Tengu_AnimAndDraw	| 00CE44
 loc_00CE48:
 	cmpi.b	#0xA,0xBE(a6)	| 00CE48
 	bls.b	loc_00CE54	| 00CE4E
-	bra.w	loc_00D35A	| 00CE50
+	bra.w	Tengu_ChargeShot	| 00CE50
 loc_00CE54:
 	move.l	d0,d2	| 00CE54
 	or.l	d1,d2	| 00CE56
@@ -2292,7 +2441,8 @@ loc_00CE72:
 	jsr	(Obj_ClampXToCamera,pc)	| 00CE7A
 	move.l	d0,0x50(a6)	| 00CE7E
 	move.l	d1,0x54(a6)	| 00CE82
-loc_00CE86:
+| Tengu_AnimAndDraw [I] common end of the states (code read 2026-12-22)
+Tengu_AnimAndDraw:
 	jsr	(Anim_SetAction).w	| 00CE86
 loc_00CE8A:
 	jsr	(Obj_SetShrink).w	| 00CE8A
@@ -2302,37 +2452,42 @@ loc_00CE8A:
 	jsr	(Obj_UpdateScreenPos).w	| 00CE9E
 	move.w	0x54(a6),0xA(a6)	| 00CEA2
 	jmp	(DrawList_Add).l	| 00CEA8
-loc_00CEAE:
+| Tengu_AttackA [I] button A; power level 1, 2 or 3 changes the move (code read 2026-12-22)
+Tengu_AttackA:
 	cmpi.b	#0x3,0xBD(a6)	| 00CEAE
-	beq.w	loc_00D3D2	| 00CEB4
+	beq.w	Tengu_SuperAttack	| 00CEB4
 	move.w	#0x11,d0	| 00CEB8
 	jsr	(Sound_PlayPanned).w	| 00CEBC
 	move.b	#0x1,0xF1(a6)	| 00CEC0
 	move.b	#0x0,0xF0(a6)	| 00CEC6
-	lea.l	(dat_00CEE4,pc),a0	| 00CECC
+	lea.l	(TenguAttackA_Anims,pc),a0	| 00CECC
 	clr.w	d0	| 00CED0
 	move.b	0xBD(a6),d0	| 00CED2
-	beq.w	loc_00CF26	| 00CED6
+	beq.w	Tengu_AttackStart	| 00CED6
 	subq.w	#0x1,d0	| 00CEDA
-	beq.w	loc_00CFCE	| 00CEDC
-	bra.w	loc_00D2EE	| 00CEE0
+	beq.w	Tengu_Shot	| 00CEDC
+	bra.w	Tengu_Power2Attack	| 00CEE0
+| TenguAttackA_Anims [I] sub-actions by stage and side (code read 2026-12-22)
 | row [C]: words (read in MAME by $00CF44)
-dat_00CEE4:
+TenguAttackA_Anims:
 	dc.w	0x0002,0x0003,0x0003,0x0002,0x0004,0x0004
-loc_00CEF0:
+| Tengu_AttackB [I] button B (code read 2026-12-22)
+Tengu_AttackB:
 	cmpi.b	#0x3,0xBD(a6)	| 00CEF0
-	beq.w	loc_00D3D2	| 00CEF6
+	beq.w	Tengu_SuperAttack	| 00CEF6
 	tst.b	0xBD(a6)	| 00CEFA
-	bne.b	loc_00CEAE	| 00CEFE
+	bne.b	Tengu_AttackA	| 00CEFE
 	move.w	#0x11,d0	| 00CF00
 	jsr	(Sound_PlayPanned).w	| 00CF04
 	move.b	#0x2,0xF1(a6)	| 00CF08
 	move.b	#0x0,0xF0(a6)	| 00CF0E
-	lea.l	(dat_00CF1A,pc),a0	| 00CF14
-	bra.b	loc_00CF26	| 00CF18
-dat_00CF1A:
+	lea.l	(TenguAttackB_Anims,pc),a0	| 00CF14
+	bra.b	Tengu_AttackStart	| 00CF18
+| TenguAttackB_Anims [I] sub-actions by stage and side (code read 2026-12-22)
+TenguAttackB_Anims:
 	dc.b	0x00,0x05,0x00,0x05,0x00,0x07,0x00,0x07,0x00,0x08,0x00,0x08
-loc_00CF26:
+| Tengu_AttackStart [I] picks the sub-action (code read 2026-12-22)
+Tengu_AttackStart:
 	move.l	a0,0xA4(a6)	| 00CF26
 	clr.b	0xBF(a6)	| 00CF2A
 loc_00CF2E:
@@ -2346,9 +2501,10 @@ loc_00CF2E:
 	move.w	(a0,d0.w),0x74(a6)	| 00CF44
 	addq.b	#0x1,0xB8(a6)	| 00CF4A
 	andi.b	#0x1,0xB8(a6)	| 00CF4E
-	move.l	#loc_00CF5E,(a6)	| 00CF54
-	bra.w	loc_00CE86	| 00CF5A
-loc_00CF5E:
+	move.l	#Tengu_Attack,(a6)	| 00CF54
+	bra.w	Tengu_AnimAndDraw	| 00CF5A
+| Tengu_Attack [I] attack under way, finishing stage on a hit, chain (code read 2026-12-22)
+Tengu_Attack:
 	move.b	0x7(a4),d2	| 00CF5E
 	andi.w	#0xF0,d2	| 00CF62
 	beq.b	loc_00CF6C	| 00CF66
@@ -2362,59 +2518,64 @@ loc_00CF6C:
 	move.b	0x3(a4),d2	| 00CF7E
 	lsr.w	#0x4,d2	| 00CF82
 	move.w	d2,ccr	| 00CF84
-	bcs.w	loc_00CEAE	| 00CF86
-	bvs.w	loc_00CEF0	| 00CF8A
+	bcs.w	Tengu_AttackA	| 00CF86
+	bvs.w	Tengu_AttackB	| 00CF8A
 	move.l	#Player_CrowTenguGod,(a6)	| 00CF8E
-	bra.w	loc_00CE86	| 00CF94
+	bra.w	Tengu_AnimAndDraw	| 00CF94
 loc_00CF98:
 	tst.b	0x7A(a6)	| 00CF98
-	beq.w	loc_00CE86	| 00CF9C
+	beq.w	Tengu_AnimAndDraw	| 00CF9C
 	clr.b	0x7A(a6)	| 00CFA0
 	movea.l	0xA8(a6),a0	| 00CFA4
 	cmpi.w	#0x1,0x86(a0)	| 00CFA8
 	ble.b	loc_00CFB4	| 00CFAE
-	bra.w	loc_00CE86	| 00CFB0
+	bra.w	Tengu_AnimAndDraw	| 00CFB0
 loc_00CFB4:
 	move.b	#0x2,0xBF(a6)	| 00CFB4
 	move.b	#0x80,0x7B(a6)	| 00CFBA
 	cmpi.b	#0x2,0xF1(a6)	| 00CFC0
-	beq.w	loc_00D1A6	| 00CFC6
+	beq.w	Tengu_FinishB	| 00CFC6
 	bra.w	loc_00CF2E	| 00CFCA
-loc_00CFCE:
+| Tengu_Shot [I] power level 1 (code read 2026-12-22)
+Tengu_Shot:
 	move.b	#0x6,0xF0(a6)	| 00CFCE
 	move.w	#0x2,0x74(a6)	| 00CFD4
 	clr.b	0x71(a6)	| 00CFDA
-	move.l	#loc_00CFE8,(a6)	| 00CFDE
-	bra.w	loc_00CE86	| 00CFE4
-loc_00CFE8:
+	move.l	#Tengu_ShotFire,(a6)	| 00CFDE
+	bra.w	Tengu_AnimAndDraw	| 00CFE4
+| Tengu_ShotFire [I] spawns TenguShot_Init on the marked frame (code read 2026-12-22)
+Tengu_ShotFire:
 	move.b	0x79(a6),d0	| 00CFE8
 	move.w	d0,ccr	| 00CFEC
-	bpl.w	loc_00CE86	| 00CFEE
+	bpl.w	Tengu_AnimAndDraw	| 00CFEE
 	move.w	#0x1300,d0	| 00CFF2
-	lea.l	(loc_00D634,pc),a0	| 00CFF6
+	lea.l	(TenguShot_Init,pc),a0	| 00CFF6
 	jsr	(Task_SpawnChild).w	| 00CFFA
 	move.l	a6,0x94(a1)	| 00CFFE
-	move.l	#loc_00D008,(a6)	| 00D002
-loc_00D008:
+	move.l	#Tengu_ShotEnd,(a6)	| 00D002
+| Tengu_ShotEnd [I] end of the animation (code read 2026-12-22)
+Tengu_ShotEnd:
 	tst.b	0x79(a6)	| 00D008
-	bpl.w	loc_00CE86	| 00D00C
+	bpl.w	Tengu_AnimAndDraw	| 00D00C
 	move.l	#Player_CrowTenguGod,(a6)	| 00D010
-	bra.w	loc_00CE86	| 00D016
-loc_00D01A:
+	bra.w	Tengu_AnimAndDraw	| 00D016
+| Tengu_Jump [I] button C (code read 2026-12-22)
+Tengu_Jump:
 	move.w	#0x10,0x74(a6)	| 00D01A
 	move.b	#0x5,0xF0(a6)	| 00D020
-	move.l	#loc_00D036,(a6)	| 00D026
+	move.l	#Tengu_JumpCrouch,(a6)	| 00D026
 	move.w	#0x20,0x80(a6)	| 00D02C
-	bra.w	loc_00CE86	| 00D032
-loc_00D036:
+	bra.w	Tengu_AnimAndDraw	| 00D032
+| Tengu_JumpCrouch [I] before the jump (code read 2026-12-22)
+Tengu_JumpCrouch:
 	tst.b	0x79(a6)	| 00D036
 	bpl.b	loc_00D062	| 00D03A
 	move.w	#0x11,0x74(a6)	| 00D03C
 	move.l	#0x50000,0x64(a6)	| 00D042
 	move.l	#0x7000,0x6A(a6)	| 00D04A
 	move.w	#0xA,0xBA(a6)	| 00D052
-	move.l	#loc_00D078,(a6)	| 00D058
-	bra.w	loc_00CE86	| 00D05E
+	move.l	#Tengu_JumpRise,(a6)	| 00D058
+	bra.w	Tengu_AnimAndDraw	| 00D05E
 loc_00D062:
 	move.b	(a4),d0	| 00D062
 	jsr	(Table_ByteOfNibble).w	| 00D064
@@ -2423,23 +2584,25 @@ loc_00D062:
 	move.l	d0,0x5C(a6)	| 00D06C
 	jsr	(Obj_FaceFromSign,pc)	| 00D070
 loc_00D074:
-	bra.w	loc_00CE86	| 00D074
-loc_00D078:
+	bra.w	Tengu_AnimAndDraw	| 00D074
+| Tengu_JumpRise [I] C held: jumps higher (code read 2026-12-22)
+Tengu_JumpRise:
 	subq.w	#0x1,0xBA(a6)	| 00D078
 	bpl.b	loc_00D08C	| 00D07C
 	move.w	#0x12,0x74(a6)	| 00D07E
-	move.l	#loc_00D094,(a6)	| 00D084
-	bra.b	loc_00D094	| 00D08A
+	move.l	#Tengu_JumpAir,(a6)	| 00D084
+	bra.b	Tengu_JumpAir	| 00D08A
 loc_00D08C:
 	move.l	#0x60000,0x64(a6)	| 00D08C
-loc_00D094:
+| Tengu_JumpAir [I] in the air, A or B attacks (code read 2026-12-22)
+Tengu_JumpAir:
 	move.b	0x1(a4),d0	| 00D094
 	andi.b	#0x30,d0	| 00D098
 	beq.w	loc_00D134	| 00D09C
 	cmpi.b	#0x2,0xBD(a6)	| 00D0A0
 	beq.b	loc_00D0C8	| 00D0A6
 	move.b	#0x1,0xF1(a6)	| 00D0A8
-	move.l	#loc_00D0FA,(a6)	| 00D0AE
+	move.l	#Tengu_AirAttack,(a6)	| 00D0AE
 	move.w	#0x14,0x74(a6)	| 00D0B4
 	cmpi.b	#0x1,0xBD(a6)	| 00D0BA
 	beq.b	loc_00D0F2	| 00D0C0
@@ -2450,29 +2613,31 @@ loc_00D0C8:
 	move.b	#0x2,0xF1(a6)	| 00D0CE
 	cmpi.b	#0x2,0xBD(a6)	| 00D0D4
 	bne.b	loc_00D0F2	| 00D0DA
-	move.l	#loc_00D0FA,(a6)	| 00D0DC
+	move.l	#Tengu_AirAttack,(a6)	| 00D0DC
 	move.w	#0x1300,d0	| 00D0E2
-	lea.l	(loc_00D9F6,pc),a0	| 00D0E6
+	lea.l	(TenguAirCut_Init,pc),a0	| 00D0E6
 	jsr	(Task_SpawnChild).w	| 00D0EA
 	move.l	a6,0x94(a1)	| 00D0EE
 loc_00D0F2:
 	move.w	#0x11,d0	| 00D0F2
 	jsr	(Sound_PlayPanned).w	| 00D0F6
-loc_00D0FA:
+| Tengu_AirAttack [I] attack in the air; power level 1 spawns TenguShot_Init (code read 2026-12-22)
+Tengu_AirAttack:
 	cmpi.b	#0x1,0xBD(a6)	| 00D0FA
-	bne.b	loc_00D122	| 00D100
+	bne.b	Tengu_AirAttackEnd	| 00D100
 	move.b	0x79(a6),d0	| 00D102
 	move.w	d0,ccr	| 00D106
-	bpl.w	loc_00D122	| 00D108
+	bpl.w	Tengu_AirAttackEnd	| 00D108
 	move.w	#0x1300,d0	| 00D10C
-	lea.l	(loc_00D634,pc),a0	| 00D110
+	lea.l	(TenguShot_Init,pc),a0	| 00D110
 	jsr	(Task_SpawnChild).w	| 00D114
 	move.l	a6,0x94(a1)	| 00D118
-	move.l	#loc_00D122,(a6)	| 00D11C
-loc_00D122:
+	move.l	#Tengu_AirAttackEnd,(a6)	| 00D11C
+| Tengu_AirAttackEnd [I] then falls (code read 2026-12-22)
+Tengu_AirAttackEnd:
 	tst.b	0x79(a6)	| 00D122
 	bpl.b	loc_00D154	| 00D126
-	move.l	#loc_00D094,(a6)	| 00D128
+	move.l	#Tengu_JumpAir,(a6)	| 00D128
 	move.w	#0x11,0x74(a6)	| 00D12E
 loc_00D134:
 	move.b	(a4),d0	| 00D134
@@ -2495,34 +2660,37 @@ loc_00D154:
 	jsr	(Obj_ApplyGravity).w	| 00D164
 	bne.b	loc_00D176	| 00D168
 	move.w	#0x13,0x74(a6)	| 00D16A
-	move.l	#loc_00D17A,(a6)	| 00D170
+	move.l	#Tengu_Land,(a6)	| 00D170
 loc_00D176:
-	bra.w	loc_00CE86	| 00D176
-loc_00D17A:
-	bsr.w	sub_00D5E2	| 00D17A
+	bra.w	Tengu_AnimAndDraw	| 00D176
+| Tengu_Land [I] landing, C jumps again (code read 2026-12-22)
+Tengu_Land:
+	bsr.w	Tengu_SetDefaults	| 00D17A
 	btst.b	#0x6,0x3(a4)	| 00D17E
-	bne.w	loc_00D01A	| 00D184
+	bne.w	Tengu_Jump	| 00D184
 	tst.b	0x79(a6)	| 00D188
 	bpl.b	loc_00D1A2	| 00D18C
 	move.w	#0x0,0x74(a6)	| 00D18E
 	clr.l	0x64(a6)	| 00D194
 	move.l	#Player_CrowTenguGod,(a6)	| 00D198
-	bra.w	loc_00CE86	| 00D19E
+	bra.w	Tengu_AnimAndDraw	| 00D19E
 loc_00D1A2:
-	bra.w	loc_00CE86	| 00D1A2
-loc_00D1A6:
+	bra.w	Tengu_AnimAndDraw	| 00D1A2
+| Tengu_FinishB [I] finishing move of button B (code read 2026-12-22)
+Tengu_FinishB:
 	move.w	#0x8,0x74(a6)	| 00D1A6
 	move.l	0x50(a6),0x5C(a6)	| 00D1AC
-	move.l	#loc_00D1C4,(a6)	| 00D1B2
+	move.l	#Tengu_FinishBMove,(a6)	| 00D1B2
 	move.w	#0x12,d0	| 00D1B8
 	jsr	(Sound_PlayPanned).w	| 00D1BC
-	bra.w	loc_00CE86	| 00D1C0
-loc_00D1C4:
+	bra.w	Tengu_AnimAndDraw	| 00D1C0
+| Tengu_FinishBMove [I] moves by TenguFinishOffsets (code read 2026-12-22)
+Tengu_FinishBMove:
 	tst.b	0x79(a6)	| 00D1C4
 	bpl.b	loc_00D1D8	| 00D1C8
 	move.l	#Player_CrowTenguGod,(a6)	| 00D1CA
 	clr.b	0x7B(a6)	| 00D1D0
-	bra.w	loc_00CE86	| 00D1D4
+	bra.w	Tengu_AnimAndDraw	| 00D1D4
 loc_00D1D8:
 	jsr	(Anim_SetAction).w	| 00D1D8
 	move.w	d0,d4	| 00D1DC
@@ -2530,7 +2698,7 @@ loc_00D1D8:
 	swap	d0	| 00D1E2
 	move.w	0x76(a6),d1	| 00D1E4
 	add.w	d1,d1	| 00D1E8
-	lea.l	(dat_00D210,pc),a0	| 00D1EA
+	lea.l	(TenguFinishOffsets,pc),a0	| 00D1EA
 	move.w	(a0,d1.w),d1	| 00D1EE
 	move.b	0x22(a6),d2	| 00D1F2
 	andi.w	#0x1,d2	| 00D1F6
@@ -2543,136 +2711,155 @@ loc_00D1FE:
 	move.l	d0,0x50(a6)	| 00D206
 	tst.w	d4	| 00D20A
 	bra.w	loc_00CE8A	| 00D20C
+| TenguFinishOffsets [I] X offset per animation step (code read 2026-12-22)
 | row [C]: words (read at $00D1EA)
-dat_00D210:
+TenguFinishOffsets:
 	dc.w	0x0000,0x0000,0x0000,0x0000,0x0000,0x0010,0x0030,0x0020
 	dc.w	0x0040,0x0000,0x0000,0x0060,0x0000,0x0000,0x0060,0x0000
 	dc.w	0x0000
-loc_00D232:
+| Tengu_Move09 [I] B+C: sub-action 9 (code read 2026-12-22)
+Tengu_Move09:
 	move.w	#0x9,0x74(a6)	| 00D232
 	move.b	#0x2,0xF0(a6)	| 00D238
-	move.l	#loc_00D248,(a6)	| 00D23E
-	bra.w	loc_00CE86	| 00D244
-loc_00D248:
+	move.l	#Tengu_Move09End,(a6)	| 00D23E
+	bra.w	Tengu_AnimAndDraw	| 00D244
+| Tengu_Move09End [I] end of the animation (code read 2026-12-22)
+Tengu_Move09End:
 	tst.b	0x79(a6)	| 00D248
-	bpl.w	loc_00CE86	| 00D24C
+	bpl.w	Tengu_AnimAndDraw	| 00D24C
 	move.l	#Player_CrowTenguGod,(a6)	| 00D250
-	bra.w	loc_00CE86	| 00D256
-loc_00D25A:
+	bra.w	Tengu_AnimAndDraw	| 00D256
+| Tengu_Guard [I] A+B: sub-action $19 (code read 2026-12-22)
+Tengu_Guard:
 	move.b	#0x4,0xF0(a6)	| 00D25A
 	move.w	#0x19,0x74(a6)	| 00D260
-	move.l	#loc_00D26C,(a6)	| 00D266
-loc_00D26C:
+	move.l	#Tengu_GuardHold,(a6)	| 00D266
+| Tengu_GuardHold [I] while A+B are held (code read 2026-12-22)
+Tengu_GuardHold:
 	tst.b	0x79(a6)	| 00D26C
 	bmi.b	loc_00D286	| 00D270
 	jsr	(Obj_FaceFromSign).l	| 00D272
 	move.b	(a4),d2	| 00D278
 	andi.b	#0x30,d2	| 00D27A
 	cmpi.b	#0x30,d2	| 00D27E
-	beq.w	loc_00CE86	| 00D282
+	beq.w	Tengu_AnimAndDraw	| 00D282
 loc_00D286:
 	move.l	#Player_CrowTenguGod,(a6)	| 00D286
-	bra.w	loc_00CE86	| 00D28C
-loc_00D290:
-	move.l	#loc_00D296,(a6)	| 00D290
-loc_00D296:
+	bra.w	Tengu_AnimAndDraw	| 00D28C
+| Tengu_Dead [I] no energy left (code read 2026-12-22)
+Tengu_Dead:
+	move.l	#Tengu_DeathStart,(a6)	| 00D290
+| Tengu_DeathStart [I] death animation, sound $18EF (code read 2026-12-22)
+Tengu_DeathStart:
 	move.b	0x21(a6),0x20(a6)	| 00D296
 	move.w	#0x2,0xB0(a6)	| 00D29C
 	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 00D2A2
-	beq.w	loc_00CE86	| 00D2A6
+	beq.w	Tengu_AnimAndDraw	| 00D2A6
 	tst.w	(SCENE_STEP-A5_BASE,a5)	| 00D2AA
-	bne.w	loc_00CE86	| 00D2AE
+	bne.w	Tengu_AnimAndDraw	| 00D2AE
 	move.w	#0x21,0x74(a6)	| 00D2B2
 	move.w	#0x18EF,d0	| 00D2B8
 	jsr	(Sound_Queue).w	| 00D2BC
-	move.l	#loc_00D2CA,(a6)	| 00D2C0
-	bra.w	loc_00CE86	| 00D2C6
-loc_00D2CA:
+	move.l	#Tengu_DeathEnd,(a6)	| 00D2C0
+	bra.w	Tengu_AnimAndDraw	| 00D2C6
+| Tengu_DeathEnd [I] then Player_LoseLife (code read 2026-12-22)
+Tengu_DeathEnd:
 	move.b	0x21(a6),0x20(a6)	| 00D2CA
 	move.w	#0x2,0xB0(a6)	| 00D2D0
 	tst.b	0x79(a6)	| 00D2D6
-	bpl.w	loc_00CE86	| 00D2DA
+	bpl.w	Tengu_AnimAndDraw	| 00D2DA
 	move.b	0x8D(a6),d1	| 00D2DE
 	jsr	(Player_Spawn).l	| 00D2E2
-	jmp	(loc_00701C).l	| 00D2E8
-loc_00D2EE:
+	jmp	(Player_LoseLife).l	| 00D2E8
+| Tengu_Power2Attack [I] power level 2 (code read 2026-12-22)
+Tengu_Power2Attack:
 	move.b	#0x7,0xF0(a6)	| 00D2EE
 	move.w	#0x5,0x74(a6)	| 00D2F4
 	clr.b	0x79(a6)	| 00D2FA
-	move.l	#loc_00D304,(a6)	| 00D2FE
-loc_00D304:
+	move.l	#Tengu_Power2Start,(a6)	| 00D2FE
+| Tengu_Power2Start [I] end of the first animation (code read 2026-12-22)
+Tengu_Power2Start:
 	tst.b	0x79(a6)	| 00D304
-	bpl.w	loc_00CE86	| 00D308
+	bpl.w	Tengu_AnimAndDraw	| 00D308
 	move.w	#0x8,0x74(a6)	| 00D30C
 	move.w	#0x61,0xB6(a6)	| 00D312
 	move.w	#0x1300,d0	| 00D318
-	move.l	#loc_00D322,(a6)	| 00D31C
-loc_00D322:
+	move.l	#Tengu_Power2Fire,(a6)	| 00D31C
+| Tengu_Power2Fire [I] 97 frames, a TenguPower2_Init every 32 (code read 2026-12-22)
+Tengu_Power2Fire:
 	subq.w	#0x1,0xB6(a6)	| 00D322
 	beq.b	loc_00D350	| 00D326
 	move.w	0xB6(a6),d0	| 00D328
 	andi.w	#0x1F,d0	| 00D32C
-	bne.w	loc_00CE86	| 00D330
+	bne.w	Tengu_AnimAndDraw	| 00D330
 	move.w	#0x40,d0	| 00D334
 	jsr	(Sound_PlayPanned).w	| 00D338
 	move.w	#0x1300,d0	| 00D33C
-	lea.l	(loc_00D746,pc),a0	| 00D340
+	lea.l	(TenguPower2_Init,pc),a0	| 00D340
 	jsr	(Task_SpawnChild).w	| 00D344
 	move.l	a6,0x94(a1)	| 00D348
-	bra.w	loc_00CE86	| 00D34C
+	bra.w	Tengu_AnimAndDraw	| 00D34C
 loc_00D350:
 	move.l	#Player_CrowTenguGod,(a6)	| 00D350
-	bra.w	loc_00CE86	| 00D356
-loc_00D35A:
+	bra.w	Tengu_AnimAndDraw	| 00D356
+| Tengu_ChargeShot [I] charge released (code read 2026-12-22)
+Tengu_ChargeShot:
 	move.w	#0x13,d0	| 00D35A
 	jsr	(Sound_PlayPanned).w	| 00D35E
 	move.w	#0xA,0x74(a6)	| 00D362
-	move.l	#loc_00D36E,(a6)	| 00D368
-loc_00D36E:
+	move.l	#Tengu_ChargeShotFire,(a6)	| 00D368
+| Tengu_ChargeShotFire [I] spawns TenguReturn_Init on the marked frame (code read 2026-12-22)
+Tengu_ChargeShotFire:
 	move.b	0x79(a6),d0	| 00D36E
 	move.w	d0,ccr	| 00D372
-	bpl.w	loc_00CE86	| 00D374
+	bpl.w	Tengu_AnimAndDraw	| 00D374
 	move.w	#0x1300,d0	| 00D378
-	lea.l	(loc_00D862,pc),a0	| 00D37C
+	lea.l	(TenguReturn_Init,pc),a0	| 00D37C
 	jsr	(Task_SpawnChild).w	| 00D380
 	move.l	a6,0x94(a1)	| 00D384
 	move.b	#0x80,0xBF(a6)	| 00D388
-	move.l	#loc_00D394,(a6)	| 00D38E
-loc_00D394:
+	move.l	#Tengu_ChargeShotEnd,(a6)	| 00D38E
+| Tengu_ChargeShotEnd [I] end of the animation (code read 2026-12-22)
+Tengu_ChargeShotEnd:
 	tst.b	0x79(a6)	| 00D394
-	bpl.w	loc_00CE86	| 00D398
+	bpl.w	Tengu_AnimAndDraw	| 00D398
 	move.w	#0xB,0x74(a6)	| 00D39C
-	move.l	#loc_00D3A8,(a6)	| 00D3A2
-loc_00D3A8:
+	move.l	#Tengu_ChargeShotWait,(a6)	| 00D3A2
+| Tengu_ChargeShotWait [I] waits for the thrown object to come back (code read 2026-12-22)
+Tengu_ChargeShotWait:
 	tst.b	0xBF(a6)	| 00D3A8
-	bmi.w	loc_00CE86	| 00D3AC
+	bmi.w	Tengu_AnimAndDraw	| 00D3AC
 	move.w	#0xC,0x74(a6)	| 00D3B0
 	clr.b	0x79(a6)	| 00D3B6
-	move.l	#loc_00D3C0,(a6)	| 00D3BA
-loc_00D3C0:
+	move.l	#Tengu_ChargeShotCatch,(a6)	| 00D3BA
+| Tengu_ChargeShotCatch [I] catches it (code read 2026-12-22)
+Tengu_ChargeShotCatch:
 	tst.b	0x79(a6)	| 00D3C0
-	bpl.w	loc_00CE86	| 00D3C4
+	bpl.w	Tengu_AnimAndDraw	| 00D3C4
 	move.l	#Player_CrowTenguGod,(a6)	| 00D3C8
-	bra.w	loc_00CE86	| 00D3CE
-loc_00D3D2:
+	bra.w	Tengu_AnimAndDraw	| 00D3CE
+| Tengu_SuperAttack [I] power level 3: spawns SuperAttack_Init (code read 2026-12-22)
+Tengu_SuperAttack:
 	move.w	#0x0,0x74(a6)	| 00D3D2
 	move.b	#0xFF,0xBF(a6)	| 00D3D8
 	move.w	#0x1300,d0	| 00D3DE
-	lea.l	(loc_00769C).l,a0	| 00D3E2
+	lea.l	(SuperAttack_Init).l,a0	| 00D3E2
 	jsr	(Task_SpawnChild).w	| 00D3E8
 	move.l	a6,0x94(a1)	| 00D3EC
 	move.l	a1,0x98(a6)	| 00D3F0
-	move.l	#loc_00D3FE,(a6)	| 00D3F4
-	bra.w	loc_00CE86	| 00D3FA
-loc_00D3FE:
+	move.l	#Tengu_SuperAttackWait,(a6)	| 00D3F4
+	bra.w	Tengu_AnimAndDraw	| 00D3FA
+| Tengu_SuperAttackWait [I] waits for D (code read 2026-12-22)
+Tengu_SuperAttackWait:
 	move.b	0x7(a4),d0	| 00D3FE
 	andi.w	#0xF0,d0	| 00D402
-	beq.w	loc_00CE86	| 00D406
+	beq.w	Tengu_AnimAndDraw	| 00D406
 	movea.l	0x98(a6),a1	| 00D40A
 	move.b	#0x1,0xB8(a1)	| 00D40E
 	move.l	#Player_CrowTenguGod,(a6)	| 00D414
-	bra.w	loc_00CE86	| 00D41A
-loc_00D41E:
+	bra.w	Tengu_AnimAndDraw	| 00D41A
+| Tengu_OnHit [I] hit routine of form 2 (code read 2026-12-22)
+Tengu_OnHit:
 	move.b	0xE8(a6),d7	| 00D41E
 	btst.b	#0x5,d7	| 00D422
 	bne.w	loc_00D4CC	| 00D426
@@ -2682,7 +2869,7 @@ loc_00D41E:
 	jsr	(Sound_PlayPanned).w	| 00D434
 	move.w	#0x5A,0xB0(a6)	| 00D438
 	tst.w	0x24(a6)	| 00D43E
-	bne.w	loc_00D53C	| 00D442
+	bne.w	Tengu_HitAir	| 00D442
 	clr.l	0x24(a6)	| 00D446
 	clr.l	0x64(a6)	| 00D44A
 	movea.l	0xA8(a6),a4	| 00D44E
@@ -2695,32 +2882,33 @@ loc_00D41E:
 	move.l	#0x1E001C,d1	| 00D468
 loc_00D46E:
 	move.b	0xE8(a6),d0	| 00D46E
-	move.l	#loc_0065BC,0xEA(a6)	| 00D472
+	move.l	#Player_OnHit,0xEA(a6)	| 00D472
 	andi.b	#0x40,d0	| 00D47A
 	beq.b	loc_00D482	| 00D47E
 	swap	d1	| 00D480
 loc_00D482:
 	move.w	d1,0x74(a6)	| 00D482
-	move.l	#loc_00D4AE,(a6)	| 00D486
-	bra.w	loc_00CE86	| 00D48C
+	move.l	#Tengu_HitEnd,(a6)	| 00D486
+	bra.w	Tengu_AnimAndDraw	| 00D48C
 loc_00D490:
 	move.b	#0x1,0x7A(a6)	| 00D490
 	clr.b	0xE8(a6)	| 00D496
 	move.l	0xEA(a6),(a6)	| 00D49A
-	move.l	#loc_0065BC,0xEA(a6)	| 00D49E
+	move.l	#Player_OnHit,0xEA(a6)	| 00D49E
 	movea.l	(a6),a0	| 00D4A6
 	jmp	(a0)	| 00D4A8
 	dc.b	0x60,0x00,0xF9,0xDA
-loc_00D4AE:
+| Tengu_HitEnd [I] end of the hit animation, or death (code read 2026-12-22)
+Tengu_HitEnd:
 	tst.b	0x79(a6)	| 00D4AE
-	bpl.w	loc_00CE86	| 00D4B2
+	bpl.w	Tengu_AnimAndDraw	| 00D4B2
 	clr.b	0xE8(a6)	| 00D4B6
 	tst.w	0x86(a6)	| 00D4BA
-	beq.w	loc_00D290	| 00D4BE
+	beq.w	Tengu_Dead	| 00D4BE
 	move.l	#Player_CrowTenguGod,(a6)	| 00D4C2
-	bra.w	loc_00CE86	| 00D4C8
+	bra.w	Tengu_AnimAndDraw	| 00D4C8
 loc_00D4CC:
-	move.l	#loc_00D4FA,(a6)	| 00D4CC
+	move.l	#Tengu_PushedBack,(a6)	| 00D4CC
 	clr.b	0x71(a6)	| 00D4D2
 	jsr	(Anim_SetAction).w	| 00D4D6
 	move.b	#0xA,0x7A(a6)	| 00D4DA
@@ -2728,9 +2916,10 @@ loc_00D4CC:
 	movea.l	0xA8(a6),a4	| 00D4E6
 	move.w	0x50(a6),d0	| 00D4EA
 	cmp.w	0x50(a4),d0	| 00D4EE
-	bls.b	loc_00D4FA	| 00D4F2
+	bls.b	Tengu_PushedBack	| 00D4F2
 	move.w	#0x3,0x5C(a6)	| 00D4F4
-loc_00D4FA:
+| Tengu_PushedBack [I] slides back, guard kept (code read 2026-12-22)
+Tengu_PushedBack:
 	move.l	0x5C(a6),d0	| 00D4FA
 	move.w	#0x999A,d1	| 00D4FE
 	jsr	(Math_MulFixed).w	| 00D502
@@ -2739,56 +2928,60 @@ loc_00D4FA:
 	jsr	(Obj_ClampXToCamera,pc)	| 00D50E
 	move.l	d0,0x50(a6)	| 00D512
 	tst.b	0x7A(a6)	| 00D516
-	bne.w	loc_00CE86	| 00D51A
+	bne.w	Tengu_AnimAndDraw	| 00D51A
 	clr.b	0xE8(a6)	| 00D51E
 	move.b	#0x80,0x79(a6)	| 00D522
 	move.l	0xEA(a6),(a6)	| 00D528
-	move.l	#loc_0065BC,0xEA(a6)	| 00D52C
+	move.l	#Player_OnHit,0xEA(a6)	| 00D52C
 	clr.l	0x5C(a6)	| 00D534
-	bra.w	loc_00CE86	| 00D538
-loc_00D53C:
+	bra.w	Tengu_AnimAndDraw	| 00D538
+| Tengu_HitAir [I] hit in the air (code read 2026-12-22)
+Tengu_HitAir:
 	move.w	#0x1F,0x74(a6)	| 00D53C
 	move.w	#0x96,0xB0(a6)	| 00D542
 	clr.l	0x64(a6)	| 00D548
-	move.l	#loc_0065BC,0xEA(a6)	| 00D54C
+	move.l	#Player_OnHit,0xEA(a6)	| 00D54C
 	move.b	0xE8(a6),d0	| 00D554
 	andi.b	#0x40,d0	| 00D558
 	beq.b	loc_00D564	| 00D55C
 	move.w	#0x20,0x74(a6)	| 00D55E
 loc_00D564:
-	move.l	#loc_00D584,(a6)	| 00D564
+	move.l	#Tengu_HitAirFall,(a6)	| 00D564
 	move.w	#0xFFFD,0x5C(a6)	| 00D56A
 	movea.l	0xA8(a6),a4	| 00D570
 	move.w	0x50(a6),d0	| 00D574
 	cmp.w	0x50(a4),d0	| 00D578
-	bls.b	loc_00D584	| 00D57C
+	bls.b	Tengu_HitAirFall	| 00D57C
 	move.w	#0x3,0x5C(a6)	| 00D57E
-loc_00D584:
+| Tengu_HitAirFall [I] falls (code read 2026-12-22)
+Tengu_HitAirFall:
 	move.l	0x5C(a6),d0	| 00D584
 	add.l	0x50(a6),d0	| 00D588
 	jsr	(Obj_ClampXToCamera,pc)	| 00D58C
 	move.l	d0,0x50(a6)	| 00D590
 	jsr	(Obj_ApplyGravity).w	| 00D594
-	bne.w	loc_00CE86	| 00D598
+	bne.w	Tengu_AnimAndDraw	| 00D598
 	tst.w	0x86(a6)	| 00D59C
-	beq.w	loc_00D290	| 00D5A0
+	beq.w	Tengu_Dead	| 00D5A0
 	move.w	#0x22,0x74(a6)	| 00D5A4
-	move.l	#loc_00D5B4,(a6)	| 00D5AA
-	bra.w	loc_00CE86	| 00D5B0
-loc_00D5B4:
+	move.l	#Tengu_GetUp,(a6)	| 00D5AA
+	bra.w	Tengu_AnimAndDraw	| 00D5B0
+| Tengu_GetUp [I] on the ground, a button gets up faster (code read 2026-12-22)
+Tengu_GetUp:
 	move.b	0x7(a4),d0	| 00D5B4
 	andi.w	#0xF0,d0	| 00D5B8
 	beq.b	loc_00D5C2	| 00D5BC
 	jsr	(Anim_SetAction).w	| 00D5BE
 loc_00D5C2:
 	tst.b	0x79(a6)	| 00D5C2
-	bpl.w	loc_00CE86	| 00D5C6
+	bpl.w	Tengu_AnimAndDraw	| 00D5C6
 	move.w	#0x0,0x74(a6)	| 00D5CA
 	clr.l	0x64(a6)	| 00D5D0
 	clr.b	0xE8(a6)	| 00D5D4
 	move.l	#Player_CrowTenguGod,(a6)	| 00D5D8
-	bra.w	loc_00CE86	| 00D5DE
-sub_00D5E2:
+	bra.w	Tengu_AnimAndDraw	| 00D5DE
+| Tengu_SetDefaults [I] power level taken over, boxes, code (code read 2026-12-22)
+Tengu_SetDefaults:
 	tst.b	0xBC(a6)	| 00D5E2
 	beq.b	loc_00D5F4	| 00D5E6
 	move.b	0xBC(a6),0xBD(a6)	| 00D5E8
@@ -2813,14 +3006,15 @@ loc_00D622:
 	move.b	#0x16,0x21(a6)	| 00D62C
 loc_00D632:
 	rts	| 00D632
-loc_00D634:
+| TenguShot_Init [I] shot of power level 1, with two weaving shots (code read 2026-12-22)
+TenguShot_Init:
 	move.w	#0x1300,d0	| 00D634
-	lea.l	(loc_00D944,pc),a0	| 00D638
+	lea.l	(TenguWeave_Init,pc),a0	| 00D638
 	jsr	(Task_SpawnChild).w	| 00D63C
 	move.l	a6,0x94(a1)	| 00D640
 	move.b	#0xFC,0xB8(a1)	| 00D644
 	move.w	#0x1300,d0	| 00D64A
-	lea.l	(loc_00D944,pc),a0	| 00D64E
+	lea.l	(TenguWeave_Init,pc),a0	| 00D64E
 	jsr	(Task_SpawnChild).w	| 00D652
 	move.l	a6,0x94(a1)	| 00D656
 	move.b	#0x8,0xB8(a1)	| 00D65A
@@ -2839,7 +3033,7 @@ loc_00D634:
 	move.b	#0x1,0xE6(a6)	| 00D6A8
 	moveq	#0x6,d0	| 00D6AE
 	moveq	#0x40,d1	| 00D6B0
-	move.l	#loc_00D70E,0xEA(a6)	| 00D6B2
+	move.l	#TenguShot_OnHit,0xEA(a6)	| 00D6B2
 	move.b	0x22(a4),0x22(a6)	| 00D6BA
 	beq.b	loc_00D6C6	| 00D6C0
 	moveq	#-0x6,d0	| 00D6C2
@@ -2848,8 +3042,9 @@ loc_00D6C6:
 	move.w	d0,0x5C(a6)	| 00D6C6
 	add.w	d1,0x50(a6)	| 00D6CA
 	move.b	#0x10,0xE4(a6)	| 00D6CE
-	move.l	#loc_00D6DA,(a6)	| 00D6D4
-loc_00D6DA:
+	move.l	#TenguShot_Fly,(a6)	| 00D6D4
+| TenguShot_Fly [I] until it leaves the screen (code read 2026-12-22)
+TenguShot_Fly:
 	move.w	0x5C(a6),d0	| 00D6DA
 	add.w	d0,0x50(a6)	| 00D6DE
 	jsr	(Anim_SetAction).w	| 00D6E2
@@ -2864,13 +3059,15 @@ loc_00D700:
 	move.w	0x54(a6),0xA(a6)	| 00D700
 	jsr	(Collide_AddToListC).w	| 00D706
 	jmp	(DrawList_Add).w	| 00D70A
-loc_00D70E:
+| TenguShot_OnHit [I] bursts (code read 2026-12-22)
+TenguShot_OnHit:
 	move.w	#0x45,0x74(a6)	| 00D70E
 	clr.b	0x1E(a6)	| 00D714
 	clr.b	0x79(a6)	| 00D718
-	move.l	#loc_00D728,(a6)	| 00D71C
+	move.l	#TenguShot_Burst,(a6)	| 00D71C
 	move.b	#0x22,0x20(a6)	| 00D722
-loc_00D728:
+| TenguShot_Burst [I] animation $45 (code read 2026-12-22)
+TenguShot_Burst:
 	tst.b	0x79(a6)	| 00D728
 	bpl.b	loc_00D732	| 00D72C
 	jmp	(Task_Kill).w	| 00D72E
@@ -2880,7 +3077,8 @@ loc_00D732:
 	move.l	a0,0x3C(a6)	| 00D73A
 	jsr	(Obj_UpdateScreenPos).w	| 00D73E
 	jmp	(DrawList_Add).w	| 00D742
-loc_00D746:
+| TenguPower2_Init [I] shot of power level 2 (code read 2026-12-22)
+TenguPower2_Init:
 	movea.l	0x94(a6),a4	| 00D746
 	move.w	#0x6,0x72(a6)	| 00D74A
 	move.w	#0x23,0x74(a6)	| 00D750
@@ -2891,7 +3089,7 @@ loc_00D746:
 	move.b	#0xFF,0x8E(a6)	| 00D76E
 	moveq	#0x8,d0	| 00D774
 	moveq	#0x40,d1	| 00D776
-	move.l	#loc_00D92C,0xEA(a6)	| 00D778
+	move.l	#TenguShot_OnHitGoOn,0xEA(a6)	| 00D778
 	move.b	0x22(a4),0x22(a6)	| 00D780
 	beq.b	loc_00D78C	| 00D786
 	moveq	#-0x8,d0	| 00D788
@@ -2911,8 +3109,9 @@ loc_00D78C:
 	move.w	0x50(a6),0xB8(a6)	| 00D7B8
 	clr.w	0xB0(a6)	| 00D7BE
 	move.b	#0x80,0xE4(a6)	| 00D7C2
-	move.l	#loc_00D7CE,(a6)	| 00D7C8
-loc_00D7CE:
+	move.l	#TenguPower2_Fly,(a6)	| 00D7C8
+| TenguPower2_Fly [I] draws a trail of its last 4 positions (code read 2026-12-22)
+TenguPower2_Fly:
 	addq.w	#0x1,0xB0(a6)	| 00D7CE
 	lea.l	0x40(a6),a0	| 00D7D2
 	lea.l	0x42(a6),a1	| 00D7D6
@@ -2937,7 +3136,7 @@ loc_00D804:
 	moveq	#0x0,d0	| 00D80C
 	move.w	0xB0(a6),d0	| 00D80E
 	add.w	d6,d6	| 00D812
-	lea.l	(loc_00D85A,pc),a0	| 00D814
+	lea.l	(TenguPower2TrailFrames,pc),a0	| 00D814
 	and.b	(a0,d6.w),d0	| 00D818
 	bne.b	loc_00D840	| 00D81C
 	move.w	0x72(a6),d0	| 00D81E
@@ -2959,12 +3158,14 @@ loc_00D840:
 	rts	| 00D854
 loc_00D856:
 	jmp	(Task_Kill).w	| 00D856
-loc_00D85A:
+| TenguPower2TrailFrames [I] which trail images are shown, by frame (code read 2026-12-22)
+TenguPower2TrailFrames:
 	btst.l	d0,d6	| 00D85A
 	btst.l	d1,d6	| 00D85C
 	btst.l	d3,d5	| 00D85E
 	btst.l	d7,d4	| 00D860
-loc_00D862:
+| TenguReturn_Init [I] thrown object that comes back (code read 2026-12-22)
+TenguReturn_Init:
 	movea.l	0x94(a6),a4	| 00D862
 	move.l	#Obj_Draw,0x38(a6)	| 00D866
 	move.w	#0x6,0x72(a6)	| 00D86E
@@ -2978,7 +3179,7 @@ loc_00D862:
 	move.b	#0x1,0xE6(a6)	| 00D89E
 	moveq	#0xC,d0	| 00D8A4
 	moveq	#0x36,d1	| 00D8A6
-	move.l	#loc_00D92C,0xEA(a6)	| 00D8A8
+	move.l	#TenguShot_OnHitGoOn,0xEA(a6)	| 00D8A8
 	move.b	0x22(a4),0x22(a6)	| 00D8B0
 	beq.b	loc_00D8BC	| 00D8B6
 	moveq	#-0x36,d1	| 00D8B8
@@ -2988,16 +3189,18 @@ loc_00D8BC:
 	add.w	d1,0x50(a6)	| 00D8C0
 	move.b	#0x10,0xE4(a6)	| 00D8C4
 	move.w	#0x28,0xB0(a6)	| 00D8CA
-	move.l	#loc_00D8D6,(a6)	| 00D8D0
-loc_00D8D6:
+	move.l	#TenguReturn_Out,(a6)	| 00D8D0
+| TenguReturn_Out [I] flies out (code read 2026-12-22)
+TenguReturn_Out:
 	subq.w	#0x1,0xB0(a6)	| 00D8D6
 	bne.b	loc_00D906	| 00D8DA
 	move.w	#0x24,0xB0(a6)	| 00D8DC
 	neg.w	0x5C(a6)	| 00D8E2
-	move.l	#loc_00D8F4,(a6)	| 00D8E6
+	move.l	#TenguReturn_Back,(a6)	| 00D8E6
 	move.w	#0x6A,d0	| 00D8EC
 	jsr	(Sound_PlayPanned).w	| 00D8F0
-loc_00D8F4:
+| TenguReturn_Back [I] comes back, then tells the Tengu (code read 2026-12-22)
+TenguReturn_Back:
 	subq.w	#0x1,0xB0(a6)	| 00D8F4
 	bne.b	loc_00D906	| 00D8F8
 	movea.l	0x94(a6),a4	| 00D8FA
@@ -3013,14 +3216,16 @@ loc_00D906:
 	move.w	0x54(a6),0xA(a6)	| 00D91E
 	jsr	(Collide_AddToListC).w	| 00D924
 	jmp	(DrawList_Add).w	| 00D928
-loc_00D92C:
+| TenguShot_OnHitGoOn [I] goes on after a hit (code read 2026-12-22)
+TenguShot_OnHitGoOn:
 	move.l	0xEA(a6),(a6)	| 00D92C
-	move.l	#loc_00D92C,0xEA(a6)	| 00D930
+	move.l	#TenguShot_OnHitGoOn,0xEA(a6)	| 00D930
 	clr.b	0xE8(a6)	| 00D938
 	clr.b	0x7A(a6)	| 00D93C
 	movea.l	(a6),a0	| 00D940
 	jmp	(a0)	| 00D942
-loc_00D944:
+| TenguWeave_Init [I] weaving shot (code read 2026-12-22)
+TenguWeave_Init:
 	movea.l	0x94(a6),a4	| 00D944
 	move.b	0x20(a4),0x20(a6)	| 00D948
 	move.l	#Obj_Draw,0x38(a6)	| 00D94E
@@ -3034,15 +3239,16 @@ loc_00D944:
 	move.b	#0x1,0xE5(a6)	| 00D982
 	move.b	#0x1,0xE6(a6)	| 00D988
 	moveq	#0x4,d0	| 00D98E
-	move.l	#loc_00D70E,0xEA(a6)	| 00D990
+	move.l	#TenguShot_OnHit,0xEA(a6)	| 00D990
 	move.b	0x22(a4),0x22(a6)	| 00D998
 	beq.b	loc_00D9A2	| 00D99E
 	moveq	#-0x4,d0	| 00D9A0
 loc_00D9A2:
 	move.w	d0,0x5C(a6)	| 00D9A2
 	move.b	#0x10,0xE4(a6)	| 00D9A6
-	move.l	#loc_00D9B2,(a6)	| 00D9AC
-loc_00D9B2:
+	move.l	#TenguWeave_Fly,(a6)	| 00D9AC
+| TenguWeave_Fly [I] until it leaves the screen (code read 2026-12-22)
+TenguWeave_Fly:
 	move.w	0x5C(a6),d0	| 00D9B2
 	add.w	d0,0x50(a6)	| 00D9B6
 	move.b	0xB8(a6),d0	| 00D9BA
@@ -3061,18 +3267,20 @@ loc_00D9E8:
 	move.w	0x54(a6),0xA(a6)	| 00D9E8
 	jsr	(Collide_AddToListC).w	| 00D9EE
 	jmp	(DrawList_Add).w	| 00D9F2
-loc_00D9F6:
+| TenguAirCut_Init [I] effect around him in the air, power level 2 (code read 2026-12-22)
+TenguAirCut_Init:
 	move.w	#0x6,0x72(a6)	| 00D9F6
 	move.w	#0x2,0x74(a6)	| 00D9FC
 	move.b	#0x1,0xE5(a6)	| 00DA02
 	move.b	#0x1,0xE6(a6)	| 00DA08
 	move.l	#Obj_Draw,0x38(a6)	| 00DA0E
 	move.b	#0x18,0xE4(a6)	| 00DA16
-	move.l	#loc_00D92C,0xEA(a6)	| 00DA1C
-	move.l	#loc_00DA32,(a6)	| 00DA24
+	move.l	#TenguShot_OnHitGoOn,0xEA(a6)	| 00DA1C
+	move.l	#TenguAirCut_Follow,(a6)	| 00DA24
 	move.w	#0x6A,d0	| 00DA2A
 	jsr	(Sound_PlayPanned).w	| 00DA2E
-loc_00DA32:
+| TenguAirCut_Follow [I] follows him until he lands (code read 2026-12-22)
+TenguAirCut_Follow:
 	movea.l	0x94(a6),a4	| 00DA32
 	move.l	0x50(a4),0x50(a6)	| 00DA36
 	move.l	0x54(a4),0x54(a6)	| 00DA3C
@@ -3092,9 +3300,9 @@ loc_00DA5E:
 	jmp	(DrawList_Add).w	| 00DA78
 | Player_Kirimaru [C] main routine of form 3, Kirimaru (character $22) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Player_Kirimaru:
-	bsr.w	sub_00E336	| 00DA7C
+	bsr.w	Kirimaru_SetDefaults	| 00DA7C
 	tst.w	0x86(a6)	| 00DA80
-	beq.w	loc_00DF1C	| 00DA84
+	beq.w	Kirimaru_Dead	| 00DA84
 	move.w	#0x30,0x80(a6)	| 00DA88
 	clr.b	0xBE(a6)	| 00DA8E
 	clr.b	0xB9(a6)	| 00DA92
@@ -3103,16 +3311,17 @@ Player_Kirimaru:
 	clr.b	0xF1(a6)	| 00DAA0
 	btst.b	#0x0,0xFB(a6)	| 00DAA4
 	bne.w	loc_00DB34	| 00DAAA
-	move.l	#loc_00DAB4,(a6)	| 00DAAE
-loc_00DAB4:
-	bsr.w	sub_00E336	| 00DAB4
+	move.l	#Kirimaru_Walk,(a6)	| 00DAAE
+| Kirimaru_Walk [I] stands and walks, reads the buttons (code read 2026-12-22)
+Kirimaru_Walk:
+	bsr.w	Kirimaru_SetDefaults	| 00DAB4
 	tst.b	0xF5(a6)	| 00DAB8
 	bne.b	loc_00DACC	| 00DABC
 	clr.w	0x74(a6)	| 00DABE
-	move.l	#loc_00658C,(a6)	| 00DAC2
-	bra.w	loc_00DC02	| 00DAC8
+	move.l	#Player_ForceForm0,(a6)	| 00DAC2
+	bra.w	Kirimaru_AnimAndDraw	| 00DAC8
 loc_00DACC:
-	jsr	(sub_0066A0).l	| 00DACC
+	jsr	(Player_FaceTarget).l	| 00DACC
 	move.b	d0,0x23(a6)	| 00DAD2
 	move.b	(a4),d6	| 00DAD6
 	move.w	d6,d0	| 00DAD8
@@ -3126,46 +3335,47 @@ loc_00DACC:
 	beq.b	loc_00DB12	| 00DAF4
 	andi.b	#0x30,d2	| 00DAF6
 	cmpi.b	#0x30,d2	| 00DAFA
-	beq.w	loc_00E002	| 00DAFE
+	beq.w	Kirimaru_Guard	| 00DAFE
 	move.b	0x3(a4),d2	| 00DB02
 	andi.b	#0x60,d2	| 00DB06
 	cmpi.b	#0x60,d2	| 00DB0A
-	beq.w	loc_00DF76	| 00DB0E
+	beq.w	Kirimaru_Dash	| 00DB0E
 loc_00DB12:
 	move.b	0x1(a4),d2	| 00DB12
 	lsr.w	#0x4,d2	| 00DB16
 	move.w	d2,ccr	| 00DB18
-	bcs.w	loc_00DC36	| 00DB1A
-	bvs.w	loc_00DC2A	| 00DB1E
+	bcs.w	Kirimaru_AttackA	| 00DB1A
+	bvs.w	Kirimaru_AttackB	| 00DB1E
 	bne.b	loc_00DB2E	| 00DB22
 	asr.l	#0x1,d0	| 00DB24
 	move.l	d0,0x5C(a6)	| 00DB26
-	bra.w	loc_00DDB2	| 00DB2A
+	bra.w	Kirimaru_Jump	| 00DB2A
 loc_00DB2E:
 	move.b	0x7(a4),d2	| 00DB2E
 	bpl.b	loc_00DB42	| 00DB32
 loc_00DB34:
 	clr.w	0x74(a6)	| 00DB34
-	move.l	#loc_00640C,(a6)	| 00DB38
-	bra.w	loc_00DC02	| 00DB3E
+	move.l	#FormMenu_Open,(a6)	| 00DB38
+	bra.w	Kirimaru_AnimAndDraw	| 00DB3E
 loc_00DB42:
 	cmpi.w	#0xD,0x74(a6)	| 00DB42
 	bne.b	loc_00DB54	| 00DB48
 	tst.b	0x79(a6)	| 00DB4A
 	bpl.w	loc_00DBD0	| 00DB4E
-	bra.b	loc_00DB78	| 00DB52
+	bra.b	Kirimaru_Stand	| 00DB52
 loc_00DB54:
 	tst.b	0x23(a6)	| 00DB54
-	bmi.b	loc_00DB78	| 00DB58
+	bmi.b	Kirimaru_Stand	| 00DB58
 	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 00DB5A
 	andi.w	#0x1F,d0	| 00DB5E
-	bne.b	loc_00DB78	| 00DB62
+	bne.b	Kirimaru_Stand	| 00DB62
 	move.w	#0xD,0x74(a6)	| 00DB64
 	jsr	(Rand_Byte).w	| 00DB6A
 	add.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 00DB6E
 	andi.w	#0xF,d0	| 00DB72
 	beq.b	loc_00DB90	| 00DB76
-loc_00DB78:
+| Kirimaru_Stand [I] sub-action of the stand (code read 2026-12-22)
+Kirimaru_Stand:
 	move.w	#0x0,0x74(a6)	| 00DB78
 	moveq	#0x0,d2	| 00DB7E
 	move.b	0x23(a6),d2	| 00DB80
@@ -3185,17 +3395,17 @@ loc_00DB90:
 loc_00DBAE:
 	move.w	#0x1F,0x74(a6)	| 00DBAE
 	cmpi.b	#0x8,0xBE(a6)	| 00DBB4
-	bls.b	loc_00DC02	| 00DBBA
+	bls.b	Kirimaru_AnimAndDraw	| 00DBBA
 	move.w	#0x20,0x74(a6)	| 00DBBC
-	bra.b	loc_00DC02	| 00DBC2
+	bra.b	Kirimaru_AnimAndDraw	| 00DBC2
 loc_00DBC4:
 	cmpi.b	#0x8,0xBE(a6)	| 00DBC4
 	bls.b	loc_00DBD0	| 00DBCA
-	bra.w	loc_00DD26	| 00DBCC
+	bra.w	Kirimaru_ChargeShot	| 00DBCC
 loc_00DBD0:
 	move.l	d3,d2	| 00DBD0
 	or.l	d1,d2	| 00DBD2
-	beq.b	loc_00DC02	| 00DBD4
+	beq.b	Kirimaru_AnimAndDraw	| 00DBD4
 	move.w	#0x1,0x74(a6)	| 00DBD6
 	moveq	#0x0,d2	| 00DBDC
 	move.b	0x23(a6),d2	| 00DBDE
@@ -3209,7 +3419,8 @@ loc_00DBEE:
 	jsr	(Obj_ClampXToCamera,pc)	| 00DBF6
 	move.l	d0,0x50(a6)	| 00DBFA
 	move.l	d1,0x54(a6)	| 00DBFE
-loc_00DC02:
+| Kirimaru_AnimAndDraw [I] common end of the states (code read 2026-12-22)
+Kirimaru_AnimAndDraw:
 	jsr	(Anim_SetAction).w	| 00DC02
 	jsr	(Obj_SetShrink).w	| 00DC06
 	jsr	(Anim_FrameOfAction).w	| 00DC0A
@@ -3218,23 +3429,26 @@ loc_00DC02:
 	jsr	(Obj_UpdateScreenPos).w	| 00DC1A
 	move.w	0x54(a6),0xA(a6)	| 00DC1E
 	jmp	(DrawList_Add).l	| 00DC24
-loc_00DC2A:
+| Kirimaru_AttackB [I] button B (code read 2026-12-22)
+Kirimaru_AttackB:
 	cmpi.b	#0x3,0xBD(a6)	| 00DC2A
-	beq.w	loc_00E12E	| 00DC30
+	beq.w	Kirimaru_SuperAttack	| 00DC30
 	bra.b	loc_00DC54	| 00DC34
-loc_00DC36:
+| Kirimaru_AttackA [I] button A; power level 1, 2 or 3 changes the move (code read 2026-12-22)
+Kirimaru_AttackA:
 	cmpi.b	#0x3,0xBD(a6)	| 00DC36
-	beq.w	loc_00E12E	| 00DC3C
+	beq.w	Kirimaru_SuperAttack	| 00DC3C
 	cmpi.b	#0x2,0xBD(a6)	| 00DC40
-	beq.w	loc_00DD6C	| 00DC46
+	beq.w	Kirimaru_Power2Attack	| 00DC46
 	cmpi.b	#0x1,0xBD(a6)	| 00DC4A
-	beq.w	loc_00E044	| 00DC50
+	beq.w	Kirimaru_Power1Attack	| 00DC50
 loc_00DC54:
 	move.b	#0x1,0xF1(a6)	| 00DC54
 	move.b	#0x0,0xF0(a6)	| 00DC5A
-	lea.l	(dat_00DC66,pc),a0	| 00DC60
+	lea.l	(KirimaruAttack_Anims,pc),a0	| 00DC60
 	bra.b	loc_00DC72	| 00DC64
-dat_00DC66:
+| KirimaruAttack_Anims [I] sub-actions by stage and side (code read 2026-12-22)
+KirimaruAttack_Anims:
 	dc.b	0x00,0x03,0x00,0x03,0x00,0x04,0x00,0x04,0x00,0x05,0x00,0x05
 loc_00DC72:
 	move.l	a0,0xA4(a6)	| 00DC72
@@ -3250,9 +3464,10 @@ loc_00DC7A:
 	move.w	(a0,d0.w),0x74(a6)	| 00DC90
 	addq.b	#0x1,0xB8(a6)	| 00DC96
 	andi.b	#0x1,0xB8(a6)	| 00DC9A
-	move.l	#loc_00DCAA,(a6)	| 00DCA0
-	bra.w	loc_00DC02	| 00DCA6
-loc_00DCAA:
+	move.l	#Kirimaru_Attack,(a6)	| 00DCA0
+	bra.w	Kirimaru_AnimAndDraw	| 00DCA6
+| Kirimaru_Attack [I] attack under way, finishing stage on a hit, chain (code read 2026-12-22)
+Kirimaru_Attack:
 	move.b	0x7(a4),d2	| 00DCAA
 	andi.w	#0xF0,d2	| 00DCAE
 	beq.b	loc_00DCB8	| 00DCB2
@@ -3266,19 +3481,19 @@ loc_00DCB8:
 	move.b	0x3(a4),d2	| 00DCCA
 	lsr.w	#0x4,d2	| 00DCCE
 	move.w	d2,ccr	| 00DCD0
-	bcs.w	loc_00DC36	| 00DCD2
-	bvs.w	loc_00DC2A	| 00DCD6
+	bcs.w	Kirimaru_AttackA	| 00DCD2
+	bvs.w	Kirimaru_AttackB	| 00DCD6
 	move.l	#Player_Kirimaru,(a6)	| 00DCDA
-	bra.w	loc_00DC02	| 00DCE0
+	bra.w	Kirimaru_AnimAndDraw	| 00DCE0
 loc_00DCE4:
 	tst.b	0x7A(a6)	| 00DCE4
-	beq.w	loc_00DC02	| 00DCE8
+	beq.w	Kirimaru_AnimAndDraw	| 00DCE8
 	clr.b	0x7A(a6)	| 00DCEC
 	movea.l	0xA8(a6),a0	| 00DCF0
 	cmpi.w	#0x1,0x86(a0)	| 00DCF4
 	ble.b	loc_00DD16	| 00DCFA
 	cmpi.w	#0x4,0x86(a0)	| 00DCFC
-	ble.w	loc_00DC02	| 00DD02
+	ble.w	Kirimaru_AnimAndDraw	| 00DD02
 	move.b	#0x80,0x7B(a6)	| 00DD06
 	move.b	#0x1,0xBF(a6)	| 00DD0C
 	bra.w	loc_00DC7A	| 00DD12
@@ -3286,45 +3501,52 @@ loc_00DD16:
 	move.b	#0x2,0xBF(a6)	| 00DD16
 	move.b	#0x80,0x7B(a6)	| 00DD1C
 	bra.w	loc_00DC7A	| 00DD22
-loc_00DD26:
+| Kirimaru_ChargeShot [I] charge released (code read 2026-12-22)
+Kirimaru_ChargeShot:
 	move.w	#0x21,0x74(a6)	| 00DD26
-	move.l	#loc_00DD36,(a6)	| 00DD2C
-	bra.w	loc_00DC02	| 00DD32
-loc_00DD36:
+	move.l	#Kirimaru_ChargeShotFire,(a6)	| 00DD2C
+	bra.w	Kirimaru_AnimAndDraw	| 00DD32
+| Kirimaru_ChargeShotFire [I] spawns KirimaruFox_Init on the marked frame (code read 2026-12-22)
+Kirimaru_ChargeShotFire:
 	move.b	0x79(a6),d0	| 00DD36
 	move.w	d0,ccr	| 00DD3A
-	bpl.w	loc_00DC02	| 00DD3C
+	bpl.w	Kirimaru_AnimAndDraw	| 00DD3C
 	clr.b	0x79(a6)	| 00DD40
 	move.w	#0x4000,d0	| 00DD44
-	lea.l	(loc_00E44A,pc),a0	| 00DD48
+	lea.l	(KirimaruFox_Init,pc),a0	| 00DD48
 	jsr	(Task_SpawnChild).w	| 00DD4C
 	move.l	a6,0x94(a1)	| 00DD50
-	move.l	#loc_00DD5A,(a6)	| 00DD54
-loc_00DD5A:
+	move.l	#Kirimaru_ChargeShotEnd,(a6)	| 00DD54
+| Kirimaru_ChargeShotEnd [I] end of the animation (code read 2026-12-22)
+Kirimaru_ChargeShotEnd:
 	tst.b	0x79(a6)	| 00DD5A
-	bpl.w	loc_00DC02	| 00DD5E
+	bpl.w	Kirimaru_AnimAndDraw	| 00DD5E
 	move.l	#Player_Kirimaru,(a6)	| 00DD62
-	bra.w	loc_00DC02	| 00DD68
-loc_00DD6C:
+	bra.w	Kirimaru_AnimAndDraw	| 00DD68
+| Kirimaru_Power2Attack [I] power level 2 (code read 2026-12-22)
+Kirimaru_Power2Attack:
 	move.w	#0x13,0x74(a6)	| 00DD6C
-	move.l	#loc_00DD7C,(a6)	| 00DD72
-	bra.w	loc_00DC02	| 00DD78
-loc_00DD7C:
+	move.l	#Kirimaru_Power2Fire,(a6)	| 00DD72
+	bra.w	Kirimaru_AnimAndDraw	| 00DD78
+| Kirimaru_Power2Fire [I] spawns KirimaruPower2_Init on the marked frame (code read 2026-12-22)
+Kirimaru_Power2Fire:
 	move.b	0x79(a6),d0	| 00DD7C
 	move.w	d0,ccr	| 00DD80
-	bpl.w	loc_00DDA0	| 00DD82
+	bpl.w	Kirimaru_Power2End	| 00DD82
 	clr.b	0x79(a6)	| 00DD86
 	move.w	#0x1300,d0	| 00DD8A
-	lea.l	(loc_00E672,pc),a0	| 00DD8E
+	lea.l	(KirimaruPower2_Init,pc),a0	| 00DD8E
 	jsr	(Task_SpawnChild).w	| 00DD92
 	move.l	a6,0x94(a1)	| 00DD96
-	move.l	#loc_00DDA0,(a6)	| 00DD9A
-loc_00DDA0:
+	move.l	#Kirimaru_Power2End,(a6)	| 00DD9A
+| Kirimaru_Power2End [I] end of the animation (code read 2026-12-22)
+Kirimaru_Power2End:
 	tst.b	0x79(a6)	| 00DDA0
-	bpl.w	loc_00DC02	| 00DDA4
+	bpl.w	Kirimaru_AnimAndDraw	| 00DDA4
 	move.l	#Player_Kirimaru,(a6)	| 00DDA8
-	bra.w	loc_00DC02	| 00DDAE
-loc_00DDB2:
+	bra.w	Kirimaru_AnimAndDraw	| 00DDAE
+| Kirimaru_Jump [I] button C (code read 2026-12-22)
+Kirimaru_Jump:
 	eori.w	#0x1,0xB6(a6)	| 00DDB2
 	andi.w	#0x1,0xB6(a6)	| 00DDB8
 	beq.b	loc_00DDC8	| 00DDBE
@@ -3334,17 +3556,18 @@ loc_00DDC8:
 	move.w	#0x6,0x74(a6)	| 00DDC8
 	move.b	#0x5,0xF0(a6)	| 00DDCE
 	move.w	#0x36,0x80(a6)	| 00DDD4
-	move.l	#loc_00DDE4,(a6)	| 00DDDA
-	bra.w	loc_00DC02	| 00DDE0
-loc_00DDE4:
+	move.l	#Kirimaru_JumpCrouch,(a6)	| 00DDDA
+	bra.w	Kirimaru_AnimAndDraw	| 00DDE0
+| Kirimaru_JumpCrouch [I] before the jump (code read 2026-12-22)
+Kirimaru_JumpCrouch:
 	tst.b	0x79(a6)	| 00DDE4
 	bpl.b	loc_00DE10	| 00DDE8
 	move.w	#0x7,0x74(a6)	| 00DDEA
 	move.l	#0x70000,0x64(a6)	| 00DDF0
 	move.l	#0x6000,0x6A(a6)	| 00DDF8
 	move.w	#0xA,0xBA(a6)	| 00DE00
-	move.l	#loc_00DE26,(a6)	| 00DE06
-	bra.w	loc_00DC02	| 00DE0C
+	move.l	#Kirimaru_JumpRise,(a6)	| 00DE06
+	bra.w	Kirimaru_AnimAndDraw	| 00DE0C
 loc_00DE10:
 	move.b	(a4),d0	| 00DE10
 	jsr	(Table_ByteOfNibble).w	| 00DE12
@@ -3353,8 +3576,9 @@ loc_00DE10:
 	move.l	d0,0x5C(a6)	| 00DE1A
 	jsr	(Obj_FaceFromSign,pc)	| 00DE1E
 loc_00DE22:
-	bra.w	loc_00DC02	| 00DE22
-loc_00DE26:
+	bra.w	Kirimaru_AnimAndDraw	| 00DE22
+| Kirimaru_JumpRise [I] C held: jumps higher (code read 2026-12-22)
+Kirimaru_JumpRise:
 	subq.w	#0x1,0xBA(a6)	| 00DE26
 	bpl.b	loc_00DE46	| 00DE2A
 	move.w	#0xA,0x74(a6)	| 00DE2C
@@ -3362,30 +3586,33 @@ loc_00DE26:
 	bne.b	loc_00DE3E	| 00DE36
 	move.w	#0x8,0x74(a6)	| 00DE38
 loc_00DE3E:
-	move.l	#loc_00DE4E,(a6)	| 00DE3E
-	bra.b	loc_00DE4E	| 00DE44
+	move.l	#Kirimaru_JumpAir,(a6)	| 00DE3E
+	bra.b	Kirimaru_JumpAir	| 00DE44
 loc_00DE46:
 	move.l	#0x70000,0x64(a6)	| 00DE46
-loc_00DE4E:
+| Kirimaru_JumpAir [I] in the air, A or B attacks (code read 2026-12-22)
+Kirimaru_JumpAir:
 	move.b	0x1(a4),d0	| 00DE4E
 	andi.b	#0x30,d0	| 00DE52
-	beq.w	loc_00DEA2	| 00DE56
+	beq.w	Kirimaru_AirMove	| 00DE56
 	move.b	#0x1,0xF1(a6)	| 00DE5A
-	move.l	#loc_00DE8A,(a6)	| 00DE60
+	move.l	#Kirimaru_AirAttackA,(a6)	| 00DE60
 	move.w	#0xC,0x74(a6)	| 00DE66
 	andi.b	#0x20,d0	| 00DE6C
 	bne.w	loc_00DEC6	| 00DE70
 	move.w	#0xB,0x74(a6)	| 00DE74
 	move.b	#0x2,0xF1(a6)	| 00DE7A
-	move.l	#loc_00DEA2,(a6)	| 00DE80
-	bra.w	loc_00DEA2	| 00DE86
-loc_00DE8A:
+	move.l	#Kirimaru_AirMove,(a6)	| 00DE80
+	bra.w	Kirimaru_AirMove	| 00DE86
+| Kirimaru_AirAttackA [I] button A in the air, turns round at its end (code read 2026-12-22)
+Kirimaru_AirAttackA:
 	tst.b	0x79(a6)	| 00DE8A
 	bpl.b	loc_00DEC6	| 00DE8E
-	move.l	#loc_00DE4E,(a6)	| 00DE90
+	move.l	#Kirimaru_JumpAir,(a6)	| 00DE90
 	move.w	#0x8,0x74(a6)	| 00DE96
 	eori.b	#0x1,0x22(a6)	| 00DE9C
-loc_00DEA2:
+| Kirimaru_AirMove [I] falls with the stick direction (code read 2026-12-22)
+Kirimaru_AirMove:
 	clr.b	0x7A(a6)	| 00DEA2
 	move.b	(a4),d0	| 00DEA6
 	jsr	(Table_ByteOfNibble).w	| 00DEA8
@@ -3407,50 +3634,56 @@ loc_00DEC6:
 	jsr	(Obj_ApplyGravity).w	| 00DED6
 	bne.b	loc_00DEE8	| 00DEDA
 	move.w	#0x9,0x74(a6)	| 00DEDC
-	move.l	#loc_00DEEC,(a6)	| 00DEE2
+	move.l	#Kirimaru_Land,(a6)	| 00DEE2
 loc_00DEE8:
-	bra.w	loc_00DC02	| 00DEE8
-loc_00DEEC:
+	bra.w	Kirimaru_AnimAndDraw	| 00DEE8
+| Kirimaru_Land [I] landing, C jumps again (code read 2026-12-22)
+Kirimaru_Land:
 	clr.b	0x7B(a6)	| 00DEEC
-	bsr.w	sub_00E336	| 00DEF0
+	bsr.w	Kirimaru_SetDefaults	| 00DEF0
 	btst.b	#0x6,0x3(a4)	| 00DEF4
-	bne.w	loc_00DDB2	| 00DEFA
+	bne.w	Kirimaru_Jump	| 00DEFA
 	tst.b	0x79(a6)	| 00DEFE
 	bpl.b	loc_00DF18	| 00DF02
 	move.w	#0x0,0x74(a6)	| 00DF04
 	clr.l	0x64(a6)	| 00DF0A
 	move.l	#Player_Kirimaru,(a6)	| 00DF0E
-	bra.w	loc_00DC02	| 00DF14
+	bra.w	Kirimaru_AnimAndDraw	| 00DF14
 loc_00DF18:
-	bra.w	loc_00DC02	| 00DF18
-loc_00DF1C:
-	move.l	#loc_00DF22,(a6)	| 00DF1C
-loc_00DF22:
+	bra.w	Kirimaru_AnimAndDraw	| 00DF18
+| Kirimaru_Dead [I] no energy left (code read 2026-12-22)
+Kirimaru_Dead:
+	move.l	#Kirimaru_DeathStart,(a6)	| 00DF1C
+| Kirimaru_DeathStart [I] death animation, sound $18EE (code read 2026-12-22)
+Kirimaru_DeathStart:
 	move.b	0x21(a6),0x20(a6)	| 00DF22
 	move.w	#0x2,0xB0(a6)	| 00DF28
 	tst.b	(GAME_RUNNING-A5_BASE,a5)	| 00DF2E
-	beq.w	loc_00DC02	| 00DF32
+	beq.w	Kirimaru_AnimAndDraw	| 00DF32
 	tst.w	(SCENE_STEP-A5_BASE,a5)	| 00DF36
-	bne.w	loc_00DC02	| 00DF3A
+	bne.w	Kirimaru_AnimAndDraw	| 00DF3A
 	move.w	#0x1D,0x74(a6)	| 00DF3E
 	move.w	#0x18EE,d0	| 00DF44
 	jsr	(Sound_Queue).w	| 00DF48
-	move.l	#loc_00DF56,(a6)	| 00DF4C
-	bra.w	loc_00DC02	| 00DF52
-loc_00DF56:
+	move.l	#Kirimaru_DeathEnd,(a6)	| 00DF4C
+	bra.w	Kirimaru_AnimAndDraw	| 00DF52
+| Kirimaru_DeathEnd [I] then Player_LoseLife (code read 2026-12-22)
+Kirimaru_DeathEnd:
 	move.b	0x21(a6),0x20(a6)	| 00DF56
 	move.w	#0x2,0xB0(a6)	| 00DF5C
 	tst.b	0x79(a6)	| 00DF62
-	bpl.w	loc_00DC02	| 00DF66
+	bpl.w	Kirimaru_AnimAndDraw	| 00DF66
 	move.b	0x8D(a6),d1	| 00DF6A
 	jsr	(Player_Spawn).w	| 00DF6E
-	bra.w	loc_00701C	| 00DF72
-loc_00DF76:
+	bra.w	Player_LoseLife	| 00DF72
+| Kirimaru_Dash [I] B+C (code read 2026-12-22)
+Kirimaru_Dash:
 	move.w	#0xE,0x74(a6)	| 00DF76
-	move.l	#loc_00DF8C,(a6)	| 00DF7C
+	move.l	#Kirimaru_DashStart,(a6)	| 00DF7C
 	move.b	#0x2,0xF0(a6)	| 00DF82
-	bra.w	loc_00DC02	| 00DF88
-loc_00DF8C:
+	bra.w	Kirimaru_AnimAndDraw	| 00DF88
+| Kirimaru_DashStart [I] speed 9, sounds $186D and $186E (code read 2026-12-22)
+Kirimaru_DashStart:
 	jsr	(Obj_FaceFromSign,pc)	| 00DF8C
 	moveq	#0x9,d0	| 00DF90
 	swap	d0	| 00DF92
@@ -3460,7 +3693,7 @@ loc_00DF8C:
 loc_00DF9E:
 	move.l	d0,0x5C(a6)	| 00DF9E
 	tst.b	0x79(a6)	| 00DFA2
-	bpl.w	loc_00DC02	| 00DFA6
+	bpl.w	Kirimaru_AnimAndDraw	| 00DFA6
 	move.w	#0xF,0x74(a6)	| 00DFAA
 	move.w	#0x2,0x24(a6)	| 00DFB0
 	move.w	#0x186D,d0	| 00DFB6
@@ -3468,8 +3701,9 @@ loc_00DF9E:
 	move.w	#0x186E,d0	| 00DFBE
 	jsr	(Sound_Queue).w	| 00DFC2
 	clr.b	0x79(a6)	| 00DFC6
-	move.l	#loc_00DFD0,(a6)	| 00DFCA
-loc_00DFD0:
+	move.l	#Kirimaru_DashRun,(a6)	| 00DFCA
+| Kirimaru_DashRun [I] until the animation or the screen edge ends it (code read 2026-12-22)
+Kirimaru_DashRun:
 	tst.b	0x79(a6)	| 00DFD0
 	bmi.b	loc_00DFE8	| 00DFD4
 	move.l	0x5C(a6),d0	| 00DFD6
@@ -3481,40 +3715,45 @@ loc_00DFD0:
 loc_00DFE8:
 	clr.w	0x24(a6)	| 00DFE8
 	move.l	#Player_Kirimaru,(a6)	| 00DFEC
-	bra.w	loc_00DC02	| 00DFF2
+	bra.w	Kirimaru_AnimAndDraw	| 00DFF2
 loc_00DFF6:
 	move.l	d0,0x50(a6)	| 00DFF6
 	clr.b	0x7A(a6)	| 00DFFA
-	bra.w	loc_00DC02	| 00DFFE
-loc_00E002:
+	bra.w	Kirimaru_AnimAndDraw	| 00DFFE
+| Kirimaru_Guard [I] A+B: sub-action $14 (code read 2026-12-22)
+Kirimaru_Guard:
 	move.w	#0x14,0x74(a6)	| 00E002
 	move.b	#0x4,0xF0(a6)	| 00E008
 	move.b	#0x8,0xE6(a6)	| 00E00E
-	move.l	#loc_00E01A,(a6)	| 00E014
-loc_00E01A:
+	move.l	#Kirimaru_GuardHold,(a6)	| 00E014
+| Kirimaru_GuardHold [I] while A+B are held (code read 2026-12-22)
+Kirimaru_GuardHold:
 	tst.b	0x79(a6)	| 00E01A
 	bmi.b	loc_00E034	| 00E01E
 	jsr	(Obj_FaceFromSign).l	| 00E020
 	move.b	(a4),d2	| 00E026
 	andi.b	#0x30,d2	| 00E028
 	cmpi.b	#0x30,d2	| 00E02C
-	beq.w	loc_00DC02	| 00E030
+	beq.w	Kirimaru_AnimAndDraw	| 00E030
 loc_00E034:
 	move.l	#Player_Kirimaru,(a6)	| 00E034
 	move.b	#0x0,0xE6(a6)	| 00E03A
-	bra.w	loc_00DC02	| 00E040
-loc_00E044:
+	bra.w	Kirimaru_AnimAndDraw	| 00E040
+| Kirimaru_Power1Attack [I] power level 1 (code read 2026-12-22)
+Kirimaru_Power1Attack:
 	move.w	#0x2,0x74(a6)	| 00E044
 	clr.b	0x79(a6)	| 00E04A
-	move.l	#loc_00E05A,(a6)	| 00E04E
+	move.l	#Kirimaru_Power1Start,(a6)	| 00E04E
 	move.w	#0xC0,0x40(a6)	| 00E054
-loc_00E05A:
+| Kirimaru_Power1Start [I] end of the first animation, sound $49 (code read 2026-12-22)
+Kirimaru_Power1Start:
 	tst.b	0x79(a6)	| 00E05A
-	bpl.w	loc_00DC02	| 00E05E
-	move.l	#loc_00E070,(a6)	| 00E062
+	bpl.w	Kirimaru_AnimAndDraw	| 00E05E
+	move.l	#Kirimaru_Power1Copies,(a6)	| 00E062
 	move.w	#0x49,d0	| 00E068
 	jsr	(Sound_PlayPanned).w	| 00E06C
-loc_00E070:
+| Kirimaru_Power1Copies [I] draws two ghost images that close in on him (code read 2026-12-22)
+Kirimaru_Power1Copies:
 	move.w	0x72(a6),d0	| 00E070
 	moveq	#0x10,d1	| 00E074
 	moveq	#0x0,d2	| 00E076
@@ -3531,58 +3770,63 @@ loc_00E070:
 	tst.w	0x40(a6)	| 00E0A6
 	bmi.b	loc_00E0B8	| 00E0AA
 	subi.w	#0xA,0x40(a6)	| 00E0AC
-	bpl.w	loc_00DC02	| 00E0B2
+	bpl.w	Kirimaru_AnimAndDraw	| 00E0B2
 	bra.b	loc_00E0C2	| 00E0B6
 loc_00E0B8:
 	addi.w	#0xA,0x40(a6)	| 00E0B8
-	bmi.w	loc_00DC02	| 00E0BE
+	bmi.w	Kirimaru_AnimAndDraw	| 00E0BE
 loc_00E0C2:
-	move.l	#loc_00E0E8,(a6)	| 00E0C2
+	move.l	#Kirimaru_Power1Wait,(a6)	| 00E0C2
 	move.w	#0x11,0x74(a6)	| 00E0C8
 	move.w	#0x186F,d0	| 00E0CE
 	jsr	(Sound_Queue).w	| 00E0D2
 	move.w	#0x1870,d0	| 00E0D6
 	jsr	(Sound_Queue).w	| 00E0DA
 	move.w	#0x6,0xB6(a6)	| 00E0DE
-	bra.w	loc_00DC02	| 00E0E4
-loc_00E0E8:
+	bra.w	Kirimaru_AnimAndDraw	| 00E0E4
+| Kirimaru_Power1Wait [I] 6 frames (code read 2026-12-22)
+Kirimaru_Power1Wait:
 	subq.w	#0x1,0xB6(a6)	| 00E0E8
-	bpl.w	loc_00DC02	| 00E0EC
+	bpl.w	Kirimaru_AnimAndDraw	| 00E0EC
 	move.w	#0x12,0x74(a6)	| 00E0F0
 	move.w	#0xF,0xB6(a6)	| 00E0F6
-	move.l	#loc_00E102,(a6)	| 00E0FC
-loc_00E102:
+	move.l	#Kirimaru_Power1Fire,(a6)	| 00E0FC
+| Kirimaru_Power1Fire [I] spawns a KirimaruBlade_Init every 4 frames (code read 2026-12-22)
+Kirimaru_Power1Fire:
 	move.w	0xB6(a6),d0	| 00E102
 	andi.w	#0x3,d0	| 00E106
 	bne.b	loc_00E11C	| 00E10A
 	move.w	#0x1300,d0	| 00E10C
-	lea.l	(loc_00E372,pc),a0	| 00E110
+	lea.l	(KirimaruBlade_Init,pc),a0	| 00E110
 	jsr	(Task_SpawnChild).w	| 00E114
 	move.l	a6,0x94(a1)	| 00E118
 loc_00E11C:
 	subq.w	#0x1,0xB6(a6)	| 00E11C
-	bpl.w	loc_00DC02	| 00E120
+	bpl.w	Kirimaru_AnimAndDraw	| 00E120
 	move.l	#Player_Kirimaru,(a6)	| 00E124
-	bra.w	loc_00DC02	| 00E12A
-loc_00E12E:
+	bra.w	Kirimaru_AnimAndDraw	| 00E12A
+| Kirimaru_SuperAttack [I] power level 3: spawns SuperAttack_Init (code read 2026-12-22)
+Kirimaru_SuperAttack:
 	move.w	#0x0,0x74(a6)	| 00E12E
 	move.b	#0xFF,0xBF(a6)	| 00E134
 	move.w	#0x1300,d0	| 00E13A
-	lea.l	(loc_00769C).l,a0	| 00E13E
+	lea.l	(SuperAttack_Init).l,a0	| 00E13E
 	jsr	(Task_SpawnChild).w	| 00E144
 	move.l	a6,0x94(a1)	| 00E148
 	move.l	a1,0x98(a6)	| 00E14C
-	move.l	#loc_00E15A,(a6)	| 00E150
-	bra.w	loc_00DC02	| 00E156
-loc_00E15A:
+	move.l	#Kirimaru_SuperAttackWait,(a6)	| 00E150
+	bra.w	Kirimaru_AnimAndDraw	| 00E156
+| Kirimaru_SuperAttackWait [I] waits for D (code read 2026-12-22)
+Kirimaru_SuperAttackWait:
 	move.b	0x7(a4),d0	| 00E15A
 	andi.w	#0xF0,d0	| 00E15E
-	beq.w	loc_00DC02	| 00E162
+	beq.w	Kirimaru_AnimAndDraw	| 00E162
 	movea.l	0x98(a6),a1	| 00E166
 	move.b	#0x1,0xB8(a1)	| 00E16A
 	move.l	#Player_Kirimaru,(a6)	| 00E170
-	bra.w	loc_00DC02	| 00E176
-loc_00E17A:
+	bra.w	Kirimaru_AnimAndDraw	| 00E176
+| Kirimaru_OnHit [I] hit routine of form 3 (code read 2026-12-22)
+Kirimaru_OnHit:
 	move.b	0xE8(a6),d7	| 00E17A
 	btst.b	#0x5,d7	| 00E17E
 	bne.w	loc_00E202	| 00E182
@@ -3590,7 +3834,7 @@ loc_00E17A:
 	bpl.b	loc_00E1E4	| 00E18A
 	move.w	#0x5A,0xB0(a6)	| 00E18C
 	tst.w	0x24(a6)	| 00E192
-	bne.w	loc_00E290	| 00E196
+	bne.w	Kirimaru_HitAir	| 00E196
 	clr.l	0x24(a6)	| 00E19A
 	clr.l	0x64(a6)	| 00E19E
 	movea.l	0xA8(a6),a4	| 00E1A2
@@ -3603,24 +3847,24 @@ loc_00E17A:
 	move.l	#0x180016,d1	| 00E1BC
 loc_00E1C2:
 	move.b	0xE8(a6),d0	| 00E1C2
-	move.l	#loc_0065BC,0xEA(a6)	| 00E1C6
+	move.l	#Player_OnHit,0xEA(a6)	| 00E1C6
 	andi.b	#0x40,d0	| 00E1CE
 	beq.b	loc_00E1D6	| 00E1D2
 	swap	d1	| 00E1D4
 loc_00E1D6:
 	move.w	d1,0x74(a6)	| 00E1D6
-	move.l	#loc_00E272,(a6)	| 00E1DA
-	bra.w	loc_00DC02	| 00E1E0
+	move.l	#Kirimaru_HitEnd,(a6)	| 00E1DA
+	bra.w	Kirimaru_AnimAndDraw	| 00E1E0
 loc_00E1E4:
 	move.b	#0xA,0x7A(a6)	| 00E1E4
 	clr.b	0xE8(a6)	| 00E1EA
 	move.l	0xEA(a6),(a6)	| 00E1EE
-	move.l	#loc_0065BC,0xEA(a6)	| 00E1F2
+	move.l	#Player_OnHit,0xEA(a6)	| 00E1F2
 	movea.l	(a6),a0	| 00E1FA
 	jmp	(a0)	| 00E1FC
 	dc.b	0x60,0x00,0xFA,0x02
 loc_00E202:
-	move.l	#loc_00E230,(a6)	| 00E202
+	move.l	#Kirimaru_PushedBack,(a6)	| 00E202
 	clr.b	0x71(a6)	| 00E208
 	jsr	(Anim_SetAction).w	| 00E20C
 	move.b	#0xA,0x7A(a6)	| 00E210
@@ -3628,9 +3872,10 @@ loc_00E202:
 	movea.l	0xA8(a6),a4	| 00E21C
 	move.w	0x50(a6),d0	| 00E220
 	cmp.w	0x50(a4),d0	| 00E224
-	bls.b	loc_00E230	| 00E228
+	bls.b	Kirimaru_PushedBack	| 00E228
 	move.w	#0x3,0x5C(a6)	| 00E22A
-loc_00E230:
+| Kirimaru_PushedBack [I] slides back, guard kept (code read 2026-12-22)
+Kirimaru_PushedBack:
 	move.l	0x5C(a6),d0	| 00E230
 	move.w	#0xB333,d1	| 00E234
 	jsr	(Math_MulFixed).w	| 00E238
@@ -3639,64 +3884,69 @@ loc_00E230:
 	jsr	(Obj_ClampXToCamera,pc)	| 00E244
 	move.l	d0,0x50(a6)	| 00E248
 	tst.b	0x7A(a6)	| 00E24C
-	bne.w	loc_00DC02	| 00E250
+	bne.w	Kirimaru_AnimAndDraw	| 00E250
 	clr.b	0xE8(a6)	| 00E254
 	move.b	#0x80,0x79(a6)	| 00E258
 	move.l	0xEA(a6),(a6)	| 00E25E
-	move.l	#loc_0065BC,0xEA(a6)	| 00E262
+	move.l	#Player_OnHit,0xEA(a6)	| 00E262
 	clr.l	0x5C(a6)	| 00E26A
-	bra.w	loc_00DC02	| 00E26E
-loc_00E272:
+	bra.w	Kirimaru_AnimAndDraw	| 00E26E
+| Kirimaru_HitEnd [I] end of the hit animation, or death (code read 2026-12-22)
+Kirimaru_HitEnd:
 	tst.b	0x79(a6)	| 00E272
-	bpl.w	loc_00DC02	| 00E276
+	bpl.w	Kirimaru_AnimAndDraw	| 00E276
 	tst.w	0x86(a6)	| 00E27A
-	beq.w	loc_00DF1C	| 00E27E
+	beq.w	Kirimaru_Dead	| 00E27E
 	clr.b	0xE8(a6)	| 00E282
 	move.l	#Player_Kirimaru,(a6)	| 00E286
-	bra.w	loc_00DC02	| 00E28C
-loc_00E290:
+	bra.w	Kirimaru_AnimAndDraw	| 00E28C
+| Kirimaru_HitAir [I] hit in the air (code read 2026-12-22)
+Kirimaru_HitAir:
 	move.w	#0x19,0x74(a6)	| 00E290
 	move.w	#0x96,0xB0(a6)	| 00E296
 	clr.l	0x64(a6)	| 00E29C
-	move.l	#loc_0065BC,0xEA(a6)	| 00E2A0
+	move.l	#Player_OnHit,0xEA(a6)	| 00E2A0
 	move.b	0xE8(a6),d0	| 00E2A8
 	andi.b	#0x42,d0	| 00E2AC
 	beq.b	loc_00E2B8	| 00E2B0
 	move.w	#0x1A,0x74(a6)	| 00E2B2
 loc_00E2B8:
-	move.l	#loc_00E2D8,(a6)	| 00E2B8
+	move.l	#Kirimaru_HitAirFall,(a6)	| 00E2B8
 	move.w	#0xFFFD,0x5C(a6)	| 00E2BE
 	movea.l	0xA8(a6),a4	| 00E2C4
 	move.w	0x50(a6),d0	| 00E2C8
 	cmp.w	0x50(a4),d0	| 00E2CC
-	bls.b	loc_00E2D8	| 00E2D0
+	bls.b	Kirimaru_HitAirFall	| 00E2D0
 	move.w	#0x3,0x5C(a6)	| 00E2D2
-loc_00E2D8:
+| Kirimaru_HitAirFall [I] falls (code read 2026-12-22)
+Kirimaru_HitAirFall:
 	move.l	0x5C(a6),d0	| 00E2D8
 	add.l	0x50(a6),d0	| 00E2DC
 	jsr	(Obj_ClampXToCamera,pc)	| 00E2E0
 	move.l	d0,0x50(a6)	| 00E2E4
 	jsr	(Obj_ApplyGravity).w	| 00E2E8
-	bne.w	loc_00DC02	| 00E2EC
+	bne.w	Kirimaru_AnimAndDraw	| 00E2EC
 	tst.w	0x86(a6)	| 00E2F0
-	beq.w	loc_00DF1C	| 00E2F4
+	beq.w	Kirimaru_Dead	| 00E2F4
 	move.w	#0x1C,0x74(a6)	| 00E2F8
-	move.l	#loc_00E308,(a6)	| 00E2FE
-	bra.w	loc_00DC02	| 00E304
-loc_00E308:
+	move.l	#Kirimaru_GetUp,(a6)	| 00E2FE
+	bra.w	Kirimaru_AnimAndDraw	| 00E304
+| Kirimaru_GetUp [I] on the ground, a button gets up faster (code read 2026-12-22)
+Kirimaru_GetUp:
 	move.b	0x7(a4),d0	| 00E308
 	andi.w	#0xF0,d0	| 00E30C
 	beq.b	loc_00E316	| 00E310
 	jsr	(Anim_SetAction).w	| 00E312
 loc_00E316:
 	tst.b	0x79(a6)	| 00E316
-	bpl.w	loc_00DC02	| 00E31A
+	bpl.w	Kirimaru_AnimAndDraw	| 00E31A
 	move.w	#0x0,0x74(a6)	| 00E31E
 	clr.l	0x64(a6)	| 00E324
 	clr.b	0xE8(a6)	| 00E328
 	move.l	#Player_Kirimaru,(a6)	| 00E32C
-	bra.w	loc_00DC02	| 00E332
-sub_00E336:
+	bra.w	Kirimaru_AnimAndDraw	| 00E332
+| Kirimaru_SetDefaults [I] power level taken over, boxes, code (code read 2026-12-22)
+Kirimaru_SetDefaults:
 	tst.b	0xBC(a6)	| 00E336
 	beq.b	loc_00E348	| 00E33A
 	move.b	0xBC(a6),0xBD(a6)	| 00E33C
@@ -3713,7 +3963,8 @@ loc_00E348:
 	move.b	#0x17,0x21(a6)	| 00E36A
 loc_00E370:
 	rts	| 00E370
-loc_00E372:
+| KirimaruBlade_Init [I] shot of power level 1 (code read 2026-12-22)
+KirimaruBlade_Init:
 	movea.l	0x94(a6),a4	| 00E372
 	move.l	#Obj_Draw,0x38(a6)	| 00E376
 	move.w	#0x6,0x72(a6)	| 00E37E
@@ -3723,7 +3974,7 @@ loc_00E372:
 	move.w	#0x30,0x24(a6)	| 00E396
 	move.b	#0x1,0xE5(a6)	| 00E39C
 	move.b	#0x1,0xE6(a6)	| 00E3A2
-	move.l	#loc_00E41E,0xEA(a6)	| 00E3A8
+	move.l	#KirimaruBlade_OnHit,0xEA(a6)	| 00E3A8
 	move.b	#0x0,0x69(a6)	| 00E3B0
 	moveq	#0x8,d0	| 00E3B6
 	moveq	#0x20,d1	| 00E3B8
@@ -3735,13 +3986,15 @@ loc_00E3C6:
 	move.w	d0,0x5C(a6)	| 00E3C6
 	add.w	d1,0x50(a6)	| 00E3CA
 	move.b	#0x10,0xE4(a6)	| 00E3CE
-	move.l	#loc_00E3DA,(a6)	| 00E3D4
-loc_00E3DA:
+	move.l	#KirimaruBlade_Grow,(a6)	| 00E3D4
+| KirimaruBlade_Grow [I] grows while it flies (code read 2026-12-22)
+KirimaruBlade_Grow:
 	addi.b	#0x10,0x69(a6)	| 00E3DA
-	bcc.b	loc_00E3EE	| 00E3E0
-	move.l	#loc_00E3EE,(a6)	| 00E3E2
+	bcc.b	KirimaruBlade_Fly	| 00E3E0
+	move.l	#KirimaruBlade_Fly,(a6)	| 00E3E2
 	move.w	#0xFFFF,0x68(a6)	| 00E3E8
-loc_00E3EE:
+| KirimaruBlade_Fly [I] until it leaves the screen (code read 2026-12-22)
+KirimaruBlade_Fly:
 	move.w	0x5C(a6),d0	| 00E3EE
 	add.w	d0,0x50(a6)	| 00E3F2
 	jsr	(Obj_SetShrink).w	| 00E3F6
@@ -3753,7 +4006,8 @@ loc_00E3EE:
 	move.w	0x54(a6),0xA(a6)	| 00E410
 	jsr	(Collide_AddToListC).w	| 00E416
 	jmp	(DrawList_Add).w	| 00E41A
-loc_00E41E:
+| KirimaruBlade_OnHit [I] gone after a hit (code read 2026-12-22)
+KirimaruBlade_OnHit:
 	tst.b	0xE8(a6)	| 00E41E
 	bpl.b	loc_00E428	| 00E422
 	jmp	(Task_Kill).w	| 00E424
@@ -3763,14 +4017,15 @@ loc_00E428:
 	neg.w	0x5C(a6)	| 00E430
 loc_00E434:
 	move.l	0xEA(a6),(a6)	| 00E434
-	move.l	#loc_00E41E,0xEA(a6)	| 00E438
+	move.l	#KirimaruBlade_OnHit,0xEA(a6)	| 00E438
 	clr.b	0xE8(a6)	| 00E440
 	clr.b	0x7A(a6)	| 00E444
-	bra.b	loc_00E3DA	| 00E448
-loc_00E44A:
+	bra.b	KirimaruBlade_Grow	| 00E448
+| KirimaruFox_Init [I] the small fox (code $22) of the charge shot, lives 180 frames (code read 2026-12-22)
+KirimaruFox_Init:
 	move.l	#Obj_Draw,0x38(a6)	| 00E44A
 	move.b	#0x2,0x1E(a6)	| 00E452
-	move.l	#loc_00E622,0xEA(a6)	| 00E458
+	move.l	#KirimaruFox_OnHit,0xEA(a6)	| 00E458
 	movea.l	0x94(a6),a0	| 00E460
 	move.w	#0x22,0x72(a6)	| 00E464
 	move.w	#0x22,0x74(a6)	| 00E46A
@@ -3786,20 +4041,22 @@ loc_00E44A:
 loc_00E49E:
 	add.w	d0,0x50(a6)	| 00E49E
 loc_00E4A2:
-	move.l	#loc_00E4A8,(a6)	| 00E4A2
-loc_00E4A8:
+	move.l	#KirimaruFox_FindEnemy,(a6)	| 00E4A2
+| KirimaruFox_FindEnemy [I] picks the nearest enemy (code read 2026-12-22)
+KirimaruFox_FindEnemy:
 	move.w	#0x22,0x74(a6)	| 00E4A8
-	jsr	(sub_007856).w	| 00E4AE
+	jsr	(Player_FindNearestEnemy).w	| 00E4AE
 	cmpi.w	#0xFFFF,d1	| 00E4B2
 	beq.w	loc_00E58A	| 00E4B6
 	move.l	a4,0x90(a6)	| 00E4BA
-	move.l	#loc_00E4C4,(a6)	| 00E4BE
-loc_00E4C4:
+	move.l	#KirimaruFox_Chase,(a6)	| 00E4BE
+| KirimaruFox_Chase [I] runs at it, jumps when it is in the air or near (code read 2026-12-22)
+KirimaruFox_Chase:
 	movea.l	0x90(a6),a4	| 00E4C4
 	tst.w	0x86(a4)	| 00E4C8
 	bne.b	loc_00E4D6	| 00E4CC
-	move.l	#loc_00E4A8,(a6)	| 00E4CE
-	bra.b	loc_00E4A8	| 00E4D4
+	move.l	#KirimaruFox_FindEnemy,(a6)	| 00E4CE
+	bra.b	KirimaruFox_FindEnemy	| 00E4D4
 loc_00E4D6:
 	move.w	#0x24,0x74(a6)	| 00E4D6
 	move.l	0x50(a6),d0	| 00E4DC
@@ -3821,16 +4078,18 @@ loc_00E4D6:
 	bne.w	loc_00E5B6	| 00E51C
 	move.w	#0x25,0x74(a6)	| 00E520
 	clr.b	0x79(a6)	| 00E526
-	move.l	#loc_00E530,(a6)	| 00E52A
-loc_00E530:
+	move.l	#KirimaruFox_BeforeLeap,(a6)	| 00E52A
+| KirimaruFox_BeforeLeap [I] end of the animation (code read 2026-12-22)
+KirimaruFox_BeforeLeap:
 	tst.b	0x79(a6)	| 00E530
 	bpl.w	loc_00E5B6	| 00E534
 loc_00E538:
 	move.l	#0x90000,0x64(a6)	| 00E538
 	move.l	#0x4000,0x6A(a6)	| 00E540
 	move.w	#0x26,0x74(a6)	| 00E548
-	move.l	#loc_00E554,(a6)	| 00E54E
-loc_00E554:
+	move.l	#KirimaruFox_Leap,(a6)	| 00E54E
+| KirimaruFox_Leap [I] in the air (code read 2026-12-22)
+KirimaruFox_Leap:
 	move.l	0x5C(a6),d0	| 00E554
 	add.l	d0,0x50(a6)	| 00E558
 	move.l	0x60(a6),d0	| 00E55C
@@ -3839,11 +4098,12 @@ loc_00E554:
 	bne.w	loc_00E5B6	| 00E568
 	move.w	#0x27,0x74(a6)	| 00E56C
 	clr.b	0x79(a6)	| 00E572
-	move.l	#loc_00E57C,(a6)	| 00E576
-loc_00E57C:
+	move.l	#KirimaruFox_Land,(a6)	| 00E576
+| KirimaruFox_Land [I] landing (code read 2026-12-22)
+KirimaruFox_Land:
 	tst.b	0x79(a6)	| 00E57C
 	bpl.w	loc_00E5B6	| 00E580
-	move.l	#loc_00E4A8,(a6)	| 00E584
+	move.l	#KirimaruFox_FindEnemy,(a6)	| 00E584
 loc_00E58A:
 	jsr	(Rand_Byte).w	| 00E58A
 	andi.w	#0x1F,d0	| 00E58E
@@ -3851,14 +4111,15 @@ loc_00E58A:
 	bls.b	loc_00E5B6	| 00E596
 	clr.b	0x79(a6)	| 00E598
 	move.w	#0x23,0x74(a6)	| 00E59C
-	move.l	#loc_00E5A8,(a6)	| 00E5A2
-loc_00E5A8:
+	move.l	#KirimaruFox_Idle,(a6)	| 00E5A2
+| KirimaruFox_Idle [I] no enemy: random idle animation (code read 2026-12-22)
+KirimaruFox_Idle:
 	tst.b	0x79(a6)	| 00E5A8
 	bpl.w	loc_00E5B6	| 00E5AC
-	move.l	#loc_00E4A8,(a6)	| 00E5B0
+	move.l	#KirimaruFox_FindEnemy,(a6)	| 00E5B0
 loc_00E5B6:
 	subq.w	#0x1,0xB0(a6)	| 00E5B6
-	bmi.w	loc_00E5E6	| 00E5BA
+	bmi.w	KirimaruFox_Vanish	| 00E5BA
 	jsr	(Obj_SetShrink).w	| 00E5BE
 	jsr	(Anim_SetAction).w	| 00E5C2
 	jsr	(Anim_FrameOfAction).w	| 00E5C6
@@ -3868,14 +4129,16 @@ loc_00E5B6:
 	move.w	0x54(a6),0xA(a6)	| 00E5D8
 	jsr	(Collide_AddToListC).w	| 00E5DE
 	jmp	(DrawList_Add).w	| 00E5E2
-loc_00E5E6:
+| KirimaruFox_Vanish [I] time over (code read 2026-12-22)
+KirimaruFox_Vanish:
 	move.w	#0x6,0x72(a6)	| 00E5E6
 	move.w	#0x45,0x74(a6)	| 00E5EC
 	clr.b	0x1E(a6)	| 00E5F2
 	clr.b	0x79(a6)	| 00E5F6
-	move.l	#loc_00E604,(a6)	| 00E5FA
+	move.l	#KirimaruFox_VanishEnd,(a6)	| 00E5FA
 	clr.w	0x20(a6)	| 00E600
-loc_00E604:
+| KirimaruFox_VanishEnd [I] animation $45 (code read 2026-12-22)
+KirimaruFox_VanishEnd:
 	tst.b	0x79(a6)	| 00E604
 	bpl.b	loc_00E60E	| 00E608
 	jmp	(Task_Kill).w	| 00E60A
@@ -3885,15 +4148,17 @@ loc_00E60E:
 	move.l	a0,0x3C(a6)	| 00E616
 	jsr	(Obj_UpdateScreenPos).w	| 00E61A
 	jmp	(DrawList_Add).w	| 00E61E
-loc_00E622:
+| KirimaruFox_OnHit [I] has caught an enemy, sound $37 (code read 2026-12-22)
+KirimaruFox_OnHit:
 	move.w	#0x37,d0	| 00E622
 	jsr	(Sound_PlayPanned).w	| 00E626
 	movea.l	0xA8(a6),a4	| 00E62A
 	move.l	a4,0x90(a6)	| 00E62E
 	move.w	#0x28,0x74(a6)	| 00E632
 	clr.b	0x79(a6)	| 00E638
-	move.l	#loc_00E642,(a6)	| 00E63C
-loc_00E642:
+	move.l	#KirimaruFox_Bite,(a6)	| 00E63C
+| KirimaruFox_Bite [I] stays on it for one animation (code read 2026-12-22)
+KirimaruFox_Bite:
 	movea.l	0x90(a6),a0	| 00E642
 	move.l	0x50(a0),0x50(a6)	| 00E646
 	move.l	0x54(a0),0x54(a6)	| 00E64C
@@ -3901,16 +4166,17 @@ loc_00E642:
 	addq.w	#0x1,0x54(a6)	| 00E658
 	tst.b	0x79(a6)	| 00E65C
 	bpl.w	loc_00E5B6	| 00E660
-	bra.b	loc_00E5E6	| 00E664
+	bra.b	KirimaruFox_Vanish	| 00E664
 	tst.w	0x24(a6)	| 00E666
 	bne.w	loc_00E538	| 00E66A
 	bra.w	loc_00E4A2	| 00E66E
-loc_00E672:
+| KirimaruPower2_Init [I] power level 2: spawns 6 objects (code read 2026-12-22)
+KirimaruPower2_Init:
 	movea.l	0x94(a6),a4	| 00E672
-	lea.l	(dat_00E6AA,pc),a3	| 00E676
+	lea.l	(KirimaruPower2List,pc),a3	| 00E676
 	moveq	#0x5,d6	| 00E67A
 loc_00E67C:
-	lea.l	(loc_00E6CE,pc),a0	| 00E67C
+	lea.l	(KirimaruPower2_PieceInit,pc),a0	| 00E67C
 	move.w	#0x1300,d0	| 00E680
 	jsr	(Task_SpawnChild).w	| 00E684
 	move.l	0x50(a4),0x50(a1)	| 00E688
@@ -3921,30 +4187,34 @@ loc_00E67C:
 	move.w	(a3)+,0xB8(a1)	| 00E69E
 	dbra	d6,loc_00E67C	| 00E6A2
 	jmp	(Task_Kill).w	| 00E6A6
+| KirimaruPower2List [I] X offset, delay and sound of each (code read 2026-12-22)
 | row [C]: words (read in MAME by $00E694)
-dat_00E6AA:
+KirimaruPower2List:
 	dc.w	0x0028,0x0000,0x18E8,0x0048,0x000A,0x18E9,0x0058,0x0014
 	dc.w	0x18E9,0xFFD8,0x0008,0x18E8,0xFFB8,0x0012,0x18E7,0xFFA8
 	dc.w	0x001C,0x18E7
-loc_00E6CE:
+| KirimaruPower2_PieceInit [I] one of them (code read 2026-12-22)
+KirimaruPower2_PieceInit:
 	move.l	#Obj_Draw,0x38(a6)	| 00E6CE
 	move.w	#0x6,0x72(a6)	| 00E6D6
 	move.w	#0x1C,0x74(a6)	| 00E6DC
 	move.b	#0x1,0xE5(a6)	| 00E6E2
 	move.b	#0x1,0xE6(a6)	| 00E6E8
-	move.l	#loc_00E754,0xEA(a6)	| 00E6EE
+	move.l	#KirimaruPower2_PieceOnHit,0xEA(a6)	| 00E6EE
 	move.b	#0x10,0xE4(a6)	| 00E6F6
 	jsr	(Obj_SetShrink).w	| 00E6FC
-	move.l	#loc_00E706,(a6)	| 00E700
-loc_00E706:
+	move.l	#KirimaruPower2_PieceWait,(a6)	| 00E700
+| KirimaruPower2_PieceWait [I] its delay (code read 2026-12-22)
+KirimaruPower2_PieceWait:
 	subq.w	#0x1,0xB0(a6)	| 00E706
 	bmi.b	loc_00E70E	| 00E70A
 	rts	| 00E70C
 loc_00E70E:
 	move.w	0xB8(a6),d0	| 00E70E
 	jsr	(Sound_Queue).w	| 00E712
-	move.l	#loc_00E71C,(a6)	| 00E716
-loc_00E71C:
+	move.l	#KirimaruPower2_PieceRun,(a6)	| 00E716
+| KirimaruPower2_PieceRun [I] plays its animation once (code read 2026-12-22)
+KirimaruPower2_PieceRun:
 	tst.b	0x79(a6)	| 00E71C
 	bpl.b	loc_00E726	| 00E720
 	jmp	(Task_Kill).w	| 00E722
@@ -3963,76 +4233,82 @@ loc_00E73E:
 	move.l	a0,0x3C(a6)	| 00E746
 	move.w	0x54(a6),0xA(a6)	| 00E74A
 	jmp	(DrawList_Add).w	| 00E750
-loc_00E754:
+| KirimaruPower2_PieceOnHit [I] goes on after a hit (code read 2026-12-22)
+KirimaruPower2_PieceOnHit:
 	move.l	0xEA(a6),(a6)	| 00E754
-	move.l	#loc_00E754,0xEA(a6)	| 00E758
+	move.l	#KirimaruPower2_PieceOnHit,0xEA(a6)	| 00E758
 	clr.b	0xE8(a6)	| 00E760
 	clr.b	0x7A(a6)	| 00E764
-	bra.b	loc_00E71C	| 00E768
+	bra.b	KirimaruPower2_PieceRun	| 00E768
+| AreaEventTable [I] the 44 area events started by script command 3 (entry 18 is empty) (code read 2026-12-22)
 | row [C]: longs (read in MAME by $00543A)
-dat_00E76A:
-	dc.l	loc_00FE1E
-	dc.l	loc_00FE40
-	dc.l	loc_00FE62
-	dc.l	loc_00FE86
-	dc.l	loc_00FEE2
-	dc.l	loc_00FF76
-	dc.l	loc_0102AA
-	dc.l	loc_00EC54
-	dc.l	loc_00E9E6
-	dc.l	loc_00EC5E
-	dc.l	loc_010670
-	dc.l	loc_00EC3A
-	dc.l	loc_00F2D4
-	dc.l	loc_01069C
-	dc.l	loc_00EA8E
-	dc.l	loc_0106BE
-	dc.l	loc_00EC30
-	dc.l	loc_00F2BA
+AreaEventTable:
+	dc.l	Event00_Static01
+	dc.l	Event01_Static05
+	dc.l	Event02_Static02
+	dc.l	Event03_Drift
+	dc.l	Event04_Rise
+	dc.l	Event05_Break
+	dc.l	Event06_KojiroStage
+	dc.l	Event07_Warp
+	dc.l	Event08_AreaExit
+	dc.l	Event09_Warp
+	dc.l	Event10_Anim18
+	dc.l	Event11_Warp
+	dc.l	Event12_Ride
+	dc.l	Event13_LayerScroll
+	dc.l	Event14_CrossObject
+	dc.l	Event15_SoundLoop
+	dc.l	Event16_Warp
+	dc.l	Event17_Ride
 	dc.l	0x00000000
-	dc.l	loc_00EC26
-	dc.l	loc_00F2A0
-	dc.l	loc_0106FA
-	dc.l	loc_010A00
-	dc.l	loc_010AD2
-	dc.l	loc_010C18
-	dc.l	loc_010C32
-	dc.l	loc_010C52
-	dc.l	loc_00E83E
-	dc.l	loc_00E836
-	dc.l	loc_00FC70
-	dc.l	loc_00FD38
-	dc.l	loc_00F8E4
-	dc.l	loc_00F98E
-	dc.l	loc_00FA42
-	dc.l	loc_00FADC
-	dc.l	loc_00FB76
-	dc.l	loc_00F872
-	dc.l	loc_00E81A
-	dc.l	loc_00F7E8
-	dc.l	loc_00F7AC
-	dc.l	loc_00F7A4
-	dc.l	loc_00F88E
-	dc.l	loc_00F8AA
-	dc.l	loc_00F8C6
-loc_00E81A:
+	dc.l	Event19_Warp
+	dc.l	Event20_Ride
+	dc.l	Event21_Opening
+	dc.l	Event22_KitsuneStage
+	dc.l	Event23_YoshitsuneStage
+	dc.l	Event24_Area4Boss
+	dc.l	Event25_PaletteCycle
+	dc.l	Event26_Anim40
+	dc.l	Event27_Anim54
+	dc.l	Event28_Anim53
+	dc.l	Event29_Launch
+	dc.l	Event30_Rise
+	dc.l	Event31_Falling
+	dc.l	Event32_Falling
+	dc.l	Event33_Flying
+	dc.l	Event34_FlyIn
+	dc.l	Event35_Flying
+	dc.l	Event36_Anim4A
+	dc.l	Event37_Static46
+	dc.l	Event38_FlyAway
+	dc.l	Event39_Anim41
+	dc.l	Event40_Anim42
+	dc.l	Event41_Anim55
+	dc.l	Event42_Anim56
+	dc.l	Event43_Anim57
+| Event37_Static46 [I] still object on layer 0 (code of the block, animation $46) (code read 2026-12-22)
+Event37_Static46:
 	move.w	#0x46,0x74(a6)	| 00E81A
 	clr.b	0x1E(a6)	| 00E820
 	move.l	#Obj_Draw,0x38(a6)	| 00E824
-	move.l	#loc_010D24,(a6)	| 00E82C
-	bra.w	loc_010D24	| 00E832
-loc_00E836:
+	move.l	#Event_StaticOnLayer0,(a6)	| 00E82C
+	bra.w	Event_StaticOnLayer0	| 00E832
+| Event28_Anim53 [I] animation $53 until SCENE_STEP 13 (code read 2026-12-22)
+Event28_Anim53:
 	move.w	#0x53,0x74(a6)	| 00E836
 	bra.b	loc_00E844	| 00E83C
-loc_00E83E:
+| Event27_Anim54 [I] animation $54 until SCENE_STEP 13 (code read 2026-12-22)
+Event27_Anim54:
 	move.w	#0x54,0x74(a6)	| 00E83E
 loc_00E844:
 	clr.b	0x1E(a6)	| 00E844
 	move.l	#Obj_Draw,0x38(a6)	| 00E848
-	move.l	#loc_00E860,(a6)	| 00E850
+	move.l	#Event27_Run,(a6)	| 00E850
 	jsr	(Obj_SetShrink).w	| 00E856
 	move.w	0x54(a6),0xA(a6)	| 00E85A
-loc_00E860:
+| Event27_Run [I] draws on layer 0 (code read 2026-12-22)
+Event27_Run:
 	cmpi.w	#0xD,(SCENE_STEP-A5_BASE,a5)	| 00E860
 	bne.b	loc_00E86C	| 00E866
 	jmp	(Task_Kill).w	| 00E868
@@ -4042,7 +4318,8 @@ loc_00E86C:
 	move.l	a0,0x3C(a6)	| 00E874
 	jsr	(Obj_ScreenPosOnLayer0).w	| 00E878
 	jmp	(DrawList_Add).w	| 00E87C
-loc_00E880:
+| Ride_Leaves [I] horse ride: starts two petals or leaves every 12 to 19 frames (code read 2026-12-22)
+Ride_Leaves:
 	subq.w	#0x1,0xB0(a6)	| 00E880
 	bpl.b	loc_00E8AE	| 00E884
 	jsr	(Rand_Byte).w	| 00E886
@@ -4050,10 +4327,10 @@ loc_00E880:
 	addi.w	#0xC,d0	| 00E88E
 	move.w	d0,0xB0(a6)	| 00E892
 	move.w	#0x2000,d0	| 00E896
-	lea.l	(loc_00E8BE,pc),a0	| 00E89A
+	lea.l	(Ride_LeafInit,pc),a0	| 00E89A
 	jsr	(Task_Spawn).w	| 00E89E
 	move.w	#0x2000,d0	| 00E8A2
-	lea.l	(loc_00E8BE,pc),a0	| 00E8A6
+	lea.l	(Ride_LeafInit,pc),a0	| 00E8A6
 	jsr	(Task_Spawn).w	| 00E8AA
 loc_00E8AE:
 	movea.l	0x94(a6),a4	| 00E8AE
@@ -4062,7 +4339,8 @@ loc_00E8AE:
 	rts	| 00E8B8
 loc_00E8BA:
 	jmp	(Task_Kill).w	| 00E8BA
-loc_00E8BE:
+| Ride_LeafInit [I] one of them at a random place (code read 2026-12-22)
+Ride_LeafInit:
 	move.b	#0x1,0x7C(a6)	| 00E8BE
 	move.l	#Obj_Draw,0x38(a6)	| 00E8C4
 	move.w	#0x0,0x72(a6)	| 00E8CC
@@ -4089,27 +4367,29 @@ loc_00E8BE:
 	lsl.w	#0x4,d0	| 00E92A
 	move.l	d0,0x60(a6)	| 00E92C
 	sub.l	d0,0x6A(a6)	| 00E930
-	lea.l	(loc_00E9DE,pc),a4	| 00E934
+	lea.l	(RideLeafAnimsB,pc),a4	| 00E934
 	cmpi.w	#0x1,(AREA-A5_BASE,a5)	| 00E938
 	beq.b	loc_00E944	| 00E93E
-	lea.l	(loc_00E9D6,pc),a4	| 00E940
+	lea.l	(RideLeafAnimsA,pc),a4	| 00E940
 loc_00E944:
 	jsr	(Rand_Byte).w	| 00E944
 	andi.w	#0x3,d0	| 00E948
 	add.w	d0,d0	| 00E94C
 	move.w	(a4,d0.w),0x74(a6)	| 00E94E
 	move.l	a4,0xB8(a6)	| 00E954
-	move.l	#loc_00E95E,(a6)	| 00E958
-loc_00E95E:
+	move.l	#Ride_LeafFall,(a6)	| 00E958
+| Ride_LeafFall [I] falls and flies left (code read 2026-12-22)
+Ride_LeafFall:
 	move.l	0x5C(a6),d0	| 00E95E
 	sub.l	0x60(a6),d0	| 00E962
 	add.l	d0,0x50(a6)	| 00E966
 	subi.l	#0x78000,0x50(a6)	| 00E96A
 	jsr	(Obj_ApplyGravity).w	| 00E972
 	bne.b	loc_00E986	| 00E976
-	move.l	#loc_00E980,(a6)	| 00E978
+	move.l	#Ride_LeafGround,(a6)	| 00E978
 	bra.b	loc_00E986	| 00E97E
-loc_00E980:
+| Ride_LeafGround [I] on the ground, leaves on the left (code read 2026-12-22)
+Ride_LeafGround:
 	subq.w	#0x8,0x50(a6)	| 00E980
 	bra.b	loc_00E9B8	| 00E984
 loc_00E986:
@@ -4137,16 +4417,20 @@ loc_00E9B8:
 	jmp	(DrawList_Add).w	| 00E9CE
 loc_00E9D2:
 	jmp	(Task_Kill).w	| 00E9D2
-loc_00E9D6:
+| RideLeafAnimsA [I] sub-actions (code read 2026-12-22)
+RideLeafAnimsA:
 	ori.b	#0x14,(a2)	| 00E9D6
 	ori.b	#0x13,(a2)	| 00E9DA
-loc_00E9DE:
+| RideLeafAnimsB [I] sub-actions (code read 2026-12-22)
+RideLeafAnimsB:
 	ori.b	#0x16,(a5)	| 00E9DE
 	ori.b	#0x16,(a5)	| 00E9E2
-loc_00E9E6:
+| Event08_AreaExit [I] end of an area: walks the players off (code read 2026-12-22)
+Event08_AreaExit:
 	move.w	#0x5,(SCENE_STEP-A5_BASE,a5)	| 00E9E6
-	move.l	#loc_00E9F2,(a6)	| 00E9EC
-loc_00E9F2:
+	move.l	#Event08_WaitPlayers,(a6)	| 00E9EC
+| Event08_WaitPlayers [I] until both have reached X $50 (code read 2026-12-22)
+Event08_WaitPlayers:
 	move.b	(PLAYERS_JOINED-A5_BASE,a5),d0	| 00E9F2
 	move.w	d0,ccr	| 00E9F6
 	bcc.b	loc_00EA04	| 00E9F8
@@ -4160,24 +4444,28 @@ loc_00EA04:
 loc_00EA0E:
 	move.w	#0x6,(SCENE_STEP-A5_BASE,a5)	| 00EA0E
 	move.w	#0x2,(SCROLL_PUSH_SET-A5_BASE,a5)	| 00EA14
-	move.l	#loc_00EA20,(a6)	| 00EA1A
-loc_00EA20:
+	move.l	#Event08_WaitWave,(a6)	| 00EA1A
+| Event08_WaitWave [I] until the last wave is over (code read 2026-12-22)
+Event08_WaitWave:
 	cmpi.w	#0x1,(SCROLL_WAVE-A5_BASE,a5)	| 00EA20
 	bne.b	loc_00EA52	| 00EA26
 	move.w	#0xD,(SCENE_STEP-A5_BASE,a5)	| 00EA28
-	move.l	#loc_00EA34,(a6)	| 00EA2E
-loc_00EA34:
+	move.l	#Event08_WaitStep,(a6)	| 00EA2E
+| Event08_WaitStep [I] until the scene moves on (code read 2026-12-22)
+Event08_WaitStep:
 	cmpi.w	#0x1,(SCENE_STEP-A5_BASE,a5)	| 00EA34
 	bne.b	loc_00EA52	| 00EA3A
-	move.l	#loc_00EA42,(a6)	| 00EA3C
-loc_00EA42:
+	move.l	#Event08_End,(a6)	| 00EA3C
+| Event08_End [I] gives the control back (code read 2026-12-22)
+Event08_End:
 	cmpi.w	#0x1,(SCENE_STEP-A5_BASE,a5)	| 00EA42
 	beq.b	loc_00EA52	| 00EA48
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 00EA4A
 	jmp	(Task_Kill).w	| 00EA4E
 loc_00EA52:
 	rts	| 00EA52
-loc_00EA54:
+| Event14_SecondObject [I] object that crosses the screen (code 0, animation $0C) (code read 2026-12-22)
+Event14_SecondObject:
 	move.w	#0xC,0x74(a6)	| 00EA54
 	move.w	#0x0,0x72(a6)	| 00EA5A
 	clr.b	0x1E(a6)	| 00EA60
@@ -4185,12 +4473,13 @@ loc_00EA54:
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 00EA6C
 	addi.w	#0x96,d0	| 00EA70
 	move.w	d0,0x54(a6)	| 00EA74
-	move.l	#loc_00EAFE,(a6)	| 00EA78
+	move.l	#Event14_CrossMove,(a6)	| 00EA78
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 00EA7E
 	subi.w	#0x70,d0	| 00EA82
 	move.w	d0,0x50(a6)	| 00EA86
-	bra.w	loc_00EAFE	| 00EA8A
-loc_00EA8E:
+	bra.w	Event14_CrossMove	| 00EA8A
+| Event14_CrossObject [I] object that crosses the screen, starts when its wave comes (code read 2026-12-22)
+Event14_CrossObject:
 	move.w	#0xC,0x74(a6)	| 00EA8E
 	move.w	#0x0,0x72(a6)	| 00EA94
 	clr.b	0x1E(a6)	| 00EA9A
@@ -4205,20 +4494,21 @@ loc_00EAAA:
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 00EABA
 	addi.w	#0x9E,d0	| 00EABE
 	move.w	d0,0x54(a6)	| 00EAC2
-	move.l	#loc_00EAFE,(a6)	| 00EAC6
+	move.l	#Event14_CrossMove,(a6)	| 00EAC6
 	move.w	#0x2100,d0	| 00EACC
-	lea.l	(loc_00EB28,pc),a0	| 00EAD0
+	lea.l	(Event14_ThirdObject,pc),a0	| 00EAD0
 	jsr	(Task_Spawn).w	| 00EAD4
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 00EAD8
 	subi.w	#0x20,d0	| 00EADC
 	move.w	d0,0x50(a6)	| 00EAE0
 	btst.b	#0x3,(GAME_FLAGS-A5_BASE,a5)	| 00EAE4
-	beq.b	loc_00EAFE	| 00EAEA
+	beq.b	Event14_CrossMove	| 00EAEA
 	subi.w	#0x40,0x50(a6)	| 00EAEC
 	move.w	#0x2100,d0	| 00EAF2
-	lea.l	(loc_00EA54,pc),a0	| 00EAF6
+	lea.l	(Event14_SecondObject,pc),a0	| 00EAF6
 	jsr	(Task_Spawn).w	| 00EAFA
-loc_00EAFE:
+| Event14_CrossMove [I] 1.75 pixels per frame (code read 2026-12-22)
+Event14_CrossMove:
 	addi.l	#0x1C000,0x50(a6)	| 00EAFE
 	jsr	(Anim_SetAction).w	| 00EB06
 	jsr	(Anim_FrameOfAction).w	| 00EB0A
@@ -4228,7 +4518,8 @@ loc_00EAFE:
 	jsr	(Obj_UpdateScreenPos).w	| 00EB1C
 	jsr	(Obj_KillIfOffscreen,pc)	| 00EB20
 	jmp	(DrawList_Add).w	| 00EB24
-loc_00EB28:
+| Event14_ThirdObject [I] second object of the event (code $0B or animation 3) (code read 2026-12-22)
+Event14_ThirdObject:
 	move.w	#0x6,0x74(a6)	| 00EB28
 	move.w	#0xB,0x72(a6)	| 00EB2E
 	clr.b	0x1E(a6)	| 00EB34
@@ -4246,15 +4537,16 @@ loc_00EB66:
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 00EB6C
 	addi.w	#0x9E,d0	| 00EB70
 	move.w	d0,0x54(a6)	| 00EB74
-	move.l	#loc_00EAFE,(a6)	| 00EB78
-	bra.w	loc_00EAFE	| 00EB7E
-loc_00EB82:
+	move.l	#Event14_CrossMove,(a6)	| 00EB78
+	bra.w	Event14_CrossMove	| 00EB7E
+| Warp11_WaitScene [I] warp of event 11: waits for the other world (code read 2026-12-22)
+Warp11_WaitScene:
 	movea.l	0x94(a6),a4	| 00EB82
 	tst.w	0xBA(a4)	| 00EB86
 	bmi.b	loc_00EB8E	| 00EB8A
 	rts	| 00EB8C
 loc_00EB8E:
-	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 00EB8E
+	move.l	#BgLayer_AutoScroll,(BG_LAYER_0-A5_BASE,a5)	| 00EB8E
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00EB96
 	move.l	#0x80000,(BG0_SPEED_X-A5_BASE,a5)	| 00EB9A
 	move.b	#0x0,(TEXT_ON-A5_BASE,a5)	| 00EBA2
@@ -4264,8 +4556,9 @@ loc_00EB8E:
 	ori.b	#0x1,(BG0_FLAGS-A5_BASE,a5)	| 00EBB8
 	move.l	#0x30000000,(SCROLL_SPEED-A5_BASE,a5)	| 00EBBE
 	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 00EBC6
-	move.l	#loc_00EBD2,(a6)	| 00EBCC
-loc_00EBD2:
+	move.l	#Warp11_Scroll,(a6)	| 00EBCC
+| Warp11_Scroll [I] its layers scroll until the return (code read 2026-12-22)
+Warp11_Scroll:
 	movea.l	0x94(a6),a4	| 00EBD2
 	tst.w	0xBA(a4)	| 00EBD6
 	bmi.b	loc_00EC0A	| 00EBDA
@@ -4273,8 +4566,8 @@ loc_00EBD2:
 	move.w	#0x20,(BG0_FIELD_1C-A5_BASE,a5)	| 00EBE0
 	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 00EBE6
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00EBEA
-	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 00EBEE
-	move.l	#loc_0043EE,(BG_LAYER_1-A5_BASE,a5)	| 00EBF6
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_0-A5_BASE,a5)	| 00EBEE
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_1-A5_BASE,a5)	| 00EBF6
 	clr.l	(BG1_SPEED_X-A5_BASE,a5)	| 00EBFE
 	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 00EC02
 	jmp	(Task_Kill).w	| 00EC06
@@ -4287,25 +4580,31 @@ loc_00EC0A:
 	move.w	#0x20,(BG0_FIELD_1C-A5_BASE,a5)	| 00EC1E
 loc_00EC24:
 	rts	| 00EC24
-loc_00EC26:
-	move.l	#dat_00F0D4,0xBC(a6)	| 00EC26
-	bra.b	loc_00EC66	| 00EC2E
-loc_00EC30:
-	move.l	#dat_00F0A4,0xBC(a6)	| 00EC30
-	bra.b	loc_00EC66	| 00EC38
-loc_00EC3A:
-	move.l	#dat_00F0BC,0xBC(a6)	| 00EC3A
+| Event19_Warp [I] area 4: warp to the other world and back (code read 2026-12-22)
+Event19_Warp:
+	move.l	#WarpData_19,0xBC(a6)	| 00EC26
+	bra.b	Warp_WaitWave	| 00EC2E
+| Event16_Warp [I] area 2: warp to the other world and back (code read 2026-12-22)
+Event16_Warp:
+	move.l	#WarpData_16,0xBC(a6)	| 00EC30
+	bra.b	Warp_WaitWave	| 00EC38
+| Event11_Warp [I] area 3: warp to the other world and back, with a scrolling layer (code read 2026-12-22)
+Event11_Warp:
+	move.l	#WarpData_11,0xBC(a6)	| 00EC3A
 	move.w	#0x2500,d0	| 00EC42
-	lea.l	(loc_00EB82,pc),a0	| 00EC46
+	lea.l	(Warp11_WaitScene,pc),a0	| 00EC46
 	jsr	(Task_Spawn).w	| 00EC4A
 	move.l	a6,0x94(a1)	| 00EC4E
-	bra.b	loc_00EC66	| 00EC52
-loc_00EC54:
-	move.l	#dat_00F074,0xBC(a6)	| 00EC54
-	bra.b	loc_00EC66	| 00EC5C
-loc_00EC5E:
-	move.l	#dat_00F08C,0xBC(a6)	| 00EC5E
-loc_00EC66:
+	bra.b	Warp_WaitWave	| 00EC52
+| Event07_Warp [I] area 1: first warp to the other world and back (code read 2026-12-22)
+Event07_Warp:
+	move.l	#WarpData_07,0xBC(a6)	| 00EC54
+	bra.b	Warp_WaitWave	| 00EC5C
+| Event09_Warp [I] area 1: second warp (code read 2026-12-22)
+Event09_Warp:
+	move.l	#WarpData_09,0xBC(a6)	| 00EC5E
+| Warp_WaitWave [I] warp: starts when its wave comes, scroll locked (code read 2026-12-22)
+Warp_WaitWave:
 	clr.w	0xBA(a6)	| 00EC66
 	move.w	0x50(a6),d0	| 00EC6A
 	cmp.w	(SCROLL_WAVE-A5_BASE,a5),d0	| 00EC6E
@@ -4315,8 +4614,9 @@ loc_00EC76:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00EC76
 	move.w	#0x3,(SCENE_STEP-A5_BASE,a5)	| 00EC7A
 	move.w	#0x3C,0xB0(a6)	| 00EC80
-	move.l	#loc_00EC8C,(a6)	| 00EC86
-loc_00EC8C:
+	move.l	#Warp_Hold,(a6)	| 00EC86
+| Warp_Hold [I] players stopped, 60 frames (code read 2026-12-22)
+Warp_Hold:
 	subq.w	#0x1,0xB0(a6)	| 00EC8C
 	beq.b	loc_00EC94	| 00EC90
 	rts	| 00EC92
@@ -4325,8 +4625,9 @@ loc_00EC94:
 	move.w	#0x3C,0xB0(a6)	| 00EC9A
 	move.w	#0xA30,d0	| 00ECA0
 	jsr	(Sound_Queue).w	| 00ECA4
-	move.l	#loc_00ECAE,(a6)	| 00ECA8
-loc_00ECAE:
+	move.l	#Warp_ToForm0,(a6)	| 00ECA8
+| Warp_ToForm0 [I] players back to form 0 (code read 2026-12-22)
+Warp_ToForm0:
 	subq.w	#0x1,0xB0(a6)	| 00ECAE
 	beq.b	loc_00ECB6	| 00ECB2
 	rts	| 00ECB4
@@ -4334,15 +4635,16 @@ loc_00ECB6:
 	move.w	#0x40,d0	| 00ECB6
 	jsr	(Sound_Queue).w	| 00ECBA
 	move.w	#0x2500,d0	| 00ECBE
-	lea.l	(loc_00F6CE,pc),a0	| 00ECC2
+	lea.l	(WarpLight_InitIn,pc),a0	| 00ECC2
 	jsr	(Task_Spawn).w	| 00ECC6
 	move.l	a6,0x94(a1)	| 00ECCA
 	move.l	a1,0x98(a6)	| 00ECCE
 	clr.w	0xB8(a6)	| 00ECD2
-	move.l	#loc_00ECE6,(a6)	| 00ECD6
+	move.l	#Warp_FadeWhite,(a6)	| 00ECD6
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 00ECDC
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 00ECE2
-loc_00ECE6:
+| Warp_FadeWhite [I] column of light, fade to white (code read 2026-12-22)
+Warp_FadeWhite:
 	movea.l	0xBC(a6),a4	| 00ECE6
 	movea.l	(a4),a0	| 00ECEA
 	jsr	(Palette_LoadArea).w	| 00ECEC
@@ -4359,8 +4661,9 @@ loc_00ECFE:
 	clr.l	(BG0_Y-A5_BASE,a5)	| 00ED18
 	clr.l	(BG1_Y-A5_BASE,a5)	| 00ED1C
 	move.w	#0x3C,0xB0(a6)	| 00ED20
-	move.l	#loc_00ED2C,(a6)	| 00ED26
-loc_00ED2C:
+	move.l	#Warp_LoadWorld,(a6)	| 00ED26
+| Warp_LoadWorld [I] loads the palettes and two layers of the other world (code read 2026-12-22)
+Warp_LoadWorld:
 	subq.w	#0x1,0xB0(a6)	| 00ED2C
 	beq.b	loc_00ED34	| 00ED30
 	rts	| 00ED32
@@ -4385,30 +4688,33 @@ loc_00ED34:
 	jsr	(BgLayer_Init).w	| 00ED76
 	jsr	(BgLayer_LoadAnimPicture).w	| 00ED7A
 	move.b	#0x81,0x73(a1)	| 00ED7E
-	move.l	#loc_00ED8A,(a6)	| 00ED84
-loc_00ED8A:
+	move.l	#Warp_Appear,(a6)	| 00ED84
+| Warp_Appear [I] players appear (code read 2026-12-22)
+Warp_Appear:
 	subq.w	#0x4,0xB0(a6)	| 00ED8A
 	bcc.b	loc_00EDA0	| 00ED8E
 	clr.w	0xB0(a6)	| 00ED90
 	move.w	#0x1,0xB8(a6)	| 00ED94
-	move.l	#loc_00EDAE,(a6)	| 00ED9A
+	move.l	#Warp_LightOut,(a6)	| 00ED9A
 loc_00EDA0:
 	move.b	0xB1(a6),(P1_SCALE_V-A5_BASE,a5)	| 00EDA0
 	move.b	0xB1(a6),(P2_SCALE_V-A5_BASE,a5)	| 00EDA6
 	rts	| 00EDAC
-loc_00EDAE:
+| Warp_LightOut [I] the light goes down, enemy script goes on (code read 2026-12-22)
+Warp_LightOut:
 	move.b	#0x83,(BG0_FLAGS-A5_BASE,a5)	| 00EDAE
 	move.b	#0x83,(BG1_FLAGS-A5_BASE,a5)	| 00EDB4
 	move.w	#0xFFFF,0xBA(a6)	| 00EDBA
 	move.w	#0x2500,d0	| 00EDC0
-	lea.l	(loc_00F768,pc),a0	| 00EDC4
+	lea.l	(WarpLight_InitOut,pc),a0	| 00EDC4
 	jsr	(Task_Spawn).w	| 00EDC8
 	move.l	a6,0x94(a1)	| 00EDCC
 	move.l	a1,0x98(a6)	| 00EDD0
 	clr.w	0xB8(a6)	| 00EDD4
-	move.l	#loc_00EDE2,(a6)	| 00EDD8
-	jsr	(sub_00539C).w	| 00EDDE
-loc_00EDE2:
+	move.l	#Warp_WaitLight,(a6)	| 00EDD8
+	jsr	(EnemyScript_RunBlock).w	| 00EDDE
+| Warp_WaitLight [I] then the players drop from height $C8 (code read 2026-12-22)
+Warp_WaitLight:
 	movea.l	0x98(a6),a0	| 00EDE2
 	tst.w	0xB8(a0)	| 00EDE6
 	bne.b	loc_00EDEE	| 00EDEA
@@ -4432,9 +4738,10 @@ loc_00EDEE:
 	move.b	#0xFF,(P1_SCALE_V-A5_BASE,a5)	| 00EE38
 	move.b	#0xFF,(P2_SCALE_V-A5_BASE,a5)	| 00EE3E
 	move.w	#0x3C,0xB0(a6)	| 00EE44
-	move.l	#loc_00EE52,(a6)	| 00EE4A
+	move.l	#Warp_Release,(a6)	| 00EE4A
 	rts	| 00EE50
-loc_00EE52:
+| Warp_Release [I] control back after 60 frames (code read 2026-12-22)
+Warp_Release:
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 00EE52
 	subq.w	#0x1,0xB0(a6)	| 00EE56
 	beq.b	loc_00EE5E	| 00EE5A
@@ -4443,29 +4750,32 @@ loc_00EE5E:
 	move.w	#0x3C,0xB0(a6)	| 00EE5E
 	move.w	#0xA30,d0	| 00EE64
 	jsr	(Sound_Queue).w	| 00EE68
-	move.l	#loc_00EE72,(a6)	| 00EE6C
-loc_00EE72:
+	move.l	#Warp_ReleaseWait,(a6)	| 00EE6C
+| Warp_ReleaseWait [I] then the scroll lock is dropped (code read 2026-12-22)
+Warp_ReleaseWait:
 	subq.w	#0x1,0xB0(a6)	| 00EE72
 	beq.b	loc_00EE7A	| 00EE76
 	rts	| 00EE78
 loc_00EE7A:
-	move.l	#loc_00EE8A,(a6)	| 00EE7A
+	move.l	#Warp_Fight,(a6)	| 00EE7A
 	move.w	#0x1,0xB8(a6)	| 00EE80
 	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00EE86
-loc_00EE8A:
+| Warp_Fight [I] until the enemies of the other world are beaten and the script says return (code read 2026-12-22)
+Warp_Fight:
 	tst.w	(SCROLL_LOCKS-A5_BASE,a5)	| 00EE8A
 	beq.b	loc_00EE92	| 00EE8E
 	rts	| 00EE90
 loc_00EE92:
-	jsr	(sub_00539C).w	| 00EE92
+	jsr	(EnemyScript_RunBlock).w	| 00EE92
 	bne.b	loc_00EE9A	| 00EE96
 	rts	| 00EE98
 loc_00EE9A:
 	move.w	#0x3,(SCENE_STEP-A5_BASE,a5)	| 00EE9A
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00EEA0
 	move.w	#0x3C,0xB0(a6)	| 00EEA4
-	move.l	#loc_00EEB0,(a6)	| 00EEAA
-loc_00EEB0:
+	move.l	#Warp_BackHold,(a6)	| 00EEAA
+| Warp_BackHold [I] players stopped, 60 frames (code read 2026-12-22)
+Warp_BackHold:
 	subq.w	#0x1,0xB0(a6)	| 00EEB0
 	bmi.b	loc_00EEB8	| 00EEB4
 	rts	| 00EEB6
@@ -4474,8 +4784,9 @@ loc_00EEB8:
 	move.w	#0x3C,0xB0(a6)	| 00EEBE
 	move.w	#0xA30,d0	| 00EEC4
 	jsr	(Sound_Queue).w	| 00EEC8
-	move.l	#loc_00EED2,(a6)	| 00EECC
-loc_00EED2:
+	move.l	#Warp_BackToForm0,(a6)	| 00EECC
+| Warp_BackToForm0 [I] players back to form 0 (code read 2026-12-22)
+Warp_BackToForm0:
 	subq.w	#0x1,0xB0(a6)	| 00EED2
 	bmi.b	loc_00EEDA	| 00EED6
 	rts	| 00EED8
@@ -4483,14 +4794,15 @@ loc_00EEDA:
 	move.w	#0x40,d0	| 00EEDA
 	jsr	(Sound_Queue).w	| 00EEDE
 	move.w	#0x2500,d0	| 00EEE2
-	lea.l	(loc_00F768,pc),a0	| 00EEE6
+	lea.l	(WarpLight_InitOut,pc),a0	| 00EEE6
 	jsr	(Task_Spawn).w	| 00EEEA
 	move.l	a6,0x94(a1)	| 00EEEE
 	move.l	a1,0x98(a6)	| 00EEF2
 	clr.w	0xB8(a6)	| 00EEF6
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 00EEFA
-	move.l	#loc_00EF04,(a6)	| 00EEFE
-loc_00EF04:
+	move.l	#Warp_BackFadeWhite,(a6)	| 00EEFE
+| Warp_BackFadeWhite [I] column of light, fade to white (code read 2026-12-22)
+Warp_BackFadeWhite:
 	movea.l	0xBC(a6),a4	| 00EF04
 	movea.l	0xC(a4),a0	| 00EF08
 	jsr	(Palette_LoadArea).w	| 00EF0C
@@ -4508,8 +4820,9 @@ loc_00EF1E:
 	clr.l	(BG1_Y-A5_BASE,a5)	| 00EF3C
 	move.w	#0x3C,0xB0(a6)	| 00EF40
 	clr.w	0xBA(a6)	| 00EF46
-	move.l	#loc_00EF50,(a6)	| 00EF4A
-loc_00EF50:
+	move.l	#Warp_BackWait,(a6)	| 00EF4A
+| Warp_BackWait [I] 60 frames (code read 2026-12-22)
+Warp_BackWait:
 	subq.w	#0x1,0xB0(a6)	| 00EF50
 	beq.b	loc_00EF58	| 00EF54
 	rts	| 00EF56
@@ -4519,9 +4832,10 @@ loc_00EF58:
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 00EF60
 	jsr	(Palette_LoadArea).w	| 00EF64
 	move.w	#0x1,0xB8(a6)	| 00EF68
-	move.l	#loc_00EF76,(a6)	| 00EF6E
+	move.l	#Warp_BackLoadCity,(a6)	| 00EF6E
 	rts	| 00EF74
-loc_00EF76:
+| Warp_BackLoadCity [I] loads the palettes and layers of the city (code read 2026-12-22)
+Warp_BackLoadCity:
 	movea.l	0xBC(a6),a4	| 00EF76
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 00EF7A
 	move.w	0x10(a4),d0	| 00EF7E
@@ -4536,7 +4850,7 @@ loc_00EF76:
 	jsr	(BgLayer_Init).w	| 00EF9E
 	jsr	(BgLayer_LoadAnimPicture).w	| 00EFA2
 	move.w	#0x2500,d0	| 00EFA6
-	lea.l	(loc_00F6CE,pc),a0	| 00EFAA
+	lea.l	(WarpLight_InitIn,pc),a0	| 00EFAA
 	jsr	(Task_Spawn).w	| 00EFAE
 	move.l	a6,0x94(a1)	| 00EFB2
 	move.l	a1,0x98(a6)	| 00EFB6
@@ -4558,16 +4872,18 @@ loc_00EF76:
 	add.w	d0,(P2_Y-A5_BASE,a5)	| 00F000
 	clr.b	(P1_SCALE_V-A5_BASE,a5)	| 00F004
 	clr.b	(P2_SCALE_V-A5_BASE,a5)	| 00F008
-	move.l	#loc_00F016,(a6)	| 00F00C
-	jsr	(sub_00539C).w	| 00F012
-loc_00F016:
+	move.l	#Warp_BackWaitLight,(a6)	| 00F00C
+	jsr	(EnemyScript_RunBlock).w	| 00F012
+| Warp_BackWaitLight [I] until the light is there (code read 2026-12-22)
+Warp_BackWaitLight:
 	movea.l	0x98(a6),a0	| 00F016
 	tst.w	0xB8(a0)	| 00F01A
 	bne.b	loc_00F022	| 00F01E
 	rts	| 00F020
 loc_00F022:
-	move.l	#loc_00F028,(a6)	| 00F022
-loc_00F028:
+	move.l	#Warp_BackAppear,(a6)	| 00F022
+| Warp_BackAppear [I] players appear (code read 2026-12-22)
+Warp_BackAppear:
 	addq.b	#0x2,(P1_SCALE_V-A5_BASE,a5)	| 00F028
 	addq.b	#0x2,(P2_SCALE_V-A5_BASE,a5)	| 00F02C
 	bcs.b	loc_00F034	| 00F030
@@ -4578,8 +4894,9 @@ loc_00F034:
 	move.w	#0x3C,0xB0(a6)	| 00F040
 	move.w	#0xA30,d0	| 00F046
 	jsr	(Sound_Queue).w	| 00F04A
-	move.l	#loc_00F054,(a6)	| 00F04E
-loc_00F054:
+	move.l	#Warp_End,(a6)	| 00F04E
+| Warp_End [I] control back (code read 2026-12-22)
+Warp_End:
 	subq.w	#0x1,0xB0(a6)	| 00F054
 	beq.b	loc_00F05C	| 00F058
 	rts	| 00F05A
@@ -4587,83 +4904,92 @@ loc_00F05C:
 	move.w	#0x1,0xB8(a6)	| 00F05C
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 00F062
 	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00F066
-	jsr	(sub_00539C).w	| 00F06A
+	jsr	(EnemyScript_RunBlock).w	| 00F06A
 	jmp	(Task_Kill).w	| 00F06E
 	dc.b	0x4E,0x75
-dat_00F074:
-	dc.l	dat_0111CE
+| WarpData_07 [I] palettes, positions and pictures of both worlds (code read 2026-12-22)
+WarpData_07:
+	dc.l	Palette_WarpArea1
 	dc.b	0x18,0x40,0x00,0x21,0x00,0x40,0x00,0x22
-	dc.l	dat_0115F8
+	dc.l	Palette_Back07
 	dc.b	0x18,0x40,0x00,0x1D,0x00,0x40,0x00,0x1F
-dat_00F08C:
-	dc.l	dat_0111CE
+| WarpData_09 [I] same for event 9 (code read 2026-12-22)
+WarpData_09:
+	dc.l	Palette_WarpArea1
 	dc.b	0x18,0x40,0x00,0x23,0x00,0x40,0x00,0x24
-	dc.l	dat_01167A
+	dc.l	Palette_Back09
 	dc.b	0x18,0x40,0x00,0x1E,0x00,0x40,0x00,0x20
-dat_00F0A4:
-	dc.l	dat_0112B0
+| WarpData_16 [I] same for event 16 (code read 2026-12-22)
+WarpData_16:
+	dc.l	Palette_Warp16
 	dc.b	0x18,0x40,0x00,0x25,0x00,0x40,0x00,0x26
-	dc.l	dat_01173E
+	dc.l	Palette_Back16
 	dc.b	0x18,0x40,0x00,0x09,0x00,0x40,0x00,0x0A
-dat_00F0BC:
-	dc.l	dat_011372
+| WarpData_11 [I] same for event 11 (code read 2026-12-22)
+WarpData_11:
+	dc.l	Palette_Warp11
 	dc.b	0x52,0xC0,0x00,0x29,0x00,0x40,0x00,0x2A
-	dc.l	dat_0116DC
+	dc.l	Palette_Back11
 	dc.b	0x18,0x40,0x00,0x0D,0x00,0x40,0x00,0x0E
-dat_00F0D4:
-	dc.l	dat_0114F6
+| WarpData_19 [I] same for event 19 (code read 2026-12-22)
+WarpData_19:
+	dc.l	Palette_WarpArea4
 	dc.b	0x18,0x40,0x00,0x2D,0x00,0x40,0x00,0x2E
-	dc.l	dat_011844
+	dc.l	Palette_Back19
 	dc.b	0x18,0x40,0x00,0x16,0x00,0x40,0x00,0x17
-loc_00F0EC:
+| Ride_ScrollWait [I] horse ride of areas 2 and 3: waits for the ride to start (code read 2026-12-22)
+Ride_ScrollWait:
 	movea.l	0x94(a6),a4	| 00F0EC
 	tst.w	0xBA(a4)	| 00F0F0
 	bmi.b	loc_00F0F8	| 00F0F4
 	rts	| 00F0F6
 loc_00F0F8:
-	lea.l	(loc_00E880,pc),a0	| 00F0F8
+	lea.l	(Ride_Leaves,pc),a0	| 00F0F8
 	move.w	#0x2500,d0	| 00F0FC
 	jsr	(Task_Spawn).w	| 00F100
 	move.l	0x94(a6),0x94(a1)	| 00F104
 	clr.w	(BG1_FIELD_1C-A5_BASE,a5)	| 00F10A
-	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 00F10E
+	move.l	#BgLayer_AutoScroll,(BG_LAYER_0-A5_BASE,a5)	| 00F10E
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00F116
 	move.l	#0x80000,(BG0_SPEED_X-A5_BASE,a5)	| 00F11A
-	move.l	#loc_00F128,(a6)	| 00F122
-loc_00F128:
+	move.l	#Ride_ScrollRun,(a6)	| 00F122
+| Ride_ScrollRun [I] background at 8 pixels per frame, leaves (code read 2026-12-22)
+Ride_ScrollRun:
 	movea.l	0x94(a6),a4	| 00F128
 	tst.w	0xBA(a4)	| 00F12C
 	bmi.b	loc_00F14C	| 00F130
 	move.w	#0x20,(BG1_FIELD_1C-A5_BASE,a5)	| 00F132
 	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 00F138
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00F13C
-	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 00F140
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_0-A5_BASE,a5)	| 00F140
 	jmp	(Task_Kill).w	| 00F148
 loc_00F14C:
 	rts	| 00F14C
-loc_00F14E:
+| Ride20_ScrollWait [I] horse ride of area 4 (code read 2026-12-22)
+Ride20_ScrollWait:
 	movea.l	0x94(a6),a4	| 00F14E
 	tst.w	0xBA(a4)	| 00F152
 	bmi.b	loc_00F15A	| 00F156
 	rts	| 00F158
 loc_00F15A:
-	lea.l	(loc_00F1D6,pc),a0	| 00F15A
+	lea.l	(Ride20_DrummerInit,pc),a0	| 00F15A
 	move.w	#0x2500,d0	| 00F15E
 	jsr	(Task_Spawn).w	| 00F162
 	move.l	0x94(a6),0x94(a1)	| 00F166
 	clr.w	(BG1_FIELD_1C-A5_BASE,a5)	| 00F16C
-	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 00F170
+	move.l	#BgLayer_AutoScroll,(BG_LAYER_0-A5_BASE,a5)	| 00F170
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00F178
 	move.l	#0x80000,(BG0_SPEED_X-A5_BASE,a5)	| 00F17C
-	move.l	#loc_00F18A,(a6)	| 00F184
-loc_00F18A:
+	move.l	#Ride20_ScrollRun,(a6)	| 00F184
+| Ride20_ScrollRun [I] same, with the drummers (code read 2026-12-22)
+Ride20_ScrollRun:
 	movea.l	0x94(a6),a4	| 00F18A
 	tst.w	0xBA(a4)	| 00F18E
 	bmi.b	loc_00F1D4	| 00F192
 	move.w	#0x20,(BG1_FIELD_1C-A5_BASE,a5)	| 00F194
 	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 00F19A
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 00F19E
-	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 00F1A2
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_0-A5_BASE,a5)	| 00F1A2
 	lea.l	(BG_LAYER_2-A5_BASE,a5),a1	| 00F1AA
 	move.w	#0x2040,d0	| 00F1AE
 	move.b	#0x20,d1	| 00F1B2
@@ -4675,7 +5001,8 @@ loc_00F18A:
 	jmp	(Task_Kill).w	| 00F1D0
 loc_00F1D4:
 	rts	| 00F1D4
-loc_00F1D6:
+| Ride20_DrummerInit [I] drummers and lightning behind the ride of area 4 (code read 2026-12-22)
+Ride20_DrummerInit:
 	move.l	#Obj_Draw,0x38(a6)	| 00F1D6
 	move.w	#0x0,0x72(a6)	| 00F1DE
 	move.w	#0xA0,0x14(a6)	| 00F1E4
@@ -4692,8 +5019,9 @@ loc_00F206:
 	beq.b	loc_00F206	| 00F20E
 	addi.w	#0x2B,d0	| 00F210
 	move.w	d0,0x74(a6)	| 00F214
-	move.l	#loc_00F21E,(a6)	| 00F218
-loc_00F21E:
+	move.l	#Ride20_DrummerRun,(a6)	| 00F218
+| Ride20_DrummerRun [I] shown for a random time; random flashes of the screen (code read 2026-12-22)
+Ride20_DrummerRun:
 	movea.l	0x94(a6),a4	| 00F21E
 	tst.w	0xB8(a4)	| 00F222
 	bmi.b	loc_00F296	| 00F226
@@ -4734,27 +5062,31 @@ loc_00F274:
 loc_00F296:
 	bclr.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 00F296
 	jmp	(Task_Kill).w	| 00F29C
-loc_00F2A0:
-	move.l	#dat_00F6B6,0xBC(a6)	| 00F2A0
+| Event20_Ride [I] area 4: warp to the horse ride (code read 2026-12-22)
+Event20_Ride:
+	move.l	#RideData_20,0xBC(a6)	| 00F2A0
 	move.w	#0x2500,d0	| 00F2A8
-	lea.l	(loc_00F14E,pc),a0	| 00F2AC
+	lea.l	(Ride20_ScrollWait,pc),a0	| 00F2AC
 	jsr	(Task_Spawn).w	| 00F2B0
 	move.l	a6,0x94(a1)	| 00F2B4
-	bra.b	loc_00F2EC	| 00F2B8
-loc_00F2BA:
-	move.l	#dat_00F686,0xBC(a6)	| 00F2BA
+	bra.b	Ride_WaitWave	| 00F2B8
+| Event17_Ride [I] area 2: warp to the horse ride (code read 2026-12-22)
+Event17_Ride:
+	move.l	#RideData_17,0xBC(a6)	| 00F2BA
 	move.w	#0x2500,d0	| 00F2C2
-	lea.l	(loc_00F0EC,pc),a0	| 00F2C6
+	lea.l	(Ride_ScrollWait,pc),a0	| 00F2C6
 	jsr	(Task_Spawn).w	| 00F2CA
 	move.l	a6,0x94(a1)	| 00F2CE
-	bra.b	loc_00F2EC	| 00F2D2
-loc_00F2D4:
-	move.l	#dat_00F69E,0xBC(a6)	| 00F2D4
+	bra.b	Ride_WaitWave	| 00F2D2
+| Event12_Ride [I] area 3: warp to the horse ride (code read 2026-12-22)
+Event12_Ride:
+	move.l	#RideData_12,0xBC(a6)	| 00F2D4
 	move.w	#0x2500,d0	| 00F2DC
-	lea.l	(loc_00F0EC,pc),a0	| 00F2E0
+	lea.l	(Ride_ScrollWait,pc),a0	| 00F2E0
 	jsr	(Task_Spawn).w	| 00F2E4
 	move.l	a6,0x94(a1)	| 00F2E8
-loc_00F2EC:
+| Ride_WaitWave [I] starts when its wave comes, scroll locked (code read 2026-12-22)
+Ride_WaitWave:
 	clr.w	0xBA(a6)	| 00F2EC
 	move.w	0x50(a6),d0	| 00F2F0
 	cmp.w	(SCROLL_WAVE-A5_BASE,a5),d0	| 00F2F4
@@ -4764,8 +5096,9 @@ loc_00F2FC:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00F2FC
 	move.w	#0x3,(SCENE_STEP-A5_BASE,a5)	| 00F300
 	move.w	#0x3C,0xB0(a6)	| 00F306
-	move.l	#loc_00F312,(a6)	| 00F30C
-loc_00F312:
+	move.l	#Ride_Hold,(a6)	| 00F30C
+| Ride_Hold [I] players stopped, 60 frames (code read 2026-12-22)
+Ride_Hold:
 	subq.w	#0x1,0xB0(a6)	| 00F312
 	beq.b	loc_00F31A	| 00F316
 	rts	| 00F318
@@ -4774,8 +5107,9 @@ loc_00F31A:
 	move.w	#0x3C,0xB0(a6)	| 00F320
 	move.w	#0xA30,d0	| 00F326
 	jsr	(Sound_Queue).w	| 00F32A
-	move.l	#loc_00F334,(a6)	| 00F32E
-loc_00F334:
+	move.l	#Ride_ToForm0,(a6)	| 00F32E
+| Ride_ToForm0 [I] players back to form 0 (code read 2026-12-22)
+Ride_ToForm0:
 	subq.w	#0x1,0xB0(a6)	| 00F334
 	beq.b	loc_00F33C	| 00F338
 	rts	| 00F33A
@@ -4783,15 +5117,16 @@ loc_00F33C:
 	move.w	#0x40,d0	| 00F33C
 	jsr	(Sound_Queue).w	| 00F340
 	move.w	#0x2500,d0	| 00F344
-	lea.l	(loc_00F6CE,pc),a0	| 00F348
+	lea.l	(WarpLight_InitIn,pc),a0	| 00F348
 	jsr	(Task_Spawn).w	| 00F34C
 	move.l	a6,0x94(a1)	| 00F350
 	move.l	a1,0x98(a6)	| 00F354
 	clr.w	0xB8(a6)	| 00F358
-	move.l	#loc_00F36C,(a6)	| 00F35C
+	move.l	#Ride_FadeWhite,(a6)	| 00F35C
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 00F362
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 00F368
-loc_00F36C:
+| Ride_FadeWhite [I] column of light, fade to white (code read 2026-12-22)
+Ride_FadeWhite:
 	movea.l	0xBC(a6),a4	| 00F36C
 	movea.l	(a4),a0	| 00F370
 	jsr	(Palette_LoadArea).w	| 00F372
@@ -4808,8 +5143,9 @@ loc_00F384:
 	clr.l	(BG0_Y-A5_BASE,a5)	| 00F39E
 	clr.l	(BG1_Y-A5_BASE,a5)	| 00F3A2
 	move.w	#0x3C,0xB0(a6)	| 00F3A6
-	move.l	#loc_00F3B2,(a6)	| 00F3AC
-loc_00F3B2:
+	move.l	#Ride_LoadWorld,(a6)	| 00F3AC
+| Ride_LoadWorld [I] loads the palettes and layers of the ride (code read 2026-12-22)
+Ride_LoadWorld:
 	subq.w	#0x1,0xB0(a6)	| 00F3B2
 	beq.b	loc_00F3BA	| 00F3B6
 	rts	| 00F3B8
@@ -4834,18 +5170,20 @@ loc_00F3BA:
 	jsr	(BgLayer_Init).w	| 00F3FC
 	jsr	(BgLayer_LoadAnimPicture).w	| 00F400
 	move.b	#0x81,0x73(a1)	| 00F404
-	move.l	#loc_00F410,(a6)	| 00F40A
-loc_00F410:
+	move.l	#Ride_Appear,(a6)	| 00F40A
+| Ride_Appear [I] players appear (code read 2026-12-22)
+Ride_Appear:
 	subq.w	#0x4,0xB0(a6)	| 00F410
 	bcc.b	loc_00F426	| 00F414
 	clr.w	0xB0(a6)	| 00F416
 	move.w	#0x1,0xB8(a6)	| 00F41A
-	move.l	#loc_00F434,(a6)	| 00F420
+	move.l	#Ride_Start,(a6)	| 00F420
 loc_00F426:
 	move.b	0xB1(a6),(P1_SCALE_V-A5_BASE,a5)	| 00F426
 	move.b	0xB1(a6),(P2_SCALE_V-A5_BASE,a5)	| 00F42C
 	rts	| 00F432
-loc_00F434:
+| Ride_Start [I] player mode 1: players on horseback (code read 2026-12-22)
+Ride_Start:
 	move.b	#0x83,(BG0_FLAGS-A5_BASE,a5)	| 00F434
 	move.b	#0x83,(BG1_FLAGS-A5_BASE,a5)	| 00F43A
 	move.w	#0xFFFF,0xBA(a6)	| 00F440
@@ -4854,10 +5192,11 @@ loc_00F434:
 	move.w	#0x3C,0xB0(a6)	| 00F452
 	move.w	#0x8,(SCENE_STEP-A5_BASE,a5)	| 00F458
 	move.b	#0x1,(PLAYER_MODE-A5_BASE,a5)	| 00F45E
-	move.l	#loc_00F470,(a6)	| 00F464
-	jsr	(sub_00539C).w	| 00F46A
+	move.l	#Ride_Release,(a6)	| 00F464
+	jsr	(EnemyScript_RunBlock).w	| 00F46A
 	rts	| 00F46E
-loc_00F470:
+| Ride_Release [I] control after 60 frames (code read 2026-12-22)
+Ride_Release:
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 00F470
 	subq.w	#0x1,0xB0(a6)	| 00F474
 	beq.b	loc_00F47C	| 00F478
@@ -4866,48 +5205,53 @@ loc_00F47C:
 	move.w	#0x3C,0xB0(a6)	| 00F47C
 	move.w	#0xA30,d0	| 00F482
 	jsr	(Sound_Queue).w	| 00F486
-	move.l	#loc_00F490,(a6)	| 00F48A
-loc_00F490:
+	move.l	#Ride_ReleaseWait,(a6)	| 00F48A
+| Ride_ReleaseWait [I] then the scroll lock is dropped (code read 2026-12-22)
+Ride_ReleaseWait:
 	subq.w	#0x1,0xB0(a6)	| 00F490
 	beq.b	loc_00F498	| 00F494
 	rts	| 00F496
 loc_00F498:
-	move.l	#loc_00F4A2,(a6)	| 00F498
+	move.l	#Ride_Fight,(a6)	| 00F498
 	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00F49E
-loc_00F4A2:
+| Ride_Fight [I] until the enemies are beaten and the script says return (code read 2026-12-22)
+Ride_Fight:
 	tst.w	(SCROLL_LOCKS-A5_BASE,a5)	| 00F4A2
 	beq.b	loc_00F4AA	| 00F4A6
 	rts	| 00F4A8
 loc_00F4AA:
-	jsr	(sub_00539C).w	| 00F4AA
+	jsr	(EnemyScript_RunBlock).w	| 00F4AA
 	bne.b	loc_00F4B2	| 00F4AE
 	rts	| 00F4B0
 loc_00F4B2:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00F4B2
 	move.w	#0xFFFF,0xB8(a6)	| 00F4B6
-	move.l	#loc_00F4D2,(a6)	| 00F4BC
+	move.l	#Ride_BackWait,(a6)	| 00F4BC
 	move.w	#0x3C,0xB0(a6)	| 00F4C2
 	move.w	#0xA30,d0	| 00F4C8
 	jsr	(Sound_Queue).w	| 00F4CC
 	rts	| 00F4D0
-loc_00F4D2:
+| Ride_BackWait [I] short wait (code read 2026-12-22)
+Ride_BackWait:
 	subq.w	#0x1,0xB0(a6)	| 00F4D2
 	bmi.b	loc_00F4DA	| 00F4D6
 	rts	| 00F4D8
 loc_00F4DA:
-	move.l	#loc_00F4E8,(a6)	| 00F4DA
+	move.l	#Ride_BackLight,(a6)	| 00F4DA
 	move.w	#0x40,d0	| 00F4E0
 	jsr	(Sound_Queue).w	| 00F4E4
-loc_00F4E8:
+| Ride_BackLight [I] column of light (code read 2026-12-22)
+Ride_BackLight:
 	move.w	#0x2500,d0	| 00F4E8
-	lea.l	(loc_00F768,pc),a0	| 00F4EC
+	lea.l	(WarpLight_InitOut,pc),a0	| 00F4EC
 	jsr	(Task_Spawn).w	| 00F4F0
 	move.l	a6,0x94(a1)	| 00F4F4
 	move.l	a1,0x98(a6)	| 00F4F8
 	clr.w	0xB8(a6)	| 00F4FC
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 00F500
-	move.l	#loc_00F50A,(a6)	| 00F504
-loc_00F50A:
+	move.l	#Ride_BackFadeWhite,(a6)	| 00F504
+| Ride_BackFadeWhite [I] fade to white, player mode 0 (code read 2026-12-22)
+Ride_BackFadeWhite:
 	movea.l	0xBC(a6),a4	| 00F50A
 	movea.l	0xC(a4),a0	| 00F50E
 	jsr	(Palette_LoadArea).w	| 00F512
@@ -4926,9 +5270,10 @@ loc_00F524:
 	clr.l	(BG1_Y-A5_BASE,a5)	| 00F546
 	move.w	#0x3C,0xB0(a6)	| 00F54A
 	clr.w	0xBA(a6)	| 00F550
-	move.l	#loc_00F55C,(a6)	| 00F554
+	move.l	#Ride_BackHold,(a6)	| 00F554
 	rts	| 00F55A
-loc_00F55C:
+| Ride_BackHold [I] players rise (code read 2026-12-22)
+Ride_BackHold:
 	move.w	#0xB,(SCENE_STEP-A5_BASE,a5)	| 00F55C
 	subq.w	#0x1,0xB0(a6)	| 00F562
 	beq.b	loc_00F56A	| 00F566
@@ -4939,9 +5284,10 @@ loc_00F56A:
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 00F572
 	jsr	(Palette_LoadArea).w	| 00F576
 	move.w	#0x1,0xB8(a6)	| 00F57A
-	move.l	#loc_00F588,(a6)	| 00F580
+	move.l	#Ride_BackLoadCity,(a6)	| 00F580
 	rts	| 00F586
-loc_00F588:
+| Ride_BackLoadCity [I] loads the palettes and layers of the city (code read 2026-12-22)
+Ride_BackLoadCity:
 	movea.l	0xBC(a6),a4	| 00F588
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 00F58C
 	move.w	0x10(a4),d0	| 00F590
@@ -4956,7 +5302,7 @@ loc_00F588:
 	jsr	(BgLayer_Init).w	| 00F5B0
 	jsr	(BgLayer_LoadAnimPicture).w	| 00F5B4
 	move.w	#0x2500,d0	| 00F5B8
-	lea.l	(loc_00F6CE,pc),a0	| 00F5BC
+	lea.l	(WarpLight_InitIn,pc),a0	| 00F5BC
 	jsr	(Task_Spawn).w	| 00F5C0
 	move.l	a6,0x94(a1)	| 00F5C4
 	move.l	a1,0x98(a6)	| 00F5C8
@@ -4978,16 +5324,18 @@ loc_00F588:
 	add.w	d0,(P2_Y-A5_BASE,a5)	| 00F612
 	clr.b	(P1_SCALE_V-A5_BASE,a5)	| 00F616
 	clr.b	(P2_SCALE_V-A5_BASE,a5)	| 00F61A
-	move.l	#loc_00F628,(a6)	| 00F61E
-	jsr	(sub_00539C).w	| 00F624
-loc_00F628:
+	move.l	#Ride_BackWaitLight,(a6)	| 00F61E
+	jsr	(EnemyScript_RunBlock).w	| 00F624
+| Ride_BackWaitLight [I] until the light is there (code read 2026-12-22)
+Ride_BackWaitLight:
 	movea.l	0x98(a6),a0	| 00F628
 	tst.w	0xB8(a0)	| 00F62C
 	bne.b	loc_00F634	| 00F630
 	rts	| 00F632
 loc_00F634:
-	move.l	#loc_00F63A,(a6)	| 00F634
-loc_00F63A:
+	move.l	#Ride_BackAppear,(a6)	| 00F634
+| Ride_BackAppear [I] players appear (code read 2026-12-22)
+Ride_BackAppear:
 	addq.b	#0x2,(P1_SCALE_V-A5_BASE,a5)	| 00F63A
 	addq.b	#0x2,(P2_SCALE_V-A5_BASE,a5)	| 00F63E
 	bcs.b	loc_00F646	| 00F642
@@ -4998,8 +5346,9 @@ loc_00F646:
 	move.w	#0x3C,0xB0(a6)	| 00F652
 	move.w	#0xA30,d0	| 00F658
 	jsr	(Sound_Queue).w	| 00F65C
-	move.l	#loc_00F666,(a6)	| 00F660
-loc_00F666:
+	move.l	#Ride_End,(a6)	| 00F660
+| Ride_End [I] control back (code read 2026-12-22)
+Ride_End:
 	subq.w	#0x1,0xB0(a6)	| 00F666
 	beq.b	loc_00F66E	| 00F66A
 	rts	| 00F66C
@@ -5007,25 +5356,29 @@ loc_00F66E:
 	move.w	#0x1,0xB8(a6)	| 00F66E
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 00F674
 	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00F678
-	jsr	(sub_00539C).w	| 00F67C
+	jsr	(EnemyScript_RunBlock).w	| 00F67C
 	jmp	(Task_Kill).w	| 00F680
 	dc.b	0x4E,0x75
-dat_00F686:
-	dc.l	dat_011330
+| RideData_17 [I] palettes, positions and pictures of both worlds (code read 2026-12-22)
+RideData_17:
+	dc.l	Palette_Ride17
 	dc.b	0x18,0x40,0x00,0x27,0x00,0x40,0x00,0x27
-	dc.l	dat_0117A0
+	dc.l	Palette_Back17
 	dc.b	0x18,0x40,0x00,0x05,0x00,0x40,0x00,0x06
-dat_00F69E:
-	dc.l	dat_011434
+| RideData_12 [I] same for event 12 (code read 2026-12-22)
+RideData_12:
+	dc.l	Palette_Ride12
 	dc.b	0x18,0x40,0x00,0x2B,0x00,0x40,0x00,0x2C
-	dc.l	dat_0117E2
+	dc.l	Palette_Back12
 	dc.b	0x18,0x40,0x00,0x13,0x00,0x40,0x00,0x14
-dat_00F6B6:
-	dc.l	dat_0114F6
+| RideData_20 [I] same for event 20 (code read 2026-12-22)
+RideData_20:
+	dc.l	Palette_WarpArea4
 	dc.b	0x18,0x40,0x00,0x2F,0x00,0x40,0x00,0x30
-	dc.l	dat_0118C6
+	dc.l	Palette_Back20
 	dc.b	0x18,0x40,0x00,0x31,0x00,0x40,0x00,0x32
-loc_00F6CE:
+| WarpLight_InitIn [I] the column of light, from below (code read 2026-12-22)
+WarpLight_InitIn:
 	move.w	#0x6,0x72(a6)	| 00F6CE
 	move.w	#0x22,0x74(a6)	| 00F6D4
 	clr.w	0x68(a6)	| 00F6DA
@@ -5034,8 +5387,9 @@ loc_00F6CE:
 	clr.w	0xA(a6)	| 00F6EA
 	move.l	#Obj_Draw,0x38(a6)	| 00F6EE
 	clr.w	0xB8(a6)	| 00F6F6
-	move.l	#loc_00F700,(a6)	| 00F6FA
-loc_00F700:
+	move.l	#WarpLight_Grow,(a6)	| 00F6FA
+| WarpLight_Grow [I] grows, then sounds $1840 and $1841 (code read 2026-12-22)
+WarpLight_Grow:
 	addq.b	#0x4,0x68(a6)	| 00F700
 	addq.b	#0x4,0x69(a6)	| 00F704
 	bcc.b	loc_00F744	| 00F708
@@ -5046,8 +5400,9 @@ loc_00F700:
 	jsr	(Sound_Queue).w	| 00F720
 	move.w	#0x1841,d0	| 00F724
 	jsr	(Sound_Queue).w	| 00F728
-	move.l	#loc_00F732,(a6)	| 00F72C
-loc_00F732:
+	move.l	#WarpLight_Hold,(a6)	| 00F72C
+| WarpLight_Hold [I] until the warp goes on (code read 2026-12-22)
+WarpLight_Hold:
 	movea.l	0x94(a6),a4	| 00F732
 	tst.w	0xB8(a4)	| 00F736
 	beq.b	loc_00F740	| 00F73A
@@ -5065,7 +5420,8 @@ loc_00F744:
 	move.w	#0xE8,0xA(a6)	| 00F75E
 loc_00F764:
 	jmp	(DrawList_Add).w	| 00F764
-loc_00F768:
+| WarpLight_InitOut [I] the same column from above (code read 2026-12-22)
+WarpLight_InitOut:
 	move.w	#0x6,0x72(a6)	| 00F768
 	move.w	#0x22,0x74(a6)	| 00F76E
 	clr.w	0x68(a6)	| 00F774
@@ -5075,12 +5431,14 @@ loc_00F768:
 	move.b	#0x2,0x22(a6)	| 00F788
 	move.l	#Obj_Draw,0x38(a6)	| 00F78E
 	clr.w	0xB8(a6)	| 00F796
-	move.l	#loc_00F700,(a6)	| 00F79A
-	bra.w	loc_00F700	| 00F7A0
-loc_00F7A4:
+	move.l	#WarpLight_Grow,(a6)	| 00F79A
+	bra.w	WarpLight_Grow	| 00F7A0
+| Event40_Anim42 [I] column of red light (seen in MAME), animation $42, passes by (code read 2026-12-22)
+Event40_Anim42:
 	move.w	#0x42,0x74(a6)	| 00F7A4
 	bra.b	loc_00F7B2	| 00F7AA
-loc_00F7AC:
+| Event39_Anim41 [I] animation $41, passes by (code read 2026-12-22)
+Event39_Anim41:
 	move.w	#0x41,0x74(a6)	| 00F7AC
 loc_00F7B2:
 	move.w	#0x0,0x72(a6)	| 00F7B2
@@ -5090,12 +5448,14 @@ loc_00F7B2:
 	move.l	a0,0x3C(a6)	| 00F7C8
 	jsr	(Obj_SetShrink).w	| 00F7CC
 	move.w	0x54(a6),0xA(a6)	| 00F7D0
-	move.l	#loc_00F7DC,(a6)	| 00F7D6
-loc_00F7DC:
+	move.l	#Event39_Run,(a6)	| 00F7D6
+| Event39_Run [I] until it leaves the screen (code read 2026-12-22)
+Event39_Run:
 	jsr	(Obj_UpdateScreenPos).w	| 00F7DC
 	jsr	(Obj_KillIfOffscreen,pc)	| 00F7E0
 	jmp	(DrawList_Add).w	| 00F7E4
-loc_00F7E8:
+| Event38_FlyAway [I] dragon head (seen in MAME), animation 7, flies up and to the right, sound $1AA6 (code read 2026-12-22)
+Event38_FlyAway:
 	move.w	#0x0,0x72(a6)	| 00F7E8
 	move.w	#0x7,0x74(a6)	| 00F7EE
 	move.b	#0x1,0x1E(a6)	| 00F7F4
@@ -5106,8 +5466,9 @@ loc_00F7E8:
 	jsr	(Sound_Queue).w	| 00F812
 	move.w	#0x1AA7,d0	| 00F816
 	jsr	(Sound_Queue).w	| 00F81A
-	move.l	#loc_00F824,(a6)	| 00F81E
-loc_00F824:
+	move.l	#Event38_Move,(a6)	| 00F81E
+| Event38_Move [I] speeds up until X $190 (code read 2026-12-22)
+Event38_Move:
 	subi.l	#0x1200,0x60(a6)	| 00F824
 	move.l	0x60(a6),d0	| 00F82C
 	add.l	d0,0x54(a6)	| 00F830
@@ -5125,31 +5486,36 @@ loc_00F850:
 	move.w	0x54(a6),0x16(a6)	| 00F862
 	move.w	0x50(a6),0x14(a6)	| 00F868
 	jmp	(DrawList_Add).w	| 00F86E
-loc_00F872:
+| Event36_Anim4A [I] animated object on layer 0 (code read 2026-12-22)
+Event36_Anim4A:
 	move.w	#0x4A,0x74(a6)	| 00F872
 	clr.b	0x1E(a6)	| 00F878
 	move.l	#Obj_Draw,0x38(a6)	| 00F87C
-	move.l	#loc_010CFC,(a6)	| 00F884
-	bra.w	loc_010CFC	| 00F88A
-loc_00F88E:
+	move.l	#Event_AnimOnLayer0,(a6)	| 00F884
+	bra.w	Event_AnimOnLayer0	| 00F88A
+| Event41_Anim55 [I] animated object on layer 0 (code read 2026-12-22)
+Event41_Anim55:
 	move.w	#0x55,0x74(a6)	| 00F88E
 	clr.b	0x1E(a6)	| 00F894
 	move.l	#Obj_Draw,0x38(a6)	| 00F898
-	move.l	#loc_010CFC,(a6)	| 00F8A0
-	bra.w	loc_010CFC	| 00F8A6
-loc_00F8AA:
+	move.l	#Event_AnimOnLayer0,(a6)	| 00F8A0
+	bra.w	Event_AnimOnLayer0	| 00F8A6
+| Event42_Anim56 [I] animated object on layer 0 (code read 2026-12-22)
+Event42_Anim56:
 	move.w	#0x56,0x74(a6)	| 00F8AA
 	clr.b	0x1E(a6)	| 00F8B0
 	move.l	#Obj_Draw,0x38(a6)	| 00F8B4
-	move.l	#loc_010CFC,(a6)	| 00F8BC
-	bra.w	loc_010CFC	| 00F8C2
-loc_00F8C6:
+	move.l	#Event_AnimOnLayer0,(a6)	| 00F8BC
+	bra.w	Event_AnimOnLayer0	| 00F8C2
+| Event43_Anim57 [I] animated object on layer 0, half drawn (code read 2026-12-22)
+Event43_Anim57:
 	move.w	#0x57,0x74(a6)	| 00F8C6
 	move.b	#0x1,0x1E(a6)	| 00F8CC
 	move.l	#Obj_Draw,0x38(a6)	| 00F8D2
-	move.l	#loc_010CFC,(a6)	| 00F8DA
-	bra.w	loc_010CFC	| 00F8E0
-loc_00F8E4:
+	move.l	#Event_AnimOnLayer0,(a6)	| 00F8DA
+	bra.w	Event_AnimOnLayer0	| 00F8E0
+| Event31_Falling [I] animation $2F, falls across the screen (code read 2026-12-22)
+Event31_Falling:
 	move.w	#0x0,0x72(a6)	| 00F8E4
 	move.w	#0x2F,0x74(a6)	| 00F8EA
 	move.w	#0x90,0x50(a6)	| 00F8F0
@@ -5158,8 +5524,9 @@ loc_00F8E4:
 	move.b	#0x1,0x1E(a6)	| 00F904
 	move.l	#0x18000,0x5C(a6)	| 00F90A
 	move.l	#0x8000,0x60(a6)	| 00F912
-	move.l	#loc_00F920,(a6)	| 00F91A
-loc_00F920:
+	move.l	#Event31_Move,(a6)	| 00F91A
+| Event31_Move [I] at Y $70: sound $E3 and the layers shake (code read 2026-12-22)
+Event31_Move:
 	move.l	0x5C(a6),d0	| 00F920
 	add.l	d0,0x50(a6)	| 00F924
 	move.l	0x60(a6),d0	| 00F928
@@ -5170,7 +5537,7 @@ loc_00F920:
 	bls.b	loc_00F96E	| 00F946
 	move.w	#0xE3,d0	| 00F948
 	jsr	(Sound_Queue).w	| 00F94C
-	lea.l	(loc_0056C4).l,a0	| 00F950
+	lea.l	(Layers_Shake).l,a0	| 00F950
 	move.w	#0x1000,d0	| 00F956
 	jsr	(Task_Spawn).w	| 00F95A
 	move.b	#0x9,0xB9(a1)	| 00F95E
@@ -5184,9 +5551,10 @@ loc_00F96E:
 	move.w	0x54(a6),0x16(a6)	| 00F97E
 	move.w	0x50(a6),0x14(a6)	| 00F984
 	jmp	(DrawList_Add).w	| 00F98A
-loc_00F98E:
+| Event32_Falling [I] animation $3D, sound $79, falls from either side (code read 2026-12-22)
+Event32_Falling:
 	move.w	#0x79,d0	| 00F98E
-	jsr	(sub_0025F6).w	| 00F992
+	jsr	(Sound_PlayPannedScreen).w	| 00F992
 	move.w	#0x0,0x72(a6)	| 00F996
 	move.w	#0x3D,0x74(a6)	| 00F99C
 	move.l	#Obj_Draw,0x38(a6)	| 00F9A2
@@ -5195,13 +5563,14 @@ loc_00F98E:
 	move.l	#0xFFFE0000,0x5C(a6)	| 00F9B6
 	move.l	#0x20000,0x60(a6)	| 00F9BE
 	move.l	#0xFFFFF400,0x64(a6)	| 00F9C6
-	move.l	#loc_00F9F2,(a6)	| 00F9CE
+	move.l	#Event32_Move,(a6)	| 00F9CE
 	cmpi.w	#0xA0,0x50(a6)	| 00F9D4
-	bgt.b	loc_00F9F2	| 00F9DA
+	bgt.b	Event32_Move	| 00F9DA
 	move.l	#0x20000,0x5C(a6)	| 00F9DC
 	move.l	#0xC00,0x64(a6)	| 00F9E4
 	move.b	#0x1,0x22(a6)	| 00F9EC
-loc_00F9F2:
+| Event32_Move [I] at Y $170: sound $E3 and the layers shake (code read 2026-12-22)
+Event32_Move:
 	move.l	0x60(a6),d0	| 00F9F2
 	add.l	d0,0x54(a6)	| 00F9F6
 	addi.l	#0xC00,0x60(a6)	| 00F9FA
@@ -5213,31 +5582,33 @@ loc_00F9F2:
 	bls.w	loc_00F96E	| 00FA18
 	move.w	#0xE3,d0	| 00FA1C
 	jsr	(Sound_Queue).w	| 00FA20
-	lea.l	(loc_0056C4).l,a0	| 00FA24
+	lea.l	(Layers_Shake).l,a0	| 00FA24
 	move.w	#0x1000,d0	| 00FA2A
 	jsr	(Task_Spawn).w	| 00FA2E
 	move.b	#0x9,0xB9(a1)	| 00FA32
 	move.w	#0x101,0xBA(a1)	| 00FA38
 	jmp	(Task_Kill).w	| 00FA3E
-loc_00FA42:
+| Event33_Flying [I] animation $37, flies on a curve for 480 frames (code read 2026-12-22)
+Event33_Flying:
 	move.w	#0x79,d0	| 00FA42
-	jsr	(sub_0025F6).w	| 00FA46
+	jsr	(Sound_PlayPannedScreen).w	| 00FA46
 	move.w	#0x0,0x72(a6)	| 00FA4A
 	move.w	#0x37,0x74(a6)	| 00FA50
 	move.l	#Obj_Draw,0x38(a6)	| 00FA56
 	move.b	#0x1,0x1E(a6)	| 00FA5E
-	move.l	#loc_00FAA8,(a6)	| 00FA64
+	move.l	#Event33_Move,(a6)	| 00FA64
 	move.l	#0xFFFF0000,0x5C(a6)	| 00FA6A
 	move.l	#0xFFFFE000,0x64(a6)	| 00FA72
 	move.w	#0x1E0,0xB0(a6)	| 00FA7A
 	move.l	#0x18000,0x80(a6)	| 00FA80
 	cmpi.w	#0xA0,0x50(a6)	| 00FA88
-	bgt.b	loc_00FAA8	| 00FA8E
+	bgt.b	Event33_Move	| 00FA8E
 	move.l	#0x10000,0x5C(a6)	| 00FA90
 	move.l	#0x2000,0x64(a6)	| 00FA98
 	move.l	#0x400,0x6A(a6)	| 00FAA0
-loc_00FAA8:
-	bsr.w	sub_00FB64	| 00FAA8
+| Event33_Move [I] same (code read 2026-12-22)
+Event33_Move:
+	bsr.w	Event_Hover	| 00FAA8
 	add.l	d0,0x50(a6)	| 00FAAC
 	move.l	0x60(a6),d0	| 00FAB0
 	add.l	d0,0x54(a6)	| 00FAB4
@@ -5250,20 +5621,22 @@ loc_00FAA8:
 	subq.w	#0x1,0xB0(a6)	| 00FAD0
 	bpl.w	loc_00F96E	| 00FAD4
 	jmp	(Task_Kill).w	| 00FAD8
-loc_00FADC:
+| Event34_FlyIn [I] animation $37, flies in, hovers, then falls (code read 2026-12-22)
+Event34_FlyIn:
 	move.w	#0x79,d0	| 00FADC
-	jsr	(sub_0025F6).w	| 00FAE0
+	jsr	(Sound_PlayPannedScreen).w	| 00FAE0
 	move.w	#0x0,0x72(a6)	| 00FAE4
 	move.w	#0x37,0x74(a6)	| 00FAEA
 	move.l	#Obj_Draw,0x38(a6)	| 00FAF0
 	move.b	#0x1,0x1E(a6)	| 00FAF8
 	move.l	#0x8000,0x80(a6)	| 00FAFE
-	move.l	#loc_00FB24,(a6)	| 00FB06
+	move.l	#Event34_Enter,(a6)	| 00FB06
 	move.l	#0xFFFB0000,0x5C(a6)	| 00FB0C
 	cmpi.w	#0xA0,0x50(a6)	| 00FB14
-	bgt.b	loc_00FB24	| 00FB1A
+	bgt.b	Event34_Enter	| 00FB1A
 	move.l	#0x40000,0x5C(a6)	| 00FB1C
-loc_00FB24:
+| Event34_Enter [I] until the middle of the screen (code read 2026-12-22)
+Event34_Enter:
 	move.l	0x5C(a6),d0	| 00FB24
 	add.l	d0,0x50(a6)	| 00FB28
 	move.w	0x50(a6),d0	| 00FB2C
@@ -5271,23 +5644,26 @@ loc_00FB24:
 	cmpi.w	#0x14,d0	| 00FB34
 	bhi.w	loc_00F96E	| 00FB38
 	move.w	#0x3C,0xB0(a6)	| 00FB3C
-	move.l	#loc_00FB48,(a6)	| 00FB42
-loc_00FB48:
-	bsr.w	sub_00FB64	| 00FB48
+	move.l	#Event34_Hover,(a6)	| 00FB42
+| Event34_Hover [I] 60 frames (code read 2026-12-22)
+Event34_Hover:
+	bsr.w	Event_Hover	| 00FB48
 	add.l	d0,0x50(a6)	| 00FB4C
 	subi.l	#0x400,0x54(a6)	| 00FB50
 	subq.w	#0x1,0xB0(a6)	| 00FB58
 	bpl.w	loc_00F96E	| 00FB5C
-	bra.w	loc_00FBF6	| 00FB60
-sub_00FB64:
+	bra.w	Event_FallStart	| 00FB60
+| Event_Hover [I] up and down movement, sine of +$84 (code read 2026-12-22)
+Event_Hover:
 	move.l	0x80(a6),d0	| 00FB64
 	move.b	0x85(a6),d1	| 00FB68
 	jsr	(Math_SinMul).w	| 00FB6C
 	addq.w	#0x1,0x84(a6)	| 00FB70
 	rts	| 00FB74
-loc_00FB76:
+| Event35_Flying [I] animation $37, slows down, then falls (code read 2026-12-22)
+Event35_Flying:
 	move.w	#0x79,d0	| 00FB76
-	jsr	(sub_0025F6).w	| 00FB7A
+	jsr	(Sound_PlayPannedScreen).w	| 00FB7A
 	move.w	#0x0,0x72(a6)	| 00FB7E
 	move.w	#0x37,0x74(a6)	| 00FB84
 	move.l	#Obj_Draw,0x38(a6)	| 00FB8A
@@ -5297,8 +5673,9 @@ loc_00FB76:
 	move.l	#0x10000,0x64(a6)	| 00FBA4
 	move.l	#0x1000,0x6A(a6)	| 00FBAC
 	move.l	#0x8000,0x80(a6)	| 00FBB4
-	move.l	#loc_00FBC2,(a6)	| 00FBBC
-loc_00FBC2:
+	move.l	#Event35_SlowDown,(a6)	| 00FBBC
+| Event35_SlowDown [I] until it stops rising (code read 2026-12-22)
+Event35_SlowDown:
 	subi.l	#0x4000,0x50(a6)	| 00FBC2
 	move.l	0x6A(a6),d0	| 00FBCA
 	add.l	d0,0x64(a6)	| 00FBCE
@@ -5306,20 +5683,22 @@ loc_00FBC2:
 	sub.l	d0,0x60(a6)	| 00FBD6
 	bpl.b	loc_00FBE6	| 00FBDA
 	clr.l	0x60(a6)	| 00FBDC
-	move.l	#loc_00FBF6,(a6)	| 00FBE0
+	move.l	#Event_FallStart,(a6)	| 00FBE0
 loc_00FBE6:
 	move.l	0xB8(a6),d0	| 00FBE6
 	add.l	0x60(a6),d0	| 00FBEA
 	move.l	d0,0x54(a6)	| 00FBEE
 	bra.w	loc_00F96E	| 00FBF2
-loc_00FBF6:
+| Event_FallStart [I] turns and falls (code read 2026-12-22)
+Event_FallStart:
 	move.l	#0xFFFE0000,0x64(a6)	| 00FBF6
 	move.l	#0x2000,0x6A(a6)	| 00FBFE
 	move.w	#0xFFFF,0x68(a6)	| 00FC06
 	move.w	#0x3F,0xB0(a6)	| 00FC0C
-	move.l	#loc_00FC18,(a6)	| 00FC12
-loc_00FC18:
-	lea.l	(dat_00FC68,pc),a0	| 00FC18
+	move.l	#Event_FallTurn,(a6)	| 00FC12
+| Event_FallTurn [I] sub-actions of EventFallAnims, shrinks (code read 2026-12-22)
+Event_FallTurn:
+	lea.l	(EventFallAnims,pc),a0	| 00FC18
 	move.w	0xB0(a6),d0	| 00FC1C
 	lsr.w	#0x3,d0	| 00FC20
 	andi.w	#0x7,d0	| 00FC22
@@ -5327,9 +5706,10 @@ loc_00FC18:
 	subi.w	#0x101,0x68(a6)	| 00FC2C
 	jsr	(Obj_SetShrink).w	| 00FC32
 	subq.w	#0x1,0xB0(a6)	| 00FC36
-	bne.b	loc_00FC42	| 00FC3A
-	move.l	#loc_00FC42,(a6)	| 00FC3C
-loc_00FC42:
+	bne.b	Event_Fall	| 00FC3A
+	move.l	#Event_Fall,(a6)	| 00FC3C
+| Event_Fall [I] until Y $160 (code read 2026-12-22)
+Event_Fall:
 	move.l	0x6A(a6),d0	| 00FC42
 	add.l	d0,0x64(a6)	| 00FC46
 	move.l	0x64(a6),d0	| 00FC4A
@@ -5338,10 +5718,12 @@ loc_00FC42:
 	cmpi.w	#0x160,0x54(a6)	| 00FC5A
 	bls.w	loc_00F96E	| 00FC60
 	jmp	(Task_Kill).w	| 00FC64
+| EventFallAnims [I] sub-actions by time left (code read 2026-12-22)
 | row [C]: bytes (read at $00FC18)
-dat_00FC68:
+EventFallAnims:
 	dc.b	0x3C,0x3C,0x3C,0x3B,0x3A,0x39,0x38,0x37
-loc_00FC70:
+| Event29_Launch [I] small object from the right, animation 9 (code read 2026-12-22)
+Event29_Launch:
 	move.w	#0x0,0x72(a6)	| 00FC70
 	move.w	#0x9,0x74(a6)	| 00FC76
 	move.b	#0x1,0x1E(a6)	| 00FC7C
@@ -5350,28 +5732,31 @@ loc_00FC70:
 	move.w	#0x171,0x14(a6)	| 00FC8C
 	move.w	#0x3E,0x54(a6)	| 00FC92
 	move.l	#Obj_Draw,0x38(a6)	| 00FC98
-	move.l	#loc_00FCA6,(a6)	| 00FCA0
-loc_00FCA6:
+	move.l	#Event29_Enter,(a6)	| 00FCA0
+| Event29_Enter [I] to X $E7 (code read 2026-12-22)
+Event29_Enter:
 	subq.w	#0x2,0x14(a6)	| 00FCA6
 	cmpi.w	#0xE7,0x14(a6)	| 00FCAA
 	bgt.b	loc_00FD1C	| 00FCB0
 	move.w	#0xE7,0x14(a6)	| 00FCB2
-	move.l	#loc_00FD00,(a6)	| 00FCB8
+	move.l	#Event29_Fall,(a6)	| 00FCB8
 	move.w	#0x1E,0xB0(a6)	| 00FCBE
-	move.l	#loc_00FCCA,(a6)	| 00FCC4
-loc_00FCCA:
+	move.l	#Event29_Wait,(a6)	| 00FCC4
+| Event29_Wait [I] 30 frames, sound $E3 and the layers shake (code read 2026-12-22)
+Event29_Wait:
 	subq.w	#0x1,0xB0(a6)	| 00FCCA
 	bne.b	loc_00FD1C	| 00FCCE
-	move.l	#loc_00FD00,(a6)	| 00FCD0
+	move.l	#Event29_Fall,(a6)	| 00FCD0
 	move.w	#0xE3,d0	| 00FCD6
 	jsr	(Sound_Queue).w	| 00FCDA
-	lea.l	(loc_0056C4).l,a0	| 00FCDE
+	lea.l	(Layers_Shake).l,a0	| 00FCDE
 	move.w	#0x1000,d0	| 00FCE4
 	jsr	(Task_Spawn).w	| 00FCE8
 	move.b	#0x9,0xB9(a1)	| 00FCEC
 	move.w	#0x101,0xBA(a1)	| 00FCF2
 	move.l	#0xFFFF4000,0x60(a6)	| 00FCF8
-loc_00FD00:
+| Event29_Fall [I] drops behind the scenery (code read 2026-12-22)
+Event29_Fall:
 	move.l	0x60(a6),d0	| 00FD00
 	add.l	d0,0x54(a6)	| 00FD04
 	addi.l	#0x2000,0x60(a6)	| 00FD08
@@ -5385,7 +5770,8 @@ loc_00FD1C:
 	move.w	0x54(a6),0xA(a6)	| 00FD28
 	move.w	0x54(a6),0x16(a6)	| 00FD2E
 	jmp	(DrawList_Add).w	| 00FD34
-loc_00FD38:
+| Event30_Rise [I] small object from below, sound $E3 and the layers shake (code read 2026-12-22)
+Event30_Rise:
 	move.w	#0x0,0x72(a6)	| 00FD38
 	move.w	#0x9,0x74(a6)	| 00FD3E
 	move.b	#0x1,0x1E(a6)	| 00FD44
@@ -5396,13 +5782,14 @@ loc_00FD38:
 	move.l	#Obj_Draw,0x38(a6)	| 00FD60
 	move.w	#0xE3,d0	| 00FD68
 	jsr	(Sound_Queue).w	| 00FD6C
-	lea.l	(loc_0056C4).l,a0	| 00FD70
+	lea.l	(Layers_Shake).l,a0	| 00FD70
 	move.w	#0x1000,d0	| 00FD76
 	jsr	(Task_Spawn).w	| 00FD7A
 	move.b	#0x9,0xB9(a1)	| 00FD7E
 	move.w	#0x101,0xBA(a1)	| 00FD84
-	move.l	#loc_00FD90,(a6)	| 00FD8A
-loc_00FD90:
+	move.l	#Event30_Move,(a6)	| 00FD8A
+| Event30_Move [I] up to Y $37 (code read 2026-12-22)
+Event30_Move:
 	subi.l	#0x1000,0x60(a6)	| 00FD90
 	move.l	0x60(a6),d0	| 00FD98
 	add.l	d0,0x54(a6)	| 00FD9C
@@ -5410,18 +5797,20 @@ loc_00FD90:
 	bgt.w	loc_00FE02	| 00FDA6
 	move.w	#0x37,0x54(a6)	| 00FDAA
 	move.w	#0x3C,0xB0(a6)	| 00FDB0
-	move.l	#loc_00FDBC,(a6)	| 00FDB6
-loc_00FDBC:
+	move.l	#Event30_Wait,(a6)	| 00FDB6
+| Event30_Wait [I] 60 frames, sound $1AA6 (code read 2026-12-22)
+Event30_Wait:
 	subq.w	#0x1,0xB0(a6)	| 00FDBC
 	bne.b	loc_00FE02	| 00FDC0
-	move.l	#loc_00FDE6,(a6)	| 00FDC2
+	move.l	#Event30_Leave,(a6)	| 00FDC2
 	move.w	#0x1AA6,d0	| 00FDC8
 	jsr	(Sound_Queue).w	| 00FDCC
 	move.w	#0x1AA7,d0	| 00FDD0
 	jsr	(Sound_Queue).w	| 00FDD4
 	move.l	#0xC000,0x60(a6)	| 00FDD8
 	move.w	#0x7,0x74(a6)	| 00FDE0
-loc_00FDE6:
+| Event30_Leave [I] leaves at the top (code read 2026-12-22)
+Event30_Leave:
 	move.l	0x60(a6),d0	| 00FDE6
 	add.l	d0,0x54(a6)	| 00FDEA
 	subi.l	#0x1000,0x60(a6)	| 00FDEE
@@ -5435,28 +5824,32 @@ loc_00FE02:
 	move.w	0x54(a6),0xA(a6)	| 00FE0E
 	move.w	0x54(a6),0x16(a6)	| 00FE14
 	jmp	(DrawList_Add).w	| 00FE1A
-loc_00FE1E:
+| Event00_Static01 [I] still object on layer 0, animation 1 (code read 2026-12-22)
+Event00_Static01:
 	move.w	#0x0,0x72(a6)	| 00FE1E
 	move.w	#0x1,0x74(a6)	| 00FE24
 	clr.b	0x1E(a6)	| 00FE2A
 	move.l	#Obj_Draw,0x38(a6)	| 00FE2E
-	move.l	#loc_010D24,(a6)	| 00FE36
-	bra.w	loc_010D24	| 00FE3C
-loc_00FE40:
+	move.l	#Event_StaticOnLayer0,(a6)	| 00FE36
+	bra.w	Event_StaticOnLayer0	| 00FE3C
+| Event01_Static05 [I] still object on layer 0, animation 5 (code read 2026-12-22)
+Event01_Static05:
 	move.w	#0x0,0x72(a6)	| 00FE40
 	move.w	#0x5,0x74(a6)	| 00FE46
 	clr.b	0x1E(a6)	| 00FE4C
 	move.l	#Obj_Draw,0x38(a6)	| 00FE50
-	move.l	#loc_010D24,(a6)	| 00FE58
-	bra.w	loc_010D24	| 00FE5E
-loc_00FE62:
+	move.l	#Event_StaticOnLayer0,(a6)	| 00FE58
+	bra.w	Event_StaticOnLayer0	| 00FE5E
+| Event02_Static02 [I] object on layer 1, animation 2 (code read 2026-12-22)
+Event02_Static02:
 	move.w	#0x0,0x72(a6)	| 00FE62
 	move.w	#0x2,0x74(a6)	| 00FE68
 	move.b	#0x1,0x1E(a6)	| 00FE6E
 	move.l	#Obj_Draw,0x38(a6)	| 00FE74
-	move.l	#loc_010D70,(a6)	| 00FE7C
-	bra.w	loc_010D70	| 00FE82
-loc_00FE86:
+	move.l	#Event_StaticOnLayer1,(a6)	| 00FE7C
+	bra.w	Event_StaticOnLayer1	| 00FE82
+| Event03_Drift [I] animation 0, small, drifts right (code read 2026-12-22)
+Event03_Drift:
 	move.w	#0x0,0x72(a6)	| 00FE86
 	move.w	#0x0,0x74(a6)	| 00FE8C
 	move.b	#0x1,0x1E(a6)	| 00FE92
@@ -5464,8 +5857,9 @@ loc_00FE86:
 	jsr	(Obj_SetShrink).w	| 00FE9E
 	move.l	#Obj_Draw,0x38(a6)	| 00FEA2
 	move.w	0x54(a6),0xA(a6)	| 00FEAA
-	move.l	#loc_00FEB6,(a6)	| 00FEB0
-loc_00FEB6:
+	move.l	#Event03_Run,(a6)	| 00FEB0
+| Event03_Run [I] moves with the vertical camera (code read 2026-12-22)
+Event03_Run:
 	move.w	(SCROLL_PUSH_SAVE-A5_BASE,a5),d0	| 00FEB6
 	sub.w	d0,0x54(a6)	| 00FEBA
 	addq.w	#0x1,0x50(a6)	| 00FEBE
@@ -5476,32 +5870,36 @@ loc_00FEB6:
 	jsr	(Anim_FrameOfAction).w	| 00FED6
 	move.l	a0,0x3C(a6)	| 00FEDA
 	jmp	(DrawList_Add).w	| 00FEDE
-loc_00FEE2:
+| Event04_Rise [I] animation 6, waits for the end of the camera move (code read 2026-12-22)
+Event04_Rise:
 	move.w	#0x0,0x72(a6)	| 00FEE2
 	move.w	#0x6,0x74(a6)	| 00FEE8
 	move.b	#0x1,0x1E(a6)	| 00FEEE
 	move.w	0x50(a6),0x14(a6)	| 00FEF4
 	move.w	#0xA0,0x16(a6)	| 00FEFA
 	move.l	#Obj_Draw,0x38(a6)	| 00FF00
-	move.l	#loc_00FF0E,(a6)	| 00FF08
-loc_00FF0E:
+	move.l	#Event04_Wait,(a6)	| 00FF08
+| Event04_Wait [I] then sound $E3 and the layers shake (code read 2026-12-22)
+Event04_Wait:
 	move.b	(AMBIENCE_FLAGS-A5_BASE,a5),d0	| 00FF0E
 	andi.w	#0x1,d0	| 00FF12
 	bne.b	loc_00FF74	| 00FF16
 	move.w	#0xE3,d0	| 00FF18
 	jsr	(Sound_Queue).w	| 00FF1C
-	lea.l	(loc_0056C4).l,a0	| 00FF20
+	lea.l	(Layers_Shake).l,a0	| 00FF20
 	move.w	#0x1000,d0	| 00FF26
 	jsr	(Task_Spawn).w	| 00FF2A
 	move.b	#0x8,0xB9(a1)	| 00FF2E
 	move.w	#0x103,0xBA(a1)	| 00FF34
-	move.l	#loc_00FF40,(a6)	| 00FF3A
-loc_00FF40:
+	move.l	#Event04_Move,(a6)	| 00FF3A
+| Event04_Move [I] rises to Y $41 (code read 2026-12-22)
+Event04_Move:
 	subq.w	#0x1,0x16(a6)	| 00FF40
 	cmpi.w	#0x41,0x16(a6)	| 00FF44
-	bge.b	loc_00FF52	| 00FF4A
-	move.l	#loc_00FF52,(a6)	| 00FF4C
-loc_00FF52:
+	bge.b	Event04_Run	| 00FF4A
+	move.l	#Event04_Run,(a6)	| 00FF4C
+| Event04_Run [I] follows the scroll (code read 2026-12-22)
+Event04_Run:
 	move.w	(SCROLL_STEP-A5_BASE,a5),d0	| 00FF52
 	sub.w	d0,0x14(a6)	| 00FF56
 	jsr	(Obj_KillIfOffscreen,pc)	| 00FF5A
@@ -5512,21 +5910,23 @@ loc_00FF52:
 	jmp	(DrawList_Add).w	| 00FF70
 loc_00FF74:
 	rts	| 00FF74
-loc_00FF76:
+| Event05_Break [I] area 1: animated scenery object, scroll locked (code read 2026-12-22)
+Event05_Break:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 00FF76
 	move.w	#0x0,0x72(a6)	| 00FF7A
 	move.w	#0x3,0x74(a6)	| 00FF80
 	clr.b	0x1E(a6)	| 00FF86
 	move.l	#Obj_Draw,0x38(a6)	| 00FF8A
-	move.l	#loc_00FFAE,0xC(a6)	| 00FF92
+	move.l	#Event05_Debris,0xC(a6)	| 00FF92
 	move.w	#0x80,(CAMERA_MAX_X-A5_BASE,a5)	| 00FF9A
-	move.l	#loc_010CEC,(a6)	| 00FFA0
+	move.l	#Event_DrawOnLayer0,(a6)	| 00FFA0
 	jsr	(Obj_SetShrink).w	| 00FFA6
-	bra.w	loc_010CEC	| 00FFAA
-loc_00FFAE:
+	bra.w	Event_DrawOnLayer0	| 00FFAA
+| Event05_Debris [I] on its third frame: 8 pieces, sounds, shake (code read 2026-12-22)
+Event05_Debris:
 	cmpi.w	#0x2,0x76(a6)	| 00FFAE
-	bne.w	loc_010048	| 00FFB4
-	lea.l	(loc_010192,pc),a0	| 00FFB8
+	bne.w	Event05_Play	| 00FFB4
+	lea.l	(Event05_FlyerInit,pc),a0	| 00FFB8
 	move.w	#0x2000,d0	| 00FFBC
 	jsr	(Task_Spawn).w	| 00FFC0
 	move.w	(BG0_X-A5_BASE,a5),d0	| 00FFC4
@@ -5541,14 +5941,14 @@ loc_00FFAE:
 	jsr	(Sound_Queue).w	| 00FFE8
 	move.w	#0xE3,d0	| 00FFEC
 	jsr	(Sound_Queue).w	| 00FFF0
-	lea.l	(loc_0056C4).l,a0	| 00FFF4
+	lea.l	(Layers_Shake).l,a0	| 00FFF4
 	move.w	#0x1000,d0	| 00FFFA
 	jsr	(Task_Spawn).w	| 00FFFE
 	move.b	#0xC,0xB9(a1)	| 010002
 	move.w	#0x101,0xBA(a1)	| 010008
 	moveq	#0xB,d6	| 01000E
 loc_010010:
-	lea.l	(loc_0100CE,pc),a0	| 010010
+	lea.l	(Debris_Init,pc),a0	| 010010
 	move.w	#0x2000,d0	| 010014
 	jsr	(Task_Spawn).w	| 010018
 	jsr	(Rand_Byte).w	| 01001C
@@ -5561,14 +5961,16 @@ loc_010010:
 	addi.w	#0xDC,d0	| 010036
 	move.w	d0,0x54(a1)	| 01003A
 	dbra	d6,loc_010010	| 01003E
-	move.l	#loc_010048,(a6)	| 010042
-loc_010048:
+	move.l	#Event05_Play,(a6)	| 010042
+| Event05_Play [I] to the end of its animation (code read 2026-12-22)
+Event05_Play:
 	jsr	(Anim_SetAction).w	| 010048
 	tst.b	0x79(a6)	| 01004C
 	bpl.b	loc_010072	| 010050
-	move.l	#loc_01005E,(a6)	| 010052
+	move.l	#Event05_Sink,(a6)	| 010052
 	move.w	#0x8,0xB0(a6)	| 010058
-loc_01005E:
+| Event05_Sink [I] sinks, then drops the scroll lock (code read 2026-12-22)
+Event05_Sink:
 	addq.w	#0x8,0x54(a6)	| 01005E
 	subq.w	#0x1,0xB0(a6)	| 010062
 	bne.b	loc_010072	| 010066
@@ -5595,7 +5997,8 @@ loc_010072:
 	move.w	#0x0,0x76(a6)	| 0100C0
 	move.b	#0x1,0x1E(a6)	| 0100C6
 	bra.b	loc_0100EA	| 0100CC
-loc_0100CE:
+| Debris_Init [I] one piece at a random place (code read 2026-12-22)
+Debris_Init:
 	move.w	#0x0,0x72(a6)	| 0100CE
 	move.w	#0x4,0x74(a6)	| 0100D4
 	jsr	(Rand_Byte).w	| 0100DA
@@ -5607,7 +6010,7 @@ loc_0100EA:
 	move.l	a0,0x3C(a6)	| 0100EE
 	move.l	#Obj_Draw,0x38(a6)	| 0100F2
 	move.w	#0x110,0xA(a6)	| 0100FA
-	move.l	#loc_010146,(a6)	| 010100
+	move.l	#Debris_Fly,(a6)	| 010100
 	jsr	(Rand_Byte).w	| 010106
 	andi.w	#0x1,d0	| 01010A
 	move.b	d0,0x22(a6)	| 01010E
@@ -5619,7 +6022,7 @@ loc_0100EA:
 	andi.w	#0x7,d0	| 010126
 	add.w	d0,d0	| 01012A
 	add.w	d0,d0	| 01012C
-	lea.l	(dat_010172,pc),a0	| 01012E
+	lea.l	(DebrisSpeeds,pc),a0	| 01012E
 	move.l	(a0,d0.w),d1	| 010132
 	jsr	(Rand_Byte).w	| 010136
 	move.b	d0,-(a7)	| 01013A
@@ -5627,7 +6030,8 @@ loc_0100EA:
 	clr.b	d0	| 01013E
 	add.w	d0,d1	| 010140
 	move.l	d1,0x5C(a6)	| 010142
-loc_010146:
+| Debris_Fly [I] falls (code read 2026-12-22)
+Debris_Fly:
 	move.l	0x5C(a6),d0	| 010146
 	add.l	d0,0x50(a6)	| 01014A
 	move.l	0x60(a6),d0	| 01014E
@@ -5637,11 +6041,13 @@ loc_010146:
 	move.w	0x54(a6),0x16(a6)	| 010164
 	jsr	(Obj_KillIfOffscreen,pc)	| 01016A
 	jmp	(DrawList_Add).w	| 01016E
+| DebrisSpeeds [I] 8 X speeds (code read 2026-12-22)
 | row [C]: longs (read in MAME by $010132)
-dat_010172:
+DebrisSpeeds:
 	dc.l	0xFFFE8000,0xFFFC0000,0xFFFDA000,0xFFFFC000
 	dc.l	0x00002000,0x00027000,0x00012000,0x00035000
-loc_010192:
+| Event05_FlyerInit [I] object that comes out (animation $0A) (code read 2026-12-22)
+Event05_FlyerInit:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 010192
 	move.w	#0x0,0x72(a6)	| 010196
 	move.w	#0xA,0x74(a6)	| 01019C
@@ -5650,21 +6056,24 @@ loc_010192:
 	move.l	a0,0x3C(a6)	| 0101AC
 	move.l	#Obj_Draw,0x38(a6)	| 0101B0
 	move.w	#0x200,0xA(a6)	| 0101B8
-	move.l	#loc_0101D2,(a6)	| 0101BE
+	move.l	#Event05_FlyerRise,(a6)	| 0101BE
 	move.l	#0x10000,0x60(a6)	| 0101C4
 	move.w	#0x3A,0xB0(a6)	| 0101CC
-loc_0101D2:
+| Event05_FlyerRise [I] 58 frames (code read 2026-12-22)
+Event05_FlyerRise:
 	subq.w	#0x1,0xB0(a6)	| 0101D2
 	bne.w	loc_01028E	| 0101D6
 	move.l	#0xFFFE8000,0x60(a6)	| 0101DA
-	move.l	#loc_0101E8,(a6)	| 0101E2
-loc_0101E8:
+	move.l	#Event05_FlyerTurn,(a6)	| 0101E2
+| Event05_FlyerTurn [I] animation 9 (code read 2026-12-22)
+Event05_FlyerTurn:
 	tst.b	0x79(a6)	| 0101E8
 	bpl.w	loc_010282	| 0101EC
 	move.w	#0x9,0x74(a6)	| 0101F0
-	move.l	#loc_010200,(a6)	| 0101F6
+	move.l	#Event05_FlyerLeave,(a6)	| 0101F6
 	bra.w	loc_010282	| 0101FC
-loc_010200:
+| Event05_FlyerLeave [I] animation 7, sound $1AA6 (code read 2026-12-22)
+Event05_FlyerLeave:
 	tst.b	0x79(a6)	| 010200
 	bpl.b	loc_010282	| 010204
 	move.w	#0x7,0x74(a6)	| 010206
@@ -5677,12 +6086,13 @@ loc_010200:
 	jsr	(Sound_Queue).w	| 01022A
 	move.w	#0x1AA7,d0	| 01022E
 	jsr	(Sound_Queue).w	| 010232
-	move.l	#loc_01023C,(a6)	| 010236
-loc_01023C:
+	move.l	#Event05_FlyerEnd,(a6)	| 010236
+| Event05_FlyerEnd [I] starts the camera move and Event04_Rise (code read 2026-12-22)
+Event05_FlyerEnd:
 	subq.w	#0x1,0xB0(a6)	| 01023C
 	bne.b	loc_01028E	| 010240
 	subq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 010242
-	lea.l	(loc_0055BA).l,a0	| 010246
+	lea.l	(Camera_VerticalMove).l,a0	| 010246
 	move.w	#0x1000,d0	| 01024C
 	jsr	(Task_Spawn).w	| 010250
 	move.w	#0x108,(CAMERA_MAX_X-A5_BASE,a5)	| 010254
@@ -5690,7 +6100,7 @@ loc_01023C:
 	clr.l	0xB8(a1)	| 010260
 	move.w	#0x1E0,0xB8(a1)	| 010264
 	move.b	#0x10,0xBB(a1)	| 01026A
-	lea.l	(loc_00FEE2,pc),a0	| 010270
+	lea.l	(Event04_Rise,pc),a0	| 010270
 	move.w	#0x2000,d0	| 010274
 	jsr	(Task_Spawn).w	| 010278
 	move.w	#0xC0,0x50(a1)	| 01027C
@@ -5705,7 +6115,8 @@ loc_01028E:
 	jsr	(Obj_ScreenPosOnLayer0).w	| 01029E
 	jsr	(Obj_KillIfOffscreen,pc)	| 0102A2
 	jmp	(DrawList_Add).w	| 0102A6
-loc_0102AA:
+| Event06_KojiroStage [I] area 1: a flying object passes, then the boss stage is loaded (code read 2026-12-22)
+Event06_KojiroStage:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 0102AA
 	move.w	#0x0,0x72(a6)	| 0102AE
 	move.w	#0x7,0x74(a6)	| 0102B4
@@ -5716,29 +6127,32 @@ loc_0102AA:
 	move.l	#Obj_Draw,0x38(a6)	| 0102CA
 	move.w	#0x200,0xA(a6)	| 0102D2
 	move.w	#0x1E,0xB0(a6)	| 0102D8
-	move.l	#loc_0102E4,(a6)	| 0102DE
-loc_0102E4:
+	move.l	#Event06_Wait,(a6)	| 0102DE
+| Event06_Wait [I] 30 frames, sound $1AA6 (code read 2026-12-22)
+Event06_Wait:
 	subq.w	#0x1,0xB0(a6)	| 0102E4
 	bne.w	loc_010388	| 0102E8
 	move.w	#0x1AA6,d0	| 0102EC
 	jsr	(Sound_Queue).w	| 0102F0
 	move.w	#0x1AA7,d0	| 0102F4
 	jsr	(Sound_Queue).w	| 0102F8
-	move.l	#loc_010308,(a6)	| 0102FC
+	move.l	#Event06_Pass,(a6)	| 0102FC
 	move.w	#0x12,0xB0(a6)	| 010302
-loc_010308:
+| Event06_Pass [I] 18 frames (code read 2026-12-22)
+Event06_Pass:
 	subq.w	#0x1,0xB0(a6)	| 010308
 	bne.b	loc_01037C	| 01030C
 	move.w	#0x8,0xB0(a6)	| 01030E
 	move.w	#0x0,(FADE_LEVEL-A5_BASE,a5)	| 010314
-	move.l	#loc_010320,(a6)	| 01031A
-loc_010320:
+	move.l	#Event06_FadeOut,(a6)	| 01031A
+| Event06_FadeOut [I] fades out, loads the layers of the boss stage (code read 2026-12-22)
+Event06_FadeOut:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010320
-	lea.l	(dat_01116C,pc),a0	| 010326
+	lea.l	(Palette_KojiroStage,pc),a0	| 010326
 	nop	| 01032A
 	subq.w	#0x8,(FADE_LEVEL-A5_BASE,a5)	| 01032C
 	jsr	(Palette_LoadArea).w	| 010330
-	lea.l	(dat_011908,pc),a0	| 010334
+	lea.l	(Palette_Common,pc),a0	| 010334
 	nop	| 010338
 	jsr	(Palette_LoadArea).w	| 01033A
 	subq.w	#0x1,0xB0(a6)	| 01033E
@@ -5749,18 +6163,19 @@ loc_010320:
 	move.w	#0x2,d2	| 010350
 	jsr	(BgLayer_Init).w	| 010354
 	jsr	(BgLayer_LoadNextPicture).w	| 010358
-	move.l	#loc_00442E,(BG_LAYER_1-A5_BASE,a5)	| 01035C
+	move.l	#BgLayer_AutoScroll,(BG_LAYER_1-A5_BASE,a5)	| 01035C
 	move.l	#0x2000,(BG1_SPEED_X-A5_BASE,a5)	| 010364
 	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 01036C
 	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 010370
-	move.l	#loc_01038A,(a6)	| 010376
+	move.l	#Event06_FadeInStart,(a6)	| 010376
 loc_01037C:
 	subq.w	#0x8,0x50(a6)	| 01037C
 	jsr	(Obj_UpdateScreenPos).w	| 010380
 	jmp	(DrawList_Add).w	| 010384
 loc_010388:
 	rts	| 010388
-loc_01038A:
+| Event06_FadeInStart [I] players placed on the dragon back (seen in MAME) (code read 2026-12-22)
+Event06_FadeInStart:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 01038A
 	move.w	#0xFF80,(CAMERA_Y-A5_BASE,a5)	| 01038E
 	clr.l	0x50(a6)	| 010394
@@ -5770,7 +6185,7 @@ loc_01038A:
 	clr.b	0x1E(a6)	| 0103AA
 	move.l	#Obj_Draw,0x38(a6)	| 0103AE
 	move.w	#0x70,0xA(a6)	| 0103B6
-	move.l	#loc_010412,(a6)	| 0103BC
+	move.l	#Event06_FadeIn,(a6)	| 0103BC
 	move.w	#0xFFC0,(FADE_LEVEL-A5_BASE,a5)	| 0103C2
 	move.w	#0x8C,(P1_X-A5_BASE,a5)	| 0103C8
 	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 0103CE
@@ -5783,42 +6198,46 @@ loc_01038A:
 	clr.l	(P2_SPEED_Y-A5_BASE,a5)	| 0103F0
 	clr.b	(P2_FLAGS-A5_BASE,a5)	| 0103F4
 	move.w	#0x28,0xB2(a6)	| 0103F8
-	lea.l	(loc_0105C6,pc),a0	| 0103FE
+	lea.l	(Event06_BackInit,pc),a0	| 0103FE
 	move.w	#0x2000,d0	| 010402
 	jsr	(Task_Spawn).w	| 010406
 	move.w	#0x2F,d0	| 01040A
 	jsr	(Sound_Queue).w	| 01040E
-loc_010412:
+| Event06_FadeIn [I] fades in (code read 2026-12-22)
+Event06_FadeIn:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010412
-	lea.l	(dat_01116C,pc),a0	| 010418
+	lea.l	(Palette_KojiroStage,pc),a0	| 010418
 	nop	| 01041C
 	addq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 01041E
 	bne.b	loc_01042A	| 010422
-	move.l	#loc_010438,(a6)	| 010424
+	move.l	#Event06_CameraDown,(a6)	| 010424
 loc_01042A:
 	jsr	(Palette_LoadArea).w	| 01042A
-	lea.l	(dat_011908,pc),a0	| 01042E
+	lea.l	(Palette_Common,pc),a0	| 01042E
 	nop	| 010432
 	jsr	(Palette_LoadArea).w	| 010434
-loc_010438:
+| Event06_CameraDown [I] camera comes down, then Kojiro_SetDefaults (code read 2026-12-22)
+Event06_CameraDown:
 	move.w	#0x2,(SCENE_STEP-A5_BASE,a5)	| 010438
 	addq.w	#0x1,(CAMERA_Y-A5_BASE,a5)	| 01043E
-	bne.b	loc_010458	| 010442
-	move.l	#loc_010458,(a6)	| 010444
+	bne.b	Event06_HoldPlayers	| 010442
+	move.l	#Event06_HoldPlayers,(a6)	| 010444
 	lea.l	(Kojiro_SetDefaults).l,a0	| 01044A
 	move.w	#0x1500,d0	| 010450
 	jsr	(Task_Spawn).w	| 010454
-loc_010458:
+| Event06_HoldPlayers [I] keeps the players on it (code read 2026-12-22)
+Event06_HoldPlayers:
 	tst.w	(SCENE_STEP-A5_BASE,a5)	| 010458
 	bne.b	loc_010464	| 01045C
-	move.l	#loc_01047C,(a6)	| 01045E
+	move.l	#Event06_Fly,(a6)	| 01045E
 loc_010464:
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 010464
 	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 010468
 	move.w	#0xDC,(P2_Y-A5_BASE,a5)	| 01046E
 	sub.w	d0,(P1_Y-A5_BASE,a5)	| 010474
 	sub.w	d0,(P2_Y-A5_BASE,a5)	| 010478
-loc_01047C:
+| Event06_Fly [I] small objects pass by, the stage sways during the fight (code read 2026-12-22)
+Event06_Fly:
 	subq.w	#0x1,0xB2(a6)	| 01047C
 	bpl.b	loc_0104DA	| 010480
 	jsr	(Rand_Byte).w	| 010482
@@ -5828,16 +6247,16 @@ loc_01047C:
 	jsr	(Rand_Byte).w	| 010492
 	andi.w	#0x3,d0	| 010496
 	lsl.w	#0x4,d0	| 01049A
-	lea.l	(dat_010586,pc),a4	| 01049C
+	lea.l	(Event06_DriftList,pc),a4	| 01049C
 	adda.w	d0,a4	| 0104A0
-	lea.l	(loc_010604,pc),a0	| 0104A2
+	lea.l	(Event06_DriftInit,pc),a0	| 0104A2
 	move.w	#0x2000,d0	| 0104A6
 	jsr	(Task_Spawn).w	| 0104AA
 	move.w	(a4)+,0x52(a1)	| 0104AE
 	move.w	(a4)+,0x50(a1)	| 0104B2
 	move.w	(a4)+,0x54(a1)	| 0104B6
 	move.w	(a4)+,0x56(a1)	| 0104BA
-	lea.l	(loc_010604,pc),a0	| 0104BE
+	lea.l	(Event06_DriftInit,pc),a0	| 0104BE
 	move.w	#0x2000,d0	| 0104C2
 	jsr	(Task_Spawn).w	| 0104C6
 	move.w	(a4)+,0x52(a1)	| 0104CA
@@ -5853,11 +6272,12 @@ loc_0104DA:
 	move.w	0xB0(a6),d0	| 0104EE
 	andi.w	#0x3F,d0	| 0104F2
 	add.w	d0,d0	| 0104F6
-	lea.l	(dat_010506,pc),a0	| 0104F8
+	lea.l	(StageSwayTable,pc),a0	| 0104F8
 	move.w	(a0,d0.w),(CAMERA_ORIGIN_Y-A5_BASE,a5)	| 0104FC
 	jmp	(DrawList_Add).w	| 010502
+| StageSwayTable [I] vertical sway of the camera, 64 steps (code read 2026-12-22)
 | row [C]: words (read at $0104F8)
-dat_010506:
+StageSwayTable:
 	dc.w	0x0000,0x0001,0x0002,0x0003,0x0004,0x0005,0x0006,0x0006
 	dc.w	0x0007,0x0007,0x0007,0x0007,0x0008,0x0008,0x0008,0x0008
 	dc.w	0x0008,0x0008,0x0008,0x0008,0x0007,0x0007,0x0007,0x0007
@@ -5866,13 +6286,15 @@ dat_010506:
 	dc.w	0xFFF9,0xFFF9,0xFFF9,0xFFF9,0xFFF8,0xFFF8,0xFFF8,0xFFF8
 	dc.w	0xFFF8,0xFFF8,0xFFF8,0xFFF8,0xFFF9,0xFFF9,0xFFF9,0xFFF9
 	dc.w	0xFFFA,0xFFFA,0xFFFB,0xFFFC,0xFFFD,0xFFFE,0xFFFF,0x0000
+| Event06_DriftList [I] 4 pairs: picture, X, Y, speed (code read 2026-12-22)
 | row [C]: words (read in MAME by $0104AE)
-dat_010586:
+Event06_DriftList:
 	dc.w	0x0002,0x0140,0x0078,0x0001,0x0000,0x017C,0x0030,0x0000
 	dc.w	0x0002,0x0140,0x0088,0x0001,0x0002,0x014A,0x0040,0x0000
 	dc.w	0x0000,0x0172,0x0068,0x0001,0x0001,0x0148,0x0050,0x0000
 	dc.w	0x0001,0x0148,0x0068,0x0001,0x0000,0x0172,0x0050,0x0000
-loc_0105C6:
+| Event06_BackInit [I] still object behind the boss stage (code read 2026-12-22)
+Event06_BackInit:
 	move.w	#0x0,0x72(a6)	| 0105C6
 	move.w	#0x2,0x74(a6)	| 0105CC
 	move.b	#0x1,0x1E(a6)	| 0105D2
@@ -5880,12 +6302,14 @@ loc_0105C6:
 	move.w	#0x100,0xA(a6)	| 0105E0
 	jsr	(Anim_FrameOfAction).w	| 0105E6
 	move.l	a0,0x3C(a6)	| 0105EA
-	move.l	#loc_010600,(a6)	| 0105EE
+	move.l	#Event06_BackRun,(a6)	| 0105EE
 	move.w	#0xB0,0x14(a6)	| 0105F4
 	move.w	#0x10,0x16(a6)	| 0105FA
-loc_010600:
+| Event06_BackRun [I] draws it (code read 2026-12-22)
+Event06_BackRun:
 	jmp	(DrawList_Add).w	| 010600
-loc_010604:
+| Event06_DriftInit [I] one passing object (code read 2026-12-22)
+Event06_DriftInit:
 	move.w	0x50(a6),0x14(a6)	| 010604
 	move.w	0x54(a6),0x16(a6)	| 01060A
 	move.w	#0x0,0x72(a6)	| 010610
@@ -5896,8 +6320,9 @@ loc_010604:
 	move.l	a0,0x3C(a6)	| 01062C
 	move.l	#Obj_Draw,0x38(a6)	| 010630
 	move.w	#0x0,0xA(a6)	| 010638
-	move.l	#loc_010644,(a6)	| 01063E
-loc_010644:
+	move.l	#Event06_DriftMove,(a6)	| 01063E
+| Event06_DriftMove [I] to the left, fast or slow (code read 2026-12-22)
+Event06_DriftMove:
 	move.l	#0xB000,d0	| 010644
 	tst.w	0x56(a6)	| 01064A
 	bne.b	loc_010656	| 01064E
@@ -5910,24 +6335,28 @@ loc_010656:
 	jsr	(Task_Kill).w	| 010668
 loc_01066C:
 	jmp	(DrawList_Add).w	| 01066C
-loc_010670:
+| Event10_Anim18 [I] object on layer 0, animation $18 (code read 2026-12-22)
+Event10_Anim18:
 	move.w	#0x0,0x72(a6)	| 010670
 	move.w	#0x18,0x74(a6)	| 010676
 	move.b	#0x0,0x1E(a6)	| 01067C
 	move.l	#Obj_Draw,0x38(a6)	| 010682
-	move.l	#loc_010CFC,0xC(a6)	| 01068A
-	move.l	#loc_010CEC,(a6)	| 010692
-	bra.w	loc_010CEC	| 010698
-loc_01069C:
+	move.l	#Event_AnimOnLayer0,0xC(a6)	| 01068A
+	move.l	#Event_DrawOnLayer0,(a6)	| 010692
+	bra.w	Event_DrawOnLayer0	| 010698
+| Event13_LayerScroll [I] layer 1 scrolls by itself at 4 pixels per frame (code read 2026-12-22)
+Event13_LayerScroll:
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 01069C
 	move.b	#0x83,(BG1_FLAGS-A5_BASE,a5)	| 0106A0
-	move.l	#loc_0044BE,(BG_LAYER_1-A5_BASE,a5)	| 0106A6
+	move.l	#BgLayer_AutoScrollX,(BG_LAYER_1-A5_BASE,a5)	| 0106A6
 	move.l	#0x40000,(BG1_SPEED_X-A5_BASE,a5)	| 0106AE
 	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 0106B6
 	jmp	(Task_Kill).w	| 0106BA
-loc_0106BE:
-	move.l	#loc_0106C4,(a6)	| 0106BE
-loc_0106C4:
+| Event15_SoundLoop [I] sound $FB again and again (code read 2026-12-22)
+Event15_SoundLoop:
+	move.l	#Event15_Run,(a6)	| 0106BE
+| Event15_Run [I] every 50 frames up to script block $64, then sound $146C (code read 2026-12-22)
+Event15_Run:
 	subq.w	#0x1,0xB0(a6)	| 0106C4
 	bpl.b	loc_0106E4	| 0106C8
 	move.w	#0xFB,d0	| 0106CA
@@ -5944,7 +6373,8 @@ loc_0106EE:
 	move.w	#0x146C,d0	| 0106EE
 	jsr	(Sound_Queue).w	| 0106F2
 	jmp	(Task_Kill).w	| 0106F6
-loc_0106FA:
+| Event21_Opening [I] area 1: the opening, both players come out (code read 2026-12-22)
+Event21_Opening:
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 0106FA
 	move.w	#0x2,(SCENE_STEP-A5_BASE,a5)	| 0106FE
 	move.b	#0x1,0x22(a6)	| 010704
@@ -5968,24 +6398,25 @@ loc_0106FA:
 	move.w	#0x50,0x50(a6)	| 010772
 	move.w	#0xD2,0x54(a6)	| 010778
 	move.w	#0x40,(FADE_LEVEL-A5_BASE,a5)	| 01077E
-	lea.l	(dat_01112A,pc),a0	| 010784
+	lea.l	(Palette_OpeningEnd,pc),a0	| 010784
 	nop	| 010788
 	jsr	(Palette_LoadArea).w	| 01078A
-	move.l	#loc_010794,(a6)	| 01078E
-loc_010794:
+	move.l	#Event21_FadeIn,(a6)	| 01078E
+| Event21_FadeIn [I] scroll slows down, fades in (code read 2026-12-22)
+Event21_FadeIn:
 	clr.w	(P1_FIELD_B0-A5_BASE,a5)	| 010794
 	clr.w	(P2_FIELD_B0-A5_BASE,a5)	| 010798
 	subi.w	#0x40,(SCROLL_SPEED-A5_BASE,a5)	| 01079C
 	subq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 0107A2
 	bne.b	loc_0107B2	| 0107A6
-	move.l	#loc_0107E8,(a6)	| 0107A8
+	move.l	#Event21_Text,(a6)	| 0107A8
 	clr.b	(SCENE_ACTIVE-A5_BASE,a5)	| 0107AE
 loc_0107B2:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 0107B2
-	lea.l	(dat_011068,pc),a0	| 0107B8
+	lea.l	(Palette_Opening,pc),a0	| 0107B8
 	nop	| 0107BC
 	jsr	(Palette_LoadArea).w	| 0107BE
-	lea.l	(dat_011908,pc),a0	| 0107C2
+	lea.l	(Palette_Common,pc),a0	| 0107C2
 	nop	| 0107C6
 	jsr	(Palette_LoadArea).w	| 0107C8
 	move.w	#0x102,(P1_X-A5_BASE,a5)	| 0107CC
@@ -5993,9 +6424,10 @@ loc_0107B2:
 	move.w	#0x10C,(P2_X-A5_BASE,a5)	| 0107D8
 	move.w	#0xDC,(P2_Y-A5_BASE,a5)	| 0107DE
 	bra.w	loc_0108DE	| 0107E4
-loc_0107E8:
+| Event21_Text [I] text and one star per player (code read 2026-12-22)
+Event21_Text:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 0107E8
-	lea.l	(dat_01112A,pc),a0	| 0107EE
+	lea.l	(Palette_OpeningEnd,pc),a0	| 0107EE
 	nop	| 0107F2
 	jsr	(Palette_LoadArea).w	| 0107F4
 	moveq	#0x10,d0	| 0107F8
@@ -6005,18 +6437,19 @@ loc_0107E8:
 	move.w	#0x92,d0	| 010804
 	jsr	(Sound_Queue).w	| 010808
 	move.w	#0x2000,d0	| 01080C
-	lea.l	(loc_0108F2,pc),a0	| 010810
+	lea.l	(OpeningStars_Init,pc),a0	| 010810
 	jsr	(Task_Spawn).w	| 010814
 	move.l	#P1_OBJ,0x94(a1)	| 010818
 	move.l	a6,0x90(a1)	| 010820
 	move.w	#0x2000,d0	| 010824
-	lea.l	(loc_0108F2,pc),a0	| 010828
+	lea.l	(OpeningStars_Init,pc),a0	| 010828
 	jsr	(Task_Spawn).w	| 01082C
 	move.l	#P2_OBJ,0x94(a1)	| 010830
 	move.l	a6,0x90(a1)	| 010838
 	clr.w	0xB8(a6)	| 01083C
-	move.l	#loc_010846,(a6)	| 010840
-loc_010846:
+	move.l	#Event21_WaitStars,(a6)	| 010840
+| Event21_WaitStars [I] then the players get the control (code read 2026-12-22)
+Event21_WaitStars:
 	move.w	#0x102,(P1_X-A5_BASE,a5)	| 010846
 	move.w	#0xC8,(P1_Y-A5_BASE,a5)	| 01084C
 	move.w	#0x10C,(P2_X-A5_BASE,a5)	| 010852
@@ -6033,22 +6466,25 @@ loc_010846:
 	moveq	#0x27,d0	| 010884
 	moveq	#0x4,d1	| 010886
 	move.w	#0x320,d3	| 010888
-	jsr	(sub_002056).w	| 01088C
+	jsr	(Fix_FillRect).w	| 01088C
 	clr.b	(SCROLL_LOCKS-A5_BASE,a5)	| 010890
 	move.w	#0x6,(SCENE_STEP-A5_BASE,a5)	| 010894
 	move.w	#0x2,(SCROLL_PUSH_SET-A5_BASE,a5)	| 01089A
-	move.l	#loc_0108A6,(a6)	| 0108A0
-loc_0108A6:
+	move.l	#Event21_WaitWave,(a6)	| 0108A0
+| Event21_WaitWave [I] until the first wave is over (code read 2026-12-22)
+Event21_WaitWave:
 	cmpi.w	#0x1,(SCROLL_WAVE-A5_BASE,a5)	| 0108A6
 	bne.b	loc_0108DE	| 0108AC
 	move.w	#0x1,(SCROLL_PUSH_SET-A5_BASE,a5)	| 0108AE
 	move.w	#0xD,(SCENE_STEP-A5_BASE,a5)	| 0108B4
-	move.l	#loc_0108C0,(a6)	| 0108BA
-loc_0108C0:
+	move.l	#Event21_WaitStep,(a6)	| 0108BA
+| Event21_WaitStep [I] until the scene moves on (code read 2026-12-22)
+Event21_WaitStep:
 	cmpi.w	#0x1,(SCENE_STEP-A5_BASE,a5)	| 0108C0
 	bne.b	loc_0108DE	| 0108C6
-	move.l	#loc_0108CE,(a6)	| 0108C8
-loc_0108CE:
+	move.l	#Event21_End,(a6)	| 0108C8
+| Event21_End [I] done (code read 2026-12-22)
+Event21_End:
 	cmpi.w	#0x1,(SCENE_STEP-A5_BASE,a5)	| 0108CE
 	beq.b	loc_0108DE	| 0108D4
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 0108D6
@@ -6059,18 +6495,20 @@ loc_0108DE:
 	move.l	a0,0x3C(a6)	| 0108E6
 	jsr	(Obj_UpdateScreenPos).w	| 0108EA
 	jmp	(DrawList_Add).w	| 0108EE
-loc_0108F2:
+| OpeningStars_Init [I] three objects circling down on a player (code read 2026-12-22)
+OpeningStars_Init:
 	move.w	#0x6,0x72(a6)	| 0108F2
-	move.l	#loc_010920,(a6)	| 0108F8
+	move.l	#OpeningStars_Turn,(a6)	| 0108F8
 	movea.l	0x94(a6),a0	| 0108FE
 	move.l	0x50(a0),0xB8(a6)	| 010902
 	move.l	0x54(a0),0xBC(a6)	| 010908
 	move.w	#0xBC,0x24(a6)	| 01090E
 	move.l	#0x800000,0x80(a6)	| 010914
 	clr.w	0x84(a6)	| 01091C
-loc_010920:
+| OpeningStars_Turn [I] radius and height go down (code read 2026-12-22)
+OpeningStars_Turn:
 	jsr	(Obj_SetShrink).w	| 010920
-	lea.l	(dat_0109E4,pc),a4	| 010924
+	lea.l	(OpeningStarAnims,pc),a4	| 010924
 	movea.l	0x94(a6),a0	| 010928
 	moveq	#0x0,d0	| 01092C
 	move.b	0x8D(a0),d0	| 01092E
@@ -6125,17 +6563,20 @@ loc_0109BE:
 	jmp	(Task_Kill).w	| 0109DE
 loc_0109E2:
 	rts	| 0109E2
-dat_0109E4:
+| OpeningStarAnims [I] sub-action and palette, by player (code read 2026-12-22)
+OpeningStarAnims:
 	dc.b	0x00,0x36,0x00,0x00,0x00,0x37,0x00,0x00,0x00,0x38,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x38,0x00,0x17,0x00,0x37,0x00,0x16,0x00,0x3C,0x00,0x15
-loc_010A00:
+| Event22_KitsuneStage [I] area 2 boss stage (code read 2026-12-22)
+Event22_KitsuneStage:
 	move.w	#0x10,0xB0(a6)	| 010A00
 	move.w	#0x0,(FADE_LEVEL-A5_BASE,a5)	| 010A06
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 010A0C
-	move.l	#loc_010A16,(a6)	| 010A10
-loc_010A16:
+	move.l	#Event22_FadeOut,(a6)	| 010A10
+| Event22_FadeOut [I] fades out, loads the layers (code read 2026-12-22)
+Event22_FadeOut:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010A16
-	lea.l	(dat_010F46,pc),a0	| 010A1C
+	lea.l	(Palette_KitsuneStage,pc),a0	| 010A1C
 	nop	| 010A20
 	subq.w	#0x4,(FADE_LEVEL-A5_BASE,a5)	| 010A22
 	jsr	(Palette_LoadArea).w	| 010A26
@@ -6151,7 +6592,7 @@ loc_010A32:
 	move.w	#0x7,d2	| 010A46
 	jsr	(BgLayer_Init).w	| 010A4A
 	jsr	(BgLayer_LoadNextPicture).w	| 010A4E
-	move.l	#loc_0043EE,(BG_LAYER_1-A5_BASE,a5)	| 010A52
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_1-A5_BASE,a5)	| 010A52
 	clr.l	(BG1_SPEED_X-A5_BASE,a5)	| 010A5A
 	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 010A5E
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 010A62
@@ -6160,40 +6601,44 @@ loc_010A32:
 	move.w	#0x8,d2	| 010A6E
 	jsr	(BgLayer_Init).w	| 010A72
 	jsr	(BgLayer_LoadNextPicture).w	| 010A76
-	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 010A7A
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_0-A5_BASE,a5)	| 010A7A
 	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 010A82
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 010A86
 	move.w	#0xFFC0,(FADE_LEVEL-A5_BASE,a5)	| 010A8A
 	move.w	#0x28,0xB2(a6)	| 010A90
 	move.w	#0x9,(SCENE_STEP-A5_BASE,a5)	| 010A96
-	move.l	#loc_010AA2,(a6)	| 010A9C
-loc_010AA2:
+	move.l	#Event22_FadeIn,(a6)	| 010A9C
+| Event22_FadeIn [I] fades in (code read 2026-12-22)
+Event22_FadeIn:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010AA2
-	lea.l	(dat_010F46,pc),a0	| 010AA8
+	lea.l	(Palette_KitsuneStage,pc),a0	| 010AA8
 	nop	| 010AAC
 	addq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 010AAE
 	bne.b	loc_010ABA	| 010AB2
-	move.l	#loc_010AC0,(a6)	| 010AB4
+	move.l	#Event22_StartBoss,(a6)	| 010AB4
 loc_010ABA:
 	jsr	(Palette_LoadArea).w	| 010ABA
 	rts	| 010ABE
-loc_010AC0:
+| Event22_StartBoss [I] Kitsune_Start (code read 2026-12-22)
+Event22_StartBoss:
 	lea.l	(Kitsune_Start).l,a0	| 010AC0
 	move.w	#0x1500,d0	| 010AC6
 	jsr	(Task_Spawn).w	| 010ACA
 	jmp	(Task_Kill).w	| 010ACE
-loc_010AD2:
+| Event23_YoshitsuneStage [I] area 3 boss stage (code read 2026-12-22)
+Event23_YoshitsuneStage:
 	move.w	#0x8,0xB0(a6)	| 010AD2
 	move.w	#0x0,(FADE_LEVEL-A5_BASE,a5)	| 010AD8
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 010ADE
-	move.l	#loc_010AE8,(a6)	| 010AE2
-loc_010AE8:
+	move.l	#Event23_FadeOut,(a6)	| 010AE2
+| Event23_FadeOut [I] fades out, loads the layers (code read 2026-12-22)
+Event23_FadeOut:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010AE8
-	lea.l	(dat_010DE4,pc),a0	| 010AEE
+	lea.l	(Palette_YoshitsuneStage,pc),a0	| 010AEE
 	nop	| 010AF2
 	subq.w	#0x8,(FADE_LEVEL-A5_BASE,a5)	| 010AF4
 	jsr	(Palette_LoadArea).w	| 010AF8
-	lea.l	(dat_011908,pc),a0	| 010AFC
+	lea.l	(Palette_Common,pc),a0	| 010AFC
 	nop	| 010B00
 	jsr	(Palette_LoadArea).w	| 010B02
 	subq.w	#0x1,0xB0(a6)	| 010B06
@@ -6208,7 +6653,7 @@ loc_010B0E:
 	move.w	#0x1A,d2	| 010B22
 	jsr	(BgLayer_Init).w	| 010B26
 	jsr	(BgLayer_LoadAnimPicture).w	| 010B2A
-	move.l	#loc_00442E,(BG_LAYER_1-A5_BASE,a5)	| 010B2E
+	move.l	#BgLayer_AutoScroll,(BG_LAYER_1-A5_BASE,a5)	| 010B2E
 	move.l	#0x2000,(BG1_SPEED_X-A5_BASE,a5)	| 010B36
 	move.b	#0x87,(BG1_FLAGS-A5_BASE,a5)	| 010B3E
 	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 010B44
@@ -6218,7 +6663,7 @@ loc_010B0E:
 	move.w	#0x19,d2	| 010B54
 	jsr	(BgLayer_Init).w	| 010B58
 	jsr	(BgLayer_LoadNextPicture).w	| 010B5C
-	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 010B60
+	move.l	#BgLayer_AutoScroll,(BG_LAYER_0-A5_BASE,a5)	| 010B60
 	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 010B68
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 010B6C
 	move.b	#0x83,(BG0_FLAGS-A5_BASE,a5)	| 010B70
@@ -6234,46 +6679,51 @@ loc_010B0E:
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 010BA6
 	move.w	#0x2,(SCENE_STEP-A5_BASE,a5)	| 010BAA
 	clr.b	(PLAYER_MODE-A5_BASE,a5)	| 010BB0
-	move.l	#loc_010BDE,(a6)	| 010BB4
+	move.l	#Event23_FadeIn,(a6)	| 010BB4
 	move.w	#0x0,(SCENE_TIMER-A5_BASE,a5)	| 010BBA
 	move.w	#0x0,(SCENE_KIND-A5_BASE,a5)	| 010BC0
 	move.b	#0x1,(TEXT_ON-A5_BASE,a5)	| 010BC6
 	move.w	#0x2,(SCENE_PHASE-A5_BASE,a5)	| 010BCC
 	move.w	#0x100,(SCROLL_SPEED-A5_BASE,a5)	| 010BD2
 	move.b	#0x1,(SCENE_ACTIVE-A5_BASE,a5)	| 010BD8
-loc_010BDE:
+| Event23_FadeIn [I] fades in (code read 2026-12-22)
+Event23_FadeIn:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 010BDE
-	lea.l	(dat_010DE4,pc),a0	| 010BE4
+	lea.l	(Palette_YoshitsuneStage,pc),a0	| 010BE4
 	nop	| 010BE8
 	addq.w	#0x1,(FADE_LEVEL-A5_BASE,a5)	| 010BEA
 	bne.b	loc_010BF6	| 010BEE
-	move.l	#loc_010C06,(a6)	| 010BF0
+	move.l	#Event23_StartBoss,(a6)	| 010BF0
 loc_010BF6:
 	jsr	(Palette_LoadArea).w	| 010BF6
-	lea.l	(dat_011908,pc),a0	| 010BFA
+	lea.l	(Palette_Common,pc),a0	| 010BFA
 	nop	| 010BFE
 	jsr	(Palette_LoadArea).w	| 010C00
 	rts	| 010C04
-loc_010C06:
+| Event23_StartBoss [I] Yoshitsune_Start (code read 2026-12-22)
+Event23_StartBoss:
 	lea.l	(Yoshitsune_Start).l,a0	| 010C06
 	move.w	#0x1500,d0	| 010C0C
 	jsr	(Task_Spawn).w	| 010C10
 	jmp	(Task_Kill).w	| 010C14
-loc_010C18:
+| Event24_Area4Boss [I] starts Area4Boss_Start (code read 2026-12-22)
+Event24_Area4Boss:
 	move.w	#0x1500,d0	| 010C18
 	lea.l	(Area4Boss_Start).l,a0	| 010C1C
 	jsr	(Task_Spawn).w	| 010C22
 	move.w	#0x2F,d0	| 010C26
 	jsr	(Sound_Queue).w	| 010C2A
 	jmp	(Task_Kill).w	| 010C2E
-loc_010C32:
+| Event25_PaletteCycle [I] colour cycling (code read 2026-12-22)
+Event25_PaletteCycle:
 	move.w	#0x2,0xB8(a6)	| 010C32
 	move.b	#0x7,0xBC(a6)	| 010C38
 	move.b	#0x8,0xBE(a6)	| 010C3E
 	move.b	#0x1,0xBF(a6)	| 010C44
 	move.l	#loc_0303D6,(a6)	| 010C4A
 	rts	| 010C50
-loc_010C52:
+| Event26_Anim40 [I] animation $40 with its own colour cycling, blinks (code read 2026-12-22)
+Event26_Anim40:
 	move.w	#0x0,0x72(a6)	| 010C52
 	move.w	#0x40,0x74(a6)	| 010C58
 	clr.b	0x1E(a6)	| 010C5E
@@ -6281,11 +6731,12 @@ loc_010C52:
 	jsr	(Obj_SetShrink).w	| 010C6A
 	move.w	0x54(a6),0xA(a6)	| 010C6E
 	move.w	#0x2000,d0	| 010C74
-	lea.l	(loc_010CCC,pc),a0	| 010C78
+	lea.l	(Event26_PaletteCycle,pc),a0	| 010C78
 	jsr	(Task_Spawn).w	| 010C7C
 	move.l	a1,0x9C(a6)	| 010C80
-	move.l	#loc_010C8A,(a6)	| 010C84
-loc_010C8A:
+	move.l	#Event26_Run,(a6)	| 010C84
+| Event26_Run [I] until it leaves the screen (code read 2026-12-22)
+Event26_Run:
 	jsr	(Anim_SetAction).w	| 010C8A
 	jsr	(Anim_FrameOfAction).w	| 010C8E
 	move.l	a0,0x3C(a6)	| 010C92
@@ -6306,59 +6757,68 @@ loc_010CBE:
 	move.l	#Task_Kill,(a0)	| 010CC2
 loc_010CC8:
 	jmp	(Task_Kill).w	| 010CC8
-loc_010CCC:
+| Event26_PaletteCycle [I] colour cycling of event 26 (code read 2026-12-22)
+Event26_PaletteCycle:
 	move.w	#0x3,0xB8(a6)	| 010CCC
 	move.b	#0x7,0xBC(a6)	| 010CD2
 	move.b	#0x7,0xBE(a6)	| 010CD8
 	move.b	#0x1,0xBF(a6)	| 010CDE
 	move.l	#loc_0303D6,(a6)	| 010CE4
 	rts	| 010CEA
-loc_010CEC:
+| Event_DrawOnLayer0 [I] places the object on layer 0; once in view goes to its next routine +$C (code read 2026-12-22)
+Event_DrawOnLayer0:
 	jsr	(Obj_ScreenPosOnLayer0).w	| 010CEC
-	bra.w	loc_010DC0	| 010CF0
+	bra.w	Event_WaitInView	| 010CF0
 | Event_UnusedPlaceOnLayer1 [I] two instructions: places the object on background layer 1 and goes on to loc_010DC0; nothing reaches it (ROM searched)
 Event_UnusedPlaceOnLayer1:
 	jsr	(Obj_ScreenPosOnLayer1).w	| 010CF4
-	bra.w	loc_010DC0	| 010CF8
-loc_010CFC:
+	bra.w	Event_WaitInView	| 010CF8
+| Event_AnimOnLayer0 [I] animated object on layer 0 (code read 2026-12-22)
+Event_AnimOnLayer0:
 	jsr	(Obj_SetShrink).w	| 010CFC
 	move.w	0x54(a6),0xA(a6)	| 010D00
-	move.l	#loc_010D0C,(a6)	| 010D06
-loc_010D0C:
+	move.l	#Event_AnimOnLayer0Run,(a6)	| 010D06
+| Event_AnimOnLayer0Run [I] same, once per frame (code read 2026-12-22)
+Event_AnimOnLayer0Run:
 	jsr	(Anim_SetAction).w	| 010D0C
 	jsr	(Anim_FrameOfAction).w	| 010D10
 	move.l	a0,0x3C(a6)	| 010D14
 	jsr	(Obj_ScreenPosOnLayer0).w	| 010D18
 	jsr	(Obj_KillIfOffscreen,pc)	| 010D1C
 	jmp	(DrawList_Add).w	| 010D20
-loc_010D24:
+| Event_StaticOnLayer0 [I] still object on layer 0 (code read 2026-12-22)
+Event_StaticOnLayer0:
 	jsr	(Anim_FrameOfAction).w	| 010D24
 	move.l	a0,0x3C(a6)	| 010D28
 	jsr	(Obj_SetShrink).w	| 010D2C
 	move.w	0x54(a6),0xA(a6)	| 010D30
-	move.l	#loc_010D3C,(a6)	| 010D36
-loc_010D3C:
+	move.l	#Event_StaticOnLayer0Run,(a6)	| 010D36
+| Event_StaticOnLayer0Run [I] same, once per frame (code read 2026-12-22)
+Event_StaticOnLayer0Run:
 	jsr	(Obj_ScreenPosOnLayer0).w	| 010D3C
 	jsr	(Obj_KillIfOffscreen,pc)	| 010D40
 	jmp	(DrawList_Add).w	| 010D44
 	jsr	(Obj_SetShrink).w	| 010D48
 	move.w	0x54(a6),0xA(a6)	| 010D4C
-	move.l	#loc_010D58,(a6)	| 010D52
-loc_010D58:
+	move.l	#Event_AnimOnLayer1Run,(a6)	| 010D52
+| Event_AnimOnLayer1Run [I] animated object on layer 1 (code read 2026-12-22)
+Event_AnimOnLayer1Run:
 	jsr	(Anim_SetAction).w	| 010D58
 	jsr	(Anim_FrameOfAction).w	| 010D5C
 	move.l	a0,0x3C(a6)	| 010D60
 	jsr	(Obj_ScreenPosOnLayer1).w	| 010D64
 	jsr	(Obj_KillIfOffscreen,pc)	| 010D68
 	jmp	(DrawList_Add).w	| 010D6C
-loc_010D70:
+| Event_StaticOnLayer1 [I] still object on layer 1 (code read 2026-12-22)
+Event_StaticOnLayer1:
 	jsr	(Obj_SetShrink).w	| 010D70
 	jsr	(Anim_SetAction).w	| 010D74
 	jsr	(Anim_FrameOfAction).w	| 010D78
 	move.l	a0,0x3C(a6)	| 010D7C
 	move.w	0x54(a6),0xA(a6)	| 010D80
-	move.l	#loc_010D8C,(a6)	| 010D86
-loc_010D8C:
+	move.l	#Event_StaticOnLayer1Run,(a6)	| 010D86
+| Event_StaticOnLayer1Run [I] same, once per frame (code read 2026-12-22)
+Event_StaticOnLayer1Run:
 	jsr	(Obj_ScreenPosOnLayer1).w	| 010D8C
 	jsr	(Obj_KillIfOffscreen,pc)	| 010D90
 	jmp	(DrawList_Add).w	| 010D94
@@ -6378,7 +6838,8 @@ loc_010DB8:
 	jsr	(Task_Kill).w	| 010DB8
 	moveq	#-0x1,d0	| 010DBC
 	rts	| 010DBE
-loc_010DC0:
+| Event_WaitInView [I] when the object comes into view: goes to +$C (code read 2026-12-22)
+Event_WaitInView:
 	move.w	0x14(a6),d0	| 010DC0
 	addi.w	#0x80,d0	| 010DC4
 	cmpi.w	#0x1C0,d0	| 010DC8
@@ -6391,8 +6852,9 @@ loc_010DC0:
 	rts	| 010DE0
 loc_010DE2:
 	rts	| 010DE2
+| Palette_YoshitsuneStage [I] area 3 boss stage (code read 2026-12-22)
 | row [C]: words (read in MAME by $002414)
-dat_010DE4:
+Palette_YoshitsuneStage:
 	dc.w	0x00A8,0x4B73,0x4C84,0x4D95,0x4EA6,0x4FB7,0x0700,0x4A00
 	dc.w	0x4D00,0x3F30,0x7F72,0x7FFF,0x0999,0x7BBB,0x7DDD,0x0111
 	dc.w	0x00AD,0x2483,0x15C4,0x2711,0x2DB1,0x5FF3,0x2C11,0x6F41
@@ -6416,8 +6878,9 @@ dat_010DE4:
 	dc.w	0x00C1,0x4344,0x5486,0x65A8,0x47DA,0x7BFC,0x0543,0x7765
 	dc.w	0x5A97,0x5354,0x5465,0x1687,0x2A97,0x2DC9,0x6FEC,0x7222
 	dc.w	0xFFFF
+| Palette_KitsuneStage [I] area 2 boss stage (code read 2026-12-22)
 | row [C]: words (read in MAME by $002414)
-dat_010F46:
+Palette_KitsuneStage:
 	dc.w	0x0099,0x017B,0x028B,0x539B,0x259C,0x66AD,0x0ABF,0x3546
 	dc.w	0x0678,0x7789,0x09AB,0x7ABC,0x0DEF,0x7FFE,0x6FFF,0x7335
 	dc.w	0x009A,0x67AD,0x29BD,0x2BCD,0x6CDD,0x2EED,0x4FFD,0x3556
@@ -6437,8 +6900,9 @@ dat_010F46:
 	dc.w	0x00C7,0x3321,0x2730,0x2950,0x3641,0x2862,0x0C92,0x4DB5
 	dc.w	0x0DDA,0x6538,0x4648,0x0858,0x6968,0x0B88,0x2D98,0x0111
 	dc.w	0xFFFF
+| Palette_Opening [I] area 1 opening (code read 2026-12-22)
 | row [C]: words (read in MAME by $002414)
-dat_011068:
+Palette_Opening:
 	dc.w	0x008D,0x0555,0x0FFF,0x7888,0x6563,0x0D33,0x0A93,0x1432
 	dc.w	0x2633,0x0853,0x3A63,0x6B74,0x1CB5,0x6DC7,0x1FE8,0x7222
 	dc.w	0x008E,0x3D23,0x7666,0x7888,0x0BBB,0x7CCC,0x7FFF,0x1431
@@ -6452,15 +6916,17 @@ dat_011068:
 	dc.w	0x00FA,0x0743,0x7C76,0x4EA9,0x1800,0x0D03,0x0709,0x2B2D
 	dc.w	0x4DA0,0x7EE3,0x6238,0x436B,0x55AE,0x59DF,0x5DEF,0x0000
 	dc.w	0xFFFF
+| Palette_OpeningEnd [I] area 1 after the opening (code read 2026-12-22)
 | row [C]: words (read in MAME by $002414)
-dat_01112A:
+Palette_OpeningEnd:
 	dc.w	0x00E9,0x0555,0x7666,0x7888,0x7AAA,0x0CCC,0x0EEE,0x1431
 	dc.w	0x2632,0x1852,0x2A63,0x3417,0x3529,0x7639,0x185C,0x7222
 	dc.w	0x00EA,0x4800,0x5C81,0x7FA2,0x7AAA,0x0CCC,0x0EEE,0x1431
 	dc.w	0x2632,0x1852,0x2A63,0x7571,0x2A10,0x2C20,0x0D40,0x7222
 	dc.w	0xFFFF
+| Palette_KojiroStage [I] area 1 boss stage (code read 2026-12-22)
 | row [C]: words (read in MAME by $002414)
-dat_01116C:
+Palette_KojiroStage:
 	dc.w	0x008B,0x0232,0x1452,0x2675,0x68A7,0x4AD8,0x1CEB,0x5EFD
 	dc.w	0x7FFF,0x5503,0x2803,0x7B02,0x2F12,0x6F52,0x5F83,0x0111
 	dc.w	0x0094,0x2812,0x2912,0x6A12,0x7C12,0x3E12,0x5F23,0x7D69
@@ -6468,7 +6934,8 @@ dat_01116C:
 	dc.w	0x0095,0x2812,0x2912,0x6A12,0x7C12,0x3E12,0x6E13,0x5F23
 	dc.w	0x5F66,0x7F77,0x6F99,0x5FBA,0x6FCC,0x5FED,0x6FFF,0x7222
 	dc.w	0xFFFF
-dat_0111CE:
+| Palette_WarpArea1 [I] other world of area 1 (code read 2026-12-22)
+Palette_WarpArea1:
 	dc.w	0x0090,0x5463,0x6684,0x28A4,0x3B98,0x0FDC,0x7FFF
 	dc.w	0x0852,0x0A63,0x6B74,0x5544,0x2866,0x3DBA,0x4FFE,0x4353
 	dc.w	0x7222,0x0091,0x4463,0x5693,0x38B3,0x3B98,0x0FDC,0x7FFF
@@ -6484,7 +6951,8 @@ dat_0111CE:
 	dc.w	0x7222,0x00F7,0x5F61,0x3824,0x4945,0x3B55,0x0D85,0x4E84
 	dc.w	0x7FA1,0x6FD4,0x7FF4,0x0842,0x2942,0x6A52,0x2C62,0x0D72
 	dc.w	0x7222,0xFFFF
-dat_0112B0:
+| Palette_Warp16 [I] other world of event 16 (code read 2026-12-22)
+Palette_Warp16:
 	dc.w	0x009A,0x67AD,0x29BD,0x2BCD,0x6CDD,0x2EED
 	dc.w	0x4FFD,0x3556,0x0678,0x7789,0x09AB,0x7ABC,0x0DEF,0x7FFE
 	dc.w	0x7FFF,0x7345,0x009B,0x4B42,0x6F51,0x4FB2,0x1666,0x299A
@@ -6494,13 +6962,15 @@ dat_0112B0:
 	dc.w	0x3DB6,0x2433,0x00EB,0x5221,0x4332,0x5442,0x2653,0x5773
 	dc.w	0x7984,0x7C95,0x3520,0x6700,0x4B00,0x6E30,0x4F90,0x6FD3
 	dc.w	0x0000,0x0000
-dat_011330:
+| Palette_Ride17 [I] horse ride of area 2 (code read 2026-12-22)
+Palette_Ride17:
 	dc.w	0x009F,0x0564,0x0884,0x6996,0x6BB8,0x6DDA
 	dc.w	0x3FEB,0x6FFF,0x2531,0x6641,0x2862,0x3A83,0x0DB5,0x6FD6
 	dc.w	0x7FFA,0x0333,0x00A0,0x4553,0x5773,0x2985,0x6BA7,0x7DC8
 	dc.w	0x6FFF,0x6FFF,0x4541,0x0751,0x7861,0x1A83,0x2C95,0x0EB5
 	dc.w	0x6FD7,0x0333,0xFFFF
-dat_011372:
+| Palette_Warp11 [I] other world of event 11 (code read 2026-12-22)
+Palette_Warp11:
 	dc.w	0x00A4,0x1331,0x7442,0x0664,0x1886
 	dc.w	0x7AA9,0x7DDC,0x7FFE,0x4322,0x3532,0x2753,0x5984,0x4BA6
 	dc.w	0x3EC8,0x6FEB,0x6111,0x00A5,0x4232,0x5453,0x5675,0x2887
@@ -6514,7 +6984,8 @@ dat_011372:
 	dc.w	0x7BBB,0x7DDD,0x0111,0x00A9,0x4232,0x5453,0x5675,0x2887
 	dc.w	0x5AB9,0x5478,0x08AF,0x42B8,0x6443,0x7663,0x7884,0x6A85
 	dc.w	0x4DB5,0x0CDF,0x1221,0xFFFF
-dat_011434:
+| Palette_Ride12 [I] horse ride of area 3 (code read 2026-12-22)
+Palette_Ride12:
 	dc.w	0x00AA,0x1344,0x1455,0x6567
 	dc.w	0x2889,0x6AAB,0x7DDD,0x6FFF,0x7987,0x7BA9,0x7EDC,0x6888
 	dc.w	0x7AAA,0x6DDD,0x6FFF,0x0333,0x00AB,0x5233,0x6234,0x1344
@@ -6528,7 +6999,8 @@ dat_011434:
 	dc.w	0x2556,0x5788,0x5ABB,0x2223,0x00AF,0x6253,0x6374,0x44A5
 	dc.w	0x2CA1,0x7FE3,0x65B6,0x2E41,0x2545,0x3765,0x5997,0x7BB8
 	dc.w	0x6DDB,0x0FFD,0x7FFF,0x7222,0xFFFF
-dat_0114F6:
+| Palette_WarpArea4 [I] other world and horse ride of area 4 (code read 2026-12-22)
+Palette_WarpArea4:
 	dc.w	0x00CF,0x0032,0x1042
 	dc.w	0x0053,0x1063,0x0074,0x1084,0x0095,0x00A5,0x44A6,0x17B7
 	dc.w	0x49C8,0x2CC9,0x1EDA,0x2FEB,0x7FFD,0x00D0,0x1031,0x1042
@@ -6546,7 +7018,8 @@ dat_0114F6:
 	dc.w	0x5985,0x2CA7,0x2FD9,0x7FFD,0x0222,0x00D6,0x4321,0x6531
 	dc.w	0x3741,0x2953,0x1B73,0x7D94,0x5FC5,0x2321,0x2541,0x1763
 	dc.w	0x0984,0x1BA8,0x4DDB,0x6FFE,0x7111,0xFFFF
-dat_0115F8:
+| Palette_Back07 [I] city after event 7 (code read 2026-12-22)
+Palette_Back07:
 	dc.w	0x00C3,0x6B9D
 	dc.w	0x7CBD,0x3DCE,0x2EDF,0x2FEF,0x3242,0x3454,0x7666,0x2988
 	dc.w	0x4AA9,0x0CBA,0x4DCB,0x2FDB,0x0FFD,0x5122,0x00C4,0x3C9C
@@ -6556,7 +7029,8 @@ dat_0115F8:
 	dc.w	0x3658,0x0979,0x3455,0x1454,0x6567,0x7676,0x00C6,0x1245
 	dc.w	0x7544,0x5864,0x1D82,0x6847,0x1B52,0x7547,0x1668,0x4779
 	dc.w	0x3879,0x688A,0x599A,0x5A9A,0x6568,0x7677,0xFFFF
-dat_01167A:
+| Palette_Back09 [I] city after event 9 (code read 2026-12-22)
+Palette_Back09:
 	dc.w	0x00B4
 	dc.w	0x146D,0x746E,0x157F,0x757F,0x368F,0x569F,0x379F,0x5CDF
 	dc.w	0x158F,0x768F,0x779F,0x78AF,0x59BF,0x1BCF,0x1EEF,0x00B5
@@ -6564,7 +7038,8 @@ dat_01167A:
 	dc.w	0x0678,0x3888,0x59A9,0x7BB9,0x2DCA,0x5EEB,0x5122,0x00B6
 	dc.w	0x7EEF,0x7FFF,0x157F,0x757F,0x368F,0x569F,0x379F,0x5469
 	dc.w	0x356A,0x457B,0x168B,0x678D,0x399E,0x1BBE,0x4CDF,0xFFFF
-dat_0116DC:
+| Palette_Back11 [I] city after event 11 (code read 2026-12-22)
+Palette_Back11:
 	dc.w	0x00B7,0x222B,0x043C,0x653D,0x074E,0x295F,0x5A7F,0x5B8F
 	dc.w	0x1C9F,0x158F,0x768F,0x779F,0x78AF,0x59BF,0x1BCF,0x1EEF
 	dc.w	0x00B8,0x1FDD,0x5FFE,0x653D,0x074E,0x295F,0x5A7F,0x5B8F
@@ -6572,7 +7047,8 @@ dat_0116DC:
 	dc.w	0x00B9,0x1EFE,0x3FFF,0x286C,0x796C,0x5A7E,0x0B8E,0x1C9D
 	dc.w	0x5CAD,0x6CBD,0x2DCD,0x076B,0x776B,0x78DC,0x0AED,0x7BED
 	dc.w	0xFFFF
-dat_01173E:
+| Palette_Back16 [I] city after event 16 (code read 2026-12-22)
+Palette_Back16:
 	dc.w	0x00BA,0x3E10,0x6E31,0x1F51,0x4F72,0x5F92,0x4FB3
 	dc.w	0x5FD3,0x3E10,0x6E31,0x1F51,0x4F72,0x5F92,0x4FB3,0x5FD3
 	dc.w	0x0111,0x00BB,0x203E,0x105E,0x407F,0x129F,0x14BF,0x57EF
@@ -6580,13 +7056,15 @@ dat_01173E:
 	dc.w	0x5494,0x00C0,0x2522,0x1932,0x1C54,0x2F66,0x5F86,0x6744
 	dc.w	0x6965,0x3D85,0x4455,0x3777,0x7ABB,0x6FA4,0x7FF6,0x7FFE
 	dc.w	0x7222,0xFFFF
-dat_0117A0:
+| Palette_Back17 [I] city after event 17 (code read 2026-12-22)
+Palette_Back17:
 	dc.w	0x00C8,0x0401,0x1700,0x4A00,0x4C00,0x2E00
 	dc.w	0x6F10,0x5F50,0x4F71,0x7F81,0x6001,0x6012,0x7120,0x2541
 	dc.w	0x7A71,0x0000,0x00C9,0x2113,0x4124,0x7011,0x6022,0x7032
 	dc.w	0x4011,0x3111,0x4122,0x3222,0x6001,0x4012,0x7120,0x2541
 	dc.w	0x7A71,0x0000,0xFFFF
-dat_0117E2:
+| Palette_Back12 [I] city after event 12 (code read 2026-12-22)
+Palette_Back12:
 	dc.w	0x00CA,0x3335,0x1547,0x6856,0x2B64
 	dc.w	0x3D77,0x3E99,0x5EBB,0x2FCD,0x7FEE,0x6001,0x4012,0x5123
 	dc.w	0x6320,0x6542,0x0000,0x00CB,0x2501,0x7710,0x3A31,0x1323
@@ -6594,7 +7072,8 @@ dat_0117E2:
 	dc.w	0x0851,0x3C81,0x0000,0x00CC,0x0300,0x3610,0x2932,0x3211
 	dc.w	0x0322,0x6422,0x7532,0x2853,0x4A83,0x6001,0x4012,0x1211
 	dc.w	0x2632,0x3972,0x0000,0xFFFF
-dat_011844:
+| Palette_Back19 [I] city after event 19 (code read 2026-12-22)
+Palette_Back19:
 	dc.w	0x009D,0x1758,0x186A,0x797B
 	dc.w	0x0A9C,0x6CAD,0x2FCE,0x4FEF,0x7FFF,0x0000,0x0000,0x0000
 	dc.w	0x0000,0x0000,0x0000,0x0000,0x00B3,0x6143,0x0375,0x6697
@@ -6604,20 +7083,23 @@ dat_011844:
 	dc.w	0x3455,0x1454,0x6567,0x7676,0x00C6,0x1245,0x7544,0x5864
 	dc.w	0x1D82,0x6847,0x1B52,0x7547,0x1668,0x4779,0x3879,0x688A
 	dc.w	0x599A,0x5A9A,0x6568,0x7677,0xFFFF
-dat_0118C6:
+| Palette_Back20 [I] city after event 20 (code read 2026-12-22)
+Palette_Back20:
 	dc.w	0x00CD,0x0100,0x4200
 	dc.w	0x0400,0x4500,0x6700,0x7A10,0x4C41,0x1E71,0x2E92,0x0000
 	dc.w	0x0000,0x0000,0x0000,0x0000,0x0000,0x00CE,0x7300,0x6521
 	dc.w	0x2952,0x2C83,0x0DA5,0x5EC5,0x6FD8,0x654B,0x1AAC,0x4332
 	dc.w	0x4554,0x3876,0x0821,0x2C42,0x5110,0xFFFF
+| Palette_Common [I] palettes from $10 on, loaded with every stage (code read 2026-12-22)
 | row [C]: words (read in MAME by $002414)
-dat_011908:
+Palette_Common:
 	dc.w	0x0010,0x7810,0x0C74,0x5FC9,0x5409,0x1A0F,0x1F9F,0x0800
 	dc.w	0x0C00,0x4F93,0x0666,0x7AAA,0x0EEE,0x7334,0x4500,0x7111
 	dc.w	0x0011,0x7810,0x0C74,0x5FC9,0x6640,0x6B80,0x6FF0,0x3037
 	dc.w	0x638C,0x3AFF,0x0666,0x7AAA,0x0EEE,0x7334,0x4FA0,0x7111
 	dc.w	0xFFFF
-sub_01194A:
+| Credits_Print [I] MVS only: prints the credit counters of the coin slots (one more when the country is the USA) (code read 2026-12-22)
+Credits_Print:
 	tst.b	(BIOS_MVS_FLAG).l	| 01194A
 	beq.w	loc_0119DE	| 011950
 	tst.b	(SOFTDIP_CREDIT).l	| 011954
@@ -6631,17 +7113,18 @@ loc_011972:
 	swap	d2	| 011976
 	cmpi.b	#0x1,(BIOS_COUNTRY_CODE).l	| 011978
 	bne.b	loc_011988	| 011980
-	bsr.w	sub_01198E	| 011982
+	bsr.w	Credits_PrintOne	| 011982
 	addq.l	#0x1,a1	| 011986
 loc_011988:
 	move.w	#0x73BD,d2	| 011988
 	swap	d2	| 01198C
-sub_01198E:
-	lea.l	(dat_0119EC,pc),a2	| 01198E
+| Credits_PrintOne [I] one counter: CREDIT or CREDITS tiles, then two digits (code read 2026-12-22)
+Credits_PrintOne:
+	lea.l	(CreditTiles_Several,pc),a2	| 01198E
 	move.b	(a1),d0	| 011992
 	cmpi.b	#0x2,d0	| 011994
 	bcc.b	loc_01199E	| 011998
-	lea.l	(dat_0119E0,pc),a2	| 01199A
+	lea.l	(CreditTiles_One,pc),a2	| 01199A
 loc_01199E:
 	moveq	#0x5,d7	| 01199E
 loc_0119A0:
@@ -6663,9 +7146,11 @@ loc_0119A0:
 	move.l	d2,(REG_VRAMADDR).l	| 0119D8
 loc_0119DE:
 	rts	| 0119DE
+| CreditTiles_One [I] fix tiles for a count below 2 (code read 2026-12-22)
 | row [C]: words (read in MAME by $0119A0)
-dat_0119E0:
+CreditTiles_One:
 	dc.w	0x292D,0x292E,0x292F,0x2930,0x2931,0x0320
+| CreditTiles_Several [I] fix tiles for a count of 2 or more (code read 2026-12-22)
 | row [C]: words (read in MAME by $0119A0)
-dat_0119EC:
+CreditTiles_Several:
 	dc.w	0x2927,0x2928,0x2929,0x292A,0x292B,0x292C

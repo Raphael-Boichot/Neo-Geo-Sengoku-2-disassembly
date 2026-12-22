@@ -225,6 +225,18 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   transition row at $FF; that found the $0E face's moves 1, 4, 5 (+193 instructions, 2026-12-22).
   Check a forced address that crashes or never shows a label against the listing first.
 
+## Naming routines from the code in batches (L3)
+
+1. Print each routine on one line (label, what refers to it: call, state, table or `lea`, then its instructions without `nop`): 28 KB of
+   player code fits in a few pages, and copies of the same routine per form show up at once.
+2. Find the dispatch tables first (state scripts, action tables, event tables) and name their targets `<Owner>_<State>`. Leave
+   branch targets inside a routine as `loc_`.
+3. Tag I, date the note ("code read"), and describe only what the code does. For what it looks like, start it in MAME from its
+   script record and look at the snapshots; if the screen is too crowded to tell, keep the behaviour.
+4. A flag guessed from two compares is a doubt: `PLAYER_MODE` 1 looked like the VS mode and is the horse ride (one forced event showed it).
+5. Reread every "nothing reaches it" claim when the neighbouring code gets named: a `lea` in a routine that was read later
+   reached one (`MikePower2_PieceInit`).
+
 ## Naming the RAM (L4)
 
 - `python3 tools/ram_access.py src build/ram_access.csv build/ram_map.csv` lists every work RAM

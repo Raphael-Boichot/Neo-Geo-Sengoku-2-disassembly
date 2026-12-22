@@ -85,7 +85,7 @@ class Layout:
             n += int(step or 0)
 
     # area enemy scripts (sub_00539C, table tbl_0053B2): opcode -> (bytes after it, name)
-    ENEMY_OPS = {0: (0, 'end of block'), 1: (4, 'layer settings'), 2: (3, 'ambient sound task'), 3: (6, 'boss task'),
+    ENEMY_OPS = {0: (0, 'end of block'), 1: (4, 'layer settings'), 2: (3, 'ambient sound task'), 3: (6, 'area event'),
                  4: (12, 'spawn'), 5: (1, 'script byte'), 6: (1, 'stop'), 7: (2, 'sounds'), 8: (1, 'script argument'),
                  9: (1, 'player mode'), 10: (3, 'scene task')}
 

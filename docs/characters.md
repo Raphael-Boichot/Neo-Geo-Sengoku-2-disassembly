@@ -54,14 +54,14 @@ not point to a sub-action table (the viewer wraps).
 | `$1C` | Dragon castle (owner) | animation frame | - | ![](characters/1C_Dragon_castle.png) |
 | `$1D` | - | red lion dog; area 2 boss, Kitsune's mount (`LionDog_Start`, 10 hits): bites, pounces, growls and spits fireballs (`LionDog_Breath`); when it dies Kitsune dismounts (`LionDog_Die`). Every routine seen in MAME, three forced (2026-12-19) | 1 (`$02684E`-`$02684E`), 0 run | ![](characters/1D_Red_lion_dog.png) |
 | `$1E` | - | Kitsune (fox spirit in white); area 2 boss (`Kitsune_Start`, 10 hits, spawned by the area event task `$010AC0`), rides the red lion dog, then fights on foot: its move is picked from the player's action (`Kitsune_PickByPlayer`): slashes, sword wave, spin and guard, dash, hop, glide, orbit; bursts into 9 pieces when it dies, then `Ending_SetForms`. Every routine seen in MAME, ten forced (2026-12-19) | 2 (`$0260EA`-`$02680C`), 0 run | ![](characters/1E_Kitsune.png) |
-| `$1F` | Claude Yamamoto (22) | kunoichi diving | 1 (`$00BD7E`-`$00BD7E`), 0 run | ![](characters/1F_Claude_Yamamoto.png) |
+| `$1F` | Claude Yamamoto (22) | Claude on horseback, the horse rides (`PLAYER_MODE` 1), seen in MAME | 1 (`$00BD7E`-`$00BD7E`), 0 run | ![](characters/1F_Claude_Yamamoto.png) |
 | `$20` | Dragon castle (owner) | animation frame | - | ![](characters/20_Dragon_castle.png) |
 | `$21` | Puppet Warrior (49) | samurai on horseback | - | ![](characters/21_Puppet_Warrior.png) |
 | `$22` | Kirimaru (20) | small fox | 2 (`$00E34C`-`$00E464`), 2 run | ![](characters/22_Kirimaru.png) |
 | `$23` | Kunoichi (23) | kunoichi with a sword; same engine as code `$10` (entries 81-85: `Kunoichi_Start84`, `Kunoichi_Start85`, `Kunoichi_BecomeCode23`, scripts `Kunoichi_MoveB1`-`B8`); unused sub-actions `$0C`, `$0D`, `$17`, `$22`, `$23` | 12 (`$02C436`-`$02C98E`), 0 run | ![](characters/23_Kunoichi.png) |
 | `$24` | Kunoichi (23) | ninja diving | - | ![](characters/24_Kunoichi.png) |
 | `$25` | Dragon castle (owner) | animation frame | - | ![](characters/25_Dragon_castle.png) |
-| `$26` | Jack Stone (28) | blond swordsman jumping | 1 (`$00BD96`-`$00BD96`), 0 run | ![](characters/26_Jack_Stone.png) |
+| `$26` | Jack Stone (28) | Jack on horseback, the horse rides (`PLAYER_MODE` 1), seen in MAME | 1 (`$00BD96`-`$00BD96`), 0 run | ![](characters/26_Jack_Stone.png) |
 | `$27` | Giant (26) | muscular barbarian | 3 (`$0216F6`-`$0217E2`), 0 run | ![](characters/27_Giant.png) |
 | `$28` | Dragon castle (owner) | animation frame | - | ![](characters/28_Dragon_castle.png) |
 | `$29` | Dragon castle (owner) | animation frame | - | ![](characters/29_Dragon_castle.png) |

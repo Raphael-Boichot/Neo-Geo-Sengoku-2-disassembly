@@ -58,12 +58,12 @@ addr,name,tag,note
 10E1D0,ENDING_FORMS,C,"(P1 form + P2 form) & 3 at the end (Ending_SetForms; debug area select also writes it); bit 0 other staff roll path, bit 1 monks under END"
 10FD88,SOFTDIP_HERO,C,"soft DIP count setting 1 (BIOS_GAME_DIP+4, NeoGeoDev layout): HERO = lives per credit; header text"
 10FD8A,SOFTDIP_DIFFICULTY,C,"soft DIP list 1: DIFFICULTY, LEVEL 1-8; copied to DIFFICULTY"
-10FD8B,SOFTDIP_BONUS,C,"soft DIP list 2: NO BONUS / SECOND BONUS / EVERY BONUS (extra life by score)"
+10FD8B,SOFTDIP_BONUS,C,soft DIP list 2: NO BONUS / SECOND BONUS / EVERY BONUS (extra life by score)
 10FD8C,SOFTDIP_BONUS_RATE,C,"soft DIP list 3: 50000/100000, 60000/130000, 120000/190000"
-10FD8D,SOFTDIP_DEMO_SOUND,C,"soft DIP list 4: DEMO SOUND with / without"
-10FD8E,SOFTDIP_CREDIT,C,"soft DIP list 5: CREDIT display with / without"
-10FD8F,SOFTDIP_HOW_TO_PLAY,C,"soft DIP list 6: HOW TO PLAY with / without"
-10FD91,SOFTDIP_CONTINUE,C,"soft DIP list 8 (list 7 is the blank NEXT PAGE): CONTINUE without / with"
+10FD8D,SOFTDIP_DEMO_SOUND,C,soft DIP list 4: DEMO SOUND with / without
+10FD8E,SOFTDIP_CREDIT,C,soft DIP list 5: CREDIT display with / without
+10FD8F,SOFTDIP_HOW_TO_PLAY,C,soft DIP list 6: HOW TO PLAY with / without
+10FD91,SOFTDIP_CONTINUE,C,soft DIP list 8 (list 7 is the blank NEXT PAGE): CONTINUE without / with
 10FD92,SOFTDIP_LANGUAGE,C,"soft DIP list 9, European header only: ENGLISH / SPANISH"
 100B4A,SCROLL_WAVE,C,"wave of the area: + 1 each time SCROLL_LOCKS falls to 0 (pc $004E96, seen in MAME 2026-12-15, WWATCH), cleared at $0053A0, low byte also loaded from the area data at $00556E; compared with the object field +$B8 (Obj_IsCurrentWave, I)"
 100002,FRAME_TOGGLE,I,"word: incremented and masked to bit 0 in Area_Show / DemoArea_Show, read by User_Demo"
@@ -87,7 +87,7 @@ addr,name,tag,note
 1001C2,SCORE_BUF_B,I,long written by sub_0078E8
 1001C6,SCORE_BUF_FLAG,I,byte cleared by sub_0078E8 and sub_007932
 1001C7,SCORE_BUF_FLAG2,I,byte cleared by sub_0078E8
-1001CC,SCENE_STEP,I,"word: step counter of the area scene scripts sub_00E336 / sub_00FB64 (written 56 times, compared with small values)"
+1001CC,SCENE_STEP,I,"word: step of PlayerSceneSteps (1 to 14) while a scene moves the players by itself, 0 in play (code read 2026-12-22)"
 1001CE,P1_PREV_HELD,I,previous joystick byte of P1 (sub_00169E)
 1001CF,P1_INPUT_A,I,byte kept by Input_UpdatePlayer for P1
 1001D0,P1_INPUT_B,I,second byte kept by Input_UpdatePlayer for P1
@@ -148,7 +148,7 @@ addr,name,tag,note
 102CD5,P1_SCALE_V,I,P1 +$69
 102CFA,P1_FORM,C,P1 +$8E player form (docs/objects.md)
 102D1C,P1_FIELD_B0,I,P1 +$B0 (set to 6 / $B4 by Ending_SetForms)
-102D67,P1_FIELD_FB,I,P1 +$FB (4 or 0 in sub_00FB64)
+102D67,P1_FIELD_FB,I,"P1 +$FB: bit 0 form menu open, bit 1 changing form"
 102D6B,P1_FIELD_FF,I,P1 +$FF tested by Ending_SetForms
 102D6C,P2_OBJ,C,object block of P2
 102D6E,P2_OBJ_END_TEST,I,"P2 +$02, compared with a2 by sub_005964 (end of the player blocks)"
@@ -161,7 +161,7 @@ addr,name,tag,note
 102DD5,P2_SCALE_V,I,P2 +$69
 102DFA,P2_FORM,C,P2 +$8E
 102E1C,P2_FIELD_B0,I,P2 +$B0
-102E67,P2_FIELD_FB,I,P2 +$FB
+102E67,P2_FIELD_FB,I,"P2 +$FB: bit 0 form menu open, bit 1 changing form"
 102E6B,P2_FIELD_FF,I,P2 +$FF
 102F6C,TASK_BLOCK_PLAYERS,I,start of the task blocks handed out by Task_ListInit
 10306C,TASK_BLOCKS,C,126 task blocks of $100 bytes (Task_ListInit)
@@ -254,7 +254,7 @@ addr,name,tag,note
 10DF6D,SPR_FLIP_B,I,second flip byte (eor)
 10DF6E,SCRIPT_SPEED,I,"long: speed set by the enemy script reader tbl_0053B2 ($2000, $1000, $10000)"
 10DF72,SCRIPT_ARG,I,byte read from the script by tbl_0053B2
-10DF73,PLAYER_MODE,I,"1, 2 or 3 compared by Player_Spawn and DrawList_Run"
+10DF73,PLAYER_MODE,I,"0 = on foot, 1 = horse ride (Rider_*, seen in MAME), 3 = the golden fish replaces the spiked wall of the anti-idle task; set by enemy script command 9 and Ride_Start (code read 2026-12-22)"
 10DF74,ENEMY_ALIVE,I,flag 1/0 set by sub_0051D8 and Obj_ReleaseScrollLock
 10DF76,COLLIDE_COUNT_A,C,count of the list Collide_AddToListA
 10DF78,COLLIDE_COUNT_B,C,count of the list Collide_AddToListB

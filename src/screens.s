@@ -18,14 +18,14 @@ loc_0304C0:
 	clr.b	(BG5_FLAGS-A5_BASE,a5)	| 0304DE
 	clr.b	(BG6_FLAGS-A5_BASE,a5)	| 0304E2
 	clr.b	(BG7_FLAGS-A5_BASE,a5)	| 0304E6
-	move.l	#loc_0043EE,(BG_LAYER_0-A5_BASE,a5)	| 0304EA
-	move.l	#loc_0043EE,(BG_LAYER_1-A5_BASE,a5)	| 0304F2
-	move.l	#loc_0043EE,(BG_LAYER_2-A5_BASE,a5)	| 0304FA
-	move.l	#loc_0043EE,(BG_LAYER_3-A5_BASE,a5)	| 030502
-	move.l	#loc_0043EE,(BG_LAYER_4-A5_BASE,a5)	| 03050A
-	move.l	#loc_0043EE,(BG_LAYER_5-A5_BASE,a5)	| 030512
-	move.l	#loc_0043EE,(BG_LAYER_6-A5_BASE,a5)	| 03051A
-	move.l	#loc_0043EE,(BG_LAYER_7-A5_BASE,a5)	| 030522
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_0-A5_BASE,a5)	| 0304EA
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_1-A5_BASE,a5)	| 0304F2
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_2-A5_BASE,a5)	| 0304FA
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_3-A5_BASE,a5)	| 030502
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_4-A5_BASE,a5)	| 03050A
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_5-A5_BASE,a5)	| 030512
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_6-A5_BASE,a5)	| 03051A
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_7-A5_BASE,a5)	| 030522
 	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 03052A
 	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 030530
 	move.w	#0x64,(FIX_SCROLL_C-A5_BASE,a5)	| 030536
@@ -516,7 +516,7 @@ sub_030D50:
 	nop	| 030D72
 	move.w	#0x2000,d0	| 030D74
 	jsr	(Task_Spawn).l	| 030D78
-	jsr	(sub_002A4E).l	| 030D7E
+	jsr	(Obj_ResetFields).l	| 030D7E
 	rts	| 030D84
 loc_030D86:
 	rts	| 030D86
@@ -748,7 +748,7 @@ loc_031120:
 	bpl.w	loc_0328BC	| 031124
 	move.w	#0xA5,d5	| 031128
 	move.w	#0x4D,d6	| 03112C
-	jsr	(sub_0051D8).w	| 031130
+	jsr	(Obj_AimAtScreenPoint).w	| 031130
 	move.l	#0x20000,0x80(a6)	| 031134
 	move.w	0xAC(a6),0x84(a6)	| 03113C
 	jsr	(Obj_SpeedVector).w	| 031142
@@ -764,7 +764,7 @@ loc_031154:
 	subq.b	#0x1,0x69(a6)	| 031168
 	move.w	#0xA5,d5	| 03116C
 	move.w	#0x4D,d6	| 031170
-	jsr	(sub_0051D8).w	| 031174
+	jsr	(Obj_AimAtScreenPoint).w	| 031174
 	cmpi.w	#0x4,0xAE(a6)	| 031178
 	bhi.w	loc_0328BC	| 03117E
 	jmp	(Task_Kill).w	| 031182
@@ -822,7 +822,7 @@ sub_031250:
 	nop	| 031272
 	move.w	#0x2000,d0	| 031274
 	jsr	(Task_Spawn).l	| 031278
-	jsr	(sub_002A4E).l	| 03127E
+	jsr	(Obj_ResetFields).l	| 03127E
 	rts	| 031284
 loc_031286:
 	move.b	(ANY_PRESSED-A5_BASE,a5),d0	| 031286
@@ -835,7 +835,7 @@ loc_03129C:
 	rts	| 03129C
 loc_03129E:
 	movem.l	d0-d7/a0-a6,-(a7)	| 03129E
-	jsr	(sub_0061C8).w	| 0312A2
+	jsr	(Card_FindSave).w	| 0312A2
 	movem.l	(a7)+,d0-d7/a0-a6	| 0312A6
 	tst.b	(CARD_PRESENT-A5_BASE,a5)	| 0312AA
 	beq.w	loc_031522	| 0312AE
@@ -894,7 +894,7 @@ loc_031354:
 	rts	| 031354
 loc_031356:
 	movem.l	d0-d7/a0-a6,-(a7)	| 031356
-	jsr	(sub_006284).w	| 03135A
+	jsr	(Card_Load).w	| 03135A
 	movem.l	(a7)+,d0-d7/a0-a6	| 03135E
 	clr.b	(ANY_PRESSED-A5_BASE,a5)	| 031362
 	tst.b	(CARD_PRESENT-A5_BASE,a5)	| 031366
@@ -908,7 +908,7 @@ sub_031378:
 	lea.l	(dat_046E98).l,a0	| 031386
 loc_03138C:
 	move.w	#0x7184,d2	| 03138C
-	jsr	(sub_002774).w	| 031390
+	jsr	(Fix_DrawBlockAt).w	| 031390
 	lea.l	(dat_04C7A6).l,a0	| 031394
 	jsr	(Fix_DrawBlock).w	| 03139A
 	lea.l	(dat_04C7DA).l,a0	| 03139E
@@ -927,7 +927,7 @@ sub_0313CC:
 	lea.l	(dat_046E98).l,a0	| 0313DA
 loc_0313E0:
 	move.w	#0x7184,d2	| 0313E0
-	jsr	(sub_002774).w	| 0313E4
+	jsr	(Fix_DrawBlockAt).w	| 0313E4
 	lea.l	(dat_04C7A6).l,a0	| 0313E8
 	jsr	(Fix_DrawBlock).w	| 0313EE
 	lea.l	(dat_04C7DA).l,a0	| 0313F2
@@ -944,7 +944,7 @@ sub_031420:
 	beq.w	loc_031460	| 031426
 	lea.l	(dat_04C7FC).l,a0	| 03142A
 	move.w	#0x72B1,d2	| 031430
-	jsr	(sub_002774).w	| 031434
+	jsr	(Fix_DrawBlockAt).w	| 031434
 	lea.l	(dat_04C7EC).l,a0	| 031438
 	jsr	(Fix_DrawBlock).w	| 03143E
 	move.w	0xB0(a6),d0	| 031442
@@ -960,7 +960,7 @@ loc_031460:
 	beq.w	loc_03149C	| 031466
 	lea.l	(dat_04C7FC).l,a0	| 03146A
 	move.w	#0x7251,d2	| 031470
-	jsr	(sub_002774).w	| 031474
+	jsr	(Fix_DrawBlockAt).w	| 031474
 	lea.l	(dat_04C7F4).l,a0	| 031478
 	jsr	(Fix_DrawBlock).w	| 03147E
 	move.w	0xB0(a6),d0	| 031482
@@ -978,7 +978,7 @@ sub_03149E:
 	add.w	d0,d0	| 0314AA
 	movea.l	(a0,d0.w),a0	| 0314AC
 	move.w	#0x7237,d2	| 0314B0
-	jsr	(sub_002774).w	| 0314B4
+	jsr	(Fix_DrawBlockAt).w	| 0314B4
 	rts	| 0314B8
 loc_0314BA:
 	lea.l	(dat_04C772).l,a0	| 0314BA
@@ -1019,7 +1019,7 @@ loc_031522:
 	lea.l	(loc_031286,pc),a0	| 031530
 	move.w	#0x2FFF,d0	| 031534
 	jsr	(Task_Spawn).l	| 031538
-	jsr	(sub_002A4E).l	| 03153E
+	jsr	(Obj_ResetFields).l	| 03153E
 	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 031544
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 031548
 	move.w	#0x1040,d0	| 03154C
@@ -1027,7 +1027,7 @@ loc_031522:
 	move.w	#0x0,d2	| 031554
 	jsr	(BgLayer_Init).w	| 031558
 	move.w	#0x0,0x54(a1)	| 03155C
-	jsr	(sub_0046EA).w	| 031562
+	jsr	(BgLayer_UpdateScreenPos).w	| 031562
 	moveq	#0x2F,d0	| 031566
 	moveq	#0x14,d1	| 031568
 	moveq	#0x0,d2	| 03156A
@@ -1687,11 +1687,11 @@ loc_031FFE:
 	lea.l	(loc_03158C,pc),a0	| 032002
 	move.w	#0x2000,d0	| 032006
 	jsr	(Task_Spawn).l	| 03200A
-	jsr	(sub_002A4E).l	| 032010
+	jsr	(Obj_ResetFields).l	| 032010
 	lea.l	(loc_031286,pc),a0	| 032016
 	move.w	#0x2FFF,d0	| 03201A
 	jsr	(Task_Spawn).l	| 03201E
-	jsr	(sub_002A4E).l	| 032024
+	jsr	(Obj_ResetFields).l	| 032024
 	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 03202A
 	clr.w	(0x401FFE).l	| 032030
 	rts	| 032036
@@ -2296,7 +2296,7 @@ Obj_SetFromTable:
 	add.w	d0,d0	| 032932
 	add.w	d0,d0	| 032934
 	movea.l	(a0,d0.w),a2	| 032936
-	jsr	(sub_002A4E).l	| 03293A
+	jsr	(Obj_ResetFields).l	| 03293A
 	move.w	(a2)+,0x50(a1)	| 032940
 	move.w	(a2)+,0x54(a1)	| 032944
 	move.w	(a2)+,0x74(a1)	| 032948
@@ -2341,7 +2341,7 @@ loc_0329BE:
 	bpl.w	loc_0329F2	| 0329C2
 	move.w	0xB0(a6),0xB2(a6)	| 0329C6
 	movea.l	0xB8(a6),a0	| 0329CC
-	jsr	(sub_0025C6).l	| 0329D0
+	jsr	(Palette_CopyRaw).l	| 0329D0
 	addq.l	#0x2,a0	| 0329D6
 	tst.w	(a0)	| 0329D8
 	bpl.w	loc_0329EE	| 0329DA
@@ -2363,7 +2363,7 @@ loc_032A0A:
 	bpl.w	loc_032A38	| 032A0E
 	move.w	0xB0(a6),0xB2(a6)	| 032A12
 	movea.l	0xB8(a6),a0	| 032A18
-	jsr	(sub_0025C6).l	| 032A1C
+	jsr	(Palette_CopyRaw).l	| 032A1C
 	addq.l	#0x2,a0	| 032A22
 	tst.w	(a0)	| 032A24
 	bpl.w	loc_032A34	| 032A26
@@ -2615,12 +2615,12 @@ loc_032DCA:
 	move.b	#0x80,(BG5_FLAGS-A5_BASE,a5)	| 032E22
 	move.b	#0x80,(BG6_FLAGS-A5_BASE,a5)	| 032E28
 	move.b	#0x80,(BG7_FLAGS-A5_BASE,a5)	| 032E2E
-	move.l	#loc_0043EE,(BG_LAYER_2-A5_BASE,a5)	| 032E34
-	move.l	#loc_0043EE,(BG_LAYER_3-A5_BASE,a5)	| 032E3C
-	move.l	#loc_0043EE,(BG_LAYER_4-A5_BASE,a5)	| 032E44
-	move.l	#loc_0043EE,(BG_LAYER_5-A5_BASE,a5)	| 032E4C
-	move.l	#loc_0043EE,(BG_LAYER_6-A5_BASE,a5)	| 032E54
-	move.l	#loc_0043EE,(BG_LAYER_7-A5_BASE,a5)	| 032E5C
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_2-A5_BASE,a5)	| 032E34
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_3-A5_BASE,a5)	| 032E3C
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_4-A5_BASE,a5)	| 032E44
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_5-A5_BASE,a5)	| 032E4C
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_6-A5_BASE,a5)	| 032E54
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_7-A5_BASE,a5)	| 032E5C
 	lea.l	(loc_032F96,pc),a4	| 032E64
 	moveq	#0x0,d0	| 032E68
 	move.b	(REGION-A5_BASE,a5),d0	| 032E6A
@@ -2635,7 +2635,7 @@ loc_032E74:
 	move.b	(a4)+,d2	| 032E80
 	jsr	(BgLayer_Init).w	| 032E82
 	move.b	#0x86,0x73(a1)	| 032E86
-	move.l	#loc_00442E,(a1)	| 032E8C
+	move.l	#BgLayer_AutoScroll,(a1)	| 032E8C
 	jsr	(BgLayer_LoadNextPicture).w	| 032E92
 	move.w	#0xFFFC,0x60(a1)	| 032E96
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 032E9C
@@ -2645,7 +2645,7 @@ loc_032E74:
 	move.b	(a4)+,d2	| 032EA8
 	jsr	(BgLayer_Init).w	| 032EAA
 	move.b	#0x86,0x73(a1)	| 032EAE
-	move.l	#loc_00442E,(a1)	| 032EB4
+	move.l	#BgLayer_AutoScroll,(a1)	| 032EB4
 	jsr	(BgLayer_LoadNextPicture).w	| 032EBA
 	move.w	#0x4,0x60(a1)	| 032EBE
 	clr.w	0x1C(a1)	| 032EC4
@@ -2967,12 +2967,12 @@ loc_033330:
 	move.b	#0x80,(BG5_FLAGS-A5_BASE,a5)	| 033388
 	move.b	#0x80,(BG6_FLAGS-A5_BASE,a5)	| 03338E
 	move.b	#0x80,(BG7_FLAGS-A5_BASE,a5)	| 033394
-	move.l	#loc_0043EE,(BG_LAYER_2-A5_BASE,a5)	| 03339A
-	move.l	#loc_0043EE,(BG_LAYER_3-A5_BASE,a5)	| 0333A2
-	move.l	#loc_0043EE,(BG_LAYER_4-A5_BASE,a5)	| 0333AA
-	move.l	#loc_0043EE,(BG_LAYER_5-A5_BASE,a5)	| 0333B2
-	move.l	#loc_0043EE,(BG_LAYER_6-A5_BASE,a5)	| 0333BA
-	move.l	#loc_0043EE,(BG_LAYER_7-A5_BASE,a5)	| 0333C2
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_2-A5_BASE,a5)	| 03339A
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_3-A5_BASE,a5)	| 0333A2
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_4-A5_BASE,a5)	| 0333AA
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_5-A5_BASE,a5)	| 0333B2
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_6-A5_BASE,a5)	| 0333BA
+	move.l	#BgLayer_FollowCamera,(BG_LAYER_7-A5_BASE,a5)	| 0333C2
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 0333CA
 	move.w	#0x40,d0	| 0333CE
 	move.b	#0x20,d1	| 0333D2
@@ -3001,7 +3001,7 @@ Title_Wait:
 	moveq	#0x0,d1	| 03342A
 	move.b	(BIOS_SELECT_TIMER).l,d1	| 03342C
 	move.b	#0x0,(TEXT_MODE-A5_BASE,a5)	| 033432
-	jsr	(sub_002212).l	| 033438
+	jsr	(Fix_PrintHex2).l	| 033438
 	rts	| 03343E
 loc_033440:
 	move.w	#0x0,0x72(a6)	| 033440
@@ -3234,7 +3234,7 @@ loc_033784:
 	moveq	#0x0,d1	| 03379C
 	move.w	0x10(a6),d1	| 03379E
 	move.w	#0x73C9,d2	| 0337A2
-	jsr	(sub_002212).w	| 0337A6
+	jsr	(Fix_PrintHex2).w	| 0337A6
 loc_0337AA:
 	rts	| 0337AA
 loc_0337AC:
@@ -3250,7 +3250,7 @@ loc_0337AC:
 	move.l	#loc_0337E0,(a6)	| 0337DA
 loc_0337E0:
 	move.b	(P2_HELD-A5_BASE,a5),d0	| 0337E0
-	jsr	(sub_002384).w	| 0337E4
+	jsr	(Table_StickStep).w	| 0337E4
 	add.w	d0,(CAMERA_X-A5_BASE,a5)	| 0337E8
 	add.w	d1,(CAMERA_Y-A5_BASE,a5)	| 0337EC
 	jsr	(Anim_SubActionCount).w	| 0337F0
@@ -3307,15 +3307,15 @@ loc_033872:
 	moveq	#0x0,d1	| 033882
 	move.w	0x72(a6),d1	| 033884
 	move.w	#0x71D6,d2	| 033888
-	jsr	(sub_002212).w	| 03388C
+	jsr	(Fix_PrintHex2).w	| 03388C
 	moveq	#0x0,d1	| 033890
 	move.w	0x74(a6),d1	| 033892
 	move.w	#0x71D7,d2	| 033896
-	jsr	(sub_002212).w	| 03389A
+	jsr	(Fix_PrintHex2).w	| 03389A
 	moveq	#0x0,d1	| 03389E
 	move.w	0x76(a6),d1	| 0338A0
 	move.w	#0x71D8,d2	| 0338A4
-	jsr	(sub_002212).w	| 0338A8
+	jsr	(Fix_PrintHex2).w	| 0338A8
 	rts	| 0338AC
 loc_0338AE:
 	movea.l	0x94(a6),a4	| 0338AE
@@ -3347,7 +3347,7 @@ loc_03391E:
 	eori.w	#0x1,0xBC(a6)	| 033928
 loc_03392E:
 	move.b	(P1_HELD-A5_BASE,a5),d0	| 03392E
-	jsr	(sub_002384).w	| 033932
+	jsr	(Table_StickStep).w	| 033932
 	move.b	(STATUS_HELD-A5_BASE,a5),d2	| 033936
 	move.w	d2,ccr	| 03393A
 	bvc.b	loc_033942	| 03393C
@@ -3362,11 +3362,11 @@ loc_033942:
 	move.w	0x50(a6),d0	| 033952
 	sub.w	0x50(a4),d0	| 033956
 	lea.l	(0x71D9).w,a0	| 03395A
-	jsr	(sub_0020DE).w	| 03395E
+	jsr	(Fix_PrintNumber8).w	| 03395E
 	move.w	0x54(a4),d0	| 033962
 	sub.w	0x54(a6),d0	| 033966
 	lea.l	(0x71DA).w,a0	| 03396A
-	jsr	(sub_0020DE).w	| 03396E
+	jsr	(Fix_PrintNumber8).w	| 03396E
 	move.w	0x50(a6),0xB8(a6)	| 033972
 	move.w	0x54(a6),0xBA(a6)	| 033978
 loc_03397E:
@@ -3377,14 +3377,14 @@ loc_03397E:
 	neg.w	d0	| 03398A
 loc_03398C:
 	lea.l	(0x71DB).w,a0	| 03398C
-	jsr	(sub_0020DE).w	| 033990
+	jsr	(Fix_PrintNumber8).w	| 033990
 	move.w	0x54(a6),d0	| 033994
 	sub.w	0xBA(a6),d0	| 033998
 	bpl.b	loc_0339A0	| 03399C
 	neg.w	d0	| 03399E
 loc_0339A0:
 	lea.l	(0x71DC).w,a0	| 0339A0
-	jsr	(sub_0020DE).w	| 0339A4
+	jsr	(Fix_PrintNumber8).w	| 0339A4
 	tst.w	0xBC(a6)	| 0339A8
 	bne.b	loc_0339B6	| 0339AC
 	jsr	(Obj_UpdateScreenPos).w	| 0339AE
@@ -3508,7 +3508,7 @@ sub_033B80:
 	nop	| 033BA2
 	move.w	#0x2000,d0	| 033BA4
 	jsr	(Task_Spawn).l	| 033BA8
-	jsr	(sub_002A4E).l	| 033BAE
+	jsr	(Obj_ResetFields).l	| 033BAE
 	rts	| 033BB4
 loc_033BB6:
 	rts	| 033BB6

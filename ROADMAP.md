@@ -62,7 +62,7 @@ Each stage ends with a measurable result and a status line in the README. Levels
       (routine in `a0`), MAME addresses as roots, the `Obj_NextState` scripts (pointer at +$F2), and the
       enemy spawn table at `$0435FA`, whose 110 longs carry a type byte above a 24-bit routine address
       (2026-12-15: it hid the area 4 boss family, dragon included, and added 4,761 instructions); the 44 tasks of the enemy-script op 3 table `dat_00E76A` (2026-12-19: 14 were untraced, among them the boss arrivals of areas 2-4, 561 instructions). 45,309<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved
-      computed jumps, 8<!--f:raw_words--> raw words, 14,633<!--f:labels--> labels; 145 spawned routines,
+      computed jumps, 8<!--f:raw_words--> raw words, 14,631<!--f:labels--> labels; 145 spawned routines,
       192<!--f:speculative--> speculative entries kept apart.
 - [x] L2 observed, organic: attract, the SP-S2 bot, the varied bot (4 seeds, P2, no-continue), AES
       level select, both VS modes, memory card save and load (`coverage/`, 17<!--f:coverage_runs--> runs, 24,809<!--f:covered--> addresses, 54.8<!--f:coverage_pct--> % of the traced instructions).
@@ -113,8 +113,10 @@ the [King of the Monsters 2 disassembly](https://github.com/Raphael-Boichot/Neo-
    mode (18,000 frames), in areas 1-4 (26,000 frames each from power-on) and in the 110 spawn-table entries forced
    in area 1. Not compared: the bosses, the ending, the AES menus, the VS mode and the memory card screens. An address still
    written as a number there would only matter to someone who inserts code.
-5. **Remaining routines named from the code (L3):** in batches (players' four forms first: 5 names for
-   $00AC66-$0119F7), tagged I.
+5. **Remaining routines named from the code (L3):** in batches, tagged I. Batch 1 done (2026-12-22): the engine, the four
+   player forms, the horse rides and the 44 area events ([docs/stage_scripts.md](docs/stage_scripts.md)), 846 names; every
+   routine below $0119F8 has one. Next: the screens module (title, demo, ending, ranking) and the enemy routines still
+   called `loc_`.
 6. **One MAME check at the end:** the I names that run, retagged C together (fast coverage with
    `mame_blockcov.lua`), as in the 2026-12-22 retag pass.
 

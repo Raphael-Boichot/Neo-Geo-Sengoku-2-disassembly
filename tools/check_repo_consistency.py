@@ -107,6 +107,9 @@ for path, cols in (('symbols/modules.csv', ['start', 'file', 'description']),   
         if int(r['start'], 16) <= last:
             errs.append(f'line {i}: not in address order or overlaps the line before')
         last = int(r['start'], 16)
+        if path.endswith('pointers.csv'):         # a long cannot be both an address and a number
+            errs += [f'line {i}: ${a:06X} is a number in tools/hints.txt' for a in range(last, last + int(r['count']) * int(r['step']), int(r['step']))
+                     if a in {int(h, 16) for h in re.findall(r'^number \$([0-9A-F]+)', open('tools/hints.txt').read(), re.M)}]
         if 'count' in r:
             if not (r['count'].isdigit() and r['step'].isdigit() and int(r['count']) > 0 and int(r['step']) >= 4):
                 errs.append(f'line {i}: count or step'); continue

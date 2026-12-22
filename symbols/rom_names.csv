@@ -5,38 +5,93 @@ addr,name,tag,note
 00105C,USER,C,cartridge header jump at $122: dispatches BIOS_USER_REQUEST through UserRequestTable
 001082,UserRequestTable,C,"four USER entries: 0 init, 1 eye catcher, 2 demo/game, 3 title"
 001092,User_Init,C,USER request 0: clears the game RAM and returns to the BIOS
+0010E8,System_ReadRegion,I,copies the BIOS country code to REGION (code read 2026-12-22)
 001108,User_EyeCatcher,C,USER request 1: nothing to do (the BIOS draws the eye catcher)
 001112,User_Title,C,"USER request 3: title screen, frame routine $0332A2"
 001138,User_Demo,C,"USER request 2: attract demo and game, frame routine $030C2A"
+0013FA,PauseEraseText,I,fix text: blanks over PAUSE (code read 2026-12-22)
+001404,PauseText,I,fix text: PAUSE (code read 2026-12-22)
+00140E,Game_Start,I,"start button: clears the demo, marks the players joined, reads the soft DIP difficulty, area 1 (code read 2026-12-22)"
 001528,VBlankHandler,C,vector $64: BIOS VBlank when the BIOS owns the display; else saves registers and runs the game's VBlank work
+001622,Sound_SendNext,I,takes one byte of the sound queue and writes it to REG_SOUND (code read 2026-12-22)
+00164E,Raster_Setup,I,arms the raster timer for the split-screen scenes (code read 2026-12-22)
+00169E,Input_Read,I,"reads both pads, or replays / records the demo inputs when DEMO_PLAYING is set (code read 2026-12-22)"
 0016F2,Input_UpdatePlayer,C,"shifts a player's 4-frame input history at (a0): held (OR of the history), pressed, released"
+00180C,Vblank_SendSpritesA,I,sends the sprite control words of the shown sprite table (code read 2026-12-22)
+00187C,Vblank_SendSpritesB,I,clears the sprites left over from the previous frame (code read 2026-12-22)
+001904,BgLayers_SendPositions,I,writes position and shrink of the 8 background layers (code read 2026-12-22)
+001930,BgLayer_SendPosition,I,"one background layer: writes shrink, Y and X of its columns (code read 2026-12-22)"
+0019E4,Vram_CopyWords,I,copies up to $80 words from a0 to VRAM by jumping into an unrolled loop (code read 2026-12-22)
+0019F2,VramCopyLoop,I,unrolled loop of Vram_CopyWords (code read 2026-12-22)
+001BF4,Vram_FillWords,I,writes d0 up to $80 times to VRAM by jumping into an unrolled loop (code read 2026-12-22)
+001C02,VramFillLoop,I,unrolled loop of Vram_FillWords (code read 2026-12-22)
+001E04,Sound_ClearQueue,I,empties the sound queue (code read 2026-12-22)
+001E58,System_ClearFrameVars,I,clears the variables from FRAME_ROUTINE on (code read 2026-12-22)
+001E68,SoundTest_Run,I,debug sound test: prints CODE and lets the pad pick a sound command (code read 2026-12-22)
+001F38,SoundTestCodeColumns,I,sound test: codes per kind (code read 2026-12-22)
+001F3E,Debug_ShowCounter,I,debug switch bit 2: prints a value every frame (code read 2026-12-22)
+001F90,SoundTestKindTexts,I,pointers to the five kind texts of the sound test (code read 2026-12-22)
+001FA4,SoundTestText,I,sound test: header text (code read 2026-12-22)
+001FC3,SoundTestEraseText,I,sound test: blanks (code read 2026-12-22)
+001FE6,SoundTestText_Normal,I,sound test kind: NORMAL CODE (code read 2026-12-22)
+001FF7,SoundTestText_PcmA1,I,sound test kind: PCM A - 1 (code read 2026-12-22)
+002008,SoundTestText_PcmA2,I,sound test kind: PCM A - 2 (code read 2026-12-22)
+002019,SoundTestText_FadeOut,I,sound test kind: FADE OUT (code read 2026-12-22)
+00202A,SoundTestText_MusicStop,I,sound test kind: MUSIC STOP (code read 2026-12-22)
 00203C,VRAM_Fill,C,"d0+1 VRAM words from address d2 set to d1 (address and data as one long to REG_VRAMADDR, +1 each)"
+002056,Fix_FillRect,I,"fills a rectangle of the fix layer: d0+1 columns, d1+1 rows, position d2, tile d3 (code read 2026-12-22)"
 00207A,Math_Polar,C,"(d0 length, d1 angle) to d4 = d0 x cos, d5 = -(d0 x sin)"
 002090,Obj_SpeedVector,C,"velocity vector of the block: length +$80 (16.16), angle +$84; result in d0 (X) and d1 (Y) after the exg; 140 calls"
 00209A,Obj_UnusedAngleFromObj,I,two instructions: loads +$84 as the angle for the code at loc_0020B8; nothing reaches it (ROM searched)
 0020A0,Table_ByteOfNibble,?,reads dat_0020CE[d0 & 15]; purpose not read yet
+0020CE,DirectionAngles,I,angle of each stick direction ($FF = none) (code read 2026-12-22)
+0020DE,Fix_PrintNumber8,I,"prints the 8 digits of d0 at a0, leading zeros blank (code read 2026-12-22)"
+0020F8,Fix_PrintNumber2,I,prints 2 digits (code read 2026-12-22)
+002110,Fix_PrintNumber8Large,I,"prints the 8 digits of d0, four at a time (code read 2026-12-22)"
+002128,Fix_PrintNumber4,I,prints the 4 digits of the low word of d0 (code read 2026-12-22)
+002212,Fix_PrintHex2,I,prints the byte d1 as 2 hexadecimal digits at d2 (code read 2026-12-22)
+002252,HexDigitTiles,I,characters 0-F (code read 2026-12-22)
+002262,Fix_PrintBigDigits2,I,"prints a 2-digit number in tall digits (lives, power) (code read 2026-12-22)"
+0022C0,BigDigitTiles,I,"fix tiles of the tall digits, top and bottom halves (code read 2026-12-22)"
 002300,Fix_Clear,C,"whole fix map ($7000-$77FF) set to tile $320, then Fix_MaskBorders"
 00231E,Fix_MaskBorders,C,fix rows at $7000 and $701E (top and bottom of every column) set to $5020 through sub_002056
 002340,Sprite_ClearAll,C,"VRAM_Fill: SCB1 from $0040 cleared, then SCB2 ($8000) of 380 sprites set to $0FFF (full size); $100194 busy count around it [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+002384,Table_StickStep,I,"stick nibble to a step of -1, 0 or +1 in X (d0) and Y (d1) (code read 2026-12-22)"
+0023A2,StickStepOffsets,I,offsets in StickSteps by stick nibble (code read 2026-12-22)
+0023B2,StickSteps,I,"pairs X, Y (code read 2026-12-22)"
+0023C4,DigitTiles,I,characters 0-F of the number printers (code read 2026-12-22)
+0023D4,Palette_LoadAreaTinted,I,Palette_LoadArea with the three fade levels already set by the caller (code read 2026-12-22)
 0023D8,Palette_LoadArea,C,"loads the palette set of the area from dat_050000 indexed by $100200 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0024E6,Obj_ApplyGravity,C,"subtracts the gravity +$6A from the vertical speed +$64 and adds the speed to the height +$24 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+00251E,Sound_PlayScriptPanned,I,"plays one of the sounds $04, $05, $06 by SCRIPT_ARG, panned (code read 2026-12-22)"
+00253A,ScriptSounds,I,the sound numbers of Sound_PlayScriptPanned (code read 2026-12-22)
 00253E,Fade_Slow,C,"screen task: 16-step palette fade (dat_050000 levels), then the routine at +$0C"
 002546,Fade_Fast,C,"screen task: 8-step palette fade, then the routine at +$0C"
 002552,Fade_Step,C,one fade step per frame: palette level +$B8 from dat_050000; at the end runs the routine at +$0C
 002580,Palette_Copy,C,"copies a list of 16-colour palettes {index; 16 words} to palette RAM $400000, bank 0 or 1 by bit 8 of the index"
+0025C6,Palette_CopyRaw,I,copies palettes to the palette buffer without fading (code read 2026-12-22)
+0025F6,Sound_PlayPannedScreen,I,Sound_PlayPanned for an object whose X is a screen position (code read 2026-12-22)
 00260C,Sound_PlayPanned,C,"sound command d0 chosen left, centre or right from the object X (a6)+$50 minus the camera $100A98 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 00263C,Sound_Queue,C,queues sound command d0 in SOUND_QUEUE for the Z80 (441 commands: docs/sound.md)
 00268C,Math_MulFixed,C,"signed 16.16 value d0 times the word d1 (sign kept in the saved SR) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 002706,Fix_PrintText,C,"fix layer text: word VRAM address, high byte (palette/bank), then characters; $0D next line, $FE new string, $FF end; writes address+data as one long to REG_VRAMADDR"
+002758,Fix_PrintRegionText,I,draws text d0 of the region's text table at d2 (code read 2026-12-22)
+002774,Fix_DrawBlockAt,I,Fix_DrawBlock at the position given in d2 (code read 2026-12-22)
 00277A,Fix_DrawRegionBlock,C,draws fix block d0 of the current REGION (pointer table dat_054060 per region) with Fix_DrawBlock
 002796,Fix_DrawBlock,C,"fix layer block: d0 first tile, records {columns, rows, VRAM address}, $FF end; tiles numbered down each column (+$20 per row)"
+0027C6,Fix_PrintLine,I,text printer: moves to a new position (code read 2026-12-22)
 00281E,Math_CosMul,C,"d0 = d0 x cos(d1) (angle byte, 256 per turn; adds $40 and falls into Math_SinMul)"
 002822,Math_SinMul,C,"d0 = d0 x sin(d1) through AbsSineTable ($C04000), sign from bit 7 of the angle"
 002846,Rand_Byte,C,"next byte of the BIOS random table at $C04200, indexed by RAND_INDEX ($10019A, +1 per call): replays are deterministic"
+00285E,Task_Idle,I,empty routine: the state of a free task block (code read 2026-12-22)
 002860,Task_ListInit,C,"makes the task list empty: head $102E6C, then queues every block in TASK_FREE_LIST"
 0028C2,Task_Spawn,C,"takes a free 256-byte block from TASK_FREE_LIST, sets routine a0 and priority d0, inserts it in the task list by priority"
 00292C,Task_Kill,C,unlinks the running block (a6) from the task list and puts it on TASK_FREE_LIST; 222 calls
+0029B2,TaskKilledText,I,debug text: THIS TASK IS ALREADY KILL! (code read 2026-12-22)
+0029E8,TaskOverText,I,debug text: TASK OVER !! (code read 2026-12-22)
 002A10,Obj_ClearFields,C,clears the object block from +$70 to +$EF and from +$40
+002A4E,Obj_ResetFields,I,"clears +$40 and +$70 on of the block a1, full size (code read 2026-12-22)"
+002A8C,Obj_ClearAll,I,"clears the block a1 from +$10 on, full size (code read 2026-12-22)"
 002AA8,Math_DirectionTo,C,"direction from (d0,d1) to (d2,d3) (16.16 world positions): quadrant bits in d4, then the angle; used for aiming [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 002B34,Anim_SetAction,C,"object animation: when the action (a6)+$72/$74 changed, copies it to +$70/+$71 and restarts the animation"
 002B86,Anim_Step,C,"runs the animation script of +$72/+$74 at index +$76: negative entries are commands (AnimCommandTable), a frame sets +$78 and returns -1"
@@ -51,68 +106,274 @@ addr,name,tag,note
 002C52,AnimCmd_End,C,"command 7: stays on the last frame, sets bit 7 of +$79"
 002C5E,AnimCmd_Sound,C,commands 8 and 10: sound by Sound_Queue
 002C74,Anim_SubActionCount,I,first word of the animation table of action +$72 (the number of sub-actions: I)
+002CBC,AnimCommandSizes,I,bytes taken by each animation command (code read 2026-12-22)
 002CD2,Anim_FrameOfAction,C,"looks up the animation frame of action +$72, sub-action +$74, frame +$76 in the table at dat_080004"
 002CDE,Anim_FrameOf,C,"animation script entry for action d0, sub-action d1, index d2 from the table at dat_080004 (a0 = entry, a1 = next)"
 002D02,Obj_UpdateScreenPos,C,screen X +$14 = world X +$50 - CAMERA_X + $100AA4; screen Y +$16 = Y +$54 - height +$24 - CAMERA_Y + $100AA8 + 16
 002D2C,Obj_ScreenPosOnLayer0,C,screen position (+$14/+$16) relative to the background layer block BG_LAYER_0
 002D56,Obj_ScreenPosOnLayer1,C,screen position (+$14/+$16) relative to BG_LAYER_1
+002DC4,Obj_ShowColumns,I,sets the 16 per-column shrink bytes to full: whole object shown (code read 2026-12-22)
+002DEE,Obj_WipeOut,I,shrinks the object away column by column from one side; -1 when done (code read 2026-12-22)
+002E74,Obj_HideColumns,I,sets the 16 per-column shrink bytes to 0: object hidden (code read 2026-12-22)
+002E9E,Obj_WipeIn,I,grows the object column by column from one side; -1 when done (code read 2026-12-22)
 002F30,Obj_SetShrink,C,"+$10 / +$12 (horizontal / vertical sprite shrink) from the table dat_004148 indexed by +$68 / +$69 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 002F52,DrawList_Clear,C,clears the draw list $100298 (48 x 32 bytes) and its count $10DF5A
 002F84,DrawList_Run,C,"for each queued object: its shadow (every other frame, when in the air and +$1E bit 1) then its draw routine +$38"
 003034,DrawList_Add,C,"inserts the object into DRAW_LIST, ordered by its depth key +$0A"
 00303C,DrawList_AddGhost,C,"copies the draw fields (+$10-$25, +$0A, routine a0, frame a1) into a draw-only block from the pool at $10DF62 (up to $10D62C), then DrawList_Add; d6 = -1 when the pool is full"
 0030E4,Obj_Draw,C,the default draw routine (+$38) of objects
+0030F4,ObjDraw_NextPiece,I,"draws the next piece of a frame, format 1 (code read 2026-12-22)"
 003118,ObjDrawPieceTable,C,"Obj_Draw: word after each sprite piece: 0 = end (loc_0036A8), 1 = next piece"
+003130,ObjDraw_NextPieceB,I,"draws the next piece of a frame, format 2 (code read 2026-12-22)"
+003154,ObjDrawPieceTableB,I,"end of frame, next piece of format 2 (code read 2026-12-22)"
 00315C,Obj_DrawAlt,C,"second draw routine, same loop as Obj_Draw with sub_003B20 / sub_0036C2 (another sprite format) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+00316C,ObjDraw_NextPieceC,I,"draws the next piece of a frame, format 3 (code read 2026-12-22)"
+003190,ObjDrawPieceTableC,I,"end of frame, next piece of format 3 (code read 2026-12-22)"
 003198,Sprite_BuildPiece,C,"Obj_Draw: one piece of the frame at a0 into sprite VRAM (REG_VRAMRW in a3) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+0033D2,Sprite_WriteTiles,I,"writes the tile columns of a piece to VRAM, through one of 4 copy loops by flip (code read 2026-12-22)"
+003466,TileCopyFlipped,I,"copy loop with row table, first word fixed (code read 2026-12-22)"
+00348C,TileCopyFlippedLoop,I,copy loop body (code read 2026-12-22)
+0034AC,TileCopyPlain,I,copy loop with row table (code read 2026-12-22)
+0034CC,TileCopyPlainLoop,I,copy loop body (code read 2026-12-22)
+003520,TileCopyLoops,I,the 4 copy loops of Sprite_WriteTiles (code read 2026-12-22)
+003586,TileCopyColumnFlipped,I,"column copy loop with row table, first word fixed (code read 2026-12-22)"
+0035A2,TileCopyColumnFlippedLoop,I,copy loop body (code read 2026-12-22)
+0035B8,TileCopyColumnPlain,I,column copy loop with row table (code read 2026-12-22)
+0035D0,TileCopyColumnPlainLoop,I,copy loop body (code read 2026-12-22)
+00361C,TileCopyColumnLoops,I,the 4 column copy loops (code read 2026-12-22)
+00362C,Sprite_WriteColors,I,"writes palette and chain words of a piece, or repeats them for a second pass (code read 2026-12-22)"
+0036A8,ObjDraw_EndFrame,I,end of the piece list (code read 2026-12-22)
+0036C2,Sprite_WriteColorsC,I,same as Sprite_WriteColors for format 3 (code read 2026-12-22)
 003710,Sprite_UnusedDrawFrame,I,"complete sprite routine: takes a frame of the current action, reads its size, position and picture, and builds the sprites; nothing reaches it (ROM searched)"
+003948,Sprite_BuildPieceB,I,"computes position, shrink and columns of a format 2 piece (code read 2026-12-22)"
+003B20,Sprite_BuildPieceC,I,"computes position, shrink and columns of a format 3 piece (code read 2026-12-22)"
 003CF2,Shadow_Draw,C,"draws the shadow object $10D66C under the object (DrawList_Run) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+003D08,Shadow_BuildSprite,I,"computes position, shrink and columns of a shadow (2 columns, 1 row) (code read 2026-12-22)"
+003E80,Shadow_WriteColumn,I,writes the tiles of one shadow column (code read 2026-12-22)
+003EB0,RowOffsetTables,I,"the two row-offset tables, by flip (code read 2026-12-22)"
+003EB8,RowOffsetsFlipped,I,"pointers into the row list, 16 heights, flipped (code read 2026-12-22)"
+003EF8,RowOffsetsPlain,I,"pointers into the row list, 16 heights (code read 2026-12-22)"
+003F38,RowOffsetList,I,"offsets $3C down to 0 (descending), then RowOffsetListUp (code read 2026-12-22)"
+003F48,RowOffsetListUp,I,offsets 0 to $3C (code read 2026-12-22)
+003F58,ShrinkColumnTable,I,which columns lose a pixel at each of the 16 horizontal shrink steps (code read 2026-12-22)
+004148,PerspectiveTable,I,"vertical shrink by horizontal shrink, used by Obj_SetShrink (code read 2026-12-22)"
+004370,ShakeTable,I,random offsets used while an object shakes (code read 2026-12-22)
+0043EE,BgLayer_FollowCamera,I,"layer routine: moves with the camera, at a fraction set by +$82 / +$83 (code read 2026-12-22)"
+00442E,BgLayer_AutoScroll,I,layer routine: moves at its own speed +$5C / +$60 (code read 2026-12-22)
+004484,BgLayer_FollowCameraScaled,I,layer routine: moves with the camera times the factors +$5C / +$60 (code read 2026-12-22)
+0044BE,BgLayer_AutoScrollX,I,"layer routine: own speed in X, follows the camera in Y (code read 2026-12-22)"
 0044CA,BgLayer_Init,C,"background layer block a1 (BG_LAYER_0/1 in the MAME log): +$70 = d0 (first sprite), +$72 = d1 (width), +$73 = $82, clears the scroll; 57 calls"
 00456C,BgLayer_LoadAnimPicture,C,"picture number from the animation of the object in a1 (+$74 list, + frame +$79, + low byte of +$54) loaded into layer $14 at VRAM $0500 (+$20 when that byte is odd) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 00459A,BgLayer_LoadNextPicture,C,"picture number from the list +$74 of layer a1 at index +$54, then BgLayer_LoadPicture (d2 = 0 or $20 by index parity) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+00459C,BgLayer_LoadPictureAtY,I,loads the picture found in the map row at +$54 (code read 2026-12-22)
 0045B4,BgLayer_LoadPicture,C,"background picture d0 (640-byte entries at $056A30) into the layer a1; d1 rows, d2 offset; MAME log docs/screens.md"
+00460E,BgLayer_WriteColumn,I,writes one 16-tile column of a picture to VRAM (code read 2026-12-22)
 00465A,Camera_NoteObjectX,C,"per player each frame (not in VS): how far the object is right of screen X $A8 (max in $100B32) and its room to the left edge (min in $100B34) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0046A8,Camera_Scroll,C,"scroll step $100B36 from $100B32 / $100B34, held while SCROLL_LOCKS ($100B3C) is not 0 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+0046EA,BgLayer_UpdateScreenPos,I,layer position minus its origin gives the screen position (code read 2026-12-22)
+004708,BgLayer_SetShrink,I,fills the per-column shrink bytes of a layer (code read 2026-12-22)
+00475E,BgLayer_Stream,I,loads the next column or row of the map when the layer has moved 16 pixels (code read 2026-12-22)
+0047D6,BgLayer_LoadColumn,I,loads one map column on the right edge (code read 2026-12-22)
+0048B4,BgLayer_LoadRowTop,I,loads one map row at the top edge (code read 2026-12-22)
+0048C8,BgLayer_LoadRowBottom,I,loads one map row at the bottom edge (code read 2026-12-22)
+0049A8,BgLayer_VramPos,I,map position to sprite and row in VRAM (code read 2026-12-22)
+0049C0,BgLayer_FindPicture,I,map position to the picture that holds it (code read 2026-12-22)
 004A2A,Obj_PackStatus,C,"+$F0 = bit 0 airborne (+$24 not 0), bit 1 = bit 6 of +$E8, bit 2 = bit 5 of +$E8, bit 3 = owner +$A8 form $FF (read by Obj_TargetFormInfo) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004A64,Obj_AimAtP1,C,angle and distance from the object to player 1 ($102C6C) into +$AC / +$AE (+$AE = -1 when P1 is not active)
 004AD0,Obj_AimNearestInList,C,"aims at the nearest object of the $FFFF-ended word list at $10E1AA (second entry $004ADC: list $10E186) into +$AC / +$AE and returns it in a4, the distance in d1; empty list: aims at SHADOW_OBJ, d1 = -1 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+004B54,Obj_AimFreePlayer,I,aims at the nearest player no other enemy has taken and books it in TARGET_SLOT_A / B (code read 2026-12-22)
 004BEA,Obj_AimAtTarget,C,angle and distance from the object to its target +$90 into +$AC / +$AE; returns the target in a4
+004C16,Obj_AimAtAttacker,I,Obj_AimAtTarget for the object in +$A8 (code read 2026-12-22)
 004C42,Obj_ClearTargetSlots,C,"clears the target slots $102B5C / $102B60 that point to this object [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004C60,Obj_InTargetSlots,C,"d0 = 0 when $102B5C or $102B60 points to this object, else -1 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004C76,Obj_TargetFormInfo,C,"for the target +$90 (in a4): d2 / d3 from tbl_004CA8 / tbl_004CB8 at (form +$8E x 4 + +$BD), d4 / d5 = its status bytes +$F0 / +$F1 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+004CA8,FormInfoTableA,I,"player action to flag, used by Obj_TargetFormInfo (code read 2026-12-22)"
+004CB8,FormInfoTableB,I,"player action to flag, used by Obj_TargetFormInfo (code read 2026-12-22)"
 004CC8,Obj_HeadToCentre,C,"direction +$84 (Obj_SpeedVector angle) = $0080 (left) when Obj_ScreenColumn says right of centre (1, 2), $0000 (right) on the left (-1, -2), unchanged at the centre; ran in area 1 (MAME exec log, 2026-12-15) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+004CDE,HeadToCentreAngles,I,angle by screen column (code read 2026-12-22)
 004CE8,Obj_DepthScale,C,"scale +$68 / +$69 from the screen Y (Y +$54 - CAMERA_Y - $3C, x loc_011A7C with Math_MulFixed, + $80); d0 = 1 in the band, -1 above it ($8080), else $FFFF [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004D2C,Obj_NextState,C,"state machine step: table +$F2 = {transition table, routines}; new state +$F6 = transition[+$F6 x 16 + event +$F9] (event cleared), its routine goes into the object's routine (a6) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004D56,Obj_FaceMoveDirection,C,"sets bit 0 of +$22 (facing left) when the X speed +$5C is negative, clears it when positive"
+004D70,Obj_FaceAttacker,I,Obj_FaceTarget for the object in +$A8 (code read 2026-12-22)
 004D76,Obj_FaceTarget,C,"sets bit 0 of +$22 (facing left) when the target +$90 is to the left, clears it when to the right"
 004D96,Obj_ScreenColumn,C,"d0 = -2 to +2 from the object's screen X (off left, left, centre, right, off right) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004DC8,Obj_IsCurrentWave,C,"d0 = 0 when the object's wave +$B8 is SCROLL_WAVE, else -1 (entry $004DCC compares d0 instead); 55 calls [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004DDA,Obj_TargetInDepth,C,"d0 = -1 when the Y distance to the target +$90, doubled, is within the sum of both depths +$E4 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004DFE,Obj_ClampYToCamera,C,keeps Y (+$54) between CAMERA_Y+($100AA2) and CAMERA_Y+($100AA0); d0 = -1 when clamped
+004E2A,Obj_ClampYToCameraMin,I,keeps the object above the lowest line of the camera; -1 when clamped (code read 2026-12-22)
 004E4A,Obj_SnapDirectionH,C,"rounds the direction +$84 to the nearer horizontal one ($00 or $80) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004E5C,Obj_TurnVertical,C,"direction +$84 = $40 with its left / right bit 7 kept (a vertical heading for Obj_SpeedVector); ran in area 1 (MAME exec log, 2026-12-15) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004E6E,Obj_ReleaseScrollLock,C,"on an enemy's removal: clears its +$F8 lock and decrements SCROLL_LOCKS [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004EA2,Obj_DropScrollLock,C,"same as the end of Obj_ReleaseScrollLock without the removal: clears +$86; when the object held a scroll lock (+$F8), clears it and decrements SCROLL_LOCKS; at 0 the next wave starts (SCROLL_WAVE + 1, $10DF74 = 1) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004EC8,Obj_TakeScrollLock,C,"an enemy with +$F8 > 0 increments SCROLL_LOCKS once (the value is negated) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+004EDA,Effect_RiseFade11,I,"small effect left on the spot of its parent: grows, rises, disappears (animation $11, set up here) (code read 2026-12-22)"
+004EEE,Effect_RiseFade,I,same effect with the animation chosen by the caller (code read 2026-12-22)
+004F30,Effect_RiseFade_Grow,I,grows to full height (code read 2026-12-22)
+004F42,Effect_RiseFade_Rise,I,"rises and narrows, then ends (code read 2026-12-22)"
+004F80,PowerUp_Drop,I,a beaten enemy with an item number drops a power-up (code read 2026-12-22)
+004F9C,PowerUp_Init,I,"power-up on the ground, kind in +$B8 (1 to 3) (code read 2026-12-22)"
+005000,PowerUp_Wait,I,stays 360 frames (code read 2026-12-22)
+00500C,PowerUp_Vanish,I,shrinks away (code read 2026-12-22)
+00503C,PowerUp_Taken,I,taken: sets the player's power level and its duration by kind and difficulty (kind 3 has no duration) (code read 2026-12-22)
+005096,PowerUp_AddScore,I,"score for a power-up, in play only (code read 2026-12-22)"
+0050D2,PowerUpAnims,I,animation of each kind (code read 2026-12-22)
+0050D8,PowerUpDurations,I,"duration in frames by difficulty, kinds 1 and 2 (code read 2026-12-22)"
+0050F8,PowerUpSounds,I,sound of each kind (code read 2026-12-22)
+0050FC,Score_AddForEnemy,I,adds the score of a beaten enemy to the player in a4 (code read 2026-12-22)
+005146,Obj_TargetDistanceBand,I,"0, 1 or 2 by the distance to the target, when it stands at the same depth (code read 2026-12-22)"
 005188,Obj_TargetDepthSide,C,"faces the target, then d0 = 0 when it is out of depth range (Obj_TargetInDepth), 1 when the object's Y +$54 is greater than the target's, 2 otherwise [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0051A6,Math_Abs,C,d0 = absolute value of the word d0
 0051AE,Range_Above,C,"returns d0 = 1 when d0 - d1 - d2 is positive [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0051BC,Obj_PlayersOnBothSides,C,returns d0 = 1 when P1 and P2 stand on opposite sides of the object (a6)
+0051D8,Obj_AimAtScreenPoint,I,"direction and distance to the screen point d5, d6 (code read 2026-12-22)"
+005204,GoSign_Init,I,"the GO sign and the anti-idle timers, one task per area (code read 2026-12-22)"
+005256,GoSign_Run,I,"180 frames without a locked scroll: GO blinks; 600 frames more: a spiked wall (entry 103) comes in; scroll locked for 10,800 frames: entry 104 instead; player mode 3: the golden fish (code read 2026-12-22)"
+005326,EnemyScript_Start,I,starts the enemy script of the area d0 and the GO sign task (code read 2026-12-22)
+005354,EnemyScript_Update,I,one script block every 16 pixels of camera travel (code read 2026-12-22)
+00539C,EnemyScript_RunBlock,I,runs the script commands up to the end of the block (code read 2026-12-22)
+0053B2,EnemyScriptCommands,I,the 11 script commands (code read 2026-12-22)
+0053DE,ScriptCmd_EndBlock,I,command 0: end of the block (code read 2026-12-22)
+0053E6,ScriptCmd_EndBlockFlag,I,"command 6: end of the block, returns a flag to the caller (code read 2026-12-22)"
+0053F0,ScriptCmd_LayerSettings,I,command 1: scroll factors and flags of a background layer (code read 2026-12-22)
+00540C,ScriptCmd_CameraMove,I,command 2: starts Camera_VerticalMove (code read 2026-12-22)
+00542C,ScriptCmd_AreaEvent,I,command 3: starts an area event task of AreaEventTable at a position (code read 2026-12-22)
+005496,EventPositionBases,I,"what the event position is relative to: nothing, layer 0, layer 1, camera (code read 2026-12-22)"
+0054B6,ScriptCmd_SpawnEnemy,I,"command 4: spawns an entry of EnemySpawnTable, with its condition on the number of players (code read 2026-12-22)"
+00556E,ScriptCmd_SetByte,I,command 5: sets SCRIPT_BYTE (code read 2026-12-22)
+005576,ScriptCmd_Sound,I,command 7: queues a sound command (code read 2026-12-22)
+00558A,ScriptCmd_SetArg,I,command 8: sets SCRIPT_ARG (code read 2026-12-22)
+005592,ScriptCmd_PlayerMode,I,command 9: sets PLAYER_MODE (code read 2026-12-22)
+00559A,ScriptCmd_ShakeLayers,I,command 10: starts Layers_Shake (code read 2026-12-22)
+0055BA,Camera_VerticalMove,I,"moves the camera up or down by a distance, players held (SCENE_STEP 1) (code read 2026-12-22)"
+0055E4,Camera_MoveUp_Start,I,"starts slowly, with a sound (code read 2026-12-22)"
+005602,Camera_MoveUp_Accelerate,I,up to its top speed (code read 2026-12-22)
+005620,Camera_MoveUp_Run,I,until the distance is done (code read 2026-12-22)
+005636,Camera_MoveDown_Start,I,other direction (code read 2026-12-22)
+00566C,Camera_MoveDown_Accelerate,I,up to its top speed (code read 2026-12-22)
+00568A,Camera_MoveDown_Run,I,until the distance is done (code read 2026-12-22)
+0056A4,Camera_Move_End,I,gives the control back (code read 2026-12-22)
+0056C4,Layers_Shake,I,shakes the background layers named by a bit mask for some frames (code read 2026-12-22)
+0056D6,Layers_Shake_Run,I,one step of ShakeSteps per period (code read 2026-12-22)
+005720,ShakeSteps,I,vertical offsets (code read 2026-12-22)
+005730,Collide_ClearLists,I,empties the four collision lists (code read 2026-12-22)
+005770,Collide_FillWords,I,writes 16 longs of d0 (code read 2026-12-22)
 005792,Collide_AddToListB,C,"adds the object to the list at $10E082 (count $10DF78) unless +$E8 is set [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0057AC,Collide_AddToListA,C,"adds the object to the list at $10DF7E (count $10DF76) when bit 0 of +$79 is set, unless +$E8 is set [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0057CE,Collide_AddToListC,C,"adds the object to the ring of 16 words at $10E1AA (index $10DF7C) when bit 0 of +$79 is set, unless +$E8 or +$7A is set [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+005804,Collide_AddToListD,I,adds the object to list D when it is not being hit (code read 2026-12-22)
+005824,Collide_Run,I,"tests list C against B, then list A against D, and empties the lists (code read 2026-12-22)"
+00583E,Collide_ListCAgainstB,I,attacks of players against enemies (code read 2026-12-22)
+00587A,Collide_AttackAgainstB,I,one attack against every object of list B (code read 2026-12-22)
+0058B6,Collide_ListAAgainstD,I,attacks of enemies against players (code read 2026-12-22)
+0058FA,Collide_AttackAgainstD,I,one attack against every object of list D (code read 2026-12-22)
+00591A,Collide_SetHitBox,I,places the attack box of an object from its frame data (code read 2026-12-22)
+005964,Collide_TestPair,I,tests one attack against one object and sets the hit flags of both (code read 2026-12-22)
+005D14,Collide_TestGuardBox,I,does the attack touch the guard box? needs the two objects face to face (code read 2026-12-22)
+005D7A,Collide_TestWeaponBox,I,does the attack touch the weapon box (clash)? needs the two objects face to face (code read 2026-12-22)
+005DD8,Collide_TestBodyBox,I,does the attack touch the body box? (code read 2026-12-22)
 005E14,Collide_UnusedLayerFlip,I,picks +$12 or +$10 of the record at a2 and flips it ($FF - x) before the code at loc_005E1E; nothing reaches it (ROM searched)
+005E36,Collide_PlaceBoxY,I,height range of a box (code read 2026-12-22)
+005E5C,Collide_CompareY,I,do the height ranges meet? (code read 2026-12-22)
+005E74,Collide_PlaceBoxX,I,X range of a box (code read 2026-12-22)
+005E9A,Collide_CompareX,I,do the X ranges meet? (code read 2026-12-22)
+005EB2,HitSpark_Spawn,I,spawns the spark of a hit on the attacker (code read 2026-12-22)
+005ECE,HitSpark_Init,I,"spark by kind of hit: weapon, guard or body, and code of the enemy (code read 2026-12-22)"
+005F42,HitSpark_Run,I,plays its animation once (code read 2026-12-22)
+005FEA,HitSpark_Follow,I,"same, following the enemy hit (code read 2026-12-22)"
+006014,Collide_PlayHitSound,I,sound of a hit by the attacker's form (code read 2026-12-22)
+006030,HitSoundRoutines,I,"by player form: blade, blow, blade, blade (code read 2026-12-22)"
+006040,HitSound_Blow,I,hit sound of form 1 (code read 2026-12-22)
+00604A,HitSound_Blade,I,"hit sound of forms 0, 2 and 3 (code read 2026-12-22)"
+006062,HitSoundsBlade,I,"4 sound commands, one drawn at random (code read 2026-12-22)"
+00606A,Player_PlayVoice,I,voice of the player who was hit (code read 2026-12-22)
+006096,PlayerVoiceSounds,I,sound command by player and action variant (code read 2026-12-22)
+00609A,Card_CheckPresent,I,BIOS call: is there a memory card? (code read 2026-12-22)
+0060FC,Card_Save,I,saves the area reached (AREA and AREA eor $57 in an 18-byte file) (code read 2026-12-22)
+0061C8,Card_FindSave,I,searches the card for the game's file and checks it (code read 2026-12-22)
+006284,Card_Load,I,loads the saved area (code read 2026-12-22)
+0062FC,Card_Error,I,BIOS card error (code read 2026-12-22)
 006310,Card_SetSaveHeader,C,clears BIOS_CRDFILE and copies the 20-byte file name ' SENGOKU2 SAVE DATA ' to a6
+006328,CardSaveTitle,I,20 bytes of text: SENGOKU2 SAVE DATA (code read 2026-12-22)
+00633C,Player_Update,I,"once per frame and player: timers, blink, inputs, score print, scene steps, then the state routine (code read 2026-12-22)"
+00640C,FormMenu_Open,I,"D pressed: opens the form menu, first form with power left (code read 2026-12-22)"
+006422,FormMenu_Run,I,"left / right choose a form, D or a button confirms (code read 2026-12-22)"
 0064D0,Player_ChangeForm,C,"form change after D: marks the old form +$8E in +$F9, takes the chosen form +$FC, plays its sound (PlayerFormSounds) and jumps to its routine (PlayerFormRun)"
+006558,FormMenu_NextForm,I,next form that still has power (code read 2026-12-22)
 006574,PlayerFormSubActions,C,word per form: sub-action +$74 kept when the change is cancelled
+00657C,FormMenuVramPos,I,"fix positions of the menu, players 1 and 2 (code read 2026-12-22)"
 006584,PlayerFormSounds,C,word per form: sound command of the change ($18CF x3; $18CE for form 3)
+00658C,Player_ForceForm0,I,no power left: back to form 0 (code read 2026-12-22)
+00659E,Player_ForceForm0Wait,I,waits for the change to end (code read 2026-12-22)
+0065BC,Player_OnHit,I,"hit routine of every form: damage by difficulty, then the hit routine of the form and mode (code read 2026-12-22)"
+006622,PlayerHitRoutines,I,"hit routine by player mode, then form (code read 2026-12-22)"
+006662,PlayerDamageByDifficulty,I,energy lost per hit (code read 2026-12-22)
 006682,Obj_FaceFromSign,C,"faces by the sign of byte 3 of a4: negative clears bit 0 of +$22 (right), positive sets it (left), zero leaves it; d0 = 0 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+0066A0,Player_FaceTarget,I,"faces the nearest enemy, or the stick direction (code read 2026-12-22)"
+0066E4,Obj_FaceFromStick,I,reads the held directions of the pad block (code read 2026-12-22)
 0066EA,Obj_ClampXToCamera,C,"keeps X (d0, 16.16) between CAMERA_X+($100A9C) and CAMERA_X+($100A9E); X twin of Obj_ClampYToCamera"
 00672A,Player_Spawn,C,"puts a joined player (index d1 into +$8D) on stage: Obj_ClearFields, action 2 (P1) or 4 (P2), routine loc_00688A, hero form; run when PLAYERS_JOINED has its bit (MAME, 2026-12-15)"
+0067A8,PowerDrainRates,I,"frames per unit of form power, by difficulty (code read 2026-12-22)"
+0067B8,Player_Join,I,a player joins: falls in from height $100 (code read 2026-12-22)
+006886,PlayerTextPos,I,fix positions of each player's status text (code read 2026-12-22)
+00688A,Player_WaitJoin,I,waits for start or the next credit (code read 2026-12-22)
+0068DC,Player_SceneStep,I,a scene is running: the player follows PlayerSceneSteps instead of the pad (code read 2026-12-22)
+0068F4,PlayerSceneSteps,I,routine by SCENE_STEP 1 to 14 (code read 2026-12-22)
+00692C,PlayerScene_StandCentre,I,step 1: goes to the middle of the screen and stands (code read 2026-12-22)
 0069FA,PlayerFormStart,C,"long per form (x2): routine at the start of an area, indexed by +$8E"
 006A1A,PlayerFormActions,C,"word per form: sub-action, then character code +$72 (forms 0-3: $02, $11, $16, $22)"
+006A32,PlayerScene_Release,I,"step 2: back to the stand routine, menu closed (code read 2026-12-22)"
 006A92,PlayerFormRun,C,long per form: the form's main routine
+006AA2,PlayerScene_ReleaseNoInput,I,step 3: same with the pad cleared (code read 2026-12-22)
+006B1A,PlayerScene_ToForm0,I,step 7: returns to form 0 and waits (before a warp) (code read 2026-12-22)
+006B74,PlayerScene_Pose,I,step 4: holds the pose of the form (code read 2026-12-22)
+006BDA,PlayerScenePoses,I,"sub-action of the pose, by form (code read 2026-12-22)"
+006BE2,PlayerScene_WalkToLeft,I,"step 5: walks to X $50, then stands (code read 2026-12-22)"
+006C78,PlayerScene_WalkRight,I,step 6: walks off to the right (code read 2026-12-22)
+006D06,PlayerScene_RideStart,I,step 8: starts the horse ride (code read 2026-12-22)
+006D78,PlayerScene_WalkToCentre,I,step 9: walks left to X $A0 (code read 2026-12-22)
+006E18,PlayerScene_RunAcross,I,"step 10: form 0, runs by the scroll column (code read 2026-12-22)"
+006E8E,PlayerScene_RiseUp,I,step 11: rises 4 pixels per frame up to height $FA (code read 2026-12-22)
+006EFE,PlayerScene_StandHigh,I,step 12: stands at height $30 and tells its child object 3 (code read 2026-12-22)
+006F3E,PlayerScene_JumpOffRight,I,"step 13: pad forced to $48 (right and C), used at the end of an area (code read 2026-12-22)"
+006F5C,PlayerScene_Leave,I,"step 14: score entry, then leaves (code read 2026-12-22)"
+006F9C,Player_HiScoreEntry,I,enters initials in the high score table (code read 2026-12-22)
+006FB4,Player_Gone,I,player out of the game (code read 2026-12-22)
+00701C,Player_LoseLife,I,"one life less: respawn, continue count or high score (code read 2026-12-22)"
+007098,Player_ContinueStart,I,prints CONTINUE and the count (code read 2026-12-22)
+0070F0,Player_ContinueCount,I,"9 to 0, one step per second, a button skips a step (code read 2026-12-22)"
+007188,Player_HiScoreAfterDeath,I,"enters initials, then the continue count (code read 2026-12-22)"
+0071A4,Player_OutStart,I,out of the game: waits 120 frames (code read 2026-12-22)
+0071D2,Player_OutWait,I,then the player can join again (code read 2026-12-22)
+0071FE,Player_OutIdle,I,nothing: no continue left (code read 2026-12-22)
+007204,Player_ClearStatusText,I,erases the player's status text (code read 2026-12-22)
+007220,PlayerStatus_Init,I,"status task of a player: face, power, lives, energy and the form-change effect (code read 2026-12-22)"
+00724E,PlayerStatus_Menu,I,form menu open: shows the chosen form over the player (code read 2026-12-22)
+0072A2,PlayerStatus_ChangeSmoke,I,"effect of the form change, sound $185C (code read 2026-12-22)"
+00749A,PlayerJoinFlash_Wait,I,waits for the form menu (code read 2026-12-22)
+0074AE,PlayerJoinFlash_WaitMenu,I,starts when the form menu opens (code read 2026-12-22)
+0074E8,PlayerJoinFlash_Start,I,"opening animation $20, sound $185D (code read 2026-12-22)"
+0074FA,PlayerJoinFlash_Loop,I,animation $21 until the menu closes (code read 2026-12-22)
+007530,Player_DrainPower,I,"form power: one unit less at the rate of the difficulty; the other forms recover, never above their maximum (code read 2026-12-22)"
+0075CA,RideHorse_Init,I,the horse under a riding player (code read 2026-12-22)
+0075EE,RideHorse_Run,I,follows the rider; animation by +$B8; galloping off to the right when the ride ends (code read 2026-12-22)
+00763E,RideHorse_Leave,I,runs off to the right (code read 2026-12-22)
+007672,RideHorseAnims,I,"sub-actions $42, $43, $44, $46 (code read 2026-12-22)"
+007676,RideHorse_Hoofbeats,I,sound $53 every 93 frames (77 on PAL) (code read 2026-12-22)
+00769C,SuperAttack_Init,I,"attack of power level 3, all forms: charge circle around the player (code read 2026-12-22)"
+0076E0,SuperAttack_Charge,I,waits for D (code read 2026-12-22)
+007748,SuperAttack_Flash,I,"160 frames: screen flash and sounds, power level back to 0 (code read 2026-12-22)"
+00779C,SuperAttack_OrbInit,I,one of the 8 shots (code read 2026-12-22)
+0077D4,SuperAttack_OrbSpiral,I,spirals out to radius $140 (code read 2026-12-22)
+007830,SuperAttack_OrbHit,I,goes on after a hit (code read 2026-12-22)
 007844,Task_SpawnChild,C,"Task_Spawn, then the child copies the player index +$8D and gets +$8F = $FF"
+007856,Player_FindNearestEnemy,I,"nearest enemy of COLLIDE_LIST_B, or the shadow object (code read 2026-12-22)"
+0078E8,Score_InitExtraLife,I,first extra-life score by soft DIP (code read 2026-12-22)
+007910,ExtraLifeScores,I,"50,000 / 60,000 / 120,000 (code read 2026-12-22)"
+00791C,Score_CheckExtraLifeBoth,I,both players (code read 2026-12-22)
+007932,Score_CheckExtraLife,I,gives a life when the score passes the next step (code read 2026-12-22)
+00799E,ExtraLifeSteps,I,"score between two extra lives, read backwards (code read 2026-12-22)"
+0079A6,Math_DirectionToFlat,I,Math_DirectionTo with depth weighted 4 times (code read 2026-12-22)
+007A34,Vram_SetFixScrollA,I,unused as code; its immediate $2080 is read as data by the area set-ups (code read 2026-12-22)
 007A44,DemoArea_Init,C,"attract: sets up a demo stage (AREA 6 or 7), then fades in; MAME frame log"
 007A9E,DemoArea_Show,C,"attract: first frame of the demo stage, then Game_Frame; MAME frame log"
 007AF2,Area_Init,C,"game: sets up the area, then fades in; MAME frame log"
@@ -127,35 +388,620 @@ addr,name,tag,note
 00807C,Area3_Setup,C,set-up of area 3 (AREA 2) (AreaSetupTable)
 00819C,Area4_Setup,C,set-up of area 4 (AREA 3) (AreaSetupTable)
 0082B2,VsStage_Setup,C,set-up of the VS stage (AREA 8) (AreaSetupTable)
+0083E6,VsMusicList,I,"16 sound commands, one drawn at random for the VS mode (code read 2026-12-22)"
+008406,VsStage_Frame,I,"VS mode, once per frame (code read 2026-12-22)"
+008528,VsStage_Petals,I,starts a petal every 15 to 18 frames (code read 2026-12-22)
+00854C,VsStage_PetalInit,I,one petal at a random place (code read 2026-12-22)
+008606,VsStage_PetalFall,I,falls and drifts left (code read 2026-12-22)
+008678,VsStagePetalAnims,I,sub-actions of the petals (code read 2026-12-22)
 008680,Game_Frame,C,the in-game frame routine (play and attract demo); MAME frame log
 008748,GameOver_Init,C,after END (and at a game over): GAME OVER text; MAME frame log
+008790,GameOver_SaveCard,I,saves on the memory card if the player said yes (code read 2026-12-22)
 0087CA,GameOver_Show,C,first frame of GAME OVER; MAME frame log
 0087DE,GameOver_Wait,C,"GAME OVER held 30 frames, then back to the BIOS; MAME frame log"
+0087FE,Area_Watch,I,"once per area: nearest enemy of each player, collisions, game over when nobody plays (code read 2026-12-22)"
+0088AE,Area_WatchEndVs,I,"VS mode: 600 frames after the fight, then game over (code read 2026-12-22)"
+0088CC,AreaTitle_Show,I,prints the title of the area (code read 2026-12-22)
+00890C,AreaTitle_Erase,I,120 frames later (code read 2026-12-22)
+00897C,ObjectViewer_Wait,I,hidden object viewer: waits for its switch (code read 2026-12-22)
+008996,ObjectViewer_Run,I,"hidden object viewer: pad 1 picks code and sub-action, pad 2 moves, flips and shrinks (code read 2026-12-22)"
 008AFA,Players_SpawnBoth,C,"Player_Spawn for P1 ($102C6C) and P2 ($102D6C), each with its two helper tasks (loc_007220, loc_00749A) pointing back at it in +$94"
 008B58,GameStart_Init,C,"game start and each area change: fades, then GameStart_Show; MAME frame log"
 008BB2,GameStart_Show,C,first frame after the fade; MAME frame log
 008C76,GameStart_Run,C,"chooses the next step: Area_Init at the start, else AreaChange_Run; MAME frame log"
 008CFC,AreaChange_Run,C,"between areas (AREA 1 and up), before Area_Init; MAME frame log [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+008DC4,AreaChange_TintIn,I,colours come back from a tint (code read 2026-12-22)
+008E20,AreaChange_LoadLayers,I,loads the two background layers of the area (code read 2026-12-22)
+008EDA,AreaChange_UntintSlowDown,I,"tint to normal colours, then the scroll slows down (code read 2026-12-22)"
+008F02,AreaChange_SlowDown,I,scroll slows down to $100 (code read 2026-12-22)
+008F1E,AreaChange_WaitObject,I,waits for the title object (code read 2026-12-22)
+008F46,AreaChange_FadeWhite,I,fades to white (code read 2026-12-22)
+008FB0,AreaChange_LoadCity,I,loads the 5 layers of the next picture (code read 2026-12-22)
+00907A,AreaChange_LoadCity2,I,"last two layers, text and falling object (code read 2026-12-22)"
+009158,AreaChange_WaitText,I,waits for the text (code read 2026-12-22)
+0091FE,AreaChange_WaitTextArea3,I,same for area 3 (code read 2026-12-22)
+009218,AreaChange_LoadLast,I,loads the last picture (code read 2026-12-22)
+009296,AreaChange_FadeIn,I,"fades in, then prints the text (code read 2026-12-22)"
+0092C6,AreaChange_WaitEnd,I,"waits for a button or the end, then the area starts (code read 2026-12-22)"
+009318,AreaChangeLayerPictures,I,two layer pictures per area (code read 2026-12-22)
+009334,AreaChangePictures,I,two pictures per area (code read 2026-12-22)
+009348,AreaSelect_Init,I,debug switch bit 4: area select (code read 2026-12-22)
+00937A,AreaSelect_Run,I,"up / down choose the area, a button starts (code read 2026-12-22)"
+0093E6,AreaChangeTitle_Init,I,area change: grows the title lines one after the other (code read 2026-12-22)
+0093F4,AreaChangeTitle_Run,I,"same, once per frame (code read 2026-12-22)"
+009462,AreaChangeTitle_End,I,"waits, then tells the scene (code read 2026-12-22)"
+00947C,AreaChangeMark_Init,I,"object of the area change (code 0, animation 0) (code read 2026-12-22)"
+0094BA,AreaChangeMark_Wait,I,30 frames (code read 2026-12-22)
+0094C6,AreaChangeMark_Shrink,I,shrinks away (code read 2026-12-22)
+00950A,AreaChangeObject_Init,I,"object of the area change, chosen by the area (code read 2026-12-22)"
+009520,AreaChangeObjectRoutines,I,by area (code read 2026-12-22)
+009534,AreaChangeObject_RiseInit,I,areas 1 and 2: comes up from below (code read 2026-12-22)
+00956E,AreaChangeObject_Rise,I,up to Y $100 (code read 2026-12-22)
+00959C,AreaChangeObject_RiseWait,I,"120 frames, then tells the scene (code read 2026-12-22)"
+0095B4,AreaChangeObject_RiseEnd,I,until the fade ends (code read 2026-12-22)
+0095E2,AreaChangeObject_CircleInit,I,area 3: comes on a circle (code read 2026-12-22)
+009622,AreaChangeObject_Circle,I,a quarter turn (code read 2026-12-22)
+009666,AreaChangeObject_CircleWait,I,then tells the scene (code read 2026-12-22)
+00967E,AreaChangeObject_CircleEnd,I,until the fade ends (code read 2026-12-22)
+0096A4,AreaChangeObject_StandInit,I,areas 4 and 5: stands on the spot (code read 2026-12-22)
+0096D4,AreaChangeObject_StandWait,I,90 frames (code read 2026-12-22)
+0096E0,AreaChangeObject_StandPlay,I,plays its animation (code read 2026-12-22)
+0096F2,AreaChangeObject_StandHold,I,"180 frames, then tells the scene (code read 2026-12-22)"
+00970A,AreaChangeObject_StandEnd,I,until the fade ends (code read 2026-12-22)
+009738,AreaChange29_Init,I,"object that sinks slowly (code 0, animation $29) (code read 2026-12-22)"
+009758,AreaChange29_Sink,I,until the scene ends (code read 2026-12-22)
+009786,AreaChangeFigureA_Init,I,"code $2F animation $15, area 3 picture (code read 2026-12-22)"
+0097B6,AreaChangeFigureB_Init,I,"code $2F animation $0D, area 3 picture (code read 2026-12-22)"
+0097E0,AreaChangeFigure_Hold,I,until the scene ends (code read 2026-12-22)
+009808,StoryText_InitA,I,"story text of the area, first list (code read 2026-12-22)"
+00982A,StoryText_InitB,I,"story text of the area, second list (code read 2026-12-22)"
+009848,StoryText_Show,I,prints one page (code read 2026-12-22)
+009890,StoryText_Wait,I,"time of a page, then erases it (code read 2026-12-22)"
+0098C2,AreaChange4_Init,I,before area 4: its own picture (code read 2026-12-22)
+00999C,AreaChange4_Load,I,second picture with both players (code read 2026-12-22)
+0099FA,AreaChange4_End,I,then the area starts (code read 2026-12-22)
+009A0C,AreaChange4_Claude,I,Claude Yamamoto (code $02) in the picture (code read 2026-12-22)
+009A2A,AreaChange4_Jack,I,Jack Stone (code $04) in the picture (code read 2026-12-22)
+009A56,AreaChange4_HeroWait,I,"waits, then the jump sub-action (code read 2026-12-22)"
+009A6E,AreaChange4_HeroRise,I,rises to the right (code read 2026-12-22)
+009ABC,AreaChange4_LightInit,I,large object with four satellites (code read 2026-12-22)
+009B12,AreaChange4_LightWait,I,then starts them (code read 2026-12-22)
+009B50,AreaChange4_LightCall,I,"tells the scene, sound $1840 (code read 2026-12-22)"
+009B90,AreaChange4_LightCarry,I,rises with the heroes (code read 2026-12-22)
+009BCC,AreaChange4_LightEnd,I,"picture scrolls, then the scene ends (code read 2026-12-22)"
+009C00,AreaChange4_SatelliteInit,I,one of the four satellites (code read 2026-12-22)
+009C1E,AreaChange4_SatelliteWait,I,until the light starts (code read 2026-12-22)
+009C34,AreaChange4_SatelliteTurn,I,until it ends (code read 2026-12-22)
+009C8A,SkipPrompt_Init,I,shown until a button skips the scene (code read 2026-12-22)
+009CA4,SkipPrompt_Run,I,waits for GAMESTART_WORD (code read 2026-12-22)
+009CD0,SceneFigure43_Init,I,code 0 animation $43 in the pictures (code read 2026-12-22)
+009CFA,SceneFigure43_Run,I,until the scene ends (code read 2026-12-22)
+009D18,SceneFigure47_Init,I,"code 0 animation $47, comes up from below (code read 2026-12-22)"
+009D42,SceneFigure47_Rise,I,up to Y $110 (code read 2026-12-22)
+009D56,SceneFigure47_Hold,I,until the scene ends (code read 2026-12-22)
 009D66,Ending_SetForms,C,last fight won: ENDING_FORMS = (P1 form + P2 form) & 3; docs/undocumented.md
+009D88,Ending_Wait1,I,"first wait, players shown (code read 2026-12-22)"
+009DCC,Ending_Wait2,I,second wait (code read 2026-12-22)
+009E04,Ending_FadeWhite,I,fades to white (code read 2026-12-22)
+009E50,Ending_WaitPlayers,I,waits for the high score entries (code read 2026-12-22)
 009E96,StaffRoll_Init,C,"after the ending scene: staff roll, fades; MAME frame log"
 009EF0,StaffRoll_Show,C,first frame after the fade; MAME frame log
 009FBE,StaffRoll_Start,C,one frame before the scroll; MAME frame log
 00A0B4,StaffRoll_Scroll,C,"staff roll, first part (about 2,000 frames in the logged run); MAME frame log"
 00A0FA,StaffRoll_Crew,C,"staff roll over the clouds (THE CREW, about 1,300 frames); MAME frame log"
 00A136,StaffRoll_StartBlossoms,C,bit 0 of ENDING_FORMS: staff roll over cherry blossoms (pictures $76/$77); forced run
+00A220,StaffRoll_ScrollLast,I,last lines of the roll (code read 2026-12-22)
+00A266,StaffRoll_ScrollOut,I,until the last line has left (code read 2026-12-22)
 00A294,StaffRoll_End,C,end of the staff roll; MAME frame log
 00A2BC,EndMonks_Spawn,C,"bit 1 of ENDING_FORMS: two objects, the row of monks under END; forced run"
 00A2D6,End_Show,C,"the END title, 61 frames; MAME frame log"
 00A2F2,End_Fade,C,"END fades, then GameOver_Init; MAME frame log"
+00A31E,StaffRoll_WriteLine,I,writes one text line of the roll to VRAM (code read 2026-12-22)
 00A378,EndMonks_Obj53,C,"monk row object, sub-action $53"
 00A380,EndMonks_Obj54,C,"monk row object, sub-action $54"
+00A3AE,EndMonks_Run,I,draws one monk (code read 2026-12-22)
+00A3C2,StaffRoll_Petals,I,starts two petals every 10 to 13 frames (code read 2026-12-22)
+00A3F2,StaffRoll_PetalInit,I,one petal at a random place (code read 2026-12-22)
+00A4B4,StaffRoll_PetalFall,I,falls and drifts left (code read 2026-12-22)
+00A526,StaffRollPetalAnimsA,I,sub-actions of the petals (code read 2026-12-22)
+00A52E,StaffRollPetalAnimsB,I,sub-actions of the petals (code read 2026-12-22)
+00A536,StaffRollPaletteA,I,palettes $CA-$CC and $E6 (code read 2026-12-22)
+00A5B8,StaffRollPaletteB,I,palettes $10-$12 (code read 2026-12-22)
+00A65A,StaffRollText,I,the text of the staff roll (code read 2026-12-22)
+00ABF0,StaffRollFont,I,character to tile (code read 2026-12-22)
 00AC66,Player_Hero,C,"main routine of form 0, the hero (Claude Yamamoto for P1, Jack Stone for P2 (character $02; P1 routine $00AC66-$00AFC0 in MAME) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+00ACAE,Hero_Walk,I,"stands and walks, reads the buttons: A or B slash, C jump, A+B guard, A+B+C charge (code read 2026-12-22)"
+00ADA0,Hero_AnimAndDraw,I,"common end of the states: animation step, then draw (code read 2026-12-22)"
+00ADC8,Hero_SpawnBladeWave,I,power level 1 or 2: the slash sends a wave (code read 2026-12-22)
+00ADF0,Hero_SlashA,I,button A (code read 2026-12-22)
+00AE16,HeroSlashA_Anims,I,sub-actions of slash A by stage and side (code read 2026-12-22)
+00AE22,Hero_SlashB,I,button B (code read 2026-12-22)
+00AE4E,HeroSlashB_Anims,I,sub-actions of slash B by stage and side (code read 2026-12-22)
+00AE62,Hero_SlashStart,I,"picks the sub-action, next time the other side (code read 2026-12-22)"
+00AE92,Hero_Slash,I,slash under way; a hit on an enemy with few hits left goes to a finishing stage; a held button chains the next one (code read 2026-12-22)
+00AF00,Hero_ChargeShot,I,charge released: energy shot (code read 2026-12-22)
+00AF10,Hero_ChargeShotFire,I,spawns HeroShot_Init on the marked frame (code read 2026-12-22)
+00AF34,Hero_ChargeShotEnd,I,end of the animation (code read 2026-12-22)
+00AF46,Hero_Jump,I,button C (code read 2026-12-22)
+00AF62,Hero_JumpCrouch,I,"crouch before the jump, takes the stick direction (code read 2026-12-22)"
+00AFA4,Hero_JumpRise,I,C held: jumps higher (code read 2026-12-22)
+00AFC0,Hero_JumpAir,I,"in the air, A or B slashes (code read 2026-12-22)"
+00B012,Hero_AirSlash,I,slash in the air (code read 2026-12-22)
+00B054,Hero_AirSlashHit,I,the slash has hit: falls with it (code read 2026-12-22)
+00B0C2,Hero_Land,I,"landing, C jumps again (code read 2026-12-22)"
+00B0F2,Hero_LandSlash,I,landing after a slash that hit (code read 2026-12-22)
+00B130,Hero_Shout,I,sub-action $22 with sound $185D (code read 2026-12-22)
+00B152,Hero_ShoutEnd,I,end of the animation (code read 2026-12-22)
+00B168,Hero_Dead,I,no energy left (code read 2026-12-22)
+00B16E,Hero_DeathStart,I,"death animation $0E, sound $18EF (code read 2026-12-22)"
+00B1A0,Hero_DeathEnd,I,then Player_LoseLife (code read 2026-12-22)
+00B1BE,Hero_Guard,I,"A+B: guard, sub-action $21 (code read 2026-12-22)"
+00B1D4,Hero_GuardHold,I,while A+B are held (code read 2026-12-22)
+00B1F6,Hero_GuardPushed,I,the guard took a hit (code read 2026-12-22)
+00B206,Hero_GuardPushedEnd,I,short delay (code read 2026-12-22)
+00B218,Hero_Clash,I,two blades meet: weapons locked with the attacker (code read 2026-12-22)
+00B26E,Hero_ClashPush,I,mashing pushes (code read 2026-12-22)
+00B2A6,Hero_ClashEnd,I,the clash is over (code read 2026-12-22)
+00B2E2,Hero_ClashLost,I,pushed back (code read 2026-12-22)
+00B306,Hero_ClashLostEnd,I,end of the animation (code read 2026-12-22)
+00B31E,Hero_ClashWonAir,I,counter against an attacker in the air (code read 2026-12-22)
+00B32E,Hero_ClashWonAirSlash,I,slash (code read 2026-12-22)
+00B346,Hero_ClashWonAirEnd,I,end of the animation (code read 2026-12-22)
+00B368,Hero_SuperAttack,I,power level 3: spawns SuperAttack_Init (code read 2026-12-22)
+00B394,Hero_SuperAttackWait,I,waits for D (code read 2026-12-22)
+00B3B4,Hero_ClashWon,I,moving counter (code read 2026-12-22)
+00B3D8,Hero_ClashWonMove,I,moves by HeroClashWonOffsets (code read 2026-12-22)
+00B430,HeroClashWonOffsets,I,X offset per animation step (code read 2026-12-22)
+00B484,Hero_OnHit,I,hit routine of form 0 (code read 2026-12-22)
+00B556,Hero_PushedBack,I,"slides back, guard kept (code read 2026-12-22)"
+00B598,Hero_HitEnd,I,"end of the hit animation, or death (code read 2026-12-22)"
+00B5B6,Hero_HitAir,I,hit in the air (code read 2026-12-22)
+00B5FE,Hero_HitAirFall,I,falls (code read 2026-12-22)
+00B62E,Hero_GetUp,I,"on the ground, a button gets up faster (code read 2026-12-22)"
+00B65C,Hero_SetDefaults,I,"power level taken over, boxes, form 0, code $02 or $04 (code read 2026-12-22)"
+00B696,HeroShot_Fly,I,"a shot moves, animates, joins the collision list (code read 2026-12-22)"
+00B6C2,HeroShot_OnHit,I,"sent back when the blade hits it, else gone (code read 2026-12-22)"
+00B6FA,HeroShot_Init,I,"energy shot: player 1 two turning balls, player 2 one shot each side (code read 2026-12-22)"
+00B7B0,HeroShot_Lead,I,invisible centre of player 1's shot (code read 2026-12-22)
+00B7CE,HeroShot_BallInit,I,one turning ball (code read 2026-12-22)
+00B826,HeroShot_BallGrow,I,the circle grows (code read 2026-12-22)
+00B83E,HeroShot_BallTurn,I,turns around the centre (code read 2026-12-22)
+00B88C,HeroShot_BallOnHit,I,as HeroShot_OnHit (code read 2026-12-22)
+00B8DC,HeroShot_WaveInit,I,player 2: one shot (code read 2026-12-22)
+00B934,HeroBlade1_Init,I,slash effect of power level 1 (code read 2026-12-22)
+00B99E,HeroBlade_Run,I,moves for one animation (code read 2026-12-22)
+00B9D4,HeroBlade_OnHit,I,goes on after a hit (code read 2026-12-22)
+00B9E8,HeroBlade2_Init,I,slash effect of power level 2 (code read 2026-12-22)
+00BA4A,Rider_Ride,I,on horseback (player mode 1): default state (code read 2026-12-22)
+00BA90,Rider_Control,I,"moves left and right; A and B slash to either side, A+B guards (code read 2026-12-22)"
+00BAFE,Rider_Guard,I,A+B (code read 2026-12-22)
+00BB10,Rider_GuardHold,I,while A+B are held (code read 2026-12-22)
+00BB44,Rider_GuardEnd,I,short delay (code read 2026-12-22)
+00BB56,Rider_GuardEndWait,I,then back to the ride (code read 2026-12-22)
+00BB68,Rider_SlashA,I,button A (code read 2026-12-22)
+00BB96,RiderSlashA_Anims,I,sub-actions (code read 2026-12-22)
+00BB9A,Rider_SlashB,I,button B (code read 2026-12-22)
+00BBC8,RiderSlashB_Anims,I,sub-actions (code read 2026-12-22)
+00BBF2,Rider_Slash,I,slash under way; reaches one lane to the side (code read 2026-12-22)
+00BC3A,Rider_OnHit,I,hit routine on horseback (code read 2026-12-22)
+00BCB6,Rider_PushedBack,I,guard took a hit (code read 2026-12-22)
+00BCD8,Rider_HitEnd,I,"end of the hit, or falls (code read 2026-12-22)"
+00BCFA,Rider_Fall,I,no energy left: falls behind (code read 2026-12-22)
+00BD24,Rider_FallBehind,I,"leaves on the left, then Player_LoseLife (code read 2026-12-22)"
+00BD54,Rider_Enter,I,rides in for 60 frames (code read 2026-12-22)
+00BD68,Rider_EnterMove,I,4 pixels per frame (code read 2026-12-22)
+00BD7E,Rider_SetDefaults,I,"code $1F (Claude) or $26 (Jack), lane and depth (code read 2026-12-22)"
 00BDAA,Player_MikeWalsh,C,"main routine of form 1, Mike Walsh (character $11; docs/characters.md) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-00CB76,Player_UnusedAnim06,I,"sets code 6, sub-action +$B8 + 9 and a picture of its own table; nothing reaches it (ROM searched)"
+00BE08,Mike_Walk,I,"stands and walks, reads the buttons (code read 2026-12-22)"
+00BF40,Mike_AnimAndDraw,I,common end of the states (code read 2026-12-22)
+00BF68,Mike_Guard,I,A+B: sub-action $1E (code read 2026-12-22)
+00BF7A,Mike_GuardHold,I,while A+B are held (code read 2026-12-22)
+00BF9E,Mike_AttackA,I,"button A; power level 1, 2 or 3 changes the move (code read 2026-12-22)"
+00BFCC,MikeAttackA_Anims,I,sub-actions by stage and side (code read 2026-12-22)
+00BFD8,Mike_AttackB,I,button B (code read 2026-12-22)
+00C006,MikeAttackB_Anims,I,sub-actions by stage and side (code read 2026-12-22)
+00C04A,Mike_Attack,I,"attack under way, finishing stage on a hit, chain (code read 2026-12-22)"
+00C0D0,Mike_AirShot,I,"power level 1, in the air (code read 2026-12-22)"
+00C0F0,Mike_AirShotFire,I,spawns MikeShot_Init on the marked frame (code read 2026-12-22)
+00C114,Mike_AirShotEnd,I,then falls (code read 2026-12-22)
+00C12C,Mike_Shot,I,power level 1 on the ground (code read 2026-12-22)
+00C14C,Mike_ShotFire,I,spawns MikeShot_Init on the marked frame (code read 2026-12-22)
+00C170,Mike_ShotEnd,I,end of the animation (code read 2026-12-22)
+00C182,Mike_Jump,I,button C (code read 2026-12-22)
+00C1B8,Mike_JumpCrouch,I,before the jump (code read 2026-12-22)
+00C20C,Mike_JumpRise,I,C held: jumps higher (code read 2026-12-22)
+00C244,Mike_JumpAir,I,"in the air, A or B attacks (code read 2026-12-22)"
+00C296,Mike_AirAttackB,I,button B in the air (code read 2026-12-22)
+00C2A4,Mike_AirAttackBHit,I,it has hit (code read 2026-12-22)
+00C2B0,Mike_BounceOff,I,bounces back from the enemy (code read 2026-12-22)
+00C2DA,Mike_BounceOffWait,I,short delay (code read 2026-12-22)
+00C356,Mike_Land,I,"landing, C jumps again (code read 2026-12-22)"
+00C382,Mike_AirAttackA,I,button A in the air (code read 2026-12-22)
+00C38E,Mike_AirAttackAWait,I,until it hits (code read 2026-12-22)
+00C3A8,Mike_AirAttackAHit,I,"stops in the air, then drops (code read 2026-12-22)"
+00C3D4,Mike_AirAttackALand,I,landing (code read 2026-12-22)
+00C3F2,Mike_DashMove,I,B+C: moving attack (code read 2026-12-22)
+00C416,Mike_DashMoveRun,I,moves by MikeDashOffsets (code read 2026-12-22)
+00C45E,MikeDashOffsets,I,X offset per animation step (code read 2026-12-22)
+00C482,Mike_Dead,I,no energy left (code read 2026-12-22)
+00C488,Mike_DeathStart,I,"death animation, sound $18EF (code read 2026-12-22)"
+00C4BC,Mike_DeathEnd,I,then Player_LoseLife (code read 2026-12-22)
+00C4E0,Mike_ChargeShot,I,charge released: spawns MikeCharge_Init (code read 2026-12-22)
+00C506,Mike_ChargeShotEnd,I,short delay (code read 2026-12-22)
+00C518,Mike_Power2Attack,I,power level 2: spawns MikePower2_Init (code read 2026-12-22)
+00C55E,Mike_Power2Raise,I,raises his arms (code read 2026-12-22)
+00C56C,Mike_Power2Release,I,tells the object to burst (code read 2026-12-22)
+00C592,Mike_Power2End,I,148 frames (code read 2026-12-22)
+00C5A4,Mike_SuperAttack,I,power level 3: spawns SuperAttack_Init (code read 2026-12-22)
+00C5D0,Mike_SuperAttackWait,I,waits for D (code read 2026-12-22)
+00C5F0,Mike_HitClash,I,hit during a clash (code read 2026-12-22)
+00C612,Mike_HitClashEnd,I,then bounces off (code read 2026-12-22)
+00C63A,Mike_OnHit,I,hit routine of form 1 (code read 2026-12-22)
+00C6CC,Mike_HitEnd,I,"end of the hit animation, or death (code read 2026-12-22)"
+00C718,Mike_PushedBack,I,"slides back, guard kept (code read 2026-12-22)"
+00C75A,Mike_HitAir,I,hit in the air (code read 2026-12-22)
+00C7A2,Mike_HitAirFall,I,falls (code read 2026-12-22)
+00C7D2,Mike_GetUp,I,"on the ground, a button gets up faster (code read 2026-12-22)"
+00C800,Mike_TakePowerUp,I,power level taken over (code read 2026-12-22)
+00C818,MikeShot_Init,I,shot of power level 1 (code read 2026-12-22)
+00C87A,MikeShot_Fly,I,until it leaves the screen (code read 2026-12-22)
+00C8AE,MikeShot_OnHit,I,"sent back, or gone (code read 2026-12-22)"
+00C8DC,MikeCharge_Init,I,charge shot (code read 2026-12-22)
+00C96E,MikeCharge_Fly,I,until it leaves the screen (code read 2026-12-22)
+00C9A2,MikeCharge_OnHit,I,"stays on the enemy it hits, sound $6E (code read 2026-12-22)"
+00C9F6,MikeCharge_Grow,I,grows on the enemy (code read 2026-12-22)
+00CA24,MikeCharge_Burn,I,plays its animation on the enemy (code read 2026-12-22)
+00CA46,MikeCharge_OnHitAgain,I,goes on after a hit (code read 2026-12-22)
+00CA5E,MikePower2_Init,I,object of power level 2 (code read 2026-12-22)
+00CAAE,MikePower2_Grow,I,grows (code read 2026-12-22)
+00CAD4,MikePower2_Wait,I,"waits, then starts 4 children (MikePower2_PieceInit) (code read 2026-12-22)"
+00CB10,MikePower2_Burst,I,"148 frames, sounds $1896 and $1897 (code read 2026-12-22)"
+00CB76,MikePower2_PieceInit,I,"one of the 4 pieces: sets code 6, sub-action +$B8 + 9 and a picture of its own table; started by MikePower2_Wait (code read 2026-12-22)"
+00CBFA,MikePower2_PieceTurn,I,a piece circles around Mike (code read 2026-12-22)
+00CC74,MikePower2_PieceBounce,I,a piece bounces away (code read 2026-12-22)
+00CCEC,MikePower2_PieceOnHit,I,goes on after a hit (code read 2026-12-22)
+00CD04,MikePower2PieceAngles,I,start angles (code read 2026-12-22)
 00CD0A,Player_CrowTenguGod,C,"main routine of form 2, Crow Tengu God (character $16) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+00CD4E,Tengu_Walk,I,"stands and walks, reads the buttons (code read 2026-12-22)"
+00CE86,Tengu_AnimAndDraw,I,common end of the states (code read 2026-12-22)
+00CEAE,Tengu_AttackA,I,"button A; power level 1, 2 or 3 changes the move (code read 2026-12-22)"
+00CEE4,TenguAttackA_Anims,I,sub-actions by stage and side (code read 2026-12-22)
+00CEF0,Tengu_AttackB,I,button B (code read 2026-12-22)
+00CF1A,TenguAttackB_Anims,I,sub-actions by stage and side (code read 2026-12-22)
+00CF26,Tengu_AttackStart,I,picks the sub-action (code read 2026-12-22)
+00CF5E,Tengu_Attack,I,"attack under way, finishing stage on a hit, chain (code read 2026-12-22)"
+00CFCE,Tengu_Shot,I,power level 1 (code read 2026-12-22)
+00CFE8,Tengu_ShotFire,I,spawns TenguShot_Init on the marked frame (code read 2026-12-22)
+00D008,Tengu_ShotEnd,I,end of the animation (code read 2026-12-22)
+00D01A,Tengu_Jump,I,button C (code read 2026-12-22)
+00D036,Tengu_JumpCrouch,I,before the jump (code read 2026-12-22)
+00D078,Tengu_JumpRise,I,C held: jumps higher (code read 2026-12-22)
+00D094,Tengu_JumpAir,I,"in the air, A or B attacks (code read 2026-12-22)"
+00D0FA,Tengu_AirAttack,I,attack in the air; power level 1 spawns TenguShot_Init (code read 2026-12-22)
+00D122,Tengu_AirAttackEnd,I,then falls (code read 2026-12-22)
+00D17A,Tengu_Land,I,"landing, C jumps again (code read 2026-12-22)"
+00D1A6,Tengu_FinishB,I,finishing move of button B (code read 2026-12-22)
+00D1C4,Tengu_FinishBMove,I,moves by TenguFinishOffsets (code read 2026-12-22)
+00D210,TenguFinishOffsets,I,X offset per animation step (code read 2026-12-22)
+00D232,Tengu_Move09,I,B+C: sub-action 9 (code read 2026-12-22)
+00D248,Tengu_Move09End,I,end of the animation (code read 2026-12-22)
+00D25A,Tengu_Guard,I,A+B: sub-action $19 (code read 2026-12-22)
+00D26C,Tengu_GuardHold,I,while A+B are held (code read 2026-12-22)
+00D290,Tengu_Dead,I,no energy left (code read 2026-12-22)
+00D296,Tengu_DeathStart,I,"death animation, sound $18EF (code read 2026-12-22)"
+00D2CA,Tengu_DeathEnd,I,then Player_LoseLife (code read 2026-12-22)
+00D2EE,Tengu_Power2Attack,I,power level 2 (code read 2026-12-22)
+00D304,Tengu_Power2Start,I,end of the first animation (code read 2026-12-22)
+00D322,Tengu_Power2Fire,I,"97 frames, a TenguPower2_Init every 32 (code read 2026-12-22)"
+00D35A,Tengu_ChargeShot,I,charge released (code read 2026-12-22)
+00D36E,Tengu_ChargeShotFire,I,spawns TenguReturn_Init on the marked frame (code read 2026-12-22)
+00D394,Tengu_ChargeShotEnd,I,end of the animation (code read 2026-12-22)
+00D3A8,Tengu_ChargeShotWait,I,waits for the thrown object to come back (code read 2026-12-22)
+00D3C0,Tengu_ChargeShotCatch,I,catches it (code read 2026-12-22)
+00D3D2,Tengu_SuperAttack,I,power level 3: spawns SuperAttack_Init (code read 2026-12-22)
+00D3FE,Tengu_SuperAttackWait,I,waits for D (code read 2026-12-22)
+00D41E,Tengu_OnHit,I,hit routine of form 2 (code read 2026-12-22)
+00D4AE,Tengu_HitEnd,I,"end of the hit animation, or death (code read 2026-12-22)"
+00D4FA,Tengu_PushedBack,I,"slides back, guard kept (code read 2026-12-22)"
+00D53C,Tengu_HitAir,I,hit in the air (code read 2026-12-22)
+00D584,Tengu_HitAirFall,I,falls (code read 2026-12-22)
+00D5B4,Tengu_GetUp,I,"on the ground, a button gets up faster (code read 2026-12-22)"
+00D5E2,Tengu_SetDefaults,I,"power level taken over, boxes, code (code read 2026-12-22)"
+00D634,TenguShot_Init,I,"shot of power level 1, with two weaving shots (code read 2026-12-22)"
+00D6DA,TenguShot_Fly,I,until it leaves the screen (code read 2026-12-22)
+00D70E,TenguShot_OnHit,I,bursts (code read 2026-12-22)
+00D728,TenguShot_Burst,I,animation $45 (code read 2026-12-22)
+00D746,TenguPower2_Init,I,shot of power level 2 (code read 2026-12-22)
+00D7CE,TenguPower2_Fly,I,draws a trail of its last 4 positions (code read 2026-12-22)
+00D85A,TenguPower2TrailFrames,I,"which trail images are shown, by frame (code read 2026-12-22)"
+00D862,TenguReturn_Init,I,thrown object that comes back (code read 2026-12-22)
+00D8D6,TenguReturn_Out,I,flies out (code read 2026-12-22)
+00D8F4,TenguReturn_Back,I,"comes back, then tells the Tengu (code read 2026-12-22)"
+00D92C,TenguShot_OnHitGoOn,I,goes on after a hit (code read 2026-12-22)
+00D944,TenguWeave_Init,I,weaving shot (code read 2026-12-22)
+00D9B2,TenguWeave_Fly,I,until it leaves the screen (code read 2026-12-22)
+00D9F6,TenguAirCut_Init,I,"effect around him in the air, power level 2 (code read 2026-12-22)"
+00DA32,TenguAirCut_Follow,I,follows him until he lands (code read 2026-12-22)
 00DA7C,Player_Kirimaru,C,"main routine of form 3, Kirimaru (character $22) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+00DAB4,Kirimaru_Walk,I,"stands and walks, reads the buttons (code read 2026-12-22)"
+00DB78,Kirimaru_Stand,I,sub-action of the stand (code read 2026-12-22)
+00DC02,Kirimaru_AnimAndDraw,I,common end of the states (code read 2026-12-22)
+00DC2A,Kirimaru_AttackB,I,button B (code read 2026-12-22)
+00DC36,Kirimaru_AttackA,I,"button A; power level 1, 2 or 3 changes the move (code read 2026-12-22)"
+00DC66,KirimaruAttack_Anims,I,sub-actions by stage and side (code read 2026-12-22)
+00DCAA,Kirimaru_Attack,I,"attack under way, finishing stage on a hit, chain (code read 2026-12-22)"
+00DD26,Kirimaru_ChargeShot,I,charge released (code read 2026-12-22)
+00DD36,Kirimaru_ChargeShotFire,I,spawns KirimaruFox_Init on the marked frame (code read 2026-12-22)
+00DD5A,Kirimaru_ChargeShotEnd,I,end of the animation (code read 2026-12-22)
+00DD6C,Kirimaru_Power2Attack,I,power level 2 (code read 2026-12-22)
+00DD7C,Kirimaru_Power2Fire,I,spawns KirimaruPower2_Init on the marked frame (code read 2026-12-22)
+00DDA0,Kirimaru_Power2End,I,end of the animation (code read 2026-12-22)
+00DDB2,Kirimaru_Jump,I,button C (code read 2026-12-22)
+00DDE4,Kirimaru_JumpCrouch,I,before the jump (code read 2026-12-22)
+00DE26,Kirimaru_JumpRise,I,C held: jumps higher (code read 2026-12-22)
+00DE4E,Kirimaru_JumpAir,I,"in the air, A or B attacks (code read 2026-12-22)"
+00DE8A,Kirimaru_AirAttackA,I,"button A in the air, turns round at its end (code read 2026-12-22)"
+00DEA2,Kirimaru_AirMove,I,falls with the stick direction (code read 2026-12-22)
+00DEEC,Kirimaru_Land,I,"landing, C jumps again (code read 2026-12-22)"
+00DF1C,Kirimaru_Dead,I,no energy left (code read 2026-12-22)
+00DF22,Kirimaru_DeathStart,I,"death animation, sound $18EE (code read 2026-12-22)"
+00DF56,Kirimaru_DeathEnd,I,then Player_LoseLife (code read 2026-12-22)
+00DF76,Kirimaru_Dash,I,B+C (code read 2026-12-22)
+00DF8C,Kirimaru_DashStart,I,"speed 9, sounds $186D and $186E (code read 2026-12-22)"
+00DFD0,Kirimaru_DashRun,I,until the animation or the screen edge ends it (code read 2026-12-22)
+00E002,Kirimaru_Guard,I,A+B: sub-action $14 (code read 2026-12-22)
+00E01A,Kirimaru_GuardHold,I,while A+B are held (code read 2026-12-22)
+00E044,Kirimaru_Power1Attack,I,power level 1 (code read 2026-12-22)
+00E05A,Kirimaru_Power1Start,I,"end of the first animation, sound $49 (code read 2026-12-22)"
+00E070,Kirimaru_Power1Copies,I,draws two ghost images that close in on him (code read 2026-12-22)
+00E0E8,Kirimaru_Power1Wait,I,6 frames (code read 2026-12-22)
+00E102,Kirimaru_Power1Fire,I,spawns a KirimaruBlade_Init every 4 frames (code read 2026-12-22)
+00E12E,Kirimaru_SuperAttack,I,power level 3: spawns SuperAttack_Init (code read 2026-12-22)
+00E15A,Kirimaru_SuperAttackWait,I,waits for D (code read 2026-12-22)
+00E17A,Kirimaru_OnHit,I,hit routine of form 3 (code read 2026-12-22)
+00E230,Kirimaru_PushedBack,I,"slides back, guard kept (code read 2026-12-22)"
+00E272,Kirimaru_HitEnd,I,"end of the hit animation, or death (code read 2026-12-22)"
+00E290,Kirimaru_HitAir,I,hit in the air (code read 2026-12-22)
+00E2D8,Kirimaru_HitAirFall,I,falls (code read 2026-12-22)
+00E308,Kirimaru_GetUp,I,"on the ground, a button gets up faster (code read 2026-12-22)"
+00E336,Kirimaru_SetDefaults,I,"power level taken over, boxes, code (code read 2026-12-22)"
+00E372,KirimaruBlade_Init,I,shot of power level 1 (code read 2026-12-22)
+00E3DA,KirimaruBlade_Grow,I,grows while it flies (code read 2026-12-22)
+00E3EE,KirimaruBlade_Fly,I,until it leaves the screen (code read 2026-12-22)
+00E41E,KirimaruBlade_OnHit,I,gone after a hit (code read 2026-12-22)
+00E44A,KirimaruFox_Init,I,"the small fox (code $22) of the charge shot, lives 180 frames (code read 2026-12-22)"
+00E4A8,KirimaruFox_FindEnemy,I,picks the nearest enemy (code read 2026-12-22)
+00E4C4,KirimaruFox_Chase,I,"runs at it, jumps when it is in the air or near (code read 2026-12-22)"
+00E530,KirimaruFox_BeforeLeap,I,end of the animation (code read 2026-12-22)
+00E554,KirimaruFox_Leap,I,in the air (code read 2026-12-22)
+00E57C,KirimaruFox_Land,I,landing (code read 2026-12-22)
+00E5A8,KirimaruFox_Idle,I,no enemy: random idle animation (code read 2026-12-22)
+00E5E6,KirimaruFox_Vanish,I,time over (code read 2026-12-22)
+00E604,KirimaruFox_VanishEnd,I,animation $45 (code read 2026-12-22)
+00E622,KirimaruFox_OnHit,I,"has caught an enemy, sound $37 (code read 2026-12-22)"
+00E642,KirimaruFox_Bite,I,stays on it for one animation (code read 2026-12-22)
+00E672,KirimaruPower2_Init,I,power level 2: spawns 6 objects (code read 2026-12-22)
+00E6AA,KirimaruPower2List,I,"X offset, delay and sound of each (code read 2026-12-22)"
+00E6CE,KirimaruPower2_PieceInit,I,one of them (code read 2026-12-22)
+00E706,KirimaruPower2_PieceWait,I,its delay (code read 2026-12-22)
+00E71C,KirimaruPower2_PieceRun,I,plays its animation once (code read 2026-12-22)
+00E754,KirimaruPower2_PieceOnHit,I,goes on after a hit (code read 2026-12-22)
+00E76A,AreaEventTable,I,the 44 area events started by script command 3 (entry 18 is empty) (code read 2026-12-22)
+00E81A,Event37_Static46,I,"still object on layer 0 (code of the block, animation $46) (code read 2026-12-22)"
+00E836,Event28_Anim53,I,animation $53 until SCENE_STEP 13 (code read 2026-12-22)
+00E83E,Event27_Anim54,I,animation $54 until SCENE_STEP 13 (code read 2026-12-22)
+00E860,Event27_Run,I,draws on layer 0 (code read 2026-12-22)
+00E880,Ride_Leaves,I,horse ride: starts two petals or leaves every 12 to 19 frames (code read 2026-12-22)
+00E8BE,Ride_LeafInit,I,one of them at a random place (code read 2026-12-22)
+00E95E,Ride_LeafFall,I,falls and flies left (code read 2026-12-22)
+00E980,Ride_LeafGround,I,"on the ground, leaves on the left (code read 2026-12-22)"
+00E9D6,RideLeafAnimsA,I,sub-actions (code read 2026-12-22)
+00E9DE,RideLeafAnimsB,I,sub-actions (code read 2026-12-22)
+00E9E6,Event08_AreaExit,I,end of an area: walks the players off (code read 2026-12-22)
+00E9F2,Event08_WaitPlayers,I,until both have reached X $50 (code read 2026-12-22)
+00EA20,Event08_WaitWave,I,until the last wave is over (code read 2026-12-22)
+00EA34,Event08_WaitStep,I,until the scene moves on (code read 2026-12-22)
+00EA42,Event08_End,I,gives the control back (code read 2026-12-22)
+00EA54,Event14_SecondObject,I,"object that crosses the screen (code 0, animation $0C) (code read 2026-12-22)"
+00EA8E,Event14_CrossObject,I,"object that crosses the screen, starts when its wave comes (code read 2026-12-22)"
+00EAFE,Event14_CrossMove,I,1.75 pixels per frame (code read 2026-12-22)
+00EB28,Event14_ThirdObject,I,second object of the event (code $0B or animation 3) (code read 2026-12-22)
+00EB82,Warp11_WaitScene,I,warp of event 11: waits for the other world (code read 2026-12-22)
+00EBD2,Warp11_Scroll,I,its layers scroll until the return (code read 2026-12-22)
+00EC26,Event19_Warp,I,area 4: warp to the other world and back (code read 2026-12-22)
+00EC30,Event16_Warp,I,area 2: warp to the other world and back (code read 2026-12-22)
+00EC3A,Event11_Warp,I,"area 3: warp to the other world and back, with a scrolling layer (code read 2026-12-22)"
+00EC54,Event07_Warp,I,area 1: first warp to the other world and back (code read 2026-12-22)
+00EC5E,Event09_Warp,I,area 1: second warp (code read 2026-12-22)
+00EC66,Warp_WaitWave,I,"warp: starts when its wave comes, scroll locked (code read 2026-12-22)"
+00EC8C,Warp_Hold,I,"players stopped, 60 frames (code read 2026-12-22)"
+00ECAE,Warp_ToForm0,I,players back to form 0 (code read 2026-12-22)
+00ECE6,Warp_FadeWhite,I,"column of light, fade to white (code read 2026-12-22)"
+00ED2C,Warp_LoadWorld,I,loads the palettes and two layers of the other world (code read 2026-12-22)
+00ED8A,Warp_Appear,I,players appear (code read 2026-12-22)
+00EDAE,Warp_LightOut,I,"the light goes down, enemy script goes on (code read 2026-12-22)"
+00EDE2,Warp_WaitLight,I,then the players drop from height $C8 (code read 2026-12-22)
+00EE52,Warp_Release,I,control back after 60 frames (code read 2026-12-22)
+00EE72,Warp_ReleaseWait,I,then the scroll lock is dropped (code read 2026-12-22)
+00EE8A,Warp_Fight,I,until the enemies of the other world are beaten and the script says return (code read 2026-12-22)
+00EEB0,Warp_BackHold,I,"players stopped, 60 frames (code read 2026-12-22)"
+00EED2,Warp_BackToForm0,I,players back to form 0 (code read 2026-12-22)
+00EF04,Warp_BackFadeWhite,I,"column of light, fade to white (code read 2026-12-22)"
+00EF50,Warp_BackWait,I,60 frames (code read 2026-12-22)
+00EF76,Warp_BackLoadCity,I,loads the palettes and layers of the city (code read 2026-12-22)
+00F016,Warp_BackWaitLight,I,until the light is there (code read 2026-12-22)
+00F028,Warp_BackAppear,I,players appear (code read 2026-12-22)
+00F054,Warp_End,I,control back (code read 2026-12-22)
+00F074,WarpData_07,I,"palettes, positions and pictures of both worlds (code read 2026-12-22)"
+00F08C,WarpData_09,I,same for event 9 (code read 2026-12-22)
+00F0A4,WarpData_16,I,same for event 16 (code read 2026-12-22)
+00F0BC,WarpData_11,I,same for event 11 (code read 2026-12-22)
+00F0D4,WarpData_19,I,same for event 19 (code read 2026-12-22)
+00F0EC,Ride_ScrollWait,I,horse ride of areas 2 and 3: waits for the ride to start (code read 2026-12-22)
+00F128,Ride_ScrollRun,I,"background at 8 pixels per frame, leaves (code read 2026-12-22)"
+00F14E,Ride20_ScrollWait,I,horse ride of area 4 (code read 2026-12-22)
+00F18A,Ride20_ScrollRun,I,"same, with the drummers (code read 2026-12-22)"
+00F1D6,Ride20_DrummerInit,I,drummers and lightning behind the ride of area 4 (code read 2026-12-22)
+00F21E,Ride20_DrummerRun,I,shown for a random time; random flashes of the screen (code read 2026-12-22)
+00F2A0,Event20_Ride,I,area 4: warp to the horse ride (code read 2026-12-22)
+00F2BA,Event17_Ride,I,area 2: warp to the horse ride (code read 2026-12-22)
+00F2D4,Event12_Ride,I,area 3: warp to the horse ride (code read 2026-12-22)
+00F2EC,Ride_WaitWave,I,"starts when its wave comes, scroll locked (code read 2026-12-22)"
+00F312,Ride_Hold,I,"players stopped, 60 frames (code read 2026-12-22)"
+00F334,Ride_ToForm0,I,players back to form 0 (code read 2026-12-22)
+00F36C,Ride_FadeWhite,I,"column of light, fade to white (code read 2026-12-22)"
+00F3B2,Ride_LoadWorld,I,loads the palettes and layers of the ride (code read 2026-12-22)
+00F410,Ride_Appear,I,players appear (code read 2026-12-22)
+00F434,Ride_Start,I,player mode 1: players on horseback (code read 2026-12-22)
+00F470,Ride_Release,I,control after 60 frames (code read 2026-12-22)
+00F490,Ride_ReleaseWait,I,then the scroll lock is dropped (code read 2026-12-22)
+00F4A2,Ride_Fight,I,until the enemies are beaten and the script says return (code read 2026-12-22)
+00F4D2,Ride_BackWait,I,short wait (code read 2026-12-22)
+00F4E8,Ride_BackLight,I,column of light (code read 2026-12-22)
+00F50A,Ride_BackFadeWhite,I,"fade to white, player mode 0 (code read 2026-12-22)"
+00F55C,Ride_BackHold,I,players rise (code read 2026-12-22)
+00F588,Ride_BackLoadCity,I,loads the palettes and layers of the city (code read 2026-12-22)
+00F628,Ride_BackWaitLight,I,until the light is there (code read 2026-12-22)
+00F63A,Ride_BackAppear,I,players appear (code read 2026-12-22)
+00F666,Ride_End,I,control back (code read 2026-12-22)
+00F686,RideData_17,I,"palettes, positions and pictures of both worlds (code read 2026-12-22)"
+00F69E,RideData_12,I,same for event 12 (code read 2026-12-22)
+00F6B6,RideData_20,I,same for event 20 (code read 2026-12-22)
+00F6CE,WarpLight_InitIn,I,"the column of light, from below (code read 2026-12-22)"
+00F700,WarpLight_Grow,I,"grows, then sounds $1840 and $1841 (code read 2026-12-22)"
+00F732,WarpLight_Hold,I,until the warp goes on (code read 2026-12-22)
+00F768,WarpLight_InitOut,I,the same column from above (code read 2026-12-22)
+00F7A4,Event40_Anim42,I,"column of red light (seen in MAME), animation $42, passes by (code read 2026-12-22)"
+00F7AC,Event39_Anim41,I,"animation $41, passes by (code read 2026-12-22)"
+00F7DC,Event39_Run,I,until it leaves the screen (code read 2026-12-22)
+00F7E8,Event38_FlyAway,I,"dragon head (seen in MAME), animation 7, flies up and to the right, sound $1AA6 (code read 2026-12-22)"
+00F824,Event38_Move,I,speeds up until X $190 (code read 2026-12-22)
+00F872,Event36_Anim4A,I,animated object on layer 0 (code read 2026-12-22)
+00F88E,Event41_Anim55,I,animated object on layer 0 (code read 2026-12-22)
+00F8AA,Event42_Anim56,I,animated object on layer 0 (code read 2026-12-22)
+00F8C6,Event43_Anim57,I,"animated object on layer 0, half drawn (code read 2026-12-22)"
+00F8E4,Event31_Falling,I,"animation $2F, falls across the screen (code read 2026-12-22)"
+00F920,Event31_Move,I,at Y $70: sound $E3 and the layers shake (code read 2026-12-22)
+00F98E,Event32_Falling,I,"animation $3D, sound $79, falls from either side (code read 2026-12-22)"
+00F9F2,Event32_Move,I,at Y $170: sound $E3 and the layers shake (code read 2026-12-22)
+00FA42,Event33_Flying,I,"animation $37, flies on a curve for 480 frames (code read 2026-12-22)"
+00FAA8,Event33_Move,I,same (code read 2026-12-22)
+00FADC,Event34_FlyIn,I,"animation $37, flies in, hovers, then falls (code read 2026-12-22)"
+00FB24,Event34_Enter,I,until the middle of the screen (code read 2026-12-22)
+00FB48,Event34_Hover,I,60 frames (code read 2026-12-22)
+00FB64,Event_Hover,I,"up and down movement, sine of +$84 (code read 2026-12-22)"
+00FB76,Event35_Flying,I,"animation $37, slows down, then falls (code read 2026-12-22)"
+00FBC2,Event35_SlowDown,I,until it stops rising (code read 2026-12-22)
+00FBF6,Event_FallStart,I,turns and falls (code read 2026-12-22)
+00FC18,Event_FallTurn,I,"sub-actions of EventFallAnims, shrinks (code read 2026-12-22)"
+00FC42,Event_Fall,I,until Y $160 (code read 2026-12-22)
+00FC68,EventFallAnims,I,sub-actions by time left (code read 2026-12-22)
+00FC70,Event29_Launch,I,"small object from the right, animation 9 (code read 2026-12-22)"
+00FCA6,Event29_Enter,I,to X $E7 (code read 2026-12-22)
+00FCCA,Event29_Wait,I,"30 frames, sound $E3 and the layers shake (code read 2026-12-22)"
+00FD00,Event29_Fall,I,drops behind the scenery (code read 2026-12-22)
+00FD38,Event30_Rise,I,"small object from below, sound $E3 and the layers shake (code read 2026-12-22)"
+00FD90,Event30_Move,I,up to Y $37 (code read 2026-12-22)
+00FDBC,Event30_Wait,I,"60 frames, sound $1AA6 (code read 2026-12-22)"
+00FDE6,Event30_Leave,I,leaves at the top (code read 2026-12-22)
+00FE1E,Event00_Static01,I,"still object on layer 0, animation 1 (code read 2026-12-22)"
+00FE40,Event01_Static05,I,"still object on layer 0, animation 5 (code read 2026-12-22)"
+00FE62,Event02_Static02,I,"object on layer 1, animation 2 (code read 2026-12-22)"
+00FE86,Event03_Drift,I,"animation 0, small, drifts right (code read 2026-12-22)"
+00FEB6,Event03_Run,I,moves with the vertical camera (code read 2026-12-22)
+00FEE2,Event04_Rise,I,"animation 6, waits for the end of the camera move (code read 2026-12-22)"
+00FF0E,Event04_Wait,I,then sound $E3 and the layers shake (code read 2026-12-22)
+00FF40,Event04_Move,I,rises to Y $41 (code read 2026-12-22)
+00FF52,Event04_Run,I,follows the scroll (code read 2026-12-22)
+00FF76,Event05_Break,I,"area 1: animated scenery object, scroll locked (code read 2026-12-22)"
+00FFAE,Event05_Debris,I,"on its third frame: 8 pieces, sounds, shake (code read 2026-12-22)"
+010048,Event05_Play,I,to the end of its animation (code read 2026-12-22)
+01005E,Event05_Sink,I,"sinks, then drops the scroll lock (code read 2026-12-22)"
+0100CE,Debris_Init,I,one piece at a random place (code read 2026-12-22)
+010146,Debris_Fly,I,falls (code read 2026-12-22)
+010172,DebrisSpeeds,I,8 X speeds (code read 2026-12-22)
+010192,Event05_FlyerInit,I,object that comes out (animation $0A) (code read 2026-12-22)
+0101D2,Event05_FlyerRise,I,58 frames (code read 2026-12-22)
+0101E8,Event05_FlyerTurn,I,animation 9 (code read 2026-12-22)
+010200,Event05_FlyerLeave,I,"animation 7, sound $1AA6 (code read 2026-12-22)"
+01023C,Event05_FlyerEnd,I,starts the camera move and Event04_Rise (code read 2026-12-22)
+0102AA,Event06_KojiroStage,I,"area 1: a flying object passes, then the boss stage is loaded (code read 2026-12-22)"
+0102E4,Event06_Wait,I,"30 frames, sound $1AA6 (code read 2026-12-22)"
+010308,Event06_Pass,I,18 frames (code read 2026-12-22)
+010320,Event06_FadeOut,I,"fades out, loads the layers of the boss stage (code read 2026-12-22)"
+01038A,Event06_FadeInStart,I,players placed on the dragon back (seen in MAME) (code read 2026-12-22)
+010412,Event06_FadeIn,I,fades in (code read 2026-12-22)
+010438,Event06_CameraDown,I,"camera comes down, then Kojiro_SetDefaults (code read 2026-12-22)"
+010458,Event06_HoldPlayers,I,keeps the players on it (code read 2026-12-22)
+01047C,Event06_Fly,I,"small objects pass by, the stage sways during the fight (code read 2026-12-22)"
+010506,StageSwayTable,I,"vertical sway of the camera, 64 steps (code read 2026-12-22)"
+010586,Event06_DriftList,I,"4 pairs: picture, X, Y, speed (code read 2026-12-22)"
+0105C6,Event06_BackInit,I,still object behind the boss stage (code read 2026-12-22)
+010600,Event06_BackRun,I,draws it (code read 2026-12-22)
+010604,Event06_DriftInit,I,one passing object (code read 2026-12-22)
+010644,Event06_DriftMove,I,"to the left, fast or slow (code read 2026-12-22)"
+010670,Event10_Anim18,I,"object on layer 0, animation $18 (code read 2026-12-22)"
+01069C,Event13_LayerScroll,I,layer 1 scrolls by itself at 4 pixels per frame (code read 2026-12-22)
+0106BE,Event15_SoundLoop,I,sound $FB again and again (code read 2026-12-22)
+0106C4,Event15_Run,I,"every 50 frames up to script block $64, then sound $146C (code read 2026-12-22)"
+0106FA,Event21_Opening,I,"area 1: the opening, both players come out (code read 2026-12-22)"
+010794,Event21_FadeIn,I,"scroll slows down, fades in (code read 2026-12-22)"
+0107E8,Event21_Text,I,text and one star per player (code read 2026-12-22)
+010846,Event21_WaitStars,I,then the players get the control (code read 2026-12-22)
+0108A6,Event21_WaitWave,I,until the first wave is over (code read 2026-12-22)
+0108C0,Event21_WaitStep,I,until the scene moves on (code read 2026-12-22)
+0108CE,Event21_End,I,done (code read 2026-12-22)
+0108F2,OpeningStars_Init,I,three objects circling down on a player (code read 2026-12-22)
+010920,OpeningStars_Turn,I,radius and height go down (code read 2026-12-22)
+0109E4,OpeningStarAnims,I,"sub-action and palette, by player (code read 2026-12-22)"
+010A00,Event22_KitsuneStage,I,area 2 boss stage (code read 2026-12-22)
+010A16,Event22_FadeOut,I,"fades out, loads the layers (code read 2026-12-22)"
+010AA2,Event22_FadeIn,I,fades in (code read 2026-12-22)
+010AC0,Event22_StartBoss,I,Kitsune_Start (code read 2026-12-22)
+010AD2,Event23_YoshitsuneStage,I,area 3 boss stage (code read 2026-12-22)
+010AE8,Event23_FadeOut,I,"fades out, loads the layers (code read 2026-12-22)"
+010BDE,Event23_FadeIn,I,fades in (code read 2026-12-22)
+010C06,Event23_StartBoss,I,Yoshitsune_Start (code read 2026-12-22)
+010C18,Event24_Area4Boss,I,starts Area4Boss_Start (code read 2026-12-22)
+010C32,Event25_PaletteCycle,I,colour cycling (code read 2026-12-22)
+010C52,Event26_Anim40,I,"animation $40 with its own colour cycling, blinks (code read 2026-12-22)"
+010C8A,Event26_Run,I,until it leaves the screen (code read 2026-12-22)
+010CCC,Event26_PaletteCycle,I,colour cycling of event 26 (code read 2026-12-22)
+010CEC,Event_DrawOnLayer0,I,places the object on layer 0; once in view goes to its next routine +$C (code read 2026-12-22)
 010CF4,Event_UnusedPlaceOnLayer1,I,two instructions: places the object on background layer 1 and goes on to loc_010DC0; nothing reaches it (ROM searched)
+010CFC,Event_AnimOnLayer0,I,animated object on layer 0 (code read 2026-12-22)
+010D0C,Event_AnimOnLayer0Run,I,"same, once per frame (code read 2026-12-22)"
+010D24,Event_StaticOnLayer0,I,still object on layer 0 (code read 2026-12-22)
+010D3C,Event_StaticOnLayer0Run,I,"same, once per frame (code read 2026-12-22)"
+010D58,Event_AnimOnLayer1Run,I,animated object on layer 1 (code read 2026-12-22)
+010D70,Event_StaticOnLayer1,I,still object on layer 1 (code read 2026-12-22)
+010D8C,Event_StaticOnLayer1Run,I,"same, once per frame (code read 2026-12-22)"
 010D98,Obj_KillIfOffscreen,C,"screen X +$14 outside -$80..$1C0 or Y +$16 outside -$80..$140: Task_Kill, d0 = -1"
+010DC0,Event_WaitInView,I,when the object comes into view: goes to +$C (code read 2026-12-22)
+010DE4,Palette_YoshitsuneStage,I,area 3 boss stage (code read 2026-12-22)
+010F46,Palette_KitsuneStage,I,area 2 boss stage (code read 2026-12-22)
+011068,Palette_Opening,I,area 1 opening (code read 2026-12-22)
+01112A,Palette_OpeningEnd,I,area 1 after the opening (code read 2026-12-22)
+01116C,Palette_KojiroStage,I,area 1 boss stage (code read 2026-12-22)
+0111CE,Palette_WarpArea1,I,other world of area 1 (code read 2026-12-22)
+0112B0,Palette_Warp16,I,other world of event 16 (code read 2026-12-22)
+011330,Palette_Ride17,I,horse ride of area 2 (code read 2026-12-22)
+011372,Palette_Warp11,I,other world of event 11 (code read 2026-12-22)
+011434,Palette_Ride12,I,horse ride of area 3 (code read 2026-12-22)
+0114F6,Palette_WarpArea4,I,other world and horse ride of area 4 (code read 2026-12-22)
+0115F8,Palette_Back07,I,city after event 7 (code read 2026-12-22)
+01167A,Palette_Back09,I,city after event 9 (code read 2026-12-22)
+0116DC,Palette_Back11,I,city after event 11 (code read 2026-12-22)
+01173E,Palette_Back16,I,city after event 16 (code read 2026-12-22)
+0117A0,Palette_Back17,I,city after event 17 (code read 2026-12-22)
+0117E2,Palette_Back12,I,city after event 12 (code read 2026-12-22)
+011844,Palette_Back19,I,city after event 19 (code read 2026-12-22)
+0118C6,Palette_Back20,I,city after event 20 (code read 2026-12-22)
+011908,Palette_Common,I,"palettes from $10 on, loaded with every stage (code read 2026-12-22)"
+01194A,Credits_Print,I,MVS only: prints the credit counters of the coin slots (one more when the country is the USA) (code read 2026-12-22)
+01198E,Credits_PrintOne,I,"one counter: CREDIT or CREDITS tiles, then two digits (code read 2026-12-22)"
+0119E0,CreditTiles_One,I,fix tiles for a count below 2 (code read 2026-12-22)
+0119EC,CreditTiles_Several,I,fix tiles for a count of 2 or more (code read 2026-12-22)
 0119F8,Ambience_SoundLoop,C,"EnemySpawnTable entries 0 and 1: no sprite; while ram_100B3E is set, queues sound $1ABE every $37 frames ($2E with PAL_TIMING), then dies when the flag clears (forced spawn seen running in MAME, 2026-12-21) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 011A34,Ambience_SoundTick,I,Ambience_SoundLoop: the sound timer
 011A62,Villager_RedWoman,C,"EnemySpawnTable entry 2, code $00: woman in red standing (sub-action $4B + 2 x variant, palette from dat_011E1A), then walks left off screen; sounds $1ADE / $1845 (forced spawn in area 1, MAME snapshot, 2026-12-21)"

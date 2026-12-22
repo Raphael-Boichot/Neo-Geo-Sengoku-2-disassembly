@@ -15,7 +15,7 @@ loc_011A06:
 	beq.b	loc_011A16	| 011A12
 	rts	| 011A14
 loc_011A16:
-	jsr	(sub_00539C).w	| 011A16
+	jsr	(EnemyScript_RunBlock).w	| 011A16
 	bne.b	loc_011A1E	| 011A1A
 	rts	| 011A1C
 loc_011A1E:
@@ -1500,7 +1500,7 @@ Monk_CloakedWaitAnim30:
 Monk_CloakedSpawn:
 	move.l	0x60(a6),d0	| 012F14
 	add.l	d0,0x54(a6)	| 012F18
-	jsr	(sub_004E2A).w	| 012F1C
+	jsr	(Obj_ClampYToCameraMin).w	| 012F1C
 	bclr.b	#0x3,0x79(a6)	| 012F20
 	beq.b	Monk_CloakedFallAnim05	| 012F26
 	move.w	#0x3500,d0	| 012F28
@@ -1932,7 +1932,7 @@ Monk_OnHitSpawnAnim28:
 	subq.w	#0x1,0xB0(a6)	| 0134E8
 	bne.b	loc_0134B2	| 0134EC
 	move.w	#0x3100,d0	| 0134EE
-	lea.l	(loc_004EDA).l,a0	| 0134F2
+	lea.l	(Effect_RiseFade11).l,a0	| 0134F2
 	jsr	(Task_Spawn).w	| 0134F8
 	move.l	a6,0x94(a1)	| 0134FC
 	move.w	#0x3000,d0	| 013500
@@ -4143,7 +4143,7 @@ BigFish_Move8LeapMoveAim:
 	jsr	(Obj_FaceTarget).w	| 0156BE
 	move.w	#0xA0,d5	| 0156C2
 	move.w	#0xC8,d6	| 0156C6
-	jsr	(sub_0051D8).w	| 0156CA
+	jsr	(Obj_AimAtScreenPoint).w	| 0156CA
 	move.l	#0x28000,0x80(a6)	| 0156CE
 	move.w	0xAC(a6),0x84(a6)	| 0156D6
 	jsr	(Obj_SpeedVector).w	| 0156DC
@@ -4705,7 +4705,7 @@ sub_015EC0:
 	add.w	d0,d0	| 015ECA
 	add.w	d0,d0	| 015ECC
 	movea.l	(a0,d0.w),a0	| 015ECE
-	jsr	(sub_0025C6).w	| 015ED2
+	jsr	(Palette_CopyRaw).w	| 015ED2
 	rts	| 015ED6
 loc_015ED8:
 	ori.b	#0x80,0xB7(a6)	| 015ED8
@@ -4772,7 +4772,7 @@ loc_015FC0:
 	ori.b	#0x40,0xB7(a0)	| 015FD2
 	jmp	(Task_Kill).w	| 015FD8
 sub_015FDC:
-	lea.l	(loc_004EEE).l,a0	| 015FDC
+	lea.l	(Effect_RiseFade).l,a0	| 015FDC
 	move.w	#0x3040,d0	| 015FE2
 	jsr	(Task_Spawn).l	| 015FE6
 	lea.l	(dat_017600,pc),a0	| 015FEC
@@ -7033,11 +7033,10 @@ PuppetWarrior_DieWait:
 	add.l	d0,0x50(a6)	| 017FF4
 	subq.w	#0x1,0xB0(a6)	| 017FF8
 	bpl.w	PuppetWarrior_FrameNoCollide	| 017FFC
-loc_018000:
 	clr.b	0x79(a6)	| 018000
 	move.w	#0x1E,0x74(a6)	| 018004
 	move.w	#0x3100,d0	| 01800A
-	lea.l	(loc_004EDA).l,a0	| 01800E
+	lea.l	(Effect_RiseFade11).l,a0	| 01800E
 	jsr	(Task_Spawn).w	| 018014
 	move.l	a6,0x94(a1)	| 018018
 	move.l	#PuppetWarrior_DieFade,(a6)	| 01801C
@@ -7091,10 +7090,10 @@ loc_0180A2:
 	move.l	#PuppetWarrior_PickByPlayer,(a6)	| 0180AE
 | PuppetWarrior_PickByPlayer [C] reads the target player's form and action (Obj_TargetFormInfo) to pick its move (ran in MAME: forced spawns 2026-12-22)
 PuppetWarrior_PickByPlayer:
-	jsr	(sub_004D70).w	| 0180B4
+	jsr	(Obj_FaceAttacker).w	| 0180B4
 	tst.b	0x79(a6)	| 0180B8
 	bpl.w	PuppetWarrior_FrameEnd	| 0180BC
-	jsr	(sub_004C16).w	| 0180C0
+	jsr	(Obj_AimAtAttacker).w	| 0180C0
 	cmpi.w	#0x50,0xAE(a6)	| 0180C4
 	bhi.b	PuppetWarrior_BackToThink	| 0180CA
 	jsr	(Obj_TargetFormInfo).w	| 0180CC
@@ -7505,12 +7504,12 @@ GoldenDemon_SetDefaults:
 	move.b	#0x1,0x22(a6)	| 018680
 	move.b	#0xD,0xFA(a6)	| 018686
 	move.b	#0xFF,0xBE(a6)	| 01868C
-	jsr	(sub_002DC4).w	| 018692
+	jsr	(Obj_ShowColumns).w	| 018692
 	move.l	#loc_01869C,(a6)	| 018696
 loc_01869C:
 	moveq	#0x1,d0	| 01869C
 	moveq	#0xA,d1	| 01869E
-	jsr	(sub_002DEE).w	| 0186A0
+	jsr	(Obj_WipeOut).w	| 0186A0
 	tst.w	d0	| 0186A4
 	bpl.b	GoldenDemon_FadeFrame	| 0186A6
 	move.l	#Obj_Draw,0x38(a6)	| 0186A8
@@ -7818,7 +7817,7 @@ loc_018B24:
 	moveq	#0x27,d0	| 018B34
 	moveq	#0x4,d1	| 018B36
 	move.w	#0x320,d3	| 018B38
-	jsr	(sub_002056).w	| 018B3C
+	jsr	(Fix_FillRect).w	| 018B3C
 	move.w	#0x6,0x72(a6)	| 018B40
 	move.w	#0x3F,0x74(a6)	| 018B46
 	move.w	#0x18BC,d0	| 018B4C
@@ -8152,7 +8151,7 @@ GoldenDemonSummon_Start:
 	move.l	#loc_018FFC,(a6)	| 018FF6
 loc_018FFC:
 	lea.l	(dat_0190D2,pc),a0	| 018FFC
-	jsr	(sub_0025C6).w	| 019000
+	jsr	(Palette_CopyRaw).w	| 019000
 	lea.l	(GoldenDemonSummon_Table,pc),a4	| 019004
 	move.w	0xB8(a6),d0	| 019008
 	move.w	(a4,d0.w),0x74(a6)	| 01900C
@@ -11261,7 +11260,7 @@ Kojiro_SetDefaultsWave:
 	clr.w	0xBC(a6)	| 01BD74
 	clr.w	0xBE(a6)	| 01BD78
 	lea.l	(dat_01CF50,pc),a0	| 01BD7C
-	jsr	(sub_0025C6).w	| 01BD80
+	jsr	(Palette_CopyRaw).w	| 01BD80
 	move.l	#Kojiro_WaitWave,(a6)	| 01BD84
 | Kojiro_WaitWave [C] Kojiro (wave): waits until its wave is current, takes a scroll lock, then Kojiro_Think. Forced in MAME 2026-12-19 from a saved state: area 2 enemy script started at its Kojiro record ($044CC3) with SCROLL_WAVE = 4
 Kojiro_WaitWave:
@@ -11332,7 +11331,7 @@ loc_01BE72:
 	moveq	#0x27,d0	| 01BE90
 	moveq	#0x5,d1	| 01BE92
 	move.w	#0x320,d3	| 01BE94
-	jsr	(sub_002056).w	| 01BE98
+	jsr	(Fix_FillRect).w	| 01BE98
 	jmp	(Kojiro_FrameNoCollide,pc)	| 01BE9C
 | Kojiro_Think [C] Kojiro: waits 60-123 frames (random); then a move from Kojiro_MoveTable chosen by player 1's form (Obj_TargetFormInfo), or at random 0-7 when player 1 is far (over $96). Executed in coverage/bot_area1_s3 (MAME trace)
 Kojiro_Think:
@@ -11771,7 +11770,7 @@ loc_01C486:
 	jsr	(Task_Spawn).w	| 01C49C
 	move.l	a6,0x94(a1)	| 01C4A0
 	move.w	#0x3C,0xB0(a6)	| 01C4A4
-	jsr	(sub_002E74).w	| 01C4AA
+	jsr	(Obj_HideColumns).w	| 01C4AA
 	move.l	#loc_01C4B4,(a6)	| 01C4AE
 loc_01C4B4:
 	subq.w	#0x1,0xB0(a6)	| 01C4B4
@@ -11785,7 +11784,7 @@ loc_01C4B4:
 loc_01C4DA:
 	moveq	#0x1,d0	| 01C4DA
 	moveq	#0xA,d1	| 01C4DC
-	jsr	(sub_002E9E).w	| 01C4DE
+	jsr	(Obj_WipeIn).w	| 01C4DE
 	tst.w	d0	| 01C4E2
 	bpl.b	loc_01C4F2	| 01C4E4
 	clr.b	0xB9(a6)	| 01C4E6
@@ -12747,7 +12746,7 @@ GreyLionDog_OnHitMoveAnim02_1:
 	subi.l	#0x8000,0x64(a6)	| 01D430
 	add.l	d0,0x24(a6)	| 01D438
 	bne.w	GreyLionDog_FrameEnd	| 01D43C
-	jsr	(sub_00251E).w	| 01D440
+	jsr	(Sound_PlayScriptPanned).w	| 01D440
 	move.w	#0x2,0x74(a6)	| 01D444
 	bra.w	GreyLionDog_OnHitWaitAnim0F_1	| 01D44A
 | GreyLionDog_OnHitWaitAnim0F_1 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
@@ -12895,7 +12894,7 @@ GreyLionDog_OnHitMoveAnim02_2:
 	subi.l	#0x8000,0x64(a6)	| 01D678
 	add.l	d0,0x24(a6)	| 01D680
 	bne.w	GreyLionDog_FrameEnd	| 01D684
-	jsr	(sub_00251E).w	| 01D688
+	jsr	(Sound_PlayScriptPanned).w	| 01D688
 	move.w	#0x2,0x74(a6)	| 01D68C
 	bra.w	GreyLionDog_OnHitWaitAnim0F_2	| 01D692
 | GreyLionDog_OnHitWaitAnim0F_2 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
@@ -13109,7 +13108,7 @@ loc_01D98A:
 	subi.l	#0x8000,0x64(a6)	| 01D9A6
 	add.l	d0,0x24(a6)	| 01D9AE
 	bne.w	GreyLionDog_FrameEnd	| 01D9B2
-	jsr	(sub_00251E).w	| 01D9B6
+	jsr	(Sound_PlayScriptPanned).w	| 01D9B6
 	move.w	#0x2,0x74(a6)	| 01D9BA
 	jsr	(Obj_AimAtP1).w	| 01D9C0
 	cmpi.w	#0x3C,0xAE(a6)	| 01D9C4
@@ -13140,7 +13139,7 @@ loc_01DA20:
 	subi.l	#0x8000,0x64(a6)	| 01DA24
 	add.l	d0,0x24(a6)	| 01DA2C
 	bne.w	GreyLionDog_FrameEnd	| 01DA30
-	jsr	(sub_00251E).w	| 01DA34
+	jsr	(Sound_PlayScriptPanned).w	| 01DA34
 	move.w	#0x2,0x74(a6)	| 01DA38
 	move.b	#0x0,0xF9(a6)	| 01DA3E
 	move.l	0xC(a6),(a6)	| 01DA44
@@ -13264,7 +13263,7 @@ GreyLionDog_LeapToCentreAimAnim02:
 	subi.l	#0x8000,0x64(a6)	| 01DC0C
 	add.l	d0,0x24(a6)	| 01DC14
 	bne.w	GreyLionDog_FrameEnd	| 01DC18
-	jsr	(sub_00251E).w	| 01DC1C
+	jsr	(Sound_PlayScriptPanned).w	| 01DC1C
 	move.w	#0x2,0x74(a6)	| 01DC20
 	jsr	(Obj_AimAtP1).w	| 01DC26
 	cmpi.w	#0x64,0xAE(a6)	| 01DC2A
@@ -14371,7 +14370,7 @@ loc_01ECE2:
 	subi.l	#0x10000,0x64(a6)	| 01ECFA
 	add.l	d0,0x24(a6)	| 01ED02
 	bne.w	Dragon_FrameAndCollide	| 01ED06
-	jsr	(sub_00251E).w	| 01ED0A
+	jsr	(Sound_PlayScriptPanned).w	| 01ED0A
 	move.w	#0x6,0x74(a6)	| 01ED0E
 	andi.b	#0x7F,0x79(a6)	| 01ED14
 	move.l	#loc_01ED20,(a6)	| 01ED1A
@@ -14397,7 +14396,7 @@ loc_01ED64:
 	subi.l	#0x10000,0x64(a6)	| 01ED68
 	add.l	d0,0x24(a6)	| 01ED70
 	bne.w	Dragon_FrameAndCollide	| 01ED74
-	jsr	(sub_00251E).w	| 01ED78
+	jsr	(Sound_PlayScriptPanned).w	| 01ED78
 	move.w	#0x6,0x74(a6)	| 01ED7C
 	andi.b	#0x7F,0x79(a6)	| 01ED82
 	move.l	#loc_01ED8E,(a6)	| 01ED88
@@ -14959,7 +14958,7 @@ ArmourWarrior_OnHitWaitAnim1F:
 ArmourWarrior_OnHitSpawn:
 	clr.b	0x79(a6)	| 01F5F0
 	move.w	#0x3100,d0	| 01F5F4
-	lea.l	(loc_004EDA).l,a0	| 01F5F8
+	lea.l	(Effect_RiseFade11).l,a0	| 01F5F8
 	jsr	(Task_Spawn).w	| 01F5FE
 	move.l	a6,0x94(a1)	| 01F602
 	move.l	#loc_01F60C,(a6)	| 01F606
@@ -15013,10 +15012,10 @@ ArmourWarrior_OnHitSound_3:
 	jsr	(Sound_PlayPanned).w	| 01F69C
 	move.l	#loc_01F6A6,(a6)	| 01F6A0
 loc_01F6A6:
-	jsr	(sub_004D70).w	| 01F6A6
+	jsr	(Obj_FaceAttacker).w	| 01F6A6
 	tst.b	0x79(a6)	| 01F6AA
 	bpl.w	ArmourWarrior_FrameEnd	| 01F6AE
-	jsr	(sub_004C16).w	| 01F6B2
+	jsr	(Obj_AimAtAttacker).w	| 01F6B2
 	cmpi.w	#0x64,0xAE(a6)	| 01F6B6
 	bhi.b	ArmourWarrior_OnHitWaitAnim03	| 01F6BC
 	tst.b	0xF0(a4)	| 01F6BE
@@ -15439,7 +15438,7 @@ ArmourWarrior_PatrolIdle:
 	move.l	#ArmourWarrior_PatrolIdleWaitAnim13,(a6)	| 01FC8E
 | ArmourWarrior_PatrolIdleWaitAnim13 [C] state reached from ArmourWarrior_PatrolIdle; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
 ArmourWarrior_PatrolIdleWaitAnim13:
-	jsr	(sub_004B54).w	| 01FC94
+	jsr	(Obj_AimFreePlayer).w	| 01FC94
 	bmi.w	loc_01FCAC	| 01FC98
 	move.l	#ArmourWarrior_Engage,(a6)	| 01FC9C
 	move.w	#0x13,0x74(a6)	| 01FCA2
@@ -15509,7 +15508,7 @@ ArmourWarrior_PatrolWalkCheckEdge_3:
 ArmourWarrior_PatrolWalkMoveAnim03:
 	move.w	0x5C(a6),d0	| 01FD6A
 	add.w	d0,0x50(a6)	| 01FD6E
-	jsr	(sub_004B54).w	| 01FD72
+	jsr	(Obj_AimFreePlayer).w	| 01FD72
 	bmi.w	loc_01FD8A	| 01FD76
 	move.w	#0x3,0x74(a6)	| 01FD7A
 	move.l	#ArmourWarrior_Engage,(a6)	| 01FD80
@@ -15562,7 +15561,7 @@ loc_01FE0A:
 	beq.w	ArmourWarrior_PickPatrol	| 01FE22
 | ArmourWarrior_PatrolDepthWaitAnim03 [C] state reached from ArmourWarrior_PatrolDepth; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
 ArmourWarrior_PatrolDepthWaitAnim03:
-	jsr	(sub_004B54).w	| 01FE26
+	jsr	(Obj_AimFreePlayer).w	| 01FE26
 	bmi.w	loc_01FE3E	| 01FE2A
 	move.w	#0x3,0x74(a6)	| 01FE2E
 	move.l	#ArmourWarrior_Engage,(a6)	| 01FE34
@@ -16950,7 +16949,7 @@ ArmourWarrior_WaitWave58PickPickAnim00:
 	move.w	#0x0,0x74(a6)	| 021234
 	move.l	#loc_021240,(a6)	| 02123A
 loc_021240:
-	jsr	(sub_004B54).w	| 021240
+	jsr	(Obj_AimFreePlayer).w	| 021240
 | ArmourWarrior_WaitWave58PickWaitAnim13 [C] state reached from ArmourWarrior_WaitWave58Pick; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
 ArmourWarrior_WaitWave58PickWaitAnim13:
 	bmi.w	loc_021258	| 021244
@@ -17001,7 +17000,7 @@ ArmourWarrior_WaitWave58CheckEdge_3:
 ArmourWarrior_WaitWave58Move_2:
 	move.w	0x5C(a6),d0	| 0212CC
 	add.w	d0,0x50(a6)	| 0212D0
-	jsr	(sub_004B54).w	| 0212D4
+	jsr	(Obj_AimFreePlayer).w	| 0212D4
 	bmi.w	loc_0212E6	| 0212D8
 	move.l	#loc_0212F6,(a6)	| 0212DC
 	bra.w	ArmourWarrior_FrameEnd	| 0212E2
@@ -18517,7 +18516,7 @@ loc_022A2E:
 	move.l	#0x80000,0x64(a6)	| 022A44
 	move.w	#0xA0,d5	| 022A4C
 	move.w	#0xC8,d6	| 022A50
-	jsr	(sub_0051D8).w	| 022A54
+	jsr	(Obj_AimAtScreenPoint).w	| 022A54
 	move.l	#0x38000,0x80(a6)	| 022A58
 	move.w	0xAC(a6),0x84(a6)	| 022A60
 	jsr	(Obj_SpeedVector).w	| 022A66
@@ -19953,7 +19952,7 @@ Axeman_Action18Spawn:
 	move.l	#Obj_Draw,0x38(a1)	| 0240F8
 	move.l	a6,0x94(a1)	| 024100
 	move.l	a1,0x98(a6)	| 024104
-	lea.l	(loc_004EDA).l,a0	| 024108
+	lea.l	(Effect_RiseFade11).l,a0	| 024108
 	move.w	#0x3015,d0	| 02410E
 	jsr	(Task_Spawn).l	| 024112
 	move.l	a6,0x94(a1)	| 024118
@@ -20233,7 +20232,7 @@ loc_024526:
 	subi.l	#0x8000,0x64(a6)	| 024542
 	add.l	d0,0x24(a6)	| 02454A
 	bne.w	Axeman_FrameEnd	| 02454E
-	jsr	(sub_00251E).w	| 024552
+	jsr	(Sound_PlayScriptPanned).w	| 024552
 	move.w	#0x7,0x74(a6)	| 024556
 	btst.b	#0x5,0xB7(a6)	| 02455C
 	beq.w	loc_02456C	| 024562
@@ -20298,7 +20297,7 @@ loc_024640:
 	subi.l	#0x8000,0x64(a6)	| 02464C
 	add.l	d0,0x24(a6)	| 024654
 	bne.w	Axeman_FrameEnd	| 024658
-	jsr	(sub_00251E).w	| 02465C
+	jsr	(Sound_PlayScriptPanned).w	| 02465C
 	andi.b	#0x7F,0x79(a6)	| 024660
 	move.w	#0x7,0x74(a6)	| 024666
 	move.l	#loc_024672,(a6)	| 02466C
@@ -20400,7 +20399,7 @@ loc_0247C8:
 	subi.l	#0x8000,0x64(a6)	| 0247D4
 	add.l	d0,0x24(a6)	| 0247DC
 	bne.w	Axeman_FrameEnd	| 0247E0
-	jsr	(sub_00251E).w	| 0247E4
+	jsr	(Sound_PlayScriptPanned).w	| 0247E4
 	move.w	#0x7,0x74(a6)	| 0247E8
 	andi.b	#0x7F,0x79(a6)	| 0247EE
 	move.l	#loc_0247FA,(a6)	| 0247F4
@@ -20480,7 +20479,7 @@ loc_02491A:
 	subi.l	#0x8000,0x64(a6)	| 024926
 	add.l	d0,0x24(a6)	| 02492E
 	bne.w	Axeman_FrameEnd	| 024932
-	jsr	(sub_00251E).w	| 024936
+	jsr	(Sound_PlayScriptPanned).w	| 024936
 	andi.b	#0x7F,0x79(a6)	| 02493A
 	move.w	#0x7,0x74(a6)	| 024940
 	move.l	#loc_02494C,(a6)	| 024946
@@ -20541,7 +20540,7 @@ loc_024A0E:
 loc_024A14:
 	jsr	(Obj_AimAtP1).l	| 024A14
 	move.l	a4,0x90(a6)	| 024A1A
-	jsr	(sub_005146).w	| 024A1E
+	jsr	(Obj_TargetDistanceBand).w	| 024A1E
 	lea.l	(dat_024A86,pc),a0	| 024A22
 	nop	| 024A26
 	add.w	d0,d0	| 024A28
@@ -20612,7 +20611,7 @@ loc_024B20:
 	subi.l	#0x8000,0x64(a6)	| 024B2A
 	add.l	d0,0x24(a6)	| 024B32
 	bne.w	Axeman_FrameEnd	| 024B36
-	jsr	(sub_00251E).w	| 024B3A
+	jsr	(Sound_PlayScriptPanned).w	| 024B3A
 	andi.b	#0x7F,0x79(a6)	| 024B3E
 	move.w	#0x7,0x74(a6)	| 024B44
 	move.l	#loc_024B50,(a6)	| 024B4A
@@ -21427,7 +21426,7 @@ sub_025660:
 	moveq	#0x27,d0	| 025664
 	moveq	#0x4,d1	| 025666
 	move.w	#0x320,d3	| 025668
-	jmp	(sub_002056).w	| 02566C
+	jmp	(Fix_FillRect).w	| 02566C
 | Kitsune_Think [C] Kitsune: back on screen if off it (Kitsune_Reenter), waits 60-187 frames (Rand_Byte) while approaching. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 Kitsune_Think:
 	jsr	(Obj_ScreenColumn).w	| 025670
@@ -22877,7 +22876,7 @@ sub_026B2C:
 	moveq	#0x27,d0	| 026B30
 	moveq	#0x5,d1	| 026B32
 	move.w	#0x320,d3	| 026B34
-	jmp	(sub_002056).w	| 026B38
+	jmp	(Fix_FillRect).w	| 026B38
 | Yoshitsune_Think [C] Yoshitsune: back on screen if off it; waits 20-51 frames aiming at player 1. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
 Yoshitsune_Think:
 	jsr	(Obj_ScreenColumn).w	| 026B3C
@@ -23274,7 +23273,7 @@ Yoshitsune_DashLeap:
 	add.l	d0,0x50(a6)	| 0270DC
 	move.l	0x60(a6),d0	| 0270E0
 	add.l	d0,0x54(a6)	| 0270E4
-	jsr	(sub_004E2A).w	| 0270E8
+	jsr	(Obj_ClampYToCameraMin).w	| 0270E8
 	jsr	(Obj_ApplyGravity).w	| 0270EC
 	bne.w	Yoshitsune_Draw	| 0270F0
 	move.l	#loc_027104,(a6)	| 0270F4
@@ -23713,7 +23712,7 @@ loc_027720:
 	move.w	#0x1C,d2	| 027730
 	jsr	(BgLayer_Init).w	| 027734
 	jsr	(BgLayer_LoadNextPicture).w	| 027738
-	move.l	#loc_00442E,(BG_LAYER_1-A5_BASE,a5)	| 02773C
+	move.l	#BgLayer_AutoScroll,(BG_LAYER_1-A5_BASE,a5)	| 02773C
 	move.b	#0x83,(BG1_FLAGS-A5_BASE,a5)	| 027744
 	clr.l	(BG1_SPEED_X-A5_BASE,a5)	| 02774A
 	clr.l	(BG1_SPEED_Y-A5_BASE,a5)	| 02774E
@@ -23761,7 +23760,7 @@ loc_0277DE:
 	move.w	#0x1B,d2	| 0277EA
 	jsr	(BgLayer_Init).w	| 0277EE
 	jsr	(BgLayer_LoadNextPicture).w	| 0277F2
-	move.l	#loc_00442E,(BG_LAYER_0-A5_BASE,a5)	| 0277F6
+	move.l	#BgLayer_AutoScroll,(BG_LAYER_0-A5_BASE,a5)	| 0277F6
 	clr.l	(BG0_SPEED_X-A5_BASE,a5)	| 0277FE
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 027802
 	move.b	#0x83,(BG0_FLAGS-A5_BASE,a5)	| 027806
@@ -24125,7 +24124,7 @@ FinalHead_WaitPuppets:
 	moveq	#0x27,d0	| 027DAA
 	moveq	#0x4,d1	| 027DAC
 	move.w	#0x320,d3	| 027DAE
-	jsr	(sub_002056).w	| 027DB2
+	jsr	(Fix_FillRect).w	| 027DB2
 	move.w	#0xA,0x86(a6)	| 027DB6
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 027DBC
 	move.l	#FinalHead_WaitBothDead,(a6)	| 027DC0
@@ -24768,9 +24767,7 @@ loc_0286AC:
 	jmp	(Task_Kill).w	| 0286D4
 | row [C]: longs (read in MAME by $0286A6)
 dat_0286D8:
-	dc.l	0x00010000,0x00020000
-	dc.l	loc_018000
-	dc.l	loc_00C000
+	dc.l	0x00010000,0x00020000,0x00018000,0x0000C000
 | FinalSnake_Spark [C] Fireball of the ring (code $14 sub-action 5): flies outward, ends with sub-action 6. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 FinalSnake_Spark:
 	move.l	#Obj_Draw,0x38(a6)	| 0286E8
@@ -25487,7 +25484,7 @@ loc_029326:
 	beq.w	loc_028CC0	| 02932C
 	jmp	(Task_Kill).w	| 029330
 loc_029334:
-	lea.l	(loc_004EDA).l,a0	| 029334
+	lea.l	(Effect_RiseFade11).l,a0	| 029334
 	move.w	#0x3015,d0	| 02933A
 	jsr	(Task_Spawn).l	| 02933E
 	move.l	a6,0x94(a1)	| 029344
@@ -26173,7 +26170,7 @@ loc_029DD8:
 loc_029DDE:
 	jsr	(Obj_AimAtP1).l	| 029DDE
 	move.l	a4,0x90(a6)	| 029DE4
-	jsr	(sub_005146).w	| 029DE8
+	jsr	(Obj_TargetDistanceBand).w	| 029DE8
 	lea.l	(dat_029E50,pc),a0	| 029DEC
 	nop	| 029DF0
 	add.w	d0,d0	| 029DF2
@@ -27479,7 +27476,7 @@ Kunoichi_Defeated:
 	move.l	#Obj_Draw,0x38(a1)	| 02B252
 	move.l	a6,0x94(a1)	| 02B25A
 	move.l	a1,0x98(a6)	| 02B25E
-	lea.l	(loc_004EDA).l,a0	| 02B262
+	lea.l	(Effect_RiseFade11).l,a0	| 02B262
 	move.w	#0x3015,d0	| 02B268
 	jsr	(Task_Spawn).l	| 02B26C
 	move.l	a6,0x94(a1)	| 02B272
@@ -28135,7 +28132,7 @@ loc_02BC7C:
 Kunoichi_MoveA11Aim_1:
 	jsr	(Obj_AimAtP1).l	| 02BC82
 	move.l	a4,0x90(a6)	| 02BC88
-	jsr	(sub_005146).w	| 02BC8C
+	jsr	(Obj_TargetDistanceBand).w	| 02BC8C
 	lea.l	(dat_02BD14,pc),a0	| 02BC90
 	nop	| 02BC94
 	add.w	d0,d0	| 02BC96
@@ -28151,7 +28148,7 @@ Kunoichi_MoveA11Aim_1:
 Kunoichi_MoveA11Aim_2:
 	jsr	(Obj_AimAtP1).l	| 02BCBA
 	move.l	a4,0x90(a6)	| 02BCC0
-	jsr	(sub_005146).w	| 02BCC4
+	jsr	(Obj_TargetDistanceBand).w	| 02BCC4
 	lea.l	(dat_02BD14,pc),a0	| 02BCC8
 	nop	| 02BCCC
 	add.w	d0,d0	| 02BCCE
@@ -28192,7 +28189,7 @@ loc_02BD38:
 Kunoichi_MoveA12Aim:
 	jsr	(Obj_AimAtP1).l	| 02BD3E
 	move.l	a4,0x90(a6)	| 02BD44
-	jsr	(sub_005146).w	| 02BD48
+	jsr	(Obj_TargetDistanceBand).w	| 02BD48
 	lea.l	(dat_02BD14,pc),a0	| 02BD4C
 	add.w	d0,d0	| 02BD50
 	move.w	(a0,d0.w),0x74(a6)	| 02BD52
@@ -28975,7 +28972,7 @@ loc_02C918:
 Kunoichi_MoveB8Aim:
 	jsr	(Obj_AimAtP1).l	| 02C91E
 	move.l	a4,0x90(a6)	| 02C924
-	jsr	(sub_005146).w	| 02C928
+	jsr	(Obj_TargetDistanceBand).w	| 02C928
 	lea.l	(dat_02BD14,pc),a0	| 02C92C
 	add.w	d0,d0	| 02C930
 	move.w	(a0,d0.w),0x74(a6)	| 02C932
@@ -30795,7 +30792,7 @@ General_IntroPose:
 	moveq	#0x27,d0	| 02E240
 	moveq	#0x4,d1	| 02E242
 	move.w	#0x320,d3	| 02E244
-	jsr	(sub_002056).w	| 02E248
+	jsr	(Fix_FillRect).w	| 02E248
 	move.w	#0x3,0x74(a6)	| 02E24C
 	move.l	#loc_02E25C,(a6)	| 02E252
 	clr.b	0x79(a6)	| 02E258
@@ -31209,14 +31206,14 @@ General_WaitMonarch:
 	move.w	#0x1500,d0	| 02E818
 	jsr	(Task_Spawn).w	| 02E81C
 	move.l	a6,0x94(a1)	| 02E820
-	jsr	(sub_002E74).w	| 02E824
+	jsr	(Obj_HideColumns).w	| 02E824
 	move.l	#loc_02E83C,(a6)	| 02E828
 	move.l	#Obj_DrawAlt,0x38(a6)	| 02E82E
 	move.w	#0x0,0x12(a6)	| 02E836
 loc_02E83C:
 	moveq	#0x1,d0	| 02E83C
 	moveq	#0xA,d1	| 02E83E
-	jsr	(sub_002E9E).w	| 02E840
+	jsr	(Obj_WipeIn).w	| 02E840
 	tst.w	d0	| 02E844
 	bpl.w	loc_02E2C0	| 02E846
 	movea.l	0x94(a6),a0	| 02E84A
@@ -31348,7 +31345,7 @@ sub_02EA16:
 	moveq	#0x27,d0	| 02EA1A
 	moveq	#0x4,d1	| 02EA1C
 	move.w	#0x320,d3	| 02EA1E
-	jmp	(sub_002056).w	| 02EA22
+	jmp	(Fix_FillRect).w	| 02EA22
 | Monarch_Think [C] Dark Monarch: gets to the player's depth, then Monarch_Choose. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
 Monarch_Think:
 	move.l	#Monarch_Choose,0xC(a6)	| 02EA26
@@ -31731,14 +31728,14 @@ Monarch_BecomePuppet:
 	move.w	#0x1500,d0	| 02EFAE
 	jsr	(Task_Spawn).w	| 02EFB2
 	move.l	a6,0x94(a1)	| 02EFB6
-	jsr	(sub_002E74).w	| 02EFBA
+	jsr	(Obj_HideColumns).w	| 02EFBA
 	move.l	#loc_02EFD2,(a6)	| 02EFBE
 	move.l	#Obj_DrawAlt,0x38(a6)	| 02EFC4
 	move.w	#0x0,0x12(a6)	| 02EFCC
 loc_02EFD2:
 	moveq	#-0x1,d0	| 02EFD2
 	moveq	#0xA,d1	| 02EFD4
-	jsr	(sub_002E9E).w	| 02EFD6
+	jsr	(Obj_WipeIn).w	| 02EFD6
 	tst.w	d0	| 02EFDA
 	bpl.w	loc_02EA00	| 02EFDC
 	movea.l	0x94(a6),a0	| 02EFE0
