@@ -19047,7 +19047,7 @@ loc_011E88:
 	bra.w	Monk_ScriptAim	| 011EA2
 loc_011EA6:
 	move.l	#loc_011EB2,0xC(a6)	| 011EA6
-	bra.w	loc_012908	| 011EAE
+	bra.w	Monk_ScriptAimWaitAnim12	| 011EAE
 loc_011EB2:
 	move.w	#0x5A,0xBC(a6)	| 011EB2
 	move.b	#0x0,0xBE(a6)	| 011EB8
@@ -19075,10 +19075,10 @@ loc_011F08:
 	bra.w	Monk_ScriptAim	| 011F2A
 loc_011F2E:
 	move.l	#loc_011F3A,0xC(a6)	| 011F2E
-	bra.w	loc_0128FA	| 011F36
+	bra.w	Monk_ScriptAimWaitAnim11	| 011F36
 loc_011F3A:
 	move.l	#loc_011F46,0xC(a6)	| 011F3A
-	bra.w	loc_012908	| 011F42
+	bra.w	Monk_ScriptAimWaitAnim12	| 011F42
 loc_011F46:
 	move.l	#0x31000,0x80(a6)	| 011F46
 	move.l	#Monk_ScriptAttackB,0xC(a6)	| 011F4E
@@ -19100,7 +19100,7 @@ loc_011F84:
 	bra.w	Monk_ScriptAim	| 011F9E
 loc_011FA2:
 	move.l	#loc_011FAE,0xC(a6)	| 011FA2
-	bra.w	loc_012908	| 011FAA
+	bra.w	Monk_ScriptAimWaitAnim12	| 011FAA
 loc_011FAE:
 	move.w	#0x64,0xBC(a6)	| 011FAE
 	move.b	#0x0,0xBE(a6)	| 011FB4
@@ -19208,14 +19208,15 @@ loc_012100:
 loc_01213A:
 	subq.w	#0x1,0x80(a6)	| 01213A
 	cmpi.w	#0x8C,0x80(a6)	| 01213E
-	bgt.b	loc_01215C	| 012144
+	bgt.b	Monk_CircleAim	| 012144
 	move.w	#0x8C,0x80(a6)	| 012146
 	move.l	#loc_012152,(a6)	| 01214C
 loc_012152:
 	subq.w	#0x1,0xB0(a6)	| 012152
-	bpl.b	loc_01215C	| 012156
+	bpl.b	Monk_CircleAim	| 012156
 	clr.w	0xB0(a6)	| 012158
-loc_01215C:
+| Monk_CircleAim [C] state reached from Monk_Circle; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CircleAim:
 	move.w	0x4C(a6),d0	| 01215C
 	add.b	d0,0x85(a6)	| 012160
 	jsr	(Obj_SpeedVector).w	| 012164
@@ -19233,10 +19234,11 @@ loc_01215C:
 	move.w	d0,0x74(a6)	| 012190
 	or.w	0xB0(a6),d1	| 012194
 	bne.w	Monk_FrameAndCollide	| 012198
-	move.l	#loc_0121AC,(a6)	| 01219C
+	move.l	#Monk_CircleAimAnim11,(a6)	| 01219C
 	move.w	#0x1,0x74(a6)	| 0121A2
 	bra.w	Monk_FrameAndCollide	| 0121A8
-loc_0121AC:
+| Monk_CircleAimAnim11 [C] state reached from Monk_Circle; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CircleAimAnim11:
 	jsr	(Obj_AimAtP1).w	| 0121AC
 	move.l	a4,0x90(a6)	| 0121B0
 	jsr	(Obj_FaceTarget).w	| 0121B4
@@ -19249,8 +19251,9 @@ loc_0121AC:
 	cmpi.w	#0x58,0xAE(a6)	| 0121D6
 	bgt.w	Monk_FrameAndCollide	| 0121DC
 	move.w	#0x11,0x74(a6)	| 0121E0
-	move.l	#loc_0121EC,(a6)	| 0121E6
-loc_0121EC:
+	move.l	#Monk_CircleWaitAnim12,(a6)	| 0121E6
+| Monk_CircleWaitAnim12 [C] state reached from Monk_Circle; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CircleWaitAnim12:
 	jsr	(Obj_FaceTarget).w	| 0121EC
 	tst.b	0x79(a6)	| 0121F0
 	bpl.w	Monk_FrameAndCollide	| 0121F4
@@ -19273,18 +19276,20 @@ Monk_CircleEnd:
 	jsr	(Math_DirectionTo).w	| 012228
 	move.w	d0,0x84(a6)	| 01222C
 	move.l	d1,0x80(a6)	| 012230
-	move.l	#loc_01223A,(a6)	| 012234
-loc_01223A:
+	move.l	#Monk_CircleEndPick,(a6)	| 012234
+| Monk_CircleEndPick [C] state reached from Monk_CircleEnd; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CircleEndPick:
 	addq.w	#0x1,0x80(a6)	| 01223A
 	cmpi.w	#0x96,0x80(a6)	| 01223E
-	bls.b	loc_012260	| 012244
+	bls.b	Monk_CircleEndAim	| 012244
 	jsr	(Rand_Byte).w	| 012246
 	andi.w	#0x3F,d0	| 01224A
 	addi.w	#0x3C,d0	| 01224E
 	move.w	d0,0xB0(a6)	| 012252
 	move.l	#loc_01213A,(a6)	| 012256
 	bra.w	Monk_FrameAndCollide	| 01225C
-loc_012260:
+| Monk_CircleEndAim [C] state reached from Monk_CircleEnd; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CircleEndAim:
 	move.w	0x4C(a6),d0	| 012260
 	add.b	d0,0x85(a6)	| 012264
 	jsr	(Obj_SpeedVector).w	| 012268
@@ -19309,18 +19314,19 @@ Monk_Think:
 	bra.w	Monk_Teleport	| 0122AC
 loc_0122B0:
 	bsr.w	Monk_AttackChance	| 0122B0
-	bmi.b	loc_0122E8	| 0122B4
+	bmi.b	Monk_ThinkPick	| 0122B4
 	beq.b	loc_0122C4	| 0122B6
 loc_0122B8:
 	move.l	#loc_0122C4,0xC(a6)	| 0122B8
-	bra.w	loc_01303E	| 0122C0
+	bra.w	Monk_CloakFliesPickAnim1B	| 0122C0
 loc_0122C4:
 	move.l	#0x38000,0x80(a6)	| 0122C4
 	move.l	#0x70000,0x64(a6)	| 0122CC
 	move.l	#0x6400,0x6A(a6)	| 0122D4
 	move.l	#Monk_Think,0xC(a6)	| 0122DC
 	bra.w	loc_012A94	| 0122E4
-loc_0122E8:
+| Monk_ThinkPick [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ThinkPick:
 	jsr	(Obj_AimAtP1).w	| 0122E8
 	move.l	a4,0x90(a6)	| 0122EC
 	cmpi.w	#0x32,0xAE(a6)	| 0122F0
@@ -19328,7 +19334,7 @@ loc_0122E8:
 	tst.b	0x8E(a4)	| 0122F8
 	bne.w	loc_012544	| 0122FC
 	cmpi.w	#0x62,0xAE(a6)	| 012300
-	bls.w	loc_012646	| 012306
+	bls.w	Monk_ThinkPick_6	| 012306
 	jsr	(Rand_Byte).w	| 01230A
 	andi.w	#0x7F,d0	| 01230E
 	addi.w	#0x32,d0	| 012312
@@ -19338,22 +19344,25 @@ loc_0122E8:
 	lsl.w	#0x4,d0	| 012320
 	add.b	(DIFFICULTY-A5_BASE,a5),d0	| 012322
 	sub.w	d0,0xB6(a6)	| 012326
-	move.l	#loc_012334,(a6)	| 01232A
+	move.l	#Monk_ThinkWaitAnim00,(a6)	| 01232A
 	bra.w	Monk_FrameAndCollide	| 012330
-loc_012334:
+| Monk_ThinkWaitAnim00 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ThinkWaitAnim00:
 	move.w	#0x0,0x74(a6)	| 012334
 	bsr.w	Monk_AttackChance	| 01233A
-	bmi.b	loc_012350	| 01233E
+	bmi.b	Monk_ThinkCheckEdge	| 01233E
 	bne.w	loc_0122B8	| 012340
 	move.l	#Monk_Think,0xC(a6)	| 012344
 	bra.w	Monk_Teleport	| 01234C
-loc_012350:
+| Monk_ThinkCheckEdge [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ThinkCheckEdge:
 	jsr	(Obj_ScreenColumn).w	| 012350
 	cmpi.b	#0x2,d1	| 012354
-	bne.b	loc_012366	| 012358
+	bne.b	Monk_ThinkPick_2	| 012358
 	move.l	#Monk_Think,0xC(a6)	| 01235A
 	bra.w	Monk_Teleport	| 012362
-loc_012366:
+| Monk_ThinkPick_2 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ThinkPick_2:
 	jsr	(Obj_AimAtP1).w	| 012366
 	move.l	a4,0x90(a6)	| 01236A
 	jsr	(Obj_FaceTarget).w	| 01236E
@@ -19378,12 +19387,13 @@ loc_0123B4:
 	move.l	#loc_01287A,(a6)	| 0123D0
 	bra.w	loc_01287A	| 0123D6
 loc_0123DA:
-	move.l	#loc_012440,0xC(a6)	| 0123DA
-loc_0123E2:
+	move.l	#Monk_ThinkAim,0xC(a6)	| 0123DA
+| Monk_ThinkPick_3 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ThinkPick_3:
 	jsr	(Rand_Byte).w	| 0123E2
 	cmpi.b	#0xB3,d0	| 0123E6
-	bgt.w	loc_012CE8	| 0123EA
-	move.l	#loc_012BE4,(a6)	| 0123EE
+	bgt.w	Monk_DownWaitAnim0E	| 0123EA
+	move.l	#Monk_TeleportWaitAnim09,(a6)	| 0123EE
 	move.l	#0x60000,0x64(a6)	| 0123F4
 	move.l	#0x4000,0x6A(a6)	| 0123FC
 	move.l	#0x38800,0x80(a6)	| 012404
@@ -19399,28 +19409,31 @@ loc_0123E2:
 	clr.b	0xBC(a6)	| 012432
 	move.b	#0x1,0xBD(a6)	| 012436
 	bra.w	Monk_FrameAndCollide	| 01243C
-loc_012440:
+| Monk_ThinkAim [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ThinkAim:
 	jsr	(Obj_AimAtP1).w	| 012440
 	move.l	a4,0x90(a6)	| 012444
 	cmpi.w	#0x28,0xAE(a6)	| 012448
-	bgt.b	loc_01245C	| 01244E
+	bgt.b	Monk_ThinkPick_4	| 01244E
 	move.l	#Monk_Think,0xC(a6)	| 012450
 	bra.w	Monk_Teleport	| 012458
-loc_01245C:
+| Monk_ThinkPick_4 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ThinkPick_4:
 	cmpi.w	#0x46,0xAE(a6)	| 01245C
 	bls.w	loc_012514	| 012462
 	tst.b	0x40(a6)	| 012466
-	beq.w	loc_012498	| 01246A
+	beq.w	Monk_ThinkPick_5	| 01246A
 	jsr	(Obj_TargetInDepth).w	| 01246E
 	bmi.w	loc_01250A	| 012472
 	move.l	#loc_0124E6,0xC(a6)	| 012476
 	cmpi.w	#0x5A,0xAE(a6)	| 01247E
-	bgt.w	loc_0123E2	| 012484
+	bgt.w	Monk_ThinkPick_3	| 012484
 	jsr	(Rand_Byte).w	| 012488
 	cmpi.b	#0xB3,d0	| 01248C
-	bgt.w	loc_0128EC	| 012490
-	bra.w	loc_012908	| 012494
-loc_012498:
+	bgt.w	Monk_ScriptAimWaitAnim0D	| 012490
+	bra.w	Monk_ScriptAimWaitAnim12	| 012494
+| Monk_ThinkPick_5 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ThinkPick_5:
 	jsr	(Obj_TargetInDepth).w	| 012498
 	bmi.w	loc_01250A	| 01249C
 	cmpi.w	#0x5A,0xAE(a6)	| 0124A0
@@ -19428,8 +19441,8 @@ loc_012498:
 	move.l	#loc_0124C2,0xC(a6)	| 0124AA
 	jsr	(Rand_Byte).w	| 0124B2
 	andi.w	#0x1,d0	| 0124B6
-	beq.w	loc_0128FA	| 0124BA
-	bra.w	loc_012908	| 0124BE
+	beq.w	Monk_ScriptAimWaitAnim11	| 0124BA
+	bra.w	Monk_ScriptAimWaitAnim12	| 0124BE
 loc_0124C2:
 	move.l	#Monk_Think,0xC(a6)	| 0124C2
 	move.l	#0x30000,0x80(a6)	| 0124CA
@@ -19447,7 +19460,7 @@ loc_01250A:
 	bra.w	Monk_FrameAndCollide	| 012510
 loc_012514:
 	move.l	#loc_012520,0xC(a6)	| 012514
-	bra.w	loc_01303E	| 01251C
+	bra.w	Monk_CloakFliesPickAnim1B	| 01251C
 loc_012520:
 	move.l	#0x30000,0x80(a6)	| 012520
 	move.l	#0x80000,0x64(a6)	| 012528
@@ -19463,7 +19476,7 @@ loc_012544:
 	clr.b	0xBC(a6)	| 012564
 	move.b	#0x1,0xBD(a6)	| 012568
 	move.l	#loc_01257A,0xC(a6)	| 01256E
-	bra.w	loc_0126A0	| 012576
+	bra.w	Monk_ThinkAim_2	| 012576
 loc_01257A:
 	jsr	(Obj_AimAtP1).w	| 01257A
 	move.l	a4,0x90(a6)	| 01257E
@@ -19472,7 +19485,7 @@ loc_01257A:
 	cmpi.w	#0x46,0xAE(a6)	| 01258A
 	bgt.b	loc_0125B6	| 012590
 	move.l	#loc_01259E,0xC(a6)	| 012592
-	bra.w	loc_01303E	| 01259A
+	bra.w	Monk_CloakFliesPickAnim1B	| 01259A
 loc_01259E:
 	move.l	#Monk_Think,0xC(a6)	| 01259E
 	bra.w	loc_012BA0	| 0125A6
@@ -19487,8 +19500,8 @@ loc_0125C0:
 	move.l	#loc_0125DC,0xC(a6)	| 0125C4
 	jsr	(Rand_Byte).w	| 0125CC
 	cmpi.w	#0xB3,d0	| 0125D0
-	bls.w	loc_012CE8	| 0125D4
-	bra.w	loc_0128EC	| 0125D8
+	bls.w	Monk_DownWaitAnim0E	| 0125D4
+	bra.w	Monk_ScriptAimWaitAnim0D	| 0125D8
 loc_0125DC:
 	tst.b	0x40(a6)	| 0125DC
 	bne.b	loc_012600	| 0125E0
@@ -19503,8 +19516,8 @@ loc_012600:
 	move.l	#loc_012618,0xC(a6)	| 012600
 	jsr	(Rand_Byte).w	| 012608
 	andi.w	#0x1,d0	| 01260C
-	beq.w	loc_0128FA	| 012610
-	bra.w	loc_012908	| 012614
+	beq.w	Monk_ScriptAimWaitAnim11	| 012610
+	bra.w	Monk_ScriptAimWaitAnim12	| 012614
 loc_012618:
 	move.l	#Monk_Think,0xC(a6)	| 012618
 	move.l	#0x20000,0x80(a6)	| 012620
@@ -19514,14 +19527,15 @@ loc_012618:
 loc_01263C:
 	move.l	#Monk_Think,(a6)	| 01263C
 	bra.w	Monk_FrameAndCollide	| 012642
-loc_012646:
+| Monk_ThinkPick_6 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ThinkPick_6:
 	jsr	(Rand_Byte).w	| 012646
 	andi.w	#0x1,d0	| 01264A
 	beq.b	loc_012676	| 01264E
 	move.l	#0x32000,0x80(a6)	| 012650
 	move.w	#0x5A,0xBC(a6)	| 012658
 	move.b	#0xFF,0xBE(a6)	| 01265E
-	move.l	#loc_0126D0,0xC(a6)	| 012664
+	move.l	#Monk_ThinkPick_7,0xC(a6)	| 012664
 	move.l	#loc_01287A,(a6)	| 01266C
 	bra.w	loc_01287A	| 012672
 loc_012676:
@@ -19530,8 +19544,9 @@ loc_012676:
 	move.l	#0x4000,0x6A(a6)	| 012686
 	move.b	#0x1,0xBC(a6)	| 01268E
 	clr.b	0xBD(a6)	| 012694
-	move.l	#loc_0126D0,0xC(a6)	| 012698
-loc_0126A0:
+	move.l	#Monk_ThinkPick_7,0xC(a6)	| 012698
+| Monk_ThinkAim_2 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ThinkAim_2:
 	jsr	(Obj_AimAtP1).w	| 0126A0
 	move.l	a4,0x90(a6)	| 0126A4
 	move.w	0xAC(a6),0x84(a6)	| 0126A8
@@ -19541,16 +19556,18 @@ loc_0126A0:
 	move.l	d0,0x5C(a6)	| 0126BA
 	move.l	d1,0x60(a6)	| 0126BE
 	jsr	(Obj_FaceTarget).w	| 0126C2
-	move.l	#loc_012BE4,(a6)	| 0126C6
+	move.l	#Monk_TeleportWaitAnim09,(a6)	| 0126C6
 	bra.w	Monk_FrameAndCollide	| 0126CC
-loc_0126D0:
+| Monk_ThinkPick_7 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ThinkPick_7:
 	clr.b	0x71(a6)	| 0126D0
-	move.l	#loc_0126EC,0xC(a6)	| 0126D4
+	move.l	#Monk_ThinkAim_3,0xC(a6)	| 0126D4
 	jsr	(Rand_Byte).w	| 0126DC
 	cmpi.b	#0xCB,d0	| 0126E0
-	bgt.w	loc_0128EC	| 0126E4
-	bra.w	loc_012908	| 0126E8
-loc_0126EC:
+	bgt.w	Monk_ScriptAimWaitAnim0D	| 0126E4
+	bra.w	Monk_ScriptAimWaitAnim12	| 0126E8
+| Monk_ThinkAim_3 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ThinkAim_3:
 	tst.b	0x40(a6)	| 0126EC
 	beq.w	loc_01272E	| 0126F0
 	jsr	(Obj_AimAtP1).w	| 0126F4
@@ -19560,12 +19577,12 @@ loc_0126EC:
 	cmpi.w	#0x6E,0xAE(a6)	| 012704
 	bgt.w	loc_01272E	| 01270A
 	cmpi.w	#0x46,0xAE(a6)	| 01270E
-	bgt.b	loc_0126D0	| 012714
+	bgt.b	Monk_ThinkPick_7	| 012714
 	move.l	#loc_012722,0xC(a6)	| 012716
-	bra.w	loc_0128FA	| 01271E
+	bra.w	Monk_ScriptAimWaitAnim11	| 01271E
 loc_012722:
 	move.l	#Monk_Think,0xC(a6)	| 012722
-	bra.w	loc_012908	| 01272A
+	bra.w	Monk_ScriptAimWaitAnim12	| 01272A
 loc_01272E:
 	move.l	#Monk_Think,(a6)	| 01272E
 	bra.w	Monk_FrameAndCollide	| 012734
@@ -19615,8 +19632,9 @@ loc_0127AA:
 	move.l	d0,0x5C(a6)	| 0127AE
 	move.l	d1,0x60(a6)	| 0127B2
 	jsr	(Obj_FaceMoveDirection).w	| 0127B6
-	move.l	#loc_0127C0,(a6)	| 0127BA
-loc_0127C0:
+	move.l	#Monk_WalkInBMove,(a6)	| 0127BA
+| Monk_WalkInBMove [C] state reached from Monk_WalkInB; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_WalkInBMove:
 	clr.b	0x79(a6)	| 0127C0
 	move.l	0x5C(a6),d0	| 0127C4
 	add.l	d0,0x50(a6)	| 0127C8
@@ -19643,8 +19661,9 @@ loc_012804:
 	move.l	d0,0x5C(a6)	| 012808
 	move.l	d1,0x60(a6)	| 01280C
 	jsr	(Obj_FaceMoveDirection).w	| 012810
-	move.l	#loc_01281A,(a6)	| 012814
-loc_01281A:
+	move.l	#Monk_WalkInMove,(a6)	| 012814
+| Monk_WalkInMove [C] state reached from Monk_WalkIn; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_WalkInMove:
 	clr.b	0x79(a6)	| 01281A
 	move.l	0x5C(a6),d0	| 01281E
 	add.l	d0,0x50(a6)	| 012822
@@ -19673,7 +19692,7 @@ loc_01285E:
 	jsr	(Obj_FaceMoveDirection).w	| 01286A
 	clr.b	0xBC(a6)	| 01286E
 	clr.b	0xBD(a6)	| 012872
-	bra.w	loc_012BE4	| 012876
+	bra.w	Monk_TeleportWaitAnim09	| 012876
 loc_01287A:
 	bsr.w	Monk_AttackChance	| 01287A
 	beq.w	loc_0122C4	| 01287E
@@ -19685,38 +19704,43 @@ Monk_ScriptAim:
 	move.w	0xAC(a6),0x84(a6)	| 01288E
 	move.w	0xAE(a6),d0	| 012894
 	cmp.w	0xBC(a6),d0	| 012898
-	bgt.b	loc_0128B0	| 01289C
+	bgt.b	Monk_ScriptAimMoveAnim01	| 01289C
 	jsr	(Obj_TurnVertical).w	| 01289E
 	jsr	(Obj_TargetInDepth).w	| 0128A2
-	bmi.b	loc_0128B0	| 0128A6
+	bmi.b	Monk_ScriptAimMoveAnim01	| 0128A6
 	move.l	0xC(a6),(a6)	| 0128A8
 	bra.w	Monk_FrameAndCollide	| 0128AC
-loc_0128B0:
+| Monk_ScriptAimMoveAnim01 [C] state reached from Monk_ScriptAim; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAimMoveAnim01:
 	jsr	(Obj_SpeedVector).w	| 0128B0
 	move.l	d0,0x5C(a6)	| 0128B4
 	move.l	d1,0x60(a6)	| 0128B8
 	move.w	#0x1,0x74(a6)	| 0128BC
 	jsr	(Obj_TargetDepthSide).w	| 0128C2
 	tst.b	0xBE(a6)	| 0128C6
-	bmi.b	loc_0128D4	| 0128CA
+	bmi.b	Monk_ScriptAimMove	| 0128CA
 	addi.w	#0x23,d0	| 0128CC
 	move.w	d0,0x74(a6)	| 0128D0
-loc_0128D4:
+| Monk_ScriptAimMove [C] state reached from Monk_ScriptAim; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAimMove:
 	move.l	0x5C(a6),d0	| 0128D4
 	add.l	d0,0x50(a6)	| 0128D8
 	move.l	0x60(a6),d0	| 0128DC
 	add.l	d0,0x54(a6)	| 0128E0
 	jsr	(Obj_ClampYToCamera).w	| 0128E4
 	bra.w	Monk_FrameAndCollide	| 0128E8
-loc_0128EC:
+| Monk_ScriptAimWaitAnim0D [C] state reached from Monk_ScriptAim; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAimWaitAnim0D:
 	move.w	#0xD,0x74(a6)	| 0128EC
 	move.b	#0x8,0xE5(a6)	| 0128F2
 	bra.b	loc_012914	| 0128F8
-loc_0128FA:
+| Monk_ScriptAimWaitAnim11 [C] state reached from Monk_ScriptAim; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAimWaitAnim11:
 	move.w	#0x11,0x74(a6)	| 0128FA
 	move.b	#0x0,0xE5(a6)	| 012900
 	bra.b	loc_012914	| 012906
-loc_012908:
+| Monk_ScriptAimWaitAnim12 [C] state reached from Monk_ScriptAim; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAimWaitAnim12:
 	move.w	#0x12,0x74(a6)	| 012908
 	move.b	#0x0,0xE5(a6)	| 01290E
 loc_012914:
@@ -19742,10 +19766,11 @@ Monk_ScriptRetreat:
 	move.w	d0,0x74(a6)	| 01295C
 	move.w	0xAE(a6),d0	| 012960
 	cmp.w	0xBC(a6),d0	| 012964
-	bls.b	loc_012972	| 012968
+	bls.b	Monk_ScriptRetreatMove	| 012968
 	move.l	0xC(a6),(a6)	| 01296A
 	bra.w	Monk_FrameAndCollide	| 01296E
-loc_012972:
+| Monk_ScriptRetreatMove [C] state reached from Monk_ScriptRetreat; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptRetreatMove:
 	jsr	(Obj_SpeedVector).w	| 012972
 	move.l	d0,0x5C(a6)	| 012976
 	move.l	d1,0x60(a6)	| 01297A
@@ -19759,29 +19784,32 @@ loc_012972:
 Monk_ScriptAttackA:
 	move.w	#0x1,0x74(a6)	| 012996
 	clr.w	0xB0(a6)	| 01299C
-	move.l	#loc_0129A6,(a6)	| 0129A0
-loc_0129A6:
+	move.l	#Monk_ScriptAttackAAim,(a6)	| 0129A0
+| Monk_ScriptAttackAAim [C] state reached from Monk_ScriptAttackA; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAttackAAim:
 	jsr	(Obj_AimAtP1).w	| 0129A6
 	move.l	a4,0x90(a6)	| 0129AA
 	move.w	0xB0(a6),d0	| 0129AE
 	andi.w	#0x3,d0	| 0129B2
-	bne.b	loc_0129F4	| 0129B6
+	bne.b	Monk_ScriptAttackAMove	| 0129B6
 	move.w	0xAC(a6),0x84(a6)	| 0129B8
 	addi.b	#0x80,0x85(a6)	| 0129BE
 	jsr	(Obj_SnapDirectionH).w	| 0129C4
-	move.l	#loc_0129DE,(a6)	| 0129C8
+	move.l	#Monk_ScriptAttackAEnd,(a6)	| 0129C8
 	jsr	(Obj_SpeedVector).w	| 0129CE
 	move.l	d0,0x5C(a6)	| 0129D2
 	move.l	d1,0x60(a6)	| 0129D6
 	jsr	(Obj_FaceMoveDirection).w	| 0129DA
-loc_0129DE:
+| Monk_ScriptAttackAEnd [C] state reached from Monk_ScriptAttackA; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAttackAEnd:
 	clr.b	0x79(a6)	| 0129DE
 	jsr	(Obj_ScreenColumn).w	| 0129E2
 	cmpi.w	#0x2,d1	| 0129E6
-	bne.b	loc_0129F4	| 0129EA
+	bne.b	Monk_ScriptAttackAMove	| 0129EA
 	jsr	(Obj_DropScrollLock).w	| 0129EC
 	jmp	(Task_Kill).w	| 0129F0
-loc_0129F4:
+| Monk_ScriptAttackAMove [C] state reached from Monk_ScriptAttackA; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAttackAMove:
 	move.l	0x5C(a6),d0	| 0129F4
 	add.l	d0,0x50(a6)	| 0129F8
 	move.l	0x60(a6),d0	| 0129FC
@@ -19794,34 +19822,38 @@ loc_0129F4:
 Monk_ScriptAttackB:
 	move.w	#0x1,0x74(a6)	| 012A14
 	clr.w	0xB0(a6)	| 012A1A
-	move.l	#loc_012A24,(a6)	| 012A1E
-loc_012A24:
+	move.l	#Monk_ScriptAttackBAim,(a6)	| 012A1E
+| Monk_ScriptAttackBAim [C] state reached from Monk_ScriptAttackB; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAttackBAim:
 	jsr	(Obj_AimAtP1).w	| 012A24
 	move.l	a4,0x90(a6)	| 012A28
 	move.w	0xB0(a6),d0	| 012A2C
 	andi.w	#0x3,d0	| 012A30
-	bne.b	loc_012A78	| 012A34
+	bne.b	Monk_ScriptAttackBMove_2	| 012A34
 	move.w	0xAC(a6),0x84(a6)	| 012A36
 	jsr	(Obj_TargetInDepth).w	| 012A3C
 	bpl.b	loc_012A48	| 012A40
 	jsr	(Obj_TurnVertical).w	| 012A42
-	bra.b	loc_012A52	| 012A46
+	bra.b	Monk_ScriptAttackBMove	| 012A46
 loc_012A48:
 	jsr	(Obj_SnapDirectionH).w	| 012A48
-	move.l	#loc_012A62,(a6)	| 012A4C
-loc_012A52:
+	move.l	#Monk_ScriptAttackBEnd,(a6)	| 012A4C
+| Monk_ScriptAttackBMove [C] state reached from Monk_ScriptAttackB; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAttackBMove:
 	jsr	(Obj_SpeedVector).w	| 012A52
 	move.l	d0,0x5C(a6)	| 012A56
 	move.l	d1,0x60(a6)	| 012A5A
 	jsr	(Obj_FaceMoveDirection).w	| 012A5E
-loc_012A62:
+| Monk_ScriptAttackBEnd [C] state reached from Monk_ScriptAttackB; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAttackBEnd:
 	clr.b	0x79(a6)	| 012A62
 	jsr	(Obj_ScreenColumn).w	| 012A66
 	cmpi.w	#0x2,d1	| 012A6A
-	bne.b	loc_012A78	| 012A6E
+	bne.b	Monk_ScriptAttackBMove_2	| 012A6E
 	jsr	(Obj_DropScrollLock).w	| 012A70
 	jmp	(Task_Kill).w	| 012A74
-loc_012A78:
+| Monk_ScriptAttackBMove_2 [C] state reached from Monk_ScriptAttackB; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAttackBMove_2:
 	move.l	0x5C(a6),d0	| 012A78
 	add.l	d0,0x50(a6)	| 012A7C
 	move.l	0x60(a6),d0	| 012A80
@@ -19832,7 +19864,8 @@ loc_012A78:
 loc_012A94:
 	clr.b	0xBC(a6)	| 012A94
 	clr.b	0xBD(a6)	| 012A98
-loc_012A9C:
+| Monk_ScriptAttackBAim_2 [C] state reached from Monk_ScriptAttackB; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_ScriptAttackBAim_2:
 	jsr	(Obj_AimAtP1).w	| 012A9C
 	move.l	a4,0x90(a6)	| 012AA0
 	move.w	0xAC(a6),0x84(a6)	| 012AA4
@@ -19843,13 +19876,13 @@ loc_012A9C:
 	move.l	d0,0x5C(a6)	| 012ABC
 	move.l	d1,0x60(a6)	| 012AC0
 	jsr	(Obj_FaceTarget).w	| 012AC4
-	move.l	#loc_012BE4,(a6)	| 012AC8
+	move.l	#Monk_TeleportWaitAnim09,(a6)	| 012AC8
 	bra.w	Monk_FrameAndCollide	| 012ACE
 | Monk_Teleport [C] Ninka Monk vanishes and comes back: sub-action $2B, then a puff of smoke (code $19 sub-action $0F, palette $53, seen in MAME 2026-12-15), then it reappears at a random screen edge (CAMERA_X + $1E or + $122, Y +/- random) in smoke and turns back into code $07; from Monk_Think when off the right edge
 Monk_Teleport:
 	jsr	(Obj_ScreenColumn).w	| 012AD2
 	cmpi.b	#0x2,d1	| 012AD6
-	beq.b	loc_012B32	| 012ADA
+	beq.b	Monk_TeleportPick	| 012ADA
 	move.w	#0x2B,0x74(a6)	| 012ADC
 	clr.b	0x79(a6)	| 012AE2
 	move.l	#loc_012AEC,(a6)	| 012AE6
@@ -19871,13 +19904,15 @@ loc_012B26:
 loc_012B2A:
 	tst.b	0x79(a6)	| 012B2A
 	bpl.w	Monk_FrameNoCollide	| 012B2E
-loc_012B32:
+| Monk_TeleportPick [C] state reached from Monk_Teleport; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_TeleportPick:
 	moveq	#0x1E,d1	| 012B32
 	jsr	(Rand_Byte).w	| 012B34
 	andi.w	#0x1,d0	| 012B38
-	beq.b	loc_012B42	| 012B3C
+	beq.b	Monk_TeleportPickAnim0F	| 012B3C
 	move.w	#0x122,d1	| 012B3E
-loc_012B42:
+| Monk_TeleportPickAnim0F [C] state reached from Monk_Teleport; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_TeleportPickAnim0F:
 	add.w	(CAMERA_X-A5_BASE,a5),d1	| 012B42
 	move.w	d1,0x50(a6)	| 012B46
 	jsr	(Rand_Byte).w	| 012B4A
@@ -19890,8 +19925,9 @@ loc_012B42:
 	move.w	#0x19,0x72(a6)	| 012B66
 	move.w	#0xF,0x74(a6)	| 012B6C
 	move.b	#0x53,0x20(a6)	| 012B72
-	move.l	#loc_012B7E,(a6)	| 012B78
-loc_012B7E:
+	move.l	#Monk_TeleportWaitAnim00,(a6)	| 012B78
+| Monk_TeleportWaitAnim00 [C] state reached from Monk_Teleport; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_TeleportWaitAnim00:
 	tst.b	0x79(a6)	| 012B7E
 	bpl.w	Monk_FrameNoCollide	| 012B82
 	move.w	#0x7,0x72(a6)	| 012B86
@@ -19902,7 +19938,7 @@ loc_012B7E:
 loc_012BA0:
 	move.b	#0x1,0xBC(a6)	| 012BA0
 	clr.b	0xBD(a6)	| 012BA6
-	bra.w	loc_012A9C	| 012BAA
+	bra.w	Monk_ScriptAttackBAim_2	| 012BAA
 loc_012BAE:
 	jsr	(Obj_AimAtP1).w	| 012BAE
 	move.l	a4,0x90(a6)	| 012BB2
@@ -19916,7 +19952,8 @@ loc_012BAE:
 	jsr	(Obj_FaceTarget).w	| 012BD6
 	move.l	#loc_012C8C,(a6)	| 012BDA
 	bra.w	Monk_FrameAndCollide	| 012BE0
-loc_012BE4:
+| Monk_TeleportWaitAnim09 [C] state reached from Monk_Teleport; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_TeleportWaitAnim09:
 	move.w	#0x9,0x74(a6)	| 012BE4
 	move.b	#0x0,0xE5(a6)	| 012BEA
 	clr.b	0x40(a6)	| 012BF0
@@ -19929,8 +19966,9 @@ Monk_KnockedDown:
 	tst.b	0xBC(a6)	| 012C08
 	bne.b	loc_012C26	| 012C0C
 	move.w	#0xA,0x74(a6)	| 012C0E
-	move.l	#loc_012C1A,(a6)	| 012C14
-loc_012C1A:
+	move.l	#Monk_KnockedDownWaitAnim08,(a6)	| 012C14
+| Monk_KnockedDownWaitAnim08 [C] state reached from Monk_KnockedDown; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_KnockedDownWaitAnim08:
 	tst.w	0x64(a6)	| 012C1A
 	bpl.b	Monk_SlideKick	| 012C1E
 	move.w	#0x8,0x74(a6)	| 012C20
@@ -19939,16 +19977,17 @@ loc_012C26:
 | Monk_SlideKick [I] Ninka Monk sub-action $0C: low sliding kick (viewer pose, 2026-12-15), then $0B crouch
 Monk_SlideKick:
 	tst.b	0xBD(a6)	| 012C2C
-	beq.b	loc_012C54	| 012C30
+	beq.b	Monk_SlideKickFallAnim0B	| 012C30
 	jsr	(Obj_AimAtP1).w	| 012C32
 	move.l	a4,0x90(a6)	| 012C36
 	cmpi.w	#0x3C,0xAE(a6)	| 012C3A
-	bgt.b	loc_012C54	| 012C40
+	bgt.b	Monk_SlideKickFallAnim0B	| 012C40
 	jsr	(Obj_TargetInDepth).w	| 012C42
-	bmi.b	loc_012C54	| 012C46
+	bmi.b	Monk_SlideKickFallAnim0B	| 012C46
 	move.w	#0xC,0x74(a6)	| 012C48
-	move.l	#loc_012C54,(a6)	| 012C4E
-loc_012C54:
+	move.l	#Monk_SlideKickFallAnim0B,(a6)	| 012C4E
+| Monk_SlideKickFallAnim0B [C] state reached from Monk_SlideKick; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_SlideKickFallAnim0B:
 	move.l	0x5C(a6),d0	| 012C54
 	add.l	d0,0x50(a6)	| 012C58
 	move.l	0x60(a6),d0	| 012C5C
@@ -19993,14 +20032,16 @@ loc_012CDA:
 	move.l	0xC(a6),(a6)	| 012CE0
 loc_012CE4:
 	bra.w	Monk_FrameAndCollide	| 012CE4
-loc_012CE8:
+| Monk_DownWaitAnim0E [C] state reached from Monk_Down; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_DownWaitAnim0E:
 	move.w	#0xE,0x74(a6)	| 012CE8
 	move.b	#0x8,0xE5(a6)	| 012CEE
 	clr.b	0x40(a6)	| 012CF4
 	move.l	#0x88000,0x64(a6)	| 012CF8
 	move.l	#loc_005000,0x6A(a6)	| 012D00
-	move.l	#loc_012D0E,(a6)	| 012D08
-loc_012D0E:
+	move.l	#Monk_DownWaitAnim0F,(a6)	| 012D08
+| Monk_DownWaitAnim0F [C] state reached from Monk_Down; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_DownWaitAnim0F:
 	jsr	(Obj_FaceTarget).w	| 012D0E
 	tst.b	0x79(a6)	| 012D12
 	bpl.w	Monk_FrameAndCollide	| 012D16
@@ -20009,17 +20050,18 @@ loc_012D0E:
 | Monk_LoadWeapon [C] Ninka Monk sub-action $10: loads its weapon (owner, 2026-12-15, from the viewer pose)
 Monk_LoadWeapon:
 	tst.w	0x64(a6)	| 012D26
-	bpl.b	loc_012D58	| 012D2A
+	bpl.b	Monk_LoadWeaponFallAnim0B	| 012D2A
 	move.w	#0x10,0x74(a6)	| 012D2C
 	clr.b	0x79(a6)	| 012D32
 	move.l	#loc_001000,0x6A(a6)	| 012D36
 	move.l	#loc_012D44,(a6)	| 012D3E
 loc_012D44:
 	tst.b	0x79(a6)	| 012D44
-	bpl.b	loc_012D58	| 012D48
+	bpl.b	Monk_LoadWeaponFallAnim0B	| 012D48
 	move.l	#loc_005100,0x6A(a6)	| 012D4A
-	move.l	#loc_012D58,(a6)	| 012D52
-loc_012D58:
+	move.l	#Monk_LoadWeaponFallAnim0B,(a6)	| 012D52
+| Monk_LoadWeaponFallAnim0B [C] state reached from Monk_LoadWeapon; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_LoadWeaponFallAnim0B:
 	jsr	(Obj_ApplyGravity).w	| 012D58
 	bne.w	Monk_FrameAndCollide	| 012D5C
 	move.w	#0xB,0x74(a6)	| 012D60
@@ -20046,8 +20088,9 @@ loc_012D98:
 	move.b	#0x53,0x20(a6)	| 012D9C
 	move.w	#0x19,0x72(a6)	| 012DA2
 	move.w	#0xF,0x74(a6)	| 012DA8
-	move.l	#loc_012DB4,(a6)	| 012DAE
-loc_012DB4:
+	move.l	#Monk_AppearInSmokeWaitAnim00,(a6)	| 012DAE
+| Monk_AppearInSmokeWaitAnim00 [C] state reached from Monk_AppearInSmoke; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_AppearInSmokeWaitAnim00:
 	tst.b	0x79(a6)	| 012DB4
 	bpl.w	Monk_FrameNoCollide	| 012DB8
 	move.w	#0x7,0x72(a6)	| 012DBC
@@ -20066,12 +20109,14 @@ Monk_HiddenStart:
 loc_012DF4:
 	subq.w	#0x1,0xB0(a6)	| 012DF4
 	bpl.w	Monk_FrameNoCollide	| 012DF8
-	move.l	#loc_012E02,(a6)	| 012DFC
-loc_012E02:
+	move.l	#Monk_HiddenStartWaitAnim07,(a6)	| 012DFC
+| Monk_HiddenStartWaitAnim07 [C] state reached from Monk_HiddenStart; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_HiddenStartWaitAnim07:
 	move.w	#0x7,0x74(a6)	| 012E02
 	clr.b	0x79(a6)	| 012E08
-	move.l	#loc_012E12,(a6)	| 012E0C
-loc_012E12:
+	move.l	#Monk_HiddenStartSpawn,(a6)	| 012E0C
+| Monk_HiddenStartSpawn [C] state reached from Monk_HiddenStart; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_HiddenStartSpawn:
 	bclr.b	#0x3,0x79(a6)	| 012E12
 	beq.w	Monk_FrameNoCollide	| 012E18
 	move.w	#0x3500,d0	| 012E1C
@@ -20109,20 +20154,23 @@ Monk_Cloaked:
 	move.w	#0xE0,0x24(a6)	| 012E7A
 	clr.l	0x64(a6)	| 012E80
 	move.l	#loc_005000,0x6A(a6)	| 012E84
-	move.l	#loc_012E92,(a6)	| 012E8C
-loc_012E92:
+	move.l	#Monk_CloakedFallAnim2D,(a6)	| 012E8C
+| Monk_CloakedFallAnim2D [C] state reached from Monk_Cloaked; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CloakedFallAnim2D:
 	jsr	(Obj_ApplyGravity).w	| 012E92
 	bne.w	Monk_FrameNoCollide	| 012E96
 	move.w	#0x2D,0x74(a6)	| 012E9A
 	clr.b	0x79(a6)	| 012EA0
-	move.l	#loc_012EAA,(a6)	| 012EA4
-loc_012EAA:
+	move.l	#Monk_CloakedWaitAnim2C,(a6)	| 012EA4
+| Monk_CloakedWaitAnim2C [C] state reached from Monk_Cloaked; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CloakedWaitAnim2C:
 	tst.b	0x79(a6)	| 012EAA
 	bpl.w	Monk_FrameNoCollide	| 012EAE
 	move.w	#0x2C,0x74(a6)	| 012EB2
 	clr.b	0x79(a6)	| 012EB8
-	move.l	#loc_012EC2,(a6)	| 012EBC
-loc_012EC2:
+	move.l	#Monk_CloakedWaitAnim2E,(a6)	| 012EBC
+| Monk_CloakedWaitAnim2E [C] state reached from Monk_Cloaked; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CloakedWaitAnim2E:
 	tst.b	0x79(a6)	| 012EC2
 	bpl.w	Monk_FrameNoCollide	| 012EC6
 	move.w	#0x2E,0x74(a6)	| 012ECA
@@ -20132,25 +20180,28 @@ loc_012EC2:
 	move.l	#loc_012EEE,(a6)	| 012EE8
 loc_012EEE:
 	addi.w	#0x101,0x68(a6)	| 012EEE
-	bcc.b	loc_012F02	| 012EF4
+	bcc.b	Monk_CloakedWaitAnim30	| 012EF4
 	move.w	#0xFFFF,0x68(a6)	| 012EF6
-	move.l	#loc_012F02,(a6)	| 012EFC
-loc_012F02:
+	move.l	#Monk_CloakedWaitAnim30,(a6)	| 012EFC
+| Monk_CloakedWaitAnim30 [C] state reached from Monk_Cloaked; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CloakedWaitAnim30:
 	tst.w	0x64(a6)	| 012F02
-	bpl.b	loc_012F14	| 012F06
+	bpl.b	Monk_CloakedSpawn	| 012F06
 	move.w	#0x30,0x74(a6)	| 012F08
-	move.l	#loc_012F14,(a6)	| 012F0E
-loc_012F14:
+	move.l	#Monk_CloakedSpawn,(a6)	| 012F0E
+| Monk_CloakedSpawn [C] state reached from Monk_Cloaked; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CloakedSpawn:
 	move.l	0x60(a6),d0	| 012F14
 	add.l	d0,0x54(a6)	| 012F18
 	jsr	(sub_004E2A).w	| 012F1C
 	bclr.b	#0x3,0x79(a6)	| 012F20
-	beq.b	loc_012F38	| 012F26
+	beq.b	Monk_CloakedFallAnim05	| 012F26
 	move.w	#0x3500,d0	| 012F28
 	lea.l	(Monk_CloakFlies,pc),a0	| 012F2C
 	jsr	(Task_Spawn).w	| 012F30
 	move.l	a6,0x94(a1)	| 012F34
-loc_012F38:
+| Monk_CloakedFallAnim05 [C] state reached from Monk_Cloaked; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CloakedFallAnim05:
 	jsr	(Obj_ApplyGravity).w	| 012F38
 	bne.w	Monk_FrameNoCollide	| 012F3C
 	move.w	#0x5,0x74(a6)	| 012F40
@@ -20186,7 +20237,7 @@ loc_012F9A:
 	addq.b	#0x5,0x69(a6)	| 012F9A
 	bcc.b	loc_012FAA	| 012F9E
 	move.b	#0xFF,0x69(a6)	| 012FA0
-	bra.w	loc_012E02	| 012FA6
+	bra.w	Monk_HiddenStartWaitAnim07	| 012FA6
 loc_012FAA:
 	btst.b	#0x0,0x69(a6)	| 012FAA
 	beq.b	loc_012FB4	| 012FB0
@@ -20210,28 +20261,32 @@ Monk_CloakFlies:
 loc_013000:
 	move.l	#loc_002200,0x6A(a6)	| 013000
 	move.w	0x68(a0),0x68(a6)	| 013008
-	move.l	#loc_013020,(a6)	| 01300E
+	move.l	#Monk_CloakFliesFall,(a6)	| 01300E
 	move.b	0x22(a0),0x22(a6)	| 013014
-	beq.b	loc_013020	| 01301A
+	beq.b	Monk_CloakFliesFall	| 01301A
 	neg.l	0x5C(a6)	| 01301C
-loc_013020:
+| Monk_CloakFliesFall [C] state reached from Monk_CloakFlies; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CloakFliesFall:
 	jsr	(Obj_ScreenColumn).w	| 013020
 	cmpi.b	#0x2,d1	| 013024
-	beq.b	loc_01303A	| 013028
+	beq.b	Monk_CloakFliesEnd	| 013028
 	move.l	0x5C(a6),d0	| 01302A
 	add.l	d0,0x50(a6)	| 01302E
 	jsr	(Obj_ApplyGravity).w	| 013032
 	bra.w	Monk_FrameNoCollide	| 013036
-loc_01303A:
+| Monk_CloakFliesEnd [C] state reached from Monk_CloakFlies; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CloakFliesEnd:
 	jmp	(Task_Kill).w	| 01303A
-loc_01303E:
+| Monk_CloakFliesPickAnim1B [C] state reached from Monk_CloakFlies; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CloakFliesPickAnim1B:
 	move.w	#0x1B,0x74(a6)	| 01303E
 	jsr	(Rand_Byte).w	| 013044
 	andi.w	#0x7F,d0	| 013048
 	addi.w	#0x28,d0	| 01304C
 	move.w	d0,0xB0(a6)	| 013050
-	move.l	#loc_01305A,(a6)	| 013054
-loc_01305A:
+	move.l	#Monk_CloakFliesAim,(a6)	| 013054
+| Monk_CloakFliesAim [C] state reached from Monk_CloakFlies; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_CloakFliesAim:
 	jsr	(Obj_AimAtTarget).w	| 01305A
 	jsr	(Obj_FaceTarget).w	| 01305E
 	move.b	0x22(a4),d0	| 013062
@@ -20281,24 +20336,25 @@ Monk_OnHit:
 	btst.b	#0x5,d0	| 0130F4
 	bne.w	loc_0135C2	| 0130F8
 	tst.b	d0	| 0130FC
-	bpl.w	loc_0135A8	| 0130FE
+	bpl.w	Monk_OnHitDispatch_2	| 0130FE
 	move.w	#0x26,d0	| 013102
 	jsr	(Sound_PlayPanned).w	| 013106
 	move.b	0xE8(a6),d0	| 01310A
 	move.l	#Monk_OnHit,0xEA(a6)	| 01310E
 	move.l	#0x1C0013,d1	| 013116
 	andi.w	#0x40,d0	| 01311C
-	beq.w	loc_01312A	| 013120
+	beq.w	Monk_OnHitPick	| 013120
 	move.l	#0x220015,d1	| 013124
-loc_01312A:
+| Monk_OnHitPick [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitPick:
 	jsr	(Rand_Byte).w	| 01312A
 	andi.w	#0x1,d0	| 01312E
 	add.w	d0,d1	| 013132
-	move.l	#loc_01317C,(a6)	| 013134
+	move.l	#Monk_OnHitTakeHit,(a6)	| 013134
 	tst.w	0x24(a6)	| 01313A
 	beq.b	loc_013148	| 01313E
 	swap	d1	| 013140
-	move.l	#loc_01326C,(a6)	| 013142
+	move.l	#Monk_OnHitTakeHit_2,(a6)	| 013142
 loc_013148:
 	move.w	d1,0x74(a6)	| 013148
 	movea.l	(a6),a0	| 01314C
@@ -20307,30 +20363,32 @@ loc_013148:
 	move.b	0x22(a4),d0	| 013156
 	move.w	#0x3,0x5C(a6)	| 01315A
 	andi.w	#0x1,d0	| 013160
-	beq.b	loc_01316C	| 013164
+	beq.b	Monk_OnHitDispatch	| 013164
 	move.w	#0xFFFD,0x5C(a6)	| 013166
-loc_01316C:
+| Monk_OnHitDispatch [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitDispatch:
 	move.w	0x5C(a6),0xBC(a6)	| 01316C
 	eori.b	#0x1,d0	| 013172
 	move.b	d0,0x22(a6)	| 013176
 	jmp	(a0)	| 01317A
-loc_01317C:
+| Monk_OnHitTakeHit [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitTakeHit:
 	move.w	#0x8,0xB0(a6)	| 01317C
 	clr.l	0x64(a6)	| 013182
 	move.b	0x21(a6),0x20(a6)	| 013186
 	move.l	#loc_01319E,(a6)	| 01318C
 	subq.w	#0x1,0x86(a6)	| 013192
-	beq.w	loc_013454	| 013196
-	bmi.w	loc_013454	| 01319A
+	beq.w	Monk_OnHitSoundAnim2A	| 013196
+	bmi.w	Monk_OnHitSoundAnim2A	| 01319A
 loc_01319E:
 	movea.l	0xA8(a6),a0	| 01319E
 	tst.b	0x7B(a0)	| 0131A2
 	bmi.w	loc_013250	| 0131A6
-	move.l	#loc_013202,(a6)	| 0131AA
+	move.l	#Monk_OnHitMove,(a6)	| 0131AA
 	cmpi.b	#0x1,0xF0(a0)	| 0131B0
-	bhi.b	loc_013202	| 0131B6
+	bhi.b	Monk_OnHitMove	| 0131B6
 	cmpi.b	#0x2,0xF1(a0)	| 0131B8
-	bne.b	loc_013202	| 0131BE
+	bne.b	Monk_OnHitMove	| 0131BE
 	move.l	#0x20000,0x64(a6)	| 0131C0
 	move.l	#loc_003000,0x6A(a6)	| 0131C8
 	move.l	0x5C(a6),d1	| 0131D0
@@ -20340,12 +20398,13 @@ loc_01319E:
 	add.l	d1,d0	| 0131DA
 	move.l	d0,0x5C(a6)	| 0131DC
 	cmpi.b	#0x2,0xBF(a0)	| 0131E0
-	beq.w	loc_0132A6	| 0131E6
+	beq.w	Monk_OnHitWaitAnim1D	| 0131E6
 	move.l	#0x90000,0x64(a6)	| 0131EA
 	move.l	#loc_005000,0x6A(a6)	| 0131F2
 	move.l	d1,0x5C(a6)	| 0131FA
-	bra.w	loc_0132A6	| 0131FE
-loc_013202:
+	bra.w	Monk_OnHitWaitAnim1D	| 0131FE
+| Monk_OnHitMove [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitMove:
 	move.l	0x5C(a6),d0	| 013202
 	move.w	#0xDE28,d1	| 013206
 	jsr	(Math_MulFixed).w	| 01320A
@@ -20360,13 +20419,14 @@ loc_013224:
 	subq.w	#0x1,0xB0(a6)	| 013228
 	bne.w	Monk_FrameNoCollide	| 01322C
 	move.b	0x21(a6),0x20(a6)	| 013230
-	move.l	#loc_01323C,(a6)	| 013236
-loc_01323C:
+	move.l	#Monk_OnHitFall,(a6)	| 013236
+| Monk_OnHitFall [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitFall:
 	jsr	(Obj_ApplyGravity).w	| 01323C
 	bne.w	Monk_FrameNoCollide	| 013240
 	tst.w	0x86(a6)	| 013244
-	beq.w	loc_013454	| 013248
-	bra.w	loc_013576	| 01324C
+	beq.w	Monk_OnHitSoundAnim2A	| 013248
+	bra.w	Monk_OnHitWaitAnim26	| 01324C
 loc_013250:
 	move.w	0xB0(a6),d0	| 013250
 	andi.w	#0x1,d0	| 013254
@@ -20376,13 +20436,14 @@ loc_01325E:
 	move.b	d0,0x20(a6)	| 01325E
 	eori.w	#0x1,0xB0(a6)	| 013262
 	bra.w	Monk_FrameNoCollide	| 013268
-loc_01326C:
+| Monk_OnHitTakeHit_2 [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitTakeHit_2:
 	move.w	#0x8,0xB0(a6)	| 01326C
 	move.l	#0x40000,0x64(a6)	| 013272
 	move.b	0x21(a6),0x20(a6)	| 01327A
 	move.l	#loc_01328E,(a6)	| 013280
 	subq.w	#0x1,0x86(a6)	| 013286
-	bmi.w	loc_013454	| 01328A
+	bmi.w	Monk_OnHitSoundAnim2A	| 01328A
 loc_01328E:
 	movea.l	0xA8(a6),a0	| 01328E
 	tst.b	0x7B(a0)	| 013292
@@ -20390,35 +20451,39 @@ loc_01328E:
 	move.l	#loc_0132A0,(a6)	| 01329A
 loc_0132A0:
 	subq.w	#0x1,0xB0(a6)	| 0132A0
-	bne.b	loc_013306	| 0132A4
-loc_0132A6:
+	bne.b	Monk_OnHitSoundAnim20	| 0132A4
+| Monk_OnHitWaitAnim1D [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitWaitAnim1D:
 	move.w	#0x1D,0x74(a6)	| 0132A6
 	btst.b	#0x1,0xF0(a6)	| 0132AC
 	beq.b	loc_0132BA	| 0132B2
 	move.w	#0x31,0x74(a6)	| 0132B4
 loc_0132BA:
 	move.b	0x21(a6),0x20(a6)	| 0132BA
-	move.l	#loc_0132C8,(a6)	| 0132C0
-	bra.b	loc_013306	| 0132C6
-loc_0132C8:
+	move.l	#Monk_OnHitWaitAnim1E,(a6)	| 0132C0
+	bra.b	Monk_OnHitSoundAnim20	| 0132C6
+| Monk_OnHitWaitAnim1E [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitWaitAnim1E:
 	tst.w	0x64(a6)	| 0132C8
-	bpl.b	loc_013306	| 0132CC
+	bpl.b	Monk_OnHitSoundAnim20	| 0132CC
 	move.w	#0x1E,0x74(a6)	| 0132CE
-	move.l	#loc_0132DC,(a6)	| 0132D4
-	bra.b	loc_013306	| 0132DA
-loc_0132DC:
+	move.l	#Monk_OnHitWaitAnim1F,(a6)	| 0132D4
+	bra.b	Monk_OnHitSoundAnim20	| 0132DA
+| Monk_OnHitWaitAnim1F [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitWaitAnim1F:
 	tst.b	0x79(a6)	| 0132DC
-	bpl.b	loc_013306	| 0132E0
+	bpl.b	Monk_OnHitSoundAnim20	| 0132E0
 	move.w	#0x1F,0x74(a6)	| 0132E2
-	move.l	#loc_013306,(a6)	| 0132E8
+	move.l	#Monk_OnHitSoundAnim20,(a6)	| 0132E8
 	tst.w	0x86(a6)	| 0132EE
-	beq.b	loc_013306	| 0132F2
+	beq.b	Monk_OnHitSoundAnim20	| 0132F2
 	move.l	#loc_0133BA,0xEA(a6)	| 0132F4
-	move.l	#loc_013368,(a6)	| 0132FC
-	bra.w	loc_013368	| 013302
-loc_013306:
+	move.l	#Monk_OnHitSoundAnim20_2,(a6)	| 0132FC
+	bra.w	Monk_OnHitSoundAnim20_2	| 013302
+| Monk_OnHitSoundAnim20 [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitSoundAnim20:
 	jsr	(Obj_ApplyGravity).w	| 013306
-	bne.b	loc_01334A	| 01330A
+	bne.b	Monk_OnHitMove_2	| 01330A
 	move.w	#0x46,d0	| 01330C
 	jsr	(Sound_PlayPanned).w	| 013310
 	move.w	#0x20,0x74(a6)	| 013314
@@ -20430,12 +20495,13 @@ loc_013324:
 	jsr	(Math_MulFixed).w	| 01332C
 	move.l	d0,0x5C(a6)	| 013330
 	tst.b	0x79(a6)	| 013334
-	bpl.b	loc_01334A	| 013338
+	bpl.b	Monk_OnHitMove_2	| 013338
 	tst.w	0x86(a6)	| 01333A
-	beq.w	loc_013454	| 01333E
+	beq.w	Monk_OnHitSoundAnim2A	| 01333E
 	clr.b	0xE8(a6)	| 013342
-	bra.w	loc_013576	| 013346
-loc_01334A:
+	bra.w	Monk_OnHitWaitAnim26	| 013346
+| Monk_OnHitMove_2 [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitMove_2:
 	move.l	0x5C(a6),d0	| 01334A
 	add.l	d0,0x50(a6)	| 01334E
 	move.w	0xB0(a6),d0	| 013352
@@ -20445,24 +20511,27 @@ loc_01334A:
 loc_013360:
 	move.b	d0,0x20(a6)	| 013360
 	bra.w	Monk_FrameNoCollide	| 013364
-loc_013368:
+| Monk_OnHitSoundAnim20_2 [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitSoundAnim20_2:
 	jsr	(Obj_ApplyGravity).w	| 013368
-	bne.b	loc_0133A8	| 01336C
+	bne.b	Monk_OnHitMove_4	| 01336C
 	move.w	#0x46,d0	| 01336E
 	jsr	(Sound_PlayPanned).w	| 013372
 	move.w	#0x20,0x74(a6)	| 013376
-	move.l	#loc_013386,(a6)	| 01337C
+	move.l	#Monk_OnHitMove_3,(a6)	| 01337C
 	clr.b	0x79(a6)	| 013382
-loc_013386:
+| Monk_OnHitMove_3 [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitMove_3:
 	move.l	0x5C(a6),d0	| 013386
 	move.w	#0xCE5C,d1	| 01338A
 	jsr	(Math_MulFixed).w	| 01338E
 	move.l	d0,0x5C(a6)	| 013392
 	tst.b	0x79(a6)	| 013396
-	bpl.b	loc_0133A8	| 01339A
+	bpl.b	Monk_OnHitMove_4	| 01339A
 	move.l	#Monk_OnHit,0xEA(a6)	| 01339C
-	bra.w	loc_013576	| 0133A4
-loc_0133A8:
+	bra.w	Monk_OnHitWaitAnim26	| 0133A4
+| Monk_OnHitMove_4 [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitMove_4:
 	move.l	0x5C(a6),d0	| 0133A8
 	add.l	d0,0x50(a6)	| 0133AC
 	move.b	0x21(a6),0x20(a6)	| 0133B0
@@ -20503,15 +20572,16 @@ loc_01343E:
 	tst.b	0x79(a6)	| 01343E
 	bpl.b	loc_013450	| 013442
 	tst.w	0x86(a6)	| 013444
-	beq.w	loc_013454	| 013448
-	bra.w	loc_013576	| 01344C
+	beq.w	Monk_OnHitSoundAnim2A	| 013448
+	bra.w	Monk_OnHitWaitAnim26	| 01344C
 loc_013450:
 	bra.w	Monk_FrameNoCollide	| 013450
-loc_013454:
+| Monk_OnHitSoundAnim2A [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitSoundAnim2A:
 	move.w	#0x25,d0	| 013454
 	jsr	(Sound_PlayPanned).w	| 013458
 	btst.b	#0x1,0xF0(a6)	| 01345C
-	bne.w	loc_0134D0	| 013462
+	bne.w	Monk_OnHitWaitAnim27	| 013462
 	move.w	#0x2A,0x74(a6)	| 013466
 	clr.b	0x79(a6)	| 01346C
 	move.b	0x21(a6),0x20(a6)	| 013470
@@ -20526,9 +20596,10 @@ loc_01348E:
 	tst.b	0x79(a6)	| 013496
 	bpl.b	loc_0134B2	| 01349A
 loc_01349C:
-	move.l	#loc_0134A6,(a6)	| 01349C
+	move.l	#Monk_OnHitEnd,(a6)	| 01349C
 	jsr	(Obj_ReleaseScrollLock).w	| 0134A2
-loc_0134A6:
+| Monk_OnHitEnd [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitEnd:
 	subq.b	#0x4,0x69(a6)	| 0134A6
 	bcc.w	loc_0134B2	| 0134AA
 	jmp	(Task_Kill).w	| 0134AE
@@ -20540,12 +20611,14 @@ loc_0134B2:
 	jsr	(Obj_UpdateScreenPos).w	| 0134C2
 	move.w	0x54(a6),0xA(a6)	| 0134C6
 	jmp	(DrawList_Add).w	| 0134CC
-loc_0134D0:
+| Monk_OnHitWaitAnim27 [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitWaitAnim27:
 	move.w	#0x27,0x74(a6)	| 0134D0
 	move.b	0x21(a6),0x20(a6)	| 0134D6
 	move.w	#0x14,0xB0(a6)	| 0134DC
-	move.l	#loc_0134E8,(a6)	| 0134E2
-loc_0134E8:
+	move.l	#Monk_OnHitSpawnAnim28,(a6)	| 0134E2
+| Monk_OnHitSpawnAnim28 [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitSpawnAnim28:
 	subq.w	#0x1,0xB0(a6)	| 0134E8
 	bne.b	loc_0134B2	| 0134EC
 	move.w	#0x3100,d0	| 0134EE
@@ -20579,7 +20652,8 @@ loc_01356A:
 	tst.b	0x79(a6)	| 01356A
 	bpl.w	loc_0134B2	| 01356E
 	bra.w	loc_01349C	| 013572
-loc_013576:
+| Monk_OnHitWaitAnim26 [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitWaitAnim26:
 	move.b	0x21(a6),0x20(a6)	| 013576
 	move.l	#Monk_OnHit,0xEA(a6)	| 01357C
 	move.w	#0x26,0x74(a6)	| 013584
@@ -20591,7 +20665,8 @@ loc_013594:
 	clr.b	0xE8(a6)	| 01359C
 	move.l	0xC(a6),(a6)	| 0135A0
 	bra.w	Monk_FrameNoCollide	| 0135A4
-loc_0135A8:
+| Monk_OnHitDispatch_2 [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitDispatch_2:
 	move.l	0xEA(a6),(a6)	| 0135A8
 	move.l	#Monk_OnHit,0xEA(a6)	| 0135AC
 	movea.l	(a6),a0	| 0135B4
@@ -20599,7 +20674,7 @@ loc_0135A8:
 	move.b	#0xFF,0x40(a6)	| 0135BA
 	jmp	(a0)	| 0135C0
 loc_0135C2:
-	move.l	#loc_0135F6,(a6)	| 0135C2
+	move.l	#Monk_OnHitMove_5,(a6)	| 0135C2
 	move.l	0x5C(a6),0x40(a6)	| 0135C8
 	clr.b	0x71(a6)	| 0135CE
 	jsr	(Anim_SetAction).w	| 0135D2
@@ -20608,9 +20683,10 @@ loc_0135C2:
 	movea.l	0xA8(a6),a4	| 0135E2
 	move.w	0x50(a6),d0	| 0135E6
 	cmp.w	0x50(a4),d0	| 0135EA
-	bls.b	loc_0135F6	| 0135EE
+	bls.b	Monk_OnHitMove_5	| 0135EE
 	move.w	#0x3,0x5C(a6)	| 0135F0
-loc_0135F6:
+| Monk_OnHitMove_5 [C] state reached from Monk_OnHit; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
+Monk_OnHitMove_5:
 	move.l	0x5C(a6),d0	| 0135F6
 	move.w	#0xCBCD,d1	| 0135FA
 	jsr	(Math_MulFixed).w	| 0135FE
@@ -23013,23 +23089,26 @@ SkullFace_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 015C60
 	movea.l	0xA8(a6),a0	| 015C66
 	btst.b	#0x0,0x22(a0)	| 015C6A
-	beq.w	loc_015C7A	| 015C70
+	beq.w	SkullFace_HitDamage	| 015C70
 	ori.b	#0x8,0xB7(a6)	| 015C74
-loc_015C7A:
+| SkullFace_HitDamage [C] damaging hit (+$E8 bit 7): one hit less, cause 0/1 from +$E8 bit 6 (ran in MAME: forced hit, spawned from its record $044912, 2026-12-22)
+SkullFace_HitDamage:
 	tst.b	0xE8(a6)	| 015C7A
 	bpl.w	loc_016226	| 015C7E
 	subq.w	#0x1,0x86(a6)	| 015C82
 	clr.w	0xB0(a6)	| 015C86
 	move.b	0xE8(a6),d0	| 015C8A
 	andi.w	#0x40,d0	| 015C8E
-	beq.w	loc_015C9C	| 015C92
+	beq.w	SkullFace_HitCause	| 015C92
 	move.w	#0x1,0xB0(a6)	| 015C96
-loc_015C9C:
+| SkullFace_HitCause [C] cause 2 when the attacker's +$8E is $FF (ran in MAME: forced hit, spawned from its record $044912, 2026-12-22)
+SkullFace_HitCause:
 	movea.l	0xA8(a6),a0	| 015C9C
 	cmpi.b	#0xFF,0x8E(a0)	| 015CA0
-	bne.w	loc_015CB0	| 015CA6
+	bne.w	SkullFace_HitPick	| 015CA6
 	move.w	#0x2,0xB0(a6)	| 015CAA
-loc_015CB0:
+| SkullFace_HitPick [C] in the air (+$24 non-zero): routine from dat_0161DC by cause; on the ground: loc_015D8C (ran in MAME: forced hit, spawned from its record $044912, 2026-12-22)
+SkullFace_HitPick:
 	tst.l	0x24(a6)	| 015CB0
 	beq.w	loc_015D8C	| 015CB4
 	lea.l	(dat_0161DC,pc),a0	| 015CB8
@@ -23039,7 +23118,8 @@ loc_015CB0:
 	add.w	d0,d0	| 015CC4
 	movea.l	(a0,d0.w),a0	| 015CC6
 	jmp	(a0)	| 015CCA
-loc_015CCC:
+| SkullFace_HitStop [C] blinks while the attacker's +$7B is negative, then back to +$A4 (ran in MAME: forced hit, spawned from its record $044912, 2026-12-22)
+SkullFace_HitStop:
 	move.l	#loc_015CD2,(a6)	| 015CCC
 loc_015CD2:
 	movea.l	0xA8(a6),a0	| 015CD2
@@ -23053,7 +23133,7 @@ loc_015CE8:
 loc_015CEE:
 	move.w	#0x7,0x74(a6)	| 015CEE
 	move.l	#loc_015CFE,0xA4(a6)	| 015CF4
-	bra.b	loc_015CCC	| 015CFC
+	bra.b	SkullFace_HitStop	| 015CFC
 loc_015CFE:
 	move.w	#0x3C,0xB0(a6)	| 015CFE
 	move.l	#loc_015D16,0xA4(a6)	| 015D04
@@ -23066,7 +23146,7 @@ loc_015D16:
 loc_015D22:
 	move.w	#0x8,0x74(a6)	| 015D22
 	move.l	#loc_015D32,0xA4(a6)	| 015D28
-	bra.b	loc_015CCC	| 015D30
+	bra.b	SkullFace_HitStop	| 015D30
 loc_015D32:
 	move.w	#0x3C,0xB0(a6)	| 015D32
 	move.l	#loc_015D4A,0xA4(a6)	| 015D38
@@ -23079,7 +23159,7 @@ loc_015D4A:
 loc_015D56:
 	move.w	#0x7,0x74(a6)	| 015D56
 	move.l	#loc_015D68,0xA4(a6)	| 015D5C
-	bra.w	loc_015CCC	| 015D64
+	bra.w	SkullFace_HitStop	| 015D64
 loc_015D68:
 	move.w	#0x3C,0xB0(a6)	| 015D68
 	move.l	#loc_015D80,0xA4(a6)	| 015D6E
@@ -23100,7 +23180,7 @@ loc_015D8C:
 loc_015DA0:
 	move.w	#0x7,0x74(a6)	| 015DA0
 	move.l	#loc_015DB2,0xA4(a6)	| 015DA6
-	bra.w	loc_015CCC	| 015DAE
+	bra.w	SkullFace_HitStop	| 015DAE
 loc_015DB2:
 	move.w	#0x3C,0xB0(a6)	| 015DB2
 	move.l	#loc_015DCA,0xA4(a6)	| 015DB8
@@ -23113,7 +23193,7 @@ loc_015DCA:
 loc_015DD6:
 	move.w	#0x8,0x74(a6)	| 015DD6
 	move.l	#loc_015DE8,0xA4(a6)	| 015DDC
-	bra.w	loc_015CCC	| 015DE4
+	bra.w	SkullFace_HitStop	| 015DE4
 loc_015DE8:
 	move.w	#0x3C,0xB0(a6)	| 015DE8
 	move.l	#loc_015E00,0xA4(a6)	| 015DEE
@@ -23126,7 +23206,7 @@ loc_015E00:
 loc_015E0C:
 	move.w	#0x7,0x74(a6)	| 015E0C
 	move.l	#loc_015E1E,0xA4(a6)	| 015E12
-	bra.w	loc_015CCC	| 015E1A
+	bra.w	SkullFace_HitStop	| 015E1A
 loc_015E1E:
 	move.w	#0x3C,0xB0(a6)	| 015E1E
 	move.l	#loc_015E36,0xA4(a6)	| 015E24
@@ -23139,18 +23219,19 @@ loc_015E36:
 loc_015E42:
 	movea.l	0x94(a6),a0	| 015E42
 	tst.w	0x86(a0)	| 015E46
-	beq.w	loc_015EB2	| 015E4A
+	beq.w	SkullFace_PartEnd	| 015E4A
 	movea.l	0x94(a6),a0	| 015E4E
 	tst.b	0xE8(a0)	| 015E52
 	bpl.w	loc_015BC4	| 015E56
 	move.w	#0x18D0,d0	| 015E5A
 	jsr	(Sound_Queue).w	| 015E5E
 	move.w	#0x7,0xB2(a6)	| 015E62
-	move.l	#loc_015E6E,(a6)	| 015E68
-loc_015E6E:
+	move.l	#SkullFace_PartBlink,(a6)	| 015E68
+| SkullFace_PartBlink [C] task spawned with the face (+$94 = face): blinks with it while it is hit, every 7 frames (ran in MAME: forced hit, spawned from its record $044912, 2026-12-22)
+SkullFace_PartBlink:
 	movea.l	0x94(a6),a0	| 015E6E
 	tst.w	0x86(a0)	| 015E72
-	beq.w	loc_015EB2	| 015E76
+	beq.w	SkullFace_PartEnd	| 015E76
 	subq.w	#0x1,0xB2(a6)	| 015E7A
 	bne.w	loc_015BC4	| 015E7E
 	eori.w	#0x1,0xB0(a6)	| 015E82
@@ -23165,7 +23246,8 @@ loc_015E6E:
 	nop	| 015EA8
 	move.l	#loc_015E42,(a6)	| 015EAA
 	bra.b	loc_015E42	| 015EB0
-loc_015EB2:
+| SkullFace_PartEnd [C] that task: Task_Kill once the face has no hits left (ran in MAME: forced hit, spawned from its record $044912, 2026-12-22)
+SkullFace_PartEnd:
 	clr.w	0xB0(a6)	| 015EB2
 	jsr	(sub_015EC0,pc)	| 015EB6
 	nop	| 015EBA
@@ -23482,7 +23564,7 @@ loc_016392:
 	bra.w	loc_0163A2	| 01639E
 loc_0163A2:
 	move.l	#loc_0163AE,0xA4(a6)	| 0163A2
-	bra.w	loc_015CCC	| 0163AA
+	bra.w	SkullFace_HitStop	| 0163AA
 loc_0163AE:
 	move.w	#0x1E,0xB0(a6)	| 0163AE
 	move.l	#loc_0163C6,0xA4(a6)	| 0163B4
@@ -44857,9 +44939,10 @@ Kunoichi_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 02AC78
 	movea.l	0xA8(a6),a0	| 02AC7E
 	btst.b	#0x0,0x22(a0)	| 02AC82
-	beq.w	loc_02AC92	| 02AC88
+	beq.w	Kunoichi_OnHitTakeHit	| 02AC88
 	ori.b	#0x8,0xB7(a6)	| 02AC8C
-loc_02AC92:
+| Kunoichi_OnHitTakeHit [C] state reached from Kunoichi_OnHit; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_OnHitTakeHit:
 	btst.b	#0x5,0xE8(a6)	| 02AC92
 	bne.w	Kunoichi_IgnoreHit	| 02AC98
 	tst.b	0xE8(a6)	| 02AC9C
@@ -44873,11 +44956,12 @@ loc_02AC92:
 loc_02ACBE:
 	movea.l	0xA8(a6),a0	| 02ACBE
 	cmpi.b	#0xFF,0x8E(a0)	| 02ACC2
-	bne.w	loc_02ACD2	| 02ACC8
+	bne.w	Kunoichi_OnHitDispatch	| 02ACC8
 	move.w	#0x2,0xB0(a6)	| 02ACCC
-loc_02ACD2:
+| Kunoichi_OnHitDispatch [C] state reached from Kunoichi_OnHit; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_OnHitDispatch:
 	tst.l	0x24(a6)	| 02ACD2
-	beq.w	loc_02AFA2	| 02ACD6
+	beq.w	Kunoichi_HitAir2Dispatch	| 02ACD6
 	lea.l	(dat_02B3F2,pc),a0	| 02ACDA
 	nop	| 02ACDE
 	move.w	0xB0(a6),d0	| 02ACE0
@@ -44892,11 +44976,12 @@ Kunoichi_HitStop:
 loc_02ACFA:
 	movea.l	0xA8(a6),a0	| 02ACFA
 	tst.b	0x7B(a0)	| 02ACFE
-	bpl.w	loc_02AD10	| 02AD02
+	bpl.w	Kunoichi_HitStopDispatch	| 02AD02
 	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02AD06
 	nop	| 02AD0A
 	bra.w	Kunoichi_FrameNoCollide	| 02AD0C
-loc_02AD10:
+| Kunoichi_HitStopDispatch [C] state reached from Kunoichi_HitStop; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_HitStopDispatch:
 	move.w	0xB0(a6),0x20(a6)	| 02AD10
 	movea.l	0xA4(a6),a0	| 02AD16
 	jmp	(a0)	| 02AD1A
@@ -44975,12 +45060,14 @@ loc_02AE3A:
 	move.w	#0x140,d2	| 02AE46
 	jsr	(Range_Above).l	| 02AE4A
 	tst.w	d0	| 02AE50
-	beq.w	loc_02AE5C	| 02AE52
-	move.l	#loc_02AE64,(a6)	| 02AE56
-loc_02AE5C:
+	beq.w	Kunoichi_HitAir1Move	| 02AE52
+	move.l	#Kunoichi_HitAir1FallAnim07,(a6)	| 02AE56
+| Kunoichi_HitAir1Move [C] state reached from Kunoichi_HitAir1; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_HitAir1Move:
 	move.l	0x5C(a6),d0	| 02AE5C
 	add.l	d0,0x50(a6)	| 02AE60
-loc_02AE64:
+| Kunoichi_HitAir1FallAnim07 [C] state reached from Kunoichi_HitAir1; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_HitAir1FallAnim07:
 	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02AE64
 	nop	| 02AE68
 	jsr	(Obj_ApplyGravity).w	| 02AE6A
@@ -45000,8 +45087,9 @@ loc_02AE64:
 	bpl.w	loc_02AEB4	| 02AEAC
 	neg.l	0x5C(a6)	| 02AEB0
 loc_02AEB4:
-	move.l	#loc_02AEBA,(a6)	| 02AEB4
-loc_02AEBA:
+	move.l	#Kunoichi_HitAir1WaitAnim08,(a6)	| 02AEB4
+| Kunoichi_HitAir1WaitAnim08 [C] state reached from Kunoichi_HitAir1; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_HitAir1WaitAnim08:
 	tst.b	0x79(a6)	| 02AEBA
 	bpl.w	Kunoichi_FrameNoCollide	| 02AEBE
 	move.w	#0x8,0x74(a6)	| 02AEC2
@@ -45015,12 +45103,14 @@ loc_02AEDE:
 	move.w	#0x140,d2	| 02AEEA
 	jsr	(Range_Above).l	| 02AEEE
 	tst.w	d0	| 02AEF4
-	beq.w	loc_02AF00	| 02AEF6
-	move.l	#loc_02AF08,(a6)	| 02AEFA
-loc_02AF00:
+	beq.w	Kunoichi_HitAir1Move_2	| 02AEF6
+	move.l	#Kunoichi_HitAir1FallAnim09,(a6)	| 02AEFA
+| Kunoichi_HitAir1Move_2 [C] state reached from Kunoichi_HitAir1; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_HitAir1Move_2:
 	move.l	0x5C(a6),d0	| 02AF00
 	add.l	d0,0x50(a6)	| 02AF04
-loc_02AF08:
+| Kunoichi_HitAir1FallAnim09 [C] state reached from Kunoichi_HitAir1; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_HitAir1FallAnim09:
 	jsr	(Obj_ApplyGravity).w	| 02AF08
 	bne.w	Kunoichi_FrameNoCollide	| 02AF0C
 	andi.b	#0x7F,0x79(a6)	| 02AF10
@@ -45061,7 +45151,8 @@ loc_02AF6C:
 	beq.w	Kunoichi_FrameNoCollide	| 02AF94
 	jsr	(Obj_ReleaseScrollLock).w	| 02AF98
 	jmp	(Task_Kill).l	| 02AF9C
-loc_02AFA2:
+| Kunoichi_HitAir2Dispatch [C] state reached from Kunoichi_HitAir2; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_HitAir2Dispatch:
 	lea.l	(dat_02B3FE,pc),a0	| 02AFA2
 	nop	| 02AFA6
 	move.w	0xB0(a6),d0	| 02AFA8
@@ -45143,8 +45234,9 @@ loc_02B0C2:
 	neg.l	0x60(a6)	| 02B0E0
 loc_02B0E4:
 	move.w	0x20(a6),0xB0(a6)	| 02B0E4
-	move.l	#loc_02B0F0,(a6)	| 02B0EA
-loc_02B0F0:
+	move.l	#Kunoichi_HitGround1AimAnim10,(a6)	| 02B0EA
+| Kunoichi_HitGround1AimAnim10 [C] state reached from Kunoichi_HitGround1; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_HitGround1AimAnim10:
 	move.l	0x5C(a6),d0	| 02B0F0
 	add.l	d0,0x50(a6)	| 02B0F4
 	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02B0F8
@@ -45381,10 +45473,11 @@ Kunoichi_HitNoDamage:
 | KunoichiProj_OnHit [C] hit routine of the thrown object (Kunoichi_SpawnProjectile): +$E8 bit 5 turns it around. Executed in coverage (MAME trace)
 KunoichiProj_OnHit:
 	btst.b	#0x5,0xE8(a6)	| 02B4AA
-	beq.w	loc_02B4BE	| 02B4B0
+	beq.w	KunoichiProj_OnHitDispatch	| 02B4B0
 	neg.l	0x5C(a6)	| 02B4B4
 	eori.b	#0x1,0x22(a6)	| 02B4B8
-loc_02B4BE:
+| KunoichiProj_OnHitDispatch [C] state reached from KunoichiProj_OnHit; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+KunoichiProj_OnHitDispatch:
 	clr.b	0xE8(a6)	| 02B4BE
 	move.l	0xEA(a6),(a6)	| 02B4C2
 	move.l	#KunoichiProj_OnHit,0xEA(a6)	| 02B4C6
@@ -45458,8 +45551,9 @@ loc_02B5DA:
 	jsr	(Obj_DepthScale).w	| 02B5DA
 	move.l	#0x50000,0x64(a6)	| 02B5DE
 	move.l	#0x2000,0x6A(a6)	| 02B5E6
-	move.l	#loc_02B5F4,(a6)	| 02B5EE
-loc_02B5F4:
+	move.l	#Kunoichi_Entrance81End,(a6)	| 02B5EE
+| Kunoichi_Entrance81End [C] state reached from Kunoichi_Entrance81; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_Entrance81End:
 	jsr	(Obj_ApplyGravity).w	| 02B5F4
 	move.l	0x5C(a6),d0	| 02B5F8
 	add.l	d0,0x50(a6)	| 02B5FC
@@ -45536,8 +45630,9 @@ Kunoichi_MoveA4:
 	neg.l	0x5C(a6)	| 02B720
 loc_02B724:
 	jsr	(Obj_FaceTarget).w	| 02B724
-	move.l	#loc_02B72E,(a6)	| 02B728
-loc_02B72E:
+	move.l	#Kunoichi_MoveA4Move,(a6)	| 02B728
+| Kunoichi_MoveA4Move [C] state reached from Kunoichi_MoveA4; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA4Move:
 	move.l	0x5C(a6),d0	| 02B72E
 	add.l	d0,0x50(a6)	| 02B732
 	tst.b	0x79(a6)	| 02B736
@@ -45569,8 +45664,9 @@ Kunoichi_MoveA10:
 	move.w	#0x10,0x72(a6)	| 02B798
 	move.w	#0x0,0x74(a6)	| 02B79E
 	move.w	#0x3C,0xB0(a6)	| 02B7A4
-	move.l	#loc_02B7B0,(a6)	| 02B7AA
-loc_02B7B0:
+	move.l	#Kunoichi_MoveA10Aim,(a6)	| 02B7AA
+| Kunoichi_MoveA10Aim [C] state reached from Kunoichi_MoveA10; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA10Aim:
 	jsr	(Obj_AimAtP1).w	| 02B7B0
 	move.l	a4,0x90(a6)	| 02B7B4
 	jsr	(Obj_FaceTarget).w	| 02B7B8
@@ -45600,8 +45696,9 @@ Kunoichi_MoveA7:
 	move.w	#0x10,0x72(a6)	| 02B816
 	move.w	#0x7,0x74(a6)	| 02B81C
 	andi.b	#0x7F,0x79(a6)	| 02B822
-	move.l	#loc_02B82E,(a6)	| 02B828
-loc_02B82E:
+	move.l	#Kunoichi_MoveA7AimAnim08,(a6)	| 02B828
+| Kunoichi_MoveA7AimAnim08 [C] state reached from Kunoichi_MoveA7; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA7AimAnim08:
 	tst.b	0x79(a6)	| 02B82E
 	bpl.w	Kunoichi_FrameAndCollide	| 02B832
 	move.w	#0x8,0x74(a6)	| 02B836
@@ -45615,8 +45712,9 @@ loc_02B82E:
 	move.l	d0,0x5C(a6)	| 02B866
 	move.l	d1,0x60(a6)	| 02B86A
 	jsr	(Obj_FaceMoveDirection).w	| 02B86E
-	move.l	#loc_02B878,(a6)	| 02B872
-loc_02B878:
+	move.l	#Kunoichi_MoveA7FallAnim09,(a6)	| 02B872
+| Kunoichi_MoveA7FallAnim09 [C] state reached from Kunoichi_MoveA7; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA7FallAnim09:
 	jsr	(sub_02B8AE,pc)	| 02B878
 	nop	| 02B87C
 	jsr	(Obj_ApplyGravity).w	| 02B87E
@@ -45659,15 +45757,17 @@ loc_02B8F8:
 	beq.w	loc_02B918	| 02B910
 	neg.l	0x5C(a6)	| 02B914
 loc_02B918:
-	move.l	#loc_02B91E,(a6)	| 02B918
-loc_02B91E:
+	move.l	#Kunoichi_MoveA3WaitAnim08,(a6)	| 02B918
+| Kunoichi_MoveA3WaitAnim08 [C] state reached from Kunoichi_MoveA3; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA3WaitAnim08:
 	tst.b	0x79(a6)	| 02B91E
 	bpl.w	Kunoichi_FrameAndCollide	| 02B922
 	move.w	#0x8,0x74(a6)	| 02B926
 	move.l	#loc_008000,0x6A(a6)	| 02B92C
 	move.l	#0x80000,0x64(a6)	| 02B934
-	move.l	#loc_02B942,(a6)	| 02B93C
-loc_02B942:
+	move.l	#Kunoichi_MoveA3FallAnim09,(a6)	| 02B93C
+| Kunoichi_MoveA3FallAnim09 [C] state reached from Kunoichi_MoveA3; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA3FallAnim09:
 	move.l	0x5C(a6),d0	| 02B942
 	add.l	d0,0x50(a6)	| 02B946
 	jsr	(Obj_ApplyGravity).w	| 02B94A
@@ -45700,15 +45800,17 @@ loc_02B984:
 	beq.w	loc_02B9C2	| 02B9BA
 	neg.l	0x5C(a6)	| 02B9BE
 loc_02B9C2:
-	move.l	#loc_02B9C8,(a6)	| 02B9C2
-loc_02B9C8:
+	move.l	#Kunoichi_Start79WaitAnim08,(a6)	| 02B9C2
+| Kunoichi_Start79WaitAnim08 [C] state reached from Kunoichi_Start79; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_Start79WaitAnim08:
 	tst.b	0x79(a6)	| 02B9C8
 	bpl.w	Kunoichi_FrameAndCollide	| 02B9CC
 	move.w	#0x8,0x74(a6)	| 02B9D0
 	move.l	#loc_008000,0x6A(a6)	| 02B9D6
 	move.l	#0x80000,0x64(a6)	| 02B9DE
-	move.l	#loc_02B9EC,(a6)	| 02B9E6
-loc_02B9EC:
+	move.l	#Kunoichi_Start79FallAnim09,(a6)	| 02B9E6
+| Kunoichi_Start79FallAnim09 [C] state reached from Kunoichi_Start79; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_Start79FallAnim09:
 	move.l	0x5C(a6),d0	| 02B9EC
 	add.l	d0,0x50(a6)	| 02B9F0
 	jsr	(Obj_ApplyGravity).w	| 02B9F4
@@ -45730,16 +45832,18 @@ Kunoichi_UnusedStart:
 	jsr	(Obj_AimAtP1).w	| 02BA36
 	move.l	a4,0x90(a6)	| 02BA3A
 	jsr	(Obj_FaceTarget).w	| 02BA3E
-	move.l	#loc_02BA48,(a6)	| 02BA42
-loc_02BA48:
+	move.l	#Kunoichi_StartTailWaitAnim08,(a6)	| 02BA42
+| Kunoichi_StartTailWaitAnim08 [C] state reached from Kunoichi_UnusedStart; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_StartTailWaitAnim08:
 	tst.b	0x79(a6)	| 02BA48
 	bpl.w	Kunoichi_FrameNoCollide	| 02BA4C
 	move.w	#0x8,0x74(a6)	| 02BA50
 	move.l	#0x10000,0x60(a6)	| 02BA56
 	move.l	#0xA0000,0x64(a6)	| 02BA5E
 	move.l	#loc_008000,0x6A(a6)	| 02BA66
-	move.l	#loc_02BA74,(a6)	| 02BA6E
-loc_02BA74:
+	move.l	#Kunoichi_StartTailFallAnim09,(a6)	| 02BA6E
+| Kunoichi_StartTailFallAnim09 [C] state reached from Kunoichi_UnusedStart; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_StartTailFallAnim09:
 	move.l	0x60(a6),d0	| 02BA74
 	add.l	d0,0x54(a6)	| 02BA78
 	jsr	(Obj_DepthScale).w	| 02BA7C
@@ -45833,8 +45937,9 @@ loc_02BBB4:
 	neg.l	0x5C(a6)	| 02BBEC
 loc_02BBF0:
 	jsr	(Obj_FaceTarget).w	| 02BBF0
-	move.l	#loc_02BBFA,(a6)	| 02BBF4
-loc_02BBFA:
+	move.l	#Kunoichi_Start80Move,(a6)	| 02BBF4
+| Kunoichi_Start80Move [C] state reached from Kunoichi_Start80; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_Start80Move:
 	move.l	0x5C(a6),d0	| 02BBFA
 	add.l	d0,0x50(a6)	| 02BBFE
 	tst.b	0x79(a6)	| 02BC02
@@ -45921,8 +46026,9 @@ Kunoichi_MoveA12:
 	beq.w	loc_02BD38	| 02BD30
 	neg.w	0xB2(a6)	| 02BD34
 loc_02BD38:
-	move.l	#loc_02BD3E,(a6)	| 02BD38
-loc_02BD3E:
+	move.l	#Kunoichi_MoveA12Aim,(a6)	| 02BD38
+| Kunoichi_MoveA12Aim [C] state reached from Kunoichi_MoveA12; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA12Aim:
 	jsr	(Obj_AimAtP1).l	| 02BD3E
 	move.l	a4,0x90(a6)	| 02BD44
 	jsr	(sub_005146).w	| 02BD48
@@ -46162,8 +46268,9 @@ KunoichiProj_Start:
 	move.l	d0,0x5C(a6)	| 02C122
 	jsr	(Obj_FaceMoveDirection).w	| 02C126
 	move.l	d1,0x64(a6)	| 02C12A
-	move.l	#loc_02C134,(a6)	| 02C12E
-loc_02C134:
+	move.l	#KunoichiProj_StartMove,(a6)	| 02C12E
+| KunoichiProj_StartMove [C] state reached from KunoichiProj_Start; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+KunoichiProj_StartMove:
 	move.l	0x5C(a6),d0	| 02C134
 	add.l	d0,0x50(a6)	| 02C138
 	jsr	(Obj_UpdateScreenPos).w	| 02C13C
@@ -46172,9 +46279,9 @@ loc_02C134:
 	move.w	#0x180,d2	| 02C148
 	jsr	(Range_Above).l	| 02C14C
 	tst.w	d0	| 02C152
-	bne.w	loc_02C194	| 02C154
+	bne.w	KunoichiProj_StartEnd	| 02C154
 	cmpi.w	#0xBC,0x24(a6)	| 02C158
-	bgt.w	loc_02C194	| 02C15E
+	bgt.w	KunoichiProj_StartEnd	| 02C15E
 	move.l	0x64(a6),d0	| 02C162
 	add.l	d0,0x24(a6)	| 02C166
 	bpl.w	Kunoichi_FrameAndCollide	| 02C16A
@@ -46187,7 +46294,8 @@ loc_02C134:
 loc_02C18C:
 	tst.b	0x79(a6)	| 02C18C
 	bpl.w	Kunoichi_FrameAndCollide	| 02C190
-loc_02C194:
+| KunoichiProj_StartEnd [C] state reached from KunoichiProj_Start; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+KunoichiProj_StartEnd:
 	jmp	(Task_Kill).l	| 02C194
 | KunoichiProj_Aim [C] direction to the nearer of the two players (ram_102C6C / ram_102D6C) into +$AC / +$AE. Executed in coverage (MAME trace)
 KunoichiProj_Aim:
@@ -46207,7 +46315,7 @@ KunoichiProj_Aim:
 loc_02C1C8:
 	lea.l	(ram_102D6C-A5_BASE,a5),a1	| 02C1C8
 	tst.b	(a1)	| 02C1CC
-	bmi.b	loc_02C1F6	| 02C1CE
+	bmi.b	KunoichiProj_AimAim	| 02C1CE
 	move.l	0x50(a6),d0	| 02C1D0
 	move.l	0x24(a6),d1	| 02C1D4
 	move.l	0x50(a1),d2	| 02C1D8
@@ -46215,11 +46323,12 @@ loc_02C1C8:
 	jsr	(Math_DirectionTo).w	| 02C1E0
 	swap	d1	| 02C1E4
 	cmp.w	0xAE(a6),d1	| 02C1E6
-	bhi.b	loc_02C1F6	| 02C1EA
+	bhi.b	KunoichiProj_AimAim	| 02C1EA
 	move.w	d1,0xAE(a6)	| 02C1EC
 	move.w	d0,0xAC(a6)	| 02C1F0
 	lea.l	(a1),a4	| 02C1F4
-loc_02C1F6:
+| KunoichiProj_AimAim [C] state reached from KunoichiProj_Aim; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+KunoichiProj_AimAim:
 	cmpi.w	#0xFFFF,0xAE(a6)	| 02C1F6
 	beq.w	KunoichiProj_AimAtShadow	| 02C1FC
 	move.w	0xAE(a6),d1	| 02C200
@@ -46253,15 +46362,17 @@ Kunoichi_MoveA13:
 	neg.l	0x5C(a6)	| 02C266
 	move.w	#0x60,0xB0(a6)	| 02C26A
 loc_02C270:
-	move.l	#loc_02C276,(a6)	| 02C270
-loc_02C276:
+	move.l	#Kunoichi_MoveA13WaitAnim08,(a6)	| 02C270
+| Kunoichi_MoveA13WaitAnim08 [C] state reached from Kunoichi_MoveA13; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA13WaitAnim08:
 	tst.b	0x79(a6)	| 02C276
 	bpl.w	Kunoichi_FrameAndCollide	| 02C27A
 	move.w	#0x8,0x74(a6)	| 02C27E
 	move.l	#loc_008000,0x6A(a6)	| 02C284
 	move.l	#0x100000,0x64(a6)	| 02C28C
-	move.l	#loc_02C29A,(a6)	| 02C294
-loc_02C29A:
+	move.l	#Kunoichi_MoveA13Move,(a6)	| 02C294
+| Kunoichi_MoveA13Move [C] state reached from Kunoichi_MoveA13; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA13Move:
 	move.l	0x5C(a6),d0	| 02C29A
 	add.l	d0,0x50(a6)	| 02C29E
 	move.l	0x64(a6),d0	| 02C2A2
@@ -46275,8 +46386,9 @@ loc_02C29A:
 	clr.w	d0	| 02C2C0
 	move.l	d0,0x50(a6)	| 02C2C2
 	eori.b	#0x1,0x22(a6)	| 02C2C6
-	move.l	#loc_02C2D2,(a6)	| 02C2CC
-loc_02C2D2:
+	move.l	#Kunoichi_MoveA13FallAnim09,(a6)	| 02C2CC
+| Kunoichi_MoveA13FallAnim09 [C] state reached from Kunoichi_MoveA13; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA13FallAnim09:
 	move.l	0x5C(a6),d0	| 02C2D2
 	add.l	d0,0x50(a6)	| 02C2D6
 	jsr	(Obj_ApplyGravity).w	| 02C2DA
@@ -46298,20 +46410,23 @@ Kunoichi_MoveA16:
 	jsr	(Obj_AimAtP1).w	| 02C31C
 	move.l	a4,0x90(a6)	| 02C320
 	jsr	(Obj_FaceTarget).w	| 02C324
-	move.l	#loc_02C32E,(a6)	| 02C328
-loc_02C32E:
+	move.l	#Kunoichi_MoveA16WaitAnim1C,(a6)	| 02C328
+| Kunoichi_MoveA16WaitAnim1C [C] state reached from Kunoichi_MoveA16; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA16WaitAnim1C:
 	tst.b	0x79(a6)	| 02C32E
 	bpl.w	Kunoichi_FrameAndCollide	| 02C332
 	move.w	#0x1C,0x74(a6)	| 02C336
 	move.w	#0x1,0xB0(a6)	| 02C33C
-	move.l	#loc_02C348,(a6)	| 02C342
-loc_02C348:
+	move.l	#Kunoichi_MoveA16WaitAnim1D,(a6)	| 02C342
+| Kunoichi_MoveA16WaitAnim1D [C] state reached from Kunoichi_MoveA16; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA16WaitAnim1D:
 	subq.w	#0x1,0xB0(a6)	| 02C348
 	bpl.w	Kunoichi_FrameAndCollide	| 02C34C
 	move.w	#0x1D,0x74(a6)	| 02C350
 	andi.b	#0x7F,0x79(a6)	| 02C356
-	move.l	#loc_02C362,(a6)	| 02C35C
-loc_02C362:
+	move.l	#Kunoichi_MoveA16WaitAnim1E,(a6)	| 02C35C
+| Kunoichi_MoveA16WaitAnim1E [C] state reached from Kunoichi_MoveA16; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA16WaitAnim1E:
 	tst.b	0x79(a6)	| 02C362
 	bpl.w	Kunoichi_FrameAndCollide	| 02C366
 	move.w	#0x1E,0x74(a6)	| 02C36A
@@ -46322,8 +46437,9 @@ loc_02C362:
 	beq.w	loc_02C396	| 02C38E
 	neg.l	0x5C(a6)	| 02C392
 loc_02C396:
-	move.l	#loc_02C39C,(a6)	| 02C396
-loc_02C39C:
+	move.l	#Kunoichi_MoveA16MoveAnim1F,(a6)	| 02C396
+| Kunoichi_MoveA16MoveAnim1F [C] state reached from Kunoichi_MoveA16; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA16MoveAnim1F:
 	move.l	0x5C(a6),d0	| 02C39C
 	add.l	d0,0x50(a6)	| 02C3A0
 	move.l	0x64(a6),d0	| 02C3A4
@@ -46336,15 +46452,16 @@ loc_02C39C:
 	move.l	#loc_02C3CA,(a6)	| 02C3C4
 loc_02C3CA:
 	btst.b	#0x3,0x79(a6)	| 02C3CA
-	beq.w	loc_02C3F2	| 02C3D0
+	beq.w	Kunoichi_MoveA16FallAnim09	| 02C3D0
 	jsr	(Kunoichi_SpawnProjectile,pc)	| 02C3D4
 	move.w	#0x8,0xB0(a6)	| 02C3D8
 	move.l	#loc_02C3E4,(a6)	| 02C3DE
 loc_02C3E4:
 	subq.w	#0x1,0xB0(a6)	| 02C3E4
 	bpl.w	Kunoichi_FrameAndCollide	| 02C3E8
-	move.l	#loc_02C3F2,(a6)	| 02C3EC
-loc_02C3F2:
+	move.l	#Kunoichi_MoveA16FallAnim09,(a6)	| 02C3EC
+| Kunoichi_MoveA16FallAnim09 [C] state reached from Kunoichi_MoveA16; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveA16FallAnim09:
 	move.l	0x5C(a6),d0	| 02C3F2
 	add.l	d0,0x50(a6)	| 02C3F6
 	jsr	(Obj_ApplyGravity).w	| 02C3FA
@@ -46409,16 +46526,18 @@ loc_02C4B8:
 	beq.w	loc_02C4F0	| 02C4E8
 	neg.l	0x5C(a6)	| 02C4EC
 loc_02C4F0:
-	move.l	#loc_02C4F6,(a6)	| 02C4F0
-loc_02C4F6:
+	move.l	#Kunoichi_Start85Move,(a6)	| 02C4F0
+| Kunoichi_Start85Move [C] state reached from Kunoichi_Start85; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_Start85Move:
 	move.l	0x5C(a6),d0	| 02C4F6
 	add.l	d0,0x50(a6)	| 02C4FA
 	jsr	(Obj_ScreenColumn).w	| 02C4FE
 	cmpi.w	#0x1,d1	| 02C502
 	bne.w	Kunoichi_FrameAndCollide	| 02C506
 	move.w	#0xA,0xB0(a6)	| 02C50A
-	move.l	#loc_02C516,(a6)	| 02C510
-loc_02C516:
+	move.l	#Kunoichi_Start85Move_2,(a6)	| 02C510
+| Kunoichi_Start85Move_2 [C] state reached from Kunoichi_Start85; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_Start85Move_2:
 	move.l	0x5C(a6),d0	| 02C516
 	add.l	d0,0x50(a6)	| 02C51A
 	subq.w	#0x1,0xB0(a6)	| 02C51E
@@ -46447,8 +46566,9 @@ Kunoichi_MoveB6:
 	move.w	#0x23,0x72(a6)	| 02C578
 	move.w	#0x7,0x74(a6)	| 02C57E
 	andi.b	#0x7F,0x79(a6)	| 02C584
-	move.l	#loc_02C590,(a6)	| 02C58A
-loc_02C590:
+	move.l	#Kunoichi_MoveB6AimAnim08,(a6)	| 02C58A
+| Kunoichi_MoveB6AimAnim08 [C] state reached from Kunoichi_MoveB6; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveB6AimAnim08:
 	tst.b	0x79(a6)	| 02C590
 	bpl.w	Kunoichi_FrameAndCollide	| 02C594
 	move.w	#0x8,0x74(a6)	| 02C598
@@ -46462,8 +46582,9 @@ loc_02C590:
 	jsr	(Obj_SpeedVector).w	| 02C5C8
 	move.l	d0,0x5C(a6)	| 02C5CC
 	move.l	d1,0x60(a6)	| 02C5D0
-	move.l	#loc_02C5DA,(a6)	| 02C5D4
-loc_02C5DA:
+	move.l	#Kunoichi_MoveB6FallAnim09,(a6)	| 02C5D4
+| Kunoichi_MoveB6FallAnim09 [C] state reached from Kunoichi_MoveB6; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveB6FallAnim09:
 	move.l	0x5C(a6),d0	| 02C5DA
 	move.l	0x60(a6),d1	| 02C5DE
 	add.l	d0,0x50(a6)	| 02C5E2
@@ -46499,15 +46620,17 @@ loc_02C628:
 	beq.w	loc_02C666	| 02C65E
 	neg.l	0x5C(a6)	| 02C662
 loc_02C666:
-	move.l	#loc_02C66C,(a6)	| 02C666
-loc_02C66C:
+	move.l	#Kunoichi_Start84WaitAnim08,(a6)	| 02C666
+| Kunoichi_Start84WaitAnim08 [C] state reached from Kunoichi_Start84; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_Start84WaitAnim08:
 	tst.b	0x79(a6)	| 02C66C
 	bpl.w	Kunoichi_FrameAndCollide	| 02C670
 	move.w	#0x8,0x74(a6)	| 02C674
 	move.l	#loc_008000,0x6A(a6)	| 02C67A
 	move.l	#0x80000,0x64(a6)	| 02C682
-	move.l	#loc_02C690,(a6)	| 02C68A
-loc_02C690:
+	move.l	#Kunoichi_Start84FallAnim09,(a6)	| 02C68A
+| Kunoichi_Start84FallAnim09 [C] state reached from Kunoichi_Start84; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_Start84FallAnim09:
 	move.l	0x5C(a6),d0	| 02C690
 	add.l	d0,0x50(a6)	| 02C694
 	jsr	(Obj_ApplyGravity).w	| 02C698
@@ -46543,8 +46666,9 @@ Kunoichi_MoveB4:
 	move.w	#0x23,0x72(a6)	| 02C70C
 	move.w	#0x7,0x74(a6)	| 02C712
 	andi.b	#0x7F,0x79(a6)	| 02C718
-	move.l	#loc_02C724,(a6)	| 02C71E
-loc_02C724:
+	move.l	#Kunoichi_MoveB4AimAnim08,(a6)	| 02C71E
+| Kunoichi_MoveB4AimAnim08 [C] state reached from Kunoichi_MoveB4; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveB4AimAnim08:
 	tst.b	0x79(a6)	| 02C724
 	bpl.w	Kunoichi_FrameAndCollide	| 02C728
 	move.w	#0x8,0x74(a6)	| 02C72C
@@ -46558,8 +46682,9 @@ loc_02C724:
 	beq.w	loc_02C764	| 02C75C
 	neg.l	0x5C(a6)	| 02C760
 loc_02C764:
-	move.l	#loc_02C76A,(a6)	| 02C764
-loc_02C76A:
+	move.l	#Kunoichi_MoveB4FallAnim09,(a6)	| 02C764
+| Kunoichi_MoveB4FallAnim09 [C] state reached from Kunoichi_MoveB4; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveB4FallAnim09:
 	move.l	0x5C(a6),d0	| 02C76A
 	add.l	d0,0x50(a6)	| 02C76E
 	jsr	(Obj_ApplyGravity).w	| 02C772
@@ -46638,15 +46763,17 @@ loc_02C878:
 	beq.w	loc_02C898	| 02C890
 	neg.l	0x5C(a6)	| 02C894
 loc_02C898:
-	move.l	#loc_02C89E,(a6)	| 02C898
-loc_02C89E:
+	move.l	#Kunoichi_MoveB2WaitAnim08,(a6)	| 02C898
+| Kunoichi_MoveB2WaitAnim08 [C] state reached from Kunoichi_MoveB2; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveB2WaitAnim08:
 	tst.b	0x79(a6)	| 02C89E
 	bpl.w	Kunoichi_FrameAndCollide	| 02C8A2
 	move.w	#0x8,0x74(a6)	| 02C8A6
 	move.l	#loc_008000,0x6A(a6)	| 02C8AC
 	move.l	#0x80000,0x64(a6)	| 02C8B4
-	move.l	#loc_02C8C2,(a6)	| 02C8BC
-loc_02C8C2:
+	move.l	#Kunoichi_MoveB2FallAnim09,(a6)	| 02C8BC
+| Kunoichi_MoveB2FallAnim09 [C] state reached from Kunoichi_MoveB2; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveB2FallAnim09:
 	move.l	0x5C(a6),d0	| 02C8C2
 	add.l	d0,0x50(a6)	| 02C8C6
 	jsr	(Obj_ApplyGravity).w	| 02C8CA
@@ -46670,8 +46797,9 @@ Kunoichi_MoveB8:
 	beq.w	loc_02C918	| 02C910
 	neg.w	0xB2(a6)	| 02C914
 loc_02C918:
-	move.l	#loc_02C91E,(a6)	| 02C918
-loc_02C91E:
+	move.l	#Kunoichi_MoveB8Aim,(a6)	| 02C918
+| Kunoichi_MoveB8Aim [C] state reached from Kunoichi_MoveB8; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveB8Aim:
 	jsr	(Obj_AimAtP1).l	| 02C91E
 	move.l	a4,0x90(a6)	| 02C924
 	jsr	(sub_005146).w	| 02C928
@@ -46714,15 +46842,17 @@ Kunoichi_MoveB3:
 	neg.l	0x60(a6)	| 02C9C6
 	move.w	#0x1A,0xB0(a6)	| 02C9CA
 loc_02C9D0:
-	move.l	#loc_02C9D6,(a6)	| 02C9D0
-loc_02C9D6:
+	move.l	#Kunoichi_MoveB3WaitAnim08,(a6)	| 02C9D0
+| Kunoichi_MoveB3WaitAnim08 [C] state reached from Kunoichi_MoveB3; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveB3WaitAnim08:
 	tst.b	0x79(a6)	| 02C9D6
 	bpl.w	Kunoichi_FrameAndCollide	| 02C9DA
 	move.w	#0x8,0x74(a6)	| 02C9DE
 	move.l	#loc_008000,0x6A(a6)	| 02C9E4
 	move.l	#0x40000,0x64(a6)	| 02C9EC
-	move.l	#loc_02C9FA,(a6)	| 02C9F4
-loc_02C9FA:
+	move.l	#Kunoichi_MoveB3Fall,(a6)	| 02C9F4
+| Kunoichi_MoveB3Fall [C] state reached from Kunoichi_MoveB3; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_MoveB3Fall:
 	move.l	0x60(a6),d0	| 02C9FA
 	add.l	d0,0x54(a6)	| 02C9FE
 	jsr	(Obj_ClampYToCamera).w	| 02CA02
@@ -46761,10 +46891,10 @@ Kunoichi_IdleA:
 	jmp	(a0)	| 02CA78
 dat_02CA7A:
 	dc.l	loc_02CA9C
-	dc.l	loc_02CAA6
-	dc.l	loc_02CAE6
-	dc.l	loc_02CB66
-	dc.l	loc_02CBC2
+	dc.l	Kunoichi_IdleAPick
+	dc.l	Kunoichi_IdleAPick_2
+	dc.l	Kunoichi_IdleAPick_3
+	dc.l	Kunoichi_IdleAPick_4
 	dc.l	loc_02CC00
 loc_02CA92:
 	move.b	#0xD,0xF9(a6)	| 02CA92
@@ -46772,7 +46902,8 @@ loc_02CA92:
 loc_02CA9C:
 	move.b	#0xC,0xF9(a6)	| 02CA9C
 	bra.w	Kunoichi_PickScriptA	| 02CAA2
-loc_02CAA6:
+| Kunoichi_IdleAPick [C] state reached from Kunoichi_IdleA; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_IdleAPick:
 	lea.l	(dat_02CAD8,pc),a0	| 02CAA6
 	nop	| 02CAAA
 	moveq	#0x0,d0	| 02CAAC
@@ -46791,7 +46922,8 @@ dat_02CAD8:
 	dc.b	0xFF,0x04,0x04,0x04,0x01,0xFF,0x05,0x04,0x04,0xFF
 dat_02CAE2:
 	dc.b	0x01,0x02,0x03,0xFF
-loc_02CAE6:
+| Kunoichi_IdleAPick_2 [C] state reached from Kunoichi_IdleA; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_IdleAPick_2:
 	lea.l	(dat_02CB54,pc),a0	| 02CAE6
 	nop	| 02CAEA
 	moveq	#0x0,d0	| 02CAEC
@@ -46833,7 +46965,8 @@ dat_02CB62:
 	dc.b	0x03,0x01
 dat_02CB64:
 	dc.b	0x04,0x01
-loc_02CB66:
+| Kunoichi_IdleAPick_3 [C] state reached from Kunoichi_IdleA; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_IdleAPick_3:
 	lea.l	(dat_02CBB4,pc),a0	| 02CB66
 	nop	| 02CB6A
 	moveq	#0x0,d0	| 02CB6C
@@ -46863,7 +46996,8 @@ dat_02CBBE:
 	dc.b	0x01,0x07
 dat_02CBC0:
 	dc.b	0x05,0x01
-loc_02CBC2:
+| Kunoichi_IdleAPick_4 [C] state reached from Kunoichi_IdleA; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_IdleAPick_4:
 	lea.l	(dat_02CBF2,pc),a0	| 02CBC2
 	nop	| 02CBC6
 	moveq	#0x0,d0	| 02CBC8
@@ -46927,14 +47061,15 @@ Kunoichi_IdleB:
 	jmp	(a0)	| 02CC7C
 dat_02CC7E:
 	dc.l	loc_02CC92
-	dc.l	loc_02CC9C
-	dc.l	loc_02CCDA
-	dc.l	loc_02CD36
-	dc.l	loc_02CDB4
+	dc.l	Kunoichi_IdleBPick
+	dc.l	Kunoichi_IdleBPick_2
+	dc.l	Kunoichi_IdleBPick_3
+	dc.l	Kunoichi_IdleBPick_4
 loc_02CC92:
 	move.b	#0x8,0xF9(a6)	| 02CC92
 	bra.w	Kunoichi_PickScriptB	| 02CC98
-loc_02CC9C:
+| Kunoichi_IdleBPick [C] state reached from Kunoichi_IdleB; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_IdleBPick:
 	lea.l	(dat_02CCCC,pc),a0	| 02CC9C
 	nop	| 02CCA0
 	moveq	#0x0,d0	| 02CCA2
@@ -46952,7 +47087,8 @@ dat_02CCCC:
 	dc.b	0xFF,0x02,0x02,0x03,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
 dat_02CCD6:
 	dc.b	0x01,0x01,0x01,0x08
-loc_02CCDA:
+| Kunoichi_IdleBPick_2 [C] state reached from Kunoichi_IdleB; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_IdleBPick_2:
 	lea.l	(dat_02CD28,pc),a0	| 02CCDA
 	nop	| 02CCDE
 	moveq	#0x0,d0	| 02CCE0
@@ -46982,7 +47118,8 @@ dat_02CD32:
 	dc.b	0x02,0x01
 dat_02CD34:
 	dc.b	0x04,0x01
-loc_02CD36:
+| Kunoichi_IdleBPick_3 [C] state reached from Kunoichi_IdleB; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_IdleBPick_3:
 	lea.l	(dat_02CDA2,pc),a0	| 02CD36
 	nop	| 02CD3A
 	moveq	#0x0,d0	| 02CD3C
@@ -47023,7 +47160,8 @@ dat_02CDB0:
 	dc.b	0x06,0x01
 dat_02CDB2:
 	dc.b	0x07,0x08
-loc_02CDB4:
+| Kunoichi_IdleBPick_4 [C] state reached from Kunoichi_IdleB; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_IdleBPick_4:
 	lea.l	(dat_02CE02,pc),a0	| 02CDB4
 	nop	| 02CDB8
 	moveq	#0x0,d0	| 02CDBA
@@ -47102,9 +47240,9 @@ dat_02CE9C:
 	dc.l	loc_02CEBE
 	dc.l	loc_02CEC8
 	dc.l	loc_02CEE8
-	dc.l	loc_02CF26
-	dc.l	loc_02CF62
-	dc.l	loc_02CFC2
+	dc.l	Kunoichi_IdleCPick
+	dc.l	Kunoichi_IdleCPick_2
+	dc.l	Kunoichi_IdleCPick_4
 loc_02CEB4:
 	move.b	#0xD,0xF9(a6)	| 02CEB4
 	bra.w	Kunoichi_PickScriptA	| 02CEBA
@@ -47138,7 +47276,8 @@ dat_02CF18:
 	dc.b	0x01,0x03,0x03,0x01,0x01,0xFF,0xFF,0x03,0x03,0xFF
 dat_02CF22:
 	dc.b	0x04,0x04,0x04,0x01
-loc_02CF26:
+| Kunoichi_IdleCPick [C] state reached from Kunoichi_IdleC; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_IdleCPick:
 	lea.l	(dat_02CF56,pc),a0	| 02CF26
 	nop	| 02CF2A
 	moveq	#0x0,d0	| 02CF2C
@@ -47156,7 +47295,8 @@ dat_02CF56:
 	dc.b	0x04,0x03,0x03,0x0D,0x0F,0x0F,0xFF,0x0F,0x0F,0xFF
 dat_02CF60:
 	dc.b	0x05,0x02
-loc_02CF62:
+| Kunoichi_IdleCPick_2 [C] state reached from Kunoichi_IdleC; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_IdleCPick_2:
 	lea.l	(dat_02CFB0,pc),a0	| 02CF62
 	nop	| 02CF66
 	moveq	#0x0,d0	| 02CF68
@@ -47166,12 +47306,13 @@ loc_02CF62:
 	lea.l	(dat_02CFBA,pc),a1	| 02CF78
 	nop	| 02CF7C
 	cmpi.b	#0xFF,0xF9(a6)	| 02CF7E
-	bne.w	loc_02CF96	| 02CF84
+	bne.w	Kunoichi_IdleCPick_3	| 02CF84
 	moveq	#0x0,d0	| 02CF88
 	jsr	(Rand_Byte).w	| 02CF8A
 	andi.b	#0x3,d0	| 02CF8E
 	bra.w	loc_02CFA6	| 02CF92
-loc_02CF96:
+| Kunoichi_IdleCPick_3 [C] state reached from Kunoichi_IdleC; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_IdleCPick_3:
 	lea.l	(dat_02CFBE,pc),a1	| 02CF96
 	nop	| 02CF9A
 	moveq	#0x0,d0	| 02CF9C
@@ -47186,7 +47327,8 @@ dat_02CFBA:
 	dc.b	0x0A,0x0A,0x0C,0x10
 dat_02CFBE:
 	dc.b	0x10,0x10,0x10,0x0A
-loc_02CFC2:
+| Kunoichi_IdleCPick_4 [C] state reached from Kunoichi_IdleC; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
+Kunoichi_IdleCPick_4:
 	lea.l	(dat_02CFF2,pc),a0	| 02CFC2
 	nop	| 02CFC6
 	moveq	#0x0,d0	| 02CFC8

@@ -176,6 +176,13 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   bytes of the record (+$B8-$BB, position) choose its variant (the $0E face's +$BA). Find the records
   (op 4, 13 bytes, index at +4) and point the script at one:
   `bpset 2B34,temp0==0,{temp0=1;d@100B44=<record>;w@100B40=0;g}` (the rest of that script follows).
+- **Many states at once:** list every state target of a character (`#loc_x,(a6)`, `+$0C`, `+$A4`, `+$40`,
+  `+$EA` writes, local branches and `dc.l` script entries) that has no name, WATCH them all in its forced
+  spawns (about 95 addresses per run), then name the ones that ran after their owner routine and what they
+  call: `End` (Task_Kill), `TakeHit`, `Spawn`, `Sound`, `Enter`, `Pick` (Rand_Byte), `Fall`, `Aim`, `Move`,
+  `CheckEdge`, `Dispatch`, plus `AnimNN` for the sub-action they set. A state that only waits keeps its
+  `loc_` label: a name such as `_Wait_5` tells nothing. A state that ran under an `_Unused` label is
+  shared code, so its name drops `Unused`.
 - **Tile logs:** run each forced configuration with `TILELOG=`; a tile of
   `docs/unreached/unreached_labels.csv` seen there moves to `forced_only.csv`; rebuild both sheets
   with `tile_sheet.py X --unreached <csv>` and the README counts.
