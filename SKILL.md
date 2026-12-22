@@ -145,6 +145,42 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   keys from the frame AREA changes (tools/mame_bot_search.lua). Areas count from 0: "Fourth Area" is
   AREA 3, AREA 4 is the ending.
 
+## Verifying routines by forcing them in MAME (owner's method since 2026-12-19, all C)
+
+- **No long random bot runs.** For each routine, find in the code what reaches it (pointer
+  tables, `move.l #X,(a6)` state stores, `Obj_NextState` scripts, a pick by +$F9). If something
+  reaches it, force it in MAME by poking memory or registers and watch it run; if nothing does
+  (ROM searched for its address as a long and as a branch target), name it `<Owner>_Unused*`, tag I,
+  note "nothing reaches it (ROM searched)".
+- **Tool:** `tools/mame_force.lua`, run with `-debug -debugger none` from a save state (area 1 state:
+  `SAVE=1 UPS=0 SAVEAT=6500`). `FORCE` = debugger commands separated by `|` (no `|` inside a
+  command); `WATCH` = hex addresses, each logged once ("BP addr frame") in `seen.txt` with a
+  `bp_<addr>_<frame>.png`; `SNAPS` = frames to save; `TILELOG` = tile log for the unreached lists.
+  Run several in parallel, about 30 s each.
+- **Forcing recipes.** A spawn-table entry: `bpset 5506,temp1==0,{temp1=1;d0=<index*4>;g}` (fires at
+  frame ~478). A move picked by +$F9: break on the `<Char>_ChooseMove` and write `b@(a6+F9)`. Keep an
+  enemy alive with `w@(a6+86)=9` at its hit routine; kill it on the first hit with `=1`. Leave a state
+  that never ends by writing the next routine into +$40, +$0C or (a6) at a point where nothing
+  overwrites it afterwards (setting `pc=` in an action does not work). Force a flag with a
+  conditional bp (`bpset A,(b@(a0+B7)&20)==0,{b@(a0+B7)=b@(a0+B7)+20;g}`).
+- **Debugger traps (each one cost a pass):** numbers are hex, and `A0` is register a0, so write `0A0`;
+  but `0B...` is a binary literal, so write `0xB`; a `bpset` on an address that already has one is
+  ignored; routines entered through `EnemySpawnTable` ($0435FA) carry the table's top byte in PC
+  (watch `401A266`), while the states they move to run untagged (watch `1A266`); `printf` only reaches
+  `seen.txt` through a `BP ` prefix. The coverage logger keeps the low 24 bits of PC for the same
+  reason (tagged code was missing from every trace before 874dcb3).
+- **Forcing from the wrong place can crash the game** (the $0E face's moves 1, 4 and 5 from its
+  waiting state): that is the forcing, not a game bug. Find the normal path first.
+- **Name from snapshots, not from code alone.** Look at the `bp_*.png` and `SNAPS` frames before
+  describing what an object looks like or does (a "horse" and a "blond warrior" were invented once).
+  Tag C only for what ran (forced or in `coverage/*.txt`), say "forced" in the note.
+- **Per character, always look for unused content:** dead code, unreached tiles, sub-actions that
+  no code sets.
+- **Unreached tiles are two lists:** `docs/unreached/unreached_labels.csv` (never seen) and
+  `docs/unreached/forced_only.csv` (seen only in forced runs). Update both after each forcing pass.
+- **The static trace misses code reached only through data tables** (scripts, move tables): such code
+  shows as `dc.b` in the listing, so a name there gets no label until the tracer is taught the table.
+
 ## Discipline
 
 - Tags: C (code read or seen in MAME; say "forced" for a forced run), W (public reference or the
