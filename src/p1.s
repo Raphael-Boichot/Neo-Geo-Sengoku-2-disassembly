@@ -28352,7 +28352,8 @@ loc_01B2A4:
 	bne.w	loc_01AC7A	| 01B2BC
 	jsr	(Obj_ReleaseScrollLock).w	| 01B2C0
 	jmp	(Task_Kill).w	| 01B2C4
-loc_01B2C8:
+| SwordGuard_FrameEnd [C] sword guard frame end: action, shrink, frame, screen position, both collision lists, draw (ran in MAME forced spawns 2026-12-21)
+SwordGuard_FrameEnd:
 	jsr	(Anim_SetAction).w	| 01B2C8
 	jsr	(Obj_SetShrink).w	| 01B2CC
 	jsr	(Anim_FrameOfAction).w	| 01B2D0
@@ -28362,7 +28363,8 @@ loc_01B2C8:
 	jsr	(Collide_AddToListB).w	| 01B2E2
 	jsr	(Collide_AddToListA).w	| 01B2E6
 	jmp	(DrawList_Add).w	| 01B2EA
-loc_01B2EE:
+| SwordGuard_FrameNoCollide [C] sword guard frame end without collision, used while hit (ran in MAME forced spawns 2026-12-21)
+SwordGuard_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 01B2EE
 	jsr	(Obj_SetShrink).w	| 01B2F2
 	jsr	(Anim_FrameOfAction).w	| 01B2F6
@@ -28413,13 +28415,15 @@ SwordGuard_WaitWave:
 	rts	| 01B392
 loc_01B394:
 	jsr	(Obj_TakeScrollLock).w	| 01B394
-	move.l	#loc_01B39E,(a6)	| 01B398
-loc_01B39E:
+	move.l	#SwordGuard_StartDelay,(a6)	| 01B398
+| SwordGuard_StartDelay [C] entries 44/45: waits +$B2 frames (ran in MAME forced spawns 2026-12-21)
+SwordGuard_StartDelay:
 	subq.w	#0x1,0xB2(a6)	| 01B39E
-	bmi.b	loc_01B3A6	| 01B3A2
+	bmi.b	SwordGuard_CircleInit	| 01B3A2
 	rts	| 01B3A4
-loc_01B3A6:
-	move.l	#loc_01B3E0,(a6)	| 01B3A6
+| SwordGuard_CircleInit [C] entries 44/45: takes the screen centre (camera + $A0, $C8) as circle centre, direction and radius from its position (ran in MAME forced spawns 2026-12-21)
+SwordGuard_CircleInit:
+	move.l	#SwordGuard_CircleIn,(a6)	| 01B3A6
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 01B3AC
 	addi.w	#0xA0,d0	| 01B3B0
 	move.w	d0,0x44(a6)	| 01B3B4
@@ -28433,13 +28437,15 @@ loc_01B3A6:
 	jsr	(Math_DirectionTo).w	| 01B3D4
 	move.w	d0,0x84(a6)	| 01B3D8
 	move.l	d1,0x80(a6)	| 01B3DC
-loc_01B3E0:
+| SwordGuard_CircleIn [C] entries 44/45: circles the screen centre (+$40 sets the turn) while the radius shrinks to $8C (ran in MAME forced spawns 2026-12-21)
+SwordGuard_CircleIn:
 	subq.w	#0x1,0x80(a6)	| 01B3E0
 	cmpi.w	#0x8C,0x80(a6)	| 01B3E4
 	bgt.b	loc_01B402	| 01B3EA
 	move.w	#0x8C,0x80(a6)	| 01B3EC
-	move.l	#loc_01B3F8,(a6)	| 01B3F2
-loc_01B3F8:
+	move.l	#SwordGuard_Circle,(a6)	| 01B3F2
+| SwordGuard_Circle [C] entries 44/45: circles at radius $8C until its timer ends and it is level with player 1 in depth, then dashes (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Circle:
 	subq.w	#0x1,0xB0(a6)	| 01B3F8
 	bpl.b	loc_01B402	| 01B3FC
 	clr.w	0xB0(a6)	| 01B3FE
@@ -28460,11 +28466,12 @@ loc_01B402:
 	addq.w	#0x3,d0	| 01B432
 	move.w	d0,0x74(a6)	| 01B434
 	or.w	0xB0(a6),d1	| 01B438
-	bne.w	loc_01B2C8	| 01B43C
-	move.l	#loc_01B450,(a6)	| 01B440
+	bne.w	SwordGuard_FrameEnd	| 01B43C
+	move.l	#SwordGuard_Dash,(a6)	| 01B440
 	move.w	#0x6,0x74(a6)	| 01B446
-	bra.w	loc_01B2C8	| 01B44C
-loc_01B450:
+	bra.w	SwordGuard_FrameEnd	| 01B44C
+| SwordGuard_Dash [C] entries 44/45: sub-action 6, runs at player 1 at 2.75 px per frame until within $46 px (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Dash:
 	jsr	(Obj_AimAtP1).w	| 01B450
 	move.l	a4,0x90(a6)	| 01B454
 	jsr	(Obj_FaceTarget).w	| 01B458
@@ -28475,17 +28482,18 @@ loc_01B450:
 	add.l	d1,0x54(a6)	| 01B472
 	jsr	(Obj_ClampYToCamera).w	| 01B476
 	cmpi.w	#0x46,0xAE(a6)	| 01B47A
-	bgt.w	loc_01B2C8	| 01B480
+	bgt.w	SwordGuard_FrameEnd	| 01B480
 	move.w	#0x7,0x74(a6)	| 01B484
-	move.l	#loc_01B490,(a6)	| 01B48A
-loc_01B490:
+	move.l	#SwordGuard_Slash,(a6)	| 01B48A
+| SwordGuard_Slash [C] entries 44/45: sub-action 7 then 8 (attack), then SwordGuard_NextState (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Slash:
 	jsr	(Obj_FaceTarget).w	| 01B490
 	tst.b	0x79(a6)	| 01B494
-	bpl.w	loc_01B2C8	| 01B498
+	bpl.w	SwordGuard_FrameEnd	| 01B498
 	cmpi.w	#0x8,0x74(a6)	| 01B49C
 	beq.b	loc_01B4AE	| 01B4A2
 	move.w	#0x8,0x74(a6)	| 01B4A4
-	bra.w	loc_01B2C8	| 01B4AA
+	bra.w	SwordGuard_FrameEnd	| 01B4AA
 loc_01B4AE:
 	move.l	#SwordGuard_NextState,(a6)	| 01B4AE
 | SwordGuard_NextState [I] next-state routine (+$0C) of entries 44 and 45 (code read)
@@ -28501,8 +28509,9 @@ SwordGuard_NextState:
 	jsr	(Math_DirectionTo).w	| 01B4CC
 	move.w	d0,0x84(a6)	| 01B4D0
 	move.l	d1,0x80(a6)	| 01B4D4
-	move.l	#loc_01B4DE,(a6)	| 01B4D8
-loc_01B4DE:
+	move.l	#SwordGuard_CircleOut,(a6)	| 01B4D8
+| SwordGuard_CircleOut [C] entries 44/45: spirals back out to radius $96, then circles again after a random 60-123 frames (ran in MAME forced spawns 2026-12-21)
+SwordGuard_CircleOut:
 	addq.w	#0x1,0x80(a6)	| 01B4DE
 	cmpi.w	#0x96,0x80(a6)	| 01B4E2
 	bls.b	loc_01B504	| 01B4E8
@@ -28510,8 +28519,8 @@ loc_01B4DE:
 	andi.w	#0x3F,d0	| 01B4EE
 	addi.w	#0x3C,d0	| 01B4F2
 	move.w	d0,0xB0(a6)	| 01B4F6
-	move.l	#loc_01B3E0,(a6)	| 01B4FA
-	bra.w	loc_01B2C8	| 01B500
+	move.l	#SwordGuard_CircleIn,(a6)	| 01B4FA
+	bra.w	SwordGuard_FrameEnd	| 01B500
 loc_01B504:
 	move.w	0x40(a6),d0	| 01B504
 	add.b	d0,0x85(a6)	| 01B508
@@ -28527,7 +28536,7 @@ loc_01B504:
 	jsr	(Obj_TargetDepthSide).w	| 01B52E
 	addq.w	#0x3,d0	| 01B532
 	move.w	d0,0x74(a6)	| 01B534
-	bra.w	loc_01B2C8	| 01B538
+	bra.w	SwordGuard_FrameEnd	| 01B538
 | SwordGuard_Spawn107 [C] EnemySpawnTable entry 107: entry 46 with palette $5656 (forced spawn in area 1, MAME snapshots, 2026-12-21)
 SwordGuard_Spawn107:
 	move.w	#0x5656,0x20(a6)	| 01B53C
@@ -28555,8 +28564,9 @@ SwordGuard_WaitWave46:
 	rts	| 01B596
 loc_01B598:
 	jsr	(Obj_TakeScrollLock).w	| 01B598
-	move.l	#loc_01B5A2,(a6)	| 01B59C
-loc_01B5A2:
+	move.l	#SwordGuard_Delay46,(a6)	| 01B59C
+| SwordGuard_Delay46 [C] entry 46: waits +$B0 frames, then lines up with player 1 in depth (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Delay46:
 	subq.w	#0x1,0xB0(a6)	| 01B5A2
 	bmi.b	loc_01B5AA	| 01B5A6
 	rts	| 01B5A8
@@ -28567,8 +28577,9 @@ loc_01B5AA:
 	move.l	0x54(a4),0x54(a6)	| 01B5B6
 	move.w	#0x6,0x74(a6)	| 01B5BC
 	move.l	#0x38000,0x80(a6)	| 01B5C2
-	move.l	#loc_01B5D0,(a6)	| 01B5CA
-loc_01B5D0:
+	move.l	#SwordGuard_Dash46,(a6)	| 01B5CA
+| SwordGuard_Dash46 [C] entry 46: sub-action 6, runs at player 1 at 3.5 px per frame until within $4E px (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Dash46:
 	jsr	(Obj_AimAtTarget).w	| 01B5D0
 	move.w	0x50(a6),d0	| 01B5D4
 	sub.w	0x50(a4),d0	| 01B5D8
@@ -28577,7 +28588,7 @@ loc_01B5D0:
 loc_01B5E0:
 	cmpi.w	#0x4E,d0	| 01B5E0
 	bgt.b	loc_01B5EC	| 01B5E4
-	move.l	#loc_01B60A,(a6)	| 01B5E6
+	move.l	#SwordGuard_Slash46,(a6)	| 01B5E6
 loc_01B5EC:
 	move.w	0xAC(a6),0x84(a6)	| 01B5EC
 	jsr	(Obj_SnapDirectionH).w	| 01B5F2
@@ -28585,14 +28596,15 @@ loc_01B5EC:
 	add.l	d0,0x50(a6)	| 01B5FA
 	add.l	d1,0x54(a6)	| 01B5FE
 	jsr	(Obj_ClampYToCamera).w	| 01B602
-	bra.w	loc_01B2C8	| 01B606
-loc_01B60A:
+	bra.w	SwordGuard_FrameEnd	| 01B606
+| SwordGuard_Slash46 [C] entry 46: sub-action 7 attack, then SwordGuard_NextState46 (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Slash46:
 	move.w	#0x7,0x74(a6)	| 01B60A
 	move.l	#loc_01B61A,(a6)	| 01B610
 	jsr	(Obj_FaceTarget).w	| 01B616
 loc_01B61A:
 	tst.b	0x79(a6)	| 01B61A
-	bpl.w	loc_01B2C8	| 01B61E
+	bpl.w	SwordGuard_FrameEnd	| 01B61E
 	move.l	#SwordGuard_NextState46,(a6)	| 01B622
 | SwordGuard_NextState46 [I] next-state routine (+$0C) of entry 46 (code read)
 SwordGuard_NextState46:
@@ -28604,17 +28616,18 @@ SwordGuard_NextState46:
 loc_01B640:
 	jsr	(Obj_SpeedVector).w	| 01B640
 	move.l	d0,0x5C(a6)	| 01B644
-	move.l	#loc_01B64E,(a6)	| 01B648
-loc_01B64E:
+	move.l	#SwordGuard_RunOff,(a6)	| 01B648
+| SwordGuard_RunOff [C] entries 46/48 after their attack: runs straight on and is removed at the screen edge, dropping its scroll lock (ran in MAME forced spawns 2026-12-21)
+SwordGuard_RunOff:
 	move.l	0x5C(a6),d0	| 01B64E
 	add.l	d0,0x50(a6)	| 01B652
 	jsr	(Obj_ScreenColumn).w	| 01B656
 	cmpi.b	#0x2,d1	| 01B65A
-	bne.w	loc_01B2C8	| 01B65E
+	bne.w	SwordGuard_FrameEnd	| 01B65E
 	move.w	0x5C(a6),d1	| 01B662
 	eor.w	d1,d0	| 01B666
 	andi.w	#0x8000,d0	| 01B668
-	bne.w	loc_01B2C8	| 01B66C
+	bne.w	SwordGuard_FrameEnd	| 01B66C
 	jsr	(Obj_DropScrollLock).w	| 01B670
 	jmp	(Task_Kill).w	| 01B674
 | SwordGuard_Spawn108 [C] EnemySpawnTable entry 108: entry 47 with palette $5656 (forced spawn in area 1, MAME snapshots, 2026-12-21)
@@ -28643,30 +28656,32 @@ SwordGuard_WaitWave47:
 	rts	| 01B6D0
 loc_01B6D2:
 	jsr	(Obj_TakeScrollLock).w	| 01B6D2
-	move.l	#loc_01B700,(a6)	| 01B6D6
+	move.l	#SwordGuard_WalkIn47,(a6)	| 01B6D6
 	move.w	#0x6,0x74(a6)	| 01B6DC
 	move.l	#0x30000,0x5C(a6)	| 01B6E2
 	move.l	#0x30000,0x80(a6)	| 01B6EA
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 01B6F2
 	cmp.w	0x50(a6),d0	| 01B6F6
-	bgt.b	loc_01B700	| 01B6FA
+	bgt.b	SwordGuard_WalkIn47	| 01B6FA
 	neg.l	0x5C(a6)	| 01B6FC
-loc_01B700:
+| SwordGuard_WalkIn47 [C] entry 47: walks in from the nearer screen side at 3 px per frame for +$B0 frames (ran in MAME forced spawns 2026-12-21)
+SwordGuard_WalkIn47:
 	move.l	0x5C(a6),d0	| 01B700
 	jsr	(Obj_FaceMoveDirection).w	| 01B704
 	add.l	d0,0x50(a6)	| 01B708
 	subq.w	#0x1,0xB0(a6)	| 01B70C
-	bpl.w	loc_01B2C8	| 01B710
+	bpl.w	SwordGuard_FrameEnd	| 01B710
 	move.w	0xB2(a6),0xB0(a6)	| 01B714
-	move.l	#loc_01B720,(a6)	| 01B71A
-loc_01B720:
+	move.l	#SwordGuard_Watch47,(a6)	| 01B71A
+| SwordGuard_Watch47 [C] entry 47: faces player 1 for +$B2 frames, then picks a random speed of 2-3 px per frame (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Watch47:
 	jsr	(Obj_AimAtP1).w	| 01B720
 	move.l	a4,0x90(a6)	| 01B724
 	jsr	(Obj_TargetDepthSide).w	| 01B728
 	addi.w	#0x0,d0	| 01B72C
 	move.w	d0,0x74(a6)	| 01B730
 	subq.w	#0x1,0xB2(a6)	| 01B734
-	bpl.w	loc_01B2C8	| 01B738
+	bpl.w	SwordGuard_FrameEnd	| 01B738
 	moveq	#0x0,d0	| 01B73C
 	jsr	(Rand_Byte).w	| 01B73E
 	move.b	d0,-(a7)	| 01B742
@@ -28675,8 +28690,9 @@ loc_01B720:
 	addi.l	#0x20000,d0	| 01B748
 	move.l	d0,0x80(a6)	| 01B74E
 	move.w	0xB0(a6),0xB2(a6)	| 01B752
-	move.l	#loc_01B75E,(a6)	| 01B758
-loc_01B75E:
+	move.l	#SwordGuard_LineUp47,(a6)	| 01B758
+| SwordGuard_LineUp47 [C] entry 47: moves in depth until level with player 1 (ran in MAME forced spawns 2026-12-21)
+SwordGuard_LineUp47:
 	jsr	(Obj_AimAtP1).w	| 01B75E
 	move.l	a4,0x90(a6)	| 01B762
 	move.w	0xAC(a6),0x84(a6)	| 01B766
@@ -28690,11 +28706,12 @@ loc_01B75E:
 	jsr	(Obj_TurnVertical).w	| 01B782
 	jsr	(Obj_SpeedVector).w	| 01B786
 	add.l	d1,0x54(a6)	| 01B78A
-	bra.w	loc_01B2C8	| 01B78E
+	bra.w	SwordGuard_FrameEnd	| 01B78E
 loc_01B792:
-	move.l	#loc_01B79C,(a6)	| 01B792
+	move.l	#SwordGuard_Dash47,(a6)	| 01B792
 	addq.w	#0x1,0x80(a6)	| 01B798
-loc_01B79C:
+| SwordGuard_Dash47 [C] entry 47: sub-action 6, runs at player 1 until within $4E px (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Dash47:
 	jsr	(Obj_AimAtP1).w	| 01B79C
 	move.l	a4,0x90(a6)	| 01B7A0
 	move.w	0xAC(a6),0x84(a6)	| 01B7A4
@@ -28705,13 +28722,14 @@ loc_01B79C:
 	bls.b	loc_01B7CA	| 01B7BC
 	jsr	(Obj_SpeedVector).w	| 01B7BE
 	add.l	d0,0x50(a6)	| 01B7C2
-	bra.w	loc_01B2C8	| 01B7C6
+	bra.w	SwordGuard_FrameEnd	| 01B7C6
 loc_01B7CA:
 	move.w	#0x7,0x74(a6)	| 01B7CA
-	move.l	#loc_01B7D6,(a6)	| 01B7D0
-loc_01B7D6:
+	move.l	#SwordGuard_Slash47,(a6)	| 01B7D0
+| SwordGuard_Slash47 [C] entry 47: sub-action 7 attack, then SwordGuard_NextState47 (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Slash47:
 	tst.b	0x79(a6)	| 01B7D6
-	bpl.w	loc_01B2C8	| 01B7DA
+	bpl.w	SwordGuard_FrameEnd	| 01B7DA
 	subq.w	#0x1,0x80(a6)	| 01B7DE
 	move.l	#SwordGuard_NextState47,(a6)	| 01B7E2
 | SwordGuard_NextState47 [I] next-state routine (+$0C) of entry 47 (code read)
@@ -28727,8 +28745,9 @@ SwordGuard_NextState47:
 	jsr	(Obj_HeadToCentre).w	| 01B80C
 	jsr	(Obj_SpeedVector).w	| 01B810
 	move.l	d0,0x5C(a6)	| 01B814
-	move.l	#loc_01B81E,(a6)	| 01B818
-loc_01B81E:
+	move.l	#SwordGuard_Retreat47,(a6)	| 01B818
+| SwordGuard_Retreat47 [C] entry 47: walks back toward the screen centre for a random 10-73 frames, then watches again (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Retreat47:
 	subq.w	#0x1,0xB4(a6)	| 01B81E
 	bpl.b	loc_01B82A	| 01B822
 	move.l	#loc_01B82A,(a6)	| 01B824
@@ -28743,12 +28762,12 @@ loc_01B82A:
 	eor.w	d2,d0	| 01B844
 	andi.w	#0x8000,d0	| 01B846
 	bne.b	loc_01B852	| 01B84A
-	move.l	#loc_01B720,(a6)	| 01B84C
+	move.l	#SwordGuard_Watch47,(a6)	| 01B84C
 loc_01B852:
 	jsr	(Obj_TargetDepthSide).w	| 01B852
 	addq.w	#0x3,d0	| 01B856
 	move.w	d0,0x74(a6)	| 01B858
-	bra.w	loc_01B2C8	| 01B85C
+	bra.w	SwordGuard_FrameEnd	| 01B85C
 | SwordGuard_Spawn109 [C] EnemySpawnTable entry 109: entry 48 with palette $5656 (forced spawn in area 1, MAME snapshots, 2026-12-21)
 SwordGuard_Spawn109:
 	move.w	#0x5656,0x20(a6)	| 01B860
@@ -28776,8 +28795,9 @@ SwordGuard_WaitWave48:
 	rts	| 01B8BA
 loc_01B8BC:
 	jsr	(Obj_TakeScrollLock).w	| 01B8BC
-	move.l	#loc_01B8C6,(a6)	| 01B8C0
-loc_01B8C6:
+	move.l	#SwordGuard_Delay48,(a6)	| 01B8C0
+| SwordGuard_Delay48 [C] entry 48: waits +$B0 frames, then lines up with player 1 in depth (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Delay48:
 	subq.w	#0x1,0xB0(a6)	| 01B8C6
 	bmi.b	loc_01B8CE	| 01B8CA
 	rts	| 01B8CC
@@ -28788,8 +28808,9 @@ loc_01B8CE:
 	move.l	0x54(a4),0x54(a6)	| 01B8DA
 	move.w	#0x6,0x74(a6)	| 01B8E0
 	move.l	#0x38000,0x80(a6)	| 01B8E6
-	move.l	#loc_01B8F4,(a6)	| 01B8EE
-loc_01B8F4:
+	move.l	#SwordGuard_Dash48,(a6)	| 01B8EE
+| SwordGuard_Dash48 [C] entry 48: runs at player 1 at 3.5 px per frame until within $4E px, then runs off without attacking (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Dash48:
 	jsr	(Obj_AimAtTarget).w	| 01B8F4
 	move.w	0x50(a6),d0	| 01B8F8
 	sub.w	0x50(a4),d0	| 01B8FC
@@ -28806,7 +28827,7 @@ loc_01B910:
 	add.l	d0,0x50(a6)	| 01B91E
 	add.l	d1,0x54(a6)	| 01B922
 	jsr	(Obj_ClampYToCamera).w	| 01B926
-	bra.w	loc_01B2C8	| 01B92A
+	bra.w	SwordGuard_FrameEnd	| 01B92A
 loc_01B92E:
 	move.l	#SwordGuard_NextState48,(a6)	| 01B92E
 | SwordGuard_NextState48 [I] next-state routine (+$0C) of entry 48 (code read)
@@ -28825,11 +28846,11 @@ loc_01B95A:
 	add.l	d0,0x50(a6)	| 01B95E
 	jsr	(Obj_ScreenColumn).w	| 01B962
 	cmpi.b	#0x2,d1	| 01B966
-	bne.w	loc_01B2C8	| 01B96A
+	bne.w	SwordGuard_FrameEnd	| 01B96A
 	move.w	0x5C(a6),d1	| 01B96E
 	eor.w	d1,d0	| 01B972
 	andi.w	#0x8000,d0	| 01B974
-	bne.w	loc_01B2C8	| 01B978
+	bne.w	SwordGuard_FrameEnd	| 01B978
 	jsr	(Obj_DropScrollLock).w	| 01B97C
 	jmp	(Task_Kill).w	| 01B980
 | SwordGuard_OnHit [I] hit routine (+$EA) of the code $0B sword guards (code read)
@@ -28837,19 +28858,19 @@ SwordGuard_OnHit:
 	jsr	(Obj_PackStatus).w	| 01B984
 	movea.l	0xA8(a6),a0	| 01B988
 	cmpi.b	#0xFF,0x8E(a0)	| 01B98C
-	beq.w	loc_01BC5A	| 01B992
+	beq.w	SwordGuard_Flee	| 01B992
 	move.b	0xE8(a6),d0	| 01B996
 	btst.b	#0x5,d0	| 01B99A
-	bne.w	loc_01BBE8	| 01B99E
+	bne.w	SwordGuard_PushedBack	| 01B99E
 	tst.b	d0	| 01B9A2
-	bpl.w	loc_01BBD0	| 01B9A4
+	bpl.w	SwordGuard_IgnoreHit	| 01B9A4
 	moveq	#0x9,d1	| 01B9A8
 	andi.w	#0x40,d0	| 01B9AA
 	beq.w	loc_01B9B4	| 01B9AE
 	moveq	#0xA,d1	| 01B9B2
 loc_01B9B4:
 	move.w	d1,0x74(a6)	| 01B9B4
-	move.l	#loc_01B9EE,(a6)	| 01B9B8
+	move.l	#SwordGuard_HitFlash,(a6)	| 01B9B8
 	move.w	#0x1C,d0	| 01B9BE
 	jsr	(Sound_PlayPanned).w	| 01B9C2
 	movea.l	(a6),a0	| 01B9C6
@@ -28864,19 +28885,21 @@ loc_01B9E4:
 	eori.b	#0x1,d0	| 01B9E4
 	move.b	d0,0x22(a6)	| 01B9E8
 	jmp	(a0)	| 01B9EC
-loc_01B9EE:
+| SwordGuard_HitFlash [C] hit: 10 frames of flashing palette, loses a hit point (+$86) (ran in MAME forced spawns 2026-12-21)
+SwordGuard_HitFlash:
 	move.w	#0xA,0xB6(a6)	| 01B9EE
 	clr.l	0x64(a6)	| 01B9F4
 	move.l	#loc_01BA0A,(a6)	| 01B9F8
 	subq.w	#0x1,0x86(a6)	| 01B9FE
-	bmi.w	loc_01BA9A	| 01BA02
-	beq.w	loc_01BA9A	| 01BA06
+	bmi.w	SwordGuard_Defeated	| 01BA02
+	beq.w	SwordGuard_Defeated	| 01BA06
 loc_01BA0A:
 	movea.l	0xA8(a6),a0	| 01BA0A
 	tst.b	0x7B(a0)	| 01BA0E
 	bmi.w	loc_01BA7E	| 01BA12
-	move.l	#loc_01BA1C,(a6)	| 01BA16
-loc_01BA1C:
+	move.l	#SwordGuard_HitSlide,(a6)	| 01BA16
+| SwordGuard_HitSlide [I] hit: slides back with friction while flashing (code read)
+SwordGuard_HitSlide:
 	move.l	0x5C(a6),d0	| 01BA1C
 	move.w	#0xE933,d1	| 01BA20
 	jsr	(Math_MulFixed).w	| 01BA24
@@ -28889,20 +28912,20 @@ loc_01BA1C:
 loc_01BA3E:
 	move.b	d0,0x20(a6)	| 01BA3E
 	subq.w	#0x1,0xB6(a6)	| 01BA42
-	bne.w	loc_01B2EE	| 01BA46
+	bne.w	SwordGuard_FrameNoCollide	| 01BA46
 	move.b	0x21(a6),0x20(a6)	| 01BA4A
 	move.l	#loc_01BA56,(a6)	| 01BA50
 loc_01BA56:
 	tst.b	0x79(a6)	| 01BA56
-	bpl.w	loc_01B2EE	| 01BA5A
+	bpl.w	SwordGuard_FrameNoCollide	| 01BA5A
 	move.b	0x21(a6),0x20(a6)	| 01BA5E
 	move.l	#loc_01BA6A,(a6)	| 01BA64
 loc_01BA6A:
 	jsr	(Obj_ApplyGravity).w	| 01BA6A
-	bne.w	loc_01B2EE	| 01BA6E
+	bne.w	SwordGuard_FrameNoCollide	| 01BA6E
 	tst.w	0x86(a6)	| 01BA72
-	beq.w	loc_01BA9A	| 01BA76
-	bra.w	loc_01BBB2	| 01BA7A
+	beq.w	SwordGuard_Defeated	| 01BA76
+	bra.w	SwordGuard_Recover	| 01BA7A
 loc_01BA7E:
 	move.w	0xB6(a6),d0	| 01BA7E
 	andi.w	#0x1,d0	| 01BA82
@@ -28911,8 +28934,9 @@ loc_01BA7E:
 loc_01BA8C:
 	move.b	d0,0x20(a6)	| 01BA8C
 	eori.w	#0x1,0xB6(a6)	| 01BA90
-	bra.w	loc_01B2EE	| 01BA96
-loc_01BA9A:
+	bra.w	SwordGuard_FrameNoCollide	| 01BA96
+| SwordGuard_Defeated [I] last hit point gone: sound $1E, then collapses (+$F0 bit 1) or is knocked flying (code read)
+SwordGuard_Defeated:
 	move.w	#0x1E,d0	| 01BA9A
 	jsr	(Sound_PlayPanned).w	| 01BA9E
 	move.b	0x21(a6),0x20(a6)	| 01BAA2
@@ -28929,21 +28953,23 @@ loc_01BAD0:
 	move.l	#0x40000,0x64(a6)	| 01BAD0
 	move.l	#0x4000,0x6A(a6)	| 01BAD8
 	move.b	#0x2,0x1E(a6)	| 01BAE0
-	move.l	#loc_01BAEC,(a6)	| 01BAE6
-loc_01BAEC:
+	move.l	#SwordGuard_KnockedFlying,(a6)	| 01BAE6
+| SwordGuard_KnockedFlying [I] defeated: sub-action $0C flying back under gravity, then $0D on landing (code read; not reached in the forced runs)
+SwordGuard_KnockedFlying:
 	move.l	0x5C(a6),d0	| 01BAEC
 	add.l	d0,0x50(a6)	| 01BAF0
 	jsr	(Obj_ApplyGravity).w	| 01BAF4
-	bne.w	loc_01B2EE	| 01BAF8
+	bne.w	SwordGuard_FrameNoCollide	| 01BAF8
 	move.w	#0xD,0x74(a6)	| 01BAFC
 	clr.b	0x79(a6)	| 01BB02
 	move.l	#loc_01BB0C,(a6)	| 01BB06
 loc_01BB0C:
 	tst.b	0x79(a6)	| 01BB0C
-	bpl.w	loc_01B2EE	| 01BB10
+	bpl.w	SwordGuard_FrameNoCollide	| 01BB10
 	jsr	(Obj_ReleaseScrollLock).w	| 01BB14
-	move.l	#loc_01BB1E,(a6)	| 01BB18
-loc_01BB1E:
+	move.l	#SwordGuard_FadeOutFlying,(a6)	| 01BB18
+| SwordGuard_FadeOutFlying [I] after SwordGuard_KnockedFlying: flickers and shrinks out, then Task_Kill (code read)
+SwordGuard_FadeOutFlying:
 	move.b	0x21(a6),0x20(a6)	| 01BB1E
 	move.l	a6,d0	| 01BB24
 	swap	d0	| 01BB26
@@ -28968,12 +28994,14 @@ loc_01BB4A:
 loc_01BB62:
 	move.w	#0xB,0x74(a6)	| 01BB62
 	clr.b	0x79(a6)	| 01BB68
-	move.l	#loc_01BB72,(a6)	| 01BB6C
-loc_01BB72:
+	move.l	#SwordGuard_Collapse,(a6)	| 01BB6C
+| SwordGuard_Collapse [C] defeated: sub-action $0B until its animation ends (ran in MAME forced spawns 2026-12-21)
+SwordGuard_Collapse:
 	tst.b	0x79(a6)	| 01BB72
-	bpl.w	loc_01B2EE	| 01BB76
-	move.l	#loc_01BB80,(a6)	| 01BB7A
-loc_01BB80:
+	bpl.w	SwordGuard_FrameNoCollide	| 01BB76
+	move.l	#SwordGuard_FadeOut,(a6)	| 01BB7A
+| SwordGuard_FadeOut [C] after SwordGuard_Collapse: flickers and shrinks out, releases the scroll lock, Task_Kill (ran in MAME forced spawns 2026-12-21)
+SwordGuard_FadeOut:
 	move.b	0x21(a6),0x20(a6)	| 01BB80
 	move.l	a6,d0	| 01BB86
 	swap	d0	| 01BB88
@@ -28986,24 +29014,27 @@ loc_01BB80:
 loc_01BB9E:
 	subq.b	#0x3,0x68(a6)	| 01BB9E
 	subq.b	#0x4,0x69(a6)	| 01BBA2
-	bcc.w	loc_01B2EE	| 01BBA6
+	bcc.w	SwordGuard_FrameNoCollide	| 01BBA6
 	jsr	(Obj_ReleaseScrollLock).w	| 01BBAA
 	jmp	(Task_Kill).w	| 01BBAE
-loc_01BBB2:
+| SwordGuard_Recover [I] after a hit that leaves hit points: back to the next-state routine (code read)
+SwordGuard_Recover:
 	move.b	0x21(a6),0x20(a6)	| 01BBB2
 	clr.b	0xE8(a6)	| 01BBB8
 	clr.b	0x7B(a6)	| 01BBBC
 	move.l	#SwordGuard_OnHit,0xEA(a6)	| 01BBC0
 	move.l	0xC(a6),(a6)	| 01BBC8
-	bra.w	loc_01B2EE	| 01BBCC
-loc_01BBD0:
+	bra.w	SwordGuard_FrameNoCollide	| 01BBCC
+| SwordGuard_IgnoreHit [I] hit flag without bit 7: resumes its state (code read)
+SwordGuard_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 01BBD0
 	move.l	#SwordGuard_OnHit,0xEA(a6)	| 01BBD4
 	movea.l	(a6),a0	| 01BBDC
 	clr.b	0xE8(a6)	| 01BBDE
 	clr.b	0x7B(a6)	| 01BBE2
 	jmp	(a0)	| 01BBE6
-loc_01BBE8:
+| SwordGuard_PushedBack [I] hit with +$E8 bit 5: pushed back 5 px per frame with friction, then resumes (code read)
+SwordGuard_PushedBack:
 	move.l	#loc_01BC16,(a6)	| 01BBE8
 	clr.b	0x71(a6)	| 01BBEE
 	jsr	(Anim_SetAction).w	| 01BBF2
@@ -29022,7 +29053,7 @@ loc_01BC16:
 	add.l	0x50(a6),d0	| 01BC26
 	move.l	d0,0x50(a6)	| 01BC2A
 	tst.b	0x7A(a6)	| 01BC2E
-	bne.w	loc_01B2EE	| 01BC32
+	bne.w	SwordGuard_FrameNoCollide	| 01BC32
 	clr.b	0xE8(a6)	| 01BC36
 	clr.b	0x7B(a6)	| 01BC3A
 	move.b	#0x80,0x79(a6)	| 01BC3E
@@ -29031,7 +29062,8 @@ loc_01BC16:
 	move.l	0x40(a6),0x5C(a6)	| 01BC50
 	movea.l	(a6),a0	| 01BC56
 	jmp	(a0)	| 01BC58
-loc_01BC5A:
+| SwordGuard_Flee [I] attacker with +$8E = $FF: sub-action $0E, accelerates away and is removed at the screen edge (code read)
+SwordGuard_Flee:
 	movea.l	0xA8(a6),a0	| 01BC5A
 	move.l	#0x2000,0x60(a6)	| 01BC5E
 	btst.b	#0x0,0x22(a0)	| 01BC66
@@ -29051,7 +29083,7 @@ loc_01BC94:
 	add.l	d0,0x50(a6)	| 01BCA0
 	jsr	(Obj_ScreenColumn).w	| 01BCA4
 	cmpi.b	#0x2,d1	| 01BCA8
-	bne.w	loc_01B2EE	| 01BCAC
+	bne.w	SwordGuard_FrameNoCollide	| 01BCAC
 	jsr	(Obj_ReleaseScrollLock).w	| 01BCB0
 	jmp	(Task_Kill).w	| 01BCB4
 | Kojiro_SetDefaults [C] Area 1 boss Kojiro (code $0C, spawned at $01044A): 10 hits (+$86), hit routine Kojiro_OnHit, +$BE = $FFFF (dies into the golden demon), spawns his mount (KojiroMount_Start), then Kojiro_IntroRise. Executed in coverage/bot_area1_s3 (MAME trace)
