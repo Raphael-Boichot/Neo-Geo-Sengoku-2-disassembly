@@ -63,3 +63,36 @@ rom-map: roms/mvs/040-p1.p1
 
 dead-code: src/p1.s
 	$(PY) tools/dead_code.py docs/dead_code.md
+
+# ---------------------------------------------------------------- M1, S1, C, V
+.PHONY: m1-source m1-check gfx-source gfx-check samples-source samples-check roms-rebuild
+
+# Z80 sound program: m1/m1.asm from the dump and m1/names.csv (OVERWRITES m1/m1.asm)
+m1-source: roms/mvs/040-m1.m1
+	$(PY) tools/gen_m1.py $< m1/names.csv m1/m1.asm
+
+# rebuild the sound program with z80asm; the music data ($5B6F on) is taken from the dump
+m1-check: roms/mvs/040-m1.m1 m1/m1.asm
+	@mkdir -p build
+	tail -c +23408 $< > build/m1_music.bin
+	z80asm -o build/040-m1.m1 m1/m1.asm
+	$(PY) tools/romtool.py check build/040-m1.m1 ecf604d06f01d40b04e285facef66a6ae2d35661
+
+# graphics (S1, C1-C4) as indexed PNG tile sheets in build/gfx, and back
+gfx-source:
+	$(PY) tools/gfx.py extract roms/mvs build/gfx
+
+gfx-check:
+	$(PY) tools/gfx.py build build/gfx build/gfx_rom
+	for f in s1.s1 c1.c1 c2.c2 c3.c3 c4.c4; do grep " roms/mvs/040-$$f$$" roms.sha1; done | sed 's|roms/mvs|build/gfx_rom|' | sha1sum -c
+
+# V ROM samples cut along m1/samples.csv in build/samples (.adpcm pieces, .wav to listen to), and back
+samples-source:
+	$(PY) tools/samples.py extract roms/mvs m1/samples.csv build/samples
+
+samples-check:
+	$(PY) tools/samples.py build m1/samples.csv build/samples build/samples_rom
+	for f in v1.v1 v2.v2; do grep " roms/mvs/040-$$f$$" roms.sha1; done | sed 's|roms/mvs|build/samples_rom|' | sha1sum -c
+
+# every other ROM from its source, compared with roms.sha1
+roms-rebuild: m1-check gfx-source gfx-check samples-source samples-check

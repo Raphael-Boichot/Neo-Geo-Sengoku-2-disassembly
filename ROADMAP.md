@@ -99,9 +99,14 @@ the [King of the Monsters 2 disassembly](https://github.com/Raphael-Boichot/Neo-
    pointers, 44<!--f:layout_counted--> of them, and `anim` scripts, 992<!--f:layout_anim--> runs, one frame or command a line;
    3 scripts that no table points to). Next: the sprite frames between the scripts (10-byte records) and
    the blocks read with mixed sizes.
-3. **Other ROMs rebuilt (L0-L1 for M1, S1, C, V):** `gen_m1.py` / `z80dis.py` (sound program rebuilt with
-   z80asm), `gfx.py` (S1 and C ROMs as PNG sheets and back), `samples.py` (V ROMs cut by the sample
-   table, rebuilt).
+3. **Other ROMs rebuilt (L0-L1 for M1, S1, C, V): done (2026-12-22).** `make roms-rebuild` gives the
+   SHA-1 of all 8 files. M1: `tools/gen_m1.py` and `z80dis.py` (ported, same MAKOTO driver as King of the
+   Monsters 2 at other addresses) write `m1/m1.asm`, 5,293<!--f:m1_insns--> instructions, rebuilt with z80asm; the music
+   data from `$5B6F` on comes from the dump. S1 and C: `tools/gfx.py` (same board layout as King of the
+   Monsters 2) writes indexed PNG sheets and back. V: `tools/samples.py` cuts the V ROMs along
+   `m1/samples.csv`, made by playing every sound command in MAME and logging the YM2610 address registers
+   (`tools/mame_sound_test.lua ADDRLOG=`): 176<!--f:samples--> samples, the gaps as pieces of their own. Next: the M1
+   names (95 in King of the Monsters 2 to carry over by matching code), the music format.
 4. **Source split into movable files (L5):** one file per module, no numeric ROM address left, then
    `make relocate` (`tools/relocate.py`): a build with every module moved, played in MAME
    (`tools/mame_blockcov.lua` for fast coverage).

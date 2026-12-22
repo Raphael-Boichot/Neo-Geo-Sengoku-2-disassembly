@@ -7,6 +7,8 @@
 -- Env: SOUNDLOG=<csv> "cmd,frame,fm_keyon,ssg,adpcma_keyon,adpcmb_start,ym_writes";
 --      CMDS="20,21,..." (hex; default: every command the driver's type table at $596E gives a handler,
 --      $20-$FF); SLOT, START.
+--      ADDRLOG=<csv>: every sample started, "cmd,codec,start,end,delta_n" (V ROM address in units of 256 bytes;
+--      ADPCM-A from part B registers $10-$2D at each key-on, ADPCM-B from part A $12-$15 at each start).
 local sp = manager.machine.devices[":maincpu"].spaces["program"]
 local zio = manager.machine.devices[":audiocpu"].spaces["io"]
 local scr = manager.machine.screens[":screen"]
@@ -30,6 +32,9 @@ local function tap68()
 end
 -- YM2610 writes: port 4/5 = address/data of part A, 6/7 = part B
 local a4, a6 = 0, 0
+local ra, rb = {}, {}
+local alog = os.getenv("ADDRLOG") and assert(io.open(os.getenv("ADDRLOG"), "w"))
+if alog then alog:write("cmd,codec,start,end,delta_n\n") end
 local cur = nil
 YM_TAP = nil
 local function tapz80()
@@ -39,11 +44,23 @@ local function tapz80()
     if not cur then return data end
     if p == 4 then a4 = data elseif p == 6 then a6 = data
     elseif p == 5 then
+      ra[a4] = data
+      if alog and a4 == 0x10 and (data & 0x80) ~= 0 then
+        alog:write(string.format("%04X,B,%04X,%04X,%04X\n", cur.cmd, (ra[0x13] or 0) * 256 + (ra[0x12] or 0), (ra[0x15] or 0) * 256 + (ra[0x14] or 0), (ra[0x1A] or 0) * 256 + (ra[0x19] or 0)))
+      end
       cur.ym = cur.ym + 1
       if a4 == 0x28 and (data & 0xF0) ~= 0 then cur.fm = cur.fm + 1 end
       if a4 >= 0x08 and a4 <= 0x0A and (data & 0x1F) ~= 0 then cur.ssg = cur.ssg + 1 end
       if a4 == 0x10 and (data & 0x80) ~= 0 then cur.adb = cur.adb + 1 end
     elseif p == 7 then
+      rb[a6] = data
+      if alog and a6 == 0x00 and (data & 0x80) == 0 then
+        for ch = 0, 5 do
+          if (data >> ch) & 1 == 1 then
+            alog:write(string.format("%04X,A,%04X,%04X", cur.cmd, (rb[0x18 + ch] or 0) * 256 + (rb[0x10 + ch] or 0), (rb[0x28 + ch] or 0) * 256 + (rb[0x20 + ch] or 0)) .. ",\n")
+          end
+        end
+      end
       cur.ym = cur.ym + 1
       if a6 == 0x00 and (data & 0x80) == 0 and (data & 0x3F) ~= 0 then cur.ada = cur.ada + 1 end
     end

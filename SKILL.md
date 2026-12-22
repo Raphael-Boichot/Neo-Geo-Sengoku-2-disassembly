@@ -251,6 +251,17 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
 - Mark the bytes of byte-only rows so the code-pointer scan skips them: transition rows full of small
   numbers looked like pointers (`loc_010200`). A `p` cell forces a pointer, also to an odd address.
 
+## The other ROMs (M1, S1, C, V)
+
+- Compare the sound driver with the other repositories first: Sengoku 2 and King of the Monsters 2 run
+  the same "Ver 3.0 by MAKOTO" driver, so `gen_m1.py` needed only its table addresses (system commands,
+  music opcodes, the IX return, the start of the music data from the music table).
+- The V sample map comes from MAME, not from a table in the M1: play every sound command
+  (`mame_sound_test.lua` with `RESETCMD=07` for this game: with `$03` nothing plays) and log the ADPCM-A
+  start and end registers at each key-on and the ADPCM-B ones at each start (`ADDRLOG=`). Nested samples
+  are `inside` rows; the gaps between samples are pieces without a codec.
+- Each rebuild compares with `roms.sha1`; the checker runs `make roms-rebuild`.
+
 ## Discipline
 
 - Tags: C (code read or seen in MAME; say "forced" for a forced run), W (public reference or the

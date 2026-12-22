@@ -137,6 +137,11 @@ def facts():
     for kind in ('enemyscript', 'anim', 'counted'):
         F[f'layout_{kind}'] = sum(r['row'] == kind for r in lay)
     F['layout_states'] = sum(r['fields'].startswith('state transitions') for r in lay)
+    F['m1_insns'] = sum(1 for line in open('m1/m1.asm') if line.startswith('\t') and not line.startswith('\tdefb')
+                        and '; ' in line and not line.startswith('\torg') and not line.startswith('\tincbin'))
+    smp = list(csv.DictReader(open('m1/samples.csv', newline='')))
+    F['samples'] = sum(1 for r in smp if r['codec'])
+    F['sample_pieces'] = sum(1 for r in smp if not r['inside'])
     F['tiles_never'] = sum(1 for _ in csv.DictReader(open('docs/unreached/unreached_labels.csv', newline='')))
     F['tiles_forced'] = sum(1 for _ in csv.DictReader(open('docs/unreached/forced_only.csv', newline='')))
     # names by tag (C / I / ?) per ROM area, quoted in the README table "Names by tag"
@@ -350,6 +355,16 @@ if A.roundtrip:
                 bad('source', 'src/ is not what gen_source.py writes: ' + ', '.join(sorted(diff)))
             else:
                 ok('source', 'src/ is fresh')
+        with tempfile.TemporaryDirectory() as tmp:          # the other ROMs: sound program source fresh, all rebuilt
+            out = os.path.join(tmp, 'm1.asm')
+            subprocess.run([sys.executable, 'tools/gen_m1.py', 'roms/mvs/040-m1.m1', 'm1/names.csv', out], capture_output=True)
+            if not (os.path.exists(out) and filecmp.cmp(out, 'm1/m1.asm', shallow=False)):
+                bad('m1', 'm1/m1.asm is not what tools/gen_m1.py writes (make m1-source)')
+            r = subprocess.run(['make', '-s', 'roms-rebuild'], capture_output=True, text=True)
+            if r.returncode or r.stdout.count('OK') != 8:
+                bad('roms', 'make roms-rebuild: ' + (r.stdout + r.stderr)[-300:])
+            else:
+                ok('roms', 'M1, S1, C1-C4, V1-V2 rebuilt from their sources, SHA-1 as roms.sha1')
         with tempfile.TemporaryDirectory() as tmp:
             out = os.path.join(tmp, 'dead_code.md')
             subprocess.run([sys.executable, 'tools/dead_code.py', out], capture_output=True, text=True)

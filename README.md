@@ -32,10 +32,10 @@ paths: level select, limited continues, memory card), so they share one column.
 
 | Level | MVS / AES P ROM (`040-p1.p1`) | M1, S1, C, V ROMs | NGCD (`P040.PRG` and files) |
 |---|---|---|---|
-| L0 identical rebuild | done: `make check` gives the ROM's SHA-1 | not started | not started (files extracted from track 1, `.SPR` tiles mapped) |
-| L1 every byte typed | partial: code, data, free split; 1,528<!--f:layout_tables--> data tables written as rows by their reader ([data_layout.csv](symbols/data_layout.csv)), 216,735<!--f:layout_bytes--> bytes, among them the enemy scripts, the state-machine transitions and the animation scripts; the rest as bytes | not started | not started |
+| L0 identical rebuild | done: `make check` gives the ROM's SHA-1 | done: `make roms-rebuild` gives the SHA-1 of all 8 files | not started (files extracted from track 1, `.SPR` tiles mapped) |
+| L1 every byte typed | partial: code, data, free split; 1,528<!--f:layout_tables--> data tables written as rows by their reader ([data_layout.csv](symbols/data_layout.csv)), 216,735<!--f:layout_bytes--> bytes, among them the enemy scripts, the state-machine transitions and the animation scripts; the rest as bytes | partial: M1 driver code traced ([m1/m1.asm](m1/m1.asm), 5,293<!--f:m1_insns--> Z80 instructions, the music data taken from the dump); S1 and C as editable PNG tile sheets; V cut into 176<!--f:samples--> samples heard in MAME ([samples.csv](m1/samples.csv), 200<!--f:sample_pieces--> pieces with the gaps) | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 24,809<!--f:covered--> addresses run in 17<!--f:coverage_runs--> [MAME runs](coverage/README.md) (whole game to the ending, AES menus, VS, card) | sound commands mapped by playing | not started (`neocdz` boots the game in MAME) |
-| L3 names | partial: 1,796<!--f:rom_names--> routines named, tagged C / I / ? | not started | not started (names to carry over from MVS by trace alignment) |
+| L3 names | partial: 1,796<!--f:rom_names--> routines named, tagged C / I / ? | partial: 21 M1 names ([m1/names.csv](m1/names.csv)) | not started (names to carry over from MVS by trace alignment) |
 | L4 RAM names applied | partial: 294<!--f:ram_names--> names, every address the code uses except `$108000`, the base of a5; [object blocks](docs/objects.md) | not started | not started |
 | L5 editable tree | not started (single `src/p1.s`) | not started | not started |
 | L6 understanding | partial: hidden content (area select, VS, ending variants by form), sound command map, characters, screen flow | not started | not started |
