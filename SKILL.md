@@ -179,7 +179,10 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
 - **Unreached tiles are two lists:** `docs/unreached/unreached_labels.csv` (never seen) and
   `docs/unreached/forced_only.csv` (seen only in forced runs). Update both after each forcing pass.
 - **The static trace misses code reached only through data tables** (scripts, move tables): such code
-  shows as `dc.b` in the listing, so a name there gets no label until the tracer is taught the table.
+  shows as `dc.b` in the listing, so a name there gets no label. `tools/trace.py` now reads move
+  pickers (`lea (tbl,pc),a0` then `move.l (a0,d0.w),$F2(a6)`) and stops an `Obj_NextState`
+  transition row at $FF; that found the $0E face's moves 1, 4, 5 (+193 instructions, 2026-12-22).
+  Check a forced address that crashes or never shows a label against the listing first.
 
 ## Discipline
 

@@ -95,6 +95,7 @@ class Tracer:
         while self.queue:
             addr = self.queue.pop()
             prev = []                  # last instructions of this run, newest last
+            last_lea = None            # last lea (tbl,pc),a0 of this run (move pickers)
             while True:
                 if not in_rom(addr):
                     break
@@ -134,6 +135,19 @@ class Tracer:
                             self.state_ptrs.add(v)
                         if mn == 'move.l' and re.match(r'^#\$[0-9a-f]+, \$f2\(a[0-6]\)$', ins.op_str):
                             self.state_machines.add(v)
+
+                # move pickers: lea (tbl,pc),a0 ... move.l (a0,d0.w),$f2(a6) loads an Obj_NextState
+                # script from a table of script pointers indexed by +$F9 (Soldier_ChooseMove and kin)
+                if mn.startswith('lea') and kind == 'pc' and ins.op_str.endswith('a0'):
+                    last_lea = t
+                if mn == 'move.l' and re.match(r'^\(a0, d0\.w\), \$f2\(a[0-6]\)$', ins.op_str) and last_lea:
+                    a = last_lea
+                    while in_rom(a) and (a - BASE) + 4 <= SIZE:
+                        v = struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0]
+                        if not in_rom(v) or v % 2 or v < 0x200:
+                            break
+                        self.state_machines.add(v)
+                        a += 4
 
                 if mn in ('bra', 'bra.s', 'bra.b', 'bra.w'):
                     self.push(self.branch_target(ins), addr, 'code')
@@ -256,7 +270,7 @@ class Tracer:
         n, rows = 1, 0
         while rows < n and n <= 64:
             row = self.rom[tt - BASE + 16 * rows:tt - BASE + 16 * rows + 16]
-            n = max(n, max(row) + 1)
+            n = max(n, max([b for b in row if b < 0x80] or [0]) + 1)   # $FF and up: end of script
             rows += 1
         if n > 64:
             return

@@ -61,11 +61,11 @@ Each stage ends with a measurable result and a status line in the README. Levels
 - [x] Tracer taught the game's idioms: pointer tables, `pea` returns, the task spawner `sub_0028C2`
       (routine in `a0`), MAME addresses as roots, the `Obj_NextState` scripts (pointer at +$F2), and the
       enemy spawn table at `$0435FA`, whose 110 longs carry a type byte above a 24-bit routine address
-      (2026-12-15: it hid the area 4 boss family, dragon included, and added 4,761 instructions); the 44 tasks of the enemy-script op 3 table `dat_00E76A` (2026-12-19: 14 were untraced, among them the boss arrivals of areas 2-4, 561 instructions). 44,743<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved
-      computed jumps, 8<!--f:raw_words--> raw words, 7,825<!--f:labels--> labels; 145 spawned routines,
-      208<!--f:speculative--> speculative entries kept apart.
+      (2026-12-15: it hid the area 4 boss family, dragon included, and added 4,761 instructions); the 44 tasks of the enemy-script op 3 table `dat_00E76A` (2026-12-19: 14 were untraced, among them the boss arrivals of areas 2-4, 561 instructions). 44,936<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved
+      computed jumps, 8<!--f:raw_words--> raw words, 7,939<!--f:labels--> labels; 145 spawned routines,
+      178<!--f:speculative--> speculative entries kept apart.
 - [x] L2 observed, organic: attract, the SP-S2 bot, the varied bot (4 seeds, P2, no-continue), AES
-      level select, both VS modes, memory card save and load (`coverage/`, 17<!--f:coverage_runs--> runs, 24,809<!--f:covered--> addresses, 55.4<!--f:coverage_pct--> % of the traced instructions).
+      level select, both VS modes, memory card save and load (`coverage/`, 17<!--f:coverage_runs--> runs, 24,809<!--f:covered--> addresses, 55.2<!--f:coverage_pct--> % of the traced instructions).
 - [x] L2 observed, forced (listed apart): AES flag forced on MVS, the debug object viewer
       (`$100001` bit 4). Hidden content: [docs/undocumented.md](docs/undocumented.md).
 - [x] Maps: P ROM byte map ([docs/rom_map.png](docs/rom_map.png)), C ROM tile sheets (played /

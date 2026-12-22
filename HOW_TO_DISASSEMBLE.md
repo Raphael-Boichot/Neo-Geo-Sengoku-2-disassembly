@@ -61,8 +61,8 @@ make check      # assemble, link at $000000, swap to MAME order, compare the SHA
   traced: each one is a hint to explain);
 - speculative passes (orphan code, pointer-looking longs), kept apart and counted.
 
-Sengoku 2 today: 44,743<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved computed jumps,
-8<!--f:raw_words--> raw words, 7,825<!--f:labels--> labels.
+Sengoku 2 today: 44,936<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved computed jumps,
+8<!--f:raw_words--> raw words, 7,939<!--f:labels--> labels.
 
 Run `tools/check_repo_consistency.py` before every commit: it recomputes every figure tagged
 `<!--f:KEY-->` in the Markdown files, checks the symbol tables, the links, the names quoted in the
