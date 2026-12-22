@@ -32534,7 +32534,8 @@ ArmourWarrior_Spawn58:
 	move.b	#0x30,0x21(a6)	| 01F2DA
 	move.b	#0x1,0xB6(a6)	| 01F2E0
 	bra.w	ArmourWarrior_Start58	| 01F2E6
-loc_01F2EA:
+| ArmourWarrior_FrameEnd [C] armoured warrior frame end (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_FrameEnd:
 	jsr	(Anim_SetAction).w	| 01F2EA
 	jsr	(Obj_SetShrink).w	| 01F2EE
 	jsr	(Anim_FrameOfAction).w	| 01F2F2
@@ -32807,7 +32808,7 @@ loc_01F694:
 loc_01F6A6:
 	jsr	(sub_004D70).w	| 01F6A6
 	tst.b	0x79(a6)	| 01F6AA
-	bpl.w	loc_01F2EA	| 01F6AE
+	bpl.w	ArmourWarrior_FrameEnd	| 01F6AE
 	jsr	(sub_004C16).w	| 01F6B2
 	cmpi.w	#0x64,0xAE(a6)	| 01F6B6
 	bhi.b	loc_01F6DA	| 01F6BC
@@ -32821,8 +32822,8 @@ loc_01F6A6:
 	bra.w	loc_01F662	| 01F6D6
 loc_01F6DA:
 	move.w	#0x3,0x74(a6)	| 01F6DA
-	move.l	#loc_01FE9E,(a6)	| 01F6E0
-	lea.l	(loc_01FC52,pc),a4	| 01F6E6
+	move.l	#ArmourWarrior_Engage,(a6)	| 01F6E0
+	lea.l	(ArmourWarrior_PickPatrol,pc),a4	| 01F6E6
 	tst.b	0xB6(a6)	| 01F6EA
 	beq.b	loc_01F700	| 01F6EE
 	move.w	#0x2,0x74(a6)	| 01F6F0
@@ -32830,9 +32831,9 @@ loc_01F6DA:
 	lea.l	(loc_021206,pc),a4	| 01F6FC
 loc_01F700:
 	jsr	(Obj_InTargetSlots).w	| 01F700
-	beq.w	loc_01F2EA	| 01F704
+	beq.w	ArmourWarrior_FrameEnd	| 01F704
 	move.l	a4,(a6)	| 01F708
-	bra.w	loc_01F2EA	| 01F70A
+	bra.w	ArmourWarrior_FrameEnd	| 01F70A
 loc_01F70E:
 	movep.w	0x91A(a0),d3	| 01F70E
 loc_01F712:
@@ -32919,7 +32920,7 @@ loc_01F814:
 	move.l	#loc_01F854,(a6)	| 01F84E
 loc_01F854:
 	tst.b	0x79(a6)	| 01F854
-	bpl.w	loc_01F2EA	| 01F858
+	bpl.w	ArmourWarrior_FrameEnd	| 01F858
 	move.b	#0xC,0xE5(a6)	| 01F85C
 	move.b	#0xC,0xE6(a6)	| 01F862
 	clr.b	0xE8(a6)	| 01F868
@@ -33121,7 +33122,7 @@ loc_01FB1C:
 	clr.b	0xE8(a6)	| 01FB30
 	jsr	(Obj_ClearTargetSlots).w	| 01FB34
 	tst.b	0xB6(a6)	| 01FB38
-	beq.w	loc_01FC52	| 01FB3C
+	beq.w	ArmourWarrior_PickPatrol	| 01FB3C
 	bra.w	loc_021206	| 01FB40
 loc_01FB44:
 	jsr	(Obj_AimAtP1).w	| 01FB44
@@ -33129,7 +33130,7 @@ loc_01FB44:
 	move.l	#0x20000,0x80(a6)	| 01FB4C
 	move.w	#0x6,0x74(a6)	| 01FB54
 	move.l	#loc_01FB66,0xC(a6)	| 01FB5A
-	bra.w	loc_0215E8	| 01FB62
+	bra.w	ArmourWarrior_ChaseDepth	| 01FB62
 loc_01FB66:
 	jsr	(Obj_AimAtP1).w	| 01FB66
 	move.w	0xAC(a6),0x84(a6)	| 01FB6A
@@ -33144,11 +33145,11 @@ loc_01FB8E:
 	add.l	d0,0x50(a6)	| 01FB92
 	jsr	(Obj_ScreenColumn).w	| 01FB96
 	cmpi.w	#0x2,d1	| 01FB9A
-	bne.w	loc_01F2EA	| 01FB9E
+	bne.w	ArmourWarrior_FrameEnd	| 01FB9E
 	move.w	0x5C(a6),d2	| 01FBA2
 	eor.w	d2,d0	| 01FBA6
 	andi.w	#0x8000,d0	| 01FBA8
-	bne.w	loc_01F2EA	| 01FBAC
+	bne.w	ArmourWarrior_FrameEnd	| 01FBAC
 	jsr	(Obj_ClearTargetSlots).w	| 01FBB0
 	jsr	(Obj_DropScrollLock).w	| 01FBB4
 	jmp	(Task_Kill).w	| 01FBB8
@@ -33156,24 +33157,26 @@ loc_01FB8E:
 ArmourWarrior_Start55:
 	move.w	#0x3,0x74(a6)	| 01FBBC
 	move.l	#loc_018000,0x80(a6)	| 01FBC2
-	move.l	#loc_01FBFC,(a6)	| 01FBCA
-	bra.b	loc_01FBFC	| 01FBD0
+	move.l	#ArmourWarrior_WaitWave,(a6)	| 01FBCA
+	bra.b	ArmourWarrior_WaitWave	| 01FBD0
 | ArmourWarrior_Start56 [I] setup tail of entry 56 (code read)
 ArmourWarrior_Start56:
 	move.w	#0x4,0x74(a6)	| 01FBD2
 	move.l	#0x32000,0x80(a6)	| 01FBD8
-	move.l	#loc_01FBFC,(a6)	| 01FBE0
-	bra.b	loc_01FBFC	| 01FBE6
+	move.l	#ArmourWarrior_WaitWave,(a6)	| 01FBE0
+	bra.b	ArmourWarrior_WaitWave	| 01FBE6
 | ArmourWarrior_Start57 [I] setup tail of entry 57 (code read)
 ArmourWarrior_Start57:
 	move.w	#0x5,0x74(a6)	| 01FBE8
 	move.l	#0x31000,0x80(a6)	| 01FBEE
-	move.l	#loc_01FBFC,(a6)	| 01FBF6
-loc_01FBFC:
+	move.l	#ArmourWarrior_WaitWave,(a6)	| 01FBF6
+| ArmourWarrior_WaitWave [C] entries 55-57: waits for its wave (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01FBFC
-	beq.b	loc_01FC04	| 01FC00
+	beq.b	ArmourWarrior_WalkIn	| 01FC00
 	rts	| 01FC02
-loc_01FC04:
+| ArmourWarrior_WalkIn [C] entries 55-57: takes a scroll lock and walks in from the nearer screen side (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_WalkIn:
 	jsr	(Obj_TakeScrollLock).w	| 01FC04
 	move.w	#0x80,0x84(a6)	| 01FC08
 	jsr	(Obj_ScreenColumn).w	| 01FC0E
@@ -33192,23 +33195,26 @@ loc_01FC32:
 	add.l	d0,0x50(a6)	| 01FC3A
 	jsr	(Obj_ScreenColumn).w	| 01FC3E
 	tst.w	d1	| 01FC42
-	bne.w	loc_01F2EA	| 01FC44
-	move.l	#loc_01FC52,(a6)	| 01FC48
-	bra.w	loc_01F2EA	| 01FC4E
-loc_01FC52:
+	bne.w	ArmourWarrior_FrameEnd	| 01FC44
+	move.l	#ArmourWarrior_PickPatrol,(a6)	| 01FC48
+	bra.w	ArmourWarrior_FrameEnd	| 01FC4E
+| ArmourWarrior_PickPatrol [C] picks one of three patrols at random (ArmourWarrior_PatrolTable) (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_PickPatrol:
 	jsr	(Rand_Byte).w	| 01FC52
 	andi.w	#0x3,d0	| 01FC56
 	add.w	d0,d0	| 01FC5A
 	add.w	d0,d0	| 01FC5C
-	lea.l	(dat_01FC68,pc),a0	| 01FC5E
+	lea.l	(ArmourWarrior_PatrolTable,pc),a0	| 01FC5E
 	movea.l	(a0,d0.w),a0	| 01FC62
 	jmp	(a0)	| 01FC66
-dat_01FC68:
-	dc.l	loc_01FC78
-	dc.l	loc_01FD18
-	dc.l	loc_01FDEA
-	dc.l	loc_01FC78
-loc_01FC78:
+| ArmourWarrior_PatrolTable [I] four routine pointers read by ArmourWarrior_PickPatrol (code read)
+ArmourWarrior_PatrolTable:
+	dc.l	ArmourWarrior_PatrolIdle
+	dc.l	ArmourWarrior_PatrolWalk
+	dc.l	ArmourWarrior_PatrolDepth
+	dc.l	ArmourWarrior_PatrolIdle
+| ArmourWarrior_PatrolIdle [C] patrol: sub-action 1 for a random 30-157 frames, watching for a target (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_PatrolIdle:
 	jsr	(Rand_Byte).w	| 01FC78
 	andi.w	#0x7F,d0	| 01FC7C
 	addi.w	#0x1E,d0	| 01FC80
@@ -33218,9 +33224,9 @@ loc_01FC78:
 loc_01FC94:
 	jsr	(sub_004B54).w	| 01FC94
 	bmi.w	loc_01FCAC	| 01FC98
-	move.l	#loc_01FE9E,(a6)	| 01FC9C
+	move.l	#ArmourWarrior_Engage,(a6)	| 01FC9C
 	move.w	#0x13,0x74(a6)	| 01FCA2
-	bra.w	loc_01F2EA	| 01FCA8
+	bra.w	ArmourWarrior_FrameEnd	| 01FCA8
 loc_01FCAC:
 	jsr	(Obj_AimNearestInList).w	| 01FCAC
 	bmi.b	loc_01FCEA	| 01FCB0
@@ -33241,19 +33247,20 @@ loc_01FCAC:
 loc_01FCEA:
 	subq.w	#0x1,0xB0(a6)	| 01FCEA
 	move.w	0xB0(a6),d0	| 01FCEE
-	beq.w	loc_01FC52	| 01FCF2
+	beq.w	ArmourWarrior_PickPatrol	| 01FCF2
 	andi.w	#0x3,d0	| 01FCF6
 	bne.b	loc_01FD08	| 01FCFA
 	jsr	(Obj_AimAtP1).w	| 01FCFC
 	move.l	a4,0x90(a6)	| 01FD00
 	jsr	(Obj_FaceTarget).w	| 01FD04
 loc_01FD08:
-	bra.w	loc_01F2EA	| 01FD08
+	bra.w	ArmourWarrior_FrameEnd	| 01FD08
 loc_01FD0C:
 	tst.b	0x79(a6)	| 01FD0C
-	bpl.w	loc_01F2EA	| 01FD10
-	bra.w	loc_01FC52	| 01FD14
-loc_01FD18:
+	bpl.w	ArmourWarrior_FrameEnd	| 01FD10
+	bra.w	ArmourWarrior_PickPatrol	| 01FD14
+| ArmourWarrior_PatrolWalk [I] patrol: sub-action 3, walks across 1-4 times (code read)
+ArmourWarrior_PatrolWalk:
 	jsr	(Rand_Byte).w	| 01FD18
 	andi.w	#0x3,d0	| 01FD1C
 	addq.w	#0x1,d0	| 01FD20
@@ -33276,7 +33283,7 @@ loc_01FD54:
 	cmpi.w	#0x2,d1	| 01FD58
 	bne.b	loc_01FD6A	| 01FD5C
 	subq.w	#0x1,0xB0(a6)	| 01FD5E
-	beq.w	loc_01FC52	| 01FD62
+	beq.w	ArmourWarrior_PickPatrol	| 01FD62
 	bra.w	loc_01FD32	| 01FD66
 loc_01FD6A:
 	move.w	0x5C(a6),d0	| 01FD6A
@@ -33284,8 +33291,8 @@ loc_01FD6A:
 	jsr	(sub_004B54).w	| 01FD72
 	bmi.w	loc_01FD8A	| 01FD76
 	move.w	#0x3,0x74(a6)	| 01FD7A
-	move.l	#loc_01FE9E,(a6)	| 01FD80
-	bra.w	loc_01F2EA	| 01FD86
+	move.l	#ArmourWarrior_Engage,(a6)	| 01FD80
+	bra.w	ArmourWarrior_FrameEnd	| 01FD86
 loc_01FD8A:
 	jsr	(Obj_AimNearestInList).w	| 01FD8A
 	bmi.b	loc_01FDC8	| 01FD8E
@@ -33313,8 +33320,9 @@ loc_01FDC8:
 	addi.w	#0x22,d0	| 01FDDE
 	move.w	d0,0x74(a6)	| 01FDE2
 loc_01FDE6:
-	bra.w	loc_01F2EA	| 01FDE6
-loc_01FDEA:
+	bra.w	ArmourWarrior_FrameEnd	| 01FDE6
+| ArmourWarrior_PatrolDepth [I] patrol: sub-action $13, walks in depth 2-5 times (code read)
+ArmourWarrior_PatrolDepth:
 	move.w	#0x13,0x74(a6)	| 01FDEA
 	jsr	(Rand_Byte).w	| 01FDF0
 	andi.w	#0x3,d0	| 01FDF4
@@ -33330,13 +33338,13 @@ loc_01FE0A:
 	beq.b	loc_01FE26	| 01FE18
 	neg.w	0x60(a6)	| 01FE1A
 	subq.w	#0x1,0xB0(a6)	| 01FE1E
-	beq.w	loc_01FC52	| 01FE22
+	beq.w	ArmourWarrior_PickPatrol	| 01FE22
 loc_01FE26:
 	jsr	(sub_004B54).w	| 01FE26
 	bmi.w	loc_01FE3E	| 01FE2A
 	move.w	#0x3,0x74(a6)	| 01FE2E
-	move.l	#loc_01FE9E,(a6)	| 01FE34
-	bra.w	loc_01F2EA	| 01FE3A
+	move.l	#ArmourWarrior_Engage,(a6)	| 01FE34
+	bra.w	ArmourWarrior_FrameEnd	| 01FE3A
 loc_01FE3E:
 	jsr	(Obj_AimNearestInList).w	| 01FE3E
 	bmi.b	loc_01FE7C	| 01FE42
@@ -33364,12 +33372,14 @@ loc_01FE7C:
 	addi.w	#0x22,d0	| 01FE92
 	move.w	d0,0x74(a6)	| 01FE96
 loc_01FE9A:
-	bra.w	loc_01F2EA	| 01FE9A
-loc_01FE9E:
+	bra.w	ArmourWarrior_FrameEnd	| 01FE9A
+| ArmourWarrior_Engage [C] sets its speed from the level (Enemy_AddSpeedByLevel) and closes in on its target (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_Engage:
 	move.l	#loc_018000,0x80(a6)	| 01FE9E
 	bsr.w	Enemy_AddSpeedByLevel	| 01FEA6
-	move.l	#loc_01FEB0,(a6)	| 01FEAA
-loc_01FEB0:
+	move.l	#ArmourWarrior_CloseIn,(a6)	| 01FEAA
+| ArmourWarrior_CloseIn [C] moves to the target's depth, then picks its tactic from the target player's form (+$8E) and +$BD through ArmourWarrior_FormTactics (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_CloseIn:
 	jsr	(Obj_AimAtTarget).w	| 01FEB0
 	move.w	0xAC(a6),0x84(a6)	| 01FEB4
 	jsr	(Obj_TurnVertical).w	| 01FEBA
@@ -33379,27 +33389,29 @@ loc_01FEB0:
 	jsr	(Obj_FaceTarget).w	| 01FECA
 	jsr	(Obj_ClampYToCamera).w	| 01FECE
 	jsr	(Obj_TargetInDepth).w	| 01FED2
-	bmi.w	loc_01F2EA	| 01FED6
+	bmi.w	ArmourWarrior_FrameEnd	| 01FED6
 	jsr	(Obj_TargetFormInfo).w	| 01FEDA
 	lsl.w	#0x3,d0	| 01FEDE
 	tst.w	d1	| 01FEE0
 	beq.b	loc_01FEE6	| 01FEE2
 	addq.w	#0x4,d0	| 01FEE4
 loc_01FEE6:
-	lea.l	(dat_01FEF2,pc),a0	| 01FEE6
+	lea.l	(ArmourWarrior_FormTactics,pc),a0	| 01FEE6
 	move.l	(a0,d0.w),(a6)	| 01FEEA
 	movea.l	(a6),a0	| 01FEEE
 	jmp	(a0)	| 01FEF0
-dat_01FEF2:
-	dc.l	loc_02013A
-	dc.l	loc_02013A
-	dc.l	loc_02057C
-	dc.l	loc_020EE0
-	dc.l	loc_020C2E
-	dc.l	loc_020EE0
-	dc.l	loc_020900
-	dc.l	loc_020EE0
-loc_01FF12:
+| ArmourWarrior_FormTactics [C] 8 routine pointers: two per player form +$8E (0-3), the second used when the player's +$BD is set (forced in MAME 2026-12-22 by setting d0/d1 after Obj_TargetFormInfo; every entry reached)
+ArmourWarrior_FormTactics:
+	dc.l	ArmourWarrior_TacticForm0
+	dc.l	ArmourWarrior_TacticForm0
+	dc.l	ArmourWarrior_TacticForm1
+	dc.l	ArmourWarrior_TacticFlagBD
+	dc.l	ArmourWarrior_TacticForm2
+	dc.l	ArmourWarrior_TacticFlagBD
+	dc.l	ArmourWarrior_TacticForm3
+	dc.l	ArmourWarrior_TacticFlagBD
+| ArmourWarrior_PickByDistance [C] form 0 tactic: move by distance ($78, $50, $3C) (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_PickByDistance:
 	move.w	0xAE(a6),d0	| 01FF12
 	cmpi.w	#0x78,d0	| 01FF16
 	bge.w	loc_01FF32	| 01FF1A
@@ -33424,17 +33436,17 @@ loc_01FF4A:
 	jsr	(Obj_ClampYToCamera).w	| 01FF68
 	jsr	(Obj_FaceMoveDirection).w	| 01FF6C
 	cmpi.w	#0x50,0xAE(a6)	| 01FF70
-	bge.w	loc_01F2EA	| 01FF76
+	bge.w	ArmourWarrior_FrameEnd	| 01FF76
 	move.w	#0x19,d0	| 01FF7A
 	jsr	(Sound_PlayPanned).w	| 01FF7E
 	move.w	#0x9,0x74(a6)	| 01FF82
 loc_01FF88:
 	move.l	#loc_01FF92,(a6)	| 01FF88
-	bra.w	loc_01F2EA	| 01FF8E
+	bra.w	ArmourWarrior_FrameEnd	| 01FF8E
 loc_01FF92:
 	jsr	(Obj_FaceTarget).w	| 01FF92
 	tst.b	0x79(a6)	| 01FF96
-	bpl.w	loc_01F2EA	| 01FF9A
+	bpl.w	ArmourWarrior_FrameEnd	| 01FF9A
 loc_01FF9E:
 	jsr	(Obj_AimAtTarget).w	| 01FF9E
 loc_01FFA2:
@@ -33455,13 +33467,13 @@ loc_01FFBC:
 loc_01FFBE:
 	clr.b	0x70(a6)	| 01FFBE
 loc_01FFC2:
-	bra.w	loc_01F2EA	| 01FFC2
+	bra.w	ArmourWarrior_FrameEnd	| 01FFC2
 loc_01FFC6:
 	move.w	#0x3,0x74(a6)	| 01FFC6
 	move.l	#0x16000,0x80(a6)	| 01FFCC
 	bsr.w	Enemy_AddSpeedByLevel	| 01FFD4
 loc_01FFD8:
-	bra.w	loc_02144A	| 01FFD8
+	bra.w	ArmourWarrior_BackOff	| 01FFD8
 loc_01FFDC:
 	move.w	#0x13,0x74(a6)	| 01FFDC
 loc_01FFE2:
@@ -33486,7 +33498,7 @@ loc_020016:
 	jsr	(Obj_FaceMoveDirection).w	| 020016
 	cmpi.w	#0x62,0xAE(a6)	| 02001A
 loc_020020:
-	bge.w	loc_01F2EA	| 020020
+	bge.w	ArmourWarrior_FrameEnd	| 020020
 loc_020024:
 	move.l	#0x60000,0x64(a6)	| 020024
 loc_02002C:
@@ -33498,18 +33510,18 @@ loc_020040:
 	move.w	#0x3,0x74(a6)	| 020040
 	move.l	#loc_017000,0x80(a6)	| 020046
 	bsr.w	Enemy_AddSpeedByLevel	| 02004E
-	bra.w	loc_02144A	| 020052
+	bra.w	ArmourWarrior_BackOff	| 020052
 loc_020056:
 	move.w	#0x9,0x74(a6)	| 020056
 loc_02005C:
 	move.w	#0x19,d0	| 02005C
 	jsr	(Sound_PlayPanned).w	| 020060
 	move.l	#loc_02006E,(a6)	| 020064
-	bra.w	loc_01F2EA	| 02006A
+	bra.w	ArmourWarrior_FrameEnd	| 02006A
 loc_02006E:
 	jsr	(Obj_FaceTarget).w	| 02006E
 	tst.b	0x79(a6)	| 020072
-	bpl.w	loc_01F2EA	| 020076
+	bpl.w	ArmourWarrior_FrameEnd	| 020076
 	jsr	(Obj_AimAtTarget).w	| 02007A
 	cmpi.w	#0x6E,0xAE(a6)	| 02007E
 	bhi.b	loc_0200A2	| 020084
@@ -33521,12 +33533,12 @@ loc_02006E:
 	jsr	(Obj_TargetInDepth).w	| 020094
 	bmi.b	loc_0200A2	| 020098
 	clr.b	0x70(a6)	| 02009A
-	bra.w	loc_01F2EA	| 02009E
+	bra.w	ArmourWarrior_FrameEnd	| 02009E
 loc_0200A2:
 	move.w	#0x3,0x74(a6)	| 0200A2
 	move.l	#loc_016400,0x80(a6)	| 0200A8
 	bsr.w	Enemy_AddSpeedByLevel	| 0200B0
-	bra.w	loc_02144A	| 0200B4
+	bra.w	ArmourWarrior_BackOff	| 0200B4
 loc_0200B8:
 	jsr	(Obj_AimAtTarget).w	| 0200B8
 	move.w	0xAC(a6),0x84(a6)	| 0200BC
@@ -33541,10 +33553,11 @@ loc_0200DC:
 	move.l	d1,0x60(a6)	| 0200E4
 	move.l	#0x60000,0x64(a6)	| 0200E8
 	move.l	#loc_008000,0x6A(a6)	| 0200F0
-	move.l	#loc_020104,0xC(a6)	| 0200F8
+	move.l	#ArmourWarrior_Swing,0xC(a6)	| 0200F8
 loc_020100:
 	bra.w	loc_021570	| 020100
-loc_020104:
+| ArmourWarrior_Swing [C] sub-action 7 with sound $19 (attack), then back off (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_Swing:
 	move.w	#0x7,0x74(a6)	| 020104
 	move.w	#0x19,d0	| 02010A
 	jsr	(Sound_PlayPanned).w	| 02010E
@@ -33552,18 +33565,19 @@ loc_020104:
 	move.l	#loc_02011C,(a6)	| 020116
 loc_02011C:
 	tst.b	0x79(a6)	| 02011C
-	bpl.w	loc_01F2EA	| 020120
+	bpl.w	ArmourWarrior_FrameEnd	| 020120
 	move.w	#0x13,0x74(a6)	| 020124
 	move.l	#0x14000,0x80(a6)	| 02012A
 	bsr.w	Enemy_AddSpeedByLevel	| 020132
-	bra.w	loc_02144A	| 020136
-loc_02013A:
+	bra.w	ArmourWarrior_BackOff	| 020136
+| ArmourWarrior_TacticForm0 [C] tactic against player form 0: random roll plus difficulty plus area; low rolls use ArmourWarrior_PickByDistance, else moves by distance $78, $5A, $3C (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_TacticForm0:
 	jsr	(Rand_Byte).w	| 02013A
 	andi.w	#0xF,d0	| 02013E
 	add.b	(DIFFICULTY-A5_BASE,a5),d0	| 020142
 	add.w	(AREA-A5_BASE,a5),d0	| 020146
 	cmpi.w	#0xB,d0	| 02014A
-	bls.w	loc_01FF12	| 02014E
+	bls.w	ArmourWarrior_PickByDistance	| 02014E
 loc_020152:
 	move.w	0xAE(a6),d0	| 020152
 	cmpi.w	#0x78,d0	| 020156
@@ -33591,24 +33605,24 @@ loc_02018A:
 	cmpi.w	#0x5A,0xAE(a6)	| 0201B0
 	bls.b	loc_0201DC	| 0201B6
 	cmpi.w	#0x8C,0xAE(a6)	| 0201B8
-	bhi.w	loc_01F2EA	| 0201BE
+	bhi.w	ArmourWarrior_FrameEnd	| 0201BE
 	jsr	(Obj_TargetFormInfo).w	| 0201C2
 	tst.b	d4	| 0201C6
-	bmi.w	loc_01F2EA	| 0201C8
+	bmi.w	ArmourWarrior_FrameEnd	| 0201C8
 	cmpi.b	#0x4,d4	| 0201CC
-	beq.w	loc_01F2EA	| 0201D0
+	beq.w	ArmourWarrior_FrameEnd	| 0201D0
 	jsr	(Obj_TargetInDepth).w	| 0201D4
-	bmi.w	loc_01F2EA	| 0201D8
+	bmi.w	ArmourWarrior_FrameEnd	| 0201D8
 loc_0201DC:
 	move.w	#0x8,0x74(a6)	| 0201DC
 	move.w	#0x19,d0	| 0201E2
 	jsr	(Sound_PlayPanned).w	| 0201E6
 	move.l	#loc_0201F4,(a6)	| 0201EA
-	bra.w	loc_01F2EA	| 0201F0
+	bra.w	ArmourWarrior_FrameEnd	| 0201F0
 loc_0201F4:
 	jsr	(Obj_FaceTarget).w	| 0201F4
 	tst.b	0x79(a6)	| 0201F8
-	bpl.w	loc_01F2EA	| 0201FC
+	bpl.w	ArmourWarrior_FrameEnd	| 0201FC
 loc_020200:
 	jsr	(Obj_AimAtTarget).w	| 020200
 	cmpi.w	#0x82,0xAE(a6)	| 020204
@@ -33621,12 +33635,12 @@ loc_020200:
 	jsr	(Obj_TargetInDepth).w	| 02021A
 	bmi.b	loc_020228	| 02021E
 	clr.b	0x70(a6)	| 020220
-	bra.w	loc_01F2EA	| 020224
+	bra.w	ArmourWarrior_FrameEnd	| 020224
 loc_020228:
 	move.w	#0x3,0x74(a6)	| 020228
 	move.l	#loc_017000,0x80(a6)	| 02022E
 	bsr.w	Enemy_AddSpeedByLevel	| 020236
-	bra.w	loc_02144A	| 02023A
+	bra.w	ArmourWarrior_BackOff	| 02023A
 loc_02023E:
 	jsr	(Rand_Byte).w	| 02023E
 	andi.w	#0x1,d0	| 020242
@@ -33648,33 +33662,33 @@ loc_020262:
 	cmpi.w	#0x5A,0xAE(a6)	| 020288
 	bls.b	loc_0202B4	| 02028E
 	cmpi.w	#0x8C,0xAE(a6)	| 020290
-	bhi.w	loc_01F2EA	| 020296
+	bhi.w	ArmourWarrior_FrameEnd	| 020296
 	jsr	(Obj_TargetFormInfo).w	| 02029A
 	tst.b	d4	| 02029E
-	bmi.w	loc_01F2EA	| 0202A0
+	bmi.w	ArmourWarrior_FrameEnd	| 0202A0
 	cmpi.b	#0x4,d4	| 0202A4
-	beq.w	loc_01F2EA	| 0202A8
+	beq.w	ArmourWarrior_FrameEnd	| 0202A8
 	jsr	(Obj_TargetInDepth).w	| 0202AC
-	bmi.w	loc_01F2EA	| 0202B0
+	bmi.w	ArmourWarrior_FrameEnd	| 0202B0
 loc_0202B4:
 	move.w	#0x9,0x74(a6)	| 0202B4
 	move.w	#0x19,d0	| 0202BA
 	jsr	(Sound_PlayPanned).w	| 0202BE
 	move.l	#loc_0202CC,(a6)	| 0202C2
-	bra.w	loc_01F2EA	| 0202C8
+	bra.w	ArmourWarrior_FrameEnd	| 0202C8
 loc_0202CC:
 	jsr	(Obj_FaceTarget).w	| 0202CC
 	tst.b	0x79(a6)	| 0202D0
-	bpl.w	loc_01F2EA	| 0202D4
+	bpl.w	ArmourWarrior_FrameEnd	| 0202D4
 	move.w	#0x7,0x74(a6)	| 0202D8
 	move.w	#0x19,d0	| 0202DE
 	jsr	(Sound_PlayPanned).w	| 0202E2
 	move.l	#loc_0202F0,(a6)	| 0202E6
-	bra.w	loc_01F2EA	| 0202EC
+	bra.w	ArmourWarrior_FrameEnd	| 0202EC
 loc_0202F0:
 	jsr	(Obj_FaceTarget).w	| 0202F0
 	tst.b	0x79(a6)	| 0202F4
-	bpl.w	loc_01F2EA	| 0202F8
+	bpl.w	ArmourWarrior_FrameEnd	| 0202F8
 	jsr	(Obj_AimAtTarget).w	| 0202FC
 loc_020300:
 	cmpi.w	#0x82,0xAE(a6)	| 020300
@@ -33687,13 +33701,13 @@ loc_020300:
 	jsr	(Obj_TargetInDepth).w	| 020316
 	bmi.b	loc_020324	| 02031A
 	clr.b	0x70(a6)	| 02031C
-	bra.w	loc_01F2EA	| 020320
+	bra.w	ArmourWarrior_FrameEnd	| 020320
 loc_020324:
 	move.w	#0x3,0x74(a6)	| 020324
 	move.l	#0x15000,0x80(a6)	| 02032A
 	bsr.w	Enemy_AddSpeedByLevel	| 020332
 loc_020336:
-	bra.w	loc_02144A	| 020336
+	bra.w	ArmourWarrior_BackOff	| 020336
 loc_02033A:
 	move.w	#0x4,0x74(a6)	| 02033A
 loc_020340:
@@ -33711,7 +33725,7 @@ loc_020352:
 	jsr	(Obj_ClampYToCamera).w	| 020370
 	jsr	(Obj_FaceMoveDirection).w	| 020374
 	cmpi.w	#0x62,0xAE(a6)	| 020378
-	bge.w	loc_01F2EA	| 02037E
+	bge.w	ArmourWarrior_FrameEnd	| 02037E
 	move.l	#0x60000,0x64(a6)	| 020382
 	move.l	#loc_007000,0x6A(a6)	| 02038A
 	move.l	#loc_02039E,0xC(a6)	| 020392
@@ -33721,15 +33735,15 @@ loc_02039E:
 	move.w	#0x19,d0	| 0203A4
 	jsr	(Sound_PlayPanned).w	| 0203A8
 	move.l	#loc_0203B6,(a6)	| 0203AC
-	bra.w	loc_01F2EA	| 0203B2
+	bra.w	ArmourWarrior_FrameEnd	| 0203B2
 loc_0203B6:
 	jsr	(Obj_FaceTarget).w	| 0203B6
 	tst.b	0x79(a6)	| 0203BA
-	bpl.w	loc_01F2EA	| 0203BE
+	bpl.w	ArmourWarrior_FrameEnd	| 0203BE
 	move.w	#0x3,0x74(a6)	| 0203C2
 	move.l	#loc_017000,0x80(a6)	| 0203C8
 	bsr.w	Enemy_AddSpeedByLevel	| 0203D0
-	bra.w	loc_02144A	| 0203D4
+	bra.w	ArmourWarrior_BackOff	| 0203D4
 loc_0203D8:
 	move.l	#0x1E000,0x80(a6)	| 0203D8
 	bsr.w	Enemy_AddSpeedByLevel	| 0203E0
@@ -33748,24 +33762,24 @@ loc_02041A:
 	move.w	#0x19,d0	| 020420
 	jsr	(Sound_PlayPanned).w	| 020424
 	move.l	#loc_020432,(a6)	| 020428
-	bra.w	loc_01F2EA	| 02042E
+	bra.w	ArmourWarrior_FrameEnd	| 02042E
 loc_020432:
 	jsr	(Obj_FaceTarget).w	| 020432
 	tst.b	0x79(a6)	| 020436
-	bpl.w	loc_01F2EA	| 02043A
+	bpl.w	ArmourWarrior_FrameEnd	| 02043A
 	move.w	#0x9,0x74(a6)	| 02043E
 	move.w	#0x19,d0	| 020444
 	jsr	(Sound_PlayPanned).w	| 020448
 	move.l	#loc_020456,(a6)	| 02044C
-	bra.w	loc_01F2EA	| 020452
+	bra.w	ArmourWarrior_FrameEnd	| 020452
 loc_020456:
 	jsr	(Obj_FaceTarget).w	| 020456
 	tst.b	0x79(a6)	| 02045A
-	bpl.w	loc_01F2EA	| 02045E
+	bpl.w	ArmourWarrior_FrameEnd	| 02045E
 	move.w	#0x3,0x74(a6)	| 020462
 	bsr.w	Enemy_AddSpeedByLevel	| 020468
 	move.l	#loc_016800,0x80(a6)	| 02046C
-	bra.w	loc_02144A	| 020474
+	bra.w	ArmourWarrior_BackOff	| 020474
 loc_020478:
 	move.w	#0x5,0x74(a6)	| 020478
 	move.l	#loc_028000,0x80(a6)	| 02047E
@@ -33804,11 +33818,11 @@ loc_0204F0:
 	jsr	(Obj_FaceTarget).w	| 0204FC
 	move.l	#loc_02051E,0xC(a6)	| 020500
 	move.w	#0x5,0x74(a6)	| 020508
-	bra.w	loc_0215E8	| 02050E
+	bra.w	ArmourWarrior_ChaseDepth	| 02050E
 loc_020512:
 	move.l	0x5C(a6),d0	| 020512
 	add.l	d0,0x50(a6)	| 020516
-	bra.w	loc_01F2EA	| 02051A
+	bra.w	ArmourWarrior_FrameEnd	| 02051A
 loc_02051E:
 	move.w	#0x8,0x74(a6)	| 02051E
 	move.w	#0x19,d0	| 020524
@@ -33818,7 +33832,7 @@ loc_02051E:
 loc_020536:
 	jsr	(Obj_FaceTarget).w	| 020536
 	tst.b	0x79(a6)	| 02053A
-	bpl.w	loc_01F2EA	| 02053E
+	bpl.w	ArmourWarrior_FrameEnd	| 02053E
 	move.w	#0x7,0x74(a6)	| 020542
 	move.w	#0x19,d0	| 020548
 	jsr	(Sound_PlayPanned).w	| 02054C
@@ -33827,12 +33841,13 @@ loc_020536:
 loc_02055A:
 	jsr	(Obj_FaceTarget).w	| 02055A
 	tst.b	0x79(a6)	| 02055E
-	bpl.w	loc_01F2EA	| 020562
+	bpl.w	ArmourWarrior_FrameEnd	| 020562
 	move.w	#0x3,0x74(a6)	| 020566
 	move.l	#0x14800,0x80(a6)	| 02056C
 	bsr.w	Enemy_AddSpeedByLevel	| 020574
-	bra.w	loc_02144A	| 020578
-loc_02057C:
+	bra.w	ArmourWarrior_BackOff	| 020578
+| ArmourWarrior_TacticForm1 [C] tactic against player form 1 (forced in MAME 2026-12-22: d0 = 1 after Obj_TargetFormInfo)
+ArmourWarrior_TacticForm1:
 	move.w	0xAE(a6),d0	| 02057C
 	cmpi.w	#0x78,d0	| 020580
 	bge.w	loc_02059C	| 020584
@@ -33857,7 +33872,7 @@ loc_0205B4:
 	jsr	(Obj_ClampYToCamera).w	| 0205D2
 	jsr	(Obj_FaceMoveDirection).w	| 0205D6
 	cmpi.w	#0x64,0xAE(a6)	| 0205DA
-	bge.w	loc_01F2EA	| 0205E0
+	bge.w	ArmourWarrior_FrameEnd	| 0205E0
 	cmpi.w	#0x5,0x74(a6)	| 0205E4
 	beq.b	loc_0205FE	| 0205EA
 	move.w	#0x5,0x74(a6)	| 0205EC
@@ -33865,7 +33880,7 @@ loc_0205B4:
 	bsr.w	Enemy_AddSpeedByLevel	| 0205FA
 loc_0205FE:
 	cmpi.w	#0x50,0xAE(a6)	| 0205FE
-	bge.w	loc_01F2EA	| 020604
+	bge.w	ArmourWarrior_FrameEnd	| 020604
 	move.w	#0x8,0x74(a6)	| 020608
 	move.w	#0x19,d0	| 02060E
 	jsr	(Sound_PlayPanned).w	| 020612
@@ -33874,7 +33889,7 @@ loc_0205FE:
 loc_020620:
 	jsr	(Obj_FaceTarget).w	| 020620
 	tst.b	0x79(a6)	| 020624
-	bpl.w	loc_01F2EA	| 020628
+	bpl.w	ArmourWarrior_FrameEnd	| 020628
 	move.w	#0x7,0x74(a6)	| 02062C
 loc_020632:
 	move.w	#0x19,d0	| 020632
@@ -33884,7 +33899,7 @@ loc_020632:
 loc_020644:
 	jsr	(Obj_FaceTarget).w	| 020644
 	tst.b	0x79(a6)	| 020648
-	bpl.w	loc_01F2EA	| 02064C
+	bpl.w	ArmourWarrior_FrameEnd	| 02064C
 	jsr	(Obj_AimAtTarget).w	| 020650
 	cmpi.w	#0x5A,0xAE(a6)	| 020654
 	bhi.b	loc_020678	| 02065A
@@ -33896,12 +33911,12 @@ loc_020644:
 	jsr	(Obj_TargetInDepth).w	| 02066A
 	bmi.b	loc_020678	| 02066E
 	clr.b	0x70(a6)	| 020670
-	bra.w	loc_01F2EA	| 020674
+	bra.w	ArmourWarrior_FrameEnd	| 020674
 loc_020678:
 	move.w	#0x13,0x74(a6)	| 020678
 	move.l	#0x15000,0x80(a6)	| 02067E
 	bsr.w	Enemy_AddSpeedByLevel	| 020686
-	bra.w	loc_02144A	| 02068A
+	bra.w	ArmourWarrior_BackOff	| 02068A
 loc_02068E:
 	move.w	#0x5,0x74(a6)	| 02068E
 	move.l	#loc_028000,0x80(a6)	| 020694
@@ -33936,11 +33951,11 @@ loc_0206F4:
 	jsr	(Obj_FaceTarget).w	| 020700
 	move.l	#loc_020722,0xC(a6)	| 020704
 	move.w	#0x5,0x74(a6)	| 02070C
-	bra.w	loc_0215E8	| 020712
+	bra.w	ArmourWarrior_ChaseDepth	| 020712
 loc_020716:
 	move.l	0x5C(a6),d0	| 020716
 	add.l	d0,0x50(a6)	| 02071A
-	bra.w	loc_01F2EA	| 02071E
+	bra.w	ArmourWarrior_FrameEnd	| 02071E
 loc_020722:
 	move.w	#0x8,0x74(a6)	| 020722
 	move.w	#0x19,d0	| 020728
@@ -33950,11 +33965,11 @@ loc_020722:
 loc_02073A:
 	jsr	(Obj_FaceTarget).w	| 02073A
 	tst.b	0x79(a6)	| 02073E
-	bpl.w	loc_01F2EA	| 020742
+	bpl.w	ArmourWarrior_FrameEnd	| 020742
 	move.w	#0x3,0x74(a6)	| 020746
 	move.l	#0x18800,0x80(a6)	| 02074C
 	bsr.w	Enemy_AddSpeedByLevel	| 020754
-	bra.w	loc_02144A	| 020758
+	bra.w	ArmourWarrior_BackOff	| 020758
 loc_02075C:
 	move.w	#0x13,0x74(a6)	| 02075C
 	move.l	#loc_018000,0x80(a6)	| 020762
@@ -33976,17 +33991,17 @@ loc_020774:
 	tst.b	0xF0(a4)	| 0207A6
 	bpl.b	loc_0207B6	| 0207AA
 	cmpi.w	#0x46,0xAE(a6)	| 0207AC
-	bge.w	loc_01F2EA	| 0207B2
+	bge.w	ArmourWarrior_FrameEnd	| 0207B2
 loc_0207B6:
 	move.w	#0x19,d0	| 0207B6
 	jsr	(Sound_PlayPanned).w	| 0207BA
 	move.w	#0x9,0x74(a6)	| 0207BE
 	move.l	#loc_0207CE,(a6)	| 0207C4
-	bra.w	loc_01F2EA	| 0207CA
+	bra.w	ArmourWarrior_FrameEnd	| 0207CA
 loc_0207CE:
 	jsr	(Obj_FaceTarget).w	| 0207CE
 	tst.b	0x79(a6)	| 0207D2
-	bpl.w	loc_01F2EA	| 0207D6
+	bpl.w	ArmourWarrior_FrameEnd	| 0207D6
 loc_0207DA:
 	move.l	#loc_006000,0x80(a6)	| 0207DA
 	bsr.w	Enemy_AddSpeedByLevel	| 0207E2
@@ -34005,7 +34020,7 @@ loc_02081C:
 	move.l	#loc_016800,0x80(a6)	| 020822
 loc_02082A:
 	bsr.w	Enemy_AddSpeedByLevel	| 02082A
-	bra.w	loc_02144A	| 02082E
+	bra.w	ArmourWarrior_BackOff	| 02082E
 loc_020832:
 	move.w	#0x5,0x74(a6)	| 020832
 	move.l	#loc_028000,0x80(a6)	| 020838
@@ -34040,11 +34055,11 @@ loc_020898:
 	jsr	(Obj_FaceTarget).w	| 0208A4
 	move.l	#loc_0208C6,0xC(a6)	| 0208A8
 	move.w	#0x5,0x74(a6)	| 0208B0
-	bra.w	loc_0215E8	| 0208B6
+	bra.w	ArmourWarrior_ChaseDepth	| 0208B6
 loc_0208BA:
 	move.l	0x5C(a6),d0	| 0208BA
 	add.l	d0,0x50(a6)	| 0208BE
-	bra.w	loc_01F2EA	| 0208C2
+	bra.w	ArmourWarrior_FrameEnd	| 0208C2
 loc_0208C6:
 	move.w	#0x9,0x74(a6)	| 0208C6
 	move.w	#0x19,d0	| 0208CC
@@ -34054,12 +34069,13 @@ loc_0208C6:
 loc_0208DE:
 	jsr	(Obj_FaceTarget).w	| 0208DE
 	tst.b	0x79(a6)	| 0208E2
-	bpl.w	loc_01F2EA	| 0208E6
+	bpl.w	ArmourWarrior_FrameEnd	| 0208E6
 	move.w	#0x3,0x74(a6)	| 0208EA
 	move.l	#0x19800,0x80(a6)	| 0208F0
 	bsr.w	Enemy_AddSpeedByLevel	| 0208F8
-	bra.w	loc_02144A	| 0208FC
-loc_020900:
+	bra.w	ArmourWarrior_BackOff	| 0208FC
+| ArmourWarrior_TacticForm3 [C] tactic against player form 3 (forced in MAME 2026-12-22: d0 = 3 after Obj_TargetFormInfo)
+ArmourWarrior_TacticForm3:
 	move.w	0xAE(a6),d0	| 020900
 	cmpi.w	#0x78,d0	| 020904
 	bge.w	loc_020920	| 020908
@@ -34084,7 +34100,7 @@ loc_020938:
 	jsr	(Obj_ClampYToCamera).w	| 020956
 	jsr	(Obj_FaceMoveDirection).w	| 02095A
 	cmpi.w	#0x64,0xAE(a6)	| 02095E
-	bge.w	loc_01F2EA	| 020964
+	bge.w	ArmourWarrior_FrameEnd	| 020964
 	cmpi.w	#0x5,0x74(a6)	| 020968
 	beq.b	loc_020982	| 02096E
 	move.w	#0x5,0x74(a6)	| 020970
@@ -34092,7 +34108,7 @@ loc_020938:
 	bsr.w	Enemy_AddSpeedByLevel	| 02097E
 loc_020982:
 	cmpi.w	#0x50,0xAE(a6)	| 020982
-	bge.w	loc_01F2EA	| 020988
+	bge.w	ArmourWarrior_FrameEnd	| 020988
 	move.w	#0x8,0x74(a6)	| 02098C
 	move.w	#0x19,d0	| 020992
 	jsr	(Sound_PlayPanned).w	| 020996
@@ -34101,7 +34117,7 @@ loc_020982:
 loc_0209A4:
 	jsr	(Obj_FaceTarget).w	| 0209A4
 	tst.b	0x79(a6)	| 0209A8
-	bpl.w	loc_01F2EA	| 0209AC
+	bpl.w	ArmourWarrior_FrameEnd	| 0209AC
 	jsr	(Obj_AimAtTarget).w	| 0209B0
 	cmpi.w	#0x5A,0xAE(a6)	| 0209B4
 	bhi.b	loc_0209D8	| 0209BA
@@ -34113,12 +34129,12 @@ loc_0209A4:
 	jsr	(Obj_TargetInDepth).w	| 0209CA
 	bmi.b	loc_0209D8	| 0209CE
 	clr.b	0x70(a6)	| 0209D0
-	bra.w	loc_01F2EA	| 0209D4
+	bra.w	ArmourWarrior_FrameEnd	| 0209D4
 loc_0209D8:
 	move.w	#0x3,0x74(a6)	| 0209D8
 	move.l	#0x15000,0x80(a6)	| 0209DE
 	bsr.w	Enemy_AddSpeedByLevel	| 0209E6
-	bra.w	loc_02144A	| 0209EA
+	bra.w	ArmourWarrior_BackOff	| 0209EA
 loc_0209EE:
 	move.w	#0x3,0x74(a6)	| 0209EE
 	move.l	#loc_019000,0x80(a6)	| 0209F4
@@ -34135,7 +34151,7 @@ loc_020A06:
 	jsr	(Obj_ClampYToCamera).w	| 020A24
 	jsr	(Obj_FaceMoveDirection).w	| 020A28
 	cmpi.w	#0x50,0xAE(a6)	| 020A2C
-	bge.w	loc_01F2EA	| 020A32
+	bge.w	ArmourWarrior_FrameEnd	| 020A32
 	move.l	#0x64000,0x64(a6)	| 020A36
 	move.l	#loc_007000,0x6A(a6)	| 020A3E
 	move.l	#loc_020A52,0xC(a6)	| 020A46
@@ -34149,11 +34165,11 @@ loc_020A52:
 loc_020A6A:
 	jsr	(Obj_FaceTarget).w	| 020A6A
 	tst.b	0x79(a6)	| 020A6E
-	bpl.w	loc_01F2EA	| 020A72
+	bpl.w	ArmourWarrior_FrameEnd	| 020A72
 	move.w	#0x13,0x74(a6)	| 020A76
 	move.l	#loc_018000,0x80(a6)	| 020A7C
 	bsr.w	Enemy_AddSpeedByLevel	| 020A84
-	bra.w	loc_02144A	| 020A88
+	bra.w	ArmourWarrior_BackOff	| 020A88
 loc_020A8C:
 	move.l	#loc_006000,0x80(a6)	| 020A8C
 	bsr.w	Enemy_AddSpeedByLevel	| 020A94
@@ -34183,7 +34199,7 @@ loc_020AE6:
 	jsr	(Obj_ClampYToCamera).w	| 020B04
 	jsr	(Obj_FaceMoveDirection).w	| 020B08
 	cmpi.w	#0x50,0xAE(a6)	| 020B0C
-	bge.w	loc_01F2EA	| 020B12
+	bge.w	ArmourWarrior_FrameEnd	| 020B12
 	move.w	#0x8,0x74(a6)	| 020B16
 	move.w	#0x19,d0	| 020B1C
 	jsr	(Sound_PlayPanned).w	| 020B20
@@ -34191,38 +34207,38 @@ loc_020AE6:
 	move.l	#loc_020B2E,(a6)	| 020B28
 loc_020B2E:
 	tst.b	0x79(a6)	| 020B2E
-	bpl.w	loc_01F2EA	| 020B32
+	bpl.w	ArmourWarrior_FrameEnd	| 020B32
 	move.w	#0x9,0x74(a6)	| 020B36
 	move.w	#0x19,d0	| 020B3C
 	jsr	(Sound_PlayPanned).w	| 020B40
 	move.l	#loc_020B4A,(a6)	| 020B44
 loc_020B4A:
 	tst.b	0x79(a6)	| 020B4A
-	bpl.w	loc_01F2EA	| 020B4E
+	bpl.w	ArmourWarrior_FrameEnd	| 020B4E
 loc_020B52:
 	move.w	#0x3,0x74(a6)	| 020B52
 	move.l	#loc_012000,0x80(a6)	| 020B58
 	bsr.w	Enemy_AddSpeedByLevel	| 020B60
-	bra.w	loc_02144A	| 020B64
+	bra.w	ArmourWarrior_BackOff	| 020B64
 loc_020B68:
 	move.w	#0x9,0x74(a6)	| 020B68
 	move.w	#0x19,d0	| 020B6E
 	jsr	(Sound_PlayPanned).w	| 020B72
 	move.l	#loc_020B80,(a6)	| 020B76
-	bra.w	loc_01F2EA	| 020B7C
+	bra.w	ArmourWarrior_FrameEnd	| 020B7C
 loc_020B80:
 	jsr	(Obj_FaceTarget).w	| 020B80
 	tst.b	0x79(a6)	| 020B84
-	bpl.w	loc_01F2EA	| 020B88
+	bpl.w	ArmourWarrior_FrameEnd	| 020B88
 	move.w	#0x7,0x74(a6)	| 020B8C
 	move.w	#0x19,d0	| 020B92
 	jsr	(Sound_PlayPanned).w	| 020B96
 	move.l	#loc_020BA4,(a6)	| 020B9A
-	bra.w	loc_01F2EA	| 020BA0
+	bra.w	ArmourWarrior_FrameEnd	| 020BA0
 loc_020BA4:
 	jsr	(Obj_FaceTarget).w	| 020BA4
 	tst.b	0x79(a6)	| 020BA8
-	bpl.w	loc_01F2EA	| 020BAC
+	bpl.w	ArmourWarrior_FrameEnd	| 020BAC
 	move.w	#0x3,0x74(a6)	| 020BB0
 	move.l	#loc_016800,0x80(a6)	| 020BB6
 	bsr.w	Enemy_AddSpeedByLevel	| 020BBE
@@ -34239,7 +34255,7 @@ loc_020BC8:
 	cmpi.w	#0x2,d1	| 020BEC
 	beq.b	loc_020BFC	| 020BF0
 	cmpi.w	#0x50,0xAE(a6)	| 020BF2
-	ble.w	loc_01F2EA	| 020BF8
+	ble.w	ArmourWarrior_FrameEnd	| 020BF8
 loc_020BFC:
 	move.w	#0x7,0x74(a6)	| 020BFC
 	move.w	#0x19,d0	| 020C02
@@ -34247,12 +34263,13 @@ loc_020BFC:
 	move.l	#loc_020C10,(a6)	| 020C0A
 loc_020C10:
 	tst.b	0x79(a6)	| 020C10
-	bpl.w	loc_01F2EA	| 020C14
+	bpl.w	ArmourWarrior_FrameEnd	| 020C14
 	move.w	#0x3,0x74(a6)	| 020C18
 	move.l	#loc_016800,0x80(a6)	| 020C1E
 	bsr.w	Enemy_AddSpeedByLevel	| 020C26
-	bra.w	loc_02144A	| 020C2A
-loc_020C2E:
+	bra.w	ArmourWarrior_BackOff	| 020C2A
+| ArmourWarrior_TacticForm2 [C] tactic against player form 2 (forced in MAME 2026-12-22: d0 = 2 after Obj_TargetFormInfo)
+ArmourWarrior_TacticForm2:
 	move.w	0xAE(a6),d0	| 020C2E
 	cmpi.w	#0x78,d0	| 020C32
 loc_020C36:
@@ -34278,7 +34295,7 @@ loc_020C66:
 	jsr	(Obj_ClampYToCamera).w	| 020C84
 	jsr	(Obj_FaceMoveDirection).w	| 020C88
 	cmpi.w	#0x64,0xAE(a6)	| 020C8C
-	bge.w	loc_01F2EA	| 020C92
+	bge.w	ArmourWarrior_FrameEnd	| 020C92
 	move.l	#0x78000,0x64(a6)	| 020C96
 	move.l	#loc_007000,0x6A(a6)	| 020C9E
 	move.l	#loc_020CB2,0xC(a6)	| 020CA6
@@ -34287,7 +34304,7 @@ loc_020CB2:
 	move.w	#0x13,0x74(a6)	| 020CB2
 	move.l	#loc_018000,0x80(a6)	| 020CB8
 	bsr.w	Enemy_AddSpeedByLevel	| 020CC0
-	bra.w	loc_02144A	| 020CC4
+	bra.w	ArmourWarrior_BackOff	| 020CC4
 loc_020CC8:
 	move.w	#0x5,0x74(a6)	| 020CC8
 	move.l	#Kunoichi_Setup84,0x80(a6)	| 020CCE
@@ -34309,12 +34326,12 @@ loc_020CFA:
 loc_020D10:
 	move.l	#loc_020D2E,0xC(a6)	| 020D10
 	move.w	#0x5,0x74(a6)	| 020D18
-	bra.w	loc_0215E8	| 020D1E
+	bra.w	ArmourWarrior_ChaseDepth	| 020D1E
 loc_020D22:
 	move.l	0x5C(a6),d0	| 020D22
 loc_020D26:
 	add.l	d0,0x50(a6)	| 020D26
-	bra.w	loc_01F2EA	| 020D2A
+	bra.w	ArmourWarrior_FrameEnd	| 020D2A
 loc_020D2E:
 	move.w	#0x7,0x74(a6)	| 020D2E
 	move.w	#0x19,d0	| 020D34
@@ -34324,7 +34341,7 @@ loc_020D2E:
 loc_020D46:
 	jsr	(Obj_FaceTarget).w	| 020D46
 	tst.b	0x79(a6)	| 020D4A
-	bpl.w	loc_01F2EA	| 020D4E
+	bpl.w	ArmourWarrior_FrameEnd	| 020D4E
 	move.w	#0x9,0x74(a6)	| 020D52
 	move.w	#0x19,d0	| 020D58
 	jsr	(Sound_PlayPanned).w	| 020D5C
@@ -34333,11 +34350,11 @@ loc_020D46:
 loc_020D6A:
 	jsr	(Obj_FaceTarget).w	| 020D6A
 	tst.b	0x79(a6)	| 020D6E
-	bpl.w	loc_01F2EA	| 020D72
+	bpl.w	ArmourWarrior_FrameEnd	| 020D72
 	move.w	#0x3,0x74(a6)	| 020D76
 	move.l	#0x19800,0x80(a6)	| 020D7C
 	bsr.w	Enemy_AddSpeedByLevel	| 020D84
-	bra.w	loc_02144A	| 020D88
+	bra.w	ArmourWarrior_BackOff	| 020D88
 loc_020D8C:
 	move.w	#0x5,0x74(a6)	| 020D8C
 	move.l	#0x2A000,0x80(a6)	| 020D92
@@ -34362,11 +34379,11 @@ loc_020DE0:
 loc_020DF0:
 	jsr	(Obj_FaceTarget).w	| 020DF0
 	tst.b	0x79(a6)	| 020DF4
-	bpl.w	loc_01F2EA	| 020DF8
+	bpl.w	ArmourWarrior_FrameEnd	| 020DF8
 	move.w	#0x3,0x74(a6)	| 020DFC
 	move.l	#loc_018000,0x80(a6)	| 020E02
 	bsr.w	Enemy_AddSpeedByLevel	| 020E0A
-	bra.w	loc_02144A	| 020E0E
+	bra.w	ArmourWarrior_BackOff	| 020E0E
 loc_020E12:
 	move.w	#0x5,0x74(a6)	| 020E12
 	move.l	#Kunoichi_Setup84,0x80(a6)	| 020E18
@@ -34401,11 +34418,11 @@ loc_020E78:
 	jsr	(Obj_FaceTarget).w	| 020E84
 	move.l	#loc_020EA6,0xC(a6)	| 020E88
 	move.w	#0x5,0x74(a6)	| 020E90
-	bra.w	loc_0215E8	| 020E96
+	bra.w	ArmourWarrior_ChaseDepth	| 020E96
 loc_020E9A:
 	move.l	0x5C(a6),d0	| 020E9A
 	add.l	d0,0x50(a6)	| 020E9E
-	bra.w	loc_01F2EA	| 020EA2
+	bra.w	ArmourWarrior_FrameEnd	| 020EA2
 loc_020EA6:
 	move.w	#0x8,0x74(a6)	| 020EA6
 	move.w	#0x19,d0	| 020EAC
@@ -34415,12 +34432,13 @@ loc_020EA6:
 loc_020EBE:
 	jsr	(Obj_FaceTarget).w	| 020EBE
 	tst.b	0x79(a6)	| 020EC2
-	bpl.w	loc_01F2EA	| 020EC6
+	bpl.w	ArmourWarrior_FrameEnd	| 020EC6
 	move.w	#0x3,0x74(a6)	| 020ECA
 	move.l	#0x1E800,0x80(a6)	| 020ED0
 	bsr.w	Enemy_AddSpeedByLevel	| 020ED8
-	bra.w	loc_02144A	| 020EDC
-loc_020EE0:
+	bra.w	ArmourWarrior_BackOff	| 020EDC
+| ArmourWarrior_TacticFlagBD [C] tactic against forms 1-3 when the player's +$BD is set (forced in MAME 2026-12-22: d0 = 1, d1 = 1 after Obj_TargetFormInfo)
+ArmourWarrior_TacticFlagBD:
 	jsr	(Obj_AimAtTarget).w	| 020EE0
 	move.w	0xAC(a6),0x84(a6)	| 020EE4
 	jsr	(Obj_SnapDirectionH).w	| 020EEA
@@ -34467,7 +34485,7 @@ loc_020F88:
 	jsr	(Obj_FaceTarget).w	| 020F94
 	move.l	#loc_020FB4,0xC(a6)	| 020F98
 	move.w	#0x4,0x74(a6)	| 020FA0
-	bra.w	loc_0215E8	| 020FA6
+	bra.w	ArmourWarrior_ChaseDepth	| 020FA6
 loc_020FAA:
 	move.l	0x5C(a6),d0	| 020FAA
 	add.l	d0,0x50(a6)	| 020FAE
@@ -34481,14 +34499,14 @@ loc_020FB4:
 loc_020FCC:
 	jsr	(Obj_FaceTarget).w	| 020FCC
 	tst.b	0x79(a6)	| 020FD0
-	bpl.w	loc_01F2EA	| 020FD4
+	bpl.w	ArmourWarrior_FrameEnd	| 020FD4
 	move.w	#0x3,0x74(a6)	| 020FD8
 	move.l	#0x19800,0x80(a6)	| 020FDE
 	bsr.w	Enemy_AddSpeedByLevel	| 020FE6
-	bra.w	loc_02144A	| 020FEA
+	bra.w	ArmourWarrior_BackOff	| 020FEA
 loc_020FEE:
 	jsr	(Obj_AimNearestInList).w	| 020FEE
-	bmi.w	loc_01F2EA	| 020FF2
+	bmi.w	ArmourWarrior_FrameEnd	| 020FF2
 	move.w	#0x9,0x74(a6)	| 020FF6
 	move.w	#0x19,d0	| 020FFC
 loc_021000:
@@ -34499,9 +34517,11 @@ loc_021004:
 loc_02100E:
 	jsr	(Obj_FaceTarget).w	| 02100E
 	tst.b	0x79(a6)	| 021012
-	bpl.w	loc_01F2EA	| 021016
-	move.l	#loc_020EE0,(a6)	| 02101A
-	bra.w	loc_01F2EA	| 021020
+	bpl.w	ArmourWarrior_FrameEnd	| 021016
+	move.l	#ArmourWarrior_TacticFlagBD,(a6)	| 02101A
+	bra.w	ArmourWarrior_FrameEnd	| 021020
+| ArmourWarrior_UnusedRushA [I] Dead code: sub-action 5, rushes at the target at 2.77 px per frame, passes it and turns back; nothing reaches it (ROM searched)
+ArmourWarrior_UnusedRushA:
 	move.w	#0x5,0x74(a6)	| 021024
 	move.l	#0x2C400,0x80(a6)	| 02102A
 	bsr.w	Enemy_AddSpeedByLevel	| 021032
@@ -34527,11 +34547,11 @@ loc_02106A:
 	jsr	(Obj_FaceTarget).w	| 021082
 	move.l	#loc_0210A4,0xC(a6)	| 021086
 	move.w	#0x5,0x74(a6)	| 02108E
-	bra.w	loc_0215E8	| 021094
+	bra.w	ArmourWarrior_ChaseDepth	| 021094
 loc_021098:
 	move.l	0x5C(a6),d0	| 021098
 	add.l	d0,0x50(a6)	| 02109C
-	bra.w	loc_01F2EA	| 0210A0
+	bra.w	ArmourWarrior_FrameEnd	| 0210A0
 loc_0210A4:
 	move.w	#0x8,0x74(a6)	| 0210A4
 	move.w	#0x19,d0	| 0210AA
@@ -34541,11 +34561,13 @@ loc_0210A4:
 loc_0210BC:
 	jsr	(Obj_FaceTarget).w	| 0210BC
 	tst.b	0x79(a6)	| 0210C0
-	bpl.w	loc_01F2EA	| 0210C4
+	bpl.w	ArmourWarrior_FrameEnd	| 0210C4
 	move.w	#0x3,0x74(a6)	| 0210C8
 	move.l	#0x19800,0x80(a6)	| 0210CE
 	bsr.w	Enemy_AddSpeedByLevel	| 0210D6
-	bra.w	loc_02144A	| 0210DA
+	bra.w	ArmourWarrior_BackOff	| 0210DA
+| ArmourWarrior_UnusedRushB [I] Dead code: same as ArmourWarrior_UnusedRushA with sub-action 4; nothing reaches it (ROM searched)
+ArmourWarrior_UnusedRushB:
 	move.w	#0x4,0x74(a6)	| 0210DE
 	move.l	#0x2C800,0x80(a6)	| 0210E4
 	bsr.w	Enemy_AddSpeedByLevel	| 0210EC
@@ -34571,11 +34593,11 @@ loc_021124:
 	jsr	(Obj_FaceTarget).w	| 02113C
 	move.l	#loc_02115E,0xC(a6)	| 021140
 	move.w	#0x4,0x74(a6)	| 021148
-	bra.w	loc_0215E8	| 02114E
+	bra.w	ArmourWarrior_ChaseDepth	| 02114E
 loc_021152:
 	move.l	0x5C(a6),d0	| 021152
 	add.l	d0,0x50(a6)	| 021156
-	bra.w	loc_01F2EA	| 02115A
+	bra.w	ArmourWarrior_FrameEnd	| 02115A
 loc_02115E:
 	move.w	#0x7,0x74(a6)	| 02115E
 	move.w	#0x19,d0	| 021164
@@ -34585,18 +34607,19 @@ loc_02115E:
 loc_021176:
 	jsr	(Obj_FaceTarget).w	| 021176
 	tst.b	0x79(a6)	| 02117A
-	bpl.w	loc_01F2EA	| 02117E
+	bpl.w	ArmourWarrior_FrameEnd	| 02117E
 	move.w	#0x3,0x74(a6)	| 021182
 	move.l	#0x19800,0x80(a6)	| 021188
 	bsr.w	Enemy_AddSpeedByLevel	| 021190
-	bra.w	loc_02144A	| 021194
+	bra.w	ArmourWarrior_BackOff	| 021194
 | ArmourWarrior_Start58 [I] setup tail of entry 58 (code read)
 ArmourWarrior_Start58:
 	move.w	#0x2,0x74(a6)	| 021198
 	move.l	#loc_018000,0x80(a6)	| 02119E
 	bsr.w	Enemy_AddSpeedByLevel	| 0211A6
-	move.l	#loc_0211B0,(a6)	| 0211AA
-loc_0211B0:
+	move.l	#ArmourWarrior_WaitWave58,(a6)	| 0211AA
+| ArmourWarrior_WaitWave58 [C] entry 58: waits for its wave (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_WaitWave58:
 	jsr	(Obj_IsCurrentWave).w	| 0211B0
 	beq.b	loc_0211B8	| 0211B4
 	rts	| 0211B6
@@ -34619,9 +34642,9 @@ loc_0211E6:
 	add.l	d0,0x50(a6)	| 0211EE
 	jsr	(Obj_ScreenColumn).w	| 0211F2
 	tst.w	d1	| 0211F6
-	bne.w	loc_01F2EA	| 0211F8
+	bne.w	ArmourWarrior_FrameEnd	| 0211F8
 	move.l	#loc_021206,(a6)	| 0211FC
-	bra.w	loc_01F2EA	| 021202
+	bra.w	ArmourWarrior_FrameEnd	| 021202
 loc_021206:
 	jsr	(Rand_Byte).w	| 021206
 	andi.w	#0x1,d0	| 02120A
@@ -34644,9 +34667,9 @@ loc_021240:
 	jsr	(sub_004B54).w	| 021240
 loc_021244:
 	bmi.w	loc_021258	| 021244
-	move.l	#loc_01FE9E,(a6)	| 021248
+	move.l	#ArmourWarrior_Engage,(a6)	| 021248
 	move.w	#0x13,0x74(a6)	| 02124E
-	bra.w	loc_01F2EA	| 021254
+	bra.w	ArmourWarrior_FrameEnd	| 021254
 loc_021258:
 	subq.w	#0x1,0xB0(a6)	| 021258
 	move.w	0xB0(a6),d0	| 02125C
@@ -34657,7 +34680,7 @@ loc_021258:
 	move.l	a4,0x90(a6)	| 02126E
 	jsr	(Obj_FaceTarget).w	| 021272
 loc_021276:
-	bra.w	loc_01F2EA	| 021276
+	bra.w	ArmourWarrior_FrameEnd	| 021276
 loc_02127A:
 	move.w	#0x2,0x74(a6)	| 02127A
 	jsr	(Rand_Byte).w	| 021280
@@ -34689,12 +34712,12 @@ loc_0212CC:
 	jsr	(sub_004B54).w	| 0212D4
 	bmi.w	loc_0212E6	| 0212D8
 	move.l	#loc_0212F6,(a6)	| 0212DC
-	bra.w	loc_01F2EA	| 0212E2
+	bra.w	ArmourWarrior_FrameEnd	| 0212E2
 loc_0212E6:
 	jsr	(Obj_AimAtP1).w	| 0212E6
 	move.l	a4,0x90(a6)	| 0212EA
 	jsr	(Obj_FaceTarget).w	| 0212EE
-	bra.w	loc_01F2EA	| 0212F2
+	bra.w	ArmourWarrior_FrameEnd	| 0212F2
 loc_0212F6:
 	move.l	#0x15000,0x80(a6)	| 0212F6
 	bsr.w	Enemy_AddSpeedByLevel	| 0212FE
@@ -34710,7 +34733,7 @@ loc_02130C:
 	jsr	(Obj_FaceTarget).w	| 021326
 	jsr	(Obj_ClampYToCamera).w	| 02132A
 	jsr	(Obj_TargetInDepth).w	| 02132E
-	bmi.w	loc_01F2EA	| 021332
+	bmi.w	ArmourWarrior_FrameEnd	| 021332
 	move.w	#0x2,0x74(a6)	| 021336
 	move.l	#0x14000,0x80(a6)	| 02133C
 	bsr.w	Enemy_AddSpeedByLevel	| 021344
@@ -34726,14 +34749,14 @@ loc_02134E:
 	jsr	(Obj_ClampYToCamera).w	| 02136C
 	jsr	(Obj_FaceMoveDirection).w	| 021370
 	cmpi.w	#0x50,0xAE(a6)	| 021374
-	bge.w	loc_01F2EA	| 02137A
+	bge.w	ArmourWarrior_FrameEnd	| 02137A
 	move.w	#0x1C,0x74(a6)	| 02137E
 	move.l	#loc_02138E,(a6)	| 021384
-	bra.w	loc_01F2EA	| 02138A
+	bra.w	ArmourWarrior_FrameEnd	| 02138A
 loc_02138E:
 	jsr	(Obj_FaceTarget).w	| 02138E
 	tst.b	0x79(a6)	| 021392
-	bpl.w	loc_01F2EA	| 021396
+	bpl.w	ArmourWarrior_FrameEnd	| 021396
 	jsr	(Obj_AimAtTarget).w	| 02139A
 	cmpi.w	#0x5F,0xAE(a6)	| 02139E
 	bhi.b	loc_0213D0	| 0213A4
@@ -34748,7 +34771,7 @@ loc_02138E:
 	move.w	#0x19,d0	| 0213C0
 	jsr	(Sound_PlayPanned).w	| 0213C4
 	clr.b	0x70(a6)	| 0213C8
-	bra.w	loc_01F2EA	| 0213CC
+	bra.w	ArmourWarrior_FrameEnd	| 0213CC
 loc_0213D0:
 	move.w	#0x2,0x74(a6)	| 0213D0
 	move.l	#0x15000,0x80(a6)	| 0213D6
@@ -34781,8 +34804,9 @@ loc_02141C:
 	jsr	(Obj_DropScrollLock).w	| 02143E
 	jmp	(Task_Kill).w	| 021442
 loc_021446:
-	bra.w	loc_01F2EA	| 021446
-loc_02144A:
+	bra.w	ArmourWarrior_FrameEnd	| 021446
+| ArmourWarrior_BackOff [C] after an attack: sub-action $14 if the target is low on hits, then a random next move (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_BackOff:
 	tst.b	0xB7(a6)	| 02144A
 	beq.b	loc_021466	| 02144E
 	movea.l	0x90(a6),a0	| 021450
@@ -34815,7 +34839,7 @@ loc_02149C:
 	move.l	#loc_0214C4,(a6)	| 0214BE
 loc_0214C4:
 	tst.b	0x79(a6)	| 0214C4
-	bpl.w	loc_01F2EA	| 0214C8
+	bpl.w	ArmourWarrior_FrameEnd	| 0214C8
 	bra.b	loc_021540	| 0214CC
 loc_0214CE:
 	move.l	0x5C(a6),d0	| 0214CE
@@ -34839,9 +34863,9 @@ loc_0214CE:
 	move.l	#loc_021518,(a6)	| 021512
 loc_021518:
 	tst.b	0x79(a6)	| 021518
-	bpl.w	loc_01F2EA	| 02151C
-	move.l	#loc_01FC52,(a6)	| 021520
-	bra.w	loc_01F2EA	| 021526
+	bpl.w	ArmourWarrior_FrameEnd	| 02151C
+	move.l	#ArmourWarrior_PickPatrol,(a6)	| 021520
+	bra.w	ArmourWarrior_FrameEnd	| 021526
 loc_02152A:
 	jsr	(Obj_ScreenColumn).w	| 02152A
 	cmpi.w	#0x2,d1	| 02152E
@@ -34852,25 +34876,25 @@ loc_021534:
 	andi.w	#0x8000,d0	| 02153A
 	bne.b	loc_02154A	| 02153E
 loc_021540:
-	move.l	#loc_01FC52,(a6)	| 021540
+	move.l	#ArmourWarrior_PickPatrol,(a6)	| 021540
 	jsr	(Obj_ClearTargetSlots).w	| 021546
 loc_02154A:
 	cmpi.w	#0x14,0x74(a6)	| 02154A
-	beq.w	loc_01F2EA	| 021550
+	beq.w	ArmourWarrior_FrameEnd	| 021550
 	move.w	#0x3,0x74(a6)	| 021554
 	jsr	(Obj_TargetDepthSide).w	| 02155A
 	tst.w	d0	| 02155E
-	beq.w	loc_01F2EA	| 021560
+	beq.w	ArmourWarrior_FrameEnd	| 021560
 	addi.w	#0x22,d0	| 021564
 	move.w	d0,0x74(a6)	| 021568
-	bra.w	loc_01F2EA	| 02156C
+	bra.w	ArmourWarrior_FrameEnd	| 02156C
 loc_021570:
 	move.w	#0x16,0x74(a6)	| 021570
 	clr.b	0x79(a6)	| 021576
 	move.l	#loc_021580,(a6)	| 02157A
 loc_021580:
 	tst.b	0x79(a6)	| 021580
-	bpl.w	loc_01F2EA	| 021584
+	bpl.w	ArmourWarrior_FrameEnd	| 021584
 	move.w	#0x17,0x74(a6)	| 021588
 	move.l	#loc_021594,(a6)	| 02158E
 loc_021594:
@@ -34887,16 +34911,17 @@ loc_0215AA:
 	add.l	d1,0x54(a6)	| 0215B8
 	jsr	(Obj_ClampYToCamera).w	| 0215BC
 	jsr	(Obj_ApplyGravity).w	| 0215C0
-	bne.w	loc_01F2EA	| 0215C4
+	bne.w	ArmourWarrior_FrameEnd	| 0215C4
 	move.w	#0x19,0x74(a6)	| 0215C8
 	clr.b	0x79(a6)	| 0215CE
 	move.l	#loc_0215D8,(a6)	| 0215D2
 loc_0215D8:
 	tst.b	0x79(a6)	| 0215D8
-	bpl.w	loc_01F2EA	| 0215DC
+	bpl.w	ArmourWarrior_FrameEnd	| 0215DC
 	move.l	0xC(a6),(a6)	| 0215E0
-	bra.w	loc_01F2EA	| 0215E4
-loc_0215E8:
+	bra.w	ArmourWarrior_FrameEnd	| 0215E4
+| ArmourWarrior_ChaseDepth [C] moves to the target's depth before the next move (ran in MAME forced spawns 2026-12-22)
+ArmourWarrior_ChaseDepth:
 	move.l	#loc_0215F2,(a6)	| 0215E8
 	bsr.w	Enemy_AddSpeedByLevel	| 0215EE
 loc_0215F2:
@@ -34909,9 +34934,9 @@ loc_0215F2:
 	jsr	(Obj_FaceTarget).w	| 02160C
 	jsr	(Obj_ClampYToCamera).w	| 021610
 	jsr	(Obj_TargetInDepth).w	| 021614
-	bmi.w	loc_01F2EA	| 021618
+	bmi.w	ArmourWarrior_FrameEnd	| 021618
 	move.l	0xC(a6),(a6)	| 02161C
-	bra.w	loc_01F2EA	| 021620
+	bra.w	ArmourWarrior_FrameEnd	| 021620
 loc_021624:
 	move.w	#0x48,0x74(a6)	| 021624
 	move.w	#0x60,0x24(a6)	| 02162A
