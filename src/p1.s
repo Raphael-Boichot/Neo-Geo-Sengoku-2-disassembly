@@ -35226,7 +35226,7 @@ loc_021BC6:
 	move.l	a0,0x3C(a6)	| 021BD2
 	jsr	(Obj_UpdateScreenPos).w	| 021BD6
 	jmp	(DrawList_Add).w	| 021BDA
-| Giant_OnHit [I] hit routine (+$EA) of entries 59-62 (code read)
+| Giant_OnHit [C] hit routine (+$EA) of entries 59-62 (ran in MAME: forced hits 2026-12-22)
 Giant_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 021BDE
 	movea.l	0xA8(a6),a0	| 021BE4
@@ -35235,7 +35235,7 @@ Giant_OnHit:
 	ori.b	#0x8,0xB7(a6)	| 021BF2
 loc_021BF8:
 	tst.b	0xE8(a6)	| 021BF8
-	bpl.w	loc_02229C	| 021BFC
+	bpl.w	Giant_IgnoreHit	| 021BFC
 	subq.w	#0x1,0x86(a6)	| 021C00
 	clr.w	0xB0(a6)	| 021C04
 	move.b	0xE8(a6),d0	| 021C08
@@ -35271,7 +35271,8 @@ loc_021C6C:
 	move.w	0xB0(a6),0x20(a6)	| 021C6C
 	movea.l	0xA4(a6),a0	| 021C72
 	jmp	(a0)	| 021C76
-loc_021C78:
+| Giant_HitA0 [C] hit routine entry for a plain hit when +$24 non-zero; one hit less (+$86) (ran in MAME: coverage runs)
+Giant_HitA0:
 	move.w	#0x28,d0	| 021C78
 	jsr	(Sound_PlayPanned).w	| 021C7C
 	move.w	#0xC,0x74(a6)	| 021C80
@@ -35325,7 +35326,8 @@ loc_021D4A:
 	bpl.w	Giant_FrameNoCollide	| 021D4E
 	jsr	(Obj_ReleaseScrollLock).w	| 021D52
 	jmp	(Task_Kill).l	| 021D56
-loc_021D5C:
+| Giant_HitA1 [C] hit routine entry for a hit with +$E8 bit 6 set when +$24 non-zero; one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
+Giant_HitA1:
 	move.w	#0x28,d0	| 021D5C
 	jsr	(Sound_PlayPanned).w	| 021D60
 	move.w	#0xD,0x74(a6)	| 021D64
@@ -35387,7 +35389,8 @@ loc_021E52:
 	bpl.w	Giant_FrameNoCollide	| 021E56
 	jsr	(Obj_ReleaseScrollLock).w	| 021E5A
 	jmp	(Task_Kill).l	| 021E5E
-loc_021E64:
+| Giant_HitA2 [C] hit routine entry for a hit while the attacker +$8E is $FF when +$24 non-zero; one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
+Giant_HitA2:
 	move.w	#0x28,d0	| 021E64
 	jsr	(Sound_PlayPanned).w	| 021E68
 	move.w	#0xC,0x74(a6)	| 021E6C
@@ -35459,7 +35462,8 @@ loc_021F6C:
 	add.w	d0,d0	| 021F78
 	movea.l	(a0,d0.w),a0	| 021F7A
 	jmp	(a0)	| 021F7E
-loc_021F80:
+| Giant_HitB0 [C] hit routine entry for a plain hit when +$24 zero; one hit less (+$86) (ran in MAME: coverage runs)
+Giant_HitB0:
 	move.w	#0x28,d0	| 021F80
 	jsr	(Sound_PlayPanned).w	| 021F84
 	move.w	#0xA,0x74(a6)	| 021F88
@@ -35509,7 +35513,8 @@ loc_022044:
 	bpl.w	Giant_FrameNoCollide	| 022048
 	jsr	(Obj_ReleaseScrollLock).w	| 02204C
 	jmp	(Task_Kill).l	| 022050
-loc_022056:
+| Giant_HitB1 [C] hit routine entry for a hit with +$E8 bit 6 set when +$24 zero; one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
+Giant_HitB1:
 	move.w	#0x28,d0	| 022056
 	jsr	(Sound_PlayPanned).w	| 02205A
 	move.w	#0xB,0x74(a6)	| 02205E
@@ -35559,7 +35564,8 @@ loc_02211A:
 	bpl.w	Giant_FrameNoCollide	| 02211E
 	jsr	(Obj_ReleaseScrollLock).w	| 022122
 	jmp	(Task_Kill).l	| 022126
-loc_02212C:
+| Giant_HitB2 [I] hit routine entry for a hit while the attacker +$8E is $FF when +$24 zero; one hit less (+$86) (code read)
+Giant_HitB2:
 	move.w	#0x28,d0	| 02212C
 	jsr	(Sound_PlayPanned).w	| 022130
 	move.w	#0x11,0x74(a6)	| 022134
@@ -35640,20 +35646,21 @@ loc_02224E:
 	jsr	(Obj_ReleaseScrollLock).w	| 022260
 	jmp	(Task_Kill).l	| 022264
 dat_02226A:
-	dc.l	loc_021C78
-	dc.l	loc_021D5C
-	dc.l	loc_021E64
+	dc.l	Giant_HitA0
+	dc.l	Giant_HitA1
+	dc.l	Giant_HitA2
 dat_022276:
-	dc.l	loc_021F80
-	dc.l	loc_022056
-	dc.l	loc_02212C
+	dc.l	Giant_HitB0
+	dc.l	Giant_HitB1
+	dc.l	Giant_HitB2
 loc_022282:
 	clr.b	0xE8(a6)	| 022282
 	move.l	#Giant_OnHit,0xEA(a6)	| 022286
 	move.b	#0xF,0xF9(a6)	| 02228E
 	move.l	0xC(a6),(a6)	| 022294
 	bra.w	Giant_FrameEnd	| 022298
-loc_02229C:
+| Giant_IgnoreHit [C] hit without damage (+$E8 bit 7 clear): clears it and goes on (ran in MAME: forced hits 2026-12-22)
+Giant_IgnoreHit:
 	clr.b	0xE8(a6)	| 02229C
 	move.l	0xEA(a6),(a6)	| 0222A0
 	move.l	#Giant_OnHit,0xEA(a6)	| 0222A4
@@ -36985,7 +36992,7 @@ Axeman_UnusedFrameNoCollide:
 	move.l	a0,0x3C(a6)	| 023892
 	jsr	(Obj_UpdateScreenPos).w	| 023896
 	jmp	(DrawList_Add).w	| 02389A
-| Axeman_OnHit [I] hit routine (+$EA) of entries 63-66 (code read)
+| Axeman_OnHit [C] hit routine (+$EA) of entries 63-66 (ran in MAME: forced hits 2026-12-22)
 Axeman_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 02389E
 	movea.l	0xA8(a6),a0	| 0238A4
@@ -36994,9 +37001,9 @@ Axeman_OnHit:
 	ori.b	#0x8,0xB7(a6)	| 0238B2
 loc_0238B8:
 	btst.b	#0x5,0xE8(a6)	| 0238B8
-	bne.w	loc_024270	| 0238BE
+	bne.w	Axeman_HitStagger	| 0238BE
 	tst.b	0xE8(a6)	| 0238C2
-	bpl.w	loc_0242AC	| 0238C6
+	bpl.w	Axeman_IgnoreHit	| 0238C6
 	subq.w	#0x1,0x86(a6)	| 0238CA
 	clr.w	0xB0(a6)	| 0238CE
 	move.b	0xE8(a6),d0	| 0238D2
@@ -37032,9 +37039,10 @@ loc_023936:
 	move.w	0xB0(a6),0x20(a6)	| 023936
 	movea.l	0xA4(a6),a0	| 02393C
 	jmp	(a0)	| 023940
-loc_023942:
+| Axeman_HitA0 [C] hit routine entry for a plain hit when +$24 non-zero; one hit less (+$86) (ran in MAME: coverage runs)
+Axeman_HitA0:
 	tst.w	0x86(a6)	| 023942
-	beq.w	loc_0239CA	| 023946
+	beq.w	Axeman_DieA0	| 023946
 	move.w	#0x28,d0	| 02394A
 	jsr	(Sound_PlayPanned).w	| 02394E
 	move.w	#0x12,0x74(a6)	| 023952
@@ -37065,7 +37073,8 @@ loc_0239AC:
 	move.w	0xB0(a6),0x20(a6)	| 0239BA
 	move.l	#loc_023FD0,(a6)	| 0239C0
 	bra.w	loc_023FD0	| 0239C6
-loc_0239CA:
+| Axeman_DieA0 [C] the last hit of Axeman_HitA0: no hits left (ran in MAME: coverage runs)
+Axeman_DieA0:
 	move.w	#0x29,d0	| 0239CA
 	jsr	(Sound_PlayPanned).w	| 0239CE
 	move.w	#0x12,0x74(a6)	| 0239D2
@@ -37099,7 +37108,8 @@ loc_023A22:
 loc_023A5C:
 	jsr	(Obj_ReleaseScrollLock).w	| 023A5C
 	jmp	(Task_Kill).l	| 023A60
-loc_023A66:
+| Axeman_HitA1 [C] hit routine entry for a hit with +$E8 bit 6 set when +$24 non-zero; one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
+Axeman_HitA1:
 	move.w	#0x28,d0	| 023A66
 	jsr	(Sound_PlayPanned).w	| 023A6A
 	move.w	#0x13,0x74(a6)	| 023A6E
@@ -37155,7 +37165,8 @@ loc_023B16:
 	bra.w	loc_023FFC	| 023B4C
 	dc.b	0x4E,0xB8,0x4E,0x6E,0x4E,0xF9
 	dc.l	Task_Kill
-loc_023B5A:
+| Axeman_HitA2 [C] hit routine entry for a hit while the attacker +$8E is $FF when +$24 non-zero; one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
+Axeman_HitA2:
 	move.w	#0x28,d0	| 023B5A
 	jsr	(Sound_PlayPanned).w	| 023B5E
 	move.w	#0xB,0x74(a6)	| 023B62
@@ -37227,9 +37238,10 @@ loc_023C62:
 	add.w	d0,d0	| 023C6E
 	movea.l	(a0,d0.w),a0	| 023C70
 	jmp	(a0)	| 023C74
-loc_023C76:
+| Axeman_HitB0 [C] hit routine entry for a plain hit when +$24 zero; one hit less (+$86) (ran in MAME: coverage runs)
+Axeman_HitB0:
 	tst.w	0x86(a6)	| 023C76
-	beq.w	loc_023CF0	| 023C7A
+	beq.w	Axeman_DieB0	| 023C7A
 	move.w	#0x28,d0	| 023C7E
 	jsr	(Sound_PlayPanned).w	| 023C82
 	move.w	#0xD,0x74(a6)	| 023C86
@@ -37256,7 +37268,8 @@ loc_023CC6:
 	move.w	0xB0(a6),0x20(a6)	| 023CE0
 	move.l	#loc_023FD0,(a6)	| 023CE6
 	bra.w	loc_023FD0	| 023CEC
-loc_023CF0:
+| Axeman_DieB0 [C] the last hit of Axeman_HitB0: no hits left (ran in MAME: coverage runs)
+Axeman_DieB0:
 	move.w	#0x29,d0	| 023CF0
 	jsr	(Sound_PlayPanned).w	| 023CF4
 	move.w	#0x12,0x74(a6)	| 023CF8
@@ -37299,7 +37312,8 @@ loc_023D6A:
 loc_023DA2:
 	jsr	(Obj_ReleaseScrollLock).w	| 023DA2
 	jmp	(Task_Kill).l	| 023DA6
-loc_023DAC:
+| Axeman_HitB1 [C] hit routine entry for a hit with +$E8 bit 6 set when +$24 zero; one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
+Axeman_HitB1:
 	move.w	#0x28,d0	| 023DAC
 	jsr	(Sound_PlayPanned).w	| 023DB0
 	move.w	#0xE,0x74(a6)	| 023DB4
@@ -37359,7 +37373,8 @@ loc_023E66:
 	bra.w	loc_023FFC	| 023E9A
 	dc.b	0x4E,0xB8,0x4E,0x6E,0x4E,0xF9
 	dc.l	Task_Kill
-loc_023EA8:
+| Axeman_HitB2 [I] hit routine entry for a hit while the attacker +$8E is $FF when +$24 zero; one hit less (+$86) (code read)
+Axeman_HitB2:
 	move.w	#0x28,d0	| 023EA8
 	jsr	(Sound_PlayPanned).w	| 023EAC
 	move.w	#0xB,0x74(a6)	| 023EB0
@@ -37578,20 +37593,21 @@ loc_024216:
 loc_024238:
 	jmp	(Task_Kill).l	| 024238
 dat_02423E:
-	dc.l	loc_023942
-	dc.l	loc_023A66
-	dc.l	loc_023B5A
+	dc.l	Axeman_HitA0
+	dc.l	Axeman_HitA1
+	dc.l	Axeman_HitA2
 dat_02424A:
-	dc.l	loc_023C76
-	dc.l	loc_023DAC
-	dc.l	loc_023EA8
+	dc.l	Axeman_HitB0
+	dc.l	Axeman_HitB1
+	dc.l	Axeman_HitB2
 loc_024256:
 	clr.b	0xE8(a6)	| 024256
 	move.l	#Axeman_OnHit,0xEA(a6)	| 02425A
 	move.b	#0xF,0xF9(a6)	| 024262
 	move.l	0xC(a6),(a6)	| 024268
 	bra.w	Axeman_FrameEnd	| 02426C
-loc_024270:
+| Axeman_HitStagger [C] +$E8 bit 5 hit: restarts the current action without damage (ran in MAME: forced hits 2026-12-22)
+Axeman_HitStagger:
 	andi.b	#0x7F,0x79(a6)	| 024270
 	cmpi.w	#0xA,0x74(a6)	| 024276
 	beq.w	loc_024298	| 02427C
@@ -37606,7 +37622,8 @@ loc_024298:
 	move.l	#Axeman_OnHit,0xEA(a6)	| 0242A0
 	movea.l	(a6),a0	| 0242A8
 	jmp	(a0)	| 0242AA
-loc_0242AC:
+| Axeman_IgnoreHit [C] hit without damage (+$E8 bit 7 clear): clears it and goes on (ran in MAME: forced hits 2026-12-22)
+Axeman_IgnoreHit:
 	clr.b	0xE8(a6)	| 0242AC
 	move.l	0xEA(a6),(a6)	| 0242B0
 	move.l	#Axeman_OnHit,0xEA(a6)	| 0242B4
@@ -38617,7 +38634,7 @@ sub_025120:
 	rts	| 025146
 dat_025148:
 	dc.b	0x00,0xC2,0x02,0xCC,0x04,0xD6,0x00,0xC2
-| HorseSamurai_OnHit [I] hit routine (+$EA) of the code $21 riders (code read)
+| HorseSamurai_OnHit [C] hit routine (+$EA) of the code $21 riders (ran in MAME: forced hits 2026-12-22)
 HorseSamurai_OnHit:
 	tst.b	0xE8(a6)	| 025150
 	bpl.w	loc_02522A	| 025154
@@ -42622,7 +42639,7 @@ loc_028D38:
 	jsr	(Obj_UpdateScreenPos).w	| 028D44
 	move.w	0x54(a6),0xA(a6)	| 028D48
 	jmp	(DrawList_Add).w	| 028D4E
-| Spearman_OnHit [I] hit routine (+$EA) of entries 75-77 (code read)
+| Spearman_OnHit [C] hit routine (+$EA) of entries 75-77 (ran in MAME: forced hits 2026-12-22)
 Spearman_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 028D52
 	movea.l	0xA8(a6),a0	| 028D58
@@ -42631,9 +42648,9 @@ Spearman_OnHit:
 	ori.b	#0x8,0xB7(a6)	| 028D66
 loc_028D6C:
 	btst.b	#0x5,0xE8(a6)	| 028D6C
-	bne.w	loc_02919A	| 028D72
+	bne.w	Spearman_HitStagger	| 028D72
 	tst.b	0xE8(a6)	| 028D76
-	bpl.w	loc_029396	| 028D7A
+	bpl.w	Spearman_IgnoreHit	| 028D7A
 	subq.w	#0x1,0x86(a6)	| 028D7E
 	clr.w	0xB0(a6)	| 028D82
 	move.b	0xE8(a6),d0	| 028D86
@@ -42669,7 +42686,8 @@ loc_028DEA:
 	move.w	0xB0(a6),0x20(a6)	| 028DEA
 	movea.l	0xA4(a6),a0	| 028DF0
 	jmp	(a0)	| 028DF4
-loc_028DF6:
+| Spearman_HitA0 [I] hit routine entry for a plain hit when +$24 non-zero; one hit less (+$86) (code read)
+Spearman_HitA0:
 	move.w	#0x28,d0	| 028DF6
 	jsr	(Sound_PlayPanned).w	| 028DFA
 	move.w	#0xE,0x74(a6)	| 028DFE
@@ -42698,7 +42716,8 @@ loc_028E40:
 	move.w	#0x29,d0	| 028E64
 	jsr	(Sound_PlayPanned).w	| 028E68
 	bra.w	loc_0291BC	| 028E6C
-loc_028E70:
+| Spearman_HitA1 [C] hit routine entry for a hit with +$E8 bit 6 set when +$24 non-zero; one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
+Spearman_HitA1:
 	move.w	#0x28,d0	| 028E70
 	jsr	(Sound_PlayPanned).w	| 028E74
 	move.w	#0xE,0x74(a6)	| 028E78
@@ -42727,7 +42746,8 @@ loc_028EBC:
 	move.w	#0x29,d0	| 028EE0
 	jsr	(Sound_PlayPanned).w	| 028EE4
 	bra.w	loc_029334	| 028EE8
-loc_028EEC:
+| Spearman_HitA2 [C] hit routine entry for a hit while the attacker +$8E is $FF when +$24 non-zero; one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
+Spearman_HitA2:
 	move.w	#0x28,d0	| 028EEC
 	jsr	(Sound_PlayPanned).w	| 028EF0
 	move.w	#0xE,0x74(a6)	| 028EF4
@@ -42764,7 +42784,8 @@ loc_028F68:
 	add.w	d0,d0	| 028F74
 	movea.l	(a0,d0.w),a0	| 028F76
 	jmp	(a0)	| 028F7A
-loc_028F7C:
+| Spearman_HitB0 [C] hit routine entry for a plain hit when +$24 zero; one hit less (+$86) (ran in MAME: coverage runs)
+Spearman_HitB0:
 	move.w	#0x28,d0	| 028F7C
 	jsr	(Sound_PlayPanned).w	| 028F80
 	move.w	#0xD,0x74(a6)	| 028F84
@@ -42794,7 +42815,8 @@ loc_028FC4:
 	move.w	#0x29,d0	| 028FEC
 	jsr	(Sound_PlayPanned).w	| 028FF0
 	bra.w	loc_0291BC	| 028FF4
-loc_028FF8:
+| Spearman_HitB1 [C] hit routine entry for a hit with +$E8 bit 6 set when +$24 zero; one hit less (+$86) (ran in MAME: forced hits 2026-12-22)
+Spearman_HitB1:
 	move.w	#0x28,d0	| 028FF8
 	jsr	(Sound_PlayPanned).w	| 028FFC
 	move.w	#0xD,0x74(a6)	| 029000
@@ -42824,7 +42846,8 @@ loc_029040:
 	move.w	#0x29,d0	| 029068
 	jsr	(Sound_PlayPanned).w	| 02906C
 	bra.w	loc_029334	| 029070
-loc_029074:
+| Spearman_HitB2 [I] hit routine entry for a hit while the attacker +$8E is $FF when +$24 zero; one hit less (+$86) (code read)
+Spearman_HitB2:
 	move.w	#0x28,d0	| 029074
 	jsr	(Sound_PlayPanned).w	| 029078
 	move.w	#0xC,0x74(a6)	| 02907C
@@ -42864,13 +42887,13 @@ loc_0290EE:
 	jsr	(Sound_PlayPanned).w	| 02910C
 	bra.w	loc_0291BC	| 029110
 dat_029114:
-	dc.l	loc_028DF6
-	dc.l	loc_028E70
-	dc.l	loc_028EEC
+	dc.l	Spearman_HitA0
+	dc.l	Spearman_HitA1
+	dc.l	Spearman_HitA2
 dat_029120:
-	dc.l	loc_028F7C
-	dc.l	loc_028FF8
-	dc.l	loc_029074
+	dc.l	Spearman_HitB0
+	dc.l	Spearman_HitB1
+	dc.l	Spearman_HitB2
 loc_02912C:
 	clr.b	0xE8(a6)	| 02912C
 	move.l	#Spearman_OnHit,0xEA(a6)	| 029130
@@ -42901,7 +42924,8 @@ loc_02918A:
 	bpl.w	loc_028CC0	| 02918E
 	move.l	0xA4(a6),(a6)	| 029192
 	bra.w	loc_028CC0	| 029196
-loc_02919A:
+| Spearman_HitStagger [C] +$E8 bit 5 hit: restarts the current action without damage (ran in MAME: forced hits 2026-12-22)
+Spearman_HitStagger:
 	clr.b	0x71(a6)	| 02919A
 	jsr	(Anim_SetAction).w	| 02919E
 	ori.b	#0x80,0x79(a6)	| 0291A2
@@ -43018,7 +43042,8 @@ loc_02936E:
 loc_02938C:
 	jsr	(Obj_ReleaseScrollLock).w	| 02938C
 	jmp	(Task_Kill).l	| 029390
-loc_029396:
+| Spearman_IgnoreHit [C] hit without damage (+$E8 bit 7 clear): clears it and goes on (ran in MAME: forced hits 2026-12-22)
+Spearman_IgnoreHit:
 	clr.b	0xE8(a6)	| 029396
 	move.l	0xEA(a6),(a6)	| 02939A
 	move.l	#Spearman_OnHit,0xEA(a6)	| 02939E
