@@ -20673,8 +20673,9 @@ Fish_Spawn19:
 	move.w	#0x0,0xF6(a6)	| 0136F0
 	move.b	#0x0,0xF9(a6)	| 0136F6
 	move.b	#0x10,0xE4(a6)	| 0136FC
-	move.l	#loc_013708,(a6)	| 013702
-loc_013708:
+	move.l	#Fish_WaitWave19,(a6)	| 013702
+| Fish_WaitWave19 [I] entry 19: waits for its wave (code read)
+Fish_WaitWave19:
 	jsr	(Obj_IsCurrentWave).w	| 013708
 	beq.w	loc_013712	| 01370C
 	rts	| 013710
@@ -20683,8 +20684,9 @@ loc_013712:
 	jsr	(Obj_TakeScrollLock).w	| 013718
 	clr.w	0xB0(a6)	| 01371C
 	move.b	0xBA(a6),0xB1(a6)	| 013720
-	move.l	#loc_01372C,(a6)	| 013726
-loc_01372C:
+	move.l	#Fish_Delay19,(a6)	| 013726
+| Fish_Delay19 [C] entry 19: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
+Fish_Delay19:
 	subq.w	#0x1,0xB0(a6)	| 01372C
 	bpl.w	loc_013D22	| 013730
 	move.l	#loc_014492,(a6)	| 013734
@@ -20702,8 +20704,9 @@ Fish_Spawn20:
 	move.w	#0x0,0xF6(a6)	| 013776
 	move.b	#0x0,0xF9(a6)	| 01377C
 	move.b	#0x10,0xE4(a6)	| 013782
-	move.l	#loc_01378E,(a6)	| 013788
-loc_01378E:
+	move.l	#Fish_WaitWave20,(a6)	| 013788
+| Fish_WaitWave20 [I] entry 20: waits for its wave (code read)
+Fish_WaitWave20:
 	jsr	(Obj_IsCurrentWave).w	| 01378E
 	beq.w	loc_013798	| 013792
 	rts	| 013796
@@ -20712,8 +20715,9 @@ loc_013798:
 	jsr	(Obj_TakeScrollLock).w	| 01379E
 	clr.w	0xB0(a6)	| 0137A2
 	move.b	0xBA(a6),0xB1(a6)	| 0137A6
-	move.l	#loc_0137B2,(a6)	| 0137AC
-loc_0137B2:
+	move.l	#Fish_Delay20,(a6)	| 0137AC
+| Fish_Delay20 [C] entry 20: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
+Fish_Delay20:
 	subq.w	#0x1,0xB0(a6)	| 0137B2
 	bpl.w	loc_013D22	| 0137B6
 	move.l	#loc_01442C,(a6)	| 0137BA
@@ -20733,8 +20737,9 @@ Fish_Spawn21:
 	move.b	#0x0,0xF9(a6)	| 013808
 	move.b	#0x10,0xE4(a6)	| 01380E
 	jsr	(Obj_DepthScale).w	| 013814
-	move.l	#loc_01381E,(a6)	| 013818
-loc_01381E:
+	move.l	#Fish_WaitWave21,(a6)	| 013818
+| Fish_WaitWave21 [C] entry 21: waits for its wave (ran in MAME: coverage runs)
+Fish_WaitWave21:
 	jsr	(Obj_IsCurrentWave).w	| 01381E
 	beq.w	loc_013828	| 013822
 	rts	| 013826
@@ -20743,8 +20748,9 @@ loc_013828:
 	jsr	(Obj_TakeScrollLock).w	| 01382E
 	clr.w	0xB0(a6)	| 013832
 	move.b	0xBA(a6),0xB1(a6)	| 013836
-	move.l	#loc_013842,(a6)	| 01383C
-loc_013842:
+	move.l	#Fish_Delay21,(a6)	| 01383C
+| Fish_Delay21 [C] entry 21: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
+Fish_Delay21:
 	subq.w	#0x1,0xB0(a6)	| 013842
 	bpl.w	loc_013D22	| 013846
 	move.l	#loc_014314,(a6)	| 01384A
@@ -20764,8 +20770,9 @@ Fish_Spawn22:
 	move.b	#0x0,0xF9(a6)	| 013898
 	move.b	#0x10,0xE4(a6)	| 01389E
 	jsr	(Obj_DepthScale).w	| 0138A4
-	move.l	#loc_0138AE,(a6)	| 0138A8
-loc_0138AE:
+	move.l	#Fish_WaitWave22,(a6)	| 0138A8
+| Fish_WaitWave22 [I] entry 22: waits for its wave (code read)
+Fish_WaitWave22:
 	jsr	(Obj_IsCurrentWave).w	| 0138AE
 	beq.w	loc_0138B8	| 0138B2
 	rts	| 0138B6
@@ -20774,8 +20781,9 @@ loc_0138B8:
 	jsr	(Obj_TakeScrollLock).w	| 0138BE
 	clr.w	0xB0(a6)	| 0138C2
 	move.b	0xBA(a6),0xB1(a6)	| 0138C6
-	move.l	#loc_0138D2,(a6)	| 0138CC
-loc_0138D2:
+	move.l	#Fish_Delay22,(a6)	| 0138CC
+| Fish_Delay22 [C] entry 22: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
+Fish_Delay22:
 	subq.w	#0x1,0xB0(a6)	| 0138D2
 	bpl.w	loc_013D22	| 0138D6
 	move.l	#loc_014314,(a6)	| 0138DA
@@ -20793,8 +20801,9 @@ Fish_Spawn23:
 	move.w	#0x0,0xF6(a6)	| 01391C
 	move.b	#0x0,0xF9(a6)	| 013922
 	move.b	#0x10,0xE4(a6)	| 013928
-	move.l	#loc_013934,(a6)	| 01392E
-loc_013934:
+	move.l	#Fish_WaitWave23,(a6)	| 01392E
+| Fish_WaitWave23 [C] entry 23: waits for its wave (ran in MAME: coverage runs)
+Fish_WaitWave23:
 	jsr	(Obj_IsCurrentWave).w	| 013934
 	beq.w	loc_01393E	| 013938
 	rts	| 01393C
@@ -20803,8 +20812,9 @@ loc_01393E:
 	jsr	(Obj_TakeScrollLock).w	| 013944
 	clr.w	0xB0(a6)	| 013948
 	move.b	0xBA(a6),0xB1(a6)	| 01394C
-	move.l	#loc_013958,(a6)	| 013952
-loc_013958:
+	move.l	#Fish_Delay23,(a6)	| 013952
+| Fish_Delay23 [C] entry 23: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
+Fish_Delay23:
 	subq.w	#0x1,0xB0(a6)	| 013958
 	bpl.w	loc_013D22	| 01395C
 	move.l	#loc_01442C,(a6)	| 013960
@@ -20822,8 +20832,9 @@ Fish_Spawn24:
 	move.w	#0x0,0xF6(a6)	| 0139A2
 	move.b	#0x0,0xF9(a6)	| 0139A8
 	move.b	#0x10,0xE4(a6)	| 0139AE
-	move.l	#loc_0139BA,(a6)	| 0139B4
-loc_0139BA:
+	move.l	#Fish_WaitWave24,(a6)	| 0139B4
+| Fish_WaitWave24 [C] entry 24: waits for its wave (ran in MAME: coverage runs)
+Fish_WaitWave24:
 	jsr	(Obj_IsCurrentWave).w	| 0139BA
 	beq.w	loc_0139C4	| 0139BE
 	rts	| 0139C2
@@ -20832,8 +20843,9 @@ loc_0139C4:
 	jsr	(Obj_TakeScrollLock).w	| 0139CA
 	clr.w	0xB0(a6)	| 0139CE
 	move.b	0xBA(a6),0xB1(a6)	| 0139D2
-	move.l	#loc_0139DE,(a6)	| 0139D8
-loc_0139DE:
+	move.l	#Fish_Delay24,(a6)	| 0139D8
+| Fish_Delay24 [C] entry 24: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
+Fish_Delay24:
 	subq.w	#0x1,0xB0(a6)	| 0139DE
 	bpl.w	loc_013D22	| 0139E2
 	move.l	#loc_014492,(a6)	| 0139E6
@@ -20851,8 +20863,9 @@ Fish_Spawn26:
 	move.w	#0x0,0xF6(a6)	| 013A28
 	move.b	#0x0,0xF9(a6)	| 013A2E
 	move.b	#0x10,0xE4(a6)	| 013A34
-	move.l	#loc_013A40,(a6)	| 013A3A
-loc_013A40:
+	move.l	#Fish_WaitWave26,(a6)	| 013A3A
+| Fish_WaitWave26 [I] entry 26: waits for its wave (code read)
+Fish_WaitWave26:
 	jsr	(Obj_IsCurrentWave).w	| 013A40
 	beq.w	loc_013A4A	| 013A44
 	rts	| 013A48
@@ -20860,8 +20873,9 @@ loc_013A4A:
 	jsr	(Obj_TakeScrollLock).w	| 013A4A
 	clr.w	0xB0(a6)	| 013A4E
 	move.b	0xBA(a6),0xB1(a6)	| 013A52
-	move.l	#loc_013A5E,(a6)	| 013A58
-loc_013A5E:
+	move.l	#Fish_Delay26,(a6)	| 013A58
+| Fish_Delay26 [C] entry 26: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)
+Fish_Delay26:
 	subq.w	#0x1,0xB0(a6)	| 013A5E
 	bpl.w	loc_013D22	| 013A62
 	move.l	#loc_0144F8,(a6)	| 013A66
@@ -20880,8 +20894,9 @@ Fish_SpawnGold27:
 	move.b	#0x0,0xF9(a6)	| 013AAE
 	move.b	#0x10,0xE4(a6)	| 013AB4
 	move.b	#0x87,0x20(a6)	| 013ABA
-	move.l	#loc_013AC6,(a6)	| 013AC0
-loc_013AC6:
+	move.l	#Fish_WaitWaveGold27,(a6)	| 013AC0
+| Fish_WaitWaveGold27 [I] entry 27: waits for its wave (code read)
+Fish_WaitWaveGold27:
 	jsr	(Obj_IsCurrentWave).w	| 013AC6
 	beq.w	loc_013AD0	| 013ACA
 	rts	| 013ACE
@@ -21593,8 +21608,9 @@ loc_0146F6:
 	move.l	0x40(a6),(a6)	| 0146F6
 	movea.l	(a6),a0	| 0146FA
 	jmp	(a0)	| 0146FC
-loc_0146FE:
-	lea.l	(dat_014724,pc),a0	| 0146FE
+| BigFish_ChooseMove [C] loads a move script from BigFish_MoveScripts by +$F9, then resets +$F9 to 8 (like Soldier_ChooseMove; forced move in MAME 2026-12-22)
+BigFish_ChooseMove:
+	lea.l	(BigFish_MoveScripts,pc),a0	| 0146FE
 	nop	| 014702
 	moveq	#0x0,d0	| 014704
 	move.b	0xF9(a6),d0	| 014706
@@ -21604,7 +21620,8 @@ loc_0146FE:
 	move.w	#0x0,0xF6(a6)	| 014714
 	move.b	#0x8,0xF9(a6)	| 01471A
 	jmp	(BigFish_NextState,pc)	| 014720
-dat_014724:
+| BigFish_MoveScripts [C] 9 Obj_NextState scripts indexed by +$F9 (0 unused) (forced move in MAME 2026-12-22)
+BigFish_MoveScripts:
 	dc.b	0x00,0x01,0x47,0x48,0x00,0x01,0x47,0x94,0x00,0x01,0x47,0xC0,0x00,0x01,0x47,0xEC
 	dc.b	0x00,0x01,0x48,0x18,0x00,0x01,0x48,0x44,0x00,0x01,0x48,0x70,0x00,0x01,0x48,0x9C
 	dc.b	0x00,0x01,0x48,0xC8,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
@@ -21615,42 +21632,42 @@ dat_014724:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x47,0x74
-	dc.l	loc_014FC4
+	dc.l	BigFish_Move1Curl
 	dc.l	loc_0146F6
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x47,0xA0
-	dc.l	loc_015324
+	dc.l	BigFish_Move2LeapAtP1
 	dc.l	loc_0146F6
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x47,0xCC
-	dc.l	loc_015260
+	dc.l	BigFish_Move3Leap
 	dc.l	loc_0146F6
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x47,0xF8
-	dc.l	loc_015584
+	dc.l	BigFish_Move4CurlLeap
 	dc.l	loc_0146F6
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x48,0x24
-	dc.l	loc_01510A
+	dc.l	BigFish_Move5CurlWalk
 	dc.l	loc_0146F6
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x48,0x50
-	dc.l	loc_015700
+	dc.l	BigFish_Move6Stand
 	dc.l	loc_0146F6
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x48,0x7C
-	dc.l	loc_01544C
+	dc.l	BigFish_Move7CurlBounce
 	dc.l	loc_0146F6
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x48,0xA8
-	dc.l	loc_0156AA
+	dc.l	BigFish_Move8Leap
 	dc.l	loc_0146F6
 loc_0148D4:
 	jsr	(Anim_SetAction).w	| 0148D4
@@ -22095,7 +22112,8 @@ loc_014F92:
 	move.b	#0x0,0xF9(a6)	| 014FB6
 	move.l	0xC(a6),(a6)	| 014FBC
 	bra.w	loc_0148D4	| 014FC0
-loc_014FC4:
+| BigFish_Move1Curl [C] move 1: snapshots show it curled into a ball, then gone from the screen (forced move in MAME 2026-12-22)
+BigFish_Move1Curl:
 	move.w	#0x1,0xB0(a6)	| 014FC4
 	jsr	(Obj_AimAtP1).w	| 014FCA
 	move.l	a4,0x90(a6)	| 014FCE
@@ -22179,7 +22197,8 @@ sub_0150EC:
 	rts	| 015100
 dat_015102:
 	dc.b	0x00,0x0B,0x00,0x00,0x00,0x10,0x00,0x00
-loc_01510A:
+| BigFish_Move5CurlWalk [C] move 5: curled, then walks at the right edge (forced move in MAME 2026-12-22)
+BigFish_Move5CurlWalk:
 	move.w	#0x1,0xB0(a6)	| 01510A
 	jsr	(Obj_AimAtP1).w	| 015110
 	move.l	a4,0x90(a6)	| 015114
@@ -22266,7 +22285,8 @@ sub_015242:
 	rts	| 015256
 dat_015258:
 	dc.b	0x00,0x0B,0x00,0x00,0x00,0x10,0x00,0x00
-loc_015260:
+| BigFish_Move3Leap [C] move 3: leaps and lands crouching (forced move in MAME 2026-12-22)
+BigFish_Move3Leap:
 	move.w	#0x1,0x74(a6)	| 015260
 	move.l	#loc_028000,0x80(a6)	| 015266
 	move.w	#0x2,0xB0(a6)	| 01526E
@@ -22317,7 +22337,8 @@ loc_01531C:
 	ori.b	#0xE0,-(a0)	| 01531C
 loc_015320:
 	ori.w	#0xA0,-(a0)	| 015320
-loc_015324:
+| BigFish_Move2LeapAtP1 [C] move 2: leaps toward player 1, a shadow under it (forced move in MAME 2026-12-22)
+BigFish_Move2LeapAtP1:
 	ori.b	#0x40,0xB7(a6)	| 015324
 	move.w	#0x1,0x74(a6)	| 01532A
 	move.b	#0x1,0xF1(a6)	| 015330
@@ -22396,7 +22417,8 @@ sub_015438:
 	subq.w	#0x2,0x54(a6)	| 015446
 loc_01544A:
 	rts	| 01544A
-loc_01544C:
+| BigFish_Move7CurlBounce [C] move 7: curls up and bounces high (forced move in MAME 2026-12-22)
+BigFish_Move7CurlBounce:
 	jsr	(Obj_AimAtP1).w	| 01544C
 	move.l	a4,0x90(a6)	| 015450
 	jsr	(Obj_FaceTarget).w	| 015454
@@ -22472,7 +22494,8 @@ sub_01557A:
 	move.l	0x5C(a6),d0	| 01557A
 	add.l	d0,0x50(a6)	| 01557E
 	rts	| 015582
-loc_015584:
+| BigFish_Move4CurlLeap [C] move 4: crouches, then flies up curled into a ball (forced move in MAME 2026-12-22)
+BigFish_Move4CurlLeap:
 	move.w	#0x1,0xB0(a6)	| 015584
 	jsr	(Obj_AimAtP1).w	| 01558A
 	move.l	a4,0x90(a6)	| 01558E
@@ -22542,7 +22565,8 @@ sub_0156A0:
 	move.l	0x5C(a6),d0	| 0156A0
 	add.l	d0,0x50(a6)	| 0156A4
 	rts	| 0156A8
-loc_0156AA:
+| BigFish_Move8Leap [C] move 8, the default after each pick (+$F9 reset to 8): leaps at player 1 (forced move in MAME 2026-12-22)
+BigFish_Move8Leap:
 	move.w	#0x1,0x74(a6)	| 0156AA
 	move.l	#loc_0156B6,(a6)	| 0156B0
 loc_0156B6:
@@ -22562,7 +22586,8 @@ loc_0156B6:
 	move.b	#0x0,0xF9(a6)	| 0156F2
 	move.l	0xC(a6),(a6)	| 0156F8
 	bra.w	loc_0148D4	| 0156FC
-loc_015700:
+| BigFish_Move6Stand [C] move 6: stands at the right edge (forced move in MAME 2026-12-22)
+BigFish_Move6Stand:
 	move.w	#0x0,0x74(a6)	| 015700
 	move.w	#0x3C,0xB0(a6)	| 015706
 	move.l	#loc_015712,(a6)	| 01570C
@@ -22583,7 +22608,7 @@ loc_015734:
 	move.w	#0x102,d2	| 015746
 	jsr	(Range_Above).l	| 01574A
 	tst.w	d0	| 015750
-	bne.w	loc_0146FE	| 015752
+	bne.w	BigFish_ChooseMove	| 015752
 	jsr	(Obj_AimAtP1).w	| 015756
 	move.l	a4,0x90(a6)	| 01575A
 	jsr	(Obj_TargetFormInfo).w	| 01575E
@@ -22606,7 +22631,7 @@ dat_01577E:
 	dc.l	loc_0158AC
 loc_015796:
 	move.b	#0x5,0xF9(a6)	| 015796
-	bra.w	loc_0146FE	| 01579C
+	bra.w	BigFish_ChooseMove	| 01579C
 loc_0157A0:
 	moveq	#0x0,d0	| 0157A0
 	jsr	(Rand_Byte).w	| 0157A2
@@ -22614,7 +22639,7 @@ loc_0157A0:
 	lea.l	(loc_0157BA,pc),a0	| 0157AA
 	nop	| 0157AE
 	move.b	(a0,d0.w),0xF9(a6)	| 0157B0
-	bra.w	loc_0146FE	| 0157B6
+	bra.w	BigFish_ChooseMove	| 0157B6
 loc_0157BA:
 	dc.w	0x0606,0x0602	| 0157BA: addi.b #$2, d6
 loc_0157BE:
@@ -22626,7 +22651,7 @@ loc_0157BE:
 	moveq	#0x0,d0	| 0157D4
 	move.b	0xB6(a6),d0	| 0157D6
 	move.b	(a0,d0.w),0xF9(a6)	| 0157DA
-	bpl.w	loc_0146FE	| 0157E0
+	bpl.w	BigFish_ChooseMove	| 0157E0
 	lea.l	(dat_015808,pc),a1	| 0157E4
 	nop	| 0157E8
 	moveq	#0x0,d0	| 0157EA
@@ -22634,7 +22659,7 @@ loc_0157BE:
 	andi.b	#0x7,d0	| 0157F0
 	move.b	(a1,d0.w),0xF9(a6)	| 0157F4
 loc_0157FA:
-	bra.w	loc_0146FE	| 0157FA
+	bra.w	BigFish_ChooseMove	| 0157FA
 dat_0157FE:
 	dc.b	0xFF,0x03,0x03,0x04,0xFF,0x04,0xFF,0xFF,0xFF,0xFF
 dat_015808:
@@ -22648,7 +22673,7 @@ loc_015810:
 	moveq	#0x0,d0	| 015826
 	move.b	0xB6(a6),d0	| 015828
 	move.b	(a0,d0.w),0xF9(a6)	| 01582C
-	bpl.w	loc_0146FE	| 015832
+	bpl.w	BigFish_ChooseMove	| 015832
 	lea.l	(dat_01585A,pc),a1	| 015836
 	nop	| 01583A
 	moveq	#0x0,d0	| 01583C
@@ -22656,7 +22681,7 @@ loc_015810:
 	andi.b	#0x3,d0	| 015842
 	move.b	(a1,d0.w),0xF9(a6)	| 015846
 loc_01584C:
-	bra.w	loc_0146FE	| 01584C
+	bra.w	BigFish_ChooseMove	| 01584C
 dat_015850:
 	dc.b	0xFF,0x03,0x03,0x04,0xFF,0x04,0x03,0xFF,0xFF,0xFF
 dat_01585A:
@@ -22670,7 +22695,7 @@ loc_01585E:
 	moveq	#0x0,d0	| 015874
 	move.b	0xB6(a6),d0	| 015876
 	move.b	(a0,d0.w),0xF9(a6)	| 01587A
-	bpl.w	loc_0146FE	| 015880
+	bpl.w	BigFish_ChooseMove	| 015880
 	lea.l	(dat_0158A8,pc),a1	| 015884
 	nop	| 015888
 	moveq	#0x0,d0	| 01588A
@@ -22678,7 +22703,7 @@ loc_01585E:
 	andi.b	#0x3,d0	| 015890
 	move.b	(a1,d0.w),0xF9(a6)	| 015894
 loc_01589A:
-	bra.w	loc_0146FE	| 01589A
+	bra.w	BigFish_ChooseMove	| 01589A
 dat_01589E:
 	dc.b	0x05,0xFF,0xFF,0x07,0x03,0x05,0x08,0xFF,0xFF,0xFF
 dat_0158A8:
@@ -22693,7 +22718,7 @@ loc_0158AC:
 	move.b	0xB6(a6),d0	| 0158C4
 	move.b	(a0,d0.w),0xF9(a6)	| 0158C8
 loc_0158CE:
-	bra.w	loc_0146FE	| 0158CE
+	bra.w	BigFish_ChooseMove	| 0158CE
 dat_0158D2:
 	dc.b	0x07,0x06,0x08,0x06,0x08,0x07,0x01,0x06,0x08,0xFF
 sub_0158DC:
@@ -22783,8 +22808,9 @@ dat_015A0E:
 	dc.b	0x00,0x01,0x5A,0x64
 	dc.l	loc_016F1C
 	dc.b	0x2C,0xAE,0x00,0x40,0x20,0x56,0x4E,0xD0
-loc_015A1E:
-	lea.l	(dat_015A44,pc),a0	| 015A1E
+| SkullFace_ChooseMove [C] loads a move script from SkullFace_MoveScripts by +$F9, then resets +$F9 to 8 (forced move in MAME 2026-12-22)
+SkullFace_ChooseMove:
+	lea.l	(SkullFace_MoveScripts,pc),a0	| 015A1E
 	nop	| 015A22
 	moveq	#0x0,d0	| 015A24
 	move.b	0xF9(a6),d0	| 015A26
@@ -22794,7 +22820,8 @@ loc_015A1E:
 	move.w	#0x0,0xF6(a6)	| 015A34
 	move.b	#0x8,0xF9(a6)	| 015A3A
 	jmp	(SkullFace_NextState,pc)	| 015A40
-dat_015A44:
+| SkullFace_MoveScripts [C] 8 Obj_NextState scripts indexed by +$F9 (0 unused) (forced move in MAME 2026-12-22)
+SkullFace_MoveScripts:
 	dc.b	0x00,0x01,0x5A,0x64,0x00,0x01,0x5A,0xB0,0x00,0x01,0x5A,0xDC,0x00,0x01,0x5B,0x08
 	dc.b	0x00,0x01,0x5B,0x34,0x00,0x01,0x5B,0x60,0x00,0x01,0x5B,0x8C,0x00,0x01,0x5B,0xB8
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
@@ -22809,7 +22836,7 @@ dat_015A44:
 	dc.b	0x00,0x01,0x5A,0xBC,0x00,0x01,0x6B,0x04,0x00,0x01,0x5A,0x16,0x01,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF,0x00,0x01,0x5A,0xE8
-	dc.l	loc_016D78
+	dc.l	SkullFace_Move3
 	dc.b	0x00,0x01,0x5A,0x16,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0xFF,0x00,0x01,0x5B,0x14,0x00,0x01,0x69,0x2E,0x00,0x01,0x5A,0x16
@@ -22818,11 +22845,11 @@ dat_015A44:
 	dc.b	0x00,0x01,0x5B,0x40,0x00,0x01,0x6A,0xC8,0x00,0x01,0x5A,0x16,0x01,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF,0x00,0x01,0x5B,0x6C
-	dc.l	loc_016C26
+	dc.l	SkullFace_Move6
 	dc.b	0x00,0x01,0x5A,0x16,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0xFF,0x00,0x01,0x5B,0x98
-	dc.l	loc_016CCE
+	dc.l	SkullFace_Move7
 	dc.b	0x00,0x01,0x5A,0x16
 loc_015BC4:
 	rts	| 015BC4
@@ -23752,7 +23779,8 @@ loc_016BFC:
 	bne.w	loc_015BC6	| 016C1A
 	move.l	0xA4(a6),(a6)	| 016C1E
 	bra.w	loc_015BC6	| 016C22
-loc_016C26:
+| SkullFace_Move6 [C] move 6: the face floats at the top left of the screen (forced move in MAME 2026-12-22)
+SkullFace_Move6:
 	move.w	#0x4,0x74(a6)	| 016C26
 	andi.b	#0xDF,0xB7(a6)	| 016C2C
 	move.l	#loc_016C44,0xA4(a6)	| 016C32
@@ -23790,7 +23818,8 @@ loc_016CB6:
 	move.b	#0x0,0xF9(a6)	| 016CC0
 	move.l	0xC(a6),(a6)	| 016CC6
 	bra.w	loc_015BC6	| 016CCA
-loc_016CCE:
+| SkullFace_Move7 [C] move 7: the face floats at the top left, mouth open (forced move in MAME 2026-12-22)
+SkullFace_Move7:
 	move.w	#0x4,0x74(a6)	| 016CCE
 	andi.b	#0xDF,0xB7(a6)	| 016CD4
 	move.l	#loc_016CEC,0xA4(a6)	| 016CDA
@@ -23828,7 +23857,8 @@ loc_016D60:
 	move.b	#0x0,0xF9(a6)	| 016D6A
 	move.l	0xC(a6),(a6)	| 016D70
 	bra.w	loc_015BC6	| 016D74
-loc_016D78:
+| SkullFace_Move3 [C] move 3: the face floats at the top left of the screen (forced move in MAME 2026-12-22)
+SkullFace_Move3:
 	move.w	#0x4,0x74(a6)	| 016D78
 	move.l	#0xFFFF0000,0x5C(a6)	| 016D7E
 	btst.b	#0x0,0x22(a6)	| 016D86
@@ -23956,7 +23986,7 @@ loc_016F54:
 	moveq	#0x0,d0	| 016F6E
 	move.b	0xB6(a6),d0	| 016F70
 	move.b	(a0,d0.w),0xF9(a6)	| 016F74
-	bpl.w	loc_015A1E	| 016F7A
+	bpl.w	SkullFace_ChooseMove	| 016F7A
 	lea.l	(dat_016FDE,pc),a1	| 016F7E
 	nop	| 016F82
 	cmpi.b	#0xFF,0xF9(a6)	| 016F84
@@ -23982,7 +24012,7 @@ loc_016FBA:
 	andi.b	#0x7,d0	| 016FC6
 loc_016FCA:
 	move.b	(a1,d0.w),0xF9(a6)	| 016FCA
-	bra.w	loc_015A1E	| 016FD0
+	bra.w	SkullFace_ChooseMove	| 016FD0
 dat_016FD4:
 	dc.b	0xFF,0xFE,0xFE,0xFF,0xFF,0xFF,0xFD,0xFE,0xFE,0xFF
 dat_016FDE:
@@ -23998,7 +24028,7 @@ loc_016FF6:
 	dc.b	0x10,0x2E
 loc_017000:
 	ori.l	#0x1D700000,-0x7(a6,d0.w)	| 017000
-	bra.w	loc_015A1E	| 017008
+	bra.w	SkullFace_ChooseMove	| 017008
 dat_01700C:
 	dc.b	0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0xFF
 loc_017016:
@@ -24007,7 +24037,7 @@ loc_017016:
 	moveq	#0x0,d0	| 01701C
 	move.b	0xB6(a6),d0	| 01701E
 	move.b	(a0,d0.w),0xF9(a6)	| 017022
-	bpl.w	loc_015A1E	| 017028
+	bpl.w	SkullFace_ChooseMove	| 017028
 	lea.l	(dat_01708C,pc),a1	| 01702C
 	nop	| 017030
 	cmpi.b	#0xFF,0xF9(a6)	| 017032
@@ -24033,7 +24063,7 @@ loc_017068:
 	andi.b	#0x1,d0	| 017074
 loc_017078:
 	move.b	(a1,d0.w),0xF9(a6)	| 017078
-	bra.w	loc_015A1E	| 01707E
+	bra.w	SkullFace_ChooseMove	| 01707E
 dat_017082:
 	dc.b	0xFF,0xFE,0xFE,0xFF,0xFF,0xFF,0xFD,0xFE,0xFE,0xFF
 dat_01708C:
@@ -24052,7 +24082,7 @@ loc_017094:
 	moveq	#0x0,d0	| 0170AE
 	move.b	0xB6(a6),d0	| 0170B0
 	move.b	(a0,d0.w),0xF9(a6)	| 0170B4
-	bpl.w	loc_015A1E	| 0170BA
+	bpl.w	SkullFace_ChooseMove	| 0170BA
 	lea.l	(dat_01711E,pc),a1	| 0170BE
 	nop	| 0170C2
 	cmpi.b	#0xFF,0xF9(a6)	| 0170C4
@@ -24078,7 +24108,7 @@ loc_0170FA:
 	andi.b	#0x1,d0	| 017106
 loc_01710A:
 	move.b	(a1,d0.w),0xF9(a6)	| 01710A
-	bra.w	loc_015A1E	| 017110
+	bra.w	SkullFace_ChooseMove	| 017110
 dat_017114:
 	dc.b	0xFF,0xFE,0xFE,0xFE,0xFD,0xFF,0xFF,0xFE,0xFE,0xFF
 dat_01711E:
@@ -24093,7 +24123,7 @@ loc_017126:
 	moveq	#0x0,d0	| 01712C
 	move.b	0xB6(a6),d0	| 01712E
 	move.b	(a0,d0.w),0xF9(a6)	| 017132
-	bra.w	loc_015A1E	| 017138
+	bra.w	SkullFace_ChooseMove	| 017138
 dat_01713C:
 	dc.b	0x02,0x02,0x02,0x02,0x02,0x02,0x02,0x02,0x02,0xFF
 loc_017146:
@@ -24102,7 +24132,7 @@ loc_017146:
 	moveq	#0x0,d0	| 01714C
 	move.b	0xB6(a6),d0	| 01714E
 	move.b	(a0,d0.w),0xF9(a6)	| 017152
-	bpl.w	loc_015A1E	| 017158
+	bpl.w	SkullFace_ChooseMove	| 017158
 	lea.l	(dat_0171BC,pc),a1	| 01715C
 	nop	| 017160
 	cmpi.b	#0xFF,0xF9(a6)	| 017162
@@ -24128,7 +24158,7 @@ loc_017198:
 	andi.b	#0x1,d0	| 0171A4
 loc_0171A8:
 	move.b	(a1,d0.w),0xF9(a6)	| 0171A8
-	bra.w	loc_015A1E	| 0171AE
+	bra.w	SkullFace_ChooseMove	| 0171AE
 dat_0171B2:
 	dc.b	0xFF,0xFE,0xFE,0xFE,0xFD,0xFF,0xFF,0xFE,0xFE,0xFF
 dat_0171BC:
@@ -24147,7 +24177,7 @@ loc_0171C6:
 	moveq	#0x0,d0	| 0171E0
 	move.b	0xB6(a6),d0	| 0171E2
 	move.b	(a0,d0.w),0xF9(a6)	| 0171E6
-	bpl.w	loc_015A1E	| 0171EC
+	bpl.w	SkullFace_ChooseMove	| 0171EC
 	lea.l	(dat_017250,pc),a1	| 0171F0
 	nop	| 0171F4
 	cmpi.b	#0xFF,0xF9(a6)	| 0171F6
@@ -24174,7 +24204,7 @@ loc_01722C:
 	andi.b	#0x1,d0	| 017238
 loc_01723C:
 	move.b	(a1,d0.w),0xF9(a6)	| 01723C
-	bra.w	loc_015A1E	| 017242
+	bra.w	SkullFace_ChooseMove	| 017242
 dat_017246:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
 dat_017250:
@@ -24189,7 +24219,7 @@ loc_01725A:
 	moveq	#0x0,d0	| 017260
 	move.b	0xB6(a6),d0	| 017262
 	move.b	(a0,d0.w),0xF9(a6)	| 017266
-	bpl.w	loc_015A1E	| 01726C
+	bpl.w	SkullFace_ChooseMove	| 01726C
 	lea.l	(dat_0172D0,pc),a1	| 017270
 	nop	| 017274
 	cmpi.b	#0xFF,0xF9(a6)	| 017276
@@ -24215,7 +24245,7 @@ loc_0172AC:
 	andi.b	#0x1,d0	| 0172B8
 loc_0172BC:
 	move.b	(a1,d0.w),0xF9(a6)	| 0172BC
-	bra.w	loc_015A1E	| 0172C2
+	bra.w	SkullFace_ChooseMove	| 0172C2
 dat_0172C6:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
 dat_0172D0:
@@ -24230,7 +24260,7 @@ loc_0172D6:
 	moveq	#0x0,d0	| 0172DC
 	move.b	0xB6(a6),d0	| 0172DE
 	move.b	(a0,d0.w),0xF9(a6)	| 0172E2
-	bpl.w	loc_015A1E	| 0172E8
+	bpl.w	SkullFace_ChooseMove	| 0172E8
 	lea.l	(dat_01734C,pc),a1	| 0172EC
 	nop	| 0172F0
 	cmpi.b	#0xFF,0xF9(a6)	| 0172F2
@@ -24256,7 +24286,7 @@ loc_017328:
 	andi.b	#0x1,d0	| 017334
 loc_017338:
 	move.b	(a1,d0.w),0xF9(a6)	| 017338
-	bra.w	loc_015A1E	| 01733E
+	bra.w	SkullFace_ChooseMove	| 01733E
 dat_017342:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
 dat_01734C:
@@ -24275,7 +24305,7 @@ loc_017356:
 	moveq	#0x0,d0	| 017370
 	move.b	0xB6(a6),d0	| 017372
 	move.b	(a0,d0.w),0xF9(a6)	| 017376
-	bpl.w	loc_015A1E	| 01737C
+	bpl.w	SkullFace_ChooseMove	| 01737C
 	lea.l	(dat_0173E0,pc),a1	| 017380
 	nop	| 017384
 	cmpi.b	#0xFF,0xF9(a6)	| 017386
@@ -24301,7 +24331,7 @@ loc_0173BC:
 	andi.b	#0x1,d0	| 0173C8
 loc_0173CC:
 	move.b	(a1,d0.w),0xF9(a6)	| 0173CC
-	bra.w	loc_015A1E	| 0173D2
+	bra.w	SkullFace_ChooseMove	| 0173D2
 dat_0173D6:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
 dat_0173E0:
@@ -24316,7 +24346,7 @@ loc_0173EA:
 	moveq	#0x0,d0	| 0173F0
 	move.b	0xB6(a6),d0	| 0173F2
 	move.b	(a0,d0.w),0xF9(a6)	| 0173F6
-	bra.w	loc_015A1E	| 0173FC
+	bra.w	SkullFace_ChooseMove	| 0173FC
 dat_017400:
 	dc.b	0x04,0x04,0x04,0x04,0x04,0x04,0x04,0x04,0x04,0xFF
 loc_01740A:
@@ -24325,7 +24355,7 @@ loc_01740A:
 	moveq	#0x0,d0	| 017410
 	move.b	0xB6(a6),d0	| 017412
 	move.b	(a0,d0.w),0xF9(a6)	| 017416
-	bpl.w	loc_015A1E	| 01741C
+	bpl.w	SkullFace_ChooseMove	| 01741C
 	lea.l	(dat_017480,pc),a1	| 017420
 	nop	| 017424
 	cmpi.b	#0xFF,0xF9(a6)	| 017426
@@ -24351,7 +24381,7 @@ loc_01745C:
 	andi.b	#0x1,d0	| 017468
 loc_01746C:
 	move.b	(a1,d0.w),0xF9(a6)	| 01746C
-	bra.w	loc_015A1E	| 017472
+	bra.w	SkullFace_ChooseMove	| 017472
 dat_017476:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
 dat_017480:
