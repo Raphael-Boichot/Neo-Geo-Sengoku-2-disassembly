@@ -227,7 +227,7 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
 
 ## Naming the RAM (L4)
 
-- `python3 tools/ram_access.py src/p1.s build/ram_access.csv build/ram_map.csv` lists every work RAM
+- `python3 tools/ram_access.py src build/ram_access.csv build/ram_map.csv` lists every work RAM
   address the code uses by its absolute address (or `a5`-relative), with its readers and writers.
 - Name each from what reads and writes it (tag I); fields of the fixed object blocks take the block's
   name and the field (`P1_OBJ` $102C6C + $14 = `P1_SCREEN_X`, layer 0 $10AE6C + $73 = `BG0_FLAGS`).
@@ -250,6 +250,33 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   just after the counted ones); records can start at any even address, not on a long; scripts share tails.
 - Mark the bytes of byte-only rows so the code-pointer scan skips them: transition rows full of small
   numbers looked like pointers (`loc_010200`). A `p` cell forces a pointer, also to an odd address.
+
+## Moved build (L5)
+
+An identical rebuild proves nothing about the labels: `dc.l dat_068040` and `dc.l 0x00068040` give the same bytes. Only a build with
+the code moved shows which numbers are addresses. Order that worked on Sengoku 2 (2026-12-22, all C):
+
+1. Split `src/` by `symbols/modules.csv`; long `$FF` runs are `.org` (they absorb the move), short ones `.fill`.
+2. `make relocate`, then `tools/reloc_compare.sh attract`. Same inputs on both builds, one frame hash in 20. Check first that two runs of
+   the original give the same hashes, or a difference means nothing.
+3. A crash: log the exceptions (breakpoints on the BIOS vectors) or trace the last frames. A wrong picture: look at both snapshots.
+   Same picture, later difference: dump `$100000-$10F2FF` of both builds frame by frame and ignore the longs that differ by the shift
+   (16 bytes per module moved): the first other difference names the variable, and its writer names the table.
+4. Never load a save state of one build in the other: RAM is full of ROM addresses.
+
+Addresses that were still numbers:
+- tables of data addresses: list every long read by a `move(a).l` in the ROM-read logs that holds a ROM address, grow each one to the
+  whole table, write it to `symbols/pointers.csv`; then, for what never ran, every `lea table` followed by `movea.l (aN,dM.w)`;
+- longs with a type in the top byte (`EnemySpawnTable`, animation frames): `q` cells of the layout (`label+0x09000000`);
+- the cartridge header (DIP settings, security code), `p` rows of the layout;
+- script heads that only `move.l #script,$F2(a6)` names, demo inputs that start inside a `$FF` run;
+- code left as bytes: its own addresses do not move (SkullFace move 2 crashed this way). Look for data that a pointer table points to
+  and that decodes cleanly.
+
+Numbers that looked like addresses:
+- speeds and positions in 16.16: `#$28000` in +$5C is 2.5 pixels. The destination decides (`imm_is_pointer` in `tools/trace.py`), not the value;
+- BCD scores (`$00068040` is 68,040 points), colours, pairs of bytes such as `$0001,$0200`;
+- fix layer addresses: `lea ($7218).w,a0` is VRAM (`$7000-$74FF`), not the code at `$007218`. Hint `number` on the instruction.
 
 ## The other ROMs (M1, S1, C, V)
 

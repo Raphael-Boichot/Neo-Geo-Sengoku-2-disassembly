@@ -1,7 +1,7 @@
 """Static caller scan for the unreached action groups (code:sub) and pictures (BG:nn).
 
 For each unreached group in docs/unreached/unreached_labels.csv, list the
-instructions in src/p1.s that can select it:
+instructions in src/*.s that can select it:
   - action CC:SS: every `move.w #0xSS,0x74(aN)` whose latest preceding
     `move.w #0xCC,0x72(aN)` in the same routine names CC ("direct"), and
     every +$74 store of SS with no code seen in the routine ("sub only").
@@ -19,7 +19,7 @@ site may belong to another object. Output: docs/unreached/callers.csv.
 """
 import csv, glob, re, collections, os
 
-src = open('src/p1.s').read().split('\n')
+src = '\n'.join(open(f).read() for f in sorted(glob.glob('src/*.s'))).split('\n')
 cov = set()
 for f in glob.glob('coverage/*.txt'):
     for l in open(f):

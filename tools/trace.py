@@ -34,6 +34,37 @@ def in_rom(a):
     return BASE <= a < BASE + SIZE
 
 
+# Where a `move.l #imm` stores a ROM pointer. The other long fields of an object (+$24, +$50, +$54, +$5C,
+# +$60, +$64, +$6A, +$80) are positions and speeds in 16.16: $28000 there is 2.5 pixels, not an address.
+# Moving the code (make relocate) shows any mistake: a speed written as a label changes with the move.
+PTR_FIELDS = {'', '$c', '$26', '$38', '$98', '$a0', '$a4', '$ea', '$f2', '$100'}
+PTR_OR_NUMBER = {'$bc', '$b8', '$40'}        # script or text pointers in some objects, speeds in others
+SPEEDS = {0x1000, 0x20000, 0x26666, 0x40000, 0x4CCCC, 0x4CCCD}
+
+
+def imm_is_pointer(ins, v):
+    """Is the long immediate v of this instruction a ROM address (True) or a plain number (False)?"""
+    mn, op = ins.mnemonic, ins.op_str
+    if mn.split('.')[0] in ('addi', 'subi', 'andi', 'ori', 'eori'):
+        return False
+    if mn != 'move.l':
+        return True
+    dest = op.split(', ', 1)[1]
+    if re.match(r'^d[0-7]$', dest):
+        return v & 0xFFF != 0 and v in DATA_REG_POINTERS
+    m = re.match(r'^(-?\$[0-9a-f]+)?\(a([0-7])\)$', dest)
+    if m and m.group(2) != '5':
+        f = m.group(1) or ''
+        return f in PTR_FIELDS or (f in PTR_OR_NUMBER and v not in SPEEDS)
+    if m:
+        return v & 0xFFF != 0 and v != 0xFFFE and v != 0x4CCCD   # a5: work RAM variables
+    return not dest.endswith('+')
+
+
+# routines loaded in a data register before being stored: $004CFE, $008FD6, $009194
+DATA_REG_POINTERS = {0x11A7C, 0x442E, 0x43EE}
+
+
 class Tracer:
     def __init__(self, rom, hints=None):
         self.rom = rom
@@ -128,7 +159,8 @@ class Tracer:
                         self.add_ref(t, addr, 'data')
                 for mm in re.finditer(r'#\$([0-9a-f]+)', ins.op_str):
                     v = int(mm.group(1), 16)
-                    if in_rom(v) and v % 2 == 0 and mn.endswith('.l') and addr not in self.hints.get('number', ()):
+                    if in_rom(v) and v % 2 == 0 and mn.endswith('.l') and addr not in self.hints.get('number', ()) \
+                            and imm_is_pointer(ins, v):
                         self.add_ref(v, addr, 'imm')
                         if mn == 'move.l' and re.match(r'^#\$[0-9a-f]+, (\$[0-9a-f]+)?\(a6\)$', ins.op_str) \
                                 and v >= 0x200:

@@ -27,7 +27,7 @@ AS := m68k-linux-gnu-as -m68000 --register-prefix-optional
 LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := e432e63feb88c71629ec96aa84650dcfe356a551
 
-.PHONY: check source stats missed rom-map consistency dead-code
+.PHONY: check source relocate stats missed rom-map consistency dead-code
 
 # figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
 consistency:
@@ -51,6 +51,14 @@ build/040-p1.p1: build/p1.bin
 source: roms/mvs/040-p1.p1
 	$(PY) tools/gen_source.py $< src tools/hints.txt
 
+# test build with every module moved, in its own ROM folder build/reloc/roms ("Moved build" in SKILL.md)
+relocate:
+	$(PY) tools/relocate.py src build/reloc
+	@mkdir -p build/reloc/roms/sengoku2
+	cp roms/mvs/040-* build/reloc/roms/sengoku2/
+	cp build/reloc/040-p1.p1 build/reloc/roms/sengoku2/
+	ln -sfn $(CURDIR)/mame/roms/neogeo build/reloc/roms/neogeo
+
 stats: roms/mvs/040-p1.p1
 	$(PY) tools/stats.py $< src coverage
 
@@ -61,7 +69,7 @@ missed: roms/mvs/040-p1.p1
 rom-map: roms/mvs/040-p1.p1
 	$(PY) tools/rom_map.py docs/rom_map.png --csv build/rom_map.csv
 
-dead-code: src/p1.s
+dead-code: $(wildcard src/*.s)
 	$(PY) tools/dead_code.py docs/dead_code.md
 
 # ---------------------------------------------------------------- M1, S1, C, V

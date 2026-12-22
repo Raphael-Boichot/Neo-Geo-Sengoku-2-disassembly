@@ -9,8 +9,11 @@
 | `gfx.py` | S1 and C ROMs as indexed PNG tile sheets, and back (`make gfx-source`, `gfx-check`) |
 | `samples.py` | V ROMs cut along `m1/samples.csv` into `.adpcm` pieces (with `.wav` copies), and back (`make samples-source`, `samples-check`) |
 | `dead_code.py` | `docs/dead_code.md` from the `_Unused` names of `symbols/rom_names.csv` (`make dead-code`) |
-| `gen_source.py` | writes `src/p1.s`, `neogeo.inc`, `ram.inc` and loops assemble-compare until the image is identical (`make source`) |
+| `gen_source.py` | writes `src/*.s` (one file per module of `symbols/modules.csv`), `neogeo.inc`, `ram.inc` and loops assemble-compare until the image is identical (`make source`) |
 | `symbols.py` | loads the names: `symbols/*.csv` (game) and `symbols/bios/*.csv` (registers, BIOS RAM, BIOS calls, header) |
+| `relocate.py` | test build with every module moved, to find addresses left as numbers (`make relocate`; from King of the Monsters 2) |
+| `reloc_compare.sh`, `mame_framehash.lua` | plays the moved build and the original with the same inputs in MAME and compares hashes of their frames |
+| `mame_blockcov.lua` | fast coverage: one breakpoint per instruction, removed at its first hit (`COVLIST`, `COVOUT`, `BASE`; from King of the Monsters 2) |
 | `stats.py` | the counts behind the level table (`make stats`) |
 | `check_repo_consistency.py` | figures tagged `<!--f:KEY-->` in the docs against the files, symbol tables, quoted names, links, no SNK file tracked, picture rules (full 320x224 frames, 3 per row at most, none black); `--roundtrip`: `src/` fresh and identical rebuild (`make consistency`). Run before every push by `hooks/pre-push` (enable once: `git config core.hooksPath tools/hooks`) |
 | `merge_shots.py` | merges MAME frames at full size, 3 per row by default, step numbers in the corner (`--nonum` without) |

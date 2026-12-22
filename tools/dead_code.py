@@ -5,18 +5,19 @@ Usage: dead_code.py <out.md>     (make dead-code)
 
 A routine is listed when its name holds "_Unused": by the project's rule it is named so only when nothing in the ROM holds its
 address (no branch, table or pointer; ROM searched) and no traced or forced MAME run went there. Its size runs to the next name
-or label of src/p1.s. Generated: do not edit docs/dead_code.md by hand.
+or label of src/*.s. Generated: do not edit docs/dead_code.md by hand.
 """
 import csv
+import glob
 import re
 import sys
 
 rows = [r for r in csv.DictReader(open('symbols/rom_names.csv', newline='')) if '_Unused' in r['name']]
 rows.sort(key=lambda r: int(r['addr'], 16))
 
-# instruction count of each block: lines of src/p1.s from its label to the next label
+# instruction count of each block: lines of src/*.s from its label to the next label
 count, cur = {}, None
-for line in open('src/p1.s'):
+for line in (x for f in sorted(glob.glob('src/*.s')) for x in open(f)):
     m = re.match(r'^([A-Za-z_]\w*):', line)
     if m:
         cur = m.group(1)

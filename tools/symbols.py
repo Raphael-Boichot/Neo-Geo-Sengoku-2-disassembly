@@ -155,3 +155,17 @@ def load_comments(name):
 
 
 COMMENTS = load_comments('comments.csv')
+
+
+def load_pointers():
+    """symbols/pointers.csv: (start, count, step) of the tables of ROM addresses in the data, beyond the code pointers
+    the generator finds alone; reader = the instruction that loads them;
+    step = bytes from one address to the next (more than 4 in tables of records)."""
+    path = os.path.join(ROOT, 'pointers.csv')
+    if not os.path.exists(path):
+        return []
+    with open(path, newline='') as f:
+        return [(int(r['start'], 16), int(r['count']), int(r['step'])) for r in csv.DictReader(f)]
+
+
+POINTERS = load_pointers()

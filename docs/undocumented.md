@@ -11,7 +11,7 @@ How the same P ROM switches between MVS and AES, and the AES memory card save, a
 The object viewer and the area select are gated by bits of the debug byte `$100001`, listed in
 [debug_switches.md](debug_switches.md).
 
-Read from the disassembly (`src/p1.s`) and checked in MAME 0.264. Tags: C = code read and seen in
+Read from the disassembly (`src/`) and checked in MAME 0.264. Tags: C = code read and seen in
 MAME, I = inferred, ? = doubt. The Universe BIOS 4.0 (`uni-bios_4_0.rom`, CRC `a7aab458`, `-bios unibios40`
 on MAME's `aes` and `neogeo` drivers) is not in this repository.
 

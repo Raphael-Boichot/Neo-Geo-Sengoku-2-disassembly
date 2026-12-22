@@ -13,6 +13,7 @@ addr,name,tag,note
 00203C,VRAM_Fill,C,"d0+1 VRAM words from address d2 set to d1 (address and data as one long to REG_VRAMADDR, +1 each)"
 00207A,Math_Polar,C,"(d0 length, d1 angle) to d4 = d0 x cos, d5 = -(d0 x sin)"
 002090,Obj_SpeedVector,C,"velocity vector of the block: length +$80 (16.16), angle +$84; result in d0 (X) and d1 (Y) after the exg; 140 calls"
+00209A,Obj_UnusedAngleFromObj,I,two instructions: loads +$84 as the angle for the code at loc_0020B8; nothing reaches it (ROM searched)
 0020A0,Table_ByteOfNibble,?,reads dat_0020CE[d0 & 15]; purpose not read yet
 002300,Fix_Clear,C,"whole fix map ($7000-$77FF) set to tile $320, then Fix_MaskBorders"
 00231E,Fix_MaskBorders,C,fix rows at $7000 and $701E (top and bottom of every column) set to $5020 through sub_002056
@@ -64,6 +65,7 @@ addr,name,tag,note
 003118,ObjDrawPieceTable,C,"Obj_Draw: word after each sprite piece: 0 = end (loc_0036A8), 1 = next piece"
 00315C,Obj_DrawAlt,C,"second draw routine, same loop as Obj_Draw with sub_003B20 / sub_0036C2 (another sprite format) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 003198,Sprite_BuildPiece,C,"Obj_Draw: one piece of the frame at a0 into sprite VRAM (REG_VRAMRW in a3) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+003710,Sprite_UnusedDrawFrame,I,"complete sprite routine: takes a frame of the current action, reads its size, position and picture, and builds the sprites; nothing reaches it (ROM searched)"
 003CF2,Shadow_Draw,C,"draws the shadow object $10D66C under the object (DrawList_Run) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0044CA,BgLayer_Init,C,"background layer block a1 (BG_LAYER_0/1 in the MAME log): +$70 = d0 (first sprite), +$72 = d1 (width), +$73 = $82, clears the scroll; 57 calls"
 00456C,BgLayer_LoadAnimPicture,C,"picture number from the animation of the object in a1 (+$74 list, + frame +$79, + low byte of +$54) loaded into layer $14 at VRAM $0500 (+$20 when that byte is odd) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
@@ -99,6 +101,7 @@ addr,name,tag,note
 005792,Collide_AddToListB,C,"adds the object to the list at $10E082 (count $10DF78) unless +$E8 is set [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0057AC,Collide_AddToListA,C,"adds the object to the list at $10DF7E (count $10DF76) when bit 0 of +$79 is set, unless +$E8 is set [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0057CE,Collide_AddToListC,C,"adds the object to the ring of 16 words at $10E1AA (index $10DF7C) when bit 0 of +$79 is set, unless +$E8 or +$7A is set [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+005E14,Collide_UnusedLayerFlip,I,picks +$12 or +$10 of the record at a2 and flips it ($FF - x) before the code at loc_005E1E; nothing reaches it (ROM searched)
 006310,Card_SetSaveHeader,C,clears BIOS_CRDFILE and copies the 20-byte file name ' SENGOKU2 SAVE DATA ' to a6
 0064D0,Player_ChangeForm,C,"form change after D: marks the old form +$8E in +$F9, takes the chosen form +$FC, plays its sound (PlayerFormSounds) and jumps to its routine (PlayerFormRun)"
 006574,PlayerFormSubActions,C,word per form: sub-action +$74 kept when the change is cancelled
@@ -148,8 +151,10 @@ addr,name,tag,note
 00A380,EndMonks_Obj54,C,"monk row object, sub-action $54"
 00AC66,Player_Hero,C,"main routine of form 0, the hero (Claude Yamamoto for P1, Jack Stone for P2 (character $02; P1 routine $00AC66-$00AFC0 in MAME) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 00BDAA,Player_MikeWalsh,C,"main routine of form 1, Mike Walsh (character $11; docs/characters.md) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+00CB76,Player_UnusedAnim06,I,"sets code 6, sub-action +$B8 + 9 and a picture of its own table; nothing reaches it (ROM searched)"
 00CD0A,Player_CrowTenguGod,C,"main routine of form 2, Crow Tengu God (character $16) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 00DA7C,Player_Kirimaru,C,"main routine of form 3, Kirimaru (character $22) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+010CF4,Event_UnusedPlaceOnLayer1,I,two instructions: places the object on background layer 1 and goes on to loc_010DC0; nothing reaches it (ROM searched)
 010D98,Obj_KillIfOffscreen,C,"screen X +$14 outside -$80..$1C0 or Y +$16 outside -$80..$140: Task_Kill, d0 = -1"
 0119F8,Ambience_SoundLoop,C,"EnemySpawnTable entries 0 and 1: no sprite; while ram_100B3E is set, queues sound $1ABE every $37 frames ($2E with PAL_TIMING), then dies when the flag clears (forced spawn seen running in MAME, 2026-12-21) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 011A34,Ambience_SoundTick,I,Ambience_SoundLoop: the sound timer
@@ -1269,6 +1274,7 @@ addr,name,tag,note
 026BE8,Yoshitsune_MoveTable,C,Yoshitsune: 8 moves by index. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
 026C08,Yoshitsune_PickJumpSlash,C,"Yoshitsune: past $5A px Yoshitsune_LeapAt, past $46 Yoshitsune_ApproachSlash, else Yoshitsune_HopBack. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): d0 = 0 at $026BDA."
 026C24,Yoshitsune_HopBack,C,Yoshitsune: up to 2 hops away from the player toward the centre (sub-actions $0A-$0C). Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+026CFC,Yoshitsune_UnusedSwing,I,plays Yoshitsune_Swing then goes back to Yoshitsune_Think; nothing reaches it (ROM searched)
 026D08,Yoshitsune_ApproachSlash,C,"Yoshitsune: gets in depth, then Yoshitsune_SlashLow. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): d0 = 0 at $026BDA and distance +$AE = $50 at $026C10."
 026D20,Yoshitsune_Reenter,C,"Yoshitsune: when off screen, aims at player 1 and leaps at the player. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end)."
 026D28,Yoshitsune_LeapAt,C,"Yoshitsune: gets in depth, then leaps at the player (speed from the distance), then low slash and high slash. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end)."
@@ -1767,6 +1773,7 @@ addr,name,tag,note
 032548,Ranking_Show,C,first frame after the fade; MAME frame log
 0325C2,Ranking_Scroll,C,"attract: RANKING table over the boss picture, 361 frames; MAME frame log"
 0325DA,Ranking_End,C,attract: fades out to DemoArea_Init; MAME frame log
+0328EE,Screen_UnusedAnimEntry,I,two more entries of the drawing code at loc_032904 that also set the action or the shrink; nothing reaches them (ROM searched)
 032932,Obj_SetFromTable,C,"a1 block from entry d0 of the pointer table a0: X, Y, sub-action, shrink, +$68/+$69"
 032D70,SnkLogo_Init,C,attract: SNK logo; MAME frame log
 032DC4,SnkLogo_Show,C,first frame after the fade; MAME frame log

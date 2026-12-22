@@ -1,0 +1,9 @@
+start,file,description
+000000,header.s,"vectors, cartridge header and the BIOS entry points"
+000800,engine.s,"boot, main loop, objects, sprites, animation, sound requests, areas and enemy scripts"
+00AC66,player.s,"the players and their four forms"
+0119F8,enemies.s,"enemies and bosses (the spawn-table routines)"
+0304A0,screens.s,"title, attract demo, ending, staff roll, ranking and the AES screens"
+040000,data_main.s,"sound lists, settings, palettes, spawn table, enemy scripts, texts"
+050000,data_tables.s,"object tables and pictures"
+080000,data_anim.s,"animation tree and scripts, sprite frames"

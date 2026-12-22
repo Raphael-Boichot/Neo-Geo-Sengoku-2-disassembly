@@ -1,6 +1,6 @@
 # Debug switches
 
-Read from the disassembly (`src/p1.s`) and checked in MAME 0.264. Tags: C = code read and seen in MAME, I = inferred. What bit 4 opens (the object viewer, the area select) is in [undocumented.md](undocumented.md).
+Read from the disassembly (`src/`) and checked in MAME 0.264. Tags: C = code read and seen in MAME, I = inferred. What bit 4 opens (the object viewer, the area select) is in [undocumented.md](undocumented.md).
 
 Byte `$100001` is read bit by bit in many places, but no instruction of the game sets a bit of it: its
 writers are `clr.w $100000` (`$0010B2`, `$00111A`, `$00113E`) and `bclr` of bits 1 and 5. In MAME it

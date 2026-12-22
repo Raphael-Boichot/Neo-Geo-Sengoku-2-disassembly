@@ -97,7 +97,29 @@ for path in ['symbols/data_layout.csv']:          # table rows (tools/layout.py)
         bad('symbols', f'{path}: ' + '; '.join(errs[:5]))
     else:
         ok('layout', f'{path}: {len(rows)} tables, {sum(int(r["end"], 16) - int(r["start"], 16) for r in rows):,} bytes')
-for path in sorted(p for p in glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv') if not p.endswith('data_layout.csv')):
+for path, cols in (('symbols/modules.csv', ['start', 'file', 'description']),          # one source file per module
+                   ('symbols/pointers.csv', ['start', 'count', 'step', 'reader', 'tag'])):    # tables of ROM addresses
+    rows = list(csv.DictReader(open(path, newline='')))
+    errs, last = [], -1
+    for i, r in enumerate(rows, 2):
+        if None in r or list(r) != cols or not re.fullmatch(r'[0-9A-F]{6}', r['start'] or ''):
+            errs.append(f'line {i}: columns or address'); continue
+        if int(r['start'], 16) <= last:
+            errs.append(f'line {i}: not in address order or overlaps the line before')
+        last = int(r['start'], 16)
+        if 'count' in r:
+            if not (r['count'].isdigit() and r['step'].isdigit() and int(r['count']) > 0 and int(r['step']) >= 4):
+                errs.append(f'line {i}: count or step'); continue
+            last += int(r['step']) * (int(r['count']) - 1) + 3
+            if r['tag'] not in ('C', 'I'):
+                errs.append(f'line {i}: tag')
+        elif not os.path.exists('src/' + r['file']):
+            errs.append(f'line {i}: no src/{r["file"]}')
+    if errs:
+        bad('symbols', f'{path}: ' + '; '.join(errs[:5]))
+    else:
+        ok('symbols', f'{path}: {len(rows)} rows')
+for path in sorted(p for p in glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv') if os.path.basename(p) not in ('data_layout.csv', 'modules.csv', 'pointers.csv')):
     rows = list(csv.DictReader(open(path, newline='')))
     names, addrs, errs = {}, set(), []
     for i, r in enumerate(rows, 2):
@@ -152,6 +174,8 @@ def facts():
         for t in tags.values():
             F[f'tag_{k}_{t}'] = 0
         F[f'tag_{k}_n'] = 0
+    F['modules'] = sum(1 for _ in csv.DictReader(open('symbols/modules.csv', newline='')))
+    F['pointer_cells'] = sum(int(r['count']) for r in csv.DictReader(open('symbols/pointers.csv', newline='')))
     F['dead_blocks'] = sum('_Unused' in r['name'] for r in csv.DictReader(open('symbols/rom_names.csv', newline='')))
     ran = set()                          # addresses run in the traced MAME runs (coverage/*.txt)
     for c in glob.glob('coverage/*.txt'):
@@ -355,6 +379,12 @@ if A.roundtrip:
                 bad('source', 'src/ is not what gen_source.py writes: ' + ', '.join(sorted(diff)))
             else:
                 ok('source', 'src/ is fresh')
+        with tempfile.TemporaryDirectory() as tmp:          # the moved build assembles and really differs
+            r = subprocess.run([sys.executable, 'tools/relocate.py', 'src', tmp], capture_output=True, text=True)
+            if r.returncode:
+                bad('relocate', 'tools/relocate.py failed: ' + r.stderr[-300:])
+            else:
+                ok('relocate', 'every module can be moved (the MAME comparison is tools/reloc_compare.sh)')
         with tempfile.TemporaryDirectory() as tmp:          # the other ROMs: sound program source fresh, all rebuilt
             out = os.path.join(tmp, 'm1.asm')
             subprocess.run([sys.executable, 'tools/gen_m1.py', 'roms/mvs/040-m1.m1', 'm1/names.csv', out], capture_output=True)

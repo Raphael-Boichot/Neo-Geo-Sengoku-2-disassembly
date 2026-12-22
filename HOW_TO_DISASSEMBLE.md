@@ -38,7 +38,7 @@ BIOS flag (section 5).
 ## 3. Rebuild the P ROM (L0)
 
 ```sh
-make source     # trace + labels + assemble-compare loop -> src/p1.s (overwrites src/, 24 s)
+make source     # trace + labels + assemble-compare loop -> src/*.s (overwrites src/)
 make check      # assemble, link at $000000, swap to MAME order, compare the SHA-1
 ```
 
@@ -46,6 +46,9 @@ make check      # assemble, link at $000000, swap to MAME order, compare the SHA
   after linking (`tools/romtool.py swap`).
 - Never edit `src/` by hand: names live in `symbols/*.csv`, tracer corrections in `tools/hints.txt`
   (one reason per line), and `make source` writes everything again.
+- `src/` is one file per module (`symbols/modules.csv`), included by `src/p1.s`. `make relocate` tests that they can move: it puts
+  16 bytes in front of every file after `header.s`, and `tools/reloc_compare.sh attract|area N|state|spawn I` plays both builds with
+  the same inputs and compares the frames. A difference is an address left as a number, or a number written as an address.
 - GNU as silently shortens some instructions (`move.l #imm,dN` -> `moveq`, absolute long -> short):
   the generator keeps those as `dc.w` with the instruction in a comment and loops until the image
   is identical. After a size change, look at the listing, not at the first differing byte.
@@ -61,8 +64,8 @@ make check      # assemble, link at $000000, swap to MAME order, compare the SHA
   traced: each one is a hint to explain);
 - speculative passes (orphan code, pointer-looking longs), kept apart and counted.
 
-Sengoku 2 today: 44,936<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved computed jumps,
-8<!--f:raw_words--> raw words, 9,003<!--f:labels--> labels.
+Sengoku 2 today: 45,309<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved computed jumps,
+8<!--f:raw_words--> raw words, 14,633<!--f:labels--> labels.
 
 Run `tools/check_repo_consistency.py` before every commit: it recomputes every figure tagged
 `<!--f:KEY-->` in the Markdown files, checks the symbol tables, the links, the names quoted in the

@@ -4,7 +4,7 @@
 2. [Inputs](#inputs)
 3. [Memory card (AES)](memory_card.md) (own page)
 
-How the one P ROM behaves on the MVS (arcade) and on the AES (home console), and how the game keeps the inputs. Read from the disassembly (`src/p1.s`) and checked in MAME 0.264. Tags: C = code read and seen in MAME, I = inferred. The undocumented content is in [undocumented.md](undocumented.md).
+How the one P ROM behaves on the MVS (arcade) and on the AES (home console), and how the game keeps the inputs. Read from the disassembly (`src/`) and checked in MAME 0.264. Tags: C = code read and seen in MAME, I = inferred. The undocumented content is in [undocumented.md](undocumented.md).
 
 The same P ROM runs on the MVS and the AES; a flag copied from the system ROM selects the AES paths.
 

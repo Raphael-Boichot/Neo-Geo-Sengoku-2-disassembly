@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Work-RAM access database of the P ROM, from the generated source (src/p1.s).
+"""Work-RAM access database of the P ROM, from the generated source (src/*.s).
 
 Usage: ram_access.py SRC.s OUT_access.csv OUT_map.csv
 
@@ -64,7 +64,8 @@ def main():
         if names else re.compile(r'\b(ram_[0-9A-F]{6})\b')
     rows = []
     routine = '?'
-    for line in open(os.path.join(src) if src.endswith('.s') else os.path.join(src, 'p1.s')):
+    files = [src] if src.endswith('.s') else [os.path.join(src, f) for f in sorted(os.listdir(src)) if f.endswith('.s')]
+    for line in (x for f in files for x in open(f)):
         if re.match(r'^(sub_|loc_|ent_|spawn_)?[A-Za-z_][\w]*:', line) and not line.startswith('\t'):
             lab = line.split(':')[0]
             if lab.startswith('sub_') or not lab.startswith(('loc_', 'dat_')):

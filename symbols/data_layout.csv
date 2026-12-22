@@ -1,4 +1,7 @@
 start,end,row,index,tag,fields
+000116,000122,p,,W,"cartridge header: the DIP settings of the Japanese, US and European BIOS (NeoGeoDev wiki)"
+000182,000186,p,,W,cartridge header: address of the security code (NeoGeoDev wiki)
+00018E,000192,p,,I,cartridge header: a ROM address after the security block (read by the BIOS)
 001082,001092,4l,,C,longs (read in MAME by $001072)
 001F38,001F3E,16b,,C,bytes (read at $001EF4)
 0020CE,0020DE,16b,,C,bytes (read in MAME by $0020AC)
@@ -442,6 +445,7 @@ start,end,row,index,tag,fields
 040000,0402E8,8w,,C,words (read in MAME by $002638)
 040582,043582,16b,,C,bytes (read in MAME by $00461E)
 043582,0435FA,16b,,C,bytes (read in MAME by $005140)
+0435FA,0437B2,q,,C,EnemySpawnTable: object type in the top byte + address of the setup routine (read at $005506)
 0437B2,0437D6,p,,C,area enemy script of each area (read at $005330)
 0437D6,0466A8,enemyscript,,C,area enemy scripts: one command a line (read by sub_00539C)
 046788,046798,16b,,C,bytes (read in MAME by $0072EA)
@@ -488,9 +492,10 @@ start,end,row,index,tag,fields
 04D0B0,04D0C0,4l,,C,longs (read in MAME by $033F56)
 04D0C0,04D0D0,4l,,C,longs (read in MAME by $033D14)
 04D0F8,04D10C,4l,,C,longs (read in MAME by $033D18)
-050000,054060,4l,,C,longs (read in MAME by $0025D6)
+050000,050040,p,,C,palette block of each fade step (read at $002560)
+050040,054060,16w,,C,palettes: colours (copied by longs at $0025D6)
 056A30,06E3E0,8w,,C,words (read in MAME by $004614)
-080000,080004,4l,,C,longs (read in MAME by $0031E2)
+080000,080104,pointers,,C,root of the P ROM data (read at $0031E2 and Anim_FrameOf): $080000 points to the list at $080008; $080004 to the animation root; $FFFFFFFF = empty
 080104,0801D2,counted,,C,animation root (dat_080004): one table a line per action +$72 (Anim_FrameOf)
 0801D2,080334,counted,,C,animation table of one action: one script a line per sub-action +$74 (Anim_FrameOf)
 080334,080356,anim,,C,"animation script: one entry a line per index +$76, frame (duration, address) or command (Anim_Step)"

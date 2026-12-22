@@ -63,6 +63,7 @@ def swap(b):
 A5_BASE = 0x108000      # a5: set only by the 16 `lea $108000,a5`, otherwise saved and restored (C, code read)
 A4_BASE = None
 LAST_USED = 0x0EE130    # first byte of the final $FF fill (docs/intake.md)
+DATA_START = 0x40000    # from here on the ROM holds only data
 MIN_PTR = 0x200         # ROM pointers below the header end are not taken as labels (small numbers)
 
 
@@ -159,25 +160,46 @@ class Gen:
             if ins.operands and ins.operands[-1].type == T.m.M68K_OP_BR_DISP:
                 self.want(t.branch_target(ins), 'call' if mn.startswith('bsr') else 'code')
             v, kind = t.ea_target(ins)
-            if v is not None and T.in_rom(v):
+            if v is not None and T.in_rom(v) and a not in t.hints.get('number', ()):
                 self.want(v, 'call' if mn == 'jsr' else
                           ('table' if '(pc, d' in ins.op_str else 'data'))
             for mm in re.finditer(r'#\$([0-9a-f]+)', ins.op_str):
                 v = int(mm.group(1), 16)
-                if mn.endswith('.l') and code_ptr(t, v):
-                    self.want(v, 'code')
+                if mn.endswith('.l') and T.in_rom(v) and T.imm_is_pointer(ins, v) and v >= MIN_PTR:
+                    if code_ptr(t, v):
+                        self.want(v, 'code')
+                    elif v % 2 == 0 and v < LAST_USED and self.kinds[v - BASE] in 'DF' and t.owner[v - BASE] is None:
+                        self.want(v, 'data')
         for tbl, (_, n, _) in t.tables.items():
             self.want(tbl, 'table')
             for i in range(n):
                 self.ptr_longs.add(tbl - BASE + 4 * i)
                 self.want(struct.unpack('>I', self.rom[tbl - BASE + 4 * i:tbl - BASE + 4 * i + 4])[0], 'code')
-        # longs inside data that hold the address of a traced instruction (code pointers, I)
-        for off in range(0x200, LAST_USED - 3, 2):
+        for start, n, step in S.POINTERS:             # tables of ROM addresses proven one by one (symbols/pointers.csv)
+            for i in range(n):
+                off = start - BASE + i * step
+                if off not in self.ptr_longs:
+                    v = struct.unpack('>I', self.rom[off:off + 4])[0]
+                    self.ptr_longs.add(off)
+                    self.want(v, 'code' if v in t.insn else 'data')
+        # other longs inside the data of the code region that hold the address of a routine (code pointers, I): the
+        # target must start a routine (the instruction before it does not fall through) or stand next to another pointer.
+        # The tables from DATA_START on are all given by data_layout.csv and pointers.csv: there, byte pairs such as
+        # $0001,$0200 look like addresses too often.
+        ends = {a + i.size: i.mnemonic.split('.')[0] for a, i in t.insn.items()}
+        cand = {}
+        for off in range(0x200, DATA_START - BASE, 2):
             if any(self.kinds[off + k] != 'D' for k in range(4)) or off in self.ptr_longs or \
                     off + BASE in t.hints.get('number', ()) or off + BASE in self.layout.no_long:
                 continue
             v = struct.unpack('>I', self.rom[off:off + 4])[0]
-            if code_ptr(t, v) and (off - 2) not in self.ptr_longs:
+            if code_ptr(t, v) and v & 0xFF:
+                cand[off] = v
+        for off, v in cand.items():
+            if (off - 2) in self.ptr_longs or (off + 2) in self.ptr_longs:
+                continue
+            near = any(o in self.ptr_longs or o in cand for o in (off - 4, off + 4))
+            if ends.get(v, 'rts') in ('rts', 'rte', 'bra', 'jmp') or near:
                 self.ptr_longs.add(off)
                 self.want(v, 'code')
         # named instructions that nothing references (dead code, entries reached only from tables) still get their label
@@ -186,6 +208,20 @@ class Gen:
                 self.want(a, 'code')
         for a in self.layout.heads:                   # tables of symbols/data_layout.csv
             self.want(a, 'data')
+        # l cells of the layout that hold the address of an instruction or of the start of a data run (I): pointers.
+        # A value whose low word is 0 is taken as a number ($00050000 is a colour pair, not dat_050000).
+        for a in self.layout.longs:
+            v = struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0]
+            if 0x200 <= v < BASE + SIZE and v % 2 == 0 and v & 0xFFFF and a not in t.hints.get('number', ()) and \
+                    (v in t.insn or (self.kinds[v - BASE] == 'D' and self.t.owner[v - BASE] is None)) and a - BASE not in self.ptr_longs:
+                self.ptr_longs.add(a - BASE)
+                self.want(v, 'code' if v in t.insn else 'data')
+        self.tagged = {}                              # q cells: top byte a number, low 24 bits an address
+        for a in self.layout.tagged:
+            v = struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0]
+            self.tagged[a - BASE] = v
+            self.ptr_longs.add(a - BASE)
+            self.want(v & 0xFFFFFF, 'data')
         for a in self.layout.pointers:                # p cells: pointers given by the layout
             self.ptr_longs.add(a - BASE)
             self.want(struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0], 'data')
@@ -232,10 +268,10 @@ class Gen:
             if mm.group(2) == 'w':
                 if (v & 0xFFFF) in S.CART:
                     return f'({S.CART[v & 0xFFFF]}).w'
-                if v < 0x8000 and code_ptr(t, v):
+                if v < 0x8000 and code_ptr(t, v) and ins.address not in t.hints.get('number', ()):
                     return f'({self.ref(v)}).w'
                 return f'(0x{v & 0xFFFF:04X}).w'
-            if T.in_rom(v) and (code_ptr(t, v) or v in self.labels):
+            if T.in_rom(v) and (code_ptr(t, v) or v in self.labels or v >= MIN_PTR):
                 return f'({self.ref(v)}).l'
             if v in S.BIOS_CALLS:
                 return f'({S.BIOS_CALLS[v]}).l'
@@ -259,7 +295,8 @@ class Gen:
 
         def imm(mm):
             neg, v = mm.group(1), int(mm.group(2), 16)
-            if not neg and mn.endswith('.l') and code_ptr(t, v):
+            if not neg and mn.endswith('.l') and T.imm_is_pointer(ins, v) and \
+                    (code_ptr(t, v) or v in self.labels or v >= MIN_PTR):
                 return '#' + self.ref(v)
             if not neg and mn.endswith('.l') and v in S.BIOS_CALLS:
                 return '#' + S.BIOS_CALLS[v]
@@ -321,6 +358,13 @@ class Gen:
         out = []
         off = start
         while off < end:
+            if off in self.tagged and off + 4 <= end:
+                v = self.tagged[off]
+                note = self.layout.rows.get(BASE + off, ('', ''))[1]
+                out.append(f'\tdc.l\t{self.ref(v & 0xFFFFFF)}' + (f'+0x{v >> 24:02X}000000' if v >> 24 else '') +
+                           (f'\t| {note}' if note else ''))
+                off += 4
+                continue
             if off in self.ptr_longs and off + 4 <= end:
                 v = struct.unpack('>I', self.rom[off:off + 4])[0]
                 out.append(f'\tdc.l\t{self.ref(v)}')
@@ -356,7 +400,7 @@ class Gen:
 
     def generate(self, fallback):
         L = ['| Sengoku 2 (MVS) P ROM disassembly - generated by tools/gen_source.py',
-             '| Assemble with GNU as (m68k), Motorola syntax: see Makefile and HOWTO.md',
+             '| Assemble with GNU as (m68k), Motorola syntax: see Makefile and HOW_TO_DISASSEMBLE.md',
              '',
              '\t.include\t"neogeo.inc"',
              '\t.include\t"ram.inc"',
@@ -396,7 +440,10 @@ class Gen:
             while end < SIZE and kinds[end] == kinds[off] and BASE + end not in self.labels \
                     and end not in bounds:
                 end += 1
-            if kinds[off] == 'F':
+            if kinds[off] == 'F' and (end - off < 1024):
+                # a short free run is filler inside a block: it moves with the block
+                L.append(f'\t.fill\t{end - off},1,0xFF\t| {addr:06X}-{BASE + end - 1:06X} free ({end - off} bytes)')
+            elif kinds[off] == 'F':
                 # .org pads to the next block's address: code added before a free
                 # block uses it up, and overflowing into the next block is an error
                 L.append(f'\t.org\t0x{end:05X},0xFF\t| {addr:06X}-{BASE + end - 1:06X} free ({end - off} bytes)')

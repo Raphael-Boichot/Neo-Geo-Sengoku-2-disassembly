@@ -18,3 +18,47 @@ entry $00F872 ; task of the enemy-script op 3 table dat_00E76A (44 longs, entry 
 entry $00F7E8 ; task of the enemy-script op 3 table dat_00E76A (44 longs, entry 18 = 0 stops the table scan): area events, boss arrivals (code read, 2026-12-19)
 entry $00F7AC ; task of the enemy-script op 3 table dat_00E76A (44 longs, entry 18 = 0 stops the table scan): area events, boss arrivals (code read, 2026-12-19)
 entry $00F7A4 ; task of the enemy-script op 3 table dat_00E76A (44 longs, entry 18 = 0 stops the table scan): area events, boss arrivals (code read, 2026-12-19)
+entry $01692E ; SkullFace move 4, reached from the move table at $015B38 (ran in MAME forced runs)
+entry $01623A ; SkullFace hit routine stored in +$EA at $01630A and $0169AC (code read)
+entry $023B50 ; end of the axeman's wait, stored in +$A4 at $023B3E (code read)
+entry $023E9E ; end of the axeman's wait, stored in +$A4 at $023E8C (code read)
+entry $003710 ; dead code: older sprite list builder, nothing in the ROM holds its address (ROM searched)
+entry $00CB76 ; dead code after an rts, nothing in the ROM holds its address (ROM searched)
+entry $00209A ; dead code after an rts or bra, nothing branches to it (ROM searched)
+entry $005E14 ; dead code after an rts, nothing branches to it (ROM searched)
+entry $010CF4 ; dead code after an rts or jmp, nothing branches to it (ROM searched)
+entry $026CFC ; dead code after a bra, nothing branches to it (ROM searched)
+entry $0328EE ; dead code after an rts, nothing branches to it (ROM searched)
+number $003F48 ; sprite zoom steps $0004,$080C: bytes, not an address (code read)
+number $010182 ; table of speeds in 16.16 (read at $010132)
+number $01018A ; table of speeds in 16.16 (read at $010132)
+number $01018E ; table of speeds in 16.16 (read at $010132)
+number $0286E0 ; outward speed of the sparks in 16.16 (read at $0286A6)
+number $0286E4 ; outward speed of the sparks in 16.16 (read at $0286A6)
+number $0345EC ; default ranking score in BCD (the moved build showed it)
+number $0345F4 ; default ranking score in BCD
+number $0345FC ; default ranking score in BCD
+number $034604 ; default ranking score in BCD
+number $03460C ; default ranking score in BCD
+number $034614 ; default ranking score in BCD
+number $03461C ; default ranking score in BCD
+entry $016B04 ; SkullFace move 2, reached from the move table at $015AE0 (the moved build crashed there when it was left as bytes)
+entry $003130 ; second routine of the pair at $003154 (code read)
+number $002984 ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $0029A6 ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $005392 ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $008AD0 ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $008ADE ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $0339A0 ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $0012DC ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $0013C6 ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $00297A ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $00299C ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $005376 ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $005384 ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $0063A2 ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $0063B4 ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $008726 ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $03395A ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $03396A ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+number $03398C ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE

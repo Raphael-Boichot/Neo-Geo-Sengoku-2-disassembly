@@ -61,11 +61,11 @@ Each stage ends with a measurable result and a status line in the README. Levels
 - [x] Tracer taught the game's idioms: pointer tables, `pea` returns, the task spawner `sub_0028C2`
       (routine in `a0`), MAME addresses as roots, the `Obj_NextState` scripts (pointer at +$F2), and the
       enemy spawn table at `$0435FA`, whose 110 longs carry a type byte above a 24-bit routine address
-      (2026-12-15: it hid the area 4 boss family, dragon included, and added 4,761 instructions); the 44 tasks of the enemy-script op 3 table `dat_00E76A` (2026-12-19: 14 were untraced, among them the boss arrivals of areas 2-4, 561 instructions). 44,936<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved
-      computed jumps, 8<!--f:raw_words--> raw words, 9,003<!--f:labels--> labels; 145 spawned routines,
-      178<!--f:speculative--> speculative entries kept apart.
+      (2026-12-15: it hid the area 4 boss family, dragon included, and added 4,761 instructions); the 44 tasks of the enemy-script op 3 table `dat_00E76A` (2026-12-19: 14 were untraced, among them the boss arrivals of areas 2-4, 561 instructions). 45,309<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved
+      computed jumps, 8<!--f:raw_words--> raw words, 14,633<!--f:labels--> labels; 145 spawned routines,
+      192<!--f:speculative--> speculative entries kept apart.
 - [x] L2 observed, organic: attract, the SP-S2 bot, the varied bot (4 seeds, P2, no-continue), AES
-      level select, both VS modes, memory card save and load (`coverage/`, 17<!--f:coverage_runs--> runs, 24,809<!--f:covered--> addresses, 55.2<!--f:coverage_pct--> % of the traced instructions).
+      level select, both VS modes, memory card save and load (`coverage/`, 17<!--f:coverage_runs--> runs, 24,809<!--f:covered--> addresses, 54.8<!--f:coverage_pct--> % of the traced instructions).
 - [x] L2 observed, forced (listed apart): AES flag forced on MVS, the debug object viewer
       (`$100001` bit 4). Hidden content: [docs/undocumented.md](docs/undocumented.md).
 - [x] Maps: P ROM byte map ([docs/rom_map.png](docs/rom_map.png)), C ROM tile sheets (played /
@@ -90,8 +90,8 @@ the [King of the Monsters 2 disassembly](https://github.com/Raphael-Boichot/Neo-
    absolute address has a name (`symbols/ram.csv`; only `$108000`, the `a5` base, and a BIOS buffer are
    left). Next: object fields per routine family ([docs/objects.md](docs/objects.md)), checks of the I names.
 2. **Data as readable tables (L1): passes 1 and 2 done (2026-12-22).** `tools/layout.py` (ported from King
-   of the Monsters 2) and `symbols/data_layout.csv`: 1,528<!--f:layout_tables--> tables, 216,735<!--f:layout_bytes--> of the
-   669,899 data bytes. Pass 1: fixed rows typed by their reader (the `lea table` + read in the code, or the
+   of the Monsters 2) and `symbols/data_layout.csv`: 1,533<!--f:layout_tables--> tables, 217,451<!--f:layout_bytes--> of the
+   668,617 data bytes. Pass 1: fixed rows typed by their reader (the `lea table` + read in the code, or the
    words the 68000 read in the MAME runs, `build/romreads/`). Pass 2: the variable records, each with its own
    row kind: the area enemy scripts (`enemyscript`, 1 command a line, in 1<!--f:layout_enemyscript--> block for the 6 scripts),
    the Obj_NextState transition tables (16 bytes a state, 91<!--f:layout_states--> tables) with their
@@ -107,9 +107,12 @@ the [King of the Monsters 2 disassembly](https://github.com/Raphael-Boichot/Neo-
    `m1/samples.csv`, made by playing every sound command in MAME and logging the YM2610 address registers
    (`tools/mame_sound_test.lua ADDRLOG=`): 176<!--f:samples--> samples, the gaps as pieces of their own. Next: the M1
    names (95 in King of the Monsters 2 to carry over by matching code), the music format.
-4. **Source split into movable files (L5):** one file per module, no numeric ROM address left, then
-   `make relocate` (`tools/relocate.py`): a build with every module moved, played in MAME
-   (`tools/mame_blockcov.lua` for fast coverage).
+4. **Source split into movable files (L5): done (2026-12-22).** `src/` has one file per module
+   (`symbols/modules.csv`, 8<!--f:modules--> files). `make relocate` builds the program with every file after `header.s` moved,
+   and `tools/reloc_compare.sh` compares it with the original in MAME by frame hashes: no difference in attract
+   mode (18,000 frames), in areas 1-4 (26,000 frames each from power-on) and in the 110 spawn-table entries forced
+   in area 1. Not compared: the bosses, the ending, the AES menus, the VS mode and the memory card screens. An address still
+   written as a number there would only matter to someone who inserts code.
 5. **Remaining routines named from the code (L3):** in batches (players' four forms first: 5 names for
    $00AC66-$0119F7), tagged I.
 6. **One MAME check at the end:** the I names that run, retagged C together (fast coverage with

@@ -1,6 +1,6 @@
 # Engrish: spelling mistakes in the game's own text
 
-Every text string of the P ROM (`.ascii` in `src/p1.s`) was read word by word on 2026-12-15 (spell
+Every text string of the P ROM (`.ascii` in `src/`) was read word by word on 2026-12-15 (spell
 checker on the English, then by eye). Addresses are P ROM addresses (the CPU view). The game's
 font has no accents and no `Ñ`, so `CAMBIO`, `DECISION` or `TRAVES` without an accent are not counted
 as mistakes. Where each text is shown: the screen named is inferred from the strings around it (I),

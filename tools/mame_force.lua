@@ -28,6 +28,7 @@ emu.register_frame_done(function()
     if sched[n] then held = {}; for _, k in ipairs(sched[n]) do held[#held+1] = fields[k] end; until_ = n + 4 end
     if n < until_ then for _, f in ipairs(held) do f:set_value(1) end end
     if n == 2470 then sp:write_u8(0x100001, 0x10) end
+    if os.getenv("SNAPS") then for f in os.getenv("SNAPS"):gmatch("%d+") do if tonumber(f) == n then scr:snapshot(string.format("snap_%05d.png", n)) end end end
     if os.getenv("SCRIPTPTR") and n == tonumber(os.getenv("SCRIPTAT") or "6500") then sp:write_u32(0x100B44, tonumber(os.getenv("SCRIPTPTR"), 16)) end
     if os.getenv("WAVEPOKE") and n >= tonumber(os.getenv("SCRIPTAT") or "6500") and n < tonumber(os.getenv("SCRIPTAT") or "6500") + 600 then sp:write_u16(0x100B4A, tonumber(os.getenv("WAVEPOKE"))) end
     if n > 6000 then sp:write_u8(0x102CF3, 6)

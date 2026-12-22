@@ -5,11 +5,13 @@ Ported from the King of the Monsters 2 disassembly (tools/layout.py): fixed rows
 Columns: start, end (excluded), row, index, tag, fields (what a row holds, written above the table).
 row    cells of one source line: b, w, l = hexadecimal byte, word, long; B, W = signed decimal; t = character;
        p = long that points into the ROM, written as a label of its target (even an odd one);
+       q = tagged pointer: top byte a number, low 24 bits a ROM address, written `label+0xNN000000`;
        a number repeats (`2b 3w`). The last row may be shorter.
 index  records per line, `@` first number: writes `#n` (hexadecimal) at the end of the line
        or a record kind: `enemyscript` (area enemy scripts read by sub_00539C, one command a line), `counted` (a word, the
        last index, then one pointer a line: the animation tables of dat_080004), `anim` (animation scripts read by
-       Anim_Step: one entry a line, a frame or a command and its arguments).
+       Anim_Step: one entry a line, a frame or a command and its arguments), `pointers` (longs: a pointer where the
+       value is a ROM address, else a number, such as $FFFFFFFF for an empty entry).
 A long that points into the ROM (a pointer the tracer found) is still written as a label.
 """
 import csv
@@ -18,7 +20,7 @@ import os
 import symbols as S
 
 PATH = os.path.join(S.ROOT, 'data_layout.csv')
-SIZES = {'t': 1, 'b': 1, 'B': 1, 'w': 2, 'W': 2, 'l': 4, 'p': 4}
+SIZES = {'t': 1, 'b': 1, 'B': 1, 'w': 2, 'W': 2, 'l': 4, 'p': 4, 'q': 4}
 
 
 def cells(text):
@@ -46,6 +48,7 @@ class Layout:
             a = start
             kind = r['row'].split()[0]
             rows = self.enemyscript(start, end) if kind == 'enemyscript' else self.counted(start, end) if kind == 'counted' else \
+                self.pointer_list(start, end) if kind == 'pointers' else \
                 self.anim(start, end) if kind == 'anim' else self.fixed(start, end, cells(r['row']), r['index'])
             for text, note in rows:
                 self.rows[a] = (text, note)
@@ -54,13 +57,19 @@ class Layout:
                 raise SystemExit(f'data_layout.csv: the rows of {r["start"]} end at {a:06X}, not {end:06X}')
         self.order = sorted(self.rows)
         self.pointers = []                              # addresses of the p cells
+        self.tagged = []                                # addresses of the q cells
+        self.longs = []                                 # addresses of the l cells
         self.no_long = set()                            # bytes of rows without a long: no pointer hides there
         for a, (text, _) in self.rows.items():
-            if 'l' not in text and 'p' not in text:
+            if 'l' not in text and 'p' not in text and 'q' not in text:
                 self.no_long.update(range(a, a + sum(SIZES[c] for c in text)))
             for c in text:
                 if c == 'p':
                     self.pointers.append(a)
+                if c == 'q':
+                    self.tagged.append(a)
+                if c == 'l':
+                    self.longs.append(a)
                 a += SIZES[c]
 
     def fixed(self, a, end, row, index):
@@ -126,5 +135,11 @@ class Layout:
                         yield part[:max(1, min(len(part), (end - a) // SIZES[part[0]]))], ''
                         a += SIZES[part[0]] * len(part)
             else:
-                yield 'l', f'frame ${v & 0xFFFFFF:06X}, {v >> 24} ticks'
+                yield 'q', f'{v >> 24} ticks'
                 a += 4
+
+    def pointer_list(self, a, end):
+        while a < end:
+            v = int.from_bytes(self.rom[a:a + 4], 'big')
+            yield ('p', '') if 0x200 <= v < len(self.rom) else ('l', '')
+            a += 4
