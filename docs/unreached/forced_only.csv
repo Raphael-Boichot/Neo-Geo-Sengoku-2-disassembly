@@ -37,3 +37,6 @@ tile,label,forced_by
 036B8,13:0B,"small red fish lying on the ground (code $13), EnemySpawnTable entry 26 forced at $005506 (mame_force.lua, 2026-12-21)"
 036B9,13:0B,"small red fish lying on the ground (code $13), EnemySpawnTable entry 26 forced at $005506 (mame_force.lua, 2026-12-21)"
 036BA,13:0B,"small red fish lying on the ground (code $13), EnemySpawnTable entry 26 forced at $005506 (mame_force.lua, 2026-12-21)"
+033BC,-,"axeman move 3 forced at Axeman_ChooseMove (+$F9 = 3), mame_force.lua, 2026-12-22"
+033BD,-,"axeman move 3 forced at Axeman_ChooseMove (+$F9 = 3), mame_force.lua, 2026-12-22"
+033BE,-,"axeman move 3 forced at Axeman_ChooseMove (+$F9 = 3), mame_force.lua, 2026-12-22"

@@ -24223,7 +24223,7 @@ loc_016F0A:
 	move.l	0x54(a4),0x54(a6)	| 016F0E
 	move.w	#0x50,0x24(a6)	| 016F14
 	rts	| 016F1A
-| SkullFace_AIPick [C] face AI: aims at player 1 (+$90), +$B6 = player action + 1, then a move from byte tables by hits left (+$86); $FF/$FE/$FD rows pick at random (ran in MAME: forced 2026-12-22)
+| SkullFace_AIPick [C] face AI, the path of the only spawn record of entry 29 ($044912, area 2, +$BA = 1; spawned from that record in MAME 2026-12-22 it ran moves 1 and 2 with no crash): aims at player 1 (+$90), +$B6 = player action + 1, then a move from byte tables by hits left (+$86); $FF/$FE/$FD rows pick at random (ran in MAME: forced 2026-12-22)
 SkullFace_AIPick:
 	jsr	(Obj_AimAtP1).w	| 016F1C
 	move.l	a4,0x90(a6)	| 016F20

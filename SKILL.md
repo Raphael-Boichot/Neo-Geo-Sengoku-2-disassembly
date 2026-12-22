@@ -172,6 +172,13 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
 - **Force a move from the AI entry, not from the move picker:** the AI entry sets fields the moves
   read later (the $0E face's `SkullFace_AIPick` sets +$90; entering at `SkullFace_ChooseMove` crashed
   moves 1, 4, 5). Variants of one enemy can also be chosen by a spawn-record byte (+$BA for the face).
+- **Spawn an enemy from its real record, not by changing the index of another one:** the other
+  bytes of the record (+$B8-$BB, position) choose its variant (the $0E face's +$BA). Find the records
+  (op 4, 13 bytes, index at +4) and point the script at one:
+  `bpset 2B34,temp0==0,{temp0=1;d@100B44=<record>;w@100B40=0;g}` (the rest of that script follows).
+- **Tile logs:** run each forced configuration with `TILELOG=`; a tile of
+  `docs/unreached/unreached_labels.csv` seen there moves to `forced_only.csv`; rebuild both sheets
+  with `tile_sheet.py X --unreached <csv>` and the README counts.
 - **Two players:** `SAVE=1 P2=1 UPS=0 SAVEAT=6500 STNAME=a2` makes an area 1 state with both
   players in (then `STNAME=a2`).
 - **A crash after a forced path:** trace it (`bpset <entry>,temp3==0,{temp3=1;trace f,0,noloop;g}`), find
