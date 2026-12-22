@@ -23857,7 +23857,7 @@ loc_016906:
 	move.l	0xC(a6),(a6)	| 016924
 	bra.w	loc_015BEC	| 016928
 	dc.b	0x4E,0x75
-| SkullFace_Move4Breath [C] move 4: snapshots show the face breathing a blue stream at player 1 (forced move through SkullFace_AIPick, 2026-12-22); a crash followed a few frames later, cause not found
+| SkullFace_Move4Breath [C] move 4: snapshots show the face breathing a blue stream at player 1 (forced move through SkullFace_AIPick, 2026-12-22); the move spawns a copy of the face (+$94 = the face) that ends with move.l +$0C,(a6); with the face entered by forcing, that copy has +$0C = 0 and the game jumps to 0 (MAME trace, 2026-12-22)
 SkullFace_Move4Breath:
 	move.w	#0x4,0x74(a6)	| 01692E
 	move.l	#loc_016946,0xA4(a6)	| 016934
@@ -23934,7 +23934,7 @@ loc_016A76:
 	bpl.w	SkullFace_FrameEnd	| 016A7A
 loc_016A7E:
 	jmp	(Task_Kill).l	| 016A7E
-| SkullFace_Move1 [C] move 1, the one its AI picks most (dat_016FDE: seven 1s and a 2); reached through SkullFace_AIPick, which sets +$90 first. Forced 2026-12-22: it ran, then the game hit an illegal instruction a few frames later, cause not found
+| SkullFace_Move1 [C] move 1, the one its AI picks most (dat_016FDE: seven 1s and a 2); reached through SkullFace_AIPick, which sets +$90 first. Forced 2026-12-22: it ran, then the copy of the face it spawns jumps to 0 (+$0C empty after the forced entry; MAME trace, 2026-12-22)
 SkullFace_Move1:
 	move.w	#0x4,0x74(a6)	| 016A84
 	move.l	#loc_016A9C,0xA4(a6)	| 016A8A
@@ -23951,7 +23951,7 @@ loc_016AB2:
 	move.b	#0x0,0xF9(a6)	| 016ABA
 	move.l	0xC(a6),(a6)	| 016AC0
 	bra.w	SkullFace_FrameEnd	| 016AC4
-| SkullFace_Move5Breath [C] move 5: snapshots show the face breathing a blue stream at player 1 (forced move through SkullFace_AIPick, 2026-12-22); a crash followed a few frames later, cause not found
+| SkullFace_Move5Breath [C] move 5: snapshots show the face breathing a blue stream at player 1 (forced move through SkullFace_AIPick, 2026-12-22); the move spawns a copy of the face (+$94 = the face) that ends with move.l +$0C,(a6); with the face entered by forcing, that copy has +$0C = 0 and the game jumps to 0 (MAME trace, 2026-12-22)
 SkullFace_Move5Breath:
 	move.w	#0x4,0x74(a6)	| 016AC8
 	move.l	#loc_016AE0,0xA4(a6)	| 016ACE
@@ -24909,7 +24909,7 @@ loc_017870:
 	andi.w	#0x1,d0	| 017878
 	addi.w	#0x12,d0	| 01787C
 	move.w	d0,0x74(a6)	| 017880
-	bra.w	loc_017B8C	| 017884
+	bra.w	PuppetWarrior_PauseRandom	| 017884
 loc_017888:
 	cmpi.w	#0x80,0xAE(a6)	| 017888
 	bgt.w	PuppetWarrior_ThinkAim	| 01788E
@@ -24920,9 +24920,9 @@ loc_017888:
 	beq.b	loc_017870	| 0178A4
 	move.w	#0x12,0x74(a6)	| 0178A6
 	cmpi.b	#0x1,d5	| 0178AC
-	beq.w	loc_017B8C	| 0178B0
+	beq.w	PuppetWarrior_PauseRandom	| 0178B0
 	move.w	#0x13,0x74(a6)	| 0178B4
-	bra.w	loc_017B8C	| 0178BA
+	bra.w	PuppetWarrior_PauseRandom	| 0178BA
 | PuppetWarrior_ThinkAim [C] aims at player 1 and picks how to close in (ran in MAME: forced spawns 2026-12-22)
 PuppetWarrior_ThinkAim:
 	jsr	(Obj_AimAtP1).w	| 0178BE
@@ -25124,7 +25124,8 @@ PuppetWarrior_SlashComboEnd:
 	bne.w	loc_0179CA	| 017B7E
 	move.l	#PuppetWarrior_Think,(a6)	| 017B82
 	bra.w	PuppetWarrior_Think	| 017B88
-loc_017B8C:
+| PuppetWarrior_PauseRandom [C] waits 40-167 frames (random), then PuppetWarrior_FaceTarget (ran in MAME: forced spawn, 2-player state, 2026-12-22)
+PuppetWarrior_PauseRandom:
 	jsr	(Rand_Byte).w	| 017B8C
 	andi.w	#0x7F,d0	| 017B90
 	addi.w	#0x28,d0	| 017B94
@@ -25211,7 +25212,7 @@ loc_017C64:
 	andi.w	#0x1,d0	| 017CA0
 	addi.w	#0x12,d0	| 017CA4
 	move.w	d0,0x74(a6)	| 017CA8
-	bra.w	loc_017B8C	| 017CAC
+	bra.w	PuppetWarrior_PauseRandom	| 017CAC
 loc_017CB0:
 	jsr	(Obj_AimAtP1).w	| 017CB0
 	move.l	a4,0x90(a6)	| 017CB4
@@ -25253,7 +25254,7 @@ PuppetWarrior_OnHit:
 	btst.b	#0x5,d0	| 017D30
 	bne.w	loc_018116	| 017D34
 	btst.b	#0x4,d0	| 017D38
-	bne.w	loc_01817E	| 017D3C
+	bne.w	PuppetWarrior_HitChance	| 017D3C
 	btst.b	#0x3,d0	| 017D40
 	bne.w	loc_018334	| 017D44
 	tst.b	d0	| 017D48
@@ -25307,7 +25308,7 @@ PuppetWarrior_HitKnockBack:
 loc_017DF2:
 	movea.l	0xA8(a6),a0	| 017DF2
 	tst.b	0x7B(a0)	| 017DF6
-	bmi.w	loc_017E66	| 017DFA
+	bmi.w	PuppetWarrior_HitBlink	| 017DFA
 	move.l	#loc_017E04,(a6)	| 017DFE
 loc_017E04:
 	move.l	0x5C(a6),d0	| 017E04
@@ -25336,8 +25337,9 @@ loc_017E52:
 	bne.w	PuppetWarrior_FrameNoCollide	| 017E56
 	tst.w	0x86(a6)	| 017E5A
 	beq.w	PuppetWarrior_Die	| 017E5E
-	bra.w	loc_01806A	| 017E62
-loc_017E66:
+	bra.w	PuppetWarrior_HitRecover	| 017E62
+| PuppetWarrior_HitBlink [C] hit: palette blinks every other frame (ran in MAME: forced spawn, 2-player state, 2026-12-22)
+PuppetWarrior_HitBlink:
 	move.w	0xB0(a6),d0	| 017E66
 	andi.w	#0x1,d0	| 017E6A
 	bne.b	loc_017E74	| 017E6E
@@ -25356,7 +25358,7 @@ PuppetWarrior_KnockedUp:
 loc_017E9E:
 	movea.l	0xA8(a6),a0	| 017E9E
 	tst.b	0x7B(a0)	| 017EA2
-	bmi.w	loc_017E66	| 017EA6
+	bmi.w	PuppetWarrior_HitBlink	| 017EA6
 	move.l	#PuppetWarrior_KnockedUpWait,(a6)	| 017EAA
 | PuppetWarrior_KnockedUpWait [C] knocked up: counts +$B0 down (ran in MAME: forced spawns 2026-12-22)
 PuppetWarrior_KnockedUpWait:
@@ -25380,7 +25382,7 @@ PuppetWarrior_KnockedUpLand:
 	bpl.b	loc_017EF6	| 017EE8
 	tst.w	0x86(a6)	| 017EEA
 	beq.w	loc_017F14	| 017EEE
-	bra.w	loc_01806A	| 017EF2
+	bra.w	PuppetWarrior_HitRecover	| 017EF2
 loc_017EF6:
 	move.l	0x5C(a6),d0	| 017EF6
 	add.l	d0,0x50(a6)	| 017EFA
@@ -25396,7 +25398,7 @@ loc_017F14:
 	move.w	#0xA,0xB0(a6)	| 017F14
 	movea.l	0xA8(a6),a0	| 017F1A
 	tst.b	0x7B(a0)	| 017F1E
-	bmi.w	loc_017E66	| 017F22
+	bmi.w	PuppetWarrior_HitBlink	| 017F22
 	move.l	#loc_017F2C,(a6)	| 017F26
 loc_017F2C:
 	subq.w	#0x1,0xB0(a6)	| 017F2C
@@ -25493,10 +25495,12 @@ loc_018056:
 	bcc.w	PuppetWarrior_FrameNoCollide	| 01805E
 	jsr	(Obj_ReleaseScrollLock).w	| 018062
 	jmp	(Task_Kill).w	| 018066
-loc_01806A:
+| PuppetWarrior_HitRecover [C] hit over: hit routine reset, then PuppetWarrior_GuardPick (ran in MAME: forced spawn, 2-player state, 2026-12-22)
+PuppetWarrior_HitRecover:
 	move.b	0x21(a6),0x20(a6)	| 01806A
 	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 018070
-loc_018078:
+| PuppetWarrior_GuardPick [C] random sub-action 6-9 (bytes at loc_0180F2) (ran in MAME: forced spawn, 2-player state, 2026-12-22)
+PuppetWarrior_GuardPick:
 	clr.b	0xE8(a6)	| 018078
 	jsr	(Rand_Byte).w	| 01807C
 	andi.w	#0x3,d0	| 018080
@@ -25522,17 +25526,18 @@ PuppetWarrior_PickByPlayer:
 	bpl.w	PuppetWarrior_FrameEnd	| 0180BC
 	jsr	(sub_004C16).w	| 0180C0
 	cmpi.w	#0x50,0xAE(a6)	| 0180C4
-	bhi.b	loc_0180E8	| 0180CA
+	bhi.b	PuppetWarrior_BackToThink	| 0180CA
 	jsr	(Obj_TargetFormInfo).w	| 0180CC
 	tst.b	d4	| 0180D0
-	bmi.b	loc_0180E8	| 0180D2
+	bmi.b	PuppetWarrior_BackToThink	| 0180D2
 	cmpi.b	#0x4,d4	| 0180D4
-	beq.b	loc_0180E8	| 0180D8
+	beq.b	PuppetWarrior_BackToThink	| 0180D8
 	jsr	(Obj_TargetInDepth).w	| 0180DA
-	bmi.b	loc_0180E8	| 0180DE
+	bmi.b	PuppetWarrior_BackToThink	| 0180DE
 	clr.b	0x70(a6)	| 0180E0
-	bra.w	loc_018078	| 0180E4
-loc_0180E8:
+	bra.w	PuppetWarrior_GuardPick	| 0180E4
+| PuppetWarrior_BackToThink [C] back to PuppetWarrior_Think (ran in MAME: forced spawn, 2-player state, 2026-12-22)
+PuppetWarrior_BackToThink:
 	move.l	#PuppetWarrior_Think,(a6)	| 0180E8
 	bra.w	PuppetWarrior_FrameEnd	| 0180EE
 loc_0180F2:
@@ -25573,13 +25578,14 @@ PuppetWarrior_PushedBack:
 	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 018172
 	movea.l	(a6),a0	| 01817A
 	jmp	(a0)	| 01817C
-loc_01817E:
+| PuppetWarrior_HitChance [C] hit: remembers the attacker (+$4C), then a random check against a table by DIFFICULTY (dat_0182B4) (ran in MAME: forced spawn, 2-player state, 2026-12-22)
+PuppetWarrior_HitChance:
 	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 01817E
 	move.l	0xA8(a6),0x4C(a6)	| 018186
 	tst.w	0x24(a6)	| 01818C
 	bne.b	loc_01819A	| 018190
 	move.w	0x7A(a6),ccr	| 018192
-	beq.w	loc_0182BC	| 018196
+	beq.w	PuppetWarrior_BesideAttacker	| 018196
 loc_01819A:
 	moveq	#0x0,d0	| 01819A
 	moveq	#0x0,d1	| 01819C
@@ -25600,7 +25606,7 @@ loc_0181CC:
 	bne.b	loc_0181E2	| 0181D4
 	clr.b	0xE8(a6)	| 0181D6
 	clr.w	0xB4(a6)	| 0181DA
-	bra.w	loc_0180E8	| 0181DE
+	bra.w	PuppetWarrior_BackToThink	| 0181DE
 loc_0181E2:
 	move.w	#0x68,d0	| 0181E2
 	btst.b	#0x0,0x22(a0)	| 0181E6
@@ -25627,7 +25633,7 @@ loc_018230:
 	move.b	#0xC,0xE6(a6)	| 01823E
 	clr.b	0xE8(a6)	| 018244
 	clr.b	0x7B(a6)	| 018248
-	bra.w	loc_0180E8	| 01824C
+	bra.w	PuppetWarrior_BackToThink	| 01824C
 loc_018250:
 	move.w	#0x1B,d0	| 018250
 	jsr	(Sound_PlayPanned).w	| 018254
@@ -25658,7 +25664,8 @@ loc_0182B0:
 dat_0182B4:
 	dc.b	0xB4,0xA0,0x8C
 	.ascii	"xdP<("
-loc_0182BC:
+| PuppetWarrior_BesideAttacker [C] sub-action $15, placed $58 or $64 px beside the attacker (+$4C) (ran in MAME: forced spawn, 2-player state, 2026-12-22)
+PuppetWarrior_BesideAttacker:
 	move.w	#0x15,0x74(a6)	| 0182BC
 	movea.l	0x4C(a6),a0	| 0182C2
 	moveq	#0x58,d0	| 0182C6
@@ -25680,7 +25687,7 @@ PuppetWarrior_HitEnd:
 	bne.b	loc_0182FE	| 0182F0
 	clr.b	0x7B(a6)	| 0182F2
 	clr.b	0xE8(a6)	| 0182F6
-	bra.w	loc_0180E8	| 0182FA
+	bra.w	PuppetWarrior_BackToThink	| 0182FA
 loc_0182FE:
 	moveq	#0x58,d0	| 0182FE
 	tst.b	0x8D(a0)	| 018300
@@ -25825,7 +25832,7 @@ loc_0184F2:
 	andi.w	#0x1,d0	| 0184FA
 	addi.w	#0x12,d0	| 0184FE
 	move.w	d0,0x74(a6)	| 018502
-	bra.w	loc_017B8C	| 018506
+	bra.w	PuppetWarrior_PauseRandom	| 018506
 loc_01850A:
 	cmpi.w	#0x80,0xAE(a6)	| 01850A
 	bgt.b	loc_01853C	| 018510
@@ -25836,9 +25843,9 @@ loc_01850A:
 	beq.b	loc_0184F2	| 018522
 	move.w	#0x12,0x74(a6)	| 018524
 	cmpi.b	#0x1,d5	| 01852A
-	beq.w	loc_017B8C	| 01852E
+	beq.w	PuppetWarrior_PauseRandom	| 01852E
 	move.w	#0x13,0x74(a6)	| 018532
-	bra.w	loc_017B8C	| 018538
+	bra.w	PuppetWarrior_PauseRandom	| 018538
 loc_01853C:
 	move.l	d7,-(a7)	| 01853C
 	rts	| 01853E

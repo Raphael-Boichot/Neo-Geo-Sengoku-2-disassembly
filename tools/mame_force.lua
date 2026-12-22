@@ -1,5 +1,5 @@
 -- Force a code path and confirm it ran, from a saved state (owner method, 2026-12-19: poke, do not grind). Needs -debug -debugger none.
--- SAVE=1: play the area select route to frame SAVEAT and save state "pre". Else: load "pre",
+-- SAVE=1: play the area select route to frame SAVEAT and save state "pre" (P2=1: two players). Else: load "pre",
 -- apply debugger commands FORCE ("||"-separated), log breakpoints WATCH (hex list), slash bot, invincible.
 local scr = manager.machine.screens[":screen"]
 dofile((debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "") .. "mame_tiles.lua")   -- TILELOG
@@ -12,6 +12,7 @@ local LAST = tonumber(os.getenv("LAST") or "3000")
 local SAVE = os.getenv("SAVE")
 local SAVEAT = tonumber(os.getenv("SAVEAT") or "25150")
 local sched = {[1900]={"Coin 1"},[2560]={"1 Player Start"},[5450]={"P1 A"}}
+if os.getenv("P2") then sched[1950] = {"Coin 1"}; sched[2600] = {"2 Players Start"} end   -- P2=1: second player joins
 local UPS = tonumber(os.getenv("UPS") or "3")
 for i = 1, UPS do sched[5330 + 30 * i - 60 + 30] = {"P1 Up"} end
 local SAVEON = os.getenv("SAVEON")

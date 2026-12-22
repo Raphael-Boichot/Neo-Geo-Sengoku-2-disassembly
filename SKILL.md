@@ -172,6 +172,12 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
 - **Force a move from the AI entry, not from the move picker:** the AI entry sets fields the moves
   read later (the $0E face's `SkullFace_AIPick` sets +$90; entering at `SkullFace_ChooseMove` crashed
   moves 1, 4, 5). Variants of one enemy can also be chosen by a spawn-record byte (+$BA for the face).
+- **Two players:** `SAVE=1 P2=1 UPS=0 SAVEAT=6500 STNAME=a2` makes an area 1 state with both
+  players in (then `STNAME=a2`).
+- **A crash after a forced path:** trace it (`bpset <entry>,temp3==0,{temp3=1;trace f,0,noloop;g}`), find
+  the BIOS exception vector in the trace (illegal instruction: `$C00414`) and read the lines before
+  it; then log the object that jumps (`bpset 13A6,a0==0,{printf "BP %X",a6;...}`): a breakpoint action
+  applies to every object that runs that address, children and copies included.
 - **Forcing from the wrong place can crash the game** (the $0E face's moves 1, 4 and 5 from its
   waiting state): that is the forcing, not a game bug. Find the normal path first.
 - **Name from snapshots, not from code alone.** Look at the `bp_*.png` and `SNAPS` frames before
