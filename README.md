@@ -59,6 +59,18 @@ paths: level select, limited continues, memory card), so they share one column.
 | L5 editable tree | not started (single `src/p1.s`) | not started | not started |
 | L6 understanding | partial: hidden content (area select, VS, ending variants by form), sound command map, characters, screen flow | not started | not started |
 
+### Names by tag
+
+C: confirmed (code read with MAME evidence, or seen running). I: inferred from the code alone. ?: doubt.
+
+| ROM area | Addresses | C | I | ? | Total |
+|---|---|---|---|---|---|
+| Engine: boot, objects, sprites, sound, areas | $000000-$00AC65 | 145<!--f:tag_eng_c--> | 1<!--f:tag_eng_i--> | 1<!--f:tag_eng_q--> | 147<!--f:tag_eng_n--> |
+| Players (four forms) | $00AC66-$0119F7 | 5<!--f:tag_ply_c--> | 0<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 5<!--f:tag_ply_n--> |
+| Enemies and bosses | $0119F8-$03049F | 1,462<!--f:tag_ene_c--> | 144<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 1,606<!--f:tag_ene_n--> |
+| Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 26<!--f:tag_scr_c--> | 3<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 29<!--f:tag_scr_n--> |
+| **All** | | 1,638<!--f:tag_all_c--> | 148<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 1,787<!--f:tag_all_n--> |
+
 ## Sources and thanks
 
 - [NeoGeoDev wiki](https://wiki.neogeodev.org/): thanks to its authors. The hardware registers, BIOS calls, sprite format and RAM names used here follow its documentation.

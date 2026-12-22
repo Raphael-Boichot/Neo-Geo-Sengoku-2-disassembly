@@ -1769,7 +1769,7 @@ loc_00232E:
 	move.w	#0x5020,d3	| 002336
 	bsr.w	sub_002056	| 00233A
 	rts	| 00233E
-| Sprite_ClearAll [I] VRAM_Fill: SCB1 from $0040 cleared, then SCB2 ($8000) of 380 sprites set to $0FFF (full size); $100194 busy count around it
+| Sprite_ClearAll [C] VRAM_Fill: SCB1 from $0040 cleared, then SCB2 ($8000) of 380 sprites set to $0FFF (full size); $100194 busy count around it [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Sprite_ClearAll:
 	addq.b	#0x1,(ram_100194-A5_BASE,a5)	| 002340
 	move.w	#0x54,d2	| 002344
@@ -1812,7 +1812,7 @@ sub_0023D4:
 	moveq	#0x0,d0	| 0023D4
 loc_0023D6:
 	bra.b	loc_0023EC	| 0023D6
-| Palette_LoadArea [I] loads the palette set of the area from dat_050000 indexed by $100200
+| Palette_LoadArea [C] loads the palette set of the area from dat_050000 indexed by $100200 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Palette_LoadArea:
 	move.w	(FADE_LEVEL-A5_BASE,a5),d0	| 0023D8
 	move.w	d0,d1	| 0023DC
@@ -1932,7 +1932,7 @@ loc_0024D8:
 	move.l	a1,(ram_100B52-A5_BASE,a5)	| 0024DA
 	andi.b	#0xFE,(DISPLAY_FLAGS-A5_BASE,a5)	| 0024DE
 	rts	| 0024E4
-| Obj_ApplyGravity [I] subtracts the gravity +$6A from the vertical speed +$64 and adds the speed to the height +$24
+| Obj_ApplyGravity [C] subtracts the gravity +$6A from the vertical speed +$64 and adds the speed to the height +$24 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_ApplyGravity:
 	tst.w	0x64(a6)	| 0024E6
 loc_0024EA:
@@ -2067,7 +2067,7 @@ loc_002604:
 loc_002606:
 	move.w	0x50(a6),d1	| 002606
 	bra.b	loc_002624	| 00260A
-| Sound_PlayPanned [I] sound command d0 chosen left, centre or right from the object X (a6)+$50 minus the camera $100A98
+| Sound_PlayPanned [C] sound command d0 chosen left, centre or right from the object X (a6)+$50 minus the camera $100A98 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Sound_PlayPanned:
 	lea.l	(dat_040000).l,a1	| 00260C
 	move.w	d0,d2	| 002612
@@ -2121,7 +2121,7 @@ loc_00266E:
 	moveq	#0x0,d0	| 002688
 loc_00268A:
 	rts	| 00268A
-| Math_MulFixed [I] signed 16.16 value d0 times the word d1 (sign kept in the saved SR)
+| Math_MulFixed [C] signed 16.16 value d0 times the word d1 (sign kept in the saved SR) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Math_MulFixed:
 	tst.l	d0	| 00268C
 	move.w	sr,d3	| 00268E
@@ -2553,7 +2553,7 @@ loc_002A94:
 	dbra	d7,loc_002A94	| 002A9C
 	move.w	#0xFFFF,0x68(a1)	| 002AA0
 	rts	| 002AA6
-| Math_DirectionTo [I] direction from (d0,d1) to (d2,d3) (16.16 world positions): quadrant bits in d4, then the angle; used for aiming
+| Math_DirectionTo [C] direction from (d0,d1) to (d2,d3) (16.16 world positions): quadrant bits in d4, then the angle; used for aiming [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Math_DirectionTo:
 	move.l	#0x140,d4	| 002AA8
 	swap	d4	| 002AAE
@@ -3040,7 +3040,7 @@ loc_002EFA:
 loc_002F2C:
 	moveq	#0x0,d0	| 002F2C
 	rts	| 002F2E
-| Obj_SetShrink [I] +$10 / +$12 (horizontal / vertical sprite shrink) from the table dat_004148 indexed by +$68 / +$69
+| Obj_SetShrink [C] +$10 / +$12 (horizontal / vertical sprite shrink) from the table dat_004148 indexed by +$68 / +$69 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_SetShrink:
 	moveq	#0x0,d0	| 002F30
 	move.b	0x68(a6),d0	| 002F32
@@ -3223,7 +3223,7 @@ ObjDrawPieceTable:
 	dc.b	0x4E,0xD1,0x4E,0x75
 	dc.l	loc_0036A8
 	dc.b	0x00,0x00,0x31,0x30
-| Obj_DrawAlt [I] second draw routine, same loop as Obj_Draw with sub_003B20 / sub_0036C2 (another sprite format)
+| Obj_DrawAlt [C] second draw routine, same loop as Obj_Draw with sub_003B20 / sub_0036C2 (another sprite format) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_DrawAlt:
 	ori.b	#0x80,0x1E(a6)	| 00315C
 loc_003162:
@@ -3248,7 +3248,7 @@ loc_00318E:
 dat_003190:
 	dc.l	loc_0036A8
 	dc.l	loc_00316C
-| Sprite_BuildPiece [I] Obj_Draw: one piece of the frame at a0 into sprite VRAM (REG_VRAMRW in a3)
+| Sprite_BuildPiece [C] Obj_Draw: one piece of the frame at a0 into sprite VRAM (REG_VRAMRW in a3) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Sprite_BuildPiece:
 	clr.b	0x23(a6)	| 003198
 	move.l	a0,d0	| 00319C
@@ -4218,7 +4218,7 @@ loc_003CEA:
 	dbra	d2,loc_003C92	| 003CEA
 	movea.l	(a7)+,a0	| 003CEE
 	rts	| 003CF0
-| Shadow_Draw [I] draws the shadow object $10D66C under the object (DrawList_Run)
+| Shadow_Draw [C] draws the shadow object $10D66C under the object (DrawList_Run) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Shadow_Draw:
 	lea.l	(REG_VRAMRW).l,a3	| 003CF2
 	jsr	(sub_003D08,pc)	| 003CF8
@@ -4641,7 +4641,7 @@ loc_004556:
 loc_004566:
 	clr.l	0x60(a1)	| 004566
 	rts	| 00456A
-| BgLayer_LoadAnimPicture [I] picture number from the animation of the object in a1 (+$74 list, + frame +$79, + low byte of +$54) loaded into layer $14 at VRAM $0500 (+$20 when that byte is odd)
+| BgLayer_LoadAnimPicture [C] picture number from the animation of the object in a1 (+$74 list, + frame +$79, + low byte of +$54) loaded into layer $14 at VRAM $0500 (+$20 when that byte is odd) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 BgLayer_LoadAnimPicture:
 	moveq	#0x14,d1	| 00456C
 	jsr	(sub_00459C,pc)	| 00456E
@@ -4660,7 +4660,7 @@ loc_00458C:
 	beq.b	BgLayer_LoadPicture	| 004592
 	addi.w	#0x20,d2	| 004594
 	bra.b	BgLayer_LoadPicture	| 004598
-| BgLayer_LoadNextPicture [I] picture number from the list +$74 of layer a1 at index +$54, then BgLayer_LoadPicture (d2 = 0 or $20 by index parity)
+| BgLayer_LoadNextPicture [C] picture number from the list +$74 of layer a1 at index +$54, then BgLayer_LoadPicture (d2 = 0 or $20 by index parity) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 BgLayer_LoadNextPicture:
 	moveq	#0x14,d1	| 00459A
 sub_00459C:
@@ -4744,7 +4744,7 @@ loc_00464A:
 	swap	d3	| 004652
 	dbra	d6,loc_004612	| 004654
 	rts	| 004658
-| Camera_NoteObjectX [I] per player each frame (not in VS): how far the object is right of screen X $A8 (max in $100B32) and its room to the left edge (min in $100B34)
+| Camera_NoteObjectX [C] per player each frame (not in VS): how far the object is right of screen X $A8 (max in $100B32) and its room to the left edge (min in $100B34) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Camera_NoteObjectX:
 	cmpi.w	#0x8,(AREA-A5_BASE,a5)	| 00465A
 	bne.b	loc_004664	| 004660
@@ -4775,7 +4775,7 @@ loc_004696:
 	clr.w	(SCROLL_ROOM-A5_BASE,a5)	| 0046A2
 loc_0046A6:
 	rts	| 0046A6
-| Camera_Scroll [I] scroll step $100B36 from $100B32 / $100B34, held while SCROLL_LOCKS ($100B3C) is not 0
+| Camera_Scroll [C] scroll step $100B36 from $100B32 / $100B34, held while SCROLL_LOCKS ($100B3C) is not 0 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Camera_Scroll:
 	clr.w	(SCROLL_STEP-A5_BASE,a5)	| 0046A8
 	move.b	(ram_100B3E-A5_BASE,a5),d0	| 0046AC
@@ -5151,7 +5151,7 @@ loc_0049DC:
 	rts	| 004A24
 loc_004A26:
 	move.w	(0x0001).w,d0	| 004A26
-| Obj_PackStatus [I] +$F0 = bit 0 airborne (+$24 not 0), bit 1 = bit 6 of +$E8, bit 2 = bit 5 of +$E8, bit 3 = owner +$A8 form $FF (read by Obj_TargetFormInfo)
+| Obj_PackStatus [C] +$F0 = bit 0 airborne (+$24 not 0), bit 1 = bit 6 of +$E8, bit 2 = bit 5 of +$E8, bit 3 = owner +$A8 form $FF (read by Obj_TargetFormInfo) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_PackStatus:
 	moveq	#0x0,d0	| 004A2A
 	tst.w	0x24(a6)	| 004A2C
@@ -5209,7 +5209,7 @@ loc_004AC0:
 	beq.w	loc_004B2A	| 004AC6
 	move.w	0xAE(a6),d1	| 004ACA
 	rts	| 004ACE
-| Obj_AimNearestInList [I] aims at the nearest object of the $FFFF-ended word list at $10E1AA (second entry $004ADC: list $10E186) into +$AC / +$AE and returns it in a4, the distance in d1; empty list: aims at SHADOW_OBJ, d1 = -1
+| Obj_AimNearestInList [C] aims at the nearest object of the $FFFF-ended word list at $10E1AA (second entry $004ADC: list $10E186) into +$AC / +$AE and returns it in a4, the distance in d1; empty list: aims at SHADOW_OBJ, d1 = -1 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_AimNearestInList:
 	move.w	#0xFFFF,0xAE(a6)	| 004AD0
 	lea.l	(ram_10E1AA-A5_BASE,a5),a2	| 004AD6
@@ -5326,7 +5326,7 @@ loc_004C34:
 	lea.l	(a1),a4	| 004C3E
 loc_004C40:
 	rts	| 004C40
-| Obj_ClearTargetSlots [I] clears the target slots $102B5C / $102B60 that point to this object
+| Obj_ClearTargetSlots [C] clears the target slots $102B5C / $102B60 that point to this object [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_ClearTargetSlots:
 	cmpa.l	(ram_102B5C-A5_BASE,a5),a6	| 004C42
 	bne.b	loc_004C50	| 004C46
@@ -5338,7 +5338,7 @@ loc_004C50:
 	move.l	#0xFFFFFFFF,(ram_102B60-A5_BASE,a5)	| 004C56
 loc_004C5E:
 	rts	| 004C5E
-| Obj_InTargetSlots [I] d0 = 0 when $102B5C or $102B60 points to this object, else -1
+| Obj_InTargetSlots [C] d0 = 0 when $102B5C or $102B60 points to this object, else -1 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_InTargetSlots:
 	moveq	#-0x1,d0	| 004C60
 	cmpa.l	(ram_102B5C-A5_BASE,a5),a6	| 004C62
@@ -5351,7 +5351,7 @@ loc_004C6A:
 loc_004C72:
 	tst.w	d0	| 004C72
 	rts	| 004C74
-| Obj_TargetFormInfo [I] for the target +$90 (in a4): d2 / d3 from tbl_004CA8 / tbl_004CB8 at (form +$8E x 4 + +$BD), d4 / d5 = its status bytes +$F0 / +$F1
+| Obj_TargetFormInfo [C] for the target +$90 (in a4): d2 / d3 from tbl_004CA8 / tbl_004CB8 at (form +$8E x 4 + +$BD), d4 / d5 = its status bytes +$F0 / +$F1 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_TargetFormInfo:
 	movea.l	0x90(a6),a4	| 004C76
 	clr.w	d0	| 004C7A
@@ -5376,7 +5376,7 @@ tbl_004CA8:
 	dc.b	0x00,0x00,0x00,0x01,0x00,0x01,0x01,0x01,0x00,0x01,0x01,0x01,0x00,0x01,0x01,0x01
 tbl_004CB8:
 	dc.b	0x01,0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-| Obj_HeadToCentre [I] direction +$84 (Obj_SpeedVector angle) = $0080 (left) when Obj_ScreenColumn says right of centre (1, 2), $0000 (right) on the left (-1, -2), unchanged at the centre; ran in area 1 (MAME exec log, 2026-12-15)
+| Obj_HeadToCentre [C] direction +$84 (Obj_SpeedVector angle) = $0080 (left) when Obj_ScreenColumn says right of centre (1, 2), $0000 (right) on the left (-1, -2), unchanged at the centre; ran in area 1 (MAME exec log, 2026-12-15) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_HeadToCentre:
 	jsr	(Obj_ScreenColumn,pc)	| 004CC8
 	tst.w	d0	| 004CCC
@@ -5389,7 +5389,7 @@ loc_004CDC:
 	rts	| 004CDC
 tbl_004CDE:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x80,0x00,0x80
-| Obj_DepthScale [I] scale +$68 / +$69 from the screen Y (Y +$54 - CAMERA_Y - $3C, x loc_011A7C with Math_MulFixed, + $80); d0 = 1 in the band, -1 above it ($8080), else $FFFF
+| Obj_DepthScale [C] scale +$68 / +$69 from the screen Y (Y +$54 - CAMERA_Y - $3C, x loc_011A7C with Math_MulFixed, + $80); d0 = 1 in the band, -1 above it ($8080), else $FFFF [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_DepthScale:
 	move.w	0x54(a6),d0	| 004CE8
 	sub.w	(CAMERA_Y-A5_BASE,a5),d0	| 004CEC
@@ -5413,7 +5413,7 @@ loc_004D22:
 	move.w	#0xFFFF,0x68(a6)	| 004D22
 	moveq	#0x0,d0	| 004D28
 	rts	| 004D2A
-| Obj_NextState [I] state machine step: table +$F2 = {transition table, routines}; new state +$F6 = transition[+$F6 x 16 + event +$F9] (event cleared), its routine goes into the object's routine (a6)
+| Obj_NextState [C] state machine step: table +$F2 = {transition table, routines}; new state +$F6 = transition[+$F6 x 16 + event +$F9] (event cleared), its routine goes into the object's routine (a6) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_NextState:
 	movea.l	0xF2(a6),a0	| 004D2C
 	movea.l	(a0)+,a1	| 004D30
@@ -5460,7 +5460,7 @@ loc_004D7A:
 	ori.b	#0x1,0x22(a6)	| 004D8E
 loc_004D94:
 	rts	| 004D94
-| Obj_ScreenColumn [I] d0 = -2 to +2 from the object's screen X (off left, left, centre, right, off right)
+| Obj_ScreenColumn [C] d0 = -2 to +2 from the object's screen X (off left, left, centre, right, off right) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_ScreenColumn:
 	moveq	#-0x2,d0	| 004D96
 loc_004D98:
@@ -5487,7 +5487,7 @@ loc_004DC0:
 	neg.w	d1	| 004DC4
 loc_004DC6:
 	rts	| 004DC6
-| Obj_IsCurrentWave [I] d0 = 0 when the object's wave +$B8 is SCROLL_WAVE, else -1 (entry $004DCC compares d0 instead); 55 calls
+| Obj_IsCurrentWave [C] d0 = 0 when the object's wave +$B8 is SCROLL_WAVE, else -1 (entry $004DCC compares d0 instead); 55 calls [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_IsCurrentWave:
 	move.w	(SCROLL_WAVE-A5_BASE,a5),d0	| 004DC8
 loc_004DCC:
@@ -5498,7 +5498,7 @@ loc_004DCC:
 loc_004DD6:
 	moveq	#0x0,d0	| 004DD6
 	rts	| 004DD8
-| Obj_TargetInDepth [I] d0 = -1 when the Y distance to the target +$90, doubled, is within the sum of both depths +$E4
+| Obj_TargetInDepth [C] d0 = -1 when the Y distance to the target +$90, doubled, is within the sum of both depths +$E4 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_TargetInDepth:
 	movea.l	0x90(a6),a0	| 004DDA
 	move.w	0x54(a6),d0	| 004DDE
@@ -5549,7 +5549,7 @@ loc_004E42:
 	swap	d1	| 004E42
 	move.l	d1,0x54(a6)	| 004E44
 	rts	| 004E48
-| Obj_SnapDirectionH [I] rounds the direction +$84 to the nearer horizontal one ($00 or $80)
+| Obj_SnapDirectionH [C] rounds the direction +$84 to the nearer horizontal one ($00 or $80) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_SnapDirectionH:
 	move.w	0x84(a6),d0	| 004E4A
 	addi.b	#0x40,d0	| 004E4E
@@ -5557,14 +5557,14 @@ Obj_SnapDirectionH:
 	move.w	d0,0x84(a6)	| 004E56
 loc_004E5A:
 	rts	| 004E5A
-| Obj_TurnVertical [I] direction +$84 = $40 with its left / right bit 7 kept (a vertical heading for Obj_SpeedVector); ran in area 1 (MAME exec log, 2026-12-15)
+| Obj_TurnVertical [C] direction +$84 = $40 with its left / right bit 7 kept (a vertical heading for Obj_SpeedVector); ran in area 1 (MAME exec log, 2026-12-15) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_TurnVertical:
 	move.w	0x84(a6),d0	| 004E5C
 	andi.w	#0x80,d0	| 004E60
 	ori.w	#0x40,d0	| 004E64
 	move.w	d0,0x84(a6)	| 004E68
 	rts	| 004E6C
-| Obj_ReleaseScrollLock [I] on an enemy's removal: clears its +$F8 lock and decrements SCROLL_LOCKS
+| Obj_ReleaseScrollLock [C] on an enemy's removal: clears its +$F8 lock and decrements SCROLL_LOCKS [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_ReleaseScrollLock:
 	moveq	#0x0,d0	| 004E6E
 	move.b	0xB9(a6),d0	| 004E70
@@ -5583,7 +5583,7 @@ loc_004E78:
 	move.b	#0x1,(ram_10DF74-A5_BASE,a5)	| 004E9A
 loc_004EA0:
 	rts	| 004EA0
-| Obj_DropScrollLock [I] same as the end of Obj_ReleaseScrollLock without the removal: clears +$86; when the object held a scroll lock (+$F8), clears it and decrements SCROLL_LOCKS; at 0 the next wave starts (SCROLL_WAVE + 1, $10DF74 = 1)
+| Obj_DropScrollLock [C] same as the end of Obj_ReleaseScrollLock without the removal: clears +$86; when the object held a scroll lock (+$F8), clears it and decrements SCROLL_LOCKS; at 0 the next wave starts (SCROLL_WAVE + 1, $10DF74 = 1) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_DropScrollLock:
 	clr.w	0x86(a6)	| 004EA2
 	tst.b	0xF8(a6)	| 004EA6
@@ -5598,7 +5598,7 @@ loc_004EC2:
 	rts	| 004EC2
 loc_004EC4:
 	tst.w	(0x0001).w	| 004EC4
-| Obj_TakeScrollLock [I] an enemy with +$F8 > 0 increments SCROLL_LOCKS once (the value is negated)
+| Obj_TakeScrollLock [C] an enemy with +$F8 > 0 increments SCROLL_LOCKS once (the value is negated) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_TakeScrollLock:
 	tst.b	0xF8(a6)	| 004EC8
 	beq.b	loc_004ED8	| 004ECC
@@ -5825,7 +5825,7 @@ sub_005146:
 	move.w	#0x0,d0	| 005182
 loc_005186:
 	rts	| 005186
-| Obj_TargetDepthSide [I] faces the target, then d0 = 0 when it is out of depth range (Obj_TargetInDepth), 1 when the object's Y +$54 is greater than the target's, 2 otherwise
+| Obj_TargetDepthSide [C] faces the target, then d0 = 0 when it is out of depth range (Obj_TargetInDepth), 1 when the object's Y +$54 is greater than the target's, 2 otherwise [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_TargetDepthSide:
 	jsr	(Obj_FaceTarget,pc)	| 005188
 loc_00518C:
@@ -5849,7 +5849,7 @@ Math_Abs:
 	neg.w	d0	| 0051AA
 loc_0051AC:
 	rts	| 0051AC
-| Range_Above [I] returns d0 = 1 when d0 - d1 - d2 is positive
+| Range_Above [C] returns d0 = 1 when d0 - d1 - d2 is positive [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Range_Above:
 	sub.w	d1,d0	| 0051AE
 	sub.w	d2,d0	| 0051B0
@@ -6345,7 +6345,7 @@ loc_005774:
 	move.l	d0,(a0)+	| 00578C
 	move.l	d0,(a0)+	| 00578E
 	rts	| 005790
-| Collide_AddToListB [I] adds the object to the list at $10E082 (count $10DF78) unless +$E8 is set
+| Collide_AddToListB [C] adds the object to the list at $10E082 (count $10DF78) unless +$E8 is set [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Collide_AddToListB:
 	tst.b	0xE8(a6)	| 005792
 	bne.b	loc_0057FE	| 005796
@@ -6355,7 +6355,7 @@ Collide_AddToListB:
 	exg	d0,a0	| 0057A6
 	move.w	a6,(a0)	| 0057A8
 	rts	| 0057AA
-| Collide_AddToListA [I] adds the object to the list at $10DF7E (count $10DF76) when bit 0 of +$79 is set, unless +$E8 is set
+| Collide_AddToListA [C] adds the object to the list at $10DF7E (count $10DF76) when bit 0 of +$79 is set, unless +$E8 is set [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Collide_AddToListA:
 	tst.b	0xE8(a6)	| 0057AC
 	bne.b	loc_0057FE	| 0057B0
@@ -6368,7 +6368,7 @@ Collide_AddToListA:
 	exg	d0,a0	| 0057C8
 	move.w	a6,(a0)	| 0057CA
 	rts	| 0057CC
-| Collide_AddToListC [I] adds the object to the ring of 16 words at $10E1AA (index $10DF7C) when bit 0 of +$79 is set, unless +$E8 or +$7A is set
+| Collide_AddToListC [C] adds the object to the ring of 16 words at $10E1AA (index $10DF7C) when bit 0 of +$79 is set, unless +$E8 or +$7A is set [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Collide_AddToListC:
 	move.b	0x79(a6),d0	| 0057CE
 	move.w	d0,ccr	| 0057D2
@@ -7533,7 +7533,7 @@ dat_006662:
 	dc.b	0x00,0x01
 	dc.l	loc_030002
 	dc.b	0x00,0x04,0x00,0x03,0x00,0x05,0x00,0x04,0x00,0x06
-| Obj_FaceFromSign [I] faces by the sign of byte 3 of a4: negative clears bit 0 of +$22 (right), positive sets it (left), zero leaves it; d0 = 0
+| Obj_FaceFromSign [C] faces by the sign of byte 3 of a4: negative clears bit 0 of +$22 (right), positive sets it (left), zero leaves it; d0 = 0 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_FaceFromSign:
 	move.b	0x3(a4),d0	| 006682
 loc_006686:
@@ -9276,7 +9276,7 @@ Area1_Setup:
 	move.l	#Area_FirstStart,(FRAME_ROUTINE-A5_BASE,a5)	| 007EB2
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 007EBA
 	rts	| 007EC0
-| Area_FirstStart [I] game, area 1 only: one frame between Area_Show and Game_Frame; MAME frame log
+| Area_FirstStart [C] game, area 1 only: one frame between Area_Show and Game_Frame; MAME frame log [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Area_FirstStart:
 	move.w	#0xFFFF,(ram_100200-A5_BASE,a5)	| 007EC2
 	lea.l	(dat_011068).l,a0	| 007EC8
@@ -9286,7 +9286,7 @@ Area_FirstStart:
 	jsr	(Palette_LoadArea).w	| 007EDE
 	move.l	#Area_FirstStart2,(FRAME_ROUTINE-A5_BASE,a5)	| 007EE2
 	rts	| 007EEA
-| Area_FirstStart2 [I] game, area 1 only: second frame before Game_Frame; MAME frame log
+| Area_FirstStart2 [C] game, area 1 only: second frame before Game_Frame; MAME frame log [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Area_FirstStart2:
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 007EEC
 	move.w	#0x1840,d0	| 007EF0
@@ -10207,7 +10207,7 @@ loc_008CC8:
 	move.l	a6,0x94(a1)	| 008CEC
 	clr.b	0x14(a6)	| 008CF0
 	move.l	#AreaChange_Run,(FRAME_ROUTINE-A5_BASE,a5)	| 008CF4
-| AreaChange_Run [I] between areas (AREA 1 and up), before Area_Init; MAME frame log
+| AreaChange_Run [C] between areas (AREA 1 and up), before Area_Init; MAME frame log [ran in MAME: coverage or forced runs, checked 2026-12-22]
 AreaChange_Run:
 	tst.b	0x14(a6)	| 008CFC
 	beq.w	loc_00930C	| 008D00
@@ -11934,7 +11934,7 @@ dat_00ABF0:
 	dc.b	0xA7,0x73,0xA7,0x74,0xA7,0x75,0xA7,0x76,0xA7,0x77,0xA7,0x78,0xA7,0x79,0xA7,0x7A
 	dc.b	0xA7,0x7B,0xA7,0x7C,0xA7,0x7D,0xA7,0x7E,0xA7,0x7F,0xA7,0x80,0xA7,0x81,0xA7,0x82
 	dc.b	0xA7,0x83,0xA7,0x84,0xA7,0x85
-| Player_Hero [I] main routine of form 0, the hero (Claude Yamamoto for P1, Jack Stone for P2 (character $02; P1 routine $00AC66-$00AFC0 in MAME)
+| Player_Hero [C] main routine of form 0, the hero (Claude Yamamoto for P1, Jack Stone for P2 (character $02; P1 routine $00AC66-$00AFC0 in MAME) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Player_Hero:
 	cmpi.b	#0x1,(ram_10DF73-A5_BASE,a5)	| 00AC66
 	beq.w	loc_00BA4A	| 00AC6C
@@ -13217,7 +13217,7 @@ sub_00BD7E:
 	move.b	#0x1,0xE4(a6)	| 00BDA2
 loc_00BDA8:
 	rts	| 00BDA8
-| Player_MikeWalsh [I] main routine of form 1, Mike Walsh (character $11; docs/characters.md)
+| Player_MikeWalsh [C] main routine of form 1, Mike Walsh (character $11; docs/characters.md) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Player_MikeWalsh:
 	move.b	#0x10,0xE4(a6)	| 00BDAA
 	move.w	#0x11,0x72(a6)	| 00BDB0
@@ -14188,7 +14188,7 @@ dat_00CB76:
 	dc.b	0x00,0x0A,0x4E,0xF8,0x30,0x34,0x4E,0x75,0x2C,0xAE,0x00,0xEA,0x2D,0x7C,0x00,0x00
 	dc.b	0xCC,0xEC,0x00,0xEA,0x42,0x2E,0x00,0xE8,0x42,0x2E,0x00,0x7A,0x20,0x56,0x4E,0xD0
 	dc.b	0x00,0x40,0x80,0xC0,0x80,0xAA
-| Player_CrowTenguGod [I] main routine of form 2, Crow Tengu God (character $16)
+| Player_CrowTenguGod [C] main routine of form 2, Crow Tengu God (character $16) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Player_CrowTenguGod:
 	move.b	#0x10,0xE4(a6)	| 00CD0A
 	bsr.w	sub_00D5E2	| 00CD10
@@ -15099,7 +15099,7 @@ loc_00DA5E:
 	jsr	(Obj_KillIfOffscreen).l	| 00DA6E
 	jsr	(Collide_AddToListC).w	| 00DA74
 	jmp	(DrawList_Add).w	| 00DA78
-| Player_Kirimaru [I] main routine of form 3, Kirimaru (character $22)
+| Player_Kirimaru [C] main routine of form 3, Kirimaru (character $22) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Player_Kirimaru:
 	bsr.w	sub_00E336	| 00DA7C
 	tst.w	0x86(a6)	| 00DA80
@@ -18698,7 +18698,7 @@ dat_0119E0:
 	dc.b	0x29,0x2D,0x29,0x2E,0x29,0x2F,0x29,0x30,0x29,0x31,0x03,0x20
 dat_0119EC:
 	dc.b	0x29,0x27,0x29,0x28,0x29,0x29,0x29,0x2A,0x29,0x2B,0x29,0x2C
-| Ambience_SoundLoop [I] EnemySpawnTable entries 0 and 1: no sprite; while ram_100B3E is set, queues sound $1ABE every $37 frames ($2E with PAL_TIMING), then dies when the flag clears (code read; forced spawn seen running in MAME, 2026-12-21)
+| Ambience_SoundLoop [C] EnemySpawnTable entries 0 and 1: no sprite; while ram_100B3E is set, queues sound $1ABE every $37 frames ($2E with PAL_TIMING), then dies when the flag clears (forced spawn seen running in MAME, 2026-12-21) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Ambience_SoundLoop:
 	tst.b	(ram_100B3E-A5_BASE,a5)	| 0119F8
 	bne.b	loc_011A00	| 0119FC
@@ -19002,7 +19002,7 @@ loc_011DF0:
 	move.l	0x64(a6),d0	| 011DF0
 	add.l	d0,0x24(a6)	| 011DF4
 	bra.w	Bystander_FrameEnd	| 011DF8
-| Bystander_FrameEnd [I] frame end shared by the villagers, the rat and the crows: action, shrink, frame, screen position, draw list
+| Bystander_FrameEnd [C] frame end shared by the villagers, the rat and the crows: action, shrink, frame, screen position, draw list [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Bystander_FrameEnd:
 	jsr	(Anim_SetAction).w	| 011DFC
 loc_011E00:
@@ -19263,7 +19263,7 @@ Monk_CircleWaitAnim12:
 	bra.w	Monk_FrameAndCollide	| 012206
 loc_01220A:
 	move.l	#Monk_CircleEnd,(a6)	| 01220A
-| Monk_CircleEnd [I] Monk_Circle: leaves the circle and hands over to Monk_Think
+| Monk_CircleEnd [C] Monk_Circle: leaves the circle and hands over to Monk_Think [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_CircleEnd:
 	move.l	0x50(a6),d2	| 012210
 	move.l	0x54(a6),d3	| 012214
@@ -19305,7 +19305,7 @@ Monk_CircleEndAim:
 	addi.w	#0x23,d0	| 01228E
 	move.w	d0,0x74(a6)	| 012292
 	bra.w	Monk_FrameAndCollide	| 012296
-| Monk_Think [I] Ninka Monk decision state (23 references): off the right edge it walks in (loc_012AD2), else Monk_AttackChance chooses between attacking the nearest player and the other moves; ran in area 1 (MAME exec log, 2026-12-15)
+| Monk_Think [C] Ninka Monk decision state (23 references): off the right edge it walks in (loc_012AD2), else Monk_AttackChance chooses between attacking the nearest player and the other moves; ran in area 1 (MAME exec log, 2026-12-15) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_Think:
 	jsr	(Obj_ScreenColumn).w	| 01229A
 	cmpi.b	#0x2,d1	| 01229E
@@ -19586,7 +19586,7 @@ loc_012722:
 loc_01272E:
 	move.l	#Monk_Think,(a6)	| 01272E
 	bra.w	Monk_FrameAndCollide	| 012734
-| Monk_AttackChance [I] d0 = random 0-15 + DIFFICULTY + 2 x AREA; at 11 or less -1; else aims at the nearest object of the list (Obj_AimNearestInList): -1 out of depth, 0 when it is busy (+$94 set, or status +$F0 3 or above 6), 1 to attack; ran in area 1 (MAME exec log, 2026-12-15)
+| Monk_AttackChance [C] d0 = random 0-15 + DIFFICULTY + 2 x AREA; at 11 or less -1; else aims at the nearest object of the list (Obj_AimNearestInList): -1 out of depth, 0 when it is busy (+$94 set, or status +$F0 3 or above 6), 1 to attack; ran in area 1 (MAME exec log, 2026-12-15) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_AttackChance:
 	jsr	(Rand_Byte).w	| 012738
 	andi.w	#0xF,d0	| 01273C
@@ -19614,7 +19614,7 @@ loc_01277C:
 loc_012780:
 	moveq	#0x0,d0	| 012780
 	rts	| 012782
-| Monk_WalkInB [I] Ninka Monk entry like Monk_WalkIn with sub-action $23
+| Monk_WalkInB [C] Ninka Monk entry like Monk_WalkIn with sub-action $23 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_WalkInB:
 	jsr	(Obj_IsCurrentWave).w	| 012784
 	beq.b	loc_01278C	| 012788
@@ -19643,7 +19643,7 @@ Monk_WalkInBMove:
 	bne.w	Monk_FrameNoCollide	| 0127D2
 	move.l	0xC(a6),(a6)	| 0127D6
 	bra.w	Monk_FrameNoCollide	| 0127DA
-| Monk_WalkIn [I] Ninka Monk entry: waits for its wave, takes a scroll lock, walks in from the side (sub-action $01)
+| Monk_WalkIn [C] Ninka Monk entry: waits for its wave, takes a scroll lock, walks in from the side (sub-action $01) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_WalkIn:
 	jsr	(Obj_IsCurrentWave).w	| 0127DE
 	beq.b	loc_0127E6	| 0127E2
@@ -19697,7 +19697,7 @@ loc_01287A:
 	bsr.w	Monk_AttackChance	| 01287A
 	beq.w	loc_0122C4	| 01287E
 	bpl.w	loc_0122B8	| 012882
-| Monk_ScriptAim [I] Monk move script step: aims at player 1 and closes in until the distance +$BC
+| Monk_ScriptAim [C] Monk move script step: aims at player 1 and closes in until the distance +$BC [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_ScriptAim:
 	jsr	(Obj_AimAtP1).w	| 012886
 	move.l	a4,0x90(a6)	| 01288A
@@ -19754,7 +19754,7 @@ loc_01292C:
 	bpl.w	Monk_FrameAndCollide	| 012930
 	move.l	0xC(a6),(a6)	| 012934
 	bra.w	Monk_FrameAndCollide	| 012938
-| Monk_ScriptRetreat [I] Monk move script step: backs away from player 1 (direction + $80)
+| Monk_ScriptRetreat [C] Monk move script step: backs away from player 1 (direction + $80) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_ScriptRetreat:
 	jsr	(Obj_AimAtP1).w	| 01293C
 	move.l	a4,0x90(a6)	| 012940
@@ -19780,7 +19780,7 @@ Monk_ScriptRetreatMove:
 	add.l	d0,0x54(a6)	| 01298A
 	jsr	(Obj_ClampYToCamera).w	| 01298E
 	bra.w	Monk_FrameAndCollide	| 012992
-| Monk_ScriptAttackA [I] Monk move script end: attack loop (sub-action $01, 4-step cycle on +$B0)
+| Monk_ScriptAttackA [C] Monk move script end: attack loop (sub-action $01, 4-step cycle on +$B0) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_ScriptAttackA:
 	move.w	#0x1,0x74(a6)	| 012996
 	clr.w	0xB0(a6)	| 01299C
@@ -19818,7 +19818,7 @@ Monk_ScriptAttackAMove:
 	jsr	(Obj_ClampYToCamera).w	| 012A08
 	jsr	(Obj_FaceMoveDirection).w	| 012A0C
 	bra.w	Monk_FrameAndCollide	| 012A10
-| Monk_ScriptAttackB [I] Monk move script end: second attack loop
+| Monk_ScriptAttackB [C] Monk move script end: second attack loop [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_ScriptAttackB:
 	move.w	#0x1,0x74(a6)	| 012A14
 	clr.w	0xB0(a6)	| 012A1A
@@ -19960,7 +19960,7 @@ Monk_TeleportWaitAnim09:
 	move.b	#0x0,0xE5(a6)	| 012BEA
 	clr.b	0x40(a6)	| 012BF0
 	move.l	#Monk_KnockedDown,(a6)	| 012BF4
-| Monk_KnockedDown [I] Ninka Monk sub-actions $06 (lying) or $0A (thrown up): knocked down (viewer poses)
+| Monk_KnockedDown [C] Ninka Monk sub-actions $06 (lying) or $0A (thrown up): knocked down (viewer poses) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_KnockedDown:
 	tst.b	0x79(a6)	| 012BFA
 	bpl.w	Monk_FrameAndCollide	| 012BFE
@@ -19976,7 +19976,7 @@ Monk_KnockedDownWaitAnim08:
 	move.w	#0x8,0x74(a6)	| 012C20
 loc_012C26:
 	move.l	#Monk_SlideKick,(a6)	| 012C26
-| Monk_SlideKick [I] Ninka Monk sub-action $0C: low sliding kick (viewer pose, 2026-12-15), then $0B crouch
+| Monk_SlideKick [C] Ninka Monk sub-action $0C: low sliding kick (viewer pose, 2026-12-15), then $0B crouch [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_SlideKick:
 	tst.b	0xBD(a6)	| 012C2C
 	beq.b	Monk_SlideKickFallAnim0B	| 012C30
@@ -20011,13 +20011,13 @@ Monk_SlideKickFallAnim0BWaitAnim18:
 	move.w	#0x18,0x74(a6)	| 012C8C
 	clr.b	0x40(a6)	| 012C92
 	move.l	#Monk_FallBack,(a6)	| 012C96
-| Monk_FallBack [I] Ninka Monk sub-action $19: falls backwards (viewer pose)
+| Monk_FallBack [C] Ninka Monk sub-action $19: falls backwards (viewer pose) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_FallBack:
 	tst.b	0x79(a6)	| 012C9C
 	bpl.w	Monk_FrameAndCollide	| 012CA0
 	move.w	#0x19,0x74(a6)	| 012CA4
 	move.l	#Monk_Down,(a6)	| 012CAA
-| Monk_Down [I] Ninka Monk sub-action $1A: on the ground (viewer pose)
+| Monk_Down [C] Ninka Monk sub-action $1A: on the ground (viewer pose) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_Down:
 	move.l	0x5C(a6),d0	| 012CB0
 	add.l	d0,0x50(a6)	| 012CB4
@@ -20075,7 +20075,7 @@ loc_012D70:
 	bpl.w	Monk_FrameAndCollide	| 012D74
 	move.l	0xC(a6),(a6)	| 012D78
 	bra.w	Monk_FrameAndCollide	| 012D7C
-| Monk_AppearInSmoke [I] waits for its wave (Obj_IsCurrentWave) and for SCROLL_LOCKS at 3 or less, takes a scroll lock and appears in a puff of smoke (code $19 sub-action $0F)
+| Monk_AppearInSmoke [C] waits for its wave (Obj_IsCurrentWave) and for SCROLL_LOCKS at 3 or less, takes a scroll lock and appears in a puff of smoke (code $19 sub-action $0F) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_AppearInSmoke:
 	jsr	(Obj_IsCurrentWave).w	| 012D80
 	beq.b	loc_012D88	| 012D84
@@ -20102,7 +20102,7 @@ Monk_AppearInSmokeWaitAnim00:
 	move.b	0x21(a6),0x20(a6)	| 012DC8
 	move.l	0xC(a6),(a6)	| 012DCE
 	bra.w	Monk_FrameNoCollide	| 012DD2
-| Monk_HiddenStart [I] Ninka Monk entry: hidden (sub-action $02) until his wave and the +$BA timer
+| Monk_HiddenStart [C] Ninka Monk entry: hidden (sub-action $02) until his wave and the +$BA timer [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_HiddenStart:
 	move.w	#0x2,0x74(a6)	| 012DD6
 	jsr	(Obj_IsCurrentWave).w	| 012DDC
@@ -20132,7 +20132,7 @@ loc_012E32:
 	tst.b	0x79(a6)	| 012E32
 	bpl.w	Monk_FrameNoCollide	| 012E36
 	bra.w	Monk_Think	| 012E3A
-| Monk_CloakedStart [I] Ninka Monk entry under his cloak, waits until fewer than 4 scroll locks are held
+| Monk_CloakedStart [C] Ninka Monk entry under his cloak, waits until fewer than 4 scroll locks are held [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_CloakedStart:
 	jsr	(Obj_IsCurrentWave).w	| 012E3E
 	beq.b	loc_012E46	| 012E42
@@ -20215,7 +20215,7 @@ loc_012F4C:
 	tst.b	0x79(a6)	| 012F4C
 	bpl.w	Monk_FrameNoCollide	| 012F50
 	bra.w	Monk_Think	| 012F54
-| Monk_CloakFliesStart [I] Ninka Monk entry as the flying cloak, waits until fewer than 4 scroll locks are held
+| Monk_CloakFliesStart [C] Ninka Monk entry as the flying cloak, waits until fewer than 4 scroll locks are held [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_CloakFliesStart:
 	jsr	(Obj_IsCurrentWave).w	| 012F58
 	beq.b	loc_012F60	| 012F5C
@@ -20330,7 +20330,7 @@ Monk_FrameNoCollide:
 	jsr	(Obj_UpdateScreenPos).w	| 0130CC
 	move.w	0x54(a6),0xA(a6)	| 0130D0
 	jmp	(DrawList_Add).w	| 0130D6
-| Monk_OnHit [I] Ninka Monk hit routine (+$EA): Obj_PackStatus, reaction by the hit bits of +$E8 (bit 5, bit 7), sound $26, one of two hit actions at random; ran in area 1 (MAME exec log, 2026-12-15)
+| Monk_OnHit [C] Ninka Monk hit routine (+$EA): Obj_PackStatus, reaction by the hit bits of +$E8 (bit 5, bit 7), sound $26, one of two hit actions at random; ran in area 1 (MAME exec log, 2026-12-15) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Monk_OnHit:
 	clr.b	0x40(a6)	| 0130DA
 	jsr	(Obj_PackStatus).w	| 0130DE
@@ -20989,7 +20989,7 @@ loc_013AD0:
 	jsr	(Obj_TakeScrollLock).w	| 013AD0
 	move.l	#loc_014592,(a6)	| 013AD4
 	bra.w	loc_014592	| 013ADA
-| Fish_NextState [I] fish creatures (+$0C): Obj_NextState then jumps to the new state
+| Fish_NextState [C] fish creatures (+$0C): Obj_NextState then jumps to the new state [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Fish_NextState:
 	jsr	(Obj_NextState).w	| 013ADE
 	movea.l	(a6),a0	| 013AE2
@@ -21089,7 +21089,7 @@ loc_013D4A:
 	jsr	(Obj_UpdateScreenPos).w	| 013D5A
 	move.w	0x54(a6),0xA(a6)	| 013D5E
 	jmp	(DrawList_Add).w	| 013D64
-| Fish_OnHit [I] red fish creatures' hit routine (+$EA): side of the hit, loses a hit point (+$86), hit reaction
+| Fish_OnHit [C] red fish creatures' hit routine (+$EA): side of the hit, loses a hit point (+$86), hit reaction [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Fish_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 013D68
 	movea.l	0xA8(a6),a0	| 013D6E
@@ -21715,7 +21715,7 @@ BigFish_Spawn28:
 	move.l	(a0,d0.w),0x40(a6)	| 0146D6
 	move.l	#loc_014F4C,(a6)	| 0146DC
 	bra.w	loc_014F4C	| 0146E2
-| BigFish_NextState [I] code $09 beast (+$0C): Obj_NextState then jumps to the new state
+| BigFish_NextState [C] code $09 beast (+$0C): Obj_NextState then jumps to the new state [ran in MAME: coverage or forced runs, checked 2026-12-22]
 BigFish_NextState:
 	jsr	(Obj_NextState).w	| 0146E6
 	movea.l	(a6),a0	| 0146EA
@@ -21831,7 +21831,7 @@ loc_0148FE:
 	move.l	a0,0x3C(a6)	| 014944
 	jsr	(Obj_UpdateScreenPos).w	| 014948
 	jmp	(DrawList_Add).w	| 01494C
-| BigFish_OnHit [I] code $09 beast's hit routine (+$EA)
+| BigFish_OnHit [C] code $09 beast's hit routine (+$EA) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 BigFish_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 014950
 	movea.l	0xA8(a6),a0	| 014956
@@ -22928,7 +22928,7 @@ loc_015908:
 loc_015936:
 	move.l	d1,d0	| 015936
 	rts	| 015938
-| Obj_SwapPalettes_01593A [I] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family
+| Obj_SwapPalettes_01593A [C] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_SwapPalettes_01593A:
 	move.w	0x20(a6),d0	| 01593A
 	ror.w	#0x8,d0	| 01593E
@@ -23088,7 +23088,7 @@ loc_015C00:
 	move.l	a0,0x3C(a6)	| 015C36
 	jsr	(Obj_UpdateScreenPos).w	| 015C3A
 	jmp	(DrawList_Add).w	| 015C3E
-| SkullFace_OnHit [I] code $0E face's hit routine (+$EA)
+| SkullFace_OnHit [C] code $0E face's hit routine (+$EA) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SkullFace_OnHit:
 	move.w	0xB0(a6),0x46(a6)	| 015C42
 	move.l	0xA4(a6),0x48(a6)	| 015C48
@@ -25332,7 +25332,7 @@ PuppetWarrior_FrameNoCollide:
 loc_017D00:
 	move.w	0x54(a6),0xA(a6)	| 017D00
 	jmp	(DrawList_Add).w	| 017D06
-| PuppetWarrior_OnHit [I] hit routine (+$EA) of the code $08 and $12 warriors
+| PuppetWarrior_OnHit [C] hit routine (+$EA) of the code $08 and $12 warriors [ran in MAME: coverage or forced runs, checked 2026-12-22]
 PuppetWarrior_OnHit:
 	clr.b	0xB7(a6)	| 017D0A
 	move.b	#0xC,0xE5(a6)	| 017D0E
@@ -26989,7 +26989,7 @@ loc_01966E:
 	move.w	0x54(a6),0xA(a6)	| 019682
 	jsr	(Collide_AddToListC).w	| 019688
 	jmp	(DrawList_Add).w	| 01968C
-| Soldier_OnHit [I] hit routine (+$EA) of the code $1B soldiers (code read)
+| Soldier_OnHit [C] hit routine (+$EA) of the code $1B soldiers [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 019690
 	movea.l	0xA8(a6),a0	| 019696
@@ -27315,7 +27315,7 @@ Soldier_OnHitDispatch_6:
 	move.l	#loc_019B0A,0xEA(a6)	| 019B26
 	movea.l	(a6),a0	| 019B2E
 	jmp	(a0)	| 019B30
-| Soldier_WalkAcross [I] entry 34 first state: faces player 1 and walks at 2 px per frame until off the play range (code read)
+| Soldier_WalkAcross [C] entry 34 first state: faces player 1 and walks at 2 px per frame until off the play range [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_WalkAcross:
 	clr.b	0xB7(a6)	| 019B32
 	move.w	#0x0,0x74(a6)	| 019B36
@@ -27469,7 +27469,7 @@ Soldier_FireRifleAim_2:
 	move.b	0x8E(a4),0xF9(a6)	| 019D6C
 	move.l	0xC(a6),(a6)	| 019D72
 	bra.w	loc_0195F2	| 019D76
-| Soldier_Bullet [I] rifle shot task spawned by Soldier_FireRifle (ran in MAME 2026-12-21)
+| Soldier_Bullet [C] rifle shot task spawned by Soldier_FireRifle (ran in MAME 2026-12-21) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_Bullet:
 	move.w	#0x50,d0	| 019D7A
 	jsr	(Sound_PlayPanned).w	| 019D7E
@@ -27603,7 +27603,7 @@ loc_019F84:
 	move.b	#0x0,0xF9(a6)	| 019F8C
 	move.l	0xC(a6),(a6)	| 019F92
 	bra.w	loc_0195F2	| 019F96
-| Soldier_BulletB [I] shot task spawned by Soldier_FireRifleB (ran in MAME 2026-12-21)
+| Soldier_BulletB [C] shot task spawned by Soldier_FireRifleB (ran in MAME 2026-12-21) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_BulletB:
 	move.w	#0x50,d0	| 019F9A
 	jsr	(Sound_PlayPanned).w	| 019F9E
@@ -27742,7 +27742,7 @@ loc_01A19A:
 	move.b	#0x0,0xF9(a6)	| 01A1A2
 	move.l	0xC(a6),(a6)	| 01A1A8
 	bra.w	loc_0195F2	| 01A1AC
-| Soldier_Thrown [I] object thrown by Soldier_Throw, likely a grenade (ran in MAME 2026-12-21; kind not confirmed)
+| Soldier_Thrown [C] object thrown by Soldier_Throw, likely a grenade (ran in MAME 2026-12-21; kind not confirmed) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_Thrown:
 	move.w	#0x4F,d0	| 01A1B0
 	jsr	(Sound_PlayPanned).w	| 01A1B4
@@ -27798,7 +27798,7 @@ Soldier_JumpAtP1:
 	move.b	#0x0,0xF9(a6)	| 01A296
 	move.l	0xC(a6),(a6)	| 01A29C
 	bra.w	loc_0195F2	| 01A2A0
-| Soldier_DropIn [I] entries 35 and 36 second state: action $0B, falls with growing speed until the animation ends (code read)
+| Soldier_DropIn [C] entries 35 and 36 second state: action $0B, falls with growing speed until the animation ends [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_DropIn:
 	clr.b	0x71(a6)	| 01A2A4
 	move.w	#0xB,0x74(a6)	| 01A2A8
@@ -27919,7 +27919,7 @@ loc_01A458:
 	move.b	#0x0,0xF9(a6)	| 01A458
 	move.l	0xC(a6),(a6)	| 01A45E
 	bra.w	loc_019618	| 01A462
-| Soldier_WaitWaveRandomSide [I] entry 37 first state: waits for its wave and a delay, then enters facing a random side (Rand_Byte) (code read)
+| Soldier_WaitWaveRandomSide [C] entry 37 first state: waits for its wave and a delay, then enters facing a random side (Rand_Byte) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_WaitWaveRandomSide:
 	jsr	(Obj_IsCurrentWave).w	| 01A466
 	beq.w	loc_01A470	| 01A46A
@@ -28251,7 +28251,7 @@ Soldier_Action05Aim:
 	move.b	#0x0,0xF9(a6)	| 01A9CE
 	move.l	0xC(a6),(a6)	| 01A9D4
 	bra.w	loc_0195F2	| 01A9D8
-| Soldier_Action10 [I] move 9: sub-action $10 (reached in coverage runs, not in the forced spawns)
+| Soldier_Action10 [C] move 9: sub-action $10 (reached in coverage runs, not in the forced spawns) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_Action10:
 	move.b	#0x1,0xF1(a6)	| 01A9DC
 	move.b	#0x0,0xE5(a6)	| 01A9E2
@@ -28271,7 +28271,7 @@ loc_01AA10:
 	move.b	#0x0,0xF9(a6)	| 01AA24
 	move.l	0xC(a6),(a6)	| 01AA2A
 	bra.w	loc_0195F2	| 01AA2E
-| Soldier_Action11 [I] move 10: sub-action $11 for 60 frames, then $12 for 120 (reached in coverage runs, not in the forced spawns)
+| Soldier_Action11 [C] move 10: sub-action $11 for 60 frames, then $12 for 120 (reached in coverage runs, not in the forced spawns) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Soldier_Action11:
 	move.w	#0x11,0x74(a6)	| 01AA32
 	move.w	#0x3C,0xB0(a6)	| 01AA38
@@ -28798,7 +28798,7 @@ SpiritLantern_Rise43Move:
 	bra.w	SpiritLantern_FrameEnd	| 01B15C
 loc_01B160:
 	move.l	#SpiritLantern_NextState43,(a6)	| 01B160
-| SpiritLantern_NextState43 [I] next-state routine (+$0C) of entry 43 (code read)
+| SpiritLantern_NextState43 [C] next-state routine (+$0C) of entry 43 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SpiritLantern_NextState43:
 	move.w	#0x0,0x74(a6)	| 01B166
 	clr.w	0x84(a6)	| 01B16C
@@ -28823,7 +28823,7 @@ SpiritLantern_FlyOff43:
 	bne.w	SpiritLantern_FrameEnd	| 01B1AA
 	jsr	(Obj_DropScrollLock).w	| 01B1AE
 	jmp	(Task_Kill).w	| 01B1B2
-| SpiritLantern_OnHit [I] hit routine (+$EA) of the code $15 lanterns, entries 39-41 and 43 (code read)
+| SpiritLantern_OnHit [C] hit routine (+$EA) of the code $15 lanterns, entries 39-41 and 43 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SpiritLantern_OnHit:
 	jsr	(Obj_PackStatus).w	| 01B1B6
 	movea.l	0xA8(a6),a0	| 01B1BA
@@ -28875,7 +28875,7 @@ loc_01B24E:
 	move.l	#SpiritLantern_OnHit,0xEA(a6)	| 01B25E
 	movea.l	(a6),a0	| 01B266
 	jmp	(a0)	| 01B268
-| SpiritLantern_Flee [I] attacker with +$8E = $FF: sub-action 3, accelerates away and is removed at the screen edge (code read)
+| SpiritLantern_Flee [C] attacker with +$8E = $FF: sub-action 3, accelerates away and is removed at the screen edge [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SpiritLantern_Flee:
 	movea.l	0xA8(a6),a0	| 01B26A
 	move.l	#0x2000,0x60(a6)	| 01B26E
@@ -28940,7 +28940,7 @@ loc_01B336:
 	move.w	#0x3838,0x20(a6)	| 01B336
 	move.b	#0x8,0xE5(a6)	| 01B33C
 	move.b	#0x8,0xE6(a6)	| 01B342
-| SwordGuard_SetDefaults [I] shared setup tail of the code $0B sword guards: code, hit routine, draw routine (code read)
+| SwordGuard_SetDefaults [C] shared setup tail of the code $0B sword guards: code, hit routine, draw routine [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_SetDefaults:
 	move.w	#0xB,0x72(a6)	| 01B348
 	move.l	#SwordGuard_OnHit,0xEA(a6)	| 01B34E
@@ -28955,7 +28955,7 @@ SwordGuard_SetDefaults:
 	move.b	0xBB(a6),0xB3(a6)	| 01B378
 	move.l	#SwordGuard_WaitWave,(a6)	| 01B37E
 	move.l	#SwordGuard_NextState,0xC(a6)	| 01B384
-| SwordGuard_WaitWave [I] entries 44 and 45 first state: waits for its wave, takes a scroll lock (code read)
+| SwordGuard_WaitWave [C] entries 44 and 45 first state: waits for its wave, takes a scroll lock [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01B38C
 	beq.b	SwordGuard_WaitWaveEnter	| 01B390
@@ -29045,7 +29045,7 @@ SwordGuard_Slash:
 	bra.w	SwordGuard_FrameEnd	| 01B4AA
 loc_01B4AE:
 	move.l	#SwordGuard_NextState,(a6)	| 01B4AE
-| SwordGuard_NextState [I] next-state routine (+$0C) of entries 44 and 45 (code read)
+| SwordGuard_NextState [C] next-state routine (+$0C) of entries 44 and 45 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_NextState:
 	move.l	0x50(a6),d2	| 01B4B4
 	move.l	0x54(a6),d3	| 01B4B8
@@ -29107,7 +29107,7 @@ loc_01B556:
 	move.w	d0,0xB0(a6)	| 01B57E
 	move.l	#SwordGuard_WaitWave46,(a6)	| 01B582
 	move.l	#SwordGuard_NextState46,0xC(a6)	| 01B588
-| SwordGuard_WaitWave46 [I] entry 46 first state: waits for its wave (code read)
+| SwordGuard_WaitWave46 [C] entry 46 first state: waits for its wave [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_WaitWave46:
 	jsr	(Obj_IsCurrentWave).w	| 01B590
 	beq.b	loc_01B598	| 01B594
@@ -29158,7 +29158,7 @@ loc_01B61A:
 	tst.b	0x79(a6)	| 01B61A
 	bpl.w	SwordGuard_FrameEnd	| 01B61E
 	move.l	#SwordGuard_NextState46,(a6)	| 01B622
-| SwordGuard_NextState46 [I] next-state routine (+$0C) of entry 46 (code read)
+| SwordGuard_NextState46 [C] next-state routine (+$0C) of entry 46 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_NextState46:
 	move.w	#0x6,0x74(a6)	| 01B628
 	clr.w	0x84(a6)	| 01B62E
@@ -29202,7 +29202,7 @@ loc_01B68C:
 	move.b	0xBB(a6),0xB3(a6)	| 01B6B6
 	move.l	#SwordGuard_WaitWave47,(a6)	| 01B6BC
 	move.l	#SwordGuard_NextState47,0xC(a6)	| 01B6C2
-| SwordGuard_WaitWave47 [I] entry 47 first state: waits for its wave (code read)
+| SwordGuard_WaitWave47 [C] entry 47 first state: waits for its wave [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_WaitWave47:
 	jsr	(Obj_IsCurrentWave).w	| 01B6CA
 	beq.b	loc_01B6D2	| 01B6CE
@@ -29286,7 +29286,7 @@ SwordGuard_Slash47:
 	bpl.w	SwordGuard_FrameEnd	| 01B7DA
 	subq.w	#0x1,0x80(a6)	| 01B7DE
 	move.l	#SwordGuard_NextState47,(a6)	| 01B7E2
-| SwordGuard_NextState47 [I] next-state routine (+$0C) of entry 47 (code read)
+| SwordGuard_NextState47 [C] next-state routine (+$0C) of entry 47 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_NextState47:
 	jsr	(Rand_Byte).w	| 01B7E8
 	andi.w	#0x3F,d0	| 01B7EC
@@ -29343,7 +29343,7 @@ loc_01B87A:
 	move.w	d0,0xB0(a6)	| 01B8A2
 	move.l	#SwordGuard_WaitWave48,(a6)	| 01B8A6
 	move.l	#SwordGuard_NextState48,0xC(a6)	| 01B8AC
-| SwordGuard_WaitWave48 [I] entry 48 first state: waits for its wave (code read)
+| SwordGuard_WaitWave48 [C] entry 48 first state: waits for its wave [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_WaitWave48:
 	jsr	(Obj_IsCurrentWave).w	| 01B8B4
 	beq.b	loc_01B8BC	| 01B8B8
@@ -29387,7 +29387,7 @@ SwordGuard_Dash48Move:
 	bra.w	SwordGuard_FrameEnd	| 01B92A
 loc_01B92E:
 	move.l	#SwordGuard_NextState48,(a6)	| 01B92E
-| SwordGuard_NextState48 [I] next-state routine (+$0C) of entry 48 (code read)
+| SwordGuard_NextState48 [C] next-state routine (+$0C) of entry 48 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_NextState48:
 	move.w	#0x6,0x74(a6)	| 01B934
 	clr.w	0x84(a6)	| 01B93A
@@ -29412,7 +29412,7 @@ SwordGuard_NextState48End:
 	bne.w	SwordGuard_FrameEnd	| 01B978
 	jsr	(Obj_DropScrollLock).w	| 01B97C
 	jmp	(Task_Kill).w	| 01B980
-| SwordGuard_OnHit [I] hit routine (+$EA) of the code $0B sword guards (code read)
+| SwordGuard_OnHit [C] hit routine (+$EA) of the code $0B sword guards [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_OnHit:
 	jsr	(Obj_PackStatus).w	| 01B984
 	movea.l	0xA8(a6),a0	| 01B988
@@ -29459,7 +29459,7 @@ loc_01BA0A:
 	tst.b	0x7B(a0)	| 01BA0E
 	bmi.w	loc_01BA7E	| 01BA12
 	move.l	#SwordGuard_HitSlide,(a6)	| 01BA16
-| SwordGuard_HitSlide [I] hit: slides back with friction while flashing (code read)
+| SwordGuard_HitSlide [C] hit: slides back with friction while flashing [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_HitSlide:
 	move.l	0x5C(a6),d0	| 01BA1C
 	move.w	#0xE933,d1	| 01BA20
@@ -29497,7 +29497,7 @@ loc_01BA8C:
 	move.b	d0,0x20(a6)	| 01BA8C
 	eori.w	#0x1,0xB6(a6)	| 01BA90
 	bra.w	SwordGuard_FrameNoCollide	| 01BA96
-| SwordGuard_Defeated [I] last hit point gone: sound $1E, then collapses (+$F0 bit 1) or is knocked flying (code read)
+| SwordGuard_Defeated [C] last hit point gone: sound $1E, then collapses (+$F0 bit 1) or is knocked flying [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_Defeated:
 	move.w	#0x1E,d0	| 01BA9A
 	jsr	(Sound_PlayPanned).w	| 01BA9E
@@ -29516,7 +29516,7 @@ loc_01BAD0:
 	move.l	#0x4000,0x6A(a6)	| 01BAD8
 	move.b	#0x2,0x1E(a6)	| 01BAE0
 	move.l	#SwordGuard_KnockedFlying,(a6)	| 01BAE6
-| SwordGuard_KnockedFlying [I] defeated: sub-action $0C flying back under gravity, then $0D on landing (code read; not reached in the forced runs)
+| SwordGuard_KnockedFlying [C] defeated: sub-action $0C flying back under gravity, then $0D on landing (not reached in the forced runs) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_KnockedFlying:
 	move.l	0x5C(a6),d0	| 01BAEC
 	add.l	d0,0x50(a6)	| 01BAF0
@@ -29530,7 +29530,7 @@ loc_01BB0C:
 	bpl.w	SwordGuard_FrameNoCollide	| 01BB10
 	jsr	(Obj_ReleaseScrollLock).w	| 01BB14
 	move.l	#SwordGuard_FadeOutFlying,(a6)	| 01BB18
-| SwordGuard_FadeOutFlying [I] after SwordGuard_KnockedFlying: flickers and shrinks out, then Task_Kill (code read)
+| SwordGuard_FadeOutFlying [C] after SwordGuard_KnockedFlying: flickers and shrinks out, then Task_Kill [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_FadeOutFlying:
 	move.b	0x21(a6),0x20(a6)	| 01BB1E
 	move.l	a6,d0	| 01BB24
@@ -29581,7 +29581,7 @@ SwordGuard_FadeOutEnd:
 	bcc.w	SwordGuard_FrameNoCollide	| 01BBA6
 	jsr	(Obj_ReleaseScrollLock).w	| 01BBAA
 	jmp	(Task_Kill).w	| 01BBAE
-| SwordGuard_Recover [I] after a hit that leaves hit points: back to the next-state routine (code read)
+| SwordGuard_Recover [C] after a hit that leaves hit points: back to the next-state routine [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_Recover:
 	move.b	0x21(a6),0x20(a6)	| 01BBB2
 	clr.b	0xE8(a6)	| 01BBB8
@@ -29589,7 +29589,7 @@ SwordGuard_Recover:
 	move.l	#SwordGuard_OnHit,0xEA(a6)	| 01BBC0
 	move.l	0xC(a6),(a6)	| 01BBC8
 	bra.w	SwordGuard_FrameNoCollide	| 01BBCC
-| SwordGuard_IgnoreHit [I] hit flag without bit 7: resumes its state (code read)
+| SwordGuard_IgnoreHit [C] hit flag without bit 7: resumes its state [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 01BBD0
 	move.l	#SwordGuard_OnHit,0xEA(a6)	| 01BBD4
@@ -29597,7 +29597,7 @@ SwordGuard_IgnoreHit:
 	clr.b	0xE8(a6)	| 01BBDE
 	clr.b	0x7B(a6)	| 01BBE2
 	jmp	(a0)	| 01BBE6
-| SwordGuard_PushedBack [I] hit with +$E8 bit 5: pushed back 5 px per frame with friction, then resumes (code read)
+| SwordGuard_PushedBack [C] hit with +$E8 bit 5: pushed back 5 px per frame with friction, then resumes [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_PushedBack:
 	move.l	#SwordGuard_PushedBackMove,(a6)	| 01BBE8
 	clr.b	0x71(a6)	| 01BBEE
@@ -29627,7 +29627,7 @@ SwordGuard_PushedBackMove:
 	move.l	0x40(a6),0x5C(a6)	| 01BC50
 	movea.l	(a6),a0	| 01BC56
 	jmp	(a0)	| 01BC58
-| SwordGuard_Flee [I] attacker with +$8E = $FF: sub-action $0E, accelerates away and is removed at the screen edge (code read)
+| SwordGuard_Flee [C] attacker with +$8E = $FF: sub-action $0E, accelerates away and is removed at the screen edge [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SwordGuard_Flee:
 	movea.l	0xA8(a6),a0	| 01BC5A
 	move.l	#0x2000,0x60(a6)	| 01BC5E
@@ -31042,7 +31042,7 @@ GreyLionDog_UnusedFrameEndB:
 	move.l	a0,0x3C(a6)	| 01D278
 	jsr	(Obj_UpdateScreenPos).w	| 01D27C
 	jmp	(DrawList_Add).w	| 01D280
-| GreyLionDog_OnHit [I] hit routine (+$EA) of entries 51-53 (code read)
+| GreyLionDog_OnHit [C] hit routine (+$EA) of entries 51-53 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 GreyLionDog_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 01D284
 	movea.l	0xA8(a6),a0	| 01D28A
@@ -31427,7 +31427,7 @@ loc_01D830:
 	move.l	#loc_01D822,0xEA(a6)	| 01D838
 	movea.l	(a6),a0	| 01D840
 	jmp	(a0)	| 01D842
-| GreyLionDog_FirstState [I] first state of entries 51-53 (code read)
+| GreyLionDog_FirstState [C] first state of entries 51-53 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 GreyLionDog_FirstState:
 	jsr	(Obj_IsCurrentWave).w	| 01D844
 	beq.w	loc_01D84E	| 01D848
@@ -33130,7 +33130,7 @@ loc_01F310:
 	jsr	(Obj_UpdateScreenPos).w	| 01F320
 	move.w	0x54(a6),0xA(a6)	| 01F324
 	jmp	(DrawList_Add).w	| 01F32A
-| ArmourWarrior_OnHit [I] hit routine (+$EA) of entries 55-58 (code read)
+| ArmourWarrior_OnHit [C] hit routine (+$EA) of entries 55-58 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 ArmourWarrior_OnHit:
 	clr.b	0xB7(a6)	| 01F32E
 	move.b	#0xC,0xE5(a6)	| 01F332
@@ -33753,7 +33753,7 @@ loc_01FB8E:
 	jsr	(Obj_ClearTargetSlots).w	| 01FBB0
 	jsr	(Obj_DropScrollLock).w	| 01FBB4
 	jmp	(Task_Kill).w	| 01FBB8
-| ArmourWarrior_Start55 [I] setup tail of entry 55 (code read)
+| ArmourWarrior_Start55 [C] setup tail of entry 55 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 ArmourWarrior_Start55:
 	move.w	#0x3,0x74(a6)	| 01FBBC
 	move.l	#loc_018000,0x80(a6)	| 01FBC2
@@ -33861,7 +33861,7 @@ loc_01FD0C:
 	tst.b	0x79(a6)	| 01FD0C
 	bpl.w	ArmourWarrior_FrameEnd	| 01FD10
 	bra.w	ArmourWarrior_PickPatrol	| 01FD14
-| ArmourWarrior_PatrolWalk [I] patrol: sub-action 3, walks across 1-4 times (code read)
+| ArmourWarrior_PatrolWalk [C] patrol: sub-action 3, walks across 1-4 times [ran in MAME: coverage or forced runs, checked 2026-12-22]
 ArmourWarrior_PatrolWalk:
 	jsr	(Rand_Byte).w	| 01FD18
 	andi.w	#0x3,d0	| 01FD1C
@@ -33927,7 +33927,7 @@ loc_01FDC8:
 	move.w	d0,0x74(a6)	| 01FDE2
 loc_01FDE6:
 	bra.w	ArmourWarrior_FrameEnd	| 01FDE6
-| ArmourWarrior_PatrolDepth [I] patrol: sub-action $13, walks in depth 2-5 times (code read)
+| ArmourWarrior_PatrolDepth [C] patrol: sub-action $13, walks in depth 2-5 times [ran in MAME: coverage or forced runs, checked 2026-12-22]
 ArmourWarrior_PatrolDepth:
 	move.w	#0x13,0x74(a6)	| 01FDEA
 	jsr	(Rand_Byte).w	| 01FDF0
@@ -35698,7 +35698,7 @@ loc_0216AA:
 loc_0216BC:
 	jsr	(Obj_KillIfOffscreen).l	| 0216BC
 	bra.w	loc_01F310	| 0216C2
-| Enemy_AddSpeedByLevel [I] unless $10DF44 is set (it is 1 in the attract demos: MAME log, no change there), adds (DIFFICULTY x 2 + AREA x 18) x $400 to the speed +$80; 66 calls from enemy set-ups
+| Enemy_AddSpeedByLevel [C] unless $10DF44 is set (it is 1 in the attract demos: MAME log, no change there), adds (DIFFICULTY x 2 + AREA x 18) x $400 to the speed +$80; 66 calls from enemy set-ups [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Enemy_AddSpeedByLevel:
 	tst.b	(ram_10DF44-A5_BASE,a5)	| 0216C6
 	beq.b	loc_0216CE	| 0216CA
@@ -35791,7 +35791,7 @@ Giant_Spawn61:
 	move.l	(a0,d0.w),0x40(a6)	| 021848
 	move.l	#Giant_Start61,(a6)	| 02184E
 	bra.w	Giant_Start61	| 021854
-| Giant_NextState [I] next-state routine (+$0C) of entries 59-62 (code read)
+| Giant_NextState [C] next-state routine (+$0C) of entries 59-62 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Giant_NextState:
 	jsr	(Obj_NextState).w	| 021858
 	movea.l	(a6),a0	| 02185C
@@ -36403,7 +36403,7 @@ Giant_IgnoreHit:
 	move.l	0xEA(a6),(a6)	| 0222A0
 	move.l	#Giant_OnHit,0xEA(a6)	| 0222A4
 	bra.w	Giant_FrameEnd	| 0222AC
-| Giant_CartStart [I] first state of entry 59 (code read)
+| Giant_CartStart [C] first state of entry 59 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Giant_CartStart:
 	jsr	(Obj_IsCurrentWave).w	| 0222B0
 	beq.w	loc_0222BA	| 0222B4
@@ -36731,7 +36731,7 @@ loc_0227F8:
 	move.b	#0x0,0xF9(a6)	| 022800
 	move.l	0xC(a6),(a6)	| 022806
 	bra.w	Giant_FrameEnd	| 02280A
-| Giant_CrouchStart [I] first state of entries 60 and 62 (code read)
+| Giant_CrouchStart [C] first state of entries 60 and 62 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Giant_CrouchStart:
 	jsr	(Obj_IsCurrentWave).w	| 02280E
 	beq.w	loc_022818	| 022812
@@ -36979,7 +36979,7 @@ loc_022BE2:
 loc_022BE6:
 	bra.b	loc_022B84+4	| 022BE6
 	dc.b	0xA0,0x60
-| Giant_Start61 [I] first state of entry 61 (code read)
+| Giant_Start61 [C] first state of entry 61 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Giant_Start61:
 	jsr	(Obj_IsCurrentWave).w	| 022BEA
 	beq.w	loc_022BF4	| 022BEE
@@ -37433,7 +37433,7 @@ loc_0231E0:
 	bra.w	Giant_ChooseMove	| 0231F2
 dat_0231F6:
 	dc.b	0x08,0x09,0x0C,0x09,0x0C,0x07,0x06,0x0C,0x0C,0xFF
-| Obj_SwapPalettes_023200 [I] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family
+| Obj_SwapPalettes_023200 [C] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_SwapPalettes_023200:
 	move.w	0x20(a6),d0	| 023200
 	ror.w	#0x8,d0	| 023204
@@ -37527,7 +37527,7 @@ loc_0233AE:
 	bpl.w	Axeman_FrameNoCollide	| 0233B2
 	jsr	(Obj_ReleaseScrollLock).w	| 0233B6
 	jmp	(Task_Kill).l	| 0233BA
-| Axeman_NextState [I] next-state routine (+$0C) of entries 63-66 (code read)
+| Axeman_NextState [C] next-state routine (+$0C) of entries 63-66 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Axeman_NextState:
 	jsr	(Obj_NextState).w	| 0233C0
 	movea.l	(a6),a0	| 0233C4
@@ -38405,7 +38405,7 @@ loc_024332:
 	move.b	#0x0,0xF9(a6)	| 024332
 	move.l	0xC(a6),(a6)	| 024338
 	bra.w	Axeman_FrameEnd	| 02433C
-| Axeman_BackStep [I] sub-action 1, steps back at 2 px per frame for 16 frames (code read)
+| Axeman_BackStep [C] sub-action 1, steps back at 2 px per frame for 16 frames [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Axeman_BackStep:
 	move.w	#0x1,0x74(a6)	| 024340
 	move.l	#0xFFFE0000,0x5C(a6)	| 024346
@@ -38623,7 +38623,7 @@ Axeman_UnusedNextB:
 	move.b	#0x0,0xF9(a6)	| 024696
 	move.l	0xC(a6),(a6)	| 02469C
 	bra.w	Axeman_FrameEnd	| 0246A0
-| Axeman_Wait0A [I] sub-action $0A for 60 frames (code read)
+| Axeman_Wait0A [C] sub-action $0A for 60 frames [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Axeman_Wait0A:
 	move.w	#0xA,0x74(a6)	| 0246A4
 	move.w	#0x3C,0xB0(a6)	| 0246AA
@@ -38664,7 +38664,7 @@ loc_024726:
 	move.b	#0x0,0xF9(a6)	| 02472E
 	move.l	0xC(a6),(a6)	| 024734
 	bra.w	Axeman_FrameEnd	| 024738
-| Axeman_Start65 [I] first state of entries 65 and 66 (code read)
+| Axeman_Start65 [C] first state of entries 65 and 66 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Axeman_Start65:
 	jsr	(Obj_IsCurrentWave).w	| 02473C
 	beq.w	loc_024746	| 024740
@@ -38807,7 +38807,7 @@ Axeman_UnusedNextC:
 	move.b	#0x0,0xF9(a6)	| 02497C
 	move.l	0xC(a6),(a6)	| 024982
 	bra.w	Axeman_FrameEnd	| 024986
-| Axeman_Start63 [I] first state of entry 63 (code read)
+| Axeman_Start63 [C] first state of entry 63 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Axeman_Start63:
 	jsr	(Obj_IsCurrentWave).w	| 02498A
 	beq.w	loc_024994	| 02498E
@@ -38936,7 +38936,7 @@ sub_024B66:
 	add.w	d0,0x84(a6)	| 024B82
 	andi.w	#0xFF,0x84(a6)	| 024B86
 	rts	| 024B8C
-| Axeman_Start64 [I] first state of entry 64 (code read)
+| Axeman_Start64 [C] first state of entry 64 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Axeman_Start64:
 	jsr	(Obj_IsCurrentWave).w	| 024B8E
 	beq.w	loc_024B98	| 024B92
@@ -39013,7 +39013,7 @@ Axeman_ReactFar:
 | Axeman_ReactVeryFar [I] move by player action, $8C px or more (code read)
 Axeman_ReactVeryFar:
 	dc.b	0x02,0x02,0x02,0x02,0x04,0x04,0x04,0x02,0x02,0xFF
-| Obj_SwapPalettes_024C98 [I] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family
+| Obj_SwapPalettes_024C98 [C] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_SwapPalettes_024C98:
 	move.w	0x20(a6),d0	| 024C98
 	ror.w	#0x8,d0	| 024C9C
@@ -39064,7 +39064,7 @@ loc_024D44:
 	rts	| 024D4A
 loc_024D4C:
 	move.l	#HorseSamurai_NextState68,(a6)	| 024D4C
-| HorseSamurai_NextState68 [I] next-state routine (+$0C) of entry 68 (code read)
+| HorseSamurai_NextState68 [C] next-state routine (+$0C) of entry 68 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 HorseSamurai_NextState68:
 	move.w	0x5C(a6),d0	| 024D52
 	add.w	d0,0x50(a6)	| 024D56
@@ -39110,7 +39110,7 @@ loc_024DDE:
 	cmpi.w	#0x12,0x50(a6)	| 024DE6
 	ble.w	loc_0250FE	| 024DEC
 	move.l	#HorseSamurai_NextState69,(a6)	| 024DF0
-| HorseSamurai_NextState69 [I] next-state routine (+$0C) of entry 69 (code read)
+| HorseSamurai_NextState69 [C] next-state routine (+$0C) of entry 69 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 HorseSamurai_NextState69:
 	move.w	#0x0,0x74(a6)	| 024DF6
 	bsr.w	sub_025030	| 024DFC
@@ -39186,7 +39186,7 @@ loc_024EEC:
 	cmpi.w	#0x12,0x50(a6)	| 024EF4
 	ble.w	loc_0250FE	| 024EFA
 	move.l	#HorseSamurai_NextState70,(a6)	| 024EFE
-| HorseSamurai_NextState70 [I] next-state routine (+$0C) of entry 70 (code read)
+| HorseSamurai_NextState70 [C] next-state routine (+$0C) of entry 70 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 HorseSamurai_NextState70:
 	move.w	#0x0,0x74(a6)	| 024F04
 	bsr.w	sub_025030	| 024F0A
@@ -43179,7 +43179,7 @@ Spearman_Spawn77:
 	move.w	#0x1,0x20(a6)	| 0288EA
 	move.l	#Spearman_Start77,(a6)	| 0288F0
 	bra.w	Spearman_Start77	| 0288F6
-| Spearman_NextState [I] next-state routine (+$0C) of entries 75-77 (code read)
+| Spearman_NextState [C] next-state routine (+$0C) of entries 75-77 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Spearman_NextState:
 	jsr	(Obj_NextState).w	| 0288FA
 	movea.l	(a6),a0	| 0288FE
@@ -44086,7 +44086,7 @@ loc_029810:
 	move.b	#0x0,0xF9(a6)	| 029810
 	move.l	0xC(a6),(a6)	| 029816
 	bra.w	Spearman_FrameEnd	| 02981A
-| Spearman_Start75 [I] first state of entry 75 (code read)
+| Spearman_Start75 [C] first state of entry 75 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Spearman_Start75:
 	jsr	(Obj_IsCurrentWave).w	| 02981E
 	beq.w	loc_029828	| 029822
@@ -44478,7 +44478,7 @@ loc_029DDE:
 dat_029E50:
 	dc.l	loc_030014
 	dc.b	0x00,0x13
-| Spearman_Start76 [I] first state of entry 76 (code read)
+| Spearman_Start76 [C] first state of entry 76 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Spearman_Start76:
 	jsr	(Obj_IsCurrentWave).w	| 029E56
 	beq.w	loc_029E60	| 029E5A
@@ -44509,7 +44509,7 @@ loc_029E98:
 	move.b	#0x0,0xF9(a6)	| 029EBC
 	move.l	0xC(a6),(a6)	| 029EC2
 	bra.w	Spearman_FrameEnd	| 029EC6
-| Spearman_Start77 [I] first state of entry 77 (code read)
+| Spearman_Start77 [C] first state of entry 77 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Spearman_Start77:
 	jsr	(Obj_IsCurrentWave).w	| 029ECA
 	beq.w	loc_029ED4	| 029ECE
@@ -44726,7 +44726,7 @@ Spearman_DistanceBand:
 	moveq	#0x3,d0	| 02A17A
 loc_02A17C:
 	rts	| 02A17C
-| Obj_SwapPalettes_02A17E [I] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family
+| Obj_SwapPalettes_02A17E [C] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_SwapPalettes_02A17E:
 	move.w	0x20(a6),d0	| 02A17E
 	ror.w	#0x8,d0	| 02A182
@@ -47685,7 +47685,7 @@ Kunoichi_DistanceC:
 loc_02D046:
 	move.l	d1,d0	| 02D046
 	rts	| 02D048
-| Obj_SwapPalettes_02D04A [I] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family
+| Obj_SwapPalettes_02D04A [C] swaps the bytes of +$20 (palette of the sprite pieces, Sprite_BuildPiece) and +$21: flashes between two palettes; one copy per enemy family [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Obj_SwapPalettes_02D04A:
 	move.w	0x20(a6),d0	| 02D04A
 	ror.w	#0x8,d0	| 02D04E
@@ -50993,7 +50993,7 @@ loc_03004A:
 	move.l	a0,0x3C(a6)	| 03004E
 	jsr	(Obj_UpdateScreenPos).w	| 030052
 	jmp	(DrawList_Add).w	| 030056
-| Prop_OnHit [I] hit routine (+$EA) of the props, entries 99-102 (code read)
+| Prop_OnHit [C] hit routine (+$EA) of the props, entries 99-102 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Prop_OnHit:
 	jsr	(Obj_PackStatus).w	| 03005A
 	move.w	d0,ccr	| 03005E
@@ -51171,7 +51171,7 @@ SpikedWall_Spawn103:
 	move.l	#SpikedWall_Move,(a6)	| 0302F0
 	move.w	0x54(a6),0xA(a6)	| 0302F6
 	move.l	#loc_018000,0x5C(a6)	| 0302FC
-| SpikedWall_Move [I] spiked wall state: moves right at 1.5 px per frame while +$BC is set (code read; MAME trace)
+| SpikedWall_Move [C] spiked wall state: moves right at 1.5 px per frame while +$BC is set (MAME trace) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SpikedWall_Move:
 	tst.w	0xBC(a6)	| 030304
 	bne.w	loc_03031C	| 030308
@@ -51214,7 +51214,7 @@ loc_030388:
 	subq.b	#0x8,0x68(a6)	| 030388
 	bcc.w	loc_030024	| 03038C
 	jmp	(Task_Kill).w	| 030390
-| SpikedWall_OnHit [I] hit routine (+$EA) of the spiked wall (code read)
+| SpikedWall_OnHit [C] hit routine (+$EA) of the spiked wall [ran in MAME: coverage or forced runs, checked 2026-12-22]
 SpikedWall_OnHit:
 	move.l	0xEA(a6),(a6)	| 030394
 	clr.b	0xE8(a6)	| 030398

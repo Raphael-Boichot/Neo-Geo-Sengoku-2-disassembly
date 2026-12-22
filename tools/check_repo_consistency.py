@@ -115,6 +115,20 @@ def facts():
     F = {}
     F['rom_names'] = len(SYMS.get('symbols/rom_names.csv', {}))
     F['ram_names'] = len(SYMS.get('symbols/ram.csv', {}))
+    # names by tag (C / I / ?) per ROM area, quoted in the README table "Names by tag"
+    areas = {'eng': (0x000000, 0x00AC66), 'ply': (0x00AC66, 0x0119F8),
+             'ene': (0x0119F8, 0x0304A0), 'scr': (0x0304A0, 0x1000000), 'all': (0, 0x1000000)}
+    tags = {'C': 'c', 'I': 'i', '?': 'q'}
+    for k in areas:
+        for t in tags.values():
+            F[f'tag_{k}_{t}'] = 0
+        F[f'tag_{k}_n'] = 0
+    for r in csv.DictReader(open('symbols/rom_names.csv', newline='')):
+        a = int(r['addr'], 16)
+        for k, (lo, hi) in areas.items():
+            if lo <= a < hi and r['tag'] in tags:
+                F[f'tag_{k}_{tags[r["tag"]]}'] += 1
+                F[f'tag_{k}_n'] += 1
     F['sound_commands'] = sum(1 for _ in csv.DictReader(open('docs/sound_commands.csv', newline='')))
     covs = sorted(glob.glob('coverage/*.txt'))
     seen = set()

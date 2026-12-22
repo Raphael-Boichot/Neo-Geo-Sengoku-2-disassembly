@@ -198,6 +198,9 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   the index (`bpset <add.w d0,d0 address>,1,{d0=0xK;g}`) and keep the enemy alive; for a table chosen by the
   player's form, set d0/d1 right after `Obj_TargetFormInfo`. Stay inside the table length (read it from the
   listing), or the game jumps into garbage.
+- **Retag after each pass:** a name tagged I whose address appears in `coverage/*.txt` or in a forced run's
+  `seen.txt` has run: tag it C and say so in its note. The README table "Names by tag" (C / I / ? per ROM
+  area) is checked by the consistency checker (facts `tag_<area>_<c|i|q|n>`).
 - **Tile logs:** run each forced configuration with `TILELOG=`; a tile of
   `docs/unreached/unreached_labels.csv` seen there moves to `forced_only.csv`; rebuild both sheets
   with `tile_sheet.py X --unreached <csv>` and the README counts.
