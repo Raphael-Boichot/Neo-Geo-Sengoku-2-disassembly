@@ -131,6 +131,8 @@ def facts():
     F = {}
     F['rom_names'] = len(SYMS.get('symbols/rom_names.csv', {}))
     F['ram_names'] = len(SYMS.get('symbols/ram.csv', {}))
+    F['tiles_never'] = sum(1 for _ in csv.DictReader(open('docs/unreached/unreached_labels.csv', newline='')))
+    F['tiles_forced'] = sum(1 for _ in csv.DictReader(open('docs/unreached/forced_only.csv', newline='')))
     # names by tag (C / I / ?) per ROM area, quoted in the README table "Names by tag"
     areas = {'eng': (0x000000, 0x00AC66), 'ply': (0x00AC66, 0x0119F8),
              'ene': (0x0119F8, 0x0304A0), 'scr': (0x0304A0, 0x1000000), 'all': (0, 0x1000000)}

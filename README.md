@@ -27,18 +27,15 @@ The practical guide (install, dumps, commands, MAME harness, traps) is
 [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md).
 
 Findings so far:
-- [Undocumented contents](docs/undocumented.md): object viewer, VS mode, ending variants
+- [Undocumented contents](docs/undocumented.md): an object viewer, a VS mode, an area select, and endings that change with the players' forms
+- [Enemies and bosses](docs/enemies.md): the 110 spawn-table entries, an armoured warrior that fights differently against each player form, and complete moves that nothing reaches
+- [Characters](docs/characters.md): every character code with its frames from the game's own viewer
+- [Unreached tiles](docs/unreached/README.md): 2,029<!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 41<!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
 - [MVS and AES paths](docs/mvs_aes.md): what the AES flag changes, how the game keeps the inputs, the AES memory card save
 - [Debug switches](docs/debug_switches.md): the bits of `$100001` the code reads and what each one does
+- [Sound](docs/sound.md): the sound commands the program sends
+- [Objects](docs/objects.md): the task blocks and what each field holds
 - [Lots of Engrish](docs/engrish.md): spelling mistakes in the game's English and Spanish texts, because I like that
-- Unreached tiles in context (to be updated during disassembly): [page 1](docs/unreached/unreached_in_context_1.png), [page 2](docs/unreached/unreached_in_context_2.png), [page 3](docs/unreached/unreached_in_context_3.png), [page 4](docs/unreached/unreached_in_context_4.png), [page 5](docs/unreached/unreached_in_context_5.png) and [full list](docs/Unreached_tiles.png) in any unforced MAME run so far: 2,072 non-blank tiles of 49,152, from 80 runs (including the no-death cheat runs, the cutscenes before the second and fourth areas, and a long dragon fight) and the boss fights of 2026-12-19. Two categories:
-  - **never seen (no run, forced or not):** 2,029 tiles, [full list](docs/Unreached_tiles.png) ([labels](docs/unreached/unreached_labels.csv));
-  - **seen only in forced runs** (`tools/mame_force.lua`, breakpoints from saved states): 41 tiles, the dragon's air-hit pose 19:10, 3 tiles of its unused sub-action 19:14, 18 tiles of the kunoichi's unused sub-actions (codes $10 / $23) 8 tiles of the small fish of spawn entry 26 (13:0B) and 3 tiles of the axeman's move 3 (no viewer owner) ([sheet](docs/Unreached_tiles_forced_only.png), [list](docs/unreached/forced_only.csv)).
-  The 38 tiles of the dragon's leap (19:05) were reached by an unforced bot fight (2026-12-19). The in-context pages are from 2026-12-14 and still frame those 52 tiles (2 more, $05BB8 and $05BC0, palette $79, were drawn in an unforced run of the area 4 boss fight, 2026-12-20). The never-seen tiles, sorted with the object viewer (forced, I):
-  - 326 belong to character actions never played, and 63 to background pictures never shown ([in context](docs/unreached/));
-  - 1,640 are drawn by no viewer step ([sheet with row numbers](docs/unreached/unreached_no_owner_rows.png), sheet from before 2026-12-22);
-  - unused animations: action-table entries of the bosses, the kunoichi and the hannya masks that no routine selects and no MAME run logged, each forced in MAME and captured ([unused_subactions.csv](docs/unreached/unused_subactions.csv), [sheets](docs/unreached/unused/), 2026-12-20);
-  - [who can show them](docs/unreached/callers.md), and the owner's verdicts in [owner_verdicts.csv](docs/unreached/owner_verdicts.csv).
 
 ## P ROM byte map
 ![P ROM byte map: code, data, palettes, tile maps, text and never-run code](docs/rom_map.png)
