@@ -30428,12 +30428,12 @@ GreyLionDog_NextState:
 	dc.b	0xD0,0xA8
 tbl_01D11C:
 	dc.l	GreyLionDog_FirstState
-	dc.l	loc_01D8D0
-	dc.l	loc_01DC54
-	dc.l	loc_01DA4C
-	dc.l	loc_01D928
-	dc.l	loc_01D9EE
-	dc.l	loc_01DB82
+	dc.l	GreyLionDog_Watch
+	dc.l	GreyLionDog_Approach
+	dc.l	GreyLionDog_Crouch
+	dc.l	GreyLionDog_Pounce
+	dc.l	GreyLionDog_PounceB
+	dc.l	GreyLionDog_LeapToCentre
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x04,0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
@@ -30443,10 +30443,10 @@ tbl_01D11C:
 	dc.b	0xD1,0x38
 tbl_01D18C:
 	dc.l	GreyLionDog_FirstState
-	dc.l	loc_01D8D0
-	dc.l	loc_01DA4C
-	dc.l	loc_01DC54
-	dc.l	loc_01DCD8
+	dc.l	GreyLionDog_Watch
+	dc.l	GreyLionDog_Crouch
+	dc.l	GreyLionDog_Approach
+	dc.l	GreyLionDog_RunOff
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x03,0x04,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
@@ -30457,11 +30457,12 @@ tbl_01D18C:
 	dc.b	0xD1,0xA0
 tbl_01D1F4:
 	dc.l	GreyLionDog_FirstState
-	dc.l	loc_01D8D0
-	dc.l	loc_01DA4C
-	dc.l	loc_01DA86
-	dc.l	loc_01DC54
-loc_01D208:
+	dc.l	GreyLionDog_Watch
+	dc.l	GreyLionDog_Crouch
+	dc.l	GreyLionDog_Breath
+	dc.l	GreyLionDog_Approach
+| GreyLionDog_FrameEnd [C] lion dog frame end: action, shrink, frame, screen position, both collision lists, draw (ran in MAME forced spawns 2026-12-22)
+GreyLionDog_FrameEnd:
 	jsr	(Anim_SetAction).w	| 01D208
 	jsr	(Obj_SetShrink).w	| 01D20C
 	jsr	(Anim_FrameOfAction).w	| 01D210
@@ -30593,7 +30594,7 @@ loc_01D3FA:
 	move.l	#loc_01D40C,(a6)	| 01D406
 loc_01D40C:
 	tst.b	0x79(a6)	| 01D40C
-	bpl.w	loc_01D208	| 01D410
+	bpl.w	GreyLionDog_FrameEnd	| 01D410
 	move.w	#0x4,0x74(a6)	| 01D414
 	clr.b	0xB7(a6)	| 01D41A
 	move.l	#loc_01D424,(a6)	| 01D41E
@@ -30603,7 +30604,7 @@ loc_01D424:
 	move.l	0x64(a6),d0	| 01D42C
 	subi.l	#loc_008000,0x64(a6)	| 01D430
 	add.l	d0,0x24(a6)	| 01D438
-	bne.w	loc_01D208	| 01D43C
+	bne.w	GreyLionDog_FrameEnd	| 01D43C
 	jsr	(sub_00251E).w	| 01D440
 	move.w	#0x2,0x74(a6)	| 01D444
 	bra.w	loc_01D44E	| 01D44A
@@ -30735,7 +30736,7 @@ loc_01D642:
 	move.l	#loc_01D654,(a6)	| 01D64E
 loc_01D654:
 	tst.b	0x79(a6)	| 01D654
-	bpl.w	loc_01D208	| 01D658
+	bpl.w	GreyLionDog_FrameEnd	| 01D658
 	move.w	#0x4,0x74(a6)	| 01D65C
 	clr.b	0xB7(a6)	| 01D662
 	move.l	#loc_01D66C,(a6)	| 01D666
@@ -30745,7 +30746,7 @@ loc_01D66C:
 	move.l	0x64(a6),d0	| 01D674
 	subi.l	#loc_008000,0x64(a6)	| 01D678
 	add.l	d0,0x24(a6)	| 01D680
-	bne.w	loc_01D208	| 01D684
+	bne.w	GreyLionDog_FrameEnd	| 01D684
 	jsr	(sub_00251E).w	| 01D688
 	move.w	#0x2,0x74(a6)	| 01D68C
 	bra.w	loc_01D696	| 01D692
@@ -30845,12 +30846,12 @@ loc_01D7F4:
 	move.l	#GreyLionDog_OnHit,0xEA(a6)	| 01D7F8
 	move.b	#0xF,0xF9(a6)	| 01D800
 	move.l	0xC(a6),(a6)	| 01D806
-	bra.w	loc_01D208	| 01D80A
+	bra.w	GreyLionDog_FrameEnd	| 01D80A
 loc_01D80E:
 	clr.b	0xE8(a6)	| 01D80E
 	move.l	0xEA(a6),(a6)	| 01D812
 	move.l	#GreyLionDog_OnHit,0xEA(a6)	| 01D816
-	bra.w	loc_01D208	| 01D81E
+	bra.w	GreyLionDog_FrameEnd	| 01D81E
 loc_01D822:
 	btst.b	#0x5,0xE8(a6)	| 01D822
 	beq.w	loc_01D830	| 01D828
@@ -30893,12 +30894,13 @@ loc_01D876:
 	add.l	d1,0x54(a6)	| 01D8B2
 	jsr	(Obj_DepthScale).w	| 01D8B6
 	jsr	(Obj_ClampYToCamera).w	| 01D8BA
-	bra.w	loc_01D208	| 01D8BE
+	bra.w	GreyLionDog_FrameEnd	| 01D8BE
 loc_01D8C2:
 	move.b	#0x0,0xF9(a6)	| 01D8C2
 	move.l	0xC(a6),(a6)	| 01D8C8
-	bra.w	loc_01D208	| 01D8CC
-loc_01D8D0:
+	bra.w	GreyLionDog_FrameEnd	| 01D8CC
+| GreyLionDog_Watch [C] sub-action 0: faces player 1 and picks its next move from the distance ($3C, $64) (ran in MAME forced spawns 2026-12-22)
+GreyLionDog_Watch:
 	move.w	#0x0,0x74(a6)	| 01D8D0
 	andi.b	#0x7F,0x79(a6)	| 01D8D6
 	jsr	(Obj_AimAtP1).w	| 01D8DC
@@ -30907,7 +30909,7 @@ loc_01D8D0:
 	move.l	#loc_01D8EE,(a6)	| 01D8E8
 loc_01D8EE:
 	tst.b	0x79(a6)	| 01D8EE
-	bpl.w	loc_01D208	| 01D8F2
+	bpl.w	GreyLionDog_FrameEnd	| 01D8F2
 	jsr	(Obj_AimAtP1).w	| 01D8F6
 	move.b	#0x0,0xF9(a6)	| 01D8FA
 	cmpi.w	#0x3C,0xAE(a6)	| 01D900
@@ -30918,8 +30920,9 @@ loc_01D8EE:
 	move.b	#0x2,0xF9(a6)	| 01D91A
 loc_01D920:
 	move.l	0xC(a6),(a6)	| 01D920
-	bra.w	loc_01D208	| 01D924
-loc_01D928:
+	bra.w	GreyLionDog_FrameEnd	| 01D924
+| GreyLionDog_Pounce [C] sub-action 3 then 4: leaps at player 1 at 2 px per frame (MAME snapshot 2026-12-22: the dog in mid-leap)
+GreyLionDog_Pounce:
 	move.w	#0x2,0xB0(a6)	| 01D928
 loc_01D92E:
 	move.w	#0x3,0x74(a6)	| 01D92E
@@ -30928,7 +30931,7 @@ loc_01D92E:
 	move.l	#loc_01D944,(a6)	| 01D93E
 loc_01D944:
 	tst.b	0x79(a6)	| 01D944
-	bpl.w	loc_01D208	| 01D948
+	bpl.w	GreyLionDog_FrameEnd	| 01D948
 	move.w	#0x4,0x74(a6)	| 01D94C
 	move.l	#0x80000,0x64(a6)	| 01D952
 	jsr	(Obj_AimAtP1).w	| 01D95A
@@ -30951,7 +30954,7 @@ loc_01D98A:
 	move.l	0x64(a6),d0	| 01D9A2
 	subi.l	#loc_008000,0x64(a6)	| 01D9A6
 	add.l	d0,0x24(a6)	| 01D9AE
-	bne.w	loc_01D208	| 01D9B2
+	bne.w	GreyLionDog_FrameEnd	| 01D9B2
 	jsr	(sub_00251E).w	| 01D9B6
 	move.w	#0x2,0x74(a6)	| 01D9BA
 	jsr	(Obj_AimAtP1).w	| 01D9C0
@@ -30960,19 +30963,20 @@ loc_01D98A:
 	subq.w	#0x1,0xB0(a6)	| 01D9CE
 	bmi.w	loc_01D9E0	| 01D9D2
 	move.l	#loc_01D92E,(a6)	| 01D9D6
-	bra.w	loc_01D208	| 01D9DC
+	bra.w	GreyLionDog_FrameEnd	| 01D9DC
 loc_01D9E0:
 	move.b	#0x0,0xF9(a6)	| 01D9E0
 	move.l	0xC(a6),(a6)	| 01D9E6
-	bra.w	loc_01D208	| 01D9EA
-loc_01D9EE:
+	bra.w	GreyLionDog_FrameEnd	| 01D9EA
+| GreyLionDog_PounceB [C] sub-action 3 then 4: second leap variant (MAME snapshot 2026-12-22: the dog in mid-leap)
+GreyLionDog_PounceB:
 	move.w	#0x3,0x74(a6)	| 01D9EE
 	andi.b	#0x7F,0x79(a6)	| 01D9F4
 	jsr	(Obj_DepthScale).w	| 01D9FA
 	move.l	#loc_01DA04,(a6)	| 01D9FE
 loc_01DA04:
 	tst.b	0x79(a6)	| 01DA04
-	bpl.w	loc_01D208	| 01DA08
+	bpl.w	GreyLionDog_FrameEnd	| 01DA08
 	move.w	#0x4,0x74(a6)	| 01DA0C
 	move.l	#0x80000,0x64(a6)	| 01DA12
 	move.l	#loc_01DA20,(a6)	| 01DA1A
@@ -30980,13 +30984,14 @@ loc_01DA20:
 	move.l	0x64(a6),d0	| 01DA20
 	subi.l	#loc_008000,0x64(a6)	| 01DA24
 	add.l	d0,0x24(a6)	| 01DA2C
-	bne.w	loc_01D208	| 01DA30
+	bne.w	GreyLionDog_FrameEnd	| 01DA30
 	jsr	(sub_00251E).w	| 01DA34
 	move.w	#0x2,0x74(a6)	| 01DA38
 	move.b	#0x0,0xF9(a6)	| 01DA3E
 	move.l	0xC(a6),(a6)	| 01DA44
-	bra.w	loc_01D208	| 01DA48
-loc_01DA4C:
+	bra.w	GreyLionDog_FrameEnd	| 01DA48
+| GreyLionDog_Crouch [C] sub-action 6 until its animation ends, then the next move by distance (ran in MAME forced spawns 2026-12-22)
+GreyLionDog_Crouch:
 	move.w	#0x6,0x74(a6)	| 01DA4C
 	andi.b	#0x7F,0x79(a6)	| 01DA52
 	move.b	#0x2,0xF1(a6)	| 01DA58
@@ -30996,12 +31001,13 @@ loc_01DA4C:
 	move.l	#loc_01DA70,(a6)	| 01DA6A
 loc_01DA70:
 	tst.b	0x79(a6)	| 01DA70
-	bpl.w	loc_01D208	| 01DA74
-	jsr	(sub_01DE08,pc)	| 01DA78
+	bpl.w	GreyLionDog_FrameEnd	| 01DA74
+	jsr	(GreyLionDog_PickByDistance,pc)	| 01DA78
 	nop	| 01DA7C
 	move.l	0xC(a6),(a6)	| 01DA7E
-	bra.w	loc_01D208	| 01DA82
-loc_01DA86:
+	bra.w	GreyLionDog_FrameEnd	| 01DA82
+| GreyLionDog_Breath [C] sub-action 7: spawns GreyLionDog_Fireball (MAME snapshot 2026-12-22: blue fireballs from its mouth)
+GreyLionDog_Breath:
 	move.w	#0x7,0x74(a6)	| 01DA86
 	move.w	#0x78,0xB0(a6)	| 01DA8C
 	move.l	#loc_01DA98,(a6)	| 01DA92
@@ -31013,9 +31019,9 @@ loc_01DA98:
 	tst.w	d0	| 01DAA8
 	beq.w	loc_01DAB6	| 01DAAA
 	subq.w	#0x1,0xB0(a6)	| 01DAAE
-	bpl.w	loc_01D208	| 01DAB2
+	bpl.w	GreyLionDog_FrameEnd	| 01DAB2
 loc_01DAB6:
-	lea.l	(loc_01DAFC,pc),a0	| 01DAB6
+	lea.l	(GreyLionDog_Fireball,pc),a0	| 01DAB6
 	nop	| 01DABA
 	move.w	#0x3000,d0	| 01DABC
 	jsr	(Task_Spawn).l	| 01DAC0
@@ -31029,8 +31035,9 @@ loc_01DAB6:
 	move.w	#0x8,0x74(a6)	| 01DAE8
 	move.b	#0x0,0xF9(a6)	| 01DAEE
 	move.l	0xC(a6),(a6)	| 01DAF4
-	bra.w	loc_01D208	| 01DAF8
-loc_01DAFC:
+	bra.w	GreyLionDog_FrameEnd	| 01DAF8
+| GreyLionDog_Fireball [C] blue fireball task spawned by GreyLionDog_Breath (MAME snapshot 2026-12-22)
+GreyLionDog_Fireball:
 	move.w	#0x57,d0	| 01DAFC
 	jsr	(Sound_PlayPanned).w	| 01DB00
 	move.l	#loc_01D822,0xEA(a6)	| 01DB04
@@ -31058,9 +31065,10 @@ loc_01DB58:
 	move.w	#0x1C0,d2	| 01DB6C
 	jsr	(Range_Above).l	| 01DB70
 	tst.w	d0	| 01DB76
-	beq.w	loc_01D208	| 01DB78
+	beq.w	GreyLionDog_FrameEnd	| 01DB78
 	jmp	(Task_Kill).l	| 01DB7C
-loc_01DB82:
+| GreyLionDog_LeapToCentre [C] sub-action 3 then 4: leaps toward the screen centre at 3 px per frame (ran in MAME forced spawns 2026-12-22)
+GreyLionDog_LeapToCentre:
 	move.w	#0x2,0xB0(a6)	| 01DB82
 loc_01DB88:
 	move.w	#0x3,0x74(a6)	| 01DB88
@@ -31069,7 +31077,7 @@ loc_01DB88:
 	move.l	#loc_01DB9E,(a6)	| 01DB98
 loc_01DB9E:
 	tst.b	0x79(a6)	| 01DB9E
-	bpl.w	loc_01D208	| 01DBA2
+	bpl.w	GreyLionDog_FrameEnd	| 01DBA2
 	move.w	#0x4,0x74(a6)	| 01DBA6
 	move.l	#0x80000,0x64(a6)	| 01DBAC
 	jsr	(Obj_AimAtP1).w	| 01DBB4
@@ -31094,7 +31102,7 @@ loc_01DBF0:
 	move.l	0x64(a6),d0	| 01DC08
 	subi.l	#loc_008000,0x64(a6)	| 01DC0C
 	add.l	d0,0x24(a6)	| 01DC14
-	bne.w	loc_01D208	| 01DC18
+	bne.w	GreyLionDog_FrameEnd	| 01DC18
 	jsr	(sub_00251E).w	| 01DC1C
 	move.w	#0x2,0x74(a6)	| 01DC20
 	jsr	(Obj_AimAtP1).w	| 01DC26
@@ -31103,12 +31111,13 @@ loc_01DBF0:
 	subq.w	#0x1,0xB0(a6)	| 01DC34
 	bmi.w	loc_01DC46	| 01DC38
 	move.l	#loc_01DB88,(a6)	| 01DC3C
-	bra.w	loc_01D208	| 01DC42
+	bra.w	GreyLionDog_FrameEnd	| 01DC42
 loc_01DC46:
 	move.b	#0x0,0xF9(a6)	| 01DC46
 	move.l	0xC(a6),(a6)	| 01DC4C
-	bra.w	loc_01D208	| 01DC50
-loc_01DC54:
+	bra.w	GreyLionDog_FrameEnd	| 01DC50
+| GreyLionDog_Approach [C] sub-action 1: walks toward player 1 for up to 180 frames, stops within $3C px (ran in MAME forced spawns 2026-12-22)
+GreyLionDog_Approach:
 	move.w	#0x1,0x74(a6)	| 01DC54
 	jsr	(Obj_DepthScale).w	| 01DC5A
 	move.w	#0xB4,0xB0(a6)	| 01DC5E
@@ -31135,12 +31144,13 @@ loc_01DC98:
 	add.l	d1,0x54(a6)	| 01DCBA
 	jsr	(Obj_DepthScale).w	| 01DCBE
 	jsr	(Obj_ClampYToCamera).w	| 01DCC2
-	bra.w	loc_01D208	| 01DCC6
+	bra.w	GreyLionDog_FrameEnd	| 01DCC6
 loc_01DCCA:
 	move.b	#0x0,0xF9(a6)	| 01DCCA
 	move.l	0xC(a6),(a6)	| 01DCD0
-	bra.w	loc_01D208	| 01DCD4
-loc_01DCD8:
+	bra.w	GreyLionDog_FrameEnd	| 01DCD4
+| GreyLionDog_RunOff [C] entry 52: sub-action 1, runs off at 3 px per frame and is removed off screen (ran in MAME forced spawns 2026-12-22)
+GreyLionDog_RunOff:
 	move.w	#0x1,0x74(a6)	| 01DCD8
 	move.b	#0x1,0xF1(a6)	| 01DCDE
 	move.l	#0x30000,0x80(a6)	| 01DCE4
@@ -31154,7 +31164,7 @@ loc_01DD08:
 	jsr	(Obj_ClampYToCamera).w	| 01DD08
 	tst.w	d0	| 01DD0C
 	beq.w	loc_01DD38	| 01DD0E
-	jsr	(sub_01DD62,pc)	| 01DD12
+	jsr	(GreyLionDog_Move,pc)	| 01DD12
 	nop	| 01DD16
 	clr.l	0x60(a6)	| 01DD18
 	move.l	#0x38000,0x5C(a6)	| 01DD1C
@@ -31164,24 +31174,27 @@ loc_01DD08:
 loc_01DD32:
 	move.l	#loc_01DD38,(a6)	| 01DD32
 loc_01DD38:
-	jsr	(sub_01DD62,pc)	| 01DD38
+	jsr	(GreyLionDog_Move,pc)	| 01DD38
 	nop	| 01DD3C
 	jsr	(Obj_UpdateScreenPos).w	| 01DD3E
 	move.w	0x14(a6),d0	| 01DD42
 	move.w	#0xFFB0,d1	| 01DD46
 	move.w	#0x1E0,d2	| 01DD4A
-	jsr	(sub_01DE24,pc)	| 01DD4E
+	jsr	(GreyLionDog_OutOfRange,pc)	| 01DD4E
 	nop	| 01DD52
 	tst.w	d0	| 01DD54
-	beq.w	loc_01D208	| 01DD56
+	beq.w	GreyLionDog_FrameEnd	| 01DD56
 	jsr	(Obj_DropScrollLock).w	| 01DD5A
 	jmp	(Task_Kill).w	| 01DD5E
-sub_01DD62:
+| GreyLionDog_Move [C] adds the speed (+$5C, +$60) to the position (ran in MAME forced spawns 2026-12-22)
+GreyLionDog_Move:
 	move.l	0x5C(a6),d0	| 01DD62
 	move.l	0x60(a6),d1	| 01DD66
 	add.l	d0,0x50(a6)	| 01DD6A
 	add.l	d1,0x54(a6)	| 01DD6E
 	rts	| 01DD72
+| GreyLionDog_UnusedPace [I] Dead code: sub-action 1 for 120 frames, runs at 2.5 px per frame until within $90 px of player 1; nothing reaches it (ROM searched)
+GreyLionDog_UnusedPace:
 	move.w	#0x1,0x74(a6)	| 01DD74
 	move.w	#0x78,0xB0(a6)	| 01DD7A
 	jsr	(Obj_AimAtP1).w	| 01DD80
@@ -31199,7 +31212,7 @@ loc_01DDAE:
 	move.w	0x14(a6),d0	| 01DDAE
 	moveq	#0x30,d1	| 01DDB2
 	move.w	#0xE0,d2	| 01DDB4
-	jsr	(sub_01DE24,pc)	| 01DDB8
+	jsr	(GreyLionDog_OutOfRange,pc)	| 01DDB8
 	nop	| 01DDBC
 	tst.w	d0	| 01DDBE
 	bne.w	loc_01DDEE	| 01DDC0
@@ -31212,15 +31225,16 @@ loc_01DDAE:
 	move.l	0x5C(a6),d0	| 01DDDE
 	add.l	d0,0x50(a6)	| 01DDE2
 	subq.w	#0x1,0xB0(a6)	| 01DDE6
-	bpl.w	loc_01D208	| 01DDEA
+	bpl.w	GreyLionDog_FrameEnd	| 01DDEA
 loc_01DDEE:
 	jsr	(Obj_AimAtP1).w	| 01DDEE
 	move.l	a4,0x90(a6)	| 01DDF2
 	jsr	(Obj_FaceTarget).w	| 01DDF6
 	move.b	#0x0,0xF9(a6)	| 01DDFA
 	move.l	0xC(a6),(a6)	| 01DE00
-	bra.w	loc_01D208	| 01DE04
-sub_01DE08:
+	bra.w	GreyLionDog_FrameEnd	| 01DE04
+| GreyLionDog_PickByDistance [C] sets +$F9 to 0 within $28 px of player 1, else 1 (ran in MAME forced spawns 2026-12-22)
+GreyLionDog_PickByDistance:
 	jsr	(Obj_AimAtP1).w	| 01DE08
 	move.b	#0x0,0xF9(a6)	| 01DE0C
 	cmpi.w	#0x28,0xAE(a6)	| 01DE12
@@ -31228,7 +31242,8 @@ sub_01DE08:
 	move.b	#0x1,0xF9(a6)	| 01DE1C
 loc_01DE22:
 	rts	| 01DE22
-sub_01DE24:
+| GreyLionDog_OutOfRange [C] returns 1 when d0 - d1 - d2 is above 0 (ran in MAME forced spawns 2026-12-22)
+GreyLionDog_OutOfRange:
 	sub.w	d1,d0	| 01DE24
 	sub.w	d2,d0	| 01DE26
 	bhi.w	loc_01DE30	| 01DE28
