@@ -20689,8 +20689,8 @@ loc_013712:
 Fish_Delay19:
 	subq.w	#0x1,0xB0(a6)	| 01372C
 	bpl.w	loc_013D22	| 013730
-	move.l	#loc_014492,(a6)	| 013734
-	bra.w	loc_014492	| 01373A
+	move.l	#Fish_WalkIn,(a6)	| 013734
+	bra.w	Fish_WalkIn	| 01373A
 | Fish_Spawn20 [C] EnemySpawnTable entry 20: red fish creature, move script Fish_Script20 (forced spawn in area 1, MAME, 2026-12-21)
 Fish_Spawn20:
 	move.w	#0x13,0x72(a6)	| 01373E
@@ -20720,8 +20720,8 @@ loc_013798:
 Fish_Delay20:
 	subq.w	#0x1,0xB0(a6)	| 0137B2
 	bpl.w	loc_013D22	| 0137B6
-	move.l	#loc_01442C,(a6)	| 0137BA
-	bra.w	loc_01442C	| 0137C0
+	move.l	#Fish_RunIn,(a6)	| 0137BA
+	bra.w	Fish_RunIn	| 0137C0
 | Fish_Spawn21 [C] EnemySpawnTable entry 21: red fish creature starting with sub-action $04, move script Fish_Script21 (forced spawn in area 1, MAME, 2026-12-21)
 Fish_Spawn21:
 	move.w	#0x13,0x72(a6)	| 0137C4
@@ -20753,8 +20753,8 @@ loc_013828:
 Fish_Delay21:
 	subq.w	#0x1,0xB0(a6)	| 013842
 	bpl.w	loc_013D22	| 013846
-	move.l	#loc_014314,(a6)	| 01384A
-	bra.w	loc_014314	| 013850
+	move.l	#Fish_Emerge,(a6)	| 01384A
+	bra.w	Fish_Emerge	| 013850
 | Fish_Spawn22 [C] EnemySpawnTable entries 22 and 25: red fish creature starting with sub-action $04, move script Fish_Script22 (forced spawn in area 1, MAME, 2026-12-21)
 Fish_Spawn22:
 	move.w	#0x13,0x72(a6)	| 013854
@@ -20786,8 +20786,8 @@ loc_0138B8:
 Fish_Delay22:
 	subq.w	#0x1,0xB0(a6)	| 0138D2
 	bpl.w	loc_013D22	| 0138D6
-	move.l	#loc_014314,(a6)	| 0138DA
-	bra.w	loc_014314	| 0138E0
+	move.l	#Fish_Emerge,(a6)	| 0138DA
+	bra.w	Fish_Emerge	| 0138E0
 | Fish_Spawn23 [C] EnemySpawnTable entry 23: red fish creature, move script Fish_Script23 (forced spawn in area 1, MAME, 2026-12-21)
 Fish_Spawn23:
 	move.w	#0x13,0x72(a6)	| 0138E4
@@ -20817,8 +20817,8 @@ loc_01393E:
 Fish_Delay23:
 	subq.w	#0x1,0xB0(a6)	| 013958
 	bpl.w	loc_013D22	| 01395C
-	move.l	#loc_01442C,(a6)	| 013960
-	bra.w	loc_01442C	| 013966
+	move.l	#Fish_RunIn,(a6)	| 013960
+	bra.w	Fish_RunIn	| 013966
 | Fish_Spawn24 [C] EnemySpawnTable entry 24: red fish creature, move script Fish_Script24 (forced spawn in area 1, MAME, 2026-12-21)
 Fish_Spawn24:
 	move.w	#0x13,0x72(a6)	| 01396A
@@ -20848,8 +20848,8 @@ loc_0139C4:
 Fish_Delay24:
 	subq.w	#0x1,0xB0(a6)	| 0139DE
 	bpl.w	loc_013D22	| 0139E2
-	move.l	#loc_014492,(a6)	| 0139E6
-	bra.w	loc_014492	| 0139EC
+	move.l	#Fish_WalkIn,(a6)	| 0139E6
+	bra.w	Fish_WalkIn	| 0139EC
 | Fish_Spawn26 [C] EnemySpawnTable entry 26: small red fish lying on the ground (sub-action $0B); its 8 tiles $036B3-$036BA are seen in no unforced run (forced spawn in area 1, MAME, 2026-12-21)
 Fish_Spawn26:
 	move.w	#0x13,0x72(a6)	| 0139F0
@@ -20878,8 +20878,8 @@ loc_013A4A:
 Fish_Delay26:
 	subq.w	#0x1,0xB0(a6)	| 013A5E
 	bpl.w	loc_013D22	| 013A62
-	move.l	#loc_0144F8,(a6)	| 013A66
-	bra.w	loc_0144F8	| 013A6C
+	move.l	#Fish_SmallSlide,(a6)	| 013A66
+	bra.w	Fish_SmallSlide	| 013A6C
 | Fish_SpawnGold27 [C] EnemySpawnTable entry 27: golden fish creature; hit routine Fish_GoldIgnoreHit, so blows do not hurt it (forced spawn in area 1, MAME snapshot, 2026-12-21)
 Fish_SpawnGold27:
 	move.w	#0x13,0x72(a6)	| 013A70
@@ -20916,7 +20916,7 @@ Fish_NextState:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0xFF,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03,0x00,0x01
 	dc.b	0x3A,0xE6
-	dc.l	loc_014492
+	dc.l	Fish_WalkIn
 	dc.l	loc_01415E
 	dc.l	loc_0141D8
 	dc.l	loc_014102
@@ -20926,7 +20926,7 @@ Fish_NextState:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0xFF,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03,0x00,0x01
 	dc.b	0x3B,0x3A
-	dc.l	loc_01442C
+	dc.l	Fish_RunIn
 	dc.l	loc_014096
 	dc.l	loc_0141D8
 	dc.l	loc_014102
@@ -20934,7 +20934,7 @@ Fish_NextState:
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x00,0x01,0x3B,0x8E
-	dc.l	loc_014314
+	dc.l	Fish_Emerge
 	dc.l	loc_014096
 	dc.l	loc_014102
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
@@ -20948,7 +20948,7 @@ Fish_NextState:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x07,0xFF,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x07,0x00,0x01
 	dc.b	0x3B,0xCE
-	dc.l	loc_014314
+	dc.l	Fish_Emerge
 	dc.l	loc_01415E
 	dc.l	loc_0141D8
 	dc.l	loc_01415E
@@ -20960,19 +20960,19 @@ Fish_NextState:
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x00,0x01,0x3C,0x72
-	dc.l	loc_01442C
+	dc.l	Fish_RunIn
 	dc.l	loc_014096
 	dc.l	loc_014102
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x00,0x01,0x3C,0xB2
-	dc.l	loc_014492
+	dc.l	Fish_WalkIn
 	dc.l	loc_014096
 	dc.l	loc_014102
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0x00,0x01,0x3C,0xF2
-	dc.l	loc_0144F8
+	dc.l	Fish_SmallSlide
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0x00,0x01,0x3D,0x0A
 	dc.l	loc_014592
@@ -21099,8 +21099,9 @@ loc_013EB4:
 	jmp	(Task_Kill).l	| 013EC6
 loc_013ECC:
 	move.w	#0x3C,0xB0(a6)	| 013ECC
-	move.l	#loc_013ED8,(a6)	| 013ED2
-loc_013ED8:
+	move.l	#Fish_HitKnockBack,(a6)	| 013ED2
+| Fish_HitKnockBack [C] damaging hit: knocked back at speed 2 (ran in MAME: forced spawns 2026-12-22)
+Fish_HitKnockBack:
 	eori.b	#0x1,0x20(a6)	| 013ED8
 	subq.w	#0x1,0xB0(a6)	| 013EDE
 	bpl.w	loc_013D4A	| 013EE2
@@ -21114,8 +21115,9 @@ loc_013ED8:
 	move.l	#loc_013F40,0x98(a6)	| 013F0E
 loc_013F16:
 	move.l	0x5C(a6),0xBC(a6)	| 013F16
-	move.l	#loc_013F22,(a6)	| 013F1C
-loc_013F22:
+	move.l	#Fish_HitSlide,(a6)	| 013F1C
+| Fish_HitSlide [C] knock-back slide, slowing by $4000 a frame (ran in MAME: forced spawns 2026-12-22)
+Fish_HitSlide:
 	move.l	0x5C(a6),d0	| 013F22
 	add.l	d0,0x50(a6)	| 013F26
 	movea.l	0x98(a6),a0	| 013F2A
@@ -21222,8 +21224,9 @@ loc_014096:
 	bpl.w	loc_0140BE	| 0140B6
 	neg.l	0x60(a6)	| 0140BA
 loc_0140BE:
-	move.l	#loc_0140C4,(a6)	| 0140BE
-loc_0140C4:
+	move.l	#Fish_LineUpB,(a6)	| 0140BE
+| Fish_LineUpB [C] faces player 1 and gets to its depth, second variant (ran in MAME: forced spawns 2026-12-22)
+Fish_LineUpB:
 	jsr	(Obj_AimAtP1).w	| 0140C4
 	move.l	a4,0x90(a6)	| 0140C8
 	jsr	(Obj_FaceTarget).w	| 0140CC
@@ -21251,8 +21254,9 @@ loc_014102:
 	beq.w	loc_01412A	| 014122
 	neg.l	0x5C(a6)	| 014126
 loc_01412A:
-	move.l	#loc_014130,(a6)	| 01412A
-loc_014130:
+	move.l	#Fish_LeaveScreen,(a6)	| 01412A
+| Fish_LeaveScreen [C] walks until off screen, drops the scroll lock, Task_Kill (ran in MAME: forced spawns 2026-12-22)
+Fish_LeaveScreen:
 	move.l	0x5C(a6),d0	| 014130
 	add.l	d0,0x50(a6)	| 014134
 	jsr	(Obj_UpdateScreenPos).w	| 014138
@@ -21267,8 +21271,9 @@ loc_014130:
 loc_01415E:
 	move.w	#0x1,0x74(a6)	| 01415E
 	move.b	#0x1,0xF1(a6)	| 014164
-	move.l	#loc_014170,(a6)	| 01416A
-loc_014170:
+	move.l	#Fish_LineUp,(a6)	| 01416A
+| Fish_LineUp [C] faces player 1 and gets to its depth (Obj_TargetInDepth) (ran in MAME: forced spawns 2026-12-22)
+Fish_LineUp:
 	jsr	(Obj_AimAtP1).w	| 014170
 	move.l	a4,0x90(a6)	| 014174
 	jsr	(Obj_FaceTarget).w	| 014178
@@ -21302,8 +21307,9 @@ loc_0141CA:
 loc_0141D8:
 	move.w	#0x0,0x74(a6)	| 0141D8
 	move.w	#0x18,0xB0(a6)	| 0141DE
-	move.l	#loc_0141EA,(a6)	| 0141E4
-loc_0141EA:
+	move.l	#Fish_Windup,(a6)	| 0141E4
+| Fish_Windup [C] counts +$B0 down facing player 1, then sub-action 5 (ran in MAME: forced spawns 2026-12-22)
+Fish_Windup:
 	jsr	(Obj_AimAtP1).w	| 0141EA
 	move.l	a4,0x90(a6)	| 0141EE
 	jsr	(Obj_FaceTarget).w	| 0141F2
@@ -21314,8 +21320,9 @@ loc_0141EA:
 	jsr	(Obj_AimAtP1).w	| 01420A
 	move.l	a4,0x90(a6)	| 01420E
 	jsr	(Obj_FaceTarget).w	| 014212
-	move.l	#loc_01421C,(a6)	| 014216
-loc_01421C:
+	move.l	#Fish_Attack,(a6)	| 014216
+| Fish_Attack [C] spawns a drawn task (its attack); the snapshot shows it lunging at player 1 (ran in MAME: forced spawns 2026-12-22)
+Fish_Attack:
 	btst.b	#0x3,0x79(a6)	| 01421C
 	beq.w	loc_013D24	| 014222
 	lea.l	(loc_014274,pc),a0	| 014226
@@ -21329,8 +21336,9 @@ loc_01421C:
 	move.w	#0x13,0x72(a1)	| 014246
 	move.l	#Obj_Draw,0x38(a1)	| 01424C
 	move.l	a6,0x94(a1)	| 014254
-	move.l	#loc_01425E,(a6)	| 014258
-loc_01425E:
+	move.l	#Fish_AttackSound,(a6)	| 014258
+| Fish_AttackSound [C] plays the attack sound and sets its hit routine (ran in MAME: forced spawns 2026-12-22)
+Fish_AttackSound:
 	tst.b	0x79(a6)	| 01425E
 	bpl.w	loc_013D24	| 014262
 	move.b	#0x0,0xF9(a6)	| 014266
@@ -21360,8 +21368,8 @@ loc_014274:
 loc_0142E2:
 	jsr	(Obj_FaceMoveDirection).w	| 0142E2
 	move.l	#loc_0142F8,0x98(a6)	| 0142E6
-	move.l	#loc_014620,(a6)	| 0142EE
-	bra.w	loc_014620	| 0142F4
+	move.l	#Fish_WaitColumn,(a6)	| 0142EE
+	bra.w	Fish_WaitColumn	| 0142F4
 loc_0142F8:
 	btst.b	#0x0,0xB7(a6)	| 0142F8
 	bne.w	loc_01430E	| 0142FE
@@ -21370,7 +21378,8 @@ loc_0142F8:
 	bra.w	loc_013D24	| 01430A
 loc_01430E:
 	jmp	(Task_Kill).l	| 01430E
-loc_014314:
+| Fish_Emerge [C] spawns a drawn task at its position, then Fish_JumpOut (ran in MAME: forced spawns 2026-12-22)
+Fish_Emerge:
 	lea.l	(loc_0143C4,pc),a0	| 014314
 	nop	| 014318
 	move.w	#0x3010,d0	| 01431A
@@ -21383,27 +21392,31 @@ loc_014314:
 	move.l	#Obj_Draw,0x38(a1)	| 01433A
 	move.l	a6,0x94(a1)	| 014342
 	andi.b	#0xDF,0xB7(a6)	| 014346
-	move.l	#loc_014352,(a6)	| 01434C
-loc_014352:
+	move.l	#Fish_JumpOut,(a6)	| 01434C
+| Fish_JumpOut [C] sub-action 3, jumps (gravity +$64 = $40000) (ran in MAME: forced spawns 2026-12-22)
+Fish_JumpOut:
 	btst.b	#0x5,0xB7(a6)	| 014352
 	beq.w	loc_013D22	| 014358
 	move.w	#0x3,0x74(a6)	| 01435C
 	move.l	#0x40000,0x64(a6)	| 014362
 	move.l	#0x2000,0x6A(a6)	| 01436A
-	move.l	#loc_014378,(a6)	| 014372
-loc_014378:
+	move.l	#Fish_JumpScale,(a6)	| 014372
+| Fish_JumpScale [C] in the air: Obj_DepthScale, then Fish_JumpFall (ran in MAME: forced spawns 2026-12-22)
+Fish_JumpScale:
 	jsr	(Obj_DepthScale).w	| 014378
 	addi.l	#0x10000,0x54(a6)	| 01437C
 	cmpi.w	#0xDA,0x54(a6)	| 014384
-	bcs.w	loc_014394	| 01438A
-	move.l	#loc_014394,(a6)	| 01438E
-loc_014394:
+	bcs.w	Fish_JumpFall	| 01438A
+	move.l	#Fish_JumpFall,(a6)	| 01438E
+| Fish_JumpFall [C] falls with gravity until it lands, then sub-action 4 (ran in MAME: forced spawns 2026-12-22)
+Fish_JumpFall:
 	jsr	(Obj_ApplyGravity).w	| 014394
 	bne.w	loc_013D4A	| 014398
 	move.w	#0x4,0x74(a6)	| 01439C
 	andi.b	#0x7F,0x79(a6)	| 0143A2
-	move.l	#loc_0143AE,(a6)	| 0143A8
-loc_0143AE:
+	move.l	#Fish_Land,(a6)	| 0143A8
+| Fish_Land [C] after landing (ran in MAME: forced spawns 2026-12-22)
+Fish_Land:
 	tst.b	0x79(a6)	| 0143AE
 	bpl.w	loc_013D4A	| 0143B2
 	move.b	#0x0,0xF9(a6)	| 0143B6
@@ -21420,20 +21433,23 @@ loc_0143C4:
 	subq.w	#0x1,0x54(a6)	| 0143E8
 	clr.b	0x71(a6)	| 0143EC
 	andi.b	#0x77,0x79(a6)	| 0143F0
-	move.l	#loc_0143FC,(a6)	| 0143F6
-loc_0143FC:
+	move.l	#Fish_EmergeTaskSound,(a6)	| 0143F6
+| Fish_EmergeTaskSound [C] task spawned by Fish_Emerge: plays a sound, then Fish_EmergeTaskEnd (ran in MAME: forced spawns 2026-12-22)
+Fish_EmergeTaskSound:
 	btst.b	#0x3,0x79(a6)	| 0143FC
 	beq.w	loc_013D4A	| 014402
 	move.w	#0x7A,d0	| 014406
 	jsr	(Sound_PlayPanned).w	| 01440A
 	movea.l	0x94(a6),a0	| 01440E
 	ori.b	#0x20,0xB7(a0)	| 014412
-	move.l	#loc_01441E,(a6)	| 014418
-loc_01441E:
+	move.l	#Fish_EmergeTaskEnd,(a6)	| 014418
+| Fish_EmergeTaskEnd [C] task spawned by Fish_Emerge: Task_Kill (ran in MAME: forced spawns 2026-12-22)
+Fish_EmergeTaskEnd:
 	tst.b	0x79(a6)	| 01441E
 	bpl.w	loc_013D4A	| 014422
 	jmp	(Task_Kill).l	| 014426
-loc_01442C:
+| Fish_RunIn [C] sub-action 2 at speed 3 toward player 1 (ran in MAME: forced spawns 2026-12-22)
+Fish_RunIn:
 	move.w	#0x2,0x74(a6)	| 01442C
 	move.b	#0x1,0xF1(a6)	| 014432
 	jsr	(Obj_AimAtP1).w	| 014438
@@ -21444,8 +21460,9 @@ loc_01442C:
 	beq.w	loc_01445A	| 014452
 	neg.l	0x5C(a6)	| 014456
 loc_01445A:
-	move.l	#loc_014460,(a6)	| 01445A
-loc_014460:
+	move.l	#Fish_RunInLoop,(a6)	| 01445A
+| Fish_RunInLoop [C] runs until it is on screen (Range_Above) (ran in MAME: forced spawns 2026-12-22)
+Fish_RunInLoop:
 	move.l	0x5C(a6),d0	| 014460
 	add.l	d0,0x50(a6)	| 014464
 	jsr	(Obj_UpdateScreenPos).w	| 014468
@@ -21458,7 +21475,8 @@ loc_014460:
 	move.b	#0x0,0xF9(a6)	| 014484
 	move.l	0xC(a6),(a6)	| 01448A
 	bra.w	loc_013D24	| 01448E
-loc_014492:
+| Fish_WalkIn [C] sub-action 1 at speed 2 toward player 1; snapshots show it walking in from the right (ran in MAME: forced spawns 2026-12-22)
+Fish_WalkIn:
 	move.w	#0x1,0x74(a6)	| 014492
 	move.b	#0x1,0xF1(a6)	| 014498
 	jsr	(Obj_AimAtP1).w	| 01449E
@@ -21469,8 +21487,9 @@ loc_014492:
 	beq.w	loc_0144C0	| 0144B8
 	neg.l	0x5C(a6)	| 0144BC
 loc_0144C0:
-	move.l	#loc_0144C6,(a6)	| 0144C0
-loc_0144C6:
+	move.l	#Fish_WalkInLoop,(a6)	| 0144C0
+| Fish_WalkInLoop [C] walks until it is on screen (Range_Above) (ran in MAME: forced spawns 2026-12-22)
+Fish_WalkInLoop:
 	move.l	0x5C(a6),d0	| 0144C6
 	add.l	d0,0x50(a6)	| 0144CA
 	jsr	(Obj_UpdateScreenPos).w	| 0144CE
@@ -21483,7 +21502,8 @@ loc_0144C6:
 	move.b	#0x0,0xF9(a6)	| 0144EA
 	move.l	0xC(a6),(a6)	| 0144F0
 	bra.w	loc_013D24	| 0144F4
-loc_0144F8:
+| Fish_SmallSlide [C] entry 26: sub-action $B at speed 2 (ran in MAME: forced spawns 2026-12-22)
+Fish_SmallSlide:
 	move.w	#0xB,0x74(a6)	| 0144F8
 	move.b	#0xF6,0x68(a6)	| 0144FE
 	move.b	#0xF6,0x69(a6)	| 014504
@@ -21495,8 +21515,9 @@ loc_0144F8:
 	neg.l	0x5C(a6)	| 014526
 	ori.b	#0x1,0x22(a6)	| 01452A
 loc_014530:
-	move.l	#loc_014536,(a6)	| 014530
-loc_014536:
+	move.l	#Fish_SmallOnScreen,(a6)	| 014530
+| Fish_SmallOnScreen [C] entry 26: until on screen (ran in MAME: forced spawns 2026-12-22)
+Fish_SmallOnScreen:
 	move.l	0x5C(a6),d0	| 014536
 	add.l	d0,0x50(a6)	| 01453A
 	jsr	(Obj_UpdateScreenPos).w	| 01453E
@@ -21506,9 +21527,10 @@ loc_014536:
 	jsr	(Range_Above).l	| 01454E
 	tst.w	d0	| 014554
 	bne.w	loc_013D4A	| 014556
-	move.l	#loc_014564,(a6)	| 01455A
+	move.l	#Fish_SmallLeave,(a6)	| 01455A
 	bra.w	loc_013D4A	| 014560
-loc_014564:
+| Fish_SmallLeave [C] entry 26: until off screen, drops the scroll lock, Task_Kill (ran in MAME: forced spawns 2026-12-22)
+Fish_SmallLeave:
 	move.l	0x5C(a6),d0	| 014564
 	add.l	d0,0x50(a6)	| 014568
 	jsr	(Obj_UpdateScreenPos).w	| 01456C
@@ -21530,8 +21552,9 @@ loc_014592:
 	neg.l	0x5C(a6)	| 0145B4
 	ori.b	#0x1,0x22(a6)	| 0145B8
 loc_0145BE:
-	move.l	#loc_0145C4,(a6)	| 0145BE
-loc_0145C4:
+	move.l	#Fish_GoldOnScreen,(a6)	| 0145BE
+| Fish_GoldOnScreen [C] golden fish: until on screen (ran in MAME: forced spawns 2026-12-22)
+Fish_GoldOnScreen:
 	move.l	0x5C(a6),d0	| 0145C4
 	add.l	d0,0x50(a6)	| 0145C8
 	jsr	(Obj_UpdateScreenPos).w	| 0145CC
@@ -21541,9 +21564,10 @@ loc_0145C4:
 	jsr	(Range_Above).l	| 0145DC
 	tst.w	d0	| 0145E2
 	bne.w	loc_013D24	| 0145E4
-	move.l	#loc_0145F2,(a6)	| 0145E8
+	move.l	#Fish_GoldLeave,(a6)	| 0145E8
 	bra.w	loc_013D24	| 0145EE
-loc_0145F2:
+| Fish_GoldLeave [C] golden fish: until off screen, drops the scroll lock, Task_Kill (ran in MAME: forced spawns 2026-12-22)
+Fish_GoldLeave:
 	move.l	0x5C(a6),d0	| 0145F2
 	add.l	d0,0x50(a6)	| 0145F6
 	jsr	(Obj_UpdateScreenPos).w	| 0145FA
@@ -21555,13 +21579,15 @@ loc_0145F2:
 	beq.w	loc_013D24	| 014612
 	jsr	(Obj_DropScrollLock).w	| 014616
 	jmp	(Task_Kill).l	| 01461A
-loc_014620:
+| Fish_WaitColumn [C] waits on Obj_ScreenColumn (ran in MAME: forced spawns 2026-12-22)
+Fish_WaitColumn:
 	jsr	(Obj_ScreenColumn).w	| 014620
 	cmpi.w	#0x2,d1	| 014624
 	beq.w	loc_01464A	| 014628
 	ori.b	#0x2,0xB7(a6)	| 01462C
-	move.l	#loc_014638,(a6)	| 014632
-loc_014638:
+	move.l	#Fish_WaitColumnB,(a6)	| 014632
+| Fish_WaitColumnB [C] waits on Obj_ScreenColumn, then its next state (ran in MAME: forced spawns 2026-12-22)
+Fish_WaitColumnB:
 	jsr	(Obj_ScreenColumn).w	| 014638
 	cmpi.w	#0x2,d1	| 01463C
 	bne.w	loc_01464A	| 014640
@@ -24524,7 +24550,7 @@ loc_0176E2:
 	jsr	(Obj_SpeedVector).w	| 0176FC
 	move.l	d0,0x5C(a6)	| 017700
 	move.w	#0x3,0x74(a6)	| 017704
-	move.l	#loc_01772C,(a6)	| 01770A
+	move.l	#PuppetWarrior_WaitColumn31,(a6)	| 01770A
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 017710
 	addi.w	#0xA0,d0	| 017714
 	move.w	d0,0x44(a6)	| 017718
@@ -24532,7 +24558,8 @@ loc_0176E2:
 	addi.w	#0xC8,d0	| 017720
 	move.w	d0,0x48(a6)	| 017724
 	jsr	(Obj_FaceMoveDirection).w	| 017728
-loc_01772C:
+| PuppetWarrior_WaitColumn31 [C] entry 31: waits on Obj_ScreenColumn (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_WaitColumn31:
 	move.l	0x5C(a6),d0	| 01772C
 	add.l	d0,0x50(a6)	| 017730
 	jsr	(Obj_ScreenColumn).w	| 017734
@@ -24550,7 +24577,7 @@ loc_017756:
 loc_017758:
 	cmp.b	(SCROLL_LOCKS-A5_BASE,a5),d0	| 017758
 	ble.b	loc_017764	| 01775C
-	move.l	#loc_017830,(a6)	| 01775E
+	move.l	#PuppetWarrior_Think,(a6)	| 01775E
 loc_017764:
 	jsr	(Obj_AimAtP1).w	| 017764
 	move.l	a4,0x90(a6)	| 017768
@@ -24565,7 +24592,7 @@ PuppetWarrior_WaitWave:
 	rts	| 017782
 loc_017784:
 	jsr	(Obj_TakeScrollLock).w	| 017784
-	move.l	#loc_0177C2,(a6)	| 017788
+	move.l	#PuppetWarrior_RiseIn,(a6)	| 017788
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 01778E
 	addi.w	#0xA0,d0	| 017792
 	move.w	d0,0x44(a6)	| 017796
@@ -24579,7 +24606,8 @@ loc_017784:
 	jsr	(Math_DirectionTo).w	| 0177B6
 	move.w	d0,0x84(a6)	| 0177BA
 	move.l	d1,0x80(a6)	| 0177BE
-loc_0177C2:
+| PuppetWarrior_RiseIn [C] entry 30: counts +$80 down to $8C on arrival (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_RiseIn:
 	subq.w	#0x1,0x80(a6)	| 0177C2
 	cmpi.w	#0x94,0x80(a6)	| 0177C6
 	bgt.b	loc_0177F8	| 0177CC
@@ -24596,7 +24624,7 @@ loc_0177EA:
 loc_0177EC:
 	cmp.b	(SCROLL_LOCKS-A5_BASE,a5),d0	| 0177EC
 	ble.b	loc_0177F8	| 0177F0
-	move.l	#loc_017830,(a6)	| 0177F2
+	move.l	#PuppetWarrior_Think,(a6)	| 0177F2
 loc_0177F8:
 	move.w	0x40(a6),d0	| 0177F8
 	add.b	d0,0x85(a6)	| 0177FC
@@ -24613,7 +24641,8 @@ loc_0177F8:
 	addq.w	#0x3,d0	| 017826
 	move.w	d0,0x74(a6)	| 017828
 	bra.w	loc_017CEC	| 01782C
-loc_017830:
+| PuppetWarrior_Think [C] aims at the nearest player (Obj_AimNearestInList), gets to its depth (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_Think:
 	clr.b	0xE8(a6)	| 017830
 	tst.b	0xB6(a6)	| 017834
 	bne.w	loc_0178BE	| 017838
@@ -24703,14 +24732,15 @@ loc_017950:
 	move.w	d0,0x74(a6)	| 01795E
 	clr.b	0x71(a6)	| 017962
 	clr.b	0x79(a6)	| 017966
-	move.l	#loc_017970,(a6)	| 01796A
-loc_017970:
+	move.l	#PuppetWarrior_Step,(a6)	| 01796A
+| PuppetWarrior_Step [C] sub-action $A at speed 4, then PuppetWarrior_Think (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_Step:
 	bsr.w	sub_0184A0	| 017970
 	jsr	(Obj_FaceTarget).w	| 017974
 	tst.b	0x79(a6)	| 017978
 	bpl.w	loc_017CC6	| 01797C
-	move.l	#loc_017830,(a6)	| 017980
-	bra.w	loc_017830	| 017986
+	move.l	#PuppetWarrior_Think,(a6)	| 017980
+	bra.w	PuppetWarrior_Think	| 017986
 loc_01798A:
 	move.l	#0x40000,0x80(a6)	| 01798A
 	move.w	#0xA,0x74(a6)	| 017992
@@ -24725,18 +24755,19 @@ loc_0179A2:
 loc_0179B8:
 	tst.b	0x79(a6)	| 0179B8
 	bpl.w	loc_017CC6	| 0179BC
-	move.l	#loc_017830,(a6)	| 0179C0
-	bra.w	loc_017830	| 0179C6
+	move.l	#PuppetWarrior_Think,(a6)	| 0179C0
+	bra.w	PuppetWarrior_Think	| 0179C6
 loc_0179CA:
 	move.w	#0x18,0x74(a6)	| 0179CA
 	clr.b	0xB7(a6)	| 0179D0
 	clr.b	0x79(a6)	| 0179D4
-	move.l	#loc_0179DE,(a6)	| 0179D8
-loc_0179DE:
+	move.l	#PuppetWarrior_Jump,(a6)	| 0179D8
+| PuppetWarrior_Jump [C] sub-action $B, jumps (gravity $70000); snapshots show the jump (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_Jump:
 	tst.b	0x79(a6)	| 0179DE
 	bpl.w	loc_017CC6	| 0179E2
-	move.l	#loc_017830,(a6)	| 0179E6
-	bra.w	loc_017830	| 0179EC
+	move.l	#PuppetWarrior_Think,(a6)	| 0179E6
+	bra.w	PuppetWarrior_Think	| 0179EC
 loc_0179F0:
 	move.l	#0x70000,0x64(a6)	| 0179F0
 	move.l	#loc_006F00,0x6A(a6)	| 0179F8
@@ -24750,9 +24781,10 @@ loc_0179F0:
 	jsr	(Obj_SpeedVector).w	| 017A1A
 	move.l	d0,0x5C(a6)	| 017A1E
 	move.l	d1,0x60(a6)	| 017A22
-	move.l	#loc_017A30,(a6)	| 017A26
+	move.l	#PuppetWarrior_JumpSlash,(a6)	| 017A26
 	clr.b	0x79(a6)	| 017A2C
-loc_017A30:
+| PuppetWarrior_JumpSlash [C] sub-actions $C, $D, $14 and $E in turn, ending in a jump (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_JumpSlash:
 	tst.b	0x79(a6)	| 017A30
 	bpl.w	loc_017CC6	| 017A34
 	move.w	#0xC,0x74(a6)	| 017A38
@@ -24787,8 +24819,8 @@ loc_017AA4:
 	bpl.w	loc_017CC6	| 017AA8
 	tst.b	0xB7(a6)	| 017AAC
 	bne.w	loc_0179CA	| 017AB0
-	move.l	#loc_017830,(a6)	| 017AB4
-	bra.w	loc_017830	| 017ABA
+	move.l	#PuppetWarrior_Think,(a6)	| 017AB4
+	bra.w	PuppetWarrior_Think	| 017ABA
 loc_017ABE:
 	move.l	#0x80000,0x64(a6)	| 017ABE
 	move.l	#loc_007F00,0x6A(a6)	| 017AC6
@@ -24802,9 +24834,10 @@ loc_017ABE:
 	jsr	(Obj_SpeedVector).w	| 017AE8
 	move.l	d0,0x5C(a6)	| 017AEC
 	move.l	d1,0x60(a6)	| 017AF0
-	move.l	#loc_017AFE,(a6)	| 017AF4
+	move.l	#PuppetWarrior_SlashCombo,(a6)	| 017AF4
 	clr.b	0x79(a6)	| 017AFA
-loc_017AFE:
+| PuppetWarrior_SlashCombo [C] sub-actions $F, $10, $11; snapshots show sword slashes; then a random next move (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_SlashCombo:
 	tst.b	0x79(a6)	| 017AFE
 	bpl.w	loc_017CC6	| 017B02
 	move.w	#0xF,0x74(a6)	| 017B06
@@ -24839,16 +24872,17 @@ loc_017B72:
 	bpl.w	loc_017CC6	| 017B76
 	tst.b	0xB7(a6)	| 017B7A
 	bne.w	loc_0179CA	| 017B7E
-	move.l	#loc_017830,(a6)	| 017B82
-	bra.w	loc_017830	| 017B88
+	move.l	#PuppetWarrior_Think,(a6)	| 017B82
+	bra.w	PuppetWarrior_Think	| 017B88
 loc_017B8C:
 	jsr	(Rand_Byte).w	| 017B8C
 	andi.w	#0x7F,d0	| 017B90
 	addi.w	#0x28,d0	| 017B94
 	move.w	d0,0xB0(a6)	| 017B98
 	clr.b	0x7A(a6)	| 017B9C
-	move.l	#loc_017BA6,(a6)	| 017BA0
-loc_017BA6:
+	move.l	#PuppetWarrior_FaceTarget,(a6)	| 017BA0
+| PuppetWarrior_FaceTarget [C] aims at its target and faces it (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_FaceTarget:
 	jsr	(Obj_AimAtTarget).w	| 017BA6
 	jsr	(Obj_FaceTarget).w	| 017BAA
 	tst.l	0x94(a6)	| 017BAE
@@ -24862,7 +24896,7 @@ loc_017BBE:
 	subq.w	#0x1,0xB0(a6)	| 017BC8
 	bne.w	loc_017CC6	| 017BCC
 loc_017BD0:
-	move.l	#loc_017830,(a6)	| 017BD0
+	move.l	#PuppetWarrior_Think,(a6)	| 017BD0
 	bra.w	loc_017CC6	| 017BD6
 loc_017BDA:
 	move.l	0x50(a6),d2	| 017BDA
@@ -24876,16 +24910,17 @@ loc_017BDA:
 	jsr	(Math_DirectionTo).w	| 017BF2
 	move.w	d0,0x84(a6)	| 017BF6
 	move.l	d1,0x80(a6)	| 017BFA
-	move.l	#loc_017C26,(a6)	| 017BFE
+	move.l	#PuppetWarrior_Approach,(a6)	| 017BFE
 	move.w	#0x1,0x40(a6)	| 017C04
 	jsr	(Rand_Byte).w	| 017C0A
 	andi.w	#0x3F,d0	| 017C0E
 	addi.w	#0x3C,d0	| 017C12
 	move.w	d0,0xB4(a6)	| 017C16
 	andi.w	#0x1,d0	| 017C1A
-	beq.b	loc_017C26	| 017C1E
+	beq.b	PuppetWarrior_Approach	| 017C1E
 	move.w	#0xFFFF,0x40(a6)	| 017C20
-loc_017C26:
+| PuppetWarrior_Approach [C] +$80 up to $82, aims at player 1 (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_Approach:
 	addq.w	#0x2,0x80(a6)	| 017C26
 	cmpi.w	#0x82,0x80(a6)	| 017C2A
 	bls.b	loc_017C64	| 017C30
@@ -24903,7 +24938,7 @@ loc_017C56:
 	jsr	(Obj_TargetDepthSide).w	| 017C56
 	tst.w	d0	| 017C5A
 	beq.b	loc_017C64	| 017C5C
-	move.l	#loc_017830,(a6)	| 017C5E
+	move.l	#PuppetWarrior_Think,(a6)	| 017C5E
 loc_017C64:
 	move.w	0x40(a6),d0	| 017C64
 	add.b	d0,0x85(a6)	| 017C68
@@ -24985,11 +25020,11 @@ loc_017D72:
 	beq.w	loc_017D86	| 017D7C
 	move.l	#0x1C001A,d1	| 017D80
 loc_017D86:
-	move.l	#loc_017DD6,(a6)	| 017D86
+	move.l	#PuppetWarrior_HitKnockBack,(a6)	| 017D86
 	tst.w	0x24(a6)	| 017D8C
 	beq.b	loc_017D9A	| 017D90
 	swap	d1	| 017D92
-	move.l	#loc_017E82,(a6)	| 017D94
+	move.l	#PuppetWarrior_KnockedUp,(a6)	| 017D94
 loc_017D9A:
 	move.w	d1,0x74(a6)	| 017D9A
 	move.w	#0x1C,d0	| 017D9E
@@ -25007,7 +25042,8 @@ loc_017DC6:
 	eori.b	#0x1,d0	| 017DCC
 	move.b	d0,0x22(a6)	| 017DD0
 	jmp	(a0)	| 017DD4
-loc_017DD6:
+| PuppetWarrior_HitKnockBack [C] damaging hit: knock-back for 10 frames (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_HitKnockBack:
 	move.w	#0xA,0xB0(a6)	| 017DD6
 	clr.l	0x64(a6)	| 017DDC
 	move.l	#loc_017DF2,(a6)	| 017DE0
@@ -25034,8 +25070,9 @@ loc_017E26:
 	subq.w	#0x1,0xB0(a6)	| 017E2A
 	bne.w	loc_017CEC	| 017E2E
 	move.b	0x21(a6),0x20(a6)	| 017E32
-	move.l	#loc_017E3E,(a6)	| 017E38
-loc_017E3E:
+	move.l	#PuppetWarrior_HitFall,(a6)	| 017E38
+| PuppetWarrior_HitFall [C] hit in the air: falls with gravity (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_HitFall:
 	tst.b	0x79(a6)	| 017E3E
 	bpl.w	loc_017CEC	| 017E42
 	move.b	0x21(a6),0x20(a6)	| 017E46
@@ -25055,7 +25092,8 @@ loc_017E74:
 	move.b	d0,0x20(a6)	| 017E74
 	eori.w	#0x1,0xB0(a6)	| 017E78
 	bra.w	loc_017CEC	| 017E7E
-loc_017E82:
+| PuppetWarrior_KnockedUp [C] knocked up (gravity $40000) for 12 frames, then sub-action $19 (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_KnockedUp:
 	move.w	#0xC,0xB0(a6)	| 017E82
 	move.l	#0x40000,0x64(a6)	| 017E88
 	move.l	#loc_017E9E,(a6)	| 017E90
@@ -25214,8 +25252,9 @@ loc_0180A2:
 	move.l	a0,0xA8(a6)	| 0180A2
 	move.w	#0x19,d0	| 0180A6
 	jsr	(Sound_PlayPanned).w	| 0180AA
-	move.l	#loc_0180B4,(a6)	| 0180AE
-loc_0180B4:
+	move.l	#PuppetWarrior_PickByPlayer,(a6)	| 0180AE
+| PuppetWarrior_PickByPlayer [C] reads the target player's form and action (Obj_TargetFormInfo) to pick its move (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_PickByPlayer:
 	jsr	(sub_004D70).w	| 0180B4
 	tst.b	0x79(a6)	| 0180B8
 	bpl.w	loc_017CC6	| 0180BC
@@ -25232,7 +25271,7 @@ loc_0180B4:
 	clr.b	0x70(a6)	| 0180E0
 	bra.w	loc_018078	| 0180E4
 loc_0180E8:
-	move.l	#loc_017830,(a6)	| 0180E8
+	move.l	#PuppetWarrior_Think,(a6)	| 0180E8
 	bra.w	loc_017CC6	| 0180EE
 loc_0180F2:
 	dc.w	0x0607,0x0809	| 0180F2: addi.b #$9, d7
@@ -25421,9 +25460,9 @@ loc_01836A:
 	clr.b	0x7B(a6)	| 01837C
 	move.w	#0xFFFC,0x5C(a6)	| 018380
 	btst.b	#0x0,0x22(a6)	| 018386
-	beq.w	loc_017DD6	| 01838C
+	beq.w	PuppetWarrior_HitKnockBack	| 01838C
 	move.w	#0x4,0x5C(a6)	| 018390
-	bra.w	loc_017DD6	| 018396
+	bra.w	PuppetWarrior_HitKnockBack	| 018396
 loc_01839A:
 	movea.l	0xA8(a6),a0	| 01839A
 	movea.l	0x94(a0),a0	| 01839E
@@ -25464,7 +25503,7 @@ loc_01841E:
 	bne.w	loc_017CEC	| 018426
 	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 01842A
 	clr.b	0xE8(a6)	| 018432
-	move.l	#loc_017830,(a6)	| 018436
+	move.l	#PuppetWarrior_Think,(a6)	| 018436
 	bra.w	loc_017CEC	| 01843C
 loc_018440:
 	move.w	#0x71,d0	| 018440
@@ -25477,11 +25516,12 @@ loc_018440:
 	move.l	0x54(a0),0x54(a6)	| 018466
 	clr.w	0x24(a6)	| 01846C
 	move.w	#0x3,0x5C(a6)	| 018470
-	move.l	#loc_018488,(a6)	| 018476
+	move.l	#PuppetWarrior_LeaveScreen,(a6)	| 018476
 	move.b	0x22(a0),0x22(a6)	| 01847C
-	beq.b	loc_018488	| 018482
+	beq.b	PuppetWarrior_LeaveScreen	| 018482
 	neg.w	0x5C(a6)	| 018484
-loc_018488:
+| PuppetWarrior_LeaveScreen [C] off screen: Task_Kill (ran in MAME: forced spawns 2026-12-22)
+PuppetWarrior_LeaveScreen:
 	move.l	0x5C(a6),d0	| 018488
 	add.l	d0,0x50(a6)	| 01848C
 	jsr	(Obj_ScreenColumn).w	| 018490
