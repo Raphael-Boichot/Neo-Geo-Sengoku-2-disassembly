@@ -26738,7 +26738,7 @@ Soldier_Spawn34:
 	move.w	#0x0,0xF6(a6)	| 01914C
 	move.b	#0x0,0xF9(a6)	| 019152
 	move.b	#0x10,0xE4(a6)	| 019158
-	move.l	#loc_01AAA4,0x40(a6)	| 01915E
+	move.l	#Soldier_Action11Aim,0x40(a6)	| 01915E
 	move.l	#loc_01916C,(a6)	| 019166
 loc_01916C:
 	jsr	(Obj_IsCurrentWave).w	| 01916C
@@ -26762,7 +26762,7 @@ Soldier_Spawn35:
 	move.w	#0x0,0xF6(a6)	| 0191C2
 	move.b	#0x0,0xF9(a6)	| 0191C8
 	move.b	#0x10,0xE4(a6)	| 0191CE
-	move.l	#loc_01AAA4,0x40(a6)	| 0191D4
+	move.l	#Soldier_Action11Aim,0x40(a6)	| 0191D4
 	move.l	#Soldier_WaitWaveA,(a6)	| 0191DC
 	bra.w	Soldier_WaitWaveA	| 0191E2
 | Soldier_Spawn36 [C] EnemySpawnTable entry 36, code $1B green soldier: second wait-and-drop variant (forced spawn in area 1, MAME snapshots, 2026-12-21)
@@ -26778,7 +26778,7 @@ Soldier_Spawn36:
 	move.w	#0x0,0xF6(a6)	| 01921E
 	move.b	#0x0,0xF9(a6)	| 019224
 	move.b	#0x10,0xE4(a6)	| 01922A
-	move.l	#loc_01AAA4,0x40(a6)	| 019230
+	move.l	#Soldier_Action11Aim,0x40(a6)	| 019230
 	move.l	#Soldier_WaitWaveB,(a6)	| 019238
 	bra.w	Soldier_WaitWaveB	| 01923E
 | Soldier_Spawn37 [C] EnemySpawnTable entry 37, code $1B green soldier: waits for its wave, enters from a random side (forced spawn in area 1, MAME snapshots, 2026-12-21)
@@ -26794,7 +26794,7 @@ Soldier_Spawn37:
 	move.w	#0x0,0xF6(a6)	| 01927A
 	move.b	#0x0,0xF9(a6)	| 019280
 	move.b	#0x10,0xE4(a6)	| 019286
-	move.l	#loc_01AAA4,0x40(a6)	| 01928C
+	move.l	#Soldier_Action11Aim,0x40(a6)	| 01928C
 	move.l	#Soldier_WaitWaveRandomSide,(a6)	| 019294
 	bra.w	Soldier_WaitWaveRandomSide	| 01929A
 | Soldier_Spawn38 [C] EnemySpawnTable entry 38, code $1B green soldier: waits for its wave, then fires a shot (forced spawn in area 1, MAME snapshots, 2026-12-21)
@@ -26810,7 +26810,7 @@ Soldier_Spawn38:
 	move.w	#0x0,0xF6(a6)	| 0192D6
 	move.b	#0x0,0xF9(a6)	| 0192DC
 	move.b	#0x10,0xE4(a6)	| 0192E2
-	move.l	#loc_01AAA4,0x40(a6)	| 0192E8
+	move.l	#Soldier_Action11Aim,0x40(a6)	| 0192E8
 	move.l	#Soldier_WaitWaveTruck,(a6)	| 0192F0
 	bra.w	Soldier_WaitWaveTruck	| 0192F6
 | Soldier_NextState [C] next-state routine (+$0C) of the code $1B soldiers: Obj_NextState then jump to the new state (ran in the forced spawns)
@@ -26818,7 +26818,8 @@ Soldier_NextState:
 	jsr	(Obj_NextState).w	| 0192FA
 	movea.l	(a6),a0	| 0192FE
 	jmp	(a0)	| 019300
-loc_019302:
+| Soldier_NextStateDispatch [C] state reached from Soldier_NextState; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_NextStateDispatch:
 	move.l	0x40(a6),(a6)	| 019302
 	movea.l	(a6),a0	| 019306
 	jmp	(a0)	| 019308
@@ -26845,7 +26846,7 @@ Soldier_MoveScripts:
 	dc.b	0x93,0x5C
 tbl_019380:
 	dc.l	Soldier_WalkAcross
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
@@ -26853,7 +26854,7 @@ tbl_019380:
 tbl_0193BC:
 	dc.l	Soldier_WaitWaveA
 	dc.l	Soldier_DropIn
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
@@ -26861,49 +26862,49 @@ tbl_0193BC:
 tbl_0193FC:
 	dc.l	Soldier_WaitWaveB
 	dc.l	Soldier_DropIn
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0x08
 tbl_01942C:
 	dc.l	Soldier_WaitWaveRandomSide
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0x34
 tbl_019458:
 	dc.l	Soldier_WaitWaveTruck
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0x60
 tbl_019484:
 	dc.l	Soldier_JumpAtP1
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0x8C
 tbl_0194B0:
 	dc.l	Soldier_FireRifle
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0xB8
 tbl_0194DC:
 	dc.l	Soldier_Throw
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x94,0xE4
 tbl_019508:
 	dc.l	Soldier_FireRifleB
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x95,0x10
 tbl_019534:
 	dc.l	Soldier_StepDepth
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x01,0x95,0x3C
 tbl_019550:
@@ -26917,19 +26918,19 @@ tbl_019568:
 	dc.b	0x00,0x01,0x95,0x6C
 tbl_019590:
 	dc.l	Soldier_Action05
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x95,0x98
 tbl_0195BC:
 	dc.l	Soldier_Action10
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x00,0x01,0x95,0xC4
 tbl_0195E8:
 	dc.l	Soldier_Action11
-	dc.l	loc_019302
+	dc.l	Soldier_NextStateDispatch
 loc_0195F0:
 	rts	| 0195F0
 loc_0195F2:
@@ -26952,6 +26953,8 @@ loc_01961C:
 	jsr	(Obj_UpdateScreenPos).w	| 019628
 	move.w	0x54(a6),0xA(a6)	| 01962C
 	jmp	(DrawList_Add).w	| 019632
+| Soldier_UnusedFrameEndA [I] spare frame-end routine (set action, shrink, frame, draw) after a jmp; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+Soldier_UnusedFrameEndA:
 	jsr	(Anim_SetAction).w	| 019636
 	jsr	(Obj_SetShrink).w	| 01963A
 	jsr	(Anim_FrameOfAction).w	| 01963E
@@ -26960,6 +26963,8 @@ loc_01961C:
 	jsr	(Collide_AddToListB).w	| 01964A
 	jsr	(Collide_AddToListA).w	| 01964E
 	jmp	(DrawList_Add).w	| 019652
+| Soldier_UnusedFrameEndB [I] second spare frame-end routine; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+Soldier_UnusedFrameEndB:
 	jsr	(Anim_SetAction).w	| 019656
 	jsr	(Obj_SetShrink).w	| 01965A
 	jsr	(Anim_FrameOfAction).w	| 01965E
@@ -26980,9 +26985,10 @@ Soldier_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 019690
 	movea.l	0xA8(a6),a0	| 019696
 	btst.b	#0x0,0x22(a0)	| 01969A
-	beq.w	loc_0196AA	| 0196A0
+	beq.w	Soldier_OnHitTakeHit	| 0196A0
 	ori.b	#0x8,0xB7(a6)	| 0196A4
-loc_0196AA:
+| Soldier_OnHitTakeHit [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitTakeHit:
 	btst.b	#0x5,0xE8(a6)	| 0196AA
 	bne.w	loc_019A2E	| 0196B0
 	tst.b	0xE8(a6)	| 0196B4
@@ -26996,11 +27002,12 @@ loc_0196AA:
 loc_0196D6:
 	movea.l	0xA8(a6),a0	| 0196D6
 	cmpi.b	#0xFF,0x8E(a0)	| 0196DA
-	bne.w	loc_0196EA	| 0196E0
+	bne.w	Soldier_OnHitDispatch_1	| 0196E0
 	move.w	#0x2,0xB0(a6)	| 0196E4
-loc_0196EA:
+| Soldier_OnHitDispatch_1 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitDispatch_1:
 	tst.l	0x24(a6)	| 0196EA
-	beq.w	loc_01972E	| 0196EE
+	beq.w	Soldier_OnHitDispatch_3	| 0196EE
 	lea.l	(dat_019A74,pc),a0	| 0196F2
 	nop	| 0196F6
 	move.w	0xB0(a6),d0	| 0196F8
@@ -27013,10 +27020,11 @@ loc_019706:
 loc_01970C:
 	movea.l	0xA8(a6),a0	| 01970C
 	tst.b	0x7B(a0)	| 019710
-	bpl.w	loc_019722	| 019714
+	bpl.w	Soldier_OnHitDispatch_2	| 019714
 	eori.b	#0x1,0x20(a6)	| 019718
 	bra.w	loc_019618	| 01971E
-loc_019722:
+| Soldier_OnHitDispatch_2 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitDispatch_2:
 	movea.l	0xA4(a6),a0	| 019722
 	jmp	(a0)	| 019726
 loc_019728:
@@ -27025,7 +27033,8 @@ loc_01972A:
 	rts	| 01972A
 loc_01972C:
 	rts	| 01972C
-loc_01972E:
+| Soldier_OnHitDispatch_3 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitDispatch_3:
 	lea.l	(dat_019A80,pc),a0	| 01972E
 	nop	| 019732
 	move.w	0xB0(a6),d0	| 019734
@@ -27033,7 +27042,8 @@ loc_01972E:
 	add.w	d0,d0	| 01973A
 	movea.l	(a0,d0.w),a0	| 01973C
 	jmp	(a0)	| 019740
-loc_019742:
+| Soldier_OnHitSoundAnim07 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitSoundAnim07:
 	move.w	#0x33,d0	| 019742
 	jsr	(Sound_PlayPanned).w	| 019746
 	move.w	#0x7,0x74(a6)	| 01974A
@@ -27069,8 +27079,9 @@ loc_0197B0:
 	clr.b	0x20(a6)	| 0197C2
 	tst.w	0x86(a6)	| 0197C6
 	bne.w	loc_019A8C	| 0197CA
-	bra.w	loc_0198D2	| 0197CE
-loc_0197D2:
+	bra.w	Soldier_OnHitSoundAnim0C	| 0197CE
+| Soldier_OnHitSoundAnim08 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitSoundAnim08:
 	move.w	#0x33,d0	| 0197D2
 	jsr	(Sound_PlayPanned).w	| 0197D6
 	move.w	#0x8,0x74(a6)	| 0197DA
@@ -27092,10 +27103,11 @@ loc_019814:
 	move.w	#0xE0,d2	| 019820
 	jsr	(Range_Above).l	| 019824
 	tst.w	d0	| 01982A
-	beq.w	loc_01983A	| 01982C
+	beq.w	Soldier_OnHitMove	| 01982C
 	move.l	#loc_019842,(a6)	| 019830
 	bra.w	loc_019842	| 019836
-loc_01983A:
+| Soldier_OnHitMove [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitMove:
 	move.l	0x5C(a6),d0	| 01983A
 	add.l	d0,0x50(a6)	| 01983E
 loc_019842:
@@ -27106,7 +27118,7 @@ loc_019842:
 	clr.b	0x20(a6)	| 019854
 	tst.w	0x86(a6)	| 019858
 	bne.w	loc_019A8C	| 01985C
-	bra.w	loc_0199EA	| 019860
+	bra.w	Soldier_OnHitSoundAnim18	| 019860
 loc_019864:
 	move.w	#0x33,d0	| 019864
 	jsr	(Sound_PlayPanned).w	| 019868
@@ -27133,7 +27145,8 @@ loc_0198A6:
 	bne.w	loc_019618	| 0198C4
 	jsr	(Obj_ReleaseScrollLock).w	| 0198C8
 	jmp	(Task_Kill).l	| 0198CC
-loc_0198D2:
+| Soldier_OnHitSoundAnim0C [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitSoundAnim0C:
 	move.w	#0x34,d0	| 0198D2
 	jsr	(Sound_PlayPanned).w	| 0198D6
 	move.w	#0xC,0x74(a6)	| 0198DA
@@ -27159,10 +27172,11 @@ loc_01992A:
 	tst.b	0x79(a6)	| 01992A
 	bpl.w	loc_019618	| 01992E
 	move.w	#0x10,0xB0(a6)	| 019932
-	move.l	#loc_01994A,0xA4(a6)	| 019938
+	move.l	#Soldier_OnHitEnd_1,0xA4(a6)	| 019938
 	move.l	#loc_019A5A,(a6)	| 019940
 	bra.w	loc_019A5A	| 019946
-loc_01994A:
+| Soldier_OnHitEnd_1 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitEnd_1:
 	jsr	(Obj_ReleaseScrollLock).w	| 01994A
 	jmp	(Task_Kill).l	| 01994E
 sub_019954:
@@ -27192,14 +27206,16 @@ loc_019988:
 	addq.w	#0x1,0x54(a6)	| 0199BA
 	addi.w	#0x70,0x24(a6)	| 0199BE
 	move.l	#0x50000,0x64(a6)	| 0199C4
-	move.l	#loc_0199D2,(a6)	| 0199CC
-loc_0199D2:
+	move.l	#Soldier_OnHitEnd_2,(a6)	| 0199CC
+| Soldier_OnHitEnd_2 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitEnd_2:
 	move.l	0x64(a6),d0	| 0199D2
 	add.l	d0,0x24(a6)	| 0199D6
 	cmpi.w	#0x100,0x24(a6)	| 0199DA
 	bcs.w	loc_019618	| 0199E0
 	jmp	(Task_Kill).l	| 0199E4
-loc_0199EA:
+| Soldier_OnHitSoundAnim18 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitSoundAnim18:
 	move.w	#0x34,d0	| 0199EA
 	jsr	(Sound_PlayPanned).w	| 0199EE
 	move.w	#0x18,0x74(a6)	| 0199F2
@@ -27209,10 +27225,11 @@ loc_019A04:
 	tst.b	0x79(a6)	| 019A04
 	bpl.w	loc_019618	| 019A08
 	move.w	#0x10,0xB0(a6)	| 019A0C
-	move.l	#loc_019A24,0xA4(a6)	| 019A12
+	move.l	#Soldier_OnHitEnd_3,0xA4(a6)	| 019A12
 	move.l	#loc_019A5A,(a6)	| 019A1A
 	bra.w	loc_019A5A	| 019A20
-loc_019A24:
+| Soldier_OnHitEnd_3 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitEnd_3:
 	jsr	(Obj_ReleaseScrollLock).w	| 019A24
 	jmp	(Task_Kill).l	| 019A28
 loc_019A2E:
@@ -27238,8 +27255,8 @@ dat_019A74:
 	dc.l	loc_01972A
 	dc.l	loc_01972C
 dat_019A80:
-	dc.l	loc_019742
-	dc.l	loc_0197D2
+	dc.l	Soldier_OnHitSoundAnim07
+	dc.l	Soldier_OnHitSoundAnim08
 	dc.l	loc_019864
 loc_019A8C:
 	clr.b	0xE8(a6)	| 019A8C
@@ -27253,33 +27270,37 @@ loc_019AA6:
 	move.l	#Soldier_OnHit,0xEA(a6)	| 019AAE
 	movea.l	(a6),a0	| 019AB6
 	jmp	(a0)	| 019AB8
-loc_019ABA:
+| Soldier_OnHitDispatch_4 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitDispatch_4:
 	btst.b	#0x5,0xE8(a6)	| 019ABA
-	beq.w	loc_019AF2	| 019AC0
+	beq.w	Soldier_OnHitDispatch_5	| 019AC0
 	neg.l	0x5C(a6)	| 019AC4
 	eori.b	#0x1,0x22(a6)	| 019AC8
 	clr.b	0xE8(a6)	| 019ACE
-	move.l	#loc_019B06,0xEA(a6)	| 019AD2
+	move.l	#Soldier_OnHitEnd_4,0xEA(a6)	| 019AD2
 	move.b	#0xFF,0x8F(a6)	| 019ADA
 	movea.l	0xA8(a6),a0	| 019AE0
 	move.b	0x8D(a0),0x8D(a6)	| 019AE4
 	move.l	0xC(a6),(a6)	| 019AEA
 	movea.l	(a6),a0	| 019AEE
 	jmp	(a0)	| 019AF0
-loc_019AF2:
+| Soldier_OnHitDispatch_5 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitDispatch_5:
 	clr.b	0xE8(a6)	| 019AF2
 	move.l	0xEA(a6),(a6)	| 019AF6
-	move.l	#loc_019ABA,0xEA(a6)	| 019AFA
+	move.l	#Soldier_OnHitDispatch_4,0xEA(a6)	| 019AFA
 	movea.l	(a6),a0	| 019B02
 	jmp	(a0)	| 019B04
-loc_019B06:
+| Soldier_OnHitEnd_4 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitEnd_4:
 	jmp	(Task_Kill).w	| 019B06
 loc_019B0A:
 	btst.b	#0x5,0xE8(a6)	| 019B0A
-	beq.w	loc_019B1E	| 019B10
+	beq.w	Soldier_OnHitDispatch_6	| 019B10
 	neg.l	0x5C(a6)	| 019B14
 	eori.b	#0x1,0x22(a6)	| 019B18
-loc_019B1E:
+| Soldier_OnHitDispatch_6 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_OnHitDispatch_6:
 	clr.b	0xE8(a6)	| 019B1E
 	move.l	0xEA(a6),(a6)	| 019B22
 	move.l	#loc_019B0A,0xEA(a6)	| 019B26
@@ -27297,8 +27318,9 @@ Soldier_WalkAcross:
 	beq.w	loc_019B5E	| 019B56
 	neg.l	0x5C(a6)	| 019B5A
 loc_019B5E:
-	move.l	#loc_019B64,(a6)	| 019B5E
-loc_019B64:
+	move.l	#Soldier_WalkAcrossMove,(a6)	| 019B5E
+| Soldier_WalkAcrossMove [C] state reached from Soldier_WalkAcross; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WalkAcrossMove:
 	jsr	(Obj_UpdateScreenPos).w	| 019B64
 	move.w	0x14(a6),d0	| 019B68
 	move.w	#0x30,d1	| 019B6C
@@ -27325,8 +27347,9 @@ Soldier_WalkAway:
 	beq.w	loc_019BC8	| 019BC0
 	neg.l	0x5C(a6)	| 019BC4
 loc_019BC8:
-	move.l	#loc_019BCE,(a6)	| 019BC8
-loc_019BCE:
+	move.l	#Soldier_WalkAwayEndAnim0A,(a6)	| 019BC8
+| Soldier_WalkAwayEndAnim0A [C] state reached from Soldier_WalkAway; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WalkAwayEndAnim0A:
 	move.l	0x5C(a6),d0	| 019BCE
 	add.l	d0,0x50(a6)	| 019BD2
 	jsr	(Obj_UpdateScreenPos).w	| 019BD6
@@ -27338,6 +27361,8 @@ loc_019BCE:
 	beq.w	loc_0195F2	| 019BEE
 	jsr	(Obj_DropScrollLock).w	| 019BF2
 	jmp	(Task_Kill).l	| 019BF6
+| Soldier_UnusedMoveAnim0A [I] move entry: sub-action $0A, aims at player 1; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+Soldier_UnusedMoveAnim0A:
 	clr.b	0x71(a6)	| 019BFC
 	move.w	#0xA,0x74(a6)	| 019C00
 	andi.b	#0x7F,0x79(a6)	| 019C06
@@ -27391,8 +27416,9 @@ Soldier_FireRifle:
 	andi.b	#0x7F,0x79(a6)	| 019CC6
 	jsr	(Anim_SetAction).w	| 019CCC
 	move.w	#0xB4,0xB0(a6)	| 019CD0
-	move.l	#loc_019CDC,(a6)	| 019CD6
-loc_019CDC:
+	move.l	#Soldier_FireRifleAim_1,(a6)	| 019CD6
+| Soldier_FireRifleAim_1 [C] state reached from Soldier_FireRifle; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_FireRifleAim_1:
 	jsr	(Obj_AimAtP1).w	| 019CDC
 	move.l	a4,0x90(a6)	| 019CE0
 	jsr	(Obj_FaceTarget).w	| 019CE4
@@ -27403,8 +27429,9 @@ loc_019CDC:
 	bmi.w	loc_019CFE	| 019CF6
 	bra.w	loc_0195F6	| 019CFA
 loc_019CFE:
-	move.l	#loc_019D04,(a6)	| 019CFE
-loc_019D04:
+	move.l	#Soldier_FireRifleSpawn,(a6)	| 019CFE
+| Soldier_FireRifleSpawn [C] state reached from Soldier_FireRifle; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_FireRifleSpawn:
 	btst.b	#0x3,0x79(a6)	| 019D04
 	beq.w	loc_0195F2	| 019D0A
 	lea.l	(Soldier_Bullet,pc),a0	| 019D0E
@@ -27423,8 +27450,9 @@ loc_019D46:
 	tst.b	0x79(a6)	| 019D46
 	bpl.w	loc_0195F2	| 019D4A
 	move.w	#0x1E,0xB0(a6)	| 019D4E
-	move.l	#loc_019D5A,(a6)	| 019D54
-loc_019D5A:
+	move.l	#Soldier_FireRifleAim_2,(a6)	| 019D54
+| Soldier_FireRifleAim_2 [C] state reached from Soldier_FireRifle; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_FireRifleAim_2:
 	subq.w	#0x1,0xB0(a6)	| 019D5A
 	bpl.w	loc_0195F2	| 019D5E
 	move.b	#0x0,0xF9(a6)	| 019D62
@@ -27437,7 +27465,7 @@ Soldier_Bullet:
 	move.w	#0x50,d0	| 019D7A
 	jsr	(Sound_PlayPanned).w	| 019D7E
 	move.l	#loc_019EBA,0xC(a6)	| 019D82
-	move.l	#loc_019ABA,0xEA(a6)	| 019D8A
+	move.l	#Soldier_OnHitDispatch_4,0xEA(a6)	| 019D8A
 	move.b	#0x1,0xE5(a6)	| 019D92
 	move.b	#0x1,0xE6(a6)	| 019D98
 	move.b	#0x2,0x1E(a6)	| 019D9E
@@ -27461,9 +27489,10 @@ loc_019DFA:
 	jsr	(Obj_FaceMoveDirection).w	| 019DFA
 	jsr	(sub_019E30,pc)	| 019DFE
 	nop	| 019E02
-	move.l	#loc_01ABF0,0xA4(a6)	| 019E04
-	move.l	#loc_019E12,(a6)	| 019E0C
-loc_019E12:
+	move.l	#Soldier_Action11CheckEdge_2,0xA4(a6)	| 019E04
+	move.l	#Soldier_BulletEnd_1,(a6)	| 019E0C
+| Soldier_BulletEnd_1 [C] state reached from Soldier_Bullet; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_BulletEnd_1:
 	move.l	0x5C(a6),d0	| 019E12
 	add.l	d0,0x50(a6)	| 019E16
 	movea.l	0xA4(a6),a0	| 019E1A
@@ -27495,8 +27524,9 @@ loc_019E64:
 loc_019E8C:
 	move.w	#0x5,0xB2(a6)	| 019E8C
 	andi.b	#0x7F,0x79(a6)	| 019E92
-	move.l	#loc_019E9E,(a6)	| 019E98
-loc_019E9E:
+	move.l	#Soldier_BulletEnd_2,(a6)	| 019E98
+| Soldier_BulletEnd_2 [C] state reached from Soldier_Bullet; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_BulletEnd_2:
 	tst.b	0x79(a6)	| 019E9E
 	bpl.w	loc_019618	| 019EA2
 	subq.w	#0x1,0xB2(a6)	| 019EA6
@@ -27505,9 +27535,10 @@ loc_019E9E:
 	bpl.b	loc_019E8C	| 019EB2
 	jmp	(Task_Kill).l	| 019EB4
 loc_019EBA:
-	move.l	#loc_01ABF0,0xA4(a6)	| 019EBA
-	move.l	#loc_019EC8,(a6)	| 019EC2
-loc_019EC8:
+	move.l	#Soldier_Action11CheckEdge_2,0xA4(a6)	| 019EBA
+	move.l	#Soldier_BulletEnd_3,(a6)	| 019EC2
+| Soldier_BulletEnd_3 [C] state reached from Soldier_Bullet; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_BulletEnd_3:
 	move.l	0x5C(a6),d0	| 019EC8
 	add.l	d0,0x50(a6)	| 019ECC
 	movea.l	0xA4(a6),a0	| 019ED0
@@ -27522,8 +27553,9 @@ Soldier_FireRifleB:
 	andi.b	#0x7F,0x79(a6)	| 019EF0
 	jsr	(Anim_SetAction).w	| 019EF6
 	move.w	#0xB4,0xB0(a6)	| 019EFA
-	move.l	#loc_019F06,(a6)	| 019F00
-loc_019F06:
+	move.l	#Soldier_FireRifleBAim,(a6)	| 019F00
+| Soldier_FireRifleBAim [C] state reached from Soldier_FireRifleB; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_FireRifleBAim:
 	jsr	(Obj_AimAtP1).w	| 019F06
 	move.l	a4,0x90(a6)	| 019F0A
 	jsr	(Obj_FaceTarget).w	| 019F0E
@@ -27534,8 +27566,9 @@ loc_019F06:
 	bmi.w	loc_019F28	| 019F20
 	bra.w	loc_0195F6	| 019F24
 loc_019F28:
-	move.l	#loc_019F2E,(a6)	| 019F28
-loc_019F2E:
+	move.l	#Soldier_FireRifleBSpawn,(a6)	| 019F28
+| Soldier_FireRifleBSpawn [C] state reached from Soldier_FireRifleB; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_FireRifleBSpawn:
 	btst.b	#0x3,0x79(a6)	| 019F2E
 	beq.w	loc_0195F2	| 019F34
 	lea.l	(Soldier_BulletB,pc),a0	| 019F38
@@ -27566,7 +27599,7 @@ Soldier_BulletB:
 	move.w	#0x50,d0	| 019F9A
 	jsr	(Sound_PlayPanned).w	| 019F9E
 	move.l	#loc_019EBA,0xC(a6)	| 019FA2
-	move.l	#loc_019ABA,0xEA(a6)	| 019FAA
+	move.l	#Soldier_OnHitDispatch_4,0xEA(a6)	| 019FAA
 	move.b	#0x1,0xE5(a6)	| 019FB2
 	move.b	#0x1,0xE6(a6)	| 019FB8
 	move.b	#0x2,0x1E(a6)	| 019FBE
@@ -27590,9 +27623,10 @@ loc_01A000:
 loc_01A01A:
 	jsr	(Obj_FaceMoveDirection).w	| 01A01A
 	jsr	(sub_019E30,pc)	| 01A01E
-	move.l	#loc_01ABF0,0xA4(a6)	| 01A022
-	move.l	#loc_01A030,(a6)	| 01A02A
-loc_01A030:
+	move.l	#Soldier_Action11CheckEdge_2,0xA4(a6)	| 01A022
+	move.l	#Soldier_BulletBEnd,(a6)	| 01A02A
+| Soldier_BulletBEnd [C] state reached from Soldier_BulletB; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_BulletBEnd:
 	move.l	0x5C(a6),d0	| 01A030
 	add.l	d0,0x50(a6)	| 01A034
 	movea.l	0xA4(a6),a0	| 01A038
@@ -27618,21 +27652,25 @@ loc_01A082:
 	move.b	#0x1,0xF8(a6)	| 01A082
 	jsr	(Obj_TakeScrollLock).w	| 01A088
 	move.w	#0x78,0xB0(a6)	| 01A08C
-	move.l	#loc_01A098,(a6)	| 01A092
-loc_01A098:
+	move.l	#Soldier_WaitWaveAAim,(a6)	| 01A092
+| Soldier_WaitWaveAAim [C] state reached from Soldier_WaitWaveA; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WaitWaveAAim:
 	jsr	(Obj_AimAtP1).w	| 01A098
 	move.l	a4,0x90(a6)	| 01A09C
 	jsr	(Obj_FaceTarget).w	| 01A0A0
 	jsr	(Obj_TargetInDepth).w	| 01A0A4
 	tst.l	d0	| 01A0A8
-	beq.w	loc_01A0BA	| 01A0AA
+	beq.w	Soldier_WaitWaveAWaitAnim05	| 01A0AA
 	subq.w	#0x1,0xB0(a6)	| 01A0AE
-	bmi.w	loc_01A0BA	| 01A0B2
+	bmi.w	Soldier_WaitWaveAWaitAnim05	| 01A0B2
 	bra.w	loc_019618	| 01A0B6
-loc_01A0BA:
+| Soldier_WaitWaveAWaitAnim05 [C] state reached from Soldier_WaitWaveA; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WaitWaveAWaitAnim05:
 	move.b	#0x0,0xF9(a6)	| 01A0BA
 	move.l	0xC(a6),(a6)	| 01A0C0
 	bra.w	loc_019618	| 01A0C4
+| Soldier_UnusedWaitAnim [I] state entry that sets a sub-action and aims; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+Soldier_UnusedWaitAnim:
 	clr.b	0x71(a6)	| 01A0C8
 	move.w	#0x5,0x74(a6)	| 01A0CC
 	move.w	#0xB4,0xB0(a6)	| 01A0D2
@@ -27656,22 +27694,25 @@ Soldier_Throw:
 	move.w	#0x0,0x74(a6)	| 01A10E
 	jsr	(Anim_SetAction).w	| 01A114
 	move.w	#0xB4,0xB0(a6)	| 01A118
-	move.l	#loc_01A124,(a6)	| 01A11E
-loc_01A124:
+	move.l	#Soldier_ThrowAim,(a6)	| 01A11E
+| Soldier_ThrowAim [C] state reached from Soldier_Throw; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_ThrowAim:
 	jsr	(Obj_AimAtP1).w	| 01A124
 	move.l	a4,0x90(a6)	| 01A128
 	jsr	(Obj_FaceTarget).w	| 01A12C
 	jsr	(Obj_TargetInDepth).w	| 01A130
 	tst.l	d0	| 01A134
-	beq.w	loc_01A146	| 01A136
+	beq.w	Soldier_ThrowWaitAnim06	| 01A136
 	subq.w	#0x1,0xB0(a6)	| 01A13A
-	bmi.w	loc_01A146	| 01A13E
+	bmi.w	Soldier_ThrowWaitAnim06	| 01A13E
 	bra.w	loc_0195F6	| 01A142
-loc_01A146:
+| Soldier_ThrowWaitAnim06 [C] state reached from Soldier_Throw; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_ThrowWaitAnim06:
 	move.w	#0x6,0x74(a6)	| 01A146
 	andi.b	#0x7F,0x79(a6)	| 01A14C
-	move.l	#loc_01A158,(a6)	| 01A152
-loc_01A158:
+	move.l	#Soldier_ThrowSpawn,(a6)	| 01A152
+| Soldier_ThrowSpawn [C] state reached from Soldier_Throw; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_ThrowSpawn:
 	btst.b	#0x3,0x79(a6)	| 01A158
 	beq.w	loc_0195F2	| 01A15E
 	lea.l	(Soldier_Thrown,pc),a0	| 01A162
@@ -27715,8 +27756,9 @@ loc_01A20E:
 	jsr	(Obj_FaceMoveDirection).w	| 01A20E
 	move.l	#0x80000,0x64(a6)	| 01A212
 	move.l	#loc_008000,0x6A(a6)	| 01A21A
-	move.l	#loc_01A228,(a6)	| 01A222
-loc_01A228:
+	move.l	#Soldier_ThrownSoundAnim1C,(a6)	| 01A222
+| Soldier_ThrownSoundAnim1C [C] state reached from Soldier_Thrown; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_ThrownSoundAnim1C:
 	move.l	0x5C(a6),d0	| 01A228
 	add.l	d0,0x50(a6)	| 01A22C
 	jsr	(Obj_ApplyGravity).w	| 01A230
@@ -27726,8 +27768,9 @@ loc_01A228:
 	andi.b	#0x7F,0x79(a6)	| 01A244
 	move.w	#0x52,d0	| 01A24A
 	jsr	(Sound_PlayPanned).w	| 01A24E
-	move.l	#loc_01A258,(a6)	| 01A252
-loc_01A258:
+	move.l	#Soldier_ThrownEnd,(a6)	| 01A252
+| Soldier_ThrownEnd [C] state reached from Soldier_Thrown; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_ThrownEnd:
 	tst.b	0x79(a6)	| 01A258
 	bpl.w	loc_0195F2	| 01A25C
 	jmp	(Task_Kill).l	| 01A260
@@ -27802,15 +27845,16 @@ Soldier_WalkToP1:
 	jsr	(Obj_SpeedVector).w	| 01A372
 	move.l	d0,0x5C(a6)	| 01A376
 	move.l	d1,0x60(a6)	| 01A37A
-	move.l	#loc_01A384,(a6)	| 01A37E
-loc_01A384:
+	move.l	#Soldier_WalkToP1Move,(a6)	| 01A37E
+| Soldier_WalkToP1Move [C] state reached from Soldier_WalkToP1; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WalkToP1Move:
 	move.l	0x5C(a6),d0	| 01A384
 	move.l	0x60(a6),d1	| 01A388
 	add.l	d0,0x50(a6)	| 01A38C
 	add.l	d1,0x54(a6)	| 01A390
 	jsr	(Obj_ClampYToCamera).w	| 01A394
 	tst.w	d0	| 01A398
-	beq.w	loc_01A3C6	| 01A39A
+	beq.w	Soldier_WalkToP1End	| 01A39A
 	move.l	#loc_028000,0x5C(a6)	| 01A39E
 	btst.b	#0x0,0x22(a6)	| 01A3A6
 	beq.w	loc_01A3B4	| 01A3AC
@@ -27821,7 +27865,8 @@ loc_01A3B4:
 loc_01A3BE:
 	move.l	0x5C(a6),d0	| 01A3BE
 	add.l	d0,0x50(a6)	| 01A3C2
-loc_01A3C6:
+| Soldier_WalkToP1End [C] state reached from Soldier_WalkToP1; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WalkToP1End:
 	jsr	(Obj_UpdateScreenPos).w	| 01A3C6
 	move.w	0x14(a6),d0	| 01A3CA
 	move.w	#0xFFE0,d1	| 01A3CE
@@ -27849,8 +27894,9 @@ loc_01A420:
 	move.b	#0x1,0xF8(a6)	| 01A420
 	jsr	(Obj_TakeScrollLock).w	| 01A426
 	move.w	#0x78,0xB0(a6)	| 01A42A
-	move.l	#loc_01A436,(a6)	| 01A430
-loc_01A436:
+	move.l	#Soldier_WaitWaveBAim,(a6)	| 01A430
+| Soldier_WaitWaveBAim [C] state reached from Soldier_WaitWaveB; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WaitWaveBAim:
 	jsr	(Obj_AimAtP1).w	| 01A436
 	move.l	a4,0x90(a6)	| 01A43A
 	jsr	(Obj_FaceTarget).w	| 01A43E
@@ -27874,8 +27920,9 @@ loc_01A470:
 	jsr	(Obj_TakeScrollLock).w	| 01A476
 	clr.w	0xB0(a6)	| 01A47A
 	move.b	0xBA(a6),0xB1(a6)	| 01A47E
-	move.l	#loc_01A48A,(a6)	| 01A484
-loc_01A48A:
+	move.l	#Soldier_WaitWaveRandomSidePickAnim0F,(a6)	| 01A484
+| Soldier_WaitWaveRandomSidePickAnim0F [C] state reached from Soldier_WaitWaveRandomSide; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WaitWaveRandomSidePickAnim0F:
 	subq.w	#0x1,0xB0(a6)	| 01A48A
 	bpl.w	loc_0195F0	| 01A48E
 	move.w	#0xF,0x74(a6)	| 01A492
@@ -27884,9 +27931,10 @@ loc_01A48A:
 	moveq	#0x0,d0	| 01A4A4
 	jsr	(Rand_Byte).w	| 01A4A6
 	andi.b	#0x1,d0	| 01A4AA
-	beq.w	loc_01A4B8	| 01A4AE
+	beq.w	Soldier_WaitWaveRandomSideSpawn	| 01A4AE
 	ori.b	#0x1,0x22(a6)	| 01A4B2
-loc_01A4B8:
+| Soldier_WaitWaveRandomSideSpawn [C] state reached from Soldier_WaitWaveRandomSide; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WaitWaveRandomSideSpawn:
 	lea.l	(loc_01A5AC,pc),a0	| 01A4B8
 	nop	| 01A4BC
 	move.w	#0x3010,d0	| 01A4BE
@@ -27920,12 +27968,14 @@ loc_01A530:
 	move.l	#loc_008000,0x6A(a6)	| 01A540
 	move.l	#0xFFFD8000,0x5C(a6)	| 01A548
 	btst.b	#0x0,0x22(a6)	| 01A550
-	beq.w	loc_01A55E	| 01A556
+	beq.w	Soldier_WaitWaveRandomSideWaitAnim13	| 01A556
 	neg.l	0x5C(a6)	| 01A55A
-loc_01A55E:
+| Soldier_WaitWaveRandomSideWaitAnim13 [C] state reached from Soldier_WaitWaveRandomSide; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WaitWaveRandomSideWaitAnim13:
 	move.w	#0x13,0x74(a6)	| 01A55E
-	move.l	#loc_01A56A,(a6)	| 01A564
-loc_01A56A:
+	move.l	#Soldier_WaitWaveRandomSideFallAnim14,(a6)	| 01A564
+| Soldier_WaitWaveRandomSideFallAnim14 [C] state reached from Soldier_WaitWaveRandomSide; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WaitWaveRandomSideFallAnim14:
 	move.l	0x5C(a6),d0	| 01A56A
 	add.l	d0,0x50(a6)	| 01A56E
 	jsr	(Obj_ApplyGravity).w	| 01A572
@@ -27964,8 +28014,9 @@ loc_01A608:
 	btst.b	#0x5,0xB7(a6)	| 01A608
 	beq.w	loc_019618	| 01A60E
 	move.l	#0x30000,0x64(a6)	| 01A612
-	move.l	#loc_01A620,(a6)	| 01A61A
-loc_01A620:
+	move.l	#Soldier_WaitWaveRandomSideEnd,(a6)	| 01A61A
+| Soldier_WaitWaveRandomSideEnd [C] state reached from Soldier_WaitWaveRandomSide; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WaitWaveRandomSideEnd:
 	move.l	0x64(a6),d0	| 01A620
 	add.l	d0,0x24(a6)	| 01A624
 	cmpi.w	#0xC8,0x24(a6)	| 01A628
@@ -27981,8 +28032,9 @@ loc_01A642:
 	jsr	(Obj_TakeScrollLock).w	| 01A648
 	clr.w	0xB0(a6)	| 01A64C
 	move.b	0xBA(a6),0xB1(a6)	| 01A650
-	move.l	#loc_01A65C,(a6)	| 01A656
-loc_01A65C:
+	move.l	#Soldier_WaitWaveTruckSpawn,(a6)	| 01A656
+| Soldier_WaitWaveTruckSpawn [C] state reached from Soldier_WaitWaveTruck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WaitWaveTruckSpawn:
 	subq.w	#0x1,0xB0(a6)	| 01A65C
 	bpl.w	loc_0195F0	| 01A660
 	jsr	(Obj_AimAtP1).w	| 01A664
@@ -28023,7 +28075,7 @@ loc_01A6B2:
 loc_01A712:
 	moveq	#0x2,d1	| 01A712
 loc_01A714:
-	lea.l	(loc_01A7E0,pc),a0	| 01A714
+	lea.l	(Soldier_WaitWaveTruckWaitAnim12,pc),a0	| 01A714
 	nop	| 01A718
 	move.w	#0x3000,d0	| 01A71A
 	jsr	(Task_Spawn).l	| 01A71E
@@ -28061,20 +28113,23 @@ loc_01A714:
 	nop	| 01A7CC
 	move.w	(a0,d0.w),0xB0(a1)	| 01A7CE
 	dbra	d1,loc_01A714	| 01A7D4
-	move.l	#loc_01A7E0,(a6)	| 01A7D8
+	move.l	#Soldier_WaitWaveTruckWaitAnim12,(a6)	| 01A7D8
 	rts	| 01A7DE
-loc_01A7E0:
+| Soldier_WaitWaveTruckWaitAnim12 [C] state reached from Soldier_WaitWaveTruck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WaitWaveTruckWaitAnim12:
 	subq.w	#0x1,0xB0(a6)	| 01A7E0
 	bpl.w	loc_0195F0	| 01A7E4
 	move.w	#0x12,0x74(a6)	| 01A7E8
 	andi.b	#0x7F,0x79(a6)	| 01A7EE
-	move.l	#loc_01A7FA,(a6)	| 01A7F4
-loc_01A7FA:
+	move.l	#Soldier_WaitWaveTruckWaitAnim13,(a6)	| 01A7F4
+| Soldier_WaitWaveTruckWaitAnim13 [C] state reached from Soldier_WaitWaveTruck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WaitWaveTruckWaitAnim13:
 	tst.b	0x79(a6)	| 01A7FA
 	bpl.w	loc_019618	| 01A7FE
 	move.w	#0x13,0x74(a6)	| 01A802
-	move.l	#loc_01A80E,(a6)	| 01A808
-loc_01A80E:
+	move.l	#Soldier_WaitWaveTruckFallAnim14,(a6)	| 01A808
+| Soldier_WaitWaveTruckFallAnim14 [C] state reached from Soldier_WaitWaveTruck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_WaitWaveTruckFallAnim14:
 	move.l	0x5C(a6),d0	| 01A80E
 	add.l	d0,0x50(a6)	| 01A812
 	jsr	(Obj_ApplyGravity).w	| 01A816
@@ -28103,10 +28158,11 @@ Soldier_Truck:
 	move.l	#0xFFFC0000,0x5C(a6)	| 01A878
 	move.l	#0x2000,0x60(a6)	| 01A880
 	btst.b	#0x0,0x22(a6)	| 01A888
-	beq.w	loc_01A89A	| 01A88E
+	beq.w	Soldier_TruckSpawn	| 01A88E
 	neg.l	0x5C(a6)	| 01A892
 	neg.l	0x60(a6)	| 01A896
-loc_01A89A:
+| Soldier_TruckSpawn [C] state reached from Soldier_Truck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_TruckSpawn:
 	lea.l	(loc_032BD4).l,a0	| 01A89A
 	move.w	#0x3200,d0	| 01A8A0
 	jsr	(Task_Spawn).l	| 01A8A4
@@ -28117,8 +28173,9 @@ loc_01A89A:
 	clr.b	0xB7(a1)	| 01A8C0
 	move.l	a6,0x94(a1)	| 01A8C4
 	move.l	a1,0x98(a6)	| 01A8C8
-	move.l	#loc_01A8D2,(a6)	| 01A8CC
-loc_01A8D2:
+	move.l	#Soldier_TruckMoveAnim15,(a6)	| 01A8CC
+| Soldier_TruckMoveAnim15 [C] state reached from Soldier_Truck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_TruckMoveAnim15:
 	move.l	0x5C(a6),d0	| 01A8D2
 	add.l	d0,0x50(a6)	| 01A8D6
 	move.l	0x60(a6),d0	| 01A8DA
@@ -28136,8 +28193,9 @@ loc_01A8D2:
 	ori.b	#0x20,0xB7(a0)	| 01A90C
 	move.w	#0x15,0x74(a6)	| 01A912
 	move.w	#0xF0,0xB0(a6)	| 01A918
-	move.l	#loc_01A924,(a6)	| 01A91E
-loc_01A924:
+	move.l	#Soldier_TruckSpawnAnim16,(a6)	| 01A91E
+| Soldier_TruckSpawnAnim16 [C] state reached from Soldier_Truck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_TruckSpawnAnim16:
 	subq.w	#0x1,0xB0(a6)	| 01A924
 	bpl.w	loc_019618	| 01A928
 	move.w	#0x16,0x74(a6)	| 01A92C
@@ -28152,8 +28210,9 @@ loc_01A924:
 	clr.b	0xB7(a1)	| 01A95C
 	move.l	a6,0x94(a1)	| 01A960
 	move.l	a1,0x98(a6)	| 01A964
-	move.l	#loc_01A96E,(a6)	| 01A968
-loc_01A96E:
+	move.l	#Soldier_TruckEnd,(a6)	| 01A968
+| Soldier_TruckEnd [C] state reached from Soldier_Truck; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_TruckEnd:
 	move.l	0x5C(a6),d0	| 01A96E
 	add.l	d0,0x50(a6)	| 01A972
 	move.l	0x60(a6),d0	| 01A976
@@ -28172,8 +28231,9 @@ loc_01A96E:
 Soldier_Action05:
 	move.w	#0x5,0x74(a6)	| 01A9A8
 	move.w	#0x3C,0xB0(a6)	| 01A9AE
-	move.l	#loc_01A9BA,(a6)	| 01A9B4
-loc_01A9BA:
+	move.l	#Soldier_Action05Aim,(a6)	| 01A9B4
+| Soldier_Action05Aim [C] state reached from Soldier_Action05; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_Action05Aim:
 	jsr	(Obj_AimAtP1).w	| 01A9BA
 	move.l	a4,0x90(a6)	| 01A9BE
 	jsr	(Obj_FaceTarget).w	| 01A9C2
@@ -28231,15 +28291,17 @@ loc_01AA82:
 	move.b	#0x0,0xF9(a6)	| 01AA96
 	move.l	0xC(a6),(a6)	| 01AA9C
 	bra.w	loc_0195F6	| 01AAA0
-loc_01AAA4:
+| Soldier_Action11Aim [C] state reached from Soldier_Action11; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_Action11Aim:
 	jsr	(Obj_AimAtP1).w	| 01AAA4
 	move.l	a4,0x90(a6)	| 01AAA8
 	move.b	#0x0,0xB6(a6)	| 01AAAC
 	jsr	(Obj_TargetInDepth).w	| 01AAB2
 	tst.w	d0	| 01AAB6
-	bne.w	loc_01AAC2	| 01AAB8
+	bne.w	Soldier_Action11Dispatch	| 01AAB8
 	move.b	#0x1,0xB6(a6)	| 01AABC
-loc_01AAC2:
+| Soldier_Action11Dispatch [C] state reached from Soldier_Action11; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_Action11Dispatch:
 	moveq	#0x0,d0	| 01AAC2
 	move.b	0xB6(a6),d0	| 01AAC4
 	lea.l	(dat_01AAE6,pc),a0	| 01AAC8
@@ -28255,7 +28317,7 @@ loc_01AAC2:
 	jmp	(a0)	| 01AAE4
 dat_01AAE6:
 	dc.l	loc_01AB1E
-	dc.l	loc_01AB34
+	dc.l	Soldier_Action11Pick_1
 sub_01AAEE:
 	jsr	(Obj_AimAtP1).w	| 01AAEE
 	move.l	a4,0x90(a6)	| 01AAF2
@@ -28278,7 +28340,8 @@ loc_01AB1E:
 	nop	| 01AB28
 	move.b	(a0,d0.w),0xF9(a6)	| 01AB2A
 	bra.w	Soldier_ChooseMove	| 01AB30
-loc_01AB34:
+| Soldier_Action11Pick_1 [C] state reached from Soldier_Action11; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_Action11Pick_1:
 	moveq	#0x0,d0	| 01AB34
 	move.b	0xB6(a6),d0	| 01AB36
 	lea.l	(dat_01ABA4,pc),a1	| 01AB3A
@@ -28288,12 +28351,13 @@ loc_01AB34:
 	lea.l	(dat_01ABA8,pc),a1	| 01AB4A
 	nop	| 01AB4E
 	cmpi.b	#0xFF,0xF9(a6)	| 01AB50
-	bne.w	loc_01AB68	| 01AB56
+	bne.w	Soldier_Action11Pick_2	| 01AB56
 	moveq	#0x0,d0	| 01AB5A
 	jsr	(Rand_Byte).w	| 01AB5C
 	andi.b	#0x7,d0	| 01AB60
 	bra.w	loc_01AB9A	| 01AB64
-loc_01AB68:
+| Soldier_Action11Pick_2 [C] state reached from Soldier_Action11; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_Action11Pick_2:
 	lea.l	(dat_01ABB0,pc),a1	| 01AB68
 	nop	| 01AB6C
 	cmpi.b	#0xFE,0xF9(a6)	| 01AB6E
@@ -28324,18 +28388,22 @@ dat_01ABC0:
 	dc.b	0x05,0x05,0x05,0x06
 sub_01ABC4:
 	tst.b	0xF8(a1)	| 01ABC4
-	beq.b	loc_01ABD4	| 01ABC8
-	bmi.b	loc_01ABD4	| 01ABCA
+	beq.b	Soldier_Action11CheckEdge_1	| 01ABC8
+	bmi.b	Soldier_Action11CheckEdge_1	| 01ABCA
 	addq.b	#0x1,(SCROLL_LOCKS-A5_BASE,a5)	| 01ABCC
 	neg.b	0xF8(a1)	| 01ABD0
-loc_01ABD4:
+| Soldier_Action11CheckEdge_1 [C] state reached from Soldier_Action11; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_Action11CheckEdge_1:
 	rts	| 01ABD4
+| Soldier_UnusedEdgeCheck [I] Obj_ScreenColumn check after a terminal jump; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+Soldier_UnusedEdgeCheck:
 	jsr	(Obj_ScreenColumn).w	| 01ABD6
 	cmpi.w	#0x2,d1	| 01ABDA
 	beq.w	loc_01AC02	| 01ABDE
 	ori.b	#0x2,0xB7(a6)	| 01ABE2
-	move.l	#loc_01ABF0,0xA4(a6)	| 01ABE8
-loc_01ABF0:
+	move.l	#Soldier_Action11CheckEdge_2,0xA4(a6)	| 01ABE8
+| Soldier_Action11CheckEdge_2 [C] state reached from Soldier_Action11; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
+Soldier_Action11CheckEdge_2:
 	jsr	(Obj_ScreenColumn).w	| 01ABF0
 	cmpi.w	#0x2,d1	| 01ABF4
 	bne.w	loc_01AC02	| 01ABF8
@@ -28404,9 +28472,10 @@ loc_01AD0A:
 | SpiritLantern_Delay [C] entries 39/40: waits +$B2 frames, then sound $77 and takes the screen centre as circle centre (ran in MAME forced spawns 2026-12-22)
 SpiritLantern_Delay:
 	subq.w	#0x1,0xB2(a6)	| 01AD14
-	bmi.b	loc_01AD1C	| 01AD18
+	bmi.b	SpiritLantern_DelaySound	| 01AD18
 	rts	| 01AD1A
-loc_01AD1C:
+| SpiritLantern_DelaySound [C] state reached from SpiritLantern_Delay; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls
+SpiritLantern_DelaySound:
 	move.w	#0x77,d0	| 01AD1C
 	jsr	(Sound_PlayPanned).w	| 01AD20
 	move.l	#SpiritLantern_CircleIn,(a6)	| 01AD24
@@ -28427,15 +28496,16 @@ loc_01AD1C:
 SpiritLantern_CircleIn:
 	subq.w	#0x1,0x80(a6)	| 01AD5E
 	cmpi.w	#0x8C,0x80(a6)	| 01AD62
-	bgt.b	loc_01AD80	| 01AD68
+	bgt.b	SpiritLantern_CircleAim	| 01AD68
 	move.w	#0x8C,0x80(a6)	| 01AD6A
 	move.l	#SpiritLantern_Circle,(a6)	| 01AD70
 | SpiritLantern_Circle [C] entries 39/40: circles at radius $8C until its timer ends and it is level with player 1 (ran in MAME forced spawns 2026-12-22)
 SpiritLantern_Circle:
 	subq.w	#0x1,0xB0(a6)	| 01AD76
-	bpl.b	loc_01AD80	| 01AD7A
+	bpl.b	SpiritLantern_CircleAim	| 01AD7A
 	clr.w	0xB0(a6)	| 01AD7C
-loc_01AD80:
+| SpiritLantern_CircleAim [C] state reached from SpiritLantern_Circle; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls
+SpiritLantern_CircleAim:
 	move.w	0x40(a6),d0	| 01AD80
 	add.b	d0,0x85(a6)	| 01AD84
 	jsr	(Obj_SpeedVector).w	| 01AD88
@@ -28553,9 +28623,10 @@ loc_01AF22:
 | SpiritLantern_Delay41 [C] entry 41: waits +$B0 frames, sound $77, lines up with player 1 in depth (ran in MAME forced spawns 2026-12-22)
 SpiritLantern_Delay41:
 	subq.w	#0x1,0xB0(a6)	| 01AF2C
-	bmi.b	loc_01AF34	| 01AF30
+	bmi.b	SpiritLantern_Delay41SoundAnim00	| 01AF30
 	rts	| 01AF32
-loc_01AF34:
+| SpiritLantern_Delay41SoundAnim00 [C] state reached from SpiritLantern_Delay41; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls
+SpiritLantern_Delay41SoundAnim00:
 	move.w	#0x77,d0	| 01AF34
 	jsr	(Sound_PlayPanned).w	| 01AF38
 	jsr	(Obj_AimAtP1).w	| 01AF3C
@@ -28574,9 +28645,10 @@ SpiritLantern_Charge41:
 loc_01AF74:
 	move.w	0xAC(a6),0x84(a6)	| 01AF74
 	jsr	(Obj_TargetInDepth).w	| 01AF7A
-	bpl.b	loc_01AF84	| 01AF7E
+	bpl.b	SpiritLantern_Charge41Move	| 01AF7E
 	jsr	(Obj_TurnVertical).w	| 01AF80
-loc_01AF84:
+| SpiritLantern_Charge41Move [C] state reached from SpiritLantern_Charge41; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls
+SpiritLantern_Charge41Move:
 	jsr	(Obj_SpeedVector).w	| 01AF84
 	add.l	d0,0x50(a6)	| 01AF88
 	add.l	d1,0x54(a6)	| 01AF8C
@@ -28589,9 +28661,10 @@ SpiritLantern_NextState41:
 	move.w	#0x0,0x74(a6)	| 01AF9E
 	clr.w	0x84(a6)	| 01AFA4
 	btst.b	#0x0,0x22(a6)	| 01AFA8
-	beq.b	loc_01AFB6	| 01AFAE
+	beq.b	SpiritLantern_NextState41Move	| 01AFAE
 	move.w	#0x80,0x84(a6)	| 01AFB0
-loc_01AFB6:
+| SpiritLantern_NextState41Move [C] state reached from SpiritLantern_NextState41; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls
+SpiritLantern_NextState41Move:
 	jsr	(Obj_SpeedVector).w	| 01AFB6
 	move.l	d0,0x5C(a6)	| 01AFBA
 	move.l	#SpiritLantern_FlyOff,(a6)	| 01AFBE
@@ -28625,9 +28698,10 @@ loc_01B018:
 | SpiritLantern_Delay42 [C] entry 42: waits +$B0 frames, then sound $77 and sub-action 2 (ran in MAME forced spawns 2026-12-22)
 SpiritLantern_Delay42:
 	subq.w	#0x1,0xB0(a6)	| 01B01E
-	bmi.b	loc_01B026	| 01B022
+	bmi.b	SpiritLantern_Delay42SoundAnim02	| 01B022
 	rts	| 01B024
-loc_01B026:
+| SpiritLantern_Delay42SoundAnim02 [C] state reached from SpiritLantern_Delay42; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls
+SpiritLantern_Delay42SoundAnim02:
 	move.w	#0x77,d0	| 01B026
 	jsr	(Sound_PlayPanned).w	| 01B02A
 	move.l	#SpiritLantern_Cross42,(a6)	| 01B02E
@@ -28642,15 +28716,16 @@ loc_01B026:
 SpiritLantern_Cross42:
 	jsr	(Obj_ScreenColumn).w	| 01B05C
 	tst.w	d0	| 01B060
-	bne.b	loc_01B078	| 01B062
+	bne.b	SpiritLantern_CrossOff42Move	| 01B062
 	move.l	#SpiritLantern_CrossOff42,(a6)	| 01B064
 | SpiritLantern_CrossOff42 [C] entry 42: removed once past the far screen edge (ran in MAME forced spawns 2026-12-22)
 SpiritLantern_CrossOff42:
 	jsr	(Obj_ScreenColumn).w	| 01B06A
 	cmpi.w	#0x2,d1	| 01B06E
-	bne.b	loc_01B078	| 01B072
+	bne.b	SpiritLantern_CrossOff42Move	| 01B072
 	jmp	(Task_Kill).w	| 01B074
-loc_01B078:
+| SpiritLantern_CrossOff42Move [C] state reached from SpiritLantern_CrossOff42; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls
+SpiritLantern_CrossOff42Move:
 	move.l	0x5C(a6),d0	| 01B078
 	add.l	d0,0x50(a6)	| 01B07C
 	bra.w	SpiritLantern_FrameNoCollide	| 01B080
@@ -28680,9 +28755,10 @@ loc_01B0DE:
 | SpiritLantern_Delay43 [C] entry 43: waits +$B0 frames, then sound $76 (ran in MAME forced spawns 2026-12-22)
 SpiritLantern_Delay43:
 	subq.w	#0x1,0xB0(a6)	| 01B0E8
-	bmi.b	loc_01B0F0	| 01B0EC
+	bmi.b	SpiritLantern_Delay43SoundAnim00	| 01B0EC
 	rts	| 01B0EE
-loc_01B0F0:
+| SpiritLantern_Delay43SoundAnim00 [C] state reached from SpiritLantern_Delay43; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls
+SpiritLantern_Delay43SoundAnim00:
 	move.w	#0x76,d0	| 01B0F0
 	jsr	(Sound_PlayPanned).w	| 01B0F4
 	jsr	(Obj_AimAtP1).w	| 01B0F8
@@ -28702,9 +28778,10 @@ SpiritLantern_Rise43:
 	move.l	#loc_01B160,(a6)	| 01B136
 	move.w	0xAC(a6),0x84(a6)	| 01B13C
 	jsr	(Obj_TargetInDepth).w	| 01B142
-	bpl.b	loc_01B14C	| 01B146
+	bpl.b	SpiritLantern_Rise43Move	| 01B146
 	jsr	(Obj_TurnVertical).w	| 01B148
-loc_01B14C:
+| SpiritLantern_Rise43Move [C] state reached from SpiritLantern_Rise43; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls
+SpiritLantern_Rise43Move:
 	jsr	(Obj_SpeedVector).w	| 01B14C
 	add.l	d0,0x50(a6)	| 01B150
 	add.l	d1,0x54(a6)	| 01B154
@@ -28717,9 +28794,10 @@ SpiritLantern_NextState43:
 	move.w	#0x0,0x74(a6)	| 01B166
 	clr.w	0x84(a6)	| 01B16C
 	btst.b	#0x0,0x22(a6)	| 01B170
-	beq.b	loc_01B17E	| 01B176
+	beq.b	SpiritLantern_NextState43Move	| 01B176
 	move.w	#0x80,0x84(a6)	| 01B178
-loc_01B17E:
+| SpiritLantern_NextState43Move [C] state reached from SpiritLantern_NextState43; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls
+SpiritLantern_NextState43Move:
 	jsr	(Obj_SpeedVector).w	| 01B17E
 	move.l	d0,0x5C(a6)	| 01B182
 	move.l	#SpiritLantern_FlyOff43,(a6)	| 01B186
@@ -28871,9 +28949,10 @@ SwordGuard_SetDefaults:
 | SwordGuard_WaitWave [I] entries 44 and 45 first state: waits for its wave, takes a scroll lock (code read)
 SwordGuard_WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01B38C
-	beq.b	loc_01B394	| 01B390
+	beq.b	SwordGuard_WaitWaveEnter	| 01B390
 	rts	| 01B392
-loc_01B394:
+| SwordGuard_WaitWaveEnter [C] state reached from SwordGuard_WaitWave; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_WaitWaveEnter:
 	jsr	(Obj_TakeScrollLock).w	| 01B394
 	move.l	#SwordGuard_StartDelay,(a6)	| 01B398
 | SwordGuard_StartDelay [C] entries 44/45: waits +$B2 frames (ran in MAME forced spawns 2026-12-21)
@@ -28901,15 +28980,16 @@ SwordGuard_CircleInit:
 SwordGuard_CircleIn:
 	subq.w	#0x1,0x80(a6)	| 01B3E0
 	cmpi.w	#0x8C,0x80(a6)	| 01B3E4
-	bgt.b	loc_01B402	| 01B3EA
+	bgt.b	SwordGuard_CircleAim	| 01B3EA
 	move.w	#0x8C,0x80(a6)	| 01B3EC
 	move.l	#SwordGuard_Circle,(a6)	| 01B3F2
 | SwordGuard_Circle [C] entries 44/45: circles at radius $8C until its timer ends and it is level with player 1 in depth, then dashes (ran in MAME forced spawns 2026-12-21)
 SwordGuard_Circle:
 	subq.w	#0x1,0xB0(a6)	| 01B3F8
-	bpl.b	loc_01B402	| 01B3FC
+	bpl.b	SwordGuard_CircleAim	| 01B3FC
 	clr.w	0xB0(a6)	| 01B3FE
-loc_01B402:
+| SwordGuard_CircleAim [C] state reached from SwordGuard_Circle; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_CircleAim:
 	move.w	0x40(a6),d0	| 01B402
 	add.b	d0,0x85(a6)	| 01B406
 	jsr	(Obj_SpeedVector).w	| 01B40A
@@ -28974,14 +29054,15 @@ SwordGuard_NextState:
 SwordGuard_CircleOut:
 	addq.w	#0x1,0x80(a6)	| 01B4DE
 	cmpi.w	#0x96,0x80(a6)	| 01B4E2
-	bls.b	loc_01B504	| 01B4E8
+	bls.b	SwordGuard_CircleOutAim	| 01B4E8
 	jsr	(Rand_Byte).w	| 01B4EA
 	andi.w	#0x3F,d0	| 01B4EE
 	addi.w	#0x3C,d0	| 01B4F2
 	move.w	d0,0xB0(a6)	| 01B4F6
 	move.l	#SwordGuard_CircleIn,(a6)	| 01B4FA
 	bra.w	SwordGuard_FrameEnd	| 01B500
-loc_01B504:
+| SwordGuard_CircleOutAim [C] state reached from SwordGuard_CircleOut; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_CircleOutAim:
 	move.w	0x40(a6),d0	| 01B504
 	add.b	d0,0x85(a6)	| 01B508
 	jsr	(Obj_SpeedVector).w	| 01B50C
@@ -29028,9 +29109,10 @@ loc_01B598:
 | SwordGuard_Delay46 [C] entry 46: waits +$B0 frames, then lines up with player 1 in depth (ran in MAME forced spawns 2026-12-21)
 SwordGuard_Delay46:
 	subq.w	#0x1,0xB0(a6)	| 01B5A2
-	bmi.b	loc_01B5AA	| 01B5A6
+	bmi.b	SwordGuard_Delay46AimAnim06	| 01B5A6
 	rts	| 01B5A8
-loc_01B5AA:
+| SwordGuard_Delay46AimAnim06 [C] state reached from SwordGuard_Delay46; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_Delay46AimAnim06:
 	jsr	(Obj_AimAtP1).w	| 01B5AA
 	move.l	a4,0x90(a6)	| 01B5AE
 	jsr	(Obj_FaceTarget).w	| 01B5B2
@@ -29047,9 +29129,10 @@ SwordGuard_Dash46:
 	neg.w	d0	| 01B5DE
 loc_01B5E0:
 	cmpi.w	#0x4E,d0	| 01B5E0
-	bgt.b	loc_01B5EC	| 01B5E4
+	bgt.b	SwordGuard_Dash46Move	| 01B5E4
 	move.l	#SwordGuard_Slash46,(a6)	| 01B5E6
-loc_01B5EC:
+| SwordGuard_Dash46Move [C] state reached from SwordGuard_Dash46; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_Dash46Move:
 	move.w	0xAC(a6),0x84(a6)	| 01B5EC
 	jsr	(Obj_SnapDirectionH).w	| 01B5F2
 	jsr	(Obj_SpeedVector).w	| 01B5F6
@@ -29071,9 +29154,10 @@ SwordGuard_NextState46:
 	move.w	#0x6,0x74(a6)	| 01B628
 	clr.w	0x84(a6)	| 01B62E
 	btst.b	#0x0,0x22(a6)	| 01B632
-	beq.b	loc_01B640	| 01B638
+	beq.b	SwordGuard_NextState46Move	| 01B638
 	move.w	#0x80,0x84(a6)	| 01B63A
-loc_01B640:
+| SwordGuard_NextState46Move [C] state reached from SwordGuard_NextState46; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_NextState46Move:
 	jsr	(Obj_SpeedVector).w	| 01B640
 	move.l	d0,0x5C(a6)	| 01B644
 	move.l	#SwordGuard_RunOff,(a6)	| 01B648
@@ -29179,11 +29263,12 @@ SwordGuard_Dash47:
 	move.w	d0,d1	| 01B7AE
 	move.w	#0x6,0x74(a6)	| 01B7B0
 	cmpi.w	#0x4E,0xAE(a6)	| 01B7B6
-	bls.b	loc_01B7CA	| 01B7BC
+	bls.b	SwordGuard_Dash47WaitAnim07	| 01B7BC
 	jsr	(Obj_SpeedVector).w	| 01B7BE
 	add.l	d0,0x50(a6)	| 01B7C2
 	bra.w	SwordGuard_FrameEnd	| 01B7C6
-loc_01B7CA:
+| SwordGuard_Dash47WaitAnim07 [C] state reached from SwordGuard_Dash47; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_Dash47WaitAnim07:
 	move.w	#0x7,0x74(a6)	| 01B7CA
 	move.l	#SwordGuard_Slash47,(a6)	| 01B7D0
 | SwordGuard_Slash47 [C] entry 47: sub-action 7 attack, then SwordGuard_NextState47 (ran in MAME forced spawns 2026-12-21)
@@ -29209,9 +29294,10 @@ SwordGuard_NextState47:
 | SwordGuard_Retreat47 [C] entry 47: walks back toward the screen centre for a random 10-73 frames, then watches again (ran in MAME forced spawns 2026-12-21)
 SwordGuard_Retreat47:
 	subq.w	#0x1,0xB4(a6)	| 01B81E
-	bpl.b	loc_01B82A	| 01B822
-	move.l	#loc_01B82A,(a6)	| 01B824
-loc_01B82A:
+	bpl.b	SwordGuard_Retreat47Move	| 01B822
+	move.l	#SwordGuard_Retreat47Move,(a6)	| 01B824
+| SwordGuard_Retreat47Move [C] state reached from SwordGuard_Retreat47; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_Retreat47Move:
 	move.l	0x5C(a6),d0	| 01B82A
 	add.l	d0,0x50(a6)	| 01B82E
 	jsr	(Obj_FaceTarget).w	| 01B832
@@ -29259,9 +29345,10 @@ loc_01B8BC:
 | SwordGuard_Delay48 [C] entry 48: waits +$B0 frames, then lines up with player 1 in depth (ran in MAME forced spawns 2026-12-21)
 SwordGuard_Delay48:
 	subq.w	#0x1,0xB0(a6)	| 01B8C6
-	bmi.b	loc_01B8CE	| 01B8CA
+	bmi.b	SwordGuard_Delay48AimAnim06	| 01B8CA
 	rts	| 01B8CC
-loc_01B8CE:
+| SwordGuard_Delay48AimAnim06 [C] state reached from SwordGuard_Delay48; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_Delay48AimAnim06:
 	jsr	(Obj_AimAtP1).w	| 01B8CE
 	move.l	a4,0x90(a6)	| 01B8D2
 	jsr	(Obj_FaceTarget).w	| 01B8D6
@@ -29278,9 +29365,10 @@ SwordGuard_Dash48:
 	neg.w	d0	| 01B902
 loc_01B904:
 	cmpi.w	#0x4E,d0	| 01B904
-	bgt.b	loc_01B910	| 01B908
+	bgt.b	SwordGuard_Dash48Move	| 01B908
 	move.l	#loc_01B92E,(a6)	| 01B90A
-loc_01B910:
+| SwordGuard_Dash48Move [C] state reached from SwordGuard_Dash48; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_Dash48Move:
 	move.w	0xAC(a6),0x84(a6)	| 01B910
 	jsr	(Obj_SnapDirectionH).w	| 01B916
 	jsr	(Obj_SpeedVector).w	| 01B91A
@@ -29295,13 +29383,15 @@ SwordGuard_NextState48:
 	move.w	#0x6,0x74(a6)	| 01B934
 	clr.w	0x84(a6)	| 01B93A
 	btst.b	#0x0,0x22(a6)	| 01B93E
-	beq.b	loc_01B94C	| 01B944
+	beq.b	SwordGuard_NextState48Move	| 01B944
 	move.w	#0x80,0x84(a6)	| 01B946
-loc_01B94C:
+| SwordGuard_NextState48Move [C] state reached from SwordGuard_NextState48; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_NextState48Move:
 	jsr	(Obj_SpeedVector).w	| 01B94C
 	move.l	d0,0x5C(a6)	| 01B950
-	move.l	#loc_01B95A,(a6)	| 01B954
-loc_01B95A:
+	move.l	#SwordGuard_NextState48End,(a6)	| 01B954
+| SwordGuard_NextState48End [C] state reached from SwordGuard_NextState48; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_NextState48End:
 	move.l	0x5C(a6),d0	| 01B95A
 	add.l	d0,0x50(a6)	| 01B95E
 	jsr	(Obj_ScreenColumn).w	| 01B962
@@ -29326,9 +29416,10 @@ SwordGuard_OnHit:
 	bpl.w	SwordGuard_IgnoreHit	| 01B9A4
 	moveq	#0x9,d1	| 01B9A8
 	andi.w	#0x40,d0	| 01B9AA
-	beq.w	loc_01B9B4	| 01B9AE
+	beq.w	SwordGuard_OnHitSound	| 01B9AE
 	moveq	#0xA,d1	| 01B9B2
-loc_01B9B4:
+| SwordGuard_OnHitSound [C] state reached from SwordGuard_OnHit; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_OnHitSound:
 	move.w	d1,0x74(a6)	| 01B9B4
 	move.l	#SwordGuard_HitFlash,(a6)	| 01B9B8
 	move.w	#0x1C,d0	| 01B9BE
@@ -29339,9 +29430,10 @@ loc_01B9B4:
 	move.b	0x22(a4),d0	| 01B9D0
 	move.w	#0x6,0x5C(a6)	| 01B9D4
 	andi.w	#0x1,d0	| 01B9DA
-	beq.b	loc_01B9E4	| 01B9DE
+	beq.b	SwordGuard_OnHitDispatch	| 01B9DE
 	neg.w	0x5C(a6)	| 01B9E0
-loc_01B9E4:
+| SwordGuard_OnHitDispatch [C] state reached from SwordGuard_OnHit; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_OnHitDispatch:
 	eori.b	#0x1,d0	| 01B9E4
 	move.b	d0,0x22(a6)	| 01B9E8
 	jmp	(a0)	| 01B9EC
@@ -29379,8 +29471,9 @@ loc_01BA56:
 	tst.b	0x79(a6)	| 01BA56
 	bpl.w	SwordGuard_FrameNoCollide	| 01BA5A
 	move.b	0x21(a6),0x20(a6)	| 01BA5E
-	move.l	#loc_01BA6A,(a6)	| 01BA64
-loc_01BA6A:
+	move.l	#SwordGuard_HitSlideFall,(a6)	| 01BA64
+| SwordGuard_HitSlideFall [C] state reached from SwordGuard_HitSlide; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_HitSlideFall:
 	jsr	(Obj_ApplyGravity).w	| 01BA6A
 	bne.w	SwordGuard_FrameNoCollide	| 01BA6E
 	tst.w	0x86(a6)	| 01BA72
@@ -29401,7 +29494,7 @@ SwordGuard_Defeated:
 	jsr	(Sound_PlayPanned).w	| 01BA9E
 	move.b	0x21(a6),0x20(a6)	| 01BAA2
 	btst.b	#0x1,0xF0(a6)	| 01BAA8
-	bne.w	loc_01BB62	| 01BAAE
+	bne.w	SwordGuard_FadeOutFlyingWaitAnim0B	| 01BAAE
 	move.w	#0xC,0x74(a6)	| 01BAB2
 	movea.l	0xA8(a6),a4	| 01BAB8
 	move.b	0x22(a4),d0	| 01BABC
@@ -29451,7 +29544,8 @@ loc_01BB4A:
 	jsr	(Obj_SetShrink).w	| 01BB56
 	jsr	(Obj_UpdateScreenPos).w	| 01BB5A
 	jmp	(DrawList_Add).w	| 01BB5E
-loc_01BB62:
+| SwordGuard_FadeOutFlyingWaitAnim0B [C] state reached from SwordGuard_FadeOutFlying; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_FadeOutFlyingWaitAnim0B:
 	move.w	#0xB,0x74(a6)	| 01BB62
 	clr.b	0x79(a6)	| 01BB68
 	move.l	#SwordGuard_Collapse,(a6)	| 01BB6C
@@ -29469,9 +29563,10 @@ SwordGuard_FadeOut:
 	move.b	(a7)+,d0	| 01BB8C
 	add.w	(ram_100198-A5_BASE,a5),d0	| 01BB8E
 	andi.w	#0x1,d0	| 01BB92
-	beq.b	loc_01BB9E	| 01BB96
+	beq.b	SwordGuard_FadeOutEnd	| 01BB96
 	move.b	#0x1,0x20(a6)	| 01BB98
-loc_01BB9E:
+| SwordGuard_FadeOutEnd [C] state reached from SwordGuard_FadeOut; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_FadeOutEnd:
 	subq.b	#0x3,0x68(a6)	| 01BB9E
 	subq.b	#0x4,0x69(a6)	| 01BBA2
 	bcc.w	SwordGuard_FrameNoCollide	| 01BBA6
@@ -29495,7 +29590,7 @@ SwordGuard_IgnoreHit:
 	jmp	(a0)	| 01BBE6
 | SwordGuard_PushedBack [I] hit with +$E8 bit 5: pushed back 5 px per frame with friction, then resumes (code read)
 SwordGuard_PushedBack:
-	move.l	#loc_01BC16,(a6)	| 01BBE8
+	move.l	#SwordGuard_PushedBackMove,(a6)	| 01BBE8
 	clr.b	0x71(a6)	| 01BBEE
 	jsr	(Anim_SetAction).w	| 01BBF2
 	move.b	#0xA,0x7A(a6)	| 01BBF6
@@ -29503,9 +29598,10 @@ SwordGuard_PushedBack:
 	movea.l	0xA8(a6),a4	| 01BC02
 	move.w	0x50(a6),d0	| 01BC06
 	cmp.w	0x50(a4),d0	| 01BC0A
-	bls.b	loc_01BC16	| 01BC0E
+	bls.b	SwordGuard_PushedBackMove	| 01BC0E
 	move.w	#0x5,0x5C(a6)	| 01BC10
-loc_01BC16:
+| SwordGuard_PushedBackMove [C] state reached from SwordGuard_PushedBack; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls
+SwordGuard_PushedBackMove:
 	move.l	0x5C(a6),d0	| 01BC16
 	move.w	#0xDCCD,d1	| 01BC1A
 	jsr	(Math_MulFixed).w	| 01BC1E
@@ -30876,7 +30972,7 @@ tbl_01D11C:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x04,0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	loc_020200
+	dc.l	ArmourWarrior_TacticForm0Aim_2
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04,0x00,0x01
 	dc.b	0xD1,0x38
@@ -30919,6 +31015,8 @@ loc_01D22E:
 	jsr	(Obj_UpdateScreenPos).w	| 01D23E
 	move.w	0x54(a6),0xA(a6)	| 01D242
 	jmp	(DrawList_Add).w	| 01D248
+| GreyLionDog_UnusedFrameEndA [I] spare frame-end routine; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+GreyLionDog_UnusedFrameEndA:
 	jsr	(Anim_SetAction).w	| 01D24C
 	jsr	(Obj_SetShrink).w	| 01D250
 	jsr	(Anim_FrameOfAction).w	| 01D254
@@ -30927,6 +31025,8 @@ loc_01D22E:
 	jsr	(Collide_AddToListB).w	| 01D260
 	jsr	(Collide_AddToListA).w	| 01D264
 	jmp	(DrawList_Add).w	| 01D268
+| GreyLionDog_UnusedFrameEndB [I] second spare frame-end routine; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+GreyLionDog_UnusedFrameEndB:
 	jsr	(Anim_SetAction).w	| 01D26C
 	jsr	(Obj_SetShrink).w	| 01D270
 	jsr	(Anim_FrameOfAction).w	| 01D274
@@ -30938,9 +31038,10 @@ GreyLionDog_OnHit:
 	andi.b	#0xF7,0xB7(a6)	| 01D284
 	movea.l	0xA8(a6),a0	| 01D28A
 	btst.b	#0x0,0x22(a0)	| 01D28E
-	beq.w	loc_01D29E	| 01D294
+	beq.w	GreyLionDog_OnHitTakeHit	| 01D294
 	ori.b	#0x8,0xB7(a6)	| 01D298
-loc_01D29E:
+| GreyLionDog_OnHitTakeHit [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitTakeHit:
 	tst.b	0xE8(a6)	| 01D29E
 	bpl.w	loc_01D80E	| 01D2A2
 	subq.w	#0x1,0x86(a6)	| 01D2A6
@@ -30952,11 +31053,12 @@ loc_01D29E:
 loc_01D2C0:
 	movea.l	0xA8(a6),a0	| 01D2C0
 	cmpi.b	#0xFF,0x8E(a0)	| 01D2C4
-	bne.w	loc_01D2D4	| 01D2CA
+	bne.w	GreyLionDog_OnHitDispatch_1	| 01D2CA
 	move.w	#0x2,0xB0(a6)	| 01D2CE
-loc_01D2D4:
+| GreyLionDog_OnHitDispatch_1 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitDispatch_1:
 	tst.l	0x24(a6)	| 01D2D4
-	beq.w	loc_01D568	| 01D2D8
+	beq.w	GreyLionDog_OnHitDispatch_3	| 01D2D8
 	lea.l	(dat_01D7DC,pc),a0	| 01D2DC
 	nop	| 01D2E0
 	move.w	0xB0(a6),d0	| 01D2E2
@@ -30970,12 +31072,13 @@ loc_01D2F0:
 loc_01D2FC:
 	movea.l	0xA8(a6),a0	| 01D2FC
 	tst.b	0x7B(a0)	| 01D300
-	bpl.w	loc_01D316	| 01D304
+	bpl.w	GreyLionDog_OnHitDispatch_2	| 01D304
 	move.w	0x20(a6),d0	| 01D308
 	ror.w	#0x8,d0	| 01D30C
 	move.w	d0,0x20(a6)	| 01D30E
 	bra.w	loc_01D22E	| 01D312
-loc_01D316:
+| GreyLionDog_OnHitDispatch_2 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitDispatch_2:
 	move.w	0xB0(a6),0x20(a6)	| 01D316
 	movea.l	0xA4(a6),a0	| 01D31C
 	jmp	(a0)	| 01D320
@@ -31006,8 +31109,9 @@ loc_01D34E:
 loc_01D38E:
 	tst.b	0x79(a6)	| 01D38E
 	bpl.w	loc_01D22E	| 01D392
-	bra.w	loc_01D794	| 01D396
-loc_01D39A:
+	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D396
+| GreyLionDog_OnHitWaitAnim0E [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitWaitAnim0E:
 	move.w	#0xE,0x74(a6)	| 01D39A
 	move.l	#loc_01D3AC,0xA4(a6)	| 01D3A0
 	bra.w	loc_01D2F0	| 01D3A8
@@ -31015,8 +31119,9 @@ loc_01D3AC:
 	move.l	#0x0,0x64(a6)	| 01D3AC
 	move.l	#loc_008000,0x6A(a6)	| 01D3B4
 	move.w	0x20(a6),0xB0(a6)	| 01D3BC
-	move.l	#loc_01D3C8,(a6)	| 01D3C2
-loc_01D3C8:
+	move.l	#GreyLionDog_OnHitFall,(a6)	| 01D3C2
+| GreyLionDog_OnHitFall [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitFall:
 	jsr	(sub_01D7D0,pc)	| 01D3C8
 	nop	| 01D3CC
 	jsr	(Obj_ApplyGravity).w	| 01D3CE
@@ -31025,19 +31130,22 @@ loc_01D3C8:
 	move.l	#0x80000,0x64(a6)	| 01D3DC
 	move.l	#0xFFFC8000,0x5C(a6)	| 01D3E4
 	btst.b	#0x0,0x22(a6)	| 01D3EC
-	beq.w	loc_01D3FA	| 01D3F2
+	beq.w	GreyLionDog_OnHitWaitAnim03_1	| 01D3F2
 	neg.l	0x5C(a6)	| 01D3F6
-loc_01D3FA:
+| GreyLionDog_OnHitWaitAnim03_1 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitWaitAnim03_1:
 	move.w	#0x3,0x74(a6)	| 01D3FA
 	andi.b	#0x7F,0x79(a6)	| 01D400
-	move.l	#loc_01D40C,(a6)	| 01D406
-loc_01D40C:
+	move.l	#GreyLionDog_OnHitWaitAnim04_1,(a6)	| 01D406
+| GreyLionDog_OnHitWaitAnim04_1 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitWaitAnim04_1:
 	tst.b	0x79(a6)	| 01D40C
 	bpl.w	GreyLionDog_FrameEnd	| 01D410
 	move.w	#0x4,0x74(a6)	| 01D414
 	clr.b	0xB7(a6)	| 01D41A
-	move.l	#loc_01D424,(a6)	| 01D41E
-loc_01D424:
+	move.l	#GreyLionDog_OnHitMoveAnim02_1,(a6)	| 01D41E
+| GreyLionDog_OnHitMoveAnim02_1 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitMoveAnim02_1:
 	move.l	0x5C(a6),d0	| 01D424
 	add.l	d0,0x50(a6)	| 01D428
 	move.l	0x64(a6),d0	| 01D42C
@@ -31046,8 +31154,9 @@ loc_01D424:
 	bne.w	GreyLionDog_FrameEnd	| 01D43C
 	jsr	(sub_00251E).w	| 01D440
 	move.w	#0x2,0x74(a6)	| 01D444
-	bra.w	loc_01D44E	| 01D44A
-loc_01D44E:
+	bra.w	GreyLionDog_OnHitWaitAnim0F_1	| 01D44A
+| GreyLionDog_OnHitWaitAnim0F_1 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitWaitAnim0F_1:
 	tst.w	0x86(a6)	| 01D44E
 	bne.w	loc_01D7F4	| 01D452
 	clr.b	0x20(a6)	| 01D456
@@ -31060,7 +31169,7 @@ loc_01D44E:
 loc_01D47A:
 	tst.b	0x79(a6)	| 01D47A
 	bpl.w	loc_01D22E	| 01D47E
-	bra.w	loc_01D794	| 01D482
+	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D482
 loc_01D486:
 	move.w	#0xD,0x74(a6)	| 01D486
 	move.l	#loc_01D498,0xA4(a6)	| 01D48C
@@ -31114,8 +31223,9 @@ loc_01D52A:
 loc_01D55C:
 	tst.b	0x79(a6)	| 01D55C
 	bpl.w	loc_01D22E	| 01D560
-	bra.w	loc_01D794	| 01D564
-loc_01D568:
+	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D564
+| GreyLionDog_OnHitDispatch_3 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitDispatch_3:
 	lea.l	(dat_01D7E8,pc),a0	| 01D568
 	nop	| 01D56C
 	move.w	0xB0(a6),d0	| 01D56E
@@ -31149,8 +31259,9 @@ loc_01D5A0:
 loc_01D5E0:
 	tst.b	0x79(a6)	| 01D5E0
 	bpl.w	loc_01D22E	| 01D5E4
-	bra.w	loc_01D794	| 01D5E8
-loc_01D5EC:
+	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D5E8
+| GreyLionDog_OnHitWaitAnim0A [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitWaitAnim0A:
 	move.w	#0xA,0x74(a6)	| 01D5EC
 	move.l	#loc_01D5FE,0xA4(a6)	| 01D5F2
 	bra.w	loc_01D2F0	| 01D5FA
@@ -31167,19 +31278,22 @@ loc_01D610:
 	move.l	#0x80000,0x64(a6)	| 01D624
 	move.l	#0xFFFC8000,0x5C(a6)	| 01D62C
 	btst.b	#0x0,0x22(a6)	| 01D634
-	beq.w	loc_01D642	| 01D63A
+	beq.w	GreyLionDog_OnHitWaitAnim03_2	| 01D63A
 	neg.l	0x5C(a6)	| 01D63E
-loc_01D642:
+| GreyLionDog_OnHitWaitAnim03_2 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitWaitAnim03_2:
 	move.w	#0x3,0x74(a6)	| 01D642
 	andi.b	#0x7F,0x79(a6)	| 01D648
-	move.l	#loc_01D654,(a6)	| 01D64E
-loc_01D654:
+	move.l	#GreyLionDog_OnHitWaitAnim04_2,(a6)	| 01D64E
+| GreyLionDog_OnHitWaitAnim04_2 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitWaitAnim04_2:
 	tst.b	0x79(a6)	| 01D654
 	bpl.w	GreyLionDog_FrameEnd	| 01D658
 	move.w	#0x4,0x74(a6)	| 01D65C
 	clr.b	0xB7(a6)	| 01D662
-	move.l	#loc_01D66C,(a6)	| 01D666
-loc_01D66C:
+	move.l	#GreyLionDog_OnHitMoveAnim02_2,(a6)	| 01D666
+| GreyLionDog_OnHitMoveAnim02_2 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitMoveAnim02_2:
 	move.l	0x5C(a6),d0	| 01D66C
 	add.l	d0,0x50(a6)	| 01D670
 	move.l	0x64(a6),d0	| 01D674
@@ -31188,8 +31302,9 @@ loc_01D66C:
 	bne.w	GreyLionDog_FrameEnd	| 01D684
 	jsr	(sub_00251E).w	| 01D688
 	move.w	#0x2,0x74(a6)	| 01D68C
-	bra.w	loc_01D696	| 01D692
-loc_01D696:
+	bra.w	GreyLionDog_OnHitWaitAnim0F_2	| 01D692
+| GreyLionDog_OnHitWaitAnim0F_2 [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitWaitAnim0F_2:
 	tst.w	0x86(a6)	| 01D696
 	bne.w	loc_01D7F4	| 01D69A
 	clr.b	0x20(a6)	| 01D69E
@@ -31202,7 +31317,7 @@ loc_01D696:
 loc_01D6C2:
 	tst.b	0x79(a6)	| 01D6C2
 	bpl.w	loc_01D22E	| 01D6C6
-	bra.w	loc_01D794	| 01D6CA
+	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D6CA
 loc_01D6CE:
 	move.w	#0x9,0x74(a6)	| 01D6CE
 	move.l	#loc_01D6E0,0xA4(a6)	| 01D6D4
@@ -31251,8 +31366,9 @@ loc_01D756:
 loc_01D788:
 	tst.b	0x79(a6)	| 01D788
 	bpl.w	loc_01D22E	| 01D78C
-	bra.w	loc_01D794	| 01D790
-loc_01D794:
+	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D790
+| GreyLionDog_OnHitWaitAnim0B [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitWaitAnim0B:
 	move.w	#0x1D,0x72(a6)	| 01D794
 	move.w	#0xB,0x74(a6)	| 01D79A
 	move.w	#0x2D,0xB0(a6)	| 01D7A0
@@ -31260,8 +31376,9 @@ loc_01D794:
 loc_01D7AC:
 	subq.w	#0x1,0xB0(a6)	| 01D7AC
 	bpl.w	loc_01D22E	| 01D7B0
-	move.l	#loc_01D7BA,(a6)	| 01D7B4
-loc_01D7BA:
+	move.l	#GreyLionDog_OnHitEnd,(a6)	| 01D7B4
+| GreyLionDog_OnHitEnd [C] state reached from GreyLionDog_OnHit; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_OnHitEnd:
 	subq.b	#0x4,0x68(a6)	| 01D7BA
 	subq.b	#0x4,0x69(a6)	| 01D7BE
 	bcc.w	loc_01D22E	| 01D7C2
@@ -31274,11 +31391,11 @@ sub_01D7D0:
 	rts	| 01D7DA
 dat_01D7DC:
 	dc.l	loc_01D322
-	dc.l	loc_01D39A
+	dc.l	GreyLionDog_OnHitWaitAnim0E
 	dc.l	loc_01D486
 dat_01D7E8:
 	dc.l	loc_01D57C
-	dc.l	loc_01D5EC
+	dc.l	GreyLionDog_OnHitWaitAnim0A
 	dc.l	loc_01D6CE
 loc_01D7F4:
 	clr.b	0xE8(a6)	| 01D7F4
@@ -31314,8 +31431,9 @@ loc_01D84E:
 	move.w	#0x1,0x74(a6)	| 01D860
 	jsr	(Obj_DepthScale).w	| 01D866
 	move.w	#0xB4,0xB0(a6)	| 01D86A
-	move.l	#loc_01D876,(a6)	| 01D870
-loc_01D876:
+	move.l	#GreyLionDog_FirstStateAim,(a6)	| 01D870
+| GreyLionDog_FirstStateAim [C] state reached from GreyLionDog_FirstState; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_FirstStateAim:
 	jsr	(Obj_AimAtP1).w	| 01D876
 	move.l	a4,0x90(a6)	| 01D87A
 	jsr	(Obj_TargetInDepth).w	| 01D87E
@@ -31345,8 +31463,9 @@ GreyLionDog_Watch:
 	jsr	(Obj_AimAtP1).w	| 01D8DC
 	move.l	a4,0x90(a6)	| 01D8E0
 	jsr	(Obj_FaceTarget).w	| 01D8E4
-	move.l	#loc_01D8EE,(a6)	| 01D8E8
-loc_01D8EE:
+	move.l	#GreyLionDog_WatchAim,(a6)	| 01D8E8
+| GreyLionDog_WatchAim [C] state reached from GreyLionDog_Watch; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_WatchAim:
 	tst.b	0x79(a6)	| 01D8EE
 	bpl.w	GreyLionDog_FrameEnd	| 01D8F2
 	jsr	(Obj_AimAtP1).w	| 01D8F6
@@ -31412,8 +31531,9 @@ GreyLionDog_PounceB:
 	move.w	#0x3,0x74(a6)	| 01D9EE
 	andi.b	#0x7F,0x79(a6)	| 01D9F4
 	jsr	(Obj_DepthScale).w	| 01D9FA
-	move.l	#loc_01DA04,(a6)	| 01D9FE
-loc_01DA04:
+	move.l	#GreyLionDog_PounceBWaitAnim04,(a6)	| 01D9FE
+| GreyLionDog_PounceBWaitAnim04 [C] state reached from GreyLionDog_PounceB; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_PounceBWaitAnim04:
 	tst.b	0x79(a6)	| 01DA04
 	bpl.w	GreyLionDog_FrameEnd	| 01DA08
 	move.w	#0x4,0x74(a6)	| 01DA0C
@@ -31449,17 +31569,19 @@ loc_01DA70:
 GreyLionDog_Breath:
 	move.w	#0x7,0x74(a6)	| 01DA86
 	move.w	#0x78,0xB0(a6)	| 01DA8C
-	move.l	#loc_01DA98,(a6)	| 01DA92
-loc_01DA98:
+	move.l	#GreyLionDog_BreathAim,(a6)	| 01DA92
+| GreyLionDog_BreathAim [C] state reached from GreyLionDog_Breath; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_BreathAim:
 	jsr	(Obj_AimAtP1).w	| 01DA98
 	move.l	a4,0x90(a6)	| 01DA9C
 	jsr	(Obj_FaceTarget).w	| 01DAA0
 	jsr	(Obj_TargetInDepth).w	| 01DAA4
 	tst.w	d0	| 01DAA8
-	beq.w	loc_01DAB6	| 01DAAA
+	beq.w	GreyLionDog_BreathSpawnAnim08	| 01DAAA
 	subq.w	#0x1,0xB0(a6)	| 01DAAE
 	bpl.w	GreyLionDog_FrameEnd	| 01DAB2
-loc_01DAB6:
+| GreyLionDog_BreathSpawnAnim08 [C] state reached from GreyLionDog_Breath; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_BreathSpawnAnim08:
 	lea.l	(GreyLionDog_Fireball,pc),a0	| 01DAB6
 	nop	| 01DABA
 	move.w	#0x3000,d0	| 01DABC
@@ -31494,8 +31616,9 @@ GreyLionDog_Fireball:
 	neg.l	0x5C(a6)	| 01DB4A
 loc_01DB4E:
 	jsr	(Obj_FaceMoveDirection).w	| 01DB4E
-	move.l	#loc_01DB58,(a6)	| 01DB52
-loc_01DB58:
+	move.l	#GreyLionDog_FireballEnd,(a6)	| 01DB52
+| GreyLionDog_FireballEnd [C] state reached from GreyLionDog_Fireball; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_FireballEnd:
 	move.l	0x5C(a6),d0	| 01DB58
 	add.l	d0,0x50(a6)	| 01DB5C
 	jsr	(Obj_UpdateScreenPos).w	| 01DB60
@@ -31509,12 +31632,14 @@ loc_01DB58:
 | GreyLionDog_LeapToCentre [C] sub-action 3 then 4: leaps toward the screen centre at 3 px per frame (ran in MAME forced spawns 2026-12-22)
 GreyLionDog_LeapToCentre:
 	move.w	#0x2,0xB0(a6)	| 01DB82
-loc_01DB88:
+| GreyLionDog_LeapToCentreWaitAnim03 [C] state reached from GreyLionDog_LeapToCentre; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_LeapToCentreWaitAnim03:
 	move.w	#0x3,0x74(a6)	| 01DB88
 	andi.b	#0x7F,0x79(a6)	| 01DB8E
 	jsr	(Obj_DepthScale).w	| 01DB94
-	move.l	#loc_01DB9E,(a6)	| 01DB98
-loc_01DB9E:
+	move.l	#GreyLionDog_LeapToCentreAimAnim04,(a6)	| 01DB98
+| GreyLionDog_LeapToCentreAimAnim04 [C] state reached from GreyLionDog_LeapToCentre; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_LeapToCentreAimAnim04:
 	tst.b	0x79(a6)	| 01DB9E
 	bpl.w	GreyLionDog_FrameEnd	| 01DBA2
 	move.w	#0x4,0x74(a6)	| 01DBA6
@@ -31530,8 +31655,9 @@ loc_01DB9E:
 	move.l	d0,0x5C(a6)	| 01DBDE
 	move.l	d1,0x60(a6)	| 01DBE2
 	clr.b	0xB7(a6)	| 01DBE6
-	move.l	#loc_01DBF0,(a6)	| 01DBEA
-loc_01DBF0:
+	move.l	#GreyLionDog_LeapToCentreAimAnim02,(a6)	| 01DBEA
+| GreyLionDog_LeapToCentreAimAnim02 [C] state reached from GreyLionDog_LeapToCentre; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_LeapToCentreAimAnim02:
 	move.l	0x5C(a6),d0	| 01DBF0
 	move.l	0x60(a6),d1	| 01DBF4
 	add.l	d0,0x50(a6)	| 01DBF8
@@ -31549,7 +31675,7 @@ loc_01DBF0:
 	bhi.w	loc_01DC46	| 01DC30
 	subq.w	#0x1,0xB0(a6)	| 01DC34
 	bmi.w	loc_01DC46	| 01DC38
-	move.l	#loc_01DB88,(a6)	| 01DC3C
+	move.l	#GreyLionDog_LeapToCentreWaitAnim03,(a6)	| 01DC3C
 	bra.w	GreyLionDog_FrameEnd	| 01DC42
 loc_01DC46:
 	move.b	#0x0,0xF9(a6)	| 01DC46
@@ -31560,8 +31686,9 @@ GreyLionDog_Approach:
 	move.w	#0x1,0x74(a6)	| 01DC54
 	jsr	(Obj_DepthScale).w	| 01DC5A
 	move.w	#0xB4,0xB0(a6)	| 01DC5E
-	move.l	#loc_01DC6A,(a6)	| 01DC64
-loc_01DC6A:
+	move.l	#GreyLionDog_ApproachAim,(a6)	| 01DC64
+| GreyLionDog_ApproachAim [C] state reached from GreyLionDog_Approach; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_ApproachAim:
 	subq.w	#0x1,0xB0(a6)	| 01DC6A
 	bmi.w	loc_01DCCA	| 01DC6E
 	jsr	(Obj_AimAtP1).l	| 01DC72
@@ -31569,10 +31696,11 @@ loc_01DC6A:
 	sub.w	0x54(a4),d0	| 01DC7C
 	jsr	(Math_Abs).l	| 01DC80
 	cmpi.w	#0x10,d0	| 01DC86
-	bhi.w	loc_01DC98	| 01DC8A
+	bhi.w	GreyLionDog_ApproachMove	| 01DC8A
 	cmpi.w	#0x3C,0xAE(a6)	| 01DC8E
 	bcs.w	loc_01DCCA	| 01DC94
-loc_01DC98:
+| GreyLionDog_ApproachMove [C] state reached from GreyLionDog_Approach; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_ApproachMove:
 	move.l	a4,0x90(a6)	| 01DC98
 	move.l	#loc_028000,0x80(a6)	| 01DC9C
 	move.w	0xAC(a6),0x84(a6)	| 01DCA4
@@ -31602,7 +31730,7 @@ GreyLionDog_RunOff:
 loc_01DD08:
 	jsr	(Obj_ClampYToCamera).w	| 01DD08
 	tst.w	d0	| 01DD0C
-	beq.w	loc_01DD38	| 01DD0E
+	beq.w	GreyLionDog_RunOffEnd	| 01DD0E
 	jsr	(GreyLionDog_Move,pc)	| 01DD12
 	nop	| 01DD16
 	clr.l	0x60(a6)	| 01DD18
@@ -31611,8 +31739,9 @@ loc_01DD08:
 	beq.w	loc_01DD32	| 01DD2A
 	neg.l	0x5C(a6)	| 01DD2E
 loc_01DD32:
-	move.l	#loc_01DD38,(a6)	| 01DD32
-loc_01DD38:
+	move.l	#GreyLionDog_RunOffEnd,(a6)	| 01DD32
+| GreyLionDog_RunOffEnd [C] state reached from GreyLionDog_RunOff; ran in MAME (forced entries 51-53, 2026-12-22); name from what the code calls
+GreyLionDog_RunOffEnd:
 	jsr	(GreyLionDog_Move,pc)	| 01DD38
 	nop	| 01DD3C
 	jsr	(Obj_UpdateScreenPos).w	| 01DD3E
@@ -33010,7 +33139,7 @@ ArmourWarrior_OnHit:
 	btst.b	#0x3,d0	| 01F368
 	bne.w	loc_01F970	| 01F36C
 	tst.b	d0	| 01F370
-	bpl.w	loc_01F712	| 01F372
+	bpl.w	ArmourWarrior_OnHitDispatch_2	| 01F372
 	move.l	#0x200010,d1	| 01F376
 	move.w	#0xF,d2	| 01F37C
 	andi.w	#0x40,d0	| 01F380
@@ -33018,16 +33147,17 @@ ArmourWarrior_OnHit:
 	move.l	#0x220012,d1	| 01F388
 	move.w	#0x11,d2	| 01F38E
 loc_01F392:
-	move.l	#loc_01F3EA,(a6)	| 01F392
+	move.l	#ArmourWarrior_OnHitTakeHit_1,(a6)	| 01F392
 	tst.b	0xB6(a6)	| 01F398
 	beq.b	loc_01F3A0	| 01F39C
 	move.w	d2,d1	| 01F39E
 loc_01F3A0:
 	tst.w	0x24(a6)	| 01F3A0
-	beq.b	loc_01F3AE	| 01F3A4
+	beq.b	ArmourWarrior_OnHitSound_1	| 01F3A4
 	swap	d1	| 01F3A6
-	move.l	#loc_01F496,(a6)	| 01F3A8
-loc_01F3AE:
+	move.l	#ArmourWarrior_OnHitTakeHit_2,(a6)	| 01F3A8
+| ArmourWarrior_OnHitSound_1 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitSound_1:
 	move.w	d1,0x74(a6)	| 01F3AE
 	move.w	#0x1C,d0	| 01F3B2
 	jsr	(Sound_PlayPanned).w	| 01F3B6
@@ -33037,26 +33167,29 @@ loc_01F3AE:
 	move.b	0x22(a4),d0	| 01F3C4
 	move.w	#0x4,0x5C(a6)	| 01F3C8
 	andi.w	#0x1,d0	| 01F3CE
-	beq.b	loc_01F3DA	| 01F3D2
+	beq.b	ArmourWarrior_OnHitDispatch_1	| 01F3D2
 	move.w	#0xFFFC,0x5C(a6)	| 01F3D4
-loc_01F3DA:
+| ArmourWarrior_OnHitDispatch_1 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitDispatch_1:
 	move.w	0x5C(a6),0xBC(a6)	| 01F3DA
 	eori.b	#0x1,d0	| 01F3E0
 	move.b	d0,0x22(a6)	| 01F3E4
 	jmp	(a0)	| 01F3E8
-loc_01F3EA:
+| ArmourWarrior_OnHitTakeHit_1 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitTakeHit_1:
 	move.w	#0xA,0xB0(a6)	| 01F3EA
 	clr.l	0x64(a6)	| 01F3F0
 	move.l	#loc_01F406,(a6)	| 01F3F4
 	subq.w	#0x1,0x86(a6)	| 01F3FA
-	bmi.w	loc_01F57A	| 01F3FE
-	beq.w	loc_01F57A	| 01F402
+	bmi.w	ArmourWarrior_OnHitSound_2	| 01F3FE
+	beq.w	ArmourWarrior_OnHitSound_2	| 01F402
 loc_01F406:
 	movea.l	0xA8(a6),a0	| 01F406
 	tst.b	0x7B(a0)	| 01F40A
 	bmi.w	loc_01F47A	| 01F40E
-	move.l	#loc_01F418,(a6)	| 01F412
-loc_01F418:
+	move.l	#ArmourWarrior_OnHitMove_1,(a6)	| 01F412
+| ArmourWarrior_OnHitMove_1 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitMove_1:
 	move.l	0x5C(a6),d0	| 01F418
 	move.w	#0xE933,d1	| 01F41C
 	jsr	(Math_MulFixed).w	| 01F420
@@ -33076,12 +33209,13 @@ loc_01F452:
 	tst.b	0x79(a6)	| 01F452
 	bpl.w	loc_01F310	| 01F456
 	move.b	0x21(a6),0x20(a6)	| 01F45A
-	move.l	#loc_01F466,(a6)	| 01F460
-loc_01F466:
+	move.l	#ArmourWarrior_OnHitFall,(a6)	| 01F460
+| ArmourWarrior_OnHitFall [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitFall:
 	jsr	(Obj_ApplyGravity).w	| 01F466
 	bne.w	loc_01F310	| 01F46A
 	tst.w	0x86(a6)	| 01F46E
-	beq.w	loc_01F57A	| 01F472
+	beq.w	ArmourWarrior_OnHitSound_2	| 01F472
 	bra.w	loc_01F650	| 01F476
 loc_01F47A:
 	move.w	0xB0(a6),d0	| 01F47A
@@ -33092,12 +33226,13 @@ loc_01F488:
 	move.b	d0,0x20(a6)	| 01F488
 	eori.w	#0x1,0xB0(a6)	| 01F48C
 	bra.w	loc_01F310	| 01F492
-loc_01F496:
+| ArmourWarrior_OnHitTakeHit_2 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitTakeHit_2:
 	move.w	#0xC,0xB0(a6)	| 01F496
 	move.l	#0x40000,0x64(a6)	| 01F49C
 	move.l	#loc_01F4B2,(a6)	| 01F4A4
 	subq.w	#0x1,0x86(a6)	| 01F4AA
-	bmi.w	loc_01F57A	| 01F4AE
+	bmi.w	ArmourWarrior_OnHitSound_2	| 01F4AE
 loc_01F4B2:
 	movea.l	0xA8(a6),a0	| 01F4B2
 	tst.b	0x7B(a0)	| 01F4B6
@@ -33107,23 +33242,26 @@ loc_01F4C4:
 	subq.w	#0x1,0xB0(a6)	| 01F4C4
 	bne.b	loc_01F512	| 01F4C8
 	move.b	0x21(a6),0x20(a6)	| 01F4CA
-	move.l	#loc_01F4D6,(a6)	| 01F4D0
-loc_01F4D6:
+	move.l	#ArmourWarrior_OnHitFallAnim10,(a6)	| 01F4D0
+| ArmourWarrior_OnHitFallAnim10 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitFallAnim10:
 	jsr	(Obj_ApplyGravity).w	| 01F4D6
-	bne.b	loc_01F50A	| 01F4DA
+	bne.b	ArmourWarrior_OnHitMove_3	| 01F4DA
 	move.w	#0x10,0x74(a6)	| 01F4DC
-	move.l	#loc_01F4E8,(a6)	| 01F4E2
-loc_01F4E8:
+	move.l	#ArmourWarrior_OnHitMove_2,(a6)	| 01F4E2
+| ArmourWarrior_OnHitMove_2 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitMove_2:
 	move.l	0x5C(a6),d0	| 01F4E8
 	move.w	#0xD733,d1	| 01F4EC
 	jsr	(Math_MulFixed).w	| 01F4F0
 	move.l	d0,0x5C(a6)	| 01F4F4
 	tst.b	0x79(a6)	| 01F4F8
-	bpl.b	loc_01F50A	| 01F4FC
+	bpl.b	ArmourWarrior_OnHitMove_3	| 01F4FC
 	tst.w	0x86(a6)	| 01F4FE
 	beq.w	loc_01F528	| 01F502
 	bra.w	loc_01F650	| 01F506
-loc_01F50A:
+| ArmourWarrior_OnHitMove_3 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitMove_3:
 	move.l	0x5C(a6),d0	| 01F50A
 	add.l	d0,0x50(a6)	| 01F50E
 loc_01F512:
@@ -33148,19 +33286,20 @@ loc_01F540:
 	move.l	#loc_01F556,(a6)	| 01F550
 loc_01F556:
 	jsr	(Obj_ApplyGravity).w	| 01F556
-	bne.w	loc_01F50A	| 01F55A
+	bne.w	ArmourWarrior_OnHitMove_3	| 01F55A
 	btst.b	#0x6,0x40(a6)	| 01F55E
-	bne.b	loc_01F57A	| 01F564
+	bne.b	ArmourWarrior_OnHitSound_2	| 01F564
 	move.w	#0x14,0xB2(a6)	| 01F566
 	move.l	#loc_01F572,(a6)	| 01F56C
 loc_01F572:
 	subq.w	#0x1,0xB2(a6)	| 01F572
-	bne.w	loc_01F50A	| 01F576
-loc_01F57A:
+	bne.w	ArmourWarrior_OnHitMove_3	| 01F576
+| ArmourWarrior_OnHitSound_2 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitSound_2:
 	move.w	#0x1E,d0	| 01F57A
 	jsr	(Sound_PlayPanned).w	| 01F57E
 	btst.b	#0x1,0xF0(a6)	| 01F582
-	bne.w	loc_01F5DE	| 01F588
+	bne.w	ArmourWarrior_OnHitWaitAnim1F	| 01F588
 	jsr	(Obj_ClearTargetSlots).w	| 01F58C
 	jsr	(Obj_ReleaseScrollLock).w	| 01F590
 	move.l	#loc_01F59A,(a6)	| 01F594
@@ -33186,12 +33325,14 @@ loc_01F5C6:
 	jsr	(Obj_SetShrink).w	| 01F5D2
 	jsr	(Obj_UpdateScreenPos).w	| 01F5D6
 	jmp	(DrawList_Add).w	| 01F5DA
-loc_01F5DE:
+| ArmourWarrior_OnHitWaitAnim1F [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitWaitAnim1F:
 	move.w	#0x1F,0x74(a6)	| 01F5DE
 	tst.b	0xB6(a6)	| 01F5E4
-	beq.b	loc_01F5F0	| 01F5E8
+	beq.b	ArmourWarrior_OnHitSpawn	| 01F5E8
 	move.w	#0x1E,0x74(a6)	| 01F5EA
-loc_01F5F0:
+| ArmourWarrior_OnHitSpawn [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitSpawn:
 	clr.b	0x79(a6)	| 01F5F0
 	move.w	#0x3100,d0	| 01F5F4
 	lea.l	(loc_004EDA).l,a0	| 01F5F8
@@ -33211,9 +33352,10 @@ loc_01F61E:
 	move.b	(a7)+,d0	| 01F62A
 	add.w	(ram_100198-A5_BASE,a5),d0	| 01F62C
 	andi.w	#0x1,d0	| 01F630
-	beq.b	loc_01F63C	| 01F634
+	beq.b	ArmourWarrior_OnHitEnd	| 01F634
 	move.b	#0x1,0x20(a6)	| 01F636
-loc_01F63C:
+| ArmourWarrior_OnHitEnd [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitEnd:
 	subq.b	#0x4,0x68(a6)	| 01F63C
 	subq.b	#0x4,0x69(a6)	| 01F640
 	bcc.w	loc_01F310	| 01F644
@@ -33223,7 +33365,8 @@ loc_01F650:
 	move.b	0x21(a6),0x20(a6)	| 01F650
 	clr.b	0x7B(a6)	| 01F656
 	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F65A
-loc_01F662:
+| ArmourWarrior_OnHitPick [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitPick:
 	clr.b	0xE8(a6)	| 01F662
 	jsr	(Rand_Byte).w	| 01F666
 	andi.w	#0x3,d0	| 01F66A
@@ -33234,12 +33377,13 @@ loc_01F662:
 	movea.l	0xA8(a6),a0	| 01F67E
 loc_01F682:
 	cmpi.w	#0xFFFF,0x6(a0)	| 01F682
-	beq.b	loc_01F6DA	| 01F688
+	beq.b	ArmourWarrior_OnHitWaitAnim03	| 01F688
 	move.l	0x94(a0),d0	| 01F68A
-	beq.b	loc_01F694	| 01F68E
+	beq.b	ArmourWarrior_OnHitSound_3	| 01F68E
 	exg	d0,a0	| 01F690
 	bra.b	loc_01F682	| 01F692
-loc_01F694:
+| ArmourWarrior_OnHitSound_3 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitSound_3:
 	move.l	a0,0xA8(a6)	| 01F694
 	move.w	#0x19,d0	| 01F698
 	jsr	(Sound_PlayPanned).w	| 01F69C
@@ -33250,16 +33394,17 @@ loc_01F6A6:
 	bpl.w	ArmourWarrior_FrameEnd	| 01F6AE
 	jsr	(sub_004C16).w	| 01F6B2
 	cmpi.w	#0x64,0xAE(a6)	| 01F6B6
-	bhi.b	loc_01F6DA	| 01F6BC
+	bhi.b	ArmourWarrior_OnHitWaitAnim03	| 01F6BC
 	tst.b	0xF0(a4)	| 01F6BE
-	bmi.b	loc_01F6DA	| 01F6C2
+	bmi.b	ArmourWarrior_OnHitWaitAnim03	| 01F6C2
 	cmpi.b	#0x4,0xF0(a4)	| 01F6C4
-	beq.b	loc_01F6DA	| 01F6CA
+	beq.b	ArmourWarrior_OnHitWaitAnim03	| 01F6CA
 	jsr	(Obj_TargetInDepth).w	| 01F6CC
-	bmi.b	loc_01F6DA	| 01F6D0
+	bmi.b	ArmourWarrior_OnHitWaitAnim03	| 01F6D0
 	clr.b	0x70(a6)	| 01F6D2
-	bra.w	loc_01F662	| 01F6D6
-loc_01F6DA:
+	bra.w	ArmourWarrior_OnHitPick	| 01F6D6
+| ArmourWarrior_OnHitWaitAnim03 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitWaitAnim03:
 	move.w	#0x3,0x74(a6)	| 01F6DA
 	move.l	#ArmourWarrior_Engage,(a6)	| 01F6E0
 	lea.l	(ArmourWarrior_PickPatrol,pc),a4	| 01F6E6
@@ -33267,7 +33412,7 @@ loc_01F6DA:
 	beq.b	loc_01F700	| 01F6EE
 	move.w	#0x2,0x74(a6)	| 01F6F0
 	move.l	#loc_0212F6,(a6)	| 01F6F6
-	lea.l	(loc_021206,pc),a4	| 01F6FC
+	lea.l	(ArmourWarrior_WaitWave58Pick,pc),a4	| 01F6FC
 loc_01F700:
 	jsr	(Obj_InTargetSlots).w	| 01F700
 	beq.w	ArmourWarrior_FrameEnd	| 01F704
@@ -33275,7 +33420,8 @@ loc_01F700:
 	bra.w	ArmourWarrior_FrameEnd	| 01F70A
 loc_01F70E:
 	movep.w	0x91A(a0),d3	| 01F70E
-loc_01F712:
+| ArmourWarrior_OnHitDispatch_2 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitDispatch_2:
 	move.l	0xEA(a6),(a6)	| 01F712
 	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F716
 	movea.l	(a6),a0	| 01F71E
@@ -33284,7 +33430,7 @@ loc_01F712:
 	move.b	#0x1,0x7A(a6)	| 01F72A
 	jmp	(a0)	| 01F730
 loc_01F732:
-	move.l	#loc_01F766,(a6)	| 01F732
+	move.l	#ArmourWarrior_OnHitMove_4,(a6)	| 01F732
 	move.l	0x5C(a6),0x44(a6)	| 01F738
 	clr.b	0x71(a6)	| 01F73E
 	jsr	(Anim_SetAction).w	| 01F742
@@ -33293,9 +33439,10 @@ loc_01F732:
 	movea.l	0xA8(a6),a4	| 01F752
 	move.w	0x50(a6),d0	| 01F756
 	cmp.w	0x50(a4),d0	| 01F75A
-	bls.b	loc_01F766	| 01F75E
+	bls.b	ArmourWarrior_OnHitMove_4	| 01F75E
 	move.w	#0x3,0x5C(a6)	| 01F760
-loc_01F766:
+| ArmourWarrior_OnHitMove_4 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitMove_4:
 	move.l	0x5C(a6),d0	| 01F766
 	move.w	#0xCCCD,d1	| 01F76A
 	jsr	(Math_MulFixed).w	| 01F76E
@@ -33315,10 +33462,11 @@ loc_01F7A6:
 	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F7A6
 	move.l	0xA8(a6),0x40(a6)	| 01F7AE
 	tst.w	0x24(a6)	| 01F7B4
-	bne.b	loc_01F7C2	| 01F7B8
+	bne.b	ArmourWarrior_OnHitPickAnim0B	| 01F7B8
 	move.w	0x7A(a6),ccr	| 01F7BA
-	beq.w	loc_01F8F8	| 01F7BE
-loc_01F7C2:
+	beq.w	ArmourWarrior_OnHitWaitAnim0B	| 01F7BE
+| ArmourWarrior_OnHitPickAnim0B [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitPickAnim0B:
 	moveq	#0x0,d0	| 01F7C2
 	moveq	#0x0,d1	| 01F7C4
 	move.b	(DIFFICULTY-A5_BASE,a5),d0	| 01F7C6
@@ -33337,13 +33485,14 @@ loc_01F7F4:
 	tst.b	0x7B(a0)	| 01F7F8
 	bne.b	loc_01F806	| 01F7FC
 	clr.b	0xE8(a6)	| 01F7FE
-	bra.w	loc_01F6DA	| 01F802
+	bra.w	ArmourWarrior_OnHitWaitAnim03	| 01F802
 loc_01F806:
 	move.w	#0x68,d0	| 01F806
 	btst.b	#0x0,0x22(a0)	| 01F80A
-	beq.b	loc_01F814	| 01F810
+	beq.b	ArmourWarrior_OnHitWaitAnim0D	| 01F810
 	neg.w	d0	| 01F812
-loc_01F814:
+| ArmourWarrior_OnHitWaitAnim0D [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitWaitAnim0D:
 	move.w	0x50(a0),0x50(a6)	| 01F814
 	add.w	d0,0x50(a6)	| 01F81A
 	move.w	0x54(a0),0x54(a6)	| 01F81E
@@ -33364,7 +33513,7 @@ loc_01F854:
 	move.b	#0xC,0xE6(a6)	| 01F862
 	clr.b	0xE8(a6)	| 01F868
 	clr.b	0x7B(a6)	| 01F86C
-	bra.w	loc_01F6DA	| 01F870
+	bra.w	ArmourWarrior_OnHitWaitAnim03	| 01F870
 loc_01F874:
 	move.w	#0x1B,d0	| 01F874
 	jsr	(Sound_PlayPanned).w	| 01F878
@@ -33393,12 +33542,13 @@ loc_01F8B0:
 loc_01F8D4:
 	move.l	#0x88030,0x64(a6)	| 01F8D4
 	move.l	#loc_006000,0x6A(a6)	| 01F8DC
-	move.l	#loc_01F6DA,0xC(a6)	| 01F8E4
-	bra.w	loc_021570	| 01F8EC
+	move.l	#ArmourWarrior_OnHitWaitAnim03,0xC(a6)	| 01F8E4
+	bra.w	ArmourWarrior_BackOffWaitAnim16	| 01F8EC
 dat_01F8F0:
 	dc.b	0xB4,0xA0,0x8C
 	.ascii	"xdP<("
-loc_01F8F8:
+| ArmourWarrior_OnHitWaitAnim0B [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_OnHitWaitAnim0B:
 	move.w	#0xB,0x74(a6)	| 01F8F8
 	movea.l	0x40(a6),a0	| 01F8FE
 	moveq	#0x58,d0	| 01F902
@@ -33419,7 +33569,7 @@ loc_01F924:
 	bne.b	loc_01F93A	| 01F92C
 	clr.b	0x7B(a6)	| 01F92E
 	clr.b	0xE8(a6)	| 01F932
-	bra.w	loc_01F6DA	| 01F936
+	bra.w	ArmourWarrior_OnHitWaitAnim03	| 01F936
 loc_01F93A:
 	moveq	#0x58,d0	| 01F93A
 	tst.b	0x8D(a0)	| 01F93C
@@ -33516,9 +33666,9 @@ loc_01FA68:
 	clr.b	0x7B(a6)	| 01FA7A
 	move.w	#0xFFFC,0x5C(a6)	| 01FA7E
 	btst.b	#0x0,0x22(a6)	| 01FA84
-	beq.w	loc_01F3EA	| 01FA8A
+	beq.w	ArmourWarrior_OnHitTakeHit_1	| 01FA8A
 	move.w	#0x4,0x5C(a6)	| 01FA8E
-	bra.w	loc_01F3EA	| 01FA94
+	bra.w	ArmourWarrior_OnHitTakeHit_1	| 01FA94
 loc_01FA98:
 	movea.l	0xA8(a6),a0	| 01FA98
 	movea.l	0x94(a0),a0	| 01FA9C
@@ -33562,7 +33712,7 @@ loc_01FB1C:
 	jsr	(Obj_ClearTargetSlots).w	| 01FB34
 	tst.b	0xB6(a6)	| 01FB38
 	beq.w	ArmourWarrior_PickPatrol	| 01FB3C
-	bra.w	loc_021206	| 01FB40
+	bra.w	ArmourWarrior_WaitWave58Pick	| 01FB40
 loc_01FB44:
 	jsr	(Obj_AimAtP1).w	| 01FB44
 	move.l	a4,0x90(a6)	| 01FB48
@@ -33627,8 +33777,9 @@ loc_01FC1C:
 	move.l	d0,0x5C(a6)	| 01FC20
 	move.l	d1,0x60(a6)	| 01FC24
 	jsr	(Obj_FaceMoveDirection).w	| 01FC28
-	move.l	#loc_01FC32,(a6)	| 01FC2C
-loc_01FC32:
+	move.l	#ArmourWarrior_WalkInMove,(a6)	| 01FC2C
+| ArmourWarrior_WalkInMove [C] state reached from ArmourWarrior_WalkIn; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_WalkInMove:
 	clr.b	0x79(a6)	| 01FC32
 	move.l	0x5C(a6),d0	| 01FC36
 	add.l	d0,0x50(a6)	| 01FC3A
@@ -33659,8 +33810,9 @@ ArmourWarrior_PatrolIdle:
 	addi.w	#0x1E,d0	| 01FC80
 	move.w	d0,0xB0(a6)	| 01FC84
 	move.w	#0x1,0x74(a6)	| 01FC88
-	move.l	#loc_01FC94,(a6)	| 01FC8E
-loc_01FC94:
+	move.l	#ArmourWarrior_PatrolIdleWaitAnim13,(a6)	| 01FC8E
+| ArmourWarrior_PatrolIdleWaitAnim13 [C] state reached from ArmourWarrior_PatrolIdle; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_PatrolIdleWaitAnim13:
 	jsr	(sub_004B54).w	| 01FC94
 	bmi.w	loc_01FCAC	| 01FC98
 	move.l	#ArmourWarrior_Engage,(a6)	| 01FC9C
@@ -33705,26 +33857,30 @@ ArmourWarrior_PatrolWalk:
 	addq.w	#0x1,d0	| 01FD20
 	move.w	d0,0xB0(a6)	| 01FD22
 	move.w	#0x3,0x74(a6)	| 01FD26
-	move.l	#loc_01FD46,(a6)	| 01FD2C
-loc_01FD32:
+	move.l	#ArmourWarrior_PatrolWalkCheckEdge_2,(a6)	| 01FD2C
+| ArmourWarrior_PatrolWalkCheckEdge_1 [C] state reached from ArmourWarrior_PatrolWalk; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_PatrolWalkCheckEdge_1:
 	move.w	#0xFFFF,0x5C(a6)	| 01FD32
 	jsr	(Obj_ScreenColumn).w	| 01FD38
 	tst.w	d0	| 01FD3C
-	bpl.b	loc_01FD46	| 01FD3E
+	bpl.b	ArmourWarrior_PatrolWalkCheckEdge_2	| 01FD3E
 	move.w	#0x1,0x5C(a6)	| 01FD40
-loc_01FD46:
+| ArmourWarrior_PatrolWalkCheckEdge_2 [C] state reached from ArmourWarrior_PatrolWalk; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_PatrolWalkCheckEdge_2:
 	jsr	(Obj_ScreenColumn).w	| 01FD46
 	tst.w	d0	| 01FD4A
-	bne.b	loc_01FD6A	| 01FD4C
-	move.l	#loc_01FD54,(a6)	| 01FD4E
-loc_01FD54:
+	bne.b	ArmourWarrior_PatrolWalkMoveAnim03	| 01FD4C
+	move.l	#ArmourWarrior_PatrolWalkCheckEdge_3,(a6)	| 01FD4E
+| ArmourWarrior_PatrolWalkCheckEdge_3 [C] state reached from ArmourWarrior_PatrolWalk; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_PatrolWalkCheckEdge_3:
 	jsr	(Obj_ScreenColumn).w	| 01FD54
 	cmpi.w	#0x2,d1	| 01FD58
-	bne.b	loc_01FD6A	| 01FD5C
+	bne.b	ArmourWarrior_PatrolWalkMoveAnim03	| 01FD5C
 	subq.w	#0x1,0xB0(a6)	| 01FD5E
 	beq.w	ArmourWarrior_PickPatrol	| 01FD62
-	bra.w	loc_01FD32	| 01FD66
-loc_01FD6A:
+	bra.w	ArmourWarrior_PatrolWalkCheckEdge_1	| 01FD66
+| ArmourWarrior_PatrolWalkMoveAnim03 [C] state reached from ArmourWarrior_PatrolWalk; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_PatrolWalkMoveAnim03:
 	move.w	0x5C(a6),d0	| 01FD6A
 	add.w	d0,0x50(a6)	| 01FD6E
 	jsr	(sub_004B54).w	| 01FD72
@@ -33774,11 +33930,12 @@ loc_01FE0A:
 	add.w	d0,0x54(a6)	| 01FE0E
 	jsr	(Obj_ClampYToCamera).w	| 01FE12
 	tst.w	d0	| 01FE16
-	beq.b	loc_01FE26	| 01FE18
+	beq.b	ArmourWarrior_PatrolDepthWaitAnim03	| 01FE18
 	neg.w	0x60(a6)	| 01FE1A
 	subq.w	#0x1,0xB0(a6)	| 01FE1E
 	beq.w	ArmourWarrior_PickPatrol	| 01FE22
-loc_01FE26:
+| ArmourWarrior_PatrolDepthWaitAnim03 [C] state reached from ArmourWarrior_PatrolDepth; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_PatrolDepthWaitAnim03:
 	jsr	(sub_004B54).w	| 01FE26
 	bmi.w	loc_01FE3E	| 01FE2A
 	move.w	#0x3,0x74(a6)	| 01FE2E
@@ -33832,9 +33989,10 @@ ArmourWarrior_CloseIn:
 	jsr	(Obj_TargetFormInfo).w	| 01FEDA
 	lsl.w	#0x3,d0	| 01FEDE
 	tst.w	d1	| 01FEE0
-	beq.b	loc_01FEE6	| 01FEE2
+	beq.b	ArmourWarrior_CloseInDispatch	| 01FEE2
 	addq.w	#0x4,d0	| 01FEE4
-loc_01FEE6:
+| ArmourWarrior_CloseInDispatch [C] state reached from ArmourWarrior_CloseIn; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_CloseInDispatch:
 	lea.l	(ArmourWarrior_FormTactics,pc),a0	| 01FEE6
 	move.l	(a0,d0.w),(a6)	| 01FEEA
 	movea.l	(a6),a0	| 01FEEE
@@ -33853,18 +34011,20 @@ ArmourWarrior_FormTactics:
 ArmourWarrior_PickByDistance:
 	move.w	0xAE(a6),d0	| 01FF12
 	cmpi.w	#0x78,d0	| 01FF16
-	bge.w	loc_01FF32	| 01FF1A
+	bge.w	ArmourWarrior_PickByDistanceWaitAnim04	| 01FF1A
 	cmpi.w	#0x50,d0	| 01FF1E
-	bge.w	loc_01FFDC	| 01FF22
+	bge.w	ArmourWarrior_PickByDistanceWaitAnim13	| 01FF22
 	cmpi.w	#0x3C,d0	| 01FF26
 	bge.w	loc_020056	| 01FF2A
-	bra.w	loc_0200B8	| 01FF2E
-loc_01FF32:
+	bra.w	ArmourWarrior_PickByDistanceAim_2	| 01FF2E
+| ArmourWarrior_PickByDistanceWaitAnim04 [C] state reached from ArmourWarrior_PickByDistance; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_PickByDistanceWaitAnim04:
 	move.w	#0x4,0x74(a6)	| 01FF32
 	move.l	#0x25000,0x80(a6)	| 01FF38
 	bsr.w	Enemy_AddSpeedByLevel	| 01FF40
-	move.l	#loc_01FF4A,(a6)	| 01FF44
-loc_01FF4A:
+	move.l	#ArmourWarrior_PickByDistanceSoundAnim09,(a6)	| 01FF44
+| ArmourWarrior_PickByDistanceSoundAnim09 [C] state reached from ArmourWarrior_PickByDistance; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_PickByDistanceSoundAnim09:
 	jsr	(Obj_AimAtTarget).w	| 01FF4A
 	move.w	0xAC(a6),0x84(a6)	| 01FF4E
 	jsr	(Obj_SpeedVector).w	| 01FF54
@@ -33913,14 +34073,16 @@ loc_01FFC6:
 	bsr.w	Enemy_AddSpeedByLevel	| 01FFD4
 loc_01FFD8:
 	bra.w	ArmourWarrior_BackOff	| 01FFD8
-loc_01FFDC:
+| ArmourWarrior_PickByDistanceWaitAnim13 [C] state reached from ArmourWarrior_PickByDistance; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_PickByDistanceWaitAnim13:
 	move.w	#0x13,0x74(a6)	| 01FFDC
 loc_01FFE2:
 	move.l	#loc_019000,0x80(a6)	| 01FFE2
 	bsr.w	Enemy_AddSpeedByLevel	| 01FFEA
 loc_01FFEE:
-	move.l	#loc_01FFF4,(a6)	| 01FFEE
-loc_01FFF4:
+	move.l	#ArmourWarrior_PickByDistanceAim_1,(a6)	| 01FFEE
+| ArmourWarrior_PickByDistanceAim_1 [C] state reached from ArmourWarrior_PickByDistance; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_PickByDistanceAim_1:
 	jsr	(Obj_AimAtTarget).w	| 01FFF4
 	move.w	0xAC(a6),0x84(a6)	| 01FFF8
 	jsr	(Obj_SpeedVector).w	| 01FFFE
@@ -33944,7 +34106,7 @@ loc_02002C:
 	move.l	#loc_007000,0x6A(a6)	| 02002C
 	move.l	#loc_020040,0xC(a6)	| 020034
 loc_02003C:
-	bra.w	loc_021570	| 02003C
+	bra.w	ArmourWarrior_BackOffWaitAnim16	| 02003C
 loc_020040:
 	move.w	#0x3,0x74(a6)	| 020040
 	move.l	#loc_017000,0x80(a6)	| 020046
@@ -33978,7 +34140,8 @@ loc_0200A2:
 	move.l	#loc_016400,0x80(a6)	| 0200A8
 	bsr.w	Enemy_AddSpeedByLevel	| 0200B0
 	bra.w	ArmourWarrior_BackOff	| 0200B4
-loc_0200B8:
+| ArmourWarrior_PickByDistanceAim_2 [C] state reached from ArmourWarrior_PickByDistance; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_PickByDistanceAim_2:
 	jsr	(Obj_AimAtTarget).w	| 0200B8
 	move.w	0xAC(a6),0x84(a6)	| 0200BC
 	addi.b	#0x80,0x85(a6)	| 0200C2
@@ -33986,7 +34149,8 @@ loc_0200B8:
 	jsr	(Obj_HeadToCentre).w	| 0200CC
 	move.l	#loc_013000,0x80(a6)	| 0200D0
 	bsr.w	Enemy_AddSpeedByLevel	| 0200D8
-loc_0200DC:
+| ArmourWarrior_PickByDistanceMove [C] state reached from ArmourWarrior_PickByDistance; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_PickByDistanceMove:
 	jsr	(Obj_SpeedVector).w	| 0200DC
 	move.l	d0,0x5C(a6)	| 0200E0
 	move.l	d1,0x60(a6)	| 0200E4
@@ -33994,15 +34158,16 @@ loc_0200DC:
 	move.l	#loc_008000,0x6A(a6)	| 0200F0
 	move.l	#ArmourWarrior_Swing,0xC(a6)	| 0200F8
 loc_020100:
-	bra.w	loc_021570	| 020100
+	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020100
 | ArmourWarrior_Swing [C] sub-action 7 with sound $19 (attack), then back off (ran in MAME forced spawns 2026-12-22)
 ArmourWarrior_Swing:
 	move.w	#0x7,0x74(a6)	| 020104
 	move.w	#0x19,d0	| 02010A
 	jsr	(Sound_PlayPanned).w	| 02010E
 	clr.b	0x79(a6)	| 020112
-	move.l	#loc_02011C,(a6)	| 020116
-loc_02011C:
+	move.l	#ArmourWarrior_SwingWaitAnim13,(a6)	| 020116
+| ArmourWarrior_SwingWaitAnim13 [C] state reached from ArmourWarrior_Swing; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_SwingWaitAnim13:
 	tst.b	0x79(a6)	| 02011C
 	bpl.w	ArmourWarrior_FrameEnd	| 020120
 	move.w	#0x13,0x74(a6)	| 020124
@@ -34020,18 +34185,20 @@ ArmourWarrior_TacticForm0:
 loc_020152:
 	move.w	0xAE(a6),d0	| 020152
 	cmpi.w	#0x78,d0	| 020156
-	bge.w	loc_020172	| 02015A
+	bge.w	ArmourWarrior_TacticForm0WaitAnim05	| 02015A
 	cmpi.w	#0x5A,d0	| 02015E
-	bge.w	loc_02023E	| 020162
+	bge.w	ArmourWarrior_TacticForm0PickAnim04	| 020162
 	cmpi.w	#0x3C,d0	| 020166
-	bge.w	loc_0203D8	| 02016A
+	bge.w	ArmourWarrior_TacticForm0Aim_4	| 02016A
 	bra.w	loc_020478	| 02016E
-loc_020172:
+| ArmourWarrior_TacticForm0WaitAnim05 [C] state reached from ArmourWarrior_TacticForm0; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0WaitAnim05:
 	move.w	#0x5,0x74(a6)	| 020172
 	move.l	#0x2E000,0x80(a6)	| 020178
 	bsr.w	Enemy_AddSpeedByLevel	| 020180
-	move.l	#loc_02018A,(a6)	| 020184
-loc_02018A:
+	move.l	#ArmourWarrior_TacticForm0Aim_1,(a6)	| 020184
+| ArmourWarrior_TacticForm0Aim_1 [C] state reached from ArmourWarrior_TacticForm0; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0Aim_1:
 	jsr	(Obj_AimAtTarget).w	| 02018A
 	move.w	0xAC(a6),0x84(a6)	| 02018E
 	jsr	(Obj_SpeedVector).w	| 020194
@@ -34042,7 +34209,7 @@ loc_02018A:
 	jsr	(Obj_ClampYToCamera).w	| 0201A8
 	jsr	(Obj_FaceMoveDirection).w	| 0201AC
 	cmpi.w	#0x5A,0xAE(a6)	| 0201B0
-	bls.b	loc_0201DC	| 0201B6
+	bls.b	ArmourWarrior_TacticForm0SoundAnim08	| 0201B6
 	cmpi.w	#0x8C,0xAE(a6)	| 0201B8
 	bhi.w	ArmourWarrior_FrameEnd	| 0201BE
 	jsr	(Obj_TargetFormInfo).w	| 0201C2
@@ -34052,7 +34219,8 @@ loc_02018A:
 	beq.w	ArmourWarrior_FrameEnd	| 0201D0
 	jsr	(Obj_TargetInDepth).w	| 0201D4
 	bmi.w	ArmourWarrior_FrameEnd	| 0201D8
-loc_0201DC:
+| ArmourWarrior_TacticForm0SoundAnim08 [C] state reached from ArmourWarrior_TacticForm0; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0SoundAnim08:
 	move.w	#0x8,0x74(a6)	| 0201DC
 	move.w	#0x19,d0	| 0201E2
 	jsr	(Sound_PlayPanned).w	| 0201E6
@@ -34062,28 +34230,31 @@ loc_0201F4:
 	jsr	(Obj_FaceTarget).w	| 0201F4
 	tst.b	0x79(a6)	| 0201F8
 	bpl.w	ArmourWarrior_FrameEnd	| 0201FC
-loc_020200:
+| ArmourWarrior_TacticForm0Aim_2 [C] state reached from ArmourWarrior_TacticForm0; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0Aim_2:
 	jsr	(Obj_AimAtTarget).w	| 020200
 	cmpi.w	#0x82,0xAE(a6)	| 020204
-	bhi.b	loc_020228	| 02020A
+	bhi.b	ArmourWarrior_TacticForm0WaitAnim03	| 02020A
 	jsr	(Obj_TargetFormInfo).w	| 02020C
 	tst.b	d4	| 020210
-	bmi.b	loc_020228	| 020212
+	bmi.b	ArmourWarrior_TacticForm0WaitAnim03	| 020212
 	cmpi.b	#0x4,d4	| 020214
-	beq.b	loc_020228	| 020218
+	beq.b	ArmourWarrior_TacticForm0WaitAnim03	| 020218
 	jsr	(Obj_TargetInDepth).w	| 02021A
-	bmi.b	loc_020228	| 02021E
+	bmi.b	ArmourWarrior_TacticForm0WaitAnim03	| 02021E
 	clr.b	0x70(a6)	| 020220
 	bra.w	ArmourWarrior_FrameEnd	| 020224
-loc_020228:
+| ArmourWarrior_TacticForm0WaitAnim03 [C] state reached from ArmourWarrior_TacticForm0; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0WaitAnim03:
 	move.w	#0x3,0x74(a6)	| 020228
 	move.l	#loc_017000,0x80(a6)	| 02022E
 	bsr.w	Enemy_AddSpeedByLevel	| 020236
 	bra.w	ArmourWarrior_BackOff	| 02023A
-loc_02023E:
+| ArmourWarrior_TacticForm0PickAnim04 [C] state reached from ArmourWarrior_TacticForm0; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0PickAnim04:
 	jsr	(Rand_Byte).w	| 02023E
 	andi.w	#0x1,d0	| 020242
-	beq.w	loc_02033A	| 020246
+	beq.w	ArmourWarrior_TacticForm0WaitAnim04	| 020246
 	move.w	#0x4,0x74(a6)	| 02024A
 	move.l	#0x24000,0x80(a6)	| 020250
 	bsr.w	Enemy_AddSpeedByLevel	| 020258
@@ -34147,13 +34318,15 @@ loc_020324:
 	bsr.w	Enemy_AddSpeedByLevel	| 020332
 loc_020336:
 	bra.w	ArmourWarrior_BackOff	| 020336
-loc_02033A:
+| ArmourWarrior_TacticForm0WaitAnim04 [C] state reached from ArmourWarrior_TacticForm0; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0WaitAnim04:
 	move.w	#0x4,0x74(a6)	| 02033A
 loc_020340:
 	move.l	#loc_026000,0x80(a6)	| 020340
 	bsr.w	Enemy_AddSpeedByLevel	| 020348
-	move.l	#loc_020352,(a6)	| 02034C
-loc_020352:
+	move.l	#ArmourWarrior_TacticForm0Aim_3,(a6)	| 02034C
+| ArmourWarrior_TacticForm0Aim_3 [C] state reached from ArmourWarrior_TacticForm0; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0Aim_3:
 	jsr	(Obj_AimAtTarget).w	| 020352
 	move.w	0xAC(a6),0x84(a6)	| 020356
 	jsr	(Obj_SpeedVector).w	| 02035C
@@ -34168,7 +34341,7 @@ loc_020352:
 	move.l	#0x60000,0x64(a6)	| 020382
 	move.l	#loc_007000,0x6A(a6)	| 02038A
 	move.l	#loc_02039E,0xC(a6)	| 020392
-	bra.w	loc_021570	| 02039A
+	bra.w	ArmourWarrior_BackOffWaitAnim16	| 02039A
 loc_02039E:
 	move.w	#0x8,0x74(a6)	| 02039E
 	move.w	#0x19,d0	| 0203A4
@@ -34183,7 +34356,8 @@ loc_0203B6:
 	move.l	#loc_017000,0x80(a6)	| 0203C8
 	bsr.w	Enemy_AddSpeedByLevel	| 0203D0
 	bra.w	ArmourWarrior_BackOff	| 0203D4
-loc_0203D8:
+| ArmourWarrior_TacticForm0Aim_4 [C] state reached from ArmourWarrior_TacticForm0; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_TacticForm0Aim_4:
 	move.l	#0x1E000,0x80(a6)	| 0203D8
 	bsr.w	Enemy_AddSpeedByLevel	| 0203E0
 	jsr	(Obj_AimAtTarget).w	| 0203E4
@@ -34195,7 +34369,7 @@ loc_0203D8:
 	move.l	#0x71000,0x64(a6)	| 0203FE
 	move.l	#0x7020,0x6A(a6)	| 020406
 	move.l	#loc_02041A,0xC(a6)	| 02040E
-	bra.w	loc_021570	| 020416
+	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020416
 loc_02041A:
 	move.w	#0x8,0x74(a6)	| 02041A
 	move.w	#0x19,d0	| 020420
@@ -34453,7 +34627,7 @@ loc_0207DA:
 	move.l	#0x91000,0x64(a6)	| 020800
 	move.l	#loc_008020,0x6A(a6)	| 020808
 	move.l	#loc_02081C,0xC(a6)	| 020810
-	bra.w	loc_021570	| 020818
+	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020818
 loc_02081C:
 	move.w	#0x13,0x74(a6)	| 02081C
 	move.l	#loc_016800,0x80(a6)	| 020822
@@ -34594,7 +34768,7 @@ loc_020A06:
 	move.l	#0x64000,0x64(a6)	| 020A36
 	move.l	#loc_007000,0x6A(a6)	| 020A3E
 	move.l	#loc_020A52,0xC(a6)	| 020A46
-	bra.w	loc_021570	| 020A4E
+	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020A4E
 loc_020A52:
 	move.w	#0x8,0x74(a6)	| 020A52
 	move.w	#0x19,d0	| 020A58
@@ -34621,7 +34795,7 @@ loc_020A8C:
 	move.l	#0x71000,0x64(a6)	| 020AB2
 	move.l	#0x7020,0x6A(a6)	| 020ABA
 	move.l	#loc_020ACE,0xC(a6)	| 020AC2
-	bra.w	loc_021570	| 020ACA
+	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020ACA
 loc_020ACE:
 	move.w	#0x13,0x74(a6)	| 020ACE
 	move.l	#0x16000,0x80(a6)	| 020AD4
@@ -34738,7 +34912,7 @@ loc_020C66:
 	move.l	#0x78000,0x64(a6)	| 020C96
 	move.l	#loc_007000,0x6A(a6)	| 020C9E
 	move.l	#loc_020CB2,0xC(a6)	| 020CA6
-	bra.w	loc_021570	| 020CAE
+	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020CAE
 loc_020CB2:
 	move.w	#0x13,0x74(a6)	| 020CB2
 	move.l	#loc_018000,0x80(a6)	| 020CB8
@@ -34810,7 +34984,7 @@ loc_020D8C:
 	move.l	#0x74000,0x64(a6)	| 020DC4
 	move.l	#0x7200,0x6A(a6)	| 020DCC
 	move.l	#loc_020DE0,0xC(a6)	| 020DD4
-	bra.w	loc_021570	| 020DDC
+	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020DDC
 loc_020DE0:
 	move.w	#0x9,0x74(a6)	| 020DE0
 	clr.b	0x79(a6)	| 020DE6
@@ -34889,7 +35063,7 @@ ArmourWarrior_TacticFlagBD:
 	move.l	#0x90000,0x64(a6)	| 020F06
 	move.l	#loc_008000,0x6A(a6)	| 020F0E
 	move.l	#loc_020F22,0xC(a6)	| 020F16
-	bra.w	loc_021570	| 020F1E
+	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020F1E
 loc_020F22:
 	move.w	#0x4,0x74(a6)	| 020F22
 	move.l	#Kunoichi_Setup84,0x80(a6)	| 020F28
@@ -35074,17 +35248,19 @@ loc_0211D0:
 	move.l	d0,0x5C(a6)	| 0211D4
 	move.l	d1,0x60(a6)	| 0211D8
 	jsr	(Obj_FaceMoveDirection).w	| 0211DC
-	move.l	#loc_0211E6,(a6)	| 0211E0
-loc_0211E6:
+	move.l	#ArmourWarrior_WaitWave58Move_1,(a6)	| 0211E0
+| ArmourWarrior_WaitWave58Move_1 [C] state reached from ArmourWarrior_WaitWave58; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58Move_1:
 	clr.b	0x79(a6)	| 0211E6
 	move.l	0x5C(a6),d0	| 0211EA
 	add.l	d0,0x50(a6)	| 0211EE
 	jsr	(Obj_ScreenColumn).w	| 0211F2
 	tst.w	d1	| 0211F6
 	bne.w	ArmourWarrior_FrameEnd	| 0211F8
-	move.l	#loc_021206,(a6)	| 0211FC
+	move.l	#ArmourWarrior_WaitWave58Pick,(a6)	| 0211FC
 	bra.w	ArmourWarrior_FrameEnd	| 021202
-loc_021206:
+| ArmourWarrior_WaitWave58Pick [C] state reached from ArmourWarrior_WaitWave58; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58Pick:
 	jsr	(Rand_Byte).w	| 021206
 	andi.w	#0x1,d0	| 02120A
 	add.w	d0,d0	| 02120E
@@ -35094,7 +35270,7 @@ loc_021206:
 	jmp	(a0)	| 02121A
 dat_02121C:
 	dc.l	loc_021224
-	dc.l	loc_02127A
+	dc.l	ArmourWarrior_WaitWave58PickAnim02
 loc_021224:
 	jsr	(Rand_Byte).w	| 021224
 	andi.w	#0x7F,d0	| 021228
@@ -35112,7 +35288,7 @@ loc_021244:
 loc_021258:
 	subq.w	#0x1,0xB0(a6)	| 021258
 	move.w	0xB0(a6),d0	| 02125C
-	beq.w	loc_021206	| 021260
+	beq.w	ArmourWarrior_WaitWave58Pick	| 021260
 	andi.w	#0x3,d0	| 021264
 	bne.b	loc_021276	| 021268
 	jsr	(Obj_AimAtP1).w	| 02126A
@@ -35120,32 +35296,37 @@ loc_021258:
 	jsr	(Obj_FaceTarget).w	| 021272
 loc_021276:
 	bra.w	ArmourWarrior_FrameEnd	| 021276
-loc_02127A:
+| ArmourWarrior_WaitWave58PickAnim02 [C] state reached from ArmourWarrior_WaitWave58; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58PickAnim02:
 	move.w	#0x2,0x74(a6)	| 02127A
 	jsr	(Rand_Byte).w	| 021280
 	andi.w	#0x3,d0	| 021284
 	addq.w	#0x1,d0	| 021288
 	move.w	d0,0xB0(a6)	| 02128A
-	move.l	#loc_0212A8,(a6)	| 02128E
-loc_021294:
+	move.l	#ArmourWarrior_WaitWave58CheckEdge_2,(a6)	| 02128E
+| ArmourWarrior_WaitWave58CheckEdge_1 [C] state reached from ArmourWarrior_WaitWave58; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58CheckEdge_1:
 	move.w	#0xFFFF,0x5C(a6)	| 021294
 	jsr	(Obj_ScreenColumn).w	| 02129A
 	tst.w	d0	| 02129E
-	bpl.b	loc_0212A8	| 0212A0
+	bpl.b	ArmourWarrior_WaitWave58CheckEdge_2	| 0212A0
 	move.w	#0x1,0x5C(a6)	| 0212A2
-loc_0212A8:
+| ArmourWarrior_WaitWave58CheckEdge_2 [C] state reached from ArmourWarrior_WaitWave58; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58CheckEdge_2:
 	jsr	(Obj_ScreenColumn).w	| 0212A8
 	tst.w	d0	| 0212AC
-	bne.b	loc_0212CC	| 0212AE
-	move.l	#loc_0212B6,(a6)	| 0212B0
-loc_0212B6:
+	bne.b	ArmourWarrior_WaitWave58Move_2	| 0212AE
+	move.l	#ArmourWarrior_WaitWave58CheckEdge_3,(a6)	| 0212B0
+| ArmourWarrior_WaitWave58CheckEdge_3 [C] state reached from ArmourWarrior_WaitWave58; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58CheckEdge_3:
 	jsr	(Obj_ScreenColumn).w	| 0212B6
 	cmpi.w	#0x2,d1	| 0212BA
-	bne.b	loc_0212CC	| 0212BE
+	bne.b	ArmourWarrior_WaitWave58Move_2	| 0212BE
 	subq.w	#0x1,0xB0(a6)	| 0212C0
-	beq.w	loc_021206	| 0212C4
-	bra.w	loc_021294	| 0212C8
-loc_0212CC:
+	beq.w	ArmourWarrior_WaitWave58Pick	| 0212C4
+	bra.w	ArmourWarrior_WaitWave58CheckEdge_1	| 0212C8
+| ArmourWarrior_WaitWave58Move_2 [C] state reached from ArmourWarrior_WaitWave58; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58Move_2:
 	move.w	0x5C(a6),d0	| 0212CC
 	add.w	d0,0x50(a6)	| 0212D0
 	jsr	(sub_004B54).w	| 0212D4
@@ -35161,8 +35342,9 @@ loc_0212F6:
 	move.l	#0x15000,0x80(a6)	| 0212F6
 	bsr.w	Enemy_AddSpeedByLevel	| 0212FE
 	bsr.w	Enemy_AddSpeedByLevel	| 021302
-	move.l	#loc_02130C,(a6)	| 021306
-loc_02130C:
+	move.l	#ArmourWarrior_WaitWave58AimAnim02,(a6)	| 021306
+| ArmourWarrior_WaitWave58AimAnim02 [C] state reached from ArmourWarrior_WaitWave58; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58AimAnim02:
 	jsr	(Obj_AimAtTarget).w	| 02130C
 	move.w	0xAC(a6),0x84(a6)	| 021310
 	jsr	(Obj_TurnVertical).w	| 021316
@@ -35176,8 +35358,9 @@ loc_02130C:
 	move.w	#0x2,0x74(a6)	| 021336
 	move.l	#0x14000,0x80(a6)	| 02133C
 	bsr.w	Enemy_AddSpeedByLevel	| 021344
-	move.l	#loc_02134E,(a6)	| 021348
-loc_02134E:
+	move.l	#ArmourWarrior_WaitWave58AimAnim1C,(a6)	| 021348
+| ArmourWarrior_WaitWave58AimAnim1C [C] state reached from ArmourWarrior_WaitWave58; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58AimAnim1C:
 	jsr	(Obj_AimAtTarget).w	| 02134E
 	move.w	0xAC(a6),0x84(a6)	| 021352
 	jsr	(Obj_SpeedVector).w	| 021358
@@ -35190,9 +35373,10 @@ loc_02134E:
 	cmpi.w	#0x50,0xAE(a6)	| 021374
 	bge.w	ArmourWarrior_FrameEnd	| 02137A
 	move.w	#0x1C,0x74(a6)	| 02137E
-	move.l	#loc_02138E,(a6)	| 021384
+	move.l	#ArmourWarrior_WaitWave58SoundAnim1A,(a6)	| 021384
 	bra.w	ArmourWarrior_FrameEnd	| 02138A
-loc_02138E:
+| ArmourWarrior_WaitWave58SoundAnim1A [C] state reached from ArmourWarrior_WaitWave58; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_WaitWave58SoundAnim1A:
 	jsr	(Obj_FaceTarget).w	| 02138E
 	tst.b	0x79(a6)	| 021392
 	bpl.w	ArmourWarrior_FrameEnd	| 021396
@@ -35247,13 +35431,14 @@ loc_021446:
 | ArmourWarrior_BackOff [C] after an attack: sub-action $14 if the target is low on hits, then a random next move (ran in MAME forced spawns 2026-12-22)
 ArmourWarrior_BackOff:
 	tst.b	0xB7(a6)	| 02144A
-	beq.b	loc_021466	| 02144E
+	beq.b	ArmourWarrior_BackOffPick_1	| 02144E
 	movea.l	0x90(a6),a0	| 021450
 	cmpi.w	#0x2,0x86(a0)	| 021454
-	bhi.b	loc_021466	| 02145A
+	bhi.b	ArmourWarrior_BackOffPick_1	| 02145A
 	clr.b	0xB7(a6)	| 02145C
 	move.w	#0x14,0x74(a6)	| 021460
-loc_021466:
+| ArmourWarrior_BackOffPick_1 [C] state reached from ArmourWarrior_BackOff; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_BackOffPick_1:
 	jsr	(Rand_Byte).w	| 021466
 	andi.w	#0x3F,d0	| 02146A
 	addi.w	#0xA,d0	| 02146E
@@ -35265,14 +35450,15 @@ loc_021466:
 	jsr	(Obj_HeadToCentre).w	| 02148A
 	jsr	(Obj_SpeedVector).w	| 02148E
 	move.l	d0,0x5C(a6)	| 021492
-	move.l	#loc_02149C,(a6)	| 021496
-loc_02149C:
+	move.l	#ArmourWarrior_BackOffWaitAnim15,(a6)	| 021496
+| ArmourWarrior_BackOffWaitAnim15 [C] state reached from ArmourWarrior_BackOff; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_BackOffWaitAnim15:
 	subq.w	#0x1,0xB0(a6)	| 02149C
-	bpl.b	loc_0214CE	| 0214A0
+	bpl.b	ArmourWarrior_BackOffPick_2	| 0214A0
 	jsr	(Obj_ClearTargetSlots).w	| 0214A2
-	move.l	#loc_0214CE,(a6)	| 0214A6
+	move.l	#ArmourWarrior_BackOffPick_2,(a6)	| 0214A6
 	cmpi.w	#0x14,0x74(a6)	| 0214AC
-	bne.b	loc_0214CE	| 0214B2
+	bne.b	ArmourWarrior_BackOffPick_2	| 0214B2
 	move.w	#0x15,0x74(a6)	| 0214B4
 	clr.b	0x79(a6)	| 0214BA
 	move.l	#loc_0214C4,(a6)	| 0214BE
@@ -35280,17 +35466,18 @@ loc_0214C4:
 	tst.b	0x79(a6)	| 0214C4
 	bpl.w	ArmourWarrior_FrameEnd	| 0214C8
 	bra.b	loc_021540	| 0214CC
-loc_0214CE:
+| ArmourWarrior_BackOffPick_2 [C] state reached from ArmourWarrior_BackOff; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_BackOffPick_2:
 	move.l	0x5C(a6),d0	| 0214CE
 	add.l	d0,0x50(a6)	| 0214D2
 	jsr	(Obj_FaceTarget).w	| 0214D6
 	jsr	(Obj_AimNearestInList).w	| 0214DA
-	bmi.b	loc_02152A	| 0214DE
+	bmi.b	ArmourWarrior_BackOffCheckEdge	| 0214DE
 	move.l	a4,0x90(a6)	| 0214E0
 	jsr	(Obj_TargetInDepth).w	| 0214E4
-	bmi.b	loc_02152A	| 0214E8
+	bmi.b	ArmourWarrior_BackOffCheckEdge	| 0214E8
 	cmpi.w	#0x96,0xAE(a6)	| 0214EA
-	bgt.b	loc_02152A	| 0214F0
+	bgt.b	ArmourWarrior_BackOffCheckEdge	| 0214F0
 	jsr	(Obj_ClearTargetSlots).w	| 0214F2
 	jsr	(Obj_FaceTarget).w	| 0214F6
 	jsr	(Rand_Byte).w	| 0214FA
@@ -35305,19 +35492,21 @@ loc_021518:
 	bpl.w	ArmourWarrior_FrameEnd	| 02151C
 	move.l	#ArmourWarrior_PickPatrol,(a6)	| 021520
 	bra.w	ArmourWarrior_FrameEnd	| 021526
-loc_02152A:
+| ArmourWarrior_BackOffCheckEdge [C] state reached from ArmourWarrior_BackOff; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_BackOffCheckEdge:
 	jsr	(Obj_ScreenColumn).w	| 02152A
 	cmpi.w	#0x2,d1	| 02152E
-	bne.b	loc_02154A	| 021532
+	bne.b	ArmourWarrior_BackOffWaitAnim03	| 021532
 loc_021534:
 	move.w	0x5C(a6),d2	| 021534
 	eor.w	d2,d0	| 021538
 	andi.w	#0x8000,d0	| 02153A
-	bne.b	loc_02154A	| 02153E
+	bne.b	ArmourWarrior_BackOffWaitAnim03	| 02153E
 loc_021540:
 	move.l	#ArmourWarrior_PickPatrol,(a6)	| 021540
 	jsr	(Obj_ClearTargetSlots).w	| 021546
-loc_02154A:
+| ArmourWarrior_BackOffWaitAnim03 [C] state reached from ArmourWarrior_BackOff; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_BackOffWaitAnim03:
 	cmpi.w	#0x14,0x74(a6)	| 02154A
 	beq.w	ArmourWarrior_FrameEnd	| 021550
 	move.w	#0x3,0x74(a6)	| 021554
@@ -35327,22 +35516,26 @@ loc_02154A:
 	addi.w	#0x22,d0	| 021564
 	move.w	d0,0x74(a6)	| 021568
 	bra.w	ArmourWarrior_FrameEnd	| 02156C
-loc_021570:
+| ArmourWarrior_BackOffWaitAnim16 [C] state reached from ArmourWarrior_BackOff; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_BackOffWaitAnim16:
 	move.w	#0x16,0x74(a6)	| 021570
 	clr.b	0x79(a6)	| 021576
-	move.l	#loc_021580,(a6)	| 02157A
-loc_021580:
+	move.l	#ArmourWarrior_BackOffWaitAnim17,(a6)	| 02157A
+| ArmourWarrior_BackOffWaitAnim17 [C] state reached from ArmourWarrior_BackOff; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_BackOffWaitAnim17:
 	tst.b	0x79(a6)	| 021580
 	bpl.w	ArmourWarrior_FrameEnd	| 021584
 	move.w	#0x17,0x74(a6)	| 021588
-	move.l	#loc_021594,(a6)	| 02158E
-loc_021594:
+	move.l	#ArmourWarrior_BackOffWaitAnim18,(a6)	| 02158E
+| ArmourWarrior_BackOffWaitAnim18 [C] state reached from ArmourWarrior_BackOff; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_BackOffWaitAnim18:
 	jsr	(Obj_FaceTarget).w	| 021594
 	tst.l	0x64(a6)	| 021598
-	bpl.b	loc_0215AA	| 02159C
+	bpl.b	ArmourWarrior_BackOffFallAnim19	| 02159C
 	move.w	#0x18,0x74(a6)	| 02159E
-	move.l	#loc_0215AA,(a6)	| 0215A4
-loc_0215AA:
+	move.l	#ArmourWarrior_BackOffFallAnim19,(a6)	| 0215A4
+| ArmourWarrior_BackOffFallAnim19 [C] state reached from ArmourWarrior_BackOff; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
+ArmourWarrior_BackOffFallAnim19:
 	move.l	0x5C(a6),d0	| 0215AA
 	move.l	0x60(a6),d1	| 0215AE
 	asr.l	#0x1,d1	| 0215B2
@@ -37338,7 +37531,7 @@ Axeman_MoveScripts:
 	dc.l	Axeman_Wait0B
 	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	loc_020200
+	dc.l	ArmourWarrior_TacticForm0Aim_2
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x7D,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
@@ -37372,7 +37565,7 @@ Axeman_MoveScripts:
 	dc.l	Axeman_Leap
 	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	loc_020200
+	dc.l	ArmourWarrior_TacticForm0Aim_2
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x7D,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
@@ -37381,7 +37574,7 @@ Axeman_MoveScripts:
 	dc.l	Axeman_ToCentre
 	dc.l	Axeman_PickByPlayer
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	loc_020200
+	dc.l	ArmourWarrior_TacticForm0Aim_2
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x7D,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
@@ -42947,7 +43140,7 @@ Spearman_MoveScripts:
 	dc.l	Spearman_Wander
 	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	loc_020200
+	dc.l	ArmourWarrior_TacticForm0Aim_2
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x7D,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
@@ -42991,7 +43184,7 @@ Spearman_MoveScripts:
 	dc.l	Spearman_BackStep
 	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	loc_020200
+	dc.l	ArmourWarrior_TacticForm0Aim_2
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x7D,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
@@ -43035,7 +43228,7 @@ Spearman_MoveScripts:
 	dc.l	Spearman_Action16
 	dc.l	Spearman_PickByPlayer
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	loc_020200
+	dc.l	ArmourWarrior_TacticForm0Aim_2
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x7D,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
@@ -44714,7 +44907,7 @@ tbl_02A76A:
 	dc.l	Kunoichi_MoveA7
 	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	loc_020200
+	dc.l	ArmourWarrior_TacticForm0Aim_2
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0xFF,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
@@ -44854,7 +45047,7 @@ tbl_02AAD8:
 	dc.l	Kunoichi_MoveB2
 	dc.l	Kunoichi_BackToIdle
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-	dc.l	loc_020200
+	dc.l	ArmourWarrior_TacticForm0Aim_2
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0xFF,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	loc_020002
@@ -44920,6 +45113,8 @@ Kunoichi_DrawWaiting:
 	jsr	(Obj_UpdateScreenPos).w	| 02AC32
 	move.w	0x54(a6),0xA(a6)	| 02AC36
 	jmp	(DrawList_Add).w	| 02AC3C
+| Kunoichi_UnusedFrameEndA [I] spare frame-end routine; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+Kunoichi_UnusedFrameEndA:
 	jsr	(Anim_SetAction).w	| 02AC40
 	jsr	(Obj_SetShrink).w	| 02AC44
 	jsr	(Anim_FrameOfAction).w	| 02AC48
@@ -44928,6 +45123,8 @@ Kunoichi_DrawWaiting:
 	jsr	(Collide_AddToListB).w	| 02AC54
 	jsr	(Collide_AddToListA).w	| 02AC58
 	jmp	(DrawList_Add).w	| 02AC5C
+| Kunoichi_UnusedFrameEndB [I] second spare frame-end routine; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+Kunoichi_UnusedFrameEndB:
 	jsr	(Anim_SetAction).w	| 02AC60
 	jsr	(Obj_SetShrink).w	| 02AC64
 	jsr	(Anim_FrameOfAction).w	| 02AC68
@@ -45882,6 +46079,8 @@ loc_02BAF0:
 	move.b	#0x0,0xF9(a6)	| 02BB00
 	move.l	0xC(a6),(a6)	| 02BB06
 	bra.w	Kunoichi_FrameAndCollide	| 02BB0A
+| Kunoichi_UnusedMoveAnim07 [I] move entry: code $10, sub-action 7, aims at player 1; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+Kunoichi_UnusedMoveAnim07:
 	move.w	#0x10,0x72(a6)	| 02BB0E
 	andi.b	#0x7F,0x79(a6)	| 02BB14
 	move.w	#0x7,0x74(a6)	| 02BB1A
@@ -46167,6 +46366,8 @@ sub_02BF26:
 	move.l	d0,0x5C(a6)	| 02BF6E
 	move.l	d1,0x60(a6)	| 02BF72
 	rts	| 02BF76
+| Kunoichi_UnusedMoveAnim07B [I] second move entry of the same shape; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+Kunoichi_UnusedMoveAnim07B:
 	move.w	#0x10,0x72(a6)	| 02BF78
 	move.b	#0x0,0xF9(a6)	| 02BF7E
 	move.l	0xC(a6),(a6)	| 02BF84
@@ -47535,6 +47736,8 @@ HannyaMask_FrameNoCollide:
 	jsr	(Obj_UpdateScreenPos).w	| 02D39E
 	move.w	0x54(a6),0xA(a6)	| 02D3A2
 	jmp	(DrawList_Add).w	| 02D3A8
+| HannyaMask_UnusedFrameEndA [I] spare frame-end routine; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+HannyaMask_UnusedFrameEndA:
 	jsr	(Anim_SetAction).w	| 02D3AC
 	jsr	(Obj_SetShrink).w	| 02D3B0
 	jsr	(Anim_FrameOfAction).w	| 02D3B4
@@ -47543,6 +47746,8 @@ HannyaMask_FrameNoCollide:
 	jsr	(Collide_AddToListB).w	| 02D3C0
 	jsr	(Collide_AddToListA).w	| 02D3C4
 	jmp	(DrawList_Add).w	| 02D3C8
+| HannyaMask_UnusedFrameEndB [I] second spare frame-end routine; nothing reaches it (ROM searched for its address, no branch or label points to it, never seen in coverage or forced runs, 2026-12-22)
+HannyaMask_UnusedFrameEndB:
 	jsr	(Anim_SetAction).w	| 02D3CC
 	jsr	(Obj_SetShrink).w	| 02D3D0
 	jsr	(Anim_FrameOfAction).w	| 02D3D4
@@ -48147,8 +48352,9 @@ loc_02DC6C:
 	move.w	#0x80,0x24(a6)	| 02DC6C
 	move.l	#0x40000,0x80(a6)	| 02DC72
 	move.w	#0x40,0x84(a6)	| 02DC7A
-	move.l	#loc_02DC86,(a6)	| 02DC80
-loc_02DC86:
+	move.l	#HannyaMask_Start90Move,(a6)	| 02DC80
+| HannyaMask_Start90Move [C] state reached from HannyaMask_Start90; ran in MAME (forced area 3 records $045776-$0457EB, 2026-12-22); name from what the code calls
+HannyaMask_Start90Move:
 	jsr	(HannyaMask_Blink,pc)	| 02DC86
 	nop	| 02DC8A
 	jsr	(Obj_SpeedVector).w	| 02DC8C
@@ -59280,7 +59486,7 @@ dat_0437B2:
 	dc.b	0x3C,0x00,0x04,0x00,0xFF,0x01,0x46,0x03,0xFF,0x90,0x00,0x01,0x00,0x3C,0x00,0x04
 	dc.b	0x00,0xFF,0x01,0x44,0x01,0x01,0x86,0x00,0x00,0x00,0x78,0x00,0x04,0x00,0xFF,0x01
 	dc.b	0x44,0x01,0x01,0x86
-	dc.l	loc_0200DC
+	dc.l	ArmourWarrior_PickByDistanceMove
 	dc.b	0x00,0x04,0x00,0xFF,0x02,0x46,0x03,0x01,0x7C,0x00,0x01,0x00,0x3C,0x00,0x04,0x00
 	dc.b	0xFF,0x03,0x46,0x02,0xFF,0x90,0x00,0x00,0x00,0x5A,0x00,0x04,0x00,0xFF,0x03,0x46
 	dc.b	0x02,0x01,0x7C,0x00,0x02,0x00,0x1E,0x00,0x04,0x00,0xFF,0x04,0x46,0x02,0xFF,0x90
@@ -74041,21 +74247,21 @@ dat_080004:
 	dc.b	0xD3,0x12,0x00,0x08,0xD3,0x12,0x00,0x08,0xD3,0x12,0x00,0x08,0xD3,0x12,0x00,0x08
 	dc.b	0xD0,0x86,0x00,0x08,0xD0,0x9E,0x00,0x08,0xD1,0x38,0x00,0x08,0xD1,0x42,0x00,0x08
 	dc.b	0xD1,0x64,0x00,0x08,0xD1,0x7A,0x00,0x08,0xD4,0xA6,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0x08,0x08,0xC9,0xB6,0xFF,0xFF,0x00,0x06,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0x08,0x08,0xCA,0x56,0xFF,0xFF,0x00,0x06,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0x08,0x08,0xCA,0x06,0xFF,0xFF,0x00,0x06,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0x05,0x08,0xC9,0xB6,0x05,0x08,0xC9,0xC0,0x05,0x08,0xC9,0xCA,0x05,0x08
 	dc.b	0xC9,0xD4,0x05,0x08,0xC9,0xDE,0x05,0x08,0xC9,0xE8,0x05,0x08,0xC9,0xF2,0x05,0x08
 	dc.b	0xC9,0xFC,0xFF,0xFF,0x00,0x06,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0x05,0x08,0xCA,0x56,0x05,0x08,0xCA,0x60,0x05,0x08,0xCA,0x6A,0x05,0x08
 	dc.b	0xCA,0x74,0x05,0x08,0xCA,0x7E,0x05,0x08,0xCA,0x88,0x05,0x08,0xCA,0x92,0x05,0x08
 	dc.b	0xCA,0x9C,0xFF,0xFF,0x00,0x06,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0x05,0x08,0xCA,0x06,0x05,0x08,0xCA,0x10,0x05,0x08,0xCA,0x1A,0x05,0x08
 	dc.b	0xCA,0x24,0x05,0x08,0xCA,0x2E,0x05,0x08,0xCA,0x38,0x05,0x08,0xCA,0x42,0x05,0x08
 	dc.b	0xCA,0x4C,0xFF,0xFF,0x00,0x06,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x7C,0x83,0x1D
@@ -74074,7 +74280,7 @@ dat_080004:
 	dc.b	0x00,0x01,0xFF,0xC0,0x00,0x7C,0x83,0x27,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x7E
 	dc.b	0x83,0x2A,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x80,0x83,0x2B,0x00,0x00,0x00,0x01
 	dc.b	0xFF,0xC0,0x00,0x7E,0x83,0x2A,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0x04,0x08,0xCB,0x0E,0x04,0x08,0xCB,0x18,0x06,0x08,0xCB,0x22,0x03,0x08
 	dc.b	0xCB,0x2C,0xFF,0xFF,0x00,0x05,0x00,0x10,0x00,0x00,0xFF,0xFF,0x00,0x04,0x34,0x4A
 	dc.b	0x26,0x27,0xFF,0xFF,0x00,0x01,0x05,0x00,0x00,0x00,0x03,0x08,0xCB,0x36,0xFF,0xFF
@@ -74094,7 +74300,7 @@ dat_080004:
 	dc.b	0x00,0x78,0x83,0x39,0x00,0x00
 	dc.l	loc_01FFE2
 	dc.b	0x00,0x78,0x83,0x30,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0x04,0x08,0xCB,0xC8,0x08,0x08,0xCB,0xD2,0x03,0x08,0xCB,0xDC,0xFF,0xFF
 	dc.b	0x00,0x05,0x00,0x10,0x00,0x00,0xFF,0xFF,0x00,0x04,0x32,0x36,0x27,0x2A,0xFF,0xFF
 	dc.b	0x00,0x01,0x05,0x00,0x00,0x00,0x03,0x08,0xCB,0xE6,0x08,0x08,0xCB,0xF0,0x03,0x08
@@ -74105,7 +74311,7 @@ dat_080004:
 	dc.b	0xFF,0xD7,0x00,0x78,0x83,0x3C,0x00,0x00,0x00,0x01,0xFF,0xE7,0x00,0x78,0x83,0x3F
 	dc.b	0x00,0x00,0x00,0x01,0xFF,0xE0,0x00,0x78,0x83,0x41,0x00,0x00,0x00,0x01,0xFF,0xD0
 	dc.b	0x00,0x78,0x83,0x40,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0x04,0x08,0xCC,0x60,0x08,0x08,0xCC,0x6A,0xFF,0xFF,0x00,0x05,0x00,0x10
 	dc.b	0x00,0x00,0xFF,0xFF,0x00,0x04,0x3E,0x25,0x1F,0x26,0xFF,0xFF,0x00,0x01,0x05,0x00
 	dc.b	0x00,0x00,0x03,0x08,0xCC,0x74,0xFF,0xFF,0x00,0x04,0x40,0x48,0x2B,0x1F,0x03,0x08
@@ -74114,7 +74320,7 @@ dat_080004:
 	dc.b	0x00,0x7C,0x83,0x3A,0x00,0x00,0x00,0x01,0xFF,0xDB,0x00,0x72,0x83,0x42,0x00,0x00
 	dc.b	0x00,0x01,0xFF,0xED,0x00,0x6E,0x83,0x44,0x00,0x00,0x00,0x01,0xFF,0xED,0x00,0x6E
 	dc.b	0x83,0x43,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0x06,0x08,0xCC,0xD6,0x05,0x08,0xCC,0xE0,0xFF,0xFF,0x00,0x05,0x00,0x10
 	dc.b	0x00,0x00,0xFF,0xFF,0x00,0x04,0x39,0x45,0x2C,0x1A,0xFF,0xFF,0x00,0x01,0x05,0x00
 	dc.b	0x00,0x00,0x04,0x08,0xCC,0xEA,0xFF,0xFF,0x00,0x01,0x00,0x00,0x00,0x00,0x08,0x08
@@ -74123,7 +74329,7 @@ dat_080004:
 	dc.b	0x00,0x00,0x00,0x01,0xFF,0xE9,0x00,0x80,0x83,0x46,0x00,0x00,0x00,0x01,0xFF,0xE9
 	dc.b	0x00,0x80,0x83,0x45,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x7C,0x83,0x3E,0x00,0x00
 	dc.b	0x00,0x01,0xFF,0xC0,0x00,0x7C,0x83,0x1D,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0x04,0x08,0xCD,0x72,0x06,0x08,0xCD,0x7C,0x05,0x08,0xCD,0x86,0x05,0x08
 	dc.b	0xCD,0x90,0x05,0x08,0xCD,0x9A,0xFF,0xFF
 	dc.l	loc_010800
@@ -74136,9 +74342,9 @@ dat_080004:
 	dc.b	0x00,0x76,0x83,0x54,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x76,0x83,0x55,0x00,0x00
 	dc.b	0x00,0x01,0xFF,0xC0,0x00,0x76,0x83,0x56,0x00,0x00,0x00,0x01,0xFF,0xCA,0x00,0x72
 	dc.b	0x83,0x42,0x00,0x00
-	dc.l	loc_01FFDC
+	dc.l	ArmourWarrior_PickByDistanceWaitAnim13
 	dc.b	0x00,0x6D,0x83,0x44,0x00,0x00
-	dc.l	loc_01FFDC
+	dc.l	ArmourWarrior_PickByDistanceWaitAnim13
 	dc.b	0x00,0x6D,0x83,0x43,0x00,0x00,0xFF,0xFF,0x00,0x02,0x09,0x36,0x1A,0x2B,0x06,0x08
 	dc.b	0xCE,0xCA,0x06,0x08,0xCE,0xD4,0xFF,0xFF,0x00,0x07,0xFF,0xFF,0x00,0x02,0x07,0x3C
 	dc.b	0x1D,0x2D,0x08,0x08,0xCE,0xDE,0xFF,0xFF,0x00,0x06,0x00,0x00,0xFF,0xFF,0x00,0x02
@@ -74168,11 +74374,11 @@ dat_080004:
 	dc.l	loc_01FFC2
 	dc.b	0x00,0x7C,0x83,0x48,0x00,0x00,0x00,0x01,0xFF,0xC0,0x00,0x76,0x83,0x4B,0x00,0x00
 	dc.b	0x00,0x01,0xFF,0xC0,0x00,0x7C,0x83,0x1D,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0xFF,0xFF,0x00,0x03,0x14,0x47,0x1B,0x28,0xFF,0xFF
 	dc.l	loc_010200
 	dc.b	0x00,0x00,0x08,0x08,0xCF,0x80,0xFF,0xFF,0x00,0x06,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0xFF,0xFF,0x00,0x03,0x2F,0x24,0x1E,0x24,0xFF,0xFF
 	dc.l	loc_010200
 	dc.b	0x00,0x00,0x08,0x08,0xCF,0x8A,0xFF,0xFF,0x00,0x06,0x00,0x00,0xFF,0xFF,0x00,0x02
@@ -74227,7 +74433,7 @@ dat_080004:
 	dc.b	0x00,0x80,0x83,0x76,0x00,0x00
 	dc.l	loc_01FF9E
 	dc.b	0x00,0x80,0x83,0x77,0x00,0x00,0xFF,0xFF
-	dc.l	loc_02033A
+	dc.l	ArmourWarrior_TacticForm0WaitAnim04
 	dc.b	0x1C,0x28,0xFF,0xFF,0x00,0x04,0x54,0x35,0x1E,0x15,0x04,0x08,0xD2,0x80,0x04,0x08
 	dc.b	0xD2,0x8A,0x04,0x08,0xD2,0x94,0xFF,0xFF,0x00,0x05,0x00,0x0E,0x00,0x00,0xFF,0xFF
 	dc.l	loc_010100

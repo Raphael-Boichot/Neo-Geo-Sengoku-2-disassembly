@@ -183,6 +183,12 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   `CheckEdge`, `Dispatch`, plus `AnimNN` for the sub-action they set. A state that only waits keeps its
   `loc_` label: a name such as `_Wait_5` tells nothing. A state that ran under an `_Unused` label is
   shared code, so its name drops `Unused`.
+- **Dead blocks without labels:** the listing labels every referenced address, so decoded code that follows
+  an `rts`, `bra` or `jmp` and carries no label is a candidate. Search the ROM for its address, check
+  `coverage/` and the forced runs; if none has it, name it `<Owner>_Unused*` (tag I). Most are spare
+  frame-end routines.
+- **Enemies that wait for the screen:** some (hannya masks) check their own screen X each frame; spawning
+  their area record elsewhere works, but most of their states need their area (here area 3) and its waves.
 - **Tile logs:** run each forced configuration with `TILELOG=`; a tile of
   `docs/unreached/unreached_labels.csv` seen there moves to `forced_only.csv`; rebuild both sheets
   with `tile_sheet.py X --unreached <csv>` and the README counts.
