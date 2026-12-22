@@ -4,6 +4,7 @@
 |---|---|
 | `romtool.py` | swap the bytes of every word (MAME order <-> 68000 order), check a SHA-1 |
 | `trace.py` | recursive-descent tracer of the P ROM (Capstone): roots, tables, object state routines, speculative passes |
+| `layout.py` | rows of the data tables for `gen_source.py`, from `symbols/data_layout.csv` (from King of the Monsters 2) |
 | `gen_source.py` | writes `src/p1.s`, `neogeo.inc`, `ram.inc` and loops assemble-compare until the image is identical (`make source`) |
 | `symbols.py` | loads the names: `symbols/*.csv` (game) and `symbols/bios/*.csv` (registers, BIOS RAM, BIOS calls, header) |
 | `stats.py` | the counts behind the level table (`make stats`) |

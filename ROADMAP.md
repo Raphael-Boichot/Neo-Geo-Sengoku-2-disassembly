@@ -89,9 +89,11 @@ the [King of the Monsters 2 disassembly](https://github.com/Raphael-Boichot/Neo-
 1. **RAM names (L4): pass 1 done (2026-12-22).** Every work RAM address that the code uses by its
    absolute address has a name (`symbols/ram.csv`; only `$108000`, the `a5` base, and a BIOS buffer are
    left). Next: object fields per routine family ([docs/objects.md](docs/objects.md)), checks of the I names.
-2. **Data as readable tables (L1):** `tools/layout.py` and `symbols/data_layout.csv` from King of the
-   Monsters 2: each data table typed by its reader (row width, pointers, words) in the source, instead
-   of `dc.b` runs.
+2. **Data as readable tables (L1): pass 1 done (2026-12-22).** `tools/layout.py` (ported from King of the
+   Monsters 2, fixed rows) and `symbols/data_layout.csv`: 309 tables typed by their reader (104 from the
+   `lea table` + read in the code, 205 from the words the 68000 read in the MAME runs, `build/romreads/`),
+   177,473 of the 669,899 data bytes. Next: the variable records (enemy scripts, state-machine
+   transition rows, animation scripts) with their own row kinds, and the blocks read with mixed sizes.
 3. **Other ROMs rebuilt (L0-L1 for M1, S1, C, V):** `gen_m1.py` / `z80dis.py` (sound program rebuilt with
    z80asm), `gfx.py` (S1 and C ROMs as PNG sheets and back), `samples.py` (V ROMs cut by the sample
    table, rebuilt).

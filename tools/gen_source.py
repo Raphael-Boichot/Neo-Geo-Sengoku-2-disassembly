@@ -19,6 +19,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import symbols as S  # noqa: E402
 import trace as T    # noqa: E402
+import layout as D   # noqa: E402
 
 BASE, SIZE = T.BASE, T.SIZE
 AS = ['m68k-linux-gnu-as', '-m68000', '--register-prefix-optional']
@@ -86,6 +87,7 @@ class Gen:
         self.ram_used = {}         # RAM address -> name used in the source
         self.comments_used = set()  # addresses of symbols/comments.csv placed on an instruction
         self.ram_scoped_used = {}  # scoped RAM name -> address (symbols/ram_scoped.csv)
+        self.layout = D.Layout(rom)
         self.collect()
         self.a4_known = set()
 
@@ -182,6 +184,8 @@ class Gen:
         for a in S.ROM_NAMES:
             if T.in_rom(a) and a in self.t.insn and self.t.owner[a - BASE] == a:
                 self.want(a, 'code')
+        for a in self.layout.heads:                   # tables of symbols/data_layout.csv
+            self.want(a, 'data')
         self.ptr_sorted = sorted(self.ptr_longs)
 
     def ram(self, v):
@@ -283,6 +287,33 @@ class Gen:
         return f'{mn}\t{op}' if op else mn
 
     # ----------------------------------------------------------- emitting
+    def layout_line(self, addr, end):
+        """Source line of the table row that holds addr, up to a label or an address (symbols/data_layout.csv)"""
+        rows = self.layout
+        k = bisect.bisect_right(rows.order, addr) - 1
+        if k < 0:
+            return None, 0
+        a, (cells, note) = rows.order[k], rows.rows[rows.order[k]]
+        parts, at = [], addr
+        for c in cells:
+            size = D.SIZES[c]
+            if a >= addr and a == at and at + size <= end and not (at - BASE) in self.ptr_longs:
+                v = int.from_bytes(self.rom[at - BASE:at - BASE + size], 'big', signed=c.isupper())
+                text = chr(v) if c == 't' else str(v) if c.isupper() else f'0x{v:0{2 * size}X}'
+                if parts and parts[-1][0] == c.lower():
+                    parts[-1][1].append(text)
+                else:
+                    parts.append((c.lower(), [text]))
+                at += size
+            elif a >= addr:
+                break
+            a += size
+        if not parts:
+            return None, 0
+        return ''.join((' ; ' if i else '\t') + ('.ascii\t"' + ''.join(v) + '"' if c == 't' else f'dc.{c}\t{",".join(v)}')
+                       for i, (c, v) in enumerate(parts)) + \
+            (f'\t| {note}' if note and addr == rows.order[k] else ''), at - addr
+
     def data_lines(self, start, end):
         out = []
         off = start
@@ -297,6 +328,11 @@ class Gen:
                 name = S.BIOS_CALLS.get(v) or (self.ref(v) if v < LAST_USED and v in self.labels else None)
                 out.append(f'\tdc.l\t{name or f"0x{v:08X}"}')
                 off += 4
+                continue
+            line, n = self.layout_line(BASE + off, BASE + end)
+            if line:
+                out.append(line)
+                off += n
                 continue
             # next pointer long limits the byte run
             k = bisect.bisect_right(self.ptr_sorted, off)
@@ -334,6 +370,9 @@ class Gen:
                 if addr in S.ROM_NAMES and addr in S.NOTES:
                     tag, note = S.NOTES[addr]
                     L.append(f'| {S.ROM_NAMES[addr]} [{tag}] {note}')
+                if addr in self.layout.heads:
+                    tag, fields = self.layout.heads[addr]
+                    L.append(f'| row [{tag}]: {fields}')
                 L.append(f'{self.labels[addr]}:')
             if kinds[off] == 'C':
                 ins = self.t.insn[addr]

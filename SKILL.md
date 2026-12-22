@@ -234,6 +234,15 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   BIOS addresses keep their `symbols/bios/ram.csv` names. Run `make source` and check that no `ram_`
   label is left in `build/ram_map.csv`.
 
+## Data as tables (L1)
+
+- `symbols/data_layout.csv` (start, end, row, index, tag, fields) gives the row of each data table;
+  `tools/layout.py` cuts it and `gen_source.py` writes `dc.b` / `dc.w` / `dc.l` rows, with the fields as a
+  comment above the table. A pointer long inside a table stays a label. `make check` must stay identical.
+- Find the row size from the reader: `lea table,aN` then the first `(aN,dX)` access gives b / w / l; for
+  the rest, the MAME ROM-read logs (`build/romreads/*.csv`, address and reader PC) give the size of the
+  instruction that read each word: type a block between two labels when 90 % of its read words agree.
+
 ## Discipline
 
 - Tags: C (code read or seen in MAME; say "forced" for a forced run), W (public reference or the

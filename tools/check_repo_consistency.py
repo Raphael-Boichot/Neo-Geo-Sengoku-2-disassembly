@@ -81,7 +81,23 @@ HAVE_ROM = os.path.exists(A.rom)
 
 # ------------------------------------------------------------------ symbols
 SYMS = {}          # file -> {name: addr}
-for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv')):
+for path in ['symbols/data_layout.csv']:          # table rows (tools/layout.py): ordered, no overlap, known tags
+    if not os.path.exists(path):
+        continue
+    rows = list(csv.DictReader(open(path, newline='')))
+    errs, last = [], 0
+    for i, r in enumerate(rows, 2):
+        if None in r or list(r) != ['start', 'end', 'row', 'index', 'tag', 'fields']:
+            errs.append(f'line {i}: columns'); continue
+        s, e = int(r['start'], 16), int(r['end'], 16)
+        if s < last or e <= s or r['tag'] not in ('C', 'W', 'I', '?'):
+            errs.append(f'line {i}: order, range or tag')
+        last = e
+    if errs:
+        bad('symbols', f'{path}: ' + '; '.join(errs[:5]))
+    else:
+        ok('layout', f'{path}: {len(rows)} tables, {sum(int(r["end"], 16) - int(r["start"], 16) for r in rows):,} bytes')
+for path in sorted(p for p in glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv') if not p.endswith('data_layout.csv')):
     rows = list(csv.DictReader(open(path, newline='')))
     names, addrs, errs = {}, set(), []
     for i, r in enumerate(rows, 2):
