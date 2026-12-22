@@ -991,7 +991,7 @@ addr,name,tag,note
 01B05C,SpiritLantern_Cross42,C,"entry 42: crosses the screen at 2 px per frame from the nearer side, no collision (ran in MAME forced spawns 2026-12-22)"
 01B06A,SpiritLantern_CrossOff42,C,"entry 42: removed once past the far screen edge (ran in MAME forced spawns 2026-12-22)"
 01B0E8,SpiritLantern_Delay43,C,"entry 43: waits +$B0 frames, then sound $76 (ran in MAME forced spawns 2026-12-22)"
-01B11C,SpiritLantern_Rise43,C,"entry 43: grows from nothing (+$68 rising by 4 a frame) while moving up, then charges at player 1 (ran in MAME forced spawns 2026-12-22)"
+01B11C,SpiritLantern_Rise43,C,"entry 43: grows from nothing (+$68 rising by 4 a frame, +$24 rising), then charges at player 1 (ran in MAME forced spawns 2026-12-22)"
 01B18C,SpiritLantern_FlyOff43,C,"entry 43: flies straight on and is removed at the screen edge (ran in MAME forced spawns 2026-12-22)"
 01B206,SpiritLantern_Destroyed,C,"hit with bit 7: turns into code $06 sub-action $1C, palette $2525, sound $52, removed when the animation ends (ran in MAME forced spawns 2026-12-22)"
 01B22E,SpiritLantern_IgnoreHit,C,"hit flag without bit 7: resumes its state (ran in MAME forced spawns 2026-12-22)"

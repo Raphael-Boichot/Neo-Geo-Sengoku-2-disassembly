@@ -28253,7 +28253,7 @@ loc_01B0F0:
 	move.l	#0x20000,0x80(a6)	| 01B10A
 	clr.b	0x68(a6)	| 01B112
 	move.l	#SpiritLantern_Rise43,(a6)	| 01B116
-| SpiritLantern_Rise43 [C] entry 43: grows from nothing (+$68 rising by 4 a frame) while moving up, then charges at player 1 (ran in MAME forced spawns 2026-12-22)
+| SpiritLantern_Rise43 [C] entry 43: grows from nothing (+$68 rising by 4 a frame, +$24 rising), then charges at player 1 (ran in MAME forced spawns 2026-12-22)
 SpiritLantern_Rise43:
 	addi.l	#0x4000,0x24(a6)	| 01B11C
 	addq.b	#0x4,0x68(a6)	| 01B124
