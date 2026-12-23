@@ -58,6 +58,7 @@ relocate:
 	cp roms/mvs/040-* build/reloc/roms/sengoku2/
 	cp build/reloc/040-p1.p1 build/reloc/roms/sengoku2/
 	ln -sfn $(CURDIR)/mame/roms/neogeo build/reloc/roms/neogeo
+	@[ ! -e mame/roms/aes ] || ln -sfn $(CURDIR)/mame/roms/aes build/reloc/roms/aes
 
 stats: roms/mvs/040-p1.p1
 	$(PY) tools/stats.py $< src coverage
@@ -70,7 +71,7 @@ rom-map: roms/mvs/040-p1.p1
 	$(PY) tools/rom_map.py docs/rom_map.png --csv build/rom_map.csv
 
 dead-code: $(wildcard src/*.s)
-	$(PY) tools/dead_code.py docs/dead_code.md
+	$(PY) tools/dead_code.py docs/dead_code.md docs/not_seen.md
 
 # ---------------------------------------------------------------- M1, S1, C, V
 .PHONY: m1-source m1-check gfx-source gfx-check samples-source samples-check roms-rebuild

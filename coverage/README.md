@@ -14,5 +14,7 @@ One address per line: every traced instruction that ran at least once in one run
 | `aes_card_save.txt`, `aes_card_load.txt` | AES memory card save and load |
 
 Runs older than 2026-12-21 miss the spawn-table routines (their program counter carries a type byte).
-Forced runs (`tools/mame_force.lua`) are not here: their evidence is in the notes of `symbols/rom_names.csv`.
+Forced runs (`tools/mame_force.lua`) are not in these files: their evidence is in the notes of `symbols/rom_names.csv`. `forced/step6_names.txt` holds the named
+addresses that ran in the final check of 2026-12-22 (about 400 short runs: area scripts started at every block, all spawn-table
+entries, forced hits, menus); a name confirmed there ends with "ran in MAME, step 6".
 Code that is in no file has not been seen, which does not mean it is unused.

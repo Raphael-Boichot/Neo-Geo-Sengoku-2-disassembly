@@ -61,8 +61,8 @@ def imm_is_pointer(ins, v):
     return not dest.endswith('+')
 
 
-# routines loaded in a data register before being stored: $004CFE, $008FD6, $009194
-DATA_REG_POINTERS = {0x11A7C, 0x442E, 0x43EE}
+# routines loaded in a data register before being stored: $008FD6, $009194 ($00011A7C at $004CFE is a scale, 1.10 in 16.16)
+DATA_REG_POINTERS = {0x442E, 0x43EE}
 
 
 class Tracer:

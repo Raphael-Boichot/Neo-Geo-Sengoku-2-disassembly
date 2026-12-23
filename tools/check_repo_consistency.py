@@ -401,11 +401,13 @@ if A.roundtrip:
                 ok('roms', 'M1, S1, C1-C4, V1-V2 rebuilt from their sources, SHA-1 as roms.sha1')
         with tempfile.TemporaryDirectory() as tmp:
             out = os.path.join(tmp, 'dead_code.md')
-            subprocess.run([sys.executable, 'tools/dead_code.py', out], capture_output=True, text=True)
-            if os.path.exists(out) and filecmp.cmp(out, 'docs/dead_code.md', shallow=False):
-                ok('dead_code', 'docs/dead_code.md is fresh')
-            else:
-                bad('dead_code', 'docs/dead_code.md is not what tools/dead_code.py writes (make dead-code)')
+            out2 = os.path.join(tmp, 'not_seen.md')
+            subprocess.run([sys.executable, 'tools/dead_code.py', out, out2], capture_output=True, text=True)
+            for o, d in ((out, 'docs/dead_code.md'), (out2, 'docs/not_seen.md')):
+                if os.path.exists(o) and filecmp.cmp(o, d, shallow=False):
+                    ok('dead_code', f'{d} is fresh')
+                else:
+                    bad('dead_code', f'{d} is not what tools/dead_code.py writes (make dead-code)')
         r = subprocess.run(['make', '-s', 'check'], capture_output=True, text=True)
         if r.returncode or 'OK' not in r.stdout:
             bad('source', 'make check: ' + (r.stdout + r.stderr)[-300:])

@@ -8,7 +8,7 @@ Ambience_SoundLoop:
 	rts	| 0119FE
 loc_011A00:
 	move.l	#Ambience_SoundLoopSetup,(a6)	| 011A00
-| Ambience_SoundLoopSetup [I] prepares the next state; after Ambience_SoundLoop (code read 2026-12-22)
+| Ambience_SoundLoopSetup [C] prepares the next state; after Ambience_SoundLoop (code read 2026-12-22) [ran in MAME, step 6]
 Ambience_SoundLoopSetup:
 	clr.w	(SCENE_STEP-A5_BASE,a5)	| 011A06
 	bsr.w	Ambience_SoundTick	| 011A0A
@@ -21,7 +21,7 @@ loc_011A16:
 	rts	| 011A1C
 loc_011A1E:
 	move.l	#Ambience_SoundLoopEnd,(a6)	| 011A1E
-| Ambience_SoundLoopEnd [I] ends the object; after Ambience_SoundLoopSetup (code read 2026-12-22)
+| Ambience_SoundLoopEnd [C] ends the object; after Ambience_SoundLoopSetup (code read 2026-12-22) [ran in MAME, step 6]
 Ambience_SoundLoopEnd:
 	bsr.w	Ambience_SoundTick	| 011A24
 	tst.b	(AMBIENCE_FLAGS-A5_BASE,a5)	| 011A28
@@ -29,7 +29,7 @@ Ambience_SoundLoopEnd:
 	rts	| 011A2E
 loc_011A30:
 	jmp	(Task_Kill).w	| 011A30
-| Ambience_SoundTick [I] Ambience_SoundLoop: the sound timer
+| Ambience_SoundTick [C] Ambience_SoundLoop: the sound timer [ran in MAME, step 6]
 Ambience_SoundTick:
 	tst.b	(AMBIENCE_FLAGS-A5_BASE,a5)	| 011A34
 	bne.b	loc_011A3C	| 011A38
@@ -55,7 +55,7 @@ Villager_RedWoman:
 	move.b	0xBA(a6),0xB1(a6)	| 011A70
 	moveq	#0x0,d0	| 011A76
 	move.b	0xBB(a6),d0	| 011A78
-| Villager_RedWomanSetup [I] a woman who runs (palettes in Villager_RedWomanPalettes): picks her sub-action, sets her palette (code read 2026-12-22)
+| Villager_RedWomanSetup [C] a woman who runs (palettes in Villager_RedWomanPalettes): picks her sub-action, sets her palette (code read 2026-12-22) [ran in MAME, step 6]
 Villager_RedWomanSetup:
 	andi.w	#0x3,d0	| 011A7C
 	add.w	d0,d0	| 011A80
@@ -70,17 +70,17 @@ Villager_RedWomanSetup:
 	add.w	d0,d0	| 011AA4
 	lea.l	(Villager_RedWomanPalettes,pc),a0	| 011AA6
 	move.w	(a0,d0.w),0x20(a6)	| 011AAA
-| Villager_RedWomanSetupWaitWave [I] waits for its wave; after Villager_RedWomanSetup (code read 2026-12-22)
+| Villager_RedWomanSetupWaitWave [C] waits for its wave; after Villager_RedWomanSetup (code read 2026-12-22) [ran in MAME, step 6]
 Villager_RedWomanSetupWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 011AB0
 	bne.w	loc_011E00	| 011AB4
 	move.l	#Villager_RedWomanSetupWait,(a6)	| 011AB8
-| Villager_RedWomanSetupWait [I] waits +$B0 frames; after Villager_RedWomanSetupWaitWave (code read 2026-12-22)
+| Villager_RedWomanSetupWait [C] waits +$B0 frames; after Villager_RedWomanSetupWaitWave (code read 2026-12-22) [ran in MAME, step 6]
 Villager_RedWomanSetupWait:
 	subq.w	#0x1,0xB0(a6)	| 011ABE
 	bpl.w	loc_011E00	| 011AC2
 	move.l	#Villager_RedWomanSetupAnim,(a6)	| 011AC6
-| Villager_RedWomanSetupAnim [I] sound $1ADE, $1845; until its animation ends; after Villager_RedWomanSetupWait (code read 2026-12-22)
+| Villager_RedWomanSetupAnim [C] sound $1ADE, $1845; until its animation ends; after Villager_RedWomanSetupWait (code read 2026-12-22) [ran in MAME, step 6]
 Villager_RedWomanSetupAnim:
 	tst.b	0x79(a6)	| 011ACC
 	bpl.w	Bystander_FrameEnd	| 011AD0
@@ -96,7 +96,7 @@ loc_011AE6:
 loc_011AEE:
 	addq.w	#0x1,0x74(a6)	| 011AEE
 	move.l	#Villager_RedWomanSetupEnd,(a6)	| 011AF2
-| Villager_RedWomanSetupEnd [I] ends the object; moves; after Villager_RedWomanSetupAnim (code read 2026-12-22)
+| Villager_RedWomanSetupEnd [C] ends the object; moves; after Villager_RedWomanSetupAnim (code read 2026-12-22) [ran in MAME, step 6]
 Villager_RedWomanSetupEnd:
 	subq.w	#0x2,0x50(a6)	| 011AF8
 	move.w	0x50(a6),d0	| 011AFC
@@ -130,14 +130,14 @@ Villager_BlueWoman:
 	bmi.b	Villager_BlueWomanWaitWave	| 011B68
 	move.b	#0x1,0x22(a6)	| 011B6A
 	move.w	#0xFFFE,0x5C(a6)	| 011B70
-| Villager_BlueWomanWaitWave [I] waits for its wave; after Villager_BlueWoman (code read 2026-12-22)
+| Villager_BlueWomanWaitWave [C] waits for its wave; after Villager_BlueWoman (code read 2026-12-22) [ran in MAME, step 6]
 Villager_BlueWomanWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 011B76
 	beq.b	loc_011B7E	| 011B7A
 	rts	| 011B7C
 loc_011B7E:
 	move.l	#Villager_BlueWomanWait,(a6)	| 011B7E
-| Villager_BlueWomanWait [I] sound $1ADE; waits +$B0 frames; after Villager_BlueWomanWaitWave (code read 2026-12-22)
+| Villager_BlueWomanWait [C] sound $1ADE; waits +$B0 frames; after Villager_BlueWomanWaitWave (code read 2026-12-22) [ran in MAME, step 6]
 Villager_BlueWomanWait:
 	subq.w	#0x1,0xB0(a6)	| 011B84
 	bpl.w	loc_011E00	| 011B88
@@ -146,7 +146,7 @@ Villager_BlueWomanWait:
 	beq.b	Villager_BlueWomanMove	| 011B96
 	move.w	#0x1ADE,d0	| 011B98
 	jsr	(Sound_Queue).w	| 011B9C
-| Villager_BlueWomanMove [I] sets its speed; tests where it is on the screen; moves; after Villager_BlueWomanWait (code read 2026-12-22)
+| Villager_BlueWomanMove [C] sets its speed; tests where it is on the screen; moves; after Villager_BlueWomanWait (code read 2026-12-22) [ran in MAME, step 6]
 Villager_BlueWomanMove:
 	move.w	0x5C(a6),d4	| 011BA0
 	add.w	d4,0x50(a6)	| 011BA4
@@ -154,7 +154,7 @@ Villager_BlueWomanMove:
 	tst.w	d0	| 011BAC
 	bne.w	Bystander_FrameEnd	| 011BAE
 	move.l	#Villager_BlueWomanLeave,(a6)	| 011BB2
-| Villager_BlueWomanLeave [I] sets its speed; goes on with Bystander_FrameEnd; ends when off the screen; moves; after Villager_BlueWomanMove (code read 2026-12-22)
+| Villager_BlueWomanLeave [C] sets its speed; goes on with Bystander_FrameEnd; ends when off the screen; moves; after Villager_BlueWomanMove (code read 2026-12-22) [ran in MAME, step 6]
 Villager_BlueWomanLeave:
 	move.w	0x5C(a6),d4	| 011BB8
 	add.w	d4,0x50(a6)	| 011BBC
@@ -179,14 +179,14 @@ Rat_Run:
 	bmi.b	Rat_RunWaitWave	| 011C0A
 	move.b	#0x1,0x22(a6)	| 011C0C
 	move.w	#0xFFFD,0x5C(a6)	| 011C12
-| Rat_RunWaitWave [I] waits for its wave; after Rat_Run (code read 2026-12-22)
+| Rat_RunWaitWave [C] waits for its wave; after Rat_Run (code read 2026-12-22) [ran in MAME, step 6]
 Rat_RunWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 011C18
 	beq.b	loc_011C20	| 011C1C
 	rts	| 011C1E
 loc_011C20:
 	move.l	#Rat_RunWait,(a6)	| 011C20
-| Rat_RunWait [I] waits +$B0 frames; after Rat_RunWaitWave (code read 2026-12-22)
+| Rat_RunWait [C] waits +$B0 frames; after Rat_RunWaitWave (code read 2026-12-22) [ran in MAME, step 6]
 Rat_RunWait:
 	subq.w	#0x1,0xB0(a6)	| 011C26
 	bpl.w	loc_011E00	| 011C2A
@@ -194,7 +194,7 @@ Rat_RunWait:
 	tst.b	0xB9(a6)	| 011C34
 	beq.b	Rat_RunMove	| 011C38
 	nop	| 011C3A
-| Rat_RunMove [I] sets its speed; tests where it is on the screen; moves; after Rat_RunWait (code read 2026-12-22)
+| Rat_RunMove [C] sets its speed; tests where it is on the screen; moves; after Rat_RunWait (code read 2026-12-22) [ran in MAME, step 6]
 Rat_RunMove:
 	move.w	0x5C(a6),d4	| 011C3C
 	add.w	d4,0x50(a6)	| 011C40
@@ -202,7 +202,7 @@ Rat_RunMove:
 	tst.w	d0	| 011C48
 	bne.w	Bystander_FrameEnd	| 011C4A
 	move.l	#Rat_RunLeave,(a6)	| 011C4E
-| Rat_RunLeave [I] sets its speed; goes on with Bystander_FrameEnd; ends when off the screen; moves; after Rat_RunMove (code read 2026-12-22)
+| Rat_RunLeave [C] sets its speed; goes on with Bystander_FrameEnd; ends when off the screen; moves; after Rat_RunMove (code read 2026-12-22) [ran in MAME, step 6]
 Rat_RunLeave:
 	move.w	0x5C(a6),d4	| 011C54
 	add.w	d4,0x50(a6)	| 011C58
@@ -227,12 +227,12 @@ Crow_FlyAway:
 	move.b	d0,0x22(a6)	| 011CB4
 	beq.b	Crow_FlyAwayWaitWave	| 011CB8
 	move.l	#0xFFFFE800,0x60(a6)	| 011CBA
-| Crow_FlyAwayWaitWave [I] waits for its wave; after Crow_FlyAway (code read 2026-12-22)
+| Crow_FlyAwayWaitWave [C] waits for its wave; after Crow_FlyAway (code read 2026-12-22) [ran in MAME, step 6]
 Crow_FlyAwayWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 011CC2
 	bne.w	loc_011E00	| 011CC6
 	move.l	#Crow_FlyAwayWait,(a6)	| 011CCA
-| Crow_FlyAwayWait [I] waits +$B0 frames; after Crow_FlyAwayWaitWave (code read 2026-12-22)
+| Crow_FlyAwayWait [C] waits +$B0 frames; after Crow_FlyAwayWaitWave (code read 2026-12-22) [ran in MAME, step 6]
 Crow_FlyAwayWait:
 	subq.w	#0x1,0xB0(a6)	| 011CD0
 	bpl.w	loc_011E00	| 011CD4
@@ -240,19 +240,19 @@ Crow_FlyAwayWait:
 	tst.b	0xB9(a6)	| 011CDE
 	beq.b	Crow_FlyAwayAnim	| 011CE2
 	nop	| 011CE4
-| Crow_FlyAwayAnim [I] until its animation ends; after Crow_FlyAwayWait (code read 2026-12-22)
+| Crow_FlyAwayAnim [C] until its animation ends; after Crow_FlyAwayWait (code read 2026-12-22) [ran in MAME, step 6]
 Crow_FlyAwayAnim:
 	tst.b	0x79(a6)	| 011CE6
 	bpl.w	Bystander_FrameEnd	| 011CEA
 	addq.w	#0x1,0x74(a6)	| 011CEE
 	move.l	#Crow_FlyAwayColumnTest,(a6)	| 011CF2
-| Crow_FlyAwayColumnTest [I] tests where it is on the screen; after Crow_FlyAwayAnim (code read 2026-12-22)
+| Crow_FlyAwayColumnTest [C] tests where it is on the screen; after Crow_FlyAwayAnim (code read 2026-12-22) [ran in MAME, step 6]
 Crow_FlyAwayColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 011CF8
 	tst.w	d0	| 011CFC
 	bne.b	loc_011D0C	| 011CFE
 	move.l	#Crow_FlyAwayLeave,(a6)	| 011D00
-| Crow_FlyAwayLeave [I] sets its speed; ends when off the screen; moves with its speed; after Crow_FlyAwayColumnTest (code read 2026-12-22)
+| Crow_FlyAwayLeave [C] sets its speed; ends when off the screen; moves with its speed; after Crow_FlyAwayColumnTest (code read 2026-12-22) [ran in MAME, step 6]
 Crow_FlyAwayLeave:
 	jsr	(Obj_KillIfOffscreen).l	| 011D06
 loc_011D0C:
@@ -288,14 +288,14 @@ Crow_Fly:
 	bmi.b	Crow_FlyWaitWave	| 011D86
 	move.b	#0x1,0x22(a6)	| 011D88
 	move.l	#0xFFFFE800,0x60(a6)	| 011D8E
-| Crow_FlyWaitWave [I] waits for its wave; after Crow_Fly (code read 2026-12-22)
+| Crow_FlyWaitWave [C] waits for its wave; after Crow_Fly (code read 2026-12-22) [ran in MAME, step 6]
 Crow_FlyWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 011D96
 	beq.b	loc_011D9E	| 011D9A
 	rts	| 011D9C
 loc_011D9E:
 	move.l	#Crow_FlyWait,(a6)	| 011D9E
-| Crow_FlyWait [I] waits +$B0 frames; after Crow_FlyWaitWave (code read 2026-12-22)
+| Crow_FlyWait [C] waits +$B0 frames; after Crow_FlyWaitWave (code read 2026-12-22) [ran in MAME, step 6]
 Crow_FlyWait:
 	subq.w	#0x1,0xB0(a6)	| 011DA4
 	bmi.b	loc_011DAC	| 011DA8
@@ -305,13 +305,13 @@ loc_011DAC:
 	tst.b	0xB9(a6)	| 011DB2
 	beq.b	Crow_FlyColumnTest	| 011DB6
 	nop	| 011DB8
-| Crow_FlyColumnTest [I] tests where it is on the screen; after Crow_FlyWait (code read 2026-12-22)
+| Crow_FlyColumnTest [C] tests where it is on the screen; after Crow_FlyWait (code read 2026-12-22) [ran in MAME, step 6]
 Crow_FlyColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 011DBA
 	tst.w	d0	| 011DBE
 	bne.b	loc_011DCE	| 011DC0
 	move.l	#Crow_FlyLeave,(a6)	| 011DC2
-| Crow_FlyLeave [I] sets its speed; ends when off the screen; moves with its speed; after Crow_FlyColumnTest (code read 2026-12-22)
+| Crow_FlyLeave [C] sets its speed; ends when off the screen; moves with its speed; after Crow_FlyColumnTest (code read 2026-12-22) [ran in MAME, step 6]
 Crow_FlyLeave:
 	jsr	(Obj_KillIfOffscreen).l	| 011DC8
 loc_011DCE:
@@ -338,11 +338,11 @@ loc_011E00:
 	jsr	(Obj_UpdateScreenPos).w	| 011E0C
 	move.w	0x54(a6),0xA(a6)	| 011E10
 	jmp	(DrawList_Add).w	| 011E16
-| Villager_RedWomanPalettes [I] 4 palette words for Villager_RedWoman variants
+| Villager_RedWomanPalettes [C] 4 palette words for Villager_RedWoman variants [read in MAME, step 6]
 | row [C]: words (read at $011AA6)
 Villager_RedWomanPalettes:
 	dc.w	0x0000,0x0000,0x0000,0x0000
-| Villager_BlueWomanPalettes [I] 4 palette words for Villager_BlueWoman variants
+| Villager_BlueWomanPalettes [C] 4 palette words for Villager_BlueWoman variants [read in MAME, step 6]
 | row [C]: words (read at $011B4E)
 Villager_BlueWomanPalettes:
 	dc.w	0x3C3C,0x3B3B,0x3A3A,0x3A3A
@@ -366,18 +366,18 @@ Monk_Spawn08:
 	move.l	#Monk_Spawn08Chain,0xC(a6)	| 011E74
 	move.l	#0x42000,0x80(a6)	| 011E7C
 	bra.w	Monk_WalkIn	| 011E84
-| Monk_Spawn08Chain [I] goes on with Monk_ScriptAim; after Monk_Spawn08 (code read 2026-12-22)
+| Monk_Spawn08Chain [C] goes on with Monk_ScriptAim; after Monk_Spawn08 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_Spawn08Chain:
 	move.w	#0x50,0xBC(a6)	| 011E88
 	move.b	#0xFF,0xBE(a6)	| 011E8E
 	move.l	#Monk_Spawn08Chain2,0xC(a6)	| 011E94
 	move.l	#Monk_ScriptAim,(a6)	| 011E9C
 	bra.w	Monk_ScriptAim	| 011EA2
-| Monk_Spawn08Chain2 [I] goes on with Monk_ScriptAimWaitAnim12; after Monk_Spawn08Chain (code read 2026-12-22)
+| Monk_Spawn08Chain2 [C] goes on with Monk_ScriptAimWaitAnim12; after Monk_Spawn08Chain (code read 2026-12-22) [ran in MAME, step 6]
 Monk_Spawn08Chain2:
 	move.l	#Monk_Spawn08Chain3,0xC(a6)	| 011EA6
 	bra.w	Monk_ScriptAimWaitAnim12	| 011EAE
-| Monk_Spawn08Chain3 [I] sets its speed; goes on with Monk_ScriptRetreat; after Monk_Spawn08Chain2 (code read 2026-12-22)
+| Monk_Spawn08Chain3 [C] sets its speed; goes on with Monk_ScriptRetreat; after Monk_Spawn08Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_Spawn08Chain3:
 	move.w	#0x5A,0xBC(a6)	| 011EB2
 	move.b	#0x0,0xBE(a6)	| 011EB8
@@ -385,7 +385,7 @@ Monk_Spawn08Chain3:
 	move.l	#Monk_Spawn08Chain4,0xC(a6)	| 011EC6
 	move.l	#Monk_ScriptRetreat,(a6)	| 011ECE
 	bra.w	Monk_ScriptRetreat	| 011ED4
-| Monk_Spawn08Chain4 [I] sets its speed; goes on with Monk_ScriptAttackA; after Monk_Spawn08Chain3 (code read 2026-12-22)
+| Monk_Spawn08Chain4 [C] sets its speed; goes on with Monk_ScriptAttackA; after Monk_Spawn08Chain3 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_Spawn08Chain4:
 	move.l	#0x31000,0x80(a6)	| 011ED8
 	move.l	#Monk_ScriptAttackA,0xC(a6)	| 011EE0
@@ -397,7 +397,7 @@ Monk_Spawn09:
 	move.l	#Monk_AppearInSmoke,(a6)	| 011EF6
 	move.l	#Monk_Spawn09Chain,0xC(a6)	| 011EFC
 	bra.w	Monk_AppearInSmoke	| 011F04
-| Monk_Spawn09Chain [I] sets its speed; goes on with Monk_ScriptAim; after Monk_Spawn09 (code read 2026-12-22)
+| Monk_Spawn09Chain [C] sets its speed; goes on with Monk_ScriptAim; after Monk_Spawn09 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_Spawn09Chain:
 	move.w	#0x50,0xBC(a6)	| 011F08
 	move.b	#0x0,0xBE(a6)	| 011F0E
@@ -405,15 +405,15 @@ Monk_Spawn09Chain:
 	move.l	#Monk_Spawn09Chain2,0xC(a6)	| 011F1C
 	move.l	#Monk_ScriptAim,(a6)	| 011F24
 	bra.w	Monk_ScriptAim	| 011F2A
-| Monk_Spawn09Chain2 [I] goes on with Monk_ScriptAimWaitAnim11; after Monk_Spawn09Chain (code read 2026-12-22)
+| Monk_Spawn09Chain2 [C] goes on with Monk_ScriptAimWaitAnim11; after Monk_Spawn09Chain (code read 2026-12-22) [ran in MAME, step 6]
 Monk_Spawn09Chain2:
 	move.l	#Monk_Spawn09Chain3,0xC(a6)	| 011F2E
 	bra.w	Monk_ScriptAimWaitAnim11	| 011F36
-| Monk_Spawn09Chain3 [I] goes on with Monk_ScriptAimWaitAnim12; after Monk_Spawn09Chain2 (code read 2026-12-22)
+| Monk_Spawn09Chain3 [C] goes on with Monk_ScriptAimWaitAnim12; after Monk_Spawn09Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_Spawn09Chain3:
 	move.l	#Monk_Spawn09Chain4,0xC(a6)	| 011F3A
 	bra.w	Monk_ScriptAimWaitAnim12	| 011F42
-| Monk_Spawn09Chain4 [I] sets its speed; goes on with Monk_ScriptAttackB; after Monk_Spawn09Chain3 (code read 2026-12-22)
+| Monk_Spawn09Chain4 [C] sets its speed; goes on with Monk_ScriptAttackB; after Monk_Spawn09Chain3 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_Spawn09Chain4:
 	move.l	#0x31000,0x80(a6)	| 011F46
 	move.l	#Monk_ScriptAttackB,0xC(a6)	| 011F4E
@@ -427,18 +427,18 @@ Monk_Spawn10:
 	move.l	#Monk_Spawn10Chain,0xC(a6)	| 011F70
 	move.l	#0x22000,0x80(a6)	| 011F78
 	bra.w	Monk_WalkInB	| 011F80
-| Monk_Spawn10Chain [I] goes on with Monk_ScriptAim; after Monk_Spawn10 (code read 2026-12-22)
+| Monk_Spawn10Chain [C] goes on with Monk_ScriptAim; after Monk_Spawn10 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_Spawn10Chain:
 	move.w	#0x50,0xBC(a6)	| 011F84
 	move.b	#0xFF,0xBE(a6)	| 011F8A
 	move.l	#Monk_Spawn10Chain2,0xC(a6)	| 011F90
 	move.l	#Monk_ScriptAim,(a6)	| 011F98
 	bra.w	Monk_ScriptAim	| 011F9E
-| Monk_Spawn10Chain2 [I] goes on with Monk_ScriptAimWaitAnim12; after Monk_Spawn10Chain (code read 2026-12-22)
+| Monk_Spawn10Chain2 [C] goes on with Monk_ScriptAimWaitAnim12; after Monk_Spawn10Chain (code read 2026-12-22) [ran in MAME, step 6]
 Monk_Spawn10Chain2:
 	move.l	#Monk_Spawn10Chain3,0xC(a6)	| 011FA2
 	bra.w	Monk_ScriptAimWaitAnim12	| 011FAA
-| Monk_Spawn10Chain3 [I] sets its speed; goes on with Monk_ScriptRetreat; after Monk_Spawn10Chain2 (code read 2026-12-22)
+| Monk_Spawn10Chain3 [C] sets its speed; goes on with Monk_ScriptRetreat; after Monk_Spawn10Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_Spawn10Chain3:
 	move.w	#0x64,0xBC(a6)	| 011FAE
 	move.b	#0x0,0xBE(a6)	| 011FB4
@@ -446,7 +446,7 @@ Monk_Spawn10Chain3:
 	move.l	#Monk_Spawn10Chain4,0xC(a6)	| 011FC2
 	move.l	#Monk_ScriptRetreat,(a6)	| 011FCA
 	bra.w	Monk_ScriptRetreat	| 011FD0
-| Monk_Spawn10Chain4 [I] sets its speed; goes on with Monk_ScriptAttackA; after Monk_Spawn10Chain3 (code read 2026-12-22)
+| Monk_Spawn10Chain4 [C] sets its speed; goes on with Monk_ScriptAttackA; after Monk_Spawn10Chain3 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_Spawn10Chain4:
 	move.l	#0x31000,0x80(a6)	| 011FD4
 	move.l	#Monk_ScriptAttackA,0xC(a6)	| 011FDC
@@ -517,7 +517,7 @@ Monk_Circle:
 	move.b	0xBB(a6),0xB3(a6)	| 0120D2
 	move.l	#Monk_CircleWaitWave,(a6)	| 0120D8
 	move.l	#Monk_CircleEnd,0xC(a6)	| 0120DE
-| Monk_CircleWaitWave [I] waits for its wave; after Monk_Circle (code read 2026-12-22)
+| Monk_CircleWaitWave [C] waits for its wave; after Monk_Circle (code read 2026-12-22) [ran in MAME, step 6]
 Monk_CircleWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 0120E6
 	beq.b	loc_0120EE	| 0120EA
@@ -525,7 +525,7 @@ Monk_CircleWaitWave:
 loc_0120EE:
 	jsr	(Obj_TakeScrollLock).w	| 0120EE
 	move.l	#Monk_CircleWait,(a6)	| 0120F2
-| Monk_CircleWait [I] waits +$B2 frames; after Monk_CircleWaitWave (code read 2026-12-22)
+| Monk_CircleWait [C] waits +$B2 frames; after Monk_CircleWaitWave (code read 2026-12-22) [ran in MAME, step 6]
 Monk_CircleWait:
 	subq.w	#0x1,0xB2(a6)	| 0120F8
 	bmi.b	loc_012100	| 0120FC
@@ -545,14 +545,14 @@ loc_012100:
 	jsr	(Math_DirectionTo).w	| 01212E
 	move.w	d0,0x84(a6)	| 012132
 	move.l	d1,0x80(a6)	| 012136
-| Monk_CircleSetSpeed [I] sets its speed; after Monk_CircleWait (code read 2026-12-22)
+| Monk_CircleSetSpeed [C] sets its speed; after Monk_CircleWait (code read 2026-12-22) [ran in MAME, step 6]
 Monk_CircleSetSpeed:
 	subq.w	#0x1,0x80(a6)	| 01213A
 	cmpi.w	#0x8C,0x80(a6)	| 01213E
 	bgt.b	Monk_CircleAim	| 012144
 	move.w	#0x8C,0x80(a6)	| 012146
 	move.l	#Monk_CircleWait2,(a6)	| 01214C
-| Monk_CircleWait2 [I] waits +$B0 frames; after Monk_CircleSetSpeed (code read 2026-12-22)
+| Monk_CircleWait2 [C] waits +$B0 frames; after Monk_CircleSetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Monk_CircleWait2:
 	subq.w	#0x1,0xB0(a6)	| 012152
 	bpl.b	Monk_CircleAim	| 012156
@@ -661,7 +661,7 @@ loc_0122B0:
 loc_0122B8:
 	move.l	#Monk_ThinkChain,0xC(a6)	| 0122B8
 	bra.w	Monk_CloakFliesPickAnim1B	| 0122C0
-| Monk_ThinkChain [I] sets its speed; goes on with Monk_Think; after Monk_Think (code read 2026-12-22)
+| Monk_ThinkChain [C] sets its speed; goes on with Monk_Think; after Monk_Think (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkChain:
 	move.l	#0x38000,0x80(a6)	| 0122C4
 	move.l	#0x70000,0x64(a6)	| 0122CC
@@ -729,7 +729,7 @@ loc_0123B4:
 	move.l	#Monk_ThinkPick_2Chain,0xC(a6)	| 0123C8
 	move.l	#Monk_ThinkPick_2Exit,(a6)	| 0123D0
 	bra.w	Monk_ThinkPick_2Exit	| 0123D6
-| Monk_ThinkPick_2Chain [I] goes on with Monk_ThinkAim; after Monk_ThinkPick_2 (code read 2026-12-22)
+| Monk_ThinkPick_2Chain [C] goes on with Monk_ThinkAim; after Monk_ThinkPick_2 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPick_2Chain:
 	move.l	#Monk_ThinkAim,0xC(a6)	| 0123DA
 | Monk_ThinkPick_3 [C] state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls
@@ -787,36 +787,36 @@ Monk_ThinkPick_5:
 	andi.w	#0x1,d0	| 0124B6
 	beq.w	Monk_ScriptAimWaitAnim11	| 0124BA
 	bra.w	Monk_ScriptAimWaitAnim12	| 0124BE
-| Monk_ThinkPick_5Chain [I] sets its speed; goes on with Monk_Think; after Monk_ThinkPick_5 (code read 2026-12-22)
+| Monk_ThinkPick_5Chain [C] sets its speed; goes on with Monk_Think; after Monk_ThinkPick_5 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPick_5Chain:
 	move.l	#Monk_Think,0xC(a6)	| 0124C2
 	move.l	#0x30000,0x80(a6)	| 0124CA
 	move.l	#0x50000,0x64(a6)	| 0124D2
 	move.l	#0x4800,0x6A(a6)	| 0124DA
 	bra.w	Monk_ClearCounters	| 0124E2
-| Monk_ThinkPick_4Chain [I] sets its speed; goes on with Monk_Think; after Monk_ThinkPick_4 (code read 2026-12-22)
+| Monk_ThinkPick_4Chain [C] sets its speed; goes on with Monk_Think; after Monk_ThinkPick_4 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPick_4Chain:
 	move.l	#Monk_Think,0xC(a6)	| 0124E6
 	move.l	#0x40000,0x80(a6)	| 0124EE
 	move.l	#0x50000,0x64(a6)	| 0124F6
 	move.l	#0x4000,0x6A(a6)	| 0124FE
 	bra.w	Monk_ThinkPick_4Chain4	| 012506
-| Monk_ThinkPick_5Chain2 [I] goes on with Monk_FrameAndCollide; branched to from Monk_ThinkPick_5 (code read 2026-12-22)
+| Monk_ThinkPick_5Chain2 [C] goes on with Monk_FrameAndCollide; branched to from Monk_ThinkPick_5 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPick_5Chain2:
 	move.l	#Monk_Think,(a6)	| 01250A
 	bra.w	Monk_FrameAndCollide	| 012510
-| Monk_ThinkPick_4Chain2 [I] goes on with Monk_CloakFliesPickAnim1B; branched to from Monk_ThinkPick_4 (code read 2026-12-22)
+| Monk_ThinkPick_4Chain2 [C] goes on with Monk_CloakFliesPickAnim1B; branched to from Monk_ThinkPick_4 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPick_4Chain2:
 	move.l	#Monk_ThinkPick_4Chain3,0xC(a6)	| 012514
 	bra.w	Monk_CloakFliesPickAnim1B	| 01251C
-| Monk_ThinkPick_4Chain3 [I] sets its speed; goes on with Monk_TeleportWaitAnim00Aim, Monk_Think; after Monk_ThinkPick_4Chain2 (code read 2026-12-22)
+| Monk_ThinkPick_4Chain3 [C] sets its speed; goes on with Monk_TeleportWaitAnim00Aim, Monk_Think; after Monk_ThinkPick_4Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPick_4Chain3:
 	move.l	#0x30000,0x80(a6)	| 012520
 	move.l	#0x80000,0x64(a6)	| 012528
 	move.l	#0x7400,0x6A(a6)	| 012530
 	move.l	#Monk_Think,0xC(a6)	| 012538
 	bra.w	Monk_TeleportWaitAnim00Aim	| 012540
-| Monk_ThinkPickRandom [I] sets its speed; goes on with Monk_ThinkAim_2; random choice; branched to from Monk_ThinkPick (code read 2026-12-22)
+| Monk_ThinkPickRandom [C] sets its speed; goes on with Monk_ThinkAim_2; random choice; branched to from Monk_ThinkPick (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPickRandom:
 	move.l	#0x36000,0x80(a6)	| 012544
 	move.l	#0x50000,0x64(a6)	| 01254C
@@ -827,7 +827,7 @@ Monk_ThinkPickRandom:
 	move.b	#0x1,0xBD(a6)	| 012568
 	move.l	#Monk_ThinkPickAim,0xC(a6)	| 01256E
 	bra.w	Monk_ThinkAim_2	| 012576
-| Monk_ThinkPickAim [I] goes on with Monk_CloakFliesPickAnim1B; aims at a player; after Monk_ThinkPickRandom (code read 2026-12-22)
+| Monk_ThinkPickAim [C] goes on with Monk_CloakFliesPickAnim1B; aims at a player; after Monk_ThinkPickRandom (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPickAim:
 	jsr	(Obj_AimAtP1).w	| 01257A
 	move.l	a4,0x90(a6)	| 01257E
@@ -837,15 +837,15 @@ Monk_ThinkPickAim:
 	bgt.b	Monk_ThinkPickRandom2	| 012590
 	move.l	#Monk_ThinkPickChain,0xC(a6)	| 012592
 	bra.w	Monk_CloakFliesPickAnim1B	| 01259A
-| Monk_ThinkPickChain [I] goes on with Monk_Think; after Monk_ThinkPickAim (code read 2026-12-22)
+| Monk_ThinkPickChain [C] goes on with Monk_Think; after Monk_ThinkPickAim (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPickChain:
 	move.l	#Monk_Think,0xC(a6)	| 01259E
 	bra.w	Monk_ThinkPick_4Chain4	| 0125A6
-| Monk_ThinkPickChain2 [I] goes on with Monk_Teleport, Monk_Think; branched to from Monk_ThinkPickAim (code read 2026-12-22)
+| Monk_ThinkPickChain2 [C] goes on with Monk_Teleport, Monk_Think; branched to from Monk_ThinkPickAim (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPickChain2:
 	move.l	#Monk_Think,0xC(a6)	| 0125AA
 	bra.w	Monk_Teleport	| 0125B2
-| Monk_ThinkPickRandom2 [I] goes on with Monk_ScriptAimWaitAnim0D; random choice; branched to from Monk_ThinkPickAim (code read 2026-12-22)
+| Monk_ThinkPickRandom2 [C] goes on with Monk_ScriptAimWaitAnim0D; random choice; branched to from Monk_ThinkPickAim (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPickRandom2:
 	cmpi.w	#0x82,0xAE(a6)	| 0125B6
 	bgt.w	Monk_ThinkPickRandom	| 0125BC
@@ -856,7 +856,7 @@ loc_0125C0:
 	cmpi.w	#0xB3,d0	| 0125D0
 	bls.w	Monk_DownWaitAnim0E	| 0125D4
 	bra.w	Monk_ScriptAimWaitAnim0D	| 0125D8
-| Monk_ThinkPickAim2 [I] goes on with Monk_ScriptAimWaitAnim12; random choice; aims at a player; after Monk_ThinkPickRandom2 (code read 2026-12-22)
+| Monk_ThinkPickAim2 [C] goes on with Monk_ScriptAimWaitAnim12; random choice; aims at a player; after Monk_ThinkPickRandom2 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPickAim2:
 	tst.b	0x40(a6)	| 0125DC
 	bne.b	loc_012600	| 0125E0
@@ -873,14 +873,14 @@ loc_012600:
 	andi.w	#0x1,d0	| 01260C
 	beq.w	Monk_ScriptAimWaitAnim11	| 012610
 	bra.w	Monk_ScriptAimWaitAnim12	| 012614
-| Monk_ThinkPickChain3 [I] sets its speed; goes on with Monk_Think; after Monk_ThinkPickAim2 (code read 2026-12-22)
+| Monk_ThinkPickChain3 [C] sets its speed; goes on with Monk_Think; after Monk_ThinkPickAim2 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPickChain3:
 	move.l	#Monk_Think,0xC(a6)	| 012618
 	move.l	#0x20000,0x80(a6)	| 012620
 	move.l	#0x60000,0x64(a6)	| 012628
 	move.l	#0x5800,0x6A(a6)	| 012630
 	bra.w	Monk_ClearCounters	| 012638
-| Monk_ThinkPickChain4 [I] goes on with Monk_FrameAndCollide; branched to from Monk_ThinkPickAim2 (code read 2026-12-22)
+| Monk_ThinkPickChain4 [C] goes on with Monk_FrameAndCollide; branched to from Monk_ThinkPickAim2 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPickChain4:
 	move.l	#Monk_Think,(a6)	| 01263C
 	bra.w	Monk_FrameAndCollide	| 012642
@@ -937,11 +937,11 @@ Monk_ThinkAim_3:
 	bgt.b	Monk_ThinkPick_7	| 012714
 	move.l	#Monk_ThinkAim_3Chain,0xC(a6)	| 012716
 	bra.w	Monk_ScriptAimWaitAnim11	| 01271E
-| Monk_ThinkAim_3Chain [I] goes on with Monk_ScriptAimWaitAnim12, Monk_Think; after Monk_ThinkAim_3 (code read 2026-12-22)
+| Monk_ThinkAim_3Chain [C] goes on with Monk_ScriptAimWaitAnim12, Monk_Think; after Monk_ThinkAim_3 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkAim_3Chain:
 	move.l	#Monk_Think,0xC(a6)	| 012722
 	bra.w	Monk_ScriptAimWaitAnim12	| 01272A
-| Monk_ThinkAim_3Chain2 [I] goes on with Monk_FrameAndCollide; branched to from Monk_ThinkAim_3 (code read 2026-12-22)
+| Monk_ThinkAim_3Chain2 [C] goes on with Monk_FrameAndCollide; branched to from Monk_ThinkAim_3 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkAim_3Chain2:
 	move.l	#Monk_Think,(a6)	| 01272E
 	bra.w	Monk_FrameAndCollide	| 012734
@@ -1031,7 +1031,7 @@ Monk_WalkInMove:
 	bne.w	Monk_FrameNoCollide	| 01282C
 	move.l	0xC(a6),(a6)	| 012830
 	bra.w	Monk_FrameNoCollide	| 012834
-| Monk_DropIn [I] Ninka Monk entry from above: waits for its wave, then falls in (sub-action $01, height speed +$64)
+| Monk_DropIn [C] Ninka Monk entry from above: waits for its wave, then falls in (sub-action $01, height speed +$64) [ran in MAME, step 6]
 Monk_DropIn:
 	jsr	(Obj_IsCurrentWave).w	| 012838
 	beq.b	loc_012840	| 01283C
@@ -1052,7 +1052,7 @@ loc_01285E:
 	clr.b	0xBC(a6)	| 01286E
 	clr.b	0xBD(a6)	| 012872
 	bra.w	Monk_TeleportWaitAnim09	| 012876
-| Monk_ThinkPick_2Exit [I] goes on elsewhere; after Monk_ThinkPick_2 (code read 2026-12-22)
+| Monk_ThinkPick_2Exit [C] goes on elsewhere; after Monk_ThinkPick_2 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPick_2Exit:
 	bsr.w	Monk_AttackChance	| 01287A
 	beq.w	Monk_ThinkChain	| 01287E
@@ -1109,7 +1109,7 @@ loc_012914:
 	jsr	(Obj_FaceTarget).w	| 01291E
 	move.l	#Monk_ScriptAimWaitAnim12Anim,(a6)	| 012922
 	bra.w	Monk_FrameAndCollide	| 012928
-| Monk_ScriptAimWaitAnim12Anim [I] goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_ScriptAimWaitAnim12 (code read 2026-12-22)
+| Monk_ScriptAimWaitAnim12Anim [C] goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_ScriptAimWaitAnim12 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ScriptAimWaitAnim12Anim:
 	tst.b	0x79(a6)	| 01292C
 	bpl.w	Monk_FrameAndCollide	| 012930
@@ -1222,7 +1222,7 @@ Monk_ScriptAttackBMove_2:
 	addq.w	#0x1,0xB0(a6)	| 012A88
 	jsr	(Obj_ClampYToCamera).w	| 012A8C
 	bra.w	Monk_FrameAndCollide	| 012A90
-| Monk_ClearCounters [I] clears +$BC and +$BD (code read 2026-12-22)
+| Monk_ClearCounters [C] clears +$BC and +$BD (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ClearCounters:
 	clr.b	0xBC(a6)	| 012A94
 	clr.b	0xBD(a6)	| 012A98
@@ -1262,10 +1262,10 @@ Monk_TeleportWaitAnim0F:
 	cmpi.w	#0x2,(AREA-A5_BASE,a5)	| 012B18
 	bhi.b	Monk_TeleportWaitAnim0FExit	| 012B1E
 	move.l	#Monk_TeleportWaitAnim0FAnim,(a6)	| 012B20
-| Monk_TeleportWaitAnim0FExit [I] goes on elsewhere; after Monk_TeleportWaitAnim0F (code read 2026-12-22)
+| Monk_TeleportWaitAnim0FExit [C] goes on elsewhere; after Monk_TeleportWaitAnim0F (code read 2026-12-22) [ran in MAME, step 6]
 Monk_TeleportWaitAnim0FExit:
 	jsr	(Anim_SetAction).w	| 012B26
-| Monk_TeleportWaitAnim0FAnim [I] until its animation ends; after Monk_TeleportWaitAnim0F (code read 2026-12-22)
+| Monk_TeleportWaitAnim0FAnim [C] until its animation ends; after Monk_TeleportWaitAnim0F (code read 2026-12-22) [ran in MAME, step 6]
 Monk_TeleportWaitAnim0FAnim:
 	tst.b	0x79(a6)	| 012B2A
 	bpl.w	Monk_FrameNoCollide	| 012B2E
@@ -1300,7 +1300,7 @@ Monk_TeleportWaitAnim00:
 	move.b	0x21(a6),0x20(a6)	| 012B92
 	move.l	0xC(a6),(a6)	| 012B98
 	bra.w	Monk_FrameNoCollide	| 012B9C
-| Monk_ThinkPick_4Chain4 [I] goes on with Monk_ScriptAttackBAim_2; branched to from Monk_ThinkPick_4Chain (code read 2026-12-22)
+| Monk_ThinkPick_4Chain4 [C] goes on with Monk_ScriptAttackBAim_2; branched to from Monk_ThinkPick_4Chain (code read 2026-12-22) [ran in MAME, step 6]
 Monk_ThinkPick_4Chain4:
 	move.b	#0x1,0xBC(a6)	| 012BA0
 	clr.b	0xBD(a6)	| 012BA6
@@ -1365,7 +1365,7 @@ Monk_SlideKickFallAnim0B:
 	move.w	#0xB,0x74(a6)	| 012C6E
 	clr.b	0x79(a6)	| 012C74
 	move.l	#Monk_SlideKickFallAnim0BAnim,(a6)	| 012C78
-| Monk_SlideKickFallAnim0BAnim [I] goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_SlideKickFallAnim0B (code read 2026-12-22)
+| Monk_SlideKickFallAnim0BAnim [C] goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_SlideKickFallAnim0B (code read 2026-12-22) [ran in MAME, step 6]
 Monk_SlideKickFallAnim0BAnim:
 	tst.b	0x79(a6)	| 012C7E
 	bpl.b	loc_012C88	| 012C82
@@ -1395,7 +1395,7 @@ Monk_Down:
 	move.w	#0x1A,0x74(a6)	| 012CCA
 	clr.b	0x79(a6)	| 012CD0
 	move.l	#Monk_DownAnim,(a6)	| 012CD4
-| Monk_DownAnim [I] goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_Down (code read 2026-12-22)
+| Monk_DownAnim [C] goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_Down (code read 2026-12-22) [ran in MAME, step 6]
 Monk_DownAnim:
 	tst.b	0x79(a6)	| 012CDA
 	bpl.b	loc_012CE4	| 012CDE
@@ -1425,7 +1425,7 @@ Monk_LoadWeapon:
 	clr.b	0x79(a6)	| 012D32
 	move.l	#0x1000,0x6A(a6)	| 012D36
 	move.l	#Monk_LoadWeaponAnim,(a6)	| 012D3E
-| Monk_LoadWeaponAnim [I] until its animation ends; after Monk_LoadWeapon (code read 2026-12-22)
+| Monk_LoadWeaponAnim [C] until its animation ends; after Monk_LoadWeapon (code read 2026-12-22) [ran in MAME, step 6]
 Monk_LoadWeaponAnim:
 	tst.b	0x79(a6)	| 012D44
 	bpl.b	Monk_LoadWeaponFallAnim0B	| 012D48
@@ -1438,7 +1438,7 @@ Monk_LoadWeaponFallAnim0B:
 	move.w	#0xB,0x74(a6)	| 012D60
 	clr.b	0x79(a6)	| 012D66
 	move.l	#Monk_LoadWeaponFallAnim0BAnim,(a6)	| 012D6A
-| Monk_LoadWeaponFallAnim0BAnim [I] goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_LoadWeaponFallAnim0B (code read 2026-12-22)
+| Monk_LoadWeaponFallAnim0BAnim [C] goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_LoadWeaponFallAnim0B (code read 2026-12-22) [ran in MAME, step 6]
 Monk_LoadWeaponFallAnim0BAnim:
 	tst.b	0x79(a6)	| 012D70
 	bpl.w	Monk_FrameAndCollide	| 012D74
@@ -1451,7 +1451,7 @@ Monk_AppearInSmoke:
 	rts	| 012D86
 loc_012D88:
 	move.l	#Monk_AppearInSmokeLockTest,(a6)	| 012D88
-| Monk_AppearInSmokeLockTest [I] goes on only with at most 3 scroll locks (code read 2026-12-22)
+| Monk_AppearInSmokeLockTest [C] goes on only with at most 3 scroll locks (code read 2026-12-22) [ran in MAME, step 6]
 Monk_AppearInSmokeLockTest:
 	cmpi.b	#0x3,(SCROLL_LOCKS-A5_BASE,a5)	| 012D8E
 	bls.b	Monk_AppearInSmokeEnterAnim0F	| 012D94
@@ -1480,7 +1480,7 @@ Monk_HiddenStart:
 	jsr	(Obj_TakeScrollLock).w	| 012DE4
 	move.b	0xBA(a6),0xB1(a6)	| 012DE8
 	move.l	#Monk_HiddenStartWait,(a6)	| 012DEE
-| Monk_HiddenStartWait [I] waits +$B0 frames; after Monk_HiddenStart (code read 2026-12-22)
+| Monk_HiddenStartWait [C] waits +$B0 frames; after Monk_HiddenStart (code read 2026-12-22) [ran in MAME, step 6]
 Monk_HiddenStartWait:
 	subq.w	#0x1,0xB0(a6)	| 012DF4
 	bpl.w	Monk_FrameNoCollide	| 012DF8
@@ -1499,7 +1499,7 @@ Monk_HiddenStartSpawn:
 	jsr	(Task_Spawn).w	| 012E24
 	move.l	a6,0x94(a1)	| 012E28
 	move.l	#Monk_HiddenStartSpawnAnim,(a6)	| 012E2C
-| Monk_HiddenStartSpawnAnim [I] goes on with Monk_Think; until its animation ends; after Monk_HiddenStartSpawn (code read 2026-12-22)
+| Monk_HiddenStartSpawnAnim [C] goes on with Monk_Think; until its animation ends; after Monk_HiddenStartSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Monk_HiddenStartSpawnAnim:
 	tst.b	0x79(a6)	| 012E32
 	bpl.w	Monk_FrameNoCollide	| 012E36
@@ -1511,7 +1511,7 @@ Monk_CloakedStart:
 	rts	| 012E44
 loc_012E46:
 	move.l	#Monk_CloakedStartLockTest,(a6)	| 012E46
-| Monk_CloakedStartLockTest [I] goes on only with at most 3 scroll locks (code read 2026-12-22)
+| Monk_CloakedStartLockTest [C] goes on only with at most 3 scroll locks (code read 2026-12-22) [ran in MAME, step 6]
 Monk_CloakedStartLockTest:
 	cmpi.b	#0x3,(SCROLL_LOCKS-A5_BASE,a5)	| 012E4C
 	bls.b	Monk_CloakedStartEnter	| 012E52
@@ -1522,7 +1522,7 @@ Monk_CloakedStartEnter:
 	jsr	(Obj_TakeScrollLock).w	| 012E5C
 	move.b	0xBA(a6),0xB1(a6)	| 012E60
 	move.l	#Monk_CloakedStartEnterWait,(a6)	| 012E66
-| Monk_CloakedStartEnterWait [I] waits +$B0 frames; after Monk_CloakedStartEnter (code read 2026-12-22)
+| Monk_CloakedStartEnterWait [C] waits +$B0 frames; after Monk_CloakedStartEnter (code read 2026-12-22) [ran in MAME, step 6]
 Monk_CloakedStartEnterWait:
 	subq.w	#0x1,0xB0(a6)	| 012E6C
 	bmi.b	Monk_Cloaked	| 012E70
@@ -1557,7 +1557,7 @@ Monk_CloakedWaitAnim2E:
 	move.l	#0x80000,0x64(a6)	| 012ED8
 	move.l	#0x5400,0x6A(a6)	| 012EE0
 	move.l	#Monk_CloakedWaitAnim2EZoom,(a6)	| 012EE8
-| Monk_CloakedWaitAnim2EZoom [I] changes its size; after Monk_CloakedWaitAnim2E (code read 2026-12-22)
+| Monk_CloakedWaitAnim2EZoom [C] changes its size; after Monk_CloakedWaitAnim2E (code read 2026-12-22) [ran in MAME, step 6]
 Monk_CloakedWaitAnim2EZoom:
 	addi.w	#0x101,0x68(a6)	| 012EEE
 	bcc.b	Monk_CloakedWaitAnim30	| 012EF4
@@ -1586,7 +1586,7 @@ Monk_CloakedFallAnim05:
 	bne.w	Monk_FrameNoCollide	| 012F3C
 	move.w	#0x5,0x74(a6)	| 012F40
 	move.l	#Monk_CloakedFallAnim05Anim,(a6)	| 012F46
-| Monk_CloakedFallAnim05Anim [I] goes on with Monk_Think; until its animation ends; after Monk_CloakedFallAnim05 (code read 2026-12-22)
+| Monk_CloakedFallAnim05Anim [C] goes on with Monk_Think; until its animation ends; after Monk_CloakedFallAnim05 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_CloakedFallAnim05Anim:
 	tst.b	0x79(a6)	| 012F4C
 	bpl.w	Monk_FrameNoCollide	| 012F50
@@ -1599,7 +1599,7 @@ Monk_CloakFliesStart:
 loc_012F60:
 	move.l	#Monk_CloakFliesStartZoom,(a6)	| 012F60
 	move.w	#0x2,0x74(a6)	| 012F66
-| Monk_CloakFliesStartZoom [I] changes its size; after Monk_CloakFliesStart (code read 2026-12-22)
+| Monk_CloakFliesStartZoom [C] changes its size; after Monk_CloakFliesStart (code read 2026-12-22) [ran in MAME, step 6]
 Monk_CloakFliesStartZoom:
 	cmpi.b	#0x3,(SCROLL_LOCKS-A5_BASE,a5)	| 012F6C
 	bls.b	loc_012F76	| 012F72
@@ -1609,14 +1609,14 @@ loc_012F76:
 	jsr	(Obj_TakeScrollLock).w	| 012F7C
 	move.b	0xBA(a6),0xB1(a6)	| 012F80
 	move.l	#Monk_CloakFliesStartWait,(a6)	| 012F86
-| Monk_CloakFliesStartWait [I] waits +$B0 frames; after Monk_CloakFliesStartZoom (code read 2026-12-22)
+| Monk_CloakFliesStartWait [C] waits +$B0 frames; after Monk_CloakFliesStartZoom (code read 2026-12-22) [ran in MAME, step 6]
 Monk_CloakFliesStartWait:
 	subq.w	#0x1,0xB0(a6)	| 012F8C
 	bmi.b	loc_012F94	| 012F90
 	rts	| 012F92
 loc_012F94:
 	move.l	#Monk_CloakFliesStartZoom2,(a6)	| 012F94
-| Monk_CloakFliesStartZoom2 [I] changes its size; after Monk_CloakFliesStartWait (code read 2026-12-22)
+| Monk_CloakFliesStartZoom2 [C] changes its size; after Monk_CloakFliesStartWait (code read 2026-12-22) [ran in MAME, step 6]
 Monk_CloakFliesStartZoom2:
 	addq.b	#0x5,0x69(a6)	| 012F9A
 	bcc.b	loc_012FAA	| 012F9E
@@ -1763,7 +1763,7 @@ Monk_OnHitTakeHit:
 	subq.w	#0x1,0x86(a6)	| 013192
 	beq.w	Monk_OnHitSoundAnim2A	| 013196
 	bmi.w	Monk_OnHitSoundAnim2A	| 01319A
-| Monk_OnHitTakeHitHitHold [I] waits until the attacker is done with its hit; sets its speed; after Monk_OnHitTakeHit (code read 2026-12-22)
+| Monk_OnHitTakeHitHitHold [C] waits until the attacker is done with its hit; sets its speed; after Monk_OnHitTakeHit (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitTakeHitHitHold:
 	movea.l	0xA8(a6),a0	| 01319E
 	tst.b	0x7B(a0)	| 0131A2
@@ -1811,7 +1811,7 @@ Monk_OnHitFall:
 	tst.w	0x86(a6)	| 013244
 	beq.w	Monk_OnHitSoundAnim2A	| 013248
 	bra.w	Monk_OnHitWaitAnim26	| 01324C
-| Monk_OnHitTakeHitHitFlash [I] flashes the palette every other frame; branched to from Monk_OnHitTakeHitHitHold (code read 2026-12-22)
+| Monk_OnHitTakeHitHitFlash [C] flashes the palette every other frame; branched to from Monk_OnHitTakeHitHitHold (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitTakeHitHitFlash:
 	move.w	0xB0(a6),d0	| 013250
 	andi.w	#0x1,d0	| 013254
@@ -1829,13 +1829,13 @@ Monk_OnHitTakeHit_2:
 	move.l	#Monk_OnHitTakeHit_2HitHold,(a6)	| 013280
 	subq.w	#0x1,0x86(a6)	| 013286
 	bmi.w	Monk_OnHitSoundAnim2A	| 01328A
-| Monk_OnHitTakeHit_2HitHold [I] waits until the attacker is done with its hit; after Monk_OnHitTakeHit_2 (code read 2026-12-22)
+| Monk_OnHitTakeHit_2HitHold [C] waits until the attacker is done with its hit; after Monk_OnHitTakeHit_2 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitTakeHit_2HitHold:
 	movea.l	0xA8(a6),a0	| 01328E
 	tst.b	0x7B(a0)	| 013292
 	bmi.w	Monk_OnHitTakeHitHitFlash	| 013296
 	move.l	#Monk_OnHitTakeHit_2Wait,(a6)	| 01329A
-| Monk_OnHitTakeHit_2Wait [I] waits +$B0 frames; after Monk_OnHitTakeHit_2HitHold (code read 2026-12-22)
+| Monk_OnHitTakeHit_2Wait [C] waits +$B0 frames; after Monk_OnHitTakeHit_2HitHold (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitTakeHit_2Wait:
 	subq.w	#0x1,0xB0(a6)	| 0132A0
 	bne.b	Monk_OnHitSoundAnim20	| 0132A4
@@ -1958,7 +1958,7 @@ Monk_OnHitMove_4SoundAnim20:
 	move.w	#0x20,0x74(a6)	| 01342E
 	move.l	#Monk_OnHitMove_4SoundAnim20Anim,(a6)	| 013434
 	clr.b	0x79(a6)	| 01343A
-| Monk_OnHitMove_4SoundAnim20Anim [I] goes on with Monk_FrameNoCollide, Monk_OnHitWaitAnim26; until its animation ends; reads or changes the hits left (+$86); after Monk_OnHitMove_4SoundAnim20 (code read 2026-12-22)
+| Monk_OnHitMove_4SoundAnim20Anim [C] goes on with Monk_FrameNoCollide, Monk_OnHitWaitAnim26; until its animation ends; reads or changes the hits left (+$86); after Monk_OnHitMove_4SoundAnim20 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitMove_4SoundAnim20Anim:
 	tst.b	0x79(a6)	| 01343E
 	bpl.b	loc_013450	| 013442
@@ -2025,12 +2025,12 @@ Monk_OnHitSpawnAnim28:
 	clr.b	0x79(a6)	| 013516
 	clr.l	0x5C(a6)	| 01351A
 	move.l	#Monk_OnHitSpawnAnim28Anim,(a6)	| 01351E
-| Monk_OnHitSpawnAnim28Anim [I] until its animation ends; after Monk_OnHitSpawnAnim28 (code read 2026-12-22)
+| Monk_OnHitSpawnAnim28Anim [C] until its animation ends; after Monk_OnHitSpawnAnim28 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitSpawnAnim28Anim:
 	tst.b	0x79(a6)	| 013524
 	bpl.w	loc_0134B2	| 013528
 	bra.w	loc_01349C	| 01352C
-| Monk_OnHitSpawnAnim28Move [I] moves; sub-action $29; after Monk_OnHitSpawnAnim28 (code read 2026-12-22)
+| Monk_OnHitSpawnAnim28Move [C] moves; sub-action $29; after Monk_OnHitSpawnAnim28 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitSpawnAnim28Move:
 	movea.l	0x94(a6),a0	| 013530
 	move.w	0x72(a0),0x72(a6)	| 013534
@@ -2042,7 +2042,7 @@ Monk_OnHitSpawnAnim28Move:
 	move.w	0x20(a0),0x20(a6)	| 013558
 	move.b	0x22(a0),0x22(a6)	| 01355E
 	move.l	#Monk_OnHitSpawnAnim28Anim2,(a6)	| 013564
-| Monk_OnHitSpawnAnim28Anim2 [I] until its animation ends; after Monk_OnHitSpawnAnim28Move (code read 2026-12-22)
+| Monk_OnHitSpawnAnim28Anim2 [C] until its animation ends; after Monk_OnHitSpawnAnim28Move (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitSpawnAnim28Anim2:
 	tst.b	0x79(a6)	| 01356A
 	bpl.w	loc_0134B2	| 01356E
@@ -2054,7 +2054,7 @@ Monk_OnHitWaitAnim26:
 	move.w	#0x26,0x74(a6)	| 013584
 	move.l	#Monk_OnHitWaitAnim26Anim,(a6)	| 01358A
 	clr.b	0x79(a6)	| 013590
-| Monk_OnHitWaitAnim26Anim [I] goes on with the saved routine; goes on with Monk_FrameNoCollide; until its animation ends; after Monk_OnHitWaitAnim26 (code read 2026-12-22)
+| Monk_OnHitWaitAnim26Anim [C] goes on with the saved routine; goes on with Monk_FrameNoCollide; until its animation ends; after Monk_OnHitWaitAnim26 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitWaitAnim26Anim:
 	tst.b	0x79(a6)	| 013594
 	bne.w	Monk_FrameNoCollide	| 013598
@@ -2069,7 +2069,7 @@ Monk_OnHitDispatch_2:
 	clr.b	0xE8(a6)	| 0135B6
 	move.b	#0xFF,0x40(a6)	| 0135BA
 	jmp	(a0)	| 0135C0
-| Monk_OnHitSetSpeed [I] sets its speed; branched to from Monk_OnHit (code read 2026-12-22)
+| Monk_OnHitSetSpeed [C] sets its speed; branched to from Monk_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitSetSpeed:
 	move.l	#Monk_OnHitMove_5,(a6)	| 0135C2
 	move.l	0x5C(a6),0x40(a6)	| 0135C8
@@ -2100,7 +2100,7 @@ Monk_OnHitMove_5:
 	clr.b	0x40(a6)	| 013632
 	movea.l	(a6),a0	| 013636
 	jmp	(a0)	| 013638
-| Monk_OnHitSetSpeed2 [I] sets its speed; sound $23; sub-action $13; branched to from Monk_OnHit (code read 2026-12-22)
+| Monk_OnHitSetSpeed2 [C] sets its speed; sound $23; sub-action $13; branched to from Monk_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitSetSpeed2:
 	move.w	#0x23,d0	| 01363A
 	jsr	(Sound_PlayPanned).w	| 01363E
@@ -2118,14 +2118,14 @@ loc_01365A:
 	bne.b	loc_013688	| 013674
 	move.w	#0x1E,0xB0(a6)	| 013676
 	move.l	#Monk_OnHitWait,(a6)	| 01367C
-| Monk_OnHitWait [I] waits +$B0 frames; sub-action $1C; after Monk_OnHitSetSpeed2 (code read 2026-12-22)
+| Monk_OnHitWait [C] waits +$B0 frames; sub-action $1C; after Monk_OnHitSetSpeed2 (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitWait:
 	subq.w	#0x1,0xB0(a6)	| 013682
 	bne.b	Monk_OnHitEnd2	| 013686
 loc_013688:
 	move.w	#0x1C,0x74(a6)	| 013688
 	move.l	#Monk_OnHitEnd2,(a6)	| 01368E
-| Monk_OnHitEnd2 [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after Monk_OnHitWait (code read 2026-12-22)
+| Monk_OnHitEnd2 [C] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after Monk_OnHitWait (code read 2026-12-22) [ran in MAME, step 6]
 Monk_OnHitEnd2:
 	move.l	0x60(a6),d0	| 013694
 	add.l	d0,0x5C(a6)	| 013698
@@ -2385,7 +2385,7 @@ Fish_NextState:
 	jsr	(Obj_NextState).w	| 013ADE
 	movea.l	(a6),a0	| 013AE2
 	jmp	(a0)	| 013AE4
-| Fish_Script19Values [I] values read by Fish_Script19 (code read 2026-12-22)
+| Fish_Script19Values [C] values read by Fish_Script19 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013B26)
 Fish_Script19Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
@@ -2417,13 +2417,13 @@ tbl_013B7E:
 	dc.l	Fish_StartLineUpB
 	dc.l	Fish_StartWindup
 	dc.l	Fish_StartLeave
-| Fish_Script21Values [I] values read by Fish_Script21 (code read 2026-12-22)
+| Fish_Script21Values [C] values read by Fish_Script21 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013BBE)
 Fish_Script21Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
-| Fish_Script21 [I] Obj_NextState script of entry 21
+| Fish_Script21 [C] Obj_NextState script of entry 21 [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script21:
 	dc.l	Fish_Script21Values
@@ -2431,7 +2431,7 @@ tbl_013BC2:
 	dc.l	Fish_Emerge
 	dc.l	Fish_StartLineUpB
 	dc.l	Fish_StartLeave
-| Fish_Script22Values [I] values read by Fish_Script22 (code read 2026-12-22)
+| Fish_Script22Values [C] values read by Fish_Script22 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013C4E)
 Fish_Script22Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
@@ -2442,7 +2442,7 @@ Fish_Script22Values:
 	dc.b	0x06,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x06	| #05
 	dc.b	0x07,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x07	| #06
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x07	| #07
-| Fish_Script22 [I] Obj_NextState script of entries 22 and 25
+| Fish_Script22 [C] Obj_NextState script of entries 22 and 25 [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script22:
 	dc.l	Fish_Script22Values
@@ -2455,13 +2455,13 @@ tbl_013C52:
 	dc.l	Fish_StartLineUp
 	dc.l	Fish_StartWindup
 	dc.l	Fish_StartLeave
-| Fish_Script23Values [I] values read by Fish_Script23 (code read 2026-12-22)
+| Fish_Script23Values [C] values read by Fish_Script23 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013CA2)
 Fish_Script23Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
-| Fish_Script23 [I] Obj_NextState script of entry 23
+| Fish_Script23 [C] Obj_NextState script of entry 23 [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script23:
 	dc.l	Fish_Script23Values
@@ -2469,13 +2469,13 @@ tbl_013CA6:
 	dc.l	Fish_RunIn
 	dc.l	Fish_StartLineUpB
 	dc.l	Fish_StartLeave
-| Fish_Script24Values [I] values read by Fish_Script24 (code read 2026-12-22)
+| Fish_Script24Values [C] values read by Fish_Script24 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $013CE2)
 Fish_Script24Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
-| Fish_Script24 [I] Obj_NextState script of entry 24
+| Fish_Script24 [C] Obj_NextState script of entry 24 [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script24:
 	dc.l	Fish_Script24Values
@@ -2504,10 +2504,10 @@ Fish_ScriptGold27:
 	dc.l	Fish_ScriptGold27Values
 tbl_013D1E:
 	dc.l	Fish_WaitWaveGold27SetSpeed
-| Fish_Delay19Nothing [I] returns at once; branched to from Fish_Delay19 (code read 2026-12-22)
+| Fish_Delay19Nothing [C] returns at once; branched to from Fish_Delay19 (code read 2026-12-22) [ran in MAME, step 6]
 Fish_Delay19Nothing:
 	rts	| 013D22
-| Fish_FrameAndCollide [I] frame end: animation, size, place on screen, collision lists A and B, draw list (code read 2026-12-22)
+| Fish_FrameAndCollide [C] frame end: animation, size, place on screen, collision lists A and B, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Fish_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 013D24
 	jsr	(Obj_SetShrink).w	| 013D28
@@ -2518,7 +2518,7 @@ Fish_FrameAndCollide:
 	jsr	(Collide_AddToListB).w	| 013D3E
 	jsr	(Collide_AddToListA).w	| 013D42
 	jmp	(DrawList_Add).w	| 013D46
-| Fish_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| Fish_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Fish_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 013D4A
 	jsr	(Obj_SetShrink).w	| 013D4E
@@ -2555,7 +2555,7 @@ loc_013DBC:
 	move.w	#0x1F,d0	| 013DC0
 	jsr	(Sound_PlayPanned).w	| 013DC4
 	move.l	#Fish_OnHitBlink,(a6)	| 013DC8
-| Fish_OnHitBlink [I] waits until the attacker is done with its hit; blinks; after Fish_OnHit (code read 2026-12-22)
+| Fish_OnHitBlink [C] waits until the attacker is done with its hit; blinks; after Fish_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Fish_OnHitBlink:
 	movea.l	0xA8(a6),a0	| 013DCE
 	tst.b	0x7B(a0)	| 013DD2
@@ -2581,7 +2581,7 @@ Fish_OnHit01Nothing:
 | Fish_OnHit02Nothing [I] returns at once; entry of Fish_OnHitTable (code read 2026-12-22)
 Fish_OnHit02Nothing:
 	rts	| 013E04
-| Fish_OnHitDispatch [I] jumps through a table by +$B0; branched to from Fish_OnHitBlink (code read 2026-12-22)
+| Fish_OnHitDispatch [C] jumps through a table by +$B0; branched to from Fish_OnHitBlink (code read 2026-12-22) [ran in MAME, step 6]
 Fish_OnHitDispatch:
 	lea.l	(Fish_OnHitTable2,pc),a0	| 013E06
 	nop	| 013E0A
@@ -2590,7 +2590,7 @@ Fish_OnHitDispatch:
 	add.w	d0,d0	| 013E12
 	movea.l	(a0,d0.w),a0	| 013E14
 	jmp	(a0)	| 013E18
-| Fish_OnHit00Chain [I] sets its speed; starts another routine and gives it the one to run next; entry of Fish_OnHitTable2 (code read 2026-12-22)
+| Fish_OnHit00Chain [C] sets its speed; starts another routine and gives it the one to run next; entry of Fish_OnHitTable2 (code read 2026-12-22) [ran in MAME, step 6]
 Fish_OnHit00Chain:
 	move.l	#0x40000,0x5C(a6)	| 013E1A
 	move.l	#Fish_OnHit00SetSpeed,0x98(a6)	| 013E22
@@ -2600,19 +2600,19 @@ Fish_OnHit00Chain:
 	move.l	#Fish_OnHit00Hit,0x98(a6)	| 013E38
 loc_013E40:
 	move.l	#Fish_OnHit00Move,(a6)	| 013E40
-| Fish_OnHit00Move [I] sets its speed; moves with its speed; blinks; after Fish_OnHit00Chain (code read 2026-12-22)
+| Fish_OnHit00Move [C] sets its speed; moves with its speed; blinks; after Fish_OnHit00Chain (code read 2026-12-22) [ran in MAME, step 6]
 Fish_OnHit00Move:
 	move.l	0x5C(a6),d0	| 013E46
 	add.l	d0,0x50(a6)	| 013E4A
 	eori.b	#0x1,0x20(a6)	| 013E4E
 	movea.l	0x98(a6),a0	| 013E54
 	jmp	(a0)	| 013E58
-| Fish_OnHit00SetSpeed [I] sets its speed; after Fish_OnHit00Chain (code read 2026-12-22)
+| Fish_OnHit00SetSpeed [C] sets its speed; after Fish_OnHit00Chain (code read 2026-12-22) [ran in MAME, step 6]
 Fish_OnHit00SetSpeed:
 	subi.l	#0x4000,0x5C(a6)	| 013E5A
 	bne.w	Fish_FrameNoCollide	| 013E62
 	bra.w	loc_013E7A	| 013E66
-| Fish_OnHit00Hit [I] sets its speed; sound $35; reads or changes the hits left (+$86); sub-action $8; after Fish_OnHit00Chain (code read 2026-12-22)
+| Fish_OnHit00Hit [C] sets its speed; sound $35; reads or changes the hits left (+$86); sub-action $8; after Fish_OnHit00Chain (code read 2026-12-22) [ran in MAME, step 6]
 Fish_OnHit00Hit:
 	addi.l	#0x4000,0x5C(a6)	| 013E6A
 	bne.w	Fish_FrameNoCollide	| 013E72
@@ -2626,20 +2626,20 @@ loc_013E7A:
 	move.w	#0x8,0x74(a6)	| 013E8E
 	andi.b	#0x7F,0x79(a6)	| 013E94
 	move.l	#Fish_OnHit00Anim,(a6)	| 013E9A
-| Fish_OnHit00Anim [I] until its animation ends; after Fish_OnHit00Hit (code read 2026-12-22)
+| Fish_OnHit00Anim [C] until its animation ends; after Fish_OnHit00Hit (code read 2026-12-22) [ran in MAME, step 6]
 Fish_OnHit00Anim:
 	tst.b	0x79(a6)	| 013EA0
 	bpl.w	Fish_FrameNoCollide	| 013EA4
 	move.w	#0x1E,0xB0(a6)	| 013EA8
 	move.l	#Fish_OnHit00BlinkWait,(a6)	| 013EAE
-| Fish_OnHit00BlinkWait [I] ends the object; waits +$B0 frames; blinks; after Fish_OnHit00Anim (code read 2026-12-22)
+| Fish_OnHit00BlinkWait [C] ends the object; waits +$B0 frames; blinks; after Fish_OnHit00Anim (code read 2026-12-22) [ran in MAME, step 6]
 Fish_OnHit00BlinkWait:
 	eori.b	#0x1,0x20(a6)	| 013EB4
 	subq.w	#0x1,0xB0(a6)	| 013EBA
 	bpl.w	Fish_FrameNoCollide	| 013EBE
 	jsr	(Obj_ReleaseScrollLock).w	| 013EC2
 	jmp	(Task_Kill).l	| 013EC6
-| Fish_OnHit01 [I] entry of Fish_OnHitTable2 (code read 2026-12-22)
+| Fish_OnHit01 [C] entry of Fish_OnHitTable2 (code read 2026-12-22) [ran in MAME, step 6]
 Fish_OnHit01:
 	move.w	#0x3C,0xB0(a6)	| 013ECC
 	move.l	#Fish_HitKnockBack,(a6)	| 013ED2
@@ -2665,12 +2665,12 @@ Fish_HitSlide:
 	add.l	d0,0x50(a6)	| 013F26
 	movea.l	0x98(a6),a0	| 013F2A
 	jmp	(a0)	| 013F2E
-| Fish_HitKnockBackSetSpeed [I] sets its speed; after Fish_HitKnockBack (code read 2026-12-22)
+| Fish_HitKnockBackSetSpeed [C] sets its speed; after Fish_HitKnockBack (code read 2026-12-22) [ran in MAME, step 6]
 Fish_HitKnockBackSetSpeed:
 	subi.l	#0x4000,0x5C(a6)	| 013F30
 	bne.w	Fish_FrameNoCollide	| 013F38
 	bra.w	loc_013F50	| 013F3C
-| Fish_HitKnockBackWait [I] sets its speed; sound $35; waits +$B0 frames; reads or changes the hits left (+$86); sub-action $9; after Fish_HitKnockBack (code read 2026-12-22)
+| Fish_HitKnockBackWait [C] sets its speed; sound $35; waits +$B0 frames; reads or changes the hits left (+$86); sub-action $9; after Fish_HitKnockBack (code read 2026-12-22) [ran in MAME, step 6]
 Fish_HitKnockBackWait:
 	addi.l	#0x4000,0x5C(a6)	| 013F40
 	bne.w	Fish_FrameNoCollide	| 013F48
@@ -2689,20 +2689,20 @@ loc_013F62:
 	move.w	#0x9,0x74(a6)	| 013F76
 	andi.b	#0x7F,0x79(a6)	| 013F7C
 	move.l	#Fish_HitKnockBackAnim,(a6)	| 013F82
-| Fish_HitKnockBackAnim [I] until its animation ends; after Fish_HitKnockBackWait (code read 2026-12-22)
+| Fish_HitKnockBackAnim [C] until its animation ends; after Fish_HitKnockBackWait (code read 2026-12-22) [ran in MAME, step 6]
 Fish_HitKnockBackAnim:
 	tst.b	0x79(a6)	| 013F88
 	bpl.w	Fish_FrameNoCollide	| 013F8C
 	move.w	#0x1E,0xB0(a6)	| 013F90
 	move.l	#Fish_HitKnockBackBlinkWait,(a6)	| 013F96
-| Fish_HitKnockBackBlinkWait [I] ends the object; waits +$B0 frames; blinks; after Fish_HitKnockBackAnim (code read 2026-12-22)
+| Fish_HitKnockBackBlinkWait [C] ends the object; waits +$B0 frames; blinks; after Fish_HitKnockBackAnim (code read 2026-12-22) [ran in MAME, step 6]
 Fish_HitKnockBackBlinkWait:
 	eori.b	#0x1,0x20(a6)	| 013F9C
 	subq.w	#0x1,0xB0(a6)	| 013FA2
 	bpl.w	Fish_FrameNoCollide	| 013FA6
 	jsr	(Obj_ReleaseScrollLock).w	| 013FAA
 	jmp	(Task_Kill).l	| 013FAE
-| Fish_OnHit02SetSpeed [I] sets its speed; sub-action $D; entry of Fish_OnHitTable2 (code read 2026-12-22)
+| Fish_OnHit02SetSpeed [C] sets its speed; sub-action $D; entry of Fish_OnHitTable2 (code read 2026-12-22) [ran in MAME, step 6]
 Fish_OnHit02SetSpeed:
 	move.w	#0xD,0x74(a6)	| 013FB4
 	andi.b	#0x7F,0x79(a6)	| 013FBA
@@ -2714,7 +2714,7 @@ Fish_OnHit02SetSpeed:
 	neg.l	0x60(a6)	| 013FDE
 loc_013FE2:
 	move.l	#Fish_OnHit02End,(a6)	| 013FE2
-| Fish_OnHit02End [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; blinks; after Fish_OnHit02SetSpeed (code read 2026-12-22)
+| Fish_OnHit02End [C] sets its speed; tests where it is on the screen; ends the object; moves with its speed; blinks; after Fish_OnHit02SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Fish_OnHit02End:
 	move.l	0x5C(a6),d0	| 013FE8
 	add.l	d0,0x50(a6)	| 013FEC
@@ -2731,7 +2731,7 @@ Fish_OnHitTable:
 	dc.l	Fish_OnHit00Nothing
 	dc.l	Fish_OnHit01Nothing
 	dc.l	Fish_OnHit02Nothing
-| Fish_OnHitTable2 [I] pointer table read by Fish_OnHitDispatch (code read 2026-12-22)
+| Fish_OnHitTable2 [C] pointer table read by Fish_OnHitDispatch (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $013E14)
 Fish_OnHitTable2:
 	dc.l	Fish_OnHit00Chain
@@ -2744,13 +2744,13 @@ Fish_HitKnockBackResume:
 	move.b	#0xF,0xF9(a6)	| 014038
 	move.l	0xC(a6),(a6)	| 01403E
 	bra.w	Fish_FrameAndCollide	| 014042
-| Fish_OnHitResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Fish_OnHit (code read 2026-12-22)
+| Fish_OnHitResume [C] goes on with the saved routine; sets or uses its hit routine; branched to from Fish_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Fish_OnHitResume:
 	clr.b	0xE8(a6)	| 014046
 	move.l	0xEA(a6),(a6)	| 01404A
 	move.l	#Fish_OnHit,0xEA(a6)	| 01404E
 	bra.w	Fish_FrameAndCollide	| 014056
-| Fish_AttackResume [I] goes on with the saved routine; sets its speed; sets or uses its hit routine; after Fish_AttackMove (code read 2026-12-22)
+| Fish_AttackResume [C] goes on with the saved routine; sets its speed; sets or uses its hit routine; after Fish_AttackMove (code read 2026-12-22) [ran in MAME, step 6]
 Fish_AttackResume:
 	btst.b	#0x5,0xE8(a6)	| 01405A
 	beq.w	loc_01406E	| 014060
@@ -2769,7 +2769,7 @@ Fish_GoldIgnoreHit:
 	move.l	#Fish_GoldIgnoreHit,0xEA(a6)	| 01408A
 	movea.l	(a6),a0	| 014092
 	jmp	(a0)	| 014094
-| Fish_StartLineUpB [I] sub-action 1, moves up or down toward the player, then Fish_LineUpB (code read 2026-12-22)
+| Fish_StartLineUpB [C] sub-action 1, moves up or down toward the player, then Fish_LineUpB (code read 2026-12-22) [ran in MAME, step 6]
 Fish_StartLineUpB:
 	move.w	#0x1,0x74(a6)	| 014096
 	move.b	#0x1,0xF1(a6)	| 01409C
@@ -2800,7 +2800,7 @@ loc_0140F4:
 	move.b	#0x0,0xF9(a6)	| 0140F4
 	move.l	0xC(a6),(a6)	| 0140FA
 	bra.w	Fish_FrameNoCollide	| 0140FE
-| Fish_StartLeave [I] sub-action 2, turns to the player, then Fish_LeaveScreen (code read 2026-12-22)
+| Fish_StartLeave [C] sub-action 2, turns to the player, then Fish_LeaveScreen (code read 2026-12-22) [ran in MAME, step 6]
 Fish_StartLeave:
 	move.w	#0x2,0x74(a6)	| 014102
 	jsr	(Obj_AimAtP1).w	| 014108
@@ -2825,7 +2825,7 @@ Fish_LeaveScreen:
 	beq.w	Fish_FrameAndCollide	| 014150
 	jsr	(Obj_DropScrollLock).w	| 014154
 	jmp	(Task_Kill).l	| 014158
-| Fish_StartLineUp [I] sub-action 1, then Fish_LineUp (code read 2026-12-22)
+| Fish_StartLineUp [C] sub-action 1, then Fish_LineUp (code read 2026-12-22) [ran in MAME, step 6]
 Fish_StartLineUp:
 	move.w	#0x1,0x74(a6)	| 01415E
 	move.b	#0x1,0xF1(a6)	| 014164
@@ -2862,7 +2862,7 @@ loc_0141CA:
 	move.b	#0x0,0xF9(a6)	| 0141CA
 	move.l	0xC(a6),(a6)	| 0141D0
 	bra.w	Fish_FrameAndCollide	| 0141D4
-| Fish_StartWindup [I] sub-action 0, 24 frames, then Fish_Windup (code read 2026-12-22)
+| Fish_StartWindup [C] sub-action 0, 24 frames, then Fish_Windup (code read 2026-12-22) [ran in MAME, step 6]
 Fish_StartWindup:
 	move.w	#0x0,0x74(a6)	| 0141D8
 	move.w	#0x18,0xB0(a6)	| 0141DE
@@ -2903,7 +2903,7 @@ Fish_AttackSound:
 	move.b	#0x0,0xF9(a6)	| 014266
 	move.l	0xC(a6),(a6)	| 01426C
 	bra.w	Fish_FrameAndCollide	| 014270
-| Fish_AttackMove [I] sets its speed; goes on with Fish_WaitColumn; sound $6C; moves; sets or uses its hit routine; after Fish_Attack (code read 2026-12-22)
+| Fish_AttackMove [C] sets its speed; goes on with Fish_WaitColumn; sound $6C; moves; sets or uses its hit routine; after Fish_Attack (code read 2026-12-22) [ran in MAME, step 6]
 Fish_AttackMove:
 	move.w	#0x6C,d0	| 014274
 	jsr	(Sound_PlayPanned).w	| 014278
@@ -2930,7 +2930,7 @@ loc_0142E2:
 	move.l	#Fish_AttackEnd,0x98(a6)	| 0142E6
 	move.l	#Fish_WaitColumn,(a6)	| 0142EE
 	bra.w	Fish_WaitColumn	| 0142F4
-| Fish_AttackEnd [I] sets its speed; ends the object; moves with its speed; after Fish_AttackMove (code read 2026-12-22)
+| Fish_AttackEnd [C] sets its speed; ends the object; moves with its speed; after Fish_AttackMove (code read 2026-12-22) [ran in MAME, step 6]
 Fish_AttackEnd:
 	btst.b	#0x0,0xB7(a6)	| 0142F8
 	bne.w	loc_01430E	| 0142FE
@@ -2983,7 +2983,7 @@ Fish_Land:
 	move.b	#0x0,0xF9(a6)	| 0143B6
 	move.l	0xC(a6),(a6)	| 0143BC
 	bra.w	Fish_FrameNoCollide	| 0143C0
-| Fish_EmergeMove [I] moves; after Fish_Emerge (code read 2026-12-22)
+| Fish_EmergeMove [C] moves; after Fish_Emerge (code read 2026-12-22) [ran in MAME, step 6]
 Fish_EmergeMove:
 	move.b	#0x0,0x1E(a6)	| 0143C4
 	clr.b	0xB7(a6)	| 0143CA
@@ -3104,7 +3104,7 @@ Fish_SmallLeave:
 	beq.w	Fish_FrameNoCollide	| 014584
 	jsr	(Obj_DropScrollLock).w	| 014588
 	jmp	(Task_Kill).l	| 01458C
-| Fish_WaitWaveGold27SetSpeed [I] sets its speed; sub-action $2; after Fish_WaitWaveGold27 (code read 2026-12-22)
+| Fish_WaitWaveGold27SetSpeed [C] sets its speed; sub-action $2; after Fish_WaitWaveGold27 (code read 2026-12-22) [ran in MAME, step 6]
 Fish_WaitWaveGold27SetSpeed:
 	move.w	#0x2,0x74(a6)	| 014592
 	move.l	#0x38000,0x5C(a6)	| 014598
@@ -3158,14 +3158,14 @@ Fish_WaitColumnB:
 loc_01464A:
 	movea.l	0x98(a6),a0	| 01464A
 	jmp	(a0)	| 01464E
-| Fish_AttackTable [I] pointer table read by Fish_Attack (code read 2026-12-22)
+| Fish_AttackTable [C] pointer table read by Fish_Attack (code read 2026-12-22) [read in MAME, step 6]
 Fish_AttackTable:
 	dc.l	Fish_AttackValues
 	dc.l	Fish_AttackValues2
-| Fish_AttackValues [I] values read by Fish_AttackTable (code read 2026-12-22)
+| Fish_AttackValues [C] values read by Fish_AttackTable (code read 2026-12-22) [read in MAME, step 6]
 Fish_AttackValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0C,0x00,0x00,0x00,0x00,0xFF,0xFF
-| Fish_AttackValues2 [I] values read by Fish_AttackTable (code read 2026-12-22)
+| Fish_AttackValues2 [C] values read by Fish_AttackTable (code read 2026-12-22) [read in MAME, step 6]
 Fish_AttackValues2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0A,0x00,0x00,0x00,0x00,0xFF,0xFF
 | BigFish_Spawn28 [C] EnemySpawnTable entry 28, code $09: blue lion beast with a yellow mane; in the forced area 1 spawn it stayed at the right edge for 1,000 frames (MAME snapshots, 2026-12-21)
@@ -3197,11 +3197,11 @@ BigFish_NextState:
 	jsr	(Obj_NextState).w	| 0146E6
 	movea.l	(a6),a0	| 0146EA
 	jmp	(a0)	| 0146EC
-| BigFish_Spawn28Table [I] pointer table read by BigFish_Spawn28 (code read 2026-12-22)
+| BigFish_Spawn28Table [C] pointer table read by BigFish_Spawn28 (code read 2026-12-22) [read in MAME, step 6]
 BigFish_Spawn28Table:
 	dc.l	BigFish_Spawn28Values
 	dc.l	BigFish_Spawn2801Aim
-| BigFish_ResumeSaved [I] goes on with the routine kept in +$40 (code read 2026-12-22)
+| BigFish_ResumeSaved [C] goes on with the routine kept in +$40 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_ResumeSaved:
 	move.l	0x40(a6),(a6)	| 0146F6
 	movea.l	(a6),a0	| 0146FA
@@ -3230,108 +3230,108 @@ BigFish_MoveScripts:
 	dc.l	BigFish_MoveTable6
 	dc.l	BigFish_MoveTable7
 	dc.l	BigFish_MoveTable8
-| BigFish_Spawn28Values [I] values read by BigFish_Spawn28Table (code read 2026-12-22)
+| BigFish_Spawn28Values [C] values read by BigFish_Spawn28Table (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $014768)
 BigFish_Spawn28Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| BigFish_Script [I] Obj_NextState script of entry 28 (+$F2)
+| BigFish_Script [C] Obj_NextState script of entry 28 (+$F2) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_Script:
 	dc.l	BigFish_Spawn28Values
 tbl_01476C:
 	dc.l	BigFish_Spawn28WaitWave
 	dc.l	BigFish_ResumeSaved
-| BigFish_MoveValues [I] values read by BigFish_MoveTable (code read 2026-12-22)
+| BigFish_MoveValues [C] values read by BigFish_MoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $014794)
 BigFish_MoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| BigFish_MoveTable [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
+| BigFish_MoveTable [C] pointer table read by BigFish_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable:
 	dc.l	BigFish_MoveValues
 tbl_014798:
 	dc.l	BigFish_Move1Curl
 	dc.l	BigFish_ResumeSaved
-| BigFish_MoveValues2 [I] values read by BigFish_MoveTable2 (code read 2026-12-22)
+| BigFish_MoveValues2 [C] values read by BigFish_MoveTable2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0147C0)
 BigFish_MoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| BigFish_MoveTable2 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
+| BigFish_MoveTable2 [C] pointer table read by BigFish_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable2:
 	dc.l	BigFish_MoveValues2
 tbl_0147C4:
 	dc.l	BigFish_Move2LeapAtP1
 	dc.l	BigFish_ResumeSaved
-| BigFish_MoveValues3 [I] values read by BigFish_MoveTable3 (code read 2026-12-22)
+| BigFish_MoveValues3 [C] values read by BigFish_MoveTable3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0147EC)
 BigFish_MoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| BigFish_MoveTable3 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
+| BigFish_MoveTable3 [C] pointer table read by BigFish_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable3:
 	dc.l	BigFish_MoveValues3
 tbl_0147F0:
 	dc.l	BigFish_Move3Leap
 	dc.l	BigFish_ResumeSaved
-| BigFish_MoveValues4 [I] values read by BigFish_MoveTable4 (code read 2026-12-22)
+| BigFish_MoveValues4 [C] values read by BigFish_MoveTable4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $014818)
 BigFish_MoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| BigFish_MoveTable4 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
+| BigFish_MoveTable4 [C] pointer table read by BigFish_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable4:
 	dc.l	BigFish_MoveValues4
 tbl_01481C:
 	dc.l	BigFish_Move4CurlLeap
 	dc.l	BigFish_ResumeSaved
-| BigFish_MoveValues5 [I] values read by BigFish_MoveTable5 (code read 2026-12-22)
+| BigFish_MoveValues5 [C] values read by BigFish_MoveTable5 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $014844)
 BigFish_MoveValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| BigFish_MoveTable5 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
+| BigFish_MoveTable5 [C] pointer table read by BigFish_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable5:
 	dc.l	BigFish_MoveValues5
 tbl_014848:
 	dc.l	BigFish_Move5CurlWalk
 	dc.l	BigFish_ResumeSaved
-| BigFish_MoveValues6 [I] values read by BigFish_MoveTable6 (code read 2026-12-22)
+| BigFish_MoveValues6 [C] values read by BigFish_MoveTable6 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $014870)
 BigFish_MoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| BigFish_MoveTable6 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
+| BigFish_MoveTable6 [C] pointer table read by BigFish_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable6:
 	dc.l	BigFish_MoveValues6
 tbl_014874:
 	dc.l	BigFish_Move6Stand
 	dc.l	BigFish_ResumeSaved
-| BigFish_MoveValues7 [I] values read by BigFish_MoveTable7 (code read 2026-12-22)
+| BigFish_MoveValues7 [C] values read by BigFish_MoveTable7 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01489C)
 BigFish_MoveValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| BigFish_MoveTable7 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
+| BigFish_MoveTable7 [C] pointer table read by BigFish_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable7:
 	dc.l	BigFish_MoveValues7
 tbl_0148A0:
 	dc.l	BigFish_Move7CurlBounce
 	dc.l	BigFish_ResumeSaved
-| BigFish_MoveValues8 [I] values read by BigFish_MoveTable8 (code read 2026-12-22)
+| BigFish_MoveValues8 [C] values read by BigFish_MoveTable8 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0148C8)
 BigFish_MoveValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| BigFish_MoveTable8 [I] pointer table read by BigFish_MoveScripts (code read 2026-12-22)
+| BigFish_MoveTable8 [C] pointer table read by BigFish_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable8:
 	dc.l	BigFish_MoveValues8
@@ -3350,7 +3350,7 @@ BigFish_FrameEnd:
 	jsr	(Collide_AddToListB).w	| 0148EE
 	jsr	(Collide_AddToListA).w	| 0148F2
 	jmp	(DrawList_Add).w	| 0148F6
-| BigFish_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| BigFish_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 0148FA
 loc_0148FE:
@@ -3415,11 +3415,11 @@ loc_0149BA:
 	add.w	d0,d0	| 0149CE
 	movea.l	(a0,d0.w),a0	| 0149D0
 	jmp	(a0)	| 0149D4
-| BigFish_OnHit00Setup [I] prepares the next state; branched to from BigFish_OnHit00Chain (code read 2026-12-22)
+| BigFish_OnHit00Setup [C] prepares the next state; branched to from BigFish_OnHit00Chain (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit00Setup:
 	move.w	0x20(a6),0xB0(a6)	| 0149D6
 	move.l	#BigFish_OnHit00Blink,(a6)	| 0149DC
-| BigFish_OnHit00Blink [I] waits until the attacker is done with its hit; blinks; after BigFish_OnHit00Setup (code read 2026-12-22)
+| BigFish_OnHit00Blink [C] waits until the attacker is done with its hit; blinks; after BigFish_OnHit00Setup (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit00Blink:
 	movea.l	0xA8(a6),a0	| 0149E2
 	tst.b	0x7B(a0)	| 0149E6
@@ -3431,14 +3431,14 @@ loc_0149F8:
 	move.w	0xB0(a6),0x20(a6)	| 0149F8
 	movea.l	0xA4(a6),a0	| 0149FE
 	jmp	(a0)	| 014A02
-| BigFish_OnHit00Chain [I] starts another routine and gives it the one to run next; sound $74; sub-action $E; entry of BigFish_OnHitTable (code read 2026-12-22)
+| BigFish_OnHit00Chain [C] starts another routine and gives it the one to run next; sound $74; sub-action $E; entry of BigFish_OnHitTable (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit00Chain:
 	move.w	#0x74,d0	| 014A04
 	jsr	(Sound_PlayPanned).w	| 014A08
 	move.w	#0xE,0x74(a6)	| 014A0C
 	move.l	#BigFish_OnHit00SetSpeed,0xA4(a6)	| 014A12
 	bra.b	BigFish_OnHit00Setup	| 014A1A
-| BigFish_OnHit00SetSpeed [I] sets its speed; after BigFish_OnHit00Chain (code read 2026-12-22)
+| BigFish_OnHit00SetSpeed [C] sets its speed; after BigFish_OnHit00Chain (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit00SetSpeed:
 	move.l	#0x0,0x64(a6)	| 014A1C
 	move.l	#0x8000,0x6A(a6)	| 014A24
@@ -3449,7 +3449,7 @@ BigFish_OnHit00SetSpeed:
 loc_014A42:
 	move.w	0x20(a6),0xB0(a6)	| 014A42
 	move.l	#BigFish_OnHit00Fall,(a6)	| 014A48
-| BigFish_OnHit00Fall [I] moves up and down with gravity; sets its speed; moves with its speed; blinks; reads or changes the hits left (+$86); after BigFish_OnHit00SetSpeed (code read 2026-12-22)
+| BigFish_OnHit00Fall [C] moves up and down with gravity; sets its speed; moves with its speed; blinks; reads or changes the hits left (+$86); after BigFish_OnHit00SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit00Fall:
 	move.l	0x5C(a6),d0	| 014A4E
 	add.l	d0,0x50(a6)	| 014A52
@@ -3461,7 +3461,7 @@ BigFish_OnHit00Fall:
 	tst.w	0x86(a6)	| 014A6A
 	bne.w	BigFish_Move5CurlWalkFallResume	| 014A6E
 	bra.w	BigFish_OnHit00Sound	| 014A72
-| BigFish_OnHit01Chain [I] goes on with BigFish_Move5CurlWalkJumpMove; sound $74; sub-action $F; entry of BigFish_OnHitTable (code read 2026-12-22)
+| BigFish_OnHit01Chain [C] goes on with BigFish_Move5CurlWalkJumpMove; sound $74; sub-action $F; entry of BigFish_OnHitTable (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit01Chain:
 	move.w	#0x74,d0	| 014A76
 	jsr	(Sound_PlayPanned).w	| 014A7A
@@ -3492,14 +3492,14 @@ BigFish_Move5CurlWalkFall:
 	tst.w	0x86(a6)	| 014ADE
 	bne.w	BigFish_Move5CurlWalkFallResume	| 014AE2
 	bra.w	BigFish_Die	| 014AE6
-| BigFish_OnHit02Chain [I] starts another routine and gives it the one to run next; sound $74; sub-action $E; entry of BigFish_OnHitTable (code read 2026-12-22)
+| BigFish_OnHit02Chain [C] starts another routine and gives it the one to run next; sound $74; sub-action $E; entry of BigFish_OnHitTable (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit02Chain:
 	move.w	#0x74,d0	| 014AEA
 	jsr	(Sound_PlayPanned).w	| 014AEE
 	move.w	#0xE,0x74(a6)	| 014AF2
 	move.l	#BigFish_OnHit02SetSpeed,0xA4(a6)	| 014AF8
 	bra.w	BigFish_OnHit00Setup	| 014B00
-| BigFish_OnHit02SetSpeed [I] sets its speed; after BigFish_OnHit02Chain (code read 2026-12-22)
+| BigFish_OnHit02SetSpeed [C] sets its speed; after BigFish_OnHit02Chain (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit02SetSpeed:
 	move.l	#0x0,0x64(a6)	| 014B04
 	move.l	#0x8000,0x6A(a6)	| 014B0C
@@ -3510,7 +3510,7 @@ BigFish_OnHit02SetSpeed:
 loc_014B2A:
 	move.w	0x20(a6),0xB0(a6)	| 014B2A
 	move.l	#BigFish_OnHit02Fall,(a6)	| 014B30
-| BigFish_OnHit02Fall [I] moves up and down with gravity; sets its speed; moves with its speed; blinks; reads or changes the hits left (+$86); after BigFish_OnHit02SetSpeed (code read 2026-12-22)
+| BigFish_OnHit02Fall [C] moves up and down with gravity; sets its speed; moves with its speed; blinks; reads or changes the hits left (+$86); after BigFish_OnHit02SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit02Fall:
 	move.l	0x5C(a6),d0	| 014B36
 	add.l	d0,0x50(a6)	| 014B3A
@@ -3522,7 +3522,7 @@ BigFish_OnHit02Fall:
 	tst.w	0x86(a6)	| 014B52
 	bne.w	BigFish_Move5CurlWalkFallResume	| 014B56
 	bra.w	BigFish_OnHit00Sound	| 014B5A
-| BigFish_OnHitDispatch [I] jumps through a table by +$B0; branched to from BigFish_OnHit (code read 2026-12-22)
+| BigFish_OnHitDispatch [C] jumps through a table by +$B0; branched to from BigFish_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHitDispatch:
 	lea.l	(BigFish_OnHitTable2,pc),a0	| 014B5E
 	nop	| 014B62
@@ -3531,14 +3531,14 @@ BigFish_OnHitDispatch:
 	add.w	d0,d0	| 014B6A
 	movea.l	(a0,d0.w),a0	| 014B6C
 	jmp	(a0)	| 014B70
-| BigFish_OnHit00Chain2 [I] starts another routine and gives it the one to run next; sound $74; sub-action $8; entry of BigFish_OnHitTable2 (code read 2026-12-22)
+| BigFish_OnHit00Chain2 [C] starts another routine and gives it the one to run next; sound $74; sub-action $8; entry of BigFish_OnHitTable2 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit00Chain2:
 	move.w	#0x74,d0	| 014B72
 	jsr	(Sound_PlayPanned).w	| 014B76
 	move.w	#0x8,0x74(a6)	| 014B7A
 	move.l	#BigFish_OnHit00SetSpeed2,0xA4(a6)	| 014B80
 	bra.w	BigFish_OnHit00Setup	| 014B88
-| BigFish_OnHit00SetSpeed2 [I] sets its speed; after BigFish_OnHit00Chain2 (code read 2026-12-22)
+| BigFish_OnHit00SetSpeed2 [C] sets its speed; after BigFish_OnHit00Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit00SetSpeed2:
 	move.l	#0x38000,0x5C(a6)	| 014B8C
 	move.l	#0xFFFFC000,0x60(a6)	| 014B94
@@ -3549,7 +3549,7 @@ BigFish_OnHit00SetSpeed2:
 loc_014BAE:
 	move.w	0x20(a6),0xB0(a6)	| 014BAE
 	move.l	#BigFish_OnHit00Move,(a6)	| 014BB4
-| BigFish_OnHit00Move [I] sets its speed; moves with its speed; blinks; reads or changes the hits left (+$86); after BigFish_OnHit00SetSpeed2 (code read 2026-12-22)
+| BigFish_OnHit00Move [C] sets its speed; moves with its speed; blinks; reads or changes the hits left (+$86); after BigFish_OnHit00SetSpeed2 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit00Move:
 	move.l	0x5C(a6),d0	| 014BBA
 	add.l	d0,0x50(a6)	| 014BBE
@@ -3562,14 +3562,14 @@ BigFish_OnHit00Move:
 	tst.w	0x86(a6)	| 014BDA
 	bne.w	BigFish_Move5CurlWalkFallResume	| 014BDE
 	bra.w	BigFish_OnHit00Sound	| 014BE2
-| BigFish_OnHit01Chain2 [I] starts another routine and gives it the one to run next; sound $74; sub-action $9; entry of BigFish_OnHitTable2 (code read 2026-12-22)
+| BigFish_OnHit01Chain2 [C] starts another routine and gives it the one to run next; sound $74; sub-action $9; entry of BigFish_OnHitTable2 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit01Chain2:
 	move.w	#0x74,d0	| 014BE6
 	jsr	(Sound_PlayPanned).w	| 014BEA
 	move.w	#0x9,0x74(a6)	| 014BEE
 	move.l	#BigFish_OnHit01SetSpeed,0xA4(a6)	| 014BF4
 	bra.w	BigFish_OnHit00Setup	| 014BFC
-| BigFish_OnHit01SetSpeed [I] sets its speed; after BigFish_OnHit01Chain2 (code read 2026-12-22)
+| BigFish_OnHit01SetSpeed [C] sets its speed; after BigFish_OnHit01Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit01SetSpeed:
 	move.l	#0x50000,0x5C(a6)	| 014C00
 	move.l	#0xFFFFC000,0x60(a6)	| 014C08
@@ -3580,7 +3580,7 @@ BigFish_OnHit01SetSpeed:
 loc_014C22:
 	move.w	0x20(a6),0xB0(a6)	| 014C22
 	move.l	#BigFish_OnHit01Move,(a6)	| 014C28
-| BigFish_OnHit01Move [I] sets its speed; moves with its speed; blinks; reads or changes the hits left (+$86); after BigFish_OnHit01SetSpeed (code read 2026-12-22)
+| BigFish_OnHit01Move [C] sets its speed; moves with its speed; blinks; reads or changes the hits left (+$86); after BigFish_OnHit01SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit01Move:
 	move.l	0x5C(a6),d0	| 014C2E
 	add.l	d0,0x50(a6)	| 014C32
@@ -3593,14 +3593,14 @@ BigFish_OnHit01Move:
 	tst.w	0x86(a6)	| 014C4E
 	bne.w	BigFish_Move5CurlWalkFallResume	| 014C52
 	bra.w	BigFish_Die	| 014C56
-| BigFish_OnHit02Chain2 [I] starts another routine and gives it the one to run next; sound $74; sub-action $1; entry of BigFish_OnHitTable2 (code read 2026-12-22)
+| BigFish_OnHit02Chain2 [C] starts another routine and gives it the one to run next; sound $74; sub-action $1; entry of BigFish_OnHitTable2 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit02Chain2:
 	move.w	#0x74,d0	| 014C5A
 	jsr	(Sound_PlayPanned).w	| 014C5E
 	move.w	#0x1,0x74(a6)	| 014C62
 	move.l	#BigFish_OnHit02Aim,0xA4(a6)	| 014C68
 	bra.w	BigFish_OnHit00Setup	| 014C70
-| BigFish_OnHit02Aim [I] sets its speed; aims at a player; after BigFish_OnHit02Chain2 (code read 2026-12-22)
+| BigFish_OnHit02Aim [C] sets its speed; aims at a player; after BigFish_OnHit02Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit02Aim:
 	jsr	(Obj_AimAtP1).w	| 014C74
 	move.l	a4,0x90(a6)	| 014C78
@@ -3614,7 +3614,7 @@ BigFish_OnHit02Aim:
 loc_014CA2:
 	move.w	0x20(a6),0xB0(a6)	| 014CA2
 	move.l	#BigFish_OnHit02Move,(a6)	| 014CA8
-| BigFish_OnHit02Move [I] sets its speed; moves with its speed; blinks; after BigFish_OnHit02Aim (code read 2026-12-22)
+| BigFish_OnHit02Move [C] sets its speed; moves with its speed; blinks; after BigFish_OnHit02Aim (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit02Move:
 	move.l	0x5C(a6),d0	| 014CAE
 	add.l	d0,0x50(a6)	| 014CB2
@@ -3625,7 +3625,7 @@ BigFish_OnHit02Move:
 	bne.w	BigFish_FrameNoCollide	| 014CC4
 	move.w	0xB0(a6),0x20(a6)	| 014CC8
 	move.l	#BigFish_OnHit02Hit,(a6)	| 014CCE
-| BigFish_OnHit02Hit [I] waits until the attacker is done with its hit; reads or changes the hits left (+$86); after BigFish_OnHit02Move (code read 2026-12-22)
+| BigFish_OnHit02Hit [C] waits until the attacker is done with its hit; reads or changes the hits left (+$86); after BigFish_OnHit02Move (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit02Hit:
 	movea.l	0xA8(a6),a0	| 014CD4
 	movea.l	0x94(a0),a0	| 014CD8
@@ -3634,19 +3634,19 @@ BigFish_OnHit02Hit:
 	tst.w	0x86(a6)	| 014CE6
 	bne.w	BigFish_Move5CurlWalkFallResume	| 014CEA
 	bra.w	BigFish_OnHit00Sound	| 014CEE
-| BigFish_OnHitTable [I] pointer table read by BigFish_OnHit (code read 2026-12-22)
+| BigFish_OnHitTable [C] pointer table read by BigFish_OnHit (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0149D0)
 BigFish_OnHitTable:
 	dc.l	BigFish_OnHit00Chain
 	dc.l	BigFish_OnHit01Chain
 	dc.l	BigFish_OnHit02Chain
-| BigFish_OnHitTable2 [I] pointer table read by BigFish_OnHitDispatch (code read 2026-12-22)
+| BigFish_OnHitTable2 [C] pointer table read by BigFish_OnHitDispatch (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $014B6C)
 BigFish_OnHitTable2:
 	dc.l	BigFish_OnHit00Chain2
 	dc.l	BigFish_OnHit01Chain2
 	dc.l	BigFish_OnHit02Chain2
-| BigFish_Move5CurlWalkFallResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from BigFish_Move5CurlWalkFall (code read 2026-12-22)
+| BigFish_Move5CurlWalkFallResume [C] goes on with the saved routine; sets or uses its hit routine; branched to from BigFish_Move5CurlWalkFall (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Move5CurlWalkFallResume:
 	clr.b	0xE8(a6)	| 014D0A
 	move.l	#BigFish_OnHit,0xEA(a6)	| 014D0E
@@ -3679,34 +3679,34 @@ BigFish_UnusedAnim0FAnim:
 	bpl.w	BigFish_FrameNoCollide	| 014D68
 	move.l	0xA4(a6),(a6)	| 014D6C
 	bra.w	BigFish_FrameNoCollide	| 014D70
-| BigFish_OnHitResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from BigFish_OnHit (code read 2026-12-22)
+| BigFish_OnHitResume [C] goes on with the saved routine; sets or uses its hit routine; branched to from BigFish_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHitResume:
 	clr.b	0xE8(a6)	| 014D74
 	move.l	0xEA(a6),(a6)	| 014D78
 	move.l	#BigFish_OnHit,0xEA(a6)	| 014D7C
 	movea.l	(a6),a0	| 014D84
 	jmp	(a0)	| 014D86
-| BigFish_OnHit00Sound [I] sound $75; sub-action $A; branched to from BigFish_OnHit00Fall (code read 2026-12-22)
+| BigFish_OnHit00Sound [C] sound $75; sub-action $A; branched to from BigFish_OnHit00Fall (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit00Sound:
 	move.w	#0x75,d0	| 014D88
 	jsr	(Sound_PlayPanned).w	| 014D8C
 	move.w	#0xA,0x74(a6)	| 014D90
 	andi.b	#0x7F,0x79(a6)	| 014D96
 	move.l	#BigFish_OnHit00Anim,(a6)	| 014D9C
-| BigFish_OnHit00Anim [I] until its animation ends; after BigFish_OnHit00Sound (code read 2026-12-22)
+| BigFish_OnHit00Anim [C] until its animation ends; after BigFish_OnHit00Sound (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit00Anim:
 	tst.b	0x79(a6)	| 014DA2
 	bpl.w	BigFish_FrameNoCollide	| 014DA6
 	move.w	#0x1E,0xB0(a6)	| 014DAA
 	move.l	#BigFish_OnHit00Wait,(a6)	| 014DB0
-| BigFish_OnHit00Wait [I] goes on with BigFish_HitBlink; waits +$B0 frames; after BigFish_OnHit00Anim (code read 2026-12-22)
+| BigFish_OnHit00Wait [C] goes on with BigFish_HitBlink; waits +$B0 frames; after BigFish_OnHit00Anim (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit00Wait:
 	subq.w	#0x1,0xB0(a6)	| 014DB6
 	bpl.w	BigFish_FrameNoCollide	| 014DBA
 	move.w	#0x1E,0xB0(a6)	| 014DBE
 	move.l	#BigFish_OnHit00End,0xA4(a6)	| 014DC4
 	bra.w	BigFish_HitBlink	| 014DCC
-| BigFish_OnHit00End [I] ends the object; after BigFish_OnHit00Wait (code read 2026-12-22)
+| BigFish_OnHit00End [C] ends the object; after BigFish_OnHit00Wait (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHit00End:
 	jsr	(Obj_ReleaseScrollLock).w	| 014DD0
 	jmp	(Task_Kill).l	| 014DD4
@@ -3736,7 +3736,7 @@ BigFish_DieWait:
 	btst.b	#0x5,0xB7(a6)	| 014E34
 	beq.w	loc_0148FE	| 014E3A
 	move.l	#BigFish_DieWaitAnim,(a6)	| 014E3E
-| BigFish_DieWaitAnim [I] until its animation ends; after BigFish_DieWait (code read 2026-12-22)
+| BigFish_DieWaitAnim [C] until its animation ends; after BigFish_DieWait (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_DieWaitAnim:
 	tst.b	0x79(a6)	| 014E44
 	bpl.w	BigFish_FrameNoCollide	| 014E48
@@ -3755,7 +3755,7 @@ BigFish_DieWait2:
 BigFish_DieEnd:
 	jsr	(Obj_ReleaseScrollLock).w	| 014E7C
 	jmp	(Task_Kill).l	| 014E80
-| BigFish_DieMove [I] moves; after BigFish_Die (code read 2026-12-22)
+| BigFish_DieMove [C] moves; after BigFish_Die (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_DieMove:
 	move.b	#0x0,0x1E(a6)	| 014E86
 	clr.b	0xB7(a6)	| 014E8C
@@ -3774,7 +3774,7 @@ BigFish_DieMove:
 BigFish_DieBWait:
 	move.w	#0x1E,0xB0(a6)	| 014ECA
 	move.l	#BigFish_DieBWaitWait,(a6)	| 014ED0
-| BigFish_DieBWaitWait [I] sets its speed; waits +$B0 frames; after BigFish_DieBWait (code read 2026-12-22)
+| BigFish_DieBWaitWait [C] sets its speed; waits +$B0 frames; after BigFish_DieBWait (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_DieBWaitWait:
 	subq.w	#0x1,0xB0(a6)	| 014ED6
 	bpl.w	BigFish_FrameNoCollide	| 014EDA
@@ -3797,17 +3797,17 @@ BigFish_DieBEnd:
 	move.w	#0x1E,0xB0(a6)	| 014F22
 	move.l	#BigFish_DieBEndEnd,0xA4(a6)	| 014F28
 	bra.w	BigFish_HitBlink	| 014F30
-| BigFish_DieBEndEnd [I] ends the object; after BigFish_DieBEnd (code read 2026-12-22)
+| BigFish_DieBEndEnd [C] ends the object; after BigFish_DieBEnd (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_DieBEndEnd:
 	jmp	(Task_Kill).w	| 014F34
-| BigFish_OnHitResume2 [I] goes on with the saved routine; sets or uses its hit routine; branched to from BigFish_OnHit (code read 2026-12-22)
+| BigFish_OnHitResume2 [C] goes on with the saved routine; sets or uses its hit routine; branched to from BigFish_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_OnHitResume2:
 	clr.b	0xE8(a6)	| 014F38
 	move.l	0xEA(a6),(a6)	| 014F3C
 	move.l	#BigFish_OnHit,0xEA(a6)	| 014F40
 	movea.l	(a6),a0	| 014F48
 	jmp	(a0)	| 014F4A
-| BigFish_Spawn28WaitWave [I] sets its speed; waits for its wave; aims at a player; sub-action $1; after BigFish_Spawn28 (code read 2026-12-22)
+| BigFish_Spawn28WaitWave [C] sets its speed; waits for its wave; aims at a player; sub-action $1; after BigFish_Spawn28 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Spawn28WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 014F4C
 	beq.w	loc_014F56	| 014F50
@@ -3826,7 +3826,7 @@ loc_014F56:
 	neg.l	0x5C(a6)	| 014F88
 loc_014F8C:
 	move.l	#BigFish_Spawn28Move,(a6)	| 014F8C
-| BigFish_Spawn28Move [I] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after BigFish_Spawn28WaitWave (code read 2026-12-22)
+| BigFish_Spawn28Move [C] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after BigFish_Spawn28WaitWave (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Spawn28Move:
 	move.l	0x5C(a6),d0	| 014F92
 	add.l	d0,0x50(a6)	| 014F96
@@ -3918,12 +3918,12 @@ BigFish_Move1CurlStep:
 	move.b	#0x0,0xF9(a6)	| 0150D4
 	move.l	0xC(a6),(a6)	| 0150DA
 	bra.w	BigFish_FrameEnd	| 0150DE
-| BigFish_Move1CurlFallMove [I] sets its speed; moves with its speed; called by BigFish_Move1CurlFall (code read 2026-12-22)
+| BigFish_Move1CurlFallMove [C] sets its speed; moves with its speed; called by BigFish_Move1CurlFall (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Move1CurlFallMove:
 	move.l	0x5C(a6),d0	| 0150E2
 	add.l	d0,0x50(a6)	| 0150E6
 	rts	| 0150EA
-| BigFish_Move1CurlStepSetFall [I] vertical speed from a table by +$B0 (code read 2026-12-22)
+| BigFish_Move1CurlStepSetFall [C] vertical speed from a table by +$B0 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Move1CurlStepSetFall:
 	lea.l	(BigFish_Move1CurlStepSetFallValues,pc),a0	| 0150EC
 	nop	| 0150F0
@@ -3932,7 +3932,7 @@ BigFish_Move1CurlStepSetFall:
 	add.w	d0,d0	| 0150F8
 	move.l	(a0,d0.w),0x64(a6)	| 0150FA
 	rts	| 015100
-| BigFish_Move1CurlStepSetFallValues [I] values read by BigFish_Move1CurlStepSetFall (code read 2026-12-22)
+| BigFish_Move1CurlStepSetFallValues [C] values read by BigFish_Move1CurlStepSetFall (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0150FA)
 BigFish_Move1CurlStepSetFallValues:
 	dc.l	0x000B0000,0x00100000
@@ -4013,7 +4013,7 @@ BigFish_Move5CurlWalkStep_2:
 	move.b	#0x0,0xF9(a6)	| 01521E
 	move.l	0xC(a6),(a6)	| 015224
 	bra.w	BigFish_FrameEnd	| 015228
-| BigFish_Move5CurlWalkFall_2Move [I] sets its speed; moves with its speed; called by BigFish_Move5CurlWalkFall_2 (code read 2026-12-22)
+| BigFish_Move5CurlWalkFall_2Move [C] sets its speed; moves with its speed; called by BigFish_Move5CurlWalkFall_2 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Move5CurlWalkFall_2Move:
 	move.l	0x5C(a6),d0	| 01522C
 	move.l	0x60(a6),d1	| 015230
@@ -4021,7 +4021,7 @@ BigFish_Move5CurlWalkFall_2Move:
 	add.l	d1,0x54(a6)	| 015238
 	jsr	(Obj_ClampYToCamera).w	| 01523C
 	rts	| 015240
-| BigFish_Move5CurlWalkStepSetFall [I] vertical speed from a table by +$B0 (code read 2026-12-22)
+| BigFish_Move5CurlWalkStepSetFall [C] vertical speed from a table by +$B0 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Move5CurlWalkStepSetFall:
 	lea.l	(BigFish_Move5CurlWalkStepSetFallValues,pc),a0	| 015242
 	nop	| 015246
@@ -4030,7 +4030,7 @@ BigFish_Move5CurlWalkStepSetFall:
 	add.w	d0,d0	| 01524E
 	move.l	(a0,d0.w),0x64(a6)	| 015250
 	rts	| 015256
-| BigFish_Move5CurlWalkStepSetFallValues [I] values read by BigFish_Move5CurlWalkStepSetFall (code read 2026-12-22)
+| BigFish_Move5CurlWalkStepSetFallValues [C] values read by BigFish_Move5CurlWalkStepSetFall (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $015250)
 BigFish_Move5CurlWalkStepSetFallValues:
 	dc.l	0x000B0000,0x00100000
@@ -4151,14 +4151,14 @@ loc_0153E4:
 	move.b	#0x0,0xF9(a6)	| 0153F6
 	move.l	0xC(a6),(a6)	| 0153FC
 	bra.w	BigFish_FrameEnd	| 015400
-| BigFish_Move2LeapAtP1AimMove [I] sets its speed; moves with its speed; called by BigFish_Move2LeapAtP1Aim (code read 2026-12-22)
+| BigFish_Move2LeapAtP1AimMove [C] sets its speed; moves with its speed; called by BigFish_Move2LeapAtP1Aim (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Move2LeapAtP1AimMove:
 	move.l	0x5C(a6),d0	| 015404
 	move.l	0x60(a6),d1	| 015408
 	add.l	d0,0x50(a6)	| 01540C
 	add.l	d1,0x54(a6)	| 015410
 	rts	| 015414
-| BigFish_Move2LeapAtP1AimAim [I] aims at a player; called by BigFish_Move2LeapAtP1Aim (code read 2026-12-22)
+| BigFish_Move2LeapAtP1AimAim [C] aims at a player; called by BigFish_Move2LeapAtP1Aim (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Move2LeapAtP1AimAim:
 	jsr	(Obj_AimAtP1).w	| 015416
 	move.w	0x50(a6),d0	| 01541A
@@ -4169,7 +4169,7 @@ BigFish_Move2LeapAtP1AimAim:
 	ori.b	#0x20,0xB7(a6)	| 015430
 loc_015436:
 	rts	| 015436
-| BigFish_Move2LeapAtP1MoveMove [I] moves; called by BigFish_Move2LeapAtP1Move (code read 2026-12-22)
+| BigFish_Move2LeapAtP1MoveMove [C] moves; called by BigFish_Move2LeapAtP1Move (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Move2LeapAtP1MoveMove:
 	addq.w	#0x1,0x54(a6)	| 015438
 	cmpi.w	#0xC8,0x54(a6)	| 01543C
@@ -4337,7 +4337,7 @@ BigFish_Move4CurlLeapWait:
 	move.b	#0x0,0xF9(a6)	| 015692
 	move.l	0xC(a6),(a6)	| 015698
 	bra.w	BigFish_FrameEnd	| 01569C
-| BigFish_Move4CurlLeapFallSub04Move [I] sets its speed; moves with its speed; called by BigFish_Move4CurlLeapFallSub04 (code read 2026-12-22)
+| BigFish_Move4CurlLeapFallSub04Move [C] sets its speed; moves with its speed; called by BigFish_Move4CurlLeapFallSub04 (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Move4CurlLeapFallSub04Move:
 	move.l	0x5C(a6),d0	| 0156A0
 	add.l	d0,0x50(a6)	| 0156A4
@@ -4379,7 +4379,7 @@ BigFish_Move6StandAimWait:
 	move.b	#0x0,0xF9(a6)	| 015726
 	move.l	0xC(a6),(a6)	| 01572C
 	bra.w	BigFish_FrameEnd	| 015730
-| BigFish_Spawn2801Aim [I] tests where it is on the screen; aims at a player; entry of BigFish_Spawn28Table (code read 2026-12-22)
+| BigFish_Spawn2801Aim [C] tests where it is on the screen; aims at a player; entry of BigFish_Spawn28Table (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Spawn2801Aim:
 	move.b	#0x5,0xF9(a6)	| 015734
 	jsr	(Obj_UpdateScreenPos).w	| 01573A
@@ -4402,7 +4402,7 @@ BigFish_Spawn2801Aim:
 	add.w	d0,d0	| 015776
 	movea.l	(a0,d0.w),a0	| 015778
 	jmp	(a0)	| 01577C
-| BigFish_Spawn2801Table [I] pointer table read by BigFish_Spawn2801Aim (code read 2026-12-22)
+| BigFish_Spawn2801Table [C] pointer table read by BigFish_Spawn2801Aim (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $015778)
 BigFish_Spawn2801Table:
 	dc.l	BigFish_Spawn280100Chain
@@ -4411,7 +4411,7 @@ BigFish_Spawn2801Table:
 	dc.l	BigFish_Spawn280103Random
 	dc.l	BigFish_Spawn280104Random
 	dc.l	BigFish_Spawn280105Hit
-| BigFish_Spawn280100Chain [I] goes on with BigFish_ChooseMove; entry of BigFish_Spawn2801Table (code read 2026-12-22)
+| BigFish_Spawn280100Chain [C] goes on with BigFish_ChooseMove; entry of BigFish_Spawn2801Table (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Spawn280100Chain:
 	move.b	#0x5,0xF9(a6)	| 015796
 	bra.w	BigFish_ChooseMove	| 01579C
@@ -4424,10 +4424,10 @@ BigFish_Spawn280101Random:
 	nop	| 0157AE
 	move.b	(a0,d0.w),0xF9(a6)	| 0157B0
 	bra.w	BigFish_ChooseMove	| 0157B6
-| BigFish_Spawn280101Values [I] values read by BigFish_Spawn280101Random (code read 2026-12-22)
+| BigFish_Spawn280101Values [C] values read by BigFish_Spawn280101Random (code read 2026-12-22) [read in MAME, step 6]
 BigFish_Spawn280101Values:
 	dc.w	0x0606,0x0602	| 0157BA: addi.b #$2, d6
-| BigFish_Spawn280102Random [I] random choice; reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22)
+| BigFish_Spawn280102Random [C] random choice; reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Spawn280102Random:
 	move.b	#0x4,0xF9(a6)	| 0157BE
 	cmpi.w	#0x1,0x86(a6)	| 0157C4
@@ -4446,15 +4446,15 @@ BigFish_Spawn280102Random:
 	move.b	(a1,d0.w),0xF9(a6)	| 0157F4
 loc_0157FA:
 	bra.w	BigFish_ChooseMove	| 0157FA
-| BigFish_Spawn280102Values [I] values read by BigFish_Spawn280102Random (code read 2026-12-22)
+| BigFish_Spawn280102Values [C] values read by BigFish_Spawn280102Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0157CE)
 BigFish_Spawn280102Values:
 	dc.b	0xFF,0x03,0x03,0x04,0xFF,0x04,0xFF,0xFF,0xFF,0xFF
-| BigFish_Spawn280102Values2 [I] values read by BigFish_Spawn280102Random (code read 2026-12-22)
+| BigFish_Spawn280102Values2 [C] values read by BigFish_Spawn280102Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0157E4)
 BigFish_Spawn280102Values2:
 	dc.b	0x01,0x01,0x01,0x01,0x01,0x02,0x02,0x03
-| BigFish_Spawn280103Random [I] random choice; reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22)
+| BigFish_Spawn280103Random [C] random choice; reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Spawn280103Random:
 	move.b	#0x2,0xF9(a6)	| 015810
 	cmpi.w	#0x1,0x86(a6)	| 015816
@@ -4473,15 +4473,15 @@ BigFish_Spawn280103Random:
 	move.b	(a1,d0.w),0xF9(a6)	| 015846
 loc_01584C:
 	bra.w	BigFish_ChooseMove	| 01584C
-| BigFish_Spawn280103Values [I] values read by BigFish_Spawn280103Random (code read 2026-12-22)
+| BigFish_Spawn280103Values [C] values read by BigFish_Spawn280103Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $015820)
 BigFish_Spawn280103Values:
 	dc.b	0xFF,0x03,0x03,0x04,0xFF,0x04,0x03,0xFF,0xFF,0xFF
-| BigFish_Spawn280103Values2 [I] values read by BigFish_Spawn280103Random (code read 2026-12-22)
+| BigFish_Spawn280103Values2 [C] values read by BigFish_Spawn280103Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $015836)
 BigFish_Spawn280103Values2:
 	dc.b	0x01,0x01,0x01,0x02
-| BigFish_Spawn280104Random [I] random choice; reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22)
+| BigFish_Spawn280104Random [C] random choice; reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Spawn280104Random:
 	move.b	#0x7,0xF9(a6)	| 01585E
 	cmpi.w	#0x1,0x86(a6)	| 015864
@@ -4500,15 +4500,15 @@ BigFish_Spawn280104Random:
 	move.b	(a1,d0.w),0xF9(a6)	| 015894
 loc_01589A:
 	bra.w	BigFish_ChooseMove	| 01589A
-| BigFish_Spawn280104Values [I] values read by BigFish_Spawn280104Random (code read 2026-12-22)
+| BigFish_Spawn280104Values [C] values read by BigFish_Spawn280104Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $01586E)
 BigFish_Spawn280104Values:
 	dc.b	0x05,0xFF,0xFF,0x07,0x03,0x05,0x08,0xFF,0xFF,0xFF
-| BigFish_Spawn280104Values2 [I] values read by BigFish_Spawn280104Random (code read 2026-12-22)
+| BigFish_Spawn280104Values2 [C] values read by BigFish_Spawn280104Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $015884)
 BigFish_Spawn280104Values2:
 	dc.b	0x06,0x06,0x06,0x03
-| BigFish_Spawn280105Hit [I] reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22)
+| BigFish_Spawn280105Hit [C] reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Spawn280105Hit:
 	move.b	#0x7,0xF9(a6)	| 0158AC
 	cmpi.w	#0x1,0x86(a6)	| 0158B2
@@ -4520,11 +4520,11 @@ BigFish_Spawn280105Hit:
 	move.b	(a0,d0.w),0xF9(a6)	| 0158C8
 loc_0158CE:
 	bra.w	BigFish_ChooseMove	| 0158CE
-| BigFish_Spawn280105Values [I] values read by BigFish_Spawn280105Hit (code read 2026-12-22)
+| BigFish_Spawn280105Values [C] values read by BigFish_Spawn280105Hit (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0158BC)
 BigFish_Spawn280105Values:
 	dc.b	0x07,0x06,0x08,0x06,0x08,0x07,0x01,0x06,0x08,0xFF
-| BigFish_Spawn2801Distance [I] picks by the target's distance ($70) and depth (code read 2026-12-22)
+| BigFish_Spawn2801Distance [C] picks by the target's distance ($70) and depth (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Spawn2801Distance:
 	movea.l	0x90(a6),a4	| 0158DC
 	jsr	(Obj_TargetInDepth).w	| 0158E0
@@ -4576,10 +4576,10 @@ BigFish_UnusedColumnTestColumnTest:
 	ori.b	#0x1,0xB7(a6)	| 01596C
 loc_015972:
 	rts	| 015972
-| BigFish_DieTable [I] pointer table read by BigFish_Die (code read 2026-12-22)
+| BigFish_DieTable [C] pointer table read by BigFish_Die (code read 2026-12-22) [read in MAME, step 6]
 BigFish_DieTable:
 	dc.l	BigFish_DieValues
-| BigFish_DieValues [I] values read by BigFish_DieTable (code read 2026-12-22)
+| BigFish_DieValues [C] values read by BigFish_DieTable (code read 2026-12-22) [read in MAME, step 6]
 BigFish_DieValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0B,0x00,0x00,0x00,0x00,0xFF,0xFF
 | SkullFace_Spawn29 [C] EnemySpawnTable entry 29, code $0E: red demon face in green flames that floats about the screen (forced spawn in area 1, MAME snapshots, 2026-12-21)
@@ -4610,16 +4610,16 @@ SkullFace_Spawn29:
 	move.l	(a0,d0.w),0x40(a6)	| 0159F6
 	move.l	#SkullFace_Spawn29WaitWave,(a6)	| 0159FC
 	bra.w	SkullFace_Spawn29WaitWave	| 015A02
-| SkullFace_NextState [I] code $0E face (+$0C): Obj_NextState then jumps to the new state
+| SkullFace_NextState [C] code $0E face (+$0C): Obj_NextState then jumps to the new state [ran in MAME, step 6]
 SkullFace_NextState:
 	jsr	(Obj_NextState).w	| 015A06
 	movea.l	(a6),a0	| 015A0A
 	jmp	(a0)	| 015A0C
-| SkullFace_Spawn29Table [I] pointer table read by SkullFace_Spawn29 (code read 2026-12-22)
+| SkullFace_Spawn29Table [C] pointer table read by SkullFace_Spawn29 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_Spawn29Table:
 	dc.l	SkullFace_UnusedFixedScript
 	dc.l	SkullFace_AIPick
-| SkullFace_ResumeSaved [I] goes on with the routine kept in +$40 (code read 2026-12-22)
+| SkullFace_ResumeSaved [C] goes on with the routine kept in +$40 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_ResumeSaved:
 	move.l	0x40(a6),(a6)	| 015A16
 	movea.l	(a6),a0	| 015A1A
@@ -4652,74 +4652,74 @@ SkullFace_MoveScripts:
 SkullFace_UnusedFixedScript:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
-| SkullFace_Script [I] Obj_NextState script of entry 29 (+$F2)
+| SkullFace_Script [C] Obj_NextState script of entry 29 (+$F2) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_Script:
 	dc.l	SkullFace_UnusedFixedScript
 tbl_015A88:
 	dc.l	SkullFace_Spawn29WaitWave
 	dc.l	SkullFace_ResumeSaved
-| SkullFace_MoveValues [I] values read by SkullFace_MoveTable (code read 2026-12-22)
+| SkullFace_MoveValues [C] values read by SkullFace_MoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015AB0)
 SkullFace_MoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
-| SkullFace_MoveTable [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
+| SkullFace_MoveTable [C] pointer table read by SkullFace_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_MoveTable:
 	dc.l	SkullFace_MoveValues
 	dc.l	SkullFace_Move1
 	dc.l	SkullFace_ResumeSaved
-| SkullFace_MoveValues2 [I] values read by SkullFace_MoveTable2 (code read 2026-12-22)
+| SkullFace_MoveValues2 [C] values read by SkullFace_MoveTable2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015ADC)
 SkullFace_MoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
-| SkullFace_MoveTable2 [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
+| SkullFace_MoveTable2 [C] pointer table read by SkullFace_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_MoveTable2:
 	dc.l	SkullFace_MoveValues2
 	dc.l	SkullFace_Move2
 	dc.l	SkullFace_ResumeSaved
-| SkullFace_MoveValues3 [I] values read by SkullFace_MoveTable3 (code read 2026-12-22)
+| SkullFace_MoveValues3 [C] values read by SkullFace_MoveTable3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015B08)
 SkullFace_MoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
-| SkullFace_MoveTable3 [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
+| SkullFace_MoveTable3 [C] pointer table read by SkullFace_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_MoveTable3:
 	dc.l	SkullFace_MoveValues3
 	dc.l	SkullFace_Move3
 	dc.l	SkullFace_ResumeSaved
-| SkullFace_MoveValues4 [I] values read by SkullFace_MoveTable4 (code read 2026-12-22)
+| SkullFace_MoveValues4 [C] values read by SkullFace_MoveTable4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015B34)
 SkullFace_MoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
-| SkullFace_MoveTable4 [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
+| SkullFace_MoveTable4 [C] pointer table read by SkullFace_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_MoveTable4:
 	dc.l	SkullFace_MoveValues4
 	dc.l	SkullFace_Move4Breath
 	dc.l	SkullFace_ResumeSaved
-| SkullFace_MoveValues5 [I] values read by SkullFace_MoveTable5 (code read 2026-12-22)
+| SkullFace_MoveValues5 [C] values read by SkullFace_MoveTable5 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015B60)
 SkullFace_MoveValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
-| SkullFace_MoveTable5 [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
+| SkullFace_MoveTable5 [C] pointer table read by SkullFace_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_MoveTable5:
 	dc.l	SkullFace_MoveValues5
 	dc.l	SkullFace_Move5Breath
 	dc.l	SkullFace_ResumeSaved
-| SkullFace_MoveValues6 [I] values read by SkullFace_MoveTable6 (code read 2026-12-22)
+| SkullFace_MoveValues6 [C] values read by SkullFace_MoveTable6 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $015B8C)
 SkullFace_MoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
-| SkullFace_MoveTable6 [I] pointer table read by SkullFace_MoveScripts (code read 2026-12-22)
+| SkullFace_MoveTable6 [C] pointer table read by SkullFace_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_MoveTable6:
 	dc.l	SkullFace_MoveValues6
@@ -4738,7 +4738,7 @@ SkullFace_MoveTable7:
 	dc.l	SkullFace_MoveValues7
 	dc.l	SkullFace_Move7
 	dc.l	SkullFace_ResumeSaved
-| SkullFace_PartBlinkNothing [I] returns at once; branched to from SkullFace_PartBlink (code read 2026-12-22)
+| SkullFace_PartBlinkNothing [C] returns at once; branched to from SkullFace_PartBlink (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_PartBlinkNothing:
 	rts	| 015BC4
 | SkullFace_FrameEnd [C] state; calls: frameend (ran in MAME: forced move 2/3/6/7, 2026-12-22)
@@ -4752,7 +4752,7 @@ SkullFace_FrameEnd:
 	jsr	(Collide_AddToListB).w	| 015BE0
 	jsr	(Collide_AddToListA).w	| 015BE4
 	jmp	(DrawList_Add).w	| 015BE8
-| SkullFace_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| SkullFace_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 015BEC
 	jsr	(Obj_SetShrink).w	| 015BF0
@@ -4821,7 +4821,7 @@ SkullFace_HitPick:
 | SkullFace_HitStop [C] blinks while the attacker's +$7B is negative, then back to +$A4 (ran in MAME: forced hit, spawned from its record $044912, 2026-12-22)
 SkullFace_HitStop:
 	move.l	#SkullFace_HitStopBlink,(a6)	| 015CCC
-| SkullFace_HitStopBlink [I] waits until the attacker is done with its hit; blinks; after SkullFace_HitStop (code read 2026-12-22)
+| SkullFace_HitStopBlink [C] waits until the attacker is done with its hit; blinks; after SkullFace_HitStop (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitStopBlink:
 	movea.l	0xA8(a6),a0	| 015CD2
 	tst.b	0x7B(a0)	| 015CD6
@@ -4831,55 +4831,55 @@ SkullFace_HitStopBlink:
 loc_015CE8:
 	movea.l	0xA4(a6),a0	| 015CE8
 	jmp	(a0)	| 015CEC
-| SkullFace_HitPick00Chain [I] goes on with SkullFace_HitStop; sub-action $7; entry of SkullFace_HitPickTable (code read 2026-12-22)
+| SkullFace_HitPick00Chain [C] goes on with SkullFace_HitStop; sub-action $7; entry of SkullFace_HitPickTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Chain:
 	move.w	#0x7,0x74(a6)	| 015CEE
 	move.l	#SkullFace_HitPick00Chain2,0xA4(a6)	| 015CF4
 	bra.b	SkullFace_HitStop	| 015CFC
-| SkullFace_HitPick00Chain2 [I] starts another routine and gives it the one to run next; after SkullFace_HitPick00Chain (code read 2026-12-22)
+| SkullFace_HitPick00Chain2 [C] starts another routine and gives it the one to run next; after SkullFace_HitPick00Chain (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Chain2:
 	move.w	#0x3C,0xB0(a6)	| 015CFE
 	move.l	#SkullFace_HitPick00Hit,0xA4(a6)	| 015D04
 	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 015D0C
 	bra.w	SkullFace_HitPick00BlinkWait	| 015D12
-| SkullFace_HitPick00Hit [I] reads or changes the hits left (+$86); after SkullFace_HitPick00Chain2 (code read 2026-12-22)
+| SkullFace_HitPick00Hit [C] reads or changes the hits left (+$86); after SkullFace_HitPick00Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Hit:
 	tst.w	0x86(a6)	| 015D16
 	bne.w	SkullFace_HitPick00Resume	| 015D1A
 	bra.w	SkullFace_HitPick00SetSpeed	| 015D1E
-| SkullFace_HitPick01Chain [I] goes on with SkullFace_HitStop; sub-action $8; entry of SkullFace_HitPickTable (code read 2026-12-22)
+| SkullFace_HitPick01Chain [C] goes on with SkullFace_HitStop; sub-action $8; entry of SkullFace_HitPickTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick01Chain:
 	move.w	#0x8,0x74(a6)	| 015D22
 	move.l	#SkullFace_HitPick01Chain2,0xA4(a6)	| 015D28
 	bra.b	SkullFace_HitStop	| 015D30
-| SkullFace_HitPick01Chain2 [I] starts another routine and gives it the one to run next; after SkullFace_HitPick01Chain (code read 2026-12-22)
+| SkullFace_HitPick01Chain2 [C] starts another routine and gives it the one to run next; after SkullFace_HitPick01Chain (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick01Chain2:
 	move.w	#0x3C,0xB0(a6)	| 015D32
 	move.l	#SkullFace_HitPick01Hit,0xA4(a6)	| 015D38
 	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 015D40
 	bra.w	SkullFace_HitPick00BlinkWait	| 015D46
-| SkullFace_HitPick01Hit [I] reads or changes the hits left (+$86); after SkullFace_HitPick01Chain2 (code read 2026-12-22)
+| SkullFace_HitPick01Hit [C] reads or changes the hits left (+$86); after SkullFace_HitPick01Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick01Hit:
 	tst.w	0x86(a6)	| 015D4A
 	bne.w	SkullFace_HitPick00Resume	| 015D4E
 	bra.w	SkullFace_HitPick00SetSpeed	| 015D52
-| SkullFace_HitPick02Chain [I] goes on with SkullFace_HitStop; sub-action $7; entry of SkullFace_HitPickTable (code read 2026-12-22)
+| SkullFace_HitPick02Chain [C] goes on with SkullFace_HitStop; sub-action $7; entry of SkullFace_HitPickTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick02Chain:
 	move.w	#0x7,0x74(a6)	| 015D56
 	move.l	#SkullFace_HitPick02Chain2,0xA4(a6)	| 015D5C
 	bra.w	SkullFace_HitStop	| 015D64
-| SkullFace_HitPick02Chain2 [I] starts another routine and gives it the one to run next; after SkullFace_HitPick02Chain (code read 2026-12-22)
+| SkullFace_HitPick02Chain2 [C] starts another routine and gives it the one to run next; after SkullFace_HitPick02Chain (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick02Chain2:
 	move.w	#0x3C,0xB0(a6)	| 015D68
 	move.l	#SkullFace_HitPick02Hit,0xA4(a6)	| 015D6E
 	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 015D76
 	bra.w	SkullFace_HitPick00BlinkWait	| 015D7C
-| SkullFace_HitPick02Hit [I] reads or changes the hits left (+$86); after SkullFace_HitPick02Chain2 (code read 2026-12-22)
+| SkullFace_HitPick02Hit [C] reads or changes the hits left (+$86); after SkullFace_HitPick02Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick02Hit:
 	tst.w	0x86(a6)	| 015D80
 	bne.w	SkullFace_HitPick00Resume	| 015D84
 	bra.w	SkullFace_HitPick00SetSpeed	| 015D88
-| SkullFace_HitPickDispatch [I] jumps through a table by +$B0; branched to from SkullFace_HitPick (code read 2026-12-22)
+| SkullFace_HitPickDispatch [C] jumps through a table by +$B0; branched to from SkullFace_HitPick (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPickDispatch:
 	lea.l	(SkullFace_HitPickTable2,pc),a0	| 015D8C
 	nop	| 015D90
@@ -4888,55 +4888,55 @@ SkullFace_HitPickDispatch:
 	add.w	d0,d0	| 015D98
 	movea.l	(a0,d0.w),a0	| 015D9A
 	jmp	(a0)	| 015D9E
-| SkullFace_HitPick00Chain3 [I] goes on with SkullFace_HitStop; sub-action $7; entry of SkullFace_HitPickTable2 (code read 2026-12-22)
+| SkullFace_HitPick00Chain3 [C] goes on with SkullFace_HitStop; sub-action $7; entry of SkullFace_HitPickTable2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Chain3:
 	move.w	#0x7,0x74(a6)	| 015DA0
 	move.l	#SkullFace_HitPick00Chain4,0xA4(a6)	| 015DA6
 	bra.w	SkullFace_HitStop	| 015DAE
-| SkullFace_HitPick00Chain4 [I] starts another routine and gives it the one to run next; after SkullFace_HitPick00Chain3 (code read 2026-12-22)
+| SkullFace_HitPick00Chain4 [C] starts another routine and gives it the one to run next; after SkullFace_HitPick00Chain3 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Chain4:
 	move.w	#0x3C,0xB0(a6)	| 015DB2
 	move.l	#SkullFace_HitPick00Hit2,0xA4(a6)	| 015DB8
 	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 015DC0
 	bra.w	SkullFace_HitPick00BlinkWait	| 015DC6
-| SkullFace_HitPick00Hit2 [I] reads or changes the hits left (+$86); after SkullFace_HitPick00Chain4 (code read 2026-12-22)
+| SkullFace_HitPick00Hit2 [C] reads or changes the hits left (+$86); after SkullFace_HitPick00Chain4 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Hit2:
 	tst.w	0x86(a6)	| 015DCA
 	bne.w	SkullFace_HitPick00Resume	| 015DCE
 	bra.w	SkullFace_HitPick00SetSpeed	| 015DD2
-| SkullFace_HitPick01Chain3 [I] goes on with SkullFace_HitStop; sub-action $8; entry of SkullFace_HitPickTable2 (code read 2026-12-22)
+| SkullFace_HitPick01Chain3 [C] goes on with SkullFace_HitStop; sub-action $8; entry of SkullFace_HitPickTable2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick01Chain3:
 	move.w	#0x8,0x74(a6)	| 015DD6
 	move.l	#SkullFace_HitPick01Chain4,0xA4(a6)	| 015DDC
 	bra.w	SkullFace_HitStop	| 015DE4
-| SkullFace_HitPick01Chain4 [I] starts another routine and gives it the one to run next; after SkullFace_HitPick01Chain3 (code read 2026-12-22)
+| SkullFace_HitPick01Chain4 [C] starts another routine and gives it the one to run next; after SkullFace_HitPick01Chain3 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick01Chain4:
 	move.w	#0x3C,0xB0(a6)	| 015DE8
 	move.l	#SkullFace_HitPick01Hit2,0xA4(a6)	| 015DEE
 	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 015DF6
 	bra.w	SkullFace_HitPick00BlinkWait	| 015DFC
-| SkullFace_HitPick01Hit2 [I] reads or changes the hits left (+$86); after SkullFace_HitPick01Chain4 (code read 2026-12-22)
+| SkullFace_HitPick01Hit2 [C] reads or changes the hits left (+$86); after SkullFace_HitPick01Chain4 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick01Hit2:
 	tst.w	0x86(a6)	| 015E00
 	bne.w	SkullFace_HitPick00Resume	| 015E04
 	bra.w	SkullFace_HitPick00SetSpeed	| 015E08
-| SkullFace_HitPick02Chain3 [I] goes on with SkullFace_HitStop; sub-action $7; entry of SkullFace_HitPickTable2 (code read 2026-12-22)
+| SkullFace_HitPick02Chain3 [C] goes on with SkullFace_HitStop; sub-action $7; entry of SkullFace_HitPickTable2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick02Chain3:
 	move.w	#0x7,0x74(a6)	| 015E0C
 	move.l	#SkullFace_HitPick02Chain4,0xA4(a6)	| 015E12
 	bra.w	SkullFace_HitStop	| 015E1A
-| SkullFace_HitPick02Chain4 [I] starts another routine and gives it the one to run next; after SkullFace_HitPick02Chain3 (code read 2026-12-22)
+| SkullFace_HitPick02Chain4 [C] starts another routine and gives it the one to run next; after SkullFace_HitPick02Chain3 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick02Chain4:
 	move.w	#0x3C,0xB0(a6)	| 015E1E
 	move.l	#SkullFace_HitPick02Hit2,0xA4(a6)	| 015E24
 	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 015E2C
 	bra.w	SkullFace_HitPick00BlinkWait	| 015E32
-| SkullFace_HitPick02Hit2 [I] reads or changes the hits left (+$86); after SkullFace_HitPick02Chain4 (code read 2026-12-22)
+| SkullFace_HitPick02Hit2 [C] reads or changes the hits left (+$86); after SkullFace_HitPick02Chain4 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick02Hit2:
 	tst.w	0x86(a6)	| 015E36
 	bne.w	SkullFace_HitPick00Resume	| 015E3A
 	bra.w	SkullFace_HitPick00SetSpeed	| 015E3E
-| SkullFace_PartBlinkSound [I] sound $18D0; after SkullFace_PartBlink (code read 2026-12-22)
+| SkullFace_PartBlinkSound [C] sound $18D0; after SkullFace_PartBlink (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_PartBlinkSound:
 	movea.l	0x94(a6),a0	| 015E42
 	tst.w	0x86(a0)	| 015E46
@@ -4973,7 +4973,7 @@ SkullFace_PartEnd:
 	jsr	(SkullFace_PartBlinkPalette,pc)	| 015EB6
 	nop	| 015EBA
 	jmp	(Task_Kill).w	| 015EBC
-| SkullFace_PartBlinkPalette [I] loads a palette; called by SkullFace_PartBlink (code read 2026-12-22)
+| SkullFace_PartBlinkPalette [C] loads a palette; called by SkullFace_PartBlink (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_PartBlinkPalette:
 	lea.l	(SkullFace_PartBlinkTable,pc),a0	| 015EC0
 	nop	| 015EC4
@@ -4983,7 +4983,7 @@ SkullFace_PartBlinkPalette:
 	movea.l	(a0,d0.w),a0	| 015ECE
 	jsr	(Palette_CopyRaw).w	| 015ED2
 	rts	| 015ED6
-| SkullFace_HitPick00SetSpeed [I] sets its speed; branched to from SkullFace_HitPick00Hit (code read 2026-12-22)
+| SkullFace_HitPick00SetSpeed [C] sets its speed; branched to from SkullFace_HitPick00Hit (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00SetSpeed:
 	ori.b	#0x80,0xB7(a6)	| 015ED8
 	movea.l	0x98(a6),a0	| 015EDE
@@ -4995,7 +4995,7 @@ SkullFace_HitPick00SetSpeed:
 	neg.l	0x5C(a6)	| 015F00
 loc_015F04:
 	move.l	#SkullFace_HitPick00Move,(a6)	| 015F04
-| SkullFace_HitPick00Move [I] sets its speed; tests where it is on the screen; moves with its speed; after SkullFace_HitPick00SetSpeed (code read 2026-12-22)
+| SkullFace_HitPick00Move [C] sets its speed; tests where it is on the screen; moves with its speed; after SkullFace_HitPick00SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Move:
 	move.l	0x5C(a6),d0	| 015F0A
 	add.l	d0,0x50(a6)	| 015F0E
@@ -5007,13 +5007,13 @@ SkullFace_HitPick00Move:
 	tst.w	d0	| 015F26
 	beq.w	SkullFace_FrameNoCollide	| 015F28
 	move.l	#SkullFace_HitPick00End,(a6)	| 015F2C
-| SkullFace_HitPick00End [I] ends the object; after SkullFace_HitPick00Move (code read 2026-12-22)
+| SkullFace_HitPick00End [C] ends the object; after SkullFace_HitPick00Move (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00End:
 	btst.b	#0x6,0xB7(a6)	| 015F32
 	beq.w	SkullFace_PartBlinkNothing	| 015F38
 	jsr	(Obj_ReleaseScrollLock).w	| 015F3C
 	jmp	(Task_Kill).w	| 015F40
-| SkullFace_HitPick00Sound [I] sound $18BA, $18BB; after SkullFace_HitPick00SetSpeed (code read 2026-12-22)
+| SkullFace_HitPick00Sound [C] sound $18BA, $18BB; after SkullFace_HitPick00SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Sound:
 	move.w	#0x18BA,d0	| 015F44
 	jsr	(Sound_Queue).w	| 015F48
@@ -5026,13 +5026,13 @@ SkullFace_HitPick00Sound:
 	andi.b	#0xDF,0xB7(a6)	| 015F64
 	move.w	#0x78,0xB0(a6)	| 015F6A
 	move.l	#SkullFace_HitPick00Wait,(a6)	| 015F70
-| SkullFace_HitPick00Wait [I] waits +$B0 frames; after SkullFace_HitPick00Sound (code read 2026-12-22)
+| SkullFace_HitPick00Wait [C] waits +$B0 frames; after SkullFace_HitPick00Sound (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Wait:
 	subq.w	#0x1,0xB0(a6)	| 015F76
 	bpl.w	SkullFace_FrameNoCollide	| 015F7A
 	move.w	#0x0,0xB0(a6)	| 015F7E
 	move.l	#SkullFace_HitPick00Wait2,(a6)	| 015F84
-| SkullFace_HitPick00Wait2 [I] waits +$B0 frames; after SkullFace_HitPick00Wait (code read 2026-12-22)
+| SkullFace_HitPick00Wait2 [C] waits +$B0 frames; after SkullFace_HitPick00Wait (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Wait2:
 	subq.w	#0x1,0xB0(a6)	| 015F8A
 	bpl.w	loc_015F9E	| 015F8E
@@ -5046,7 +5046,7 @@ loc_015F9E:
 	ori.b	#0x20,0xB7(a6)	| 015FB0
 	move.l	#SkullFace_HitPick00End2,(a6)	| 015FB6
 	bra.w	SkullFace_PartBlinkNothing	| 015FBC
-| SkullFace_HitPick00End2 [I] ends the object; after SkullFace_HitPick00Wait2 (code read 2026-12-22)
+| SkullFace_HitPick00End2 [C] ends the object; after SkullFace_HitPick00Wait2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00End2:
 	movea.l	0x98(a6),a0	| 015FC0
 	btst.b	#0x6,0xB7(a0)	| 015FC4
@@ -5054,7 +5054,7 @@ SkullFace_HitPick00End2:
 	movea.l	0x94(a6),a0	| 015FCE
 	ori.b	#0x40,0xB7(a0)	| 015FD2
 	jmp	(Task_Kill).w	| 015FD8
-| SkullFace_HitPick00Spawn [I] spawns Effect_RiseFade; called by SkullFace_HitPick00Wait2 (code read 2026-12-22)
+| SkullFace_HitPick00Spawn [C] spawns Effect_RiseFade; called by SkullFace_HitPick00Wait2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Spawn:
 	lea.l	(Effect_RiseFade).l,a0	| 015FDC
 	move.w	#0x3040,d0	| 015FE2
@@ -5068,7 +5068,7 @@ SkullFace_HitPick00Spawn:
 	move.b	#0x1,0x1E(a1)	| 01600A
 	move.l	a6,0x94(a1)	| 016010
 	rts	| 016014
-| SkullFace_HitPick00Random [I] random choice; spawns an object; called by SkullFace_HitPick00Sound (code read 2026-12-22)
+| SkullFace_HitPick00Random [C] random choice; spawns an object; called by SkullFace_HitPick00Sound (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Random:
 	lea.l	(SkullFace_HitPick00Values,pc),a3	| 016016
 	nop	| 01601A
@@ -5120,15 +5120,15 @@ loc_0160BE:
 	jsr	(Task_Spawn).l	| 0160CC
 	move.l	a6,0x94(a1)	| 0160D2
 	rts	| 0160D6
-| SkullFace_HitPick00Values [I] values read by SkullFace_HitPick00Random (code read 2026-12-22)
+| SkullFace_HitPick00Values [C] values read by SkullFace_HitPick00Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $016080)
 SkullFace_HitPick00Values:
 	dc.w	0xFFF4,0x0046,0x0010,0x006D,0x0006,0x0039,0xFFEF,0x0073
-| SkullFace_HitPick00Values2 [I] values read by SkullFace_HitPick00Random (code read 2026-12-22)
+| SkullFace_HitPick00Values2 [C] values read by SkullFace_HitPick00Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0160AC)
 SkullFace_HitPick00Values2:
 	dc.b	0x00,0x0F,0x1E,0x2D
-| SkullFace_HitPick00Wait3 [I] waits +$B0 frames; after SkullFace_HitPick00Random (code read 2026-12-22)
+| SkullFace_HitPick00Wait3 [C] waits +$B0 frames; after SkullFace_HitPick00Random (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Wait3:
 	subq.w	#0x1,0xB0(a6)	| 0160EC
 	bpl.w	SkullFace_PartBlinkNothing	| 0160F0
@@ -5136,7 +5136,7 @@ SkullFace_HitPick00Wait3:
 	move.l	#SkullFace_HitPick00Wait4,(a6)	| 0160FA
 	clr.b	0x71(a6)	| 016100
 	andi.b	#0x7F,0x79(a6)	| 016104
-| SkullFace_HitPick00Wait4 [I] sets its speed; ends the object; waits +$B0 frames; until its animation ends; moves with its speed; after SkullFace_HitPick00Wait3 (code read 2026-12-22)
+| SkullFace_HitPick00Wait4 [C] sets its speed; ends the object; waits +$B0 frames; until its animation ends; moves with its speed; after SkullFace_HitPick00Wait3 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Wait4:
 	movea.l	0x94(a6),a0	| 01610A
 	btst.b	#0x5,0xB7(a0)	| 01610E
@@ -5154,7 +5154,7 @@ SkullFace_HitPick00Wait4:
 	bra.b	SkullFace_HitPick00Wait3	| 016146
 loc_016148:
 	jmp	(Task_Kill).l	| 016148
-| SkullFace_HitPick00Random2 [I] random choice; after SkullFace_HitPick00Random (code read 2026-12-22)
+| SkullFace_HitPick00Random2 [C] random choice; after SkullFace_HitPick00Random (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Random2:
 	movea.l	0x94(a6),a0	| 01614E
 	btst.b	#0x5,0xB7(a0)	| 016152
@@ -5164,7 +5164,7 @@ SkullFace_HitPick00Random2:
 	andi.b	#0x1F,d0	| 016162
 	move.w	d0,0xB0(a6)	| 016166
 	move.l	#SkullFace_HitPick00Wait5,(a6)	| 01616A
-| SkullFace_HitPick00Wait5 [I] random choice; sound $52; ends the object; waits +$B0 frames; after SkullFace_HitPick00Random2 (code read 2026-12-22)
+| SkullFace_HitPick00Wait5 [C] random choice; sound $52; ends the object; waits +$B0 frames; after SkullFace_HitPick00Random2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Wait5:
 	movea.l	0x94(a6),a0	| 016170
 	btst.b	#0x5,0xB7(a0)	| 016174
@@ -5179,14 +5179,14 @@ SkullFace_HitPick00Wait5:
 	bra.b	SkullFace_HitPick00Random2	| 01619A
 loc_01619C:
 	jmp	(Task_Kill).w	| 01619C
-| SkullFace_HitPick00SetSpeed2 [I] sets its speed; sub-action $9; after SkullFace_HitPick00Sound (code read 2026-12-22)
+| SkullFace_HitPick00SetSpeed2 [C] sets its speed; sub-action $9; after SkullFace_HitPick00Sound (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00SetSpeed2:
 	andi.b	#0xBF,0xB7(a6)	| 0161A0
 	move.w	#0x9,0x74(a6)	| 0161A6
 	move.b	#0x1,0x1E(a6)	| 0161AC
 	move.l	#0x10000,0x64(a6)	| 0161B2
 	move.l	#SkullFace_HitPick00Fall,(a6)	| 0161BA
-| SkullFace_HitPick00Fall [I] moves up and down with gravity; ends the object; after SkullFace_HitPick00SetSpeed2 (code read 2026-12-22)
+| SkullFace_HitPick00Fall [C] moves up and down with gravity; ends the object; after SkullFace_HitPick00SetSpeed2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Fall:
 	move.l	0x64(a6),d0	| 0161C0
 	sub.l	d0,0x24(a6)	| 0161C4
@@ -5194,7 +5194,7 @@ SkullFace_HitPick00Fall:
 	bgt.w	SkullFace_FrameNoCollide	| 0161CE
 	ori.b	#0x40,0xB7(a6)	| 0161D2
 	jmp	(Task_Kill).w	| 0161D8
-| SkullFace_HitPickTable [I] pointer table read by SkullFace_HitPick (code read 2026-12-22)
+| SkullFace_HitPickTable [C] pointer table read by SkullFace_HitPick (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $015CC6)
 SkullFace_HitPickTable:
 	dc.l	SkullFace_HitPick00Chain
@@ -5205,7 +5205,7 @@ SkullFace_HitPickTable2:
 	dc.l	SkullFace_HitPick00Chain3
 	dc.l	SkullFace_HitPick01Chain3
 	dc.l	SkullFace_HitPick02Chain3
-| SkullFace_HitPick00Resume [I] goes on with the saved routine; sets or uses its hit routine; branched to from SkullFace_HitPick00Hit (code read 2026-12-22)
+| SkullFace_HitPick00Resume [C] goes on with the saved routine; sets or uses its hit routine; branched to from SkullFace_HitPick00Hit (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00Resume:
 	move.w	0x46(a6),0xB0(a6)	| 0161F4
 	move.l	0x48(a6),0xA4(a6)	| 0161FA
@@ -5217,14 +5217,14 @@ SkullFace_HitPick00Resume:
 	move.l	#SkullFace_OnHit,0xEA(a6)	| 01621A
 	movea.l	(a6),a0	| 016222
 	jmp	(a0)	| 016224
-| SkullFace_HitDamageResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from SkullFace_HitDamage (code read 2026-12-22)
+| SkullFace_HitDamageResume [C] goes on with the saved routine; sets or uses its hit routine; branched to from SkullFace_HitDamage (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitDamageResume:
 	clr.b	0xE8(a6)	| 016226
 	move.l	0xEA(a6),(a6)	| 01622A
 	move.l	#SkullFace_OnHit,0xEA(a6)	| 01622E
 	movea.l	(a6),a0	| 016236
 	jmp	(a0)	| 016238
-| SkullFace_Move4BreathAct6Spawn [I] goes on with the saved routine; sets its speed; spawns an object; sets or uses its hit routine; sub-action $F; after SkullFace_Move4BreathAct6Move (code read 2026-12-22)
+| SkullFace_Move4BreathAct6Spawn [C] goes on with the saved routine; sets its speed; spawns an object; sets or uses its hit routine; sub-action $F; after SkullFace_Move4BreathAct6Move (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move4BreathAct6Spawn:
 	btst.b	#0x5,0xE8(a6)	| 01623A
 	bne.w	loc_016258	| 016240
@@ -5273,7 +5273,7 @@ loc_0162F4:
 	move.l	#SkullFace_Move4BreathAct6Spawn,0xEA(a6)	| 01630A
 	movea.l	(a6),a0	| 016312
 	jmp	(a0)	| 016314
-| SkullFace_Move4BreathAct6Fall2 [I] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; sub-action $10; after SkullFace_Move4BreathAct6Spawn (code read 2026-12-22)
+| SkullFace_Move4BreathAct6Fall2 [C] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; sub-action $10; after SkullFace_Move4BreathAct6Spawn (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move4BreathAct6Fall2:
 	move.l	0x5C(a6),d0	| 016316
 	add.l	d0,0x50(a6)	| 01631A
@@ -5292,13 +5292,13 @@ SkullFace_Move4BreathAct6Fall2:
 	move.w	#0x10,0x74(a6)	| 01634C
 	andi.b	#0x7F,0x79(a6)	| 016352
 	move.l	#SkullFace_Move4BreathAct6Anim3,(a6)	| 016358
-| SkullFace_Move4BreathAct6Anim3 [I] ends the object; until its animation ends; after SkullFace_Move4BreathAct6Fall2 (code read 2026-12-22)
+| SkullFace_Move4BreathAct6Anim3 [C] ends the object; until its animation ends; after SkullFace_Move4BreathAct6Fall2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move4BreathAct6Anim3:
 	tst.b	0x79(a6)	| 01635E
 	bpl.w	SkullFace_FrameNoCollide	| 016362
 loc_016366:
 	jmp	(Task_Kill).l	| 016366
-| SkullFace_Spawn29Hit [I] goes on with SkullFace_HitStop; reads or changes the hits left (+$86); after SkullFace_Spawn29WaitWave2 (code read 2026-12-22)
+| SkullFace_Spawn29Hit [C] goes on with SkullFace_HitStop; reads or changes the hits left (+$86); after SkullFace_Spawn29WaitWave2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Hit:
 	move.w	0xB0(a6),0x64(a6)	| 01636C
 	move.l	0xA4(a6),0x6A(a6)	| 016372
@@ -5315,13 +5315,13 @@ loc_016392:
 loc_0163A2:
 	move.l	#SkullFace_Spawn29Chain,0xA4(a6)	| 0163A2
 	bra.w	SkullFace_HitStop	| 0163AA
-| SkullFace_Spawn29Chain [I] starts another routine and gives it the one to run next; after SkullFace_Spawn29Hit (code read 2026-12-22)
+| SkullFace_Spawn29Chain [C] starts another routine and gives it the one to run next; after SkullFace_Spawn29Hit (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Chain:
 	move.w	#0x1E,0xB0(a6)	| 0163AE
 	move.l	#SkullFace_Spawn29Hit2,0xA4(a6)	| 0163B4
 	move.l	#SkullFace_HitPick00BlinkWait,(a6)	| 0163BC
 	bra.w	SkullFace_HitPick00BlinkWait	| 0163C2
-| SkullFace_Spawn29Hit2 [I] sound $52; reads or changes the hits left (+$86); sub-action $1C; after SkullFace_Spawn29Chain (code read 2026-12-22)
+| SkullFace_Spawn29Hit2 [C] sound $52; reads or changes the hits left (+$86); sub-action $1C; after SkullFace_Spawn29Chain (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Hit2:
 	tst.w	0x86(a6)	| 0163C6
 	bne.w	SkullFace_Spawn29Resume2	| 0163CA
@@ -5334,7 +5334,7 @@ loc_0163D2:
 	move.b	#0x6A,0x20(a6)	| 0163E6
 	andi.b	#0x7F,0x79(a6)	| 0163EC
 	move.l	#SkullFace_Spawn29Anim,(a6)	| 0163F2
-| SkullFace_Spawn29Anim [I] ends the object; until its animation ends; after SkullFace_Spawn29Hit2 (code read 2026-12-22)
+| SkullFace_Spawn29Anim [C] ends the object; until its animation ends; after SkullFace_Spawn29Hit2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Anim:
 	tst.b	0x79(a6)	| 0163F8
 	bpl.w	SkullFace_FrameNoCollide	| 0163FC
@@ -5355,7 +5355,7 @@ SkullFace_Spawn29Anim2:
 	bpl.w	SkullFace_FrameNoCollide	| 016434
 	jsr	(Obj_DropScrollLock).w	| 016438
 	jmp	(Task_Kill).l	| 01643C
-| SkullFace_Spawn29Resume2 [I] goes on with the saved routine; sets or uses its hit routine; branched to from SkullFace_Spawn29Hit2 (code read 2026-12-22)
+| SkullFace_Spawn29Resume2 [C] goes on with the saved routine; sets or uses its hit routine; branched to from SkullFace_Spawn29Hit2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Resume2:
 	move.w	0x64(a6),0xB0(a6)	| 016442
 	move.l	0x6A(a6),0xA4(a6)	| 016448
@@ -5364,14 +5364,14 @@ SkullFace_Spawn29Resume2:
 	move.l	#SkullFace_Spawn29Hit,0xEA(a6)	| 016456
 	movea.l	(a6),a0	| 01645E
 	jmp	(a0)	| 016460
-| SkullFace_Spawn29Resume3 [I] goes on with the saved routine; sets or uses its hit routine; branched to from SkullFace_Spawn29Hit (code read 2026-12-22)
+| SkullFace_Spawn29Resume3 [C] goes on with the saved routine; sets or uses its hit routine; branched to from SkullFace_Spawn29Hit (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Resume3:
 	clr.b	0xE8(a6)	| 016462
 	move.l	0xEA(a6),(a6)	| 016466
 	move.l	#SkullFace_Spawn29Hit,0xEA(a6)	| 01646A
 	movea.l	(a6),a0	| 016472
 	jmp	(a0)	| 016474
-| SkullFace_HitPick00BlinkWait [I] goes on with the saved routine; waits +$B0 frames; blinks; after SkullFace_HitPick00Chain2 (code read 2026-12-22)
+| SkullFace_HitPick00BlinkWait [C] goes on with the saved routine; waits +$B0 frames; blinks; after SkullFace_HitPick00Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_HitPick00BlinkWait:
 	eori.b	#0x1,0x20(a6)	| 016476
 	subq.w	#0x1,0xB0(a6)	| 01647C
@@ -5379,7 +5379,7 @@ SkullFace_HitPick00BlinkWait:
 	clr.b	0x20(a6)	| 016484
 	move.l	0xA4(a6),(a6)	| 016488
 	bra.w	SkullFace_FrameNoCollide	| 01648C
-| SkullFace_Spawn29WaitWave [I] sets its speed; starts another routine and gives it the one to run next; waits for its wave; spawns an object; sub-action $4; after SkullFace_Spawn29 (code read 2026-12-22)
+| SkullFace_Spawn29WaitWave [C] sets its speed; starts another routine and gives it the one to run next; waits for its wave; spawns an object; sub-action $4; after SkullFace_Spawn29 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 016490
 	beq.w	loc_01649A	| 016494
@@ -5422,14 +5422,14 @@ loc_01649A:
 	move.l	#SkullFace_Spawn29Resume,0xA4(a6)	| 016540
 	move.l	#SkullFace_Spawn29Move3,(a6)	| 016548
 	bra.w	SkullFace_Spawn29Move3	| 01654E
-| SkullFace_Spawn29Resume [I] goes on with the saved routine; goes on with SkullFace_FrameEnd; after SkullFace_Spawn29WaitWave (code read 2026-12-22)
+| SkullFace_Spawn29Resume [C] goes on with the saved routine; goes on with SkullFace_FrameEnd; after SkullFace_Spawn29WaitWave (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Resume:
 	btst.b	#0x5,0xB7(a6)	| 016552
 	beq.w	SkullFace_FrameEnd	| 016558
 	move.b	#0x0,0xF9(a6)	| 01655C
 	move.l	0xC(a6),(a6)	| 016562
 	bra.w	SkullFace_FrameEnd	| 016566
-| SkullFace_Spawn29Spawn [I] goes on with the saved routine; goes on with SkullFace_Phase; spawns an object; moves; after SkullFace_Spawn29WaitWave (code read 2026-12-22)
+| SkullFace_Spawn29Spawn [C] goes on with the saved routine; goes on with SkullFace_Phase; spawns an object; moves; after SkullFace_Spawn29WaitWave (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Spawn:
 	move.l	#SkullFace_Phase,0xC(a6)	| 01656A
 	clr.b	0xB7(a6)	| 016572
@@ -5463,20 +5463,20 @@ SkullFace_Phase:
 	movea.l	(a0,d0.w),a0	| 0165DE
 	move.l	a0,(a6)	| 0165E2
 	jmp	(a0)	| 0165E4
-| SkullFace_PhaseTable [I] pointer table read by SkullFace_Phase (code read 2026-12-22)
+| SkullFace_PhaseTable [C] pointer table read by SkullFace_Phase (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0165DE)
 SkullFace_PhaseTable:
 	dc.l	SkullFace_Phase00Resume
 	dc.l	SkullFace_Phase01SetSpeed
 	dc.l	SkullFace_Phase02SetSpeed
 	dc.l	SkullFace_HitPick00Sound
-| SkullFace_Phase00Resume [I] goes on with the saved routine; entry of SkullFace_PhaseTable (code read 2026-12-22)
+| SkullFace_Phase00Resume [C] goes on with the saved routine; entry of SkullFace_PhaseTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Phase00Resume:
 	jsr	(SkullFace_Phase00Wait,pc)	| 0165F6
 	nop	| 0165FA
 	move.l	0xC(a6),(a6)	| 0165FC
 	bra.w	SkullFace_FrameNoCollide	| 016600
-| SkullFace_Phase01SetSpeed [I] sets its speed; sound $1AE3; entry of SkullFace_PhaseTable (code read 2026-12-22)
+| SkullFace_Phase01SetSpeed [C] sets its speed; sound $1AE3; entry of SkullFace_PhaseTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Phase01SetSpeed:
 	move.w	#0x1AE3,d0	| 016604
 	jsr	(Sound_Queue).w	| 016608
@@ -5497,7 +5497,7 @@ SkullFace_Phase01SetSpeed:
 	jsr	(SkullFace_TellPart,pc)	| 016642
 	nop	| 016646
 	move.l	#SkullFace_Phase01Setup,(a6)	| 016648
-| SkullFace_Phase01Setup [I] prepares the next state; after SkullFace_Phase01SetSpeed (code read 2026-12-22)
+| SkullFace_Phase01Setup [C] prepares the next state; after SkullFace_Phase01SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Phase01Setup:
 	jsr	(SkullFace_Phase00Wait,pc)	| 01664E
 	nop	| 016652
@@ -5506,7 +5506,7 @@ SkullFace_Phase01Setup:
 	cmpi.w	#0x0,0x24(a6)	| 01665C
 	blt.w	SkullFace_FrameNoCollide	| 016662
 	move.l	#SkullFace_Phase01Resume,(a6)	| 016666
-| SkullFace_Phase01Resume [I] goes on with the saved routine; after SkullFace_Phase01Setup (code read 2026-12-22)
+| SkullFace_Phase01Resume [C] goes on with the saved routine; after SkullFace_Phase01Setup (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Phase01Resume:
 	jsr	(SkullFace_Phase00Wait,pc)	| 01666C
 	nop	| 016670
@@ -5518,13 +5518,13 @@ SkullFace_Phase01Resume:
 	move.b	#0x0,0xB6(a6)	| 01668A
 	move.l	0xC(a6),(a6)	| 016690
 	bra.w	SkullFace_FrameNoCollide	| 016694
-| SkullFace_Phase01Table [I] pointer table read by SkullFace_Phase01SetSpeed (code read 2026-12-22)
+| SkullFace_Phase01Table [C] pointer table read by SkullFace_Phase01SetSpeed (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $016626)
 SkullFace_Phase01Table:
 	dc.l	SkullFace_Phase0100Move
 	dc.l	SkullFace_Phase0101Move
 	dc.l	SkullFace_Phase0102Aim
-| SkullFace_Phase0100Move [I] moves; entry of SkullFace_Phase01Table (code read 2026-12-22)
+| SkullFace_Phase0100Move [C] moves; entry of SkullFace_Phase01Table (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Phase0100Move:
 	movea.l	0x94(a6),a0	| 0166A4
 	move.w	#0x30,d0	| 0166A8
@@ -5535,7 +5535,7 @@ loc_0166BA:
 	move.w	(CAMERA_X-A5_BASE,a5),0x50(a6)	| 0166BA
 	add.w	d0,0x50(a6)	| 0166C0
 	rts	| 0166C4
-| SkullFace_Phase0101Move [I] moves; entry of SkullFace_Phase01Table (code read 2026-12-22)
+| SkullFace_Phase0101Move [C] moves; entry of SkullFace_Phase01Table (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Phase0101Move:
 	move.w	(CAMERA_X-A5_BASE,a5),0x50(a6)	| 0166C6
 	addi.w	#0xA0,0x50(a6)	| 0166CC
@@ -5553,7 +5553,7 @@ loc_0166EE:
 	move.w	0x50(a4),0x50(a6)	| 0166EE
 	add.w	d0,0x50(a6)	| 0166F4
 	rts	| 0166F8
-| SkullFace_Phase02SetSpeed [I] sets its speed; sound $1AE3; entry of SkullFace_PhaseTable (code read 2026-12-22)
+| SkullFace_Phase02SetSpeed [C] sets its speed; sound $1AE3; entry of SkullFace_PhaseTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Phase02SetSpeed:
 	move.w	#0x1AE3,d0	| 0166FA
 	jsr	(Sound_Queue).w	| 0166FE
@@ -5563,7 +5563,7 @@ SkullFace_Phase02SetSpeed:
 	jsr	(SkullFace_TellPart,pc)	| 016712
 	nop	| 016716
 	move.l	#SkullFace_Phase02Fall,(a6)	| 016718
-| SkullFace_Phase02Fall [I] moves up and down with gravity; after SkullFace_Phase02SetSpeed (code read 2026-12-22)
+| SkullFace_Phase02Fall [C] moves up and down with gravity; after SkullFace_Phase02SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Phase02Fall:
 	jsr	(SkullFace_Phase00Wait,pc)	| 01671E
 	nop	| 016722
@@ -5572,7 +5572,7 @@ SkullFace_Phase02Fall:
 	cmpi.w	#0xFF60,0x24(a6)	| 01672C
 	bgt.w	SkullFace_FrameNoCollide	| 016732
 	move.l	#SkullFace_Phase02Resume,(a6)	| 016736
-| SkullFace_Phase02Resume [I] goes on with the saved routine; after SkullFace_Phase02Fall (code read 2026-12-22)
+| SkullFace_Phase02Resume [C] goes on with the saved routine; after SkullFace_Phase02Fall (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Phase02Resume:
 	jsr	(SkullFace_Phase00Wait,pc)	| 01673C
 	nop	| 016740
@@ -5584,7 +5584,7 @@ SkullFace_Phase02Resume:
 	move.b	#0x0,0xB6(a6)	| 01675A
 	move.l	0xC(a6),(a6)	| 016760
 	bra.w	SkullFace_FrameNoCollide	| 016764
-| SkullFace_Phase00Wait [I] waits +$B0 frames; called by SkullFace_Phase00Resume (code read 2026-12-22)
+| SkullFace_Phase00Wait [C] waits +$B0 frames; called by SkullFace_Phase00Resume (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Phase00Wait:
 	jsr	(SkullFace_Phase00Aim,pc)	| 016768
 	nop	| 01676C
@@ -5608,7 +5608,7 @@ tbl_01679E:
 | row [C]: words (read in MAME by $016782)
 tbl_0167A2:
 	dc.w	0x0003,0x0002
-| SkullFace_Spawn29Move [I] goes on with the saved routine; starts another routine and gives it the one to run next; moves; after SkullFace_Spawn29Spawn (code read 2026-12-22)
+| SkullFace_Spawn29Move [C] goes on with the saved routine; starts another routine and gives it the one to run next; moves; after SkullFace_Spawn29Spawn (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Move:
 	move.l	#SkullFace_Spawn29Dispatch,0xC(a6)	| 0167A6
 	clr.b	0xB7(a6)	| 0167AE
@@ -5618,7 +5618,7 @@ SkullFace_Spawn29Move:
 	move.b	#0x1,0xB6(a6)	| 0167C2
 	move.l	0xC(a6),(a6)	| 0167C8
 	rts	| 0167CC
-| SkullFace_Spawn29Dispatch [I] next routine from a table by +$B6 (code read 2026-12-22)
+| SkullFace_Spawn29Dispatch [C] next routine from a table by +$B6 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Dispatch:
 	lea.l	(SkullFace_Spawn29DispatchTable,pc),a0	| 0167CE
 	nop	| 0167D2
@@ -5629,18 +5629,18 @@ SkullFace_Spawn29Dispatch:
 	movea.l	(a0,d0.w),a0	| 0167DE
 	move.l	a0,(a6)	| 0167E2
 	jmp	(a0)	| 0167E4
-| SkullFace_Spawn29DispatchTable [I] pointer table read by SkullFace_Spawn29Dispatch (code read 2026-12-22)
+| SkullFace_Spawn29DispatchTable [C] pointer table read by SkullFace_Spawn29Dispatch (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0167DE)
 SkullFace_Spawn29DispatchTable:
 	dc.l	SkullFace_Spawn29Dispatch00Resume
 	dc.l	SkullFace_Spawn29Dispatch01SetSpeed
 	dc.l	SkullFace_Spawn29Dispatch02SetSpeed
 	dc.l	SkullFace_HitPick00SetSpeed2
-| SkullFace_Spawn29Dispatch00Resume [I] goes on with the saved routine; entry of SkullFace_Spawn29DispatchTable (code read 2026-12-22)
+| SkullFace_Spawn29Dispatch00Resume [C] goes on with the saved routine; entry of SkullFace_Spawn29DispatchTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Dispatch00Resume:
 	move.l	0xC(a6),(a6)	| 0167F6
 	bra.w	SkullFace_FrameNoCollide	| 0167FA
-| SkullFace_Spawn29Dispatch01SetSpeed [I] sets its speed; entry of SkullFace_Spawn29DispatchTable (code read 2026-12-22)
+| SkullFace_Spawn29Dispatch01SetSpeed [C] sets its speed; entry of SkullFace_Spawn29DispatchTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Dispatch01SetSpeed:
 	movea.l	0x94(a6),a0	| 0167FE
 	move.b	0x44(a0),0x44(a6)	| 016802
@@ -5657,7 +5657,7 @@ SkullFace_Spawn29Dispatch01SetSpeed:
 	move.l	#0x10000,0x64(a6)	| 01682A
 	andi.b	#0xDF,0xB7(a6)	| 016832
 	move.l	#SkullFace_Spawn29Dispatch01Setup,(a6)	| 016838
-| SkullFace_Spawn29Dispatch01Setup [I] prepares the next state; after SkullFace_Spawn29Dispatch01SetSpeed (code read 2026-12-22)
+| SkullFace_Spawn29Dispatch01Setup [C] prepares the next state; after SkullFace_Spawn29Dispatch01SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Dispatch01Setup:
 	move.l	0x64(a6),d0	| 01683E
 	add.l	d0,0x24(a6)	| 016842
@@ -5677,17 +5677,17 @@ SkullFace_StepSub0A:
 	move.b	#0x0,0xB6(a6)	| 01687C
 	move.l	0xC(a6),(a6)	| 016882
 	bra.w	SkullFace_FrameNoCollide	| 016886
-| SkullFace_Spawn29Dispatch01Table [I] pointer table read by SkullFace_Spawn29Dispatch01SetSpeed (code read 2026-12-22)
+| SkullFace_Spawn29Dispatch01Table [C] pointer table read by SkullFace_Spawn29Dispatch01SetSpeed (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $016818)
 SkullFace_Spawn29Dispatch01Table:
 	dc.l	SkullFace_Spawn29Dispatch0100
 	dc.l	SkullFace_Spawn29Dispatch0101
 	dc.l	SkullFace_Spawn29Dispatch0102
-| SkullFace_Spawn29Dispatch0100 [I] entry of SkullFace_Spawn29Dispatch01Table (code read 2026-12-22)
+| SkullFace_Spawn29Dispatch0100 [C] entry of SkullFace_Spawn29Dispatch01Table (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Dispatch0100:
 	jsr	(SkullFace_Spawn29Move2,pc)	| 016896
 	rts	| 01689A
-| SkullFace_Spawn29Dispatch0101 [I] entry of SkullFace_Spawn29Dispatch01Table (code read 2026-12-22)
+| SkullFace_Spawn29Dispatch0101 [C] entry of SkullFace_Spawn29Dispatch01Table (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Dispatch0101:
 	jsr	(SkullFace_Spawn29Move2,pc)	| 01689C
 	rts	| 0168A0
@@ -5695,7 +5695,7 @@ SkullFace_Spawn29Dispatch0101:
 SkullFace_Spawn29Dispatch0102:
 	jsr	(SkullFace_Spawn29Move2,pc)	| 0168A2
 	rts	| 0168A6
-| SkullFace_Spawn29Move2 [I] moves; called by SkullFace_Spawn29Dispatch0100 (code read 2026-12-22)
+| SkullFace_Spawn29Move2 [C] moves; called by SkullFace_Spawn29Dispatch0100 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Move2:
 	movea.l	0x94(a6),a0	| 0168A8
 	movea.l	0x94(a0),a0	| 0168AC
@@ -5711,14 +5711,14 @@ loc_0168DA:
 	move.w	(CAMERA_X-A5_BASE,a5),0x50(a6)	| 0168DA
 	add.w	d0,0x50(a6)	| 0168E0
 	rts	| 0168E4
-| SkullFace_Spawn29Dispatch02SetSpeed [I] sets its speed; sub-action $9; entry of SkullFace_Spawn29DispatchTable (code read 2026-12-22)
+| SkullFace_Spawn29Dispatch02SetSpeed [C] sets its speed; sub-action $9; entry of SkullFace_Spawn29DispatchTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Dispatch02SetSpeed:
 	move.w	#0x9,0x74(a6)	| 0168E6
 	move.b	#0x1,0x1E(a6)	| 0168EC
 	move.l	#0x10000,0x64(a6)	| 0168F2
 	andi.b	#0xDF,0xB7(a6)	| 0168FA
 	move.l	#SkullFace_Spawn29Dispatch02Fall,(a6)	| 016900
-| SkullFace_Spawn29Dispatch02Fall [I] moves up and down with gravity; goes on with the saved routine; after SkullFace_Spawn29Dispatch02SetSpeed (code read 2026-12-22)
+| SkullFace_Spawn29Dispatch02Fall [C] moves up and down with gravity; goes on with the saved routine; after SkullFace_Spawn29Dispatch02SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Dispatch02Fall:
 	move.l	0x64(a6),d0	| 016906
 	sub.l	d0,0x24(a6)	| 01690A
@@ -5735,13 +5735,13 @@ SkullFace_Move4Breath:
 	move.l	#SkullFace_Move4BreathAct6,0xA4(a6)	| 016934
 	move.l	#SkullFace_Move4BreathAim,(a6)	| 01693C
 	bra.w	SkullFace_Move4BreathAim	| 016942
-| SkullFace_Move4BreathAct6 [I] sub-action $6; after SkullFace_Move4Breath (code read 2026-12-22)
+| SkullFace_Move4BreathAct6 [C] sub-action $6; after SkullFace_Move4Breath (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move4BreathAct6:
 	clr.b	0x71(a6)	| 016946
 	move.w	#0x6,0x74(a6)	| 01694A
 	andi.b	#0x7F,0x79(a6)	| 016950
 	move.l	#SkullFace_Move4BreathAct6Anim,(a6)	| 016956
-| SkullFace_Move4BreathAct6Anim [I] goes on with the saved routine; spawns an object; until its animation ends; after SkullFace_Move4BreathAct6 (code read 2026-12-22)
+| SkullFace_Move4BreathAct6Anim [C] goes on with the saved routine; spawns an object; until its animation ends; after SkullFace_Move4BreathAct6 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move4BreathAct6Anim:
 	tst.b	0x79(a6)	| 01695C
 	bpl.w	SkullFace_FrameEnd	| 016960
@@ -5759,7 +5759,7 @@ SkullFace_Move4BreathAct6Anim:
 	move.b	#0x0,0xF9(a6)	| 016996
 	move.l	0xC(a6),(a6)	| 01699C
 	bra.w	SkullFace_FrameEnd	| 0169A0
-| SkullFace_Move4BreathAct6Move [I] sets its speed; sound $1AD2; moves; sets or uses its hit routine; after SkullFace_Move4BreathAct6Anim (code read 2026-12-22)
+| SkullFace_Move4BreathAct6Move [C] sets its speed; sound $1AD2; moves; sets or uses its hit routine; after SkullFace_Move4BreathAct6Anim (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move4BreathAct6Move:
 	move.w	#0x1AD2,d0	| 0169A4
 	jsr	(Sound_Queue).w	| 0169A8
@@ -5787,7 +5787,7 @@ loc_016A1C:
 	move.l	#0xC0000,0x64(a6)	| 016A1C
 	move.l	#0x8000,0x6A(a6)	| 016A24
 	move.l	#SkullFace_Move4BreathAct6Fall,(a6)	| 016A2C
-| SkullFace_Move4BreathAct6Fall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; sound $1AD3; moves with its speed; sub-action $C; after SkullFace_Move4BreathAct6Move (code read 2026-12-22)
+| SkullFace_Move4BreathAct6Fall [C] moves up and down with gravity; sets its speed; tests where it is on the screen; sound $1AD3; moves with its speed; sub-action $C; after SkullFace_Move4BreathAct6Move (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move4BreathAct6Fall:
 	move.l	0x5C(a6),d0	| 016A32
 	add.l	d0,0x50(a6)	| 016A36
@@ -5805,7 +5805,7 @@ SkullFace_Move4BreathAct6Fall:
 	move.w	#0x1AD3,d0	| 016A68
 	jsr	(Sound_Queue).w	| 016A6C
 	move.l	#SkullFace_Move4BreathAct6Anim2,(a6)	| 016A70
-| SkullFace_Move4BreathAct6Anim2 [I] ends the object; until its animation ends; after SkullFace_Move4BreathAct6Fall (code read 2026-12-22)
+| SkullFace_Move4BreathAct6Anim2 [C] ends the object; until its animation ends; after SkullFace_Move4BreathAct6Fall (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move4BreathAct6Anim2:
 	tst.b	0x79(a6)	| 016A76
 	bpl.w	SkullFace_FrameEnd	| 016A7A
@@ -5817,13 +5817,13 @@ SkullFace_Move1:
 	move.l	#SkullFace_Move1Act5,0xA4(a6)	| 016A8A
 	move.l	#SkullFace_Move4BreathAim,(a6)	| 016A92
 	bra.w	SkullFace_Move4BreathAim	| 016A98
-| SkullFace_Move1Act5 [I] sub-action $5; after SkullFace_Move1 (code read 2026-12-22)
+| SkullFace_Move1Act5 [C] sub-action $5; after SkullFace_Move1 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move1Act5:
 	clr.b	0x71(a6)	| 016A9C
 	move.w	#0x5,0x74(a6)	| 016AA0
 	andi.b	#0x7F,0x79(a6)	| 016AA6
 	move.l	#SkullFace_Move1Act5Anim,(a6)	| 016AAC
-| SkullFace_Move1Act5Anim [I] goes on with the saved routine; goes on with SkullFace_FrameEnd; until its animation ends; after SkullFace_Move1Act5 (code read 2026-12-22)
+| SkullFace_Move1Act5Anim [C] goes on with the saved routine; goes on with SkullFace_FrameEnd; until its animation ends; after SkullFace_Move1Act5 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move1Act5Anim:
 	tst.b	0x79(a6)	| 016AB2
 	bpl.w	SkullFace_FrameEnd	| 016AB6
@@ -5836,11 +5836,11 @@ SkullFace_Move5Breath:
 	move.l	#SkullFace_Move5BreathSetup,0xA4(a6)	| 016ACE
 	move.l	#SkullFace_Move4BreathAim,(a6)	| 016AD6
 	bra.w	SkullFace_Move4BreathAim	| 016ADC
-| SkullFace_Move5BreathSetup [I] prepares the next state; after SkullFace_Move5Breath (code read 2026-12-22)
+| SkullFace_Move5BreathSetup [C] prepares the next state; after SkullFace_Move5Breath (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move5BreathSetup:
 	move.w	#0x3C,0xB0(a6)	| 016AE0
 	move.l	#SkullFace_Move5BreathWait,(a6)	| 016AE6
-| SkullFace_Move5BreathWait [I] goes on with the saved routine; goes on with SkullFace_FrameEnd; waits +$B0 frames; after SkullFace_Move5BreathSetup (code read 2026-12-22)
+| SkullFace_Move5BreathWait [C] goes on with the saved routine; goes on with SkullFace_FrameEnd; waits +$B0 frames; after SkullFace_Move5BreathSetup (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move5BreathWait:
 	subq.w	#0x1,0xB0(a6)	| 016AEC
 	bpl.w	SkullFace_FrameEnd	| 016AF0
@@ -5855,7 +5855,7 @@ SkullFace_Move2:
 	move.l	#SkullFace_Move2Aim,0xA4(a6)	| 016B10
 	move.l	#SkullFace_Move2SetSpeed,(a6)	| 016B18
 	bra.w	SkullFace_Move2SetSpeed	| 016B1E
-| SkullFace_Move2Aim [I] sets its speed; starts another routine and gives it the one to run next; aims at a player; moves; after SkullFace_Move2 (code read 2026-12-22)
+| SkullFace_Move2Aim [C] sets its speed; starts another routine and gives it the one to run next; aims at a player; moves; after SkullFace_Move2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move2Aim:
 	btst.b	#0x5,0xB7(a6)	| 016B22
 	beq.w	SkullFace_FrameNoCollide	| 016B28
@@ -5882,14 +5882,14 @@ loc_016B6E:
 	move.l	#SkullFace_Move2Resume,0xA4(a6)	| 016B84
 	move.l	#SkullFace_Spawn29Move3,(a6)	| 016B8C
 	bra.w	SkullFace_Spawn29Move3	| 016B92
-| SkullFace_Move2Resume [I] goes on with the saved routine; goes on with SkullFace_FrameEnd; after SkullFace_Move2Aim (code read 2026-12-22)
+| SkullFace_Move2Resume [C] goes on with the saved routine; goes on with SkullFace_FrameEnd; after SkullFace_Move2Aim (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move2Resume:
 	btst.b	#0x5,0xB7(a6)	| 016B96
 	beq.w	SkullFace_FrameEnd	| 016B9C
 	move.b	#0x0,0xF9(a6)	| 016BA0
 	move.l	0xC(a6),(a6)	| 016BA6
 	bra.w	SkullFace_FrameEnd	| 016BAA
-| SkullFace_Move2SetSpeed [I] sets its speed; after SkullFace_Move2 (code read 2026-12-22)
+| SkullFace_Move2SetSpeed [C] sets its speed; after SkullFace_Move2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move2SetSpeed:
 	move.l	#0xFFFF0000,0x5C(a6)	| 016BAE
 	btst.b	#0x0,0x22(a6)	| 016BB6
@@ -5900,7 +5900,7 @@ loc_016BC4:
 	jsr	(SkullFace_TellPart,pc)	| 016BC6
 	nop	| 016BCA
 	move.l	#SkullFace_Move2Move,(a6)	| 016BCC
-| SkullFace_Move2Move [I] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after SkullFace_Move2SetSpeed (code read 2026-12-22)
+| SkullFace_Move2Move [C] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after SkullFace_Move2SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move2Move:
 	move.l	0x5C(a6),d0	| 016BD2
 	add.l	d0,0x50(a6)	| 016BD6
@@ -5913,7 +5913,7 @@ SkullFace_Move2Move:
 	beq.w	SkullFace_FrameEnd	| 016BF0
 	move.l	0xA4(a6),(a6)	| 016BF4
 	bra.w	SkullFace_FrameEnd	| 016BF8
-| SkullFace_Spawn29Move3 [I] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after SkullFace_Spawn29WaitWave (code read 2026-12-22)
+| SkullFace_Spawn29Move3 [C] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after SkullFace_Spawn29WaitWave (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Move3:
 	move.l	0x5C(a6),d0	| 016BFC
 	add.l	d0,0x50(a6)	| 016C00
@@ -6035,7 +6035,7 @@ SkullFace_Move3Step_3:
 	move.b	#0x0,0xF9(a6)	| 016DC0
 	move.l	0xC(a6),(a6)	| 016DC6
 	bra.w	SkullFace_FrameEnd	| 016DCA
-| SkullFace_Spawn29WaitWave2 [I] sets its speed; waits for its wave; reads or changes the hits left (+$86); sets or uses its hit routine; sub-action $D; after SkullFace_Spawn29WaitWave (code read 2026-12-22)
+| SkullFace_Spawn29WaitWave2 [C] sets its speed; waits for its wave; reads or changes the hits left (+$86); sets or uses its hit routine; sub-action $D; after SkullFace_Spawn29WaitWave (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29WaitWave2:
 	jsr	(Obj_IsCurrentWave).w	| 016DCE
 	beq.w	loc_016DD8	| 016DD2
@@ -6058,7 +6058,7 @@ loc_016E16:
 	move.l	#0x40000,0x80(a6)	| 016E1C
 	move.w	#0x40,0x84(a6)	| 016E24
 	move.l	#SkullFace_Spawn29Launch,(a6)	| 016E2A
-| SkullFace_Spawn29Launch [I] sets its speed; tests where it is on the screen; sets its speed toward the target; moves with its speed; after SkullFace_Spawn29WaitWave2 (code read 2026-12-22)
+| SkullFace_Spawn29Launch [C] sets its speed; tests where it is on the screen; sets its speed toward the target; moves with its speed; after SkullFace_Spawn29WaitWave2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Launch:
 	movea.l	0x94(a6),a0	| 016E30
 	btst.b	#0x7,0xB7(a0)	| 016E34
@@ -6080,7 +6080,7 @@ SkullFace_Spawn29Launch:
 loc_016E76:
 	move.l	#SkullFace_Spawn29Sound,(a6)	| 016E76
 	jmp	(SkullFace_Spawn29Sound,pc)	| 016E7C
-| SkullFace_Spawn29Move4 [I] sets its speed; moves; called by SkullFace_Spawn29WaitWave2 (code read 2026-12-22)
+| SkullFace_Spawn29Move4 [C] sets its speed; moves; called by SkullFace_Spawn29WaitWave2 (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Spawn29Move4:
 	move.w	(CAMERA_X-A5_BASE,a5),0x50(a6)	| 016E80
 	addi.w	#0x170,0x50(a6)	| 016E86
@@ -6131,14 +6131,14 @@ SkullFace_AIPick:
 	add.w	d0,d0	| 016F3C
 	movea.l	(a0,d0.w),a0	| 016F3E
 	jmp	(a0)	| 016F42
-| SkullFace_AIPickTable [I] pointer table read by SkullFace_AIPick (code read 2026-12-22)
+| SkullFace_AIPickTable [C] pointer table read by SkullFace_AIPick (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $016F3E)
 SkullFace_AIPickTable:
 	dc.l	SkullFace_AIPick00Random
 	dc.l	SkullFace_AIPick01Random
 	dc.l	SkullFace_AIPick02Random
 	dc.l	SkullFace_AIPick03Random
-| SkullFace_AIPick00Random [I] random choice; reads or changes the hits left (+$86); entry of SkullFace_AIPickTable (code read 2026-12-22)
+| SkullFace_AIPick00Random [C] random choice; reads or changes the hits left (+$86); entry of SkullFace_AIPickTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_AIPick00Random:
 	cmpi.w	#0x1,0x86(a6)	| 016F54
 	bls.w	SkullFace_AIPick00Chain	| 016F5A
@@ -6176,19 +6176,19 @@ loc_016FBA:
 loc_016FCA:
 	move.b	(a1,d0.w),0xF9(a6)	| 016FCA
 	bra.w	SkullFace_ChooseMove	| 016FD0
-| SkullFace_AIPick00Values [I] values read by SkullFace_AIPick00Random (code read 2026-12-22)
+| SkullFace_AIPick00Values [C] values read by SkullFace_AIPick00Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $016F68)
 SkullFace_AIPick00Values:
 	dc.b	0xFF,0xFE,0xFE,0xFF,0xFF,0xFF,0xFD,0xFE,0xFE,0xFF
-| SkullFace_AIPick00Values2 [I] values read by SkullFace_AIPick00Random (code read 2026-12-22)
+| SkullFace_AIPick00Values2 [C] values read by SkullFace_AIPick00Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $016FCA)
 SkullFace_AIPick00Values2:
 	dc.b	0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x02
-| SkullFace_AIPick00Values3 [I] values read by SkullFace_AIPick00Random (code read 2026-12-22)
+| SkullFace_AIPick00Values3 [C] values read by SkullFace_AIPick00Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $016FCA)
 SkullFace_AIPick00Values3:
 	dc.b	0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x02
-| SkullFace_AIPick00Values4 [I] values read by SkullFace_AIPick00Random (code read 2026-12-22)
+| SkullFace_AIPick00Values4 [C] values read by SkullFace_AIPick00Random (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_AIPick00Values4:
 	dc.b	0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x02
 | SkullFace_AIPick00Chain [I] goes on with SkullFace_ChooseMove; branched to from SkullFace_AIPick00Random (code read 2026-12-22)
@@ -6199,10 +6199,10 @@ SkullFace_AIPick00Chain:
 	move.b	0xB6(a6),d0	| 016FFE
 	move.b	(a0,d0.w),0xF9(a6)	| 017002
 	bra.w	SkullFace_ChooseMove	| 017008
-| SkullFace_AIPick00Values5 [I] values read by SkullFace_AIPick00Chain (code read 2026-12-22)
+| SkullFace_AIPick00Values5 [C] values read by SkullFace_AIPick00Chain (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_AIPick00Values5:
 	dc.b	0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0xFF
-| SkullFace_AIPick00Random2 [I] random choice; branched to from SkullFace_AIPick00Random (code read 2026-12-22)
+| SkullFace_AIPick00Random2 [C] random choice; branched to from SkullFace_AIPick00Random (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_AIPick00Random2:
 	lea.l	(SkullFace_AIPick00Values6,pc),a0	| 017016
 	nop	| 01701A
@@ -6236,21 +6236,21 @@ loc_017068:
 loc_017078:
 	move.b	(a1,d0.w),0xF9(a6)	| 017078
 	bra.w	SkullFace_ChooseMove	| 01707E
-| SkullFace_AIPick00Values6 [I] values read by SkullFace_AIPick00Random2 (code read 2026-12-22)
+| SkullFace_AIPick00Values6 [C] values read by SkullFace_AIPick00Random2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $017016)
 SkullFace_AIPick00Values6:
 	dc.b	0xFF,0xFE,0xFE,0xFF,0xFF,0xFF,0xFD,0xFE,0xFE,0xFF
-| SkullFace_AIPick00Values7 [I] values read by SkullFace_AIPick00Random2 (code read 2026-12-22)
+| SkullFace_AIPick00Values7 [C] values read by SkullFace_AIPick00Random2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $017078)
 SkullFace_AIPick00Values7:
 	dc.b	0x01,0x01,0x01,0x06
-| SkullFace_AIPick00Values8 [I] values read by SkullFace_AIPick00Random2 (code read 2026-12-22)
+| SkullFace_AIPick00Values8 [C] values read by SkullFace_AIPick00Random2 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_AIPick00Values8:
 	dc.b	0x01,0x02
-| SkullFace_AIPick00Values9 [I] values read by SkullFace_AIPick00Random2 (code read 2026-12-22)
+| SkullFace_AIPick00Values9 [C] values read by SkullFace_AIPick00Random2 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_AIPick00Values9:
 	dc.b	0x01,0x02
-| SkullFace_AIPick01Random [I] random choice; reads or changes the hits left (+$86); entry of SkullFace_AIPickTable (code read 2026-12-22)
+| SkullFace_AIPick01Random [C] random choice; reads or changes the hits left (+$86); entry of SkullFace_AIPickTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_AIPick01Random:
 	cmpi.w	#0x1,0x86(a6)	| 017094
 	bls.w	SkullFace_AIPick01Chain	| 01709A
@@ -6288,15 +6288,15 @@ loc_0170FA:
 loc_01710A:
 	move.b	(a1,d0.w),0xF9(a6)	| 01710A
 	bra.w	SkullFace_ChooseMove	| 017110
-| SkullFace_AIPick01Values [I] values read by SkullFace_AIPick01Random (code read 2026-12-22)
+| SkullFace_AIPick01Values [C] values read by SkullFace_AIPick01Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0170A8)
 SkullFace_AIPick01Values:
 	dc.b	0xFF,0xFE,0xFE,0xFE,0xFD,0xFF,0xFF,0xFE,0xFE,0xFF
-| SkullFace_AIPick01Values2 [I] values read by SkullFace_AIPick01Random (code read 2026-12-22)
+| SkullFace_AIPick01Values2 [C] values read by SkullFace_AIPick01Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $01710A)
 SkullFace_AIPick01Values2:
 	dc.b	0x01,0x01,0x01,0x02
-| SkullFace_AIPick01Values3 [I] values read by SkullFace_AIPick01Random (code read 2026-12-22)
+| SkullFace_AIPick01Values3 [C] values read by SkullFace_AIPick01Random (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_AIPick01Values3:
 	dc.b	0x03,0x02
 | SkullFace_AIPick01Values4 [I] values read by SkullFace_AIPick01Random (code read 2026-12-22)
@@ -6348,11 +6348,11 @@ loc_017198:
 loc_0171A8:
 	move.b	(a1,d0.w),0xF9(a6)	| 0171A8
 	bra.w	SkullFace_ChooseMove	| 0171AE
-| SkullFace_AIPick01Values6 [I] values read by SkullFace_AIPick01Random2 (code read 2026-12-22)
+| SkullFace_AIPick01Values6 [C] values read by SkullFace_AIPick01Random2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $017146)
 SkullFace_AIPick01Values6:
 	dc.b	0xFF,0xFE,0xFE,0xFE,0xFD,0xFF,0xFF,0xFE,0xFE,0xFF
-| SkullFace_AIPick01Values7 [I] values read by SkullFace_AIPick01Random2 (code read 2026-12-22)
+| SkullFace_AIPick01Values7 [C] values read by SkullFace_AIPick01Random2 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_AIPick01Values7:
 	dc.b	0x05,0x05,0x05,0x07
 | SkullFace_AIPick01Values8 [I] values read by SkullFace_AIPick01Random2 (code read 2026-12-22)
@@ -6361,7 +6361,7 @@ SkullFace_AIPick01Values8:
 | SkullFace_AIPick01Values9 [I] values read by SkullFace_AIPick01Random2 (code read 2026-12-22)
 SkullFace_AIPick01Values9:
 	dc.b	0x04,0x06
-| SkullFace_AIPick02Random [I] random choice; reads or changes the hits left (+$86); entry of SkullFace_AIPickTable (code read 2026-12-22)
+| SkullFace_AIPick02Random [C] random choice; reads or changes the hits left (+$86); entry of SkullFace_AIPickTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_AIPick02Random:
 	cmpi.w	#0x1,0x86(a6)	| 0171C6
 	bls.w	SkullFace_AIPick02Random2	| 0171CC
@@ -6399,18 +6399,18 @@ loc_01722C:
 loc_01723C:
 	move.b	(a1,d0.w),0xF9(a6)	| 01723C
 	bra.w	SkullFace_ChooseMove	| 017242
-| SkullFace_AIPick02Values [I] values read by SkullFace_AIPick02Random (code read 2026-12-22)
+| SkullFace_AIPick02Values [C] values read by SkullFace_AIPick02Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0171DA)
 SkullFace_AIPick02Values:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
-| SkullFace_AIPick02Values2 [I] values read by SkullFace_AIPick02Random (code read 2026-12-22)
+| SkullFace_AIPick02Values2 [C] values read by SkullFace_AIPick02Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $01723C)
 SkullFace_AIPick02Values2:
 	dc.b	0x05,0x05,0x05,0x02
-| SkullFace_AIPick02Values3 [I] values read by SkullFace_AIPick02Random (code read 2026-12-22)
+| SkullFace_AIPick02Values3 [C] values read by SkullFace_AIPick02Random (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_AIPick02Values3:
 	dc.b	0x01,0x02,0x03,0x03
-| SkullFace_AIPick02Values4 [I] values read by SkullFace_AIPick02Random (code read 2026-12-22)
+| SkullFace_AIPick02Values4 [C] values read by SkullFace_AIPick02Random (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_AIPick02Values4:
 	dc.b	0x04,0x02
 | SkullFace_AIPick02Random2 [I] random choice; branched to from SkullFace_AIPick02Random (code read 2026-12-22)
@@ -6447,11 +6447,11 @@ loc_0172AC:
 loc_0172BC:
 	move.b	(a1,d0.w),0xF9(a6)	| 0172BC
 	bra.w	SkullFace_ChooseMove	| 0172C2
-| SkullFace_AIPick02Values5 [I] values read by SkullFace_AIPick02Random2 (code read 2026-12-22)
+| SkullFace_AIPick02Values5 [C] values read by SkullFace_AIPick02Random2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $01725A)
 SkullFace_AIPick02Values5:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
-| SkullFace_AIPick02Values6 [I] values read by SkullFace_AIPick02Random2 (code read 2026-12-22)
+| SkullFace_AIPick02Values6 [C] values read by SkullFace_AIPick02Random2 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_AIPick02Values6:
 	dc.b	0x06,0x04
 | SkullFace_AIPick02Values7 [I] values read by SkullFace_AIPick02Random2 (code read 2026-12-22)
@@ -6507,7 +6507,7 @@ SkullFace_AIPick02Values11:
 | SkullFace_AIPick02Values12 [I] values read by SkullFace_AIPick02Random3 (code read 2026-12-22)
 SkullFace_AIPick02Values12:
 	dc.b	0x04,0x07
-| SkullFace_AIPick03Random [I] random choice; reads or changes the hits left (+$86); entry of SkullFace_AIPickTable (code read 2026-12-22)
+| SkullFace_AIPick03Random [C] random choice; reads or changes the hits left (+$86); entry of SkullFace_AIPickTable (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_AIPick03Random:
 	cmpi.w	#0x1,0x86(a6)	| 017356
 	bls.w	SkullFace_AIPick03Chain	| 01735C
@@ -6545,18 +6545,18 @@ loc_0173BC:
 loc_0173CC:
 	move.b	(a1,d0.w),0xF9(a6)	| 0173CC
 	bra.w	SkullFace_ChooseMove	| 0173D2
-| SkullFace_AIPick03Values [I] values read by SkullFace_AIPick03Random (code read 2026-12-22)
+| SkullFace_AIPick03Values [C] values read by SkullFace_AIPick03Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $01736A)
 SkullFace_AIPick03Values:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
-| SkullFace_AIPick03Values2 [I] values read by SkullFace_AIPick03Random (code read 2026-12-22)
+| SkullFace_AIPick03Values2 [C] values read by SkullFace_AIPick03Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $0173CC)
 SkullFace_AIPick03Values2:
 	dc.b	0x04,0x04,0x04,0x02
-| SkullFace_AIPick03Values3 [I] values read by SkullFace_AIPick03Random (code read 2026-12-22)
+| SkullFace_AIPick03Values3 [C] values read by SkullFace_AIPick03Random (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_AIPick03Values3:
 	dc.b	0x03,0x04,0x02,0x02
-| SkullFace_AIPick03Values4 [I] values read by SkullFace_AIPick03Random (code read 2026-12-22)
+| SkullFace_AIPick03Values4 [C] values read by SkullFace_AIPick03Random (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_AIPick03Values4:
 	dc.b	0x04,0x02
 | SkullFace_AIPick03Chain [I] goes on with SkullFace_ChooseMove; branched to from SkullFace_AIPick03Random (code read 2026-12-22)
@@ -6567,7 +6567,7 @@ SkullFace_AIPick03Chain:
 	move.b	0xB6(a6),d0	| 0173F2
 	move.b	(a0,d0.w),0xF9(a6)	| 0173F6
 	bra.w	SkullFace_ChooseMove	| 0173FC
-| SkullFace_AIPick03Values5 [I] values read by SkullFace_AIPick03Chain (code read 2026-12-22)
+| SkullFace_AIPick03Values5 [C] values read by SkullFace_AIPick03Chain (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0173EA)
 SkullFace_AIPick03Values5:
 	dc.b	0x04,0x04,0x04,0x04,0x04,0x04,0x04,0x04,0x04,0xFF
@@ -6605,22 +6605,22 @@ loc_01745C:
 loc_01746C:
 	move.b	(a1,d0.w),0xF9(a6)	| 01746C
 	bra.w	SkullFace_ChooseMove	| 017472
-| SkullFace_AIPick03Values6 [I] values read by SkullFace_AIPick03Random2 (code read 2026-12-22)
+| SkullFace_AIPick03Values6 [C] values read by SkullFace_AIPick03Random2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $01740A)
 SkullFace_AIPick03Values6:
 	dc.b	0xFF,0xFE,0xFD,0xFE,0xFD,0xFF,0xFF,0xFD,0xFD,0xFF
-| SkullFace_AIPick03Values7 [I] values read by SkullFace_AIPick03Random2 (code read 2026-12-22)
+| SkullFace_AIPick03Values7 [C] values read by SkullFace_AIPick03Random2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $01746C)
 SkullFace_AIPick03Values7:
 	dc.b	0x05,0x05,0x04,0x06
-| SkullFace_AIPick03Values8 [I] values read by SkullFace_AIPick03Random2 (code read 2026-12-22)
+| SkullFace_AIPick03Values8 [C] values read by SkullFace_AIPick03Random2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $01746C)
 SkullFace_AIPick03Values8:
 	dc.b	0x04,0x04,0x03,0x06
-| SkullFace_AIPick03Values9 [I] values read by SkullFace_AIPick03Random2 (code read 2026-12-22)
+| SkullFace_AIPick03Values9 [C] values read by SkullFace_AIPick03Random2 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_AIPick03Values9:
 	dc.b	0x04,0x06
-| SkullFace_AIPickDistance [I] distance class of the target: under $60, $88, $A8 or more (code read 2026-12-22)
+| SkullFace_AIPickDistance [C] distance class of the target: under $60, $88, $A8 or more (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_AIPickDistance:
 	movea.l	0x90(a6),a4	| 01748A
 	move.w	0x50(a6),d0	| 01748E
@@ -6639,7 +6639,7 @@ SkullFace_AIPickDistance:
 loc_0174BC:
 	move.l	d1,d0	| 0174BC
 	rts	| 0174BE
-| SkullFace_Phase00Aim [I] aims at a player; called by SkullFace_Phase00Wait (code read 2026-12-22)
+| SkullFace_Phase00Aim [C] aims at a player; called by SkullFace_Phase00Wait (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Phase00Aim:
 	jsr	(Obj_AimAtP1).w	| 0174C0
 	move.l	a4,0x90(a6)	| 0174C4
@@ -6659,12 +6659,12 @@ SkullFace_UnusedCopyFlag:
 	movea.l	0x94(a6),a0	| 0174EA
 	move.b	0xB6(a0),0xB6(a6)	| 0174EE
 	rts	| 0174F4
-| SkullFace_TellPart [I] writes d0 in +$B6 of its linked object (+$98) (code read 2026-12-22)
+| SkullFace_TellPart [C] writes d0 in +$B6 of its linked object (+$98) (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_TellPart:
 	movea.l	0x98(a6),a0	| 0174F6
 	move.b	d0,0xB6(a0)	| 0174FA
 	rts	| 0174FE
-| SkullFace_Move4BreathAim [I] goes on with the saved routine; sets its speed; aims at a player; moves; after SkullFace_Move4Breath (code read 2026-12-22)
+| SkullFace_Move4BreathAim [C] goes on with the saved routine; sets its speed; aims at a player; moves; after SkullFace_Move4Breath (code read 2026-12-22) [ran in MAME, step 6]
 SkullFace_Move4BreathAim:
 	jsr	(Obj_AimAtP1).w	| 017500
 	move.l	a4,0x90(a6)	| 017504
@@ -6700,12 +6700,12 @@ SkullFace_UnusedColumnTestColumnTest:
 	ori.b	#0x1,0xB7(a6)	| 01756C
 loc_017572:
 	rts	| 017572
-| SkullFace_PartBlinkTable [I] pointer table read by SkullFace_PartBlinkPalette (code read 2026-12-22)
+| SkullFace_PartBlinkTable [C] pointer table read by SkullFace_PartBlinkPalette (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0025D6)
 SkullFace_PartBlinkTable:
 	dc.l	SkullFace_PartBlinkValues
 	dc.l	SkullFace_PartBlinkValues2
-| SkullFace_PartBlinkValues [I] values read by SkullFace_PartBlinkTable (code read 2026-12-22)
+| SkullFace_PartBlinkValues [C] values read by SkullFace_PartBlinkTable (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_PartBlinkValues:
 	dc.l	0x00BA3E10,0x6E311F51
 	dc.l	0x4F725F92,0x4FB35FD3,0x3E106E31,0x1F514F72
@@ -6713,14 +6713,14 @@ SkullFace_PartBlinkValues:
 	dc.l	0x129F14BF,0x57EF3CEF,0x7FFF2D98,0x3DBA5DDC
 	dc.l	0x7EED7FFF,0x00005494
 	dc.b	0xFF,0xFF
-| SkullFace_PartBlinkValues2 [I] values read by SkullFace_PartBlinkTable (code read 2026-12-22)
+| SkullFace_PartBlinkValues2 [C] values read by SkullFace_PartBlinkTable (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_PartBlinkValues2:
 	dc.b	0x00,0xBA,0x70,0x00,0x01,0x11,0x71,0x11,0x02,0x22,0x72,0x22,0x03,0x33,0x73,0x33
 	dc.b	0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x7F,0xFF,0x01,0x11
 	dc.b	0x00,0xBB,0x45,0x00,0x47,0x00,0x48,0x20,0x0B,0x30,0x0E,0x50,0x4F,0x90,0x4F,0xD0
 	dc.b	0x7F,0xFC,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x45,0x00
 	dc.b	0xFF,0xFF
-| SkullFace_Spawn29Table2 [I] pointer table read by SkullFace_Spawn29WaitWave (code read 2026-12-22)
+| SkullFace_Spawn29Table2 [C] pointer table read by SkullFace_Spawn29WaitWave (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_Spawn29Table2:
 	dc.l	SkullFace_Spawn29Values
 	dc.l	SkullFace_Spawn29Values2
@@ -6729,25 +6729,25 @@ SkullFace_Spawn29Table2:
 	dc.l	SkullFace_Spawn29Values5
 	dc.l	SkullFace_Spawn29Values6
 	dc.l	SkullFace_Spawn29Values7
-| SkullFace_Spawn29Values [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+| SkullFace_Spawn29Values [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_Spawn29Values:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0xFF,0xFF
-| SkullFace_Spawn29Values2 [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+| SkullFace_Spawn29Values2 [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_Spawn29Values2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x09,0x00,0x00,0x00,0x00,0xFF,0xFF
-| SkullFace_Spawn29Values3 [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+| SkullFace_Spawn29Values3 [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_Spawn29Values3:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0B,0x00,0x00,0x00,0x00,0xFF,0xFF
-| SkullFace_Spawn29Values4 [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+| SkullFace_Spawn29Values4 [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_Spawn29Values4:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0D,0x00,0x00,0x00,0x00,0xFF,0xFF
-| SkullFace_Spawn29Values5 [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+| SkullFace_Spawn29Values5 [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_Spawn29Values5:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x1C,0x00,0x00,0x00,0x00,0xFF,0xFF
-| SkullFace_Spawn29Values6 [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+| SkullFace_Spawn29Values6 [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_Spawn29Values6:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x19,0x00,0x00,0x00,0x00,0xFF,0xFF
-| SkullFace_Spawn29Values7 [I] values read by SkullFace_Spawn29Table2 (code read 2026-12-22)
+| SkullFace_Spawn29Values7 [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
 SkullFace_Spawn29Values7:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0E,0x00,0x00,0x00,0x00,0xFF,0xFF
 | PuppetWarrior_Spawn31 [C] EnemySpawnTable entry 31, code $12: the same armoured samurai holding a blond woman (viewer sheet 12 and MAME snapshots 2026-12-22; was described as a blond warrior); +$B6 = $FF, enters by PuppetWarrior_Aim (forced spawn in area 1, MAME snapshots, 2026-12-21)
@@ -6762,7 +6762,7 @@ PuppetWarrior_Spawn30:
 	clr.b	0xB6(a6)	| 017686
 	bsr.w	PuppetWarrior_SetDefaults	| 01768A
 	bra.w	PuppetWarrior_WaitWave	| 01768E
-| PuppetWarrior_SetDefaults [I] entries 30 and 31: hit routine PuppetWarrior_OnHit, depth $10, holds a scroll lock, drawn by Obj_Draw
+| PuppetWarrior_SetDefaults [C] entries 30 and 31: hit routine PuppetWarrior_OnHit, depth $10, holds a scroll lock, drawn by Obj_Draw [ran in MAME, step 6]
 PuppetWarrior_SetDefaults:
 	move.l	#PuppetWarrior_OnHit,0xEA(a6)	| 017692
 	move.b	#0xC,0xE5(a6)	| 01769A
@@ -6779,7 +6779,7 @@ PuppetWarrior_SetDefaults:
 loc_0176D2:
 	move.w	#0xFFFF,0x40(a6)	| 0176D2
 	rts	| 0176D8
-| PuppetWarrior_Aim [I] entry 31: waits for its wave, takes a scroll lock and aims at player 1
+| PuppetWarrior_Aim [C] entry 31: waits for its wave, takes a scroll lock and aims at player 1 [ran in MAME, step 6]
 PuppetWarrior_Aim:
 	jsr	(Obj_IsCurrentWave).w	| 0176DA
 	beq.b	loc_0176E2	| 0176DE
@@ -6809,7 +6809,7 @@ PuppetWarrior_WaitColumn31:
 	cmpi.w	#0x0,d1	| 017738
 	bne.w	PuppetWarrior_FrameNoCollide	| 01773C
 	move.l	#PuppetWarrior_WaitColumn31Aim,(a6)	| 017740
-| PuppetWarrior_WaitColumn31Aim [I] aims at a player; after PuppetWarrior_WaitColumn31 (code read 2026-12-22)
+| PuppetWarrior_WaitColumn31Aim [C] aims at a player; after PuppetWarrior_WaitColumn31 (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_WaitColumn31Aim:
 	moveq	#0x2,d0	| 017746
 	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 017748
@@ -6857,7 +6857,7 @@ PuppetWarrior_RiseIn:
 	bgt.b	loc_0177F8	| 0177CC
 	move.w	#0x8C,0x80(a6)	| 0177CE
 	move.l	#PuppetWarrior_RiseInLaunch,(a6)	| 0177D4
-| PuppetWarrior_RiseInLaunch [I] aims at a player; sets its speed toward the target; after PuppetWarrior_RiseIn (code read 2026-12-22)
+| PuppetWarrior_RiseInLaunch [C] aims at a player; sets its speed toward the target; after PuppetWarrior_RiseIn (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_RiseInLaunch:
 	moveq	#0x2,d0	| 0177DA
 	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 0177DC
@@ -6988,26 +6988,26 @@ PuppetWarrior_Step:
 	bpl.w	PuppetWarrior_FrameEnd	| 01797C
 	move.l	#PuppetWarrior_Think,(a6)	| 017980
 	bra.w	PuppetWarrior_Think	| 017986
-| PuppetWarrior_ThinkAimSetSpeed [I] sets its speed; sub-action $A; branched to from PuppetWarrior_ThinkAim (code read 2026-12-22)
+| PuppetWarrior_ThinkAimSetSpeed [C] sets its speed; sub-action $A; branched to from PuppetWarrior_ThinkAim (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_ThinkAimSetSpeed:
 	move.l	#0x40000,0x80(a6)	| 01798A
 	move.w	#0xA,0x74(a6)	| 017992
 	clr.b	0x79(a6)	| 017998
 	move.l	#PuppetWarrior_ThinkAimLaunch,(a6)	| 01799C
-| PuppetWarrior_ThinkAimLaunch [I] sets its speed toward the target; acts on a given animation frame; moves; after PuppetWarrior_ThinkAimSetSpeed (code read 2026-12-22)
+| PuppetWarrior_ThinkAimLaunch [C] sets its speed toward the target; acts on a given animation frame; moves; after PuppetWarrior_ThinkAimSetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_ThinkAimLaunch:
 	jsr	(Obj_SpeedVector).w	| 0179A2
 	add.l	d0,0x50(a6)	| 0179A6
 	btst.b	#0x3,0x79(a6)	| 0179AA
 	beq.b	PuppetWarrior_ThinkAimAnim	| 0179B0
 	move.l	#PuppetWarrior_ThinkAimAnim,(a6)	| 0179B2
-| PuppetWarrior_ThinkAimAnim [I] goes on with PuppetWarrior_Think; until its animation ends; after PuppetWarrior_ThinkAimLaunch (code read 2026-12-22)
+| PuppetWarrior_ThinkAimAnim [C] goes on with PuppetWarrior_Think; until its animation ends; after PuppetWarrior_ThinkAimLaunch (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_ThinkAimAnim:
 	tst.b	0x79(a6)	| 0179B8
 	bpl.w	PuppetWarrior_FrameEnd	| 0179BC
 	move.l	#PuppetWarrior_Think,(a6)	| 0179C0
 	bra.w	PuppetWarrior_Think	| 0179C6
-| PuppetWarrior_JumpSlashEndAct18 [I] sub-action $18; branched to from PuppetWarrior_JumpSlashEnd (code read 2026-12-22)
+| PuppetWarrior_JumpSlashEndAct18 [C] sub-action $18; branched to from PuppetWarrior_JumpSlashEnd (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_JumpSlashEndAct18:
 	move.w	#0x18,0x74(a6)	| 0179CA
 	clr.b	0xB7(a6)	| 0179D0
@@ -7019,7 +7019,7 @@ PuppetWarrior_Jump:
 	bpl.w	PuppetWarrior_FrameEnd	| 0179E2
 	move.l	#PuppetWarrior_Think,(a6)	| 0179E6
 	bra.w	PuppetWarrior_Think	| 0179EC
-| PuppetWarrior_ThinkAimLaunch2 [I] sets its speed; sets its speed toward the target; sub-action $B; branched to from PuppetWarrior_ThinkAim (code read 2026-12-22)
+| PuppetWarrior_ThinkAimLaunch2 [C] sets its speed; sets its speed toward the target; sub-action $B; branched to from PuppetWarrior_ThinkAim (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_ThinkAimLaunch2:
 	move.l	#0x70000,0x64(a6)	| 0179F0
 	move.l	#0x6F00,0x6A(a6)	| 0179F8
@@ -7077,7 +7077,7 @@ PuppetWarrior_JumpSlashEnd:
 	bne.w	PuppetWarrior_JumpSlashEndAct18	| 017AB0
 	move.l	#PuppetWarrior_Think,(a6)	| 017AB4
 	bra.w	PuppetWarrior_Think	| 017ABA
-| PuppetWarrior_ThinkAimLaunch3 [I] sets its speed; sets its speed toward the target; sub-action $B; branched to from PuppetWarrior_ThinkAim (code read 2026-12-22)
+| PuppetWarrior_ThinkAimLaunch3 [C] sets its speed; sets its speed toward the target; sub-action $B; branched to from PuppetWarrior_ThinkAim (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_ThinkAimLaunch3:
 	move.l	#0x80000,0x64(a6)	| 017ABE
 	move.l	#0x7F00,0x6A(a6)	| 017AC6
@@ -7314,13 +7314,13 @@ PuppetWarrior_HitKnockBack:
 	subq.w	#0x1,0x86(a6)	| 017DE6
 	bmi.w	PuppetWarrior_Die	| 017DEA
 	beq.w	PuppetWarrior_Die	| 017DEE
-| PuppetWarrior_HitKnockBackHitHold [I] waits until the attacker is done with its hit; after PuppetWarrior_HitKnockBack (code read 2026-12-22)
+| PuppetWarrior_HitKnockBackHitHold [C] waits until the attacker is done with its hit; after PuppetWarrior_HitKnockBack (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_HitKnockBackHitHold:
 	movea.l	0xA8(a6),a0	| 017DF2
 	tst.b	0x7B(a0)	| 017DF6
 	bmi.w	PuppetWarrior_HitBlink	| 017DFA
 	move.l	#PuppetWarrior_HitKnockBackWait,(a6)	| 017DFE
-| PuppetWarrior_HitKnockBackWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; after PuppetWarrior_HitKnockBackHitHold (code read 2026-12-22)
+| PuppetWarrior_HitKnockBackWait [C] sets its speed; slows down; waits +$B0 frames; moves with its speed; after PuppetWarrior_HitKnockBackHitHold (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_HitKnockBackWait:
 	move.l	0x5C(a6),d0	| 017E04
 	move.w	#0xEF33,d1	| 017E08
@@ -7343,7 +7343,7 @@ PuppetWarrior_HitFall:
 	bpl.w	PuppetWarrior_FrameNoCollide	| 017E42
 	move.b	0x21(a6),0x20(a6)	| 017E46
 	move.l	#PuppetWarrior_HitFallFall,(a6)	| 017E4C
-| PuppetWarrior_HitFallFall [I] moves up and down with gravity; goes on with PuppetWarrior_HitRecover; reads or changes the hits left (+$86); after PuppetWarrior_HitFall (code read 2026-12-22)
+| PuppetWarrior_HitFallFall [C] moves up and down with gravity; goes on with PuppetWarrior_HitRecover; reads or changes the hits left (+$86); after PuppetWarrior_HitFall (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_HitFallFall:
 	jsr	(Obj_ApplyGravity).w	| 017E52
 	bne.w	PuppetWarrior_FrameNoCollide	| 017E56
@@ -7367,7 +7367,7 @@ PuppetWarrior_KnockedUp:
 	move.l	#PuppetWarrior_KnockedUpHitHold,(a6)	| 017E90
 	subq.w	#0x1,0x86(a6)	| 017E96
 	bmi.w	PuppetWarrior_Die	| 017E9A
-| PuppetWarrior_KnockedUpHitHold [I] waits until the attacker is done with its hit; after PuppetWarrior_KnockedUp (code read 2026-12-22)
+| PuppetWarrior_KnockedUpHitHold [C] waits until the attacker is done with its hit; after PuppetWarrior_KnockedUp (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_KnockedUpHitHold:
 	movea.l	0xA8(a6),a0	| 017E9E
 	tst.b	0x7B(a0)	| 017EA2
@@ -7440,7 +7440,7 @@ PuppetWarrior_Die:
 	jsr	(Sound_PlayPanned).w	| 017F74
 	jsr	(Obj_ReleaseScrollLock).w	| 017F78
 	move.l	#PuppetWarrior_DieEnd2,(a6)	| 017F7C
-| PuppetWarrior_DieEnd2 [I] ends the object; changes its size; after PuppetWarrior_Die (code read 2026-12-22)
+| PuppetWarrior_DieEnd2 [C] ends the object; changes its size; after PuppetWarrior_Die (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_DieEnd2:
 	move.b	0x21(a6),0x20(a6)	| 017F82
 	move.l	a6,d0	| 017F88
@@ -7556,7 +7556,7 @@ PuppetWarrior_PickByPlayer:
 PuppetWarrior_BackToThink:
 	move.l	#PuppetWarrior_Think,(a6)	| 0180E8
 	bra.w	PuppetWarrior_FrameEnd	| 0180EE
-| PuppetWarrior_GuardPickValues [I] values read by PuppetWarrior_GuardPick (code read 2026-12-22)
+| PuppetWarrior_GuardPickValues [C] values read by PuppetWarrior_GuardPick (code read 2026-12-22) [read in MAME, step 6]
 PuppetWarrior_GuardPickValues:
 	dc.w	0x0607,0x0809	| 0180F2: addi.b #$9, d7
 | PuppetWarrior_HitResume [C] hit over: hit routine reset, back to its state (ran in MAME: forced spawns 2026-12-22)
@@ -7568,7 +7568,7 @@ PuppetWarrior_HitResume:
 	move.b	#0x1,0xB7(a6)	| 018108
 	move.b	#0x1,0x7A(a6)	| 01810E
 	jmp	(a0)	| 018114
-| PuppetWarrior_OnHitSetSpeed [I] sets its speed; branched to from PuppetWarrior_OnHit (code read 2026-12-22)
+| PuppetWarrior_OnHitSetSpeed [C] sets its speed; branched to from PuppetWarrior_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_OnHitSetSpeed:
 	move.l	#PuppetWarrior_PushedBack,(a6)	| 018116
 	clr.b	0x71(a6)	| 01811C
@@ -7618,7 +7618,7 @@ loc_01819A:
 	move.l	#PuppetWarrior_HitChanceWait,(a6)	| 0181BE
 	tst.w	0x24(a6)	| 0181C4
 	bne.w	PuppetWarrior_HitChanceMove	| 0181C8
-| PuppetWarrior_HitChanceWait [I] waits until the attacker is done with its hit; waits +$B4 frames; moves; sub-action $1F; after PuppetWarrior_HitChance (code read 2026-12-22)
+| PuppetWarrior_HitChanceWait [C] waits until the attacker is done with its hit; waits +$B4 frames; moves; sub-action $1F; after PuppetWarrior_HitChance (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_HitChanceWait:
 	movea.l	0x4C(a6),a0	| 0181CC
 	tst.b	0x7B(a0)	| 0181D0
@@ -7645,7 +7645,7 @@ loc_0181F0:
 	move.b	#0x0,0xE5(a6)	| 01821E
 	move.b	#0x0,0xE6(a6)	| 018224
 	move.l	#PuppetWarrior_HitChanceAnim,(a6)	| 01822A
-| PuppetWarrior_HitChanceAnim [I] until its animation ends; after PuppetWarrior_HitChanceWait (code read 2026-12-22)
+| PuppetWarrior_HitChanceAnim [C] until its animation ends; after PuppetWarrior_HitChanceWait (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_HitChanceAnim:
 	tst.b	0x79(a6)	| 018230
 	bpl.w	PuppetWarrior_FrameEnd	| 018234
@@ -7683,7 +7683,7 @@ PuppetWarrior_HitChanceHitHold:
 	move.w	#0x3,0x5C(a6)	| 0182AA
 loc_0182B0:
 	bra.w	PuppetWarrior_ThinkAimLaunch3	| 0182B0
-| PuppetWarrior_HitChanceValues [I] values read by PuppetWarrior_HitChance (code read 2026-12-22)
+| PuppetWarrior_HitChanceValues [C] values read by PuppetWarrior_HitChance (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0181A2)
 PuppetWarrior_HitChanceValues:
 	dc.b	0xB4,0xA0,0x8C,0x78,0x64,0x50,0x3C,0x28
@@ -7733,7 +7733,7 @@ loc_018326:
 	move.w	0x54(a0),0x54(a6)	| 018326
 	subq.w	#0x1,0x54(a6)	| 01832C
 	bra.w	PuppetWarrior_FrameNoCollide	| 018330
-| PuppetWarrior_OnHitMove [I] moves; sub-action $17; branched to from PuppetWarrior_OnHit (code read 2026-12-22)
+| PuppetWarrior_OnHitMove [C] moves; sub-action $17; branched to from PuppetWarrior_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_OnHitMove:
 	move.l	0xA8(a6),0x4C(a6)	| 018334
 	move.w	#0x17,0x74(a6)	| 01833A
@@ -7748,7 +7748,7 @@ loc_018350:
 	move.w	0x54(a0),0x54(a6)	| 01835A
 	subq.w	#0x1,0x54(a6)	| 018360
 	move.l	#PuppetWarrior_OnHitHitHold,(a6)	| 018364
-| PuppetWarrior_OnHitHitHold [I] waits until the attacker is done with its hit; sets its speed; sub-action $19; after PuppetWarrior_OnHitMove (code read 2026-12-22)
+| PuppetWarrior_OnHitHitHold [C] waits until the attacker is done with its hit; sets its speed; sub-action $19; after PuppetWarrior_OnHitMove (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_OnHitHitHold:
 	movea.l	0x4C(a6),a0	| 01836A
 	tst.b	0x7B(a0)	| 01836E
@@ -7760,7 +7760,7 @@ PuppetWarrior_OnHitHitHold:
 	beq.w	PuppetWarrior_HitKnockBack	| 01838C
 	move.w	#0x4,0x5C(a6)	| 018390
 	bra.w	PuppetWarrior_HitKnockBack	| 018396
-| PuppetWarrior_OnHitSetSpeed2 [I] sets its speed; branched to from PuppetWarrior_OnHit (code read 2026-12-22)
+| PuppetWarrior_OnHitSetSpeed2 [C] sets its speed; branched to from PuppetWarrior_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_OnHitSetSpeed2:
 	movea.l	0xA8(a6),a0	| 01839A
 	movea.l	0x94(a0),a0	| 01839E
@@ -7774,7 +7774,7 @@ loc_0183BA:
 	jsr	(Obj_FaceMoveDirection).w	| 0183C0
 	eori.b	#0x1,0x22(a6)	| 0183C4
 	move.l	#PuppetWarrior_OnHitMove2,(a6)	| 0183CA
-| PuppetWarrior_OnHitMove2 [I] sets its speed; tests where it is on the screen; moves with its speed; sub-action $13, $14; after PuppetWarrior_OnHitSetSpeed2 (code read 2026-12-22)
+| PuppetWarrior_OnHitMove2 [C] sets its speed; tests where it is on the screen; moves with its speed; sub-action $13, $14; after PuppetWarrior_OnHitSetSpeed2 (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_OnHitMove2:
 	move.w	#0x13,0x74(a6)	| 0183D0
 	tst.w	0x24(a6)	| 0183D6
@@ -7789,7 +7789,7 @@ loc_0183E2:
 	cmpi.b	#0x0,d1	| 0183F6
 	beq.b	PuppetWarrior_OnHitFall	| 0183FA
 	move.l	#PuppetWarrior_OnHitFall,(a6)	| 0183FC
-| PuppetWarrior_OnHitFall [I] moves up and down with gravity; waits until the attacker is done with its hit; goes on with PuppetWarrior_FrameNoCollide; after PuppetWarrior_OnHitMove2 (code read 2026-12-22)
+| PuppetWarrior_OnHitFall [C] moves up and down with gravity; waits until the attacker is done with its hit; goes on with PuppetWarrior_FrameNoCollide; after PuppetWarrior_OnHitMove2 (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_OnHitFall:
 	jsr	(Obj_ApplyGravity).w	| 018402
 	movea.l	0xA8(a6),a0	| 018406
@@ -7797,7 +7797,7 @@ PuppetWarrior_OnHitFall:
 	beq.w	PuppetWarrior_FrameNoCollide	| 018410
 	move.l	#PuppetWarrior_OnHitFall2,(a6)	| 018414
 	bra.w	PuppetWarrior_FrameNoCollide	| 01841A
-| PuppetWarrior_OnHitFall2 [I] moves up and down with gravity; sets or uses its hit routine; after PuppetWarrior_OnHitFall (code read 2026-12-22)
+| PuppetWarrior_OnHitFall2 [C] moves up and down with gravity; sets or uses its hit routine; after PuppetWarrior_OnHitFall (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_OnHitFall2:
 	jsr	(Obj_ApplyGravity).w	| 01841E
 	tst.l	0x24(a6)	| 018422
@@ -7806,7 +7806,7 @@ PuppetWarrior_OnHitFall2:
 	clr.b	0xE8(a6)	| 018432
 	move.l	#PuppetWarrior_Think,(a6)	| 018436
 	bra.w	PuppetWarrior_FrameNoCollide	| 01843C
-| PuppetWarrior_OnHitSetSpeed3 [I] sets its speed; sound $71; sub-action $1F; after PuppetWarrior_OnHit (code read 2026-12-22)
+| PuppetWarrior_OnHitSetSpeed3 [C] sets its speed; sound $71; sub-action $1F; after PuppetWarrior_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_OnHitSetSpeed3:
 	move.w	#0x71,d0	| 018440
 	jsr	(Sound_PlayPanned).w	| 018444
@@ -7830,7 +7830,7 @@ PuppetWarrior_LeaveScreen:
 	cmpi.b	#0x2,d1	| 018494
 	bne.w	PuppetWarrior_FrameNoCollide	| 018498
 	jmp	(Task_Kill).w	| 01849C
-| PuppetWarrior_StepAim [I] random choice; aims at a player; sub-action $12, $13; called by PuppetWarrior_Step (code read 2026-12-22)
+| PuppetWarrior_StepAim [C] random choice; aims at a player; sub-action $12, $13; called by PuppetWarrior_Step (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_StepAim:
 	move.l	(a7)+,d7	| 0184A0
 	moveq	#0x0,d0	| 0184A2
@@ -7880,7 +7880,7 @@ loc_01850A:
 loc_01853C:
 	move.l	d7,-(a7)	| 01853C
 	rts	| 01853E
-| PuppetWarrior_ChanceByLevel [I] chance from the difficulty and the area; none in the demo (code read 2026-12-22)
+| PuppetWarrior_ChanceByLevel [C] chance from the difficulty and the area; none in the demo (code read 2026-12-22) [ran in MAME, step 6]
 PuppetWarrior_ChanceByLevel:
 	tst.b	(DEMO_PLAYING-A5_BASE,a5)	| 018540
 	beq.b	loc_018548	| 018544
@@ -7937,14 +7937,14 @@ GoldenDemon_Arrive:
 	lea.l	(GoldenDemonSummon_Start,pc),a0	| 0185F8
 	jsr	(Task_Spawn).w	| 0185FC
 	move.l	a6,0x94(a1)	| 018600
-| GoldenDemon_ArriveZoom [I] changes its size; after GoldenDemon_Arrive (code read 2026-12-22)
+| GoldenDemon_ArriveZoom [C] changes its size; after GoldenDemon_Arrive (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_ArriveZoom:
 	addq.b	#0x1,0x68(a6)	| 018604
 	addq.b	#0x1,0x69(a6)	| 018608
 	bcc.b	GoldenDemon_ArriveMove	| 01860C
 	move.w	#0xFFFF,0x68(a6)	| 01860E
 	move.l	#GoldenDemon_ArriveMove,(a6)	| 018614
-| GoldenDemon_ArriveMove [I] moves; after GoldenDemon_ArriveZoom (code read 2026-12-22)
+| GoldenDemon_ArriveMove [C] moves; after GoldenDemon_ArriveZoom (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_ArriveMove:
 	addq.w	#0x1,0x54(a6)	| 01861A
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 01861E
@@ -7972,7 +7972,7 @@ GoldenDemon_SetDefaults:
 	move.b	#0xFF,0xBE(a6)	| 01868C
 	jsr	(Obj_ShowColumns).w	| 018692
 	move.l	#GoldenDemon_SetDefaultsSetSpeed,(a6)	| 018696
-| GoldenDemon_SetDefaultsSetSpeed [I] sets its speed; after GoldenDemon_SetDefaults (code read 2026-12-22)
+| GoldenDemon_SetDefaultsSetSpeed [C] sets its speed; after GoldenDemon_SetDefaults (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_SetDefaultsSetSpeed:
 	moveq	#0x1,d0	| 01869C
 	moveq	#0xA,d1	| 01869E
@@ -8062,13 +8062,13 @@ GoldenDemon_Recoil:
 	move.l	#GoldenDemon_RecoilHitHold,(a6)	| 0187C4
 	subq.w	#0x1,0x86(a6)	| 0187CA
 	bmi.w	GoldenDemon_Die	| 0187CE
-| GoldenDemon_RecoilHitHold [I] waits until the attacker is done with its hit; after GoldenDemon_Recoil (code read 2026-12-22)
+| GoldenDemon_RecoilHitHold [C] waits until the attacker is done with its hit; after GoldenDemon_Recoil (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_RecoilHitHold:
 	movea.l	0xA8(a6),a0	| 0187D2
 	tst.b	0x7B(a0)	| 0187D6
 	bmi.w	GoldenDemon_RecoilHitFlash	| 0187DA
 	move.l	#GoldenDemon_RecoilWait,(a6)	| 0187DE
-| GoldenDemon_RecoilWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after GoldenDemon_RecoilHitHold (code read 2026-12-22)
+| GoldenDemon_RecoilWait [C] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after GoldenDemon_RecoilHitHold (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_RecoilWait:
 	move.l	0x5C(a6),d0	| 0187E4
 	move.w	#0xE666,d1	| 0187E8
@@ -8088,7 +8088,7 @@ loc_018808:
 	tst.w	0x86(a6)	| 01881A
 	beq.w	GoldenDemon_Die	| 01881E
 	bra.w	GoldenDemon_Recover	| 018822
-| GoldenDemon_RecoilHitFlash [I] flashes the palette every other frame; branched to from GoldenDemon_RecoilHitHold (code read 2026-12-22)
+| GoldenDemon_RecoilHitFlash [C] flashes the palette every other frame; branched to from GoldenDemon_RecoilHitHold (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_RecoilHitFlash:
 	move.w	0xB0(a6),d0	| 018826
 	andi.w	#0x1,d0	| 01882A
@@ -8129,7 +8129,7 @@ GoldenDemon_Blocked:
 	cmp.w	0x50(a4),d0	| 0188AA
 	bls.b	GoldenDemon_BlockedHitHold	| 0188AE
 	move.w	#0x3,0x5C(a6)	| 0188B0
-| GoldenDemon_BlockedHitHold [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after GoldenDemon_Blocked (code read 2026-12-22)
+| GoldenDemon_BlockedHitHold [C] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after GoldenDemon_Blocked (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_BlockedHitHold:
 	move.l	0x5C(a6),d0	| 0188B6
 	move.w	#0xCCCD,d1	| 0188BA
@@ -8171,7 +8171,7 @@ GoldenDemon_Die:
 	move.b	0x21(a6),0x20(a6)	| 018940
 	move.w	#0x3C,0xB0(a6)	| 018946
 	move.l	#GoldenDemon_DieWait,(a6)	| 01894C
-| GoldenDemon_DieWait [I] spawns GoldenDemonCore_Start, GoldenDemonShell_Start; sound $18BA, $18BB, $88, $A30; waits +$B0 frames; moves; sub-action $9, $A; after GoldenDemon_Die (code read 2026-12-22)
+| GoldenDemon_DieWait [C] spawns GoldenDemonCore_Start, GoldenDemonShell_Start; sound $18BA, $18BB, $88, $A30; waits +$B0 frames; moves; sub-action $9, $A; after GoldenDemon_Die (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_DieWait:
 	subq.w	#0x1,0x50(a6)	| 018952
 	subq.w	#0x1,0xB0(a6)	| 018956
@@ -8204,7 +8204,7 @@ loc_01899C:
 	jsr	(Sound_Queue).w	| 0189C2
 	move.w	#0xA30,d0	| 0189C6
 	jsr	(Sound_Queue).w	| 0189CA
-| GoldenDemon_DieWait2 [I] spawns GoldenDemonBlast_Start; waits +$B2 frames; after GoldenDemon_DieWait (code read 2026-12-22)
+| GoldenDemon_DieWait2 [C] spawns GoldenDemonBlast_Start; waits +$B2 frames; after GoldenDemon_DieWait (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_DieWait2:
 	subq.w	#0x1,0xB2(a6)	| 0189CE
 	bne.w	GoldenDemon_DyingFrame	| 0189D2
@@ -8229,7 +8229,7 @@ GoldenDemon_DieWait2:
 	jsr	(Obj_ReleaseScrollLock).w	| 018A32
 	move.w	#0x28,0xB2(a6)	| 018A36
 	move.l	#GoldenDemon_DieWait3,(a6)	| 018A3C
-| GoldenDemon_DieWait3 [I] ends the object; waits +$B2 frames; moves; after GoldenDemon_DieWait2 (code read 2026-12-22)
+| GoldenDemon_DieWait3 [C] ends the object; waits +$B2 frames; moves; after GoldenDemon_DieWait2 (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_DieWait3:
 	addi.l	#0x8000,0x50(a6)	| 018A42
 	subq.w	#0x1,0xB2(a6)	| 018A4A
@@ -8263,13 +8263,13 @@ GoldenDemonShell_Start:
 	subq.w	#0x2,0x54(a6)	| 018ABA
 	move.w	#0x3C,0xB2(a6)	| 018ABE
 	move.l	#GoldenDemonShell_StartWait,(a6)	| 018AC4
-| GoldenDemonShell_StartWait [I] waits +$B2 frames; after GoldenDemonShell_Start (code read 2026-12-22)
+| GoldenDemonShell_StartWait [C] waits +$B2 frames; after GoldenDemonShell_Start (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonShell_StartWait:
 	subq.w	#0x1,0xB2(a6)	| 018ACA
 	bne.b	GoldenDemon_DyingFrame	| 018ACE
 	move.w	#0x28,0xB2(a6)	| 018AD0
 	move.l	#GoldenDemonShell_StartWait2,(a6)	| 018AD6
-| GoldenDemonShell_StartWait2 [I] ends the object; waits +$B2 frames; moves; after GoldenDemonShell_StartWait (code read 2026-12-22)
+| GoldenDemonShell_StartWait2 [C] ends the object; waits +$B2 frames; moves; after GoldenDemonShell_StartWait (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonShell_StartWait2:
 	subi.l	#0x8000,0x50(a6)	| 018ADC
 	subq.w	#0x1,0xB2(a6)	| 018AE4
@@ -8286,7 +8286,7 @@ GoldenDemonCore_Start:
 	move.w	#0x10,0x24(a6)	| 018B14
 	subq.w	#0x1,0x54(a6)	| 018B1A
 	move.l	#GoldenDemonCore_StartClearText,(a6)	| 018B1E
-| GoldenDemonCore_StartClearText [I] clears a fix text; sound $18BC, $18BD; sub-action $3F; after GoldenDemonCore_Start (code read 2026-12-22)
+| GoldenDemonCore_StartClearText [C] clears a fix text; sound $18BC, $18BD; sub-action $3F; after GoldenDemonCore_Start (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonCore_StartClearText:
 	movea.l	0x94(a6),a0	| 018B24
 	tst.w	0xB8(a0)	| 018B28
@@ -8308,13 +8308,13 @@ GoldenDemonCore_StartClearText:
 	bmi.b	GoldenDemonCore_StartAnim	| 018B6A
 	move.l	#GoldenDemonCore_StartAnim2,(a6)	| 018B6C
 	bra.b	GoldenDemonCore_StartAnim2	| 018B72
-| GoldenDemonCore_StartAnim [I] until its animation ends; after GoldenDemonCore_StartClearText (code read 2026-12-22)
+| GoldenDemonCore_StartAnim [C] until its animation ends; after GoldenDemonCore_StartClearText (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonCore_StartAnim:
 	tst.b	0x79(a6)	| 018B74
 	bpl.w	GoldenDemon_FrameNoCollide	| 018B78
 	move.l	#Ending_SetForms,(a6)	| 018B7C
 	rts	| 018B82
-| GoldenDemonCore_StartAnim2 [I] ends the object; until its animation ends; after GoldenDemonCore_StartClearText (code read 2026-12-22)
+| GoldenDemonCore_StartAnim2 [C] ends the object; until its animation ends; after GoldenDemonCore_StartClearText (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonCore_StartAnim2:
 	tst.b	0x79(a6)	| 018B84
 	bpl.w	GoldenDemon_FrameNoCollide	| 018B88
@@ -8327,7 +8327,7 @@ GoldenDemon_Float:
 	clr.l	0x5C(a6)	| 018BA0
 	clr.l	0x60(a6)	| 018BA4
 	move.l	#GoldenDemon_FloatLaunch,(a6)	| 018BA8
-| GoldenDemon_FloatLaunch [I] sets its speed; random choice; aims at a player; sets its speed toward the target; spawns GoldenDemonRing_Start; after GoldenDemon_Float (code read 2026-12-22)
+| GoldenDemon_FloatLaunch [C] sets its speed; random choice; aims at a player; sets its speed toward the target; spawns GoldenDemonRing_Start; after GoldenDemon_Float (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_FloatLaunch:
 	tst.l	0x98(a6)	| 018BAE
 	bne.b	loc_018BDA	| 018BB2
@@ -8372,13 +8372,13 @@ GoldenDemon_Swipe:
 	move.w	#0x1,0x74(a6)	| 018C30
 	move.w	#0x1D,d0	| 018C36
 	jsr	(Sound_PlayPanned).w	| 018C3A
-| GoldenDemon_SwipeAnim [I] goes on with GoldenDemon_FrameAndCollide; until its animation ends; after GoldenDemon_Swipe (code read 2026-12-22)
+| GoldenDemon_SwipeAnim [C] goes on with GoldenDemon_FrameAndCollide; until its animation ends; after GoldenDemon_Swipe (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_SwipeAnim:
 	tst.b	0x79(a6)	| 018C3E
 	bpl.w	GoldenDemon_FrameAndCollide	| 018C42
 	move.l	#GoldenDemon_Float,(a6)	| 018C46
 	bra.w	GoldenDemon_FrameAndCollide	| 018C4C
-| GoldenDemon_FloatAim [I] random choice; aims at a player; branched to from GoldenDemon_FloatLaunch (code read 2026-12-22)
+| GoldenDemon_FloatAim [C] random choice; aims at a player; branched to from GoldenDemon_FloatLaunch (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_FloatAim:
 	jsr	(Rand_Byte).w	| 018C50
 	andi.w	#0x3F,d0	| 018C54
@@ -8397,7 +8397,7 @@ GoldenDemon_FloatAim:
 	jsr	(Obj_TargetInDepth).w	| 018C7C
 	bpl.b	GoldenDemon_Swipe	| 018C80
 	bra.b	loc_018CCC	| 018C82
-| GoldenDemon_FloatAim2 [I] sets its speed; random choice; aims at a player; moves with its speed; branched to from GoldenDemon_FloatLaunch (code read 2026-12-22)
+| GoldenDemon_FloatAim2 [C] sets its speed; random choice; aims at a player; moves with its speed; branched to from GoldenDemon_FloatLaunch (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemon_FloatAim2:
 	jsr	(Rand_Byte).w	| 018C84
 	andi.w	#0x3F,d0	| 018C88
@@ -8429,14 +8429,14 @@ GoldenDemonBlast_Start:
 	move.w	#0x6,0x72(a6)	| 018CD8
 	move.w	#0x3F,0x74(a6)	| 018CDE
 	move.l	#GoldenDemonBlast_StartWait,(a6)	| 018CE4
-| GoldenDemonBlast_StartWait [I] waits +$B0 frames; after GoldenDemonBlast_Start (code read 2026-12-22)
+| GoldenDemonBlast_StartWait [C] waits +$B0 frames; after GoldenDemonBlast_Start (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonBlast_StartWait:
 	subq.w	#0x1,0xB0(a6)	| 018CEA
 	bmi.b	loc_018CF2	| 018CEE
 	rts	| 018CF0
 loc_018CF2:
 	move.l	#GoldenDemonBlast_StartAnim,(a6)	| 018CF2
-| GoldenDemonBlast_StartAnim [I] ends the object; until its animation ends; after GoldenDemonBlast_StartWait (code read 2026-12-22)
+| GoldenDemonBlast_StartAnim [C] ends the object; until its animation ends; after GoldenDemonBlast_StartWait (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonBlast_StartAnim:
 	tst.b	0x79(a6)	| 018CF8
 	bpl.w	GoldenDemon_FrameNoCollide	| 018CFC
@@ -8468,19 +8468,19 @@ loc_018D40:
 	dbra	d1,loc_018D40	| 018D56
 	move.w	#0x0,0xB8(a6)	| 018D5A
 	move.l	#GoldenDemonRing_StartSetup,(a6)	| 018D60
-| GoldenDemonRing_StartSetup [I] prepares the next state; after GoldenDemonRing_Start (code read 2026-12-22)
+| GoldenDemonRing_StartSetup [C] prepares the next state; after GoldenDemonRing_Start (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonRing_StartSetup:
 	addq.w	#0x2,0x24(a6)	| 018D66
 	cmpi.w	#0xAA,0x24(a6)	| 018D6A
 	bls.b	loc_018DA2	| 018D70
 	move.l	#GoldenDemonRing_StartSetup2,(a6)	| 018D72
 	move.w	#0x1,0xB8(a6)	| 018D78
-| GoldenDemonRing_StartSetup2 [I] prepares the next state; after GoldenDemonRing_StartSetup (code read 2026-12-22)
+| GoldenDemonRing_StartSetup2 [C] prepares the next state; after GoldenDemonRing_StartSetup (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonRing_StartSetup2:
 	tst.w	0xBA(a6)	| 018D7E
 	bne.b	loc_018DA2	| 018D82
 	move.l	#GoldenDemonRing_StartEnd,(a6)	| 018D84
-| GoldenDemonRing_StartEnd [I] ends the object; after GoldenDemonRing_StartSetup2 (code read 2026-12-22)
+| GoldenDemonRing_StartEnd [C] ends the object; after GoldenDemonRing_StartSetup2 (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonRing_StartEnd:
 	subq.w	#0x2,0x24(a6)	| 018D8A
 	cmpi.w	#0x20,0x24(a6)	| 018D8E
@@ -8516,7 +8516,7 @@ GoldenDemonOrb_Start:
 	move.b	#0x10,0xE4(a6)	| 018E14
 	move.w	#0x24,0x80(a6)	| 018E1A
 	move.l	#GoldenDemonOrb_StartLaunch,(a6)	| 018E20
-| GoldenDemonOrb_StartLaunch [I] sets its speed; aims at a player; sets its speed toward the target; sound $18B9; after GoldenDemonOrb_Start (code read 2026-12-22)
+| GoldenDemonOrb_StartLaunch [C] sets its speed; aims at a player; sets its speed toward the target; sound $18B9; after GoldenDemonOrb_Start (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonOrb_StartLaunch:
 	jsr	(Obj_SpeedVector).w	| 018E26
 	movea.l	0x94(a6),a0	| 018E2A
@@ -8551,7 +8551,7 @@ GoldenDemonOrb_StartLaunch:
 	move.b	#0x2,0x1E(a6)	| 018EA4
 	move.w	#0x18B9,d0	| 018EAA
 	jsr	(Sound_Queue).w	| 018EAE
-| GoldenDemonOrb_StartMove [I] sets its speed; moves with its speed; sub-action $6; after GoldenDemonOrb_StartLaunch (code read 2026-12-22)
+| GoldenDemonOrb_StartMove [C] sets its speed; moves with its speed; sub-action $6; after GoldenDemonOrb_StartLaunch (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonOrb_StartMove:
 	move.l	0x5C(a6),d0	| 018EB2
 	add.l	d0,0x50(a6)	| 018EB6
@@ -8563,7 +8563,7 @@ GoldenDemonOrb_StartMove:
 	clr.l	0x5C(a6)	| 018ECE
 	move.w	#0x6,0x74(a6)	| 018ED2
 	move.l	#GoldenDemonOrb_StartAnim,(a6)	| 018ED8
-| GoldenDemonOrb_StartAnim [I] ends when off the screen; ends the object; until its animation ends; after GoldenDemonOrb_StartMove (code read 2026-12-22)
+| GoldenDemonOrb_StartAnim [C] ends when off the screen; ends the object; until its animation ends; after GoldenDemonOrb_StartMove (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonOrb_StartAnim:
 	tst.b	0x79(a6)	| 018EDE
 	bpl.b	loc_018EE8	| 018EE2
@@ -8605,7 +8605,7 @@ loc_018F56:
 	eori.b	#0x1,0x22(a6)	| 018F5E
 	move.l	#GoldenDemonOrb_Rebound,0xEA(a6)	| 018F64
 	move.l	#GoldenDemonOrb_ReflectedAnim,(a6)	| 018F6C
-| GoldenDemonOrb_ReflectedAnim [I] sets its speed; ends when off the screen; ends the object; until its animation ends; moves with its speed; after GoldenDemonOrb_Reflected (code read 2026-12-22)
+| GoldenDemonOrb_ReflectedAnim [C] sets its speed; ends when off the screen; ends the object; until its animation ends; moves with its speed; after GoldenDemonOrb_Reflected (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonOrb_ReflectedAnim:
 	move.l	0x5C(a6),d0	| 018F72
 	add.l	d0,0x50(a6)	| 018F76
@@ -8642,7 +8642,7 @@ GoldenDemonSummon_Start:
 	clr.w	0xB8(a6)	| 018FEE
 	clr.w	0xA(a6)	| 018FF2
 	move.l	#GoldenDemonSummon_StartPalette,(a6)	| 018FF6
-| GoldenDemonSummon_StartPalette [I] loads a palette; after GoldenDemonSummon_Start (code read 2026-12-22)
+| GoldenDemonSummon_StartPalette [C] loads a palette; after GoldenDemonSummon_Start (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonSummon_StartPalette:
 	lea.l	(GoldenDemonSummon_StartValues,pc),a0	| 018FFC
 	jsr	(Palette_CopyRaw).w	| 019000
@@ -8655,7 +8655,7 @@ GoldenDemonSummon_StartPalette:
 	eori.w	#0x8,0xB8(a6)	| 019024
 	clr.b	0x79(a6)	| 01902A
 	move.l	#GoldenDemonSummon_StartAnim,(a6)	| 01902E
-| GoldenDemonSummon_StartAnim [I] spawns an object; until its animation ends; after GoldenDemonSummon_StartPalette (code read 2026-12-22)
+| GoldenDemonSummon_StartAnim [C] spawns an object; until its animation ends; after GoldenDemonSummon_StartPalette (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonSummon_StartAnim:
 	bclr.b	#0x3,0x79(a6)	| 019034
 	beq.b	loc_019060	| 01903A
@@ -8671,7 +8671,7 @@ loc_019060:
 	bpl.b	GoldenDemonSummon_StartEnd	| 019064
 	move.l	#GoldenDemonSummon_StartWait,(a6)	| 019066
 	move.w	#0x3C,0xB0(a6)	| 01906C
-| GoldenDemonSummon_StartWait [I] waits +$B0 frames; after GoldenDemonSummon_StartAnim (code read 2026-12-22)
+| GoldenDemonSummon_StartWait [C] waits +$B0 frames; after GoldenDemonSummon_StartAnim (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonSummon_StartWait:
 	movea.l	0x94(a6),a4	| 019072
 	cmpi.w	#0xFFFF,0x6(a4)	| 019076
@@ -8682,7 +8682,7 @@ GoldenDemonSummon_StartWait:
 loc_019088:
 	move.l	#GoldenDemonSummon_StartPalette,(a6)	| 019088
 	rts	| 01908E
-| GoldenDemonSummon_StartEnd [I] ends the object; branched to from GoldenDemonSummon_StartAnim (code read 2026-12-22)
+| GoldenDemonSummon_StartEnd [C] ends the object; branched to from GoldenDemonSummon_StartAnim (code read 2026-12-22) [ran in MAME, step 6]
 GoldenDemonSummon_StartEnd:
 	movea.l	0x94(a6),a4	| 019090
 	cmpi.w	#0xFFFF,0x6(a4)	| 019094
@@ -8703,7 +8703,7 @@ loc_0190BE:
 | row [C]: words (read at $019004)
 GoldenDemonSummon_Table:
 	dc.w	0x000F,0x00D0,0x0070,0x0000,0x0010,0x0070,0x0070,0x0001
-| GoldenDemonSummon_StartValues [I] values read by GoldenDemonSummon_StartPalette (code read 2026-12-22)
+| GoldenDemonSummon_StartValues [C] values read by GoldenDemonSummon_StartPalette (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0025D6)
 GoldenDemonSummon_StartValues:
 	dc.l	0x00BC5420,0x36305840,0x3B607D82,0x3EB41FE6
@@ -8726,7 +8726,7 @@ Soldier_Spawn34:
 	move.b	#0x10,0xE4(a6)	| 019158
 	move.l	#Soldier_Action11Aim,0x40(a6)	| 01915E
 	move.l	#Soldier_Spawn34WaitWave,(a6)	| 019166
-| Soldier_Spawn34WaitWave [I] waits for its wave; after Soldier_Spawn34 (code read 2026-12-22)
+| Soldier_Spawn34WaitWave [C] waits for its wave; after Soldier_Spawn34 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_Spawn34WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01916C
 	beq.w	loc_019176	| 019170
@@ -8822,7 +8822,7 @@ Soldier_ChooseMove:
 	move.w	#0x0,0xF6(a6)	| 019320
 	move.b	#0x8,0xF9(a6)	| 019326
 	jmp	(Soldier_NextState,pc)	| 01932C
-| Soldier_MoveScripts [I] 11 Obj_NextState scripts indexed by +$F9 (code read)
+| Soldier_MoveScripts [C] 11 Obj_NextState scripts indexed by +$F9 (code read) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $01931A)
 Soldier_MoveScripts:
 	dc.l	Soldier_MoveValues
@@ -8836,25 +8836,25 @@ Soldier_MoveScripts:
 	dc.l	Soldier_MoveTable8
 	dc.l	Soldier_MoveTable9
 	dc.l	Soldier_MoveTable10
-| Soldier_MoveValues [I] values read by Soldier_MoveScripts (code read 2026-12-22)
+| Soldier_MoveValues [C] values read by Soldier_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01937C)
 Soldier_MoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Soldier_Script34 [I] Obj_NextState script of entry 34 (code read)
+| Soldier_Script34 [C] Obj_NextState script of entry 34 (code read) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script34:
 	dc.l	Soldier_MoveValues
 tbl_019380:
 	dc.l	Soldier_WalkAcross
 	dc.l	Soldier_NextStateDispatch
-| Soldier_Script35Values [I] values read by Soldier_Script35 (code read 2026-12-22)
+| Soldier_Script35Values [C] values read by Soldier_Script35 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0193B8)
 Soldier_Script35Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
-| Soldier_Script35 [I] Obj_NextState script of entry 35 (code read)
+| Soldier_Script35 [C] Obj_NextState script of entry 35 (code read) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script35:
 	dc.l	Soldier_Script35Values
@@ -8862,13 +8862,13 @@ tbl_0193BC:
 	dc.l	Soldier_WaitWaveA
 	dc.l	Soldier_DropIn
 	dc.l	Soldier_NextStateDispatch
-| Soldier_Script36Values [I] values read by Soldier_Script36 (code read 2026-12-22)
+| Soldier_Script36Values [C] values read by Soldier_Script36 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0193F8)
 Soldier_Script36Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
-| Soldier_Script36 [I] Obj_NextState script of entry 36 (code read)
+| Soldier_Script36 [C] Obj_NextState script of entry 36 (code read) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script36:
 	dc.l	Soldier_Script36Values
@@ -8876,140 +8876,140 @@ tbl_0193FC:
 	dc.l	Soldier_WaitWaveB
 	dc.l	Soldier_DropIn
 	dc.l	Soldier_NextStateDispatch
-| Soldier_Script37Values [I] values read by Soldier_Script37 (code read 2026-12-22)
+| Soldier_Script37Values [C] values read by Soldier_Script37 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $019428)
 Soldier_Script37Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Soldier_Script37 [I] Obj_NextState script of entry 37 (code read)
+| Soldier_Script37 [C] Obj_NextState script of entry 37 (code read) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script37:
 	dc.l	Soldier_Script37Values
 tbl_01942C:
 	dc.l	Soldier_WaitWaveRandomSide
 	dc.l	Soldier_NextStateDispatch
-| Soldier_Script38Values [I] values read by Soldier_Script38 (code read 2026-12-22)
+| Soldier_Script38Values [C] values read by Soldier_Script38 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $019454)
 Soldier_Script38Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Soldier_Script38 [I] Obj_NextState script of entry 38 (code read)
+| Soldier_Script38 [C] Obj_NextState script of entry 38 (code read) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script38:
 	dc.l	Soldier_Script38Values
 tbl_019458:
 	dc.l	Soldier_WaitWaveTruck
 	dc.l	Soldier_NextStateDispatch
-| Soldier_MoveValues2 [I] values read by Soldier_MoveTable (code read 2026-12-22)
+| Soldier_MoveValues2 [C] values read by Soldier_MoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $019480)
 Soldier_MoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Soldier_MoveTable [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
+| Soldier_MoveTable [C] pointer table read by Soldier_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable:
 	dc.l	Soldier_MoveValues2
 tbl_019484:
 	dc.l	Soldier_JumpAtP1
 	dc.l	Soldier_NextStateDispatch
-| Soldier_MoveValues3 [I] values read by Soldier_MoveTable2 (code read 2026-12-22)
+| Soldier_MoveValues3 [C] values read by Soldier_MoveTable2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0194AC)
 Soldier_MoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Soldier_MoveTable2 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
+| Soldier_MoveTable2 [C] pointer table read by Soldier_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable2:
 	dc.l	Soldier_MoveValues3
 tbl_0194B0:
 	dc.l	Soldier_FireRifle
 	dc.l	Soldier_NextStateDispatch
-| Soldier_MoveValues4 [I] values read by Soldier_MoveTable3 (code read 2026-12-22)
+| Soldier_MoveValues4 [C] values read by Soldier_MoveTable3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0194D8)
 Soldier_MoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Soldier_MoveTable3 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
+| Soldier_MoveTable3 [C] pointer table read by Soldier_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable3:
 	dc.l	Soldier_MoveValues4
 tbl_0194DC:
 	dc.l	Soldier_Throw
 	dc.l	Soldier_NextStateDispatch
-| Soldier_MoveValues5 [I] values read by Soldier_MoveTable4 (code read 2026-12-22)
+| Soldier_MoveValues5 [C] values read by Soldier_MoveTable4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $019504)
 Soldier_MoveValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Soldier_MoveTable4 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
+| Soldier_MoveTable4 [C] pointer table read by Soldier_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable4:
 	dc.l	Soldier_MoveValues5
 tbl_019508:
 	dc.l	Soldier_FireRifleB
 	dc.l	Soldier_NextStateDispatch
-| Soldier_MoveValues6 [I] values read by Soldier_MoveTable5 (code read 2026-12-22)
+| Soldier_MoveValues6 [C] values read by Soldier_MoveTable5 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $019530)
 Soldier_MoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Soldier_MoveTable5 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
+| Soldier_MoveTable5 [C] pointer table read by Soldier_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable5:
 	dc.l	Soldier_MoveValues6
 tbl_019534:
 	dc.l	Soldier_StepDepth
 	dc.l	Soldier_NextStateDispatch
-| Soldier_MoveValues7 [I] values read by Soldier_MoveTable6 (code read 2026-12-22)
+| Soldier_MoveValues7 [C] values read by Soldier_MoveTable6 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01954C)
 Soldier_MoveValues7:
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #00
-| Soldier_MoveTable6 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
+| Soldier_MoveTable6 [C] pointer table read by Soldier_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable6:
 	dc.l	Soldier_MoveValues7
 tbl_019550:
 	dc.l	Soldier_WalkAway
-| Soldier_MoveValues8 [I] values read by Soldier_MoveTable7 (code read 2026-12-22)
+| Soldier_MoveValues8 [C] values read by Soldier_MoveTable7 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $019564)
 Soldier_MoveValues8:
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #00
-| Soldier_MoveTable7 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
+| Soldier_MoveTable7 [C] pointer table read by Soldier_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable7:
 	dc.l	Soldier_MoveValues8
 tbl_019568:
 	dc.l	Soldier_WalkToP1
-| Soldier_MoveValues9 [I] values read by Soldier_MoveTable8 (code read 2026-12-22)
+| Soldier_MoveValues9 [C] values read by Soldier_MoveTable8 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01958C)
 Soldier_MoveValues9:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Soldier_MoveTable8 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
+| Soldier_MoveTable8 [C] pointer table read by Soldier_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable8:
 	dc.l	Soldier_MoveValues9
 tbl_019590:
 	dc.l	Soldier_Action05
 	dc.l	Soldier_NextStateDispatch
-| Soldier_MoveValues10 [I] values read by Soldier_MoveTable9 (code read 2026-12-22)
+| Soldier_MoveValues10 [C] values read by Soldier_MoveTable9 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0195B8)
 Soldier_MoveValues10:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Soldier_MoveTable9 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
+| Soldier_MoveTable9 [C] pointer table read by Soldier_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable9:
 	dc.l	Soldier_MoveValues10
 tbl_0195BC:
 	dc.l	Soldier_Action10
 	dc.l	Soldier_NextStateDispatch
-| Soldier_MoveValues11 [I] values read by Soldier_MoveTable10 (code read 2026-12-22)
+| Soldier_MoveValues11 [C] values read by Soldier_MoveTable10 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0195E4)
 Soldier_MoveValues11:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Soldier_MoveTable10 [I] pointer table read by Soldier_MoveScripts (code read 2026-12-22)
+| Soldier_MoveTable10 [C] pointer table read by Soldier_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable10:
 	dc.l	Soldier_MoveValues11
@@ -9017,10 +9017,10 @@ Soldier_MoveTable10:
 tbl_0195E8:
 	dc.l	Soldier_Action11
 	dc.l	Soldier_NextStateDispatch
-| Soldier_BulletEnd_2Nothing [I] returns at once; branched to from Soldier_BulletEnd_2 (code read 2026-12-22)
+| Soldier_BulletEnd_2Nothing [C] returns at once; branched to from Soldier_BulletEnd_2 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_BulletEnd_2Nothing:
 	rts	| 0195F0
-| Soldier_FrameAndCollide [I] frame end: animation, size, place on screen, collision lists A and B, draw list (code read 2026-12-22)
+| Soldier_FrameAndCollide [C] frame end: animation, size, place on screen, collision lists A and B, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 0195F2
 loc_0195F6:
@@ -9032,7 +9032,7 @@ loc_0195F6:
 	jsr	(Collide_AddToListB).w	| 01960C
 	jsr	(Collide_AddToListA).w	| 019610
 	jmp	(DrawList_Add).w	| 019614
-| Soldier_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| Soldier_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 019618
 loc_01961C:
@@ -9060,7 +9060,7 @@ Soldier_UnusedFrameEndB:
 	move.l	a0,0x3C(a6)	| 019662
 	jsr	(Obj_UpdateScreenPos).w	| 019666
 	jmp	(DrawList_Add).w	| 01966A
-| Soldier_FrameAndCollide2 [I] frame end: animation, size, place on screen, collision list C, draw list (code read 2026-12-22)
+| Soldier_FrameAndCollide2 [C] frame end: animation, size, place on screen, collision list C, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_FrameAndCollide2:
 	jsr	(Anim_SetAction).w	| 01966E
 	jsr	(Obj_SetShrink).w	| 019672
@@ -9105,10 +9105,10 @@ Soldier_OnHitDispatch_1:
 	add.w	d0,d0	| 0196FE
 	movea.l	(a0,d0.w),a0	| 019700
 	jmp	(a0)	| 019704
-| Soldier_OnHitSoundAnim07Setup [I] prepares the next state; branched to from Soldier_OnHitSoundAnim07 (code read 2026-12-22)
+| Soldier_OnHitSoundAnim07Setup [C] prepares the next state; branched to from Soldier_OnHitSoundAnim07 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim07Setup:
 	move.l	#Soldier_OnHitSoundAnim07Blink,(a6)	| 019706
-| Soldier_OnHitSoundAnim07Blink [I] waits until the attacker is done with its hit; blinks; after Soldier_OnHitSoundAnim07Setup (code read 2026-12-22)
+| Soldier_OnHitSoundAnim07Blink [C] waits until the attacker is done with its hit; blinks; after Soldier_OnHitSoundAnim07Setup (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim07Blink:
 	movea.l	0xA8(a6),a0	| 01970C
 	tst.b	0x7B(a0)	| 019710
@@ -9119,13 +9119,13 @@ Soldier_OnHitSoundAnim07Blink:
 Soldier_OnHitDispatch_2:
 	movea.l	0xA4(a6),a0	| 019722
 	jmp	(a0)	| 019726
-| Soldier_OnHitDispatch_100Nothing [I] returns at once; entry of Soldier_OnHitDispatch_1Table (code read 2026-12-22)
+| Soldier_OnHitDispatch_100Nothing [C] returns at once; entry of Soldier_OnHitDispatch_1Table (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitDispatch_100Nothing:
 	rts	| 019728
-| Soldier_OnHitDispatch_101Nothing [I] returns at once; entry of Soldier_OnHitDispatch_1Table (code read 2026-12-22)
+| Soldier_OnHitDispatch_101Nothing [C] returns at once; entry of Soldier_OnHitDispatch_1Table (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitDispatch_101Nothing:
 	rts	| 01972A
-| Soldier_OnHitDispatch_102Nothing [I] returns at once; entry of Soldier_OnHitDispatch_1Table (code read 2026-12-22)
+| Soldier_OnHitDispatch_102Nothing [C] returns at once; entry of Soldier_OnHitDispatch_1Table (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitDispatch_102Nothing:
 	rts	| 01972C
 | Soldier_OnHitDispatch_3 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
@@ -9144,7 +9144,7 @@ Soldier_OnHitSoundAnim07:
 	move.w	#0x7,0x74(a6)	| 01974A
 	move.l	#Soldier_OnHitSoundAnim07SetSpeed,0xA4(a6)	| 019750
 	bra.b	Soldier_OnHitSoundAnim07Setup	| 019758
-| Soldier_OnHitSoundAnim07SetSpeed [I] sets its speed; after Soldier_OnHitSoundAnim07 (code read 2026-12-22)
+| Soldier_OnHitSoundAnim07SetSpeed [C] sets its speed; after Soldier_OnHitSoundAnim07 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim07SetSpeed:
 	move.l	#0x40000,0x5C(a6)	| 01975A
 	move.l	#0xFFFFC000,0x60(a6)	| 019762
@@ -9154,7 +9154,7 @@ Soldier_OnHitSoundAnim07SetSpeed:
 	neg.l	0x60(a6)	| 019778
 loc_01977C:
 	move.l	#Soldier_OnHitSoundAnim07Move,(a6)	| 01977C
-| Soldier_OnHitSoundAnim07Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Soldier_OnHitSoundAnim07SetSpeed (code read 2026-12-22)
+| Soldier_OnHitSoundAnim07Move [C] sets its speed; tests where it is on the screen; moves with its speed; after Soldier_OnHitSoundAnim07SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim07Move:
 	jsr	(Obj_UpdateScreenPos).w	| 019782
 	move.w	0x14(a6),d0	| 019786
@@ -9168,7 +9168,7 @@ Soldier_OnHitSoundAnim07Move:
 loc_0197A8:
 	move.l	0x5C(a6),d0	| 0197A8
 	add.l	d0,0x50(a6)	| 0197AC
-| Soldier_OnHitSoundAnim07Blink2 [I] sets its speed; blinks; reads or changes the hits left (+$86); after Soldier_OnHitSoundAnim07Move (code read 2026-12-22)
+| Soldier_OnHitSoundAnim07Blink2 [C] sets its speed; blinks; reads or changes the hits left (+$86); after Soldier_OnHitSoundAnim07Move (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim07Blink2:
 	eori.b	#0x1,0x20(a6)	| 0197B0
 	move.l	0x60(a6),d0	| 0197B6
@@ -9185,7 +9185,7 @@ Soldier_OnHitSoundAnim08:
 	move.w	#0x8,0x74(a6)	| 0197DA
 	move.l	#Soldier_OnHitSoundAnim08SetSpeed,0xA4(a6)	| 0197E0
 	bra.w	Soldier_OnHitSoundAnim07Setup	| 0197E8
-| Soldier_OnHitSoundAnim08SetSpeed [I] sets its speed; after Soldier_OnHitSoundAnim08 (code read 2026-12-22)
+| Soldier_OnHitSoundAnim08SetSpeed [C] sets its speed; after Soldier_OnHitSoundAnim08 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim08SetSpeed:
 	move.l	#0x50000,0x5C(a6)	| 0197EC
 	move.l	#0xFFFFC000,0x60(a6)	| 0197F4
@@ -9195,7 +9195,7 @@ Soldier_OnHitSoundAnim08SetSpeed:
 	neg.l	0x60(a6)	| 01980A
 loc_01980E:
 	move.l	#Soldier_OnHitSoundAnim08ColumnTest,(a6)	| 01980E
-| Soldier_OnHitSoundAnim08ColumnTest [I] tests where it is on the screen; after Soldier_OnHitSoundAnim08SetSpeed (code read 2026-12-22)
+| Soldier_OnHitSoundAnim08ColumnTest [C] tests where it is on the screen; after Soldier_OnHitSoundAnim08SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim08ColumnTest:
 	jsr	(Obj_UpdateScreenPos).w	| 019814
 	move.w	0x14(a6),d0	| 019818
@@ -9210,7 +9210,7 @@ Soldier_OnHitSoundAnim08ColumnTest:
 Soldier_OnHitMove:
 	move.l	0x5C(a6),d0	| 01983A
 	add.l	d0,0x50(a6)	| 01983E
-| Soldier_OnHitSoundAnim08Blink [I] sets its speed; blinks; reads or changes the hits left (+$86); after Soldier_OnHitSoundAnim08ColumnTest (code read 2026-12-22)
+| Soldier_OnHitSoundAnim08Blink [C] sets its speed; blinks; reads or changes the hits left (+$86); after Soldier_OnHitSoundAnim08ColumnTest (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim08Blink:
 	eori.b	#0x1,0x20(a6)	| 019842
 	move.l	0x60(a6),d0	| 019848
@@ -9220,14 +9220,14 @@ Soldier_OnHitSoundAnim08Blink:
 	tst.w	0x86(a6)	| 019858
 	bne.w	Soldier_OnHitSoundAnim07Resume	| 01985C
 	bra.w	Soldier_OnHitSoundAnim18	| 019860
-| Soldier_OnHitDispatch_302Chain [I] starts another routine and gives it the one to run next; sound $33; sub-action $7; entry of Soldier_OnHitDispatch_3Table (code read 2026-12-22)
+| Soldier_OnHitDispatch_302Chain [C] starts another routine and gives it the one to run next; sound $33; sub-action $7; entry of Soldier_OnHitDispatch_3Table (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitDispatch_302Chain:
 	move.w	#0x33,d0	| 019864
 	jsr	(Sound_PlayPanned).w	| 019868
 	move.w	#0x7,0x74(a6)	| 01986C
 	move.l	#Soldier_OnHitDispatch_302SetSpeed,0xA4(a6)	| 019872
 	bra.w	Soldier_OnHitSoundAnim07Setup	| 01987A
-| Soldier_OnHitDispatch_302SetSpeed [I] sets its speed; after Soldier_OnHitDispatch_302Chain (code read 2026-12-22)
+| Soldier_OnHitDispatch_302SetSpeed [C] sets its speed; after Soldier_OnHitDispatch_302Chain (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitDispatch_302SetSpeed:
 	move.l	#0x0,0x5C(a6)	| 01987E
 	move.l	#0x2000,0x60(a6)	| 019886
@@ -9237,7 +9237,7 @@ Soldier_OnHitDispatch_302SetSpeed:
 	neg.l	0x60(a6)	| 01989C
 loc_0198A0:
 	move.l	#Soldier_OnHitDispatch_302End,(a6)	| 0198A0
-| Soldier_OnHitDispatch_302End [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; blinks; after Soldier_OnHitDispatch_302SetSpeed (code read 2026-12-22)
+| Soldier_OnHitDispatch_302End [C] sets its speed; tests where it is on the screen; ends the object; moves with its speed; blinks; after Soldier_OnHitDispatch_302SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitDispatch_302End:
 	move.l	0x5C(a6),d0	| 0198A6
 	add.l	d0,0x50(a6)	| 0198AA
@@ -9259,7 +9259,7 @@ Soldier_OnHitSoundAnim0C:
 	move.l	a4,0x90(a6)	| 0198EA
 	jsr	(Obj_FaceTarget).w	| 0198EE
 	move.l	#Soldier_OnHitSoundAnim0CFrame,(a6)	| 0198F2
-| Soldier_OnHitSoundAnim0CFrame [I] acts on a given animation frame; after Soldier_OnHitSoundAnim0C (code read 2026-12-22)
+| Soldier_OnHitSoundAnim0CFrame [C] acts on a given animation frame; after Soldier_OnHitSoundAnim0C (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim0CFrame:
 	btst.b	#0x3,0x79(a6)	| 0198F8
 	beq.w	Soldier_FrameNoCollide	| 0198FE
@@ -9267,14 +9267,14 @@ Soldier_OnHitSoundAnim0CFrame:
 	nop	| 019906
 	andi.b	#0xF7,0x79(a6)	| 019908
 	move.l	#Soldier_OnHitSoundAnim0CFrame2,(a6)	| 01990E
-| Soldier_OnHitSoundAnim0CFrame2 [I] acts on a given animation frame; after Soldier_OnHitSoundAnim0CFrame (code read 2026-12-22)
+| Soldier_OnHitSoundAnim0CFrame2 [C] acts on a given animation frame; after Soldier_OnHitSoundAnim0CFrame (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim0CFrame2:
 	btst.b	#0x3,0x79(a6)	| 019914
 	beq.w	Soldier_FrameNoCollide	| 01991A
 	jsr	(Soldier_OnHitSoundAnim0CSpawn,pc)	| 01991E
 	nop	| 019922
 	move.l	#Soldier_OnHitSoundAnim0CAnim,(a6)	| 019924
-| Soldier_OnHitSoundAnim0CAnim [I] goes on with Soldier_OnHitEnd_1; until its animation ends; after Soldier_OnHitSoundAnim0CFrame2 (code read 2026-12-22)
+| Soldier_OnHitSoundAnim0CAnim [C] goes on with Soldier_OnHitEnd_1; until its animation ends; after Soldier_OnHitSoundAnim0CFrame2 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim0CAnim:
 	tst.b	0x79(a6)	| 01992A
 	bpl.w	Soldier_FrameNoCollide	| 01992E
@@ -9286,7 +9286,7 @@ Soldier_OnHitSoundAnim0CAnim:
 Soldier_OnHitEnd_1:
 	jsr	(Obj_ReleaseScrollLock).w	| 01994A
 	jmp	(Task_Kill).l	| 01994E
-| Soldier_OnHitSoundAnim0CSpawn [I] spawns an object; called by Soldier_OnHitSoundAnim0CFrame (code read 2026-12-22)
+| Soldier_OnHitSoundAnim0CSpawn [C] spawns an object; called by Soldier_OnHitSoundAnim0CFrame (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim0CSpawn:
 	lea.l	(Soldier_OnHitSoundAnim0CMove,pc),a0	| 019954
 	nop	| 019958
@@ -9300,7 +9300,7 @@ Soldier_OnHitSoundAnim0CSpawn:
 	move.l	#Obj_Draw,0x38(a1)	| 01997A
 	move.l	a6,0x94(a1)	| 019982
 	rts	| 019986
-| Soldier_OnHitSoundAnim0CMove [I] sets its speed; sound $50; moves; after Soldier_OnHitSoundAnim0CSpawn (code read 2026-12-22)
+| Soldier_OnHitSoundAnim0CMove [C] sets its speed; sound $50; moves; after Soldier_OnHitSoundAnim0CSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim0CMove:
 	move.w	#0x50,d0	| 019988
 	jsr	(Sound_PlayPanned).w	| 01998C
@@ -9330,7 +9330,7 @@ Soldier_OnHitSoundAnim18:
 	move.w	#0x18,0x74(a6)	| 0199F2
 	andi.b	#0x7F,0x79(a6)	| 0199F8
 	move.l	#Soldier_OnHitSoundAnim18Anim,(a6)	| 0199FE
-| Soldier_OnHitSoundAnim18Anim [I] goes on with Soldier_OnHitEnd_3; until its animation ends; after Soldier_OnHitSoundAnim18 (code read 2026-12-22)
+| Soldier_OnHitSoundAnim18Anim [C] goes on with Soldier_OnHitEnd_3; until its animation ends; after Soldier_OnHitSoundAnim18 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim18Anim:
 	tst.b	0x79(a6)	| 019A04
 	bpl.w	Soldier_FrameNoCollide	| 019A08
@@ -9342,7 +9342,7 @@ Soldier_OnHitSoundAnim18Anim:
 Soldier_OnHitEnd_3:
 	jsr	(Obj_ReleaseScrollLock).w	| 019A24
 	jmp	(Task_Kill).l	| 019A28
-| Soldier_OnHitTakeHitResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Soldier_OnHitTakeHit (code read 2026-12-22)
+| Soldier_OnHitTakeHitResume [C] goes on with the saved routine; sets or uses its hit routine; branched to from Soldier_OnHitTakeHit (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitTakeHitResume:
 	clr.b	0x71(a6)	| 019A2E
 	jsr	(Anim_SetAction).w	| 019A32
@@ -9354,7 +9354,7 @@ Soldier_OnHitTakeHitResume:
 	beq.w	Soldier_OnHitTakeHitAct12	| 019A52
 	movea.l	(a6),a0	| 019A56
 	jmp	(a0)	| 019A58
-| Soldier_OnHitSoundAnim0CBlinkWait [I] goes on with the saved routine; waits +$B0 frames; blinks; after Soldier_OnHitSoundAnim0CAnim (code read 2026-12-22)
+| Soldier_OnHitSoundAnim0CBlinkWait [C] goes on with the saved routine; waits +$B0 frames; blinks; after Soldier_OnHitSoundAnim0CAnim (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim0CBlinkWait:
 	eori.b	#0x1,0x20(a6)	| 019A5A
 	subq.w	#0x1,0xB0(a6)	| 019A60
@@ -9367,20 +9367,20 @@ Soldier_OnHitDispatch_1Table:
 	dc.l	Soldier_OnHitDispatch_100Nothing
 	dc.l	Soldier_OnHitDispatch_101Nothing
 	dc.l	Soldier_OnHitDispatch_102Nothing
-| Soldier_OnHitDispatch_3Table [I] pointer table read by Soldier_OnHitDispatch_3 (code read 2026-12-22)
+| Soldier_OnHitDispatch_3Table [C] pointer table read by Soldier_OnHitDispatch_3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $01973C)
 Soldier_OnHitDispatch_3Table:
 	dc.l	Soldier_OnHitSoundAnim07
 	dc.l	Soldier_OnHitSoundAnim08
 	dc.l	Soldier_OnHitDispatch_302Chain
-| Soldier_OnHitSoundAnim07Resume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Soldier_OnHitSoundAnim07Blink2 (code read 2026-12-22)
+| Soldier_OnHitSoundAnim07Resume [C] goes on with the saved routine; sets or uses its hit routine; branched to from Soldier_OnHitSoundAnim07Blink2 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitSoundAnim07Resume:
 	clr.b	0xE8(a6)	| 019A8C
 	move.l	#Soldier_OnHit,0xEA(a6)	| 019A90
 	move.b	#0xF,0xF9(a6)	| 019A98
 	move.l	0xC(a6),(a6)	| 019A9E
 	bra.w	Soldier_FrameAndCollide	| 019AA2
-| Soldier_OnHitTakeHitResume2 [I] goes on with the saved routine; sets or uses its hit routine; branched to from Soldier_OnHitTakeHit (code read 2026-12-22)
+| Soldier_OnHitTakeHitResume2 [C] goes on with the saved routine; sets or uses its hit routine; branched to from Soldier_OnHitTakeHit (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitTakeHitResume2:
 	clr.b	0xE8(a6)	| 019AA6
 	move.l	0xEA(a6),(a6)	| 019AAA
@@ -9411,7 +9411,7 @@ Soldier_OnHitDispatch_5:
 | Soldier_OnHitEnd_4 [C] state reached from Soldier_OnHit; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls
 Soldier_OnHitEnd_4:
 	jmp	(Task_Kill).w	| 019B06
-| Soldier_OnHitDispatch_6SetSpeed [I] sets its speed; after Soldier_OnHitDispatch_6 (code read 2026-12-22)
+| Soldier_OnHitDispatch_6SetSpeed [C] sets its speed; after Soldier_OnHitDispatch_6 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitDispatch_6SetSpeed:
 	btst.b	#0x5,0xE8(a6)	| 019B0A
 	beq.w	Soldier_OnHitDispatch_6	| 019B10
@@ -9567,7 +9567,7 @@ Soldier_FireRifleSpawn:
 	move.l	#Obj_Draw,0x38(a1)	| 019D34
 	move.l	a6,0x94(a1)	| 019D3C
 	move.l	#Soldier_FireRifleSpawnAnim,(a6)	| 019D40
-| Soldier_FireRifleSpawnAnim [I] until its animation ends; after Soldier_FireRifleSpawn (code read 2026-12-22)
+| Soldier_FireRifleSpawnAnim [C] until its animation ends; after Soldier_FireRifleSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_FireRifleSpawnAnim:
 	tst.b	0x79(a6)	| 019D46
 	bpl.w	Soldier_FrameAndCollide	| 019D4A
@@ -9622,7 +9622,7 @@ Soldier_BulletEnd_1:
 	btst.b	#0x0,0xB7(a6)	| 019E20
 	beq.w	Soldier_FrameAndCollide	| 019E26
 	jmp	(Task_Kill).l	| 019E2A
-| Soldier_BulletSpawn [I] spawns an object; called by Soldier_Bullet (code read 2026-12-22)
+| Soldier_BulletSpawn [C] spawns an object; called by Soldier_Bullet (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_BulletSpawn:
 	lea.l	(Soldier_BulletSetup,pc),a0	| 019E30
 	nop	| 019E34
@@ -9636,7 +9636,7 @@ Soldier_BulletSpawn:
 	move.l	#Obj_Draw,0x38(a1)	| 019E56
 	move.l	a6,0x94(a1)	| 019E5E
 	rts	| 019E62
-| Soldier_BulletSetup [I] prepares the next state; after Soldier_BulletSpawn (code read 2026-12-22)
+| Soldier_BulletSetup [C] prepares the next state; after Soldier_BulletSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_BulletSetup:
 	move.b	#0x0,0x1E(a6)	| 019E64
 	movea.l	0x94(a6),a0	| 019E6A
@@ -9658,7 +9658,7 @@ Soldier_BulletEnd_2:
 	subq.w	#0x1,0xB0(a6)	| 019EAE
 	bpl.b	loc_019E8C	| 019EB2
 	jmp	(Task_Kill).l	| 019EB4
-| Soldier_BulletChain [I] goes on with Soldier_Action11CheckEdge_2; after Soldier_Bullet (code read 2026-12-22)
+| Soldier_BulletChain [C] goes on with Soldier_Action11CheckEdge_2; after Soldier_Bullet (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_BulletChain:
 	move.l	#Soldier_Action11CheckEdge_2,0xA4(a6)	| 019EBA
 	move.l	#Soldier_BulletEnd_3,(a6)	| 019EC2
@@ -9708,13 +9708,13 @@ Soldier_FireRifleBSpawn:
 	move.l	#Obj_Draw,0x38(a1)	| 019F5E
 	move.l	a6,0x94(a1)	| 019F66
 	move.l	#Soldier_FireRifleBSpawnAnim,(a6)	| 019F6A
-| Soldier_FireRifleBSpawnAnim [I] until its animation ends; after Soldier_FireRifleBSpawn (code read 2026-12-22)
+| Soldier_FireRifleBSpawnAnim [C] until its animation ends; after Soldier_FireRifleBSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_FireRifleBSpawnAnim:
 	tst.b	0x79(a6)	| 019F70
 	bpl.w	Soldier_FrameAndCollide	| 019F74
 	move.w	#0x1E,0xB0(a6)	| 019F78
 	move.l	#Soldier_FireRifleBSpawnWait,(a6)	| 019F7E
-| Soldier_FireRifleBSpawnWait [I] goes on with the saved routine; waits +$B0 frames; after Soldier_FireRifleBSpawnAnim (code read 2026-12-22)
+| Soldier_FireRifleBSpawnWait [C] goes on with the saved routine; waits +$B0 frames; after Soldier_FireRifleBSpawnAnim (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_FireRifleBSpawnWait:
 	subq.w	#0x1,0xB0(a6)	| 019F84
 	bpl.w	Soldier_FrameAndCollide	| 019F88
@@ -9760,7 +9760,7 @@ Soldier_BulletBEnd:
 	btst.b	#0x0,0xB7(a6)	| 01A03E
 	beq.w	Soldier_FrameAndCollide	| 01A044
 	jmp	(Task_Kill).l	| 01A048
-| Soldier_WaitWaveA [I] entry 35 first state: waits for its wave, takes a scroll lock (code read)
+| Soldier_WaitWaveA [C] entry 35 first state: waits for its wave, takes a scroll lock (code read) [ran in MAME, step 6]
 Soldier_WaitWaveA:
 	clr.b	0x71(a6)	| 01A04E
 	move.w	#0x4,0x74(a6)	| 01A052
@@ -9770,7 +9770,7 @@ Soldier_WaitWaveA:
 	move.b	#0xF9,0x68(a6)	| 01A064
 	move.b	#0xF9,0x69(a6)	| 01A06A
 	move.l	#Soldier_WaitWaveAWaitWave,(a6)	| 01A070
-| Soldier_WaitWaveAWaitWave [I] waits for its wave; after Soldier_WaitWaveA (code read 2026-12-22)
+| Soldier_WaitWaveAWaitWave [C] waits for its wave; after Soldier_WaitWaveA (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_WaitWaveAWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01A076
 	beq.w	loc_01A082	| 01A07A
@@ -9855,7 +9855,7 @@ Soldier_ThrowSpawn:
 	move.l	#Obj_Draw,0x38(a1)	| 01A188
 	move.l	a6,0x94(a1)	| 01A190
 	move.l	#Soldier_ThrowSpawnAnim,(a6)	| 01A194
-| Soldier_ThrowSpawnAnim [I] goes on with the saved routine; until its animation ends; after Soldier_ThrowSpawn (code read 2026-12-22)
+| Soldier_ThrowSpawnAnim [C] goes on with the saved routine; until its animation ends; after Soldier_ThrowSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_ThrowSpawnAnim:
 	tst.b	0x79(a6)	| 01A19A
 	bpl.w	Soldier_FrameAndCollide	| 01A19E
@@ -9925,7 +9925,7 @@ Soldier_DropIn:
 	andi.b	#0x7F,0x79(a6)	| 01A2AE
 	jsr	(Anim_SetAction).w	| 01A2B4
 	move.l	#Soldier_DropInZoom,(a6)	| 01A2B8
-| Soldier_DropInZoom [I] changes its size; after Soldier_DropIn (code read 2026-12-22)
+| Soldier_DropInZoom [C] changes its size; after Soldier_DropIn (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_DropInZoom:
 	addq.b	#0x1,0x68(a6)	| 01A2BE
 	addq.b	#0x1,0x69(a6)	| 01A2C2
@@ -9933,7 +9933,7 @@ Soldier_DropInZoom:
 	move.b	#0xFF,0x68(a6)	| 01A2CA
 	move.b	#0xFF,0x69(a6)	| 01A2D0
 	move.l	#Soldier_DropInAnim,(a6)	| 01A2D6
-| Soldier_DropInAnim [I] goes on with the saved routine; until its animation ends; moves; after Soldier_DropInZoom (code read 2026-12-22)
+| Soldier_DropInAnim [C] goes on with the saved routine; until its animation ends; moves; after Soldier_DropInZoom (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_DropInAnim:
 	addi.l	#0x8000,0x54(a6)	| 01A2DC
 	tst.b	0x79(a6)	| 01A2E4
@@ -9993,7 +9993,7 @@ Soldier_WalkToP1Move:
 loc_01A3B4:
 	move.l	#Soldier_WalkToP1MoveMove,(a6)	| 01A3B4
 	bra.w	Soldier_FrameAndCollide	| 01A3BA
-| Soldier_WalkToP1MoveMove [I] sets its speed; moves with its speed; after Soldier_WalkToP1Move (code read 2026-12-22)
+| Soldier_WalkToP1MoveMove [C] sets its speed; moves with its speed; after Soldier_WalkToP1Move (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_WalkToP1MoveMove:
 	move.l	0x5C(a6),d0	| 01A3BE
 	add.l	d0,0x50(a6)	| 01A3C2
@@ -10008,7 +10008,7 @@ Soldier_WalkToP1End:
 	beq.w	Soldier_FrameAndCollide	| 01A3DE
 	jsr	(Obj_DropScrollLock).w	| 01A3E2
 	jmp	(Task_Kill).l	| 01A3E6
-| Soldier_WaitWaveB [I] entry 36 first state: like Soldier_WaitWaveA with action $0A (code read)
+| Soldier_WaitWaveB [C] entry 36 first state: like Soldier_WaitWaveA with action $0A (code read) [ran in MAME, step 6]
 Soldier_WaitWaveB:
 	clr.b	0x71(a6)	| 01A3EC
 	move.w	#0xA,0x74(a6)	| 01A3F0
@@ -10018,7 +10018,7 @@ Soldier_WaitWaveB:
 	move.b	#0xF9,0x68(a6)	| 01A402
 	move.b	#0xF9,0x69(a6)	| 01A408
 	move.l	#Soldier_WaitWaveBWaitWave,(a6)	| 01A40E
-| Soldier_WaitWaveBWaitWave [I] waits for its wave; after Soldier_WaitWaveB (code read 2026-12-22)
+| Soldier_WaitWaveBWaitWave [C] waits for its wave; after Soldier_WaitWaveB (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_WaitWaveBWaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01A414
 	beq.w	loc_01A420	| 01A418
@@ -10082,13 +10082,13 @@ Soldier_WaitWaveRandomSideSpawn:
 	move.l	a1,0x98(a6)	| 01A4EA
 	andi.b	#0xDF,0xB7(a6)	| 01A4EE
 	move.l	#Soldier_WaitWaveRandomSideSpawnSetSpeed,(a6)	| 01A4F4
-| Soldier_WaitWaveRandomSideSpawnSetSpeed [I] sets its speed; after Soldier_WaitWaveRandomSideSpawn (code read 2026-12-22)
+| Soldier_WaitWaveRandomSideSpawnSetSpeed [C] sets its speed; after Soldier_WaitWaveRandomSideSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_WaitWaveRandomSideSpawnSetSpeed:
 	btst.b	#0x5,0xB7(a6)	| 01A4FA
 	beq.w	Soldier_FrameNoCollide	| 01A500
 	move.l	#0x30000,0x64(a6)	| 01A504
 	move.l	#Soldier_WaitWaveRandomSideSpawnFall,(a6)	| 01A50C
-| Soldier_WaitWaveRandomSideSpawnFall [I] moves up and down with gravity; after Soldier_WaitWaveRandomSideSpawnSetSpeed (code read 2026-12-22)
+| Soldier_WaitWaveRandomSideSpawnFall [C] moves up and down with gravity; after Soldier_WaitWaveRandomSideSpawnSetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_WaitWaveRandomSideSpawnFall:
 	move.l	0x64(a6),d0	| 01A512
 	sub.l	d0,0x24(a6)	| 01A516
@@ -10096,7 +10096,7 @@ Soldier_WaitWaveRandomSideSpawnFall:
 	bhi.w	Soldier_FrameNoCollide	| 01A520
 	move.w	#0x1E,0xB0(a6)	| 01A524
 	move.l	#Soldier_WaitWaveRandomSideSpawnWait,(a6)	| 01A52A
-| Soldier_WaitWaveRandomSideSpawnWait [I] sets its speed; waits +$B0 frames; after Soldier_WaitWaveRandomSideSpawnFall (code read 2026-12-22)
+| Soldier_WaitWaveRandomSideSpawnWait [C] sets its speed; waits +$B0 frames; after Soldier_WaitWaveRandomSideSpawnFall (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_WaitWaveRandomSideSpawnWait:
 	subq.w	#0x1,0xB0(a6)	| 01A530
 	bpl.w	Soldier_FrameNoCollide	| 01A534
@@ -10119,7 +10119,7 @@ Soldier_WaitWaveRandomSideFallAnim14:
 	move.w	#0x14,0x74(a6)	| 01A57A
 	andi.b	#0x7F,0x79(a6)	| 01A580
 	move.l	#Soldier_WaitWaveRandomSideFallAnim14Anim,(a6)	| 01A586
-| Soldier_WaitWaveRandomSideFallAnim14Anim [I] goes on with the saved routine; until its animation ends; after Soldier_WaitWaveRandomSideFallAnim14 (code read 2026-12-22)
+| Soldier_WaitWaveRandomSideFallAnim14Anim [C] goes on with the saved routine; until its animation ends; after Soldier_WaitWaveRandomSideFallAnim14 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_WaitWaveRandomSideFallAnim14Anim:
 	tst.b	0x79(a6)	| 01A58C
 	bpl.w	Soldier_FrameNoCollide	| 01A590
@@ -10128,7 +10128,7 @@ Soldier_WaitWaveRandomSideFallAnim14Anim:
 	move.b	#0x0,0xF9(a6)	| 01A59E
 	move.l	0xC(a6),(a6)	| 01A5A4
 	bra.w	Soldier_FrameNoCollide	| 01A5A8
-| Soldier_WaitWaveRandomSideSpawnMove [I] sets its speed; moves; after Soldier_WaitWaveRandomSideSpawn (code read 2026-12-22)
+| Soldier_WaitWaveRandomSideSpawnMove [C] sets its speed; moves; after Soldier_WaitWaveRandomSideSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_WaitWaveRandomSideSpawnMove:
 	move.b	#0x0,0x1E(a6)	| 01A5AC
 	movea.l	0x94(a6),a0	| 01A5B2
@@ -10139,7 +10139,7 @@ Soldier_WaitWaveRandomSideSpawnMove:
 	subq.w	#0x1,0x54(a6)	| 01A5CE
 	move.l	#0x40000,0x64(a6)	| 01A5D2
 	move.l	#Soldier_WaitWaveRandomSideSpawnFall2,(a6)	| 01A5DA
-| Soldier_WaitWaveRandomSideSpawnFall2 [I] moves up and down with gravity; after Soldier_WaitWaveRandomSideSpawnMove (code read 2026-12-22)
+| Soldier_WaitWaveRandomSideSpawnFall2 [C] moves up and down with gravity; after Soldier_WaitWaveRandomSideSpawnMove (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_WaitWaveRandomSideSpawnFall2:
 	move.l	0x64(a6),d0	| 01A5E0
 	sub.l	d0,0x24(a6)	| 01A5E4
@@ -10149,7 +10149,7 @@ Soldier_WaitWaveRandomSideSpawnFall2:
 	ori.b	#0x20,0xB7(a0)	| 01A5F6
 	andi.b	#0xDF,0xB7(a6)	| 01A5FC
 	move.l	#Soldier_WaitWaveRandomSideSpawnSetSpeed2,(a6)	| 01A602
-| Soldier_WaitWaveRandomSideSpawnSetSpeed2 [I] sets its speed; after Soldier_WaitWaveRandomSideSpawnFall2 (code read 2026-12-22)
+| Soldier_WaitWaveRandomSideSpawnSetSpeed2 [C] sets its speed; after Soldier_WaitWaveRandomSideSpawnFall2 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_WaitWaveRandomSideSpawnSetSpeed2:
 	btst.b	#0x5,0xB7(a6)	| 01A608
 	beq.w	Soldier_FrameNoCollide	| 01A60E
@@ -10194,7 +10194,7 @@ Soldier_WaitWaveTruckSpawn:
 	move.l	a1,0x98(a6)	| 01A6A2
 	andi.b	#0xDF,0xB7(a6)	| 01A6A6
 	move.l	#Soldier_WaitWaveTruckSpawnSpawn,(a6)	| 01A6AC
-| Soldier_WaitWaveTruckSpawnSpawn [I] sets its speed; spawns Soldier_WaitWaveTruckWaitAnim12; moves; reads or changes the hits left (+$86); sets or uses its hit routine; after Soldier_WaitWaveTruckSpawn (code read 2026-12-22)
+| Soldier_WaitWaveTruckSpawnSpawn [C] sets its speed; spawns Soldier_WaitWaveTruckWaitAnim12; moves; reads or changes the hits left (+$86); sets or uses its hit routine; after Soldier_WaitWaveTruckSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_WaitWaveTruckSpawnSpawn:
 	btst.b	#0x5,0xB7(a6)	| 01A6B2
 	beq.w	Soldier_FrameNoCollide	| 01A6B8
@@ -10278,14 +10278,14 @@ Soldier_WaitWaveTruckFallAnim14:
 	move.w	#0x14,0x74(a6)	| 01A81E
 	andi.b	#0x7F,0x79(a6)	| 01A824
 	move.l	#Soldier_WaitWaveTruckFallAnim14Anim,(a6)	| 01A82A
-| Soldier_WaitWaveTruckFallAnim14Anim [I] goes on with the saved routine; until its animation ends; after Soldier_WaitWaveTruckFallAnim14 (code read 2026-12-22)
+| Soldier_WaitWaveTruckFallAnim14Anim [C] goes on with the saved routine; until its animation ends; after Soldier_WaitWaveTruckFallAnim14 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_WaitWaveTruckFallAnim14Anim:
 	tst.b	0x79(a6)	| 01A830
 	bpl.w	Soldier_FrameNoCollide	| 01A834
 	move.b	#0x0,0xF9(a6)	| 01A838
 	move.l	0xC(a6),(a6)	| 01A83E
 	bra.w	Soldier_FrameNoCollide	| 01A842
-| Soldier_WaitWaveTruckSpawnValues [I] values read by Soldier_WaitWaveTruckSpawnSpawn (code read 2026-12-22)
+| Soldier_WaitWaveTruckSpawnValues [C] values read by Soldier_WaitWaveTruckSpawnSpawn (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read at $01A7C8)
 Soldier_WaitWaveTruckSpawnValues:
 	dc.w	0x00B4,0x0078,0x003C
@@ -10398,7 +10398,7 @@ Soldier_Action10:
 	move.l	a4,0x90(a6)	| 01AA02
 	jsr	(Obj_FaceTarget).w	| 01AA06
 	move.l	#Soldier_Action10Anim,(a6)	| 01AA0A
-| Soldier_Action10Anim [I] goes on with the saved routine; until its animation ends; after Soldier_Action10 (code read 2026-12-22)
+| Soldier_Action10Anim [C] goes on with the saved routine; until its animation ends; after Soldier_Action10 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_Action10Anim:
 	tst.b	0x79(a6)	| 01AA10
 	bpl.w	Soldier_FrameAndCollide	| 01AA14
@@ -10412,7 +10412,7 @@ Soldier_Action11:
 	move.w	#0x11,0x74(a6)	| 01AA32
 	move.w	#0x3C,0xB0(a6)	| 01AA38
 	move.l	#Soldier_Action11Wait,(a6)	| 01AA3E
-| Soldier_Action11Wait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; after Soldier_Action11 (code read 2026-12-22)
+| Soldier_Action11Wait [C] goes on with the saved routine; aims at a player; waits +$B0 frames; after Soldier_Action11 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_Action11Wait:
 	jsr	(Obj_AimAtP1).w	| 01AA44
 	move.l	a4,0x90(a6)	| 01AA48
@@ -10422,14 +10422,14 @@ Soldier_Action11Wait:
 	move.b	#0x0,0xF9(a6)	| 01AA58
 	move.l	0xC(a6),(a6)	| 01AA5E
 	bra.w	Soldier_FrameAndCollide	| 01AA62
-| Soldier_OnHitTakeHitAct12 [I] sub-action $12; branched to from Soldier_OnHitTakeHitResume (code read 2026-12-22)
+| Soldier_OnHitTakeHitAct12 [C] sub-action $12; branched to from Soldier_OnHitTakeHitResume (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitTakeHitAct12:
 	andi.b	#0x7F,0x79(a6)	| 01AA66
 	move.w	#0x12,0x74(a6)	| 01AA6C
 	jsr	(Anim_SetAction).w	| 01AA72
 	move.w	#0x78,0xB0(a6)	| 01AA76
 	move.l	#Soldier_OnHitTakeHitAct12Wait,(a6)	| 01AA7C
-| Soldier_OnHitTakeHitAct12Wait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; after Soldier_OnHitTakeHitAct12 (code read 2026-12-22)
+| Soldier_OnHitTakeHitAct12Wait [C] goes on with the saved routine; aims at a player; waits +$B0 frames; after Soldier_OnHitTakeHitAct12 (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_OnHitTakeHitAct12Wait:
 	jsr	(Obj_AimAtP1).w	| 01AA82
 	move.l	a4,0x90(a6)	| 01AA86
@@ -10463,12 +10463,12 @@ Soldier_Action11Dispatch:
 	move.b	d0,0xB6(a6)	| 01AADE
 	movea.l	(a7)+,a0	| 01AAE2
 	jmp	(a0)	| 01AAE4
-| Soldier_Action11DispatchTable [I] pointer table read by Soldier_Action11Dispatch (code read 2026-12-22)
+| Soldier_Action11DispatchTable [C] pointer table read by Soldier_Action11Dispatch (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $01AAD2)
 Soldier_Action11DispatchTable:
 	dc.l	Soldier_Action11Dispatch00Chain
 	dc.l	Soldier_Action11Pick_1
-| Soldier_Action11DispatchAim [I] aims at a player; called by Soldier_Action11Dispatch (code read 2026-12-22)
+| Soldier_Action11DispatchAim [C] aims at a player; called by Soldier_Action11Dispatch (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_Action11DispatchAim:
 	jsr	(Obj_AimAtP1).w	| 01AAEE
 	move.l	a4,0x90(a6)	| 01AAF2
@@ -10484,7 +10484,7 @@ Soldier_Action11DispatchAim:
 	moveq	#0x3,d0	| 01AB1A
 loc_01AB1C:
 	rts	| 01AB1C
-| Soldier_Action11Dispatch00Chain [I] goes on with Soldier_ChooseMove; entry of Soldier_Action11DispatchTable (code read 2026-12-22)
+| Soldier_Action11Dispatch00Chain [C] goes on with Soldier_ChooseMove; entry of Soldier_Action11DispatchTable (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_Action11Dispatch00Chain:
 	moveq	#0x0,d0	| 01AB1E
 	move.b	0xB6(a6),d0	| 01AB20
@@ -10528,27 +10528,27 @@ loc_01AB86:
 loc_01AB9A:
 	move.b	(a1,d0.w),0xF9(a6)	| 01AB9A
 	bra.w	Soldier_ChooseMove	| 01ABA0
-| Soldier_Action11Pick_1Values [I] values read by Soldier_Action11Pick_1 (code read 2026-12-22)
+| Soldier_Action11Pick_1Values [C] values read by Soldier_Action11Pick_1 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $01AB3A)
 Soldier_Action11Pick_1Values:
 	dc.b	0x01,0xFF,0xFE,0xFD
-| Soldier_Action11Pick_1Values2 [I] values read by Soldier_Action11Pick_1 (code read 2026-12-22)
+| Soldier_Action11Pick_1Values2 [C] values read by Soldier_Action11Pick_1 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $01AB9A)
 Soldier_Action11Pick_1Values2:
 	dc.b	0x08,0x01,0x01,0x01,0x01,0x04,0x04,0x04
-| Soldier_Action11Pick_2Values [I] values read by Soldier_Action11Pick_2 (code read 2026-12-22)
+| Soldier_Action11Pick_2Values [C] values read by Soldier_Action11Pick_2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $01AB9A)
 Soldier_Action11Pick_2Values:
 	dc.b	0x07,0x07,0x02,0x02,0x03,0x03,0x03,0x03
-| Soldier_Action11Pick_2Values2 [I] values read by Soldier_Action11Pick_2 (code read 2026-12-22)
+| Soldier_Action11Pick_2Values2 [C] values read by Soldier_Action11Pick_2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $01AB9A)
 Soldier_Action11Pick_2Values2:
 	dc.b	0x06,0x06,0x09,0x09,0x09,0x0A,0x0A,0x0A
-| Soldier_Action11Dispatch00Values [I] values read by Soldier_Action11Dispatch00Chain (code read 2026-12-22)
+| Soldier_Action11Dispatch00Values [C] values read by Soldier_Action11Dispatch00Chain (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $01AB24)
 Soldier_Action11Dispatch00Values:
 	dc.b	0x05,0x05,0x05,0x06
-| Soldier_TruckSpawnLock [I] adds a scroll lock for the spawned object once (code read 2026-12-22)
+| Soldier_TruckSpawnLock [C] adds a scroll lock for the spawned object once (code read 2026-12-22) [ran in MAME, step 6]
 Soldier_TruckSpawnLock:
 	tst.b	0xF8(a1)	| 01ABC4
 	beq.b	Soldier_Action11CheckEdge_1	| 01ABC8
@@ -10573,26 +10573,26 @@ Soldier_Action11CheckEdge_2:
 	ori.b	#0x1,0xB7(a6)	| 01ABFC
 loc_01AC02:
 	rts	| 01AC02
-| Soldier_OnHitSoundAnim0CTable [I] pointer table read by Soldier_OnHitSoundAnim0CSpawn (code read 2026-12-22)
+| Soldier_OnHitSoundAnim0CTable [C] pointer table read by Soldier_OnHitSoundAnim0CSpawn (code read 2026-12-22) [read in MAME, step 6]
 Soldier_OnHitSoundAnim0CTable:
 	dc.l	Soldier_OnHitSoundAnim0CValues
 	dc.l	Soldier_OnHitSoundAnim0CValues2
 	dc.l	Soldier_OnHitSoundAnim0CValues3
 	dc.l	Soldier_OnHitSoundAnim0CValues4
 	dc.l	Soldier_OnHitSoundAnim0CValues5
-| Soldier_OnHitSoundAnim0CValues [I] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22)
+| Soldier_OnHitSoundAnim0CValues [C] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22) [read in MAME, step 6]
 Soldier_OnHitSoundAnim0CValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0D,0x00,0x00,0x00,0x00,0xFF,0xFF
-| Soldier_OnHitSoundAnim0CValues2 [I] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22)
+| Soldier_OnHitSoundAnim0CValues2 [C] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22) [read in MAME, step 6]
 Soldier_OnHitSoundAnim0CValues2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x09,0x00,0x00,0x00,0x00,0xFF,0xFF
-| Soldier_OnHitSoundAnim0CValues3 [I] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22)
+| Soldier_OnHitSoundAnim0CValues3 [C] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22) [read in MAME, step 6]
 Soldier_OnHitSoundAnim0CValues3:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0E,0x00,0x00,0x00,0x00,0xFF,0xFF
-| Soldier_OnHitSoundAnim0CValues4 [I] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22)
+| Soldier_OnHitSoundAnim0CValues4 [C] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22) [read in MAME, step 6]
 Soldier_OnHitSoundAnim0CValues4:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x17,0x00,0x00,0x00,0x00,0xFF,0xFF
-| Soldier_OnHitSoundAnim0CValues5 [I] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22)
+| Soldier_OnHitSoundAnim0CValues5 [C] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22) [read in MAME, step 6]
 Soldier_OnHitSoundAnim0CValues5:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x16,0x00,0x00,0x00,0x00,0xFF,0xFF
 | SpiritLantern_FrameEnd [C] lantern frame end: action, shrink, frame, screen position, both collision lists, draw (ran in MAME forced spawns 2026-12-22)
@@ -10640,7 +10640,7 @@ loc_01ACA6:
 	move.b	0xBB(a6),0xB3(a6)	| 01ACEE
 	move.l	#SpiritLantern_WaitWave,(a6)	| 01ACF4
 	move.l	#SpiritLantern_NextState,0xC(a6)	| 01ACFA
-| SpiritLantern_WaitWave [I] entries 39 and 40 first state: waits for its wave, takes a scroll lock (code read)
+| SpiritLantern_WaitWave [C] entries 39 and 40 first state: waits for its wave, takes a scroll lock (code read) [ran in MAME, step 6]
 SpiritLantern_WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01AD02
 	beq.b	loc_01AD0A	| 01AD06
@@ -10730,7 +10730,7 @@ SpiritLantern_ChargeOn:
 	subq.w	#0x1,0xB0(a6)	| 01AE22
 	bpl.w	SpiritLantern_FrameEnd	| 01AE26
 	move.l	#SpiritLantern_NextState,(a6)	| 01AE2A
-| SpiritLantern_NextState [I] next-state routine (+$0C) of entries 39 and 40 (code read)
+| SpiritLantern_NextState [C] next-state routine (+$0C) of entries 39 and 40 (code read) [ran in MAME, step 6]
 SpiritLantern_NextState:
 	move.l	0x50(a6),d2	| 01AE30
 	move.l	0x54(a6),d3	| 01AE34
@@ -10744,7 +10744,7 @@ SpiritLantern_NextState:
 	move.w	d0,0x84(a6)	| 01AE4C
 	move.l	d1,0x80(a6)	| 01AE50
 	move.l	#SpiritLantern_CircleOut,(a6)	| 01AE54
-| SpiritLantern_CircleOut [I] entries 39/40: back out to radius $96, then circles again after a random 60-123 frames (code read)
+| SpiritLantern_CircleOut [C] entries 39/40: back out to radius $96, then circles again after a random 60-123 frames (code read) [ran in MAME, step 6]
 SpiritLantern_CircleOut:
 	cmpi.w	#0x96,0x80(a6)	| 01AE5A
 	bls.b	loc_01AE68	| 01AE60
@@ -10792,7 +10792,7 @@ SpiritLantern_Spawn41:
 	move.w	d0,0xB0(a6)	| 01AF08
 	move.l	#SpiritLantern_Spawn41WaitWave,(a6)	| 01AF0C
 	move.l	#SpiritLantern_NextState41,0xC(a6)	| 01AF12
-| SpiritLantern_Spawn41WaitWave [I] waits for its wave; after SpiritLantern_Spawn41 (code read 2026-12-22)
+| SpiritLantern_Spawn41WaitWave [C] waits for its wave; after SpiritLantern_Spawn41 (code read 2026-12-22) [ran in MAME, step 6]
 SpiritLantern_Spawn41WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01AF1A
 	beq.b	loc_01AF22	| 01AF1E
@@ -10834,10 +10834,10 @@ SpiritLantern_Charge41Move:
 	add.l	d1,0x54(a6)	| 01AF8C
 	jsr	(Obj_ClampYToCamera).w	| 01AF90
 	bra.w	SpiritLantern_FrameEnd	| 01AF94
-| SpiritLantern_Charge41Setup [I] prepares the next state; after SpiritLantern_Charge41 (code read 2026-12-22)
+| SpiritLantern_Charge41Setup [C] prepares the next state; after SpiritLantern_Charge41 (code read 2026-12-22) [ran in MAME, step 6]
 SpiritLantern_Charge41Setup:
 	move.l	#SpiritLantern_NextState41,(a6)	| 01AF98
-| SpiritLantern_NextState41 [I] next-state routine (+$0C) of entry 41 (code read)
+| SpiritLantern_NextState41 [C] next-state routine (+$0C) of entry 41 (code read) [ran in MAME, step 6]
 SpiritLantern_NextState41:
 	move.w	#0x0,0x74(a6)	| 01AF9E
 	clr.w	0x84(a6)	| 01AFA4
@@ -10927,7 +10927,7 @@ SpiritLantern_Spawn43:
 	move.w	d0,0xB0(a6)	| 01B0C4
 	move.l	#SpiritLantern_Spawn43WaitWave,(a6)	| 01B0C8
 	move.l	#SpiritLantern_NextState43,0xC(a6)	| 01B0CE
-| SpiritLantern_Spawn43WaitWave [I] waits for its wave; after SpiritLantern_Spawn43 (code read 2026-12-22)
+| SpiritLantern_Spawn43WaitWave [C] waits for its wave; after SpiritLantern_Spawn43 (code read 2026-12-22) [ran in MAME, step 6]
 SpiritLantern_Spawn43WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 01B0D6
 	beq.b	loc_01B0DE	| 01B0DA
@@ -10970,7 +10970,7 @@ SpiritLantern_Rise43Move:
 	add.l	d1,0x54(a6)	| 01B154
 	jsr	(Obj_ClampYToCamera).w	| 01B158
 	bra.w	SpiritLantern_FrameEnd	| 01B15C
-| SpiritLantern_Rise43Setup [I] prepares the next state; after SpiritLantern_Rise43 (code read 2026-12-22)
+| SpiritLantern_Rise43Setup [C] prepares the next state; after SpiritLantern_Rise43 (code read 2026-12-22) [ran in MAME, step 6]
 SpiritLantern_Rise43Setup:
 	move.l	#SpiritLantern_NextState43,(a6)	| 01B160
 | SpiritLantern_NextState43 [C] next-state routine (+$0C) of entry 43 [ran in MAME: coverage or forced runs, checked 2026-12-22]
@@ -11065,7 +11065,7 @@ loc_01B282:
 	eori.b	#0x1,0x22(a6)	| 01B292
 	move.w	#0x1E,0xB6(a6)	| 01B298
 	move.l	#SpiritLantern_FleeEnd,(a6)	| 01B29E
-| SpiritLantern_FleeEnd [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after SpiritLantern_Flee (code read 2026-12-22)
+| SpiritLantern_FleeEnd [C] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after SpiritLantern_Flee (code read 2026-12-22) [ran in MAME, step 6]
 SpiritLantern_FleeEnd:
 	move.l	0x60(a6),d0	| 01B2A4
 	add.l	d0,0x5C(a6)	| 01B2A8
@@ -11331,7 +11331,7 @@ SwordGuard_Slash46:
 	move.w	#0x7,0x74(a6)	| 01B60A
 	move.l	#SwordGuard_Slash46Anim,(a6)	| 01B610
 	jsr	(Obj_FaceTarget).w	| 01B616
-| SwordGuard_Slash46Anim [I] until its animation ends; after SwordGuard_Slash46 (code read 2026-12-22)
+| SwordGuard_Slash46Anim [C] until its animation ends; after SwordGuard_Slash46 (code read 2026-12-22) [ran in MAME, step 6]
 SwordGuard_Slash46Anim:
 	tst.b	0x79(a6)	| 01B61A
 	bpl.w	SwordGuard_FrameEnd	| 01B61E
@@ -11563,7 +11563,7 @@ SwordGuard_Dash48Move:
 	add.l	d1,0x54(a6)	| 01B922
 	jsr	(Obj_ClampYToCamera).w	| 01B926
 	bra.w	SwordGuard_FrameEnd	| 01B92A
-| SwordGuard_Dash48Setup [I] prepares the next state; after SwordGuard_Dash48 (code read 2026-12-22)
+| SwordGuard_Dash48Setup [C] prepares the next state; after SwordGuard_Dash48 (code read 2026-12-22) [ran in MAME, step 6]
 SwordGuard_Dash48Setup:
 	move.l	#SwordGuard_NextState48,(a6)	| 01B92E
 | SwordGuard_NextState48 [C] next-state routine (+$0C) of entry 48 [ran in MAME: coverage or forced runs, checked 2026-12-22]
@@ -11633,7 +11633,7 @@ SwordGuard_HitFlash:
 	subq.w	#0x1,0x86(a6)	| 01B9FE
 	bmi.w	SwordGuard_Defeated	| 01BA02
 	beq.w	SwordGuard_Defeated	| 01BA06
-| SwordGuard_HitFlashHitHold [I] waits until the attacker is done with its hit; after SwordGuard_HitFlash (code read 2026-12-22)
+| SwordGuard_HitFlashHitHold [C] waits until the attacker is done with its hit; after SwordGuard_HitFlash (code read 2026-12-22) [ran in MAME, step 6]
 SwordGuard_HitFlashHitHold:
 	movea.l	0xA8(a6),a0	| 01BA0A
 	tst.b	0x7B(a0)	| 01BA0E
@@ -11656,7 +11656,7 @@ loc_01BA3E:
 	bne.w	SwordGuard_FrameNoCollide	| 01BA46
 	move.b	0x21(a6),0x20(a6)	| 01BA4A
 	move.l	#SwordGuard_HitSlideAnim,(a6)	| 01BA50
-| SwordGuard_HitSlideAnim [I] until its animation ends; after SwordGuard_HitSlide (code read 2026-12-22)
+| SwordGuard_HitSlideAnim [C] until its animation ends; after SwordGuard_HitSlide (code read 2026-12-22) [ran in MAME, step 6]
 SwordGuard_HitSlideAnim:
 	tst.b	0x79(a6)	| 01BA56
 	bpl.w	SwordGuard_FrameNoCollide	| 01BA5A
@@ -11669,7 +11669,7 @@ SwordGuard_HitSlideFall:
 	tst.w	0x86(a6)	| 01BA72
 	beq.w	SwordGuard_Defeated	| 01BA76
 	bra.w	SwordGuard_Recover	| 01BA7A
-| SwordGuard_HitFlashHitFlash [I] flashes the palette every other frame; branched to from SwordGuard_HitFlashHitHold (code read 2026-12-22)
+| SwordGuard_HitFlashHitFlash [C] flashes the palette every other frame; branched to from SwordGuard_HitFlashHitHold (code read 2026-12-22) [ran in MAME, step 6]
 SwordGuard_HitFlashHitFlash:
 	move.w	0xB6(a6),d0	| 01BA7E
 	andi.w	#0x1,d0	| 01BA82
@@ -11707,7 +11707,7 @@ SwordGuard_KnockedFlying:
 	move.w	#0xD,0x74(a6)	| 01BAFC
 	clr.b	0x79(a6)	| 01BB02
 	move.l	#SwordGuard_KnockedFlyingAnim,(a6)	| 01BB06
-| SwordGuard_KnockedFlyingAnim [I] until its animation ends; after SwordGuard_KnockedFlying (code read 2026-12-22)
+| SwordGuard_KnockedFlyingAnim [C] until its animation ends; after SwordGuard_KnockedFlying (code read 2026-12-22) [ran in MAME, step 6]
 SwordGuard_KnockedFlyingAnim:
 	tst.b	0x79(a6)	| 01BB0C
 	bpl.w	SwordGuard_FrameNoCollide	| 01BB10
@@ -11824,7 +11824,7 @@ loc_01BC72:
 	eori.b	#0x1,0x22(a6)	| 01BC82
 	move.w	#0x1E,0xB6(a6)	| 01BC88
 	move.l	#SwordGuard_FleeEnd,(a6)	| 01BC8E
-| SwordGuard_FleeEnd [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after SwordGuard_Flee (code read 2026-12-22)
+| SwordGuard_FleeEnd [C] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after SwordGuard_Flee (code read 2026-12-22) [ran in MAME, step 6]
 SwordGuard_FleeEnd:
 	move.l	0x60(a6),d0	| 01BC94
 	add.l	d0,0x5C(a6)	| 01BC98
@@ -11891,7 +11891,7 @@ Kojiro_IntroRise:
 	move.b	#0x1,0xBC(a6)	| 01BDAE
 	move.w	#0x7,0x74(a6)	| 01BDB4
 	move.l	#Kojiro_IntroRiseAnim,(a6)	| 01BDBA
-| Kojiro_IntroRiseAnim [I] sets its speed; until its animation ends; sub-action $8; after Kojiro_IntroRise (code read 2026-12-22)
+| Kojiro_IntroRiseAnim [C] sets its speed; until its animation ends; sub-action $8; after Kojiro_IntroRise (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_IntroRiseAnim:
 	tst.b	0x79(a6)	| 01BDC0
 	bpl.w	Kojiro_FrameNoCollide	| 01BDC4
@@ -11901,20 +11901,20 @@ Kojiro_IntroRiseAnim:
 	move.l	#0xFFFFC000,0x5C(a6)	| 01BDDA
 	move.l	#0x3000,0x6A(a6)	| 01BDE2
 	move.l	#Kojiro_IntroRiseZoom,(a6)	| 01BDEA
-| Kojiro_IntroRiseZoom [I] changes its size; after Kojiro_IntroRiseAnim (code read 2026-12-22)
+| Kojiro_IntroRiseZoom [C] changes its size; after Kojiro_IntroRiseAnim (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_IntroRiseZoom:
 	addi.w	#0x101,0x68(a6)	| 01BDF0
 	bcc.b	Kojiro_IntroRiseSetup	| 01BDF6
 	move.w	#0xFFFF,0x68(a6)	| 01BDF8
 	move.l	#Kojiro_IntroRiseSetup,(a6)	| 01BDFE
-| Kojiro_IntroRiseSetup [I] prepares the next state; after Kojiro_IntroRiseZoom (code read 2026-12-22)
+| Kojiro_IntroRiseSetup [C] prepares the next state; after Kojiro_IntroRiseZoom (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_IntroRiseSetup:
 	tst.w	0x64(a6)	| 01BE04
 	bpl.b	Kojiro_IntroRiseFall	| 01BE08
 	clr.b	0xBC(a6)	| 01BE0A
 	move.b	#0x2,0x1E(a6)	| 01BE0E
 	move.l	#Kojiro_IntroRiseFall,(a6)	| 01BE14
-| Kojiro_IntroRiseFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $9; after Kojiro_IntroRiseSetup (code read 2026-12-22)
+| Kojiro_IntroRiseFall [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $9; after Kojiro_IntroRiseSetup (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_IntroRiseFall:
 	move.l	0x5C(a6),d0	| 01BE1A
 	add.l	d0,0x50(a6)	| 01BE1E
@@ -11938,7 +11938,7 @@ Kojiro_IntroLand:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 01BE66
 	beq.b	Kojiro_IntroLandWait	| 01BE6A
 	move.w	#0x96,0xB0(a6)	| 01BE6C
-| Kojiro_IntroLandWait [I] clears a fix text; sound $23; waits +$B0 frames; after Kojiro_IntroLand (code read 2026-12-22)
+| Kojiro_IntroLandWait [C] clears a fix text; sound $23; waits +$B0 frames; after Kojiro_IntroLand (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_IntroLandWait:
 	subq.w	#0x1,0xB0(a6)	| 01BE72
 	bne.w	Kojiro_FrameNoCollide	| 01BE76
@@ -12093,13 +12093,13 @@ Kojiro_HitStagger:
 	move.l	#Kojiro_HitStaggerHitHold,(a6)	| 01C05A
 	subq.w	#0x1,0x86(a6)	| 01C060
 	bmi.w	Kojiro_Die	| 01C064
-| Kojiro_HitStaggerHitHold [I] waits until the attacker is done with its hit; after Kojiro_HitStagger (code read 2026-12-22)
+| Kojiro_HitStaggerHitHold [C] waits until the attacker is done with its hit; after Kojiro_HitStagger (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_HitStaggerHitHold:
 	movea.l	0xA8(a6),a0	| 01C068
 	tst.b	0x7B(a0)	| 01C06C
 	bmi.w	Kojiro_HitStaggerHitFlash	| 01C070
 	move.l	#Kojiro_HitStaggerWait,(a6)	| 01C074
-| Kojiro_HitStaggerWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after Kojiro_HitStaggerHitHold (code read 2026-12-22)
+| Kojiro_HitStaggerWait [C] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after Kojiro_HitStaggerHitHold (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_HitStaggerWait:
 	move.l	0x5C(a6),d0	| 01C07A
 	move.w	#0xE666,d1	| 01C07E
@@ -12118,7 +12118,7 @@ loc_01C09C:
 	tst.w	0x86(a6)	| 01C0AE
 	beq.w	Kojiro_Die	| 01C0B2
 	bra.w	Kojiro_Recover	| 01C0B6
-| Kojiro_HitStaggerHitFlash [I] flashes the palette every other frame; branched to from Kojiro_HitStaggerHitHold (code read 2026-12-22)
+| Kojiro_HitStaggerHitFlash [C] flashes the palette every other frame; branched to from Kojiro_HitStaggerHitHold (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_HitStaggerHitFlash:
 	move.w	0xB0(a6),d0	| 01C0BA
 	andi.w	#0x1,d0	| 01C0BE
@@ -12139,19 +12139,19 @@ Kojiro_HitAir:
 	move.l	#Kojiro_HitAirHitHold,(a6)	| 01C0F2
 	subq.w	#0x1,0x86(a6)	| 01C0F8
 	bmi.w	Kojiro_Die	| 01C0FC
-| Kojiro_HitAirHitHold [I] waits until the attacker is done with its hit; after Kojiro_HitAir (code read 2026-12-22)
+| Kojiro_HitAirHitHold [C] waits until the attacker is done with its hit; after Kojiro_HitAir (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_HitAirHitHold:
 	movea.l	0xA8(a6),a0	| 01C100
 	tst.b	0x7B(a0)	| 01C104
 	bmi.w	Kojiro_HitStaggerHitFlash	| 01C108
 	move.l	#Kojiro_HitAirWait,(a6)	| 01C10C
-| Kojiro_HitAirWait [I] waits +$B0 frames; after Kojiro_HitAirHitHold (code read 2026-12-22)
+| Kojiro_HitAirWait [C] waits +$B0 frames; after Kojiro_HitAirHitHold (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_HitAirWait:
 	subq.w	#0x1,0xB0(a6)	| 01C112
 	bne.b	loc_01C136	| 01C116
 	move.b	0x21(a6),0x20(a6)	| 01C118
 	move.l	#Kojiro_HitAirFall,(a6)	| 01C11E
-| Kojiro_HitAirFall [I] moves up and down with gravity; sets its speed; moves with its speed; reads or changes the hits left (+$86); after Kojiro_HitAirWait (code read 2026-12-22)
+| Kojiro_HitAirFall [C] moves up and down with gravity; sets its speed; moves with its speed; reads or changes the hits left (+$86); after Kojiro_HitAirWait (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_HitAirFall:
 	jsr	(Obj_ApplyGravity).w	| 01C124
 	bne.b	loc_01C136	| 01C128
@@ -12219,7 +12219,7 @@ Kojiro_Counter:
 	move.l	#Kojiro_CounterAnim,(a6)	| 01C20E
 	tst.b	0xE5(a6)	| 01C214
 	bne.b	loc_01C222	| 01C218
-| Kojiro_CounterAnim [I] sound $1D; until its animation ends; sub-action $5; after Kojiro_Counter (code read 2026-12-22)
+| Kojiro_CounterAnim [C] sound $1D; until its animation ends; sub-action $5; after Kojiro_Counter (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_CounterAnim:
 	tst.b	0x79(a6)	| 01C21A
 	bpl.w	Kojiro_FrameAndCollide	| 01C21E
@@ -12230,7 +12230,7 @@ loc_01C222:
 	move.w	#0x1D,d0	| 01C232
 	jsr	(Sound_PlayPanned).w	| 01C236
 	move.l	#Kojiro_CounterAnim2,(a6)	| 01C23A
-| Kojiro_CounterAnim2 [I] goes on with Kojiro_FrameAndCollide; until its animation ends; after Kojiro_CounterAnim (code read 2026-12-22)
+| Kojiro_CounterAnim2 [C] goes on with Kojiro_FrameAndCollide; until its animation ends; after Kojiro_CounterAnim (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_CounterAnim2:
 	tst.b	0x79(a6)	| 01C240
 	bpl.w	Kojiro_FrameAndCollide	| 01C244
@@ -12264,7 +12264,7 @@ Kojiro_Blocked:
 	cmp.w	0x50(a4),d0	| 01C29E
 	bls.b	Kojiro_BlockedHitHold	| 01C2A2
 	move.w	#0x3,0x5C(a6)	| 01C2A4
-| Kojiro_BlockedHitHold [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after Kojiro_Blocked (code read 2026-12-22)
+| Kojiro_BlockedHitHold [C] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after Kojiro_Blocked (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_BlockedHitHold:
 	move.l	0x5C(a6),d0	| 01C2AA
 	move.w	#0xCCCD,d1	| 01C2AE
@@ -12299,7 +12299,7 @@ loc_01C30A:
 	tst.l	0x24(a6)	| 01C326
 	beq.b	Kojiro_PushedMove	| 01C32A
 	move.w	#0x13,0x74(a6)	| 01C32C
-| Kojiro_PushedMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Kojiro_Pushed (code read 2026-12-22)
+| Kojiro_PushedMove [C] sets its speed; tests where it is on the screen; moves with its speed; after Kojiro_Pushed (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_PushedMove:
 	move.l	0x60(a6),d0	| 01C332
 	add.l	d0,0x5C(a6)	| 01C336
@@ -12309,7 +12309,7 @@ Kojiro_PushedMove:
 	cmpi.b	#0x0,d1	| 01C346
 	beq.w	Kojiro_FrameNoCollide	| 01C34A
 	move.l	#Kojiro_PushedFall,(a6)	| 01C34E
-| Kojiro_PushedFall [I] moves up and down with gravity; waits until the attacker is done with its hit; goes on with Kojiro_FrameNoCollide; after Kojiro_PushedMove (code read 2026-12-22)
+| Kojiro_PushedFall [C] moves up and down with gravity; waits until the attacker is done with its hit; goes on with Kojiro_FrameNoCollide; after Kojiro_PushedMove (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_PushedFall:
 	jsr	(Obj_ApplyGravity).w	| 01C354
 	movea.l	0xA8(a6),a0	| 01C358
@@ -12317,7 +12317,7 @@ Kojiro_PushedFall:
 	beq.w	Kojiro_FrameNoCollide	| 01C362
 	move.l	#Kojiro_PushedFall2,(a6)	| 01C366
 	bra.w	Kojiro_FrameNoCollide	| 01C36C
-| Kojiro_PushedFall2 [I] moves up and down with gravity; goes on with Kojiro_Counter; sets or uses its hit routine; after Kojiro_PushedFall (code read 2026-12-22)
+| Kojiro_PushedFall2 [C] moves up and down with gravity; goes on with Kojiro_Counter; sets or uses its hit routine; after Kojiro_PushedFall (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_PushedFall2:
 	jsr	(Obj_ApplyGravity).w	| 01C370
 	tst.l	0x24(a6)	| 01C374
@@ -12344,17 +12344,17 @@ Kojiro_Die:
 	lea.l	(KojiroGhost_Start,pc),a0	| 01C3CA
 	jsr	(Task_Spawn).w	| 01C3CE
 	move.l	a6,0x94(a1)	| 01C3D2
-| Kojiro_DieAnim [I] until its animation ends; after Kojiro_Die (code read 2026-12-22)
+| Kojiro_DieAnim [C] until its animation ends; after Kojiro_Die (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_DieAnim:
 	tst.b	0x79(a6)	| 01C3D6
 	bpl.b	loc_01C3FC	| 01C3DA
 	move.l	#Kojiro_DieWait,(a6)	| 01C3DC
 	move.w	#0x1E,0xB0(a6)	| 01C3E2
-| Kojiro_DieWait [I] waits +$B0 frames; after Kojiro_DieAnim (code read 2026-12-22)
+| Kojiro_DieWait [C] waits +$B0 frames; after Kojiro_DieAnim (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_DieWait:
 	subq.w	#0x1,0xB0(a6)	| 01C3E8
 	move.l	#Kojiro_FrameNoCollide2,(a6)	| 01C3EC
-| Kojiro_FrameNoCollide2 [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| Kojiro_FrameNoCollide2 [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_FrameNoCollide2:
 	subq.b	#0x5,0x69(a6)	| 01C3F2
 	bcc.b	loc_01C3FC	| 01C3F6
@@ -12380,17 +12380,17 @@ KojiroGhost_Start:
 	move.w	0x54(a6),0xA(a6)	| 01C446
 	move.w	#0x2,0xB0(a6)	| 01C44C
 	move.l	#KojiroGhost_StartAnim,(a6)	| 01C452
-| KojiroGhost_StartAnim [I] until its animation ends; after KojiroGhost_Start (code read 2026-12-22)
+| KojiroGhost_StartAnim [C] until its animation ends; after KojiroGhost_Start (code read 2026-12-22) [ran in MAME, step 6]
 KojiroGhost_StartAnim:
 	tst.b	0x79(a6)	| 01C458
 	bpl.w	Kojiro_FrameNoCollide	| 01C45C
 	move.l	#KojiroGhost_StartWait,(a6)	| 01C460
-| KojiroGhost_StartWait [I] waits +$B0 frames; after KojiroGhost_StartAnim (code read 2026-12-22)
+| KojiroGhost_StartWait [C] waits +$B0 frames; after KojiroGhost_StartAnim (code read 2026-12-22) [ran in MAME, step 6]
 KojiroGhost_StartWait:
 	subq.w	#0x1,0xB0(a6)	| 01C466
 	bpl.w	Kojiro_FrameNoCollide	| 01C46A
 	move.l	#KojiroGhost_StartEnd,(a6)	| 01C46E
-| KojiroGhost_StartEnd [I] ends the object; changes its size; after KojiroGhost_StartWait (code read 2026-12-22)
+| KojiroGhost_StartEnd [C] ends the object; changes its size; after KojiroGhost_StartWait (code read 2026-12-22) [ran in MAME, step 6]
 KojiroGhost_StartEnd:
 	subq.b	#0x4,0x69(a6)	| 01C474
 	bcc.w	Kojiro_FrameNoCollide	| 01C478
@@ -12398,7 +12398,7 @@ KojiroGhost_StartEnd:
 | Kojiro_BecomeDemon [C] Kojiro boss death: sub-action $11, spawns the flame (KojiroFlame_Start), 60 frames later spawns the golden demon ($018638, code $14) and fades out; releases the scroll lock. Executed in coverage/bot_area1_s3 (MAME trace)
 Kojiro_BecomeDemon:
 	move.l	#Kojiro_BecomeDemonAnim,(a6)	| 01C480
-| Kojiro_BecomeDemonAnim [I] spawns KojiroFlame_Start; until its animation ends; sub-action $11; after Kojiro_BecomeDemon (code read 2026-12-22)
+| Kojiro_BecomeDemonAnim [C] spawns KojiroFlame_Start; until its animation ends; sub-action $11; after Kojiro_BecomeDemon (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_BecomeDemonAnim:
 	tst.b	0x79(a6)	| 01C486
 	bpl.w	loc_01C3FC	| 01C48A
@@ -12410,7 +12410,7 @@ Kojiro_BecomeDemonAnim:
 	move.w	#0x3C,0xB0(a6)	| 01C4A4
 	jsr	(Obj_HideColumns).w	| 01C4AA
 	move.l	#Kojiro_BecomeDemonWait,(a6)	| 01C4AE
-| Kojiro_BecomeDemonWait [I] spawns GoldenDemon_SetDefaults; waits +$B0 frames; after Kojiro_BecomeDemonAnim (code read 2026-12-22)
+| Kojiro_BecomeDemonWait [C] spawns GoldenDemon_SetDefaults; waits +$B0 frames; after Kojiro_BecomeDemonAnim (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_BecomeDemonWait:
 	subq.w	#0x1,0xB0(a6)	| 01C4B4
 	bne.b	loc_01C4F2	| 01C4B8
@@ -12420,7 +12420,7 @@ Kojiro_BecomeDemonWait:
 	lea.l	(GoldenDemon_SetDefaults).l,a0	| 01C4CC
 	jsr	(Task_Spawn).w	| 01C4D2
 	move.l	a6,0x94(a1)	| 01C4D6
-| Kojiro_BecomeDemonEnd [I] ends the object; after Kojiro_BecomeDemonWait (code read 2026-12-22)
+| Kojiro_BecomeDemonEnd [C] ends the object; after Kojiro_BecomeDemonWait (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_BecomeDemonEnd:
 	moveq	#0x1,d0	| 01C4DA
 	moveq	#0xA,d1	| 01C4DC
@@ -12452,7 +12452,7 @@ KojiroFlame_Start:
 	subq.w	#0x1,0x54(a6)	| 01C53E
 	move.w	#0x5A,0xB0(a6)	| 01C542
 	move.l	#KojiroFlame_StartWait,(a6)	| 01C548
-| KojiroFlame_StartWait [I] waits +$B0 frames; after KojiroFlame_Start (code read 2026-12-22)
+| KojiroFlame_StartWait [C] waits +$B0 frames; after KojiroFlame_Start (code read 2026-12-22) [ran in MAME, step 6]
 KojiroFlame_StartWait:
 	subq.w	#0x1,0xB0(a6)	| 01C54E
 	beq.b	loc_01C562	| 01C552
@@ -12463,7 +12463,7 @@ loc_01C55E:
 	bra.w	Kojiro_FrameNoCollide	| 01C55E
 loc_01C562:
 	move.l	#KojiroFlame_StartEnd,(a6)	| 01C562
-| KojiroFlame_StartEnd [I] ends the object; changes its size; after KojiroFlame_StartWait (code read 2026-12-22)
+| KojiroFlame_StartEnd [C] ends the object; changes its size; after KojiroFlame_StartWait (code read 2026-12-22) [ran in MAME, step 6]
 KojiroFlame_StartEnd:
 	subq.b	#0x2,0x68(a6)	| 01C568
 	subq.b	#0x2,0x69(a6)	| 01C56C
@@ -12475,7 +12475,7 @@ Kojiro_Approach:
 	move.l	#0x24000,0x80(a6)	| 01C57C
 	move.b	#0x0,0xE5(a6)	| 01C584
 	move.l	#Kojiro_ApproachLaunch,(a6)	| 01C58A
-| Kojiro_ApproachLaunch [I] sets its speed; goes on with Kojiro_FrameAndCollide; aims at a player; sets its speed toward the target; moves; after Kojiro_Approach (code read 2026-12-22)
+| Kojiro_ApproachLaunch [C] sets its speed; goes on with Kojiro_FrameAndCollide; aims at a player; sets its speed toward the target; moves; after Kojiro_Approach (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_ApproachLaunch:
 	jsr	(Obj_AimAtP1).w	| 01C590
 	move.l	a4,0x90(a6)	| 01C594
@@ -12507,7 +12507,7 @@ loc_01C5C4:
 	cmpi.w	#0xB4,0xAE(a6)	| 01C5F6
 	bls.b	Kojiro_ApproachChain	| 01C5FC
 	bra.w	Kojiro_FrameAndCollide	| 01C5FE
-| Kojiro_ApproachChain [I] goes on with Kojiro_AfterSlash, Kojiro_FrameAndCollide; after Kojiro_ApproachLaunch (code read 2026-12-22)
+| Kojiro_ApproachChain [C] goes on with Kojiro_AfterSlash, Kojiro_FrameAndCollide; after Kojiro_ApproachLaunch (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_ApproachChain:
 	move.l	#Kojiro_Slash,(a6)	| 01C602
 	move.l	#Kojiro_AfterSlash,0xC(a6)	| 01C608
@@ -12535,7 +12535,7 @@ Kojiro_AfterSlash:
 	move.l	#Kojiro_Jump,(a6)	| 01C664
 	move.l	#Kojiro_AfterSlashChain,0xC(a6)	| 01C66A
 	bra.w	Kojiro_FrameAndCollide	| 01C672
-| Kojiro_AfterSlashChain [I] goes on with Kojiro_FrameAndCollide; after Kojiro_AfterSlash (code read 2026-12-22)
+| Kojiro_AfterSlashChain [C] goes on with Kojiro_FrameAndCollide; after Kojiro_AfterSlash (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_AfterSlashChain:
 	move.l	#Kojiro_Think,(a6)	| 01C676
 	bra.w	Kojiro_FrameAndCollide	| 01C67C
@@ -12574,7 +12574,7 @@ Kojiro_GuardRush:
 	move.l	#Kojiro_GuardRushLaunch,0xC(a6)	| 01C6F6
 	move.l	#Kojiro_Guard,(a6)	| 01C6FE
 	bra.w	Kojiro_FrameAndCollide	| 01C704
-| Kojiro_GuardRushLaunch [I] sets its speed; goes on with Kojiro_AfterRush, Kojiro_FrameAndCollide, Kojiro_Stance; random choice; aims at a player; sets its speed toward the target; moves; sub-action $3; after Kojiro_GuardRush (code read 2026-12-22)
+| Kojiro_GuardRushLaunch [C] sets its speed; goes on with Kojiro_AfterRush, Kojiro_FrameAndCollide, Kojiro_Stance; random choice; aims at a player; sets its speed toward the target; moves; sub-action $3; after Kojiro_GuardRush (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_GuardRushLaunch:
 	move.w	#0x3,0x74(a6)	| 01C708
 	move.b	#0x8,0xE5(a6)	| 01C70E
@@ -12661,7 +12661,7 @@ Kojiro_AlignThenSlash:
 	move.l	#Kojiro_AlignDepth,(a6)	| 01C846
 	move.l	#Kojiro_AlignThenSlashChain,0xC(a6)	| 01C84C
 	bra.w	Kojiro_AlignDepth	| 01C854
-| Kojiro_AlignThenSlashChain [I] goes on with Kojiro_Guard, Kojiro_SwordWave; after Kojiro_AlignThenSlash (code read 2026-12-22)
+| Kojiro_AlignThenSlashChain [C] goes on with Kojiro_Guard, Kojiro_SwordWave; after Kojiro_AlignThenSlash (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_AlignThenSlashChain:
 	cmpi.w	#0x5A,0xAE(a6)	| 01C858
 	bgt.b	loc_01C872	| 01C85E
@@ -12672,12 +12672,12 @@ loc_01C872:
 	move.l	#Kojiro_SwordWave,(a6)	| 01C872
 	move.l	#Kojiro_AlignThenSlashRandom,0xC(a6)	| 01C878
 	bra.w	Kojiro_SwordWave	| 01C880
-| Kojiro_AlignThenSlashChain2 [I] goes on with Kojiro_FrameAndCollide; after Kojiro_AlignThenSlashChain (code read 2026-12-22)
+| Kojiro_AlignThenSlashChain2 [C] goes on with Kojiro_FrameAndCollide; after Kojiro_AlignThenSlashChain (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_AlignThenSlashChain2:
 	move.l	#Kojiro_Slash,(a6)	| 01C884
 	move.l	#Kojiro_AlignThenSlashLaunch,0xC(a6)	| 01C88A
 	bra.w	Kojiro_FrameAndCollide	| 01C892
-| Kojiro_AlignThenSlashLaunch [I] sets its speed; goes on with Kojiro_FrameAndCollide; aims at a player; sets its speed toward the target; after Kojiro_AlignThenSlashChain2 (code read 2026-12-22)
+| Kojiro_AlignThenSlashLaunch [C] sets its speed; goes on with Kojiro_FrameAndCollide; aims at a player; sets its speed toward the target; after Kojiro_AlignThenSlashChain2 (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_AlignThenSlashLaunch:
 	clr.b	0xE8(a6)	| 01C896
 	jsr	(Obj_AimAtP1).w	| 01C89A
@@ -12695,7 +12695,7 @@ Kojiro_AlignThenSlashLaunch:
 	move.l	#Kojiro_Jump,(a6)	| 01C8D4
 	move.l	#Kojiro_AlignThenSlashRandom,0xC(a6)	| 01C8DA
 	bra.w	Kojiro_FrameAndCollide	| 01C8E2
-| Kojiro_AlignThenSlashRandom [I] random choice; after Kojiro_AlignThenSlashChain (code read 2026-12-22)
+| Kojiro_AlignThenSlashRandom [C] random choice; after Kojiro_AlignThenSlashChain (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_AlignThenSlashRandom:
 	move.l	#Kojiro_Think,(a6)	| 01C8E6
 	jsr	(Rand_Byte).w	| 01C8EC
@@ -12712,16 +12712,16 @@ Kojiro_AlignThenLeap:
 	move.l	#Kojiro_AlignDepth,(a6)	| 01C91A
 	move.l	#Kojiro_AlignThenLeapTest,0xC(a6)	| 01C920
 	bra.w	Kojiro_AlignDepth	| 01C928
-| Kojiro_AlignThenLeapTest [I] leaps when the target is closer than $5B (code read 2026-12-22)
+| Kojiro_AlignThenLeapTest [C] leaps when the target is closer than $5B (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_AlignThenLeapTest:
 	cmpi.w	#0x5A,0xAE(a6)	| 01C92C
 	bgt.b	Kojiro_AlignThenLeapTestLaunch	| 01C932
-| Kojiro_AlignThenLeapTestChain [I] goes on with Kojiro_SwordWave; after Kojiro_AlignThenLeapTest (code read 2026-12-22)
+| Kojiro_AlignThenLeapTestChain [C] goes on with Kojiro_SwordWave; after Kojiro_AlignThenLeapTest (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_AlignThenLeapTestChain:
 	move.l	#Kojiro_SwordWave,(a6)	| 01C934
 	move.l	#Kojiro_AlignThenLeapTestChain2,0xC(a6)	| 01C93A
 	bra.w	Kojiro_SwordWave	| 01C942
-| Kojiro_AlignThenLeapTestLaunch [I] sets its speed; goes on with Kojiro_FrameAndCollide; aims at a player; sets its speed toward the target; branched to from Kojiro_AlignThenLeapTest (code read 2026-12-22)
+| Kojiro_AlignThenLeapTestLaunch [C] sets its speed; goes on with Kojiro_FrameAndCollide; aims at a player; sets its speed toward the target; branched to from Kojiro_AlignThenLeapTest (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_AlignThenLeapTestLaunch:
 	jsr	(Obj_AimAtP1).w	| 01C946
 	move.l	a4,0x90(a6)	| 01C94A
@@ -12738,7 +12738,7 @@ Kojiro_AlignThenLeapTestLaunch:
 	move.l	#Kojiro_Jump,(a6)	| 01C980
 	move.l	#Kojiro_AlignThenLeapTestChain,0xC(a6)	| 01C986
 	bra.w	Kojiro_FrameAndCollide	| 01C98E
-| Kojiro_AlignThenLeapTestChain2 [I] goes on with Kojiro_FrameAndCollide; after Kojiro_AlignThenLeapTestChain (code read 2026-12-22)
+| Kojiro_AlignThenLeapTestChain2 [C] goes on with Kojiro_FrameAndCollide; after Kojiro_AlignThenLeapTestChain (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_AlignThenLeapTestChain2:
 	move.l	#Kojiro_Think,(a6)	| 01C992
 	bra.w	Kojiro_FrameAndCollide	| 01C998
@@ -12757,7 +12757,7 @@ Kojiro_LeapAtP1:
 	move.l	#Kojiro_Jump,(a6)	| 01C9CE
 	move.l	#Kojiro_LeapAtP1Aim,0xC(a6)	| 01C9D4
 	bra.w	Kojiro_FrameAndCollide	| 01C9DC
-| Kojiro_LeapAtP1Aim [I] aims at a player; after Kojiro_LeapAtP1 (code read 2026-12-22)
+| Kojiro_LeapAtP1Aim [C] aims at a player; after Kojiro_LeapAtP1 (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_LeapAtP1Aim:
 	jsr	(Obj_AimAtP1).w	| 01C9E0
 	move.l	a4,0x90(a6)	| 01C9E4
@@ -12794,17 +12794,17 @@ Kojiro_LeapAtP1Chain:
 	move.l	#Kojiro_Slash,(a6)	| 01CA4E
 	move.l	#Kojiro_LeapAtP1Chain4,0xC(a6)	| 01CA54
 	bra.w	Kojiro_FrameAndCollide	| 01CA5C
-| Kojiro_LeapAtP1Chain2 [I] goes on with Kojiro_AlignDepth; branched to from Kojiro_LeapAtP1Aim (code read 2026-12-22)
+| Kojiro_LeapAtP1Chain2 [C] goes on with Kojiro_AlignDepth; branched to from Kojiro_LeapAtP1Aim (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_LeapAtP1Chain2:
 	move.l	#Kojiro_AlignDepth,(a6)	| 01CA60
 	move.l	#Kojiro_LeapAtP1Chain3,0xC(a6)	| 01CA66
 	bra.w	Kojiro_AlignDepth	| 01CA6E
-| Kojiro_LeapAtP1Chain3 [I] goes on with Kojiro_SwordWave; after Kojiro_LeapAtP1Chain2 (code read 2026-12-22)
+| Kojiro_LeapAtP1Chain3 [C] goes on with Kojiro_SwordWave; after Kojiro_LeapAtP1Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_LeapAtP1Chain3:
 	move.l	#Kojiro_SwordWave,(a6)	| 01CA72
 	move.l	#Kojiro_LeapAtP1Chain4,0xC(a6)	| 01CA78
 	bra.w	Kojiro_SwordWave	| 01CA80
-| Kojiro_LeapAtP1Chain4 [I] goes on with Kojiro_FrameAndCollide; after Kojiro_LeapAtP1Chain (code read 2026-12-22)
+| Kojiro_LeapAtP1Chain4 [C] goes on with Kojiro_FrameAndCollide; after Kojiro_LeapAtP1Chain (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_LeapAtP1Chain4:
 	move.l	#Kojiro_Think,(a6)	| 01CA84
 	bra.w	Kojiro_FrameAndCollide	| 01CA8A
@@ -12825,13 +12825,13 @@ Kojiro_JumpSlash:
 	move.w	#0x7,0x74(a6)	| 01CACA
 	clr.b	0x79(a6)	| 01CAD0
 	move.l	#Kojiro_JumpSlashAnim,(a6)	| 01CAD4
-| Kojiro_JumpSlashAnim [I] until its animation ends; sub-action $8; after Kojiro_JumpSlash (code read 2026-12-22)
+| Kojiro_JumpSlashAnim [C] until its animation ends; sub-action $8; after Kojiro_JumpSlash (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_JumpSlashAnim:
 	tst.b	0x79(a6)	| 01CADA
 	bpl.w	Kojiro_FrameAndCollide	| 01CADE
 	move.w	#0x8,0x74(a6)	| 01CAE2
 	move.l	#Kojiro_JumpSlashAim,(a6)	| 01CAE8
-| Kojiro_JumpSlashAim [I] aims at a player; sound $1D; sub-action $A; after Kojiro_JumpSlashAnim (code read 2026-12-22)
+| Kojiro_JumpSlashAim [C] aims at a player; sound $1D; sub-action $A; after Kojiro_JumpSlashAnim (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_JumpSlashAim:
 	jsr	(Obj_AimAtP1).w	| 01CAEE
 	move.l	a4,0x90(a6)	| 01CAF2
@@ -12843,7 +12843,7 @@ Kojiro_JumpSlashAim:
 	move.w	#0x1D,d0	| 01CB0C
 	jsr	(Sound_PlayPanned).w	| 01CB10
 	move.l	#Kojiro_JumpSlashFall,(a6)	| 01CB14
-| Kojiro_JumpSlashFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $9; after Kojiro_JumpSlashAim (code read 2026-12-22)
+| Kojiro_JumpSlashFall [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $9; after Kojiro_JumpSlashAim (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_JumpSlashFall:
 	move.l	0x5C(a6),d0	| 01CB1A
 	add.l	d0,0x50(a6)	| 01CB1E
@@ -12855,7 +12855,7 @@ Kojiro_JumpSlashFall:
 	move.b	#0x0,0xE5(a6)	| 01CB36
 	move.w	#0x9,0x74(a6)	| 01CB3C
 	move.l	#Kojiro_JumpSlashAnim2,(a6)	| 01CB42
-| Kojiro_JumpSlashAnim2 [I] goes on with Kojiro_SwordWave; random choice; aims at a player; until its animation ends; after Kojiro_JumpSlashFall (code read 2026-12-22)
+| Kojiro_JumpSlashAnim2 [C] goes on with Kojiro_SwordWave; random choice; aims at a player; until its animation ends; after Kojiro_JumpSlashFall (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_JumpSlashAnim2:
 	tst.b	0x79(a6)	| 01CB48
 	bpl.w	Kojiro_FrameAndCollide	| 01CB4C
@@ -12870,7 +12870,7 @@ Kojiro_JumpSlashAnim2:
 	move.l	#Kojiro_SwordWave,(a6)	| 01CB70
 	move.l	#Kojiro_JumpSlashChain,0xC(a6)	| 01CB76
 	bra.w	Kojiro_SwordWave	| 01CB7E
-| Kojiro_JumpSlashChain [I] goes on with Kojiro_FrameAndCollide; after Kojiro_JumpSlashAnim2 (code read 2026-12-22)
+| Kojiro_JumpSlashChain [C] goes on with Kojiro_FrameAndCollide; after Kojiro_JumpSlashAnim2 (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_JumpSlashChain:
 	move.l	#Kojiro_Think,(a6)	| 01CB82
 	bra.w	Kojiro_FrameAndCollide	| 01CB88
@@ -12880,13 +12880,13 @@ Kojiro_Jump:
 	move.b	#0x0,0xE5(a6)	| 01CB92
 	clr.b	0x79(a6)	| 01CB98
 	move.l	#Kojiro_JumpAnim,(a6)	| 01CB9C
-| Kojiro_JumpAnim [I] until its animation ends; sub-action $8; after Kojiro_Jump (code read 2026-12-22)
+| Kojiro_JumpAnim [C] until its animation ends; sub-action $8; after Kojiro_Jump (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_JumpAnim:
 	tst.b	0x79(a6)	| 01CBA2
 	bpl.w	Kojiro_FrameAndCollide	| 01CBA6
 	move.w	#0x8,0x74(a6)	| 01CBAA
 	move.l	#Kojiro_JumpFall,(a6)	| 01CBB0
-| Kojiro_JumpFall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; aims at a player; moves with its speed; sub-action $9, $13; after Kojiro_JumpAnim (code read 2026-12-22)
+| Kojiro_JumpFall [C] moves up and down with gravity; sets its speed; tests where it is on the screen; aims at a player; moves with its speed; sub-action $9, $13; after Kojiro_JumpAnim (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_JumpFall:
 	move.l	0x5C(a6),d0	| 01CBB6
 	add.l	d0,0x50(a6)	| 01CBBA
@@ -12910,7 +12910,7 @@ loc_01CBF0:
 	bne.w	Kojiro_FrameAndCollide	| 01CBF4
 	move.w	#0x9,0x74(a6)	| 01CBF8
 	move.l	#Kojiro_JumpAnim2,(a6)	| 01CBFE
-| Kojiro_JumpAnim2 [I] goes on with the saved routine; goes on with Kojiro_FrameAndCollide; until its animation ends; after Kojiro_JumpFall (code read 2026-12-22)
+| Kojiro_JumpAnim2 [C] goes on with the saved routine; goes on with Kojiro_FrameAndCollide; until its animation ends; after Kojiro_JumpFall (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_JumpAnim2:
 	tst.b	0x79(a6)	| 01CC04
 	bpl.w	Kojiro_FrameAndCollide	| 01CC08
@@ -12922,13 +12922,13 @@ Kojiro_JumpAwayArc:
 	move.b	#0x0,0xE5(a6)	| 01CC1A
 	clr.b	0x79(a6)	| 01CC20
 	move.l	#Kojiro_JumpAwayArcAnim,(a6)	| 01CC24
-| Kojiro_JumpAwayArcAnim [I] until its animation ends; sub-action $8; after Kojiro_JumpAwayArc (code read 2026-12-22)
+| Kojiro_JumpAwayArcAnim [C] until its animation ends; sub-action $8; after Kojiro_JumpAwayArc (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_JumpAwayArcAnim:
 	tst.b	0x79(a6)	| 01CC2A
 	bpl.w	Kojiro_FrameAndCollide	| 01CC2E
 	move.w	#0x8,0x74(a6)	| 01CC32
 	move.l	#Kojiro_JumpAwayArcFall,(a6)	| 01CC38
-| Kojiro_JumpAwayArcFall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; sub-action $9; after Kojiro_JumpAwayArcAnim (code read 2026-12-22)
+| Kojiro_JumpAwayArcFall [C] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; sub-action $9; after Kojiro_JumpAwayArcAnim (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_JumpAwayArcFall:
 	move.l	0x60(a6),d0	| 01CC3E
 	add.l	d0,0x54(a6)	| 01CC42
@@ -12948,7 +12948,7 @@ loc_01CC62:
 	bne.w	Kojiro_FrameNoCollide	| 01CC6E
 	move.w	#0x9,0x74(a6)	| 01CC72
 	move.l	#Kojiro_JumpAwayArcAnim2,(a6)	| 01CC78
-| Kojiro_JumpAwayArcAnim2 [I] goes on with the saved routine; goes on with Kojiro_FrameNoCollide; until its animation ends; after Kojiro_JumpAwayArcFall (code read 2026-12-22)
+| Kojiro_JumpAwayArcAnim2 [C] goes on with the saved routine; goes on with Kojiro_FrameNoCollide; until its animation ends; after Kojiro_JumpAwayArcFall (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_JumpAwayArcAnim2:
 	tst.b	0x79(a6)	| 01CC7E
 	bpl.w	Kojiro_FrameNoCollide	| 01CC82
@@ -12963,7 +12963,7 @@ Kojiro_Guard:
 loc_01CCA2:
 	clr.b	0x79(a6)	| 01CCA2
 	move.l	#Kojiro_GuardAnim,(a6)	| 01CCA6
-| Kojiro_GuardAnim [I] goes on with the saved routine; sets its speed; aims at a player; until its animation ends; moves with its speed; after Kojiro_Guard (code read 2026-12-22)
+| Kojiro_GuardAnim [C] goes on with the saved routine; sets its speed; aims at a player; until its animation ends; moves with its speed; after Kojiro_Guard (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_GuardAnim:
 	move.l	0x5C(a6),d0	| 01CCAC
 	add.l	d0,0x50(a6)	| 01CCB0
@@ -13000,7 +13000,7 @@ Kojiro_Stance:
 	add.w	d0,0xB2(a6)	| 01CD2A
 	clr.b	0x79(a6)	| 01CD2E
 	move.l	#Kojiro_StanceWait,(a6)	| 01CD32
-| Kojiro_StanceWait [I] aims at a player; waits +$B2 frames; until its animation ends; after Kojiro_Stance (code read 2026-12-22)
+| Kojiro_StanceWait [C] aims at a player; waits +$B2 frames; until its animation ends; after Kojiro_Stance (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_StanceWait:
 	jsr	(Obj_FaceTarget).w	| 01CD38
 	tst.b	0x79(a6)	| 01CD3C
@@ -13019,7 +13019,7 @@ Kojiro_SwordWave:
 	move.w	#0x1D,d0	| 01CD68
 	jsr	(Sound_PlayPanned).w	| 01CD6C
 	move.l	#Kojiro_SwordWaveAnim,(a6)	| 01CD70
-| Kojiro_SwordWaveAnim [I] goes on with the saved routine; spawns KojiroWave_Start; sound $1AB6; until its animation ends; after Kojiro_SwordWave (code read 2026-12-22)
+| Kojiro_SwordWaveAnim [C] goes on with the saved routine; spawns KojiroWave_Start; sound $1AB6; until its animation ends; after Kojiro_SwordWave (code read 2026-12-22) [ran in MAME, step 6]
 Kojiro_SwordWaveAnim:
 	bclr.b	#0x3,0x79(a6)	| 01CD76
 	beq.b	loc_01CD96	| 01CD7C
@@ -13083,7 +13083,7 @@ loc_01CE44:
 	add.w	d0,0x50(a6)	| 01CE4C
 	move.b	#0x10,0xE4(a6)	| 01CE50
 	move.l	#KojiroWave_FrameAndCollide,(a6)	| 01CE56
-| KojiroWave_FrameAndCollide [I] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22)
+| KojiroWave_FrameAndCollide [C] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22) [ran in MAME, step 6]
 KojiroWave_FrameAndCollide:
 	move.w	0x5C(a6),d0	| 01CE5C
 	add.w	d0,0x50(a6)	| 01CE60
@@ -13122,7 +13122,7 @@ KojiroMount_Start:
 	move.l	#Obj_Draw,0x38(a6)	| 01CED2
 	move.w	#0x20,0xA(a6)	| 01CEDA
 	move.l	#KojiroMount_StartMove,(a6)	| 01CEE0
-| KojiroMount_StartMove [I] moves; changes its size; after KojiroMount_Start (code read 2026-12-22)
+| KojiroMount_StartMove [C] moves; changes its size; after KojiroMount_Start (code read 2026-12-22) [ran in MAME, step 6]
 KojiroMount_StartMove:
 	movea.l	0x94(a6),a0	| 01CEE6
 	move.l	0x50(a0),0x50(a6)	| 01CEEA
@@ -13133,13 +13133,13 @@ KojiroMount_StartMove:
 	tst.b	0xBC(a0)	| 01CF08
 	beq.b	loc_01CF38	| 01CF0C
 	move.l	#KojiroMount_StartSetup,(a6)	| 01CF0E
-| KojiroMount_StartSetup [I] prepares the next state; after KojiroMount_StartMove (code read 2026-12-22)
+| KojiroMount_StartSetup [C] prepares the next state; after KojiroMount_StartMove (code read 2026-12-22) [ran in MAME, step 6]
 KojiroMount_StartSetup:
 	movea.l	0x94(a6),a0	| 01CF14
 	tst.b	0xBC(a0)	| 01CF18
 	bne.b	loc_01CF38	| 01CF1C
 	move.l	#KojiroMount_FrameNoCollide,(a6)	| 01CF1E
-| KojiroMount_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| KojiroMount_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 KojiroMount_FrameNoCollide:
 	subq.w	#0x2,0x24(a6)	| 01CF24
 	subq.w	#0x2,0x50(a6)	| 01CF28
@@ -13153,7 +13153,7 @@ loc_01CF38:
 	move.l	a0,0x3C(a6)	| 01CF44
 	jsr	(Obj_UpdateScreenPos).w	| 01CF48
 	jmp	(DrawList_Add).w	| 01CF4C
-| KojiroMount_Palette [I] two palettes, then the end mark (code read 2026-12-22)
+| KojiroMount_Palette [C] two palettes, then the end mark (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0025D6)
 KojiroMount_Palette:
 	dc.l	0x004E2830,0x2C736FC8,0x51514595,0x79F90960
@@ -13209,12 +13209,12 @@ GreyLionDog_Spawn53:
 	move.w	#0x8401,0x20(a6)	| 01D090
 	move.l	#GreyLionDog_FirstState,(a6)	| 01D096
 	bra.w	GreyLionDog_FirstState	| 01D09C
-| GreyLionDog_NextState [I] next-state routine (+$0C) of entries 51-53 (code read)
+| GreyLionDog_NextState [C] next-state routine (+$0C) of entries 51-53 (code read) [ran in MAME, step 6]
 GreyLionDog_NextState:
 	jsr	(Obj_NextState).w	| 01D0A0
 	movea.l	(a6),a0	| 01D0A4
 	jmp	(a0)	| 01D0A6
-| GreyLionDog_Script51Values [I] values read by GreyLionDog_Script51 (code read 2026-12-22)
+| GreyLionDog_Script51Values [C] values read by GreyLionDog_Script51 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01D118)
 GreyLionDog_Script51Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
@@ -13224,7 +13224,7 @@ GreyLionDog_Script51Values:
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03	| #04
 	dc.b	0x06,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x06	| #05
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #06
-| GreyLionDog_Script51 [I] Obj_NextState script of entry 51 (code read)
+| GreyLionDog_Script51 [C] Obj_NextState script of entry 51 (code read) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 GreyLionDog_Script51:
 	dc.l	GreyLionDog_Script51Values
@@ -13255,7 +13255,7 @@ tbl_01D18C:
 	dc.l	GreyLionDog_Crouch
 	dc.l	GreyLionDog_Approach
 	dc.l	GreyLionDog_RunOff
-| GreyLionDog_Script53Values [I] values read by GreyLionDog_Script53 (code read 2026-12-22)
+| GreyLionDog_Script53Values [C] values read by GreyLionDog_Script53 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $01D1F0)
 GreyLionDog_Script53Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
@@ -13263,7 +13263,7 @@ GreyLionDog_Script53Values:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #03
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03	| #04
-| GreyLionDog_Script53 [I] Obj_NextState script of entry 53 (code read)
+| GreyLionDog_Script53 [C] Obj_NextState script of entry 53 (code read) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 GreyLionDog_Script53:
 	dc.l	GreyLionDog_Script53Values
@@ -13285,7 +13285,7 @@ GreyLionDog_FrameEnd:
 	jsr	(Collide_AddToListB).w	| 01D222
 	jsr	(Collide_AddToListA).w	| 01D226
 	jmp	(DrawList_Add).w	| 01D22A
-| GreyLionDog_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| GreyLionDog_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 01D22E
 	jsr	(Obj_SetShrink).w	| 01D232
@@ -13345,11 +13345,11 @@ GreyLionDog_OnHitDispatch_1:
 	add.w	d0,d0	| 01D2E8
 	movea.l	(a0,d0.w),a0	| 01D2EA
 	jmp	(a0)	| 01D2EE
-| GreyLionDog_OnHitWaitAnim0ESetup [I] prepares the next state; branched to from GreyLionDog_OnHitWaitAnim0E (code read 2026-12-22)
+| GreyLionDog_OnHitWaitAnim0ESetup [C] prepares the next state; branched to from GreyLionDog_OnHitWaitAnim0E (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitWaitAnim0ESetup:
 	move.w	0x20(a6),0xB0(a6)	| 01D2F0
 	move.l	#GreyLionDog_OnHitWaitAnim0EHitHold,(a6)	| 01D2F6
-| GreyLionDog_OnHitWaitAnim0EHitHold [I] waits until the attacker is done with its hit; after GreyLionDog_OnHitWaitAnim0ESetup (code read 2026-12-22)
+| GreyLionDog_OnHitWaitAnim0EHitHold [C] waits until the attacker is done with its hit; after GreyLionDog_OnHitWaitAnim0ESetup (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitWaitAnim0EHitHold:
 	movea.l	0xA8(a6),a0	| 01D2FC
 	tst.b	0x7B(a0)	| 01D300
@@ -13363,18 +13363,18 @@ GreyLionDog_OnHitDispatch_2:
 	move.w	0xB0(a6),0x20(a6)	| 01D316
 	movea.l	0xA4(a6),a0	| 01D31C
 	jmp	(a0)	| 01D320
-| GreyLionDog_OnHitDispatch_100Chain [I] starts another routine and gives it the one to run next; sub-action $D; entry of GreyLionDog_OnHitDispatch_1Table (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_100Chain [C] starts another routine and gives it the one to run next; sub-action $D; entry of GreyLionDog_OnHitDispatch_1Table (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_100Chain:
 	move.w	#0xD,0x74(a6)	| 01D322
 	move.l	#GreyLionDog_OnHitDispatch_100SetSpeed,0xA4(a6)	| 01D328
 	bra.b	GreyLionDog_OnHitWaitAnim0ESetup	| 01D330
-| GreyLionDog_OnHitDispatch_100SetSpeed [I] sets its speed; after GreyLionDog_OnHitDispatch_100Chain (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_100SetSpeed [C] sets its speed; after GreyLionDog_OnHitDispatch_100Chain (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_100SetSpeed:
 	move.l	#0x0,0x64(a6)	| 01D332
 	move.l	#0x8000,0x6A(a6)	| 01D33A
 	move.w	0x20(a6),0xB0(a6)	| 01D342
 	move.l	#GreyLionDog_OnHitDispatch_100Fall,(a6)	| 01D348
-| GreyLionDog_OnHitDispatch_100Fall [I] moves up and down with gravity; sound $1A7E; reads or changes the hits left (+$86); sub-action $F; after GreyLionDog_OnHitDispatch_100SetSpeed (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_100Fall [C] moves up and down with gravity; sound $1A7E; reads or changes the hits left (+$86); sub-action $F; after GreyLionDog_OnHitDispatch_100SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_100Fall:
 	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D34E
 	nop	| 01D352
@@ -13390,7 +13390,7 @@ GreyLionDog_OnHitDispatch_100Fall:
 	move.w	#0xF,0x74(a6)	| 01D37C
 	andi.b	#0x7F,0x79(a6)	| 01D382
 	move.l	#GreyLionDog_OnHitDispatch_100Anim,(a6)	| 01D388
-| GreyLionDog_OnHitDispatch_100Anim [I] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitDispatch_100Fall (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_100Anim [C] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitDispatch_100Fall (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_100Anim:
 	tst.b	0x79(a6)	| 01D38E
 	bpl.w	GreyLionDog_FrameNoCollide	| 01D392
@@ -13400,7 +13400,7 @@ GreyLionDog_OnHitWaitAnim0E:
 	move.w	#0xE,0x74(a6)	| 01D39A
 	move.l	#GreyLionDog_OnHitWaitAnim0ESetSpeed,0xA4(a6)	| 01D3A0
 	bra.w	GreyLionDog_OnHitWaitAnim0ESetup	| 01D3A8
-| GreyLionDog_OnHitWaitAnim0ESetSpeed [I] sets its speed; after GreyLionDog_OnHitWaitAnim0E (code read 2026-12-22)
+| GreyLionDog_OnHitWaitAnim0ESetSpeed [C] sets its speed; after GreyLionDog_OnHitWaitAnim0E (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitWaitAnim0ESetSpeed:
 	move.l	#0x0,0x64(a6)	| 01D3AC
 	move.l	#0x8000,0x6A(a6)	| 01D3B4
@@ -13452,17 +13452,17 @@ GreyLionDog_OnHitWaitAnim0F_1:
 	move.w	#0xF,0x74(a6)	| 01D468
 	andi.b	#0x7F,0x79(a6)	| 01D46E
 	move.l	#GreyLionDog_OnHitWaitAnim0F_1Anim,(a6)	| 01D474
-| GreyLionDog_OnHitWaitAnim0F_1Anim [I] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitWaitAnim0F_1 (code read 2026-12-22)
+| GreyLionDog_OnHitWaitAnim0F_1Anim [C] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitWaitAnim0F_1 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitWaitAnim0F_1Anim:
 	tst.b	0x79(a6)	| 01D47A
 	bpl.w	GreyLionDog_FrameNoCollide	| 01D47E
 	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D482
-| GreyLionDog_OnHitDispatch_102Chain [I] starts another routine and gives it the one to run next; sub-action $D; entry of GreyLionDog_OnHitDispatch_1Table (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_102Chain [C] starts another routine and gives it the one to run next; sub-action $D; entry of GreyLionDog_OnHitDispatch_1Table (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_102Chain:
 	move.w	#0xD,0x74(a6)	| 01D486
 	move.l	#GreyLionDog_OnHitDispatch_102Chain2,0xA4(a6)	| 01D48C
 	bra.w	GreyLionDog_OnHitWaitAnim0ESetup	| 01D494
-| GreyLionDog_OnHitDispatch_102Chain2 [I] sets its speed; starts another routine and gives it the one to run next; after GreyLionDog_OnHitDispatch_102Chain (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_102Chain2 [C] sets its speed; starts another routine and gives it the one to run next; after GreyLionDog_OnHitDispatch_102Chain (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_102Chain2:
 	move.l	#0x0,0x64(a6)	| 01D498
 	move.l	#0x8000,0x6A(a6)	| 01D4A0
@@ -13475,7 +13475,7 @@ GreyLionDog_OnHitDispatch_102Chain2:
 loc_01D4CE:
 	move.w	0x20(a6),0xB0(a6)	| 01D4CE
 	move.l	#GreyLionDog_OnHitDispatch_102Fall,(a6)	| 01D4D4
-| GreyLionDog_OnHitDispatch_102Fall [I] moves up and down with gravity; sets its speed; moves with its speed; after GreyLionDog_OnHitDispatch_102Chain2 (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_102Fall [C] moves up and down with gravity; sets its speed; moves with its speed; after GreyLionDog_OnHitDispatch_102Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_102Fall:
 	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D4DA
 	nop	| 01D4DE
@@ -13484,7 +13484,7 @@ GreyLionDog_OnHitDispatch_102Fall:
 	jsr	(Obj_ApplyGravity).w	| 01D4E8
 	bne.w	GreyLionDog_FrameNoCollide	| 01D4EC
 	move.l	#GreyLionDog_OnHitDispatch_102Move,(a6)	| 01D4F0
-| GreyLionDog_OnHitDispatch_102Move [I] sets its speed; moves with its speed; after GreyLionDog_OnHitDispatch_102Fall (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_102Move [C] sets its speed; moves with its speed; after GreyLionDog_OnHitDispatch_102Fall (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_102Move:
 	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D4F6
 	nop	| 01D4FA
@@ -13492,12 +13492,12 @@ GreyLionDog_OnHitDispatch_102Move:
 	add.l	d0,0x50(a6)	| 01D500
 	movea.l	0xA4(a6),a0	| 01D504
 	jmp	(a0)	| 01D508
-| GreyLionDog_OnHitDispatch_102SetSpeed [I] sets its speed; after GreyLionDog_OnHitDispatch_102Chain2 (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_102SetSpeed [C] sets its speed; after GreyLionDog_OnHitDispatch_102Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_102SetSpeed:
 	subi.l	#0x2000,0x5C(a6)	| 01D50A
 	bne.w	GreyLionDog_FrameNoCollide	| 01D512
 	bra.w	loc_01D52A	| 01D516
-| GreyLionDog_OnHitDispatch_102Hit [I] sets its speed; sound $1A7E; reads or changes the hits left (+$86); sub-action $F; after GreyLionDog_OnHitDispatch_102Chain2 (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_102Hit [C] sets its speed; sound $1A7E; reads or changes the hits left (+$86); sub-action $F; after GreyLionDog_OnHitDispatch_102Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_102Hit:
 	addi.l	#0x2000,0x5C(a6)	| 01D51A
 	bne.w	GreyLionDog_FrameNoCollide	| 01D522
@@ -13527,17 +13527,17 @@ GreyLionDog_OnHitDispatch_3:
 	add.w	d0,d0	| 01D574
 	movea.l	(a0,d0.w),a0	| 01D576
 	jmp	(a0)	| 01D57A
-| GreyLionDog_OnHitDispatch_300Chain [I] starts another routine and gives it the one to run next; sub-action $9; entry of GreyLionDog_OnHitDispatch_3Table (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_300Chain [C] starts another routine and gives it the one to run next; sub-action $9; entry of GreyLionDog_OnHitDispatch_3Table (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_300Chain:
 	move.w	#0x9,0x74(a6)	| 01D57C
 	move.l	#GreyLionDog_OnHitDispatch_300Setup,0xA4(a6)	| 01D582
 	bra.w	GreyLionDog_OnHitWaitAnim0ESetup	| 01D58A
-| GreyLionDog_OnHitDispatch_300Setup [I] prepares the next state; after GreyLionDog_OnHitDispatch_300Chain (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_300Setup [C] prepares the next state; after GreyLionDog_OnHitDispatch_300Chain (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_300Setup:
 	move.w	0x20(a6),0xB2(a6)	| 01D58E
 	move.w	#0x10,0xB0(a6)	| 01D594
 	move.l	#GreyLionDog_OnHitDispatch_300Wait,(a6)	| 01D59A
-| GreyLionDog_OnHitDispatch_300Wait [I] sound $1A7E; waits +$B0 frames; reads or changes the hits left (+$86); sub-action $F; after GreyLionDog_OnHitDispatch_300Setup (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_300Wait [C] sound $1A7E; waits +$B0 frames; reads or changes the hits left (+$86); sub-action $F; after GreyLionDog_OnHitDispatch_300Setup (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_300Wait:
 	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D5A0
 	nop	| 01D5A4
@@ -13553,7 +13553,7 @@ GreyLionDog_OnHitDispatch_300Wait:
 	move.w	#0xF,0x74(a6)	| 01D5CE
 	andi.b	#0x7F,0x79(a6)	| 01D5D4
 	move.l	#GreyLionDog_OnHitDispatch_300Anim,(a6)	| 01D5DA
-| GreyLionDog_OnHitDispatch_300Anim [I] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitDispatch_300Wait (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_300Anim [C] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitDispatch_300Wait (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_300Anim:
 	tst.b	0x79(a6)	| 01D5E0
 	bpl.w	GreyLionDog_FrameNoCollide	| 01D5E4
@@ -13563,12 +13563,12 @@ GreyLionDog_OnHitWaitAnim0A:
 	move.w	#0xA,0x74(a6)	| 01D5EC
 	move.l	#GreyLionDog_OnHitWaitAnim0ASetup,0xA4(a6)	| 01D5F2
 	bra.w	GreyLionDog_OnHitWaitAnim0ESetup	| 01D5FA
-| GreyLionDog_OnHitWaitAnim0ASetup [I] prepares the next state; after GreyLionDog_OnHitWaitAnim0A (code read 2026-12-22)
+| GreyLionDog_OnHitWaitAnim0ASetup [C] prepares the next state; after GreyLionDog_OnHitWaitAnim0A (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitWaitAnim0ASetup:
 	move.w	0x20(a6),0xB2(a6)	| 01D5FE
 	move.w	#0x10,0xB0(a6)	| 01D604
 	move.l	#GreyLionDog_OnHitWaitAnim0AWait,(a6)	| 01D60A
-| GreyLionDog_OnHitWaitAnim0AWait [I] sets its speed; waits +$B0 frames; after GreyLionDog_OnHitWaitAnim0ASetup (code read 2026-12-22)
+| GreyLionDog_OnHitWaitAnim0AWait [C] sets its speed; waits +$B0 frames; after GreyLionDog_OnHitWaitAnim0ASetup (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitWaitAnim0AWait:
 	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D610
 	nop	| 01D614
@@ -13614,17 +13614,17 @@ GreyLionDog_OnHitWaitAnim0F_2:
 	move.w	#0xF,0x74(a6)	| 01D6B0
 	andi.b	#0x7F,0x79(a6)	| 01D6B6
 	move.l	#GreyLionDog_OnHitWaitAnim0F_2Anim,(a6)	| 01D6BC
-| GreyLionDog_OnHitWaitAnim0F_2Anim [I] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitWaitAnim0F_2 (code read 2026-12-22)
+| GreyLionDog_OnHitWaitAnim0F_2Anim [C] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitWaitAnim0F_2 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitWaitAnim0F_2Anim:
 	tst.b	0x79(a6)	| 01D6C2
 	bpl.w	GreyLionDog_FrameNoCollide	| 01D6C6
 	bra.w	GreyLionDog_OnHitWaitAnim0B	| 01D6CA
-| GreyLionDog_OnHitDispatch_302Chain [I] starts another routine and gives it the one to run next; sub-action $9; entry of GreyLionDog_OnHitDispatch_3Table (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_302Chain [C] starts another routine and gives it the one to run next; sub-action $9; entry of GreyLionDog_OnHitDispatch_3Table (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_302Chain:
 	move.w	#0x9,0x74(a6)	| 01D6CE
 	move.l	#GreyLionDog_OnHitDispatch_302Chain2,0xA4(a6)	| 01D6D4
 	bra.w	GreyLionDog_OnHitWaitAnim0ESetup	| 01D6DC
-| GreyLionDog_OnHitDispatch_302Chain2 [I] sets its speed; starts another routine and gives it the one to run next; after GreyLionDog_OnHitDispatch_302Chain (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_302Chain2 [C] sets its speed; starts another routine and gives it the one to run next; after GreyLionDog_OnHitDispatch_302Chain (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_302Chain2:
 	move.l	#0x60000,0x5C(a6)	| 01D6E0
 	move.l	#GreyLionDog_OnHitDispatch_302SetSpeed,0xA4(a6)	| 01D6E8
@@ -13635,7 +13635,7 @@ GreyLionDog_OnHitDispatch_302Chain2:
 loc_01D706:
 	move.w	0x20(a6),0xB2(a6)	| 01D706
 	move.l	#GreyLionDog_OnHitDispatch_302Move,(a6)	| 01D70C
-| GreyLionDog_OnHitDispatch_302Move [I] sets its speed; tests where it is on the screen; moves with its speed; after GreyLionDog_OnHitDispatch_302Chain2 (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_302Move [C] sets its speed; tests where it is on the screen; moves with its speed; after GreyLionDog_OnHitDispatch_302Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_302Move:
 	move.l	0x5C(a6),d0	| 01D712
 	add.l	d0,0x50(a6)	| 01D716
@@ -13643,18 +13643,18 @@ GreyLionDog_OnHitDispatch_302Move:
 	tst.w	d0	| 01D71E
 	beq.w	GreyLionDog_OnHitResumeA4	| 01D720
 	move.l	#GreyLionDog_OnHitResumeA4,(a6)	| 01D724
-| GreyLionDog_OnHitResumeA4 [I] restores the palette, goes on with the routine kept in +$A4 (code read 2026-12-22)
+| GreyLionDog_OnHitResumeA4 [C] restores the palette, goes on with the routine kept in +$A4 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitResumeA4:
 	jsr	(GreyLionDog_SwapPaletteBytes,pc)	| 01D72A
 	nop	| 01D72E
 	movea.l	0xA4(a6),a0	| 01D730
 	jmp	(a0)	| 01D734
-| GreyLionDog_OnHitDispatch_302SetSpeed [I] sets its speed; after GreyLionDog_OnHitDispatch_302Chain2 (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_302SetSpeed [C] sets its speed; after GreyLionDog_OnHitDispatch_302Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_302SetSpeed:
 	subi.l	#0x4000,0x5C(a6)	| 01D736
 	bne.w	GreyLionDog_FrameNoCollide	| 01D73E
 	bra.w	loc_01D756	| 01D742
-| GreyLionDog_OnHitDispatch_302Hit [I] sets its speed; sound $1A7E; reads or changes the hits left (+$86); sub-action $F; after GreyLionDog_OnHitDispatch_302Chain2 (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_302Hit [C] sets its speed; sound $1A7E; reads or changes the hits left (+$86); sub-action $F; after GreyLionDog_OnHitDispatch_302Chain2 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_302Hit:
 	addi.l	#0x4000,0x5C(a6)	| 01D746
 	bne.w	GreyLionDog_FrameNoCollide	| 01D74E
@@ -13670,7 +13670,7 @@ loc_01D756:
 	move.w	#0xF,0x74(a6)	| 01D776
 	andi.b	#0x7F,0x79(a6)	| 01D77C
 	move.l	#GreyLionDog_OnHitDispatch_302Anim,(a6)	| 01D782
-| GreyLionDog_OnHitDispatch_302Anim [I] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitDispatch_302Hit (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_302Anim [C] goes on with GreyLionDog_OnHitWaitAnim0B; until its animation ends; after GreyLionDog_OnHitDispatch_302Hit (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitDispatch_302Anim:
 	tst.b	0x79(a6)	| 01D788
 	bpl.w	GreyLionDog_FrameNoCollide	| 01D78C
@@ -13681,7 +13681,7 @@ GreyLionDog_OnHitWaitAnim0B:
 	move.w	#0xB,0x74(a6)	| 01D79A
 	move.w	#0x2D,0xB0(a6)	| 01D7A0
 	move.l	#GreyLionDog_OnHitWaitAnim0BWait,(a6)	| 01D7A6
-| GreyLionDog_OnHitWaitAnim0BWait [I] waits +$B0 frames; after GreyLionDog_OnHitWaitAnim0B (code read 2026-12-22)
+| GreyLionDog_OnHitWaitAnim0BWait [C] waits +$B0 frames; after GreyLionDog_OnHitWaitAnim0B (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitWaitAnim0BWait:
 	subq.w	#0x1,0xB0(a6)	| 01D7AC
 	bpl.w	GreyLionDog_FrameNoCollide	| 01D7B0
@@ -13693,37 +13693,37 @@ GreyLionDog_OnHitEnd:
 	bcc.w	GreyLionDog_FrameNoCollide	| 01D7C2
 	jsr	(Obj_ReleaseScrollLock).w	| 01D7C6
 	jmp	(Task_Kill).l	| 01D7CA
-| GreyLionDog_SwapPaletteBytes [I] swaps the two palette bytes of +$20 (code read 2026-12-22)
+| GreyLionDog_SwapPaletteBytes [C] swaps the two palette bytes of +$20 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_SwapPaletteBytes:
 	move.w	0x20(a6),d0	| 01D7D0
 	ror.w	#0x8,d0	| 01D7D4
 	move.w	d0,0x20(a6)	| 01D7D6
 	rts	| 01D7DA
-| GreyLionDog_OnHitDispatch_1Table [I] pointer table read by GreyLionDog_OnHitDispatch_1 (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_1Table [C] pointer table read by GreyLionDog_OnHitDispatch_1 (code read 2026-12-22) [read in MAME, step 6]
 GreyLionDog_OnHitDispatch_1Table:
 	dc.l	GreyLionDog_OnHitDispatch_100Chain
 	dc.l	GreyLionDog_OnHitWaitAnim0E
 	dc.l	GreyLionDog_OnHitDispatch_102Chain
-| GreyLionDog_OnHitDispatch_3Table [I] pointer table read by GreyLionDog_OnHitDispatch_3 (code read 2026-12-22)
+| GreyLionDog_OnHitDispatch_3Table [C] pointer table read by GreyLionDog_OnHitDispatch_3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $01D576)
 GreyLionDog_OnHitDispatch_3Table:
 	dc.l	GreyLionDog_OnHitDispatch_300Chain
 	dc.l	GreyLionDog_OnHitWaitAnim0A
 	dc.l	GreyLionDog_OnHitDispatch_302Chain
-| GreyLionDog_OnHitWaitAnim0F_1Resume [I] goes on with the saved routine; goes on with GreyLionDog_FrameEnd; sets or uses its hit routine; branched to from GreyLionDog_OnHitWaitAnim0F_1 (code read 2026-12-22)
+| GreyLionDog_OnHitWaitAnim0F_1Resume [C] goes on with the saved routine; goes on with GreyLionDog_FrameEnd; sets or uses its hit routine; branched to from GreyLionDog_OnHitWaitAnim0F_1 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitWaitAnim0F_1Resume:
 	clr.b	0xE8(a6)	| 01D7F4
 	move.l	#GreyLionDog_OnHit,0xEA(a6)	| 01D7F8
 	move.b	#0xF,0xF9(a6)	| 01D800
 	move.l	0xC(a6),(a6)	| 01D806
 	bra.w	GreyLionDog_FrameEnd	| 01D80A
-| GreyLionDog_OnHitTakeHitResume [I] goes on with the saved routine; goes on with GreyLionDog_FrameEnd; sets or uses its hit routine; branched to from GreyLionDog_OnHitTakeHit (code read 2026-12-22)
+| GreyLionDog_OnHitTakeHitResume [C] goes on with the saved routine; goes on with GreyLionDog_FrameEnd; sets or uses its hit routine; branched to from GreyLionDog_OnHitTakeHit (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_OnHitTakeHitResume:
 	clr.b	0xE8(a6)	| 01D80E
 	move.l	0xEA(a6),(a6)	| 01D812
 	move.l	#GreyLionDog_OnHit,0xEA(a6)	| 01D816
 	bra.w	GreyLionDog_FrameEnd	| 01D81E
-| GreyLionDog_FireballEnd2 [I] goes on with the saved routine; ends the object; sets or uses its hit routine; after GreyLionDog_Fireball (code read 2026-12-22)
+| GreyLionDog_FireballEnd2 [C] goes on with the saved routine; ends the object; sets or uses its hit routine; after GreyLionDog_Fireball (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_FireballEnd2:
 	btst.b	#0x5,0xE8(a6)	| 01D822
 	beq.w	loc_01D830	| 01D828
@@ -13798,13 +13798,13 @@ loc_01D920:
 | GreyLionDog_Pounce [C] sub-action 3 then 4: leaps at player 1 at 2 px per frame (MAME snapshot 2026-12-22: the dog in mid-leap)
 GreyLionDog_Pounce:
 	move.w	#0x2,0xB0(a6)	| 01D928
-| GreyLionDog_PounceAct3 [I] sub-action $3; after GreyLionDog_Pounce (code read 2026-12-22)
+| GreyLionDog_PounceAct3 [C] sub-action $3; after GreyLionDog_Pounce (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_PounceAct3:
 	move.w	#0x3,0x74(a6)	| 01D92E
 	andi.b	#0x7F,0x79(a6)	| 01D934
 	jsr	(Obj_DepthScale).w	| 01D93A
 	move.l	#GreyLionDog_PounceAct3Anim,(a6)	| 01D93E
-| GreyLionDog_PounceAct3Anim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $4; after GreyLionDog_PounceAct3 (code read 2026-12-22)
+| GreyLionDog_PounceAct3Anim [C] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $4; after GreyLionDog_PounceAct3 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_PounceAct3Anim:
 	tst.b	0x79(a6)	| 01D944
 	bpl.w	GreyLionDog_FrameEnd	| 01D948
@@ -13820,7 +13820,7 @@ GreyLionDog_PounceAct3Anim:
 	clr.b	0xB7(a6)	| 01D97C
 	jsr	(Obj_FaceMoveDirection).w	| 01D980
 	move.l	#GreyLionDog_PounceAct3Fall,(a6)	| 01D984
-| GreyLionDog_PounceAct3Fall [I] moves up and down with gravity; goes on with the saved routine; sets its speed; aims at a player; waits +$B0 frames; moves with its speed; sub-action $2; after GreyLionDog_PounceAct3Anim (code read 2026-12-22)
+| GreyLionDog_PounceAct3Fall [C] moves up and down with gravity; goes on with the saved routine; sets its speed; aims at a player; waits +$B0 frames; moves with its speed; sub-action $2; after GreyLionDog_PounceAct3Anim (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_PounceAct3Fall:
 	move.l	0x5C(a6),d0	| 01D98A
 	move.l	0x60(a6),d1	| 01D98E
@@ -13858,7 +13858,7 @@ GreyLionDog_PounceBWaitAnim04:
 	move.w	#0x4,0x74(a6)	| 01DA0C
 	move.l	#0x80000,0x64(a6)	| 01DA12
 	move.l	#GreyLionDog_PounceBWaitAnim04Fall,(a6)	| 01DA1A
-| GreyLionDog_PounceBWaitAnim04Fall [I] moves up and down with gravity; goes on with the saved routine; sets its speed; sub-action $2; after GreyLionDog_PounceBWaitAnim04 (code read 2026-12-22)
+| GreyLionDog_PounceBWaitAnim04Fall [C] moves up and down with gravity; goes on with the saved routine; sets its speed; sub-action $2; after GreyLionDog_PounceBWaitAnim04 (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_PounceBWaitAnim04Fall:
 	move.l	0x64(a6),d0	| 01DA20
 	subi.l	#0x8000,0x64(a6)	| 01DA24
@@ -13878,7 +13878,7 @@ GreyLionDog_Crouch:
 	move.l	a4,0x90(a6)	| 01DA62
 	jsr	(Obj_FaceTarget).w	| 01DA66
 	move.l	#GreyLionDog_CrouchAnim,(a6)	| 01DA6A
-| GreyLionDog_CrouchAnim [I] goes on with the saved routine; goes on with GreyLionDog_FrameEnd; until its animation ends; after GreyLionDog_Crouch (code read 2026-12-22)
+| GreyLionDog_CrouchAnim [C] goes on with the saved routine; goes on with GreyLionDog_FrameEnd; until its animation ends; after GreyLionDog_Crouch (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_CrouchAnim:
 	tst.b	0x79(a6)	| 01DA70
 	bpl.w	GreyLionDog_FrameEnd	| 01DA74
@@ -14033,7 +14033,7 @@ GreyLionDog_ApproachMove:
 	jsr	(Obj_DepthScale).w	| 01DCBE
 	jsr	(Obj_ClampYToCamera).w	| 01DCC2
 	bra.w	GreyLionDog_FrameEnd	| 01DCC6
-| GreyLionDog_ApproachAimResume [I] goes on with the saved routine; goes on with GreyLionDog_FrameEnd; branched to from GreyLionDog_ApproachAim (code read 2026-12-22)
+| GreyLionDog_ApproachAimResume [C] goes on with the saved routine; goes on with GreyLionDog_FrameEnd; branched to from GreyLionDog_ApproachAim (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_ApproachAimResume:
 	move.b	#0x0,0xF9(a6)	| 01DCCA
 	move.l	0xC(a6),(a6)	| 01DCD0
@@ -14049,7 +14049,7 @@ GreyLionDog_RunOff:
 	move.l	d1,0x60(a6)	| 01DCFA
 	jsr	(Obj_FaceMoveDirection).w	| 01DCFE
 	move.l	#GreyLionDog_RunOffSetSpeed,(a6)	| 01DD02
-| GreyLionDog_RunOffSetSpeed [I] sets its speed; after GreyLionDog_RunOff (code read 2026-12-22)
+| GreyLionDog_RunOffSetSpeed [C] sets its speed; after GreyLionDog_RunOff (code read 2026-12-22) [ran in MAME, step 6]
 GreyLionDog_RunOffSetSpeed:
 	jsr	(Obj_ClampYToCamera).w	| 01DD08
 	tst.w	d0	| 01DD0C
@@ -14144,25 +14144,25 @@ GreyLionDog_OutOfRange:
 loc_01DE30:
 	moveq	#0x1,d0	| 01DE30
 	rts	| 01DE32
-| Unused_ScreenColumnFlags [I] Dead code: sets +$B7 bit 1, then bit 0 once Obj_ScreenColumn gives 2; no pointer, branch, table or fall-through reaches it (ROM searched for its address, 2026-12-19); same code as Dragon_UnusedScreenFlags
-Unused_ScreenColumnFlags:
+| GreyLionDog_UnusedScreenFlags [I] Dead code: sets +$B7 bit 1, then bit 0 once Obj_ScreenColumn gives 2; no pointer, branch, table or fall-through reaches it (ROM searched for its address, 2026-12-19); same code as Dragon_UnusedScreenFlags
+GreyLionDog_UnusedScreenFlags:
 	jsr	(Obj_ScreenColumn).w	| 01DE34
 	cmpi.w	#0x2,d1	| 01DE38
 	beq.w	loc_01DE60	| 01DE3C
 	ori.b	#0x2,0xB7(a6)	| 01DE40
-	move.l	#GreyLionDog_ScreenColumnFlagsColumnTest,0xA4(a6)	| 01DE46
-| GreyLionDog_ScreenColumnFlagsColumnTest [I] tests where it is on the screen; after Unused_ScreenColumnFlags (code read 2026-12-22)
-GreyLionDog_ScreenColumnFlagsColumnTest:
+	move.l	#GreyLionDog_UnusedScreenFlagsColumnTest,0xA4(a6)	| 01DE46
+| GreyLionDog_UnusedScreenFlagsColumnTest [I] tests where it is on the screen; after GreyLionDog_UnusedScreenFlags (code read 2026-12-22); nothing reaches it (ROM searched)
+GreyLionDog_UnusedScreenFlagsColumnTest:
 	jsr	(Obj_ScreenColumn).w	| 01DE4E
 	cmpi.w	#0x2,d1	| 01DE52
 	bne.w	loc_01DE60	| 01DE56
 	ori.b	#0x1,0xB7(a6)	| 01DE5A
 loc_01DE60:
 	rts	| 01DE60
-| GreyLionDog_BreathSpawnAnim08Table [I] pointer table read by GreyLionDog_BreathSpawnAnim08 (code read 2026-12-22)
+| GreyLionDog_BreathSpawnAnim08Table [C] pointer table read by GreyLionDog_BreathSpawnAnim08 (code read 2026-12-22) [read in MAME, step 6]
 GreyLionDog_BreathSpawnAnim08Table:
 	dc.l	GreyLionDog_BreathSpawnAnim08Values
-| GreyLionDog_BreathSpawnAnim08Values [I] values read by GreyLionDog_BreathSpawnAnim08Table (code read 2026-12-22)
+| GreyLionDog_BreathSpawnAnim08Values [C] values read by GreyLionDog_BreathSpawnAnim08Table (code read 2026-12-22) [read in MAME, step 6]
 GreyLionDog_BreathSpawnAnim08Values:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0C,0x00,0x00,0x00,0x00,0xFF,0xFF
 | Dragon_SetDefaults [C] Area 4 dragon boss (code $19): +$72 = $19, hit routine +$EA = Dragon_OnHit, state script runner +$0C = Dragon_NextState, drawn by Obj_Draw, then Dragon_Start (MAME object dump, 2026-12-15)
@@ -14196,44 +14196,44 @@ Dragon_PickScript:
 	move.w	#0x0,0xF6(a6)	| 01DEDC
 	move.b	#0x8,0xF9(a6)	| 01DEE2
 	jmp	(Dragon_NextState,pc)	| 01DEE8
-| Dragon_ScriptTable [I] Dragon: 9 Obj_NextState scripts by +$B6+1; their routine lists hold Dragon_Claw, Dragon_Rush, Dragon_Walk, Dragon_Leap, Dragon_FireBreath, Dragon_Idle
+| Dragon_ScriptTable [C] Dragon: 9 Obj_NextState scripts by +$B6+1; their routine lists hold Dragon_Claw, Dragon_Rush, Dragon_Walk, Dragon_Leap, Dragon_FireBreath, Dragon_Idle [read in MAME, step 6]
 Dragon_ScriptTable:
-	dc.l	Dragon_ScriptTableTable5
-	dc.l	Dragon_ScriptTableTable
-	dc.l	Dragon_ScriptTableTable2
-	dc.l	Dragon_ScriptTableTable2
-	dc.l	Dragon_ScriptTableTable3
-	dc.l	Dragon_ScriptTableTable4
-	dc.l	Dragon_ScriptTableTable5
-	dc.l	Dragon_ScriptTableTable
-	dc.l	Dragon_ScriptTableTable2
-| Dragon_ScriptTableTableTable [I] pointer table read by Dragon_ScriptTableTable (code read 2026-12-22)
-Dragon_ScriptTableTableTable:
+	dc.l	Dragon_ScriptTransitions5
+	dc.l	Dragon_ScriptTransitions1
+	dc.l	Dragon_ScriptTransitions2
+	dc.l	Dragon_ScriptTransitions2
+	dc.l	Dragon_ScriptTransitions3
+	dc.l	Dragon_ScriptTransitions4
+	dc.l	Dragon_ScriptTransitions5
+	dc.l	Dragon_ScriptTransitions1
+	dc.l	Dragon_ScriptTransitions2
+| Dragon_ScriptsMain [C] pointer table read by Dragon_ScriptTransitions1 (code read 2026-12-22) [read in MAME, step 6]
+Dragon_ScriptsMain:
 	dc.l	Debris_BounceInit+1
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04,0x04,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04,0x04,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04,0x05,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
-| Dragon_ScriptTableTable [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
-Dragon_ScriptTableTable:
-	dc.l	Dragon_ScriptTableTableTable
+| Dragon_ScriptTransitions1 [C] pointer table read by Dragon_ScriptTable (code read 2026-12-22) [read in MAME, step 6]
+Dragon_ScriptTransitions1:
+	dc.l	Dragon_ScriptsMain
 	dc.l	Dragon_Claw
 	dc.l	Dragon_Rush
 	dc.l	Dragon_Walk
 	dc.l	Dragon_Leap
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
-| Dragon_ScriptTableTable2Values [I] values read by Dragon_ScriptTableTable2 (code read 2026-12-22)
-Dragon_ScriptTableTable2Values:
+| Dragon_ScriptRows2 [C] values read by Dragon_ScriptTransitions2 (code read 2026-12-22) [read in MAME, step 6]
+Dragon_ScriptRows2:
 	dc.b	0x03,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x04,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
-| Dragon_ScriptTableTable2 [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
-Dragon_ScriptTableTable2:
-	dc.l	Dragon_ScriptTableTable2Values
+| Dragon_ScriptTransitions2 [C] pointer table read by Dragon_ScriptTable (code read 2026-12-22) [read in MAME, step 6]
+Dragon_ScriptTransitions2:
+	dc.l	Dragon_ScriptRows2
 	dc.l	Dragon_FireBreath
 	dc.l	Dragon_Rush
 	dc.l	Dragon_Leap
@@ -14248,40 +14248,40 @@ Dragon_ScriptData:
 	dc.l	Dragon_Leap
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
-| Dragon_ScriptTableTable3Values [I] values read by Dragon_ScriptTableTable3 (code read 2026-12-22)
-Dragon_ScriptTableTable3Values:
+| Dragon_ScriptRows3 [C] values read by Dragon_ScriptTransitions3 (code read 2026-12-22) [read in MAME, step 6]
+Dragon_ScriptRows3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Dragon_ScriptTableTable3 [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
-Dragon_ScriptTableTable3:
-	dc.l	Dragon_ScriptTableTable3Values
+| Dragon_ScriptTransitions3 [C] pointer table read by Dragon_ScriptTable (code read 2026-12-22) [read in MAME, step 6]
+Dragon_ScriptTransitions3:
+	dc.l	Dragon_ScriptRows3
 	dc.l	Dragon_Walk
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
-| Dragon_ScriptTableTable4Values [I] values read by Dragon_ScriptTableTable4 (code read 2026-12-22)
-Dragon_ScriptTableTable4Values:
+| Dragon_ScriptRows4 [I] values read by Dragon_ScriptTransitions4 (code read 2026-12-22)
+Dragon_ScriptRows4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Dragon_ScriptTableTable4 [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
-Dragon_ScriptTableTable4:
-	dc.l	Dragon_ScriptTableTable4Values
+| Dragon_ScriptTransitions4 [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
+Dragon_ScriptTransitions4:
+	dc.l	Dragon_ScriptRows4
 	dc.l	Dragon_Leap
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
-| Dragon_ScriptTableTable5Values [I] values read by Dragon_ScriptTableTable5 (code read 2026-12-22)
-Dragon_ScriptTableTable5Values:
+| Dragon_ScriptRows5 [I] values read by Dragon_ScriptTransitions5 (code read 2026-12-22)
+Dragon_ScriptRows5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Dragon_ScriptTableTable5 [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
-Dragon_ScriptTableTable5:
-	dc.l	Dragon_ScriptTableTable5Values
+| Dragon_ScriptTransitions5 [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
+Dragon_ScriptTransitions5:
+	dc.l	Dragon_ScriptRows5
 	dc.l	Dragon_Rush
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
-| Dragon_AppearNothing [I] returns at once; branched to from Dragon_Appear (code read 2026-12-22)
+| Dragon_AppearNothing [C] returns at once; branched to from Dragon_Appear (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_AppearNothing:
 	rts	| 01E0A8
-| Dragon_FrameAndCollide [I] Dragon frame end: action, shrink, frame, screen position, both collision lists, draw list
+| Dragon_FrameAndCollide [C] Dragon frame end: action, shrink, frame, screen position, both collision lists, draw list [ran in MAME, step 6]
 Dragon_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 01E0AA
 	jsr	(Obj_SetShrink).w	| 01E0AE
@@ -14292,7 +14292,7 @@ Dragon_FrameAndCollide:
 	jsr	(Collide_AddToListB).w	| 01E0C4
 	jsr	(Collide_AddToListA).w	| 01E0C8
 	jmp	(DrawList_Add).w	| 01E0CC
-| Dragon_FrameNoCollide [I] Dragon frame end without collision
+| Dragon_FrameNoCollide [C] Dragon frame end without collision [ran in MAME, step 6]
 Dragon_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 01E0D0
 loc_01E0D4:
@@ -14368,7 +14368,7 @@ loc_01E1A2:
 | Dragon_HitStop [C] Dragon: frozen and flickering while the attacker's +$7B is negative (hit stop), then jumps to +$A4. Seen in MAME 2026-12-19 (area select to area 4, the dragon's +0 routine logged each frame, 8 hits to kill it).
 Dragon_HitStop:
 	move.l	#Dragon_HitStopBlink,(a6)	| 01E1BE
-| Dragon_HitStopBlink [I] waits until the attacker is done with its hit; blinks; after Dragon_HitStop (code read 2026-12-22)
+| Dragon_HitStopBlink [C] waits until the attacker is done with its hit; blinks; after Dragon_HitStop (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitStopBlink:
 	movea.l	0xA8(a6),a0	| 01E1C4
 	tst.b	0x7B(a0)	| 01E1C8
@@ -14385,7 +14385,7 @@ Dragon_HitAirPush:
 	move.w	#0x10,0x74(a6)	| 01E1E8
 	move.l	#Dragon_HitAirPushSetSpeed,0xA4(a6)	| 01E1EE
 	bra.b	Dragon_HitStop	| 01E1F6
-| Dragon_HitAirPushSetSpeed [I] sets its speed; after Dragon_HitAirPush (code read 2026-12-22)
+| Dragon_HitAirPushSetSpeed [C] sets its speed; after Dragon_HitAirPush (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitAirPushSetSpeed:
 	move.l	#0x0,0x64(a6)	| 01E1F8
 	move.l	#0x8000,0x6A(a6)	| 01E200
@@ -14395,7 +14395,7 @@ Dragon_HitAirPushSetSpeed:
 	neg.l	0x5C(a6)	| 01E21A
 loc_01E21E:
 	move.l	#Dragon_HitAirPushMove,(a6)	| 01E21E
-| Dragon_HitAirPushMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Dragon_HitAirPushSetSpeed (code read 2026-12-22)
+| Dragon_HitAirPushMove [C] sets its speed; tests where it is on the screen; moves with its speed; after Dragon_HitAirPushSetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitAirPushMove:
 	move.l	0x5C(a6),d0	| 01E224
 	add.l	d0,0x50(a6)	| 01E228
@@ -14403,7 +14403,7 @@ Dragon_HitAirPushMove:
 	tst.w	d0	| 01E230
 	beq.w	Dragon_HitAirPushFall	| 01E232
 	move.l	#Dragon_HitAirPushFall,(a6)	| 01E236
-| Dragon_HitAirPushFall [I] moves up and down with gravity; sound $2F; blinks; reads or changes the hits left (+$86); sub-action $2; after Dragon_HitAirPushMove (code read 2026-12-22)
+| Dragon_HitAirPushFall [C] moves up and down with gravity; sound $2F; blinks; reads or changes the hits left (+$86); sub-action $2; after Dragon_HitAirPushMove (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitAirPushFall:
 	eori.b	#0x1,0x20(a6)	| 01E23C
 	jsr	(Obj_ApplyGravity).w	| 01E242
@@ -14416,7 +14416,7 @@ Dragon_HitAirPushFall:
 	move.w	#0x2,0x74(a6)	| 01E25E
 	move.w	#0x1E,0xB0(a6)	| 01E264
 	move.l	#Dragon_HitAirPushWait,(a6)	| 01E26A
-| Dragon_HitAirPushWait [I] goes on with Dragon_Recover; waits +$B0 frames; after Dragon_HitAirPushFall (code read 2026-12-22)
+| Dragon_HitAirPushWait [C] goes on with Dragon_Recover; waits +$B0 frames; after Dragon_HitAirPushFall (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitAirPushWait:
 	subq.w	#0x1,0xB0(a6)	| 01E270
 	bpl.w	Dragon_FrameNoCollide	| 01E274
@@ -14454,12 +14454,12 @@ Dragon_HitAirFall:
 	move.w	#0x10,0x74(a6)	| 01E2DA
 	move.l	#Dragon_HitAirFallSetSpeed,0xA4(a6)	| 01E2E0
 	bra.w	Dragon_HitStop	| 01E2E8
-| Dragon_HitAirFallSetSpeed [I] sets its speed; after Dragon_HitAirFall (code read 2026-12-22)
+| Dragon_HitAirFallSetSpeed [C] sets its speed; after Dragon_HitAirFall (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitAirFallSetSpeed:
 	move.l	#0x0,0x64(a6)	| 01E2EC
 	move.l	#0x8000,0x6A(a6)	| 01E2F4
 	move.l	#Dragon_HitAirFallFall,(a6)	| 01E2FC
-| Dragon_HitAirFallFall [I] moves up and down with gravity; goes on with Dragon_Retreat; blinks; reads or changes the hits left (+$86); sub-action $D; after Dragon_HitAirFallSetSpeed (code read 2026-12-22)
+| Dragon_HitAirFallFall [C] moves up and down with gravity; goes on with Dragon_Retreat; blinks; reads or changes the hits left (+$86); sub-action $D; after Dragon_HitAirFallSetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitAirFallFall:
 	eori.b	#0x1,0x20(a6)	| 01E302
 	jsr	(Obj_ApplyGravity).w	| 01E308
@@ -14470,7 +14470,7 @@ Dragon_HitAirFallFall:
 	move.w	#0xD,0x74(a6)	| 01E31C
 	move.l	#Dragon_HitAirFallChain,0xA0(a6)	| 01E322
 	bra.w	Dragon_Retreat	| 01E32A
-| Dragon_HitAirFallChain [I] goes on with Dragon_Recover; after Dragon_HitAirFallFall (code read 2026-12-22)
+| Dragon_HitAirFallChain [C] goes on with Dragon_Recover; after Dragon_HitAirFallFall (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitAirFallChain:
 	bra.w	Dragon_Recover	| 01E32E
 | Dragon_HitAirFallChain2 [I] goes on with Dragon_DropHead; branched to from Dragon_HitAirFallFall (code read 2026-12-22)
@@ -14488,7 +14488,7 @@ Dragon_HitAirThrow:
 	move.w	#0x10,0x74(a6)	| 01E350
 	move.l	#Dragon_HitAirThrowSetSpeed,0xA4(a6)	| 01E356
 	bra.w	Dragon_HitStop	| 01E35E
-| Dragon_HitAirThrowSetSpeed [I] sets its speed; after Dragon_HitAirThrow (code read 2026-12-22)
+| Dragon_HitAirThrowSetSpeed [C] sets its speed; after Dragon_HitAirThrow (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitAirThrowSetSpeed:
 	move.l	#0x0,0x64(a6)	| 01E362
 	move.l	#0x8000,0x6A(a6)	| 01E36A
@@ -14498,7 +14498,7 @@ Dragon_HitAirThrowSetSpeed:
 	neg.l	0x5C(a6)	| 01E384
 loc_01E388:
 	move.l	#Dragon_HitAirThrowMove,(a6)	| 01E388
-| Dragon_HitAirThrowMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Dragon_HitAirThrowSetSpeed (code read 2026-12-22)
+| Dragon_HitAirThrowMove [C] sets its speed; tests where it is on the screen; moves with its speed; after Dragon_HitAirThrowSetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitAirThrowMove:
 	move.w	0x14(a6),d0	| 01E38E
 	moveq	#0x30,d1	| 01E392
@@ -14511,7 +14511,7 @@ Dragon_HitAirThrowMove:
 loc_01E3AE:
 	move.l	0x5C(a6),d0	| 01E3AE
 	add.l	d0,0x50(a6)	| 01E3B2
-| Dragon_HitAirThrowFall [I] moves up and down with gravity; sets its speed; aims at a player; blinks; reads or changes the hits left (+$86); sub-action $C; after Dragon_HitAirThrowMove (code read 2026-12-22)
+| Dragon_HitAirThrowFall [C] moves up and down with gravity; sets its speed; aims at a player; blinks; reads or changes the hits left (+$86); sub-action $C; after Dragon_HitAirThrowMove (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitAirThrowFall:
 	eori.b	#0x1,0x20(a6)	| 01E3B6
 	jsr	(Obj_ApplyGravity).w	| 01E3BC
@@ -14529,7 +14529,7 @@ loc_01E3EC:
 	move.l	a4,0x90(a6)	| 01E3F0
 	jsr	(Obj_FaceTarget).w	| 01E3F4
 	move.l	#Dragon_HitAirThrowMove2,(a6)	| 01E3F8
-| Dragon_HitAirThrowMove2 [I] sets its speed; tests where it is on the screen; moves with its speed; after Dragon_HitAirThrowFall (code read 2026-12-22)
+| Dragon_HitAirThrowMove2 [C] sets its speed; tests where it is on the screen; moves with its speed; after Dragon_HitAirThrowFall (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitAirThrowMove2:
 	move.w	0x14(a6),d0	| 01E3FE
 	moveq	#0x30,d1	| 01E402
@@ -14542,7 +14542,7 @@ Dragon_HitAirThrowMove2:
 loc_01E41E:
 	move.l	0x5C(a6),d0	| 01E41E
 	add.l	d0,0x50(a6)	| 01E422
-| Dragon_HitAirThrowHitHold [I] waits until the attacker is done with its hit; goes on with Dragon_Recover; after Dragon_HitAirThrowMove2 (code read 2026-12-22)
+| Dragon_HitAirThrowHitHold [C] waits until the attacker is done with its hit; goes on with Dragon_Recover; after Dragon_HitAirThrowMove2 (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitAirThrowHitHold:
 	movea.l	0xA8(a6),a0	| 01E426
 	movea.l	0x94(a0),a0	| 01E42A
@@ -14575,7 +14575,7 @@ Dragon_HitAirThrowAct15Wait:
 Dragon_HitAirThrowAct15End:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E488
 	jmp	(Task_Kill).l	| 01E48C
-| Dragon_OnHitDispatch [I] jumps through a table by +$B0; branched to from Dragon_OnHit (code read 2026-12-22)
+| Dragon_OnHitDispatch [C] jumps through a table by +$B0; branched to from Dragon_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_OnHitDispatch:
 	lea.l	(Dragon_HitGroundTable,pc),a0	| 01E492
 	nop	| 01E496
@@ -14591,11 +14591,11 @@ Dragon_HitGround:
 	move.w	#0x7,0x74(a6)	| 01E4AE
 	move.l	#Dragon_HitGroundSetup,0xA4(a6)	| 01E4B4
 	bra.w	Dragon_HitStop	| 01E4BC
-| Dragon_HitGroundSetup [I] prepares the next state; after Dragon_HitGround (code read 2026-12-22)
+| Dragon_HitGroundSetup [C] prepares the next state; after Dragon_HitGround (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundSetup:
 	move.w	#0x10,0xB0(a6)	| 01E4C0
 	move.l	#Dragon_HitGroundBlinkWait,(a6)	| 01E4C6
-| Dragon_HitGroundBlinkWait [I] sound $2F; waits +$B0 frames; blinks; reads or changes the hits left (+$86); sub-action $2; after Dragon_HitGroundSetup (code read 2026-12-22)
+| Dragon_HitGroundBlinkWait [C] sound $2F; waits +$B0 frames; blinks; reads or changes the hits left (+$86); sub-action $2; after Dragon_HitGroundSetup (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundBlinkWait:
 	eori.b	#0x1,0x20(a6)	| 01E4CC
 	subq.w	#0x1,0xB0(a6)	| 01E4D2
@@ -14608,7 +14608,7 @@ Dragon_HitGroundBlinkWait:
 	move.w	#0x2,0x74(a6)	| 01E4EE
 	move.w	#0x1E,0xB0(a6)	| 01E4F4
 	move.l	#Dragon_HitGroundWait,(a6)	| 01E4FA
-| Dragon_HitGroundWait [I] goes on with Dragon_Recover; waits +$B0 frames; after Dragon_HitGroundBlinkWait (code read 2026-12-22)
+| Dragon_HitGroundWait [C] goes on with Dragon_Recover; waits +$B0 frames; after Dragon_HitGroundBlinkWait (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundWait:
 	subq.w	#0x1,0xB0(a6)	| 01E500
 	bpl.w	Dragon_FrameNoCollide	| 01E504
@@ -14646,11 +14646,11 @@ Dragon_HitGroundFlash:
 	move.w	#0x8,0x74(a6)	| 01E56A
 	move.l	#Dragon_HitGroundFlashSetup,0xA4(a6)	| 01E570
 	bra.w	Dragon_HitStop	| 01E578
-| Dragon_HitGroundFlashSetup [I] prepares the next state; after Dragon_HitGroundFlash (code read 2026-12-22)
+| Dragon_HitGroundFlashSetup [C] prepares the next state; after Dragon_HitGroundFlash (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundFlashSetup:
 	move.w	#0x10,0xB0(a6)	| 01E57C
 	move.l	#Dragon_HitGroundFlashBlinkWait,(a6)	| 01E582
-| Dragon_HitGroundFlashBlinkWait [I] goes on with Dragon_Retreat; waits +$B0 frames; blinks; reads or changes the hits left (+$86); sub-action $D; after Dragon_HitGroundFlashSetup (code read 2026-12-22)
+| Dragon_HitGroundFlashBlinkWait [C] goes on with Dragon_Retreat; waits +$B0 frames; blinks; reads or changes the hits left (+$86); sub-action $D; after Dragon_HitGroundFlashSetup (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundFlashBlinkWait:
 	eori.b	#0x1,0x20(a6)	| 01E588
 	subq.w	#0x1,0xB0(a6)	| 01E58E
@@ -14661,14 +14661,14 @@ Dragon_HitGroundFlashBlinkWait:
 	move.w	#0xD,0x74(a6)	| 01E5A2
 	move.l	#Dragon_HitGroundFlashChain,0xA0(a6)	| 01E5A8
 	bra.w	Dragon_Retreat	| 01E5B0
-| Dragon_HitGroundFlashChain [I] goes on with Dragon_Recover; after Dragon_HitGroundFlashBlinkWait (code read 2026-12-22)
+| Dragon_HitGroundFlashChain [C] goes on with Dragon_Recover; after Dragon_HitGroundFlashBlinkWait (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundFlashChain:
 	bra.w	Dragon_Recover	| 01E5B4
-| Dragon_HitGroundFlashChain2 [I] goes on with Dragon_DropHead; branched to from Dragon_HitGroundFlashBlinkWait (code read 2026-12-22)
+| Dragon_HitGroundFlashChain2 [C] goes on with Dragon_DropHead; branched to from Dragon_HitGroundFlashBlinkWait (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundFlashChain2:
 	move.l	#Dragon_HitGroundFlashEnd,0xA0(a6)	| 01E5B8
 	bra.w	Dragon_DropHead	| 01E5C0
-| Dragon_HitGroundFlashEnd [I] ends the object; after Dragon_HitGroundFlashChain2 (code read 2026-12-22)
+| Dragon_HitGroundFlashEnd [C] ends the object; after Dragon_HitGroundFlashChain2 (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundFlashEnd:
 	jsr	(Obj_ReleaseScrollLock).w	| 01E5C4
 	jmp	(Task_Kill).l	| 01E5C8
@@ -14679,7 +14679,7 @@ Dragon_HitGroundSlide:
 	move.w	#0x7,0x74(a6)	| 01E5D6
 	move.l	#Dragon_HitGroundSlideChain,0xA4(a6)	| 01E5DC
 	bra.w	Dragon_HitStop	| 01E5E4
-| Dragon_HitGroundSlideChain [I] sets its speed; starts another routine and gives it the one to run next; after Dragon_HitGroundSlide (code read 2026-12-22)
+| Dragon_HitGroundSlideChain [C] sets its speed; starts another routine and gives it the one to run next; after Dragon_HitGroundSlide (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundSlideChain:
 	move.w	#0x10,0xB0(a6)	| 01E5E8
 	clr.l	0x5C(a6)	| 01E5EE
@@ -14689,7 +14689,7 @@ Dragon_HitGroundSlideChain:
 	move.l	#Dragon_HitGroundSlideChain3,0xA4(a6)	| 01E604
 loc_01E60C:
 	move.l	#Dragon_HitGroundSlideBlinkWait,(a6)	| 01E60C
-| Dragon_HitGroundSlideBlinkWait [I] sets its speed; tests where it is on the screen; waits +$B0 frames; moves with its speed; blinks; after Dragon_HitGroundSlideChain (code read 2026-12-22)
+| Dragon_HitGroundSlideBlinkWait [C] sets its speed; tests where it is on the screen; waits +$B0 frames; moves with its speed; blinks; after Dragon_HitGroundSlideChain (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundSlideBlinkWait:
 	subq.w	#0x1,0xB0(a6)	| 01E612
 	bmi.w	Dragon_HitGroundSlideAim	| 01E616
@@ -14704,15 +14704,15 @@ Dragon_HitGroundSlideBlinkWait:
 	eori.b	#0x1,0x20(a6)	| 01E638
 	movea.l	0xA4(a6),a0	| 01E63E
 	jmp	(a0)	| 01E642
-| Dragon_HitGroundSlideChain2 [I] sets its speed; goes on with Dragon_FrameNoCollide; after Dragon_HitGroundSlideChain (code read 2026-12-22)
+| Dragon_HitGroundSlideChain2 [C] sets its speed; goes on with Dragon_FrameNoCollide; after Dragon_HitGroundSlideChain (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundSlideChain2:
 	addi.l	#0x8000,0x5C(a6)	| 01E644
 	bra.w	Dragon_FrameNoCollide	| 01E64C
-| Dragon_HitGroundSlideChain3 [I] sets its speed; goes on with Dragon_FrameNoCollide; after Dragon_HitGroundSlideChain (code read 2026-12-22)
+| Dragon_HitGroundSlideChain3 [C] sets its speed; goes on with Dragon_FrameNoCollide; after Dragon_HitGroundSlideChain (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundSlideChain3:
 	subi.l	#0x8000,0x5C(a6)	| 01E650
 	bra.w	Dragon_FrameNoCollide	| 01E658
-| Dragon_HitGroundSlideAim [I] sets its speed; aims at a player; reads or changes the hits left (+$86); sub-action $C; branched to from Dragon_HitGroundSlideBlinkWait (code read 2026-12-22)
+| Dragon_HitGroundSlideAim [C] sets its speed; aims at a player; reads or changes the hits left (+$86); sub-action $C; branched to from Dragon_HitGroundSlideBlinkWait (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundSlideAim:
 	clr.b	0x20(a6)	| 01E65C
 	tst.w	0x86(a6)	| 01E660
@@ -14727,7 +14727,7 @@ loc_01E684:
 	move.l	a4,0x90(a6)	| 01E688
 	jsr	(Obj_FaceTarget).w	| 01E68C
 	move.l	#Dragon_HitGroundSlideMove,(a6)	| 01E690
-| Dragon_HitGroundSlideMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Dragon_HitGroundSlideAim (code read 2026-12-22)
+| Dragon_HitGroundSlideMove [C] sets its speed; tests where it is on the screen; moves with its speed; after Dragon_HitGroundSlideAim (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundSlideMove:
 	move.w	0x14(a6),d0	| 01E696
 	moveq	#0x30,d1	| 01E69A
@@ -14740,7 +14740,7 @@ Dragon_HitGroundSlideMove:
 loc_01E6B6:
 	move.l	0x5C(a6),d0	| 01E6B6
 	add.l	d0,0x50(a6)	| 01E6BA
-| Dragon_HitGroundSlideHitHold [I] waits until the attacker is done with its hit; goes on with Dragon_Recover; after Dragon_HitGroundSlideMove (code read 2026-12-22)
+| Dragon_HitGroundSlideHitHold [C] waits until the attacker is done with its hit; goes on with Dragon_Recover; after Dragon_HitGroundSlideMove (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_HitGroundSlideHitHold:
 	movea.l	0xA8(a6),a0	| 01E6BE
 	movea.l	0x94(a0),a0	| 01E6C2
@@ -14779,7 +14779,7 @@ Dragon_Smoke:
 	move.w	#0xF,0x74(a6)	| 01E730
 	andi.b	#0x7F,0x79(a6)	| 01E736
 	move.l	#Dragon_SmokeAnim,(a6)	| 01E73C
-| Dragon_SmokeAnim [I] goes on with Dragon_FrameNoCollide; until its animation ends; after Dragon_Smoke (code read 2026-12-22)
+| Dragon_SmokeAnim [C] goes on with Dragon_FrameNoCollide; until its animation ends; after Dragon_Smoke (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_SmokeAnim:
 	tst.b	0x79(a6)	| 01E742
 	bpl.w	Dragon_FrameNoCollide	| 01E746
@@ -14797,7 +14797,7 @@ Dragon_Retreat:
 	neg.l	0x5C(a6)	| 01E776
 loc_01E77A:
 	move.l	#Dragon_RetreatWait,(a6)	| 01E77A
-| Dragon_RetreatWait [I] sets its speed; tests where it is on the screen; aims at a player; waits +$B0 frames; moves with its speed; after Dragon_Retreat (code read 2026-12-22)
+| Dragon_RetreatWait [C] sets its speed; tests where it is on the screen; aims at a player; waits +$B0 frames; moves with its speed; after Dragon_Retreat (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_RetreatWait:
 	move.w	0x14(a6),d0	| 01E780
 	moveq	#0x30,d1	| 01E784
@@ -14835,13 +14835,13 @@ Dragon_DropHead:
 	move.w	#0x11,0x74(a6)	| 01E7FE
 	move.l	#Dragon_DropHeadChain,0xA0(a6)	| 01E804
 	bra.w	Dragon_Retreat	| 01E80C
-| Dragon_DropHeadChain [I] goes on with Dragon_Smoke; sound $32; after Dragon_DropHead (code read 2026-12-22)
+| Dragon_DropHeadChain [C] goes on with Dragon_Smoke; sound $32; after Dragon_DropHead (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_DropHeadChain:
 	move.w	#0x32,d0	| 01E810
 	jsr	(Sound_PlayPanned).w	| 01E814
 	move.l	#Dragon_DropHeadChain2,0xA0(a6)	| 01E818
 	bra.w	Dragon_Smoke	| 01E820
-| Dragon_DropHeadChain2 [I] goes on with Dragon_FrameNoCollide; after Dragon_DropHeadChain (code read 2026-12-22)
+| Dragon_DropHeadChain2 [C] goes on with Dragon_FrameNoCollide; after Dragon_DropHeadChain (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_DropHeadChain2:
 	move.l	0xBC(a6),0xA0(a6)	| 01E824
 	movea.l	0x98(a6),a0	| 01E82A
@@ -14866,20 +14866,20 @@ loc_01E87E:
 	move.l	#0x0,0x64(a6)	| 01E87E
 	move.l	#0x8000,0x6A(a6)	| 01E886
 	move.l	#DragonHead_FallFall,(a6)	| 01E88E
-| DragonHead_FallFall [I] moves up and down with gravity; sub-action $13; after DragonHead_Fall (code read 2026-12-22)
+| DragonHead_FallFall [C] moves up and down with gravity; sub-action $13; after DragonHead_Fall (code read 2026-12-22) [ran in MAME, step 6]
 DragonHead_FallFall:
 	jsr	(Obj_ApplyGravity).w	| 01E894
 	bne.w	Dragon_FrameNoCollide	| 01E898
 	move.w	#0x13,0x74(a6)	| 01E89C
 	move.l	#DragonHead_FallAct15,(a6)	| 01E8A2
-| DragonHead_FallAct15 [I] sub-action $15; after DragonHead_FallFall (code read 2026-12-22)
+| DragonHead_FallAct15 [C] sub-action $15; after DragonHead_FallFall (code read 2026-12-22) [ran in MAME, step 6]
 DragonHead_FallAct15:
 	btst.b	#0x5,0xB7(a6)	| 01E8A8
 	beq.w	Dragon_FrameNoCollide	| 01E8AE
 	move.w	#0x15,0x74(a6)	| 01E8B2
 	move.w	#0x3C,0xB0(a6)	| 01E8B8
 	move.l	#DragonHead_FallAct15Wait,(a6)	| 01E8BE
-| DragonHead_FallAct15Wait [I] goes on with Dragon_Smoke; waits +$B0 frames; after DragonHead_FallAct15 (code read 2026-12-22)
+| DragonHead_FallAct15Wait [C] goes on with Dragon_Smoke; waits +$B0 frames; after DragonHead_FallAct15 (code read 2026-12-22) [ran in MAME, step 6]
 DragonHead_FallAct15Wait:
 	subq.w	#0x1,0xB0(a6)	| 01E8C4
 	bpl.w	Dragon_FrameNoCollide	| 01E8C8
@@ -14893,7 +14893,7 @@ Dragon_HitAirTable:
 	dc.l	Dragon_HitAirPush
 	dc.l	Dragon_HitAirFall
 	dc.l	Dragon_HitAirThrow
-| Dragon_HitGroundTable [I] Dragon_OnHit: reaction by hit kind (+$B0 0-2) on the ground
+| Dragon_HitGroundTable [C] Dragon_OnHit: reaction by hit kind (+$B0 0-2) on the ground [read in MAME, step 6]
 | row [C]: longs (read in MAME by $01E4A0)
 Dragon_HitGroundTable:
 	dc.l	Dragon_HitGround
@@ -14988,12 +14988,12 @@ DragonPart_Follow:
 	addq.w	#0x1,0x54(a6)	| 01EA32
 	addq.w	#0x5,0x24(a6)	| 01EA36
 	move.l	#DragonPart_FollowSetup,(a6)	| 01EA3A
-| DragonPart_FollowSetup [I] prepares the next state; after DragonPart_Follow (code read 2026-12-22)
+| DragonPart_FollowSetup [C] prepares the next state; after DragonPart_Follow (code read 2026-12-22) [ran in MAME, step 6]
 DragonPart_FollowSetup:
 	btst.b	#0x5,0xB7(a6)	| 01EA40
 	beq.w	loc_01E0D4	| 01EA46
 	move.l	#DragonPart_FollowAnim,(a6)	| 01EA4A
-| DragonPart_FollowAnim [I] ends the object; until its animation ends; after DragonPart_FollowSetup (code read 2026-12-22)
+| DragonPart_FollowAnim [C] ends the object; until its animation ends; after DragonPart_FollowSetup (code read 2026-12-22) [ran in MAME, step 6]
 DragonPart_FollowAnim:
 	tst.b	0x79(a6)	| 01EA50
 	bpl.w	Dragon_FrameNoCollide	| 01EA54
@@ -15004,12 +15004,12 @@ DragonPart_FollowAnim:
 Dragon_PaletteTask:
 	move.l	#Dragon_PaletteTaskEnd,0xC(a6)	| 01EA68
 	move.l	#Dragon_PaletteTaskLoad,(a6)	| 01EA70
-| Dragon_PaletteTaskLoad [I] loads the palettes of dat_01F1A2 (code read 2026-12-22)
+| Dragon_PaletteTaskLoad [C] loads the palettes of dat_01F1A2 (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_PaletteTaskLoad:
 	lea.l	(Dragon_PaletteTaskLoadValues,pc),a0	| 01EA76
 	nop	| 01EA7A
 	jmp	(loc_032984).l	| 01EA7C
-| Dragon_PaletteTaskEnd [I] ends the object; after Dragon_PaletteTask (code read 2026-12-22)
+| Dragon_PaletteTaskEnd [C] ends the object; after Dragon_PaletteTask (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_PaletteTaskEnd:
 	jmp	(Task_Kill).w	| 01EA82
 | Dragon_Idle [C] Dragon: sub-action 0 for up to 60 frames facing player 1; Obj_TargetFormInfo, else a random 0-2, gives the next script (+$B6). Seen in MAME 2026-12-19 (5 dragon fights from the area select, bots with seeds 1-5).
@@ -15017,7 +15017,7 @@ Dragon_Idle:
 	move.w	#0x0,0x74(a6)	| 01EA86
 	move.w	#0x3C,0xB0(a6)	| 01EA8C
 	move.l	#Dragon_IdleWait,(a6)	| 01EA92
-| Dragon_IdleWait [I] goes on with the saved routine; random choice; aims at a player; waits +$B0 frames; after Dragon_Idle (code read 2026-12-22)
+| Dragon_IdleWait [C] goes on with the saved routine; random choice; aims at a player; waits +$B0 frames; after Dragon_Idle (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_IdleWait:
 	jsr	(Obj_AimAtP1).w	| 01EA98
 	move.l	a4,0x90(a6)	| 01EA9C
@@ -15055,7 +15055,7 @@ Dragon_Rush:
 	move.l	#Dragon_RushChain,0xA4(a6)	| 01EB20
 loc_01EB28:
 	move.l	#Dragon_RushMove,(a6)	| 01EB28
-| Dragon_RushMove [I] sets its speed; moves with its speed; after Dragon_Rush (code read 2026-12-22)
+| Dragon_RushMove [C] sets its speed; moves with its speed; after Dragon_Rush (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_RushMove:
 	move.l	0x5C(a6),d0	| 01EB2E
 	move.l	0x60(a6),d1	| 01EB32
@@ -15071,7 +15071,7 @@ Dragon_RushMove:
 	neg.l	0x5C(a6)	| 01EB5E
 loc_01EB62:
 	move.l	#Dragon_RushMove2,(a6)	| 01EB62
-| Dragon_RushMove2 [I] sets its speed; moves with its speed; after Dragon_RushMove (code read 2026-12-22)
+| Dragon_RushMove2 [C] sets its speed; moves with its speed; after Dragon_RushMove (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_RushMove2:
 	move.l	0x5C(a6),d0	| 01EB68
 	move.l	0x60(a6),d1	| 01EB6C
@@ -15081,12 +15081,12 @@ loc_01EB78:
 	jsr	(Obj_UpdateScreenPos).w	| 01EB78
 	movea.l	0xA4(a6),a0	| 01EB7C
 	jmp	(a0)	| 01EB80
-| Dragon_RushEdgeTest [I] goes on until it reaches the right side of the screen ($E8) (code read 2026-12-22)
+| Dragon_RushEdgeTest [C] goes on until it reaches the right side of the screen ($E8) (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_RushEdgeTest:
 	cmpi.w	#0xE8,0x14(a6)	| 01EB82
 	bcs.w	Dragon_FrameAndCollide	| 01EB88
 	bra.w	loc_01EB9E	| 01EB8C
-| Dragon_RushChain [I] starts another routine and gives it the one to run next; sub-action $C; after Dragon_Rush (code read 2026-12-22)
+| Dragon_RushChain [C] starts another routine and gives it the one to run next; sub-action $C; after Dragon_Rush (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_RushChain:
 	cmpi.w	#0x60,0x14(a6)	| 01EB90
 	bhi.w	Dragon_FrameAndCollide	| 01EB96
@@ -15099,18 +15099,18 @@ loc_01EB9E:
 	move.l	#Dragon_RushAim,0xA4(a6)	| 01EBB6
 loc_01EBBE:
 	move.l	#Dragon_RushMove3,(a6)	| 01EBBE
-| Dragon_RushMove3 [I] sets its speed; moves with its speed; after Dragon_RushChain (code read 2026-12-22)
+| Dragon_RushMove3 [C] sets its speed; moves with its speed; after Dragon_RushChain (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_RushMove3:
 	move.l	0x5C(a6),d0	| 01EBC4
 	add.l	d0,0x50(a6)	| 01EBC8
 	movea.l	0xA4(a6),a0	| 01EBCC
 	jmp	(a0)	| 01EBD0
-| Dragon_RushSetSpeed [I] sets its speed; after Dragon_RushChain (code read 2026-12-22)
+| Dragon_RushSetSpeed [C] sets its speed; after Dragon_RushChain (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_RushSetSpeed:
 	subi.l	#0x4000,0x5C(a6)	| 01EBD2
 	bpl.w	Dragon_FrameAndCollide	| 01EBDA
 	bra.w	loc_01EBF2	| 01EBDE
-| Dragon_RushAim [I] goes on with the saved routine; sets its speed; aims at a player; after Dragon_RushChain (code read 2026-12-22)
+| Dragon_RushAim [C] goes on with the saved routine; sets its speed; aims at a player; after Dragon_RushChain (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_RushAim:
 	addi.l	#0x4000,0x5C(a6)	| 01EBE2
 	bmi.w	Dragon_FrameAndCollide	| 01EBEA
@@ -15302,14 +15302,14 @@ loc_01EEAA:
 	move.l	a1,0x98(a6)	| 01EEDE
 	andi.b	#0x7F,0x79(a6)	| 01EEE2
 	move.l	#DragonFire_StartAnim,(a6)	| 01EEE8
-| DragonFire_StartAnim [I] until its animation ends; sub-action $2A; after DragonFire_Start (code read 2026-12-22)
+| DragonFire_StartAnim [C] until its animation ends; sub-action $2A; after DragonFire_Start (code read 2026-12-22) [ran in MAME, step 6]
 DragonFire_StartAnim:
 	tst.b	0x79(a6)	| 01EEEE
 	bpl.w	Dragon_FrameAndCollide	| 01EEF2
 	move.w	#0x2A,0x74(a6)	| 01EEF6
 	move.w	#0x5A,0xB2(a6)	| 01EEFC
 	move.l	#DragonFire_StartWait,(a6)	| 01EF02
-| DragonFire_StartWait [I] waits +$B2 frames; sub-action $2B; after DragonFire_StartAnim (code read 2026-12-22)
+| DragonFire_StartWait [C] waits +$B2 frames; sub-action $2B; after DragonFire_StartAnim (code read 2026-12-22) [ran in MAME, step 6]
 DragonFire_StartWait:
 	subq.w	#0x1,0xB2(a6)	| 01EF08
 	bpl.w	Dragon_FrameAndCollide	| 01EF0C
@@ -15319,7 +15319,7 @@ DragonFire_StartWait:
 	move.w	#0x2B,0x74(a6)	| 01EF1E
 	andi.b	#0x7F,0x79(a6)	| 01EF24
 	move.l	#DragonFire_StartAnim2,(a6)	| 01EF2A
-| DragonFire_StartAnim2 [I] ends the object; until its animation ends; after DragonFire_StartWait (code read 2026-12-22)
+| DragonFire_StartAnim2 [C] ends the object; until its animation ends; after DragonFire_StartWait (code read 2026-12-22) [ran in MAME, step 6]
 DragonFire_StartAnim2:
 	tst.b	0x79(a6)	| 01EF30
 	bpl.w	Dragon_FrameAndCollide	| 01EF34
@@ -15337,7 +15337,7 @@ Dragon_Claw:
 	move.l	a4,0x90(a6)	| 01EF66
 	jsr	(Obj_FaceTarget).w	| 01EF6A
 	move.l	#Dragon_ClawAnim,(a6)	| 01EF6E
-| Dragon_ClawAnim [I] goes on with the saved routine; aims at a player; until its animation ends; after Dragon_Claw (code read 2026-12-22)
+| Dragon_ClawAnim [C] goes on with the saved routine; aims at a player; until its animation ends; after Dragon_Claw (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_ClawAnim:
 	tst.b	0x79(a6)	| 01EF74
 	bpl.w	Dragon_FrameAndCollide	| 01EF78
@@ -15391,7 +15391,7 @@ Dragon_Walk:
 	neg.l	0x5C(a6)	| 01F036
 loc_01F03A:
 	move.l	#Dragon_WalkWait,(a6)	| 01F03A
-| Dragon_WalkWait [I] goes on with the saved routine; sets its speed; tests where it is on the screen; aims at a player; waits +$B0 frames; moves with its speed; after Dragon_Walk (code read 2026-12-22)
+| Dragon_WalkWait [C] goes on with the saved routine; sets its speed; tests where it is on the screen; aims at a player; waits +$B0 frames; moves with its speed; after Dragon_Walk (code read 2026-12-22) [ran in MAME, step 6]
 Dragon_WalkWait:
 	move.w	0x14(a6),d0	| 01F040
 	moveq	#0x30,d1	| 01F044
@@ -15463,7 +15463,7 @@ Dragon_UnusedPose3Wait:
 	move.b	#0x0,0xF9(a6)	| 01F126
 	move.l	0xC(a6),(a6)	| 01F12C
 	bra.w	Dragon_FrameAndCollide	| 01F130
-| Dragon_UnusedScreenFlags [I] Dead code: same as Unused_ScreenColumnFlags; nothing reaches it (ROM searched, 2026-12-19)
+| Dragon_UnusedScreenFlags [I] Dead code: same as GreyLionDog_UnusedScreenFlags; nothing reaches it (ROM searched, 2026-12-19)
 Dragon_UnusedScreenFlags:
 	jsr	(Obj_ScreenColumn).w	| 01F134
 	cmpi.w	#0x2,d1	| 01F138
@@ -15478,29 +15478,29 @@ Dragon_UnusedScreenFlagsColumnTest:
 	ori.b	#0x1,0xB7(a6)	| 01F15A
 loc_01F160:
 	rts	| 01F160
-| Dragon_PartPlacement [I] Obj_SetFromTable entry for the dragon's part object (X, Y, sub-action, shrink, +$68/+$69)
+| Dragon_PartPlacement [C] Obj_SetFromTable entry for the dragon's part object (X, Y, sub-action, shrink, +$68/+$69) [read in MAME, step 6]
 Dragon_PartPlacement:
 	dc.l	Dragon_PartPlacementValues
 	dc.l	Dragon_PartPlacementValues2
 	dc.l	Dragon_PartPlacementValues3
 	dc.l	Dragon_PartPlacementValues4
-| Dragon_PartPlacementValues [I] values read by Dragon_PartPlacement (code read 2026-12-22)
+| Dragon_PartPlacementValues [C] values read by Dragon_PartPlacement (code read 2026-12-22) [read in MAME, step 6]
 Dragon_PartPlacementValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x3F,0x00,0x00,0x00,0x00,0xFF,0xFF
 | Dragon_PartPlacementValues2 [I] values read by Dragon_PartPlacement (code read 2026-12-22)
 Dragon_PartPlacementValues2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF,0xFF
-| Dragon_PartPlacementValues3 [I] values read by Dragon_PartPlacement (code read 2026-12-22)
+| Dragon_PartPlacementValues3 [C] values read by Dragon_PartPlacement (code read 2026-12-22) [read in MAME, step 6]
 Dragon_PartPlacementValues3:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x29,0x00,0x00,0x00,0x00,0xFF,0xFF
-| Dragon_PartPlacementValues4 [I] values read by Dragon_PartPlacement (code read 2026-12-22)
+| Dragon_PartPlacementValues4 [C] values read by Dragon_PartPlacement (code read 2026-12-22) [read in MAME, step 6]
 Dragon_PartPlacementValues4:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x12,0x00,0x00,0x00,0x00,0xFF,0xFF
-| Dragon_PaletteTaskLoadValues [I] values read by Dragon_PaletteTaskLoad (code read 2026-12-22)
+| Dragon_PaletteTaskLoadValues [C] values read by Dragon_PaletteTaskLoad (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $03298E)
 Dragon_PaletteTaskLoadValues:
 	dc.w	0x0002,0x0000
-| Dragon_Palette [I] Palette_LoadArea list loaded when the dragon appears
+| Dragon_Palette [C] Palette_LoadArea list loaded when the dragon appears [read in MAME, step 6]
 | row [C]: words (read in MAME by $002414)
 Dragon_Palette:
 	dc.w	0x0067,0x2840,0x4B70,0x4D90,0x0344,0x7288,0x39CC,0x0800
@@ -15573,7 +15573,7 @@ ArmourWarrior_FrameEnd:
 	jsr	(Collide_AddToListB).w	| 01F304
 	jsr	(Collide_AddToListA).w	| 01F308
 	jmp	(DrawList_Add).w	| 01F30C
-| ArmourWarrior_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| ArmourWarrior_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 01F310
 	jsr	(Obj_SetShrink).w	| 01F314
@@ -15644,7 +15644,7 @@ ArmourWarrior_OnHitTakeHit_1:
 	subq.w	#0x1,0x86(a6)	| 01F3FA
 	bmi.w	ArmourWarrior_OnHitSound_2	| 01F3FE
 	beq.w	ArmourWarrior_OnHitSound_2	| 01F402
-| ArmourWarrior_OnHitTakeHit_1HitHold [I] waits until the attacker is done with its hit; after ArmourWarrior_OnHitTakeHit_1 (code read 2026-12-22)
+| ArmourWarrior_OnHitTakeHit_1HitHold [C] waits until the attacker is done with its hit; after ArmourWarrior_OnHitTakeHit_1 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitTakeHit_1HitHold:
 	movea.l	0xA8(a6),a0	| 01F406
 	tst.b	0x7B(a0)	| 01F40A
@@ -15667,7 +15667,7 @@ loc_01F43A:
 	bne.w	ArmourWarrior_FrameNoCollide	| 01F442
 	move.b	0x21(a6),0x20(a6)	| 01F446
 	move.l	#ArmourWarrior_OnHitMove_1Anim,(a6)	| 01F44C
-| ArmourWarrior_OnHitMove_1Anim [I] until its animation ends; after ArmourWarrior_OnHitMove_1 (code read 2026-12-22)
+| ArmourWarrior_OnHitMove_1Anim [C] until its animation ends; after ArmourWarrior_OnHitMove_1 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitMove_1Anim:
 	tst.b	0x79(a6)	| 01F452
 	bpl.w	ArmourWarrior_FrameNoCollide	| 01F456
@@ -15680,7 +15680,7 @@ ArmourWarrior_OnHitFall:
 	tst.w	0x86(a6)	| 01F46E
 	beq.w	ArmourWarrior_OnHitSound_2	| 01F472
 	bra.w	ArmourWarrior_OnHitFallSetup	| 01F476
-| ArmourWarrior_OnHitTakeHit_1HitFlash [I] flashes the palette every other frame; branched to from ArmourWarrior_OnHitTakeHit_1HitHold (code read 2026-12-22)
+| ArmourWarrior_OnHitTakeHit_1HitFlash [C] flashes the palette every other frame; branched to from ArmourWarrior_OnHitTakeHit_1HitHold (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitTakeHit_1HitFlash:
 	move.w	0xB0(a6),d0	| 01F47A
 	andi.w	#0x1,d0	| 01F47E
@@ -15697,13 +15697,13 @@ ArmourWarrior_OnHitTakeHit_2:
 	move.l	#ArmourWarrior_OnHitTakeHit_2HitHold,(a6)	| 01F4A4
 	subq.w	#0x1,0x86(a6)	| 01F4AA
 	bmi.w	ArmourWarrior_OnHitSound_2	| 01F4AE
-| ArmourWarrior_OnHitTakeHit_2HitHold [I] waits until the attacker is done with its hit; after ArmourWarrior_OnHitTakeHit_2 (code read 2026-12-22)
+| ArmourWarrior_OnHitTakeHit_2HitHold [C] waits until the attacker is done with its hit; after ArmourWarrior_OnHitTakeHit_2 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitTakeHit_2HitHold:
 	movea.l	0xA8(a6),a0	| 01F4B2
 	tst.b	0x7B(a0)	| 01F4B6
 	bmi.w	ArmourWarrior_OnHitTakeHit_1HitFlash	| 01F4BA
 	move.l	#ArmourWarrior_OnHitTakeHit_2Wait,(a6)	| 01F4BE
-| ArmourWarrior_OnHitTakeHit_2Wait [I] waits +$B0 frames; after ArmourWarrior_OnHitTakeHit_2HitHold (code read 2026-12-22)
+| ArmourWarrior_OnHitTakeHit_2Wait [C] waits +$B0 frames; after ArmourWarrior_OnHitTakeHit_2HitHold (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitTakeHit_2Wait:
 	subq.w	#0x1,0xB0(a6)	| 01F4C4
 	bne.b	loc_01F512	| 01F4C8
@@ -15738,14 +15738,14 @@ loc_01F512:
 loc_01F520:
 	move.b	d0,0x20(a6)	| 01F520
 	bra.w	ArmourWarrior_FrameNoCollide	| 01F524
-| ArmourWarrior_OnHitMove_2HitHold [I] waits until the attacker is done with its hit; branched to from ArmourWarrior_OnHitMove_2 (code read 2026-12-22)
+| ArmourWarrior_OnHitMove_2HitHold [C] waits until the attacker is done with its hit; branched to from ArmourWarrior_OnHitMove_2 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitMove_2HitHold:
 	move.w	#0xA,0xB0(a6)	| 01F528
 	movea.l	0xA8(a6),a0	| 01F52E
 	tst.b	0x7B(a0)	| 01F532
 	bmi.w	ArmourWarrior_OnHitTakeHit_1HitFlash	| 01F536
 	move.l	#ArmourWarrior_OnHitMove_2Wait,(a6)	| 01F53A
-| ArmourWarrior_OnHitMove_2Wait [I] sets its speed; waits +$B0 frames; after ArmourWarrior_OnHitMove_2HitHold (code read 2026-12-22)
+| ArmourWarrior_OnHitMove_2Wait [C] sets its speed; waits +$B0 frames; after ArmourWarrior_OnHitMove_2HitHold (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitMove_2Wait:
 	subq.w	#0x1,0xB0(a6)	| 01F540
 	bne.b	loc_01F512	| 01F544
@@ -15760,7 +15760,7 @@ ArmourWarrior_OnHitMove_3Fall:
 	bne.b	ArmourWarrior_OnHitSound_2	| 01F564
 	move.w	#0x14,0xB2(a6)	| 01F566
 	move.l	#ArmourWarrior_OnHitMove_3FallWait,(a6)	| 01F56C
-| ArmourWarrior_OnHitMove_3FallWait [I] waits +$B2 frames; after ArmourWarrior_OnHitMove_3Fall (code read 2026-12-22)
+| ArmourWarrior_OnHitMove_3FallWait [C] waits +$B2 frames; after ArmourWarrior_OnHitMove_3Fall (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitMove_3FallWait:
 	subq.w	#0x1,0xB2(a6)	| 01F572
 	bne.w	ArmourWarrior_OnHitMove_3	| 01F576
@@ -15773,7 +15773,7 @@ ArmourWarrior_OnHitSound_2:
 	jsr	(Obj_ClearTargetSlots).w	| 01F58C
 	jsr	(Obj_ReleaseScrollLock).w	| 01F590
 	move.l	#ArmourWarrior_OnHitSound_2End,(a6)	| 01F594
-| ArmourWarrior_OnHitSound_2End [I] ends the object; changes its size; after ArmourWarrior_OnHitSound_2 (code read 2026-12-22)
+| ArmourWarrior_OnHitSound_2End [C] ends the object; changes its size; after ArmourWarrior_OnHitSound_2 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitSound_2End:
 	move.b	0x21(a6),0x20(a6)	| 01F59A
 	move.l	a6,d0	| 01F5A0
@@ -15810,13 +15810,13 @@ ArmourWarrior_OnHitSpawn:
 	jsr	(Task_Spawn).w	| 01F5FE
 	move.l	a6,0x94(a1)	| 01F602
 	move.l	#ArmourWarrior_OnHitSpawnAnim,(a6)	| 01F606
-| ArmourWarrior_OnHitSpawnAnim [I] until its animation ends; after ArmourWarrior_OnHitSpawn (code read 2026-12-22)
+| ArmourWarrior_OnHitSpawnAnim [C] until its animation ends; after ArmourWarrior_OnHitSpawn (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitSpawnAnim:
 	tst.b	0x79(a6)	| 01F60C
 	bpl.w	ArmourWarrior_FrameNoCollide	| 01F610
 	jsr	(Obj_ClearTargetSlots).w	| 01F614
 	move.l	#ArmourWarrior_OnHitFlicker,(a6)	| 01F618
-| ArmourWarrior_OnHitFlicker [I] alternates the palette by the area frame count (code read 2026-12-22)
+| ArmourWarrior_OnHitFlicker [C] alternates the palette by the area frame count (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitFlicker:
 	move.b	0x21(a6),0x20(a6)	| 01F61E
 	move.l	a6,d0	| 01F624
@@ -15834,7 +15834,7 @@ ArmourWarrior_OnHitEnd:
 	bcc.w	ArmourWarrior_FrameNoCollide	| 01F644
 	jsr	(Obj_ReleaseScrollLock).w	| 01F648
 	jmp	(Task_Kill).w	| 01F64C
-| ArmourWarrior_OnHitFallSetup [I] sets or uses its hit routine; branched to from ArmourWarrior_OnHitFall (code read 2026-12-22)
+| ArmourWarrior_OnHitFallSetup [C] sets or uses its hit routine; branched to from ArmourWarrior_OnHitFall (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitFallSetup:
 	move.b	0x21(a6),0x20(a6)	| 01F650
 	clr.b	0x7B(a6)	| 01F656
@@ -15862,7 +15862,7 @@ ArmourWarrior_OnHitSound_3:
 	move.w	#0x19,d0	| 01F698
 	jsr	(Sound_PlayPanned).w	| 01F69C
 	move.l	#ArmourWarrior_OnHitSound_3Anim,(a6)	| 01F6A0
-| ArmourWarrior_OnHitSound_3Anim [I] aims at a player; until its animation ends; after ArmourWarrior_OnHitSound_3 (code read 2026-12-22)
+| ArmourWarrior_OnHitSound_3Anim [C] aims at a player; until its animation ends; after ArmourWarrior_OnHitSound_3 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitSound_3Anim:
 	jsr	(Obj_FaceAttacker).w	| 01F6A6
 	tst.b	0x79(a6)	| 01F6AA
@@ -15904,7 +15904,7 @@ ArmourWarrior_OnHitDispatch_2:
 	move.b	#0x1,0xB7(a6)	| 01F724
 	move.b	#0x1,0x7A(a6)	| 01F72A
 	jmp	(a0)	| 01F730
-| ArmourWarrior_OnHitSetSpeed [I] sets its speed; branched to from ArmourWarrior_OnHit (code read 2026-12-22)
+| ArmourWarrior_OnHitSetSpeed [C] sets its speed; branched to from ArmourWarrior_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitSetSpeed:
 	move.l	#ArmourWarrior_OnHitMove_4,(a6)	| 01F732
 	move.l	0x5C(a6),0x44(a6)	| 01F738
@@ -15934,7 +15934,7 @@ ArmourWarrior_OnHitMove_4:
 	move.l	0x44(a6),0x5C(a6)	| 01F79C
 	movea.l	(a6),a0	| 01F7A2
 	jmp	(a0)	| 01F7A4
-| ArmourWarrior_OnHitSetup [I] sets or uses its hit routine; branched to from ArmourWarrior_OnHit (code read 2026-12-22)
+| ArmourWarrior_OnHitSetup [C] sets or uses its hit routine; branched to from ArmourWarrior_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitSetup:
 	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F7A6
 	move.l	0xA8(a6),0x40(a6)	| 01F7AE
@@ -15957,7 +15957,7 @@ ArmourWarrior_OnHitPickAnim0B:
 	move.l	#ArmourWarrior_OnHitPickResume,(a6)	| 01F7E6
 	tst.w	0x24(a6)	| 01F7EC
 	bne.w	ArmourWarrior_OnHitWaitAnim0DSoundAnim0C	| 01F7F0
-| ArmourWarrior_OnHitPickResume [I] waits until the attacker is done with its hit (code read 2026-12-22)
+| ArmourWarrior_OnHitPickResume [C] waits until the attacker is done with its hit (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitPickResume:
 	movea.l	0x40(a6),a0	| 01F7F4
 	tst.b	0x7B(a0)	| 01F7F8
@@ -15984,7 +15984,7 @@ ArmourWarrior_OnHitWaitAnim0D:
 	clr.b	0x79(a6)	| 01F846
 	clr.b	0x7B(a6)	| 01F84A
 	move.l	#ArmourWarrior_OnHitWaitAnim0DAnim,(a6)	| 01F84E
-| ArmourWarrior_OnHitWaitAnim0DAnim [I] until its animation ends; after ArmourWarrior_OnHitWaitAnim0D (code read 2026-12-22)
+| ArmourWarrior_OnHitWaitAnim0DAnim [C] until its animation ends; after ArmourWarrior_OnHitWaitAnim0D (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitWaitAnim0DAnim:
 	tst.b	0x79(a6)	| 01F854
 	bpl.w	ArmourWarrior_FrameEnd	| 01F858
@@ -16010,7 +16010,7 @@ loc_01F89E:
 	move.w	d0,0x50(a6)	| 01F8A2
 	move.w	0x54(a0),0x54(a6)	| 01F8A6
 	subq.w	#0x1,0x54(a6)	| 01F8AC
-| ArmourWarrior_OnHitWaitAnim0DSoundAnim0CChain [I] sets its speed; goes on with ArmourWarrior_BackOffWaitAnim16, ArmourWarrior_OnHitWaitAnim03; after ArmourWarrior_OnHitWaitAnim0DSoundAnim0C (code read 2026-12-22)
+| ArmourWarrior_OnHitWaitAnim0DSoundAnim0CChain [C] sets its speed; goes on with ArmourWarrior_BackOffWaitAnim16, ArmourWarrior_OnHitWaitAnim03; after ArmourWarrior_OnHitWaitAnim0DSoundAnim0C (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitWaitAnim0DSoundAnim0CChain:
 	movea.l	0x40(a6),a0	| 01F8B0
 	tst.b	0x7B(a0)	| 01F8B4
@@ -16025,7 +16025,7 @@ loc_01F8D4:
 	move.l	#0x6000,0x6A(a6)	| 01F8DC
 	move.l	#ArmourWarrior_OnHitWaitAnim03,0xC(a6)	| 01F8E4
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 01F8EC
-| ArmourWarrior_OnHitPickAnim0BValues [I] values read by ArmourWarrior_OnHitPickAnim0B (code read 2026-12-22)
+| ArmourWarrior_OnHitPickAnim0BValues [C] values read by ArmourWarrior_OnHitPickAnim0B (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $01F7CA)
 ArmourWarrior_OnHitPickAnim0BValues:
 	dc.b	0xB4,0xA0,0x8C,0x78,0x64,0x50,0x3C,0x28
@@ -16045,7 +16045,7 @@ loc_01F916:
 	add.w	0x50(a0),d0	| 01F916
 	move.w	d0,0x50(a6)	| 01F91A
 	move.l	#ArmourWarrior_OnHitWaitAnim0BMove,(a6)	| 01F91E
-| ArmourWarrior_OnHitWaitAnim0BMove [I] moves; after ArmourWarrior_OnHitWaitAnim0B (code read 2026-12-22)
+| ArmourWarrior_OnHitWaitAnim0BMove [C] moves; after ArmourWarrior_OnHitWaitAnim0B (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitWaitAnim0BMove:
 	movea.l	0x40(a6),a0	| 01F924
 	tst.b	0x7B(a0)	| 01F928
@@ -16075,7 +16075,7 @@ loc_01F962:
 	move.w	0x54(a0),0x54(a6)	| 01F962
 	subq.w	#0x1,0x54(a6)	| 01F968
 	bra.w	ArmourWarrior_FrameNoCollide	| 01F96C
-| ArmourWarrior_OnHitMove [I] moves; sets or uses its hit routine; sub-action $B; branched to from ArmourWarrior_OnHit (code read 2026-12-22)
+| ArmourWarrior_OnHitMove [C] moves; sets or uses its hit routine; sub-action $B; branched to from ArmourWarrior_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitMove:
 	move.l	#ArmourWarrior_OnHit,0xEA(a6)	| 01F970
 	move.l	0xA8(a6),0x40(a6)	| 01F978
@@ -16132,7 +16132,7 @@ ArmourWarrior_OnHitAnim:
 	clr.b	0xE8(a6)	| 01FA2A
 	move.b	#0xFF,0xB6(a6)	| 01FA2E
 	bra.w	ArmourWarrior_OnHitAim	| 01FA34
-| ArmourWarrior_OnHitMove2 [I] moves; sub-action $21; branched to from ArmourWarrior_OnHitMove (code read 2026-12-22)
+| ArmourWarrior_OnHitMove2 [C] moves; sub-action $21; branched to from ArmourWarrior_OnHitMove (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitMove2:
 	move.w	#0x21,0x74(a6)	| 01FA38
 	movea.l	0x40(a6),a0	| 01FA3E
@@ -16146,7 +16146,7 @@ loc_01FA4E:
 	move.w	0x54(a0),0x54(a6)	| 01FA58
 	subq.w	#0x1,0x54(a6)	| 01FA5E
 	move.l	#ArmourWarrior_OnHitSetSpeed2,(a6)	| 01FA62
-| ArmourWarrior_OnHitSetSpeed2 [I] sets its speed; sub-action $10; after ArmourWarrior_OnHitMove2 (code read 2026-12-22)
+| ArmourWarrior_OnHitSetSpeed2 [C] sets its speed; sub-action $10; after ArmourWarrior_OnHitMove2 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitSetSpeed2:
 	movea.l	0x40(a6),a0	| 01FA68
 	tst.b	0x7B(a0)	| 01FA6C
@@ -16158,7 +16158,7 @@ ArmourWarrior_OnHitSetSpeed2:
 	beq.w	ArmourWarrior_OnHitTakeHit_1	| 01FA8A
 	move.w	#0x4,0x5C(a6)	| 01FA8E
 	bra.w	ArmourWarrior_OnHitTakeHit_1	| 01FA94
-| ArmourWarrior_OnHitSetSpeed3 [I] sets its speed; branched to from ArmourWarrior_OnHit (code read 2026-12-22)
+| ArmourWarrior_OnHitSetSpeed3 [C] sets its speed; branched to from ArmourWarrior_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitSetSpeed3:
 	movea.l	0xA8(a6),a0	| 01FA98
 	movea.l	0x94(a0),a0	| 01FA9C
@@ -16172,7 +16172,7 @@ loc_01FAB8:
 	jsr	(Obj_FaceMoveDirection).w	| 01FABE
 	eori.b	#0x1,0x22(a6)	| 01FAC2
 	move.l	#ArmourWarrior_OnHitMove3,(a6)	| 01FAC8
-| ArmourWarrior_OnHitMove3 [I] sets its speed; tests where it is on the screen; moves with its speed; sub-action $17, $21; after ArmourWarrior_OnHitSetSpeed3 (code read 2026-12-22)
+| ArmourWarrior_OnHitMove3 [C] sets its speed; tests where it is on the screen; moves with its speed; sub-action $17, $21; after ArmourWarrior_OnHitSetSpeed3 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitMove3:
 	move.w	#0x21,0x74(a6)	| 01FACE
 	tst.w	0x24(a6)	| 01FAD4
@@ -16187,7 +16187,7 @@ loc_01FAE0:
 	cmpi.b	#0x0,d1	| 01FAF4
 	beq.b	ArmourWarrior_OnHitFall2	| 01FAF8
 	move.l	#ArmourWarrior_OnHitFall2,(a6)	| 01FAFA
-| ArmourWarrior_OnHitFall2 [I] moves up and down with gravity; waits until the attacker is done with its hit; after ArmourWarrior_OnHitMove3 (code read 2026-12-22)
+| ArmourWarrior_OnHitFall2 [C] moves up and down with gravity; waits until the attacker is done with its hit; after ArmourWarrior_OnHitMove3 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitFall2:
 	jsr	(Obj_ApplyGravity).w	| 01FB00
 	movea.l	0xA8(a6),a0	| 01FB04
@@ -16195,7 +16195,7 @@ ArmourWarrior_OnHitFall2:
 	beq.w	ArmourWarrior_FrameNoCollide	| 01FB0E
 	move.l	#ArmourWarrior_OnHitFall3,(a6)	| 01FB12
 	bra.w	ArmourWarrior_FrameNoCollide	| 01FB18
-| ArmourWarrior_OnHitFall3 [I] moves up and down with gravity; sets or uses its hit routine; after ArmourWarrior_OnHitFall2 (code read 2026-12-22)
+| ArmourWarrior_OnHitFall3 [C] moves up and down with gravity; sets or uses its hit routine; after ArmourWarrior_OnHitFall2 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitFall3:
 	jsr	(Obj_ApplyGravity).w	| 01FB1C
 	tst.l	0x24(a6)	| 01FB20
@@ -16244,13 +16244,13 @@ ArmourWarrior_Start55:
 	move.l	#0x18000,0x80(a6)	| 01FBC2
 	move.l	#ArmourWarrior_WaitWave,(a6)	| 01FBCA
 	bra.b	ArmourWarrior_WaitWave	| 01FBD0
-| ArmourWarrior_Start56 [I] setup tail of entry 56 (code read)
+| ArmourWarrior_Start56 [C] setup tail of entry 56 (code read) [ran in MAME, step 6]
 ArmourWarrior_Start56:
 	move.w	#0x4,0x74(a6)	| 01FBD2
 	move.l	#0x32000,0x80(a6)	| 01FBD8
 	move.l	#ArmourWarrior_WaitWave,(a6)	| 01FBE0
 	bra.b	ArmourWarrior_WaitWave	| 01FBE6
-| ArmourWarrior_Start57 [I] setup tail of entry 57 (code read)
+| ArmourWarrior_Start57 [C] setup tail of entry 57 (code read) [ran in MAME, step 6]
 ArmourWarrior_Start57:
 	move.w	#0x5,0x74(a6)	| 01FBE8
 	move.l	#0x31000,0x80(a6)	| 01FBEE
@@ -16293,7 +16293,7 @@ ArmourWarrior_PickPatrol:
 	lea.l	(ArmourWarrior_PatrolTable,pc),a0	| 01FC5E
 	movea.l	(a0,d0.w),a0	| 01FC62
 	jmp	(a0)	| 01FC66
-| ArmourWarrior_PatrolTable [I] four routine pointers read by ArmourWarrior_PickPatrol (code read)
+| ArmourWarrior_PatrolTable [C] four routine pointers read by ArmourWarrior_PickPatrol (code read) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $01FC62)
 ArmourWarrior_PatrolTable:
 	dc.l	ArmourWarrior_PatrolIdle
@@ -16343,7 +16343,7 @@ loc_01FCEA:
 	jsr	(Obj_FaceTarget).w	| 01FD04
 loc_01FD08:
 	bra.w	ArmourWarrior_FrameEnd	| 01FD08
-| ArmourWarrior_PatrolIdleWaitAnim13Anim [I] goes on with ArmourWarrior_PickPatrol; until its animation ends; after ArmourWarrior_PatrolIdleWaitAnim13 (code read 2026-12-22)
+| ArmourWarrior_PatrolIdleWaitAnim13Anim [C] goes on with ArmourWarrior_PickPatrol; until its animation ends; after ArmourWarrior_PatrolIdleWaitAnim13 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_PatrolIdleWaitAnim13Anim:
 	tst.b	0x79(a6)	| 01FD0C
 	bpl.w	ArmourWarrior_FrameEnd	| 01FD10
@@ -16423,7 +16423,7 @@ ArmourWarrior_PatrolDepth:
 	move.w	d0,0xB0(a6)	| 01FDFA
 	move.l	#ArmourWarrior_PatrolDepthWait,(a6)	| 01FDFE
 	move.w	#0xFFFF,0x60(a6)	| 01FE04
-| ArmourWarrior_PatrolDepthWait [I] waits +$B0 frames; moves; after ArmourWarrior_PatrolDepth (code read 2026-12-22)
+| ArmourWarrior_PatrolDepthWait [C] waits +$B0 frames; moves; after ArmourWarrior_PatrolDepth (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_PatrolDepthWait:
 	move.w	0x60(a6),d0	| 01FE0A
 	add.w	d0,0x54(a6)	| 01FE0E
@@ -16541,7 +16541,7 @@ ArmourWarrior_PickByDistanceSoundAnim09:
 	move.w	#0x9,0x74(a6)	| 01FF82
 	move.l	#ArmourWarrior_PickByDistanceSoundAnim09Anim,(a6)	| 01FF88
 	bra.w	ArmourWarrior_FrameEnd	| 01FF8E
-| ArmourWarrior_PickByDistanceSoundAnim09Anim [I] aims at a player; until its animation ends; after ArmourWarrior_PickByDistanceSoundAnim09 (code read 2026-12-22)
+| ArmourWarrior_PickByDistanceSoundAnim09Anim [C] aims at a player; until its animation ends; after ArmourWarrior_PickByDistanceSoundAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_PickByDistanceSoundAnim09Anim:
 	jsr	(Obj_FaceTarget).w	| 01FF92
 	tst.b	0x79(a6)	| 01FF96
@@ -16589,7 +16589,7 @@ ArmourWarrior_PickByDistanceAim_1:
 	move.l	#0x7000,0x6A(a6)	| 02002C
 	move.l	#ArmourWarrior_PickByDistanceAim_1Chain,0xC(a6)	| 020034
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 02003C
-| ArmourWarrior_PickByDistanceAim_1Chain [I] sets its speed; goes on with ArmourWarrior_BackOff; sub-action $3; after ArmourWarrior_PickByDistanceAim_1 (code read 2026-12-22)
+| ArmourWarrior_PickByDistanceAim_1Chain [C] sets its speed; goes on with ArmourWarrior_BackOff; sub-action $3; after ArmourWarrior_PickByDistanceAim_1 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_PickByDistanceAim_1Chain:
 	move.w	#0x3,0x74(a6)	| 020040
 	move.l	#0x17000,0x80(a6)	| 020046
@@ -16711,7 +16711,7 @@ ArmourWarrior_TacticForm0SoundAnim08:
 	jsr	(Sound_PlayPanned).w	| 0201E6
 	move.l	#ArmourWarrior_TacticForm0SoundAnim08Anim,(a6)	| 0201EA
 	bra.w	ArmourWarrior_FrameEnd	| 0201F0
-| ArmourWarrior_TacticForm0SoundAnim08Anim [I] aims at a player; until its animation ends; after ArmourWarrior_TacticForm0SoundAnim08 (code read 2026-12-22)
+| ArmourWarrior_TacticForm0SoundAnim08Anim [C] aims at a player; until its animation ends; after ArmourWarrior_TacticForm0SoundAnim08 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm0SoundAnim08Anim:
 	jsr	(Obj_FaceTarget).w	| 0201F4
 	tst.b	0x79(a6)	| 0201F8
@@ -16830,14 +16830,14 @@ ArmourWarrior_TacticForm0Aim_3:
 	move.l	#0x7000,0x6A(a6)	| 02038A
 	move.l	#ArmourWarrior_TacticForm0Aim_3Chain,0xC(a6)	| 020392
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 02039A
-| ArmourWarrior_TacticForm0Aim_3Chain [I] goes on with ArmourWarrior_FrameEnd; sound $19; sub-action $8; after ArmourWarrior_TacticForm0Aim_3 (code read 2026-12-22)
+| ArmourWarrior_TacticForm0Aim_3Chain [C] goes on with ArmourWarrior_FrameEnd; sound $19; sub-action $8; after ArmourWarrior_TacticForm0Aim_3 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm0Aim_3Chain:
 	move.w	#0x8,0x74(a6)	| 02039E
 	move.w	#0x19,d0	| 0203A4
 	jsr	(Sound_PlayPanned).w	| 0203A8
 	move.l	#ArmourWarrior_TacticForm0Aim_3Anim,(a6)	| 0203AC
 	bra.w	ArmourWarrior_FrameEnd	| 0203B2
-| ArmourWarrior_TacticForm0Aim_3Anim [I] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm0Aim_3Chain (code read 2026-12-22)
+| ArmourWarrior_TacticForm0Aim_3Anim [C] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm0Aim_3Chain (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm0Aim_3Anim:
 	jsr	(Obj_FaceTarget).w	| 0203B6
 	tst.b	0x79(a6)	| 0203BA
@@ -16860,14 +16860,14 @@ ArmourWarrior_TacticForm0Aim_4:
 	move.l	#0x7020,0x6A(a6)	| 020406
 	move.l	#ArmourWarrior_TacticForm0Aim_4Chain,0xC(a6)	| 02040E
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020416
-| ArmourWarrior_TacticForm0Aim_4Chain [I] goes on with ArmourWarrior_FrameEnd; sound $19; sub-action $8; after ArmourWarrior_TacticForm0Aim_4 (code read 2026-12-22)
+| ArmourWarrior_TacticForm0Aim_4Chain [C] goes on with ArmourWarrior_FrameEnd; sound $19; sub-action $8; after ArmourWarrior_TacticForm0Aim_4 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm0Aim_4Chain:
 	move.w	#0x8,0x74(a6)	| 02041A
 	move.w	#0x19,d0	| 020420
 	jsr	(Sound_PlayPanned).w	| 020424
 	move.l	#ArmourWarrior_TacticForm0Aim_4Anim,(a6)	| 020428
 	bra.w	ArmourWarrior_FrameEnd	| 02042E
-| ArmourWarrior_TacticForm0Aim_4Anim [I] aims at a player; sound $19; until its animation ends; sub-action $9; after ArmourWarrior_TacticForm0Aim_4Chain (code read 2026-12-22)
+| ArmourWarrior_TacticForm0Aim_4Anim [C] aims at a player; sound $19; until its animation ends; sub-action $9; after ArmourWarrior_TacticForm0Aim_4Chain (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm0Aim_4Anim:
 	jsr	(Obj_FaceTarget).w	| 020432
 	tst.b	0x79(a6)	| 020436
@@ -16877,7 +16877,7 @@ ArmourWarrior_TacticForm0Aim_4Anim:
 	jsr	(Sound_PlayPanned).w	| 020448
 	move.l	#ArmourWarrior_TacticForm0Aim_4Anim2,(a6)	| 02044C
 	bra.w	ArmourWarrior_FrameEnd	| 020452
-| ArmourWarrior_TacticForm0Aim_4Anim2 [I] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm0Aim_4Anim (code read 2026-12-22)
+| ArmourWarrior_TacticForm0Aim_4Anim2 [C] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm0Aim_4Anim (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm0Aim_4Anim2:
 	jsr	(Obj_FaceTarget).w	| 020456
 	tst.b	0x79(a6)	| 02045A
@@ -16951,7 +16951,7 @@ ArmourWarrior_TacticForm0Aim_4SoundAnim07:
 	jsr	(Sound_PlayPanned).w	| 02054C
 	clr.b	0x79(a6)	| 020550
 	move.l	#ArmourWarrior_TacticForm0Aim_4SoundAnim07Anim,(a6)	| 020554
-| ArmourWarrior_TacticForm0Aim_4SoundAnim07Anim [I] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm0Aim_4SoundAnim07 (code read 2026-12-22)
+| ArmourWarrior_TacticForm0Aim_4SoundAnim07Anim [C] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm0Aim_4SoundAnim07 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm0Aim_4SoundAnim07Anim:
 	jsr	(Obj_FaceTarget).w	| 02055A
 	tst.b	0x79(a6)	| 02055E
@@ -17013,7 +17013,7 @@ ArmourWarrior_TacticForm1WaitAnim07:
 	jsr	(Sound_PlayPanned).w	| 020636
 	clr.b	0x79(a6)	| 02063A
 	move.l	#ArmourWarrior_TacticForm1WaitAnim07Anim,(a6)	| 02063E
-| ArmourWarrior_TacticForm1WaitAnim07Anim [I] sets its speed; aims at a player; until its animation ends; sub-action $13; after ArmourWarrior_TacticForm1WaitAnim07 (code read 2026-12-22)
+| ArmourWarrior_TacticForm1WaitAnim07Anim [C] sets its speed; aims at a player; until its animation ends; sub-action $13; after ArmourWarrior_TacticForm1WaitAnim07 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm1WaitAnim07Anim:
 	jsr	(Obj_FaceTarget).w	| 020644
 	tst.b	0x79(a6)	| 020648
@@ -17126,7 +17126,7 @@ ArmourWarrior_TacticForm1SoundAnim09_1:
 	move.w	#0x9,0x74(a6)	| 0207BE
 	move.l	#ArmourWarrior_TacticForm1SoundAnim09_1Anim,(a6)	| 0207C4
 	bra.w	ArmourWarrior_FrameEnd	| 0207CA
-| ArmourWarrior_TacticForm1SoundAnim09_1Anim [I] sets its speed; goes on with ArmourWarrior_BackOffWaitAnim16; aims at a player; sets its speed toward the target; until its animation ends; after ArmourWarrior_TacticForm1SoundAnim09_1 (code read 2026-12-22)
+| ArmourWarrior_TacticForm1SoundAnim09_1Anim [C] sets its speed; goes on with ArmourWarrior_BackOffWaitAnim16; aims at a player; sets its speed toward the target; until its animation ends; after ArmourWarrior_TacticForm1SoundAnim09_1 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm1SoundAnim09_1Anim:
 	jsr	(Obj_FaceTarget).w	| 0207CE
 	tst.b	0x79(a6)	| 0207D2
@@ -17144,7 +17144,7 @@ loc_0207DA:
 	move.l	#0x8020,0x6A(a6)	| 020808
 	move.l	#ArmourWarrior_TacticForm1SoundAnim09_1Chain,0xC(a6)	| 020810
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020818
-| ArmourWarrior_TacticForm1SoundAnim09_1Chain [I] sets its speed; goes on with ArmourWarrior_BackOff; sub-action $13; after ArmourWarrior_TacticForm1SoundAnim09_1Anim (code read 2026-12-22)
+| ArmourWarrior_TacticForm1SoundAnim09_1Chain [C] sets its speed; goes on with ArmourWarrior_BackOff; sub-action $13; after ArmourWarrior_TacticForm1SoundAnim09_1Anim (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm1SoundAnim09_1Chain:
 	move.w	#0x13,0x74(a6)	| 02081C
 	move.l	#0x16800,0x80(a6)	| 020822
@@ -17276,13 +17276,13 @@ ArmourWarrior_TacticForm3WaitAnim03_1:
 	move.l	#0x15000,0x80(a6)	| 0209DE
 	bsr.w	Enemy_AddSpeedByLevel	| 0209E6
 	bra.w	ArmourWarrior_BackOff	| 0209EA
-| ArmourWarrior_TacticForm3SetSpeed [I] sets its speed; sub-action $3; branched to from ArmourWarrior_TacticForm3 (code read 2026-12-22)
+| ArmourWarrior_TacticForm3SetSpeed [C] sets its speed; sub-action $3; branched to from ArmourWarrior_TacticForm3 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm3SetSpeed:
 	move.w	#0x3,0x74(a6)	| 0209EE
 	move.l	#0x19000,0x80(a6)	| 0209F4
 	bsr.w	Enemy_AddSpeedByLevel	| 0209FC
 	move.l	#ArmourWarrior_TacticForm3Launch,(a6)	| 020A00
-| ArmourWarrior_TacticForm3Launch [I] sets its speed; goes on with ArmourWarrior_BackOffWaitAnim16; aims at a player; sets its speed toward the target; moves; after ArmourWarrior_TacticForm3SetSpeed (code read 2026-12-22)
+| ArmourWarrior_TacticForm3Launch [C] sets its speed; goes on with ArmourWarrior_BackOffWaitAnim16; aims at a player; sets its speed toward the target; moves; after ArmourWarrior_TacticForm3SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm3Launch:
 	jsr	(Obj_AimAtTarget).w	| 020A06
 	move.w	0xAC(a6),0x84(a6)	| 020A0A
@@ -17299,14 +17299,14 @@ ArmourWarrior_TacticForm3Launch:
 	move.l	#0x7000,0x6A(a6)	| 020A3E
 	move.l	#ArmourWarrior_TacticForm3Sound,0xC(a6)	| 020A46
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020A4E
-| ArmourWarrior_TacticForm3Sound [I] sound $19; sub-action $8; after ArmourWarrior_TacticForm3Launch (code read 2026-12-22)
+| ArmourWarrior_TacticForm3Sound [C] sound $19; sub-action $8; after ArmourWarrior_TacticForm3Launch (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm3Sound:
 	move.w	#0x8,0x74(a6)	| 020A52
 	move.w	#0x19,d0	| 020A58
 	jsr	(Sound_PlayPanned).w	| 020A5C
 	clr.b	0x79(a6)	| 020A60
 	move.l	#ArmourWarrior_TacticForm3Anim,(a6)	| 020A64
-| ArmourWarrior_TacticForm3Anim [I] sets its speed; aims at a player; until its animation ends; sub-action $13; after ArmourWarrior_TacticForm3Sound (code read 2026-12-22)
+| ArmourWarrior_TacticForm3Anim [C] sets its speed; aims at a player; until its animation ends; sub-action $13; after ArmourWarrior_TacticForm3Sound (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm3Anim:
 	jsr	(Obj_FaceTarget).w	| 020A6A
 	tst.b	0x79(a6)	| 020A6E
@@ -17315,7 +17315,7 @@ ArmourWarrior_TacticForm3Anim:
 	move.l	#0x18000,0x80(a6)	| 020A7C
 	bsr.w	Enemy_AddSpeedByLevel	| 020A84
 	bra.w	ArmourWarrior_BackOff	| 020A88
-| ArmourWarrior_TacticForm3Launch2 [I] sets its speed; goes on with ArmourWarrior_BackOffWaitAnim16; aims at a player; sets its speed toward the target; branched to from ArmourWarrior_TacticForm3 (code read 2026-12-22)
+| ArmourWarrior_TacticForm3Launch2 [C] sets its speed; goes on with ArmourWarrior_BackOffWaitAnim16; aims at a player; sets its speed toward the target; branched to from ArmourWarrior_TacticForm3 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm3Launch2:
 	move.l	#0x6000,0x80(a6)	| 020A8C
 	bsr.w	Enemy_AddSpeedByLevel	| 020A94
@@ -17329,13 +17329,13 @@ ArmourWarrior_TacticForm3Launch2:
 	move.l	#0x7020,0x6A(a6)	| 020ABA
 	move.l	#ArmourWarrior_TacticForm3SetSpeed2,0xC(a6)	| 020AC2
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020ACA
-| ArmourWarrior_TacticForm3SetSpeed2 [I] sets its speed; sub-action $13; after ArmourWarrior_TacticForm3Launch2 (code read 2026-12-22)
+| ArmourWarrior_TacticForm3SetSpeed2 [C] sets its speed; sub-action $13; after ArmourWarrior_TacticForm3Launch2 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm3SetSpeed2:
 	move.w	#0x13,0x74(a6)	| 020ACE
 	move.l	#0x16000,0x80(a6)	| 020AD4
 	bsr.w	Enemy_AddSpeedByLevel	| 020ADC
 	move.l	#ArmourWarrior_TacticForm3Launch3,(a6)	| 020AE0
-| ArmourWarrior_TacticForm3Launch3 [I] sets its speed; aims at a player; sets its speed toward the target; sound $19; moves; sub-action $8; after ArmourWarrior_TacticForm3SetSpeed2 (code read 2026-12-22)
+| ArmourWarrior_TacticForm3Launch3 [C] sets its speed; aims at a player; sets its speed toward the target; sound $19; moves; sub-action $8; after ArmourWarrior_TacticForm3SetSpeed2 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm3Launch3:
 	jsr	(Obj_AimAtTarget).w	| 020AE6
 	move.w	0xAC(a6),0x84(a6)	| 020AEA
@@ -17353,7 +17353,7 @@ ArmourWarrior_TacticForm3Launch3:
 	jsr	(Sound_PlayPanned).w	| 020B20
 	clr.b	0x79(a6)	| 020B24
 	move.l	#ArmourWarrior_TacticForm3Anim2,(a6)	| 020B28
-| ArmourWarrior_TacticForm3Anim2 [I] sound $19; until its animation ends; sub-action $9; after ArmourWarrior_TacticForm3Launch3 (code read 2026-12-22)
+| ArmourWarrior_TacticForm3Anim2 [C] sound $19; until its animation ends; sub-action $9; after ArmourWarrior_TacticForm3Launch3 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm3Anim2:
 	tst.b	0x79(a6)	| 020B2E
 	bpl.w	ArmourWarrior_FrameEnd	| 020B32
@@ -17361,7 +17361,7 @@ ArmourWarrior_TacticForm3Anim2:
 	move.w	#0x19,d0	| 020B3C
 	jsr	(Sound_PlayPanned).w	| 020B40
 	move.l	#ArmourWarrior_TacticForm3Anim3,(a6)	| 020B44
-| ArmourWarrior_TacticForm3Anim3 [I] sets its speed; goes on with ArmourWarrior_BackOff; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm3Anim2 (code read 2026-12-22)
+| ArmourWarrior_TacticForm3Anim3 [C] sets its speed; goes on with ArmourWarrior_BackOff; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm3Anim2 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm3Anim3:
 	tst.b	0x79(a6)	| 020B4A
 	bpl.w	ArmourWarrior_FrameEnd	| 020B4E
@@ -17456,7 +17456,7 @@ ArmourWarrior_TacticForm2Aim_1:
 	move.l	#0x7000,0x6A(a6)	| 020C9E
 	move.l	#ArmourWarrior_TacticForm2Aim_1Chain,0xC(a6)	| 020CA6
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020CAE
-| ArmourWarrior_TacticForm2Aim_1Chain [I] sets its speed; goes on with ArmourWarrior_BackOff; sub-action $13; after ArmourWarrior_TacticForm2Aim_1 (code read 2026-12-22)
+| ArmourWarrior_TacticForm2Aim_1Chain [C] sets its speed; goes on with ArmourWarrior_BackOff; sub-action $13; after ArmourWarrior_TacticForm2Aim_1 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm2Aim_1Chain:
 	move.w	#0x13,0x74(a6)	| 020CB2
 	move.l	#0x18000,0x80(a6)	| 020CB8
@@ -17536,12 +17536,12 @@ ArmourWarrior_TacticForm2AimAnim05_2:
 	move.l	#0x7200,0x6A(a6)	| 020DCC
 	move.l	#ArmourWarrior_TacticForm2AimAnim05_2Act9,0xC(a6)	| 020DD4
 	bra.w	ArmourWarrior_BackOffWaitAnim16	| 020DDC
-| ArmourWarrior_TacticForm2AimAnim05_2Act9 [I] sub-action $9; after ArmourWarrior_TacticForm2AimAnim05_2 (code read 2026-12-22)
+| ArmourWarrior_TacticForm2AimAnim05_2Act9 [C] sub-action $9; after ArmourWarrior_TacticForm2AimAnim05_2 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm2AimAnim05_2Act9:
 	move.w	#0x9,0x74(a6)	| 020DE0
 	clr.b	0x79(a6)	| 020DE6
 	move.l	#ArmourWarrior_TacticForm2AimAnim05_2Act9Anim,(a6)	| 020DEA
-| ArmourWarrior_TacticForm2AimAnim05_2Act9Anim [I] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm2AimAnim05_2Act9 (code read 2026-12-22)
+| ArmourWarrior_TacticForm2AimAnim05_2Act9Anim [C] sets its speed; aims at a player; until its animation ends; sub-action $3; after ArmourWarrior_TacticForm2AimAnim05_2Act9 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticForm2AimAnim05_2Act9Anim:
 	jsr	(Obj_FaceTarget).w	| 020DF0
 	tst.b	0x79(a6)	| 020DF4
@@ -17693,7 +17693,7 @@ ArmourWarrior_TacticFlagBDWaitAnim09:
 	jsr	(Sound_PlayPanned).w	| 021000
 	clr.b	0x79(a6)	| 021004
 	move.l	#ArmourWarrior_TacticFlagBDWaitAnim09Anim,(a6)	| 021008
-| ArmourWarrior_TacticFlagBDWaitAnim09Anim [I] goes on with ArmourWarrior_FrameEnd; aims at a player; until its animation ends; after ArmourWarrior_TacticFlagBDWaitAnim09 (code read 2026-12-22)
+| ArmourWarrior_TacticFlagBDWaitAnim09Anim [C] goes on with ArmourWarrior_FrameEnd; aims at a player; until its animation ends; after ArmourWarrior_TacticFlagBDWaitAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_TacticFlagBDWaitAnim09Anim:
 	jsr	(Obj_FaceTarget).w	| 02100E
 	tst.b	0x79(a6)	| 021012
@@ -17800,7 +17800,7 @@ ArmourWarrior_UnusedRushBAnim:
 	move.l	#0x19800,0x80(a6)	| 021188
 	bsr.w	Enemy_AddSpeedByLevel	| 021190
 	bra.w	ArmourWarrior_BackOff	| 021194
-| ArmourWarrior_Start58 [I] setup tail of entry 58 (code read)
+| ArmourWarrior_Start58 [C] setup tail of entry 58 (code read) [ran in MAME, step 6]
 ArmourWarrior_Start58:
 	move.w	#0x2,0x74(a6)	| 021198
 	move.l	#0x18000,0x80(a6)	| 02119E
@@ -17843,7 +17843,7 @@ ArmourWarrior_WaitWave58Pick:
 	lea.l	(ArmourWarrior_WaitWave58PickTable,pc),a0	| 021212
 	movea.l	(a0,d0.w),a0	| 021216
 	jmp	(a0)	| 02121A
-| ArmourWarrior_WaitWave58PickTable [I] pointer table read by ArmourWarrior_WaitWave58Pick (code read 2026-12-22)
+| ArmourWarrior_WaitWave58PickTable [C] pointer table read by ArmourWarrior_WaitWave58Pick (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $021216)
 ArmourWarrior_WaitWave58PickTable:
 	dc.l	ArmourWarrior_WaitWave58PickPickAnim00
@@ -17856,7 +17856,7 @@ ArmourWarrior_WaitWave58PickPickAnim00:
 	move.w	d0,0xB0(a6)	| 021230
 	move.w	#0x0,0x74(a6)	| 021234
 	move.l	#ArmourWarrior_WaitWave58AimFree,(a6)	| 02123A
-| ArmourWarrior_WaitWave58AimFree [I] aims at a free player (code read 2026-12-22)
+| ArmourWarrior_WaitWave58AimFree [C] aims at a free player (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_WaitWave58AimFree:
 	jsr	(Obj_AimFreePlayer).w	| 021240
 | ArmourWarrior_WaitWave58PickWaitAnim13 [C] state reached from ArmourWarrior_WaitWave58Pick; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls
@@ -17918,7 +17918,7 @@ loc_0212E6:
 	move.l	a4,0x90(a6)	| 0212EA
 	jsr	(Obj_FaceTarget).w	| 0212EE
 	bra.w	ArmourWarrior_FrameEnd	| 0212F2
-| ArmourWarrior_OnHitWaitAnim03SetSpeed [I] sets its speed; after ArmourWarrior_OnHitWaitAnim03 (code read 2026-12-22)
+| ArmourWarrior_OnHitWaitAnim03SetSpeed [C] sets its speed; after ArmourWarrior_OnHitWaitAnim03 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_OnHitWaitAnim03SetSpeed:
 	move.l	#0x15000,0x80(a6)	| 0212F6
 	bsr.w	Enemy_AddSpeedByLevel	| 0212FE
@@ -17990,7 +17990,7 @@ ArmourWarrior_WaitWave58SoundAnim1AAimAnim02:
 	jsr	(Obj_SpeedVector).w	| 0213FE
 	move.l	d0,0x5C(a6)	| 021402
 	move.l	#ArmourWarrior_WaitWave58SoundAnim1AAimAnim02Wait,(a6)	| 021406
-| ArmourWarrior_WaitWave58SoundAnim1AAimAnim02Wait [I] waits +$B0 frames; after ArmourWarrior_WaitWave58SoundAnim1AAimAnim02 (code read 2026-12-22)
+| ArmourWarrior_WaitWave58SoundAnim1AAimAnim02Wait [C] waits +$B0 frames; after ArmourWarrior_WaitWave58SoundAnim1AAimAnim02 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_WaitWave58SoundAnim1AAimAnim02Wait:
 	subq.w	#0x1,0xB0(a6)	| 02140C
 	bpl.b	ArmourWarrior_WaitWave58SoundAnim1AEnd	| 021410
@@ -18046,7 +18046,7 @@ ArmourWarrior_BackOffWaitAnim15:
 	move.w	#0x15,0x74(a6)	| 0214B4
 	clr.b	0x79(a6)	| 0214BA
 	move.l	#ArmourWarrior_BackOffWaitAnim15Anim,(a6)	| 0214BE
-| ArmourWarrior_BackOffWaitAnim15Anim [I] until its animation ends; after ArmourWarrior_BackOffWaitAnim15 (code read 2026-12-22)
+| ArmourWarrior_BackOffWaitAnim15Anim [C] until its animation ends; after ArmourWarrior_BackOffWaitAnim15 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_BackOffWaitAnim15Anim:
 	tst.b	0x79(a6)	| 0214C4
 	bpl.w	ArmourWarrior_FrameEnd	| 0214C8
@@ -18072,7 +18072,7 @@ ArmourWarrior_BackOffPick_2:
 	move.w	d0,0x74(a6)	| 02150A
 	clr.b	0x79(a6)	| 02150E
 	move.l	#ArmourWarrior_BackOffPick_2Anim,(a6)	| 021512
-| ArmourWarrior_BackOffPick_2Anim [I] goes on with ArmourWarrior_FrameEnd; until its animation ends; after ArmourWarrior_BackOffPick_2 (code read 2026-12-22)
+| ArmourWarrior_BackOffPick_2Anim [C] goes on with ArmourWarrior_FrameEnd; until its animation ends; after ArmourWarrior_BackOffPick_2 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_BackOffPick_2Anim:
 	tst.b	0x79(a6)	| 021518
 	bpl.w	ArmourWarrior_FrameEnd	| 02151C
@@ -18132,7 +18132,7 @@ ArmourWarrior_BackOffFallAnim19:
 	move.w	#0x19,0x74(a6)	| 0215C8
 	clr.b	0x79(a6)	| 0215CE
 	move.l	#ArmourWarrior_BackOffFallAnim19Anim,(a6)	| 0215D2
-| ArmourWarrior_BackOffFallAnim19Anim [I] goes on with the saved routine; goes on with ArmourWarrior_FrameEnd; until its animation ends; after ArmourWarrior_BackOffFallAnim19 (code read 2026-12-22)
+| ArmourWarrior_BackOffFallAnim19Anim [C] goes on with the saved routine; goes on with ArmourWarrior_FrameEnd; until its animation ends; after ArmourWarrior_BackOffFallAnim19 (code read 2026-12-22) [ran in MAME, step 6]
 ArmourWarrior_BackOffFallAnim19Anim:
 	tst.b	0x79(a6)	| 0215D8
 	bpl.w	ArmourWarrior_FrameEnd	| 0215DC
@@ -18295,12 +18295,12 @@ Giant_NextState:
 	jsr	(Obj_NextState).w	| 021858
 	movea.l	(a6),a0	| 02185C
 	jmp	(a0)	| 02185E
-| Giant_Spawn59Table [I] pointer table read by Giant_Spawn59 (code read 2026-12-22)
+| Giant_Spawn59Table [C] pointer table read by Giant_Spawn59 (code read 2026-12-22) [read in MAME, step 6]
 Giant_Spawn59Table:
 	dc.l	Giant_Spawn59Values
 	dc.l	Giant_PickByPlayer
 	dc.l	Giant_Spawn5902Aim
-| Giant_ResumeSaved [I] goes on with the routine kept in +$40 (code read 2026-12-22)
+| Giant_ResumeSaved [C] goes on with the routine kept in +$40 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_ResumeSaved:
 	move.l	0x40(a6),(a6)	| 02186C
 	movea.l	(a6),a0	| 021870
@@ -18317,7 +18317,7 @@ Giant_ChooseMove:
 	move.w	#0x0,0xF6(a6)	| 02188A
 	move.b	#0x8,0xF9(a6)	| 021890
 	jmp	(Giant_NextState,pc)	| 021896
-| Giant_ChooseMoveTable [I] pointer table read by Giant_ChooseMove (code read 2026-12-22)
+| Giant_ChooseMoveTable [C] pointer table read by Giant_ChooseMove (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $021884)
 Giant_ChooseMoveTable:
 	dc.l	Giant_Spawn59Values
@@ -18333,156 +18333,156 @@ Giant_ChooseMoveTable:
 	dc.l	Giant_ChooseMoveTable11
 	dc.l	Giant_ChooseMoveTable12
 	dc.l	Giant_ChooseMoveTable13
-| Giant_Spawn59Values [I] values read by Giant_Spawn59Table (code read 2026-12-22)
+| Giant_Spawn59Values [C] values read by Giant_Spawn59Table (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0218EE)
 Giant_Spawn59Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_Script59 [I] Obj_NextState script of entry 59 (code read)
+| Giant_Script59 [C] Obj_NextState script of entry 59 (code read) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_Script59:
 	dc.l	Giant_Spawn59Values
 tbl_0218F2:
 	dc.l	Giant_CartStart
 	dc.l	Giant_ResumeSaved
-| Giant_Script60Values [I] values read by Giant_Script60 (code read 2026-12-22)
+| Giant_Script60Values [C] values read by Giant_Script60 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02191A)
 Giant_Script60Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_Script60 [I] Obj_NextState script of entries 60 and 62 (code read)
+| Giant_Script60 [C] Obj_NextState script of entries 60 and 62 (code read) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_Script60:
 	dc.l	Giant_Script60Values
 tbl_02191E:
 	dc.l	Giant_CrouchStart
 	dc.l	Giant_ResumeSaved
-| Giant_Script61Values [I] values read by Giant_Script61 (code read 2026-12-22)
+| Giant_Script61Values [C] values read by Giant_Script61 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021946)
 Giant_Script61Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_Script61 [I] Obj_NextState script of entry 61 (code read)
+| Giant_Script61 [C] Obj_NextState script of entry 61 (code read) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_Script61:
 	dc.l	Giant_Script61Values
 tbl_02194A:
 	dc.l	Giant_Start61
 	dc.l	Giant_ResumeSaved
-| Giant_ChooseMoveValues [I] values read by Giant_ChooseMoveTable2 (code read 2026-12-22)
+| Giant_ChooseMoveValues [C] values read by Giant_ChooseMoveTable2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021972)
 Giant_ChooseMoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_ChooseMoveTable2 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
+| Giant_ChooseMoveTable2 [C] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable2:
 	dc.l	Giant_ChooseMoveValues
 tbl_021976:
 	dc.l	Giant_ArmSwing
 	dc.l	Giant_ResumeSaved
-| Giant_ChooseMoveValues2 [I] values read by Giant_ChooseMoveTable3 (code read 2026-12-22)
+| Giant_ChooseMoveValues2 [C] values read by Giant_ChooseMoveTable3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02199E)
 Giant_ChooseMoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_ChooseMoveTable3 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
+| Giant_ChooseMoveTable3 [C] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable3:
 	dc.l	Giant_ChooseMoveValues2
 tbl_0219A2:
 	dc.l	Giant_Hop
 	dc.l	Giant_ResumeSaved
-| Giant_ChooseMoveValues3 [I] values read by Giant_ChooseMoveTable4 (code read 2026-12-22)
+| Giant_ChooseMoveValues3 [C] values read by Giant_ChooseMoveTable4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0219CA)
 Giant_ChooseMoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_ChooseMoveTable4 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
+| Giant_ChooseMoveTable4 [C] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable4:
 	dc.l	Giant_ChooseMoveValues3
 tbl_0219CE:
 	dc.l	Giant_JumpAtP1
 	dc.l	Giant_ResumeSaved
-| Giant_ChooseMoveValues4 [I] values read by Giant_ChooseMoveTable5 (code read 2026-12-22)
+| Giant_ChooseMoveValues4 [C] values read by Giant_ChooseMoveTable5 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $0219F6)
 Giant_ChooseMoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_ChooseMoveTable5 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
+| Giant_ChooseMoveTable5 [C] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable5:
 	dc.l	Giant_ChooseMoveValues4
 tbl_0219FA:
 	dc.l	Giant_LeapAtP1
 	dc.l	Giant_ResumeSaved
-| Giant_ChooseMoveValues5 [I] values read by Giant_ChooseMoveTable6 (code read 2026-12-22)
+| Giant_ChooseMoveValues5 [C] values read by Giant_ChooseMoveTable6 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021A22)
 Giant_ChooseMoveValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_ChooseMoveTable6 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
+| Giant_ChooseMoveTable6 [C] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable6:
 	dc.l	Giant_ChooseMoveValues5
 tbl_021A26:
 	dc.l	Giant_Charge
 	dc.l	Giant_ResumeSaved
-| Giant_ChooseMoveValues6 [I] values read by Giant_ChooseMoveTable7 (code read 2026-12-22)
+| Giant_ChooseMoveValues6 [C] values read by Giant_ChooseMoveTable7 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021A4E)
 Giant_ChooseMoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_ChooseMoveTable7 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
+| Giant_ChooseMoveTable7 [C] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable7:
 	dc.l	Giant_ChooseMoveValues6
 tbl_021A52:
 	dc.l	Giant_Pose11
 	dc.l	Giant_ResumeSaved
-| Giant_ChooseMoveValues7 [I] values read by Giant_ChooseMoveTable8 (code read 2026-12-22)
+| Giant_ChooseMoveValues7 [C] values read by Giant_ChooseMoveTable8 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021A7A)
 Giant_ChooseMoveValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_ChooseMoveTable8 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
+| Giant_ChooseMoveTable8 [C] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable8:
 	dc.l	Giant_ChooseMoveValues7
 tbl_021A7E:
 	dc.l	Giant_WalkToP1
 	dc.l	Giant_ResumeSaved
-| Giant_ChooseMoveValues8 [I] values read by Giant_ChooseMoveTable9 (code read 2026-12-22)
+| Giant_ChooseMoveValues8 [C] values read by Giant_ChooseMoveTable9 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021AA6)
 Giant_ChooseMoveValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_ChooseMoveTable9 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
+| Giant_ChooseMoveTable9 [C] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable9:
 	dc.l	Giant_ChooseMoveValues8
 tbl_021AAA:
 	dc.l	Giant_StepToP1
 	dc.l	Giant_ResumeSaved
-| Giant_ChooseMoveValues9 [I] values read by Giant_ChooseMoveTable10 (code read 2026-12-22)
+| Giant_ChooseMoveValues9 [C] values read by Giant_ChooseMoveTable10 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021AD2)
 Giant_ChooseMoveValues9:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_ChooseMoveTable10 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
+| Giant_ChooseMoveTable10 [C] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable10:
 	dc.l	Giant_ChooseMoveValues9
 tbl_021AD6:
 	dc.l	Giant_Wait
 	dc.l	Giant_ResumeSaved
-| Giant_ChooseMoveValues10 [I] values read by Giant_ChooseMoveTable11 (code read 2026-12-22)
+| Giant_ChooseMoveValues10 [C] values read by Giant_ChooseMoveTable11 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021AFE)
 Giant_ChooseMoveValues10:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_ChooseMoveTable11 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
+| Giant_ChooseMoveTable11 [C] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable11:
 	dc.l	Giant_ChooseMoveValues10
@@ -18502,12 +18502,12 @@ Giant_ChooseMoveTable12:
 tbl_021B2E:
 	dc.l	Giant_LeapInPlace
 	dc.l	Giant_ResumeSaved
-| Giant_ChooseMoveValues12 [I] values read by Giant_ChooseMoveTable13 (code read 2026-12-22)
+| Giant_ChooseMoveValues12 [C] values read by Giant_ChooseMoveTable13 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $021B56)
 Giant_ChooseMoveValues12:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Giant_ChooseMoveTable13 [I] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22)
+| Giant_ChooseMoveTable13 [C] pointer table read by Giant_ChooseMoveTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable13:
 	dc.l	Giant_ChooseMoveValues12
@@ -18546,7 +18546,7 @@ Giant_UnusedFrameEnd:
 	jsr	(Collide_AddToListB).w	| 021BBA
 	jsr	(Collide_AddToListA).w	| 021BBE
 	jmp	(DrawList_Add).w	| 021BC2
-| Giant_FrameNoCollide2 [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| Giant_FrameNoCollide2 [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Giant_FrameNoCollide2:
 	jsr	(Anim_SetAction).w	| 021BC6
 	jsr	(Obj_SetShrink).w	| 021BCA
@@ -18585,11 +18585,11 @@ loc_021C2E:
 	add.w	d0,d0	| 021C42
 	movea.l	(a0,d0.w),a0	| 021C44
 	jmp	(a0)	| 021C48
-| Giant_HitInAir0Setup [I] prepares the next state; branched to from Giant_HitInAir0 (code read 2026-12-22)
+| Giant_HitInAir0Setup [C] prepares the next state; branched to from Giant_HitInAir0 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir0Setup:
 	move.w	0x20(a6),0xB0(a6)	| 021C4A
 	move.l	#Giant_HitInAir0Blink,(a6)	| 021C50
-| Giant_HitInAir0Blink [I] waits until the attacker is done with its hit; blinks; after Giant_HitInAir0Setup (code read 2026-12-22)
+| Giant_HitInAir0Blink [C] waits until the attacker is done with its hit; blinks; after Giant_HitInAir0Setup (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir0Blink:
 	movea.l	0xA8(a6),a0	| 021C56
 	tst.b	0x7B(a0)	| 021C5A
@@ -18608,7 +18608,7 @@ Giant_HitInAir0:
 	move.w	#0xC,0x74(a6)	| 021C80
 	move.l	#Giant_HitInAir0SetSpeed,0xA4(a6)	| 021C86
 	bra.b	Giant_HitInAir0Setup	| 021C8E
-| Giant_HitInAir0SetSpeed [I] sets its speed; after Giant_HitInAir0 (code read 2026-12-22)
+| Giant_HitInAir0SetSpeed [C] sets its speed; after Giant_HitInAir0 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir0SetSpeed:
 	move.l	#0x0,0x64(a6)	| 021C90
 	move.l	#0x8000,0x6A(a6)	| 021C98
@@ -18619,7 +18619,7 @@ Giant_HitInAir0SetSpeed:
 loc_021CB6:
 	move.w	0x20(a6),0xB0(a6)	| 021CB6
 	move.l	#Giant_HitInAir0Move,(a6)	| 021CBC
-| Giant_HitInAir0Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Giant_HitInAir0SetSpeed (code read 2026-12-22)
+| Giant_HitInAir0Move [C] sets its speed; tests where it is on the screen; moves with its speed; after Giant_HitInAir0SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir0Move:
 	move.l	0x5C(a6),d0	| 021CC2
 	add.l	d0,0x50(a6)	| 021CC6
@@ -18627,7 +18627,7 @@ Giant_HitInAir0Move:
 	tst.w	d0	| 021CCE
 	beq.w	Giant_HitInAir0Fall	| 021CD0
 	move.l	#Giant_HitInAir0Fall,(a6)	| 021CD4
-| Giant_HitInAir0Fall [I] moves up and down with gravity; sound $29; blinks; reads or changes the hits left (+$86); sub-action $E; after Giant_HitInAir0Move (code read 2026-12-22)
+| Giant_HitInAir0Fall [C] moves up and down with gravity; sound $29; blinks; reads or changes the hits left (+$86); sub-action $E; after Giant_HitInAir0Move (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir0Fall:
 	jsr	(Obj_SwapPalettes_023200,pc)	| 021CDA
 	nop	| 021CDE
@@ -18641,7 +18641,7 @@ Giant_HitInAir0Fall:
 	move.w	#0xE,0x74(a6)	| 021CFE
 	andi.b	#0x7F,0x79(a6)	| 021D04
 	move.l	#Giant_HitInAir0Anim,(a6)	| 021D0A
-| Giant_HitInAir0Anim [I] until its animation ends; moves; sub-action $F; after Giant_HitInAir0Fall (code read 2026-12-22)
+| Giant_HitInAir0Anim [C] until its animation ends; moves; sub-action $F; after Giant_HitInAir0Fall (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir0Anim:
 	tst.b	0x79(a6)	| 021D10
 	bpl.w	Giant_FrameNoCollide	| 021D14
@@ -18655,7 +18655,7 @@ loc_021D2E:
 	move.w	#0xF,0x74(a6)	| 021D38
 	andi.b	#0x7F,0x79(a6)	| 021D3E
 	move.l	#Giant_HitInAir0Anim2,(a6)	| 021D44
-| Giant_HitInAir0Anim2 [I] ends the object; until its animation ends; after Giant_HitInAir0Anim (code read 2026-12-22)
+| Giant_HitInAir0Anim2 [C] ends the object; until its animation ends; after Giant_HitInAir0Anim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir0Anim2:
 	tst.b	0x79(a6)	| 021D4A
 	bpl.w	Giant_FrameNoCollide	| 021D4E
@@ -18668,13 +18668,13 @@ Giant_HitInAir1:
 	move.w	#0xD,0x74(a6)	| 021D64
 	move.l	#Giant_HitInAir1SetSpeed,0xA4(a6)	| 021D6A
 	bra.w	Giant_HitInAir0Setup	| 021D72
-| Giant_HitInAir1SetSpeed [I] sets its speed; after Giant_HitInAir1 (code read 2026-12-22)
+| Giant_HitInAir1SetSpeed [C] sets its speed; after Giant_HitInAir1 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir1SetSpeed:
 	move.l	#0x0,0x64(a6)	| 021D76
 	move.l	#0x8000,0x6A(a6)	| 021D7E
 	move.w	0x20(a6),0xB0(a6)	| 021D86
 	move.l	#Giant_HitInAir1Fall,(a6)	| 021D8C
-| Giant_HitInAir1Fall [I] moves up and down with gravity; sets its speed; aims at a player; sound $29; blinks; reads or changes the hits left (+$86); sub-action $0; after Giant_HitInAir1SetSpeed (code read 2026-12-22)
+| Giant_HitInAir1Fall [C] moves up and down with gravity; sets its speed; aims at a player; sound $29; blinks; reads or changes the hits left (+$86); sub-action $0; after Giant_HitInAir1SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir1Fall:
 	jsr	(Obj_SwapPalettes_023200,pc)	| 021D92
 	nop	| 021D96
@@ -18696,7 +18696,7 @@ Giant_HitInAir1Fall:
 loc_021DDE:
 	move.w	#0x5A,0xB0(a6)	| 021DDE
 	move.l	#Giant_HitInAir1Wait,(a6)	| 021DE4
-| Giant_HitInAir1Wait [I] sets its speed; tests where it is on the screen; waits +$B0 frames; moves with its speed; sub-action $F; after Giant_HitInAir1Fall (code read 2026-12-22)
+| Giant_HitInAir1Wait [C] sets its speed; tests where it is on the screen; waits +$B0 frames; moves with its speed; sub-action $F; after Giant_HitInAir1Fall (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir1Wait:
 	move.l	0x5C(a6),d0	| 021DEA
 	add.l	d0,0x50(a6)	| 021DEE
@@ -18709,7 +18709,7 @@ loc_021E06:
 	move.w	#0xF,0x74(a6)	| 021E06
 	andi.b	#0x7F,0x79(a6)	| 021E0C
 	move.l	#Giant_HitInAir1Anim,(a6)	| 021E12
-| Giant_HitInAir1Anim [I] until its animation ends; moves; sub-action $F; after Giant_HitInAir1Wait (code read 2026-12-22)
+| Giant_HitInAir1Anim [C] until its animation ends; moves; sub-action $F; after Giant_HitInAir1Wait (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir1Anim:
 	tst.b	0x79(a6)	| 021E18
 	bpl.w	Giant_FrameNoCollide	| 021E1C
@@ -18723,7 +18723,7 @@ loc_021E36:
 	move.w	#0xF,0x74(a6)	| 021E40
 	andi.b	#0x7F,0x79(a6)	| 021E46
 	move.l	#Giant_HitInAir1Anim2,(a6)	| 021E4C
-| Giant_HitInAir1Anim2 [I] ends the object; until its animation ends; after Giant_HitInAir1Anim (code read 2026-12-22)
+| Giant_HitInAir1Anim2 [C] ends the object; until its animation ends; after Giant_HitInAir1Anim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir1Anim2:
 	tst.b	0x79(a6)	| 021E52
 	bpl.w	Giant_FrameNoCollide	| 021E56
@@ -18736,7 +18736,7 @@ Giant_HitInAir2:
 	move.w	#0xC,0x74(a6)	| 021E6C
 	move.l	#Giant_HitInAir2Hit,0xA4(a6)	| 021E72
 	bra.w	Giant_HitInAir0Setup	| 021E7A
-| Giant_HitInAir2Hit [I] sets its speed; reads or changes the hits left (+$86); after Giant_HitInAir2 (code read 2026-12-22)
+| Giant_HitInAir2Hit [C] sets its speed; reads or changes the hits left (+$86); after Giant_HitInAir2 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir2Hit:
 	tst.w	0x86(a6)	| 021E7E
 	beq.w	Giant_HitInAir2Chain	| 021E82
@@ -18749,7 +18749,7 @@ Giant_HitInAir2Hit:
 loc_021EAC:
 	move.w	0x20(a6),0xB0(a6)	| 021EAC
 	move.l	#Giant_HitInAir2Move,(a6)	| 021EB2
-| Giant_HitInAir2Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Giant_HitInAir2Hit (code read 2026-12-22)
+| Giant_HitInAir2Move [C] sets its speed; tests where it is on the screen; moves with its speed; after Giant_HitInAir2Hit (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir2Move:
 	move.l	0x5C(a6),d0	| 021EB8
 	add.l	d0,0x50(a6)	| 021EBC
@@ -18757,7 +18757,7 @@ Giant_HitInAir2Move:
 	cmpi.w	#0x2,d1	| 021EC4
 	bne.w	Giant_HitInAir2Fall	| 021EC8
 	move.l	#Giant_HitInAir2Fall,(a6)	| 021ECC
-| Giant_HitInAir2Fall [I] moves up and down with gravity; blinks; after Giant_HitInAir2Move (code read 2026-12-22)
+| Giant_HitInAir2Fall [C] moves up and down with gravity; blinks; after Giant_HitInAir2Move (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir2Fall:
 	jsr	(Obj_SwapPalettes_023200,pc)	| 021ED2
 	nop	| 021ED6
@@ -18801,7 +18801,7 @@ loc_021F50:
 	bne.w	Giant_FrameNoCollide	| 021F5E
 	jsr	(Obj_ReleaseScrollLock).w	| 021F62
 	jmp	(Task_Kill).l	| 021F66
-| Giant_OnHitDispatch [I] jumps through a table by +$B0; branched to from Giant_OnHit (code read 2026-12-22)
+| Giant_OnHitDispatch [C] jumps through a table by +$B0; branched to from Giant_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Giant_OnHitDispatch:
 	lea.l	(Giant_OnHitTable2,pc),a0	| 021F6C
 	nop	| 021F70
@@ -18817,7 +18817,7 @@ Giant_HitOnGround0:
 	move.w	#0xA,0x74(a6)	| 021F88
 	move.l	#Giant_HitOnGround0SetSpeed,0xA4(a6)	| 021F8E
 	bra.w	Giant_HitInAir0Setup	| 021F96
-| Giant_HitOnGround0SetSpeed [I] sets its speed; after Giant_HitOnGround0 (code read 2026-12-22)
+| Giant_HitOnGround0SetSpeed [C] sets its speed; after Giant_HitOnGround0 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround0SetSpeed:
 	move.l	#0x48000,0x5C(a6)	| 021F9A
 	move.l	#0xFFFFC000,0x60(a6)	| 021FA2
@@ -18828,7 +18828,7 @@ Giant_HitOnGround0SetSpeed:
 loc_021FBC:
 	move.w	0x20(a6),0xB0(a6)	| 021FBC
 	move.l	#Giant_HitOnGround0Move,(a6)	| 021FC2
-| Giant_HitOnGround0Move [I] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); sub-action $E; after Giant_HitOnGround0SetSpeed (code read 2026-12-22)
+| Giant_HitOnGround0Move [C] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); sub-action $E; after Giant_HitOnGround0SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround0Move:
 	move.l	0x5C(a6),d0	| 021FC8
 	add.l	d0,0x50(a6)	| 021FCC
@@ -18845,7 +18845,7 @@ Giant_HitOnGround0Move:
 	move.w	#0xE,0x74(a6)	| 021FF8
 	andi.b	#0x7F,0x79(a6)	| 021FFE
 	move.l	#Giant_HitOnGround0Anim,(a6)	| 022004
-| Giant_HitOnGround0Anim [I] until its animation ends; moves; sub-action $F; after Giant_HitOnGround0Move (code read 2026-12-22)
+| Giant_HitOnGround0Anim [C] until its animation ends; moves; sub-action $F; after Giant_HitOnGround0Move (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround0Anim:
 	tst.b	0x79(a6)	| 02200A
 	bpl.w	Giant_FrameNoCollide	| 02200E
@@ -18859,7 +18859,7 @@ loc_022028:
 	move.w	#0xF,0x74(a6)	| 022032
 	andi.b	#0x7F,0x79(a6)	| 022038
 	move.l	#Giant_HitOnGround0Anim2,(a6)	| 02203E
-| Giant_HitOnGround0Anim2 [I] ends the object; until its animation ends; after Giant_HitOnGround0Anim (code read 2026-12-22)
+| Giant_HitOnGround0Anim2 [C] ends the object; until its animation ends; after Giant_HitOnGround0Anim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround0Anim2:
 	tst.b	0x79(a6)	| 022044
 	bpl.w	Giant_FrameNoCollide	| 022048
@@ -18872,7 +18872,7 @@ Giant_HitOnGround1:
 	move.w	#0xB,0x74(a6)	| 02205E
 	move.l	#Giant_HitOnGround1SetSpeed,0xA4(a6)	| 022064
 	bra.w	Giant_HitInAir0Setup	| 02206C
-| Giant_HitOnGround1SetSpeed [I] sets its speed; after Giant_HitOnGround1 (code read 2026-12-22)
+| Giant_HitOnGround1SetSpeed [C] sets its speed; after Giant_HitOnGround1 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround1SetSpeed:
 	move.l	#0x40000,0x5C(a6)	| 022070
 	move.l	#0xFFFFC000,0x60(a6)	| 022078
@@ -18883,7 +18883,7 @@ Giant_HitOnGround1SetSpeed:
 loc_022092:
 	move.w	0x20(a6),0xB0(a6)	| 022092
 	move.l	#Giant_HitOnGround1Move,(a6)	| 022098
-| Giant_HitOnGround1Move [I] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); sub-action $F; after Giant_HitOnGround1SetSpeed (code read 2026-12-22)
+| Giant_HitOnGround1Move [C] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); sub-action $F; after Giant_HitOnGround1SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround1Move:
 	move.l	0x5C(a6),d0	| 02209E
 	add.l	d0,0x50(a6)	| 0220A2
@@ -18900,7 +18900,7 @@ Giant_HitOnGround1Move:
 	move.w	#0xF,0x74(a6)	| 0220CE
 	andi.b	#0x7F,0x79(a6)	| 0220D4
 	move.l	#Giant_HitOnGround1Anim,(a6)	| 0220DA
-| Giant_HitOnGround1Anim [I] until its animation ends; moves; sub-action $F; after Giant_HitOnGround1Move (code read 2026-12-22)
+| Giant_HitOnGround1Anim [C] until its animation ends; moves; sub-action $F; after Giant_HitOnGround1Move (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround1Anim:
 	tst.b	0x79(a6)	| 0220E0
 	bpl.w	Giant_FrameNoCollide	| 0220E4
@@ -18914,20 +18914,20 @@ loc_0220FE:
 	move.w	#0xF,0x74(a6)	| 022108
 	andi.b	#0x7F,0x79(a6)	| 02210E
 	move.l	#Giant_HitOnGround1Anim2,(a6)	| 022114
-| Giant_HitOnGround1Anim2 [I] ends the object; until its animation ends; after Giant_HitOnGround1Anim (code read 2026-12-22)
+| Giant_HitOnGround1Anim2 [C] ends the object; until its animation ends; after Giant_HitOnGround1Anim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround1Anim2:
 	tst.b	0x79(a6)	| 02211A
 	bpl.w	Giant_FrameNoCollide	| 02211E
 	jsr	(Obj_ReleaseScrollLock).w	| 022122
 	jmp	(Task_Kill).l	| 022126
-| Giant_HitOnGround2 [I] hit routine entry for a hit while the attacker +$8E is $FF while on the ground (+$24 height zero); one hit less (+$86) (code read)
+| Giant_HitOnGround2 [C] hit routine entry for a hit while the attacker +$8E is $FF while on the ground (+$24 height zero); one hit less (+$86) (code read) [ran in MAME, step 6]
 Giant_HitOnGround2:
 	move.w	#0x28,d0	| 02212C
 	jsr	(Sound_PlayPanned).w	| 022130
 	move.w	#0x11,0x74(a6)	| 022134
 	move.l	#Giant_HitOnGround2Aim,0xA4(a6)	| 02213A
 	bra.w	Giant_HitInAir0Setup	| 022142
-| Giant_HitOnGround2Aim [I] sets its speed; aims at a player; reads or changes the hits left (+$86); after Giant_HitOnGround2 (code read 2026-12-22)
+| Giant_HitOnGround2Aim [C] sets its speed; aims at a player; reads or changes the hits left (+$86); after Giant_HitOnGround2 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround2Aim:
 	tst.w	0x86(a6)	| 022146
 	beq.w	Giant_HitOnGround2Chain	| 02214A
@@ -18943,7 +18943,7 @@ Giant_HitOnGround2Aim:
 loc_02217C:
 	move.w	0x20(a6),0xB0(a6)	| 02217C
 	move.l	#Giant_HitOnGround2Move,(a6)	| 022182
-| Giant_HitOnGround2Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Giant_HitOnGround2Aim (code read 2026-12-22)
+| Giant_HitOnGround2Move [C] sets its speed; tests where it is on the screen; moves with its speed; after Giant_HitOnGround2Aim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround2Move:
 	jsr	(Obj_UpdateScreenPos).w	| 022188
 	move.w	0x14(a6),d0	| 02218C
@@ -18957,7 +18957,7 @@ Giant_HitOnGround2Move:
 loc_0221AC:
 	move.l	0x5C(a6),d0	| 0221AC
 	add.l	d0,0x50(a6)	| 0221B0
-| Giant_HitOnGround2Blink [I] sets its speed; blinks; after Giant_HitOnGround2Move (code read 2026-12-22)
+| Giant_HitOnGround2Blink [C] sets its speed; blinks; after Giant_HitOnGround2Move (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround2Blink:
 	jsr	(Obj_SwapPalettes_023200,pc)	| 0221B4
 	nop	| 0221B8
@@ -18966,14 +18966,14 @@ Giant_HitOnGround2Blink:
 	bne.w	Giant_FrameNoCollide	| 0221C2
 	move.w	0xB0(a6),0x20(a6)	| 0221C6
 	move.l	#Giant_HitOnGround2HitHold,(a6)	| 0221CC
-| Giant_HitOnGround2HitHold [I] waits until the attacker is done with its hit; after Giant_HitOnGround2Blink (code read 2026-12-22)
+| Giant_HitOnGround2HitHold [C] waits until the attacker is done with its hit; after Giant_HitOnGround2Blink (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround2HitHold:
 	movea.l	0xA8(a6),a0	| 0221D2
 	movea.l	0x94(a0),a0	| 0221D6
 	cmpi.b	#0x7,0xF0(a0)	| 0221DA
 	beq.w	Giant_FrameNoCollide	| 0221E0
 	bra.w	Giant_HitInAir0Resume	| 0221E4
-| Giant_HitOnGround2Chain [I] sets its speed; starts another routine and gives it the one to run next; sound $29; branched to from Giant_HitOnGround2Aim (code read 2026-12-22)
+| Giant_HitOnGround2Chain [C] sets its speed; starts another routine and gives it the one to run next; sound $29; branched to from Giant_HitOnGround2Aim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround2Chain:
 	move.w	#0x29,d0	| 0221E8
 	jsr	(Sound_PlayPanned).w	| 0221EC
@@ -18986,7 +18986,7 @@ Giant_HitOnGround2Chain:
 loc_022216:
 	move.w	0x20(a6),0xB0(a6)	| 022216
 	move.l	#Giant_HitOnGround2Move2,(a6)	| 02221C
-| Giant_HitOnGround2Move2 [I] sets its speed; moves with its speed; blinks; after Giant_HitOnGround2Chain (code read 2026-12-22)
+| Giant_HitOnGround2Move2 [C] sets its speed; moves with its speed; blinks; after Giant_HitOnGround2Chain (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround2Move2:
 	move.l	0x5C(a6),d0	| 022222
 	add.l	d0,0x50(a6)	| 022226
@@ -18998,7 +18998,7 @@ Giant_HitOnGround2Move2:
 Giant_HitOnGround2SetSpeed:
 	addi.l	#0x2000,0x5C(a6)	| 022236
 	bra.w	loc_02224E	| 02223E
-| Giant_HitOnGround2End [I] sets its speed; tests where it is on the screen; ends the object; after Giant_HitOnGround2Chain (code read 2026-12-22)
+| Giant_HitOnGround2End [C] sets its speed; tests where it is on the screen; ends the object; after Giant_HitOnGround2Chain (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitOnGround2End:
 	subi.l	#0x2000,0x5C(a6)	| 022242
 	bra.w	loc_02224E	| 02224A
@@ -19009,19 +19009,19 @@ loc_02224E:
 	bne.w	Giant_FrameNoCollide	| 02225C
 	jsr	(Obj_ReleaseScrollLock).w	| 022260
 	jmp	(Task_Kill).l	| 022264
-| Giant_OnHitTable [I] pointer table read by Giant_OnHit (code read 2026-12-22)
+| Giant_OnHitTable [C] pointer table read by Giant_OnHit (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $021C44)
 Giant_OnHitTable:
 	dc.l	Giant_HitInAir0
 	dc.l	Giant_HitInAir1
 	dc.l	Giant_HitInAir2
-| Giant_OnHitTable2 [I] pointer table read by Giant_OnHitDispatch (code read 2026-12-22)
+| Giant_OnHitTable2 [C] pointer table read by Giant_OnHitDispatch (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $021F7A)
 Giant_OnHitTable2:
 	dc.l	Giant_HitOnGround0
 	dc.l	Giant_HitOnGround1
 	dc.l	Giant_HitOnGround2
-| Giant_HitInAir0Resume [I] goes on with the saved routine; goes on with Giant_FrameEnd; sets or uses its hit routine; branched to from Giant_HitInAir0Fall (code read 2026-12-22)
+| Giant_HitInAir0Resume [C] goes on with the saved routine; goes on with Giant_FrameEnd; sets or uses its hit routine; branched to from Giant_HitInAir0Fall (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HitInAir0Resume:
 	clr.b	0xE8(a6)	| 022282
 	move.l	#Giant_OnHit,0xEA(a6)	| 022286
@@ -19054,7 +19054,7 @@ loc_0222EC:
 	move.w	#0x1842,d0	| 0222EC
 	jsr	(Sound_Queue).w	| 0222F0
 	move.l	#Giant_CartStartMove,(a6)	| 0222F4
-| Giant_CartStartMove [I] sets its speed; tests where it is on the screen; sound $1442; moves with its speed; sub-action $7; after Giant_CartStart (code read 2026-12-22)
+| Giant_CartStartMove [C] sets its speed; tests where it is on the screen; sound $1442; moves with its speed; sub-action $7; after Giant_CartStart (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CartStartMove:
 	move.l	0x5C(a6),d0	| 0222FA
 	add.l	d0,0x50(a6)	| 0222FE
@@ -19070,7 +19070,7 @@ Giant_CartStartMove:
 	move.w	#0x7,0x74(a6)	| 022326
 	andi.b	#0x77,0x79(a6)	| 02232C
 	move.l	#Giant_CartStartSpawn,(a6)	| 022332
-| Giant_CartStartSpawn [I] spawns an object; sound $2A; acts on a given animation frame; sub-action $8; after Giant_CartStartMove (code read 2026-12-22)
+| Giant_CartStartSpawn [C] spawns an object; sound $2A; acts on a given animation frame; sub-action $8; after Giant_CartStartMove (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CartStartSpawn:
 	btst.b	#0x3,0x79(a6)	| 022338
 	beq.w	Giant_FrameNoCollide	| 02233E
@@ -19096,7 +19096,7 @@ Giant_CartStartSpawn:
 	andi.b	#0x7F,0x79(a6)	| 02239E
 	move.w	#0x8,0x74(a6)	| 0223A4
 	move.l	#Giant_CartStartAnim,(a6)	| 0223AA
-| Giant_CartStartAnim [I] sets its speed; until its animation ends; moves; sub-action $3; after Giant_CartStartSpawn (code read 2026-12-22)
+| Giant_CartStartAnim [C] sets its speed; until its animation ends; moves; sub-action $3; after Giant_CartStartSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CartStartAnim:
 	tst.b	0x79(a6)	| 0223B0
 	bpl.w	Giant_FrameNoCollide	| 0223B4
@@ -19105,7 +19105,7 @@ Giant_CartStartAnim:
 	move.w	#0x3,0x74(a6)	| 0223C6
 	andi.b	#0x7F,0x79(a6)	| 0223CC
 	move.l	#Giant_CartStartAnim2,(a6)	| 0223D2
-| Giant_CartStartAnim2 [I] until its animation ends; moves; sub-action $4; after Giant_CartStartAnim (code read 2026-12-22)
+| Giant_CartStartAnim2 [C] until its animation ends; moves; sub-action $4; after Giant_CartStartAnim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CartStartAnim2:
 	movea.l	0x98(a6),a0	| 0223D8
 	move.w	0x54(a0),d0	| 0223DC
@@ -19117,7 +19117,7 @@ Giant_CartStartAnim2:
 	move.w	#0x4,0x74(a6)	| 0223F4
 	ori.b	#0x20,0xB7(a6)	| 0223FA
 	move.l	#Giant_CartStartFall,(a6)	| 022400
-| Giant_CartStartFall [I] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_CartStartAnim2 (code read 2026-12-22)
+| Giant_CartStartFall [C] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_CartStartAnim2 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CartStartFall:
 	move.l	0x5C(a6),d0	| 022406
 	add.l	d0,0x50(a6)	| 02240A
@@ -19130,14 +19130,14 @@ Giant_CartStartFall:
 	move.w	#0x5,0x74(a6)	| 02242A
 	andi.b	#0x7F,0x79(a6)	| 022430
 	move.l	#Giant_CartStartAnim3,(a6)	| 022436
-| Giant_CartStartAnim3 [I] goes on with the saved routine; goes on with Giant_FrameNoCollide; until its animation ends; after Giant_CartStartFall (code read 2026-12-22)
+| Giant_CartStartAnim3 [C] goes on with the saved routine; goes on with Giant_FrameNoCollide; until its animation ends; after Giant_CartStartFall (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CartStartAnim3:
 	tst.b	0x79(a6)	| 02243C
 	bpl.w	Giant_FrameNoCollide	| 022440
 	move.b	#0x0,0xF9(a6)	| 022444
 	move.l	0xC(a6),(a6)	| 02244A
 	bra.w	Giant_FrameNoCollide	| 02244E
-| Giant_CartStartSetSpeed [I] sets its speed; after Giant_CartStartSpawn (code read 2026-12-22)
+| Giant_CartStartSetSpeed [C] sets its speed; after Giant_CartStartSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CartStartSetSpeed:
 	move.b	#0x2,0x1E(a6)	| 022452
 	andi.b	#0x7F,0x79(a6)	| 022458
@@ -19151,14 +19151,14 @@ Giant_CartStartSetSpeed:
 	neg.l	0x5C(a6)	| 022486
 loc_02248A:
 	move.l	#Giant_CartStartAnim4,(a6)	| 02248A
-| Giant_CartStartAnim4 [I] until its animation ends; sub-action $9; after Giant_CartStartSetSpeed (code read 2026-12-22)
+| Giant_CartStartAnim4 [C] until its animation ends; sub-action $9; after Giant_CartStartSetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CartStartAnim4:
 	tst.b	0x79(a6)	| 022490
 	bpl.w	Giant_FrameNoCollide	| 022494
 	move.w	#0x9,0x74(a6)	| 022498
 	jsr	(Anim_SetAction).w	| 02249E
 	move.l	#Giant_CartStartSound,(a6)	| 0224A2
-| Giant_CartStartSound [I] sound $1842; after Giant_CartStartAnim4 (code read 2026-12-22)
+| Giant_CartStartSound [C] sound $1842; after Giant_CartStartAnim4 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CartStartSound:
 	movea.l	0x94(a6),a0	| 0224A8
 	btst.b	#0x5,0xB7(a0)	| 0224AC
@@ -19166,7 +19166,7 @@ Giant_CartStartSound:
 	move.w	#0x1842,d0	| 0224B6
 	jsr	(Sound_Queue).w	| 0224BA
 	move.l	#Giant_CartStartEnd,(a6)	| 0224BE
-| Giant_CartStartEnd [I] sets its speed; tests where it is on the screen; sound $1442; ends the object; moves with its speed; after Giant_CartStartSound (code read 2026-12-22)
+| Giant_CartStartEnd [C] sets its speed; tests where it is on the screen; sound $1442; ends the object; moves with its speed; after Giant_CartStartSound (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CartStartEnd:
 	move.l	0x5C(a6),d0	| 0224C4
 	add.l	d0,0x50(a6)	| 0224C8
@@ -19185,7 +19185,7 @@ Giant_Wait:
 	move.w	#0x0,0x74(a6)	| 0224F6
 	move.w	#0x3C,0xB0(a6)	| 0224FC
 	move.l	#Giant_WaitAim,(a6)	| 022502
-| Giant_WaitAim [I] aims at a player; sub-action $6; after Giant_Wait (code read 2026-12-22)
+| Giant_WaitAim [C] aims at a player; sub-action $6; after Giant_Wait (code read 2026-12-22) [ran in MAME, step 6]
 Giant_WaitAim:
 	move.b	0x22(a6),d0	| 022508
 	andi.b	#0x1,d0	| 02250C
@@ -19226,7 +19226,7 @@ Giant_Charge:
 	move.l	a4,0x90(a6)	| 02259A
 	jsr	(Obj_FaceTarget).w	| 02259E
 	move.l	#Giant_ChargeAnim,(a6)	| 0225A2
-| Giant_ChargeAnim [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_Charge (code read 2026-12-22)
+| Giant_ChargeAnim [C] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_Charge (code read 2026-12-22) [ran in MAME, step 6]
 Giant_ChargeAnim:
 	tst.b	0x79(a6)	| 0225A8
 	bpl.w	Giant_FrameEnd	| 0225AC
@@ -19246,7 +19246,7 @@ Giant_ArmSwing:
 	move.l	a4,0x90(a6)	| 0225E6
 	jsr	(Obj_FaceTarget).w	| 0225EA
 	move.l	#Giant_ArmSwingAnim,(a6)	| 0225EE
-| Giant_ArmSwingAnim [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_ArmSwing (code read 2026-12-22)
+| Giant_ArmSwingAnim [C] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_ArmSwing (code read 2026-12-22) [ran in MAME, step 6]
 Giant_ArmSwingAnim:
 	tst.b	0x79(a6)	| 0225F4
 	bpl.w	Giant_FrameEnd	| 0225F8
@@ -19289,7 +19289,7 @@ Giant_LeapAtP1B:
 	move.w	#0x3,0x74(a6)	| 022682
 	andi.b	#0x7F,0x79(a6)	| 022688
 	move.l	#Giant_LeapAtP1BAnim,(a6)	| 02268E
-| Giant_LeapAtP1BAnim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $4; after Giant_LeapAtP1B (code read 2026-12-22)
+| Giant_LeapAtP1BAnim [C] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $4; after Giant_LeapAtP1B (code read 2026-12-22) [ran in MAME, step 6]
 Giant_LeapAtP1BAnim:
 	tst.b	0x79(a6)	| 022694
 	bpl.w	Giant_FrameEnd	| 022698
@@ -19304,7 +19304,7 @@ Giant_LeapAtP1BAnim:
 	move.l	d0,0x5C(a6)	| 0226C8
 	move.l	d1,0x60(a6)	| 0226CC
 	move.l	#Giant_LeapAtP1BFall,(a6)	| 0226D0
-| Giant_LeapAtP1BFall [I] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_LeapAtP1BAnim (code read 2026-12-22)
+| Giant_LeapAtP1BFall [C] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_LeapAtP1BAnim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_LeapAtP1BFall:
 	move.l	0x5C(a6),d0	| 0226D6
 	move.l	0x60(a6),d1	| 0226DA
@@ -19320,7 +19320,7 @@ Giant_LeapAtP1BFall:
 	move.w	#0x5,0x74(a6)	| 022706
 	andi.b	#0x7F,0x79(a6)	| 02270C
 	move.l	#Giant_LeapAtP1BAnim2,(a6)	| 022712
-| Giant_LeapAtP1BAnim2 [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_LeapAtP1BFall (code read 2026-12-22)
+| Giant_LeapAtP1BAnim2 [C] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_LeapAtP1BFall (code read 2026-12-22) [ran in MAME, step 6]
 Giant_LeapAtP1BAnim2:
 	tst.b	0x79(a6)	| 022718
 	bpl.w	Giant_FrameEnd	| 02271C
@@ -19355,14 +19355,14 @@ loc_02277C:
 	neg.l	0x60(a6)	| 022790
 loc_022794:
 	move.l	#Giant_JumpAtP1Anim,(a6)	| 022794
-| Giant_JumpAtP1Anim [I] sets its speed; until its animation ends; sub-action $4; after Giant_JumpAtP1 (code read 2026-12-22)
+| Giant_JumpAtP1Anim [C] sets its speed; until its animation ends; sub-action $4; after Giant_JumpAtP1 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_JumpAtP1Anim:
 	tst.b	0x79(a6)	| 02279A
 	bpl.w	Giant_FrameEnd	| 02279E
 	move.w	#0x4,0x74(a6)	| 0227A2
 	move.l	#0x80000,0x64(a6)	| 0227A8
 	move.l	#Giant_JumpAtP1Fall,(a6)	| 0227B0
-| Giant_JumpAtP1Fall [I] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_JumpAtP1Anim (code read 2026-12-22)
+| Giant_JumpAtP1Fall [C] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_JumpAtP1Anim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_JumpAtP1Fall:
 	move.l	0x5C(a6),d0	| 0227B6
 	move.l	0x60(a6),d1	| 0227BA
@@ -19378,7 +19378,7 @@ Giant_JumpAtP1Fall:
 	andi.b	#0x7F,0x79(a6)	| 0227E6
 	move.w	#0x5,0x74(a6)	| 0227EC
 	move.l	#Giant_JumpAtP1Anim2,(a6)	| 0227F2
-| Giant_JumpAtP1Anim2 [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_JumpAtP1Fall (code read 2026-12-22)
+| Giant_JumpAtP1Anim2 [C] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_JumpAtP1Fall (code read 2026-12-22) [ran in MAME, step 6]
 Giant_JumpAtP1Anim2:
 	tst.b	0x79(a6)	| 0227F8
 	bpl.w	Giant_FrameEnd	| 0227FC
@@ -19404,7 +19404,7 @@ loc_022818:
 	neg.l	0x5C(a6)	| 02284C
 loc_022850:
 	move.l	#Giant_CrouchStartAnim,(a6)	| 022850
-| Giant_CrouchStartAnim [I] sets its speed; until its animation ends; sub-action $4; after Giant_CrouchStart (code read 2026-12-22)
+| Giant_CrouchStartAnim [C] sets its speed; until its animation ends; sub-action $4; after Giant_CrouchStart (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CrouchStartAnim:
 	tst.b	0x79(a6)	| 022856
 	bpl.w	Giant_FrameEnd	| 02285A
@@ -19412,7 +19412,7 @@ Giant_CrouchStartAnim:
 	move.l	#0x8000,0x6A(a6)	| 022864
 	move.l	#0x80000,0x64(a6)	| 02286C
 	move.l	#Giant_CrouchStartFall,(a6)	| 022874
-| Giant_CrouchStartFall [I] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_CrouchStartAnim (code read 2026-12-22)
+| Giant_CrouchStartFall [C] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_CrouchStartAnim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CrouchStartFall:
 	move.l	0x5C(a6),d0	| 02287A
 	add.l	d0,0x50(a6)	| 02287E
@@ -19423,7 +19423,7 @@ Giant_CrouchStartFall:
 	andi.b	#0x7F,0x79(a6)	| 022892
 	move.w	#0x5,0x74(a6)	| 022898
 	move.l	#Giant_CrouchStartAnim2,(a6)	| 02289E
-| Giant_CrouchStartAnim2 [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_CrouchStartFall (code read 2026-12-22)
+| Giant_CrouchStartAnim2 [C] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_CrouchStartFall (code read 2026-12-22) [ran in MAME, step 6]
 Giant_CrouchStartAnim2:
 	tst.b	0x79(a6)	| 0228A4
 	bpl.w	Giant_FrameEnd	| 0228A8
@@ -19510,7 +19510,7 @@ Giant_Hop:
 loc_0229F2:
 	move.w	#0x10,0xB0(a6)	| 0229F2
 	move.l	#Giant_HopWait,(a6)	| 0229F8
-| Giant_HopWait [I] goes on with the saved routine; sets its speed; waits +$B0 frames; moves with its speed; after Giant_Hop (code read 2026-12-22)
+| Giant_HopWait [C] goes on with the saved routine; sets its speed; waits +$B0 frames; moves with its speed; after Giant_Hop (code read 2026-12-22) [ran in MAME, step 6]
 Giant_HopWait:
 	move.l	0x5C(a6),d0	| 0229FE
 	add.l	d0,0x50(a6)	| 022A02
@@ -19524,7 +19524,7 @@ Giant_LeapAtP1:
 	andi.b	#0x7F,0x79(a6)	| 022A1C
 	move.w	#0x3,0x74(a6)	| 022A22
 	move.l	#Giant_LeapAtP1Anim,(a6)	| 022A28
-| Giant_LeapAtP1Anim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $4; after Giant_LeapAtP1 (code read 2026-12-22)
+| Giant_LeapAtP1Anim [C] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $4; after Giant_LeapAtP1 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_LeapAtP1Anim:
 	tst.b	0x79(a6)	| 022A2E
 	bpl.w	Giant_FrameEnd	| 022A32
@@ -19540,7 +19540,7 @@ Giant_LeapAtP1Anim:
 	move.l	d0,0x5C(a6)	| 022A6A
 	move.l	d1,0x60(a6)	| 022A6E
 	move.l	#Giant_LeapAtP1Fall,(a6)	| 022A72
-| Giant_LeapAtP1Fall [I] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_LeapAtP1Anim (code read 2026-12-22)
+| Giant_LeapAtP1Fall [C] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_LeapAtP1Anim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_LeapAtP1Fall:
 	move.l	0x5C(a6),d0	| 022A78
 	move.l	0x60(a6),d1	| 022A7C
@@ -19554,7 +19554,7 @@ Giant_LeapAtP1Fall:
 	andi.b	#0x7F,0x79(a6)	| 022A9C
 	move.w	#0x5,0x74(a6)	| 022AA2
 	move.l	#Giant_LeapAtP1Anim2,(a6)	| 022AA8
-| Giant_LeapAtP1Anim2 [I] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_LeapAtP1Fall (code read 2026-12-22)
+| Giant_LeapAtP1Anim2 [C] goes on with the saved routine; goes on with Giant_FrameEnd; until its animation ends; after Giant_LeapAtP1Fall (code read 2026-12-22) [ran in MAME, step 6]
 Giant_LeapAtP1Anim2:
 	tst.b	0x79(a6)	| 022AAE
 	bpl.w	Giant_FrameEnd	| 022AB2
@@ -19566,7 +19566,7 @@ Giant_Pose11:
 	move.w	#0x11,0x74(a6)	| 022AC4
 	move.w	#0x3C,0xB0(a6)	| 022ACA
 	move.l	#Giant_Pose11Wait,(a6)	| 022AD0
-| Giant_Pose11Wait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; after Giant_Pose11 (code read 2026-12-22)
+| Giant_Pose11Wait [C] goes on with the saved routine; aims at a player; waits +$B0 frames; after Giant_Pose11 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Pose11Wait:
 	jsr	(Obj_AimAtP1).w	| 022AD6
 	move.l	a4,0x90(a6)	| 022ADA
@@ -19600,7 +19600,7 @@ loc_022B34:
 	move.w	#0x3,0x74(a6)	| 022B34
 	andi.b	#0x7F,0x79(a6)	| 022B3A
 	move.l	#Giant_WaitRandomAnim,(a6)	| 022B40
-| Giant_WaitRandomAnim [I] sets its speed; sets its speed toward the target; until its animation ends; sub-action $4; after Giant_WaitRandom (code read 2026-12-22)
+| Giant_WaitRandomAnim [C] sets its speed; sets its speed toward the target; until its animation ends; sub-action $4; after Giant_WaitRandom (code read 2026-12-22) [ran in MAME, step 6]
 Giant_WaitRandomAnim:
 	tst.b	0x79(a6)	| 022B46
 	bpl.w	Giant_FrameEnd	| 022B4A
@@ -19616,7 +19616,7 @@ Giant_WaitRandomAnim:
 	move.l	d1,0x60(a6)	| 022B80
 loc_022B84:
 	move.l	#Giant_WaitRandomFall,(a6)	| 022B84
-| Giant_WaitRandomFall [I] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_WaitRandomAnim (code read 2026-12-22)
+| Giant_WaitRandomFall [C] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_WaitRandomAnim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_WaitRandomFall:
 	move.l	0x5C(a6),d0	| 022B8A
 	move.l	0x60(a6),d1	| 022B8E
@@ -19630,7 +19630,7 @@ Giant_WaitRandomFall:
 	move.w	#0x5,0x74(a6)	| 022BAE
 	andi.b	#0x7F,0x79(a6)	| 022BB4
 	move.l	#Giant_WaitRandomWait,(a6)	| 022BBA
-| Giant_WaitRandomWait [I] goes on with the saved routine; waits +$B0 frames; until its animation ends; after Giant_WaitRandomFall (code read 2026-12-22)
+| Giant_WaitRandomWait [C] goes on with the saved routine; waits +$B0 frames; until its animation ends; after Giant_WaitRandomFall (code read 2026-12-22) [ran in MAME, step 6]
 Giant_WaitRandomWait:
 	tst.b	0x79(a6)	| 022BC0
 	bpl.w	Giant_FrameEnd	| 022BC4
@@ -19660,14 +19660,14 @@ loc_022BF4:
 	clr.l	0x24(a6)	| 022C0C
 	move.w	#0x3C,0xB0(a6)	| 022C10
 	move.l	#Giant_Start61Wait,(a6)	| 022C16
-| Giant_Start61Wait [I] sound $1AA5; waits +$B0 frames; after Giant_Start61 (code read 2026-12-22)
+| Giant_Start61Wait [C] sound $1AA5; waits +$B0 frames; after Giant_Start61 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Start61Wait:
 	subq.w	#0x1,0xB0(a6)	| 022C1C
 	bpl.w	Giant_Start61Move	| 022C20
 	move.w	#0x1AA5,d0	| 022C24
 	jsr	(Sound_Queue).w	| 022C28
 	move.l	#Giant_Start61Move,(a6)	| 022C2C
-| Giant_Start61Move [I] sets its speed; moves; changes its size; after Giant_Start61Wait (code read 2026-12-22)
+| Giant_Start61Move [C] sets its speed; moves; changes its size; after Giant_Start61Wait (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Start61Move:
 	addi.l	#0x8000,0x54(a6)	| 022C32
 	addq.b	#0x1,0x68(a6)	| 022C3A
@@ -19678,7 +19678,7 @@ Giant_Start61Move:
 	move.l	#0x20000,0x64(a6)	| 022C52
 	move.l	#0x1000,0x6A(a6)	| 022C5A
 	move.l	#Giant_Start61Fall,(a6)	| 022C62
-| Giant_Start61Fall [I] moves up and down with gravity; spawns an object; sound $45; sub-action $15; after Giant_Start61Move (code read 2026-12-22)
+| Giant_Start61Fall [C] moves up and down with gravity; spawns an object; sound $45; sub-action $15; after Giant_Start61Move (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Start61Fall:
 	jsr	(Obj_ApplyGravity).w	| 022C68
 	bne.w	Giant_FrameNoCollide	| 022C6C
@@ -19701,7 +19701,7 @@ Giant_Start61Fall:
 	move.l	a1,0x98(a6)	| 022CBC
 	move.w	#0x8,0xB0(a6)	| 022CC0
 	move.l	#Giant_Start61Wait2,(a6)	| 022CC6
-| Giant_Start61Wait2 [I] waits +$B0 frames; after Giant_Start61Fall (code read 2026-12-22)
+| Giant_Start61Wait2 [C] waits +$B0 frames; after Giant_Start61Fall (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Start61Wait2:
 	subq.w	#0x1,0xB0(a6)	| 022CCC
 	bpl.w	Giant_FrameNoCollide	| 022CD0
@@ -19709,14 +19709,14 @@ Giant_Start61Wait2:
 	ori.b	#0x20,0xB7(a0)	| 022CD8
 	move.w	#0x18,0xB0(a6)	| 022CDE
 	move.l	#Giant_Start61Wait3,(a6)	| 022CE4
-| Giant_Start61Wait3 [I] goes on with the saved routine; goes on with Giant_FrameEnd; waits +$B0 frames; after Giant_Start61Wait2 (code read 2026-12-22)
+| Giant_Start61Wait3 [C] goes on with the saved routine; goes on with Giant_FrameEnd; waits +$B0 frames; after Giant_Start61Wait2 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Start61Wait3:
 	subq.w	#0x1,0xB0(a6)	| 022CEA
 	bpl.w	Giant_FrameNoCollide	| 022CEE
 	move.b	#0x0,0xF9(a6)	| 022CF2
 	move.l	0xC(a6),(a6)	| 022CF8
 	bra.w	Giant_FrameEnd	| 022CFC
-| Giant_Start61WaitWave [I] waits for its wave; moves; after Giant_Start61Fall (code read 2026-12-22)
+| Giant_Start61WaitWave [C] waits for its wave; moves; after Giant_Start61Fall (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Start61WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 022D00
 	beq.w	loc_022D0A	| 022D04
@@ -19735,7 +19735,7 @@ loc_022D0A:
 	addq.w	#0x1,0x54(a6)	| 022D3E
 	addi.w	#0x50,0x24(a6)	| 022D42
 	move.l	#Giant_Start61Sound,(a6)	| 022D48
-| Giant_Start61Sound [I] sound $2C; sub-action $18; after Giant_Start61WaitWave (code read 2026-12-22)
+| Giant_Start61Sound [C] sound $2C; sub-action $18; after Giant_Start61WaitWave (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Start61Sound:
 	btst.b	#0x5,0xB7(a6)	| 022D4E
 	beq.w	Giant_FrameNoCollide	| 022D54
@@ -19744,7 +19744,7 @@ Giant_Start61Sound:
 	move.w	#0x18,0x74(a6)	| 022D60
 	andi.b	#0x7F,0x79(a6)	| 022D66
 	move.l	#Giant_Start61Anim,(a6)	| 022D6C
-| Giant_Start61Anim [I] sets its speed; until its animation ends; sub-action $19; after Giant_Start61Sound (code read 2026-12-22)
+| Giant_Start61Anim [C] sets its speed; until its animation ends; sub-action $19; after Giant_Start61Sound (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Start61Anim:
 	tst.b	0x79(a6)	| 022D72
 	bpl.w	Giant_FrameNoCollide	| 022D76
@@ -19754,7 +19754,7 @@ Giant_Start61Anim:
 	move.l	#0x4000,0x60(a6)	| 022D90
 	move.w	#0x19,0x74(a6)	| 022D98
 	move.l	#Giant_Start61Fall2,(a6)	| 022D9E
-| Giant_Start61Fall2 [I] moves up and down with gravity; moves; sub-action $1A; after Giant_Start61Anim (code read 2026-12-22)
+| Giant_Start61Fall2 [C] moves up and down with gravity; moves; sub-action $1A; after Giant_Start61Anim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Start61Fall2:
 	move.l	0x60(a6),d0	| 022DA4
 	add.l	d0,0x54(a6)	| 022DA8
@@ -19763,7 +19763,7 @@ Giant_Start61Fall2:
 	move.w	#0x1A,0x74(a6)	| 022DB4
 	andi.b	#0x7F,0x79(a6)	| 022DBA
 	move.l	#Giant_Start61Anim2,(a6)	| 022DC0
-| Giant_Start61Anim2 [I] goes on with Kunoichi_Setup86; until its animation ends; after Giant_Start61Fall2 (code read 2026-12-22)
+| Giant_Start61Anim2 [C] goes on with Kunoichi_Setup86; until its animation ends; after Giant_Start61Fall2 (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Start61Anim2:
 	tst.b	0x79(a6)	| 022DC6
 	bpl.w	Giant_FrameNoCollide	| 022DCA
@@ -19790,7 +19790,7 @@ Giant_PickByPlayer:
 	add.w	d0,d0	| 022E10
 	movea.l	(a0,d0.w),a0	| 022E12
 	jmp	(a0)	| 022E16
-| Giant_ReactTable [I] 6 routine pointers by distance band from sub_022FF0, each picking a move (+$F9) from small tables, some by the player's action (code read)
+| Giant_ReactTable [C] 6 routine pointers by distance band from sub_022FF0, each picking a move (+$F9) from small tables, some by the player's action (code read) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $022E12)
 Giant_ReactTable:
 	dc.l	Giant_React0
@@ -19799,7 +19799,7 @@ Giant_ReactTable:
 	dc.l	Giant_React3
 	dc.l	Giant_React4
 	dc.l	Giant_React5
-| Giant_OffScreenMove [I] off the play range: move $0C (code read)
+| Giant_OffScreenMove [C] off the play range: move $0C (code read) [ran in MAME, step 6]
 Giant_OffScreenMove:
 	move.b	#0xC,0xF9(a6)	| 022E30
 	bra.w	Giant_ChooseMove	| 022E36
@@ -19812,7 +19812,7 @@ Giant_React0:
 	nop	| 022E48
 	move.b	(a0,d0.w),0xF9(a6)	| 022E4A
 	bra.w	Giant_ChooseMove	| 022E50
-| Giant_React0Values [I] values read by Giant_React0 (code read 2026-12-22)
+| Giant_React0Values [C] values read by Giant_React0 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $022E44)
 Giant_React0Values:
 	dc.b	0x08,0x08,0x08,0x08
@@ -19841,15 +19841,15 @@ loc_022E8C:
 loc_022E9C:
 	move.b	(a1,d0.w),0xF9(a6)	| 022E9C
 	bra.w	Giant_ChooseMove	| 022EA2
-| Giant_React1Values [I] values read by Giant_React1 (code read 2026-12-22)
+| Giant_React1Values [C] values read by Giant_React1 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $022E58)
 Giant_React1Values:
 	dc.b	0xFF,0x03,0x03,0x03,0xFF,0xFE,0xFF,0xFE,0xFE,0xFF
-| Giant_React1Values2 [I] values read by Giant_React1 (code read 2026-12-22)
+| Giant_React1Values2 [C] values read by Giant_React1 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $022E9C)
 Giant_React1Values2:
 	dc.b	0x01,0x01,0x01,0x02
-| Giant_React1Values3 [I] values read by Giant_React1 (code read 2026-12-22)
+| Giant_React1Values3 [C] values read by Giant_React1 (code read 2026-12-22) [read in MAME, step 6]
 Giant_React1Values3:
 	dc.b	0x04,0x03
 | Giant_React2 [C] Giant_ReactTable entry 2: move by the player's action (ran in MAME: forced spawns 2026-12-22 or coverage runs)
@@ -19877,15 +19877,15 @@ loc_022EEA:
 loc_022EFA:
 	move.b	(a1,d0.w),0xF9(a6)	| 022EFA
 	bra.w	Giant_ChooseMove	| 022F00
-| Giant_React2Values [I] values read by Giant_React2 (code read 2026-12-22)
+| Giant_React2Values [C] values read by Giant_React2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $022EB6)
 Giant_React2Values:
 	dc.b	0xFF,0x06,0x03,0x06,0xFF,0xFE,0xFE,0xFF,0x03,0xFF
-| Giant_React2Values2 [I] values read by Giant_React2 (code read 2026-12-22)
+| Giant_React2Values2 [C] values read by Giant_React2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $022EFA)
 Giant_React2Values2:
 	dc.b	0x01,0x01,0x01,0x05
-| Giant_React2Values3 [I] values read by Giant_React2 (code read 2026-12-22)
+| Giant_React2Values3 [C] values read by Giant_React2 (code read 2026-12-22) [read in MAME, step 6]
 Giant_React2Values3:
 	dc.b	0x02,0x02,0x02,0x01
 | Giant_React3 [C] Giant_ReactTable entry 3: random move (ran in MAME: forced spawns 2026-12-22 or coverage runs)
@@ -19903,11 +19903,11 @@ Giant_React3:
 	andi.b	#0x3,d0	| 022F38
 	move.b	(a1,d0.w),0xF9(a6)	| 022F3C
 	bra.w	Giant_ChooseMove	| 022F42
-| Giant_React3Values [I] values read by Giant_React3 (code read 2026-12-22)
+| Giant_React3Values [C] values read by Giant_React3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $022F16)
 Giant_React3Values:
 	dc.b	0xFF,0x02,0x02,0x06,0xFF,0x09,0x06,0x02,0x02,0xFF
-| Giant_React3Values2 [I] values read by Giant_React3 (code read 2026-12-22)
+| Giant_React3Values2 [C] values read by Giant_React3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $022F2C)
 Giant_React3Values2:
 	dc.b	0x05,0x05,0x01,0x01
@@ -19926,11 +19926,11 @@ Giant_React4:
 	andi.b	#0x1,d0	| 022F76
 	move.b	(a1,d0.w),0xF9(a6)	| 022F7A
 	bra.w	Giant_ChooseMove	| 022F80
-| Giant_React4Values [I] values read by Giant_React4 (code read 2026-12-22)
+| Giant_React4Values [C] values read by Giant_React4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $022F54)
 Giant_React4Values:
 	dc.b	0x08,0xFF,0xFF,0x0A,0x0A,0x08,0x01,0x09,0x09,0xFF
-| Giant_React4Values2 [I] values read by Giant_React4 (code read 2026-12-22)
+| Giant_React4Values2 [C] values read by Giant_React4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $022F6A)
 Giant_React4Values2:
 	dc.b	0x09,0x08
@@ -19959,15 +19959,15 @@ loc_022FC4:
 loc_022FD4:
 	move.b	(a1,d0.w),0xF9(a6)	| 022FD4
 	bra.w	Giant_ChooseMove	| 022FDA
-| Giant_React5Values [I] values read by Giant_React5 (code read 2026-12-22)
+| Giant_React5Values [C] values read by Giant_React5 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $022F90)
 Giant_React5Values:
 	dc.b	0x08,0xFF,0xFE,0xFF,0xFE,0x08,0x08,0xFE,0xFF,0xFF
-| Giant_React5Values2 [I] values read by Giant_React5 (code read 2026-12-22)
+| Giant_React5Values2 [C] values read by Giant_React5 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $022FD4)
 Giant_React5Values2:
 	dc.b	0x09,0x09,0x08,0x08
-| Giant_React5Values3 [I] values read by Giant_React5 (code read 2026-12-22)
+| Giant_React5Values3 [C] values read by Giant_React5 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $022FD4)
 Giant_React5Values3:
 	dc.b	0x0C,0x0C,0x08,0x08
@@ -19997,7 +19997,7 @@ Giant_DistanceBand:
 loc_023038:
 	move.l	d1,d0	| 023038
 	rts	| 02303A
-| Giant_Spawn5902Aim [I] tests where it is on the screen; aims at a player; entry of Giant_Spawn59Table (code read 2026-12-22)
+| Giant_Spawn5902Aim [C] tests where it is on the screen; aims at a player; entry of Giant_Spawn59Table (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Spawn5902Aim:
 	jsr	(Obj_UpdateScreenPos).w	| 02303C
 	move.w	0x14(a6),d0	| 023040
@@ -20018,7 +20018,7 @@ Giant_Spawn5902Aim:
 	add.w	d0,d0	| 023076
 	movea.l	(a0,d0.w),a0	| 023078
 	jmp	(a0)	| 02307C
-| Giant_Spawn5902Table [I] pointer table read by Giant_Spawn5902Aim (code read 2026-12-22)
+| Giant_Spawn5902Table [C] pointer table read by Giant_Spawn5902Aim (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $023078)
 Giant_Spawn5902Table:
 	dc.l	Giant_Spawn590200Chain
@@ -20027,15 +20027,15 @@ Giant_Spawn5902Table:
 	dc.l	Giant_Spawn590203Random
 	dc.l	Giant_Spawn590204Random
 	dc.l	Giant_Spawn590205Chain
-| Giant_Spawn5902Chain [I] goes on with Giant_ChooseMove; branched to from Giant_Spawn5902Aim (code read 2026-12-22)
+| Giant_Spawn5902Chain [C] goes on with Giant_ChooseMove; branched to from Giant_Spawn5902Aim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Spawn5902Chain:
 	move.b	#0xC,0xF9(a6)	| 023096
 	bra.w	Giant_ChooseMove	| 02309C
-| Giant_Spawn590200Chain [I] goes on with Giant_ChooseMove; entry of Giant_Spawn5902Table (code read 2026-12-22)
+| Giant_Spawn590200Chain [C] goes on with Giant_ChooseMove; entry of Giant_Spawn5902Table (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Spawn590200Chain:
 	move.b	#0x7,0xF9(a6)	| 0230A0
 	bra.w	Giant_ChooseMove	| 0230A6
-| Giant_Spawn590201Random [I] random choice; entry of Giant_Spawn5902Table (code read 2026-12-22)
+| Giant_Spawn590201Random [C] random choice; entry of Giant_Spawn5902Table (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Spawn590201Random:
 	lea.l	(Giant_Spawn590201Values,pc),a0	| 0230AA
 	nop	| 0230AE
@@ -20060,17 +20060,17 @@ loc_0230DE:
 loc_0230EE:
 	move.b	(a1,d0.w),0xF9(a6)	| 0230EE
 	bra.w	Giant_ChooseMove	| 0230F4
-| Giant_Spawn590201Values [I] values read by Giant_Spawn590201Random (code read 2026-12-22)
+| Giant_Spawn590201Values [C] values read by Giant_Spawn590201Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0230AA)
 Giant_Spawn590201Values:
 	dc.b	0x02,0xFF,0x03,0xFF,0x01,0xFE,0x03,0xFF,0xFF,0xFF
-| Giant_Spawn590201Values2 [I] values read by Giant_Spawn590201Random (code read 2026-12-22)
+| Giant_Spawn590201Values2 [C] values read by Giant_Spawn590201Random (code read 2026-12-22) [read in MAME, step 6]
 Giant_Spawn590201Values2:
 	dc.b	0x06,0x03
 | Giant_Spawn590201Values3 [I] values read by Giant_Spawn590201Random (code read 2026-12-22)
 Giant_Spawn590201Values3:
 	dc.b	0x02,0x03
-| Giant_Spawn590202Random [I] random choice; entry of Giant_Spawn5902Table (code read 2026-12-22)
+| Giant_Spawn590202Random [C] random choice; entry of Giant_Spawn5902Table (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Spawn590202Random:
 	lea.l	(Giant_Spawn590202Values,pc),a0	| 023106
 	nop	| 02310A
@@ -20085,15 +20085,15 @@ Giant_Spawn590202Random:
 	andi.b	#0x3,d0	| 023128
 	move.b	(a1,d0.w),0xF9(a6)	| 02312C
 	bra.w	Giant_ChooseMove	| 023132
-| Giant_Spawn590202Values [I] values read by Giant_Spawn590202Random (code read 2026-12-22)
+| Giant_Spawn590202Values [C] values read by Giant_Spawn590202Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $023106)
 Giant_Spawn590202Values:
 	dc.b	0x02,0x06,0x03,0x03,0x01,0xFF,0x01,0xFF,0xFF,0xFF
-| Giant_Spawn590202Values2 [I] values read by Giant_Spawn590202Random (code read 2026-12-22)
+| Giant_Spawn590202Values2 [C] values read by Giant_Spawn590202Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02311C)
 Giant_Spawn590202Values2:
 	dc.b	0x04,0x04,0x04,0x02
-| Giant_Spawn590203Random [I] random choice; entry of Giant_Spawn5902Table (code read 2026-12-22)
+| Giant_Spawn590203Random [C] random choice; entry of Giant_Spawn5902Table (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Spawn590203Random:
 	lea.l	(Giant_Spawn590203Values,pc),a0	| 023144
 	nop	| 023148
@@ -20118,18 +20118,18 @@ loc_023178:
 loc_023188:
 	move.b	(a1,d0.w),0xF9(a6)	| 023188
 	bra.w	Giant_ChooseMove	| 02318E
-| Giant_Spawn590203Values [I] values read by Giant_Spawn590203Random (code read 2026-12-22)
+| Giant_Spawn590203Values [C] values read by Giant_Spawn590203Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $023144)
 Giant_Spawn590203Values:
 	dc.b	0xFF,0x05,0x05,0x0B,0xFF,0xFE,0x01,0xFF,0xFE,0xFF
-| Giant_Spawn590203Values2 [I] values read by Giant_Spawn590203Random (code read 2026-12-22)
+| Giant_Spawn590203Values2 [C] values read by Giant_Spawn590203Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $023188)
 Giant_Spawn590203Values2:
 	dc.b	0x05,0x05,0x05,0x01
 | Giant_Spawn590203Values3 [I] values read by Giant_Spawn590203Random (code read 2026-12-22)
 Giant_Spawn590203Values3:
 	dc.b	0x01,0x01,0x01,0x07
-| Giant_Spawn590204Random [I] random choice; entry of Giant_Spawn5902Table (code read 2026-12-22)
+| Giant_Spawn590204Random [C] random choice; entry of Giant_Spawn5902Table (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Spawn590204Random:
 	lea.l	(Giant_Spawn590204Values,pc),a0	| 0231A4
 	nop	| 0231A8
@@ -20144,15 +20144,15 @@ Giant_Spawn590204Random:
 	andi.b	#0x1,d0	| 0231C6
 	move.b	(a1,d0.w),0xF9(a6)	| 0231CA
 	bra.w	Giant_ChooseMove	| 0231D0
-| Giant_Spawn590204Values [I] values read by Giant_Spawn590204Random (code read 2026-12-22)
+| Giant_Spawn590204Values [C] values read by Giant_Spawn590204Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0231A4)
 Giant_Spawn590204Values:
 	dc.b	0x08,0xFF,0x0A,0xFF,0x0A,0x07,0x02,0x0A,0x0A,0xFF
-| Giant_Spawn590204Values2 [I] values read by Giant_Spawn590204Random (code read 2026-12-22)
+| Giant_Spawn590204Values2 [C] values read by Giant_Spawn590204Random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0231BA)
 Giant_Spawn590204Values2:
 	dc.b	0x06,0x09
-| Giant_Spawn590205Chain [I] goes on with Giant_ChooseMove; entry of Giant_Spawn5902Table (code read 2026-12-22)
+| Giant_Spawn590205Chain [C] goes on with Giant_ChooseMove; entry of Giant_Spawn5902Table (code read 2026-12-22) [ran in MAME, step 6]
 Giant_Spawn590205Chain:
 	lea.l	(Giant_Spawn590205Values,pc),a0	| 0231E0
 	nop	| 0231E4
@@ -20160,7 +20160,7 @@ Giant_Spawn590205Chain:
 	move.b	0xB6(a6),d0	| 0231E8
 	move.b	(a0,d0.w),0xF9(a6)	| 0231EC
 	bra.w	Giant_ChooseMove	| 0231F2
-| Giant_Spawn590205Values [I] values read by Giant_Spawn590205Chain (code read 2026-12-22)
+| Giant_Spawn590205Values [C] values read by Giant_Spawn590205Chain (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0231E0)
 Giant_Spawn590205Values:
 	dc.b	0x08,0x09,0x0C,0x09,0x0C,0x07,0x06,0x0C,0x0C,0xFF
@@ -20170,7 +20170,7 @@ Obj_SwapPalettes_023200:
 	ror.w	#0x8,d0	| 023204
 	move.w	d0,0x20(a6)	| 023206
 	rts	| 02320A
-| Giant_UnusedScreenColumnFlags [I] Dead code: same as Unused_ScreenColumnFlags; nothing reaches it (ROM searched)
+| Giant_UnusedScreenColumnFlags [I] Dead code: same as GreyLionDog_UnusedScreenFlags; nothing reaches it (ROM searched)
 Giant_UnusedScreenColumnFlags:
 	jsr	(Obj_ScreenColumn).w	| 02320C
 	cmpi.w	#0x2,d1	| 023210
@@ -20185,14 +20185,14 @@ Giant_UnusedScreenColumnFlagsColumnTest:
 	ori.b	#0x1,0xB7(a6)	| 023232
 loc_023238:
 	rts	| 023238
-| Giant_CartStartTable [I] pointer table read by Giant_CartStartSpawn (code read 2026-12-22)
+| Giant_CartStartTable [C] pointer table read by Giant_CartStartSpawn (code read 2026-12-22) [read in MAME, step 6]
 Giant_CartStartTable:
 	dc.l	Giant_CartStartValues
 	dc.l	Giant_CartStartValues2
-| Giant_CartStartValues [I] values read by Giant_CartStartTable (code read 2026-12-22)
+| Giant_CartStartValues [C] values read by Giant_CartStartTable (code read 2026-12-22) [read in MAME, step 6]
 Giant_CartStartValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x07,0x00,0x00,0x00,0x00,0xFF,0xFF
-| Giant_CartStartValues2 [I] values read by Giant_CartStartTable (code read 2026-12-22)
+| Giant_CartStartValues2 [C] values read by Giant_CartStartTable (code read 2026-12-22) [read in MAME, step 6]
 Giant_CartStartValues2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x17,0x00,0x00,0x00,0x00,0xFF,0xFF
 | Axeman_Spawn63 [C] EnemySpawnTable entry 63, code $0D axeman, green (forced spawn in area 1, MAME snapshots, 2026-12-21)
@@ -20240,7 +20240,7 @@ Axeman_Spawn65:
 	move.w	#0x0,0xF6(a6)	| 023346
 	move.b	#0x0,0xF9(a6)	| 02334C
 	move.b	#0x10,0xE4(a6)	| 023352
-| Axeman_Start65Palette [I] Axeman_Start65 with palettes $2E and $01 (code read 2026-12-22)
+| Axeman_Start65Palette [C] Axeman_Start65 with palettes $2E and $01 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Start65Palette:
 	move.w	#0x2E01,0x20(a6)	| 023358
 	move.l	#Axeman_Start65,(a6)	| 02335E
@@ -20254,7 +20254,7 @@ Axeman_Spawn67:
 	move.w	#0x10,0x74(a6)	| 023380
 	andi.b	#0x7F,0x79(a6)	| 023386
 	move.l	#Axeman_Spawn67WaitWave,(a6)	| 02338C
-| Axeman_Spawn67WaitWave [I] waits for its wave; after Axeman_Spawn67 (code read 2026-12-22)
+| Axeman_Spawn67WaitWave [C] waits for its wave; after Axeman_Spawn67 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Spawn67WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 023392
 	beq.w	loc_02339E	| 023396
@@ -20263,7 +20263,7 @@ loc_02339E:
 	move.b	#0x1,0xF8(a6)	| 02339E
 	jsr	(Obj_TakeScrollLock).w	| 0233A4
 	move.l	#Axeman_Spawn67Anim,(a6)	| 0233A8
-| Axeman_Spawn67Anim [I] ends the object; until its animation ends; after Axeman_Spawn67WaitWave (code read 2026-12-22)
+| Axeman_Spawn67Anim [C] ends the object; until its animation ends; after Axeman_Spawn67WaitWave (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Spawn67Anim:
 	tst.b	0x79(a6)	| 0233AE
 	bpl.w	Axeman_FrameNoCollide	| 0233B2
@@ -20286,7 +20286,7 @@ Axeman_ChooseMove:
 	move.w	#0x0,0xF6(a6)	| 0233DE
 	move.b	#0x8,0xF9(a6)	| 0233E4
 	jmp	(Axeman_NextState,pc)	| 0233EA
-| Axeman_MoveScripts [I] 16 Obj_NextState scripts, each a chain of the move blocks below ending in Axeman_PickByPlayer (code read)
+| Axeman_MoveScripts [C] 16 Obj_NextState scripts, each a chain of the move blocks below ending in Axeman_PickByPlayer (code read) [read in MAME, step 6]
 Axeman_MoveScripts:
 	dc.l	Axeman_MoveValues
 	dc.l	Axeman_MoveTable
@@ -20304,47 +20304,47 @@ Axeman_MoveScripts:
 	dc.l	Axeman_MoveTable13
 	dc.l	Axeman_MoveTable14
 	dc.l	Axeman_MoveTable15
-| Axeman_MoveValues [I] values read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveValues [C] values read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Axeman_Script63 [I] Obj_NextState script of entry 63 (code read)
+| Axeman_Script63 [C] Obj_NextState script of entry 63 (code read) [read in MAME, step 6]
 Axeman_Script63:
 	dc.l	Axeman_MoveValues
 	dc.l	Axeman_Start63
 	dc.l	Axeman_PickByPlayer
-| Axeman_Script64Values [I] values read by Axeman_Script64 (code read 2026-12-22)
+| Axeman_Script64Values [C] values read by Axeman_Script64 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_Script64Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Axeman_Script64 [I] Obj_NextState script of entry 64 (code read)
+| Axeman_Script64 [C] Obj_NextState script of entry 64 (code read) [read in MAME, step 6]
 Axeman_Script64:
 	dc.l	Axeman_Script64Values
 	dc.l	Axeman_Start64
 	dc.l	Axeman_PickByPlayer
-| Axeman_Script65Values [I] values read by Axeman_Script65 (code read 2026-12-22)
+| Axeman_Script65Values [C] values read by Axeman_Script65 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_Script65Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Axeman_Script65 [I] Obj_NextState script of entries 65 and 66 (code read)
+| Axeman_Script65 [C] Obj_NextState script of entries 65 and 66 (code read) [read in MAME, step 6]
 Axeman_Script65:
 	dc.l	Axeman_Script65Values
 	dc.l	Axeman_Start65
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues2 [I] values read by Axeman_MoveTable (code read 2026-12-22)
+| Axeman_MoveValues2 [C] values read by Axeman_MoveTable (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Axeman_MoveTable [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable:
 	dc.l	Axeman_MoveValues2
 	dc.l	Axeman_Wander
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues3 [I] values read by Axeman_MoveTable2 (code read 2026-12-22)
+| Axeman_MoveValues3 [C] values read by Axeman_MoveTable2 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Axeman_MoveTable2 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable2 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable2:
 	dc.l	Axeman_MoveValues3
 	dc.l	Axeman_ToDepth
@@ -20358,11 +20358,11 @@ Axeman_MoveTable3:
 	dc.l	Axeman_MoveValues4
 	dc.l	Axeman_Wait0A
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues5 [I] values read by Axeman_MoveTable4 (code read 2026-12-22)
+| Axeman_MoveValues5 [C] values read by Axeman_MoveTable4 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues5:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Axeman_MoveTable4 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable4 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable4:
 	dc.l	Axeman_MoveValues5
 	dc.l	Axeman_Leap
@@ -20378,109 +20378,109 @@ Axeman_MoveTable5:
 	dc.l	Axeman_Wait0C
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues7 [I] values read by Axeman_MoveTable6 (code read 2026-12-22)
+| Axeman_MoveValues7 [C] values read by Axeman_MoveTable6 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-| Axeman_MoveTable6 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable6 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable6:
 	dc.l	Axeman_MoveValues7
 	dc.l	Axeman_Attack03
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues8 [I] values read by Axeman_MoveTable7 (code read 2026-12-22)
+| Axeman_MoveValues8 [C] values read by Axeman_MoveTable7 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Axeman_MoveTable7 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable7 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable7:
 	dc.l	Axeman_MoveValues8
 	dc.l	Axeman_Wait0B
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues9 [I] values read by Axeman_MoveTable8 (code read 2026-12-22)
+| Axeman_MoveValues9 [C] values read by Axeman_MoveTable8 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues9:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-| Axeman_MoveTable8 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable8 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable8:
 	dc.l	Axeman_MoveValues9
 	dc.l	Axeman_Leap
 	dc.l	Axeman_Attack03
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues10 [I] values read by Axeman_MoveTable9 (code read 2026-12-22)
+| Axeman_MoveValues10 [C] values read by Axeman_MoveTable9 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues10:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Axeman_MoveTable9 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable9 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable9:
 	dc.l	Axeman_MoveValues10
 	dc.l	Axeman_BackStep
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues11 [I] values read by Axeman_MoveTable10 (code read 2026-12-22)
+| Axeman_MoveValues11 [C] values read by Axeman_MoveTable10 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues11:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
-| Axeman_MoveTable10 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable10 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable10:
 	dc.l	Axeman_MoveValues11
 	dc.l	Axeman_Leap
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_Attack03
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues12 [I] values read by Axeman_MoveTable11 (code read 2026-12-22)
+| Axeman_MoveValues12 [C] values read by Axeman_MoveTable11 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues12:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-| Axeman_MoveTable11 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable11 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable11:
 	dc.l	Axeman_MoveValues12
 	dc.l	Axeman_Wait0C
 	dc.l	Axeman_Leap
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues13 [I] values read by Axeman_MoveTable12 (code read 2026-12-22)
+| Axeman_MoveValues13 [C] values read by Axeman_MoveTable12 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues13:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-| Axeman_MoveTable12 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable12 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable12:
 	dc.l	Axeman_MoveValues13
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_ToCentre
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues14 [I] values read by Axeman_MoveTable13 (code read 2026-12-22)
+| Axeman_MoveValues14 [C] values read by Axeman_MoveTable13 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues14:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-| Axeman_MoveTable13 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable13 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable13:
 	dc.l	Axeman_MoveValues14
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_Attack03
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues15 [I] values read by Axeman_MoveTable14 (code read 2026-12-22)
+| Axeman_MoveValues15 [C] values read by Axeman_MoveTable14 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues15:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Axeman_MoveTable14 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable14 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable14:
 	dc.l	Axeman_MoveValues15
 	dc.l	Axeman_LeapBack
 	dc.l	Axeman_PickByPlayer
-| Axeman_MoveValues16 [I] values read by Axeman_MoveTable15 (code read 2026-12-22)
+| Axeman_MoveValues16 [C] values read by Axeman_MoveTable15 (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveValues16:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x04,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
-| Axeman_MoveTable15 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
+| Axeman_MoveTable15 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable15:
 	dc.l	Axeman_MoveValues16
 	dc.l	Axeman_Wait0B
@@ -20560,11 +20560,11 @@ loc_0238F8:
 	add.w	d0,d0	| 02390C
 	movea.l	(a0,d0.w),a0	| 02390E
 	jmp	(a0)	| 023912
-| Axeman_HitInAir0Setup [I] prepares the next state; branched to from Axeman_HitInAir0 (code read 2026-12-22)
+| Axeman_HitInAir0Setup [C] prepares the next state; branched to from Axeman_HitInAir0 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir0Setup:
 	move.w	0x20(a6),0xB0(a6)	| 023914
 	move.l	#Axeman_HitInAir0Blink,(a6)	| 02391A
-| Axeman_HitInAir0Blink [I] waits until the attacker is done with its hit; blinks; after Axeman_HitInAir0Setup (code read 2026-12-22)
+| Axeman_HitInAir0Blink [C] waits until the attacker is done with its hit; blinks; after Axeman_HitInAir0Setup (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir0Blink:
 	movea.l	0xA8(a6),a0	| 023920
 	tst.b	0x7B(a0)	| 023924
@@ -20585,7 +20585,7 @@ Axeman_HitInAir0:
 	move.w	#0x12,0x74(a6)	| 023952
 	move.l	#Axeman_HitInAir0SetSpeed,0xA4(a6)	| 023958
 	bra.b	Axeman_HitInAir0Setup	| 023960
-| Axeman_HitInAir0SetSpeed [I] sets its speed; after Axeman_HitInAir0 (code read 2026-12-22)
+| Axeman_HitInAir0SetSpeed [C] sets its speed; after Axeman_HitInAir0 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir0SetSpeed:
 	move.l	#0x0,0x64(a6)	| 023962
 	move.l	#0x8000,0x6A(a6)	| 02396A
@@ -20596,7 +20596,7 @@ Axeman_HitInAir0SetSpeed:
 loc_023988:
 	move.w	0x20(a6),0xB0(a6)	| 023988
 	move.l	#Axeman_HitInAir0Move,(a6)	| 02398E
-| Axeman_HitInAir0Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Axeman_HitInAir0SetSpeed (code read 2026-12-22)
+| Axeman_HitInAir0Move [C] sets its speed; tests where it is on the screen; moves with its speed; after Axeman_HitInAir0SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir0Move:
 	move.l	0x5C(a6),d0	| 023994
 	add.l	d0,0x50(a6)	| 023998
@@ -20604,7 +20604,7 @@ Axeman_HitInAir0Move:
 	tst.w	d0	| 0239A0
 	beq.w	Axeman_HitInAir0Fall	| 0239A2
 	move.l	#Axeman_HitInAir0Fall,(a6)	| 0239A6
-| Axeman_HitInAir0Fall [I] moves up and down with gravity; blinks; after Axeman_HitInAir0Move (code read 2026-12-22)
+| Axeman_HitInAir0Fall [C] moves up and down with gravity; blinks; after Axeman_HitInAir0Move (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir0Fall:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 0239AC
 	nop	| 0239B0
@@ -20632,7 +20632,7 @@ Axeman_DieInAir0:
 loc_023A16:
 	move.w	0x20(a6),0xB0(a6)	| 023A16
 	move.l	#Axeman_DieInAir0Fall,(a6)	| 023A1C
-| Axeman_DieInAir0Fall [I] moves up and down with gravity; sets its speed; starts another routine and gives it the one to run next; moves with its speed; blinks; sub-action $14; after Axeman_DieInAir0 (code read 2026-12-22)
+| Axeman_DieInAir0Fall [C] moves up and down with gravity; sets its speed; starts another routine and gives it the one to run next; moves with its speed; blinks; sub-action $14; after Axeman_DieInAir0 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_DieInAir0Fall:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023A22
 	nop	| 023A26
@@ -20646,7 +20646,7 @@ Axeman_DieInAir0Fall:
 	move.l	#Axeman_DieInAir0End,0xA4(a6)	| 023A4A
 	move.l	#Axeman_DieInAir0Setup,(a6)	| 023A52
 	bra.w	Axeman_DieInAir0Setup	| 023A58
-| Axeman_DieInAir0End [I] ends the object; after Axeman_DieInAir0Fall (code read 2026-12-22)
+| Axeman_DieInAir0End [C] ends the object; after Axeman_DieInAir0Fall (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_DieInAir0End:
 	jsr	(Obj_ReleaseScrollLock).w	| 023A5C
 	jmp	(Task_Kill).l	| 023A60
@@ -20657,13 +20657,13 @@ Axeman_HitInAir1:
 	move.w	#0x13,0x74(a6)	| 023A6E
 	move.l	#Axeman_HitInAir1SetSpeed,0xA4(a6)	| 023A74
 	bra.w	Axeman_HitInAir0Setup	| 023A7C
-| Axeman_HitInAir1SetSpeed [I] sets its speed; after Axeman_HitInAir1 (code read 2026-12-22)
+| Axeman_HitInAir1SetSpeed [C] sets its speed; after Axeman_HitInAir1 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir1SetSpeed:
 	move.l	#0x0,0x64(a6)	| 023A80
 	move.l	#0x8000,0x6A(a6)	| 023A88
 	move.w	0x20(a6),0xB0(a6)	| 023A90
 	move.l	#Axeman_HitInAir1Fall,(a6)	| 023A96
-| Axeman_HitInAir1Fall [I] moves up and down with gravity; sound $29; blinks; reads or changes the hits left (+$86); after Axeman_HitInAir1SetSpeed (code read 2026-12-22)
+| Axeman_HitInAir1Fall [C] moves up and down with gravity; sound $29; blinks; reads or changes the hits left (+$86); after Axeman_HitInAir1SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir1Fall:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023A9C
 	nop	| 023AA0
@@ -20719,7 +20719,7 @@ Axeman_HitInAir2:
 	move.w	#0xB,0x74(a6)	| 023B62
 	move.l	#Axeman_HitInAir2Hit,0xA4(a6)	| 023B68
 	bra.w	Axeman_HitInAir0Setup	| 023B70
-| Axeman_HitInAir2Hit [I] sets its speed; reads or changes the hits left (+$86); after Axeman_HitInAir2 (code read 2026-12-22)
+| Axeman_HitInAir2Hit [C] sets its speed; reads or changes the hits left (+$86); after Axeman_HitInAir2 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir2Hit:
 	tst.w	0x86(a6)	| 023B74
 	beq.w	Axeman_HitInAir2Chain	| 023B78
@@ -20732,7 +20732,7 @@ Axeman_HitInAir2Hit:
 loc_023BA2:
 	move.w	0x20(a6),0xB0(a6)	| 023BA2
 	move.l	#Axeman_HitInAir2Move,(a6)	| 023BA8
-| Axeman_HitInAir2Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Axeman_HitInAir2Hit (code read 2026-12-22)
+| Axeman_HitInAir2Move [C] sets its speed; tests where it is on the screen; moves with its speed; after Axeman_HitInAir2Hit (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir2Move:
 	move.l	0x5C(a6),d0	| 023BAE
 	add.l	d0,0x50(a6)	| 023BB2
@@ -20740,7 +20740,7 @@ Axeman_HitInAir2Move:
 	cmpi.w	#0x2,d1	| 023BBA
 	bne.w	Axeman_HitInAir2Fall	| 023BBE
 	move.l	#Axeman_HitInAir2Fall,(a6)	| 023BC2
-| Axeman_HitInAir2Fall [I] moves up and down with gravity; blinks; after Axeman_HitInAir2Move (code read 2026-12-22)
+| Axeman_HitInAir2Fall [C] moves up and down with gravity; blinks; after Axeman_HitInAir2Move (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir2Fall:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023BC8
 	nop	| 023BCC
@@ -20784,7 +20784,7 @@ loc_023C46:
 	move.w	0xB0(a6),0x20(a6)	| 023C52
 	jsr	(Obj_ReleaseScrollLock).w	| 023C58
 	jmp	(Task_Kill).l	| 023C5C
-| Axeman_OnHitDispatch [I] jumps through a table by +$B0; branched to from Axeman_OnHit (code read 2026-12-22)
+| Axeman_OnHitDispatch [C] jumps through a table by +$B0; branched to from Axeman_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_OnHitDispatch:
 	lea.l	(Axeman_OnHitTable2,pc),a0	| 023C62
 	nop	| 023C66
@@ -20802,7 +20802,7 @@ Axeman_HitOnGround0:
 	move.w	#0xD,0x74(a6)	| 023C86
 	move.l	#Axeman_HitOnGround0SetSpeed,0xA4(a6)	| 023C8C
 	bra.w	Axeman_HitInAir0Setup	| 023C94
-| Axeman_HitOnGround0SetSpeed [I] sets its speed; after Axeman_HitOnGround0 (code read 2026-12-22)
+| Axeman_HitOnGround0SetSpeed [C] sets its speed; after Axeman_HitOnGround0 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitOnGround0SetSpeed:
 	move.l	#0x20000,0x5C(a6)	| 023C98
 	move.l	#0xFFFFC000,0x60(a6)	| 023CA0
@@ -20813,7 +20813,7 @@ Axeman_HitOnGround0SetSpeed:
 loc_023CBA:
 	move.w	0x20(a6),0xB0(a6)	| 023CBA
 	move.l	#Axeman_HitOnGround0Move,(a6)	| 023CC0
-| Axeman_HitOnGround0Move [I] sets its speed; moves with its speed; blinks; after Axeman_HitOnGround0SetSpeed (code read 2026-12-22)
+| Axeman_HitOnGround0Move [C] sets its speed; moves with its speed; blinks; after Axeman_HitOnGround0SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitOnGround0Move:
 	move.l	0x5C(a6),d0	| 023CC6
 	add.l	d0,0x50(a6)	| 023CCA
@@ -20844,7 +20844,7 @@ Axeman_DieOnGround0:
 loc_023D3C:
 	move.w	0x20(a6),0xB0(a6)	| 023D3C
 	move.l	#Axeman_DieOnGround0Fall,(a6)	| 023D42
-| Axeman_DieOnGround0Fall [I] moves up and down with gravity; sets its speed; moves with its speed; blinks; sub-action $14; after Axeman_DieOnGround0 (code read 2026-12-22)
+| Axeman_DieOnGround0Fall [C] moves up and down with gravity; sets its speed; moves with its speed; blinks; sub-action $14; after Axeman_DieOnGround0 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_DieOnGround0Fall:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023D48
 	nop	| 023D4C
@@ -20854,7 +20854,7 @@ Axeman_DieOnGround0Fall:
 	bne.w	Axeman_FrameNoCollide	| 023D5A
 	move.w	#0x14,0x74(a6)	| 023D5E
 	move.l	#Axeman_DieOnGround0Move,(a6)	| 023D64
-| Axeman_DieOnGround0Move [I] sets its speed; starts another routine and gives it the one to run next; moves with its speed; blinks; after Axeman_DieOnGround0Fall (code read 2026-12-22)
+| Axeman_DieOnGround0Move [C] sets its speed; starts another routine and gives it the one to run next; moves with its speed; blinks; after Axeman_DieOnGround0Fall (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_DieOnGround0Move:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023D6A
 	nop	| 023D6E
@@ -20868,7 +20868,7 @@ Axeman_DieOnGround0Move:
 	move.l	#Axeman_DieOnGround0End,0xA4(a6)	| 023D90
 	move.l	#Axeman_DieInAir0Setup,(a6)	| 023D98
 	bra.w	Axeman_DieInAir0Setup	| 023D9E
-| Axeman_DieOnGround0End [I] ends the object; after Axeman_DieOnGround0Move (code read 2026-12-22)
+| Axeman_DieOnGround0End [C] ends the object; after Axeman_DieOnGround0Move (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_DieOnGround0End:
 	jsr	(Obj_ReleaseScrollLock).w	| 023DA2
 	jmp	(Task_Kill).l	| 023DA6
@@ -20879,7 +20879,7 @@ Axeman_HitOnGround1:
 	move.w	#0xE,0x74(a6)	| 023DB4
 	move.l	#Axeman_HitOnGround1SetSpeed,0xA4(a6)	| 023DBA
 	bra.w	Axeman_HitInAir0Setup	| 023DC2
-| Axeman_HitOnGround1SetSpeed [I] sets its speed; after Axeman_HitOnGround1 (code read 2026-12-22)
+| Axeman_HitOnGround1SetSpeed [C] sets its speed; after Axeman_HitOnGround1 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitOnGround1SetSpeed:
 	move.l	#0x20000,0x5C(a6)	| 023DC6
 	move.l	#0xFFFFC000,0x60(a6)	| 023DCE
@@ -20890,7 +20890,7 @@ Axeman_HitOnGround1SetSpeed:
 loc_023DE8:
 	move.w	0x20(a6),0xB0(a6)	| 023DE8
 	move.l	#Axeman_HitOnGround1Move,(a6)	| 023DEE
-| Axeman_HitOnGround1Move [I] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Axeman_HitOnGround1SetSpeed (code read 2026-12-22)
+| Axeman_HitOnGround1Move [C] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Axeman_HitOnGround1SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitOnGround1Move:
 	move.l	0x5C(a6),d0	| 023DF4
 	add.l	d0,0x50(a6)	| 023DF8
@@ -20938,14 +20938,14 @@ Axeman_UnusedHitSlideMove:
 Axeman_UnusedHitSlideEnd:
 	jsr	(Obj_ReleaseScrollLock).w	| 023E9E
 	jmp	(Task_Kill).l	| 023EA2
-| Axeman_HitOnGround2 [I] hit routine entry for a hit while the attacker +$8E is $FF while on the ground (+$24 height zero); one hit less (+$86) (code read)
+| Axeman_HitOnGround2 [C] hit routine entry for a hit while the attacker +$8E is $FF while on the ground (+$24 height zero); one hit less (+$86) (code read) [ran in MAME, step 6]
 Axeman_HitOnGround2:
 	move.w	#0x28,d0	| 023EA8
 	jsr	(Sound_PlayPanned).w	| 023EAC
 	move.w	#0xB,0x74(a6)	| 023EB0
 	move.l	#Axeman_HitOnGround2Hit,0xA4(a6)	| 023EB6
 	bra.w	Axeman_HitInAir0Setup	| 023EBE
-| Axeman_HitOnGround2Hit [I] sets its speed; starts another routine and gives it the one to run next; reads or changes the hits left (+$86); after Axeman_HitOnGround2 (code read 2026-12-22)
+| Axeman_HitOnGround2Hit [C] sets its speed; starts another routine and gives it the one to run next; reads or changes the hits left (+$86); after Axeman_HitOnGround2 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitOnGround2Hit:
 	tst.w	0x86(a6)	| 023EC2
 	beq.w	Axeman_HitOnGround2Chain	| 023EC6
@@ -20958,7 +20958,7 @@ Axeman_HitOnGround2Hit:
 loc_023EF0:
 	move.w	0x20(a6),0xB0(a6)	| 023EF0
 	move.l	#Axeman_HitOnGround2Move,(a6)	| 023EF6
-| Axeman_HitOnGround2Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Axeman_HitOnGround2Hit (code read 2026-12-22)
+| Axeman_HitOnGround2Move [C] sets its speed; tests where it is on the screen; moves with its speed; after Axeman_HitOnGround2Hit (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitOnGround2Move:
 	move.l	0x5C(a6),d0	| 023EFC
 	add.l	d0,0x50(a6)	| 023F00
@@ -20966,19 +20966,19 @@ Axeman_HitOnGround2Move:
 	cmpi.w	#0x2,d1	| 023F08
 	bne.w	Axeman_HitOnGround2Blink	| 023F0C
 	move.l	#Axeman_HitOnGround2Blink,(a6)	| 023F10
-| Axeman_HitOnGround2Blink [I] blinks; after Axeman_HitOnGround2Move (code read 2026-12-22)
+| Axeman_HitOnGround2Blink [C] blinks; after Axeman_HitOnGround2Move (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitOnGround2Blink:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 023F16
 	nop	| 023F1A
 	movea.l	0xA4(a6),a0	| 023F1C
 	jmp	(a0)	| 023F20
-| Axeman_HitOnGround2SetSpeed [I] sets its speed; after Axeman_HitOnGround2Hit (code read 2026-12-22)
+| Axeman_HitOnGround2SetSpeed [C] sets its speed; after Axeman_HitOnGround2Hit (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitOnGround2SetSpeed:
 	subi.l	#0x4000,0x5C(a6)	| 023F22
 	bne.w	Axeman_FrameNoCollide	| 023F2A
 	move.w	0xB0(a6),0x20(a6)	| 023F2E
 	bra.w	Axeman_HitInAir2Resume	| 023F34
-| Axeman_HitOnGround2SetSpeed2 [I] sets its speed; after Axeman_HitOnGround2Hit (code read 2026-12-22)
+| Axeman_HitOnGround2SetSpeed2 [C] sets its speed; after Axeman_HitOnGround2Hit (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitOnGround2SetSpeed2:
 	addi.l	#0x4000,0x5C(a6)	| 023F38
 	bne.w	Axeman_FrameNoCollide	| 023F40
@@ -21020,7 +21020,7 @@ loc_023FB4:
 	bne.w	Axeman_FrameNoCollide	| 023FC2
 	jsr	(Obj_ReleaseScrollLock).w	| 023FC6
 	jmp	(Task_Kill).l	| 023FCA
-| Axeman_HitInAir0Sound [I] sound $2A; sub-action $C; after Axeman_HitInAir0Fall (code read 2026-12-22)
+| Axeman_HitInAir0Sound [C] sound $2A; sub-action $C; after Axeman_HitInAir0Fall (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir0Sound:
 	move.w	#0x2A,d0	| 023FD0
 	jsr	(Sound_PlayPanned).w	| 023FD4
@@ -21028,16 +21028,16 @@ Axeman_HitInAir0Sound:
 	move.w	#0xC,0x74(a6)	| 023FDE
 	move.w	#0x1E,0xB0(a6)	| 023FE4
 	move.l	#Axeman_HitInAir0Wait,(a6)	| 023FEA
-| Axeman_HitInAir0Wait [I] waits +$B0 frames; after Axeman_HitInAir0Sound (code read 2026-12-22)
+| Axeman_HitInAir0Wait [C] waits +$B0 frames; after Axeman_HitInAir0Sound (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir0Wait:
 	subq.w	#0x1,0xB0(a6)	| 023FF0
 	bpl.w	Axeman_FrameNoCollide	| 023FF4
 	bra.w	Axeman_HitInAir2Resume	| 023FF8
-| Axeman_DieInAir0Setup [I] prepares the next state; after Axeman_DieInAir0Fall (code read 2026-12-22)
+| Axeman_DieInAir0Setup [C] prepares the next state; after Axeman_DieInAir0Fall (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_DieInAir0Setup:
 	move.w	0x20(a6),0xB2(a6)	| 023FFC
 	move.l	#Axeman_DieInAir0BlinkWait,(a6)	| 024002
-| Axeman_DieInAir0BlinkWait [I] goes on with the saved routine; goes on with Axeman_FrameNoCollide; waits +$B0 frames; blinks; after Axeman_DieInAir0Setup (code read 2026-12-22)
+| Axeman_DieInAir0BlinkWait [C] goes on with the saved routine; goes on with Axeman_FrameNoCollide; waits +$B0 frames; blinks; after Axeman_DieInAir0Setup (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_DieInAir0BlinkWait:
 	jsr	(Obj_SwapPalettes_024C98,pc)	| 024008
 	nop	| 02400C
@@ -21110,12 +21110,12 @@ Axeman_Action18Spawn:
 	move.l	a6,0x94(a1)	| 024118
 	move.w	#0x10,0xB0(a6)	| 02411C
 	move.l	#Axeman_Action18SpawnWait,(a6)	| 024122
-| Axeman_Action18SpawnWait [I] waits +$B0 frames; after Axeman_Action18Spawn (code read 2026-12-22)
+| Axeman_Action18SpawnWait [C] waits +$B0 frames; after Axeman_Action18Spawn (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Action18SpawnWait:
 	subq.w	#0x1,0xB0(a6)	| 024128
 	bpl.w	loc_02384C	| 02412C
 	move.l	#Axeman_Action18SpawnAnim,(a6)	| 024130
-| Axeman_Action18SpawnAnim [I] until its animation ends; after Axeman_Action18SpawnWait (code read 2026-12-22)
+| Axeman_Action18SpawnAnim [C] until its animation ends; after Axeman_Action18SpawnWait (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Action18SpawnAnim:
 	tst.b	0x79(a6)	| 024136
 	bpl.w	Axeman_FrameNoCollide	| 02413A
@@ -21123,13 +21123,13 @@ Axeman_Action18SpawnAnim:
 	ori.b	#0x20,0xB7(a0)	| 024142
 	andi.b	#0xDF,0xB7(a6)	| 024148
 	move.l	#Axeman_Action18SpawnSetup,(a6)	| 02414E
-| Axeman_Action18SpawnSetup [I] prepares the next state; after Axeman_Action18SpawnAnim (code read 2026-12-22)
+| Axeman_Action18SpawnSetup [C] prepares the next state; after Axeman_Action18SpawnAnim (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Action18SpawnSetup:
 	btst.b	#0x5,0xB7(a6)	| 024154
 	beq.w	Axeman_FrameNoCollide	| 02415A
 	move.w	#0x1E,0xB0(a6)	| 02415E
 	move.l	#Axeman_Action18SpawnWait2,(a6)	| 024164
-| Axeman_Action18SpawnWait2 [I] starts another routine and gives it the one to run next; waits +$B0 frames; after Axeman_Action18SpawnSetup (code read 2026-12-22)
+| Axeman_Action18SpawnWait2 [C] starts another routine and gives it the one to run next; waits +$B0 frames; after Axeman_Action18SpawnSetup (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Action18SpawnWait2:
 	subq.w	#0x1,0xB0(a6)	| 02416A
 	bpl.w	Axeman_FrameNoCollide	| 02416E
@@ -21139,11 +21139,11 @@ Axeman_Action18SpawnWait2:
 	move.l	#Axeman_Action18SpawnEnd,0xA4(a6)	| 024182
 	move.l	#Axeman_DieInAir0Setup,(a6)	| 02418A
 	bra.w	Axeman_DieInAir0Setup	| 024190
-| Axeman_Action18SpawnEnd [I] ends the object; after Axeman_Action18SpawnWait2 (code read 2026-12-22)
+| Axeman_Action18SpawnEnd [C] ends the object; after Axeman_Action18SpawnWait2 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Action18SpawnEnd:
 	jsr	(Obj_ReleaseScrollLock).w	| 024194
 	jmp	(Task_Kill).l	| 024198
-| Axeman_Action18SpawnSetup2 [I] prepares the next state; after Axeman_Action18Spawn (code read 2026-12-22)
+| Axeman_Action18SpawnSetup2 [C] prepares the next state; after Axeman_Action18Spawn (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Action18SpawnSetup2:
 	move.b	#0x0,0x1E(a6)	| 02419E
 	clr.b	0xB7(a6)	| 0241A4
@@ -21159,13 +21159,13 @@ Axeman_Action18SpawnSetup2:
 loc_0241D8:
 	jsr	(Anim_SetAction).w	| 0241D8
 	move.l	#Axeman_Action18SpawnSetup3,(a6)	| 0241DC
-| Axeman_Action18SpawnSetup3 [I] prepares the next state; after Axeman_Action18SpawnSetup2 (code read 2026-12-22)
+| Axeman_Action18SpawnSetup3 [C] prepares the next state; after Axeman_Action18SpawnSetup2 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Action18SpawnSetup3:
 	btst.b	#0x5,0xB7(a6)	| 0241E2
 	beq.w	loc_02384C	| 0241E8
 	andi.b	#0x7F,0x79(a6)	| 0241EC
 	move.l	#Axeman_Action18SpawnAnim2,(a6)	| 0241F2
-| Axeman_Action18SpawnAnim2 [I] until its animation ends; after Axeman_Action18SpawnSetup3 (code read 2026-12-22)
+| Axeman_Action18SpawnAnim2 [C] until its animation ends; after Axeman_Action18SpawnSetup3 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Action18SpawnAnim2:
 	tst.b	0x79(a6)	| 0241F8
 	bpl.w	Axeman_FrameNoCollide	| 0241FC
@@ -21173,7 +21173,7 @@ Axeman_Action18SpawnAnim2:
 	ori.b	#0x20,0xB7(a0)	| 024204
 	andi.b	#0xDF,0xB7(a6)	| 02420A
 	move.l	#Axeman_Action18SpawnChain,(a6)	| 024210
-| Axeman_Action18SpawnChain [I] starts another routine and gives it the one to run next; after Axeman_Action18SpawnAnim2 (code read 2026-12-22)
+| Axeman_Action18SpawnChain [C] starts another routine and gives it the one to run next; after Axeman_Action18SpawnAnim2 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Action18SpawnChain:
 	btst.b	#0x5,0xB7(a6)	| 024216
 	beq.w	Axeman_FrameNoCollide	| 02421C
@@ -21181,22 +21181,22 @@ Axeman_Action18SpawnChain:
 	move.l	#Axeman_Action18SpawnEnd2,0xA4(a6)	| 024226
 	move.l	#Axeman_DieInAir0Setup,(a6)	| 02422E
 	bra.w	Axeman_DieInAir0Setup	| 024234
-| Axeman_Action18SpawnEnd2 [I] ends the object; after Axeman_Action18SpawnChain (code read 2026-12-22)
+| Axeman_Action18SpawnEnd2 [C] ends the object; after Axeman_Action18SpawnChain (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Action18SpawnEnd2:
 	jmp	(Task_Kill).l	| 024238
-| Axeman_OnHitTable [I] pointer table read by Axeman_OnHit (code read 2026-12-22)
+| Axeman_OnHitTable [C] pointer table read by Axeman_OnHit (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $02390E)
 Axeman_OnHitTable:
 	dc.l	Axeman_HitInAir0
 	dc.l	Axeman_HitInAir1
 	dc.l	Axeman_HitInAir2
-| Axeman_OnHitTable2 [I] pointer table read by Axeman_OnHitDispatch (code read 2026-12-22)
+| Axeman_OnHitTable2 [C] pointer table read by Axeman_OnHitDispatch (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $023C70)
 Axeman_OnHitTable2:
 	dc.l	Axeman_HitOnGround0
 	dc.l	Axeman_HitOnGround1
 	dc.l	Axeman_HitOnGround2
-| Axeman_HitInAir2Resume [I] goes on with the saved routine; goes on with Axeman_FrameEnd; sets or uses its hit routine; branched to from Axeman_HitInAir2Fall (code read 2026-12-22)
+| Axeman_HitInAir2Resume [C] goes on with the saved routine; goes on with Axeman_FrameEnd; sets or uses its hit routine; branched to from Axeman_HitInAir2Fall (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_HitInAir2Resume:
 	clr.b	0xE8(a6)	| 024256
 	move.l	#Axeman_OnHit,0xEA(a6)	| 02425A
@@ -21277,7 +21277,7 @@ Axeman_BackStep:
 loc_024368:
 	move.w	#0x10,0xB0(a6)	| 024368
 	move.l	#Axeman_BackStepWait,(a6)	| 02436E
-| Axeman_BackStepWait [I] goes on with the saved routine; sets its speed; waits +$B0 frames; moves with its speed; after Axeman_BackStep (code read 2026-12-22)
+| Axeman_BackStepWait [C] goes on with the saved routine; sets its speed; waits +$B0 frames; moves with its speed; after Axeman_BackStep (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_BackStepWait:
 	move.l	0x5C(a6),d0	| 024374
 	add.l	d0,0x50(a6)	| 024378
@@ -21304,7 +21304,7 @@ Axeman_Attack02:
 	move.l	a4,0x90(a6)	| 0243CC
 	jsr	(Obj_FaceTarget).w	| 0243D0
 	move.l	#Axeman_Attack02Anim,(a6)	| 0243D4
-| Axeman_Attack02Anim [I] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_Attack02 (code read 2026-12-22)
+| Axeman_Attack02Anim [C] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_Attack02 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Attack02Anim:
 	tst.b	0x79(a6)	| 0243DA
 	bpl.w	Axeman_FrameEnd	| 0243DE
@@ -21329,7 +21329,7 @@ Axeman_Attack03:
 	move.l	a4,0x90(a6)	| 024424
 	jsr	(Obj_FaceTarget).w	| 024428
 	move.l	#Axeman_Attack03Anim,(a6)	| 02442C
-| Axeman_Attack03Anim [I] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_Attack03 (code read 2026-12-22)
+| Axeman_Attack03Anim [C] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_Attack03 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Attack03Anim:
 	tst.b	0x79(a6)	| 024432
 	bpl.w	Axeman_FrameEnd	| 024436
@@ -21340,13 +21340,13 @@ loc_02443A:
 | Axeman_Leap [C] sub-action 4 then 5: leaps at the target at 2 px per frame (ran in MAME: forced spawns 2026-12-22 or coverage runs)
 Axeman_Leap:
 	move.w	#0x0,0xB0(a6)	| 024448
-| Axeman_LeapAct4 [I] sub-action $4; after Axeman_Leap (code read 2026-12-22)
+| Axeman_LeapAct4 [C] sub-action $4; after Axeman_Leap (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_LeapAct4:
 	move.w	#0x4,0x74(a6)	| 02444E
 	andi.b	#0x7F,0x79(a6)	| 024454
 	jsr	(Obj_DepthScale).w	| 02445A
 	move.l	#Axeman_LeapAct4Anim,(a6)	| 02445E
-| Axeman_LeapAct4Anim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $5; after Axeman_LeapAct4 (code read 2026-12-22)
+| Axeman_LeapAct4Anim [C] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $5; after Axeman_LeapAct4 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_LeapAct4Anim:
 	tst.b	0x79(a6)	| 024464
 	bpl.w	Axeman_FrameEnd	| 024468
@@ -21361,7 +21361,7 @@ Axeman_LeapAct4Anim:
 	move.l	d1,0x60(a6)	| 024498
 	jsr	(Obj_FaceMoveDirection).w	| 02449C
 	move.l	#Axeman_LeapAct4Fall,(a6)	| 0244A0
-| Axeman_LeapAct4Fall [I] moves up and down with gravity; sets its speed; aims at a player; sound $27; moves with its speed; sub-action $6, $8; after Axeman_LeapAct4Anim (code read 2026-12-22)
+| Axeman_LeapAct4Fall [C] moves up and down with gravity; sets its speed; aims at a player; sound $27; moves with its speed; sub-action $6, $8; after Axeman_LeapAct4Anim (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_LeapAct4Fall:
 	move.l	0x5C(a6),d0	| 0244A6
 	move.l	0x60(a6),d1	| 0244AA
@@ -21392,7 +21392,7 @@ Axeman_LeapAct4Fall:
 	ori.b	#0x20,0xB7(a6)	| 02451A
 loc_024520:
 	move.l	#Axeman_LeapAct4Fall2,(a6)	| 024520
-| Axeman_LeapAct4Fall2 [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $7, $9; after Axeman_LeapAct4Fall (code read 2026-12-22)
+| Axeman_LeapAct4Fall2 [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $7, $9; after Axeman_LeapAct4Fall (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_LeapAct4Fall2:
 	move.l	0x5C(a6),d0	| 024526
 	move.l	0x60(a6),d1	| 02452A
@@ -21412,7 +21412,7 @@ Axeman_LeapAct4Fall2:
 loc_02456C:
 	andi.b	#0x7F,0x79(a6)	| 02456C
 	move.l	#Axeman_LeapAct4Wait,(a6)	| 024572
-| Axeman_LeapAct4Wait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; until its animation ends; after Axeman_LeapAct4Fall2 (code read 2026-12-22)
+| Axeman_LeapAct4Wait [C] goes on with the saved routine; aims at a player; waits +$B0 frames; until its animation ends; after Axeman_LeapAct4Fall2 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_LeapAct4Wait:
 	tst.b	0x79(a6)	| 024578
 	bpl.w	Axeman_FrameEnd	| 02457C
@@ -21448,14 +21448,14 @@ loc_0245D6:
 	neg.l	0x5C(a6)	| 0245F2
 loc_0245F6:
 	move.l	#Axeman_LeapBackAnim,(a6)	| 0245F6
-| Axeman_LeapBackAnim [I] sets its speed; until its animation ends; sub-action $5; after Axeman_LeapBack (code read 2026-12-22)
+| Axeman_LeapBackAnim [C] sets its speed; until its animation ends; sub-action $5; after Axeman_LeapBack (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_LeapBackAnim:
 	tst.b	0x79(a6)	| 0245FC
 	bpl.w	Axeman_FrameEnd	| 024600
 	move.w	#0x5,0x74(a6)	| 024604
 	move.l	#0xA0000,0x64(a6)	| 02460A
 	move.l	#Axeman_LeapBackFall,(a6)	| 024612
-| Axeman_LeapBackFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $6; after Axeman_LeapBackAnim (code read 2026-12-22)
+| Axeman_LeapBackFall [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $6; after Axeman_LeapBackAnim (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_LeapBackFall:
 	move.l	0x5C(a6),d0	| 024618
 	add.l	d0,0x50(a6)	| 02461C
@@ -21465,7 +21465,7 @@ Axeman_LeapBackFall:
 	bpl.w	Axeman_FrameEnd	| 024630
 	move.w	#0x6,0x74(a6)	| 024634
 	move.l	#Axeman_LeapBackFall2,(a6)	| 02463A
-| Axeman_LeapBackFall2 [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $7; after Axeman_LeapBackFall (code read 2026-12-22)
+| Axeman_LeapBackFall2 [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $7; after Axeman_LeapBackFall (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_LeapBackFall2:
 	move.l	0x5C(a6),d0	| 024640
 	add.l	d0,0x50(a6)	| 024644
@@ -21477,7 +21477,7 @@ Axeman_LeapBackFall2:
 	andi.b	#0x7F,0x79(a6)	| 024660
 	move.w	#0x7,0x74(a6)	| 024666
 	move.l	#Axeman_LeapBackAnim2,(a6)	| 02466C
-| Axeman_LeapBackAnim2 [I] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_LeapBackFall2 (code read 2026-12-22)
+| Axeman_LeapBackAnim2 [C] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_LeapBackFall2 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_LeapBackAnim2:
 	tst.b	0x79(a6)	| 024672
 	bpl.w	Axeman_FrameEnd	| 024676
@@ -21514,7 +21514,7 @@ Axeman_Wait0B:
 	move.w	#0xB,0x74(a6)	| 0246D8
 	move.w	#0x3C,0xB0(a6)	| 0246DE
 	move.l	#Axeman_Wait0BWait,(a6)	| 0246E4
-| Axeman_Wait0BWait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; after Axeman_Wait0B (code read 2026-12-22)
+| Axeman_Wait0BWait [C] goes on with the saved routine; aims at a player; waits +$B0 frames; after Axeman_Wait0B (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Wait0BWait:
 	jsr	(Obj_AimAtP1).w	| 0246EA
 	move.l	a4,0x90(a6)	| 0246EE
@@ -21531,7 +21531,7 @@ Axeman_Wait0C:
 	move.w	#0x2A,d0	| 024718
 	jsr	(Sound_PlayPanned).w	| 02471C
 	move.l	#Axeman_Wait0CWait,(a6)	| 024720
-| Axeman_Wait0CWait [I] goes on with the saved routine; goes on with Axeman_FrameEnd; waits +$B0 frames; after Axeman_Wait0C (code read 2026-12-22)
+| Axeman_Wait0CWait [C] goes on with the saved routine; goes on with Axeman_FrameEnd; waits +$B0 frames; after Axeman_Wait0C (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Wait0CWait:
 	subq.w	#0x1,0xB0(a6)	| 024726
 	bpl.w	Axeman_FrameEnd	| 02472A
@@ -21557,14 +21557,14 @@ loc_024772:
 	move.w	#0x4,0x74(a6)	| 024772
 	andi.b	#0x7F,0x79(a6)	| 024778
 	move.l	#Axeman_Start65Anim,(a6)	| 02477E
-| Axeman_Start65Anim [I] sets its speed; until its animation ends; sub-action $5; after Axeman_Start65 (code read 2026-12-22)
+| Axeman_Start65Anim [C] sets its speed; until its animation ends; sub-action $5; after Axeman_Start65 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Start65Anim:
 	tst.b	0x79(a6)	| 024784
 	bpl.w	Axeman_FrameEnd	| 024788
 	move.w	#0x5,0x74(a6)	| 02478C
 	move.l	#0xA0000,0x64(a6)	| 024792
 	move.l	#Axeman_Start65Fall,(a6)	| 02479A
-| Axeman_Start65Fall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $6; after Axeman_Start65Anim (code read 2026-12-22)
+| Axeman_Start65Fall [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $6; after Axeman_Start65Anim (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Start65Fall:
 	move.l	0x5C(a6),d0	| 0247A0
 	add.l	d0,0x50(a6)	| 0247A4
@@ -21574,7 +21574,7 @@ Axeman_Start65Fall:
 	bpl.w	Axeman_FrameEnd	| 0247B8
 	move.w	#0x6,0x74(a6)	| 0247BC
 	move.l	#Axeman_Start65Fall2,(a6)	| 0247C2
-| Axeman_Start65Fall2 [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $7; after Axeman_Start65Fall (code read 2026-12-22)
+| Axeman_Start65Fall2 [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $7; after Axeman_Start65Fall (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Start65Fall2:
 	move.l	0x5C(a6),d0	| 0247C8
 	add.l	d0,0x50(a6)	| 0247CC
@@ -21586,7 +21586,7 @@ Axeman_Start65Fall2:
 	move.w	#0x7,0x74(a6)	| 0247E8
 	andi.b	#0x7F,0x79(a6)	| 0247EE
 	move.l	#Axeman_Start65Anim2,(a6)	| 0247F4
-| Axeman_Start65Anim2 [I] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_Start65Fall2 (code read 2026-12-22)
+| Axeman_Start65Anim2 [C] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_Start65Fall2 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Start65Anim2:
 	tst.b	0x79(a6)	| 0247FA
 	bpl.w	Axeman_FrameEnd	| 0247FE
@@ -21705,14 +21705,14 @@ loc_024994:
 	move.l	#0xA000,0x6A(a6)	| 0249B2
 	ori.b	#0x1,0x22(a6)	| 0249BA
 	move.l	#Axeman_Start63Fall,(a6)	| 0249C0
-| Axeman_Start63Fall [I] moves up and down with gravity; sub-action $7; after Axeman_Start63 (code read 2026-12-22)
+| Axeman_Start63Fall [C] moves up and down with gravity; sub-action $7; after Axeman_Start63 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Start63Fall:
 	jsr	(Obj_ApplyGravity).w	| 0249C6
 	bne.w	Axeman_FrameNoCollide	| 0249CA
 	move.w	#0x7,0x74(a6)	| 0249CE
 	andi.b	#0x7F,0x79(a6)	| 0249D4
 	move.l	#Axeman_Start63Anim,(a6)	| 0249DA
-| Axeman_Start63Anim [I] goes on with the saved routine; goes on with Axeman_FrameNoCollide; until its animation ends; after Axeman_Start63Fall (code read 2026-12-22)
+| Axeman_Start63Anim [C] goes on with the saved routine; goes on with Axeman_FrameNoCollide; until its animation ends; after Axeman_Start63Fall (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Start63Anim:
 	tst.b	0x79(a6)	| 0249E0
 	bpl.w	Axeman_FrameNoCollide	| 0249E4
@@ -21729,7 +21729,7 @@ Axeman_Wander:
 	neg.w	0xB2(a6)	| 024A0A
 loc_024A0E:
 	move.l	#Axeman_WanderLaunch,(a6)	| 024A0E
-| Axeman_WanderLaunch [I] goes on with the saved routine; sets its speed; aims at a player; sets its speed toward the target; moves with its speed; after Axeman_Wander (code read 2026-12-22)
+| Axeman_WanderLaunch [C] goes on with the saved routine; sets its speed; aims at a player; sets its speed toward the target; moves with its speed; after Axeman_Wander (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_WanderLaunch:
 	jsr	(Obj_AimAtP1).l	| 024A14
 	move.l	a4,0x90(a6)	| 024A1A
@@ -21758,7 +21758,7 @@ Axeman_WanderLaunch:
 	move.b	#0x0,0xF9(a6)	| 024A78
 	move.l	0xC(a6),(a6)	| 024A7E
 	bra.w	Axeman_FrameEnd	| 024A82
-| Axeman_WanderValues [I] values read by Axeman_WanderLaunch (code read 2026-12-22)
+| Axeman_WanderValues [C] values read by Axeman_WanderLaunch (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read at $024A22)
 Axeman_WanderValues:
 	dc.w	0x0001,0x0016,0x0015
@@ -21782,14 +21782,14 @@ loc_024AC8:
 	andi.b	#0x7F,0x79(a6)	| 024AC8
 	move.w	#0x4,0x74(a6)	| 024ACE
 	move.l	#Axeman_ToCentreAnim,(a6)	| 024AD4
-| Axeman_ToCentreAnim [I] sets its speed; until its animation ends; sub-action $5; after Axeman_ToCentre (code read 2026-12-22)
+| Axeman_ToCentreAnim [C] sets its speed; until its animation ends; sub-action $5; after Axeman_ToCentre (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_ToCentreAnim:
 	tst.b	0x79(a6)	| 024ADA
 	bpl.w	Axeman_FrameEnd	| 024ADE
 	move.w	#0x5,0x74(a6)	| 024AE2
 	move.l	#0xA0000,0x64(a6)	| 024AE8
 	move.l	#Axeman_ToCentreFall,(a6)	| 024AF0
-| Axeman_ToCentreFall [I] moves up and down with gravity; sets its speed; sub-action $6; after Axeman_ToCentreAnim (code read 2026-12-22)
+| Axeman_ToCentreFall [C] moves up and down with gravity; sets its speed; sub-action $6; after Axeman_ToCentreAnim (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_ToCentreFall:
 	jsr	(Axeman_ToCentreLaunch,pc)	| 024AF6
 	nop	| 024AFA
@@ -21800,7 +21800,7 @@ Axeman_ToCentreFall:
 	move.w	#0x6,0x74(a6)	| 024B10
 	move.l	#Axeman_ToCentreFall2,(a6)	| 024B16
 	bra.w	Axeman_FrameEnd	| 024B1C
-| Axeman_ToCentreFall2 [I] moves up and down with gravity; sets its speed; sub-action $7; after Axeman_ToCentreFall (code read 2026-12-22)
+| Axeman_ToCentreFall2 [C] moves up and down with gravity; sets its speed; sub-action $7; after Axeman_ToCentreFall (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_ToCentreFall2:
 	jsr	(Axeman_ToCentreLaunch,pc)	| 024B20
 	nop	| 024B24
@@ -21812,14 +21812,14 @@ Axeman_ToCentreFall2:
 	andi.b	#0x7F,0x79(a6)	| 024B3E
 	move.w	#0x7,0x74(a6)	| 024B44
 	move.l	#Axeman_ToCentreAnim2,(a6)	| 024B4A
-| Axeman_ToCentreAnim2 [I] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_ToCentreFall2 (code read 2026-12-22)
+| Axeman_ToCentreAnim2 [C] goes on with the saved routine; goes on with Axeman_FrameEnd; until its animation ends; after Axeman_ToCentreFall2 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_ToCentreAnim2:
 	tst.b	0x79(a6)	| 024B50
 	bpl.w	Axeman_FrameEnd	| 024B54
 	move.b	#0x0,0xF9(a6)	| 024B58
 	move.l	0xC(a6),(a6)	| 024B5E
 	bra.w	Axeman_FrameEnd	| 024B62
-| Axeman_ToCentreLaunch [I] sets its speed; sets its speed toward the target; moves; called by Axeman_ToCentreFall (code read 2026-12-22)
+| Axeman_ToCentreLaunch [C] sets its speed; sets its speed toward the target; moves; called by Axeman_ToCentreFall (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_ToCentreLaunch:
 	move.l	#0x40000,0x80(a6)	| 024B66
 	jsr	(Obj_SpeedVector).w	| 024B6E
@@ -21849,7 +21849,7 @@ loc_024B98:
 	neg.l	0x5C(a6)	| 024BCA
 loc_024BCE:
 	move.l	#Axeman_Start64Move,(a6)	| 024BCE
-| Axeman_Start64Move [I] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after Axeman_Start64 (code read 2026-12-22)
+| Axeman_Start64Move [C] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after Axeman_Start64 (code read 2026-12-22) [ran in MAME, step 6]
 Axeman_Start64Move:
 	jsr	(Obj_UpdateScreenPos).w	| 024BD4
 	move.w	0x14(a6),d0	| 024BD8
@@ -21896,19 +21896,19 @@ loc_024C66:
 	move.b	(a0,d0.w),0xF9(a6)	| 024C66
 loc_024C6C:
 	bra.w	Axeman_ChooseMove	| 024C6C
-| Axeman_ReactNear [I] move by player action, under $46 px (code read)
+| Axeman_ReactNear [C] move by player action, under $46 px (code read) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $024C66)
 Axeman_ReactNear:
 	dc.b	0x0F,0x0C,0x0E,0x0C,0x09,0x0D,0x04,0x0E,0x0E,0xFF
-| Axeman_ReactMid [I] move by player action, $46-$63 px (code read)
+| Axeman_ReactMid [C] move by player action, $46-$63 px (code read) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $024C66)
 Axeman_ReactMid:
 	dc.b	0x06,0x0A,0x02,0x0A,0x09,0x04,0x0E,0x0C,0x0C,0xFF
-| Axeman_ReactFar [I] move by player action, $64-$8B px (code read)
+| Axeman_ReactFar [C] move by player action, $64-$8B px (code read) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $024C66)
 Axeman_ReactFar:
 	dc.b	0x04,0x0B,0x06,0x0B,0x07,0x08,0x09,0x05,0x05,0xFF
-| Axeman_ReactVeryFar [I] move by player action, $8C px or more (code read)
+| Axeman_ReactVeryFar [C] move by player action, $8C px or more (code read) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $024C66)
 Axeman_ReactVeryFar:
 	dc.b	0x02,0x02,0x02,0x02,0x04,0x04,0x04,0x02,0x02,0xFF
@@ -21918,7 +21918,7 @@ Obj_SwapPalettes_024C98:
 	ror.w	#0x8,d0	| 024C9C
 	move.w	d0,0x20(a6)	| 024C9E
 	rts	| 024CA2
-| Axeman_UnusedScreenColumnFlags [I] Dead code: same as Unused_ScreenColumnFlags; nothing reaches it (ROM searched)
+| Axeman_UnusedScreenColumnFlags [I] Dead code: same as GreyLionDog_UnusedScreenFlags; nothing reaches it (ROM searched)
 Axeman_UnusedScreenColumnFlags:
 	jsr	(Obj_ScreenColumn).w	| 024CA4
 	cmpi.w	#0x2,d1	| 024CA8
@@ -21933,10 +21933,10 @@ Axeman_UnusedScreenColumnFlagsColumnTest:
 	ori.b	#0x1,0xB7(a6)	| 024CCA
 loc_024CD0:
 	rts	| 024CD0
-| Axeman_Action18SpawnTable [I] pointer table read by Axeman_Action18Spawn (code read 2026-12-22)
+| Axeman_Action18SpawnTable [C] pointer table read by Axeman_Action18Spawn (code read 2026-12-22) [read in MAME, step 6]
 Axeman_Action18SpawnTable:
 	dc.l	Axeman_Action18SpawnValues
-| Axeman_Action18SpawnValues [I] values read by Axeman_Action18SpawnTable (code read 2026-12-22)
+| Axeman_Action18SpawnValues [C] values read by Axeman_Action18SpawnTable (code read 2026-12-22) [read in MAME, step 6]
 Axeman_Action18SpawnValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x17,0x00,0x00,0x00,0x00,0xFF,0xFF
 | HorseSamurai_Spawn68 [C] EnemySpawnTable entry 68, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)
@@ -21955,7 +21955,7 @@ HorseSamurai_Spawn68:
 	move.w	d0,0xB0(a6)	| 024D22
 	move.w	#0xFFF6,0x5C(a6)	| 024D26
 	move.l	#HorseSamurai_Spawn68WaitWave,(a6)	| 024D2C
-| HorseSamurai_Spawn68WaitWave [I] waits for its wave; after HorseSamurai_Spawn68 (code read 2026-12-22)
+| HorseSamurai_Spawn68WaitWave [C] waits for its wave; after HorseSamurai_Spawn68 (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_Spawn68WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 024D32
 	beq.b	loc_024D3A	| 024D36
@@ -21963,7 +21963,7 @@ HorseSamurai_Spawn68WaitWave:
 loc_024D3A:
 	jsr	(Obj_TakeScrollLock).w	| 024D3A
 	move.l	#HorseSamurai_Spawn68Wait,(a6)	| 024D3E
-| HorseSamurai_Spawn68Wait [I] waits +$B0 frames; after HorseSamurai_Spawn68WaitWave (code read 2026-12-22)
+| HorseSamurai_Spawn68Wait [C] waits +$B0 frames; after HorseSamurai_Spawn68WaitWave (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_Spawn68Wait:
 	subq.w	#0x1,0xB0(a6)	| 024D44
 	bmi.b	loc_024D4C	| 024D48
@@ -21997,7 +21997,7 @@ HorseSamurai_Spawn69:
 	move.w	d0,0xB0(a6)	| 024DAE
 	move.w	#0x6,0x5C(a6)	| 024DB2
 	move.l	#HorseSamurai_Spawn69WaitWave,(a6)	| 024DB8
-| HorseSamurai_Spawn69WaitWave [I] waits for its wave; after HorseSamurai_Spawn69 (code read 2026-12-22)
+| HorseSamurai_Spawn69WaitWave [C] waits for its wave; after HorseSamurai_Spawn69 (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_Spawn69WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 024DBE
 	beq.b	loc_024DC6	| 024DC2
@@ -22005,14 +22005,14 @@ HorseSamurai_Spawn69WaitWave:
 loc_024DC6:
 	jsr	(Obj_TakeScrollLock).w	| 024DC6
 	move.l	#HorseSamurai_Spawn69Wait,(a6)	| 024DCA
-| HorseSamurai_Spawn69Wait [I] waits +$B0 frames; after HorseSamurai_Spawn69WaitWave (code read 2026-12-22)
+| HorseSamurai_Spawn69Wait [C] waits +$B0 frames; after HorseSamurai_Spawn69WaitWave (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_Spawn69Wait:
 	subq.w	#0x1,0xB0(a6)	| 024DD0
 	bmi.b	loc_024DD8	| 024DD4
 	rts	| 024DD6
 loc_024DD8:
 	move.l	#HorseSamurai_Spawn69Move,(a6)	| 024DD8
-| HorseSamurai_Spawn69Move [I] sets its speed; moves; after HorseSamurai_Spawn69Wait (code read 2026-12-22)
+| HorseSamurai_Spawn69Move [C] sets its speed; moves; after HorseSamurai_Spawn69Wait (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_Spawn69Move:
 	move.w	0x5C(a6),d0	| 024DDE
 	add.w	d0,0x50(a6)	| 024DE2
@@ -22056,7 +22056,7 @@ loc_024E4C:
 loc_024E5A:
 	move.w	#0x4,0x5C(a6)	| 024E5A
 	move.l	#HorseSamurai_NextState69End,(a6)	| 024E60
-| HorseSamurai_NextState69End [I] sets its speed; ends the object; moves with its speed; after HorseSamurai_NextState69 (code read 2026-12-22)
+| HorseSamurai_NextState69End [C] sets its speed; ends the object; moves with its speed; after HorseSamurai_NextState69 (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_NextState69End:
 	move.l	0x5C(a6),d0	| 024E66
 	add.l	d0,0x50(a6)	| 024E6A
@@ -22083,7 +22083,7 @@ HorseSamurai_Spawn70:
 	move.w	d0,0xB2(a6)	| 024ECA
 	move.w	#0x6,0x5C(a6)	| 024ECE
 	move.l	#HorseSamurai_Spawn70WaitWave,(a6)	| 024ED4
-| HorseSamurai_Spawn70WaitWave [I] waits for its wave; after HorseSamurai_Spawn70 (code read 2026-12-22)
+| HorseSamurai_Spawn70WaitWave [C] waits for its wave; after HorseSamurai_Spawn70 (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_Spawn70WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 024EDA
 	beq.b	loc_024EE2	| 024EDE
@@ -22091,7 +22091,7 @@ HorseSamurai_Spawn70WaitWave:
 loc_024EE2:
 	jsr	(Obj_TakeScrollLock).w	| 024EE2
 	move.l	#HorseSamurai_Spawn70Move,(a6)	| 024EE6
-| HorseSamurai_Spawn70Move [I] sets its speed; moves; after HorseSamurai_Spawn70WaitWave (code read 2026-12-22)
+| HorseSamurai_Spawn70Move [C] sets its speed; moves; after HorseSamurai_Spawn70WaitWave (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_Spawn70Move:
 	move.w	0x5C(a6),d0	| 024EEC
 	add.w	d0,0x50(a6)	| 024EF0
@@ -22136,7 +22136,7 @@ loc_024F5A:
 loc_024F6C:
 	move.w	#0x4,0x5C(a6)	| 024F6C
 	move.l	#HorseSamurai_NextState70End,(a6)	| 024F72
-| HorseSamurai_NextState70End [I] sets its speed; ends the object; moves with its speed; after HorseSamurai_NextState70 (code read 2026-12-22)
+| HorseSamurai_NextState70End [C] sets its speed; ends the object; moves with its speed; after HorseSamurai_NextState70 (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_NextState70End:
 	move.l	0x5C(a6),d0	| 024F78
 	add.l	d0,0x50(a6)	| 024F7C
@@ -22147,7 +22147,7 @@ HorseSamurai_NextState70End:
 	bgt.w	HorseSamurai_FrameAndCollide	| 024F94
 	jsr	(Obj_DropScrollLock).w	| 024F98
 	jmp	(Task_Kill).w	| 024F9C
-| HorseSamurai_NextState69SetSpeed [I] sets its speed; sub-action $1; after HorseSamurai_NextState69 (code read 2026-12-22)
+| HorseSamurai_NextState69SetSpeed [C] sets its speed; sub-action $1; after HorseSamurai_NextState69 (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_NextState69SetSpeed:
 	movea.l	0x90(a6),a4	| 024FA0
 	move.b	0xE4(a4),d0	| 024FA4
@@ -22167,7 +22167,7 @@ HorseSamurai_NextState69SetSpeed:
 	clr.b	0x79(a6)	| 024FD4
 	move.l	#0x8000,0x5C(a6)	| 024FD8
 	move.l	#HorseSamurai_NextState69Wait,(a6)	| 024FE0
-| HorseSamurai_NextState69Wait [I] goes on with the saved routine; sets its speed; waits +$B2 frames; until its animation ends; moves with its speed; after HorseSamurai_NextState69SetSpeed (code read 2026-12-22)
+| HorseSamurai_NextState69Wait [C] goes on with the saved routine; sets its speed; waits +$B2 frames; until its animation ends; moves with its speed; after HorseSamurai_NextState69SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_NextState69Wait:
 	move.l	0x5C(a6),d0	| 024FE6
 	add.l	d0,0x50(a6)	| 024FEA
@@ -22176,7 +22176,7 @@ HorseSamurai_NextState69Wait:
 	bpl.w	HorseSamurai_FrameAndCollide	| 024FF6
 	move.l	0xC(a6),(a6)	| 024FFA
 	bra.w	HorseSamurai_FrameAndCollide	| 024FFE
-| HorseSamurai_NextState69SetSpeed2 [I] sets its speed; sub-action $2; branched to from HorseSamurai_NextState69SetSpeed (code read 2026-12-22)
+| HorseSamurai_NextState69SetSpeed2 [C] sets its speed; sub-action $2; branched to from HorseSamurai_NextState69SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_NextState69SetSpeed2:
 	move.w	#0x2,0x74(a6)	| 025002
 	move.b	0xE4(a6),d0	| 025008
@@ -22190,7 +22190,7 @@ HorseSamurai_NextState69SetSpeed2:
 	move.l	#HorseSamurai_NextState69Wait,(a6)	| 025020
 	move.l	#0xFFFF8000,0x5C(a6)	| 025026
 	bra.b	HorseSamurai_NextState69Wait	| 02502E
-| HorseSamurai_NextState69Dispatch [I] jumps through a table by +$E4; called by HorseSamurai_NextState69 (code read 2026-12-22)
+| HorseSamurai_NextState69Dispatch [C] jumps through a table by +$E4; called by HorseSamurai_NextState69 (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_NextState69Dispatch:
 	move.b	0xE4(a6),d0	| 025030
 	andi.w	#0xF,d0	| 025034
@@ -22205,13 +22205,13 @@ tbl_025042:
 	dc.l	HorseSamurai_PickNearest
 	dc.l	HorseSamurai_PickP1
 	dc.l	HorseSamurai_PickP1
-| HorseSamurai_PickP2 [I] target: player 2 when he plays, else player 1 (code read 2026-12-22)
+| HorseSamurai_PickP2 [C] target: player 2 when he plays, else player 1 (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_PickP2:
 	lea.l	(P2_OBJ-A5_BASE,a5),a4	| 025056
 	tst.b	(a4)	| 02505A
 	bmi.w	loc_0250A8	| 02505C
 	bra.w	HorseSamurai_TargetP2	| 025060
-| HorseSamurai_PickNearest [I] target: the nearer player (code read 2026-12-22)
+| HorseSamurai_PickNearest [C] target: the nearer player (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_PickNearest:
 	lea.l	(P1_OBJ-A5_BASE,a5),a4	| 025064
 	tst.b	(a4)	| 025068
@@ -22234,7 +22234,7 @@ loc_025090:
 	cmp.w	d1,d3	| 025090
 	bls.w	HorseSamurai_TargetP2	| 025092
 	bra.w	HorseSamurai_TargetP1	| 025096
-| HorseSamurai_PickP1 [I] target: player 1 when he plays, else player 2 (code read 2026-12-22)
+| HorseSamurai_PickP1 [C] target: player 1 when he plays, else player 2 (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_PickP1:
 	lea.l	(P1_OBJ-A5_BASE,a5),a4	| 02509A
 	tst.b	(a4)	| 02509E
@@ -22244,11 +22244,11 @@ loc_0250A8:
 	moveq	#-0x1,d0	| 0250A8
 	moveq	#-0x1,d1	| 0250AA
 	rts	| 0250AC
-| HorseSamurai_TargetP2 [I] takes player 2 as the target (code read 2026-12-22)
+| HorseSamurai_TargetP2 [C] takes player 2 as the target (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_TargetP2:
 	lea.l	(P2_OBJ-A5_BASE,a5),a4	| 0250AE
 	bra.b	loc_0250B8	| 0250B2
-| HorseSamurai_TargetP1 [I] takes player 1 as the target, stores the distance (code read 2026-12-22)
+| HorseSamurai_TargetP1 [C] takes player 1 as the target, stores the distance (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_TargetP1:
 	lea.l	(P1_OBJ-A5_BASE,a5),a4	| 0250B4
 loc_0250B8:
@@ -22262,7 +22262,7 @@ loc_0250C6:
 	move.w	d0,0xAC(a6)	| 0250CA
 	move.w	d1,0xAE(a6)	| 0250CE
 	rts	| 0250D2
-| HorseSamurai_FrameAndCollide [I] frame end: animation, size, place on screen, collision lists A and B, draw list (code read 2026-12-22)
+| HorseSamurai_FrameAndCollide [C] frame end: animation, size, place on screen, collision lists A and B, draw list (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_FrameAndCollide:
 	jsr	(Anim_SetAction).w	| 0250D4
 	jsr	(Obj_SetShrink).w	| 0250D8
@@ -22274,7 +22274,7 @@ HorseSamurai_FrameAndCollide:
 	jsr	(Collide_AddToListA).w	| 0250F2
 	bsr.w	HorseSamurai_StepSound	| 0250F6
 	jmp	(DrawList_Add).w	| 0250FA
-| HorseSamurai_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| HorseSamurai_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 0250FE
 	jsr	(Obj_SetShrink).w	| 025102
@@ -22284,7 +22284,7 @@ HorseSamurai_FrameNoCollide:
 	move.w	0x54(a6),0xA(a6)	| 025112
 	bsr.w	HorseSamurai_StepSound	| 025118
 	jmp	(DrawList_Add).w	| 02511C
-| HorseSamurai_Spawn68Move [I] moves; called by HorseSamurai_Spawn68 (code read 2026-12-22)
+| HorseSamurai_Spawn68Move [C] moves; called by HorseSamurai_Spawn68 (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_Spawn68Move:
 	move.w	0x54(a6),d0	| 025120
 	clr.w	0x54(a6)	| 025124
@@ -22296,7 +22296,7 @@ HorseSamurai_Spawn68Move:
 	move.w	(CAMERA_Y-A5_BASE,a5),d0	| 02513E
 	add.w	d0,0x54(a6)	| 025142
 	rts	| 025146
-| HorseSamurai_Spawn68Values [I] values read by HorseSamurai_Spawn68Move (code read 2026-12-22)
+| HorseSamurai_Spawn68Values [C] values read by HorseSamurai_Spawn68Move (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02512E)
 HorseSamurai_Spawn68Values:
 	dc.b	0x00,0xC2,0x02,0xCC,0x04,0xD6,0x00,0xC2
@@ -22325,7 +22325,7 @@ HorseSamurai_HitKnockBack:
 	move.l	#HorseSamurai_HitKnockBackWait,(a6)	| 025198
 	subq.w	#0x1,0x86(a6)	| 02519E
 	bmi.w	HorseSamurai_Die	| 0251A2
-| HorseSamurai_HitKnockBackWait [I] sets its speed; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after HorseSamurai_HitKnockBack (code read 2026-12-22)
+| HorseSamurai_HitKnockBackWait [C] sets its speed; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after HorseSamurai_HitKnockBack (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_HitKnockBackWait:
 	move.l	#0xFFFF8000,d0	| 0251A6
 	btst.b	#0x0,0x22(a6)	| 0251AC
@@ -22378,7 +22378,7 @@ HorseSamurai_HitNoDamage:
 	clr.b	0x71(a6)	| 025244
 	jsr	(Anim_SetAction).w	| 025248
 	move.b	#0xA,0x7A(a6)	| 02524C
-| HorseSamurai_HitNoDamageMove [I] waits until its own hit pause is over; goes on with the saved routine; moves; sets or uses its hit routine; after HorseSamurai_HitNoDamage (code read 2026-12-22)
+| HorseSamurai_HitNoDamageMove [C] waits until its own hit pause is over; goes on with the saved routine; moves; sets or uses its hit routine; after HorseSamurai_HitNoDamage (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_HitNoDamageMove:
 	subi.l	#0xC000,0x50(a6)	| 025252
 	tst.b	0x7A(a6)	| 02525A
@@ -22404,7 +22404,7 @@ HorseSamurai_DieFall:
 	move.w	#0x6,0x5C(a6)	| 0252A2
 	move.l	#0x4000,0x60(a6)	| 0252A8
 	move.l	#HorseSamurai_DieFallSpawn,(a6)	| 0252B0
-| HorseSamurai_DieFallSpawn [I] spawns an object; acts on a given animation frame; after HorseSamurai_DieFall (code read 2026-12-22)
+| HorseSamurai_DieFallSpawn [C] spawns an object; acts on a given animation frame; after HorseSamurai_DieFall (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_DieFallSpawn:
 	btst.b	#0x3,0x79(a6)	| 0252B6
 	beq.b	HorseSamurai_DieFallEnd	| 0252BC
@@ -22413,7 +22413,7 @@ HorseSamurai_DieFallSpawn:
 	jsr	(Task_Spawn).w	| 0252C6
 	move.l	a6,0x94(a1)	| 0252CA
 	move.l	#HorseSamurai_DieFallEnd,(a6)	| 0252CE
-| HorseSamurai_DieFallEnd [I] sets its speed; ends the object; moves with its speed; after HorseSamurai_DieFallSpawn (code read 2026-12-22)
+| HorseSamurai_DieFallEnd [C] sets its speed; ends the object; moves with its speed; after HorseSamurai_DieFallSpawn (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_DieFallEnd:
 	move.l	0x5C(a6),d0	| 0252D4
 	add.l	d0,0x50(a6)	| 0252D8
@@ -22423,13 +22423,13 @@ HorseSamurai_DieFallEnd:
 	bgt.w	HorseSamurai_FrameNoCollide	| 0252EA
 	jsr	(Obj_ReleaseScrollLock).w	| 0252EE
 	jmp	(Task_Kill).w	| 0252F2
-| HorseSamurai_DieFallB [I] death with +$22 bit 0 set: same fall at half the speed (code read)
+| HorseSamurai_DieFallB [C] death with +$22 bit 0 set: same fall at half the speed (code read) [ran in MAME, step 6]
 HorseSamurai_DieFallB:
 	move.l	#HorseSamurai_DieFallBSpawn,(a6)	| 0252F6
 	move.l	0x5C(a6),d0	| 0252FC
 	asr.l	#0x1,d0	| 025300
 	move.l	d0,0x5C(a6)	| 025302
-| HorseSamurai_DieFallBSpawn [I] spawns an object; acts on a given animation frame; after HorseSamurai_DieFallB (code read 2026-12-22)
+| HorseSamurai_DieFallBSpawn [C] spawns an object; acts on a given animation frame; after HorseSamurai_DieFallB (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_DieFallBSpawn:
 	btst.b	#0x3,0x79(a6)	| 025306
 	beq.b	HorseSamurai_DieFallBEnd	| 02530C
@@ -22438,7 +22438,7 @@ HorseSamurai_DieFallBSpawn:
 	jsr	(Task_Spawn).w	| 025316
 	move.l	a6,0x94(a1)	| 02531A
 	move.l	#HorseSamurai_DieFallBEnd,(a6)	| 02531E
-| HorseSamurai_DieFallBEnd [I] sets its speed; ends the object; moves with its speed; after HorseSamurai_DieFallBSpawn (code read 2026-12-22)
+| HorseSamurai_DieFallBEnd [C] sets its speed; ends the object; moves with its speed; after HorseSamurai_DieFallBSpawn (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_DieFallBEnd:
 	move.l	0x5C(a6),d0	| 025324
 	add.l	d0,0x50(a6)	| 025328
@@ -22446,7 +22446,7 @@ HorseSamurai_DieFallBEnd:
 	bgt.w	HorseSamurai_FrameNoCollide	| 025332
 	jsr	(Obj_ReleaseScrollLock).w	| 025336
 	jmp	(Task_Kill).w	| 02533A
-| HorseSamurai_DieFallSetSpeed [I] sets its speed; sub-action $7; after HorseSamurai_DieFallSpawn (code read 2026-12-22)
+| HorseSamurai_DieFallSetSpeed [C] sets its speed; sub-action $7; after HorseSamurai_DieFallSpawn (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_DieFallSetSpeed:
 	move.l	#Obj_Draw,0x38(a6)	| 02533E
 	move.w	#0x21,0x72(a6)	| 025346
@@ -22460,7 +22460,7 @@ HorseSamurai_DieFallSetSpeed:
 	move.l	#0x3200,0x6A(a6)	| 025374
 	move.l	#0xFFFD8000,0x5C(a6)	| 02537C
 	move.l	#HorseSamurai_DieFallFall,(a6)	| 025384
-| HorseSamurai_DieFallFall [I] moves up and down with gravity; sets its speed; ends the object; moves with its speed; after HorseSamurai_DieFallSetSpeed (code read 2026-12-22)
+| HorseSamurai_DieFallFall [C] moves up and down with gravity; sets its speed; ends the object; moves with its speed; after HorseSamurai_DieFallSetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_DieFallFall:
 	move.l	0x5C(a6),d0	| 02538A
 	add.l	d0,0x50(a6)	| 02538E
@@ -22480,7 +22480,7 @@ loc_0253AC:
 	jsr	(Obj_UpdateScreenPos).w	| 0253BC
 	move.w	0x54(a6),0xA(a6)	| 0253C0
 	jmp	(DrawList_Add).w	| 0253C6
-| HorseSamurai_StepSound [I] sound $54 every 93 frames (77 at 50 Hz) (code read 2026-12-22)
+| HorseSamurai_StepSound [C] sound $54 every 93 frames (77 at 50 Hz) (code read 2026-12-22) [ran in MAME, step 6]
 HorseSamurai_StepSound:
 	subq.w	#0x1,0xB4(a6)	| 0253CA
 	bmi.b	loc_0253D2	| 0253CE
@@ -22627,7 +22627,7 @@ Kitsune_Drop:
 	move.w	#0xD,0x74(a6)	| 0255E8
 	move.l	#0x5000,0x6A(a6)	| 0255EE
 	move.l	#Kitsune_DropFall,(a6)	| 0255F6
-| Kitsune_DropFall [I] moves up and down with gravity; goes on with Kitsune_Draw; sub-action $4; after Kitsune_Drop (code read 2026-12-22)
+| Kitsune_DropFall [C] moves up and down with gravity; goes on with Kitsune_Draw; sub-action $4; after Kitsune_Drop (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_DropFall:
 	jsr	(Obj_ApplyGravity).w	| 0255FC
 	bne.w	Kitsune_Draw	| 025600
@@ -22656,7 +22656,7 @@ Kitsune_Draw:
 	move.w	0x54(a6),0xA(a6)	| 025652
 	bsr.w	Kitsune_FlySound	| 025658
 	jmp	(DrawList_Add).w	| 02565C
-| Kitsune_IntroTitleClearText [I] goes on with Fix_FillRect; clears a fix text; called by Kitsune_IntroTitle (code read 2026-12-22)
+| Kitsune_IntroTitleClearText [C] goes on with Fix_FillRect; clears a fix text; called by Kitsune_IntroTitle (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_IntroTitleClearText:
 	move.w	#0x7016,d2	| 025660
 	moveq	#0x27,d0	| 025664
@@ -22743,7 +22743,7 @@ Kitsune_Melee:
 	move.l	#Kitsune_MeleeChain,0xC(a6)	| 025766
 	move.w	#0x5,0x74(a6)	| 02576E
 	bra.w	Kitsune_GetInDepth	| 025774
-| Kitsune_MeleeChain [I] goes on with Kitsune_SlashLow, Kitsune_Think; after Kitsune_Melee (code read 2026-12-22)
+| Kitsune_MeleeChain [C] goes on with Kitsune_SlashLow, Kitsune_Think; after Kitsune_Melee (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_MeleeChain:
 	move.l	#Kitsune_Think,0xC(a6)	| 025778
 	cmpi.w	#0x78,0xAE(a6)	| 025780
@@ -22758,7 +22758,7 @@ Kitsune_DashSwing:
 	move.l	#Kitsune_DashSwingChain,0xC(a6)	| 0257A0
 	move.w	#0x5,0x74(a6)	| 0257A8
 	bra.w	Kitsune_GetInDepth	| 0257AE
-| Kitsune_DashSwingChain [I] goes on with Kitsune_Dash, Kitsune_Think; after Kitsune_DashSwing (code read 2026-12-22)
+| Kitsune_DashSwingChain [C] goes on with Kitsune_Dash, Kitsune_Think; after Kitsune_DashSwing (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_DashSwingChain:
 	move.l	#Kitsune_Think,0xC(a6)	| 0257B2
 	cmpi.w	#0x5A,0xAE(a6)	| 0257BA
@@ -22767,7 +22767,7 @@ Kitsune_DashSwingChain:
 	bls.b	Kitsune_DashSwingChain2	| 0257CA
 	move.l	#Kitsune_DashSwingChain2,0xC(a6)	| 0257CC
 	bra.w	Kitsune_Dash	| 0257D4
-| Kitsune_DashSwingChain2 [I] goes on with Kitsune_Swing, Kitsune_Think; after Kitsune_DashSwingChain (code read 2026-12-22)
+| Kitsune_DashSwingChain2 [C] goes on with Kitsune_Swing, Kitsune_Think; after Kitsune_DashSwingChain (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_DashSwingChain2:
 	move.l	#Kitsune_Think,0xC(a6)	| 0257D8
 	bra.w	Kitsune_Swing	| 0257E0
@@ -22778,7 +22778,7 @@ Kitsune_HopSlash:
 	move.l	#Kitsune_HopSlashChain,0xC(a6)	| 0257EC
 	move.w	#0x5,0x74(a6)	| 0257F4
 	bra.w	Kitsune_GetInDepth	| 0257FA
-| Kitsune_HopSlashChain [I] goes on with Kitsune_Hop, Kitsune_Think; after Kitsune_HopSlash (code read 2026-12-22)
+| Kitsune_HopSlashChain [C] goes on with Kitsune_Hop, Kitsune_Think; after Kitsune_HopSlash (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_HopSlashChain:
 	move.l	#Kitsune_Think,0xC(a6)	| 0257FE
 	cmpi.w	#0x5A,0xAE(a6)	| 025806
@@ -22787,7 +22787,7 @@ Kitsune_HopSlashChain:
 	bls.b	Kitsune_HopSlashChain2	| 025816
 	move.l	#Kitsune_HopSlashChain2,0xC(a6)	| 025818
 	bra.w	Kitsune_Hop	| 025820
-| Kitsune_HopSlashChain2 [I] goes on with Kitsune_SlashLow, Kitsune_Think; after Kitsune_HopSlashChain (code read 2026-12-22)
+| Kitsune_HopSlashChain2 [C] goes on with Kitsune_SlashLow, Kitsune_Think; after Kitsune_HopSlashChain (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_HopSlashChain2:
 	move.l	#Kitsune_Think,0xC(a6)	| 025824
 	bra.w	Kitsune_SlashLow	| 02582C
@@ -22797,12 +22797,12 @@ Kitsune_SpinDash:
 	move.l	a4,0x90(a6)	| 025834
 	move.l	#Kitsune_SpinDashChain,0xC(a6)	| 025838
 	bra.w	Kitsune_Spin	| 025840
-| Kitsune_SpinDashChain [I] goes on with Kitsune_GetInDepth; sub-action $5; after Kitsune_SpinDash (code read 2026-12-22)
+| Kitsune_SpinDashChain [C] goes on with Kitsune_GetInDepth; sub-action $5; after Kitsune_SpinDash (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_SpinDashChain:
 	move.l	#Kitsune_SpinDashChain2,0xC(a6)	| 025844
 	move.w	#0x5,0x74(a6)	| 02584C
 	bra.w	Kitsune_GetInDepth	| 025852
-| Kitsune_SpinDashChain2 [I] goes on with Kitsune_Dash, Kitsune_Think; after Kitsune_SpinDashChain (code read 2026-12-22)
+| Kitsune_SpinDashChain2 [C] goes on with Kitsune_Dash, Kitsune_Think; after Kitsune_SpinDashChain (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_SpinDashChain2:
 	move.l	#Kitsune_Think,0xC(a6)	| 025856
 	bra.w	Kitsune_Dash	| 02585E
@@ -22815,11 +22815,11 @@ Kitsune_GlideSlash:
 	bls.w	Kitsune_SlashHigh	| 025878
 	move.l	#Kitsune_GlideSlashChain,0xC(a6)	| 02587C
 	bra.w	Kitsune_Glide	| 025884
-| Kitsune_GlideSlashChain [I] goes on with Kitsune_GetInDepth; after Kitsune_GlideSlash (code read 2026-12-22)
+| Kitsune_GlideSlashChain [C] goes on with Kitsune_GetInDepth; after Kitsune_GlideSlash (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_GlideSlashChain:
 	move.l	#Kitsune_GlideSlashChain2,0xC(a6)	| 025888
 	bra.w	Kitsune_GetInDepth	| 025890
-| Kitsune_GlideSlashChain2 [I] goes on with Kitsune_SlashHigh, Kitsune_Think; after Kitsune_GlideSlashChain (code read 2026-12-22)
+| Kitsune_GlideSlashChain2 [C] goes on with Kitsune_SlashHigh, Kitsune_Think; after Kitsune_GlideSlashChain (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_GlideSlashChain2:
 	move.l	#Kitsune_Think,0xC(a6)	| 025894
 	bra.w	Kitsune_SlashHigh	| 02589C
@@ -22858,7 +22858,7 @@ Kitsune_Swing:
 	clr.b	0x79(a6)	| 025904
 	clr.b	0x70(a6)	| 025908
 	move.l	#Kitsune_SwingAim,(a6)	| 02590C
-| Kitsune_SwingAim [I] aims at a player; spawns Kitsune_Wave; acts on a given animation frame; after Kitsune_Swing (code read 2026-12-22)
+| Kitsune_SwingAim [C] aims at a player; spawns Kitsune_Wave; acts on a given animation frame; after Kitsune_Swing (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_SwingAim:
 	jsr	(Obj_FaceTarget).w	| 025912
 	btst.b	#0x3,0x79(a6)	| 025916
@@ -22868,7 +22868,7 @@ Kitsune_SwingAim:
 	jsr	(Task_Spawn).w	| 025928
 	move.l	a6,0x94(a1)	| 02592C
 	move.l	#Kitsune_SwingAnim,(a6)	| 025930
-| Kitsune_SwingAnim [I] goes on with the saved routine; until its animation ends; after Kitsune_SwingAim (code read 2026-12-22)
+| Kitsune_SwingAnim [C] goes on with the saved routine; until its animation ends; after Kitsune_SwingAim (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_SwingAnim:
 	tst.b	0x79(a6)	| 025936
 	bpl.w	Kitsune_DrawHit	| 02593A
@@ -22882,7 +22882,7 @@ Kitsune_Spin:
 	move.w	#0x9,0x74(a6)	| 025950
 	clr.b	0x79(a6)	| 025956
 	move.l	#Kitsune_SpinAnim,(a6)	| 02595A
-| Kitsune_SpinAnim [I] aims at a player; until its animation ends; after Kitsune_Spin (code read 2026-12-22)
+| Kitsune_SpinAnim [C] aims at a player; until its animation ends; after Kitsune_Spin (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_SpinAnim:
 	jsr	(Obj_FaceTarget).w	| 025960
 	tst.b	0x79(a6)	| 025964
@@ -22896,7 +22896,7 @@ Kitsune_Guard:
 	andi.w	#0x3F,d0	| 025980
 	add.w	d0,0xB0(a6)	| 025984
 	move.l	#Kitsune_GuardWait,(a6)	| 025988
-| Kitsune_GuardWait [I] tests where it is on the screen; aims at a player; waits +$B0 frames; until its animation ends; after Kitsune_Guard (code read 2026-12-22)
+| Kitsune_GuardWait [C] tests where it is on the screen; aims at a player; waits +$B0 frames; until its animation ends; after Kitsune_Guard (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_GuardWait:
 	jsr	(Obj_FaceTarget).w	| 02598E
 	movea.l	0x90(a6),a4	| 025992
@@ -22918,7 +22918,7 @@ Kitsune_GuardEnd:
 	move.w	#0xB,0x74(a6)	| 0259C0
 	clr.b	0x79(a6)	| 0259C6
 	move.l	#Kitsune_GuardEndAnim,(a6)	| 0259CA
-| Kitsune_GuardEndAnim [I] random choice; until its animation ends; after Kitsune_GuardEnd (code read 2026-12-22)
+| Kitsune_GuardEndAnim [C] random choice; until its animation ends; after Kitsune_GuardEnd (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_GuardEndAnim:
 	jsr	(Rand_Byte).w	| 0259D0
 	andi.w	#0x7,d0	| 0259D4
@@ -22943,7 +22943,7 @@ Kitsune_Dash:
 	move.w	#0xC,0x74(a6)	| 025A0A
 	clr.b	0x79(a6)	| 025A10
 	move.l	#Kitsune_DashAnim,(a6)	| 025A14
-| Kitsune_DashAnim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $D; after Kitsune_Dash (code read 2026-12-22)
+| Kitsune_DashAnim [C] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $D; after Kitsune_Dash (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_DashAnim:
 	tst.b	0x79(a6)	| 025A1A
 	bpl.w	Kitsune_DrawHit	| 025A1E
@@ -22958,14 +22958,14 @@ Kitsune_DashAnim:
 	move.l	d0,0x5C(a6)	| 025A4C
 	move.w	#0xA,0xB0(a6)	| 025A50
 	move.l	#Kitsune_DashWait,(a6)	| 025A56
-| Kitsune_DashWait [I] sets its speed; waits +$B0 frames; moves with its speed; after Kitsune_DashAnim (code read 2026-12-22)
+| Kitsune_DashWait [C] sets its speed; waits +$B0 frames; moves with its speed; after Kitsune_DashAnim (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_DashWait:
 	move.l	0x5C(a6),d0	| 025A5C
 	add.l	d0,0x50(a6)	| 025A60
 	subq.w	#0x1,0xB0(a6)	| 025A64
 	bpl.b	loc_025A90	| 025A68
 	move.l	#Kitsune_DashMove,(a6)	| 025A6A
-| Kitsune_DashMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Kitsune_DashWait (code read 2026-12-22)
+| Kitsune_DashMove [C] sets its speed; tests where it is on the screen; moves with its speed; after Kitsune_DashWait (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_DashMove:
 	move.l	0x5C(a6),d0	| 025A70
 	add.l	d0,0x50(a6)	| 025A74
@@ -22992,14 +22992,14 @@ Kitsune_Hop:
 	move.w	#0xC,0x74(a6)	| 025AB2
 	clr.b	0x79(a6)	| 025AB8
 	move.l	#Kitsune_HopAnim,(a6)	| 025ABC
-| Kitsune_HopAnim [I] sets its speed; until its animation ends; sub-action $D; after Kitsune_Hop (code read 2026-12-22)
+| Kitsune_HopAnim [C] sets its speed; until its animation ends; sub-action $D; after Kitsune_Hop (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_HopAnim:
 	tst.b	0x79(a6)	| 025AC2
 	bpl.w	Kitsune_DrawHit	| 025AC6
 	move.w	#0xD,0x74(a6)	| 025ACA
 	move.l	#0x68000,0x80(a6)	| 025AD0
 	move.l	#Kitsune_HopLaunch,(a6)	| 025AD8
-| Kitsune_HopLaunch [I] sets its speed; aims at a player; sets its speed toward the target; moves; after Kitsune_HopAnim (code read 2026-12-22)
+| Kitsune_HopLaunch [C] sets its speed; aims at a player; sets its speed toward the target; moves; after Kitsune_HopAnim (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_HopLaunch:
 	addq.w	#0x1,0x24(a6)	| 025ADE
 	cmpi.w	#0x20,0x24(a6)	| 025AE2
@@ -23019,7 +23019,7 @@ loc_025B16:
 	cmpi.w	#0x5A,d0	| 025B16
 	bhi.b	loc_025B2C	| 025B1A
 	move.l	#Kitsune_HopChain,(a6)	| 025B1C
-| Kitsune_HopChain [I] goes on with Kitsune_DrawHit, Kitsune_Resume; after Kitsune_HopLaunch (code read 2026-12-22)
+| Kitsune_HopChain [C] goes on with Kitsune_DrawHit, Kitsune_Resume; after Kitsune_HopLaunch (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_HopChain:
 	subq.w	#0x1,0x24(a6)	| 025B22
 	bpl.b	loc_025B2C	| 025B26
@@ -23033,14 +23033,14 @@ Kitsune_Glide:
 	move.w	#0xC,0x74(a6)	| 025B38
 	clr.b	0x79(a6)	| 025B3E
 	move.l	#Kitsune_GlideAnim,(a6)	| 025B42
-| Kitsune_GlideAnim [I] sets its speed; until its animation ends; sub-action $D; after Kitsune_Glide (code read 2026-12-22)
+| Kitsune_GlideAnim [C] sets its speed; until its animation ends; sub-action $D; after Kitsune_Glide (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_GlideAnim:
 	tst.b	0x79(a6)	| 025B48
 	bpl.w	Kitsune_DrawHit	| 025B4C
 	move.w	#0xD,0x74(a6)	| 025B50
 	move.l	#0x68000,0x80(a6)	| 025B56
 	move.l	#Kitsune_GlideLaunch,(a6)	| 025B5E
-| Kitsune_GlideLaunch [I] sets its speed; aims at a player; sets its speed toward the target; moves; after Kitsune_GlideAnim (code read 2026-12-22)
+| Kitsune_GlideLaunch [C] sets its speed; aims at a player; sets its speed toward the target; moves; after Kitsune_GlideAnim (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_GlideLaunch:
 	jsr	(Obj_AimAtP1).w	| 025B64
 	move.l	a4,0x90(a6)	| 025B68
@@ -23063,7 +23063,7 @@ Kitsune_Orbit:
 	move.w	#0xC,0x74(a6)	| 025B9E
 	clr.b	0x79(a6)	| 025BA4
 	move.l	#Kitsune_OrbitAnim,(a6)	| 025BA8
-| Kitsune_OrbitAnim [I] sets its speed; until its animation ends; sub-action $D; after Kitsune_Orbit (code read 2026-12-22)
+| Kitsune_OrbitAnim [C] sets its speed; until its animation ends; sub-action $D; after Kitsune_Orbit (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_OrbitAnim:
 	tst.b	0x79(a6)	| 025BAE
 	bpl.w	Kitsune_DrawHit	| 025BB2
@@ -23075,7 +23075,7 @@ Kitsune_OrbitAnim:
 	move.l	#0xC000,0x64(a6)	| 025BD0
 	move.w	#0xB4,0xB0(a6)	| 025BD8
 	move.l	#Kitsune_OrbitMove2,(a6)	| 025BDE
-| Kitsune_OrbitMove2 [I] tests where it is on the screen; moves; after Kitsune_OrbitAnim (code read 2026-12-22)
+| Kitsune_OrbitMove2 [C] tests where it is on the screen; moves; after Kitsune_OrbitAnim (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_OrbitMove2:
 	jsr	(Obj_ScreenColumn).w	| 025BE4
 	sub.w	d0,0x50(a6)	| 025BE8
@@ -23083,7 +23083,7 @@ Kitsune_OrbitMove2:
 	cmpi.w	#0x28,0x24(a6)	| 025BF0
 	bls.b	Kitsune_OrbitWait	| 025BF6
 	move.l	#Kitsune_OrbitWait,(a6)	| 025BF8
-| Kitsune_OrbitWait [I] sets its speed; tests where it is on the screen; sets its speed toward the target; waits +$B0 frames; after Kitsune_OrbitMove2 (code read 2026-12-22)
+| Kitsune_OrbitWait [C] sets its speed; tests where it is on the screen; sets its speed toward the target; waits +$B0 frames; after Kitsune_OrbitMove2 (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_OrbitWait:
 	move.l	0x64(a6),d0	| 025BFE
 	add.l	d0,0x80(a6)	| 025C02
@@ -23101,7 +23101,7 @@ Kitsune_OrbitWait:
 	bpl.w	loc_025C82	| 025C30
 	move.w	#0xB4,0xB0(a6)	| 025C34
 	move.l	#Kitsune_OrbitWait2,(a6)	| 025C3A
-| Kitsune_OrbitWait2 [I] sets its speed; sets its speed toward the target; waits +$B0 frames; after Kitsune_OrbitWait (code read 2026-12-22)
+| Kitsune_OrbitWait2 [C] sets its speed; sets its speed toward the target; waits +$B0 frames; after Kitsune_OrbitWait (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_OrbitWait2:
 	move.l	0x64(a6),d0	| 025C40
 	sub.l	d0,0x80(a6)	| 025C44
@@ -23116,7 +23116,7 @@ Kitsune_OrbitWait2:
 	subq.w	#0x1,0xB0(a6)	| 025C66
 	bpl.w	loc_025C82	| 025C6A
 	move.l	#Kitsune_OrbitChain,(a6)	| 025C6E
-| Kitsune_OrbitChain [I] goes on with Kitsune_DrawHit, Kitsune_Resume; after Kitsune_OrbitWait2 (code read 2026-12-22)
+| Kitsune_OrbitChain [C] goes on with Kitsune_DrawHit, Kitsune_Resume; after Kitsune_OrbitWait2 (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_OrbitChain:
 	subq.w	#0x2,0x24(a6)	| 025C74
 	bpl.b	loc_025C82	| 025C78
@@ -23147,7 +23147,7 @@ loc_025CAA:
 Kitsune_GetInDepth:
 	move.l	#Kitsune_GetInDepthLaunch,(a6)	| 025CB4
 	move.l	#0x9000,0x80(a6)	| 025CBA
-| Kitsune_GetInDepthLaunch [I] goes on with the saved routine; tests where it is on the screen; aims at a player; sets its speed toward the target; moves; sub-action $13; after Kitsune_GetInDepth (code read 2026-12-22)
+| Kitsune_GetInDepthLaunch [C] goes on with the saved routine; tests where it is on the screen; aims at a player; sets its speed toward the target; moves; sub-action $13; after Kitsune_GetInDepth (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_GetInDepthLaunch:
 	jsr	(Obj_AimAtP1).w	| 025CC2
 	move.l	a4,0x90(a6)	| 025CC6
@@ -23189,7 +23189,7 @@ Kitsune_Reenter:
 	move.l	#0x6000,0x6A(a6)	| 025D46
 	clr.l	0x64(a6)	| 025D4E
 	move.l	#Kitsune_ReenterFall,(a6)	| 025D52
-| Kitsune_ReenterFall [I] moves up and down with gravity; goes on with Kitsune_DrawHit; after Kitsune_Reenter (code read 2026-12-22)
+| Kitsune_ReenterFall [C] moves up and down with gravity; goes on with Kitsune_DrawHit; after Kitsune_Reenter (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_ReenterFall:
 	jsr	(Obj_ApplyGravity).w	| 025D58
 	bne.w	Kitsune_DrawHit	| 025D5C
@@ -23237,13 +23237,13 @@ Kitsune_HitGround:
 	move.l	#Kitsune_HitGroundHitHold,(a6)	| 025DEC
 	subq.w	#0x1,0x86(a6)	| 025DF2
 	bmi.w	Kitsune_Die	| 025DF6
-| Kitsune_HitGroundHitHold [I] waits until the attacker is done with its hit; after Kitsune_HitGround (code read 2026-12-22)
+| Kitsune_HitGroundHitHold [C] waits until the attacker is done with its hit; after Kitsune_HitGround (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_HitGroundHitHold:
 	movea.l	0xA8(a6),a0	| 025DFA
 	tst.b	0x7B(a0)	| 025DFE
 	bmi.w	Kitsune_HitStop	| 025E02
 	move.l	#Kitsune_HitGroundWait,(a6)	| 025E06
-| Kitsune_HitGroundWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after Kitsune_HitGroundHitHold (code read 2026-12-22)
+| Kitsune_HitGroundWait [C] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after Kitsune_HitGroundHitHold (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_HitGroundWait:
 	move.l	0x5C(a6),d0	| 025E0C
 	move.w	#0xE666,d1	| 025E10
@@ -23283,19 +23283,19 @@ Kitsune_HitAir:
 	move.l	#Kitsune_HitAirHitHold,(a6)	| 025E84
 	subq.w	#0x1,0x86(a6)	| 025E8A
 	bmi.w	Kitsune_Die	| 025E8E
-| Kitsune_HitAirHitHold [I] waits until the attacker is done with its hit; after Kitsune_HitAir (code read 2026-12-22)
+| Kitsune_HitAirHitHold [C] waits until the attacker is done with its hit; after Kitsune_HitAir (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_HitAirHitHold:
 	movea.l	0xA8(a6),a0	| 025E92
 	tst.b	0x7B(a0)	| 025E96
 	bmi.w	Kitsune_HitStop	| 025E9A
 	move.l	#Kitsune_HitAirWait,(a6)	| 025E9E
-| Kitsune_HitAirWait [I] waits +$B0 frames; after Kitsune_HitAirHitHold (code read 2026-12-22)
+| Kitsune_HitAirWait [C] waits +$B0 frames; after Kitsune_HitAirHitHold (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_HitAirWait:
 	subq.w	#0x1,0xB0(a6)	| 025EA4
 	bne.b	loc_025ECC	| 025EA8
 	move.b	0x21(a6),0x20(a6)	| 025EAA
 	move.l	#Kitsune_HitAirMove,(a6)	| 025EB0
-| Kitsune_HitAirMove [I] sets its speed; moves with its speed; reads or changes the hits left (+$86); after Kitsune_HitAirWait (code read 2026-12-22)
+| Kitsune_HitAirMove [C] sets its speed; moves with its speed; reads or changes the hits left (+$86); after Kitsune_HitAirWait (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_HitAirMove:
 	subq.w	#0x2,0x24(a6)	| 025EB6
 	bpl.b	loc_025ECC	| 025EBA
@@ -23350,7 +23350,7 @@ loc_025F5E:
 	cmp.w	0x50(a4),d0	| 025F66
 	bls.b	Kitsune_BlockedHitHold	| 025F6A
 	neg.w	0x5C(a6)	| 025F6C
-| Kitsune_BlockedHitHold [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after Kitsune_Blocked (code read 2026-12-22)
+| Kitsune_BlockedHitHold [C] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after Kitsune_Blocked (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_BlockedHitHold:
 	move.l	0x5C(a6),d0	| 025F70
 	move.w	#0xCCCD,d1	| 025F74
@@ -23387,7 +23387,7 @@ loc_025FD4:
 	tst.w	0x24(a6)	| 025FF0
 	bne.b	Kitsune_PushedMove	| 025FF4
 	move.w	#0xA,0x74(a6)	| 025FF6
-| Kitsune_PushedMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Kitsune_Pushed (code read 2026-12-22)
+| Kitsune_PushedMove [C] sets its speed; tests where it is on the screen; moves with its speed; after Kitsune_Pushed (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_PushedMove:
 	move.l	0x60(a6),d0	| 025FFC
 	add.l	d0,0x5C(a6)	| 026000
@@ -23397,7 +23397,7 @@ Kitsune_PushedMove:
 	cmpi.b	#0x0,d1	| 026010
 	beq.w	Kitsune_Draw	| 026014
 	move.l	#Kitsune_PushedFall,(a6)	| 026018
-| Kitsune_PushedFall [I] moves up and down with gravity; waits until the attacker is done with its hit; sets or uses its hit routine; after Kitsune_PushedMove (code read 2026-12-22)
+| Kitsune_PushedFall [C] moves up and down with gravity; waits until the attacker is done with its hit; sets or uses its hit routine; after Kitsune_PushedMove (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_PushedFall:
 	jsr	(Obj_ApplyGravity).w	| 02601E
 	movea.l	0xA8(a6),a0	| 026022
@@ -23441,7 +23441,7 @@ Kitsune_DeathCry:
 	jsr	(Sound_Queue).w	| 0260A8
 	move.w	#0x46,0xB0(a6)	| 0260AC
 	move.l	#Kitsune_DeathCryWait,(a6)	| 0260B2
-| Kitsune_DeathCryWait [I] waits +$B0 frames; after Kitsune_DeathCry (code read 2026-12-22)
+| Kitsune_DeathCryWait [C] waits +$B0 frames; after Kitsune_DeathCry (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_DeathCryWait:
 	subq.w	#0x1,0xB0(a6)	| 0260B8
 	beq.b	loc_0260C0	| 0260BC
@@ -23449,7 +23449,7 @@ Kitsune_DeathCryWait:
 loc_0260C0:
 	move.l	#Ending_SetForms,(a6)	| 0260C0
 	rts	| 0260C6
-| Kitsune_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| Kitsune_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_FrameNoCollide:
 	btst.b	#0x0,0x69(a6)	| 0260C8
 	bne.b	loc_0260D2	| 0260CE
@@ -23483,7 +23483,7 @@ Kitsune_Piece:
 	move.l	d1,0x60(a6)	| 026148
 	jsr	(Obj_FaceMoveDirection).w	| 02614C
 	move.l	#Kitsune_PieceFall,(a6)	| 026150
-| Kitsune_PieceFall [I] moves up and down with gravity; sets its speed; sub-action $11; after Kitsune_Piece (code read 2026-12-22)
+| Kitsune_PieceFall [C] moves up and down with gravity; sets its speed; sub-action $11; after Kitsune_Piece (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_PieceFall:
 	jsr	(Obj_ApplyGravity).w	| 026156
 	bne.b	Kitsune_PieceMove	| 02615A
@@ -23494,7 +23494,7 @@ Kitsune_PieceFall:
 	btst.b	#0x0,0x22(a6)	| 026170
 	beq.b	Kitsune_PieceMove	| 026176
 	subq.w	#0x4,0x5C(a6)	| 026178
-| Kitsune_PieceMove [I] sets its speed; goes on with Kitsune_Draw; moves with its speed; after Kitsune_PieceFall (code read 2026-12-22)
+| Kitsune_PieceMove [C] sets its speed; goes on with Kitsune_Draw; moves with its speed; after Kitsune_PieceFall (code read 2026-12-22) [ran in MAME, step 6]
 Kitsune_PieceMove:
 	move.l	0x5C(a6),d0	| 02617C
 	add.l	d0,0x50(a6)	| 026180
@@ -23630,7 +23630,7 @@ LionDog_LeapBack:
 	move.w	#0x12,0x74(a6)	| 02638E
 	clr.b	0x79(a6)	| 026394
 	move.l	#LionDog_LeapBackAnim,(a6)	| 026398
-| LionDog_LeapBackAnim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $13; after LionDog_LeapBack (code read 2026-12-22)
+| LionDog_LeapBackAnim [C] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $13; after LionDog_LeapBack (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_LeapBackAnim:
 	jsr	(Obj_FaceTarget).w	| 02639E
 	tst.b	0x79(a6)	| 0263A2
@@ -23669,7 +23669,7 @@ LionDog_BiteEnd:
 | LionDog_BiteAgain [C] Red lion dog: back to LionDog_Bite. Forced in MAME 2026-12-19 (area 2 boss state, mame_force.lua): N flag cleared at $02641E.
 LionDog_BiteAgain:
 	bra.w	LionDog_Bite	| 02642C
-| LionDog_BiteEndChain [I] goes on with LionDog_Think; branched to from LionDog_BiteEnd (code read 2026-12-22)
+| LionDog_BiteEndChain [C] goes on with LionDog_Think; branched to from LionDog_BiteEnd (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_BiteEndChain:
 	bra.w	LionDog_Think	| 026430
 | LionDog_Breath [C] Red lion dog: sub-action $16 for 20-83 frames, then sub-action $17 spits LionDog_Fireball (sound $57). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
@@ -23680,7 +23680,7 @@ LionDog_Breath:
 	addi.w	#0x14,d0	| 026442
 	move.w	d0,0xB0(a6)	| 026446
 	move.l	#LionDog_BreathWait,(a6)	| 02644A
-| LionDog_BreathWait [I] aims at a player; spawns LionDog_Fireball; sound $57; waits +$B0 frames; sub-action $17; after LionDog_Breath (code read 2026-12-22)
+| LionDog_BreathWait [C] aims at a player; spawns LionDog_Fireball; sound $57; waits +$B0 frames; sub-action $17; after LionDog_Breath (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_BreathWait:
 	jsr	(Obj_FaceTarget).w	| 026450
 	subq.w	#0x1,0xB0(a6)	| 026454
@@ -23693,7 +23693,7 @@ LionDog_BreathWait:
 	move.w	#0x57,d0	| 026472
 	jsr	(Sound_PlayPanned).w	| 026476
 	move.l	#LionDog_BreathAnim,(a6)	| 02647A
-| LionDog_BreathAnim [I] goes on with Kitsune_DrawHit; until its animation ends; after LionDog_BreathWait (code read 2026-12-22)
+| LionDog_BreathAnim [C] goes on with Kitsune_DrawHit; until its animation ends; after LionDog_BreathWait (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_BreathAnim:
 	tst.b	0x79(a6)	| 026480
 	bpl.w	Kitsune_DrawHit	| 026484
@@ -23741,13 +23741,13 @@ LionDog_HitGround:
 	move.l	#LionDog_HitGroundHitHold,(a6)	| 026516
 	subq.w	#0x1,0x86(a6)	| 02651C
 	bmi.w	LionDog_Die	| 026520
-| LionDog_HitGroundHitHold [I] waits until the attacker is done with its hit; after LionDog_HitGround (code read 2026-12-22)
+| LionDog_HitGroundHitHold [C] waits until the attacker is done with its hit; after LionDog_HitGround (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_HitGroundHitHold:
 	movea.l	0xA8(a6),a0	| 026524
 	tst.b	0x7B(a0)	| 026528
 	bmi.w	LionDog_HitStop	| 02652C
 	move.l	#LionDog_HitGroundWait,(a6)	| 026530
-| LionDog_HitGroundWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after LionDog_HitGroundHitHold (code read 2026-12-22)
+| LionDog_HitGroundWait [C] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after LionDog_HitGroundHitHold (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_HitGroundWait:
 	move.l	0x5C(a6),d0	| 026536
 	move.w	#0xE666,d1	| 02653A
@@ -23787,19 +23787,19 @@ LionDog_HitAir:
 	move.l	#LionDog_HitAirHitHold,(a6)	| 0265AE
 	subq.w	#0x1,0x86(a6)	| 0265B4
 	bmi.w	LionDog_Die	| 0265B8
-| LionDog_HitAirHitHold [I] waits until the attacker is done with its hit; after LionDog_HitAir (code read 2026-12-22)
+| LionDog_HitAirHitHold [C] waits until the attacker is done with its hit; after LionDog_HitAir (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_HitAirHitHold:
 	movea.l	0xA8(a6),a0	| 0265BC
 	tst.b	0x7B(a0)	| 0265C0
 	bmi.w	LionDog_HitStop	| 0265C4
 	move.l	#LionDog_HitAirWait,(a6)	| 0265C8
-| LionDog_HitAirWait [I] waits +$B0 frames; after LionDog_HitAirHitHold (code read 2026-12-22)
+| LionDog_HitAirWait [C] waits +$B0 frames; after LionDog_HitAirHitHold (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_HitAirWait:
 	subq.w	#0x1,0xB0(a6)	| 0265CE
 	bne.b	loc_0265F2	| 0265D2
 	move.b	0x21(a6),0x20(a6)	| 0265D4
 	move.l	#LionDog_HitAirFall,(a6)	| 0265DA
-| LionDog_HitAirFall [I] moves up and down with gravity; sets its speed; moves with its speed; reads or changes the hits left (+$86); after LionDog_HitAirWait (code read 2026-12-22)
+| LionDog_HitAirFall [C] moves up and down with gravity; sets its speed; moves with its speed; reads or changes the hits left (+$86); after LionDog_HitAirWait (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_HitAirFall:
 	jsr	(Obj_ApplyGravity).w	| 0265E0
 	bne.b	loc_0265F2	| 0265E4
@@ -23843,7 +23843,7 @@ LionDog_Blocked:
 	cmp.w	0x50(a4),d0	| 026668
 	bls.b	LionDog_BlockedHitHold	| 02666C
 	move.w	#0x3,0x5C(a6)	| 02666E
-| LionDog_BlockedHitHold [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after LionDog_Blocked (code read 2026-12-22)
+| LionDog_BlockedHitHold [C] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after LionDog_Blocked (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_BlockedHitHold:
 	move.l	0x5C(a6),d0	| 026674
 	move.w	#0xCCCD,d1	| 026678
@@ -23872,7 +23872,7 @@ loc_0266CC:
 	jsr	(Obj_FaceMoveDirection).w	| 0266D2
 	eori.b	#0x1,0x22(a6)	| 0266D6
 	move.l	#LionDog_PushedFall,(a6)	| 0266DC
-| LionDog_PushedFall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; after LionDog_Pushed (code read 2026-12-22)
+| LionDog_PushedFall [C] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; after LionDog_Pushed (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_PushedFall:
 	move.l	0x60(a6),d0	| 0266E2
 	add.l	d0,0x5C(a6)	| 0266E6
@@ -23883,7 +23883,7 @@ LionDog_PushedFall:
 	cmpi.b	#0x0,d1	| 0266FA
 	beq.w	Kitsune_Draw	| 0266FE
 	move.l	#LionDog_PushedHitHold,(a6)	| 026702
-| LionDog_PushedHitHold [I] waits until the attacker is done with its hit; sets or uses its hit routine; after LionDog_PushedFall (code read 2026-12-22)
+| LionDog_PushedHitHold [C] waits until the attacker is done with its hit; sets or uses its hit routine; after LionDog_PushedFall (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_PushedHitHold:
 	movea.l	0xA8(a6),a0	| 026708
 	movea.l	0x94(a0),a0	| 02670C
@@ -23901,7 +23901,7 @@ LionDog_Die:
 	move.w	#0x1A7E,d0	| 02673E
 	jsr	(Sound_Queue).w	| 026742
 	jsr	(Obj_ReleaseScrollLock).w	| 026746
-| LionDog_DieZoom [I] changes its size; sub-action $1A; after LionDog_Die (code read 2026-12-22)
+| LionDog_DieZoom [C] changes its size; sub-action $1A; after LionDog_Die (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_DieZoom:
 	subq.b	#0x3,0x68(a6)	| 02674A
 	subq.b	#0x3,0x69(a6)	| 02674E
@@ -23913,7 +23913,7 @@ LionDog_DieZoom:
 	clr.b	0x22(a6)	| 02676A
 	move.w	#0x1A,0x74(a6)	| 02676E
 	move.w	#0x3C,0xB0(a6)	| 026774
-| LionDog_DieWait [I] waits +$B0 frames; sub-action $F; after LionDog_DieZoom (code read 2026-12-22)
+| LionDog_DieWait [C] waits +$B0 frames; sub-action $F; after LionDog_DieZoom (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_DieWait:
 	subq.w	#0x1,0xB0(a6)	| 02677A
 	bne.w	loc_0267A8	| 02677E
@@ -23922,7 +23922,7 @@ LionDog_DieWait:
 	move.l	#LionDog_FrameNoCollide,(a6)	| 02678E
 	movea.l	0x94(a6),a0	| 026794
 	move.w	#0xFFFF,0xBC(a0)	| 026798
-| LionDog_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| LionDog_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 LionDog_FrameNoCollide:
 	tst.b	0x79(a6)	| 02679E
 	bpl.b	loc_0267A8	| 0267A2
@@ -24163,7 +24163,7 @@ Yoshitsune_Draw:
 	jsr	(Obj_UpdateScreenPos).w	| 026B1E
 	move.w	0x54(a6),0xA(a6)	| 026B22
 	jmp	(DrawList_Add).w	| 026B28
-| Yoshitsune_IntroPoseClearText [I] goes on with Fix_FillRect; clears a fix text; called by Yoshitsune_IntroPose (code read 2026-12-22)
+| Yoshitsune_IntroPoseClearText [C] goes on with Fix_FillRect; clears a fix text; called by Yoshitsune_IntroPose (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_IntroPoseClearText:
 	move.w	#0x7016,d2	| 026B2C
 	moveq	#0x27,d0	| 026B30
@@ -24261,7 +24261,7 @@ loc_026C2A:
 	move.w	#0xA,0x74(a6)	| 026C62
 	clr.b	0x79(a6)	| 026C68
 	move.l	#Yoshitsune_HopBackAnim,(a6)	| 026C6C
-| Yoshitsune_HopBackAnim [I] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_HopBack (code read 2026-12-22)
+| Yoshitsune_HopBackAnim [C] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_HopBack (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_HopBackAnim:
 	tst.b	0x79(a6)	| 026C72
 	bpl.w	Yoshitsune_DrawHit	| 026C76
@@ -24269,7 +24269,7 @@ Yoshitsune_HopBackAnim:
 	move.l	#0x98000,0x64(a6)	| 026C80
 	move.l	#0x9000,0x6A(a6)	| 026C88
 	move.l	#Yoshitsune_HopBackFall,(a6)	| 026C90
-| Yoshitsune_HopBackFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $C; after Yoshitsune_HopBackAnim (code read 2026-12-22)
+| Yoshitsune_HopBackFall [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $C; after Yoshitsune_HopBackAnim (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_HopBackFall:
 	move.l	0x5C(a6),d0	| 026C96
 	add.l	d0,0x50(a6)	| 026C9A
@@ -24281,7 +24281,7 @@ Yoshitsune_HopBackFall:
 	move.l	#Yoshitsune_HopBackWait,(a6)	| 026CB2
 	move.w	#0xC,0x74(a6)	| 026CB8
 	clr.b	0x79(a6)	| 026CBE
-| Yoshitsune_HopBackWait [I] tests where it is on the screen; aims at a player; waits +$B2 frames; until its animation ends; after Yoshitsune_HopBackFall (code read 2026-12-22)
+| Yoshitsune_HopBackWait [C] tests where it is on the screen; aims at a player; waits +$B2 frames; until its animation ends; after Yoshitsune_HopBackFall (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_HopBackWait:
 	tst.b	0x79(a6)	| 026CC2
 	bpl.w	Yoshitsune_DrawHit	| 026CC6
@@ -24321,7 +24321,7 @@ Yoshitsune_Reenter:
 Yoshitsune_LeapAt:
 	move.l	#Yoshitsune_LeapAtLaunch,0xC(a6)	| 026D28
 	bra.w	Yoshitsune_GetInDepth	| 026D30
-| Yoshitsune_LeapAtLaunch [I] sets its speed; aims at a player; sets its speed toward the target; sub-action $A; after Yoshitsune_LeapAt (code read 2026-12-22)
+| Yoshitsune_LeapAtLaunch [C] sets its speed; aims at a player; sets its speed toward the target; sub-action $A; after Yoshitsune_LeapAt (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_LeapAtLaunch:
 	movea.l	0x90(a6),a0	| 026D34
 	cmpi.w	#0xFFFF,0x6(a0)	| 026D38
@@ -24343,14 +24343,14 @@ loc_026D4A:
 	move.w	#0xA,0x74(a6)	| 026D70
 	clr.b	0x79(a6)	| 026D76
 	move.l	#Yoshitsune_LeapAtAnim,(a6)	| 026D7A
-| Yoshitsune_LeapAtAnim [I] sets its speed; until its animation ends; after Yoshitsune_LeapAtLaunch (code read 2026-12-22)
+| Yoshitsune_LeapAtAnim [C] sets its speed; until its animation ends; after Yoshitsune_LeapAtLaunch (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_LeapAtAnim:
 	tst.b	0x79(a6)	| 026D80
 	bpl.w	Yoshitsune_DrawHit	| 026D84
 	move.l	#0x99000,0x64(a6)	| 026D88
 	move.l	#0x9000,0x6A(a6)	| 026D90
 	move.l	#Yoshitsune_LeapAtFall,(a6)	| 026D98
-| Yoshitsune_LeapAtFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $C; after Yoshitsune_LeapAtAnim (code read 2026-12-22)
+| Yoshitsune_LeapAtFall [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $C; after Yoshitsune_LeapAtAnim (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_LeapAtFall:
 	move.l	0x5C(a6),d0	| 026D9E
 	add.l	d0,0x50(a6)	| 026DA2
@@ -24362,17 +24362,17 @@ Yoshitsune_LeapAtFall:
 	move.l	#Yoshitsune_LeapAtAnim2,(a6)	| 026DBA
 	move.w	#0xC,0x74(a6)	| 026DC0
 	clr.b	0x79(a6)	| 026DC6
-| Yoshitsune_LeapAtAnim2 [I] goes on with Yoshitsune_GetInDepth; until its animation ends; after Yoshitsune_LeapAtFall (code read 2026-12-22)
+| Yoshitsune_LeapAtAnim2 [C] goes on with Yoshitsune_GetInDepth; until its animation ends; after Yoshitsune_LeapAtFall (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_LeapAtAnim2:
 	tst.b	0x79(a6)	| 026DCA
 	bpl.w	Yoshitsune_DrawHit	| 026DCE
 	move.l	#Yoshitsune_LeapAtChain,0xC(a6)	| 026DD2
 	bra.w	Yoshitsune_GetInDepth	| 026DDA
-| Yoshitsune_LeapAtChain [I] goes on with Yoshitsune_SlashLow; after Yoshitsune_LeapAtAnim2 (code read 2026-12-22)
+| Yoshitsune_LeapAtChain [C] goes on with Yoshitsune_SlashLow; after Yoshitsune_LeapAtAnim2 (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_LeapAtChain:
 	move.l	#Yoshitsune_LeapAtChain2,0xC(a6)	| 026DDE
 	bra.w	Yoshitsune_SlashLow	| 026DE6
-| Yoshitsune_LeapAtChain2 [I] goes on with Yoshitsune_SlashHigh, Yoshitsune_Think; after Yoshitsune_LeapAtChain (code read 2026-12-22)
+| Yoshitsune_LeapAtChain2 [C] goes on with Yoshitsune_SlashHigh, Yoshitsune_Think; after Yoshitsune_LeapAtChain (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_LeapAtChain2:
 	move.l	#Yoshitsune_Think,0xC(a6)	| 026DEA
 	bra.w	Yoshitsune_SlashHigh	| 026DF2
@@ -24392,7 +24392,7 @@ Yoshitsune_Waves:
 	addq.w	#0x3,d0	| 026E1E
 	move.w	d0,0xB8(a6)	| 026E20
 	move.l	#Yoshitsune_WavesWait,0xC(a6)	| 026E24
-| Yoshitsune_WavesWait [I] goes on with Yoshitsune_DrawHit, Yoshitsune_Swing; waits +$B8 frames; after Yoshitsune_Waves (code read 2026-12-22)
+| Yoshitsune_WavesWait [C] goes on with Yoshitsune_DrawHit, Yoshitsune_Swing; waits +$B8 frames; after Yoshitsune_Waves (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_WavesWait:
 	subq.w	#0x1,0xB8(a6)	| 026E2C
 	beq.b	loc_026E36	| 026E30
@@ -24426,7 +24426,7 @@ Yoshitsune_JumpAway:
 	move.w	#0xA,0x74(a6)	| 026E96
 	clr.b	0x79(a6)	| 026E9C
 	move.l	#Yoshitsune_JumpAwayAnim,(a6)	| 026EA0
-| Yoshitsune_JumpAwayAnim [I] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_JumpAway (code read 2026-12-22)
+| Yoshitsune_JumpAwayAnim [C] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_JumpAway (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_JumpAwayAnim:
 	tst.b	0x79(a6)	| 026EA6
 	bpl.w	Yoshitsune_DrawHit	| 026EAA
@@ -24434,7 +24434,7 @@ Yoshitsune_JumpAwayAnim:
 	move.l	#0x99000,0x64(a6)	| 026EB4
 	move.l	#0x9000,0x6A(a6)	| 026EBC
 	move.l	#Yoshitsune_JumpAwayFall,(a6)	| 026EC4
-| Yoshitsune_JumpAwayFall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; sub-action $C; after Yoshitsune_JumpAwayAnim (code read 2026-12-22)
+| Yoshitsune_JumpAwayFall [C] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; sub-action $C; after Yoshitsune_JumpAwayAnim (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_JumpAwayFall:
 	move.l	0x5C(a6),d0	| 026ECA
 	add.l	d0,0x50(a6)	| 026ECE
@@ -24455,7 +24455,7 @@ loc_026EF8:
 	move.l	#Yoshitsune_JumpAwayAnim2,(a6)	| 026F00
 	move.w	#0xC,0x74(a6)	| 026F06
 	clr.b	0x79(a6)	| 026F0C
-| Yoshitsune_JumpAwayAnim2 [I] goes on with Yoshitsune_Guard, Yoshitsune_Think; aims at a player; until its animation ends; after Yoshitsune_JumpAwayFall (code read 2026-12-22)
+| Yoshitsune_JumpAwayAnim2 [C] goes on with Yoshitsune_Guard, Yoshitsune_Think; aims at a player; until its animation ends; after Yoshitsune_JumpAwayFall (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_JumpAwayAnim2:
 	tst.b	0x79(a6)	| 026F10
 	bpl.w	Yoshitsune_DrawHit	| 026F14
@@ -24465,7 +24465,7 @@ Yoshitsune_JumpAwayAnim2:
 | Yoshitsune_Move04Chain [I] goes on with Yoshitsune_LeapAt; entry of Yoshitsune_MoveTable (code read 2026-12-22)
 Yoshitsune_Move04Chain:
 	bra.w	Yoshitsune_LeapAt	| 026F28
-| Yoshitsune_Move05Chain [I] goes on with Yoshitsune_JumpAway; entry of Yoshitsune_MoveTable (code read 2026-12-22)
+| Yoshitsune_Move05Chain [C] goes on with Yoshitsune_JumpAway; entry of Yoshitsune_MoveTable (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_Move05Chain:
 	bra.w	Yoshitsune_JumpAway	| 026F2C
 | Yoshitsune_GetInDepth [C] Yoshitsune: moves up or down (sub-action $19) to the target's depth, then the next step (+$0C); turns to the nearest target in its depth. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
@@ -24473,7 +24473,7 @@ Yoshitsune_GetInDepth:
 	move.l	#Yoshitsune_GetInDepthAim,(a6)	| 026F30
 	move.l	#0x30000,0x80(a6)	| 026F36
 	move.w	#0x19,0x74(a6)	| 026F3E
-| Yoshitsune_GetInDepthAim [I] goes on with Yoshitsune_Guard, Yoshitsune_Think; aims at a player; after Yoshitsune_GetInDepth (code read 2026-12-22)
+| Yoshitsune_GetInDepthAim [C] goes on with Yoshitsune_Guard, Yoshitsune_Think; aims at a player; after Yoshitsune_GetInDepth (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_GetInDepthAim:
 	jsr	(Obj_AimNearestInList).w	| 026F44
 	tst.w	d1	| 026F48
@@ -24507,7 +24507,7 @@ Yoshitsune_Vanish:
 	move.w	#0xA,0x74(a6)	| 026FA6
 	clr.b	0x79(a6)	| 026FAC
 	move.l	#Yoshitsune_VanishAnim,(a6)	| 026FB0
-| Yoshitsune_VanishAnim [I] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_Vanish (code read 2026-12-22)
+| Yoshitsune_VanishAnim [C] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_Vanish (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_VanishAnim:
 	tst.b	0x79(a6)	| 026FB6
 	bpl.w	Yoshitsune_Draw	| 026FBA
@@ -24526,7 +24526,7 @@ Yoshitsune_Drop:
 	move.l	0x50(a0),0x50(a6)	| 026FF6
 	move.l	0x54(a0),0x54(a6)	| 026FFC
 	move.l	#Yoshitsune_DropFall,(a6)	| 027002
-| Yoshitsune_DropFall [I] moves up and down with gravity; sub-action $C; after Yoshitsune_Drop (code read 2026-12-22)
+| Yoshitsune_DropFall [C] moves up and down with gravity; sub-action $C; after Yoshitsune_Drop (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_DropFall:
 	move.b	#0x2,0x1E(a6)	| 027008
 	jsr	(Obj_ApplyGravity).w	| 02700E
@@ -24550,7 +24550,7 @@ Yoshitsune_Dash:
 	move.w	d0,0x5C(a6)	| 027056
 	bne.b	Yoshitsune_DashWait	| 02705A
 	move.w	#0xFFFF,0x5C(a6)	| 02705C
-| Yoshitsune_DashWait [I] sets its speed; tests where it is on the screen; aims at a player; sets its speed toward the target; waits +$B0 frames; moves; sub-action $A; after Yoshitsune_Dash (code read 2026-12-22)
+| Yoshitsune_DashWait [C] sets its speed; tests where it is on the screen; aims at a player; sets its speed toward the target; waits +$B0 frames; moves; sub-action $A; after Yoshitsune_Dash (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_DashWait:
 	jsr	(Obj_ScreenColumn).w	| 027062
 	tst.w	d0	| 027066
@@ -24574,7 +24574,7 @@ loc_027070:
 	clr.b	0x79(a6)	| 0270AC
 	jsr	(Obj_FaceMoveDirection).w	| 0270B0
 	move.l	#Yoshitsune_DashAnim,(a6)	| 0270B4
-| Yoshitsune_DashAnim [I] sets its speed; until its animation ends; after Yoshitsune_DashWait (code read 2026-12-22)
+| Yoshitsune_DashAnim [C] sets its speed; until its animation ends; after Yoshitsune_DashWait (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_DashAnim:
 	tst.b	0x79(a6)	| 0270BA
 	bpl.w	Yoshitsune_Draw	| 0270BE
@@ -24593,7 +24593,7 @@ Yoshitsune_DashLeap:
 	move.l	#Yoshitsune_DashLeapAnim,(a6)	| 0270F4
 	move.w	#0xC,0x74(a6)	| 0270FA
 	clr.b	0x79(a6)	| 027100
-| Yoshitsune_DashLeapAnim [I] goes on with Yoshitsune_DrawHit; until its animation ends; after Yoshitsune_DashLeap (code read 2026-12-22)
+| Yoshitsune_DashLeapAnim [C] goes on with Yoshitsune_DrawHit; until its animation ends; after Yoshitsune_DashLeap (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_DashLeapAnim:
 	tst.b	0x79(a6)	| 027104
 	bpl.w	Yoshitsune_DrawHit	| 027108
@@ -24608,7 +24608,7 @@ Yoshitsune_Guard:
 	move.w	d0,0xB2(a6)	| 027128
 	clr.b	0x79(a6)	| 02712C
 	move.l	#Yoshitsune_GuardWait,(a6)	| 027130
-| Yoshitsune_GuardWait [I] goes on with the saved routine; aims at a player; waits +$B2 frames; after Yoshitsune_Guard (code read 2026-12-22)
+| Yoshitsune_GuardWait [C] goes on with the saved routine; aims at a player; waits +$B2 frames; after Yoshitsune_Guard (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_GuardWait:
 	movea.l	0x90(a6),a0	| 027136
 	cmpi.w	#0xFFFF,0x6(a0)	| 02713A
@@ -24638,7 +24638,7 @@ Yoshitsune_Swing:
 	clr.b	0x79(a6)	| 027182
 	clr.b	0x70(a6)	| 027186
 	move.l	#Yoshitsune_SwingAim,(a6)	| 02718A
-| Yoshitsune_SwingAim [I] aims at a player; spawns Yoshitsune_Wave; acts on a given animation frame; after Yoshitsune_Swing (code read 2026-12-22)
+| Yoshitsune_SwingAim [C] aims at a player; spawns Yoshitsune_Wave; acts on a given animation frame; after Yoshitsune_Swing (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_SwingAim:
 	jsr	(Obj_FaceTarget).w	| 027190
 	btst.b	#0x3,0x79(a6)	| 027194
@@ -24719,13 +24719,13 @@ Yoshitsune_HitGround:
 	subq.w	#0x1,0x86(a6)	| 027294
 	beq.w	Yoshitsune_Die	| 027298
 	bmi.w	Yoshitsune_Die	| 02729C
-| Yoshitsune_HitGroundHitHold [I] waits until the attacker is done with its hit; after Yoshitsune_HitGround (code read 2026-12-22)
+| Yoshitsune_HitGroundHitHold [C] waits until the attacker is done with its hit; after Yoshitsune_HitGround (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_HitGroundHitHold:
 	movea.l	0xA8(a6),a0	| 0272A0
 	tst.b	0x7B(a0)	| 0272A4
 	bmi.w	Yoshitsune_HitStop	| 0272A8
 	move.l	#Yoshitsune_HitGroundWait,(a6)	| 0272AC
-| Yoshitsune_HitGroundWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after Yoshitsune_HitGroundHitHold (code read 2026-12-22)
+| Yoshitsune_HitGroundWait [C] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after Yoshitsune_HitGroundHitHold (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_HitGroundWait:
 	move.l	0x5C(a6),d0	| 0272B2
 	move.w	#0xEF36,d1	| 0272B6
@@ -24765,19 +24765,19 @@ Yoshitsune_HitAir:
 	move.l	#Yoshitsune_HitAirHitHold,(a6)	| 02732A
 	subq.w	#0x1,0x86(a6)	| 027330
 	bmi.w	Yoshitsune_Die	| 027334
-| Yoshitsune_HitAirHitHold [I] waits until the attacker is done with its hit; after Yoshitsune_HitAir (code read 2026-12-22)
+| Yoshitsune_HitAirHitHold [C] waits until the attacker is done with its hit; after Yoshitsune_HitAir (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_HitAirHitHold:
 	movea.l	0xA8(a6),a0	| 027338
 	tst.b	0x7B(a0)	| 02733C
 	bmi.w	Yoshitsune_HitStop	| 027340
 	move.l	#Yoshitsune_HitAirWait,(a6)	| 027344
-| Yoshitsune_HitAirWait [I] waits +$B0 frames; after Yoshitsune_HitAirHitHold (code read 2026-12-22)
+| Yoshitsune_HitAirWait [C] waits +$B0 frames; after Yoshitsune_HitAirHitHold (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_HitAirWait:
 	subq.w	#0x1,0xB0(a6)	| 02734A
 	bne.b	loc_02736E	| 02734E
 	move.b	0x21(a6),0x20(a6)	| 027350
 	move.l	#Yoshitsune_HitAirFall,(a6)	| 027356
-| Yoshitsune_HitAirFall [I] moves up and down with gravity; sets its speed; moves with its speed; reads or changes the hits left (+$86); after Yoshitsune_HitAirWait (code read 2026-12-22)
+| Yoshitsune_HitAirFall [C] moves up and down with gravity; sets its speed; moves with its speed; reads or changes the hits left (+$86); after Yoshitsune_HitAirWait (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_HitAirFall:
 	jsr	(Obj_ApplyGravity).w	| 02735C
 	bne.b	loc_02736E	| 027360
@@ -24829,7 +24829,7 @@ Yoshitsune_Blocked:
 	cmp.w	0x50(a4),d0	| 027402
 	bls.b	Yoshitsune_BlockedHitHold	| 027406
 	neg.w	0x5C(a6)	| 027408
-| Yoshitsune_BlockedHitHold [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after Yoshitsune_Blocked (code read 2026-12-22)
+| Yoshitsune_BlockedHitHold [C] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after Yoshitsune_Blocked (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_BlockedHitHold:
 	move.l	0x5C(a6),d0	| 02740C
 	move.w	#0xCFCD,d1	| 027410
@@ -24861,7 +24861,7 @@ loc_02745E:
 	tst.l	0x24(a6)	| 02747A
 	bne.b	Yoshitsune_PushedMove	| 02747E
 	move.w	#0x11,0x74(a6)	| 027480
-| Yoshitsune_PushedMove [I] sets its speed; tests where it is on the screen; moves with its speed; after Yoshitsune_Pushed (code read 2026-12-22)
+| Yoshitsune_PushedMove [C] sets its speed; tests where it is on the screen; moves with its speed; after Yoshitsune_Pushed (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_PushedMove:
 	move.l	0x60(a6),d0	| 027486
 	add.l	d0,0x5C(a6)	| 02748A
@@ -24871,7 +24871,7 @@ Yoshitsune_PushedMove:
 	cmpi.b	#0x0,d1	| 02749A
 	beq.w	Yoshitsune_Draw	| 02749E
 	move.l	#Yoshitsune_PushedFall,(a6)	| 0274A2
-| Yoshitsune_PushedFall [I] moves up and down with gravity; waits until the attacker is done with its hit; sets or uses its hit routine; after Yoshitsune_PushedMove (code read 2026-12-22)
+| Yoshitsune_PushedFall [C] moves up and down with gravity; waits until the attacker is done with its hit; sets or uses its hit routine; after Yoshitsune_PushedMove (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_PushedFall:
 	jsr	(Obj_ApplyGravity).w	| 0274A8
 	movea.l	0xA8(a6),a0	| 0274AC
@@ -24887,7 +24887,7 @@ Yoshitsune_Die:
 	clr.b	0x79(a6)	| 0274D4
 	move.w	#0x3,0xBC(a6)	| 0274D8
 	move.l	#Yoshitsune_DieAnim,(a6)	| 0274DE
-| Yoshitsune_DieAnim [I] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_Die (code read 2026-12-22)
+| Yoshitsune_DieAnim [C] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_Die (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_DieAnim:
 	tst.b	0x79(a6)	| 0274E4
 	bpl.w	Yoshitsune_Draw	| 0274E8
@@ -24897,7 +24897,7 @@ Yoshitsune_DieAnim:
 	move.l	#0x4000,0x6A(a6)	| 0274FC
 	move.l	#0xC0000,0x64(a6)	| 027504
 	move.l	#Yoshitsune_DieFall,(a6)	| 02750C
-| Yoshitsune_DieFall [I] moves up and down with gravity; after Yoshitsune_DieAnim (code read 2026-12-22)
+| Yoshitsune_DieFall [C] moves up and down with gravity; after Yoshitsune_DieAnim (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_DieFall:
 	jsr	(Obj_ApplyGravity).w	| 027512
 	cmpi.w	#0xFA,0x24(a6)	| 027516
@@ -24910,7 +24910,7 @@ Yoshitsune_DieFall:
 	move.w	d0,0x54(a6)	| 027534
 	move.b	#0x2,0x1E(a6)	| 027538
 	move.l	#Yoshitsune_DieFall2,(a6)	| 02753E
-| Yoshitsune_DieFall2 [I] moves up and down with gravity; sub-action $C; after Yoshitsune_DieFall (code read 2026-12-22)
+| Yoshitsune_DieFall2 [C] moves up and down with gravity; sub-action $C; after Yoshitsune_DieFall (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_DieFall2:
 	jsr	(Obj_ApplyGravity).w	| 027544
 	bne.w	Yoshitsune_Draw	| 027548
@@ -24925,7 +24925,7 @@ Yoshitsune_DeathPose:
 	move.w	#0x14,0x74(a6)	| 02756A
 	clr.b	0x79(a6)	| 027570
 	move.l	#Yoshitsune_DeathPoseSpawn,(a6)	| 027574
-| Yoshitsune_DeathPoseSpawn [I] spawns Yoshitsune_Rift; acts on a given animation frame; after Yoshitsune_DeathPose (code read 2026-12-22)
+| Yoshitsune_DeathPoseSpawn [C] spawns Yoshitsune_Rift; acts on a given animation frame; after Yoshitsune_DeathPose (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_DeathPoseSpawn:
 	btst.b	#0x3,0x79(a6)	| 02757A
 	beq.w	Yoshitsune_Draw	| 027580
@@ -24949,7 +24949,7 @@ Yoshitsune_Quake:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0275C6
 	beq.b	Yoshitsune_QuakeWait	| 0275CA
 	move.w	#0xA7,0xB0(a6)	| 0275CC
-| Yoshitsune_QuakeWait [I] waits +$B0 frames; sub-action $15; after Yoshitsune_Quake (code read 2026-12-22)
+| Yoshitsune_QuakeWait [C] waits +$B0 frames; sub-action $15; after Yoshitsune_Quake (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_QuakeWait:
 	addi.w	#0x40,(RASTER_STRENGTH-A5_BASE,a5)	| 0275D2
 	addi.l	#0x1000,(BG1_SPEED_X-A5_BASE,a5)	| 0275D8
@@ -24971,7 +24971,7 @@ Yoshitsune_Transform:
 	jsr	(Task_Spawn).w	| 027618
 	move.l	a1,0x9C(a6)	| 02761C
 	move.l	#Yoshitsune_TransformSpawn,(a6)	| 027620
-| Yoshitsune_TransformSpawn [I] spawns BlueDragon_Start; ends the object; after Yoshitsune_Transform (code read 2026-12-22)
+| Yoshitsune_TransformSpawn [C] spawns BlueDragon_Start; ends the object; after Yoshitsune_Transform (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_TransformSpawn:
 	movea.l	0x9C(a6),a1	| 027626
 	move.l	0x24(a1),0x24(a6)	| 02762A
@@ -25010,7 +25010,7 @@ Yoshitsune_Rise:
 	jsr	(Sound_Queue).w	| 0276BA
 	move.w	#0x1AC3,d0	| 0276BE
 	jsr	(Sound_Queue).w	| 0276C2
-| Yoshitsune_RiseFall [I] moves up and down with gravity; sets its speed; ends the object; after Yoshitsune_Rise (code read 2026-12-22)
+| Yoshitsune_RiseFall [C] moves up and down with gravity; sets its speed; ends the object; after Yoshitsune_Rise (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_RiseFall:
 	jsr	(Obj_ApplyGravity).w	| 0276C6
 	beq.w	loc_0276EE	| 0276CA
@@ -25027,7 +25027,7 @@ Yoshitsune_SceneFade:
 	move.w	#0x8,0xB0(a6)	| 0276F2
 	move.w	#0x0,(FADE_LEVEL-A5_BASE,a5)	| 0276F8
 	move.l	#Yoshitsune_SceneFadeWait,(a6)	| 0276FE
-| Yoshitsune_SceneFadeWait [I] loads a palette; waits +$B0 frames; after Yoshitsune_SceneFade (code read 2026-12-22)
+| Yoshitsune_SceneFadeWait [C] loads a palette; waits +$B0 frames; after Yoshitsune_SceneFade (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_SceneFadeWait:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 027704
 	lea.l	(Yoshitsune_ScenePalette,pc),a0	| 02770A
@@ -25052,7 +25052,7 @@ loc_027720:
 	move.w	#0xFFC0,(FADE_LEVEL-A5_BASE,a5)	| 027752
 	move.w	#0x28,0xB2(a6)	| 027758
 	move.l	#Yoshitsune_SceneFadePalette,(a6)	| 02775E
-| Yoshitsune_SceneFadePalette [I] loads a palette; after Yoshitsune_SceneFadeWait (code read 2026-12-22)
+| Yoshitsune_SceneFadePalette [C] loads a palette; after Yoshitsune_SceneFadeWait (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_SceneFadePalette:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 027764
 	lea.l	(Yoshitsune_ScenePalette,pc),a0	| 02776A
@@ -25063,7 +25063,7 @@ Yoshitsune_SceneFadePalette:
 loc_02777C:
 	jsr	(Palette_LoadArea).w	| 02777C
 	rts	| 027780
-| Yoshitsune_SceneFadeSpawn [I] spawns Yoshitsune_Fx5, Yoshitsune_Fx6, Yoshitsune_Fx7; ends the object; after Yoshitsune_SceneFadePalette (code read 2026-12-22)
+| Yoshitsune_SceneFadeSpawn [C] spawns Yoshitsune_Fx5, Yoshitsune_Fx6, Yoshitsune_Fx7; ends the object; after Yoshitsune_SceneFadePalette (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_SceneFadeSpawn:
 	move.w	#0x2000,d0	| 027782
 	lea.l	(Yoshitsune_Fx5,pc),a0	| 027786
@@ -25088,7 +25088,7 @@ Yoshitsune_Rift:
 	move.w	d0,0x54(a6)	| 0277D2
 	move.l	#Yoshitsune_RiftSetup,(a6)	| 0277D6
 	bra.b	loc_02783C	| 0277DC
-| Yoshitsune_RiftSetup [I] prepares the next state; after Yoshitsune_Rift (code read 2026-12-22)
+| Yoshitsune_RiftSetup [C] prepares the next state; after Yoshitsune_Rift (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_RiftSetup:
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 0277DE
 	move.w	#0x1840,d0	| 0277E2
@@ -25101,14 +25101,14 @@ Yoshitsune_RiftSetup:
 	clr.l	(BG0_SPEED_Y-A5_BASE,a5)	| 027802
 	move.b	#0x83,(BG0_FLAGS-A5_BASE,a5)	| 027806
 	move.l	#Yoshitsune_RiftAnim,(a6)	| 02780C
-| Yoshitsune_RiftAnim [I] until its animation ends; after Yoshitsune_RiftSetup (code read 2026-12-22)
+| Yoshitsune_RiftAnim [C] until its animation ends; after Yoshitsune_RiftSetup (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_RiftAnim:
 	tst.b	0x79(a6)	| 027812
 	bpl.b	loc_02783C	| 027816
 	movea.l	0x94(a6),a0	| 027818
 	move.w	#0xFFFF,0xBE(a0)	| 02781C
 	move.l	#Yoshitsune_FrameNoCollide,(a6)	| 027822
-| Yoshitsune_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| Yoshitsune_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_FrameNoCollide:
 	movea.l	0x94(a6),a0	| 027828
 	move.l	0x24(a0),0x24(a6)	| 02782C
@@ -25133,7 +25133,7 @@ Yoshitsune_Shadow:
 	move.l	0x54(a0),0x54(a6)	| 027878
 	subq.w	#0x1,0x54(a6)	| 02787E
 	move.b	0x22(a0),0x22(a6)	| 027882
-| Yoshitsune_ShadowExit [I] goes on elsewhere; after Yoshitsune_Shadow (code read 2026-12-22)
+| Yoshitsune_ShadowExit [C] goes on elsewhere; after Yoshitsune_Shadow (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_ShadowExit:
 	movea.l	0x94(a6),a4	| 027888
 	move.w	0xBC(a4),d0	| 02788C
@@ -25149,7 +25149,7 @@ Yoshitsune_ShadowTable:
 	dc.l	Yoshitsune_ShadowChase
 	dc.l	Yoshitsune_Shadow02Chain
 	dc.l	Yoshitsune_ShadowLeave
-| Yoshitsune_Shadow00Chain [I] goes on with Yoshitsune_Draw; entry of Yoshitsune_ShadowTable (code read 2026-12-22)
+| Yoshitsune_Shadow00Chain [C] goes on with Yoshitsune_Draw; entry of Yoshitsune_ShadowTable (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_Shadow00Chain:
 	move.l	0x50(a4),0x50(a6)	| 0278AE
 	clr.l	0x80(a6)	| 0278B4
@@ -25169,7 +25169,7 @@ Yoshitsune_ShadowChase:
 loc_0278EA:
 	clr.l	0x80(a6)	| 0278EA
 	bra.w	Yoshitsune_Draw	| 0278EE
-| Yoshitsune_Shadow02Chain [I] goes on with Yoshitsune_Draw; entry of Yoshitsune_ShadowTable (code read 2026-12-22)
+| Yoshitsune_Shadow02Chain [C] goes on with Yoshitsune_Draw; entry of Yoshitsune_ShadowTable (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_Shadow02Chain:
 	bra.w	Yoshitsune_Draw	| 0278F2
 | Yoshitsune_ShadowLeave [C] Yoshitsune_Shadow: slides off to the left, then Task_Kill. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
@@ -25190,7 +25190,7 @@ Yoshitsune_IntroFlash:
 	move.l	0x54(a0),0x54(a6)	| 027936
 	addq.w	#0x1,0x54(a6)	| 02793C
 	move.b	0x22(a0),0x22(a6)	| 027940
-| Yoshitsune_IntroFlashAnim [I] ends the object; until its animation ends; after Yoshitsune_IntroFlash (code read 2026-12-22)
+| Yoshitsune_IntroFlashAnim [C] ends the object; until its animation ends; after Yoshitsune_IntroFlash (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_IntroFlashAnim:
 	tst.b	0x79(a6)	| 027946
 	bpl.w	Yoshitsune_Draw	| 02794A
@@ -25208,7 +25208,7 @@ Yoshitsune_IntroGhost:
 	addq.w	#0x1,0x54(a6)	| 027982
 	move.w	#0x48,0x24(a6)	| 027986
 	move.b	0x22(a0),0x22(a6)	| 02798C
-| Yoshitsune_IntroGhostEnd [I] sound $1A7C; ends the object; after Yoshitsune_IntroGhost (code read 2026-12-22)
+| Yoshitsune_IntroGhostEnd [C] sound $1A7C; ends the object; after Yoshitsune_IntroGhost (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_IntroGhostEnd:
 	subq.w	#0x3,0x24(a6)	| 027992
 	bpl.w	Yoshitsune_Draw	| 027996
@@ -25241,7 +25241,7 @@ loc_0279FC:
 	move.w	#0x40,0x24(a6)	| 027A04
 	move.b	#0x10,0xE4(a6)	| 027A0A
 	move.l	#Yoshitsune_FrameAndCollide,(a6)	| 027A10
-| Yoshitsune_FrameAndCollide [I] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22)
+| Yoshitsune_FrameAndCollide [C] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Yoshitsune_FrameAndCollide:
 	move.w	0x5C(a6),d0	| 027A16
 	add.w	d0,0x50(a6)	| 027A1A
@@ -25540,39 +25540,39 @@ FinalHead_AttackNear:
 	move.w	#0x2,0x74(a6)	| 027E92
 	clr.b	0x79(a6)	| 027E98
 	move.l	#FinalHead_AttackNearAnim,(a6)	| 027E9C
-| FinalHead_AttackNearAnim [I] until its animation ends; sub-action $3; after FinalHead_AttackNear (code read 2026-12-22)
+| FinalHead_AttackNearAnim [C] until its animation ends; sub-action $3; after FinalHead_AttackNear (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_AttackNearAnim:
 	tst.b	0x79(a6)	| 027EA2
 	bpl.w	FinalHead_DrawHit	| 027EA6
 	move.w	#0x3,0x74(a6)	| 027EAA
 	move.b	#0x1,0xBE(a6)	| 027EB0
 	move.l	#FinalHead_AttackNearSetup,(a6)	| 027EB6
-| FinalHead_AttackNearSetup [I] prepares the next state; after FinalHead_AttackNearAnim (code read 2026-12-22)
+| FinalHead_AttackNearSetup [C] prepares the next state; after FinalHead_AttackNearAnim (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_AttackNearSetup:
 	tst.b	0xBE(a6)	| 027EBC
 	bne.w	FinalHead_DrawHit	| 027EC0
 	move.b	#0x2,0xBE(a6)	| 027EC4
 	move.l	#FinalHead_AttackNearSetup2,(a6)	| 027ECA
-| FinalHead_AttackNearSetup2 [I] prepares the next state; after FinalHead_AttackNearSetup (code read 2026-12-22)
+| FinalHead_AttackNearSetup2 [C] prepares the next state; after FinalHead_AttackNearSetup (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_AttackNearSetup2:
 	tst.b	0xBE(a6)	| 027ED0
 	bne.w	FinalHead_DrawHit	| 027ED4
 	move.b	#0x2,0xBE(a6)	| 027ED8
 	move.l	#FinalHead_AttackNearSetup3,(a6)	| 027EDE
-| FinalHead_AttackNearSetup3 [I] prepares the next state; after FinalHead_AttackNearSetup2 (code read 2026-12-22)
+| FinalHead_AttackNearSetup3 [C] prepares the next state; after FinalHead_AttackNearSetup2 (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_AttackNearSetup3:
 	tst.b	0xBE(a6)	| 027EE4
 	bne.w	FinalHead_DrawHit	| 027EE8
 	move.b	#0x4,0xBE(a6)	| 027EEC
 	move.l	#FinalHead_AttackNearAct4,(a6)	| 027EF2
-| FinalHead_AttackNearAct4 [I] sub-action $4; after FinalHead_AttackNearSetup3 (code read 2026-12-22)
+| FinalHead_AttackNearAct4 [C] sub-action $4; after FinalHead_AttackNearSetup3 (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_AttackNearAct4:
 	tst.b	0xBE(a6)	| 027EF8
 	bne.w	FinalHead_DrawHit	| 027EFC
 	move.w	#0x3C,0xB0(a6)	| 027F00
 	move.w	#0x4,0x74(a6)	| 027F06
 	move.l	#FinalHead_AttackNearAct4Wait,(a6)	| 027F0C
-| FinalHead_AttackNearAct4Wait [I] goes on with FinalHead_Think; waits +$B0 frames; after FinalHead_AttackNearAct4 (code read 2026-12-22)
+| FinalHead_AttackNearAct4Wait [C] goes on with FinalHead_Think; waits +$B0 frames; after FinalHead_AttackNearAct4 (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_AttackNearAct4Wait:
 	subq.w	#0x1,0xB0(a6)	| 027F12
 	bne.w	FinalHead_DrawHit	| 027F16
@@ -25583,7 +25583,7 @@ FinalHead_AttackFar:
 	move.w	#0x2,0x74(a6)	| 027F24
 	clr.b	0x79(a6)	| 027F2A
 	move.l	#FinalHead_AttackFarAnim,(a6)	| 027F2E
-| FinalHead_AttackFarAnim [I] random choice; until its animation ends; sub-action $3; after FinalHead_AttackFar (code read 2026-12-22)
+| FinalHead_AttackFarAnim [C] random choice; until its animation ends; sub-action $3; after FinalHead_AttackFar (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_AttackFarAnim:
 	tst.b	0x79(a6)	| 027F34
 	bpl.w	FinalHead_DrawHit	| 027F38
@@ -25594,13 +25594,13 @@ FinalHead_AttackFarAnim:
 	add.b	(DIFFICULTY-A5_BASE,a5),d0	| 027F50
 	move.w	d0,0xB0(a6)	| 027F54
 	move.l	#FinalHead_AttackFarSetup,(a6)	| 027F58
-| FinalHead_AttackFarSetup [I] prepares the next state; after FinalHead_AttackFarAnim (code read 2026-12-22)
+| FinalHead_AttackFarSetup [C] prepares the next state; after FinalHead_AttackFarAnim (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_AttackFarSetup:
 	tst.b	0xBE(a6)	| 027F5E
 	bne.w	FinalHead_DrawHit	| 027F62
 	move.b	#0x2,0xBE(a6)	| 027F66
 	move.l	#FinalHead_AttackFarWait,(a6)	| 027F6C
-| FinalHead_AttackFarWait [I] waits +$B0 frames; after FinalHead_AttackFarSetup (code read 2026-12-22)
+| FinalHead_AttackFarWait [C] waits +$B0 frames; after FinalHead_AttackFarSetup (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_AttackFarWait:
 	tst.b	0xBE(a6)	| 027F72
 	bne.w	FinalHead_DrawHit	| 027F76
@@ -25686,7 +25686,7 @@ FinalSnake_Table:
 	dc.l	FinalSnake_UnusedWait
 	dc.l	FinalSnake_Back
 	dc.l	FinalSnake_Die
-| FinalSnake_OutSetup [I] prepares the next state; branched to from FinalSnake_Out (code read 2026-12-22)
+| FinalSnake_OutSetup [C] prepares the next state; branched to from FinalSnake_Out (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_OutSetup:
 	movea.l	0x94(a6),a0	| 02808E
 	move.b	0xBE(a0),d0	| 028092
@@ -25717,7 +25717,7 @@ FinalSnake_Shoot:
 	clr.b	0x79(a6)	| 0280E6
 	clr.b	0x70(a6)	| 0280EA
 	move.l	#FinalSnake_ShootRandom,(a6)	| 0280EE
-| FinalSnake_ShootRandom [I] random choice; spawns FinalSnake_Fireball, FinalSnake_Orb; sound $18B9, $1AC6; acts on a given animation frame; after FinalSnake_Shoot (code read 2026-12-22)
+| FinalSnake_ShootRandom [C] random choice; spawns FinalSnake_Fireball, FinalSnake_Orb; sound $18B9, $1AC6; acts on a given animation frame; after FinalSnake_Shoot (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_ShootRandom:
 	btst.b	#0x3,0x79(a6)	| 0280F4
 	beq.w	FinalSnake_OutSetup	| 0280FA
@@ -25744,7 +25744,7 @@ loc_02812A:
 	jsr	(Sound_Queue).w	| 02814A
 loc_02814E:
 	move.l	#FinalSnake_ShootAnim,(a6)	| 02814E
-| FinalSnake_ShootAnim [I] goes on with FinalSnake_Done; until its animation ends; after FinalSnake_ShootRandom (code read 2026-12-22)
+| FinalSnake_ShootAnim [C] goes on with FinalSnake_Done; until its animation ends; after FinalSnake_ShootRandom (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_ShootAnim:
 	tst.b	0x79(a6)	| 028154
 	bpl.w	FinalSnake_OutSetup	| 028158
@@ -25773,7 +25773,7 @@ FinalSnake_Die:
 	move.w	#0x1C,0x74(a6)	| 02819C
 	clr.b	0x79(a6)	| 0281A2
 	move.l	#FinalSnake_DieAnim,(a6)	| 0281A6
-| FinalSnake_DieAnim [I] ends the object; until its animation ends; after FinalSnake_Die (code read 2026-12-22)
+| FinalSnake_DieAnim [C] ends the object; until its animation ends; after FinalSnake_Die (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_DieAnim:
 	tst.b	0x79(a6)	| 0281AC
 	bpl.w	FinalHead_Draw	| 0281B0
@@ -25800,13 +25800,13 @@ FinalSnake_Orb:
 	move.l	#FinalSnake_OrbFall,(a6)	| 02820A
 	move.l	#0x2000,0x6A(a6)	| 028210
 	move.w	#0xB0B0,0x68(a6)	| 028218
-| FinalSnake_OrbFall [I] moves up and down with gravity; moves; after FinalSnake_Orb (code read 2026-12-22)
+| FinalSnake_OrbFall [C] moves up and down with gravity; moves; after FinalSnake_Orb (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_OrbFall:
 	subi.l	#0x4000,0x50(a6)	| 02821E
 	jsr	(Obj_ApplyGravity).w	| 028226
 	bls.b	loc_028294	| 02822A
 	move.l	#FinalSnake_OrbSetup,(a6)	| 02822C
-| FinalSnake_OrbSetup [I] prepares the next state; after FinalSnake_OrbFall (code read 2026-12-22)
+| FinalSnake_OrbSetup [C] prepares the next state; after FinalSnake_OrbFall (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_OrbSetup:
 	addq.w	#0x2,0x24(a6)	| 028232
 	cmpi.w	#0x70,0x24(a6)	| 028236
@@ -25814,7 +25814,7 @@ FinalSnake_OrbSetup:
 	move.w	#0x1,0xB0(a6)	| 02823E
 	clr.w	0xB2(a6)	| 028244
 	move.l	#FinalSnake_OrbWait,(a6)	| 028248
-| FinalSnake_OrbWait [I] spawns FinalSnake_Whirl; sound $1AC7; ends the object; waits +$B2 frames; changes its size; after FinalSnake_OrbSetup (code read 2026-12-22)
+| FinalSnake_OrbWait [C] spawns FinalSnake_Whirl; sound $1AC7; ends the object; waits +$B2 frames; changes its size; after FinalSnake_OrbSetup (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_OrbWait:
 	tst.w	0xB2(a6)	| 02824E
 	beq.b	loc_02825C	| 028252
@@ -25862,7 +25862,7 @@ FinalSnake_Whirl:
 	movea.l	0x94(a6),a0	| 0282F4
 	move.l	0x50(a0),0x50(a6)	| 0282F8
 	move.l	#FinalSnake_FrameAndCollide,(a6)	| 0282FE
-| FinalSnake_FrameAndCollide [I] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22)
+| FinalSnake_FrameAndCollide [C] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_FrameAndCollide:
 	subq.w	#0x3,0x50(a6)	| 028304
 	jsr	(Anim_SetAction).w	| 028308
@@ -25873,7 +25873,7 @@ FinalSnake_FrameAndCollide:
 	move.w	0x54(a6),0xA(a6)	| 02831E
 	jsr	(Collide_AddToListA).w	| 028324
 	jmp	(DrawList_Add).w	| 028328
-| FinalSnake_WhirlResume [I] goes on with the saved routine; sets or uses its hit routine; after FinalSnake_Whirl (code read 2026-12-22)
+| FinalSnake_WhirlResume [C] goes on with the saved routine; sets or uses its hit routine; after FinalSnake_Whirl (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_WhirlResume:
 	move.l	0xEA(a6),(a6)	| 02832C
 	clr.b	0xE8(a6)	| 028330
@@ -25905,13 +25905,13 @@ FinalHead_Hit:
 	subq.w	#0x1,0x86(a6)	| 028386
 	beq.w	FinalHead_Die	| 02838A
 	bmi.w	FinalHead_Die	| 02838E
-| FinalHead_HitHitHold [I] waits until the attacker is done with its hit; after FinalHead_Hit (code read 2026-12-22)
+| FinalHead_HitHitHold [C] waits until the attacker is done with its hit; after FinalHead_Hit (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_HitHitHold:
 	movea.l	0xA8(a6),a0	| 028392
 	tst.b	0x7B(a0)	| 028396
 	bmi.w	FinalHead_HitStop	| 02839A
 	move.l	#FinalHead_HitWait,(a6)	| 02839E
-| FinalHead_HitWait [I] waits +$B0 frames; reads or changes the hits left (+$86); after FinalHead_HitHitHold (code read 2026-12-22)
+| FinalHead_HitWait [C] waits +$B0 frames; reads or changes the hits left (+$86); after FinalHead_HitHitHold (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_HitWait:
 	move.w	0xB0(a6),d0	| 0283A4
 	andi.w	#0x1,d0	| 0283A8
@@ -25935,7 +25935,7 @@ loc_0283DE:
 	move.b	d0,0x20(a6)	| 0283DE
 	eori.w	#0x1,0xB0(a6)	| 0283E2
 	bra.w	FinalHead_Draw	| 0283E8
-| FinalHead_HitChain [I] goes on with FinalHead_Draw; sets or uses its hit routine; branched to from FinalHead_HitWait (code read 2026-12-22)
+| FinalHead_HitChain [C] goes on with FinalHead_Draw; sets or uses its hit routine; branched to from FinalHead_HitWait (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_HitChain:
 	move.b	0x21(a6),0x20(a6)	| 0283EC
 	move.l	#FinalHead_OnHit,0xEA(a6)	| 0283F2
@@ -26000,7 +26000,7 @@ loc_0284BE:
 	move.w	#0xFFFF,0xBC(a6)	| 0284C4
 	move.w	#0x1E,0xB0(a6)	| 0284CA
 	move.l	#FinalHead_BurnWait,(a6)	| 0284D0
-| FinalHead_BurnWait [I] waits +$B0 frames; after FinalHead_Burn (code read 2026-12-22)
+| FinalHead_BurnWait [C] waits +$B0 frames; after FinalHead_Burn (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_BurnWait:
 	subq.w	#0x1,0xB0(a6)	| 0284D6
 	beq.b	loc_0284DE	| 0284DA
@@ -26009,7 +26009,7 @@ loc_0284DE:
 	move.l	#Ending_SetForms,(a6)	| 0284DE
 	jsr	(Obj_ReleaseScrollLock).w	| 0284E4
 	rts	| 0284E8
-| FinalHead_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| FinalHead_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 0284EA
 	jsr	(Anim_FrameOfAction).w	| 0284EE
@@ -26029,7 +26029,7 @@ FinalHead_Blast:
 	addq.w	#0x8,d0	| 028528
 	move.w	d0,0xB0(a6)	| 02852A
 	move.l	#FinalHead_BlastWait,(a6)	| 02852E
-| FinalHead_BlastWait [I] random choice; sound $3E; waits +$B0 frames; moves; after FinalHead_Blast (code read 2026-12-22)
+| FinalHead_BlastWait [C] random choice; sound $3E; waits +$B0 frames; moves; after FinalHead_Blast (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_BlastWait:
 	subq.w	#0x1,0xB0(a6)	| 028534
 	beq.b	loc_02853C	| 028538
@@ -26053,7 +26053,7 @@ loc_02853C:
 	andi.w	#0x1F,d0	| 02857C
 	add.w	d0,0x24(a6)	| 028580
 	move.l	#FinalHead_BlastAnim,(a6)	| 028584
-| FinalHead_BlastAnim [I] ends the object; until its animation ends; after FinalHead_BlastWait (code read 2026-12-22)
+| FinalHead_BlastAnim [C] ends the object; until its animation ends; after FinalHead_BlastWait (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_BlastAnim:
 	tst.b	0x79(a6)	| 02858A
 	bpl.w	FinalHead_Draw	| 02858E
@@ -26077,13 +26077,13 @@ loc_0285D0:
 	move.b	#0xFF,0x68(a6)	| 0285D8
 	subq.w	#0x6,0x50(a6)	| 0285DE
 	move.l	#FinalHead_FireFaceZoom,(a6)	| 0285E2
-| FinalHead_FireFaceZoom [I] changes its size; after FinalHead_FireFace (code read 2026-12-22)
+| FinalHead_FireFaceZoom [C] changes its size; after FinalHead_FireFace (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_FireFaceZoom:
 	addq.b	#0x4,0x69(a6)	| 0285E8
 	bcc.b	loc_028618	| 0285EC
 	move.l	#FinalHead_FireFaceWait,(a6)	| 0285EE
 	move.b	#0xFF,0x69(a6)	| 0285F4
-| FinalHead_FireFaceWait [I] ends the object; waits +$B8 frames; changes its size; after FinalHead_FireFaceZoom (code read 2026-12-22)
+| FinalHead_FireFaceWait [C] ends the object; waits +$B8 frames; changes its size; after FinalHead_FireFaceZoom (code read 2026-12-22) [ran in MAME, step 6]
 FinalHead_FireFaceWait:
 	addq.w	#0x4,0x24(a6)	| 0285FA
 	subq.b	#0x2,0x68(a6)	| 0285FE
@@ -26115,7 +26115,7 @@ FinalSnake_Fireball:
 	move.l	#0x5000,0x6A(a6)	| 028670
 	move.l	#0xFFFE8000,0x5C(a6)	| 028678
 	move.l	#FinalSnake_FireballFall,(a6)	| 028680
-| FinalSnake_FireballFall [I] moves up and down with gravity; sets its speed; random choice; spawns FinalSnake_Spark; ends the object; moves with its speed; after FinalSnake_Fireball (code read 2026-12-22)
+| FinalSnake_FireballFall [C] moves up and down with gravity; sets its speed; random choice; spawns FinalSnake_Spark; ends the object; moves with its speed; after FinalSnake_Fireball (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_FireballFall:
 	move.l	0x5C(a6),d0	| 028686
 	add.l	d0,0x50(a6)	| 02868A
@@ -26141,7 +26141,7 @@ loc_0286AC:
 	move.l	d5,0x80(a1)	| 0286CC
 	dbra	d6,loc_0286AC	| 0286D0
 	jmp	(Task_Kill).w	| 0286D4
-| FinalSnake_FireballValues [I] values read by FinalSnake_FireballFall (code read 2026-12-22)
+| FinalSnake_FireballValues [C] values read by FinalSnake_FireballFall (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0286A6)
 FinalSnake_FireballValues:
 	dc.l	0x00010000,0x00020000,0x00018000,0x0000C000
@@ -26167,7 +26167,7 @@ FinalSnake_Spark:
 	asr.l	#0x2,d1	| 028750
 	move.l	d1,0x60(a6)	| 028752
 	move.l	#FinalSnake_SparkFall,(a6)	| 028756
-| FinalSnake_SparkFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $6; after FinalSnake_Spark (code read 2026-12-22)
+| FinalSnake_SparkFall [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $6; after FinalSnake_Spark (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_SparkFall:
 	move.l	0x5C(a6),d0	| 02875C
 	add.l	d0,0x50(a6)	| 028760
@@ -26178,12 +26178,12 @@ FinalSnake_SparkFall:
 	bne.b	FinalSnake_FrameAndCollide2	| 028774
 	move.w	#0x6,0x74(a6)	| 028776
 	move.l	#FinalSnake_SparkAnim,(a6)	| 02877C
-| FinalSnake_SparkAnim [I] ends the object; until its animation ends; after FinalSnake_SparkFall (code read 2026-12-22)
+| FinalSnake_SparkAnim [C] ends the object; until its animation ends; after FinalSnake_SparkFall (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_SparkAnim:
 	tst.b	0x79(a6)	| 028782
 	bpl.w	FinalHead_Draw	| 028786
 	jmp	(Task_Kill).w	| 02878A
-| FinalSnake_FrameAndCollide2 [I] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22)
+| FinalSnake_FrameAndCollide2 [C] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22) [ran in MAME, step 6]
 FinalSnake_FrameAndCollide2:
 	jsr	(Anim_SetAction).w	| 02878E
 	jsr	(Anim_FrameOfAction).w	| 028792
@@ -26276,7 +26276,7 @@ Spearman_ChooseMove:
 	move.w	#0x0,0xF6(a6)	| 028918
 	move.b	#0x8,0xF9(a6)	| 02891E
 	jmp	(Spearman_NextState,pc)	| 028924
-| Spearman_MoveScripts [I] 18 Obj_NextState scripts, each a chain of move blocks ending in Spearman_PickByPlayer (code read)
+| Spearman_MoveScripts [C] 18 Obj_NextState scripts, each a chain of move blocks ending in Spearman_PickByPlayer (code read) [read in MAME, step 6]
 Spearman_MoveScripts:
 	dc.l	Spearman_MoveValues
 	dc.l	Spearman_MoveTable
@@ -26296,123 +26296,123 @@ Spearman_MoveScripts:
 	dc.l	Spearman_MoveTable13
 	dc.l	Spearman_MoveValues
 	dc.l	Spearman_MoveTable14
-| Spearman_MoveValues [I] values read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveValues [C] values read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_Script75 [I] Obj_NextState script of entry 75 (code read)
+| Spearman_Script75 [C] Obj_NextState script of entry 75 (code read) [read in MAME, step 6]
 Spearman_Script75:
 	dc.l	Spearman_MoveValues
 	dc.l	Spearman_Start75
 	dc.l	Spearman_PickByPlayer
-| Spearman_Script76Values [I] values read by Spearman_Script76 (code read 2026-12-22)
+| Spearman_Script76Values [C] values read by Spearman_Script76 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_Script76Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_Script76 [I] Obj_NextState script of entry 76 (code read)
+| Spearman_Script76 [C] Obj_NextState script of entry 76 (code read) [read in MAME, step 6]
 Spearman_Script76:
 	dc.l	Spearman_Script76Values
 	dc.l	Spearman_Start76
 	dc.l	Spearman_PickByPlayer
-| Spearman_Script77Values [I] values read by Spearman_Script77 (code read 2026-12-22)
+| Spearman_Script77Values [C] values read by Spearman_Script77 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_Script77Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_Script77 [I] Obj_NextState script of entry 77 (code read)
+| Spearman_Script77 [C] Obj_NextState script of entry 77 (code read) [read in MAME, step 6]
 Spearman_Script77:
 	dc.l	Spearman_Script77Values
 	dc.l	Spearman_Start77
 	dc.l	Spearman_PickByPlayer
-| Spearman_MoveValues2 [I] values read by Spearman_MoveTable (code read 2026-12-22)
+| Spearman_MoveValues2 [C] values read by Spearman_MoveTable (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_MoveTable [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveTable [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable:
 	dc.l	Spearman_MoveValues2
 	dc.l	Spearman_Wander
 	dc.l	Spearman_PickByPlayer
-| Spearman_MoveValues3 [I] values read by Spearman_MoveTable2 (code read 2026-12-22)
+| Spearman_MoveValues3 [C] values read by Spearman_MoveTable2 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-| Spearman_MoveTable2 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveTable2 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable2:
 	dc.l	Spearman_MoveValues3
 	dc.l	Spearman_Advance
 	dc.l	Spearman_Attack04
 	dc.l	Spearman_PickByPlayer
-| Spearman_MoveValues4 [I] values read by Spearman_MoveTable3 (code read 2026-12-22)
+| Spearman_MoveValues4 [C] values read by Spearman_MoveTable3 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_MoveTable3 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveTable3 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable3:
 	dc.l	Spearman_MoveValues4
 	dc.l	Spearman_Attack04
 	dc.l	Spearman_PickByPlayer
-| Spearman_MoveValues5 [I] values read by Spearman_MoveTable4 (code read 2026-12-22)
+| Spearman_MoveValues5 [C] values read by Spearman_MoveTable4 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_MoveTable4 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveTable4 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable4:
 	dc.l	Spearman_MoveValues5
 	dc.l	Spearman_Wait0C
 	dc.l	Spearman_PickByPlayer
-| Spearman_MoveValues6 [I] values read by Spearman_MoveTable5 (code read 2026-12-22)
+| Spearman_MoveValues6 [C] values read by Spearman_MoveTable5 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_MoveTable5 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveTable5 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable5:
 	dc.l	Spearman_MoveValues6
 	dc.l	Spearman_Advance
 	dc.l	Spearman_PickByPlayer
-| Spearman_MoveValues7 [I] values read by Spearman_MoveTable6 (code read 2026-12-22)
+| Spearman_MoveValues7 [C] values read by Spearman_MoveTable6 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_MoveTable6 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveTable6 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable6:
 	dc.l	Spearman_MoveValues7
 	dc.l	Spearman_Leap
 	dc.l	Spearman_PickByPlayer
-| Spearman_MoveValues8 [I] values read by Spearman_MoveTable7 (code read 2026-12-22)
+| Spearman_MoveValues8 [C] values read by Spearman_MoveTable7 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_MoveTable7 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveTable7 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable7:
 	dc.l	Spearman_MoveValues8
 	dc.l	Spearman_BackStep
 	dc.l	Spearman_PickByPlayer
-| Spearman_MoveValues9 [I] values read by Spearman_MoveTable8 (code read 2026-12-22)
+| Spearman_MoveValues9 [C] values read by Spearman_MoveTable8 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues9:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
-| Spearman_MoveTable8 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveTable8 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable8:
 	dc.l	Spearman_MoveValues9
 	dc.l	Spearman_Attack02
 	dc.l	Spearman_Attack04
 	dc.l	Spearman_PickByPlayer
-| Spearman_MoveValues10 [I] values read by Spearman_MoveTable9 (code read 2026-12-22)
+| Spearman_MoveValues10 [C] values read by Spearman_MoveTable9 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues10:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_MoveTable9 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveTable9 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable9:
 	dc.l	Spearman_MoveValues10
 	dc.l	Spearman_ToDepth
 	dc.l	Spearman_PickByPlayer
-| Spearman_MoveValues11 [I] values read by Spearman_MoveTable10 (code read 2026-12-22)
+| Spearman_MoveValues11 [C] values read by Spearman_MoveTable10 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues11:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_MoveTable10 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveTable10 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable10:
 	dc.l	Spearman_MoveValues11
 	dc.l	Spearman_Attack05
@@ -26426,20 +26426,20 @@ Spearman_MoveTable11:
 	dc.l	Spearman_MoveValues12
 	dc.l	Spearman_Attack01
 	dc.l	Spearman_PickByPlayer
-| Spearman_MoveValues13 [I] values read by Spearman_MoveTable12 (code read 2026-12-22)
+| Spearman_MoveValues13 [C] values read by Spearman_MoveTable12 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues13:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_MoveTable12 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveTable12 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable12:
 	dc.l	Spearman_MoveValues13
 	dc.l	Spearman_Action17
 	dc.l	Spearman_PickByPlayer
-| Spearman_MoveValues14 [I] values read by Spearman_MoveTable13 (code read 2026-12-22)
+| Spearman_MoveValues14 [C] values read by Spearman_MoveTable13 (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveValues14:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
-| Spearman_MoveTable13 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
+| Spearman_MoveTable13 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable13:
 	dc.l	Spearman_MoveValues14
 	dc.l	Spearman_Action16
@@ -26455,7 +26455,7 @@ Spearman_MoveTable14:
 	dc.l	Spearman_Attack02
 	dc.l	Spearman_Leap
 	dc.l	Spearman_PickByPlayer
-| Spearman_Start75Nothing [I] returns at once; branched to from Spearman_Start75Setup (code read 2026-12-22)
+| Spearman_Start75Nothing [C] returns at once; branched to from Spearman_Start75Setup (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start75Nothing:
 	rts	| 028C98
 | Spearman_FrameEnd [C] frame end with collision (ran in MAME: forced spawns 2026-12-22 or coverage runs)
@@ -26469,7 +26469,7 @@ Spearman_FrameEnd:
 	jsr	(Collide_AddToListB).w	| 028CB4
 	jsr	(Collide_AddToListA).w	| 028CB8
 	jmp	(DrawList_Add).w	| 028CBC
-| Spearman_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| Spearman_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 028CC0
 loc_028CC4:
@@ -26507,7 +26507,7 @@ Spearman_UnusedFrameNoShrink:
 	jsr	(Collide_AddToListB).w	| 028D2C
 	jsr	(Collide_AddToListA).w	| 028D30
 	jmp	(DrawList_Add).w	| 028D34
-| Spearman_FrameNoCollide2 [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| Spearman_FrameNoCollide2 [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_FrameNoCollide2:
 	jsr	(Anim_SetAction).w	| 028D38
 	jsr	(Anim_FrameOfAction).w	| 028D3C
@@ -26548,11 +26548,11 @@ loc_028DAC:
 	add.w	d0,d0	| 028DC0
 	movea.l	(a0,d0.w),a0	| 028DC2
 	jmp	(a0)	| 028DC6
-| Spearman_HitInAir0Setup [I] prepares the next state; branched to from Spearman_HitInAir0 (code read 2026-12-22)
+| Spearman_HitInAir0Setup [C] prepares the next state; branched to from Spearman_HitInAir0 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0Setup:
 	move.w	0x20(a6),0xB0(a6)	| 028DC8
 	move.l	#Spearman_HitInAir0Blink,(a6)	| 028DCE
-| Spearman_HitInAir0Blink [I] waits until the attacker is done with its hit; blinks; after Spearman_HitInAir0Setup (code read 2026-12-22)
+| Spearman_HitInAir0Blink [C] waits until the attacker is done with its hit; blinks; after Spearman_HitInAir0Setup (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0Blink:
 	movea.l	0xA8(a6),a0	| 028DD4
 	tst.b	0x7B(a0)	| 028DD8
@@ -26564,14 +26564,14 @@ loc_028DEA:
 	move.w	0xB0(a6),0x20(a6)	| 028DEA
 	movea.l	0xA4(a6),a0	| 028DF0
 	jmp	(a0)	| 028DF4
-| Spearman_HitInAir0 [I] hit routine entry for a plain hit while in the air (+$24 height non-zero, docs/objects.md); one hit less (+$86) (code read)
+| Spearman_HitInAir0 [C] hit routine entry for a plain hit while in the air (+$24 height non-zero, docs/objects.md); one hit less (+$86) (code read) [ran in MAME, step 6]
 Spearman_HitInAir0:
 	move.w	#0x28,d0	| 028DF6
 	jsr	(Sound_PlayPanned).w	| 028DFA
 	move.w	#0xE,0x74(a6)	| 028DFE
 	move.l	#Spearman_HitInAir0SetSpeed,0xA4(a6)	| 028E04
 	bra.b	Spearman_HitInAir0Setup	| 028E0C
-| Spearman_HitInAir0SetSpeed [I] sets its speed; after Spearman_HitInAir0 (code read 2026-12-22)
+| Spearman_HitInAir0SetSpeed [C] sets its speed; after Spearman_HitInAir0 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0SetSpeed:
 	move.l	#0x0,0x64(a6)	| 028E0E
 	move.l	#0x8000,0x6A(a6)	| 028E16
@@ -26582,7 +26582,7 @@ Spearman_HitInAir0SetSpeed:
 loc_028E34:
 	move.w	0x20(a6),0xB0(a6)	| 028E34
 	move.l	#Spearman_HitInAir0Fall,(a6)	| 028E3A
-| Spearman_HitInAir0Fall [I] moves up and down with gravity; sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitInAir0SetSpeed (code read 2026-12-22)
+| Spearman_HitInAir0Fall [C] moves up and down with gravity; sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitInAir0SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0Fall:
 	move.l	0x5C(a6),d0	| 028E40
 	add.l	d0,0x50(a6)	| 028E44
@@ -26603,7 +26603,7 @@ Spearman_HitInAir1:
 	move.w	#0xE,0x74(a6)	| 028E78
 	move.l	#Spearman_HitInAir1SetSpeed,0xA4(a6)	| 028E7E
 	bra.w	Spearman_HitInAir0Setup	| 028E86
-| Spearman_HitInAir1SetSpeed [I] sets its speed; after Spearman_HitInAir1 (code read 2026-12-22)
+| Spearman_HitInAir1SetSpeed [C] sets its speed; after Spearman_HitInAir1 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir1SetSpeed:
 	move.l	#0x0,0x64(a6)	| 028E8A
 	move.l	#0x8000,0x6A(a6)	| 028E92
@@ -26614,7 +26614,7 @@ Spearman_HitInAir1SetSpeed:
 loc_028EB0:
 	move.w	0x20(a6),0xB0(a6)	| 028EB0
 	move.l	#Spearman_HitInAir1Fall,(a6)	| 028EB6
-| Spearman_HitInAir1Fall [I] moves up and down with gravity; sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitInAir1SetSpeed (code read 2026-12-22)
+| Spearman_HitInAir1Fall [C] moves up and down with gravity; sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitInAir1SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir1Fall:
 	move.l	0x5C(a6),d0	| 028EBC
 	add.l	d0,0x50(a6)	| 028EC0
@@ -26635,7 +26635,7 @@ Spearman_HitInAir2:
 	move.w	#0xE,0x74(a6)	| 028EF4
 	move.l	#Spearman_HitInAir2SetSpeed,0xA4(a6)	| 028EFA
 	bra.w	Spearman_HitInAir0Setup	| 028F02
-| Spearman_HitInAir2SetSpeed [I] sets its speed; after Spearman_HitInAir2 (code read 2026-12-22)
+| Spearman_HitInAir2SetSpeed [C] sets its speed; after Spearman_HitInAir2 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir2SetSpeed:
 	move.l	#0x0,0x64(a6)	| 028F06
 	move.l	#0x8000,0x6A(a6)	| 028F0E
@@ -26646,7 +26646,7 @@ Spearman_HitInAir2SetSpeed:
 loc_028F2C:
 	move.w	0x20(a6),0xB0(a6)	| 028F2C
 	move.l	#Spearman_HitInAir2Fall,(a6)	| 028F32
-| Spearman_HitInAir2Fall [I] moves up and down with gravity; sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitInAir2SetSpeed (code read 2026-12-22)
+| Spearman_HitInAir2Fall [C] moves up and down with gravity; sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitInAir2SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir2Fall:
 	move.l	0x5C(a6),d0	| 028F38
 	add.l	d0,0x50(a6)	| 028F3C
@@ -26660,7 +26660,7 @@ Spearman_HitInAir2Fall:
 	move.w	#0x29,d0	| 028F5C
 	jsr	(Sound_PlayPanned).w	| 028F60
 	bra.w	Spearman_HitInAir0Spawn	| 028F64
-| Spearman_OnHitDispatch [I] jumps through a table by +$B0; branched to from Spearman_OnHit (code read 2026-12-22)
+| Spearman_OnHitDispatch [C] jumps through a table by +$B0; branched to from Spearman_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_OnHitDispatch:
 	lea.l	(Spearman_OnHitTable2,pc),a0	| 028F68
 	nop	| 028F6C
@@ -26676,7 +26676,7 @@ Spearman_HitOnGround0:
 	move.w	#0xD,0x74(a6)	| 028F84
 	move.l	#Spearman_HitOnGround0SetSpeed,0xA4(a6)	| 028F8A
 	bra.w	Spearman_HitInAir0Setup	| 028F92
-| Spearman_HitOnGround0SetSpeed [I] sets its speed; after Spearman_HitOnGround0 (code read 2026-12-22)
+| Spearman_HitOnGround0SetSpeed [C] sets its speed; after Spearman_HitOnGround0 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitOnGround0SetSpeed:
 	move.l	#0x38000,0x5C(a6)	| 028F96
 	move.l	#0xFFFFC000,0x60(a6)	| 028F9E
@@ -26687,7 +26687,7 @@ Spearman_HitOnGround0SetSpeed:
 loc_028FB8:
 	move.w	0x20(a6),0xB0(a6)	| 028FB8
 	move.l	#Spearman_HitOnGround0Move,(a6)	| 028FBE
-| Spearman_HitOnGround0Move [I] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitOnGround0SetSpeed (code read 2026-12-22)
+| Spearman_HitOnGround0Move [C] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitOnGround0SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitOnGround0Move:
 	move.l	0x5C(a6),d0	| 028FC4
 	add.l	d0,0x50(a6)	| 028FC8
@@ -26709,7 +26709,7 @@ Spearman_HitOnGround1:
 	move.w	#0xD,0x74(a6)	| 029000
 	move.l	#Spearman_HitOnGround1SetSpeed,0xA4(a6)	| 029006
 	bra.w	Spearman_HitInAir0Setup	| 02900E
-| Spearman_HitOnGround1SetSpeed [I] sets its speed; after Spearman_HitOnGround1 (code read 2026-12-22)
+| Spearman_HitOnGround1SetSpeed [C] sets its speed; after Spearman_HitOnGround1 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitOnGround1SetSpeed:
 	move.l	#0x50000,0x5C(a6)	| 029012
 	move.l	#0xFFFFC000,0x60(a6)	| 02901A
@@ -26720,7 +26720,7 @@ Spearman_HitOnGround1SetSpeed:
 loc_029034:
 	move.w	0x20(a6),0xB0(a6)	| 029034
 	move.l	#Spearman_HitOnGround1Move,(a6)	| 02903A
-| Spearman_HitOnGround1Move [I] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitOnGround1SetSpeed (code read 2026-12-22)
+| Spearman_HitOnGround1Move [C] sets its speed; sound $29; moves with its speed; blinks; reads or changes the hits left (+$86); after Spearman_HitOnGround1SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitOnGround1Move:
 	move.l	0x5C(a6),d0	| 029040
 	add.l	d0,0x50(a6)	| 029044
@@ -26735,14 +26735,14 @@ Spearman_HitOnGround1Move:
 	move.w	#0x29,d0	| 029068
 	jsr	(Sound_PlayPanned).w	| 02906C
 	bra.w	Spearman_HitInAir1Spawn	| 029070
-| Spearman_HitOnGround2 [I] hit routine entry for a hit while the attacker +$8E is $FF while on the ground (+$24 height zero); one hit less (+$86) (code read)
+| Spearman_HitOnGround2 [C] hit routine entry for a hit while the attacker +$8E is $FF while on the ground (+$24 height zero); one hit less (+$86) (code read) [ran in MAME, step 6]
 Spearman_HitOnGround2:
 	move.w	#0x28,d0	| 029074
 	jsr	(Sound_PlayPanned).w	| 029078
 	move.w	#0xC,0x74(a6)	| 02907C
 	move.l	#Spearman_HitOnGround2Aim,0xA4(a6)	| 029082
 	bra.w	Spearman_HitInAir0Setup	| 02908A
-| Spearman_HitOnGround2Aim [I] sets its speed; aims at a player; after Spearman_HitOnGround2 (code read 2026-12-22)
+| Spearman_HitOnGround2Aim [C] sets its speed; aims at a player; after Spearman_HitOnGround2 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitOnGround2Aim:
 	jsr	(Obj_AimAtP1).w	| 02908E
 	move.l	a4,0x90(a6)	| 029092
@@ -26756,7 +26756,7 @@ Spearman_HitOnGround2Aim:
 loc_0290BC:
 	move.w	0x20(a6),0xB0(a6)	| 0290BC
 	move.l	#Spearman_HitOnGround2Move,(a6)	| 0290C2
-| Spearman_HitOnGround2Move [I] sets its speed; moves with its speed; blinks; after Spearman_HitOnGround2Aim (code read 2026-12-22)
+| Spearman_HitOnGround2Move [C] sets its speed; moves with its speed; blinks; after Spearman_HitOnGround2Aim (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitOnGround2Move:
 	move.l	0x5C(a6),d0	| 0290C8
 	add.l	d0,0x50(a6)	| 0290CC
@@ -26767,7 +26767,7 @@ Spearman_HitOnGround2Move:
 	bne.w	Spearman_FrameNoCollide	| 0290DE
 	move.w	0xB0(a6),0x20(a6)	| 0290E2
 	move.l	#Spearman_HitOnGround2Hit,(a6)	| 0290E8
-| Spearman_HitOnGround2Hit [I] waits until the attacker is done with its hit; sound $29; reads or changes the hits left (+$86); after Spearman_HitOnGround2Move (code read 2026-12-22)
+| Spearman_HitOnGround2Hit [C] waits until the attacker is done with its hit; sound $29; reads or changes the hits left (+$86); after Spearman_HitOnGround2Move (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitOnGround2Hit:
 	movea.l	0xA8(a6),a0	| 0290EE
 	movea.l	0x94(a0),a0	| 0290F2
@@ -26778,19 +26778,19 @@ Spearman_HitOnGround2Hit:
 	move.w	#0x29,d0	| 029108
 	jsr	(Sound_PlayPanned).w	| 02910C
 	bra.w	Spearman_HitInAir0Spawn	| 029110
-| Spearman_OnHitTable [I] pointer table read by Spearman_OnHit (code read 2026-12-22)
+| Spearman_OnHitTable [C] pointer table read by Spearman_OnHit (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $028DC2)
 Spearman_OnHitTable:
 	dc.l	Spearman_HitInAir0
 	dc.l	Spearman_HitInAir1
 	dc.l	Spearman_HitInAir2
-| Spearman_OnHitTable2 [I] pointer table read by Spearman_OnHitDispatch (code read 2026-12-22)
+| Spearman_OnHitTable2 [C] pointer table read by Spearman_OnHitDispatch (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $028F76)
 Spearman_OnHitTable2:
 	dc.l	Spearman_HitOnGround0
 	dc.l	Spearman_HitOnGround1
 	dc.l	Spearman_HitOnGround2
-| Spearman_HitInAir0Resume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Spearman_HitInAir0Fall (code read 2026-12-22)
+| Spearman_HitInAir0Resume [C] goes on with the saved routine; sets or uses its hit routine; branched to from Spearman_HitInAir0Fall (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0Resume:
 	clr.b	0xE8(a6)	| 02912C
 	move.l	#Spearman_OnHit,0xEA(a6)	| 029130
@@ -26811,14 +26811,14 @@ Spearman_UnusedFlashBlinkWait:
 	move.w	0xB2(a6),0x20(a6)	| 029160
 	move.l	0xA4(a6),(a6)	| 029166
 	bra.w	Spearman_FrameNoCollide	| 02916A
-| Spearman_HitInAir0ActF [I] sub-action $F; after Spearman_HitInAir0Wait2 (code read 2026-12-22)
+| Spearman_HitInAir0ActF [C] sub-action $F; after Spearman_HitInAir0Wait2 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0ActF:
 	clr.b	0x20(a6)	| 02916E
 	move.w	#0x19,0x72(a6)	| 029172
 	move.w	#0xF,0x74(a6)	| 029178
 	andi.b	#0x7F,0x79(a6)	| 02917E
 	move.l	#Spearman_HitInAir0ActFAnim,(a6)	| 029184
-| Spearman_HitInAir0ActFAnim [I] goes on with the saved routine; until its animation ends; after Spearman_HitInAir0ActF (code read 2026-12-22)
+| Spearman_HitInAir0ActFAnim [C] goes on with the saved routine; until its animation ends; after Spearman_HitInAir0ActF (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0ActFAnim:
 	tst.b	0x79(a6)	| 02918A
 	bpl.w	Spearman_FrameNoCollide	| 02918E
@@ -26834,7 +26834,7 @@ Spearman_HitStagger:
 	move.l	#Spearman_OnHit,0xEA(a6)	| 0291B0
 	movea.l	(a6),a0	| 0291B8
 	jmp	(a0)	| 0291BA
-| Spearman_HitInAir0Spawn [I] spawns an object; sub-action $10; branched to from Spearman_HitInAir0Fall (code read 2026-12-22)
+| Spearman_HitInAir0Spawn [C] spawns an object; sub-action $10; branched to from Spearman_HitInAir0Fall (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0Spawn:
 	move.w	#0x1,0x20(a6)	| 0291BC
 	move.w	#0x10,0x74(a6)	| 0291C2
@@ -26854,14 +26854,14 @@ Spearman_HitInAir0Spawn:
 	move.l	a1,0x98(a6)	| 029204
 	move.w	#0x1E,0xB0(a6)	| 029208
 	move.l	#Spearman_HitInAir0Wait,(a6)	| 02920E
-| Spearman_HitInAir0Wait [I] sound $62; waits +$B0 frames; after Spearman_HitInAir0Spawn (code read 2026-12-22)
+| Spearman_HitInAir0Wait [C] sound $62; waits +$B0 frames; after Spearman_HitInAir0Spawn (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0Wait:
 	subq.w	#0x1,0xB0(a6)	| 029214
 	bpl.w	loc_028CC4	| 029218
 	move.w	#0x62,d0	| 02921C
 	jsr	(Sound_PlayPanned).w	| 029220
 	move.l	#Spearman_HitInAir0Anim,(a6)	| 029224
-| Spearman_HitInAir0Anim [I] until its animation ends; after Spearman_HitInAir0Wait (code read 2026-12-22)
+| Spearman_HitInAir0Anim [C] until its animation ends; after Spearman_HitInAir0Wait (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0Anim:
 	tst.b	0x79(a6)	| 02922A
 	bpl.w	Spearman_FrameNoCollide	| 02922E
@@ -26869,13 +26869,13 @@ Spearman_HitInAir0Anim:
 	ori.b	#0x20,0xB7(a0)	| 029236
 	andi.b	#0xDF,0xB7(a6)	| 02923C
 	move.l	#Spearman_HitInAir0Setup2,(a6)	| 029242
-| Spearman_HitInAir0Setup2 [I] prepares the next state; after Spearman_HitInAir0Anim (code read 2026-12-22)
+| Spearman_HitInAir0Setup2 [C] prepares the next state; after Spearman_HitInAir0Anim (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0Setup2:
 	btst.b	#0x5,0xB7(a6)	| 029248
 	beq.w	Spearman_FrameNoCollide	| 02924E
 	move.w	#0x1E,0xB0(a6)	| 029252
 	move.l	#Spearman_HitInAir0Wait2,(a6)	| 029258
-| Spearman_HitInAir0Wait2 [I] starts another routine and gives it the one to run next; waits +$B0 frames; after Spearman_HitInAir0Setup2 (code read 2026-12-22)
+| Spearman_HitInAir0Wait2 [C] starts another routine and gives it the one to run next; waits +$B0 frames; after Spearman_HitInAir0Setup2 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0Wait2:
 	subq.w	#0x1,0xB0(a6)	| 02925E
 	bpl.w	Spearman_FrameNoCollide	| 029262
@@ -26885,11 +26885,11 @@ Spearman_HitInAir0Wait2:
 	clr.b	0x20(a6)	| 029278
 	move.l	#Spearman_HitInAir0ActF,(a6)	| 02927C
 	bra.w	Spearman_HitInAir0ActF	| 029282
-| Spearman_HitInAir0End [I] ends the object; after Spearman_HitInAir0Wait2 (code read 2026-12-22)
+| Spearman_HitInAir0End [C] ends the object; after Spearman_HitInAir0Wait2 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0End:
 	jsr	(Obj_ReleaseScrollLock).w	| 029286
 	jmp	(Task_Kill).l	| 02928A
-| Spearman_HitInAir0Move [I] moves; after Spearman_HitInAir0Spawn (code read 2026-12-22)
+| Spearman_HitInAir0Move [C] moves; after Spearman_HitInAir0Spawn (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0Move:
 	move.b	#0x0,0x1E(a6)	| 029290
 	clr.b	0xB7(a6)	| 029296
@@ -26906,7 +26906,7 @@ Spearman_HitInAir0Move:
 	ori.b	#0x1,0x22(a6)	| 0292CE
 loc_0292D4:
 	move.l	#Spearman_HitInAir0SetSpeed2,(a6)	| 0292D4
-| Spearman_HitInAir0SetSpeed2 [I] sets its speed; after Spearman_HitInAir0Move (code read 2026-12-22)
+| Spearman_HitInAir0SetSpeed2 [C] sets its speed; after Spearman_HitInAir0Move (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0SetSpeed2:
 	btst.b	#0x5,0xB7(a6)	| 0292DA
 	beq.w	Spearman_FrameNoCollide	| 0292E0
@@ -26914,7 +26914,7 @@ Spearman_HitInAir0SetSpeed2:
 	move.l	#0x8000,0x6A(a6)	| 0292EC
 	ori.b	#0x1,0x7C(a6)	| 0292F4
 	move.l	#Spearman_HitInAir0Fall2,(a6)	| 0292FA
-| Spearman_HitInAir0Fall2 [I] moves up and down with gravity; sound $63; after Spearman_HitInAir0SetSpeed2 (code read 2026-12-22)
+| Spearman_HitInAir0Fall2 [C] moves up and down with gravity; sound $63; after Spearman_HitInAir0SetSpeed2 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0Fall2:
 	jsr	(Obj_ApplyGravity).w	| 029300
 	bne.w	Spearman_FrameNoCollide	| 029304
@@ -26924,12 +26924,12 @@ Spearman_HitInAir0Fall2:
 	ori.b	#0x20,0xB7(a0)	| 029314
 	andi.b	#0xDF,0xB7(a6)	| 02931A
 	move.l	#Spearman_HitInAir0End2,(a6)	| 029320
-| Spearman_HitInAir0End2 [I] ends the object; after Spearman_HitInAir0Fall2 (code read 2026-12-22)
+| Spearman_HitInAir0End2 [C] ends the object; after Spearman_HitInAir0Fall2 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir0End2:
 	btst.b	#0x5,0xB7(a6)	| 029326
 	beq.w	Spearman_FrameNoCollide	| 02932C
 	jmp	(Task_Kill).w	| 029330
-| Spearman_HitInAir1Spawn [I] spawns Effect_RiseFade11; sub-action $15; branched to from Spearman_HitInAir1Fall (code read 2026-12-22)
+| Spearman_HitInAir1Spawn [C] spawns Effect_RiseFade11; sub-action $15; branched to from Spearman_HitInAir1Fall (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir1Spawn:
 	lea.l	(Effect_RiseFade11).l,a0	| 029334
 	move.w	#0x3015,d0	| 02933A
@@ -26938,13 +26938,13 @@ Spearman_HitInAir1Spawn:
 	move.w	#0x15,0x74(a6)	| 029348
 	andi.b	#0x7F,0x79(a6)	| 02934E
 	move.l	#Spearman_HitInAir1Anim,(a6)	| 029354
-| Spearman_HitInAir1Anim [I] until its animation ends; after Spearman_HitInAir1Spawn (code read 2026-12-22)
+| Spearman_HitInAir1Anim [C] until its animation ends; after Spearman_HitInAir1Spawn (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir1Anim:
 	tst.b	0x79(a6)	| 02935A
 	bpl.w	Spearman_FrameNoCollide	| 02935E
 	move.w	#0x1E,0xB0(a6)	| 029362
 	move.l	#Spearman_HitInAir1Wait,(a6)	| 029368
-| Spearman_HitInAir1Wait [I] starts another routine and gives it the one to run next; waits +$B0 frames; after Spearman_HitInAir1Anim (code read 2026-12-22)
+| Spearman_HitInAir1Wait [C] starts another routine and gives it the one to run next; waits +$B0 frames; after Spearman_HitInAir1Anim (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir1Wait:
 	subq.w	#0x1,0xB0(a6)	| 02936E
 	bpl.w	Spearman_FrameNoCollide	| 029372
@@ -26952,7 +26952,7 @@ Spearman_HitInAir1Wait:
 	clr.b	0x20(a6)	| 02937E
 	move.l	#Spearman_HitInAir0ActF,(a6)	| 029382
 	bra.w	Spearman_HitInAir0ActF	| 029388
-| Spearman_HitInAir1End [I] ends the object; after Spearman_HitInAir1Wait (code read 2026-12-22)
+| Spearman_HitInAir1End [C] ends the object; after Spearman_HitInAir1Wait (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_HitInAir1End:
 	jsr	(Obj_ReleaseScrollLock).w	| 02938C
 	jmp	(Task_Kill).l	| 029390
@@ -27016,7 +27016,7 @@ Spearman_ToDepth:
 	neg.l	0x60(a6)	| 02946A
 loc_02946E:
 	move.l	#Spearman_ToDepthMove,(a6)	| 02946E
-| Spearman_ToDepthMove [I] goes on with the saved routine; moves; after Spearman_ToDepth (code read 2026-12-22)
+| Spearman_ToDepthMove [C] goes on with the saved routine; moves; after Spearman_ToDepth (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_ToDepthMove:
 	move.l	0x60(a6),d0	| 029474
 	add.l	d0,0x54(a6)	| 029478
@@ -27079,7 +27079,7 @@ Spearman_Leap:
 	move.w	#0x6,0x74(a6)	| 029550
 	andi.b	#0x7F,0x79(a6)	| 029556
 	move.l	#Spearman_LeapAnim,(a6)	| 02955C
-| Spearman_LeapAnim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $7; after Spearman_Leap (code read 2026-12-22)
+| Spearman_LeapAnim [C] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; sub-action $7; after Spearman_Leap (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_LeapAnim:
 	tst.b	0x79(a6)	| 029562
 	bpl.w	Spearman_FrameEnd	| 029566
@@ -27095,7 +27095,7 @@ Spearman_LeapAnim:
 	move.l	d1,0x60(a6)	| 02959E
 	jsr	(Obj_FaceMoveDirection).w	| 0295A2
 	move.l	#Spearman_LeapFall,(a6)	| 0295A6
-| Spearman_LeapFall [I] moves up and down with gravity; sub-action $8; after Spearman_LeapAnim (code read 2026-12-22)
+| Spearman_LeapFall [C] moves up and down with gravity; sub-action $8; after Spearman_LeapAnim (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_LeapFall:
 	jsr	(Spearman_LeapMove,pc)	| 0295AC
 	nop	| 0295B0
@@ -27106,7 +27106,7 @@ Spearman_LeapFall:
 	bpl.w	Spearman_FrameEnd	| 0295C2
 	move.w	#0x8,0x74(a6)	| 0295C6
 	move.l	#Spearman_LeapFall2,(a6)	| 0295CC
-| Spearman_LeapFall2 [I] moves up and down with gravity; sub-action $9; after Spearman_LeapFall (code read 2026-12-22)
+| Spearman_LeapFall2 [C] moves up and down with gravity; sub-action $9; after Spearman_LeapFall (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_LeapFall2:
 	jsr	(Spearman_LeapMove,pc)	| 0295D2
 	nop	| 0295D6
@@ -27115,14 +27115,14 @@ Spearman_LeapFall2:
 	move.w	#0x9,0x74(a6)	| 0295E0
 	andi.b	#0x7F,0x79(a6)	| 0295E6
 	move.l	#Spearman_LeapAnim2,(a6)	| 0295EC
-| Spearman_LeapAnim2 [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_LeapFall2 (code read 2026-12-22)
+| Spearman_LeapAnim2 [C] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_LeapFall2 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_LeapAnim2:
 	tst.b	0x79(a6)	| 0295F2
 	bpl.w	Spearman_FrameEnd	| 0295F6
 	move.b	#0x0,0xF9(a6)	| 0295FA
 	move.l	0xC(a6),(a6)	| 029600
 	bra.w	Spearman_FrameEnd	| 029604
-| Spearman_LeapMove [I] sets its speed; moves with its speed; called by Spearman_LeapFall (code read 2026-12-22)
+| Spearman_LeapMove [C] sets its speed; moves with its speed; called by Spearman_LeapFall (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_LeapMove:
 	move.l	0x5C(a6),d0	| 029608
 	move.l	0x60(a6),d1	| 02960C
@@ -27152,7 +27152,7 @@ loc_02964C:
 	neg.l	0x5C(a6)	| 029668
 loc_02966C:
 	move.l	#Spearman_BackStepAnim,(a6)	| 02966C
-| Spearman_BackStepAnim [I] sets its speed; until its animation ends; sub-action $A; after Spearman_BackStep (code read 2026-12-22)
+| Spearman_BackStepAnim [C] sets its speed; until its animation ends; sub-action $A; after Spearman_BackStep (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_BackStepAnim:
 	tst.b	0x79(a6)	| 029672
 	bpl.w	Spearman_FrameEnd	| 029676
@@ -27160,7 +27160,7 @@ Spearman_BackStepAnim:
 	move.l	#0x8000,0x6A(a6)	| 029680
 	move.l	#0x80000,0x64(a6)	| 029688
 	move.l	#Spearman_BackStepFall,(a6)	| 029690
-| Spearman_BackStepFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $B; after Spearman_BackStepAnim (code read 2026-12-22)
+| Spearman_BackStepFall [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $B; after Spearman_BackStepAnim (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_BackStepFall:
 	move.l	0x5C(a6),d0	| 029696
 	add.l	d0,0x50(a6)	| 02969A
@@ -27169,7 +27169,7 @@ Spearman_BackStepFall:
 	andi.b	#0x7F,0x79(a6)	| 0296A6
 	move.w	#0xB,0x74(a6)	| 0296AC
 	move.l	#Spearman_BackStepAnim2,(a6)	| 0296B2
-| Spearman_BackStepAnim2 [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_BackStepFall (code read 2026-12-22)
+| Spearman_BackStepAnim2 [C] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_BackStepFall (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_BackStepAnim2:
 	tst.b	0x79(a6)	| 0296B8
 	bpl.w	Spearman_FrameEnd	| 0296BC
@@ -27201,7 +27201,7 @@ Spearman_Attack02:
 	move.l	a4,0x90(a6)	| 02971A
 	jsr	(Obj_FaceTarget).w	| 02971E
 	move.l	#Spearman_Attack02Anim,(a6)	| 029722
-| Spearman_Attack02Anim [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Attack02 (code read 2026-12-22)
+| Spearman_Attack02Anim [C] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Attack02 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Attack02Anim:
 	tst.b	0x79(a6)	| 029728
 	bpl.w	Spearman_FrameEnd	| 02972C
@@ -27218,7 +27218,7 @@ Spearman_Attack04:
 	move.l	a4,0x90(a6)	| 029758
 	jsr	(Obj_FaceTarget).w	| 02975C
 	move.l	#Spearman_Attack04Anim,(a6)	| 029760
-| Spearman_Attack04Anim [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Attack04 (code read 2026-12-22)
+| Spearman_Attack04Anim [C] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Attack04 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Attack04Anim:
 	tst.b	0x79(a6)	| 029766
 	bpl.w	Spearman_FrameEnd	| 02976A
@@ -27235,7 +27235,7 @@ Spearman_Attack05:
 	move.l	a4,0x90(a6)	| 029796
 	jsr	(Obj_FaceTarget).w	| 02979A
 	move.l	#Spearman_Attack05Anim,(a6)	| 02979E
-| Spearman_Attack05Anim [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Attack05 (code read 2026-12-22)
+| Spearman_Attack05Anim [C] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Attack05 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Attack05Anim:
 	tst.b	0x79(a6)	| 0297A4
 	bpl.w	Spearman_FrameEnd	| 0297A8
@@ -27296,12 +27296,12 @@ loc_029828:
 	move.w	#0x0,0x12(a6)	| 02987E
 	andi.b	#0xDF,0xB7(a6)	| 029884
 	move.l	#Spearman_Start75Setup,(a6)	| 02988A
-| Spearman_Start75Setup [I] prepares the next state; after Spearman_Start75 (code read 2026-12-22)
+| Spearman_Start75Setup [C] prepares the next state; after Spearman_Start75 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start75Setup:
 	btst.b	#0x5,0xB7(a6)	| 029890
 	beq.w	Spearman_Start75Nothing	| 029896
 	move.l	#Spearman_Start75Move,(a6)	| 02989A
-| Spearman_Start75Move [I] moves; sub-action $2; after Spearman_Start75Setup (code read 2026-12-22)
+| Spearman_Start75Move [C] moves; sub-action $2; after Spearman_Start75Setup (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start75Move:
 	addq.w	#0x1,0x50(a6)	| 0298A0
 	subq.w	#0x4,0x10(a6)	| 0298A4
@@ -27313,14 +27313,14 @@ Spearman_Start75Move:
 	movea.l	0x98(a6),a0	| 0298C2
 	ori.b	#0x20,0xB7(a0)	| 0298C6
 	move.l	#Spearman_Start75Anim,(a6)	| 0298CC
-| Spearman_Start75Anim [I] goes on with the saved routine; until its animation ends; after Spearman_Start75Move (code read 2026-12-22)
+| Spearman_Start75Anim [C] goes on with the saved routine; until its animation ends; after Spearman_Start75Move (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start75Anim:
 	tst.b	0x79(a6)	| 0298D2
 	bpl.w	Spearman_FrameNoCollide	| 0298D6
 	move.b	#0x0,0xF9(a6)	| 0298DA
 	move.l	0xC(a6),(a6)	| 0298E0
 	bra.w	Spearman_FrameNoCollide	| 0298E4
-| Spearman_Start75Move2 [I] sound $1ACE; moves; changes its size; after Spearman_Start75 (code read 2026-12-22)
+| Spearman_Start75Move2 [C] sound $1ACE; moves; changes its size; after Spearman_Start75 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start75Move2:
 	move.b	#0x0,0x1E(a6)	| 0298E8
 	clr.b	0xB7(a6)	| 0298EE
@@ -27334,7 +27334,7 @@ Spearman_Start75Move2:
 	move.w	#0x1ACE,d0	| 029914
 	jsr	(Sound_Queue).w	| 029918
 	move.l	#Spearman_Start75Zoom,(a6)	| 02991C
-| Spearman_Start75Zoom [I] changes its size; after Spearman_Start75Move2 (code read 2026-12-22)
+| Spearman_Start75Zoom [C] changes its size; after Spearman_Start75Move2 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start75Zoom:
 	addq.b	#0x8,0x69(a6)	| 029922
 	bcc.w	Spearman_FrameNoCollide	| 029926
@@ -27343,12 +27343,12 @@ Spearman_Start75Zoom:
 	ori.b	#0x20,0xB7(a0)	| 029934
 	andi.b	#0xDF,0xB7(a6)	| 02993A
 	move.l	#Spearman_Start75Setup2,(a6)	| 029940
-| Spearman_Start75Setup2 [I] prepares the next state; after Spearman_Start75Zoom (code read 2026-12-22)
+| Spearman_Start75Setup2 [C] prepares the next state; after Spearman_Start75Zoom (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start75Setup2:
 	btst.b	#0x5,0xB7(a6)	| 029946
 	beq.w	Spearman_FrameNoCollide	| 02994C
 	move.l	#Spearman_Start75End,(a6)	| 029950
-| Spearman_Start75End [I] ends the object; changes its size; after Spearman_Start75Setup2 (code read 2026-12-22)
+| Spearman_Start75End [C] ends the object; changes its size; after Spearman_Start75Setup2 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start75End:
 	subq.b	#0x8,0x69(a6)	| 029956
 	bcc.w	Spearman_FrameNoCollide	| 02995A
@@ -27608,7 +27608,7 @@ Spearman_Action17:
 	move.l	a4,0x90(a6)	| 029D2A
 	jsr	(Obj_FaceTarget).w	| 029D2E
 	move.l	#Spearman_Action17Anim,(a6)	| 029D32
-| Spearman_Action17Anim [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Action17 (code read 2026-12-22)
+| Spearman_Action17Anim [C] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Action17 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Action17Anim:
 	tst.b	0x79(a6)	| 029D38
 	bpl.w	Spearman_FrameEnd	| 029D3C
@@ -27625,7 +27625,7 @@ Spearman_Action16:
 	move.l	a4,0x90(a6)	| 029D68
 	jsr	(Obj_FaceTarget).w	| 029D6C
 	move.l	#Spearman_Action16Anim,(a6)	| 029D70
-| Spearman_Action16Anim [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Action16 (code read 2026-12-22)
+| Spearman_Action16Anim [C] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Action16 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Action16Anim:
 	tst.b	0x79(a6)	| 029D76
 	bpl.w	Spearman_FrameEnd	| 029D7A
@@ -27637,7 +27637,7 @@ Spearman_Wait0C:
 	move.w	#0xC,0x74(a6)	| 029D8C
 	move.w	#0x3C,0xB0(a6)	| 029D92
 	move.l	#Spearman_Wait0CWait,(a6)	| 029D98
-| Spearman_Wait0CWait [I] goes on with the saved routine; aims at a player; waits +$B0 frames; after Spearman_Wait0C (code read 2026-12-22)
+| Spearman_Wait0CWait [C] goes on with the saved routine; aims at a player; waits +$B0 frames; after Spearman_Wait0C (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Wait0CWait:
 	jsr	(Obj_AimAtP1).w	| 029D9E
 	move.l	a4,0x90(a6)	| 029DA2
@@ -27657,7 +27657,7 @@ Spearman_Wander:
 	neg.w	0xB2(a6)	| 029DD4
 loc_029DD8:
 	move.l	#Spearman_WanderLaunch,(a6)	| 029DD8
-| Spearman_WanderLaunch [I] goes on with the saved routine; sets its speed; aims at a player; sets its speed toward the target; moves with its speed; after Spearman_Wander (code read 2026-12-22)
+| Spearman_WanderLaunch [C] goes on with the saved routine; sets its speed; aims at a player; sets its speed toward the target; moves with its speed; after Spearman_Wander (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_WanderLaunch:
 	jsr	(Obj_AimAtP1).l	| 029DDE
 	move.l	a4,0x90(a6)	| 029DE4
@@ -27686,7 +27686,7 @@ Spearman_WanderLaunch:
 	move.b	#0x0,0xF9(a6)	| 029E42
 	move.l	0xC(a6),(a6)	| 029E48
 	bra.w	Spearman_FrameEnd	| 029E4C
-| Spearman_WanderValues [I] values read by Spearman_WanderLaunch (code read 2026-12-22)
+| Spearman_WanderValues [C] values read by Spearman_WanderLaunch (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read at $029DEC)
 Spearman_WanderValues:
 	dc.w	0x0003,0x0014,0x0013
@@ -27708,7 +27708,7 @@ loc_029E60:
 	neg.l	0x5C(a6)	| 029E8E
 loc_029E92:
 	move.l	#Spearman_Start76Move,(a6)	| 029E92
-| Spearman_Start76Move [I] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after Spearman_Start76 (code read 2026-12-22)
+| Spearman_Start76Move [C] goes on with the saved routine; sets its speed; tests where it is on the screen; moves with its speed; after Spearman_Start76 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start76Move:
 	move.l	0x5C(a6),d0	| 029E98
 	add.l	d0,0x50(a6)	| 029E9C
@@ -27741,7 +27741,7 @@ loc_029ED4:
 	neg.l	0x5C(a6)	| 029F08
 loc_029F0C:
 	move.l	#Spearman_Start77Anim,(a6)	| 029F0C
-| Spearman_Start77Anim [I] sets its speed; until its animation ends; sub-action $7; after Spearman_Start77 (code read 2026-12-22)
+| Spearman_Start77Anim [C] sets its speed; until its animation ends; sub-action $7; after Spearman_Start77 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start77Anim:
 	tst.b	0x79(a6)	| 029F12
 	bpl.w	Spearman_FrameEnd	| 029F16
@@ -27749,7 +27749,7 @@ Spearman_Start77Anim:
 	move.l	#0x8000,0x6A(a6)	| 029F20
 	move.l	#0xC0000,0x64(a6)	| 029F28
 	move.l	#Spearman_Start77Fall,(a6)	| 029F30
-| Spearman_Start77Fall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $8; after Spearman_Start77Anim (code read 2026-12-22)
+| Spearman_Start77Fall [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $8; after Spearman_Start77Anim (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start77Fall:
 	move.l	0x5C(a6),d0	| 029F36
 	add.l	d0,0x50(a6)	| 029F3A
@@ -27761,7 +27761,7 @@ Spearman_Start77Fall:
 	move.w	#0x8,0x74(a6)	| 029F52
 	move.l	#Spearman_Start77Fall2,(a6)	| 029F58
 	bra.w	Spearman_FrameEnd	| 029F5E
-| Spearman_Start77Fall2 [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $9; after Spearman_Start77Fall (code read 2026-12-22)
+| Spearman_Start77Fall2 [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $9; after Spearman_Start77Fall (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start77Fall2:
 	move.l	0x5C(a6),d0	| 029F62
 	add.l	d0,0x50(a6)	| 029F66
@@ -27770,7 +27770,7 @@ Spearman_Start77Fall2:
 	move.w	#0x9,0x74(a6)	| 029F72
 	andi.b	#0x7F,0x79(a6)	| 029F78
 	move.l	#Spearman_Start77Anim2,(a6)	| 029F7E
-| Spearman_Start77Anim2 [I] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Start77Fall2 (code read 2026-12-22)
+| Spearman_Start77Anim2 [C] goes on with the saved routine; goes on with Spearman_FrameEnd; until its animation ends; after Spearman_Start77Fall2 (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_Start77Anim2:
 	tst.b	0x79(a6)	| 029F84
 	bpl.w	Spearman_FrameEnd	| 029F88
@@ -27801,7 +27801,7 @@ loc_029FB0:
 	add.w	d0,d0	| 029FD8
 	movea.l	(a0,d0.w),a0	| 029FDA
 	jmp	(a0)	| 029FDE
-| Spearman_ReactTable [I] 9 routine pointers by player action -1..7 (code read)
+| Spearman_ReactTable [C] 9 routine pointers by player action -1..7 (code read) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $029FDA)
 Spearman_ReactTable:
 	dc.l	Spearman_ReactA
@@ -27821,7 +27821,7 @@ Spearman_PickBothSides:
 	nop	| 02A00E
 	move.b	(a0,d0.w),0xF9(a6)	| 02A010
 	bra.w	Spearman_ChooseMove	| 02A016
-| Spearman_PickByPlayerChain [I] goes on with Spearman_ChooseMove; branched to from Spearman_PickByPlayer (code read 2026-12-22)
+| Spearman_PickByPlayerChain [C] goes on with Spearman_ChooseMove; branched to from Spearman_PickByPlayer (code read 2026-12-22) [ran in MAME, step 6]
 Spearman_PickByPlayerChain:
 	jsr	(Spearman_DistanceBand,pc)	| 02A01A
 	nop	| 02A01E
@@ -27875,7 +27875,7 @@ Spearman_ReactC:
 	nop	| 02A0B0
 	move.b	(a0,d0.w),0xF9(a6)	| 02A0B2
 	bra.w	Spearman_ChooseMove	| 02A0B8
-| Spearman_ReactD [I] move by distance band (dat_02A11E) (code read)
+| Spearman_ReactD [C] move by distance band (dat_02A11E) (code read) [ran in MAME, step 6]
 Spearman_ReactD:
 	jsr	(Spearman_DistanceBand,pc)	| 02A0BC
 	nop	| 02A0C0
@@ -27883,7 +27883,7 @@ Spearman_ReactD:
 	nop	| 02A0C6
 	move.b	(a0,d0.w),0xF9(a6)	| 02A0C8
 	bra.w	Spearman_ChooseMove	| 02A0CE
-| Spearman_ReactE [I] move by distance band, random (code read)
+| Spearman_ReactE [C] move by distance band, random (code read) [ran in MAME, step 6]
 Spearman_ReactE:
 	jsr	(Spearman_DistanceBand,pc)	| 02A0D2
 	nop	| 02A0D6
@@ -27904,15 +27904,15 @@ loc_02A100:
 	andi.b	#0x1,d0	| 02A106
 	move.b	(a1,d0.w),0xF9(a6)	| 02A10A
 	bra.w	Spearman_ChooseMove	| 02A110
-| Spearman_ReactBValues [I] values read by Spearman_ReactB (code read 2026-12-22)
+| Spearman_ReactBValues [C] values read by Spearman_ReactB (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $02A082)
 Spearman_ReactBValues:
 	dc.b	0x06,0x02,0x03,0x04
-| Spearman_ReactBValues2 [I] values read by Spearman_ReactB (code read 2026-12-22)
+| Spearman_ReactBValues2 [C] values read by Spearman_ReactB (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $02A082)
 Spearman_ReactBValues2:
 	dc.b	0x05,0x06,0x07,0xFF
-| Spearman_ReactBValues3 [I] values read by Spearman_ReactB (code read 2026-12-22)
+| Spearman_ReactBValues3 [C] values read by Spearman_ReactB (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02A096)
 Spearman_ReactBValues3:
 	dc.b	0x04,0x03
@@ -27920,33 +27920,33 @@ Spearman_ReactBValues3:
 | row [C]: bytes (read at $02A0C2)
 Spearman_ReactDValues:
 	dc.b	0x06,0x02,0x09,0x07
-| Spearman_ReactCValues [I] values read by Spearman_ReactC (code read 2026-12-22)
+| Spearman_ReactCValues [C] values read by Spearman_ReactC (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02A0AC)
 Spearman_ReactCValues:
 	dc.b	0x06,0x0B,0x0B,0x04
-| Spearman_PickBothSidesValues [I] values read by Spearman_PickBothSides (code read 2026-12-22)
+| Spearman_PickBothSidesValues [C] values read by Spearman_PickBothSides (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02A00A)
 Spearman_PickBothSidesValues:
 	dc.b	0x06,0x06,0x09,0x07
-| Spearman_PickByPlayerValues [I] values read by Spearman_PickByPlayerChain (code read 2026-12-22)
+| Spearman_PickByPlayerValues [C] values read by Spearman_PickByPlayerChain (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02A020)
 Spearman_PickByPlayerValues:
 	dc.b	0x01,0x01,0x01,0x01,0x0D,0x07,0x07,0x07
-| Spearman_ReactEValues [I] values read by Spearman_ReactE (code read 2026-12-22)
+| Spearman_ReactEValues [C] values read by Spearman_ReactE (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02A0DA)
 Spearman_ReactEValues:
 	dc.b	0x06,0x06,0xFF,0xFE
-| Spearman_ReactEValues2 [I] values read by Spearman_ReactE (code read 2026-12-22)
+| Spearman_ReactEValues2 [C] values read by Spearman_ReactE (code read 2026-12-22) [read in MAME, step 6]
 Spearman_ReactEValues2:
 	dc.b	0x03,0x0E
-| Spearman_ReactEValues3 [I] values read by Spearman_ReactE (code read 2026-12-22)
+| Spearman_ReactEValues3 [C] values read by Spearman_ReactE (code read 2026-12-22) [read in MAME, step 6]
 Spearman_ReactEValues3:
 	dc.b	0x0E,0x0F,0x05,0xFF,0xFF,0xFF,0x03,0x0C,0x03,0x0C
-| Spearman_ReactAValues [I] values read by Spearman_ReactA (code read 2026-12-22)
+| Spearman_ReactAValues [C] values read by Spearman_ReactA (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02A036)
 Spearman_ReactAValues:
 	dc.b	0x05,0x07,0xFF,0xFF
-| Spearman_ReactAValues2 [I] values read by Spearman_ReactA (code read 2026-12-22)
+| Spearman_ReactAValues2 [C] values read by Spearman_ReactA (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02A050)
 Spearman_ReactAValues2:
 	dc.b	0x03,0x0C,0x03,0x0C
@@ -27973,7 +27973,7 @@ Obj_SwapPalettes_02A17E:
 	ror.w	#0x8,d0	| 02A182
 	move.w	d0,0x20(a6)	| 02A184
 	rts	| 02A188
-| Spearman_UnusedScreenColumnFlags [I] Dead code: same as Unused_ScreenColumnFlags; nothing reaches it (ROM searched)
+| Spearman_UnusedScreenColumnFlags [I] Dead code: same as GreyLionDog_UnusedScreenFlags; nothing reaches it (ROM searched)
 Spearman_UnusedScreenColumnFlags:
 	jsr	(Obj_ScreenColumn).w	| 02A18A
 	cmpi.w	#0x2,d1	| 02A18E
@@ -27988,14 +27988,14 @@ Spearman_UnusedScreenColumnFlagsColumnTest:
 	ori.b	#0x1,0xB7(a6)	| 02A1B0
 loc_02A1B6:
 	rts	| 02A1B6
-| Spearman_HitInAir0Table [I] pointer table read by Spearman_HitInAir0Spawn (code read 2026-12-22)
+| Spearman_HitInAir0Table [C] pointer table read by Spearman_HitInAir0Spawn (code read 2026-12-22) [read in MAME, step 6]
 Spearman_HitInAir0Table:
 	dc.l	Spearman_HitInAir0Values
 	dc.l	Spearman_HitInAir0Values2
-| Spearman_HitInAir0Values [I] values read by Spearman_HitInAir0Table (code read 2026-12-22)
+| Spearman_HitInAir0Values [C] values read by Spearman_HitInAir0Table (code read 2026-12-22) [read in MAME, step 6]
 Spearman_HitInAir0Values:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x11,0x00,0x00,0x00,0x00,0xFF,0xFF
-| Spearman_HitInAir0Values2 [I] values read by Spearman_HitInAir0Table (code read 2026-12-22)
+| Spearman_HitInAir0Values2 [C] values read by Spearman_HitInAir0Table (code read 2026-12-22) [read in MAME, step 6]
 Spearman_HitInAir0Values2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x0F,0x00,0x00,0x00,0x00,0xFF,0xFF
 | Kunoichi_Setup78 [I] EnemySpawnTable entry 78: code $10 kunoichi, state table $02A5BE (Kunoichi_Start81 then Kunoichi_UnusedStart), idle Kunoichi_IdleA. Never used: no enemy-script record has entry 78 and nothing else spawns by table index (ROM searched)
@@ -28164,7 +28164,7 @@ Kunoichi_PickScriptA:
 	move.w	#0x0,0xF6(a6)	| 02A53A
 	move.b	#0x8,0xF9(a6)	| 02A540
 	jmp	(Kunoichi_NextState,pc)	| 02A546
-| Kunoichi_PickScriptATable [I] pointer table read by Kunoichi_PickScriptA (code read 2026-12-22)
+| Kunoichi_PickScriptATable [C] pointer table read by Kunoichi_PickScriptA (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $02A534)
 Kunoichi_PickScriptATable:
 	dc.l	Kunoichi_PickScriptAValues
@@ -28198,24 +28198,24 @@ tbl_02A5C2:
 	dc.l	Kunoichi_Start81
 	dc.l	Kunoichi_UnusedStart
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_Setup79Values [I] values read by Kunoichi_Setup79Table (code read 2026-12-22)
+| Kunoichi_Setup79Values [C] values read by Kunoichi_Setup79Table (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A5EE)
 Kunoichi_Setup79Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_Setup79Table [I] pointer table read by Kunoichi_Setup79 (code read 2026-12-22)
+| Kunoichi_Setup79Table [C] pointer table read by Kunoichi_Setup79 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_Setup79Table:
 	dc.l	Kunoichi_Setup79Values
 tbl_02A5F2:
 	dc.l	Kunoichi_Start79
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_Setup80Values [I] values read by Kunoichi_Setup80Table (code read 2026-12-22)
+| Kunoichi_Setup80Values [C] values read by Kunoichi_Setup80Table (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A61A)
 Kunoichi_Setup80Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_Setup80Table [I] pointer table read by Kunoichi_Setup80 (code read 2026-12-22)
+| Kunoichi_Setup80Table [C] pointer table read by Kunoichi_Setup80 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_Setup80Table:
 	dc.l	Kunoichi_Setup80Values
@@ -28233,60 +28233,60 @@ Kunoichi_Setup86Table:
 	dc.l	Kunoichi_Setup86Values
 tbl_02A63A:
 	dc.l	Kunoichi_IdleC
-| Kunoichi_PickScriptAValues2 [I] values read by Kunoichi_PickScriptATable2 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues2 [C] values read by Kunoichi_PickScriptATable2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A65E)
 Kunoichi_PickScriptAValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable2 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable2 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable2:
 	dc.l	Kunoichi_PickScriptAValues2
 tbl_02A662:
 	dc.l	Kunoichi_MoveA1
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues3 [I] values read by Kunoichi_PickScriptATable3 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues3 [C] values read by Kunoichi_PickScriptATable3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A68A)
 Kunoichi_PickScriptAValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable3 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable3 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable3:
 	dc.l	Kunoichi_PickScriptAValues3
 tbl_02A68E:
 	dc.l	Kunoichi_MoveA2
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues4 [I] values read by Kunoichi_PickScriptATable4 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues4 [C] values read by Kunoichi_PickScriptATable4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A6B6)
 Kunoichi_PickScriptAValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable4 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable4 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable4:
 	dc.l	Kunoichi_PickScriptAValues4
 tbl_02A6BA:
 	dc.l	Kunoichi_MoveA3
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues5 [I] values read by Kunoichi_PickScriptATable5 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues5 [C] values read by Kunoichi_PickScriptATable5 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A6E2)
 Kunoichi_PickScriptAValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable5 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable5 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable5:
 	dc.l	Kunoichi_PickScriptAValues5
 tbl_02A6E6:
 	dc.l	Kunoichi_MoveA4
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues6 [I] values read by Kunoichi_PickScriptATable6 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues6 [C] values read by Kunoichi_PickScriptATable6 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A70E)
 Kunoichi_PickScriptAValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable6 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable6 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable6:
 	dc.l	Kunoichi_PickScriptAValues6
@@ -28306,25 +28306,25 @@ Kunoichi_PickScriptATable7:
 tbl_02A73E:
 	dc.l	Kunoichi_UnusedMoveA6
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues8 [I] values read by Kunoichi_PickScriptATable8 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues8 [C] values read by Kunoichi_PickScriptATable8 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A766)
 Kunoichi_PickScriptAValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable8 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable8 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable8:
 	dc.l	Kunoichi_PickScriptAValues8
 tbl_02A76A:
 	dc.l	Kunoichi_MoveA7
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues9 [I] values read by Kunoichi_PickScriptATable9 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues9 [C] values read by Kunoichi_PickScriptATable9 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A7A2)
 Kunoichi_PickScriptAValues9:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
-| Kunoichi_PickScriptATable9 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable9 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable9:
 	dc.l	Kunoichi_PickScriptAValues9
@@ -28332,96 +28332,96 @@ tbl_02A7A6:
 	dc.l	Kunoichi_MoveA8
 	dc.l	Kunoichi_MoveA12
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues10 [I] values read by Kunoichi_PickScriptATable10 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues10 [C] values read by Kunoichi_PickScriptATable10 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A7D2)
 Kunoichi_PickScriptAValues10:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable10 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable10 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable10:
 	dc.l	Kunoichi_PickScriptAValues10
 tbl_02A7D6:
 	dc.l	Kunoichi_MoveA9
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues11 [I] values read by Kunoichi_PickScriptATable11 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues11 [C] values read by Kunoichi_PickScriptATable11 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A7FE)
 Kunoichi_PickScriptAValues11:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable11 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable11 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable11:
 	dc.l	Kunoichi_PickScriptAValues11
 tbl_02A802:
 	dc.l	Kunoichi_MoveA10
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues12 [I] values read by Kunoichi_PickScriptATable12 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues12 [C] values read by Kunoichi_PickScriptATable12 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A82A)
 Kunoichi_PickScriptAValues12:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable12 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable12 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable12:
 	dc.l	Kunoichi_PickScriptAValues12
 tbl_02A82E:
 	dc.l	Kunoichi_MoveA11
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues13 [I] values read by Kunoichi_PickScriptATable13 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues13 [C] values read by Kunoichi_PickScriptATable13 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A856)
 Kunoichi_PickScriptAValues13:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable13 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable13 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable13:
 	dc.l	Kunoichi_PickScriptAValues13
 tbl_02A85A:
 	dc.l	Kunoichi_MoveA12
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues14 [I] values read by Kunoichi_PickScriptATable14 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues14 [C] values read by Kunoichi_PickScriptATable14 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A882)
 Kunoichi_PickScriptAValues14:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable14 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable14 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable14:
 	dc.l	Kunoichi_PickScriptAValues14
 tbl_02A886:
 	dc.l	Kunoichi_MoveA13
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues15 [I] values read by Kunoichi_PickScriptATable15 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues15 [C] values read by Kunoichi_PickScriptATable15 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A8AE)
 Kunoichi_PickScriptAValues15:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable15 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable15 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable15:
 	dc.l	Kunoichi_PickScriptAValues15
 tbl_02A8B2:
 	dc.l	Kunoichi_MoveA14
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues16 [I] values read by Kunoichi_PickScriptATable16 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues16 [C] values read by Kunoichi_PickScriptATable16 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A8DA)
 Kunoichi_PickScriptAValues16:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable16 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable16 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable16:
 	dc.l	Kunoichi_PickScriptAValues16
 tbl_02A8DE:
 	dc.l	Kunoichi_MoveA15
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptAValues17 [I] values read by Kunoichi_PickScriptATable17 (code read 2026-12-22)
+| Kunoichi_PickScriptAValues17 [C] values read by Kunoichi_PickScriptATable17 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A906)
 Kunoichi_PickScriptAValues17:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptATable17 [I] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22)
+| Kunoichi_PickScriptATable17 [C] pointer table read by Kunoichi_PickScriptATable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable17:
 	dc.l	Kunoichi_PickScriptAValues17
@@ -28441,7 +28441,7 @@ Kunoichi_PickScriptB:
 	move.w	#0x0,0xF6(a6)	| 02A928
 	move.b	#0x8,0xF9(a6)	| 02A92E
 	jmp	(Kunoichi_NextState,pc)	| 02A934
-| Kunoichi_PickScriptBTable [I] pointer table read by Kunoichi_PickScriptB (code read 2026-12-22)
+| Kunoichi_PickScriptBTable [C] pointer table read by Kunoichi_PickScriptB (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $02A922)
 Kunoichi_PickScriptBTable:
 	dc.l	Kunoichi_PickScriptAValues
@@ -28453,13 +28453,13 @@ Kunoichi_PickScriptBTable:
 	dc.l	Kunoichi_PickScriptBTable7
 	dc.l	Kunoichi_PickScriptBTable8
 	dc.l	Kunoichi_PickScriptBTable9
-| Kunoichi_Setup81Values [I] values read by Kunoichi_Setup81Table (code read 2026-12-22)
+| Kunoichi_Setup81Values [C] values read by Kunoichi_Setup81Table (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02A98C)
 Kunoichi_Setup81Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
-| Kunoichi_Setup81Table [I] pointer table read by Kunoichi_Setup81 (code read 2026-12-22)
+| Kunoichi_Setup81Table [C] pointer table read by Kunoichi_Setup81 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_Setup81Table:
 	dc.l	Kunoichi_Setup81Values
@@ -28484,13 +28484,13 @@ tbl_02A9E0:
 	dc.l	Kunoichi_UnusedStart
 	dc.l	Kunoichi_BecomeCode23
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_Setup83Values [I] values read by Kunoichi_Setup83Table (code read 2026-12-22)
+| Kunoichi_Setup83Values [C] values read by Kunoichi_Setup83Table (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AA20)
 Kunoichi_Setup83Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
-| Kunoichi_Setup83Table [I] pointer table read by Kunoichi_Setup83 (code read 2026-12-22)
+| Kunoichi_Setup83Table [C] pointer table read by Kunoichi_Setup83 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_Setup83Table:
 	dc.l	Kunoichi_Setup83Values
@@ -28498,61 +28498,61 @@ tbl_02AA24:
 	dc.l	Kunoichi_Start80
 	dc.l	Kunoichi_BecomeCode23
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_Setup84Values [I] values read by Kunoichi_Setup84Table (code read 2026-12-22)
+| Kunoichi_Setup84Values [C] values read by Kunoichi_Setup84Table (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AA50)
 Kunoichi_Setup84Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_Setup84Table [I] pointer table read by Kunoichi_Setup84 (code read 2026-12-22)
+| Kunoichi_Setup84Table [C] pointer table read by Kunoichi_Setup84 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_Setup84Table:
 	dc.l	Kunoichi_Setup84Values
 tbl_02AA54:
 	dc.l	Kunoichi_Start84
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_Setup85Values [I] values read by Kunoichi_Setup85Table (code read 2026-12-22)
+| Kunoichi_Setup85Values [C] values read by Kunoichi_Setup85Table (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AA7C)
 Kunoichi_Setup85Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_Setup85Table [I] pointer table read by Kunoichi_Setup85 (code read 2026-12-22)
+| Kunoichi_Setup85Table [C] pointer table read by Kunoichi_Setup85 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_Setup85Table:
 	dc.l	Kunoichi_Setup85Values
 tbl_02AA80:
 	dc.l	Kunoichi_Start85
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptBValues [I] values read by Kunoichi_PickScriptBTable2 (code read 2026-12-22)
+| Kunoichi_PickScriptBValues [C] values read by Kunoichi_PickScriptBTable2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AAA8)
 Kunoichi_PickScriptBValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptBTable2 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
+| Kunoichi_PickScriptBTable2 [C] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable2:
 	dc.l	Kunoichi_PickScriptBValues
 tbl_02AAAC:
 	dc.l	Kunoichi_MoveB1
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptBValues2 [I] values read by Kunoichi_PickScriptBTable3 (code read 2026-12-22)
+| Kunoichi_PickScriptBValues2 [C] values read by Kunoichi_PickScriptBTable3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AAD4)
 Kunoichi_PickScriptBValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptBTable3 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
+| Kunoichi_PickScriptBTable3 [C] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable3:
 	dc.l	Kunoichi_PickScriptBValues2
 tbl_02AAD8:
 	dc.l	Kunoichi_MoveB2
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptBValues3 [I] values read by Kunoichi_PickScriptBTable4 (code read 2026-12-22)
+| Kunoichi_PickScriptBValues3 [C] values read by Kunoichi_PickScriptBTable4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AB10)
 Kunoichi_PickScriptBValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #00
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #01
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02	| #02
-| Kunoichi_PickScriptBTable4 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
+| Kunoichi_PickScriptBTable4 [C] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable4:
 	dc.l	Kunoichi_PickScriptBValues3
@@ -28560,60 +28560,60 @@ tbl_02AB14:
 	dc.l	Kunoichi_MoveB3
 	dc.l	Kunoichi_MoveB8
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptBValues4 [I] values read by Kunoichi_PickScriptBTable5 (code read 2026-12-22)
+| Kunoichi_PickScriptBValues4 [C] values read by Kunoichi_PickScriptBTable5 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AB40)
 Kunoichi_PickScriptBValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptBTable5 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
+| Kunoichi_PickScriptBTable5 [C] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable5:
 	dc.l	Kunoichi_PickScriptBValues4
 tbl_02AB44:
 	dc.l	Kunoichi_MoveB4
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptBValues5 [I] values read by Kunoichi_PickScriptBTable6 (code read 2026-12-22)
+| Kunoichi_PickScriptBValues5 [C] values read by Kunoichi_PickScriptBTable6 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AB6C)
 Kunoichi_PickScriptBValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptBTable6 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
+| Kunoichi_PickScriptBTable6 [C] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable6:
 	dc.l	Kunoichi_PickScriptBValues5
 tbl_02AB70:
 	dc.l	Kunoichi_MoveB5
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptBValues6 [I] values read by Kunoichi_PickScriptBTable7 (code read 2026-12-22)
+| Kunoichi_PickScriptBValues6 [C] values read by Kunoichi_PickScriptBTable7 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02AB98)
 Kunoichi_PickScriptBValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptBTable7 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
+| Kunoichi_PickScriptBTable7 [C] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable7:
 	dc.l	Kunoichi_PickScriptBValues6
 tbl_02AB9C:
 	dc.l	Kunoichi_MoveB6
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptBValues7 [I] values read by Kunoichi_PickScriptBTable8 (code read 2026-12-22)
+| Kunoichi_PickScriptBValues7 [C] values read by Kunoichi_PickScriptBTable8 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02ABC4)
 Kunoichi_PickScriptBValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptBTable8 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
+| Kunoichi_PickScriptBTable8 [C] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable8:
 	dc.l	Kunoichi_PickScriptBValues7
 tbl_02ABC8:
 	dc.l	Kunoichi_MoveB7
 	dc.l	Kunoichi_BackToIdle
-| Kunoichi_PickScriptBValues8 [I] values read by Kunoichi_PickScriptBTable9 (code read 2026-12-22)
+| Kunoichi_PickScriptBValues8 [C] values read by Kunoichi_PickScriptBTable9 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state transitions: row = state, byte = event +$F9, value = next state; $FF and up end (Obj_NextState, script $02ABF0)
 Kunoichi_PickScriptBValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #00
 	dc.b	0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01	| #01
-| Kunoichi_PickScriptBTable9 [I] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22)
+| Kunoichi_PickScriptBTable9 [C] pointer table read by Kunoichi_PickScriptBTable (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable9:
 	dc.l	Kunoichi_PickScriptBValues8
@@ -28700,7 +28700,7 @@ Kunoichi_OnHitDispatch:
 Kunoichi_HitStop:
 	move.w	0x20(a6),0xB0(a6)	| 02ACEE
 	move.l	#Kunoichi_HitStopBlink,(a6)	| 02ACF4
-| Kunoichi_HitStopBlink [I] waits until the attacker is done with its hit; goes on with Kunoichi_FrameNoCollide; blinks; after Kunoichi_HitStop (code read 2026-12-22)
+| Kunoichi_HitStopBlink [C] waits until the attacker is done with its hit; goes on with Kunoichi_FrameNoCollide; blinks; after Kunoichi_HitStop (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitStopBlink:
 	movea.l	0xA8(a6),a0	| 02ACFA
 	tst.b	0x7B(a0)	| 02ACFE
@@ -28720,7 +28720,7 @@ Kunoichi_HitAir0:
 	move.w	#0x16,0x74(a6)	| 02AD24
 	move.l	#Kunoichi_HitAir0SetSpeed,0xA4(a6)	| 02AD2A
 	bra.b	Kunoichi_HitStop	| 02AD32
-| Kunoichi_HitAir0SetSpeed [I] sets its speed; after Kunoichi_HitAir0 (code read 2026-12-22)
+| Kunoichi_HitAir0SetSpeed [C] sets its speed; after Kunoichi_HitAir0 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitAir0SetSpeed:
 	move.l	#0x0,0x64(a6)	| 02AD34
 	move.l	#0x8000,0x6A(a6)	| 02AD3C
@@ -28731,7 +28731,7 @@ Kunoichi_HitAir0SetSpeed:
 loc_02AD5A:
 	move.w	0x20(a6),0xB0(a6)	| 02AD5A
 	move.l	#Kunoichi_HitAir0Move,(a6)	| 02AD60
-| Kunoichi_HitAir0Move [I] sets its speed; tests where it is on the screen; moves with its speed; after Kunoichi_HitAir0SetSpeed (code read 2026-12-22)
+| Kunoichi_HitAir0Move [C] sets its speed; tests where it is on the screen; moves with its speed; after Kunoichi_HitAir0SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitAir0Move:
 	jsr	(Obj_UpdateScreenPos).w	| 02AD66
 	move.w	0x14(a6),d0	| 02AD6A
@@ -28744,7 +28744,7 @@ Kunoichi_HitAir0Move:
 loc_02AD88:
 	move.l	0x5C(a6),d0	| 02AD88
 	add.l	d0,0x50(a6)	| 02AD8C
-| Kunoichi_HitAir0Fall [I] moves up and down with gravity; blinks; reads or changes the hits left (+$86); sub-action $0, $E; after Kunoichi_HitAir0Move (code read 2026-12-22)
+| Kunoichi_HitAir0Fall [C] moves up and down with gravity; blinks; reads or changes the hits left (+$86); sub-action $0, $E; after Kunoichi_HitAir0Move (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitAir0Fall:
 	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02AD90
 	nop	| 02AD94
@@ -28757,7 +28757,7 @@ Kunoichi_HitAir0Fall:
 	move.w	#0xE,0x74(a6)	| 02ADB2
 	andi.b	#0x7F,0x79(a6)	| 02ADB8
 	move.l	#Kunoichi_HitAir0Anim,(a6)	| 02ADBE
-| Kunoichi_HitAir0Anim [I] goes on with Kunoichi_FlashThen; until its animation ends; after Kunoichi_HitAir0Fall (code read 2026-12-22)
+| Kunoichi_HitAir0Anim [C] goes on with Kunoichi_FlashThen; until its animation ends; after Kunoichi_HitAir0Fall (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitAir0Anim:
 	tst.b	0x79(a6)	| 02ADC4
 	bpl.w	Kunoichi_FrameNoCollide	| 02ADC8
@@ -28765,7 +28765,7 @@ Kunoichi_HitAir0Anim:
 	move.l	#Kunoichi_HitAir0End,0xA4(a6)	| 02ADD2
 	move.l	#Kunoichi_FlashThen,(a6)	| 02ADDA
 	bra.w	Kunoichi_FlashThen	| 02ADE0
-| Kunoichi_HitAir0End [I] ends the object; after Kunoichi_HitAir0Anim (code read 2026-12-22)
+| Kunoichi_HitAir0End [C] ends the object; after Kunoichi_HitAir0Anim (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitAir0End:
 	jsr	(Obj_ReleaseScrollLock).w	| 02ADE4
 	jmp	(Task_Kill).l	| 02ADE8
@@ -28776,7 +28776,7 @@ Kunoichi_HitAir1:
 	move.w	#0x16,0x74(a6)	| 02ADF6
 	move.l	#Kunoichi_HitAir1SetSpeed,0xA4(a6)	| 02ADFC
 	bra.w	Kunoichi_HitStop	| 02AE04
-| Kunoichi_HitAir1SetSpeed [I] sets its speed; after Kunoichi_HitAir1 (code read 2026-12-22)
+| Kunoichi_HitAir1SetSpeed [C] sets its speed; after Kunoichi_HitAir1 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitAir1SetSpeed:
 	move.l	#0x0,0x64(a6)	| 02AE08
 	move.l	#0x8000,0x6A(a6)	| 02AE10
@@ -28787,7 +28787,7 @@ Kunoichi_HitAir1SetSpeed:
 loc_02AE2E:
 	move.w	0x20(a6),0xB0(a6)	| 02AE2E
 	move.l	#Kunoichi_HitAir1ColumnTest,(a6)	| 02AE34
-| Kunoichi_HitAir1ColumnTest [I] tests where it is on the screen; after Kunoichi_HitAir1SetSpeed (code read 2026-12-22)
+| Kunoichi_HitAir1ColumnTest [C] tests where it is on the screen; after Kunoichi_HitAir1SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitAir1ColumnTest:
 	jsr	(Obj_UpdateScreenPos).w	| 02AE3A
 	move.w	0x14(a6),d0	| 02AE3E
@@ -28831,7 +28831,7 @@ Kunoichi_HitAir1WaitAnim08:
 	move.l	#0x8000,0x6A(a6)	| 02AEC8
 	move.l	#0x80000,0x64(a6)	| 02AED0
 	move.l	#Kunoichi_HitAir1WaitAnim08ColumnTest,(a6)	| 02AED8
-| Kunoichi_HitAir1WaitAnim08ColumnTest [I] tests where it is on the screen; after Kunoichi_HitAir1WaitAnim08 (code read 2026-12-22)
+| Kunoichi_HitAir1WaitAnim08ColumnTest [C] tests where it is on the screen; after Kunoichi_HitAir1WaitAnim08 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitAir1WaitAnim08ColumnTest:
 	jsr	(Obj_UpdateScreenPos).w	| 02AEDE
 	move.w	0x14(a6),d0	| 02AEE2
@@ -28852,12 +28852,12 @@ Kunoichi_HitAir1FallAnim09:
 	andi.b	#0x7F,0x79(a6)	| 02AF10
 	move.w	#0x9,0x74(a6)	| 02AF16
 	move.l	#Kunoichi_HitAir1FallAnim09Anim,(a6)	| 02AF1C
-| Kunoichi_HitAir1FallAnim09Anim [I] goes on with Kunoichi_HitRecover; until its animation ends; after Kunoichi_HitAir1FallAnim09 (code read 2026-12-22)
+| Kunoichi_HitAir1FallAnim09Anim [C] goes on with Kunoichi_HitRecover; until its animation ends; after Kunoichi_HitAir1FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitAir1FallAnim09Anim:
 	tst.b	0x79(a6)	| 02AF22
 	bpl.w	Kunoichi_FrameNoCollide	| 02AF26
 	bra.w	Kunoichi_HitRecover	| 02AF2A
-| Kunoichi_HitAir1FallAnim07Chain [I] goes on with Kunoichi_Defeated; branched to from Kunoichi_HitAir1FallAnim07 (code read 2026-12-22)
+| Kunoichi_HitAir1FallAnim07Chain [C] goes on with Kunoichi_Defeated; branched to from Kunoichi_HitAir1FallAnim07 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitAir1FallAnim07Chain:
 	bra.w	Kunoichi_Defeated	| 02AF2E
 | Kunoichi_HitAir2 [C] hit in the air, kind 2 (attacker +$8E = $FF): sub-action $16, flies off sideways, killed off screen. Forced in MAME 2026-12-20 from a saved state (+$B0 = 2 at $02ACD2)
@@ -28867,7 +28867,7 @@ Kunoichi_HitAir2:
 	move.w	#0x16,0x74(a6)	| 02AF3A
 	move.l	#Kunoichi_HitAir2SetSpeed,0xA4(a6)	| 02AF40
 	bra.w	Kunoichi_HitStop	| 02AF48
-| Kunoichi_HitAir2SetSpeed [I] sets its speed; after Kunoichi_HitAir2 (code read 2026-12-22)
+| Kunoichi_HitAir2SetSpeed [C] sets its speed; after Kunoichi_HitAir2 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitAir2SetSpeed:
 	clr.l	0x5C(a6)	| 02AF4C
 	move.l	#0x2000,0x60(a6)	| 02AF50
@@ -28876,7 +28876,7 @@ Kunoichi_HitAir2SetSpeed:
 	neg.l	0x60(a6)	| 02AF62
 loc_02AF66:
 	move.l	#Kunoichi_HitAir2End,(a6)	| 02AF66
-| Kunoichi_HitAir2End [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after Kunoichi_HitAir2SetSpeed (code read 2026-12-22)
+| Kunoichi_HitAir2End [C] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after Kunoichi_HitAir2SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitAir2End:
 	move.l	0x5C(a6),d0	| 02AF6C
 	add.l	d0,0x50(a6)	| 02AF70
@@ -28907,7 +28907,7 @@ Kunoichi_HitGround0:
 	move.w	#0xA,0x74(a6)	| 02AFBE
 	move.l	#Kunoichi_HitGround0SetSpeed,0xA4(a6)	| 02AFC4
 	bra.w	Kunoichi_HitStop	| 02AFCC
-| Kunoichi_HitGround0SetSpeed [I] sets its speed; after Kunoichi_HitGround0 (code read 2026-12-22)
+| Kunoichi_HitGround0SetSpeed [C] sets its speed; after Kunoichi_HitGround0 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitGround0SetSpeed:
 	move.l	#0x40000,0x5C(a6)	| 02AFD0
 	move.l	#0xFFFFC000,0x60(a6)	| 02AFD8
@@ -28942,7 +28942,7 @@ Kunoichi_HitGround0AimAnim06:
 loc_02B052:
 	jsr	(Obj_FaceTarget).w	| 02B052
 	move.l	#Kunoichi_HitGround0AimAnim06Anim,(a6)	| 02B056
-| Kunoichi_HitGround0AimAnim06Anim [I] sets its speed; until its animation ends; moves with its speed; sub-action $E; after Kunoichi_HitGround0AimAnim06 (code read 2026-12-22)
+| Kunoichi_HitGround0AimAnim06Anim [C] sets its speed; until its animation ends; moves with its speed; sub-action $E; after Kunoichi_HitGround0AimAnim06 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitGround0AimAnim06Anim:
 	move.l	0x5C(a6),d0	| 02B05C
 	add.l	d0,0x50(a6)	| 02B060
@@ -28951,7 +28951,7 @@ Kunoichi_HitGround0AimAnim06Anim:
 	move.w	#0xE,0x74(a6)	| 02B06C
 	andi.b	#0x7F,0x79(a6)	| 02B072
 	move.l	#Kunoichi_HitGround0AimAnim06Anim2,(a6)	| 02B078
-| Kunoichi_HitGround0AimAnim06Anim2 [I] goes on with Kunoichi_FlashThen; until its animation ends; after Kunoichi_HitGround0AimAnim06Anim (code read 2026-12-22)
+| Kunoichi_HitGround0AimAnim06Anim2 [C] goes on with Kunoichi_FlashThen; until its animation ends; after Kunoichi_HitGround0AimAnim06Anim (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitGround0AimAnim06Anim2:
 	tst.b	0x79(a6)	| 02B07E
 	bpl.w	Kunoichi_FrameNoCollide	| 02B082
@@ -28959,7 +28959,7 @@ Kunoichi_HitGround0AimAnim06Anim2:
 	move.l	#Kunoichi_HitGround0AimAnim06End,0xA4(a6)	| 02B08C
 	move.l	#Kunoichi_FlashThen,(a6)	| 02B094
 	bra.w	Kunoichi_FlashThen	| 02B09A
-| Kunoichi_HitGround0AimAnim06End [I] ends the object; after Kunoichi_HitGround0AimAnim06Anim2 (code read 2026-12-22)
+| Kunoichi_HitGround0AimAnim06End [C] ends the object; after Kunoichi_HitGround0AimAnim06Anim2 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitGround0AimAnim06End:
 	jsr	(Obj_ReleaseScrollLock).w	| 02B09E
 	jmp	(Task_Kill).l	| 02B0A2
@@ -28970,7 +28970,7 @@ Kunoichi_HitGround1:
 	move.w	#0xB,0x74(a6)	| 02B0B0
 	move.l	#Kunoichi_HitGround1SetSpeed,0xA4(a6)	| 02B0B6
 	bra.w	Kunoichi_HitStop	| 02B0BE
-| Kunoichi_HitGround1SetSpeed [I] sets its speed; after Kunoichi_HitGround1 (code read 2026-12-22)
+| Kunoichi_HitGround1SetSpeed [C] sets its speed; after Kunoichi_HitGround1 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitGround1SetSpeed:
 	move.l	#0x38000,0x5C(a6)	| 02B0C2
 	move.l	#0xFFFFC000,0x60(a6)	| 02B0CA
@@ -29004,7 +29004,7 @@ Kunoichi_HitGround1AimAnim10:
 loc_02B140:
 	move.w	#0x20,0xB0(a6)	| 02B140
 	move.l	#Kunoichi_HitGround1AimAnim10ColumnTest,(a6)	| 02B146
-| Kunoichi_HitGround1AimAnim10ColumnTest [I] tests where it is on the screen; after Kunoichi_HitGround1AimAnim10 (code read 2026-12-22)
+| Kunoichi_HitGround1AimAnim10ColumnTest [C] tests where it is on the screen; after Kunoichi_HitGround1AimAnim10 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitGround1AimAnim10ColumnTest:
 	jsr	(Obj_UpdateScreenPos).w	| 02B14C
 	move.w	0x14(a6),d0	| 02B150
@@ -29018,7 +29018,7 @@ Kunoichi_HitGround1AimAnim10ColumnTest:
 Kunoichi_HitGround1AimAnim10Move:
 	move.l	0x5C(a6),d0	| 02B16E
 	add.l	d0,0x50(a6)	| 02B172
-| Kunoichi_HitGround1AimAnim10Wait [I] goes on with Kunoichi_Defeated; waits +$B0 frames; after Kunoichi_HitGround1AimAnim10ColumnTest (code read 2026-12-22)
+| Kunoichi_HitGround1AimAnim10Wait [C] goes on with Kunoichi_Defeated; waits +$B0 frames; after Kunoichi_HitGround1AimAnim10ColumnTest (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitGround1AimAnim10Wait:
 	subq.w	#0x1,0xB0(a6)	| 02B176
 	bpl.w	Kunoichi_FrameNoCollide	| 02B17A
@@ -29030,12 +29030,12 @@ Kunoichi_HitGround2:
 	move.w	#0x16,0x74(a6)	| 02B18A
 	move.l	#Kunoichi_HitGround2SetSpeed,0xA4(a6)	| 02B190
 	bra.w	Kunoichi_HitStop	| 02B198
-| Kunoichi_HitGround2SetSpeed [I] sets its speed; after Kunoichi_HitGround2 (code read 2026-12-22)
+| Kunoichi_HitGround2SetSpeed [C] sets its speed; after Kunoichi_HitGround2 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitGround2SetSpeed:
 	move.l	#0x40000,0x64(a6)	| 02B19C
 	move.l	#0x4000,0x6A(a6)	| 02B1A4
 	move.l	#Kunoichi_HitGround2Fall,(a6)	| 02B1AC
-| Kunoichi_HitGround2Fall [I] moves up and down with gravity; sets its speed; after Kunoichi_HitGround2SetSpeed (code read 2026-12-22)
+| Kunoichi_HitGround2Fall [C] moves up and down with gravity; sets its speed; after Kunoichi_HitGround2SetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitGround2Fall:
 	move.l	0x64(a6),d0	| 02B1B2
 	add.l	d0,0x24(a6)	| 02B1B6
@@ -29049,7 +29049,7 @@ Kunoichi_HitGround2Fall:
 	neg.l	0x60(a6)	| 02B1DC
 loc_02B1E0:
 	move.l	#Kunoichi_HitGround2End,(a6)	| 02B1E0
-| Kunoichi_HitGround2End [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after Kunoichi_HitGround2Fall (code read 2026-12-22)
+| Kunoichi_HitGround2End [C] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after Kunoichi_HitGround2Fall (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_HitGround2End:
 	move.l	0x5C(a6),d0	| 02B1E6
 	add.l	d0,0x50(a6)	| 02B1EA
@@ -29087,7 +29087,7 @@ Kunoichi_Defeated:
 	move.l	a6,0x94(a1)	| 02B272
 	move.w	#0xC,0xB0(a6)	| 02B276
 	move.l	#Kunoichi_DefeatedWait,(a6)	| 02B27C
-| Kunoichi_DefeatedWait [I] waits +$B0 frames; after Kunoichi_Defeated (code read 2026-12-22)
+| Kunoichi_DefeatedWait [C] waits +$B0 frames; after Kunoichi_Defeated (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_DefeatedWait:
 	subq.w	#0x1,0xB0(a6)	| 02B282
 	bpl.w	Kunoichi_DrawWaiting	| 02B286
@@ -29095,18 +29095,18 @@ Kunoichi_DefeatedWait:
 	ori.b	#0x20,0xB7(a0)	| 02B28E
 	andi.b	#0xDF,0xB7(a6)	| 02B294
 	move.l	#Kunoichi_DefeatedSetup,(a6)	| 02B29A
-| Kunoichi_DefeatedSetup [I] prepares the next state; after Kunoichi_DefeatedWait (code read 2026-12-22)
+| Kunoichi_DefeatedSetup [C] prepares the next state; after Kunoichi_DefeatedWait (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_DefeatedSetup:
 	btst.b	#0x5,0xB7(a6)	| 02B2A0
 	beq.w	Kunoichi_DrawWaiting	| 02B2A6
 	move.l	#Kunoichi_DefeatedAnim,(a6)	| 02B2AA
-| Kunoichi_DefeatedAnim [I] until its animation ends; after Kunoichi_DefeatedSetup (code read 2026-12-22)
+| Kunoichi_DefeatedAnim [C] until its animation ends; after Kunoichi_DefeatedSetup (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_DefeatedAnim:
 	tst.b	0x79(a6)	| 02B2B0
 	bpl.w	Kunoichi_FrameNoCollide	| 02B2B4
 	move.w	#0x14,0xB0(a6)	| 02B2B8
 	move.l	#Kunoichi_DefeatedWait2,(a6)	| 02B2BE
-| Kunoichi_DefeatedWait2 [I] goes on with Kunoichi_DefeatedEnd_1, Kunoichi_FlashThen; waits +$B0 frames; after Kunoichi_DefeatedAnim (code read 2026-12-22)
+| Kunoichi_DefeatedWait2 [C] goes on with Kunoichi_DefeatedEnd_1, Kunoichi_FlashThen; waits +$B0 frames; after Kunoichi_DefeatedAnim (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_DefeatedWait2:
 	subq.w	#0x1,0xB0(a6)	| 02B2C4
 	bpl.w	Kunoichi_FrameNoCollide	| 02B2C8
@@ -29120,7 +29120,7 @@ Kunoichi_DefeatedWait2:
 Kunoichi_DefeatedEnd_1:
 	jsr	(Obj_ReleaseScrollLock).w	| 02B2EE
 	jmp	(Task_Kill).l	| 02B2F2
-| Kunoichi_DefeatedMove [I] sets its speed; moves; after Kunoichi_Defeated (code read 2026-12-22)
+| Kunoichi_DefeatedMove [C] sets its speed; moves; after Kunoichi_Defeated (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_DefeatedMove:
 	move.b	#0x0,0x1E(a6)	| 02B2F8
 	clr.b	0xB7(a6)	| 02B2FE
@@ -29142,7 +29142,7 @@ Kunoichi_DefeatedMove:
 loc_02B352:
 	jsr	(Anim_SetAction).w	| 02B352
 	move.l	#Kunoichi_DefeatedSetSpeed,(a6)	| 02B356
-| Kunoichi_DefeatedSetSpeed [I] sets its speed; after Kunoichi_DefeatedMove (code read 2026-12-22)
+| Kunoichi_DefeatedSetSpeed [C] sets its speed; after Kunoichi_DefeatedMove (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_DefeatedSetSpeed:
 	btst.b	#0x5,0xB7(a6)	| 02B35C
 	beq.w	Kunoichi_DrawWaiting	| 02B362
@@ -29161,7 +29161,7 @@ Kunoichi_DefeatedSoundAnim12:
 	move.w	#0x12,0x74(a6)	| 02B39A
 	andi.b	#0x7F,0x79(a6)	| 02B3A0
 	move.l	#Kunoichi_DefeatedSoundAnim12Anim,(a6)	| 02B3A6
-| Kunoichi_DefeatedSoundAnim12Anim [I] until its animation ends; after Kunoichi_DefeatedSoundAnim12 (code read 2026-12-22)
+| Kunoichi_DefeatedSoundAnim12Anim [C] until its animation ends; after Kunoichi_DefeatedSoundAnim12 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_DefeatedSoundAnim12Anim:
 	tst.b	0x79(a6)	| 02B3AC
 	bpl.w	Kunoichi_FrameNoCollide	| 02B3B0
@@ -29169,7 +29169,7 @@ Kunoichi_DefeatedSoundAnim12Anim:
 	ori.b	#0x20,0xB7(a0)	| 02B3B8
 	andi.b	#0xDF,0xB7(a6)	| 02B3BE
 	move.l	#Kunoichi_DefeatedSoundAnim12Chain,(a6)	| 02B3C4
-| Kunoichi_DefeatedSoundAnim12Chain [I] goes on with Kunoichi_DefeatedEnd_2, Kunoichi_FlashThen; after Kunoichi_DefeatedSoundAnim12Anim (code read 2026-12-22)
+| Kunoichi_DefeatedSoundAnim12Chain [C] goes on with Kunoichi_DefeatedEnd_2, Kunoichi_FlashThen; after Kunoichi_DefeatedSoundAnim12Anim (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_DefeatedSoundAnim12Chain:
 	btst.b	#0x5,0xB7(a6)	| 02B3CA
 	beq.w	Kunoichi_FrameNoCollide	| 02B3D0
@@ -29180,13 +29180,13 @@ Kunoichi_DefeatedSoundAnim12Chain:
 | Kunoichi_DefeatedEnd_2 [C] state reached from Kunoichi_Defeated; ran in MAME (forced spawn, 2 players, area 1, 2026-12-22); name from what the code calls
 Kunoichi_DefeatedEnd_2:
 	jmp	(Task_Kill).l	| 02B3EC
-| Kunoichi_OnHitDispatchTable [I] pointer table read by Kunoichi_OnHitDispatch (code read 2026-12-22)
+| Kunoichi_OnHitDispatchTable [C] pointer table read by Kunoichi_OnHitDispatch (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $02ACE8)
 Kunoichi_OnHitDispatchTable:
 	dc.l	Kunoichi_HitAir0
 	dc.l	Kunoichi_HitAir1
 	dc.l	Kunoichi_HitAir2
-| Kunoichi_HitAir2DispatchTable [I] pointer table read by Kunoichi_HitAir2Dispatch (code read 2026-12-22)
+| Kunoichi_HitAir2DispatchTable [C] pointer table read by Kunoichi_HitAir2Dispatch (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $02AFB0)
 Kunoichi_HitAir2DispatchTable:
 	dc.l	Kunoichi_HitGround0
@@ -29203,7 +29203,7 @@ Kunoichi_HitRecover:
 Kunoichi_FlashThen:
 	move.w	0x20(a6),0xB2(a6)	| 02B424
 	move.l	#Kunoichi_FlashThenBlinkWait,(a6)	| 02B42A
-| Kunoichi_FlashThenBlinkWait [I] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; waits +$B0 frames; blinks; after Kunoichi_FlashThen (code read 2026-12-22)
+| Kunoichi_FlashThenBlinkWait [C] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; waits +$B0 frames; blinks; after Kunoichi_FlashThen (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_FlashThenBlinkWait:
 	jsr	(Obj_SwapPalettes_02D04A,pc)	| 02B430
 	nop	| 02B434
@@ -29267,7 +29267,7 @@ Kunoichi_Start81:
 loc_02B500:
 	jsr	(Obj_DepthScale).w	| 02B500
 	move.l	#Kunoichi_Start81WaitWave,(a6)	| 02B504
-| Kunoichi_Start81WaitWave [I] goes on with Kunoichi_DrawWaiting; waits for its wave; after Kunoichi_Start81 (code read 2026-12-22)
+| Kunoichi_Start81WaitWave [C] goes on with Kunoichi_DrawWaiting; waits for its wave; after Kunoichi_Start81 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_Start81WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02B50A
 	beq.w	loc_02B516	| 02B50E
@@ -29292,7 +29292,7 @@ Kunoichi_Entrance81:
 	move.l	#Obj_Draw,0x38(a1)	| 02B556
 	move.l	a6,0x94(a1)	| 02B55E
 	move.l	#Kunoichi_Entrance81Anim,(a6)	| 02B562
-| Kunoichi_Entrance81Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; until its animation ends; after Kunoichi_Entrance81 (code read 2026-12-22)
+| Kunoichi_Entrance81Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; until its animation ends; after Kunoichi_Entrance81 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_Entrance81Anim:
 	tst.b	0x79(a6)	| 02B568
 	bpl.w	Kunoichi_FrameNoCollide	| 02B56C
@@ -29300,7 +29300,7 @@ Kunoichi_Entrance81Anim:
 	move.b	#0x0,0xF9(a6)	| 02B576
 	move.l	0xC(a6),(a6)	| 02B57C
 	bra.w	Kunoichi_FrameNoCollide	| 02B580
-| Kunoichi_Entrance81Move [I] sets its speed; sound $78; moves; after Kunoichi_Entrance81 (code read 2026-12-22)
+| Kunoichi_Entrance81Move [C] sets its speed; sound $78; moves; after Kunoichi_Entrance81 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_Entrance81Move:
 	move.w	#0x78,d0	| 02B584
 	jsr	(Sound_PlayPanned).w	| 02B588
@@ -29363,7 +29363,7 @@ Kunoichi_MoveA6SoundAnim02:
 	move.w	#0x2,0x74(a6)	| 02B67A
 	andi.b	#0x7F,0x79(a6)	| 02B680
 	move.l	#Kunoichi_MoveA6SoundAnim02Anim,(a6)	| 02B686
-| Kunoichi_MoveA6SoundAnim02Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA6SoundAnim02 (code read 2026-12-22)
+| Kunoichi_MoveA6SoundAnim02Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA6SoundAnim02 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA6SoundAnim02Anim:
 	tst.b	0x79(a6)	| 02B68C
 	bpl.w	Kunoichi_FrameAndCollide	| 02B690
@@ -29383,7 +29383,7 @@ Kunoichi_MoveA2:
 	move.l	a4,0x90(a6)	| 02B6CA
 	jsr	(Obj_FaceTarget).w	| 02B6CE
 	move.l	#Kunoichi_MoveA2Anim,(a6)	| 02B6D2
-| Kunoichi_MoveA2Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA2 (code read 2026-12-22)
+| Kunoichi_MoveA2Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA2 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA2Anim:
 	tst.b	0x79(a6)	| 02B6D8
 	bpl.w	Kunoichi_FrameAndCollide	| 02B6DC
@@ -29428,7 +29428,7 @@ Kunoichi_MoveA1:
 	move.l	a4,0x90(a6)	| 02B774
 	jsr	(Obj_FaceTarget).w	| 02B778
 	move.l	#Kunoichi_MoveA1Anim,(a6)	| 02B77C
-| Kunoichi_MoveA1Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA1 (code read 2026-12-22)
+| Kunoichi_MoveA1Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA1 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA1Anim:
 	tst.b	0x79(a6)	| 02B782
 	bpl.w	Kunoichi_FrameAndCollide	| 02B786
@@ -29498,14 +29498,14 @@ Kunoichi_MoveA7FallAnim09:
 	move.w	#0x9,0x74(a6)	| 02B886
 	andi.b	#0x7F,0x79(a6)	| 02B88C
 	move.l	#Kunoichi_MoveA7FallAnim09Anim,(a6)	| 02B892
-| Kunoichi_MoveA7FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA7FallAnim09 (code read 2026-12-22)
+| Kunoichi_MoveA7FallAnim09Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA7FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA7FallAnim09Anim:
 	tst.b	0x79(a6)	| 02B898
 	bpl.w	Kunoichi_FrameAndCollide	| 02B89C
 	move.b	#0x0,0xF9(a6)	| 02B8A0
 	move.l	0xC(a6),(a6)	| 02B8A6
 	bra.w	Kunoichi_FrameAndCollide	| 02B8AA
-| Kunoichi_MoveA7FallAnim09Move [I] sets its speed; moves with its speed; called by Kunoichi_MoveA7FallAnim09 (code read 2026-12-22)
+| Kunoichi_MoveA7FallAnim09Move [C] sets its speed; moves with its speed; called by Kunoichi_MoveA7FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA7FallAnim09Move:
 	move.l	0x5C(a6),d0	| 02B8AE
 	move.l	0x60(a6),d1	| 02B8B2
@@ -29553,7 +29553,7 @@ Kunoichi_MoveA3FallAnim09:
 	andi.b	#0x7F,0x79(a6)	| 02B952
 	move.w	#0x9,0x74(a6)	| 02B958
 	move.l	#Kunoichi_MoveA3FallAnim09Anim,(a6)	| 02B95E
-| Kunoichi_MoveA3FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA3FallAnim09 (code read 2026-12-22)
+| Kunoichi_MoveA3FallAnim09Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA3FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA3FallAnim09Anim:
 	tst.b	0x79(a6)	| 02B964
 	bpl.w	Kunoichi_FrameAndCollide	| 02B968
@@ -29597,7 +29597,7 @@ Kunoichi_Start79FallAnim09:
 	andi.b	#0x7F,0x79(a6)	| 02B9FC
 	move.w	#0x9,0x74(a6)	| 02BA02
 	move.l	#Kunoichi_Start79FallAnim09Anim,(a6)	| 02BA08
-| Kunoichi_Start79FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_Start79FallAnim09 (code read 2026-12-22)
+| Kunoichi_Start79FallAnim09Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_Start79FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_Start79FallAnim09Anim:
 	tst.b	0x79(a6)	| 02BA0E
 	bpl.w	Kunoichi_FrameAndCollide	| 02BA12
@@ -29632,7 +29632,7 @@ Kunoichi_StartTailFallAnim09:
 	move.w	#0x9,0x74(a6)	| 02BA88
 	andi.b	#0x7F,0x79(a6)	| 02BA8E
 	move.l	#Kunoichi_StartTailFallAnim09Anim,(a6)	| 02BA94
-| Kunoichi_StartTailFallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; until its animation ends; after Kunoichi_StartTailFallAnim09 (code read 2026-12-22)
+| Kunoichi_StartTailFallAnim09Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; until its animation ends; after Kunoichi_StartTailFallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_StartTailFallAnim09Anim:
 	tst.b	0x79(a6)	| 02BA9A
 	bpl.w	Kunoichi_FrameNoCollide	| 02BA9E
@@ -29795,7 +29795,7 @@ loc_02BCEE:
 	move.b	#0x0,0xF9(a6)	| 02BCEE
 	move.l	0xC(a6),(a6)	| 02BCF4
 	bra.w	Kunoichi_FrameAndCollide	| 02BCF8
-| Kunoichi_MoveA11Aim_2ColumnTest [I] tests where it is on the screen; called by Kunoichi_MoveA11Aim_2 (code read 2026-12-22)
+| Kunoichi_MoveA11Aim_2ColumnTest [C] tests where it is on the screen; called by Kunoichi_MoveA11Aim_2 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA11Aim_2ColumnTest:
 	jsr	(Obj_UpdateScreenPos).w	| 02BCFC
 	move.w	0x14(a6),d0	| 02BD00
@@ -29803,7 +29803,7 @@ Kunoichi_MoveA11Aim_2ColumnTest:
 	move.w	#0xC0,d2	| 02BD08
 	jsr	(Range_Above).l	| 02BD0C
 	rts	| 02BD12
-| Kunoichi_MoveA11Aim_1Values [I] values read by Kunoichi_MoveA11Aim_1 (code read 2026-12-22)
+| Kunoichi_MoveA11Aim_1Values [C] values read by Kunoichi_MoveA11Aim_1 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read at $02BC90)
 Kunoichi_MoveA11Aim_1Values:
 	dc.w	0x0001,0x0014,0x0015
@@ -29881,7 +29881,7 @@ Kunoichi_MoveA8Fall:
 	andi.b	#0x7F,0x79(a6)	| 02BE2E
 	move.w	0xB0(a6),0x74(a6)	| 02BE34
 	move.l	#Kunoichi_MoveA8FallAnim,(a6)	| 02BE3A
-| Kunoichi_MoveA8FallAnim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA8Fall (code read 2026-12-22)
+| Kunoichi_MoveA8FallAnim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA8Fall (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA8FallAnim:
 	tst.b	0x79(a6)	| 02BE40
 	bpl.w	Kunoichi_FrameAndCollide	| 02BE44
@@ -29935,14 +29935,14 @@ Kunoichi_MoveA5FallAnim09:
 	andi.b	#0x7F,0x79(a6)	| 02BEFE
 	move.w	#0x9,0x74(a6)	| 02BF04
 	move.l	#Kunoichi_MoveA5FallAnim09Anim,(a6)	| 02BF0A
-| Kunoichi_MoveA5FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA5FallAnim09 (code read 2026-12-22)
+| Kunoichi_MoveA5FallAnim09Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA5FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA5FallAnim09Anim:
 	tst.b	0x79(a6)	| 02BF10
 	bpl.w	Kunoichi_FrameAndCollide	| 02BF14
 	move.b	#0x0,0xF9(a6)	| 02BF18
 	move.l	0xC(a6),(a6)	| 02BF1E
 	bra.w	Kunoichi_FrameAndCollide	| 02BF22
-| Kunoichi_MoveA5WaitAnim08Launch [I] sets its speed; aims at a player; sets its speed toward the target; called by Kunoichi_MoveA5WaitAnim08 (code read 2026-12-22)
+| Kunoichi_MoveA5WaitAnim08Launch [C] sets its speed; aims at a player; sets its speed toward the target; called by Kunoichi_MoveA5WaitAnim08 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA5WaitAnim08Launch:
 	jsr	(Obj_AimAtP1).w	| 02BF26
 	move.l	a4,0x90(a6)	| 02BF2A
@@ -30016,7 +30016,7 @@ Kunoichi_MoveA15WaitAnim1F:
 	move.w	#0x1F,0x74(a6)	| 02C02C
 	andi.b	#0x77,0x79(a6)	| 02C032
 	move.l	#Kunoichi_MoveA15WaitAnim1FFrame,(a6)	| 02C038
-| Kunoichi_MoveA15WaitAnim1FFrame [I] acts on a given animation frame; after Kunoichi_MoveA15WaitAnim1F (code read 2026-12-22)
+| Kunoichi_MoveA15WaitAnim1FFrame [C] acts on a given animation frame; after Kunoichi_MoveA15WaitAnim1F (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA15WaitAnim1FFrame:
 	btst.b	#0x3,0x79(a6)	| 02C03E
 	beq.w	Kunoichi_MoveA15FallAnim09	| 02C044
@@ -30032,7 +30032,7 @@ Kunoichi_MoveA15FallAnim09:
 	move.w	#0x9,0x74(a6)	| 02C064
 	andi.b	#0x7F,0x79(a6)	| 02C06A
 	move.l	#Kunoichi_MoveA15FallAnim09Anim,(a6)	| 02C070
-| Kunoichi_MoveA15FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA15FallAnim09 (code read 2026-12-22)
+| Kunoichi_MoveA15FallAnim09Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA15FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA15FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C076
 	bpl.w	Kunoichi_FrameAndCollide	| 02C07A
@@ -30099,7 +30099,7 @@ KunoichiProj_StartMove:
 	andi.b	#0x7F,0x79(a6)	| 02C17C
 	clr.l	0x24(a6)	| 02C182
 	move.l	#KunoichiProj_StartMoveAnim,(a6)	| 02C186
-| KunoichiProj_StartMoveAnim [I] until its animation ends; after KunoichiProj_StartMove (code read 2026-12-22)
+| KunoichiProj_StartMoveAnim [C] until its animation ends; after KunoichiProj_StartMove (code read 2026-12-22) [ran in MAME, step 6]
 KunoichiProj_StartMoveAnim:
 	tst.b	0x79(a6)	| 02C18C
 	bpl.w	Kunoichi_FrameAndCollide	| 02C190
@@ -30205,7 +30205,7 @@ Kunoichi_MoveA13FallAnim09:
 	andi.b	#0x7F,0x79(a6)	| 02C2E2
 	move.w	#0x9,0x74(a6)	| 02C2E8
 	move.l	#Kunoichi_MoveA13FallAnim09Anim,(a6)	| 02C2EE
-| Kunoichi_MoveA13FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA13FallAnim09 (code read 2026-12-22)
+| Kunoichi_MoveA13FallAnim09Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA13FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA13FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C2F4
 	bpl.w	Kunoichi_FrameAndCollide	| 02C2F8
@@ -30260,14 +30260,14 @@ Kunoichi_MoveA16MoveAnim1F:
 	move.w	#0x1F,0x74(a6)	| 02C3B8
 	andi.b	#0x77,0x79(a6)	| 02C3BE
 	move.l	#Kunoichi_MoveA16MoveAnim1FFrame,(a6)	| 02C3C4
-| Kunoichi_MoveA16MoveAnim1FFrame [I] acts on a given animation frame; after Kunoichi_MoveA16MoveAnim1F (code read 2026-12-22)
+| Kunoichi_MoveA16MoveAnim1FFrame [C] acts on a given animation frame; after Kunoichi_MoveA16MoveAnim1F (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA16MoveAnim1FFrame:
 	btst.b	#0x3,0x79(a6)	| 02C3CA
 	beq.w	Kunoichi_MoveA16FallAnim09	| 02C3D0
 	jsr	(Kunoichi_SpawnProjectile,pc)	| 02C3D4
 	move.w	#0x8,0xB0(a6)	| 02C3D8
 	move.l	#Kunoichi_MoveA16MoveAnim1FWait,(a6)	| 02C3DE
-| Kunoichi_MoveA16MoveAnim1FWait [I] waits +$B0 frames; after Kunoichi_MoveA16MoveAnim1FFrame (code read 2026-12-22)
+| Kunoichi_MoveA16MoveAnim1FWait [C] waits +$B0 frames; after Kunoichi_MoveA16MoveAnim1FFrame (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA16MoveAnim1FWait:
 	subq.w	#0x1,0xB0(a6)	| 02C3E4
 	bpl.w	Kunoichi_FrameAndCollide	| 02C3E8
@@ -30281,7 +30281,7 @@ Kunoichi_MoveA16FallAnim09:
 	move.w	#0x9,0x74(a6)	| 02C402
 	andi.b	#0x7F,0x79(a6)	| 02C408
 	move.l	#Kunoichi_MoveA16FallAnim09Anim,(a6)	| 02C40E
-| Kunoichi_MoveA16FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA16FallAnim09 (code read 2026-12-22)
+| Kunoichi_MoveA16FallAnim09Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveA16FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveA16FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C414
 	bpl.w	Kunoichi_FrameAndCollide	| 02C418
@@ -30300,7 +30300,7 @@ Kunoichi_BecomeCode23:
 	move.l	a4,0x90(a6)	| 02C450
 	jsr	(Obj_FaceTarget).w	| 02C454
 	move.l	#Kunoichi_BecomeCode23Anim,(a6)	| 02C458
-| Kunoichi_BecomeCode23Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; until its animation ends; after Kunoichi_BecomeCode23 (code read 2026-12-22)
+| Kunoichi_BecomeCode23Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameNoCollide; until its animation ends; after Kunoichi_BecomeCode23 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_BecomeCode23Anim:
 	tst.b	0x79(a6)	| 02C45E
 	bpl.w	Kunoichi_FrameNoCollide	| 02C462
@@ -30410,7 +30410,7 @@ Kunoichi_MoveB6FallAnim09:
 	move.w	#0x9,0x74(a6)	| 02C5F6
 	andi.b	#0x7F,0x79(a6)	| 02C5FC
 	move.l	#Kunoichi_MoveB6FallAnim09Anim,(a6)	| 02C602
-| Kunoichi_MoveB6FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB6FallAnim09 (code read 2026-12-22)
+| Kunoichi_MoveB6FallAnim09Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB6FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveB6FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C608
 	bpl.w	Kunoichi_FrameAndCollide	| 02C60C
@@ -30454,7 +30454,7 @@ Kunoichi_Start84FallAnim09:
 	andi.b	#0x7F,0x79(a6)	| 02C6A0
 	move.w	#0x9,0x74(a6)	| 02C6A6
 	move.l	#Kunoichi_Start84FallAnim09Anim,(a6)	| 02C6AC
-| Kunoichi_Start84FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_Start84FallAnim09 (code read 2026-12-22)
+| Kunoichi_Start84FallAnim09Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_Start84FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_Start84FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C6B2
 	bpl.w	Kunoichi_FrameAndCollide	| 02C6B6
@@ -30472,7 +30472,7 @@ Kunoichi_MoveB1:
 	move.l	a4,0x90(a6)	| 02C6E8
 	jsr	(Obj_FaceTarget).w	| 02C6EC
 	move.l	#Kunoichi_MoveB1Anim,(a6)	| 02C6F0
-| Kunoichi_MoveB1Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB1 (code read 2026-12-22)
+| Kunoichi_MoveB1Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB1 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveB1Anim:
 	tst.b	0x79(a6)	| 02C6F6
 	bpl.w	Kunoichi_FrameAndCollide	| 02C6FA
@@ -30510,7 +30510,7 @@ Kunoichi_MoveB4FallAnim09:
 	move.w	#0x9,0x74(a6)	| 02C77A
 	andi.b	#0x7F,0x79(a6)	| 02C780
 	move.l	#Kunoichi_MoveB4FallAnim09Anim,(a6)	| 02C786
-| Kunoichi_MoveB4FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB4FallAnim09 (code read 2026-12-22)
+| Kunoichi_MoveB4FallAnim09Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB4FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveB4FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C78C
 	bpl.w	Kunoichi_FrameAndCollide	| 02C790
@@ -30603,7 +30603,7 @@ Kunoichi_MoveB2FallAnim09:
 	andi.b	#0x7F,0x79(a6)	| 02C8D2
 	move.w	#0x9,0x74(a6)	| 02C8D8
 	move.l	#Kunoichi_MoveB2FallAnim09Anim,(a6)	| 02C8DE
-| Kunoichi_MoveB2FallAnim09Anim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB2FallAnim09 (code read 2026-12-22)
+| Kunoichi_MoveB2FallAnim09Anim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB2FallAnim09 (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveB2FallAnim09Anim:
 	tst.b	0x79(a6)	| 02C8E4
 	bpl.w	Kunoichi_FrameAndCollide	| 02C8E8
@@ -30684,7 +30684,7 @@ Kunoichi_MoveB3Fall:
 	andi.b	#0x7F,0x79(a6)	| 02CA0E
 	move.w	0xB0(a6),0x74(a6)	| 02CA14
 	move.l	#Kunoichi_MoveB3FallAnim,(a6)	| 02CA1A
-| Kunoichi_MoveB3FallAnim [I] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB3Fall (code read 2026-12-22)
+| Kunoichi_MoveB3FallAnim [C] goes on with the saved routine; goes on with Kunoichi_FrameAndCollide; until its animation ends; after Kunoichi_MoveB3Fall (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_MoveB3FallAnim:
 	tst.b	0x79(a6)	| 02CA20
 	bpl.w	Kunoichi_FrameAndCollide	| 02CA24
@@ -30713,7 +30713,7 @@ Kunoichi_IdleA:
 	add.w	d0,d0	| 02CA72
 	movea.l	(a0,d0.w),a0	| 02CA74
 	jmp	(a0)	| 02CA78
-| Kunoichi_IdleATable [I] pointer table read by Kunoichi_IdleA (code read 2026-12-22)
+| Kunoichi_IdleATable [C] pointer table read by Kunoichi_IdleA (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $02CA74)
 Kunoichi_IdleATable:
 	dc.l	Kunoichi_IdleA00Chain
@@ -30722,11 +30722,11 @@ Kunoichi_IdleATable:
 	dc.l	Kunoichi_IdleAPick_3
 	dc.l	Kunoichi_IdleAPick_4
 	dc.l	Kunoichi_IdleA05Chain
-| Kunoichi_IdleAChain [I] goes on with Kunoichi_PickScriptA; branched to from Kunoichi_IdleA (code read 2026-12-22)
+| Kunoichi_IdleAChain [C] goes on with Kunoichi_PickScriptA; branched to from Kunoichi_IdleA (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_IdleAChain:
 	move.b	#0xD,0xF9(a6)	| 02CA92
 	bra.w	Kunoichi_PickScriptA	| 02CA98
-| Kunoichi_IdleA00Chain [I] goes on with Kunoichi_PickScriptA; entry of Kunoichi_IdleATable (code read 2026-12-22)
+| Kunoichi_IdleA00Chain [C] goes on with Kunoichi_PickScriptA; entry of Kunoichi_IdleATable (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_IdleA00Chain:
 	move.b	#0xC,0xF9(a6)	| 02CA9C
 	bra.w	Kunoichi_PickScriptA	| 02CAA2
@@ -30746,11 +30746,11 @@ Kunoichi_IdleAPick:
 	nop	| 02CACC
 	move.b	(a0,d0.w),0xF9(a6)	| 02CACE
 	bra.w	Kunoichi_PickScriptA	| 02CAD4
-| Kunoichi_IdleAPickValues [I] values read by Kunoichi_IdleAPick (code read 2026-12-22)
+| Kunoichi_IdleAPickValues [C] values read by Kunoichi_IdleAPick (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CAA6)
 Kunoichi_IdleAPickValues:
 	dc.b	0xFF,0x04,0x04,0x04,0x01,0xFF,0x05,0x04,0x04,0xFF
-| Kunoichi_IdleAPickValues2 [I] values read by Kunoichi_IdleAPick (code read 2026-12-22)
+| Kunoichi_IdleAPickValues2 [C] values read by Kunoichi_IdleAPick (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CAC8)
 Kunoichi_IdleAPickValues2:
 	dc.b	0x01,0x02,0x03,0xFF
@@ -30790,15 +30790,15 @@ loc_02CB3A:
 loc_02CB4A:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CB4A
 	bra.w	Kunoichi_PickScriptA	| 02CB50
-| Kunoichi_IdleAPick_2Values [I] values read by Kunoichi_IdleAPick_2 (code read 2026-12-22)
+| Kunoichi_IdleAPick_2Values [C] values read by Kunoichi_IdleAPick_2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CAE6)
 Kunoichi_IdleAPick_2Values:
 	dc.b	0xFF,0xFE,0xFE,0xFE,0x01,0xFD,0x02,0xFE,0xFE,0xFF
-| Kunoichi_IdleAPick_2Values2 [I] values read by Kunoichi_IdleAPick_2 (code read 2026-12-22)
+| Kunoichi_IdleAPick_2Values2 [C] values read by Kunoichi_IdleAPick_2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $02CB4A)
 Kunoichi_IdleAPick_2Values2:
 	dc.b	0x01,0x02,0x04,0xFF
-| Kunoichi_IdleAPick_2PickValues [I] values read by Kunoichi_IdleAPick_2Pick (code read 2026-12-22)
+| Kunoichi_IdleAPick_2PickValues [C] values read by Kunoichi_IdleAPick_2Pick (code read 2026-12-22) [read in MAME, step 6]
 Kunoichi_IdleAPick_2PickValues:
 	dc.b	0x03,0x01
 | Kunoichi_IdleAPick_2PickValues2 [I] values read by Kunoichi_IdleAPick_2Pick (code read 2026-12-22)
@@ -30829,11 +30829,11 @@ loc_02CB9A:
 loc_02CBAA:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CBAA
 	bra.w	Kunoichi_PickScriptA	| 02CBB0
-| Kunoichi_IdleAPick_3Values [I] values read by Kunoichi_IdleAPick_3 (code read 2026-12-22)
+| Kunoichi_IdleAPick_3Values [C] values read by Kunoichi_IdleAPick_3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CB66)
 Kunoichi_IdleAPick_3Values:
 	dc.b	0xFF,0x04,0x04,0xFF,0x08,0x09,0xFE,0x04,0x04,0xFF
-| Kunoichi_IdleAPick_3Values2 [I] values read by Kunoichi_IdleAPick_3 (code read 2026-12-22)
+| Kunoichi_IdleAPick_3Values2 [C] values read by Kunoichi_IdleAPick_3 (code read 2026-12-22) [read in MAME, step 6]
 Kunoichi_IdleAPick_3Values2:
 	dc.b	0x01,0x07
 | Kunoichi_IdleAPick_3Values3 [I] values read by Kunoichi_IdleAPick_3 (code read 2026-12-22)
@@ -30854,15 +30854,15 @@ Kunoichi_IdleAPick_4:
 	andi.b	#0x3,d0	| 02CBE4
 	move.b	(a1,d0.w),0xF9(a6)	| 02CBE8
 	bra.w	Kunoichi_PickScriptA	| 02CBEE
-| Kunoichi_IdleAPick_4Values [I] values read by Kunoichi_IdleAPick_4 (code read 2026-12-22)
+| Kunoichi_IdleAPick_4Values [C] values read by Kunoichi_IdleAPick_4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CBC2)
 Kunoichi_IdleAPick_4Values:
 	dc.b	0x0E,0xFF,0xFF,0xFF,0x0B,0x07,0x07,0xFF,0xFF,0xFF
-| Kunoichi_IdleAPick_4Values2 [I] values read by Kunoichi_IdleAPick_4 (code read 2026-12-22)
+| Kunoichi_IdleAPick_4Values2 [C] values read by Kunoichi_IdleAPick_4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CBD8)
 Kunoichi_IdleAPick_4Values2:
 	dc.b	0x0A,0x0A,0x0A,0x0C
-| Kunoichi_IdleA05Chain [I] goes on with Kunoichi_PickScriptA; entry of Kunoichi_IdleATable (code read 2026-12-22)
+| Kunoichi_IdleA05Chain [C] goes on with Kunoichi_PickScriptA; entry of Kunoichi_IdleATable (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_IdleA05Chain:
 	move.b	#0x3,0xF9(a6)	| 02CC00
 	bra.w	Kunoichi_PickScriptA	| 02CC06
@@ -30907,7 +30907,7 @@ Kunoichi_IdleB:
 	add.w	d0,d0	| 02CC76
 	movea.l	(a0,d0.w),a0	| 02CC78
 	jmp	(a0)	| 02CC7C
-| Kunoichi_IdleBTable [I] pointer table read by Kunoichi_IdleB (code read 2026-12-22)
+| Kunoichi_IdleBTable [C] pointer table read by Kunoichi_IdleB (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $02CC78)
 Kunoichi_IdleBTable:
 	dc.l	Kunoichi_IdleB00Chain
@@ -30915,7 +30915,7 @@ Kunoichi_IdleBTable:
 	dc.l	Kunoichi_IdleBPick_2
 	dc.l	Kunoichi_IdleBPick_3
 	dc.l	Kunoichi_IdleBPick_4
-| Kunoichi_IdleB00Chain [I] goes on with Kunoichi_PickScriptB; entry of Kunoichi_IdleBTable (code read 2026-12-22)
+| Kunoichi_IdleB00Chain [C] goes on with Kunoichi_PickScriptB; entry of Kunoichi_IdleBTable (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_IdleB00Chain:
 	move.b	#0x8,0xF9(a6)	| 02CC92
 	bra.w	Kunoichi_PickScriptB	| 02CC98
@@ -30934,11 +30934,11 @@ Kunoichi_IdleBPick:
 	nop	| 02CCC0
 	move.b	(a0,d0.w),0xF9(a6)	| 02CCC2
 	bra.w	Kunoichi_PickScriptB	| 02CCC8
-| Kunoichi_IdleBPickValues [I] values read by Kunoichi_IdleBPick (code read 2026-12-22)
+| Kunoichi_IdleBPickValues [C] values read by Kunoichi_IdleBPick (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CC9C)
 Kunoichi_IdleBPickValues:
 	dc.b	0xFF,0x02,0x02,0x03,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
-| Kunoichi_IdleBPickValues2 [I] values read by Kunoichi_IdleBPick (code read 2026-12-22)
+| Kunoichi_IdleBPickValues2 [C] values read by Kunoichi_IdleBPick (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CCBC)
 Kunoichi_IdleBPickValues2:
 	dc.b	0x01,0x01,0x01,0x08
@@ -30967,14 +30967,14 @@ loc_02CD0E:
 loc_02CD1E:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CD1E
 	bra.w	Kunoichi_PickScriptB	| 02CD24
-| Kunoichi_IdleBPick_2Values [I] values read by Kunoichi_IdleBPick_2 (code read 2026-12-22)
+| Kunoichi_IdleBPick_2Values [C] values read by Kunoichi_IdleBPick_2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CCDA)
 Kunoichi_IdleBPick_2Values:
 	dc.b	0x01,0xFF,0xFF,0x01,0x01,0xFE,0x01,0xFE,0xFE,0xFF
-| Kunoichi_IdleBPick_2Values2 [I] values read by Kunoichi_IdleBPick_2 (code read 2026-12-22)
+| Kunoichi_IdleBPick_2Values2 [C] values read by Kunoichi_IdleBPick_2 (code read 2026-12-22) [read in MAME, step 6]
 Kunoichi_IdleBPick_2Values2:
 	dc.b	0x02,0x01
-| Kunoichi_IdleBPick_2Values3 [I] values read by Kunoichi_IdleBPick_2 (code read 2026-12-22)
+| Kunoichi_IdleBPick_2Values3 [C] values read by Kunoichi_IdleBPick_2 (code read 2026-12-22) [read in MAME, step 6]
 Kunoichi_IdleBPick_2Values3:
 	dc.b	0x04,0x01
 | Kunoichi_IdleBPick_3 [C] state reached from Kunoichi_IdleB; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls
@@ -31011,15 +31011,15 @@ loc_02CD88:
 loc_02CD98:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CD98
 	bra.w	Kunoichi_PickScriptB	| 02CD9E
-| Kunoichi_IdleBPick_3Values [I] values read by Kunoichi_IdleBPick_3 (code read 2026-12-22)
+| Kunoichi_IdleBPick_3Values [C] values read by Kunoichi_IdleBPick_3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CD36)
 Kunoichi_IdleBPick_3Values:
 	dc.b	0x05,0x02,0xFF,0xFE,0x05,0xFD,0xFE,0x06,0x05,0xFF
-| Kunoichi_IdleBPick_3Values2 [I] values read by Kunoichi_IdleBPick_3 (code read 2026-12-22)
+| Kunoichi_IdleBPick_3Values2 [C] values read by Kunoichi_IdleBPick_3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $02CD98)
 Kunoichi_IdleBPick_3Values2:
 	dc.b	0x03,0x03,0x04,0x01
-| Kunoichi_IdleBPick_3Values3 [I] values read by Kunoichi_IdleBPick_3 (code read 2026-12-22)
+| Kunoichi_IdleBPick_3Values3 [C] values read by Kunoichi_IdleBPick_3 (code read 2026-12-22) [read in MAME, step 6]
 Kunoichi_IdleBPick_3Values3:
 	dc.b	0x06,0x01
 | Kunoichi_IdleBPick_3Values4 [I] values read by Kunoichi_IdleBPick_3 (code read 2026-12-22)
@@ -31050,14 +31050,14 @@ loc_02CDE8:
 loc_02CDF8:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CDF8
 	bra.w	Kunoichi_PickScriptB	| 02CDFE
-| Kunoichi_IdleBPick_4Values [I] values read by Kunoichi_IdleBPick_4 (code read 2026-12-22)
+| Kunoichi_IdleBPick_4Values [C] values read by Kunoichi_IdleBPick_4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CDB4)
 Kunoichi_IdleBPick_4Values:
 	dc.b	0x05,0xFE,0xFF,0x05,0x06,0x05,0x06,0xFF,0xFF,0xFF
-| Kunoichi_IdleBPick_4Values2 [I] values read by Kunoichi_IdleBPick_4 (code read 2026-12-22)
+| Kunoichi_IdleBPick_4Values2 [C] values read by Kunoichi_IdleBPick_4 (code read 2026-12-22) [read in MAME, step 6]
 Kunoichi_IdleBPick_4Values2:
 	dc.b	0x08,0x06
-| Kunoichi_IdleBPick_4Values3 [I] values read by Kunoichi_IdleBPick_4 (code read 2026-12-22)
+| Kunoichi_IdleBPick_4Values3 [C] values read by Kunoichi_IdleBPick_4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $02CDF8)
 Kunoichi_IdleBPick_4Values3:
 	dc.b	0x07,0x07,0x07,0x07,0x07,0x07,0x07,0x06
@@ -31106,7 +31106,7 @@ Kunoichi_IdleC:
 	add.w	d0,d0	| 02CE94
 	movea.l	(a0,d0.w),a0	| 02CE96
 	jmp	(a0)	| 02CE9A
-| Kunoichi_IdleCTable [I] pointer table read by Kunoichi_IdleC (code read 2026-12-22)
+| Kunoichi_IdleCTable [C] pointer table read by Kunoichi_IdleC (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $02CE96)
 Kunoichi_IdleCTable:
 	dc.l	Kunoichi_IdleC00Chain
@@ -31115,15 +31115,15 @@ Kunoichi_IdleCTable:
 	dc.l	Kunoichi_IdleCPick
 	dc.l	Kunoichi_IdleCPick_2
 	dc.l	Kunoichi_IdleCPick_4
-| Kunoichi_IdleCChain [I] goes on with Kunoichi_PickScriptA; branched to from Kunoichi_IdleC (code read 2026-12-22)
+| Kunoichi_IdleCChain [C] goes on with Kunoichi_PickScriptA; branched to from Kunoichi_IdleC (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_IdleCChain:
 	move.b	#0xD,0xF9(a6)	| 02CEB4
 	bra.w	Kunoichi_PickScriptA	| 02CEBA
-| Kunoichi_IdleC00Chain [I] goes on with Kunoichi_PickScriptA; entry of Kunoichi_IdleCTable (code read 2026-12-22)
+| Kunoichi_IdleC00Chain [C] goes on with Kunoichi_PickScriptA; entry of Kunoichi_IdleCTable (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_IdleC00Chain:
 	move.b	#0xC,0xF9(a6)	| 02CEBE
 	bra.w	Kunoichi_PickScriptA	| 02CEC4
-| Kunoichi_IdleC01Chain [I] goes on with Kunoichi_PickScriptA; entry of Kunoichi_IdleCTable (code read 2026-12-22)
+| Kunoichi_IdleC01Chain [C] goes on with Kunoichi_PickScriptA; entry of Kunoichi_IdleCTable (code read 2026-12-22) [ran in MAME, step 6]
 Kunoichi_IdleC01Chain:
 	lea.l	(Kunoichi_IdleC01Values,pc),a0	| 02CEC8
 	nop	| 02CECC
@@ -31131,7 +31131,7 @@ Kunoichi_IdleC01Chain:
 	move.b	0xB6(a6),d0	| 02CED0
 	move.b	(a0,d0.w),0xF9(a6)	| 02CED4
 	bra.w	Kunoichi_PickScriptA	| 02CEDA
-| Kunoichi_IdleC01Values [I] values read by Kunoichi_IdleC01Chain (code read 2026-12-22)
+| Kunoichi_IdleC01Values [C] values read by Kunoichi_IdleC01Chain (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CEC8)
 Kunoichi_IdleC01Values:
 	dc.b	0x01,0x03,0x03,0x03,0x01,0x04,0x03,0x03,0x03,0xFF
@@ -31150,11 +31150,11 @@ Kunoichi_IdleCPick_1:
 	andi.b	#0x3,d0	| 02CF0A
 	move.b	(a1,d0.w),0xF9(a6)	| 02CF0E
 	bra.w	Kunoichi_PickScriptA	| 02CF14
-| Kunoichi_IdleCPick_1Values [I] values read by Kunoichi_IdleCPick_1 (code read 2026-12-22)
+| Kunoichi_IdleCPick_1Values [C] values read by Kunoichi_IdleCPick_1 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CEE8)
 Kunoichi_IdleCPick_1Values:
 	dc.b	0x01,0x03,0x03,0x01,0x01,0xFF,0xFF,0x03,0x03,0xFF
-| Kunoichi_IdleCPick_1Values2 [I] values read by Kunoichi_IdleCPick_1 (code read 2026-12-22)
+| Kunoichi_IdleCPick_1Values2 [C] values read by Kunoichi_IdleCPick_1 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CEFE)
 Kunoichi_IdleCPick_1Values2:
 	dc.b	0x04,0x04,0x04,0x01
@@ -31173,11 +31173,11 @@ Kunoichi_IdleCPick:
 	andi.b	#0x1,d0	| 02CF48
 	move.b	(a1,d0.w),0xF9(a6)	| 02CF4C
 	bra.w	Kunoichi_PickScriptA	| 02CF52
-| Kunoichi_IdleCPickValues [I] values read by Kunoichi_IdleCPick (code read 2026-12-22)
+| Kunoichi_IdleCPickValues [C] values read by Kunoichi_IdleCPick (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CF26)
 Kunoichi_IdleCPickValues:
 	dc.b	0x04,0x03,0x03,0x0D,0x0F,0x0F,0xFF,0x0F,0x0F,0xFF
-| Kunoichi_IdleCPickValues2 [I] values read by Kunoichi_IdleCPick (code read 2026-12-22)
+| Kunoichi_IdleCPickValues2 [C] values read by Kunoichi_IdleCPick (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CF3C)
 Kunoichi_IdleCPickValues2:
 	dc.b	0x05,0x02
@@ -31207,15 +31207,15 @@ Kunoichi_IdleCPick_3:
 loc_02CFA6:
 	move.b	(a1,d0.w),0xF9(a6)	| 02CFA6
 	bra.w	Kunoichi_PickScriptA	| 02CFAC
-| Kunoichi_IdleCPick_2Values [I] values read by Kunoichi_IdleCPick_2 (code read 2026-12-22)
+| Kunoichi_IdleCPick_2Values [C] values read by Kunoichi_IdleCPick_2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CF62)
 Kunoichi_IdleCPick_2Values:
 	dc.b	0xFF,0xFE,0xFE,0xFE,0x0D,0x0D,0x05,0x10,0x10,0xFF
-| Kunoichi_IdleCPick_2Values2 [I] values read by Kunoichi_IdleCPick_2 (code read 2026-12-22)
+| Kunoichi_IdleCPick_2Values2 [C] values read by Kunoichi_IdleCPick_2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $02CFA6)
 Kunoichi_IdleCPick_2Values2:
 	dc.b	0x0A,0x0A,0x0C,0x10
-| Kunoichi_IdleCPick_3Values [I] values read by Kunoichi_IdleCPick_3 (code read 2026-12-22)
+| Kunoichi_IdleCPick_3Values [C] values read by Kunoichi_IdleCPick_3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $02CFA6)
 Kunoichi_IdleCPick_3Values:
 	dc.b	0x10,0x10,0x10,0x0A
@@ -31234,11 +31234,11 @@ Kunoichi_IdleCPick_4:
 	andi.b	#0x1,d0	| 02CFE4
 	move.b	(a1,d0.w),0xF9(a6)	| 02CFE8
 	bra.w	Kunoichi_PickScriptA	| 02CFEE
-| Kunoichi_IdleCPick_4Values [I] values read by Kunoichi_IdleCPick_4 (code read 2026-12-22)
+| Kunoichi_IdleCPick_4Values [C] values read by Kunoichi_IdleCPick_4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CFC2)
 Kunoichi_IdleCPick_4Values:
 	dc.b	0xFF,0x0A,0x0A,0x0A,0xFF,0x09,0x09,0x10,0x0F,0xFF
-| Kunoichi_IdleCPick_4Values2 [I] values read by Kunoichi_IdleCPick_4 (code read 2026-12-22)
+| Kunoichi_IdleCPick_4Values2 [C] values read by Kunoichi_IdleCPick_4 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $02CFD8)
 Kunoichi_IdleCPick_4Values2:
 	dc.b	0x10,0x09
@@ -31289,18 +31289,18 @@ Kunoichi_UnusedScreenEdgeColumnTest:
 	ori.b	#0x1,0xB7(a6)	| 02D07C
 loc_02D082:
 	rts	| 02D082
-| Kunoichi_DefeatedTable [I] pointer table read by Kunoichi_Defeated (code read 2026-12-22)
+| Kunoichi_DefeatedTable [C] pointer table read by Kunoichi_Defeated (code read 2026-12-22) [read in MAME, step 6]
 Kunoichi_DefeatedTable:
 	dc.l	Kunoichi_DefeatedValues
 	dc.l	Kunoichi_DefeatedValues2
 	dc.l	Kunoichi_DefeatedValues3
-| Kunoichi_DefeatedValues [I] values read by Kunoichi_DefeatedTable (code read 2026-12-22)
+| Kunoichi_DefeatedValues [C] values read by Kunoichi_DefeatedTable (code read 2026-12-22) [read in MAME, step 6]
 Kunoichi_DefeatedValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x20,0x00,0x00,0x00,0x00,0xFF,0xFF
-| Kunoichi_DefeatedValues2 [I] values read by Kunoichi_DefeatedTable (code read 2026-12-22)
+| Kunoichi_DefeatedValues2 [C] values read by Kunoichi_DefeatedTable (code read 2026-12-22) [read in MAME, step 6]
 Kunoichi_DefeatedValues2:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x11,0x00,0x00,0x00,0x00,0xFF,0xFF
-| Kunoichi_DefeatedValues3 [I] values read by Kunoichi_DefeatedTable (code read 2026-12-22)
+| Kunoichi_DefeatedValues3 [C] values read by Kunoichi_DefeatedTable (code read 2026-12-22) [read in MAME, step 6]
 Kunoichi_DefeatedValues3:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x25,0x00,0x00,0x00,0x00,0xFF,0xFF
 | HannyaMask_Setup87 [C] EnemySpawnTable entry 87 (area 3 record $045790, 2-player games only: record condition 2): code $31 flying hannya mask, starts with HannyaMask_Start87. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)
@@ -31520,10 +31520,10 @@ HannyaMask_OnHitDispatch_1:
 	add.w	d0,d0	| 02D45A
 	movea.l	(a0,d0.w),a0	| 02D45C
 	jmp	(a0)	| 02D460
-| HannyaMask_HitKind0Setup [I] prepares the next state; branched to from HannyaMask_HitKind0 (code read 2026-12-22)
+| HannyaMask_HitKind0Setup [C] prepares the next state; branched to from HannyaMask_HitKind0 (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_HitKind0Setup:
 	move.l	#HannyaMask_HitKind0Blink,(a6)	| 02D462
-| HannyaMask_HitKind0Blink [I] waits until the attacker is done with its hit; goes on with HannyaMask_FrameNoCollide; blinks; after HannyaMask_HitKind0Setup (code read 2026-12-22)
+| HannyaMask_HitKind0Blink [C] waits until the attacker is done with its hit; goes on with HannyaMask_FrameNoCollide; blinks; after HannyaMask_HitKind0Setup (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_HitKind0Blink:
 	movea.l	0xA8(a6),a0	| 02D468
 	tst.b	0x7B(a0)	| 02D46C
@@ -31539,13 +31539,13 @@ HannyaMask_OnHitDispatch_2:
 HannyaMask_HitKind0:
 	move.l	#HannyaMask_HitKind0Chain,0xA4(a6)	| 02D488
 	bra.b	HannyaMask_HitKind0Setup	| 02D490
-| HannyaMask_HitKind0Chain [I] goes on with HannyaMask_Flash; after HannyaMask_HitKind0 (code read 2026-12-22)
+| HannyaMask_HitKind0Chain [C] goes on with HannyaMask_Flash; after HannyaMask_HitKind0 (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_HitKind0Chain:
 	move.w	#0x10,0xB0(a6)	| 02D492
 	move.l	#HannyaMask_HitKind0Hit,0xA4(a6)	| 02D498
 	move.l	#HannyaMask_Flash,(a6)	| 02D4A0
 	bra.w	HannyaMask_Flash	| 02D4A6
-| HannyaMask_HitKind0Hit [I] goes on with HannyaMask_Defeated; reads or changes the hits left (+$86); after HannyaMask_HitKind0Chain (code read 2026-12-22)
+| HannyaMask_HitKind0Hit [C] goes on with HannyaMask_Defeated; reads or changes the hits left (+$86); after HannyaMask_HitKind0Chain (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_HitKind0Hit:
 	tst.w	0x86(a6)	| 02D4AA
 	bne.w	HannyaMask_HitResume	| 02D4AE
@@ -31554,13 +31554,13 @@ HannyaMask_HitKind0Hit:
 HannyaMask_HitKind1:
 	move.l	#HannyaMask_HitKind1Chain,0xA4(a6)	| 02D4B6
 	bra.b	HannyaMask_HitKind0Setup	| 02D4BE
-| HannyaMask_HitKind1Chain [I] goes on with HannyaMask_Flash; after HannyaMask_HitKind1 (code read 2026-12-22)
+| HannyaMask_HitKind1Chain [C] goes on with HannyaMask_Flash; after HannyaMask_HitKind1 (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_HitKind1Chain:
 	move.w	#0x10,0xB0(a6)	| 02D4C0
 	move.l	#HannyaMask_HitKind1Hit,0xA4(a6)	| 02D4C6
 	move.l	#HannyaMask_Flash,(a6)	| 02D4CE
 	bra.w	HannyaMask_Flash	| 02D4D4
-| HannyaMask_HitKind1Hit [I] goes on with HannyaMask_Defeated; reads or changes the hits left (+$86); after HannyaMask_HitKind1Chain (code read 2026-12-22)
+| HannyaMask_HitKind1Hit [C] goes on with HannyaMask_Defeated; reads or changes the hits left (+$86); after HannyaMask_HitKind1Chain (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_HitKind1Hit:
 	tst.w	0x86(a6)	| 02D4D8
 	bne.w	HannyaMask_HitResume	| 02D4DC
@@ -31639,7 +31639,7 @@ HannyaMask_DefeatedMove:
 	move.l	#0xA0000,0x64(a6)	| 02D5BE
 	move.w	#0x6,0xB0(a6)	| 02D5C6
 	move.l	#HannyaMask_DefeatedMoveWait,(a6)	| 02D5CC
-| HannyaMask_DefeatedMoveWait [I] waits +$B0 frames; after HannyaMask_DefeatedMove (code read 2026-12-22)
+| HannyaMask_DefeatedMoveWait [C] waits +$B0 frames; after HannyaMask_DefeatedMove (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_DefeatedMoveWait:
 	move.l	0x64(a6),d0	| 02D5D2
 	add.l	d0,0x24(a6)	| 02D5D6
@@ -31666,7 +31666,7 @@ HannyaMaskPiece_Start:
 	move.l	0x54(a0),0x54(a6)	| 02D626
 	move.l	0x24(a0),0x24(a6)	| 02D62C
 	move.l	#HannyaMaskPiece_StartSetSpeed,(a6)	| 02D632
-| HannyaMaskPiece_StartSetSpeed [I] sets its speed; after HannyaMaskPiece_Start (code read 2026-12-22)
+| HannyaMaskPiece_StartSetSpeed [C] sets its speed; after HannyaMaskPiece_Start (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMaskPiece_StartSetSpeed:
 	btst.b	#0x5,0xB7(a6)	| 02D638
 	beq.w	HannyaMask_FrameNoCollide	| 02D63E
@@ -31679,7 +31679,7 @@ HannyaMaskPiece_StartEnd:
 	cmpi.w	#0x100,0x24(a6)	| 02D658
 	blt.w	HannyaMask_FrameNoCollide	| 02D65E
 	jmp	(Task_Kill).l	| 02D662
-| HannyaMask_HitKinds [I] routine by kind of hit in the air (code read 2026-12-22)
+| HannyaMask_HitKinds [C] routine by kind of hit in the air (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $02D45C)
 HannyaMask_HitKinds:
 	dc.l	HannyaMask_HitKind0
@@ -31739,16 +31739,16 @@ HannyaMask_HitNoDamage:
 	move.l	#HannyaMask_OnHit,0xEA(a6)	| 02D724
 	movea.l	(a6),a0	| 02D72C
 	jmp	(a0)	| 02D72E
-| HannyaMask_PickColourValues [I] values read by HannyaMask_PickColourTable (code read 2026-12-22)
+| HannyaMask_PickColourValues [C] values read by HannyaMask_PickColourTable (code read 2026-12-22) [read in MAME, step 6]
 HannyaMask_PickColourValues:
 	dc.b	0x00,0x00,0x00,0x01,0x00,0x02,0x00,0x03
-| HannyaMask_PickColourValues2 [I] values read by HannyaMask_PickColourTable (code read 2026-12-22)
+| HannyaMask_PickColourValues2 [C] values read by HannyaMask_PickColourTable (code read 2026-12-22) [read in MAME, step 6]
 HannyaMask_PickColourValues2:
 	dc.b	0x00,0x04,0x00,0x05,0x00,0x06,0x00,0x07
-| HannyaMask_PickColourValues3 [I] values read by HannyaMask_PickColourTable (code read 2026-12-22)
+| HannyaMask_PickColourValues3 [C] values read by HannyaMask_PickColourTable (code read 2026-12-22) [read in MAME, step 6]
 HannyaMask_PickColourValues3:
 	dc.b	0x00,0x08,0x00,0x09,0x00,0x0A,0x00,0x0B
-| HannyaMask_PickColourTable [I] pointer table read by HannyaMask_PickColour (code read 2026-12-22)
+| HannyaMask_PickColourTable [C] pointer table read by HannyaMask_PickColour (code read 2026-12-22) [read in MAME, step 6]
 HannyaMask_PickColourTable:
 	dc.l	HannyaMask_PickColourValues
 	dc.l	HannyaMask_PickColourValues2
@@ -31762,7 +31762,7 @@ HannyaMask_Start87:
 	nop	| 02D762
 	ori.b	#0x1,0x22(a6)	| 02D764
 	move.l	#HannyaMask_Start87WaitWave,(a6)	| 02D76A
-| HannyaMask_Start87WaitWave [I] waits for its wave; after HannyaMask_Start87 (code read 2026-12-22)
+| HannyaMask_Start87WaitWave [C] waits for its wave; after HannyaMask_Start87 (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start87WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02D770
 	beq.w	HannyaMask_Start87Sound	| 02D774
@@ -31784,7 +31784,7 @@ HannyaMask_Start87Sound:
 loc_02D7B8:
 	move.w	#0x100,0x24(a6)	| 02D7B8
 	move.l	#HannyaMask_Start87SoundSetup,(a6)	| 02D7BE
-| HannyaMask_Start87SoundSetup [I] prepares the next state; after HannyaMask_Start87Sound (code read 2026-12-22)
+| HannyaMask_Start87SoundSetup [C] prepares the next state; after HannyaMask_Start87Sound (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start87SoundSetup:
 	jsr	(HannyaMask_Blink,pc)	| 02D7C4
 	nop	| 02D7C8
@@ -31792,7 +31792,7 @@ HannyaMask_Start87SoundSetup:
 	cmpi.w	#0x78,0x24(a6)	| 02D7CE
 	bhi.w	HannyaMask_FrameAndCollide	| 02D7D4
 	move.l	#HannyaMask_Start87SoundSetup2,(a6)	| 02D7D8
-| HannyaMask_Start87SoundSetup2 [I] prepares the next state; after HannyaMask_Start87SoundSetup (code read 2026-12-22)
+| HannyaMask_Start87SoundSetup2 [C] prepares the next state; after HannyaMask_Start87SoundSetup (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start87SoundSetup2:
 	jsr	(HannyaMask_Blink,pc)	| 02D7DE
 	nop	| 02D7E2
@@ -31805,7 +31805,7 @@ HannyaMask_Start87SoundSetup2:
 	nop	| 02D7F8
 	move.w	#0x20,0xB0(a6)	| 02D7FA
 	move.l	#HannyaMask_Start87SoundWait,(a6)	| 02D800
-| HannyaMask_Start87SoundWait [I] sets its speed; waits +$B0 frames; after HannyaMask_Start87SoundSetup2 (code read 2026-12-22)
+| HannyaMask_Start87SoundWait [C] sets its speed; waits +$B0 frames; after HannyaMask_Start87SoundSetup2 (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start87SoundWait:
 	jsr	(HannyaMask_Blink,pc)	| 02D806
 	nop	| 02D80A
@@ -31821,7 +31821,7 @@ loc_02D82E:
 	move.l	#0x40000,0x80(a6)	| 02D82E
 	move.w	#0x8,0xB0(a6)	| 02D836
 	move.l	#HannyaMask_Start87SoundWait2,(a6)	| 02D83C
-| HannyaMask_Start87SoundWait2 [I] sets its speed; waits +$B0 frames; after HannyaMask_Start87SoundWait (code read 2026-12-22)
+| HannyaMask_Start87SoundWait2 [C] sets its speed; waits +$B0 frames; after HannyaMask_Start87SoundWait (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start87SoundWait2:
 	jsr	(HannyaMask_Blink,pc)	| 02D842
 	nop	| 02D846
@@ -31851,7 +31851,7 @@ HannyaMask_Start87Move:
 	beq.w	HannyaMask_FrameAndCollide	| 02D896
 	move.w	#0x10,0xB0(a6)	| 02D89A
 	move.l	#HannyaMask_Start87MoveWait,(a6)	| 02D8A0
-| HannyaMask_Start87MoveWait [I] sets its speed; waits +$B0 frames; after HannyaMask_Start87Move (code read 2026-12-22)
+| HannyaMask_Start87MoveWait [C] sets its speed; waits +$B0 frames; after HannyaMask_Start87Move (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start87MoveWait:
 	jsr	(HannyaMask_Blink,pc)	| 02D8A6
 	nop	| 02D8AA
@@ -31899,7 +31899,7 @@ HannyaMask_Start88:
 	nop	| 02D932
 	ori.b	#0x1,0x22(a6)	| 02D934
 	move.l	#HannyaMask_Start88WaitWave,(a6)	| 02D93A
-| HannyaMask_Start88WaitWave [I] sets its speed; waits for its wave; sound $56; after HannyaMask_Start88 (code read 2026-12-22)
+| HannyaMask_Start88WaitWave [C] sets its speed; waits for its wave; sound $56; after HannyaMask_Start88 (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start88WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02D940
 	beq.w	loc_02D94A	| 02D944
@@ -31921,7 +31921,7 @@ loc_02D94A:
 	eori.b	#0x1,0x22(a6)	| 02D98E
 loc_02D994:
 	move.l	#HannyaMask_Start88Move,(a6)	| 02D994
-| HannyaMask_Start88Move [I] sets its speed; moves with its speed; after HannyaMask_Start88WaitWave (code read 2026-12-22)
+| HannyaMask_Start88Move [C] sets its speed; moves with its speed; after HannyaMask_Start88WaitWave (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start88Move:
 	jsr	(HannyaMask_Blink,pc)	| 02D99A
 	nop	| 02D99E
@@ -32028,7 +32028,7 @@ HannyaMask_Start89:
 	nop	| 02DAF2
 	ori.b	#0x1,0x22(a6)	| 02DAF4
 	move.l	#HannyaMask_Start89WaitWave,(a6)	| 02DAFA
-| HannyaMask_Start89WaitWave [I] waits for its wave; after HannyaMask_Start89 (code read 2026-12-22)
+| HannyaMask_Start89WaitWave [C] waits for its wave; after HannyaMask_Start89 (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start89WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02DB00
 	beq.w	HannyaMask_Start89Sound	| 02DB04
@@ -32041,7 +32041,7 @@ HannyaMask_Start89Sound:
 	jsr	(Sound_PlayPanned).w	| 02DB18
 	move.w	#0x100,0x24(a6)	| 02DB1C
 	move.l	#HannyaMask_Start89SoundSetSpeed,(a6)	| 02DB22
-| HannyaMask_Start89SoundSetSpeed [I] sets its speed; after HannyaMask_Start89Sound (code read 2026-12-22)
+| HannyaMask_Start89SoundSetSpeed [C] sets its speed; after HannyaMask_Start89Sound (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start89SoundSetSpeed:
 	jsr	(HannyaMask_Blink,pc)	| 02DB28
 	nop	| 02DB2C
@@ -32053,7 +32053,7 @@ HannyaMask_Start89SoundSetSpeed:
 	move.w	#0xFFF8,0xAC(a6)	| 02DB4A
 	move.w	#0x10,0xB0(a6)	| 02DB50
 	move.l	#HannyaMask_Start89SoundWait,(a6)	| 02DB56
-| HannyaMask_Start89SoundWait [I] waits +$B0 frames; after HannyaMask_Start89SoundSetSpeed (code read 2026-12-22)
+| HannyaMask_Start89SoundWait [C] waits +$B0 frames; after HannyaMask_Start89SoundSetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start89SoundWait:
 	jsr	(HannyaMask_Blink,pc)	| 02DB5C
 	nop	| 02DB60
@@ -32062,7 +32062,7 @@ HannyaMask_Start89SoundWait:
 	subq.w	#0x1,0xB0(a6)	| 02DB68
 	bne.w	HannyaMask_FrameAndCollide	| 02DB6C
 	move.l	#HannyaMask_Start89SoundSetSpeed2,(a6)	| 02DB70
-| HannyaMask_Start89SoundSetSpeed2 [I] sets its speed; after HannyaMask_Start89SoundWait (code read 2026-12-22)
+| HannyaMask_Start89SoundSetSpeed2 [C] sets its speed; after HannyaMask_Start89SoundWait (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start89SoundSetSpeed2:
 	jsr	(HannyaMask_Blink,pc)	| 02DB76
 	nop	| 02DB7A
@@ -32075,7 +32075,7 @@ HannyaMask_Start89SoundSetSpeed2:
 	move.l	#0xFFFC0000,0x5C(a6)	| 02DB94
 	move.l	#0x20000,0x64(a6)	| 02DB9C
 	move.l	#HannyaMask_Start89SoundFall,(a6)	| 02DBA4
-| HannyaMask_Start89SoundFall [I] moves up and down with gravity; sets its speed; after HannyaMask_Start89SoundSetSpeed2 (code read 2026-12-22)
+| HannyaMask_Start89SoundFall [C] moves up and down with gravity; sets its speed; after HannyaMask_Start89SoundSetSpeed2 (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start89SoundFall:
 	move.l	0x64(a6),d0	| 02DBAA
 	sub.l	d0,0x24(a6)	| 02DBAE
@@ -32115,7 +32115,7 @@ HannyaMask_Start90:
 	jsr	(HannyaMask_SetAction,pc)	| 02DC1E
 	nop	| 02DC22
 	move.l	#HannyaMask_Start90WaitWave,(a6)	| 02DC24
-| HannyaMask_Start90WaitWave [I] waits for its wave; after HannyaMask_Start90 (code read 2026-12-22)
+| HannyaMask_Start90WaitWave [C] waits for its wave; after HannyaMask_Start90 (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start90WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02DC2A
 	beq.w	HannyaMask_Start90Sound	| 02DC2E
@@ -32166,7 +32166,7 @@ HannyaMask_Start91:
 	jsr	(HannyaMask_SetAction,pc)	| 02DCD6
 	nop	| 02DCDA
 	move.l	#HannyaMask_Start91WaitWave,(a6)	| 02DCDC
-| HannyaMask_Start91WaitWave [I] waits for its wave; after HannyaMask_Start91 (code read 2026-12-22)
+| HannyaMask_Start91WaitWave [C] waits for its wave; after HannyaMask_Start91 (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start91WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02DCE2
 	beq.w	HannyaMask_Start91Sound	| 02DCE6
@@ -32190,7 +32190,7 @@ loc_02DD24:
 	move.l	#HannyaMask_Start91SoundChain,0xA4(a6)	| 02DD32
 	move.l	#HannyaMask_Bounce,(a6)	| 02DD3A
 	bra.w	HannyaMask_Bounce	| 02DD40
-| HannyaMask_Start91SoundChain [I] goes on with HannyaMask_Bounce; after HannyaMask_Start91Sound (code read 2026-12-22)
+| HannyaMask_Start91SoundChain [C] goes on with HannyaMask_Bounce; after HannyaMask_Start91Sound (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start91SoundChain:
 	jsr	(Obj_UpdateScreenPos).w	| 02DD44
 	move.w	0x14(a6),d0	| 02DD48
@@ -32203,7 +32203,7 @@ HannyaMask_Start91SoundChain:
 	move.l	#HannyaMask_Start91SoundChain2,0xA4(a6)	| 02DD60
 	move.l	#HannyaMask_Bounce,(a6)	| 02DD68
 	bra.w	HannyaMask_Bounce	| 02DD6E
-| HannyaMask_Start91SoundChain2 [I] sets its speed; goes on with HannyaMask_Bounce, HannyaMask_Start91End; after HannyaMask_Start91SoundChain (code read 2026-12-22)
+| HannyaMask_Start91SoundChain2 [C] sets its speed; goes on with HannyaMask_Bounce, HannyaMask_Start91End; after HannyaMask_Start91SoundChain (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start91SoundChain2:
 	jsr	(Obj_UpdateScreenPos).w	| 02DD72
 	move.w	0x14(a6),d0	| 02DD76
@@ -32253,7 +32253,7 @@ HannyaMask_Start92:
 	jsr	(HannyaMask_SetAction,pc)	| 02DE10
 	nop	| 02DE14
 	move.l	#HannyaMask_Start92WaitWave,(a6)	| 02DE16
-| HannyaMask_Start92WaitWave [I] sets its speed; waits for its wave; sound $56; changes its size; after HannyaMask_Start92 (code read 2026-12-22)
+| HannyaMask_Start92WaitWave [C] sets its speed; waits for its wave; sound $56; changes its size; after HannyaMask_Start92 (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start92WaitWave:
 	jsr	(Obj_IsCurrentWave).w	| 02DE1C
 	beq.w	loc_02DE26	| 02DE20
@@ -32271,7 +32271,7 @@ loc_02DE26:
 	move.b	#0xDF,0x68(a6)	| 02DE5A
 	move.b	#0xDF,0x69(a6)	| 02DE60
 	move.l	#HannyaMask_Start92Move,(a6)	| 02DE66
-| HannyaMask_Start92Move [I] sets its speed; moves with its speed; after HannyaMask_Start92WaitWave (code read 2026-12-22)
+| HannyaMask_Start92Move [C] sets its speed; moves with its speed; after HannyaMask_Start92WaitWave (code read 2026-12-22) [ran in MAME, step 6]
 HannyaMask_Start92Move:
 	move.l	0x5C(a6),d0	| 02DE6C
 	add.l	d0,0x50(a6)	| 02DE70
@@ -32418,10 +32418,10 @@ HannyaMask_OutsideRange:
 loc_02E030:
 	moveq	#0x1,d0	| 02E030
 	rts	| 02E032
-| HannyaMask_DefeatedTable [I] pointer table read by HannyaMask_Defeated (code read 2026-12-22)
+| HannyaMask_DefeatedTable [C] pointer table read by HannyaMask_Defeated (code read 2026-12-22) [read in MAME, step 6]
 HannyaMask_DefeatedTable:
 	dc.l	HannyaMask_DefeatedValues
-| HannyaMask_DefeatedValues [I] values read by HannyaMask_DefeatedTable (code read 2026-12-22)
+| HannyaMask_DefeatedValues [C] values read by HannyaMask_DefeatedTable (code read 2026-12-22) [read in MAME, step 6]
 HannyaMask_DefeatedValues:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x00,0xFF,0xFF
 | General_SetDefaultsWave [C] General as a wave enemy (code $2A, EnemySpawnTable entry 94, area 2 enemy script record $044B0C): +$BC = 0 (not the boss), waits for its wave. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C).
@@ -32495,7 +32495,7 @@ General_WaveCast:
 	move.w	#0x9,0x74(a6)	| 02E13C
 	clr.b	0x79(a6)	| 02E142
 	move.l	#General_WaveCastAnim,(a6)	| 02E146
-| General_WaveCastAnim [I] sets its speed; aims at a player; until its animation ends; sub-action $5; after General_WaveCast (code read 2026-12-22)
+| General_WaveCastAnim [C] sets its speed; aims at a player; until its animation ends; sub-action $5; after General_WaveCast (code read 2026-12-22) [ran in MAME, step 6]
 General_WaveCastAnim:
 	tst.b	0x79(a6)	| 02E14C
 	bpl.w	General_DrawHit	| 02E150
@@ -32563,7 +32563,7 @@ General_IntroPose:
 	move.w	#0x3,0x74(a6)	| 02E24C
 	move.l	#General_IntroPoseAnim,(a6)	| 02E252
 	clr.b	0x79(a6)	| 02E258
-| General_IntroPoseAnim [I] until its animation ends; sub-action $0; after General_IntroPose (code read 2026-12-22)
+| General_IntroPoseAnim [C] until its animation ends; sub-action $0; after General_IntroPose (code read 2026-12-22) [ran in MAME, step 6]
 General_IntroPoseAnim:
 	tst.b	0x79(a6)	| 02E25C
 	bpl.w	General_Draw	| 02E260
@@ -32644,7 +32644,7 @@ General_Retreat:
 	cmpi.w	#0x7,d0	| 02E366
 	bls.b	General_RetreatLaunch	| 02E36A
 	move.w	#0x4,0x74(a6)	| 02E36C
-| General_RetreatLaunch [I] sets its speed; sets its speed toward the target; after General_Retreat (code read 2026-12-22)
+| General_RetreatLaunch [C] sets its speed; sets its speed toward the target; after General_Retreat (code read 2026-12-22) [ran in MAME, step 6]
 General_RetreatLaunch:
 	move.w	0xAC(a6),0x84(a6)	| 02E372
 	addi.b	#0x80,0x85(a6)	| 02E378
@@ -32653,7 +32653,7 @@ General_RetreatLaunch:
 	jsr	(Obj_SpeedVector).w	| 02E38A
 	move.l	d0,0x5C(a6)	| 02E38E
 	move.l	#General_RetreatAnim,(a6)	| 02E392
-| General_RetreatAnim [I] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; moves; sub-action $1; after General_RetreatLaunch (code read 2026-12-22)
+| General_RetreatAnim [C] sets its speed; aims at a player; sets its speed toward the target; until its animation ends; moves; sub-action $1; after General_RetreatLaunch (code read 2026-12-22) [ran in MAME, step 6]
 General_RetreatAnim:
 	jsr	(Anim_SetAction).w	| 02E398
 	jsr	(Obj_FaceTarget).w	| 02E39C
@@ -32695,7 +32695,7 @@ General_Spell:
 	move.w	d0,0x74(a6)	| 02E422
 	clr.b	0x79(a6)	| 02E426
 	move.l	#General_SpellAnim,(a6)	| 02E42A
-| General_SpellAnim [I] aims at a player; until its animation ends; moves; after General_Spell (code read 2026-12-22)
+| General_SpellAnim [C] aims at a player; until its animation ends; moves; after General_Spell (code read 2026-12-22) [ran in MAME, step 6]
 General_SpellAnim:
 	jsr	(Obj_FaceTarget).w	| 02E430
 	move.l	#0x1000,d0	| 02E434
@@ -32707,7 +32707,7 @@ loc_02E444:
 	tst.b	0x79(a6)	| 02E448
 	bpl.w	General_DrawHit	| 02E44C
 	bra.w	General_Spell	| 02E450
-| General_SpellChain [I] goes on with General_DrawHit; branched to from General_Spell (code read 2026-12-22)
+| General_SpellChain [C] goes on with General_DrawHit; branched to from General_Spell (code read 2026-12-22) [ran in MAME, step 6]
 General_SpellChain:
 	move.l	#General_Think,(a6)	| 02E454
 	bra.w	General_DrawHit	| 02E45A
@@ -32717,20 +32717,20 @@ General_SpellTable:
 	dc.l	General_SpellValues2
 	dc.l	General_SpellValues3
 	dc.l	General_SpellValues
-| General_SpellValues [I] values read by General_SpellTable (code read 2026-12-22)
+| General_SpellValues [C] values read by General_SpellTable (code read 2026-12-22) [read in MAME, step 6]
 General_SpellValues:
 	dc.b	0x00,0x05,0x00,0x06,0x00,0x04,0xFF,0xFF
-| General_SpellValues2 [I] values read by General_SpellTable (code read 2026-12-22)
+| General_SpellValues2 [C] values read by General_SpellTable (code read 2026-12-22) [read in MAME, step 6]
 General_SpellValues2:
 	dc.b	0x00,0x04,0x00,0x06,0x00,0x04,0xFF,0xFF
-| General_SpellValues3 [I] values read by General_SpellTable (code read 2026-12-22)
+| General_SpellValues3 [C] values read by General_SpellTable (code read 2026-12-22) [read in MAME, step 6]
 General_SpellValues3:
 	dc.b	0x00,0x06,0x00,0x05,0x00,0x06,0xFF,0xFF
 | General_GetInDepth [C] General: moves up or down (sub-action 1) to the player's depth, then the next step (+$0C). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
 General_GetInDepth:
 	move.l	#General_GetInDepthLaunch,(a6)	| 02E486
 	move.l	#0x18000,0x80(a6)	| 02E48C
-| General_GetInDepthLaunch [I] goes on with the saved routine; tests where it is on the screen; aims at a player; sets its speed toward the target; moves; sub-action $1; after General_GetInDepth (code read 2026-12-22)
+| General_GetInDepthLaunch [C] goes on with the saved routine; tests where it is on the screen; aims at a player; sets its speed toward the target; moves; sub-action $1; after General_GetInDepth (code read 2026-12-22) [ran in MAME, step 6]
 General_GetInDepthLaunch:
 	jsr	(Obj_AimAtP1).w	| 02E494
 	move.l	a4,0x90(a6)	| 02E498
@@ -32792,13 +32792,13 @@ General_Hit:
 	subq.w	#0x1,0x86(a6)	| 02E556
 	beq.w	General_Die	| 02E55A
 	bmi.w	General_Die	| 02E55E
-| General_HitHitHold [I] waits until the attacker is done with its hit; after General_Hit (code read 2026-12-22)
+| General_HitHitHold [C] waits until the attacker is done with its hit; after General_Hit (code read 2026-12-22) [ran in MAME, step 6]
 General_HitHitHold:
 	movea.l	0xA8(a6),a0	| 02E562
 	tst.b	0x7B(a0)	| 02E566
 	bmi.w	General_HitStop	| 02E56A
 	move.l	#General_HitWait,(a6)	| 02E56E
-| General_HitWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after General_HitHitHold (code read 2026-12-22)
+| General_HitWait [C] sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after General_HitHitHold (code read 2026-12-22) [ran in MAME, step 6]
 General_HitWait:
 	move.l	0x5C(a6),d0	| 02E574
 	move.w	#0xD666,d1	| 02E578
@@ -32866,7 +32866,7 @@ General_Blocked:
 	cmp.w	0x50(a4),d0	| 02E64E
 	bls.b	General_BlockedHitHold	| 02E652
 	neg.w	0x5C(a6)	| 02E654
-| General_BlockedHitHold [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after General_Blocked (code read 2026-12-22)
+| General_BlockedHitHold [C] waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after General_Blocked (code read 2026-12-22) [ran in MAME, step 6]
 General_BlockedHitHold:
 	move.l	0x5C(a6),d0	| 02E658
 	move.w	#0xCCCD,d1	| 02E65C
@@ -32895,7 +32895,7 @@ loc_02E6AA:
 	eori.b	#0x1,0x22(a6)	| 02E6B4
 	move.w	#0x0,0x74(a6)	| 02E6BA
 	move.l	#General_PushedMove,(a6)	| 02E6C0
-| General_PushedMove [I] sets its speed; tests where it is on the screen; moves with its speed; after General_Pushed (code read 2026-12-22)
+| General_PushedMove [C] sets its speed; tests where it is on the screen; moves with its speed; after General_Pushed (code read 2026-12-22) [ran in MAME, step 6]
 General_PushedMove:
 	move.l	0x60(a6),d0	| 02E6C6
 	add.l	d0,0x5C(a6)	| 02E6CA
@@ -32905,7 +32905,7 @@ General_PushedMove:
 	cmpi.b	#0x0,d1	| 02E6DA
 	beq.w	General_Draw	| 02E6DE
 	move.l	#General_PushedHitHold,(a6)	| 02E6E2
-| General_PushedHitHold [I] waits until the attacker is done with its hit; sets or uses its hit routine; after General_PushedMove (code read 2026-12-22)
+| General_PushedHitHold [C] waits until the attacker is done with its hit; sets or uses its hit routine; after General_PushedMove (code read 2026-12-22) [ran in MAME, step 6]
 General_PushedHitHold:
 	movea.l	0xA8(a6),a0	| 02E6E8
 	movea.l	0x94(a0),a0	| 02E6EC
@@ -32928,7 +32928,7 @@ General_Die:
 	asr.l	#0x1,d0	| 02E730
 	move.l	d0,0x5C(a6)	| 02E732
 	move.l	#General_DieAnim,(a6)	| 02E736
-| General_DieAnim [I] sets its speed; until its animation ends; sub-action $C; after General_Die (code read 2026-12-22)
+| General_DieAnim [C] sets its speed; until its animation ends; sub-action $C; after General_Die (code read 2026-12-22) [ran in MAME, step 6]
 General_DieAnim:
 	tst.b	0x79(a6)	| 02E73C
 	bpl.w	General_Draw	| 02E740
@@ -32936,7 +32936,7 @@ General_DieAnim:
 	move.l	#0x2000,0x6A(a6)	| 02E74A
 	move.w	#0xC,0x74(a6)	| 02E752
 	move.l	#General_DieFall,(a6)	| 02E758
-| General_DieFall [I] moves up and down with gravity; sets its speed; sound $46; moves with its speed; sub-action $D; after General_DieAnim (code read 2026-12-22)
+| General_DieFall [C] moves up and down with gravity; sets its speed; sound $46; moves with its speed; sub-action $D; after General_DieAnim (code read 2026-12-22) [ran in MAME, step 6]
 General_DieFall:
 	move.l	0x5C(a6),d0	| 02E75E
 	add.l	d0,0x50(a6)	| 02E762
@@ -32948,7 +32948,7 @@ General_DieFall:
 	clr.b	0x79(a6)	| 02E77C
 	move.l	#0x4000,0x80(a6)	| 02E780
 	move.l	#General_DieAnim2,(a6)	| 02E788
-| General_DieAnim2 [I] until its animation ends; sub-action $A; after General_DieFall (code read 2026-12-22)
+| General_DieAnim2 [C] until its animation ends; sub-action $A; after General_DieFall (code read 2026-12-22) [ran in MAME, step 6]
 General_DieAnim2:
 	tst.b	0x79(a6)	| 02E78E
 	bpl.w	General_Draw	| 02E792
@@ -32994,7 +32994,7 @@ General_WaitMonarch:
 	move.l	#General_WaitMonarchEnd,(a6)	| 02E828
 	move.l	#Obj_DrawAlt,0x38(a6)	| 02E82E
 	move.w	#0x0,0x12(a6)	| 02E836
-| General_WaitMonarchEnd [I] ends the object; after General_WaitMonarch (code read 2026-12-22)
+| General_WaitMonarchEnd [C] ends the object; after General_WaitMonarch (code read 2026-12-22) [ran in MAME, step 6]
 General_WaitMonarchEnd:
 	moveq	#0x1,d0	| 02E83C
 	moveq	#0xA,d1	| 02E83E
@@ -33010,7 +33010,7 @@ General_WalkOff:
 	move.b	#0x1,0x22(a6)	| 02E85E
 	move.l	#0x20000,0x5C(a6)	| 02E864
 	move.l	#General_WalkOffEnd,(a6)	| 02E86C
-| General_WalkOffEnd [I] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after General_WalkOff (code read 2026-12-22)
+| General_WalkOffEnd [C] sets its speed; tests where it is on the screen; ends the object; moves with its speed; after General_WalkOff (code read 2026-12-22) [ran in MAME, step 6]
 General_WalkOffEnd:
 	move.l	0x5C(a6),d0	| 02E872
 	add.l	d0,0x50(a6)	| 02E876
@@ -33064,7 +33064,7 @@ Monarch_Intro:
 	move.b	#0xFF,0xBD(a6)	| 02E928
 	clr.b	0x79(a6)	| 02E92E
 	move.l	#Monarch_IntroAnim,(a6)	| 02E932
-| Monarch_IntroAnim [I] sound $F4; until its animation ends; moves; sub-action $B; after Monarch_Intro (code read 2026-12-22)
+| Monarch_IntroAnim [C] sound $F4; until its animation ends; moves; sub-action $B; after Monarch_Intro (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_IntroAnim:
 	tst.b	0x79(a6)	| 02E938
 	bpl.w	Monarch_Draw	| 02E93C
@@ -33090,7 +33090,7 @@ Monarch_ThrowCloak:
 	jsr	(Task_Spawn).w	| 02E98E
 	move.l	a6,0x94(a1)	| 02E992
 	move.l	#Monarch_ThrowCloakAnim,(a6)	| 02E996
-| Monarch_ThrowCloakAnim [I] until its animation ends; sub-action $0; after Monarch_ThrowCloak (code read 2026-12-22)
+| Monarch_ThrowCloakAnim [C] until its animation ends; sub-action $0; after Monarch_ThrowCloak (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_ThrowCloakAnim:
 	tst.b	0x79(a6)	| 02E99C
 	bpl.w	Monarch_Draw	| 02E9A0
@@ -33128,7 +33128,7 @@ loc_02EA00:
 	jsr	(Obj_UpdateScreenPos).w	| 02EA08
 	move.w	0x54(a6),0xA(a6)	| 02EA0C
 	jmp	(DrawList_Add).w	| 02EA12
-| Monarch_IntroEndClearText [I] goes on with Fix_FillRect; clears a fix text; called by Monarch_IntroEnd (code read 2026-12-22)
+| Monarch_IntroEndClearText [C] goes on with Fix_FillRect; clears a fix text; called by Monarch_IntroEnd (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_IntroEndClearText:
 	move.w	#0x7016,d2	| 02EA16
 	moveq	#0x27,d0	| 02EA1A
@@ -33190,7 +33190,7 @@ Monarch_Retreat:
 	cmpi.w	#0x7,d0	| 02EAF2
 	bls.b	Monarch_RetreatLaunch	| 02EAF6
 	move.w	#0x1,0x74(a6)	| 02EAF8
-| Monarch_RetreatLaunch [I] sets its speed; sets its speed toward the target; after Monarch_Retreat (code read 2026-12-22)
+| Monarch_RetreatLaunch [C] sets its speed; sets its speed toward the target; after Monarch_Retreat (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_RetreatLaunch:
 	move.w	0xAC(a6),0x84(a6)	| 02EAFE
 	addi.b	#0x80,0x85(a6)	| 02EB04
@@ -33200,7 +33200,7 @@ Monarch_RetreatLaunch:
 	move.l	d0,0x5C(a6)	| 02EB1A
 	clr.l	0x60(a6)	| 02EB1E
 	move.l	#Monarch_RetreatAnim,(a6)	| 02EB22
-| Monarch_RetreatAnim [I] sets its speed; goes on with Monarch_Leap, Monarch_Think; aims at a player; sets its speed toward the target; until its animation ends; moves; after Monarch_RetreatLaunch (code read 2026-12-22)
+| Monarch_RetreatAnim [C] sets its speed; goes on with Monarch_Leap, Monarch_Think; aims at a player; sets its speed toward the target; until its animation ends; moves; after Monarch_RetreatLaunch (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_RetreatAnim:
 	jsr	(Anim_SetAction).w	| 02EB28
 	jsr	(Obj_FaceTarget).w	| 02EB2C
@@ -33224,13 +33224,13 @@ Monarch_Leap:
 	move.w	#0x3,0x74(a6)	| 02EB7E
 	clr.b	0x79(a6)	| 02EB84
 	move.l	#Monarch_LeapAnim,(a6)	| 02EB88
-| Monarch_LeapAnim [I] until its animation ends; sub-action $4; after Monarch_Leap (code read 2026-12-22)
+| Monarch_LeapAnim [C] until its animation ends; sub-action $4; after Monarch_Leap (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_LeapAnim:
 	tst.b	0x79(a6)	| 02EB8E
 	bpl.w	Monarch_DrawHit	| 02EB92
 	move.w	#0x4,0x74(a6)	| 02EB96
 	move.l	#Monarch_LeapFall,(a6)	| 02EB9C
-| Monarch_LeapFall [I] moves up and down with gravity; sets its speed; moves with its speed; sub-action $5; after Monarch_LeapAnim (code read 2026-12-22)
+| Monarch_LeapFall [C] moves up and down with gravity; sets its speed; moves with its speed; sub-action $5; after Monarch_LeapAnim (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_LeapFall:
 	move.l	0x5C(a6),d0	| 02EBA2
 	add.l	d0,0x50(a6)	| 02EBA6
@@ -33239,7 +33239,7 @@ Monarch_LeapFall:
 	move.w	#0x5,0x74(a6)	| 02EBB2
 	clr.b	0x79(a6)	| 02EBB8
 	move.l	#Monarch_LeapAnim2,(a6)	| 02EBBC
-| Monarch_LeapAnim2 [I] goes on with the saved routine; goes on with Monarch_DrawHit; until its animation ends; after Monarch_LeapFall (code read 2026-12-22)
+| Monarch_LeapAnim2 [C] goes on with the saved routine; goes on with Monarch_DrawHit; until its animation ends; after Monarch_LeapFall (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_LeapAnim2:
 	tst.b	0x79(a6)	| 02EBC2
 	bpl.w	Monarch_DrawHit	| 02EBC6
@@ -33248,7 +33248,7 @@ Monarch_LeapAnim2:
 | Monarch_Slash [C] Dark Monarch: steps forward while the slash plays. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game).
 Monarch_Slash:
 	move.l	#Monarch_SlashAnim,(a6)	| 02EBD2
-| Monarch_SlashAnim [I] aims at a player; until its animation ends; moves; after Monarch_Slash (code read 2026-12-22)
+| Monarch_SlashAnim [C] aims at a player; until its animation ends; moves; after Monarch_Slash (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_SlashAnim:
 	jsr	(Obj_FaceTarget).w	| 02EBD8
 	move.l	#0x800,d0	| 02EBDC
@@ -33265,7 +33265,7 @@ loc_02EBEC:
 Monarch_GetInDepth:
 	move.l	#Monarch_GetInDepthLaunch,(a6)	| 02EC02
 	move.l	#0x10000,0x80(a6)	| 02EC08
-| Monarch_GetInDepthLaunch [I] goes on with the saved routine; tests where it is on the screen; aims at a player; sets its speed toward the target; moves; sub-action $12; after Monarch_GetInDepth (code read 2026-12-22)
+| Monarch_GetInDepthLaunch [C] goes on with the saved routine; tests where it is on the screen; aims at a player; sets its speed toward the target; moves; sub-action $12; after Monarch_GetInDepth (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_GetInDepthLaunch:
 	jsr	(Obj_AimAtP1).w	| 02EC10
 	move.l	a4,0x90(a6)	| 02EC14
@@ -33332,13 +33332,13 @@ Monarch_Hit:
 	subq.w	#0x1,0x86(a6)	| 02ECE2
 	beq.w	Monarch_Die	| 02ECE6
 	bmi.w	Monarch_Die	| 02ECEA
-| Monarch_HitHitHold [I] waits until the attacker is done with its hit; after Monarch_Hit (code read 2026-12-22)
+| Monarch_HitHitHold [C] waits until the attacker is done with its hit; after Monarch_Hit (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_HitHitHold:
 	movea.l	0xA8(a6),a0	| 02ECEE
 	tst.b	0x7B(a0)	| 02ECF2
 	bmi.w	Monarch_HitStop	| 02ECF6
 	move.l	#Monarch_HitFall,(a6)	| 02ECFA
-| Monarch_HitFall [I] moves up and down with gravity; sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after Monarch_HitHitHold (code read 2026-12-22)
+| Monarch_HitFall [C] moves up and down with gravity; sets its speed; slows down; waits +$B0 frames; moves with its speed; reads or changes the hits left (+$86); after Monarch_HitHitHold (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_HitFall:
 	jsr	(Obj_ApplyGravity).w	| 02ED00
 	move.l	0x5C(a6),d0	| 02ED04
@@ -33404,7 +33404,7 @@ Monarch_Blocked:
 	cmp.w	0x50(a4),d0	| 02EDD6
 	bls.b	Monarch_BlockedFall	| 02EDDA
 	neg.w	0x5C(a6)	| 02EDDC
-| Monarch_BlockedFall [I] moves up and down with gravity; waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after Monarch_Blocked (code read 2026-12-22)
+| Monarch_BlockedFall [C] moves up and down with gravity; waits until its own hit pause is over; goes on with the saved routine; sets its speed; slows down; sets or uses its hit routine; after Monarch_Blocked (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_BlockedFall:
 	jsr	(Obj_ApplyGravity).w	| 02EDE0
 	move.l	0x5C(a6),d0	| 02EDE4
@@ -33435,7 +33435,7 @@ loc_02EE3C:
 	eori.b	#0x1,0x22(a6)	| 02EE46
 	move.w	#0x0,0x74(a6)	| 02EE4C
 	move.l	#Monarch_PushedFall,(a6)	| 02EE52
-| Monarch_PushedFall [I] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; after Monarch_Pushed (code read 2026-12-22)
+| Monarch_PushedFall [C] moves up and down with gravity; sets its speed; tests where it is on the screen; moves with its speed; after Monarch_Pushed (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_PushedFall:
 	jsr	(Obj_ApplyGravity).w	| 02EE58
 	move.l	0x60(a6),d0	| 02EE5C
@@ -33446,7 +33446,7 @@ Monarch_PushedFall:
 	cmpi.b	#0x0,d1	| 02EE70
 	beq.w	Monarch_Draw	| 02EE74
 	move.l	#Monarch_PushedHitHold,(a6)	| 02EE78
-| Monarch_PushedHitHold [I] waits until the attacker is done with its hit; sets or uses its hit routine; after Monarch_PushedFall (code read 2026-12-22)
+| Monarch_PushedHitHold [C] waits until the attacker is done with its hit; sets or uses its hit routine; after Monarch_PushedFall (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_PushedHitHold:
 	movea.l	0xA8(a6),a0	| 02EE7E
 	movea.l	0x94(a0),a0	| 02EE82
@@ -33469,7 +33469,7 @@ Monarch_Die:
 	tst.w	0x24(a6)	| 02EEC4
 	bne.w	loc_02EEDA	| 02EEC8
 	move.l	#Monarch_DieAnim,(a6)	| 02EECC
-| Monarch_DieAnim [I] sets its speed; until its animation ends; sub-action $10; after Monarch_Die (code read 2026-12-22)
+| Monarch_DieAnim [C] sets its speed; until its animation ends; sub-action $10; after Monarch_Die (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_DieAnim:
 	tst.b	0x79(a6)	| 02EED2
 	bpl.w	Monarch_Draw	| 02EED6
@@ -33478,7 +33478,7 @@ loc_02EEDA:
 	move.l	#0x2000,0x6A(a6)	| 02EEE0
 	move.w	#0x10,0x74(a6)	| 02EEE8
 	move.l	#Monarch_DieFall,(a6)	| 02EEEE
-| Monarch_DieFall [I] moves up and down with gravity; sets its speed; sound $46; moves with its speed; sub-action $11; after Monarch_DieAnim (code read 2026-12-22)
+| Monarch_DieFall [C] moves up and down with gravity; sets its speed; sound $46; moves with its speed; sub-action $11; after Monarch_DieAnim (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_DieFall:
 	move.l	0x5C(a6),d0	| 02EEF4
 	add.l	d0,0x50(a6)	| 02EEF8
@@ -33490,7 +33490,7 @@ Monarch_DieFall:
 	clr.b	0x79(a6)	| 02EF12
 	move.l	#0x4000,0x80(a6)	| 02EF16
 	move.l	#Monarch_DieAnim2,(a6)	| 02EF1E
-| Monarch_DieAnim2 [I] until its animation ends; sub-action $E; after Monarch_DieFall (code read 2026-12-22)
+| Monarch_DieAnim2 [C] until its animation ends; sub-action $E; after Monarch_DieFall (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_DieAnim2:
 	tst.b	0x79(a6)	| 02EF24
 	bpl.w	Monarch_Draw	| 02EF28
@@ -33536,7 +33536,7 @@ Monarch_BecomePuppet:
 	move.l	#Monarch_BecomePuppetEnd,(a6)	| 02EFBE
 	move.l	#Obj_DrawAlt,0x38(a6)	| 02EFC4
 	move.w	#0x0,0x12(a6)	| 02EFCC
-| Monarch_BecomePuppetEnd [I] ends the object; after Monarch_BecomePuppet (code read 2026-12-22)
+| Monarch_BecomePuppetEnd [C] ends the object; after Monarch_BecomePuppet (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_BecomePuppetEnd:
 	moveq	#-0x1,d0	| 02EFD2
 	moveq	#0xA,d1	| 02EFD4
@@ -33563,7 +33563,7 @@ Monarch_Cloak:
 	move.w	#0x4,0x5C(a6)	| 02F030
 	move.w	#0x2,0x64(a6)	| 02F036
 	move.l	#0x200,0x6A(a6)	| 02F03C
-| Monarch_CloakFall [I] moves up and down with gravity; sets its speed; ends the object; waits +$B0 frames; moves; after Monarch_Cloak (code read 2026-12-22)
+| Monarch_CloakFall [C] moves up and down with gravity; sets its speed; ends the object; waits +$B0 frames; moves; after Monarch_Cloak (code read 2026-12-22) [ran in MAME, step 6]
 Monarch_CloakFall:
 	move.w	0x5C(a6),d0	| 02F044
 	add.w	d0,0x50(a6)	| 02F048
@@ -33635,14 +33635,14 @@ Puppet_Init:
 	move.b	#0x10,0xE4(a6)	| 02F13A
 	move.w	#0x3,0x86(a6)	| 02F140
 	move.l	#Puppet_InitZoom,(a6)	| 02F146
-| Puppet_InitZoom [I] changes its size; after Puppet_Init (code read 2026-12-22)
+| Puppet_InitZoom [C] changes its size; after Puppet_Init (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_InitZoom:
 	subq.b	#0x2,0x69(a6)	| 02F14C
 	bcc.b	Puppet_InitChain	| 02F150
 	move.b	#0x1,0x22(a6)	| 02F152
 	clr.b	0x69(a6)	| 02F158
 	move.l	#Puppet_InitZoom2,(a6)	| 02F15C
-| Puppet_InitZoom2 [I] sets its speed; changes its size; after Puppet_InitZoom (code read 2026-12-22)
+| Puppet_InitZoom2 [C] sets its speed; changes its size; after Puppet_InitZoom (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_InitZoom2:
 	addq.b	#0x2,0x69(a6)	| 02F162
 	bcc.b	Puppet_InitChain	| 02F166
@@ -33662,7 +33662,7 @@ Puppet_Rise:
 loc_02F19E:
 	bsr.w	Puppet_Move	| 02F19E
 	bra.w	Puppet_Draw	| 02F1A2
-| Puppet_InitChain [I] goes on with Puppet_Draw; branched to from Puppet_InitZoom (code read 2026-12-22)
+| Puppet_InitChain [C] goes on with Puppet_Draw; branched to from Puppet_InitZoom (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_InitChain:
 	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 02F1A6
 	add.b	0xBC(a6),d0	| 02F1AA
@@ -33741,7 +33741,7 @@ loc_02F26E:
 loc_02F2A2:
 	movea.l	(a6),a0	| 02F2A2
 	jmp	(a0)	| 02F2A4
-| Puppet_OnHitSetup [I] prepares the next state; after Puppet_OnHit (code read 2026-12-22)
+| Puppet_OnHitSetup [C] prepares the next state; after Puppet_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_OnHitSetup:
 	move.w	#0x14,0xB0(a6)	| 02F2A6
 	move.l	#Puppet_OnHitHitHold,(a6)	| 02F2AC
@@ -33749,14 +33749,14 @@ Puppet_OnHitSetup:
 	subq.w	#0x1,0x86(a0)	| 02F2B6
 	beq.w	Puppet_OnHitSetFA	| 02F2BA
 	bmi.w	Puppet_Die	| 02F2BE
-| Puppet_OnHitHitHold [I] waits until the attacker is done with its hit; sets its speed; after Puppet_OnHitSetup (code read 2026-12-22)
+| Puppet_OnHitHitHold [C] waits until the attacker is done with its hit; sets its speed; after Puppet_OnHitSetup (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_OnHitHitHold:
 	movea.l	0xA8(a6),a0	| 02F2C2
 	tst.b	0x7B(a0)	| 02F2C6
 	bmi.w	Puppet_HitStop	| 02F2CA
 	move.l	0x48(a6),0x5C(a6)	| 02F2CE
 	move.l	#Puppet_OnHitWait,(a6)	| 02F2D4
-| Puppet_OnHitWait [I] sets its speed; slows down; waits +$B0 frames; moves with its speed; after Puppet_OnHitHitHold (code read 2026-12-22)
+| Puppet_OnHitWait [C] sets its speed; slows down; waits +$B0 frames; moves with its speed; after Puppet_OnHitHitHold (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_OnHitWait:
 	move.l	0x5C(a6),d0	| 02F2DA
 	move.w	#0xD666,d1	| 02F2DE
@@ -33787,7 +33787,7 @@ loc_02F330:
 	move.b	d0,0x20(a6)	| 02F330
 	eori.w	#0x1,0xB0(a6)	| 02F334
 	bra.w	Puppet_Draw	| 02F33A
-| Puppet_OnHitAct0 [I] sets or uses its hit routine; sub-action $0; branched to from Puppet_OnHitWait (code read 2026-12-22)
+| Puppet_OnHitAct0 [C] sets or uses its hit routine; sub-action $0; branched to from Puppet_OnHitWait (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_OnHitAct0:
 	move.b	0x21(a6),0x20(a6)	| 02F33E
 	move.l	#Puppet_OnHit,0xEA(a6)	| 02F344
@@ -33803,21 +33803,21 @@ loc_02F36E:
 	move.l	#Puppet_GoHome,(a6)	| 02F36E
 	move.w	#0x5A,0xB0(a6)	| 02F374
 	bra.w	Puppet_Draw	| 02F37A
-| Puppet_OnHitResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Puppet_OnHit (code read 2026-12-22)
+| Puppet_OnHitResume [C] goes on with the saved routine; sets or uses its hit routine; branched to from Puppet_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_OnHitResume:
 	move.l	0xEA(a6),(a6)	| 02F37E
 	clr.b	0xE8(a6)	| 02F382
 	move.l	#Puppet_OnHit,0xEA(a6)	| 02F386
 	movea.l	(a6),a0	| 02F38E
 	jmp	(a0)	| 02F390
-| Puppet_OnHitSetSpeed [I] sets its speed; branched to from Puppet_OnHit (code read 2026-12-22)
+| Puppet_OnHitSetSpeed [C] sets its speed; branched to from Puppet_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_OnHitSetSpeed:
 	move.l	#Puppet_OnHitHitHold2,(a6)	| 02F392
 	clr.l	0x5C(a6)	| 02F398
 	clr.b	0x71(a6)	| 02F39C
 	jsr	(Anim_SetAction).w	| 02F3A0
 	clr.b	0x7A(a6)	| 02F3A4
-| Puppet_OnHitHitHold2 [I] waits until its own hit pause is over; goes on with the saved routine; sets its speed; sets or uses its hit routine; after Puppet_OnHitSetSpeed (code read 2026-12-22)
+| Puppet_OnHitHitHold2 [C] waits until its own hit pause is over; goes on with the saved routine; sets its speed; sets or uses its hit routine; after Puppet_OnHitSetSpeed (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_OnHitHitHold2:
 	tst.b	0x7A(a6)	| 02F3A8
 	bne.w	Puppet_Draw	| 02F3AC
@@ -33841,7 +33841,7 @@ Puppet_PushedHitHold:
 	move.l	#Puppet_OnHit,0xEA(a6)	| 02F3EC
 	clr.b	0xE8(a6)	| 02F3F4
 	bra.w	Puppet_OnHitAct0	| 02F3F8
-| Puppet_OnHitSetFA [I] sets +$FA to $18 (code read 2026-12-22)
+| Puppet_OnHitSetFA [C] sets +$FA to $18 (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_OnHitSetFA:
 	move.b	#0x18,0xFA(a6)	| 02F3FC
 | Puppet_Die [C] Puppet: sub-action 4, falls, turns into green smoke (code $06 sub-action $3F, sound $52), sets its byte of the head to $FF, releases the scroll lock, Task_Kill. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
@@ -33853,14 +33853,14 @@ Puppet_Die:
 	clr.l	0x60(a6)	| 02F414
 	clr.l	0x64(a6)	| 02F418
 	move.l	#Puppet_DieAnim,(a6)	| 02F41C
-| Puppet_DieAnim [I] sets its speed; until its animation ends; after Puppet_Die (code read 2026-12-22)
+| Puppet_DieAnim [C] sets its speed; until its animation ends; after Puppet_Die (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_DieAnim:
 	tst.b	0x79(a6)	| 02F422
 	bpl.w	Puppet_Draw	| 02F426
 	move.w	#0x1,0x64(a6)	| 02F42A
 	move.l	#0x2000,0x6A(a6)	| 02F430
 	move.l	#Puppet_DieFall,(a6)	| 02F438
-| Puppet_DieFall [I] moves up and down with gravity; sound $52; reads or changes the hits left (+$86); sub-action $3F; after Puppet_DieAnim (code read 2026-12-22)
+| Puppet_DieFall [C] moves up and down with gravity; sound $52; reads or changes the hits left (+$86); sub-action $3F; after Puppet_DieAnim (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_DieFall:
 	jsr	(Obj_ApplyGravity).w	| 02F43E
 	bne.w	Puppet_Draw	| 02F442
@@ -33873,7 +33873,7 @@ Puppet_DieFall:
 	move.w	#0x2626,0x20(a6)	| 02F466
 	move.w	#0x52,d0	| 02F46C
 	jsr	(Sound_PlayPanned).w	| 02F470
-| Puppet_DieAnim2 [I] ends the object; until its animation ends; after Puppet_DieFall (code read 2026-12-22)
+| Puppet_DieAnim2 [C] ends the object; until its animation ends; after Puppet_DieFall (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_DieAnim2:
 	tst.b	0x79(a6)	| 02F474
 	bpl.w	Puppet_Draw	| 02F478
@@ -33897,7 +33897,7 @@ Puppet_Think:
 	move.l	a4,0x90(a6)	| 02F4BA
 	move.l	#Puppet_ThinkSetup,(a6)	| 02F4BE
 	bra.w	Puppet_DrawHit	| 02F4C4
-| Puppet_ThinkSetup [I] prepares the next state; after Puppet_Think (code read 2026-12-22)
+| Puppet_ThinkSetup [C] prepares the next state; after Puppet_Think (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_ThinkSetup:
 	move.w	#0x1E,0xB0(a6)	| 02F4C8
 	move.l	#Puppet_Chase,(a6)	| 02F4CE
@@ -33965,7 +33965,7 @@ loc_02F592:
 	move.w	d0,0x74(a6)	| 02F59C
 	clr.b	0x79(a6)	| 02F5A0
 	move.l	#Puppet_StrikeAnim,(a6)	| 02F5A4
-| Puppet_StrikeAnim [I] goes on with Puppet_Think; until its animation ends; after Puppet_Strike (code read 2026-12-22)
+| Puppet_StrikeAnim [C] goes on with Puppet_Think; until its animation ends; after Puppet_Strike (code read 2026-12-22) [ran in MAME, step 6]
 Puppet_StrikeAnim:
 	tst.b	0x79(a6)	| 02F5AA
 	bpl.w	Puppet_DrawHit	| 02F5AE
@@ -34131,7 +34131,7 @@ PuppetNeck_Start:
 	clr.l	0x44(a6)	| 02F794
 	clr.l	0x48(a6)	| 02F798
 	move.l	#PuppetNeck_StartMove,(a6)	| 02F79C
-| PuppetNeck_StartMove [I] sets its speed; slows down; moves; after PuppetNeck_Start (code read 2026-12-22)
+| PuppetNeck_StartMove [C] sets its speed; slows down; moves; after PuppetNeck_Start (code read 2026-12-22) [ran in MAME, step 6]
 PuppetNeck_StartMove:
 	move.l	0x40(a6),d0	| 02F7A2
 	move.w	#0xB800,d1	| 02F7A6
@@ -34175,7 +34175,7 @@ loc_02F80C:
 | PuppetNeck_Burst [C] Neck segment when its puppet dies: bursts (code $06 sub-action $1B, sound $38). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 PuppetNeck_Burst:
 	move.l	#PuppetNeck_BurstSound,(a6)	| 02F83C
-| PuppetNeck_BurstSound [I] sound $38; sub-action $1B; after PuppetNeck_Burst (code read 2026-12-22)
+| PuppetNeck_BurstSound [C] sound $38; sub-action $1B; after PuppetNeck_Burst (code read 2026-12-22) [ran in MAME, step 6]
 PuppetNeck_BurstSound:
 	move.w	#0x6,0x72(a6)	| 02F842
 	move.w	#0x1B,0x74(a6)	| 02F848
@@ -34184,13 +34184,13 @@ PuppetNeck_BurstSound:
 	move.w	#0x38,d0	| 02F858
 	jsr	(Sound_PlayPanned).w	| 02F85C
 	move.l	#PuppetNeck_BurstFrame,(a6)	| 02F860
-| PuppetNeck_BurstFrame [I] acts on a given animation frame; reads or changes the hits left (+$86); after PuppetNeck_BurstSound (code read 2026-12-22)
+| PuppetNeck_BurstFrame [C] acts on a given animation frame; reads or changes the hits left (+$86); after PuppetNeck_BurstSound (code read 2026-12-22) [ran in MAME, step 6]
 PuppetNeck_BurstFrame:
 	btst.b	#0x3,0x79(a6)	| 02F866
 	beq.w	Puppet_Draw	| 02F86C
 	move.w	#0xFFFF,0x86(a6)	| 02F870
 	move.l	#PuppetNeck_BurstAnim,(a6)	| 02F876
-| PuppetNeck_BurstAnim [I] ends the object; until its animation ends; after PuppetNeck_BurstFrame (code read 2026-12-22)
+| PuppetNeck_BurstAnim [C] ends the object; until its animation ends; after PuppetNeck_BurstFrame (code read 2026-12-22) [ran in MAME, step 6]
 PuppetNeck_BurstAnim:
 	tst.b	0x79(a6)	| 02F87C
 	bpl.w	Puppet_Draw	| 02F880
@@ -34288,7 +34288,7 @@ BlueDragon_MoveTable:
 BlueDragon_Breath:
 	move.w	#0x0,0x74(a6)	| 02F9CE
 	move.l	#BlueDragon_BreathMove,(a6)	| 02F9D4
-| BlueDragon_BreathMove [I] moves; sub-action $1; after BlueDragon_Breath (code read 2026-12-22)
+| BlueDragon_BreathMove [C] moves; sub-action $1; after BlueDragon_Breath (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_BreathMove:
 	moveq	#0x0,d0	| 02F9DA
 	subq.w	#0x4,0x50(a6)	| 02F9DC
@@ -34309,7 +34309,7 @@ loc_02FA04:
 	clr.b	0x79(a6)	| 02FA12
 	clr.b	0x70(a6)	| 02FA16
 	move.l	#BlueDragon_BreathSpawn,(a6)	| 02FA1A
-| BlueDragon_BreathSpawn [I] spawns BlueDragon_Wave; acts on a given animation frame; after BlueDragon_BreathMove (code read 2026-12-22)
+| BlueDragon_BreathSpawn [C] spawns BlueDragon_Wave; acts on a given animation frame; after BlueDragon_BreathMove (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_BreathSpawn:
 	btst.b	#0x3,0x79(a6)	| 02FA20
 	beq.w	BlueDragon_DrawHit	| 02FA26
@@ -34329,7 +34329,7 @@ BlueDragon_BreathRest:
 	move.w	d0,0xB0(a6)	| 02FA54
 	move.w	#0x0,0x74(a6)	| 02FA58
 	move.l	#BlueDragon_BreathRestWait,(a6)	| 02FA5E
-| BlueDragon_BreathRestWait [I] waits +$B0 frames; after BlueDragon_BreathRest (code read 2026-12-22)
+| BlueDragon_BreathRestWait [C] waits +$B0 frames; after BlueDragon_BreathRest (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_BreathRestWait:
 	subq.w	#0x1,0x24(a6)	| 02FA64
 	cmpi.w	#0x30,0x24(a6)	| 02FA68
@@ -34344,7 +34344,7 @@ loc_02FA76:
 BlueDragon_Rain:
 	move.w	#0x0,0x74(a6)	| 02FA88
 	move.l	#BlueDragon_RainRandom,(a6)	| 02FA8E
-| BlueDragon_RainRandom [I] random choice; spawns BlueDragon_Fish; moves; after BlueDragon_Rain (code read 2026-12-22)
+| BlueDragon_RainRandom [C] random choice; spawns BlueDragon_Fish; moves; after BlueDragon_Rain (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_RainRandom:
 	moveq	#0x0,d0	| 02FA94
 	addq.w	#0x4,0x50(a6)	| 02FA96
@@ -34369,7 +34369,7 @@ loc_02FABE:
 	addi.w	#0x32,d0	| 02FADA
 	move.w	d0,0xB0(a6)	| 02FADE
 	move.l	#BlueDragon_RainWait,(a6)	| 02FAE2
-| BlueDragon_RainWait [I] waits +$B0 frames; after BlueDragon_RainRandom (code read 2026-12-22)
+| BlueDragon_RainWait [C] waits +$B0 frames; after BlueDragon_RainRandom (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_RainWait:
 	addq.w	#0x1,0x24(a6)	| 02FAE8
 	cmpi.w	#0x30,0x24(a6)	| 02FAEC
@@ -34431,13 +34431,13 @@ BlueDragon_Hit:
 	subq.w	#0x1,0x86(a6)	| 02FBAC
 	beq.w	BlueDragon_Die	| 02FBB0
 	bmi.w	BlueDragon_Die	| 02FBB4
-| BlueDragon_HitHitHold [I] waits until the attacker is done with its hit; after BlueDragon_Hit (code read 2026-12-22)
+| BlueDragon_HitHitHold [C] waits until the attacker is done with its hit; after BlueDragon_Hit (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_HitHitHold:
 	movea.l	0xA8(a6),a0	| 02FBB8
 	tst.b	0x7B(a0)	| 02FBBC
 	bmi.w	BlueDragon_HitStop	| 02FBC0
 	move.l	#BlueDragon_HitWait,(a6)	| 02FBC4
-| BlueDragon_HitWait [I] waits +$B0 frames; reads or changes the hits left (+$86); after BlueDragon_HitHitHold (code read 2026-12-22)
+| BlueDragon_HitWait [C] waits +$B0 frames; reads or changes the hits left (+$86); after BlueDragon_HitHitHold (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_HitWait:
 	move.w	0xB0(a6),d0	| 02FBCA
 	andi.w	#0x1,d0	| 02FBCE
@@ -34488,7 +34488,7 @@ BlueDragon_Pushed:
 	movea.l	0xA8(a6),a0	| 02FC60
 	move.w	#0x2,0x74(a6)	| 02FC64
 	move.l	#BlueDragon_PushedHitHold,(a6)	| 02FC6A
-| BlueDragon_PushedHitHold [I] waits until the attacker is done with its hit; sets or uses its hit routine; after BlueDragon_Pushed (code read 2026-12-22)
+| BlueDragon_PushedHitHold [C] waits until the attacker is done with its hit; sets or uses its hit routine; after BlueDragon_Pushed (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_PushedHitHold:
 	movea.l	0xA8(a6),a0	| 02FC70
 	movea.l	0x94(a0),a0	| 02FC74
@@ -34509,7 +34509,7 @@ BlueDragon_Die:
 	jsr	(Sound_Queue).w	| 02FCB0
 	move.w	#0x1,0x74(a6)	| 02FCB4
 	move.l	#BlueDragon_DieMove,(a6)	| 02FCBA
-| BlueDragon_DieMove [I] moves; after BlueDragon_Die (code read 2026-12-22)
+| BlueDragon_DieMove [C] moves; after BlueDragon_Die (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_DieMove:
 	addq.w	#0x4,0x50(a6)	| 02FCC0
 	subq.w	#0x2,0x24(a6)	| 02FCC4
@@ -34551,7 +34551,7 @@ BlueDragon_Fish:
 	andi.w	#0x1F,d0	| 02FD66
 	addi.w	#0xA,d0	| 02FD6A
 	move.w	d0,0xB0(a6)	| 02FD6E
-| BlueDragon_FishWait [I] sets its speed; sound $1AC5; waits +$B0 frames; after BlueDragon_Fish (code read 2026-12-22)
+| BlueDragon_FishWait [C] sets its speed; sound $1AC5; waits +$B0 frames; after BlueDragon_Fish (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_FishWait:
 	subq.w	#0x1,0xB0(a6)	| 02FD72
 	bmi.b	loc_02FD7A	| 02FD76
@@ -34561,7 +34561,7 @@ loc_02FD7A:
 	jsr	(Sound_Queue).w	| 02FD7E
 	move.l	#0xFFFC8000,0x5C(a6)	| 02FD82
 	move.l	#BlueDragon_FishFall,(a6)	| 02FD8A
-| BlueDragon_FishFall [I] moves up and down with gravity; random choice; after BlueDragon_FishWait (code read 2026-12-22)
+| BlueDragon_FishFall [C] moves up and down with gravity; random choice; after BlueDragon_FishWait (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_FishFall:
 	move.l	0x6A(a6),d0	| 02FD90
 	sub.l	d0,0x64(a6)	| 02FD94
@@ -34576,7 +34576,7 @@ BlueDragon_FishFall:
 	addi.w	#0x1E,d0	| 02FDBA
 	move.w	d0,0xB0(a6)	| 02FDBE
 	move.l	#BlueDragon_FishWait2,(a6)	| 02FDC2
-| BlueDragon_FishWait2 [I] sets its speed; sound $1AC8; waits +$B0 frames; sub-action $7; after BlueDragon_FishFall (code read 2026-12-22)
+| BlueDragon_FishWait2 [C] sets its speed; sound $1AC8; waits +$B0 frames; sub-action $7; after BlueDragon_FishFall (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_FishWait2:
 	subq.w	#0x1,0xB0(a6)	| 02FDC8
 	bne.w	loc_02FEEE	| 02FDCC
@@ -34585,7 +34585,7 @@ BlueDragon_FishWait2:
 	jsr	(Sound_Queue).w	| 02FDDA
 	clr.l	0x64(a6)	| 02FDDE
 	move.l	#BlueDragon_FishMove,(a6)	| 02FDE2
-| BlueDragon_FishMove [I] sets its speed; moves with its speed; after BlueDragon_FishWait2 (code read 2026-12-22)
+| BlueDragon_FishMove [C] sets its speed; moves with its speed; after BlueDragon_FishWait2 (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_FishMove:
 	move.l	0x5C(a6),d0	| 02FDE8
 	add.l	d0,0x50(a6)	| 02FDEC
@@ -34628,7 +34628,7 @@ BlueDragon_Wave:
 	move.w	#0x90,0x24(a6)	| 02FE7E
 	move.b	#0x60,0xE4(a6)	| 02FE84
 	move.l	#BlueDragon_WaveMove,(a6)	| 02FE8A
-| BlueDragon_WaveMove [I] moves; sub-action $4; after BlueDragon_Wave (code read 2026-12-22)
+| BlueDragon_WaveMove [C] moves; sub-action $4; after BlueDragon_Wave (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_WaveMove:
 	subi.l	#0x10000,0x50(a6)	| 02FE90
 	subq.w	#0x4,0x24(a6)	| 02FE98
@@ -34641,7 +34641,7 @@ BlueDragon_WaveMove:
 	add.w	d0,d0	| 02FEB2
 	move.w	(a0,d0.w),0xB0(a6)	| 02FEB4
 	move.l	#BlueDragon_WaveWait,(a6)	| 02FEBA
-| BlueDragon_WaveWait [I] sets its speed; sound $1AC9; waits +$B0 frames; sub-action $5; after BlueDragon_WaveMove (code read 2026-12-22)
+| BlueDragon_WaveWait [C] sets its speed; sound $1AC9; waits +$B0 frames; sub-action $5; after BlueDragon_WaveMove (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_WaveWait:
 	subq.w	#0x1,0xB0(a6)	| 02FEC0
 	bpl.b	loc_02FEEE	| 02FEC4
@@ -34650,7 +34650,7 @@ BlueDragon_WaveWait:
 	move.l	#BlueDragon_FrameAndCollide,(a6)	| 02FED0
 	move.w	#0x1AC9,d0	| 02FED6
 	jsr	(Sound_Queue).w	| 02FEDA
-| BlueDragon_FrameAndCollide [I] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22)
+| BlueDragon_FrameAndCollide [C] frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_FrameAndCollide:
 	move.w	0x5C(a6),d0	| 02FEDE
 	add.w	d0,0x50(a6)	| 02FEE2
@@ -34663,7 +34663,7 @@ loc_02FEEE:
 	jsr	(Obj_KillIfOffscreen).l	| 02FEFE
 	jsr	(Collide_AddToListA).w	| 02FF04
 	jmp	(DrawList_Add).w	| 02FF08
-| BlueDragon_WaveResume [I] goes on with the saved routine; sets or uses its hit routine; after BlueDragon_Wave (code read 2026-12-22)
+| BlueDragon_WaveResume [C] goes on with the saved routine; sets or uses its hit routine; after BlueDragon_Wave (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_WaveResume:
 	move.l	0xEA(a6),(a6)	| 02FF0C
 	clr.b	0xE8(a6)	| 02FF10
@@ -34697,7 +34697,7 @@ Prop_Spawn101:
 Prop_GoldenStatueRock:
 	move.w	#0x35,0x74(a6)	| 02FF98
 	move.b	#0x4,0xE4(a6)	| 02FF9E
-| Prop_SetDefaults [I] shared setup of the code $00 props, entries 99-102 (code read)
+| Prop_SetDefaults [C] shared setup of the code $00 props, entries 99-102 (code read) [ran in MAME, step 6]
 Prop_SetDefaults:
 	move.w	#0x0,0x72(a6)	| 02FFA4
 	move.w	#0xFFFF,0x86(a6)	| 02FFAA
@@ -34706,7 +34706,7 @@ Prop_SetDefaults:
 	move.b	#0x2,0x7C(a6)	| 02FFC0
 	move.w	#0xFFFF,0xBC(a6)	| 02FFC6
 	move.l	#Prop_SetDefaultsWaitWave,(a6)	| 02FFCC
-| Prop_SetDefaultsWaitWave [I] tests where it is on the screen; waits for its wave; ends the object; after Prop_SetDefaults (code read 2026-12-22)
+| Prop_SetDefaultsWaitWave [C] tests where it is on the screen; waits for its wave; ends the object; after Prop_SetDefaults (code read 2026-12-22) [ran in MAME, step 6]
 Prop_SetDefaultsWaitWave:
 	move.w	(SCROLL_WAVE-A5_BASE,a5),d0	| 02FFD2
 	cmp.b	0xB8(a6),d0	| 02FFD6
@@ -34733,7 +34733,7 @@ loc_02FFF2:
 loc_03001C:
 	jsr	(Collide_AddToListB).w	| 03001C
 	jmp	(Collide_AddToListA).w	| 030020
-| Prop_FrameNoCollide [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| Prop_FrameNoCollide [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Prop_FrameNoCollide:
 	jsr	(Anim_SetAction).w	| 030024
 	jsr	(Obj_SetShrink).w	| 030028
@@ -34742,7 +34742,7 @@ Prop_FrameNoCollide:
 	jsr	(Obj_UpdateScreenPos).w	| 030034
 	move.w	0x54(a6),0xA(a6)	| 030038
 	jmp	(DrawList_Add).w	| 03003E
-| Prop_FrameNoCollide2 [I] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22)
+| Prop_FrameNoCollide2 [C] frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Prop_FrameNoCollide2:
 	jsr	(Anim_SetAction).w	| 030042
 	jsr	(Obj_SetShrink).w	| 030046
@@ -34770,19 +34770,19 @@ loc_03008C:
 	jsr	(Obj_ReleaseScrollLock).w	| 030090
 	clr.b	0x79(a6)	| 030094
 	move.l	#Prop_OnHitAnim,(a6)	| 030098
-| Prop_OnHitAnim [I] until its animation ends; after Prop_OnHit (code read 2026-12-22)
+| Prop_OnHitAnim [C] until its animation ends; after Prop_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Prop_OnHitAnim:
 	tst.b	0x79(a6)	| 03009E
 	bpl.w	Prop_FrameNoCollide	| 0300A2
 	move.w	#0x1E,0xB0(a6)	| 0300A6
 	move.l	#Prop_OnHitWait,(a6)	| 0300AC
-| Prop_OnHitWait [I] waits +$B0 frames; after Prop_OnHitAnim (code read 2026-12-22)
+| Prop_OnHitWait [C] waits +$B0 frames; after Prop_OnHitAnim (code read 2026-12-22) [ran in MAME, step 6]
 Prop_OnHitWait:
 	subq.w	#0x1,0xB0(a6)	| 0300B2
 	bne.w	Prop_FrameNoCollide	| 0300B6
 	move.w	#0xA,0xB0(a6)	| 0300BA
 	move.l	#Prop_OnHitWait2,(a6)	| 0300C0
-| Prop_OnHitWait2 [I] ends the object; waits +$B0 frames; after Prop_OnHitWait (code read 2026-12-22)
+| Prop_OnHitWait2 [C] ends the object; waits +$B0 frames; after Prop_OnHitWait (code read 2026-12-22) [ran in MAME, step 6]
 Prop_OnHitWait2:
 	move.w	0xB0(a6),d0	| 0300C6
 	andi.w	#0x1,d0	| 0300CA
@@ -34790,14 +34790,14 @@ Prop_OnHitWait2:
 	subq.w	#0x1,0xB0(a6)	| 0300D2
 	bne.w	Prop_FrameNoCollide	| 0300D6
 	jmp	(Task_Kill).w	| 0300DA
-| Prop_OnHitResume [I] goes on with the saved routine; sets or uses its hit routine; branched to from Prop_OnHit (code read 2026-12-22)
+| Prop_OnHitResume [C] goes on with the saved routine; sets or uses its hit routine; branched to from Prop_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Prop_OnHitResume:
 	move.l	0xEA(a6),(a6)	| 0300DE
 	clr.b	0xE8(a6)	| 0300E2
 	move.l	#Prop_OnHit,0xEA(a6)	| 0300E6
 	movea.l	(a6),a0	| 0300EE
 	jmp	(a0)	| 0300F0
-| Prop_OnHitSpawn [I] spawns an object; ends the object; after Prop_OnHit (code read 2026-12-22)
+| Prop_OnHitSpawn [C] spawns an object; ends the object; after Prop_OnHit (code read 2026-12-22) [ran in MAME, step 6]
 Prop_OnHitSpawn:
 	moveq	#0x7,d3	| 0300F2
 loc_0300F4:
@@ -34814,7 +34814,7 @@ loc_03010C:
 	move.l	0x94(a6),0x94(a1)	| 030118
 	dbra	d3,loc_03010C	| 03011E
 	jmp	(Task_Kill).w	| 030122
-| Prop_OnHitRandom [I] random choice; moves; sub-action $1B; after Prop_OnHitSpawn (code read 2026-12-22)
+| Prop_OnHitRandom [C] random choice; moves; sub-action $1B; after Prop_OnHitSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Prop_OnHitRandom:
 	move.w	#0x6,0x72(a6)	| 030126
 	move.w	#0x1B,0x74(a6)	| 03012C
@@ -34838,7 +34838,7 @@ Prop_OnHitRandom:
 	andi.w	#0x3F,d0	| 030180
 	move.w	d0,0xB0(a6)	| 030184
 	move.l	#Prop_OnHitWait3,(a6)	| 030188
-| Prop_OnHitWait3 [I] sound $52; waits +$B0 frames; after Prop_OnHitRandom (code read 2026-12-22)
+| Prop_OnHitWait3 [C] sound $52; waits +$B0 frames; after Prop_OnHitRandom (code read 2026-12-22) [ran in MAME, step 6]
 Prop_OnHitWait3:
 	subq.w	#0x1,0xB0(a6)	| 03018E
 	bmi.b	loc_030196	| 030192
@@ -34847,12 +34847,12 @@ loc_030196:
 	move.w	#0x52,d0	| 030196
 	jsr	(Sound_PlayPanned).w	| 03019A
 	move.l	#Prop_OnHitAnim2,(a6)	| 03019E
-| Prop_OnHitAnim2 [I] ends the object; until its animation ends; after Prop_OnHitWait3 (code read 2026-12-22)
+| Prop_OnHitAnim2 [C] ends the object; until its animation ends; after Prop_OnHitWait3 (code read 2026-12-22) [ran in MAME, step 6]
 Prop_OnHitAnim2:
 	tst.b	0x79(a6)	| 0301A4
 	bpl.w	Prop_FrameNoCollide2	| 0301A8
 	jmp	(Task_Kill).w	| 0301AC
-| Prop_OnHitRandom2 [I] random choice; sub-action $1A; after Prop_OnHitSpawn (code read 2026-12-22)
+| Prop_OnHitRandom2 [C] random choice; sub-action $1A; after Prop_OnHitSpawn (code read 2026-12-22) [ran in MAME, step 6]
 Prop_OnHitRandom2:
 	move.w	#0x0,0x72(a6)	| 0301B0
 	move.w	#0x1A,0x74(a6)	| 0301B6
@@ -34865,7 +34865,7 @@ Prop_OnHitRandom2:
 	andi.w	#0x3F,d0	| 0301DA
 	move.w	d0,0xB0(a6)	| 0301DE
 	move.l	#Prop_OnHitWait4,(a6)	| 0301E2
-| Prop_OnHitWait4 [I] waits +$B0 frames; after Prop_OnHitRandom2 (code read 2026-12-22)
+| Prop_OnHitWait4 [C] waits +$B0 frames; after Prop_OnHitRandom2 (code read 2026-12-22) [ran in MAME, step 6]
 Prop_OnHitWait4:
 	subq.w	#0x1,0xB0(a6)	| 0301E8
 	bmi.b	loc_0301F0	| 0301EC
@@ -34874,7 +34874,7 @@ loc_0301F0:
 	movea.l	0x94(a6),a0	| 0301F0
 	move.l	0x50(a0),0x50(a6)	| 0301F4
 	move.l	0x54(a0),0x54(a6)	| 0301FA
-| Debris_BounceInit [I] a piece of debris with random place and speed (table dat_01DF10) (code read 2026-12-22)
+| Debris_BounceInit [C] a piece of debris with random place and speed (table dat_01DF10) (code read 2026-12-22) [ran in MAME, step 6]
 Debris_BounceInit:
 	move.w	0xA(a0),0xA(a6)	| 030200
 	addq.w	#0x1,0xA(a6)	| 030206
@@ -34898,7 +34898,7 @@ Debris_BounceInit:
 	addq.w	#0x1,d0	| 030252
 	move.w	d0,0xB0(a6)	| 030254
 	move.l	#Debris_BounceRun,(a6)	| 030258
-| Debris_BounceRun [I] falls, bounces with sound $70, then ends (code read 2026-12-22)
+| Debris_BounceRun [C] falls, bounces with sound $70, then ends (code read 2026-12-22) [ran in MAME, step 6]
 Debris_BounceRun:
 	move.w	0x5C(a6),d0	| 03025E
 	add.w	d0,0x50(a6)	| 030262
@@ -34978,7 +34978,7 @@ loc_030372:
 	jsr	(Sound_Queue).w	| 03037C
 	move.w	#0x1450,d0	| 030380
 	jsr	(Sound_Queue).w	| 030384
-| SpikedWall_MoveEnd [I] ends the object; changes its size; after SpikedWall_Move (code read 2026-12-22)
+| SpikedWall_MoveEnd [C] ends the object; changes its size; after SpikedWall_Move (code read 2026-12-22) [ran in MAME, step 6]
 SpikedWall_MoveEnd:
 	subq.b	#0x8,0x68(a6)	| 030388
 	bcc.w	Prop_FrameNoCollide	| 03038C
@@ -34990,7 +34990,7 @@ SpikedWall_OnHit:
 	move.l	#SpikedWall_OnHit,0xEA(a6)	| 03039C
 	movea.l	(a6),a0	| 0303A4
 	jmp	(a0)	| 0303A6
-| SpikedWall_MoveWait [I] sound $1842, $1850; waits +$B0 frames; called by SpikedWall_Move (code read 2026-12-22)
+| SpikedWall_MoveWait [C] sound $1842, $1850; waits +$B0 frames; called by SpikedWall_Move (code read 2026-12-22) [ran in MAME, step 6]
 SpikedWall_MoveWait:
 	subq.w	#0x1,0xB0(a6)	| 0303A8
 	bmi.b	loc_0303B0	| 0303AC
@@ -35007,7 +35007,7 @@ loc_0303B0:
 loc_0303CE:
 	move.w	#0x32,0xB0(a6)	| 0303CE
 	rts	| 0303D4
-| PaletteCycle_Init [I] colour cycling of a palette list: used by events 25 and 26, the golden demon and Yoshitsune (code read 2026-12-22)
+| PaletteCycle_Init [C] colour cycling of a palette list: used by events 25 and 26, the golden demon and Yoshitsune (code read 2026-12-22) [ran in MAME, step 6]
 PaletteCycle_Init:
 	move.w	0xB8(a6),d0	| 0303D6
 	lea.l	(dat_0497FC).l,a0	| 0303DA
@@ -35018,7 +35018,7 @@ PaletteCycle_Init:
 	clr.b	0xB0(a6)	| 0303EC
 	clr.b	0xBD(a6)	| 0303F0
 	move.l	#PaletteCycle_Run,(a6)	| 0303F4
-| PaletteCycle_Run [I] next palette of the list every +$BC frames (code read 2026-12-22)
+| PaletteCycle_Run [C] next palette of the list every +$BC frames (code read 2026-12-22) [ran in MAME, step 6]
 PaletteCycle_Run:
 	btst.b	#0x6,(DISPLAY_FLAGS-A5_BASE,a5)	| 0303FA
 	bne.b	loc_030424	| 030400
@@ -35058,7 +35058,7 @@ loc_03042E:
 	andi.b	#0xFE,(DISPLAY_FLAGS-A5_BASE,a5)	| 03045E
 loc_030464:
 	rts	| 030464
-| GameStart_ClearLayers [I] switches all the background layers off when a game starts (set by Game_Start) (code read 2026-12-22)
+| GameStart_ClearLayers [C] switches all the background layers off when a game starts (set by Game_Start) (code read 2026-12-22) [ran in MAME, step 6]
 GameStart_ClearLayers:
 	andi.b	#0xFB,(DISPLAY_FLAGS-A5_BASE,a5)	| 030466
 	ori.b	#0x2,(DISPLAY_FLAGS-A5_BASE,a5)	| 03046C

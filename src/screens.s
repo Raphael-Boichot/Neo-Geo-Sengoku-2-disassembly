@@ -7,7 +7,7 @@
 	move.l	#DifficultyMenu_Show,0xC(a6)	| 0304AE
 	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 0304B6
 	rts	| 0304BE
-| DifficultyMenu_Show [I] AES: the difficulty select screen, first frame (code read 2026-12-22)
+| DifficultyMenu_Show [C] AES: the difficulty select screen, first frame (code read 2026-12-22) [ran in MAME, step 6]
 DifficultyMenu_Show:
 	ori.b	#0x82,(DISPLAY_FLAGS-A5_BASE,a5)	| 0304C0
 	jsr	(Task_ListInit).w	| 0304C6
@@ -63,7 +63,7 @@ DifficultyMenu_Show:
 	lea.l	(VsCommand_Start,pc),a0	| 0305C4
 	jsr	(Task_Spawn).w	| 0305C8
 	rts	| 0305CC
-| DifficultyMenu_Start [I] waits one frame, starts the raster effect (code read 2026-12-22)
+| DifficultyMenu_Start [C] waits one frame, starts the raster effect (code read 2026-12-22) [ran in MAME, step 6]
 DifficultyMenu_Start:
 	move.w	#0x4,(RASTER_KIND-A5_BASE,a5)	| 0305CE
 	move.w	#0x1,(SCENE_PHASE-A5_BASE,a5)	| 0305D4
@@ -74,7 +74,7 @@ DifficultyMenu_Start:
 	move.b	#0x1,(RASTER_ON-A5_BASE,a5)	| 0305F4
 	clr.w	(AES_MENU_LINE-A5_BASE,a5)	| 0305FA
 	move.l	#DifficultyMenu_Run,(a6)	| 0305FE
-| DifficultyMenu_Run [I] left / right choose a difficulty (or the VS mode line once unlocked), a button starts (code read 2026-12-22)
+| DifficultyMenu_Run [C] left / right choose a difficulty (or the VS mode line once unlocked), a button starts (code read 2026-12-22) [ran in MAME, step 6]
 DifficultyMenu_Run:
 	jsr	(Raster_BuildShear).l	| 030604
 	moveq	#0x0,d0	| 03060A
@@ -142,7 +142,7 @@ loc_0306DC:
 	move.w	(a7)+,d7	| 0306E6
 	dbra	d7,loc_0306DC	| 0306E8
 	rts	| 0306EC
-| VsCommand_Start [I] the secret command that unlocks the VS mode, first step: watches the pads of both players (code read 2026-12-22)
+| VsCommand_Start [C] the secret command that unlocks the VS mode, first step: watches the pads of both players (code read 2026-12-22) [ran in MAME, step 6]
 VsCommand_Start:
 	clr.w	(AES_MENU_LINE-A5_BASE,a5)	| 0306EE
 	move.b	(BIOS_PLAYER_MOD1-A5_BASE,a5),d0	| 0306F2
@@ -165,14 +165,14 @@ loc_030718:
 	rts	| 030720
 loc_030722:
 	move.l	#VsCommand_Step2,(a6)	| 030722
-| VsCommand_Step2 [I] second step of the command (code read 2026-12-22)
+| VsCommand_Step2 [C] second step of the command (code read 2026-12-22) [ran in MAME, step 6]
 VsCommand_Step2:
 	btst.b	#0x0,(P2_PRESSED-A5_BASE,a5)	| 030728
 	bne.b	loc_030732	| 03072E
 	rts	| 030730
 loc_030732:
 	move.l	#VsCommand_Step3,(a6)	| 030732
-| VsCommand_Step3 [I] third step: AES_MENU_LINE 1, the VS MODE line (code read 2026-12-22)
+| VsCommand_Step3 [C] third step: AES_MENU_LINE 1, the VS MODE line (code read 2026-12-22) [ran in MAME, step 6]
 VsCommand_Step3:
 	move.w	#0x1,(AES_MENU_LINE-A5_BASE,a5)	| 030738
 	move.b	(STATUS_HELD-A5_BASE,a5),d0	| 03073E
@@ -188,7 +188,7 @@ loc_03074E:
 	rts	| 03075C
 loc_03075E:
 	move.l	#VsCommand_Step4,(a6)	| 03075E
-| VsCommand_Step4 [I] fourth step (code read 2026-12-22)
+| VsCommand_Step4 [C] fourth step (code read 2026-12-22) [ran in MAME, step 6]
 VsCommand_Step4:
 	move.b	(STATUS_HELD-A5_BASE,a5),d0	| 030764
 	andi.w	#0xF,d0	| 030768
@@ -203,7 +203,7 @@ loc_030774:
 	rts	| 030782
 loc_030784:
 	move.l	#VsCommand_Done,(a6)	| 030784
-| VsCommand_Done [I] AES_MENU_LINE 2: VS difficulties (code read 2026-12-22)
+| VsCommand_Done [C] AES_MENU_LINE 2: VS difficulties (code read 2026-12-22) [ran in MAME, step 6]
 VsCommand_Done:
 	move.w	#0x2,(AES_MENU_LINE-A5_BASE,a5)	| 03078A
 	rts	| 030790
@@ -492,7 +492,7 @@ loc_030C64:
 	move.l	#Intro_Show,0xC(a6)	| 030CAE
 	move.l	#Fade_Slow,(FRAME_ROUTINE-A5_BASE,a5)	| 030CB6
 	rts	| 030CBE
-| Intro_Show [I] MVS and AES attract: the animated intro before the title, first frame (code read 2026-12-22)
+| Intro_Show [C] MVS and AES attract: the animated intro before the title, first frame (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Show:
 	clr.w	(CAMERA_X-A5_BASE,a5)	| 030CC0
 	clr.w	(CAMERA_Y-A5_BASE,a5)	| 030CC4
@@ -521,7 +521,7 @@ Intro_Show:
 loc_030D34:
 	move.w	#0x32,d0	| 030D34
 	jsr	(Sound_Queue).w	| 030D38
-| Intro_Run [I] the tasks do the work (code read 2026-12-22)
+| Intro_Run [C] the tasks do the work (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Run:
 	rts	| 030D3C
 loc_030D3E:
@@ -529,7 +529,7 @@ loc_030D3E:
 	jsr	(Sound_Queue).w	| 030D42
 	move.l	#SnkLogo_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 030D46
 	rts	| 030D4E
-| Intro_Start [I] starts Intro_Scene1 (code read 2026-12-22)
+| Intro_Start [C] starts Intro_Scene1 (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Start:
 	clr.w	(0x401FFE).l	| 030D50
 	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 030D56
@@ -542,10 +542,10 @@ Intro_Start:
 	jsr	(Task_Spawn).l	| 030D78
 	jsr	(Obj_ResetFields).l	| 030D7E
 	rts	| 030D84
-| Intro_Idle [I] scene controller waiting for its objects (code read 2026-12-22)
+| Intro_Idle [C] scene controller waiting for its objects (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Idle:
 	rts	| 030D86
-| Intro_Scene1 [I] picture $0A, first figure and first text (code read 2026-12-22)
+| Intro_Scene1 [C] picture $0A, first figure and first text (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Scene1:
 	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 030D88
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 030D8C
@@ -584,7 +584,7 @@ Intro_Scene1:
 	move.l	#Intro_Scene1Figure2,0xC(a1)	| 030E08
 	move.l	#Intro_Idle,(a6)	| 030E10
 	rts	| 030E16
-| Intro_Scene1Figure2 [I] second figure slides in (code read 2026-12-22)
+| Intro_Scene1Figure2 [C] second figure slides in (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Scene1Figure2:
 	lea.l	(IntroFigure2_Init,pc),a0	| 030E18
 	nop	| 030E1C
@@ -598,17 +598,17 @@ Intro_Scene1Figure2:
 	move.l	a1,0x9C(a6)	| 030E42
 	move.l	#Intro_Idle,(a6)	| 030E46
 	rts	| 030E4C
-| Intro_Scene1End [I] prepares the fade (code read 2026-12-22)
+| Intro_Scene1End [C] prepares the fade (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Scene1End:
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 030E4E
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 030E52
 	move.l	#Intro_Scene1Kill,0xC(a6)	| 030E58
 	move.l	#Intro_Scene1Fade,(a6)	| 030E60
-| Intro_Scene1Fade [I] palette fade (code read 2026-12-22)
+| Intro_Scene1Fade [C] palette fade (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Scene1Fade:
 	lea.l	(dat_04A53E).l,a0	| 030E66
 	bra.w	loc_032960	| 030E6C
-| Intro_Scene1Kill [I] removes the two figures (code read 2026-12-22)
+| Intro_Scene1Kill [C] removes the two figures (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Scene1Kill:
 	move.l	a6,-(a7)	| 030E70
 	movea.l	0x98(a6),a6	| 030E72
@@ -618,7 +618,7 @@ Intro_Scene1Kill:
 	jsr	(Task_Kill).l	| 030E82
 	movea.l	(a7)+,a6	| 030E88
 	move.l	#Intro_Scene2,(a6)	| 030E8A
-| Intro_Scene2 [I] picture $4D, a figure that grows and the second text (code read 2026-12-22)
+| Intro_Scene2 [C] picture $4D, a figure that grows and the second text (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Scene2:
 	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 030E90
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 030E94
@@ -660,16 +660,16 @@ Intro_Scene2:
 	move.l	#Intro_Scene2End,0xC(a1)	| 030F24
 	move.l	#Intro_Idle,(a6)	| 030F2C
 	rts	| 030F32
-| Intro_Scene2End [I] prepares the fade (code read 2026-12-22)
+| Intro_Scene2End [C] prepares the fade (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Scene2End:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 030F34
 	move.l	#Intro_Scene3,0xC(a6)	| 030F3A
 	move.l	#Intro_Scene2Fade,(a6)	| 030F42
-| Intro_Scene2Fade [I] palette fade (code read 2026-12-22)
+| Intro_Scene2Fade [C] palette fade (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Scene2Fade:
 	lea.l	(dat_04A53E).l,a0	| 030F48
 	bra.w	loc_032960	| 030F4E
-| Intro_Scene3 [I] five falling objects and the third text (code read 2026-12-22)
+| Intro_Scene3 [C] five falling objects and the third text (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Scene3:
 	jsr	(Fix_Clear).l	| 030F52
 	clr.w	(FADE_LEVEL-A5_BASE,a5)	| 030F58
@@ -708,7 +708,7 @@ loc_030F76:
 	move.l	#Intro_Scene3Hold,0xC(a1)	| 030FD2
 	move.l	#Intro_Idle,(a6)	| 030FDA
 	rts	| 030FE0
-| Intro_Scene3Hold [I] $A5 frames in Japan, $78 elsewhere, $64 at 50 Hz (code read 2026-12-22)
+| Intro_Scene3Hold [C] $A5 frames in Japan, $78 elsewhere, $64 at 50 Hz (code read 2026-12-22) [ran in MAME, step 6]
 Intro_Scene3Hold:
 	move.w	#0xA5,0xB0(a6)	| 030FE2
 	tst.b	(REGION-A5_BASE,a5)	| 030FE8
@@ -721,22 +721,22 @@ loc_031004:
 	move.l	#Intro_End,0xC(a6)	| 031004
 	move.l	#Screen_WaitHidden,(a6)	| 03100C
 	bra.w	Screen_WaitHidden	| 031012
-| Intro_End [I] to the title sequence (code read 2026-12-22)
+| Intro_End [C] to the title sequence (code read 2026-12-22) [ran in MAME, step 6]
 Intro_End:
 	jsr	(Fix_Clear).l	| 031016
 	move.l	#TitleSequence_AfterIntro,(FRAME_ROUTINE-A5_BASE,a5)	| 03101C
 	rts	| 031024
-| Intro_Scene3Objects [I] entry, code and flags of the 5 objects (code read 2026-12-22)
+| Intro_Scene3Objects [C] entry, code and flags of the 5 objects (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $030F8C)
 Intro_Scene3Objects:
 	dc.w	0x0006,0x0005,0x0000,0x0007,0x0005,0x0000,0x0008,0x0005
 	dc.w	0x0000,0x0009,0x0005,0x0000,0x000A,0x001A,0x0100
-| IntroFigure1_Init [I] figure 1 (code read 2026-12-22)
+| IntroFigure1_Init [C] figure 1 (code read 2026-12-22) [ran in MAME, step 6]
 IntroFigure1_Init:
 	move.l	#0x10000,0x80(a6)	| 031044
 	move.w	#0x0,0x84(a6)	| 03104C
 	move.l	#IntroFigure1_Float,(a6)	| 031052
-| IntroFigure1_Float [I] moves on a circle while it rises slowly (code read 2026-12-22)
+| IntroFigure1_Float [C] moves on a circle while it rises slowly (code read 2026-12-22) [ran in MAME, step 6]
 IntroFigure1_Float:
 	move.l	0x80(a6),d0	| 031058
 	move.w	0x84(a6),d1	| 03105C
@@ -746,11 +746,11 @@ IntroFigure1_Float:
 	addq.w	#0x1,0x84(a6)	| 031072
 	andi.w	#0xFF,0x84(a6)	| 031076
 	bra.w	Screen_Draw	| 03107C
-| IntroFigure2_Init [I] figure 2 (code read 2026-12-22)
+| IntroFigure2_Init [C] figure 2 (code read 2026-12-22) [ran in MAME, step 6]
 IntroFigure2_Init:
 	move.l	#0x80000,0x5C(a6)	| 031080
 	move.l	#IntroFigure2_SlideIn,(a6)	| 031088
-| IntroFigure2_SlideIn [I] to the left, slowing down; at rest it ends scene 1 (code read 2026-12-22)
+| IntroFigure2_SlideIn [C] to the left, slowing down; at rest it ends scene 1 (code read 2026-12-22) [ran in MAME, step 6]
 IntroFigure2_SlideIn:
 	move.l	0x5C(a6),d0	| 03108E
 	sub.l	d0,0x50(a6)	| 031092
@@ -760,7 +760,7 @@ IntroFigure2_SlideIn:
 	move.l	#Intro_Scene1End,(a0)	| 0310A6
 	move.l	#Screen_Draw,(a6)	| 0310AC
 	bra.w	Screen_Draw	| 0310B2
-| IntroFigure3_Grow [I] sprite shrink up to $E4 (code read 2026-12-22)
+| IntroFigure3_Grow [C] sprite shrink up to $E4 (code read 2026-12-22) [ran in MAME, step 6]
 IntroFigure3_Grow:
 	addq.b	#0x2,0x68(a6)	| 0310B6
 	addq.b	#0x2,0x69(a6)	| 0310BA
@@ -770,7 +770,7 @@ IntroFigure3_Grow:
 	move.b	#0xE4,0x69(a6)	| 0310CE
 	move.l	#Screen_Draw,(a6)	| 0310D4
 	bra.w	Screen_Draw	| 0310DA
-| IntroPiece_Stretch [I] height grows to the width, then it falls (code read 2026-12-22)
+| IntroPiece_Stretch [C] height grows to the width, then it falls (code read 2026-12-22) [ran in MAME, step 6]
 IntroPiece_Stretch:
 	addq.b	#0x4,0x69(a6)	| 0310DE
 	moveq	#0x0,d0	| 0310E2
@@ -781,13 +781,13 @@ IntroPiece_Stretch:
 	move.l	#0x20000,0x64(a6)	| 0310F6
 	move.l	#0x1000,0x6A(a6)	| 0310FE
 	move.l	#IntroPiece_Fall,(a6)	| 031106
-| IntroPiece_Fall [I] gravity until the ground (code read 2026-12-22)
+| IntroPiece_Fall [C] gravity until the ground (code read 2026-12-22) [ran in MAME, step 6]
 IntroPiece_Fall:
 	jsr	(Obj_ApplyGravity).w	| 03110C
 	bne.w	Screen_Draw	| 031110
 	move.w	#0x3C,0xB0(a6)	| 031114
 	move.l	#IntroPiece_Wait,(a6)	| 03111A
-| IntroPiece_Wait [I] 60 frames (code read 2026-12-22)
+| IntroPiece_Wait [C] 60 frames (code read 2026-12-22) [ran in MAME, step 6]
 IntroPiece_Wait:
 	subq.w	#0x1,0xB0(a6)	| 031120
 	bpl.w	Screen_Draw	| 031124
@@ -800,7 +800,7 @@ IntroPiece_Wait:
 	move.l	d0,0x5C(a6)	| 031146
 	move.l	d1,0x60(a6)	| 03114A
 	move.l	#IntroPiece_FlyOff,(a6)	| 03114E
-| IntroPiece_FlyOff [I] flies to one point of the screen while it shrinks, then ends (code read 2026-12-22)
+| IntroPiece_FlyOff [C] flies to one point of the screen while it shrinks, then ends (code read 2026-12-22) [ran in MAME, step 6]
 IntroPiece_FlyOff:
 	move.l	0x5C(a6),d0	| 031154
 	move.l	0x60(a6),d1	| 031158
@@ -858,7 +858,7 @@ HowToPlay_Show:
 | HowToPlay_Run [C] the how-to-play animation (889 frames in the logged run), then GameStart_Init; MAME frame log
 HowToPlay_Run:
 	rts	| 03124E
-| HowToPlay_Start [I] starts HowToPlay_CardMenu (code read 2026-12-22)
+| HowToPlay_Start [C] starts HowToPlay_CardMenu (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlay_Start:
 	clr.w	(0x401FFE).l	| 031250
 	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 031256
@@ -871,7 +871,7 @@ HowToPlay_Start:
 	jsr	(Task_Spawn).l	| 031278
 	jsr	(Obj_ResetFields).l	| 03127E
 	rts	| 031284
-| HowToPlay_SkipTask [I] any button: skips to the game (code read 2026-12-22)
+| HowToPlay_SkipTask [C] any button: skips to the game (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlay_SkipTask:
 	move.b	(ANY_PRESSED-A5_BASE,a5),d0	| 031286
 	andi.b	#0xF0,d0	| 03128A
@@ -879,10 +879,10 @@ HowToPlay_SkipTask:
 	move.l	#GameStart_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 031292
 loc_03129A:
 	rts	| 03129A
-| HowToPlay_Idle [I] nothing to do (code read 2026-12-22)
+| HowToPlay_Idle [C] nothing to do (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlay_Idle:
 	rts	| 03129C
-| HowToPlay_CardMenu [I] with a save on the memory card: offers to load it (countdown), else the animation (code read 2026-12-22)
+| HowToPlay_CardMenu [C] with a save on the memory card: offers to load it (countdown), else the animation (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlay_CardMenu:
 	movem.l	d0-d7/a0-a6,-(a7)	| 03129E
 	jsr	(Card_FindSave).w	| 0312A2
@@ -894,7 +894,7 @@ HowToPlay_CardMenu:
 	jsr	(CardLoad_DrawMenu,pc)	| 0312BC
 	nop	| 0312C0
 	move.l	#CardLoad_WaitInput,(a6)	| 0312C2
-| CardLoad_WaitInput [I] 60 frames without the A button (code read 2026-12-22)
+| CardLoad_WaitInput [C] 60 frames without the A button (code read 2026-12-22) [ran in MAME, step 6]
 CardLoad_WaitInput:
 	jsr	(CardMenu_MoveCursor,pc)	| 0312C8
 	nop	| 0312CC
@@ -902,7 +902,7 @@ CardLoad_WaitInput:
 	bne.w	loc_031310	| 0312D2
 	move.l	#CardLoad_Choose,(a6)	| 0312D6
 	rts	| 0312DC
-| CardLoad_Choose [I] up / down, A confirms, 10 seconds (code read 2026-12-22)
+| CardLoad_Choose [C] up / down, A confirms, 10 seconds (code read 2026-12-22) [ran in MAME, step 6]
 CardLoad_Choose:
 	jsr	(CardMenu_MoveCursor,pc)	| 0312DE
 	nop	| 0312E2
@@ -946,7 +946,7 @@ CardLoad_Actions:
 | CardLoad_No [I] goes on without loading (code read 2026-12-22)
 CardLoad_No:
 	rts	| 031354
-| CardLoad_Yes [I] Card_Load, then the game (code read 2026-12-22)
+| CardLoad_Yes [C] Card_Load, then the game (code read 2026-12-22) [ran in MAME, step 6]
 CardLoad_Yes:
 	movem.l	d0-d7/a0-a6,-(a7)	| 031356
 	jsr	(Card_Load).w	| 03135A
@@ -956,7 +956,7 @@ CardLoad_Yes:
 	beq.w	HowToPlay_Animation	| 03136A
 	move.l	#GameStart_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 03136E
 	rts	| 031376
-| CardLoad_DrawMenu [I] menu of the load question, YES selected (code read 2026-12-22)
+| CardLoad_DrawMenu [C] menu of the load question, YES selected (code read 2026-12-22) [ran in MAME, step 6]
 CardLoad_DrawMenu:
 	lea.l	(dat_046E14).l,a0	| 031378
 	tst.b	(REGION-A5_BASE,a5)	| 03137E
@@ -976,7 +976,7 @@ loc_03138C:
 	move.w	#0x9,0xB4(a6)	| 0313BE
 	move.w	#0x3C,0xB6(a6)	| 0313C4
 	rts	| 0313CA
-| CardSave_DrawMenu [I] menu of the save question, NO selected (code read 2026-12-22)
+| CardSave_DrawMenu [C] menu of the save question, NO selected (code read 2026-12-22) [ran in MAME, step 6]
 CardSave_DrawMenu:
 	lea.l	(dat_046E14).l,a0	| 0313CC
 	tst.b	(REGION-A5_BASE,a5)	| 0313D2
@@ -996,7 +996,7 @@ loc_0313E0:
 	move.w	#0x9,0xB4(a6)	| 031412
 	move.w	#0x3C,0xB6(a6)	| 031418
 	rts	| 03141E
-| CardMenu_MoveCursor [I] up / down move the cursor, sound $62 (code read 2026-12-22)
+| CardMenu_MoveCursor [C] up / down move the cursor, sound $62 (code read 2026-12-22) [ran in MAME, step 6]
 CardMenu_MoveCursor:
 	btst.b	#0x2,(ANY_PRESSED-A5_BASE,a5)	| 031420
 	beq.w	loc_031460	| 031426
@@ -1029,7 +1029,7 @@ loc_031460:
 	jsr	(Sound_Queue).w	| 031498
 loc_03149C:
 	rts	| 03149C
-| CardMenu_DrawTimer [I] digit of the seconds left (code read 2026-12-22)
+| CardMenu_DrawTimer [C] digit of the seconds left (code read 2026-12-22) [ran in MAME, step 6]
 CardMenu_DrawTimer:
 	lea.l	(dat_048F92).l,a0	| 03149E
 	move.w	0xB4(a6),d0	| 0314A4
@@ -1039,20 +1039,20 @@ CardMenu_DrawTimer:
 	move.w	#0x7237,d2	| 0314B0
 	jsr	(Fix_DrawBlockAt).w	| 0314B4
 	rts	| 0314B8
-| CardSave_Ask [I] save question: draws it (code read 2026-12-22)
+| CardSave_Ask [C] save question: draws it (code read 2026-12-22) [ran in MAME, step 6]
 CardSave_Ask:
 	lea.l	(dat_04C772).l,a0	| 0314BA
 	jsr	(Fix_DrawBlock).w	| 0314C0
 	jsr	(CardSave_DrawMenu,pc)	| 0314C4
 	move.l	#CardSave_WaitInput,(a6)	| 0314C8
-| CardSave_WaitInput [I] 60 frames without the A button (code read 2026-12-22)
+| CardSave_WaitInput [C] 60 frames without the A button (code read 2026-12-22) [ran in MAME, step 6]
 CardSave_WaitInput:
 	jsr	(CardMenu_MoveCursor,pc)	| 0314CE
 	subq.w	#0x1,0xB6(a6)	| 0314D2
 	bne.w	loc_0314FE	| 0314D6
 	move.l	#CardSave_Choose,(a6)	| 0314DA
 	rts	| 0314E0
-| CardSave_Choose [I] up / down, A confirms, 10 seconds; the caller reads the answer in +$B0 (code read 2026-12-22)
+| CardSave_Choose [C] up / down, A confirms, 10 seconds; the caller reads the answer in +$B0 (code read 2026-12-22) [ran in MAME, step 6]
 CardSave_Choose:
 	jsr	(CardMenu_MoveCursor,pc)	| 0314E2
 	btst.b	#0x4,(ANY_PRESSED-A5_BASE,a5)	| 0314E6
@@ -1074,7 +1074,7 @@ loc_03150C:
 loc_03151C:
 	move.l	0xC(a6),(a6)	| 03151C
 	rts	| 031520
-| HowToPlay_Animation [I] skipped when the soft DIP says so: picture $2F and HowToPlay_Pad (code read 2026-12-22)
+| HowToPlay_Animation [C] skipped when the soft DIP says so: picture $2F and HowToPlay_Pad (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlay_Animation:
 	jsr	(Fix_Clear).l	| 031522
 	tst.b	(SOFTDIP_HOW_TO_PLAY-A5_BASE,a5)	| 031528
@@ -1102,7 +1102,7 @@ HowToPlay_Animation:
 	move.l	a6,0x94(a1)	| 031580
 	move.l	#HowToPlay_Idle,(a6)	| 031584
 	rts	| 03158A
-| Story_Start [I] the scenes between the credit and the game: sound, palette (code read 2026-12-22)
+| Story_Start [C] the scenes between the credit and the game: sound, palette (code read 2026-12-22) [ran in MAME, step 6]
 Story_Start:
 	move.w	#0x3E,d0	| 03158C
 	jsr	(Sound_Queue).w	| 031590
@@ -1113,7 +1113,7 @@ Story_Start:
 	jsr	(Palette_LoadArea).w	| 0315AA
 	move.l	#Story_Scene1,(a6)	| 0315AE
 	rts	| 0315B4
-| Story_Scene1 [I] two pictures and the two heroes, or one (code read 2026-12-22)
+| Story_Scene1 [C] two pictures and the two heroes, or one (code read 2026-12-22) [ran in MAME, step 6]
 Story_Scene1:
 	clr.b	(BG1_FLAGS-A5_BASE,a5)	| 0315B6
 	lea.l	(BG_LAYER_1-A5_BASE,a5),a1	| 0315BA
@@ -1155,11 +1155,11 @@ Story_Scene1:
 	move.l	a6,0x94(a1)	| 03164E
 	move.l	#Story_Scene1Hold,0xC(a6)	| 031652
 	move.l	#Story_Scene1FadeIn,(a6)	| 03165A
-| Story_Scene1FadeIn [I] palette fade (code read 2026-12-22)
+| Story_Scene1FadeIn [C] palette fade (code read 2026-12-22) [ran in MAME, step 6]
 Story_Scene1FadeIn:
 	lea.l	(dat_04B066).l,a0	| 031660
 	bra.w	loc_032984	| 031666
-| Story_Scene1Hold [I] 30 frames (code read 2026-12-22)
+| Story_Scene1Hold [C] 30 frames (code read 2026-12-22) [ran in MAME, step 6]
 Story_Scene1Hold:
 	move.w	#0x1E,0xB0(a6)	| 03166A
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 031670
@@ -1169,7 +1169,7 @@ loc_03167E:
 	move.l	#Story_Scene1Ripple,0xC(a6)	| 03167E
 	move.l	#Screen_WaitHidden,(a6)	| 031686
 	bra.w	Screen_WaitHidden	| 03168C
-| Story_Scene1Ripple [I] starts the raster effect (code read 2026-12-22)
+| Story_Scene1Ripple [C] starts the raster effect (code read 2026-12-22) [ran in MAME, step 6]
 Story_Scene1Ripple:
 	move.w	#0x0,(RASTER_KIND-A5_BASE,a5)	| 031690
 	move.b	#0x0,(RASTER_LAYER-A5_BASE,a5)	| 031696
@@ -1182,7 +1182,7 @@ Story_Scene1Ripple:
 	move.w	#0xC8,0xB0(a6)	| 0316BC
 loc_0316C2:
 	move.l	#Story_Scene1RippleUp,(a6)	| 0316C2
-| Story_Scene1RippleUp [I] the effect gets stronger for 240 frames (code read 2026-12-22)
+| Story_Scene1RippleUp [C] the effect gets stronger for 240 frames (code read 2026-12-22) [ran in MAME, step 6]
 Story_Scene1RippleUp:
 	addi.w	#0x4,(RASTER_STRENGTH-A5_BASE,a5)	| 0316C8
 	subq.w	#0x1,0xB0(a6)	| 0316CE
@@ -1190,7 +1190,7 @@ Story_Scene1RippleUp:
 	move.l	#Story_Scene1Object,(a6)	| 0316D6
 loc_0316DC:
 	rts	| 0316DC
-| Story_Scene1Object [I] third object over the figures (code read 2026-12-22)
+| Story_Scene1Object [C] third object over the figures (code read 2026-12-22) [ran in MAME, step 6]
 Story_Scene1Object:
 	lea.l	(StoryObject_Run,pc),a0	| 0316DE
 	nop	| 0316E2
@@ -1208,7 +1208,7 @@ Story_Scene1Object:
 	move.w	#0x19,0xB0(a6)	| 03171C
 loc_031722:
 	move.l	#Story_Scene1RippleEnd,(a6)	| 031722
-| Story_Scene1RippleEnd [I] 30 more frames, then the figures go (code read 2026-12-22)
+| Story_Scene1RippleEnd [C] 30 more frames, then the figures go (code read 2026-12-22) [ran in MAME, step 6]
 Story_Scene1RippleEnd:
 	addi.w	#0x4,(RASTER_STRENGTH-A5_BASE,a5)	| 031728
 	subq.w	#0x1,0xB0(a6)	| 03172E
@@ -1219,7 +1219,7 @@ Story_Scene1RippleEnd:
 	move.l	#Story_BlankText,(a6)	| 031748
 loc_03174E:
 	rts	| 03174E
-| Story_BlankText [I] white or empty fix block over the screen, 120 frames (code read 2026-12-22)
+| Story_BlankText [C] white or empty fix block over the screen, 120 frames (code read 2026-12-22) [ran in MAME, step 6]
 Story_BlankText:
 	clr.b	(RASTER_ON-A5_BASE,a5)	| 031750
 	lea.l	(dat_04B10C).l,a0	| 031754
@@ -1232,10 +1232,10 @@ loc_031774:
 	move.l	#Story_ToScene2,0xC(a6)	| 031774
 	move.l	#Screen_WaitHidden,(a6)	| 03177C
 	bra.w	Screen_WaitHidden	| 031782
-| Story_ToScene2 [I] next scene (code read 2026-12-22)
+| Story_ToScene2 [C] next scene (code read 2026-12-22) [ran in MAME, step 6]
 Story_ToScene2:
 	move.l	#Story_Scene2,(a6)	| 031786
-| Story_Scene2 [I] pictures $16 and $15 with the first text, raster effect on (code read 2026-12-22)
+| Story_Scene2 [C] pictures $16 and $15 with the first text, raster effect on (code read 2026-12-22) [ran in MAME, step 6]
 Story_Scene2:
 	jsr	(Fix_Clear).l	| 03178C
 	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 031792
@@ -1281,7 +1281,7 @@ Story_Scene2:
 	jsr	(Sound_Queue).w	| 03182C
 	move.l	#HowToPlay_Idle,(a6)	| 031830
 	rts	| 031836
-| Story_Scene2Hold [I] 150 frames (code read 2026-12-22)
+| Story_Scene2Hold [C] 150 frames (code read 2026-12-22) [ran in MAME, step 6]
 Story_Scene2Hold:
 	move.w	#0x96,0xB0(a6)	| 031838
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 03183E
@@ -1291,7 +1291,7 @@ loc_03184C:
 	move.l	#Story_Scene2Text,0xC(a6)	| 03184C
 	move.l	#Screen_WaitHidden,(a6)	| 031854
 	bra.w	Screen_WaitHidden	| 03185A
-| Story_Scene2Text [I] second text, sound $F6 (code read 2026-12-22)
+| Story_Scene2Text [C] second text, sound $F6 (code read 2026-12-22) [ran in MAME, step 6]
 Story_Scene2Text:
 	moveq	#0x0,d0	| 03185E
 	move.b	(REGION-A5_BASE,a5),d0	| 031860
@@ -1311,7 +1311,7 @@ Story_Scene2Text:
 	jsr	(Sound_Queue).w	| 031892
 	move.l	#HowToPlay_Idle,(a6)	| 031896
 	rts	| 03189C
-| Story_Scene2End [I] sound $0A20, 120 frames (code read 2026-12-22)
+| Story_Scene2End [C] sound $0A20, 120 frames (code read 2026-12-22) [ran in MAME, step 6]
 Story_Scene2End:
 	move.w	#0xA20,d0	| 03189E
 	jsr	(Sound_Queue).w	| 0318A2
@@ -1323,13 +1323,13 @@ loc_0318BA:
 	move.l	#Story_ToGame,0xC(a6)	| 0318BA
 	move.l	#Screen_WaitHidden,(a6)	| 0318C2
 	bra.w	Screen_WaitHidden	| 0318C8
-| Story_ToGame [I] GameStart_Init (code read 2026-12-22)
+| Story_ToGame [C] GameStart_Init (code read 2026-12-22) [ran in MAME, step 6]
 Story_ToGame:
 	move.l	#GameStart_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 0318CC
 	rts	| 0318D4
 dat_0318D6:
 	dc.b	0x00,0x98
-| HowToPlay_Pad [I] spawns the drawn joystick and buttons and the demo player (code read 2026-12-22)
+| HowToPlay_Pad [C] spawns the drawn joystick and buttons and the demo player (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlay_Pad:
 	move.w	(dat_0318D6,pc),(0x401FFE).l	| 0318D8
 	lea.l	(HowToPlayButton_Run,pc),a0	| 0318E0
@@ -1412,7 +1412,7 @@ HowToPlay_Pad:
 	move.b	#0xC,0xB4(a6)	| 031A5A
 	clr.b	0xB5(a6)	| 031A60
 	move.l	#HowToPlay_BlinkButtons,(a6)	| 031A64
-| HowToPlay_BlinkButtons [I] which button is highlighted, blinks every 12 frames (code read 2026-12-22)
+| HowToPlay_BlinkButtons [C] which button is highlighted, blinks every 12 frames (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlay_BlinkButtons:
 	move.w	0xB0(a6),d0	| 031A6A
 	add.w	d0,d0	| 031A6E
@@ -1424,12 +1424,12 @@ loc_031A80:
 	not.b	0xB5(a6)	| 031A80
 	move.b	#0xC,0xB4(a6)	| 031A84
 	rts	| 031A8A
-| HowToPlay_ButtonMasks [I] bits of the highlighted parts by step (code read 2026-12-22)
+| HowToPlay_ButtonMasks [C] bits of the highlighted parts by step (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $031A70)
 HowToPlay_ButtonMasks:
 	dc.w	0x0000,0x0004,0x0008,0x0010,0x0020,0x0001,0x0002,0x003C
 	dc.w	0x000C,0x001C
-| HowToPlayButton_Run [I] one part of the pad, normal or highlighted (code read 2026-12-22)
+| HowToPlayButton_Run [C] one part of the pad, normal or highlighted (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayButton_Run:
 	movea.l	0x94(a6),a0	| 031AA0
 	move.w	0xB2(a0),d1	| 031AA4
@@ -1453,50 +1453,50 @@ loc_031ACE:
 	add.w	d0,d0	| 031ADA
 	movea.l	(a0,d0.w),a0	| 031ADC
 	jmp	(a0)	| 031AE0
-| HowToPlayButton_Lit [I] routine by part, highlighted (code read 2026-12-22)
+| HowToPlayButton_Lit [C] routine by part, highlighted (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $031AC8)
 HowToPlayButton_Lit:
 	dc.l	HowToPlayButton_LitSprite
 	dc.l	HowToPlayButton_LitFixA
 	dc.l	HowToPlayButton_LitFixB
-| HowToPlayButton_Normal [I] routine by part, normal (code read 2026-12-22)
+| HowToPlayButton_Normal [C] routine by part, normal (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $031ADC)
 HowToPlayButton_Normal:
 	dc.l	HowToPlayButton_Hidden
 	dc.l	HowToPlayButton_FixA
 	dc.l	HowToPlayButton_FixB
-| HowToPlayButton_LitSprite [I] sprite (code read 2026-12-22)
+| HowToPlayButton_LitSprite [C] sprite (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayButton_LitSprite:
 	bra.w	loc_0328C2	| 031AFA
-| HowToPlayButton_LitFixA [I] fix block (code read 2026-12-22)
+| HowToPlayButton_LitFixA [C] fix block (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayButton_LitFixA:
 	lea.l	(dat_04C630).l,a0	| 031AFE
 	jsr	(Fix_DrawBlock).l	| 031B04
 	rts	| 031B0A
-| HowToPlayButton_LitFixB [I] fix block (code read 2026-12-22)
+| HowToPlayButton_LitFixB [C] fix block (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayButton_LitFixB:
 	lea.l	(dat_04C636).l,a0	| 031B0C
 	jsr	(Fix_DrawBlock).l	| 031B12
 	rts	| 031B18
-| HowToPlayButton_Hidden [I] nothing drawn (code read 2026-12-22)
+| HowToPlayButton_Hidden [C] nothing drawn (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayButton_Hidden:
 	bra.w	Screen_Return	| 031B1A
-| HowToPlayButton_FixA [I] fix block (code read 2026-12-22)
+| HowToPlayButton_FixA [C] fix block (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayButton_FixA:
 	lea.l	(dat_04C63C).l,a0	| 031B1E
 	jsr	(Fix_DrawBlock).l	| 031B24
 	rts	| 031B2A
-| HowToPlayButton_FixB [I] fix block (code read 2026-12-22)
+| HowToPlayButton_FixB [C] fix block (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayButton_FixB:
 	lea.l	(dat_04C642).l,a0	| 031B2C
 	jsr	(Fix_DrawBlock).l	| 031B32
 	rts	| 031B38
-| HowToPlayDemo_Init [I] the player that shows the moves (code read 2026-12-22)
+| HowToPlayDemo_Init [C] the player that shows the moves (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Init:
 	move.l	#HowToPlayDemo_Slash1,0xC(a6)	| 031B3A
 	move.l	#Screen_Wait60,(a6)	| 031B42
 	bra.w	Screen_Wait60	| 031B48
-| HowToPlayDemo_Slash1 [I] text 0, slash (code read 2026-12-22)
+| HowToPlayDemo_Slash1 [C] text 0, slash (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Slash1:
 	move.w	#0x0,d0	| 031B4C
 	jsr	(Fix_DrawRegionText).l	| 031B50
@@ -1507,7 +1507,7 @@ HowToPlayDemo_Slash1:
 	move.l	#HowToPlayDemo_Slash2,0xC(a6)	| 031B64
 	move.l	#Screen_WaitAnim,(a6)	| 031B6C
 	bra.w	Screen_WaitAnim	| 031B72
-| HowToPlayDemo_Slash2 [I] second slash (code read 2026-12-22)
+| HowToPlayDemo_Slash2 [C] second slash (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Slash2:
 	move.w	#0x3,d1	| 031B76
 	jsr	(Anim_SetSub,pc)	| 031B7A
@@ -1515,7 +1515,7 @@ HowToPlayDemo_Slash2:
 	move.l	#HowToPlayDemo_Enemy,0xC(a6)	| 031B80
 	move.l	#Screen_WaitAnim,(a6)	| 031B88
 	bra.w	Screen_WaitAnim	| 031B8E
-| HowToPlayDemo_Enemy [I] hands over to HowToPlayEnemy_Hit1 (code read 2026-12-22)
+| HowToPlayDemo_Enemy [C] hands over to HowToPlayEnemy_Hit1 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Enemy:
 	move.l	#Screen_Return,(a6)	| 031B92
 	lea.l	(HowToPlayEnemy_Hit1,pc),a0	| 031B98
@@ -1529,7 +1529,7 @@ HowToPlayDemo_Enemy:
 	move.l	a6,0x94(a1)	| 031BBE
 	move.l	a1,0x98(a6)	| 031BC2
 	rts	| 031BC6
-| HowToPlayDemo_Pause2 [I] 60 frames with nothing pressed (code read 2026-12-22)
+| HowToPlayDemo_Pause2 [C] 60 frames with nothing pressed (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Pause2:
 	move.w	#0x0,d0	| 031BC8
 	move.w	#0x0,d1	| 031BCC
@@ -1538,7 +1538,7 @@ HowToPlayDemo_Pause2:
 	move.l	#HowToPlayDemo_ButtonB,0xC(a6)	| 031BD6
 	move.l	#Screen_Wait60,(a6)	| 031BDE
 	bra.w	Screen_Wait60	| 031BE4
-| HowToPlayDemo_ButtonB [I] text 2, sub-action 6 (code read 2026-12-22)
+| HowToPlayDemo_ButtonB [C] text 2, sub-action 6 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_ButtonB:
 	move.w	#0x2,d0	| 031BE8
 	jsr	(Fix_DrawRegionText).l	| 031BEC
@@ -1549,13 +1549,13 @@ HowToPlayDemo_ButtonB:
 	move.l	#HowToPlayDemo_ButtonBHit,0xC(a6)	| 031C00
 	move.l	#Screen_WaitAnim,(a6)	| 031C08
 	bra.w	Screen_WaitAnim	| 031C0E
-| HowToPlayDemo_ButtonBHit [I] hands over to HowToPlayEnemy_Hit2 (code read 2026-12-22)
+| HowToPlayDemo_ButtonBHit [C] hands over to HowToPlayEnemy_Hit2 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_ButtonBHit:
 	movea.l	0x98(a6),a0	| 031C12
 	move.l	#HowToPlayEnemy_Hit2,(a0)	| 031C16
 	move.l	#Screen_Return,(a6)	| 031C1C
 	rts	| 031C22
-| HowToPlayDemo_Pause3 [I] 60 frames (code read 2026-12-22)
+| HowToPlayDemo_Pause3 [C] 60 frames (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Pause3:
 	move.w	#0x0,d0	| 031C24
 	move.w	#0x0,d1	| 031C28
@@ -1564,7 +1564,7 @@ HowToPlayDemo_Pause3:
 	move.l	#HowToPlayDemo_ButtonC,0xC(a6)	| 031C32
 	move.l	#Screen_Wait60,(a6)	| 031C3A
 	bra.w	Screen_Wait60	| 031C40
-| HowToPlayDemo_ButtonC [I] text 4, sub-action 7 (code read 2026-12-22)
+| HowToPlayDemo_ButtonC [C] text 4, sub-action 7 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_ButtonC:
 	lea.l	(dat_04BFF6).l,a0	| 031C44
 	jsr	(Fix_DrawBlock).l	| 031C4A
@@ -1577,12 +1577,12 @@ HowToPlayDemo_ButtonC:
 	move.l	#HowToPlayDemo_JumpUp,0xC(a6)	| 031C68
 	move.l	#Screen_WaitAnim,(a6)	| 031C70
 	bra.w	Screen_WaitAnim	| 031C76
-| HowToPlayDemo_JumpUp [I] jump (code read 2026-12-22)
+| HowToPlayDemo_JumpUp [C] jump (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_JumpUp:
 	move.w	#0x8,0x74(a6)	| 031C7A
 	move.l	#0x80000,0x64(a6)	| 031C80
 	move.l	#HowToPlayDemo_Rise,(a6)	| 031C88
-| HowToPlayDemo_Rise [I] until the top (code read 2026-12-22)
+| HowToPlayDemo_Rise [C] until the top (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Rise:
 	move.l	0x64(a6),d0	| 031C8E
 	add.l	d0,0x24(a6)	| 031C92
@@ -1591,7 +1591,7 @@ HowToPlayDemo_Rise:
 	move.w	#0x17,0x74(a6)	| 031CA2
 	move.l	#HowToPlayDemo_Fall,(a6)	| 031CA8
 	bra.w	Screen_Draw	| 031CAE
-| HowToPlayDemo_Fall [I] down to the ground (code read 2026-12-22)
+| HowToPlayDemo_Fall [C] down to the ground (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Fall:
 	move.l	0x64(a6),d0	| 031CB2
 	subi.l	#0x8000,0x64(a6)	| 031CB6
@@ -1603,11 +1603,11 @@ HowToPlayDemo_Fall:
 	nop	| 031CD4
 	move.l	#HowToPlayDemo_Landed,(a6)	| 031CD6
 	bra.w	Screen_Draw	| 031CDC
-| HowToPlayDemo_Landed [I] next step (code read 2026-12-22)
+| HowToPlayDemo_Landed [C] next step (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Landed:
 	move.l	#HowToPlayDemo_Pause4,(a6)	| 031CE0
 	rts	| 031CE6
-| HowToPlayDemo_Pause4 [I] 60 frames (code read 2026-12-22)
+| HowToPlayDemo_Pause4 [C] 60 frames (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Pause4:
 	move.w	#0x0,d0	| 031CE8
 	move.w	#0x0,d1	| 031CEC
@@ -1616,7 +1616,7 @@ HowToPlayDemo_Pause4:
 	move.l	#HowToPlayDemo_ButtonD,0xC(a6)	| 031CF6
 	move.l	#Screen_Wait60,(a6)	| 031CFE
 	bra.w	Screen_Wait60	| 031D04
-| HowToPlayDemo_ButtonD [I] texts $0E and 6, button D (code read 2026-12-22)
+| HowToPlayDemo_ButtonD [C] texts $0E and 6, button D (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_ButtonD:
 	move.w	#0xE,d0	| 031D08
 	jsr	(Fix_DrawRegionText).l	| 031D0C
@@ -1631,7 +1631,7 @@ HowToPlayDemo_ButtonD:
 	move.l	#HowToPlayDemo_FormMenu,0xC(a6)	| 031D38
 	move.l	#Screen_WaitB0,(a6)	| 031D40
 	bra.w	Screen_WaitB0	| 031D46
-| HowToPlayDemo_FormMenu [I] the forms shown one after the other, text 7 (code read 2026-12-22)
+| HowToPlayDemo_FormMenu [C] the forms shown one after the other, text 7 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_FormMenu:
 	move.w	#0x2D,0x74(a6)	| 031D4A
 	lea.l	(HowToPlayForm_Init,pc),a0	| 031D50
@@ -1655,7 +1655,7 @@ HowToPlayDemo_FormMenu:
 	move.l	#HowToPlayDemo_FormLeft,0xC(a6)	| 031DA4
 	move.l	#Screen_WaitB0,(a6)	| 031DAC
 	bra.w	Screen_WaitB0	| 031DB2
-| HowToPlayDemo_FormLeft [I] other direction, text 8 (code read 2026-12-22)
+| HowToPlayDemo_FormLeft [C] other direction, text 8 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_FormLeft:
 	move.w	#0x6,d0	| 031DB6
 	jsr	(HowToPlay_SetStep,pc)	| 031DBA
@@ -1670,7 +1670,7 @@ HowToPlayDemo_FormLeft:
 	move.l	#HowToPlayDemo_FormConfirm,0xC(a6)	| 031DE6
 	move.l	#Screen_WaitB0,(a6)	| 031DEE
 	bra.w	Screen_WaitB0	| 031DF4
-| HowToPlayDemo_FormConfirm [I] confirms, text 9 (code read 2026-12-22)
+| HowToPlayDemo_FormConfirm [C] confirms, text 9 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_FormConfirm:
 	movea.l	0x9C(a6),a0	| 031DF8
 	move.l	#HowToPlayForm_Blink,(a0)	| 031DFC
@@ -1684,11 +1684,11 @@ HowToPlayDemo_FormConfirm:
 	move.w	#0x9,d0	| 031E22
 	jsr	(Fix_DrawRegionText).l	| 031E26
 	move.l	#HowToPlayDemo_Flash,(a6)	| 031E2C
-| HowToPlayDemo_Flash [I] flashes while the change runs (code read 2026-12-22)
+| HowToPlayDemo_Flash [C] flashes while the change runs (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Flash:
 	eori.b	#0x1,0x20(a6)	| 031E32
 	bra.w	Screen_Draw	| 031E38
-| HowToPlayDemo_Changed [I] in the new form (code $11) (code read 2026-12-22)
+| HowToPlayDemo_Changed [C] in the new form (code $11) (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Changed:
 	move.w	#0x18CF,d0	| 031E3C
 	jsr	(Sound_Queue).w	| 031E40
@@ -1696,7 +1696,7 @@ HowToPlayDemo_Changed:
 	move.w	#0x0,0x74(a6)	| 031E4A
 	move.w	#0x1E,0xB0(a6)	| 031E50
 	move.l	#HowToPlayDemo_ChangedFlash,(a6)	| 031E56
-| HowToPlayDemo_ChangedFlash [I] flashes 30 frames (code read 2026-12-22)
+| HowToPlayDemo_ChangedFlash [C] flashes 30 frames (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_ChangedFlash:
 	eori.b	#0x1,0x20(a6)	| 031E5C
 	subq.w	#0x1,0xB0(a6)	| 031E62
@@ -1706,7 +1706,7 @@ HowToPlayDemo_ChangedFlash:
 	move.l	#HowToPlayDemo_BackToHero,0xC(a6)	| 031E74
 	move.l	#Screen_WaitB0,(a6)	| 031E7C
 	bra.w	Screen_WaitB0	| 031E82
-| HowToPlayDemo_BackToHero [I] back to the hero (code read 2026-12-22)
+| HowToPlayDemo_BackToHero [C] back to the hero (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_BackToHero:
 	lea.l	(dat_04C0DE).l,a0	| 031E86
 	jsr	(Fix_DrawBlock).l	| 031E8C
@@ -1720,7 +1720,7 @@ HowToPlayDemo_BackToHero:
 	move.l	#HowToPlayDemo_Guard,0xC(a6)	| 031EB2
 	move.l	#Screen_Wait60,(a6)	| 031EBA
 	bra.w	Screen_Wait60	| 031EC0
-| HowToPlayDemo_Guard [I] text $0A, sub-action $21 (code read 2026-12-22)
+| HowToPlayDemo_Guard [C] text $0A, sub-action $21 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Guard:
 	lea.l	(dat_04BFF6).l,a0	| 031EC4
 	jsr	(Fix_DrawBlock).l	| 031ECA
@@ -1733,13 +1733,13 @@ HowToPlayDemo_Guard:
 	move.l	#HowToPlayDemo_GuardHit,0xC(a6)	| 031EE8
 	move.l	#Screen_Wait60,(a6)	| 031EF0
 	bra.w	Screen_Wait60	| 031EF6
-| HowToPlayDemo_GuardHit [I] hands over to HowToPlayEnemy_Blocked (code read 2026-12-22)
+| HowToPlayDemo_GuardHit [C] hands over to HowToPlayEnemy_Blocked (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_GuardHit:
 	movea.l	0x98(a6),a0	| 031EFA
 	move.l	#HowToPlayEnemy_Blocked,(a0)	| 031EFE
 	move.l	#Screen_Return,(a6)	| 031F04
 	rts	| 031F0A
-| HowToPlayDemo_Pause5 [I] 60 frames (code read 2026-12-22)
+| HowToPlayDemo_Pause5 [C] 60 frames (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Pause5:
 	move.w	#0x0,d0	| 031F0C
 	move.w	#0x0,d1	| 031F10
@@ -1748,7 +1748,7 @@ HowToPlayDemo_Pause5:
 	move.l	#HowToPlayDemo_Charge1,0xC(a6)	| 031F1A
 	move.l	#Screen_Wait60,(a6)	| 031F22
 	bra.w	Screen_Wait60	| 031F28
-| HowToPlayDemo_Charge1 [I] text $0C: A+B+C, first pose (code read 2026-12-22)
+| HowToPlayDemo_Charge1 [C] text $0C: A+B+C, first pose (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Charge1:
 	lea.l	(dat_04BFF6).l,a0	| 031F2C
 	jsr	(Fix_DrawBlock).l	| 031F32
@@ -1761,7 +1761,7 @@ HowToPlayDemo_Charge1:
 	move.l	#HowToPlayDemo_Charge2,0xC(a6)	| 031F50
 	move.l	#Screen_Wait60,(a6)	| 031F58
 	bra.w	Screen_Wait60	| 031F5E
-| HowToPlayDemo_Charge2 [I] second pose (code read 2026-12-22)
+| HowToPlayDemo_Charge2 [C] second pose (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Charge2:
 	move.w	#0x12,d1	| 031F62
 	jsr	(Anim_SetSub,pc)	| 031F66
@@ -1769,13 +1769,13 @@ HowToPlayDemo_Charge2:
 	move.l	#HowToPlayDemo_Shoot,0xC(a6)	| 031F6C
 	move.l	#Screen_Wait60,(a6)	| 031F74
 	bra.w	Screen_Wait60	| 031F7A
-| HowToPlayDemo_Shoot [I] sub-action $13 (code read 2026-12-22)
+| HowToPlayDemo_Shoot [C] sub-action $13 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_Shoot:
 	move.w	#0x13,d1	| 031F7E
 	jsr	(Anim_SetSub,pc)	| 031F82
 	nop	| 031F86
 	move.l	#HowToPlayDemo_ShootWait,(a6)	| 031F88
-| HowToPlayDemo_ShootWait [I] on the marked frame: spawns HowToPlayShot_Init (code read 2026-12-22)
+| HowToPlayDemo_ShootWait [C] on the marked frame: spawns HowToPlayShot_Init (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_ShootWait:
 	btst.b	#0x3,0x79(a6)	| 031F8E
 	beq.w	Screen_Draw	| 031F94
@@ -1790,7 +1790,7 @@ HowToPlayDemo_ShootWait:
 	move.l	a6,0x94(a1)	| 031FBE
 	move.l	#Screen_Draw,(a6)	| 031FC2
 	bra.w	Screen_Draw	| 031FC8
-| HowToPlayDemo_End [I] 90 frames (code read 2026-12-22)
+| HowToPlayDemo_End [C] 90 frames (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayDemo_End:
 	move.w	#0x0,d0	| 031FCC
 	move.w	#0x0,d1	| 031FD0
@@ -1802,7 +1802,7 @@ HowToPlayDemo_End:
 	move.l	#HowToPlay_ToStory,0xC(a6)	| 031FEC
 	move.l	#Screen_WaitB0,(a6)	| 031FF4
 	bra.w	Screen_WaitB0	| 031FFA
-| HowToPlay_ToStory [I] starts Story_Start (code read 2026-12-22)
+| HowToPlay_ToStory [C] starts Story_Start (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlay_ToStory:
 	jsr	(Task_ListInit).w	| 031FFE
 	lea.l	(Story_Start,pc),a0	| 032002
@@ -1816,13 +1816,13 @@ HowToPlay_ToStory:
 	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 03202A
 	clr.w	(0x401FFE).l	| 032030
 	rts	| 032036
-| HowToPlaySpark_Run [I] drawn while its enemy is hit (code read 2026-12-22)
+| HowToPlaySpark_Run [C] drawn while its enemy is hit (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlaySpark_Run:
 	movea.l	0x94(a6),a0	| 032038
 	btst.b	#0x0,0xB7(a0)	| 03203C
 	bne.w	Screen_Draw	| 032042
 	bra.w	Screen_Return	| 032046
-| HowToPlayEnemy_Hit1 [I] the enemy of the demo is hit, text 1 (code read 2026-12-22)
+| HowToPlayEnemy_Hit1 [C] the enemy of the demo is hit, text 1 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayEnemy_Hit1:
 	lea.l	(HowToPlaySpark_Run,pc),a0	| 03204A
 	move.w	#0x2120,d0	| 03204E
@@ -1851,13 +1851,13 @@ HowToPlayEnemy_Hit1:
 	move.l	#HowToPlayEnemy_Hit1Wait,0xC(a6)	| 0320B8
 	move.l	#Screen_WaitAnim,(a6)	| 0320C0
 	bra.w	Screen_WaitAnim	| 0320C6
-| HowToPlayEnemy_Hit1Wait [I] 40 frames (code read 2026-12-22)
+| HowToPlayEnemy_Hit1Wait [C] 40 frames (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayEnemy_Hit1Wait:
 	move.w	#0x28,0xB0(a6)	| 0320CA
 	move.l	#HowToPlayEnemy_Hit1End,0xC(a6)	| 0320D0
 	move.l	#Screen_WaitB0,(a6)	| 0320D8
 	bra.w	Screen_WaitB0	| 0320DE
-| HowToPlayEnemy_Hit1End [I] hands back to the player (code read 2026-12-22)
+| HowToPlayEnemy_Hit1End [C] hands back to the player (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayEnemy_Hit1End:
 	movea.l	0x94(a6),a0	| 0320E2
 	move.l	#HowToPlayDemo_Pause2,(a0)	| 0320E6
@@ -1868,7 +1868,7 @@ HowToPlayEnemy_Hit1End:
 	move.l	#Screen_Return,(a6)	| 032104
 	andi.b	#0xFE,0xB7(a6)	| 03210A
 	rts	| 032110
-| HowToPlayEnemy_Hit2 [I] hit, text 3 (code read 2026-12-22)
+| HowToPlayEnemy_Hit2 [C] hit, text 3 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayEnemy_Hit2:
 	lea.l	(dat_04BFF6).l,a0	| 032112
 	jsr	(Fix_DrawBlock).l	| 032118
@@ -1887,13 +1887,13 @@ HowToPlayEnemy_Hit2:
 	move.l	#HowToPlayEnemy_Hit2Wait,0xC(a6)	| 032150
 	move.l	#Screen_WaitAnim,(a6)	| 032158
 	bra.w	Screen_WaitAnim	| 03215E
-| HowToPlayEnemy_Hit2Wait [I] 40 frames (code read 2026-12-22)
+| HowToPlayEnemy_Hit2Wait [C] 40 frames (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayEnemy_Hit2Wait:
 	move.w	#0x28,0xB0(a6)	| 032162
 	move.l	#HowToPlayEnemy_Hit2End,0xC(a6)	| 032168
 	move.l	#Screen_WaitB0,(a6)	| 032170
 	bra.w	Screen_WaitB0	| 032176
-| HowToPlayEnemy_Hit2End [I] hands back to the player (code read 2026-12-22)
+| HowToPlayEnemy_Hit2End [C] hands back to the player (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayEnemy_Hit2End:
 	movea.l	0x94(a6),a0	| 03217A
 	move.l	#HowToPlayDemo_Pause3,(a0)	| 03217E
@@ -1934,7 +1934,7 @@ HowToPlayEnemy_UnusedHit3End:
 	move.l	#Screen_Return,(a6)	| 03221C
 	andi.b	#0xFE,0xB7(a6)	| 032222
 	rts	| 032228
-| HowToPlayEnemy_Blocked [I] its attack against the guard, text $0B (code read 2026-12-22)
+| HowToPlayEnemy_Blocked [C] its attack against the guard, text $0B (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayEnemy_Blocked:
 	lea.l	(dat_04BFF6).l,a0	| 03222A
 	jsr	(Fix_DrawBlock).l	| 032230
@@ -1952,7 +1952,7 @@ HowToPlayEnemy_Blocked:
 	move.l	#HowToPlayEnemy_BlockedEnd,0xC(a6)	| 032264
 	move.l	#Screen_Wait60,(a6)	| 03226C
 	bra.w	Screen_Wait60	| 032272
-| HowToPlayEnemy_BlockedEnd [I] hands back and ends (code read 2026-12-22)
+| HowToPlayEnemy_BlockedEnd [C] hands back and ends (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayEnemy_BlockedEnd:
 	movea.l	0x94(a6),a0	| 032276
 	move.l	#HowToPlayDemo_Pause5,(a0)	| 03227A
@@ -1963,7 +1963,7 @@ HowToPlayEnemy_BlockedEnd:
 	movea.l	0x98(a6),a0	| 032298
 	move.l	#Task_Kill,(a0)	| 03229C
 	jmp	(Task_Kill).l	| 0322A2
-| HowToPlayForm_Init [I] the form shown over the player when D is pressed (code read 2026-12-22)
+| HowToPlayForm_Init [C] the form shown over the player when D is pressed (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayForm_Init:
 	lea.l	(HowToPlayFormRing_Init,pc),a0	| 0322A8
 	nop	| 0322AC
@@ -1979,7 +1979,7 @@ HowToPlayForm_Init:
 	move.w	#0x1E,0xB2(a6)	| 0322DC
 	clr.w	0xB4(a6)	| 0322E2
 	move.l	#HowToPlayForm_CycleDown,(a6)	| 0322E6
-| HowToPlayForm_CycleDown [I] next form every 30 frames, downward (code read 2026-12-22)
+| HowToPlayForm_CycleDown [C] next form every 30 frames, downward (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayForm_CycleDown:
 	jsr	(HowToPlayForm_SetPicture,pc)	| 0322EC
 	nop	| 0322F0
@@ -1990,11 +1990,11 @@ HowToPlayForm_CycleDown:
 	bpl.w	HowToPlayForm_Blink	| 032304
 	move.w	#0x2,0xB0(a6)	| 032308
 	bra.w	HowToPlayForm_Blink	| 03230E
-| HowToPlayForm_CycleUpInit [I] other direction (code read 2026-12-22)
+| HowToPlayForm_CycleUpInit [C] other direction (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayForm_CycleUpInit:
 	move.w	#0x1E,0xB2(a6)	| 032312
 	move.l	#HowToPlayForm_CycleUp,(a6)	| 032318
-| HowToPlayForm_CycleUp [I] next form every 30 frames, upward (code read 2026-12-22)
+| HowToPlayForm_CycleUp [C] next form every 30 frames, upward (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayForm_CycleUp:
 	jsr	(HowToPlayForm_SetPicture,pc)	| 03231E
 	nop	| 032322
@@ -2006,33 +2006,33 @@ HowToPlayForm_CycleUp:
 	bcs.w	HowToPlayForm_Blink	| 03233C
 	clr.w	0xB0(a6)	| 032340
 	bra.w	HowToPlayForm_Blink	| 032344
-| HowToPlayForm_SetPicture [I] sub-action by form (code read 2026-12-22)
+| HowToPlayForm_SetPicture [C] sub-action by form (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayForm_SetPicture:
 	move.w	0xB0(a6),d0	| 032348
 	add.w	d0,d0	| 03234C
 	move.w	(HowToPlayForm_Pictures,pc,d0.w),0x74(a6)	| 03234E
 	rts	| 032354
-| HowToPlayForm_Pictures [I] sub-actions $38, $37, $36 (code read 2026-12-22)
+| HowToPlayForm_Pictures [C] sub-actions $38, $37, $36 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $03234E)
 HowToPlayForm_Pictures:
 	dc.w	0x0038,0x0037,0x0036
-| HowToPlayForm_Blink [I] drawn every other frame (code read 2026-12-22)
+| HowToPlayForm_Blink [C] drawn every other frame (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayForm_Blink:
 	eori.w	#0x1,0xB4(a6)	| 03235C
 	bne.w	Screen_DrawNoShrink	| 032362
 	bra.w	Screen_Return	| 032366
-| HowToPlayFormRing_Blink [I] same rhythm for the object around it (code read 2026-12-22)
+| HowToPlayFormRing_Blink [C] same rhythm for the object around it (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayFormRing_Blink:
 	movea.l	0x94(a6),a0	| 03236A
 	tst.w	0xB4(a0)	| 03236E
 	bne.w	Screen_Return	| 032372
 	bra.w	Screen_DrawNoShrink	| 032376
-| HowToPlayForm_Confirm [I] sound $185B (code read 2026-12-22)
+| HowToPlayForm_Confirm [C] sound $185B (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayForm_Confirm:
 	move.w	#0x185B,d0	| 03237A
 	jsr	(Sound_Queue).w	| 03237E
 	move.l	#HowToPlayForm_Grow,(a6)	| 032382
-| HowToPlayForm_Grow [I] sprite grows to full size, sound $185C (code read 2026-12-22)
+| HowToPlayForm_Grow [C] sprite grows to full size, sound $185C (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayForm_Grow:
 	addi.w	#0xA,0x10(a6)	| 032388
 	addi.w	#0xA,0x12(a6)	| 03238E
@@ -2045,7 +2045,7 @@ HowToPlayForm_Grow:
 	move.w	#0x33,0x74(a6)	| 0323AC
 	andi.b	#0x7F,0x79(a6)	| 0323B2
 	move.l	#HowToPlayForm_Burst,(a6)	| 0323B8
-| HowToPlayForm_Burst [I] its last animation, then the player changes (code read 2026-12-22)
+| HowToPlayForm_Burst [C] its last animation, then the player changes (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayForm_Burst:
 	tst.b	0x79(a6)	| 0323BE
 	bpl.b	HowToPlayForm_Blink	| 0323C2
@@ -2054,7 +2054,7 @@ HowToPlayForm_Burst:
 	movea.l	0x98(a6),a0	| 0323CE
 	move.l	#Task_Kill,(a0)	| 0323D2
 	jmp	(Task_Kill).l	| 0323D8
-| HowToPlayShot_Init [I] energy shot of the demo, sound $1868 (code read 2026-12-22)
+| HowToPlayShot_Init [C] energy shot of the demo, sound $1868 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayShot_Init:
 	move.w	#0x1868,d0	| 0323DE
 	jsr	(Sound_Queue).w	| 0323E2
@@ -2063,7 +2063,7 @@ HowToPlayShot_Init:
 	move.w	0x54(a0),0x54(a6)	| 0323F0
 	subi.w	#0x20,0x54(a6)	| 0323F6
 	move.l	#HowToPlayShot_Fly,(a6)	| 0323FC
-| HowToPlayShot_Fly [I] to X $B0 (code read 2026-12-22)
+| HowToPlayShot_Fly [C] to X $B0 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayShot_Fly:
 	addq.w	#0x8,0x50(a6)	| 032402
 	cmpi.w	#0xB0,0x50(a6)	| 032406
@@ -2072,20 +2072,20 @@ HowToPlayShot_Fly:
 	move.l	#HowToPlayDemo_End,(a0)	| 032414
 	jsr	(Task_Kill).w	| 03241A
 	rts	| 03241E
-| HowToPlayFormRing_Init [I] object around the form, sound $185D (code read 2026-12-22)
+| HowToPlayFormRing_Init [C] object around the form, sound $185D (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayFormRing_Init:
 	move.w	#0x185D,d0	| 032420
 	jsr	(Sound_Queue).w	| 032424
 	andi.b	#0x7F,0x79(a6)	| 032428
 	move.l	#HowToPlayFormRing_Run,(a6)	| 03242E
-| HowToPlayFormRing_Run [I] then sub-action $21 (code read 2026-12-22)
+| HowToPlayFormRing_Run [C] then sub-action $21 (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlayFormRing_Run:
 	tst.b	0x79(a6)	| 032434
 	bpl.w	HowToPlayFormRing_Blink	| 032438
 	move.w	#0x21,0x74(a6)	| 03243C
 	move.l	#HowToPlayFormRing_Blink,(a6)	| 032442
 	bra.w	HowToPlayFormRing_Blink	| 032448
-| HowToPlay_SetStep [I] step number to the parent (+$B0), restarts the animation (code read 2026-12-22)
+| HowToPlay_SetStep [C] step number to the parent (+$B0), restarts the animation (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlay_SetStep:
 	movea.l	0x94(a6),a0	| 03244C
 	move.w	d0,0xB0(a0)	| 032450
@@ -2100,29 +2100,29 @@ Anim_SetSub:
 loc_032464:
 	andi.b	#0x7F,0x79(a6)	| 032464
 	rts	| 03246A
-| Screen_WaitAnim [I] draws until the animation ends, then the routine in +$0C (code read 2026-12-22)
+| Screen_WaitAnim [C] draws until the animation ends, then the routine in +$0C (code read 2026-12-22) [ran in MAME, step 6]
 Screen_WaitAnim:
 	tst.b	0x79(a6)	| 03246C
 	bpl.w	Screen_Draw	| 032470
 	move.l	0xC(a6),(a6)	| 032474
 	bra.w	Screen_Draw	| 032478
-| Screen_Wait60 [I] 60 frames, then the routine in +$0C (code read 2026-12-22)
+| Screen_Wait60 [C] 60 frames, then the routine in +$0C (code read 2026-12-22) [ran in MAME, step 6]
 Screen_Wait60:
 	move.w	#0x3C,0xB0(a6)	| 03247C
 	move.l	#Screen_WaitB0,(a6)	| 032482
-| Screen_WaitB0 [I] +$B0 frames, then the routine in +$0C (code read 2026-12-22)
+| Screen_WaitB0 [C] +$B0 frames, then the routine in +$0C (code read 2026-12-22) [ran in MAME, step 6]
 Screen_WaitB0:
 	subq.w	#0x1,0xB0(a6)	| 032488
 	bpl.w	Screen_Draw	| 03248C
 	move.l	0xC(a6),(a6)	| 032490
 	bra.w	Screen_Draw	| 032494
-| StoryFigure_Run [I] drawn until the controller sets +$B2 (code read 2026-12-22)
+| StoryFigure_Run [C] drawn until the controller sets +$B2 (code read 2026-12-22) [ran in MAME, step 6]
 StoryFigure_Run:
 	movea.l	0x94(a6),a0	| 032498
 	tst.w	0xB2(a0)	| 03249C
 	beq.w	Screen_Draw	| 0324A0
 	jmp	(Task_Kill).l	| 0324A4
-| StoryObject_Run [I] drawn one frame out of three until +$B2 (code read 2026-12-22)
+| StoryObject_Run [C] drawn one frame out of three until +$B2 (code read 2026-12-22) [ran in MAME, step 6]
 StoryObject_Run:
 	movea.l	0x94(a6),a0	| 0324AA
 	tst.w	0xB2(a0)	| 0324AE
@@ -2134,7 +2134,7 @@ loc_0324BE:
 	bpl.w	Screen_Draw	| 0324C2
 	move.w	#0x1,0xB2(a6)	| 0324C6
 	bra.w	Screen_Return	| 0324CC
-| HowToPlay_PlayCentred [I] sound with the pan of the middle of the screen (code read 2026-12-22)
+| HowToPlay_PlayCentred [C] sound with the pan of the middle of the screen (code read 2026-12-22) [ran in MAME, step 6]
 HowToPlay_PlayCentred:
 	move.l	0x50(a6),0xBC(a6)	| 0324D0
 	move.w	(CAMERA_X-A5_BASE,a5),0x50(a6)	| 0324D6
@@ -2200,7 +2200,7 @@ Ranking_End:
 	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 0325DA
 	move.l	#DemoArea_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 0325E0
 	rts	| 0325E8
-| Ranking_Start [I] starts Ranking_Draw (code read 2026-12-22)
+| Ranking_Start [C] starts Ranking_Draw (code read 2026-12-22) [ran in MAME, step 6]
 Ranking_Start:
 	clr.w	(0x401FFE).l	| 0325EA
 	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 0325F0
@@ -2214,7 +2214,7 @@ Ranking_Start:
 	move.l	a6,0x94(a1)	| 032618
 	rts	| 03261C
 	dc.b	0x4E,0x75
-| Ranking_Draw [I] sound $F1, picture $30, then the ten lines (code read 2026-12-22)
+| Ranking_Draw [C] sound $F1, picture $30, then the ten lines (code read 2026-12-22) [ran in MAME, step 6]
 Ranking_Draw:
 	move.w	#0xF1,d0	| 032620
 	jsr	(Sound_Queue).w	| 032624
@@ -2278,7 +2278,7 @@ loc_03269C:
 	dbra	d7,loc_03269C	| 03270A
 	move.w	#0x168,0xB0(a6)	| 03270E
 	move.l	#Ranking_Wait,(a6)	| 032714
-| Ranking_Wait [I] 360 frames (code read 2026-12-22)
+| Ranking_Wait [C] 360 frames (code read 2026-12-22) [ran in MAME, step 6]
 Ranking_Wait:
 	subq.w	#0x1,0xB0(a6)	| 03271A
 	bmi.w	loc_032724	| 03271E
@@ -2287,14 +2287,14 @@ loc_032724:
 	movea.l	0x94(a6),a0	| 032724
 	move.b	#0xFF,0x10(a0)	| 032728
 	rts	| 03272E
-| Fix_AddrOfColRow [I] VRAM address in the high word from column d0, row d1 (code read 2026-12-22)
+| Fix_AddrOfColRow [C] VRAM address in the high word from column d0, row d1 (code read 2026-12-22) [ran in MAME, step 6]
 Fix_AddrOfColRow:
 	lsl.w	#0x5,d0	| 032730
 	add.w	d1,d0	| 032732
 	addi.w	#0x7002,d0	| 032734
 	swap	d0	| 032738
 	rts	| 03273A
-| Fix_PrintWords [I] words until a negative one (code read 2026-12-22)
+| Fix_PrintWords [C] words until a negative one (code read 2026-12-22) [ran in MAME, step 6]
 Fix_PrintWords:
 	move.w	(a0)+,d0	| 03273C
 	bmi.w	loc_03274C	| 03273E
@@ -2303,7 +2303,7 @@ Fix_PrintWords:
 	bra.b	Fix_PrintWords	| 03274A
 loc_03274C:
 	rts	| 03274C
-| Ranking_PrintName [I] three letters (code read 2026-12-22)
+| Ranking_PrintName [C] three letters (code read 2026-12-22) [ran in MAME, step 6]
 Ranking_PrintName:
 	lea.l	(dat_04C814).l,a1	| 03274E
 	moveq	#0x2,d6	| 032754
@@ -2321,7 +2321,7 @@ loc_032772:
 	addi.l	#0x200000,d0	| 032778
 	dbra	d6,loc_032758	| 03277E
 	rts	| 032782
-| Ranking_PrintScore [I] 8 digits, no leading zeros (code read 2026-12-22)
+| Ranking_PrintScore [C] 8 digits, no leading zeros (code read 2026-12-22) [ran in MAME, step 6]
 Ranking_PrintScore:
 	clr.b	(TEXT_STATE-A5_BASE,a5)	| 032784
 	swap	d0	| 032788
@@ -2331,7 +2331,7 @@ Ranking_PrintScore:
 	bne.b	Ranking_PrintScore4	| 032794
 	move.b	#0x2,(TEXT_STATE-A5_BASE,a5)	| 032796
 	bra.b	Ranking_PrintScore4	| 03279C
-| Ranking_PrintScore2 [I] two digits (code read 2026-12-22)
+| Ranking_PrintScore2 [C] two digits (code read 2026-12-22) [ran in MAME, step 6]
 Ranking_PrintScore2:
 	move.w	d0,d1	| 03279E
 	andi.w	#0xF,d0	| 0327A0
@@ -2348,7 +2348,7 @@ Ranking_UnusedPrintLong:
 	tst.b	(TEXT_STATE-A5_BASE,a5)	| 0327C0
 	bne.b	Ranking_PrintScore4	| 0327C4
 	move.b	#0x2,(TEXT_STATE-A5_BASE,a5)	| 0327C6
-| Ranking_PrintScore4 [I] four digits (code read 2026-12-22)
+| Ranking_PrintScore4 [C] four digits (code read 2026-12-22) [ran in MAME, step 6]
 Ranking_PrintScore4:
 	move.w	d0,d1	| 0327CC
 	move.w	d0,d2	| 0327CE
@@ -2420,14 +2420,14 @@ loc_03289C:
 	move.w	d4,(REG_VRAMRW).l	| 0328A2
 	adda.w	#0x20,a0	| 0328A8
 	rts	| 0328AC
-| RankingBoss_Run [I] the picture of the ranking screen (code read 2026-12-22)
+| RankingBoss_Run [C] the picture of the ranking screen (code read 2026-12-22) [ran in MAME, step 6]
 RankingBoss_Run:
 	bra.w	Screen_Draw	| 0328AE
-| Screen_DrawNoShrink [I] action, frame, draw list, without a new sprite size (code read 2026-12-22)
+| Screen_DrawNoShrink [C] action, frame, draw list, without a new sprite size (code read 2026-12-22) [ran in MAME, step 6]
 Screen_DrawNoShrink:
 	jsr	(Anim_SetAction).l	| 0328B2
 	bra.w	loc_0328C8	| 0328B8
-| Screen_Draw [I] action, size, frame, draw list (code read 2026-12-22)
+| Screen_Draw [C] action, size, frame, draw list (code read 2026-12-22) [ran in MAME, step 6]
 Screen_Draw:
 	jsr	(Anim_SetAction).l	| 0328BC
 loc_0328C2:
@@ -2439,7 +2439,7 @@ loc_0328C8:
 	jsr	(Obj_UpdateScreenPos).l	| 0328DA
 	move.w	0x54(a6),0xA(a6)	| 0328E0
 	jmp	(DrawList_Add).l	| 0328E6
-| Screen_Return [I] returns without drawing (code read 2026-12-22)
+| Screen_Return [C] returns without drawing (code read 2026-12-22) [ran in MAME, step 6]
 Screen_Return:
 	rts	| 0328EC
 | Screen_UnusedAnimEntry [I] two more entries of the drawing code at loc_032904 that also set the action or the shrink; nothing reaches them (ROM searched)
@@ -2455,7 +2455,7 @@ loc_032904:
 	jsr	(Obj_UpdateScreenPos).l	| 032916
 	jmp	(DrawList_Add).l	| 03291C
 	dc.b	0x4E,0x75
-| Screen_WaitHidden [I] +$B0 frames without drawing, then the routine in +$0C (code read 2026-12-22)
+| Screen_WaitHidden [C] +$B0 frames without drawing, then the routine in +$0C (code read 2026-12-22) [ran in MAME, step 6]
 Screen_WaitHidden:
 	subq.w	#0x1,0xB0(a6)	| 032924
 	bpl.w	loc_032930	| 032928
@@ -2625,7 +2625,7 @@ loc_032AE4:
 	addq.l	#0x2,0xB8(a6)	| 032B16
 loc_032B1A:
 	rts	| 032B1A
-| TextWriter_Letters [I] writes a text letter by letter (other regions) (code read 2026-12-22)
+| TextWriter_Letters [C] writes a text letter by letter (other regions) (code read 2026-12-22) [ran in MAME, step 6]
 TextWriter_Letters:
 	movea.l	0xB8(a6),a0	| 032B1C
 	move.w	(a0)+,0x50(a6)	| 032B20
@@ -2637,7 +2637,7 @@ TextWriter_Letters:
 	move.w	0xB0(a6),0xB2(a6)	| 032B3C
 	move.l	a0,0xB8(a6)	| 032B42
 	move.l	#TextWriter_LettersRun,(a6)	| 032B46
-| TextWriter_LettersRun [I] next letter every +$B0 frames (code read 2026-12-22)
+| TextWriter_LettersRun [C] next letter every +$B0 frames (code read 2026-12-22) [ran in MAME, step 6]
 TextWriter_LettersRun:
 	jsr	(TextWriter_PalSpeed,pc)	| 032B4C
 	nop	| 032B50
@@ -2670,7 +2670,7 @@ loc_032BA0:
 	addq.l	#0x1,0xB8(a6)	| 032BB2
 loc_032BB6:
 	rts	| 032BB6
-| TextWriter_PalSpeed [I] 50 Hz: one frame less out of 5 (code read 2026-12-22)
+| TextWriter_PalSpeed [C] 50 Hz: one frame less out of 5 (code read 2026-12-22) [ran in MAME, step 6]
 TextWriter_PalSpeed:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 032BB8
 	beq.w	loc_032BD2	| 032BBC
@@ -2680,7 +2680,7 @@ TextWriter_PalSpeed:
 	move.w	#0x5,0xB6(a6)	| 032BCC
 loc_032BD2:
 	rts	| 032BD2
-| Sound_RepeatPanned [I] task: plays sound +$B0 every +$B4 frames until bit 5 of +$B7 (code read 2026-12-22)
+| Sound_RepeatPanned [C] task: plays sound +$B0 every +$B4 frames until bit 5 of +$B7 (code read 2026-12-22) [ran in MAME, step 6]
 Sound_RepeatPanned:
 	btst.b	#0x5,0xB7(a6)	| 032BD4
 	bne.w	loc_032BFC	| 032BDA
@@ -2710,7 +2710,7 @@ loc_032C26:
 	rts	| 032C26
 loc_032C28:
 	jmp	(Task_Kill).w	| 032C28
-| Sound_RepeatStopTest [I] runs a stop test chosen by +$B6 (code read 2026-12-22)
+| Sound_RepeatStopTest [C] runs a stop test chosen by +$B6 (code read 2026-12-22) [ran in MAME, step 6]
 Sound_RepeatStopTest:
 	lea.l	(Sound_RepeatStopTests,pc),a0	| 032C2C
 	nop	| 032C30
@@ -2721,12 +2721,12 @@ Sound_RepeatStopTest:
 	movea.l	(a0,d0.w),a0	| 032C3C
 	jsr	(a0)	| 032C40
 	rts	| 032C42
-| Sound_RepeatStopTests [I] routines by +$B6 (code read 2026-12-22)
+| Sound_RepeatStopTests [C] routines by +$B6 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $032C3C)
 Sound_RepeatStopTests:
 	dc.l	Sound_RepeatStopNever
 	dc.l	Sound_RepeatStopOnHit
-| Sound_RepeatStopNever [I] no test (code read 2026-12-22)
+| Sound_RepeatStopNever [C] no test (code read 2026-12-22) [ran in MAME, step 6]
 Sound_RepeatStopNever:
 	rts	| 032C4C
 | Sound_RepeatStopOnHit [I] ends when the parent is hit (code read 2026-12-22)
@@ -2737,7 +2737,7 @@ Sound_RepeatStopOnHit:
 	jsr	(Task_Kill).w	| 032C5A
 loc_032C5E:
 	rts	| 032C5E
-| FixFont_TallLetters [I] two fix tiles per character, upper and lower half (code read 2026-12-22)
+| FixFont_TallLetters [C] two fix tiles per character, upper and lower half (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $034872)
 FixFont_TallLetters:
 	dc.w	0x0320,0x0320,0x0320,0x0320,0x0320,0x0320,0x0320,0x0320
@@ -2755,7 +2755,7 @@ FixFont_TallLetters:
 	dc.w	0x0EEC,0x0EED,0x0E62,0x0EEE,0x0ED5,0x0ED4,0x0E6E,0x0E74
 	dc.w	0x0EEF,0x0EF0,0x0EF1,0x0E63,0x0EF1,0x0EF2,0x0EF1,0x0EF3
 	dc.w	0x0EF4,0x0EF5,0x0EE0,0x0EF6,0x0EF7,0x0EF8
-| TitleSequence_AfterIntro [I] title sequence after the intro: palette, then SnkLogo_Show (code read 2026-12-22)
+| TitleSequence_AfterIntro [C] title sequence after the intro: palette, then SnkLogo_Show (code read 2026-12-22) [ran in MAME, step 6]
 TitleSequence_AfterIntro:
 	ori.b	#0x82,(DISPLAY_FLAGS-A5_BASE,a5)	| 032D4C
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 032D52
@@ -2900,7 +2900,7 @@ loc_032F8C:
 TitleFlash_Pictures:
 	btst.l	d7,(a0)	| 032F96
 	move.b	(a2),-(a0)	| 032F98
-| TitleLogo_Init [I] the SENGOKU 2 logo: sounds, one object per piece of the region's list (code read 2026-12-22)
+| TitleLogo_Init [C] the SENGOKU 2 logo: sounds, one object per piece of the region's list (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogo_Init:
 	move.w	#0x1861,d0	| 032F9A
 	jsr	(Sound_Queue).w	| 032F9E
@@ -2945,14 +2945,14 @@ loc_03301A:
 	bra.b	TitleLogo_Hold	| 033034
 loc_033036:
 	move.w	#0xFFFF,0xB8(a1)	| 033036
-| TitleLogo_Hold [I] until its animation ends (code read 2026-12-22)
+| TitleLogo_Hold [C] until its animation ends (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogo_Hold:
 	tst.b	0x79(a6)	| 03303C
 	bpl.w	loc_03306C	| 033040
 	tst.w	0xBC(a6)	| 033044
 	bne.b	loc_033066	| 033048
 	move.l	#TitleLogo_ThenScroll,(a6)	| 03304A
-| TitleLogo_ThenScroll [I] waits for the last piece, then TitleLogo_CastlePass (code read 2026-12-22)
+| TitleLogo_ThenScroll [C] waits for the last piece, then TitleLogo_CastlePass (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogo_ThenScroll:
 	movea.l	0x98(a6),a0	| 033050
 	tst.w	0xB8(a0)	| 033054
@@ -2972,14 +2972,14 @@ loc_03306C:
 	jmp	(DrawList_Add).w	| 033080
 loc_033084:
 	rts	| 033084
-| TitleLogoPiece_Init [I] one piece of the logo (code read 2026-12-22)
+| TitleLogoPiece_Init [C] one piece of the logo (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogoPiece_Init:
 	move.w	#0x5,0x72(a6)	| 033086
 	move.w	#0x2020,0x68(a6)	| 03308C
 	move.l	#Obj_Draw,0x38(a6)	| 033092
 	move.w	#0x400,0xA(a6)	| 03309A
 	move.l	#TitleLogoPiece_Delay,(a6)	| 0330A0
-| TitleLogoPiece_Delay [I] its delay (code read 2026-12-22)
+| TitleLogoPiece_Delay [C] its delay (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogoPiece_Delay:
 	subq.w	#0x1,0xB0(a6)	| 0330A6
 	bpl.w	TitleLogoPiece_Draw	| 0330AA
@@ -2989,7 +2989,7 @@ TitleLogoPiece_Delay:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0330C4
 	beq.b	TitleLogoPiece_Grow	| 0330C8
 	move.l	#0x4CCCD,0xBC(a6)	| 0330CA
-| TitleLogoPiece_Grow [I] grows to full size (code read 2026-12-22)
+| TitleLogoPiece_Grow [C] grows to full size (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogoPiece_Grow:
 	move.l	0xBC(a6),d0	| 0330D2
 	add.l	d0,0x98(a6)	| 0330D6
@@ -3013,12 +3013,12 @@ TitleLogoPiece_Grow:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 033120
 	beq.b	TitleLogoPiece_LastWait	| 033124
 	move.w	#0x19,0xB0(a6)	| 033126
-| TitleLogoPiece_LastWait [I] the last piece waits 30 frames (code read 2026-12-22)
+| TitleLogoPiece_LastWait [C] the last piece waits 30 frames (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogoPiece_LastWait:
 	subq.w	#0x1,0xB0(a6)	| 03312C
 	bne.b	TitleLogoPiece_Draw	| 033130
 	clr.w	0xB8(a6)	| 033132
-| TitleLogoPiece_Draw [I] draws it (code read 2026-12-22)
+| TitleLogoPiece_Draw [C] draws it (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogoPiece_Draw:
 	jsr	(Obj_SetShrink).w	| 033136
 	jsr	(Obj_UpdateScreenPos).w	| 03313A
@@ -3027,7 +3027,7 @@ TitleLogoPiece_Draw:
 	move.l	a0,0x3C(a6)	| 033146
 	jmp	(DrawList_Add).w	| 03314A
 	dc.b	0x4E,0x75
-| TitleLogo_CastlePass [I] code 0 sub-action 7 drawn twice, mirrored (code read 2026-12-22)
+| TitleLogo_CastlePass [C] code 0 sub-action 7 drawn twice, mirrored (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogo_CastlePass:
 	move.w	#0x0,0x72(a6)	| 033150
 	move.w	#0x7,0x74(a6)	| 033156
@@ -3045,7 +3045,7 @@ TitleLogo_CastlePass:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 03319A
 	beq.b	TitleLogo_PassWait	| 03319E
 	move.w	#0x32,0xB0(a6)	| 0331A0
-| TitleLogo_PassWait [I] 60 frames (code read 2026-12-22)
+| TitleLogo_PassWait [C] 60 frames (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogo_PassWait:
 	subq.w	#0x1,0xB0(a6)	| 0331A6
 	bne.w	loc_033274	| 0331AA
@@ -3054,7 +3054,7 @@ TitleLogo_PassWait:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0331BA
 	beq.b	TitleLogo_PassMove	| 0331BE
 	move.w	#0x8,0xB0(a6)	| 0331C0
-| TitleLogo_PassMove [I] both copies cross the screen (code read 2026-12-22)
+| TitleLogo_PassMove [C] both copies cross the screen (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogo_PassMove:
 	subq.w	#0x1,0xB0(a6)	| 0331C6
 	bne.b	loc_033222	| 0331CA
@@ -3064,7 +3064,7 @@ TitleLogo_PassMove:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0331DE
 	beq.b	TitleLogo_PassFade	| 0331E2
 	move.w	#0xD,0xB0(a6)	| 0331E4
-| TitleLogo_PassFade [I] palette fade, then Ranking_Init (code read 2026-12-22)
+| TitleLogo_PassFade [C] palette fade, then Ranking_Init (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogo_PassFade:
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 0331EA
 	lea.l	(dat_04CA52).l,a0	| 0331F0
@@ -3102,7 +3102,7 @@ loc_033238:
 	jsr	(DrawList_Add).w	| 033270
 loc_033274:
 	rts	| 033274
-| TitleLogo_LoadPicture [I] picture $44 behind the logo (code read 2026-12-22)
+| TitleLogo_LoadPicture [C] picture $44 behind the logo (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogo_LoadPicture:
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 033276
 	move.w	#0x40,d0	| 03327A
@@ -3208,7 +3208,7 @@ Title_Wait:
 	move.b	#0x0,(TEXT_MODE-A5_BASE,a5)	| 033432
 	jsr	(Fix_PrintHex2).l	| 033438
 	rts	| 03343E
-| TitleCastle_Init [I] the castle of the title screen, comes up from below (code read 2026-12-22)
+| TitleCastle_Init [C] the castle of the title screen, comes up from below (code read 2026-12-22) [ran in MAME, step 6]
 TitleCastle_Init:
 	move.w	#0x0,0x72(a6)	| 033440
 	move.w	#0x0,0x74(a6)	| 033446
@@ -3217,7 +3217,7 @@ TitleCastle_Init:
 	move.w	#0x160,0x54(a6)	| 03345A
 	move.w	#0xA0,0x50(a6)	| 033460
 	move.l	#TitleCastle_Rise,(a6)	| 033466
-| TitleCastle_Rise [I] 2 pixels per frame up to Y $70, then the logo (code read 2026-12-22)
+| TitleCastle_Rise [C] 2 pixels per frame up to Y $70, then the logo (code read 2026-12-22) [ran in MAME, step 6]
 TitleCastle_Rise:
 	subq.w	#0x2,0x54(a6)	| 03346C
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 033470
@@ -3231,14 +3231,14 @@ loc_03347E:
 	jsr	(Task_Spawn).w	| 033490
 	move.w	#0xFFFF,0xBC(a1)	| 033494
 	move.l	#TitleCastle_Draw,(a6)	| 03349A
-| TitleCastle_Draw [I] draws it (code read 2026-12-22)
+| TitleCastle_Draw [C] draws it (code read 2026-12-22) [ran in MAME, step 6]
 TitleCastle_Draw:
 	jsr	(Obj_UpdateScreenPos).w	| 0334A0
 	jsr	(Anim_SetAction).w	| 0334A4
 	jsr	(Anim_FrameOfAction).w	| 0334A8
 	move.l	a0,0x3C(a6)	| 0334AC
 	jmp	(DrawList_Add).w	| 0334B0
-| Title_PrintLegal [I] copyright lines by region and console (code read 2026-12-22)
+| Title_PrintLegal [C] copyright lines by region and console (code read 2026-12-22) [ran in MAME, step 6]
 Title_PrintLegal:
 	lea.l	(dat_04CA12).l,a0	| 0334B4
 	jsr	(Fix_DrawBlock).l	| 0334BA
@@ -3271,7 +3271,7 @@ loc_033508:
 	add.l	d1,d0	| 033510
 	dbra	d2,loc_033508	| 033512
 	rts	| 033516
-| CardCopy_Init [I] debug tool: copies the program to two cards (PROGRAM CARD COPY) (code read 2026-12-22)
+| CardCopy_Init [C] debug tool: copies the program to two cards (PROGRAM CARD COPY) (code read 2026-12-22) [ran in MAME, step 6]
 CardCopy_Init:
 	jsr	(Fix_Clear).w	| 033518
 	clr.b	(GAME_RUNNING-A5_BASE,a5)	| 03351C
@@ -3283,7 +3283,7 @@ loc_033536:
 	lea.l	(dat_04CBEC).l,a0	| 033536
 	jsr	(Fix_PrintText).w	| 03353C
 	move.l	#CardCopy_Card1,(FRAME_ROUTINE-A5_BASE,a5)	| 033540
-| CardCopy_Card1 [I] asks for card 1, A copies $000000-$07FFFF (code read 2026-12-22)
+| CardCopy_Card1 [C] asks for card 1, A copies $000000-$07FFFF (code read 2026-12-22) [ran in MAME, step 6]
 CardCopy_Card1:
 	bsr.w	CardCopy_Ready	| 033548
 	beq.w	loc_033620	| 03354C
@@ -3346,7 +3346,7 @@ loc_033620:
 loc_03362A:
 	move.l	#0xC00444,(FRAME_ROUTINE-A5_BASE,a5)	| 03362A
 	rts	| 033632
-| CardCopy_Ready [I] card present, not protected and A pressed (code read 2026-12-22)
+| CardCopy_Ready [C] card present, not protected and A pressed (code read 2026-12-22) [ran in MAME, step 6]
 CardCopy_Ready:
 	move.b	(REG_STATUS_B).l,d0	| 033634
 	andi.b	#0x30,d0	| 03363A
@@ -3391,7 +3391,7 @@ loc_0336A6:
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 0336A6
 	moveq	#0x0,d0	| 0336AC
 	rts	| 0336AE
-| Viewer_Init [I] the object viewer (debug bit 4, C on the title screen) (code read 2026-12-22)
+| Viewer_Init [C] the object viewer (debug bit 4, C on the title screen) (code read 2026-12-22) [ran in MAME, step 6]
 Viewer_Init:
 	ori.b	#0x80,(DISPLAY_FLAGS-A5_BASE,a5)	| 0336B0
 	jsr	(Fix_Clear).w	| 0336B6
@@ -3432,7 +3432,7 @@ Viewer_Init:
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 033758
 	clr.w	0x10(a6)	| 03375E
 	rts	| 033762
-| Viewer_Run [I] P2 A / B change the background picture (code read 2026-12-22)
+| Viewer_Run [C] P2 A / B change the background picture (code read 2026-12-22) [ran in MAME, step 6]
 Viewer_Run:
 	move.w	#0x786,(0x401FFE).l	| 033764
 	move.b	(P2_PRESSED-A5_BASE,a5),d0	| 03376C
@@ -3456,7 +3456,7 @@ loc_033784:
 	jsr	(Fix_PrintHex2).w	| 0337A6
 loc_0337AA:
 	rts	| 0337AA
-| ViewerObject_Init [I] the object shown (code read 2026-12-22)
+| ViewerObject_Init [C] the object shown (code read 2026-12-22) [ran in MAME, step 6]
 ViewerObject_Init:
 	move.w	#0xA0,0x50(a6)	| 0337AC
 	move.w	#0x78,0x54(a6)	| 0337B2
@@ -3468,7 +3468,7 @@ ViewerObject_Init:
 	jsr	(Task_Spawn).w	| 0337D2
 	move.l	a6,0x94(a1)	| 0337D6
 	move.l	#ViewerObject_Run,(a6)	| 0337DA
-| ViewerObject_Run [I] P1 A / B change code and sub-action, the P2 stick scrolls (code read 2026-12-22)
+| ViewerObject_Run [C] P1 A / B change code and sub-action, the P2 stick scrolls (code read 2026-12-22) [ran in MAME, step 6]
 ViewerObject_Run:
 	move.b	(P2_HELD-A5_BASE,a5),d0	| 0337E0
 	jsr	(Table_StickStep).w	| 0337E4
@@ -3538,7 +3538,7 @@ loc_033872:
 	move.w	#0x71D8,d2	| 0338A4
 	jsr	(Fix_PrintHex2).w	| 0338A8
 	rts	| 0338AC
-| ViewerCursor_Init [I] the cross that measures distances (code read 2026-12-22)
+| ViewerCursor_Init [C] the cross that measures distances (code read 2026-12-22) [ran in MAME, step 6]
 ViewerCursor_Init:
 	movea.l	0x94(a6),a4	| 0338AE
 	move.w	0x50(a4),0x50(a6)	| 0338B2
@@ -3553,7 +3553,7 @@ ViewerCursor_Init:
 	jsr	(Anim_FrameOfAction).w	| 0338E8
 	move.l	a0,0x3C(a6)	| 0338EC
 	move.l	#ViewerCursor_Run,(a6)	| 0338F0
-| ViewerCursor_Run [I] P1 stick moves it, D switches to the range box (code read 2026-12-22)
+| ViewerCursor_Run [C] P1 stick moves it, D switches to the range box (code read 2026-12-22) [ran in MAME, step 6]
 ViewerCursor_Run:
 	movea.l	0x94(a6),a4	| 0338F6
 	btst.b	#0x7,(P2_PRESSED-A5_BASE,a5)	| 0338FA
@@ -3721,7 +3721,7 @@ Ending_Show:
 | Ending_Scene [C] the ending scene (flying castle, region text by Ending_Text), about 3,000 frames; MAME frame log
 Ending_Scene:
 	rts	| 033B7E
-| Ending_Start [I] starts Ending_Controller (code read 2026-12-22)
+| Ending_Start [C] starts Ending_Controller (code read 2026-12-22) [ran in MAME, step 6]
 Ending_Start:
 	clr.w	(0x401FFE).l	| 033B80
 	move.w	#0x1080,(FIX_SCROLL_A-A5_BASE,a5)	| 033B86
@@ -3734,10 +3734,10 @@ Ending_Start:
 	jsr	(Task_Spawn).l	| 033BA8
 	jsr	(Obj_ResetFields).l	| 033BAE
 	rts	| 033BB4
-| Ending_Idle [I] controller waiting for its objects (code read 2026-12-22)
+| Ending_Idle [C] controller waiting for its objects (code read 2026-12-22) [ran in MAME, step 6]
 Ending_Idle:
 	rts	| 033BB6
-| Ending_Controller [I] spawns the flying castle (code read 2026-12-22)
+| Ending_Controller [C] spawns the flying castle (code read 2026-12-22) [ran in MAME, step 6]
 Ending_Controller:
 	clr.b	0xB7(a6)	| 033BB8
 	lea.l	(EndingCastle_Init,pc),a0	| 033BBC
@@ -3751,7 +3751,7 @@ Ending_Controller:
 	move.l	a6,0x94(a1)	| 033BE2
 	move.l	#Ending_Idle,(a6)	| 033BE6
 	rts	| 033BEC
-| Ending_SpawnShadows [I] object that comes together from two sides (code read 2026-12-22)
+| Ending_SpawnShadows [C] object that comes together from two sides (code read 2026-12-22) [ran in MAME, step 6]
 Ending_SpawnShadows:
 	lea.l	(EndingFlash_Init,pc),a0	| 033BEE
 	nop	| 033BF2
@@ -3766,12 +3766,12 @@ Ending_SpawnShadows:
 	rts	| 033C1E
 dat_033C20:
 	dc.b	0x7F,0xFF
-| Ending_FlashStart [I] backdrop colour $7FFF for 3 frames (code read 2026-12-22)
+| Ending_FlashStart [C] backdrop colour $7FFF for 3 frames (code read 2026-12-22) [ran in MAME, step 6]
 Ending_FlashStart:
 	move.w	#0x3,0xB0(a6)	| 033C22
 	move.w	(dat_033C20,pc),(0x401FFE).l	| 033C28
 	move.l	#Ending_FlashRun,(a6)	| 033C30
-| Ending_FlashRun [I] then black again (code read 2026-12-22)
+| Ending_FlashRun [C] then black again (code read 2026-12-22) [ran in MAME, step 6]
 Ending_FlashRun:
 	subq.w	#0x1,0xB0(a6)	| 033C36
 	bpl.w	Screen_Return	| 033C3A
@@ -3779,7 +3779,7 @@ Ending_FlashRun:
 	ori.b	#0x1,0xB7(a6)	| 033C44
 	move.l	#Ending_Idle,(a6)	| 033C4A
 	rts	| 033C50
-| Ending_SpawnBlast [I] last explosion (code read 2026-12-22)
+| Ending_SpawnBlast [C] last explosion (code read 2026-12-22) [ran in MAME, step 6]
 Ending_SpawnBlast:
 	ori.b	#0x20,0xB7(a6)	| 033C52
 	lea.l	(EndingBlast_Init,pc),a0	| 033C58
@@ -3793,13 +3793,13 @@ Ending_SpawnBlast:
 	move.l	a6,0x94(a1)	| 033C7E
 	move.l	#Ending_Idle,(a6)	| 033C82
 	rts	| 033C88
-| Ending_BlastWait [I] 150 frames (code read 2026-12-22)
+| Ending_BlastWait [C] 150 frames (code read 2026-12-22) [ran in MAME, step 6]
 Ending_BlastWait:
 	move.w	#0x96,0xB0(a6)	| 033C8A
 	move.l	#Ending_Picture1Palette,0xC(a6)	| 033C90
 	move.l	#Screen_WaitHidden,(a6)	| 033C98
 	bra.w	Screen_WaitHidden	| 033C9E
-| Ending_Picture1Palette [I] palette of the first picture (code read 2026-12-22)
+| Ending_Picture1Palette [C] palette of the first picture (code read 2026-12-22) [ran in MAME, step 6]
 Ending_Picture1Palette:
 	move.w	#0x3F,(FADE_LEVEL-A5_BASE,a5)	| 033CA2
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 033CA8
@@ -3807,7 +3807,7 @@ Ending_Picture1Palette:
 	jsr	(Palette_LoadArea).w	| 033CB4
 	move.l	#Ending_Picture1,(a6)	| 033CB8
 	rts	| 033CBE
-| Ending_Picture1 [I] sound $44, picture $5C (code read 2026-12-22)
+| Ending_Picture1 [C] sound $44, picture $5C (code read 2026-12-22) [ran in MAME, step 6]
 Ending_Picture1:
 	move.w	#0x44,d0	| 033CC0
 	jsr	(Sound_Queue).w	| 033CC4
@@ -3823,7 +3823,7 @@ Ending_Picture1:
 	jsr	(BgLayer_LoadPicture).l	| 033CE6
 	move.l	#Ending_Text,0xC(a6)	| 033CEC
 	move.l	#Ending_Picture1FadeIn,(a6)	| 033CF4
-| Ending_Picture1FadeIn [I] then Ending_Text (code read 2026-12-22)
+| Ending_Picture1FadeIn [C] then Ending_Text (code read 2026-12-22) [ran in MAME, step 6]
 Ending_Picture1FadeIn:
 	lea.l	(dat_04CED8).l,a0	| 033CFA
 	bra.w	loc_032984	| 033D00
@@ -3856,7 +3856,7 @@ loc_033D5C:
 	move.l	#Ending_TextHold,0xC(a6)	| 033D5C
 	move.l	#Screen_WaitHidden,(a6)	| 033D64
 	bra.w	Screen_WaitHidden	| 033D6A
-| Ending_TextHold [I] sound $F8, 200 frames (code read 2026-12-22)
+| Ending_TextHold [C] sound $F8, 200 frames (code read 2026-12-22) [ran in MAME, step 6]
 Ending_TextHold:
 	move.w	#0xF8,d0	| 033D6E
 	jsr	(Sound_Queue).w	| 033D72
@@ -3868,20 +3868,20 @@ loc_033D8A:
 	move.l	#Ending_TextClear,0xC(a6)	| 033D8A
 	move.l	#Screen_WaitHidden,(a6)	| 033D92
 	bra.w	Screen_WaitHidden	| 033D98
-| Ending_TextClear [I] clears the text (code read 2026-12-22)
+| Ending_TextClear [C] clears the text (code read 2026-12-22) [ran in MAME, step 6]
 Ending_TextClear:
 	jsr	(Fix_Clear).l	| 033D9C
 	move.l	#Ending_ToWalk,0xC(a6)	| 033DA2
 	move.l	#Ending_Picture1FadeOut,(a6)	| 033DAA
-| Ending_Picture1FadeOut [I] palette fade (code read 2026-12-22)
+| Ending_Picture1FadeOut [C] palette fade (code read 2026-12-22) [ran in MAME, step 6]
 Ending_Picture1FadeOut:
 	lea.l	(dat_04CF1E).l,a0	| 033DB0
 	bra.w	loc_032960	| 033DB6
-| Ending_ToWalk [I] one frame (code read 2026-12-22)
+| Ending_ToWalk [C] one frame (code read 2026-12-22) [ran in MAME, step 6]
 Ending_ToWalk:
 	move.l	#Ending_WalkPalette,(a6)	| 033DBA
 	rts	| 033DC0
-| Ending_WalkPalette [I] palette of the city (code read 2026-12-22)
+| Ending_WalkPalette [C] palette of the city (code read 2026-12-22) [ran in MAME, step 6]
 Ending_WalkPalette:
 	move.w	#0x3F,(FADE_LEVEL-A5_BASE,a5)	| 033DC2
 	move.w	#0xFFFF,(AREA_PALETTE_SET-A5_BASE,a5)	| 033DC8
@@ -3889,7 +3889,7 @@ Ending_WalkPalette:
 	jsr	(Palette_LoadArea).w	| 033DD4
 	move.l	#Ending_Walk,(a6)	| 033DD8
 	rts	| 033DDE
-| Ending_Walk [I] the city scrolls and slows down, one walking hero per player who finished (code read 2026-12-22)
+| Ending_Walk [C] the city scrolls and slows down, one walking hero per player who finished (code read 2026-12-22) [ran in MAME, step 6]
 Ending_Walk:
 	andi.b	#0xFE,0xB7(a6)	| 033DE0
 	clr.b	(BG0_FLAGS-A5_BASE,a5)	| 033DE6
@@ -3953,7 +3953,7 @@ loc_033EAE:
 loc_033EE4:
 	move.l	#Ending_WalkStop,0xC(a6)	| 033EE4
 	move.l	#Ending_WalkFadeIn,(a6)	| 033EEC
-| Ending_WalkFadeIn [I] palette fade while the scroll slows down (code read 2026-12-22)
+| Ending_WalkFadeIn [C] palette fade while the scroll slows down (code read 2026-12-22) [ran in MAME, step 6]
 Ending_WalkFadeIn:
 	move.l	0xB8(a6),d0	| 033EF2
 	sub.l	d0,(RASTER_STRENGTH-A5_BASE,a5)	| 033EF6
@@ -3967,7 +3967,7 @@ Ending_UnusedSlowDown:
 	move.l	#0x26666,0xB8(a6)	| 033F14
 loc_033F1C:
 	move.l	#Ending_WalkStop,(a6)	| 033F1C
-| Ending_WalkStop [I] until the scroll stops, then the forms leave the heroes (code read 2026-12-22)
+| Ending_WalkStop [C] until the scroll stops, then the forms leave the heroes (code read 2026-12-22) [ran in MAME, step 6]
 Ending_WalkStop:
 	move.l	0xB8(a6),d0	| 033F22
 	sub.l	d0,(RASTER_STRENGTH-A5_BASE,a5)	| 033F26
@@ -3979,7 +3979,7 @@ loc_033F30:
 	ori.b	#0x1,0xB7(a6)	| 033F38
 	move.l	#Ending_Idle,(a6)	| 033F3E
 	rts	| 033F44
-| Ending_LastText1 [I] text 3 of the region (code read 2026-12-22)
+| Ending_LastText1 [C] text 3 of the region (code read 2026-12-22) [ran in MAME, step 6]
 Ending_LastText1:
 	moveq	#0x0,d0	| 033F46
 	move.b	(REGION-A5_BASE,a5),d0	| 033F48
@@ -3997,7 +3997,7 @@ Ending_LastText1:
 	move.l	#Ending_LastText2,0xC(a1)	| 033F6E
 	move.l	#Ending_Idle,(a6)	| 033F76
 	rts	| 033F7C
-| Ending_LastText2 [I] text 4 of the region (code read 2026-12-22)
+| Ending_LastText2 [C] text 4 of the region (code read 2026-12-22) [ran in MAME, step 6]
 Ending_LastText2:
 	jsr	(Fix_Clear).l	| 033F7E
 	moveq	#0x0,d0	| 033F84
@@ -4016,7 +4016,7 @@ Ending_LastText2:
 	move.l	#Ending_LastTextHold,0xC(a1)	| 033FAC
 	move.l	#Ending_Idle,(a6)	| 033FB4
 	rts	| 033FBA
-| Ending_LastTextHold [I] 315 frames (code read 2026-12-22)
+| Ending_LastTextHold [C] 315 frames (code read 2026-12-22) [ran in MAME, step 6]
 Ending_LastTextHold:
 	move.w	#0x13B,0xB0(a6)	| 033FBC
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 033FC2
@@ -4026,21 +4026,21 @@ loc_033FD0:
 	move.l	#Ending_LastTextClear,0xC(a6)	| 033FD0
 	move.l	#Screen_WaitHidden,(a6)	| 033FD8
 	bra.w	Screen_WaitHidden	| 033FDE
-| Ending_LastTextClear [I] clears the text (code read 2026-12-22)
+| Ending_LastTextClear [C] clears the text (code read 2026-12-22) [ran in MAME, step 6]
 Ending_LastTextClear:
 	jsr	(Fix_Clear).l	| 033FE2
 	move.l	#Ending_ToStaffRoll,0xC(a6)	| 033FE8
 	move.l	#Ending_LastFadeOut,(a6)	| 033FF0
-| Ending_LastFadeOut [I] palette fade (code read 2026-12-22)
+| Ending_LastFadeOut [C] palette fade (code read 2026-12-22) [ran in MAME, step 6]
 Ending_LastFadeOut:
 	lea.l	(dat_04D00A).l,a0	| 033FF6
 	bra.w	loc_032960	| 033FFC
-| Ending_ToStaffRoll [I] StaffRoll_Init (code read 2026-12-22)
+| Ending_ToStaffRoll [C] StaffRoll_Init (code read 2026-12-22) [ran in MAME, step 6]
 Ending_ToStaffRoll:
 	move.l	#Ending_Idle,(a6)	| 034000
 	move.l	#StaffRoll_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 034006
 	rts	| 03400E
-| EndingCastle_Init [I] the flying castle, sound $47 (code read 2026-12-22)
+| EndingCastle_Init [C] the flying castle, sound $47 (code read 2026-12-22) [ran in MAME, step 6]
 EndingCastle_Init:
 	move.w	#0x47,d0	| 034010
 	jsr	(Sound_Queue).w	| 034014
@@ -4050,12 +4050,12 @@ EndingCastle_Init:
 	move.w	#0x50,0xB0(a6)	| 034026
 loc_03402C:
 	move.l	#EndingCastle_Wait,(a6)	| 03402C
-| EndingCastle_Wait [I] 120 frames (code read 2026-12-22)
+| EndingCastle_Wait [C] 120 frames (code read 2026-12-22) [ran in MAME, step 6]
 EndingCastle_Wait:
 	subq.w	#0x1,0xB0(a6)	| 034032
 	bne.w	Screen_Draw	| 034036
 	move.l	#EndingCastle_Shrink,(a6)	| 03403A
-| EndingCastle_Shrink [I] flies away, shrink to $E0 (code read 2026-12-22)
+| EndingCastle_Shrink [C] flies away, shrink to $E0 (code read 2026-12-22) [ran in MAME, step 6]
 EndingCastle_Shrink:
 	subq.b	#0x1,0x68(a6)	| 034040
 	subq.b	#0x1,0x69(a6)	| 034044
@@ -4064,20 +4064,20 @@ EndingCastle_Shrink:
 	movea.l	0x94(a6),a0	| 034052
 	move.l	#Ending_SpawnShadows,(a0)	| 034056
 	move.l	#EndingCastle_Hold,(a6)	| 03405C
-| EndingCastle_Hold [I] until the explosion (code read 2026-12-22)
+| EndingCastle_Hold [C] until the explosion (code read 2026-12-22) [ran in MAME, step 6]
 EndingCastle_Hold:
 	movea.l	0x94(a6),a0	| 034062
 	btst.b	#0x5,0xB7(a0)	| 034066
 	beq.w	Screen_Draw	| 03406C
 	jmp	(Task_Kill).l	| 034070
-| EndingFlash_Init [I] drawn on two sides in turn (code read 2026-12-22)
+| EndingFlash_Init [C] drawn on two sides in turn (code read 2026-12-22) [ran in MAME, step 6]
 EndingFlash_Init:
 	move.l	#0x500000,0xB8(a6)	| 034076
 	move.l	#0xF00000,0xBC(a6)	| 03407E
 	move.l	#0x18000,0x5C(a6)	| 034086
 	clr.b	0xB7(a6)	| 03408E
 	move.l	#EndingFlash_Close,(a6)	| 034092
-| EndingFlash_Close [I] both sides close in on the castle (code read 2026-12-22)
+| EndingFlash_Close [C] both sides close in on the castle (code read 2026-12-22) [ran in MAME, step 6]
 EndingFlash_Close:
 	eori.b	#0x1,0xB7(a6)	| 034098
 	beq.w	loc_0340B4	| 03409E
@@ -4095,7 +4095,7 @@ loc_0340B4:
 	move.l	#Ending_FlashStart,(a0)	| 0340D0
 	clr.b	0xB0(a6)	| 0340D6
 	move.l	#EndingFlash_Pieces,(a6)	| 0340DA
-| EndingFlash_Pieces [I] after the flash: EndingFlash_SpawnPieces (code read 2026-12-22)
+| EndingFlash_Pieces [C] after the flash: EndingFlash_SpawnPieces (code read 2026-12-22) [ran in MAME, step 6]
 EndingFlash_Pieces:
 	movea.l	0x94(a6),a0	| 0340E0
 	btst.b	#0x0,0xB7(a0)	| 0340E4
@@ -4105,25 +4105,25 @@ EndingFlash_Pieces:
 	andi.b	#0xDF,0xB7(a6)	| 0340F4
 	move.w	#0xB4,0xB2(a6)	| 0340FA
 	move.l	#EndingFlash_Wait,(a6)	| 034100
-| EndingFlash_Wait [I] 180 frames (code read 2026-12-22)
+| EndingFlash_Wait [C] 180 frames (code read 2026-12-22) [ran in MAME, step 6]
 EndingFlash_Wait:
 	subq.w	#0x1,0xB2(a6)	| 034106
 	bpl.w	loc_0345A4	| 03410A
 	ori.b	#0x20,0xB7(a6)	| 03410E
 	move.l	#EndingFlash_Blast,(a6)	| 034114
 	bra.w	loc_0345A4	| 03411A
-| EndingFlash_Blast [I] starts the last explosion (code read 2026-12-22)
+| EndingFlash_Blast [C] starts the last explosion (code read 2026-12-22) [ran in MAME, step 6]
 EndingFlash_Blast:
 	movea.l	0x94(a6),a0	| 03411E
 	move.l	#Ending_SpawnBlast,(a0)	| 034122
 	move.l	#EndingFlash_End,(a6)	| 034128
-| EndingFlash_End [I] ends with it (code read 2026-12-22)
+| EndingFlash_End [C] ends with it (code read 2026-12-22) [ran in MAME, step 6]
 EndingFlash_End:
 	movea.l	0x94(a6),a0	| 03412E
 	btst.b	#0x5,0xB7(a0)	| 034132
 	beq.w	loc_0345A4	| 034138
 	jmp	(Task_Kill).w	| 03413C
-| EndingFlash_SpawnPieces [I] five explosions around the castle (code read 2026-12-22)
+| EndingFlash_SpawnPieces [C] five explosions around the castle (code read 2026-12-22) [ran in MAME, step 6]
 EndingFlash_SpawnPieces:
 	lea.l	(EndingPiece_Speeds,pc),a3	| 034140
 	nop	| 034144
@@ -4161,16 +4161,16 @@ loc_034156:
 loc_0341BC:
 	dbra	d1,loc_034156	| 0341BC
 	rts	| 0341C0
-| EndingPiece_Speeds [I] speeds of the five (code read 2026-12-22)
+| EndingPiece_Speeds [C] speeds of the five (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $03419E)
 EndingPiece_Speeds:
 	dc.w	0x0004,0x0017,0xFFDC,0x0000,0xFFF4,0x002A,0x0003,0xFFF5
 	dc.w	0xFFD8,0xFFEB
-| EndingPiece_Delays [I] delays of the five (code read 2026-12-22)
+| EndingPiece_Delays [C] delays of the five (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $0341AA)
 EndingPiece_Delays:
 	dc.b	0x00,0x0F,0x1E,0x2D,0x3C,0xFF
-| EndingPiece_Wait [I] its delay, loops (code read 2026-12-22)
+| EndingPiece_Wait [C] its delay, loops (code read 2026-12-22) [ran in MAME, step 6]
 EndingPiece_Wait:
 	subq.w	#0x1,0xB0(a6)	| 0341DC
 	bpl.w	Screen_Return	| 0341E0
@@ -4178,7 +4178,7 @@ EndingPiece_Wait:
 	move.l	#EndingPiece_Run,(a6)	| 0341EA
 	clr.b	0x71(a6)	| 0341F0
 	andi.b	#0x7F,0x79(a6)	| 0341F4
-| EndingPiece_Run [I] explosion that follows the castle (code read 2026-12-22)
+| EndingPiece_Run [C] explosion that follows the castle (code read 2026-12-22) [ran in MAME, step 6]
 EndingPiece_Run:
 	movea.l	0x94(a6),a0	| 0341FA
 	btst.b	#0x5,0xB7(a0)	| 0341FE
@@ -4196,12 +4196,12 @@ EndingPiece_Run:
 	bra.b	EndingPiece_Wait	| 034236
 loc_034238:
 	move.l	#EndingPiece_Last,(a6)	| 034238
-| EndingPiece_Last [I] ends with its animation (code read 2026-12-22)
+| EndingPiece_Last [C] ends with its animation (code read 2026-12-22) [ran in MAME, step 6]
 EndingPiece_Last:
 	tst.b	0x79(a6)	| 03423E
 	bpl.w	Screen_Draw	| 034242
 	jmp	(Task_Kill).l	| 034246
-| EndingBlast_Init [I] last explosion, sounds $18BA, $18BB, $18EC (code read 2026-12-22)
+| EndingBlast_Init [C] last explosion, sounds $18BA, $18BB, $18EC (code read 2026-12-22) [ran in MAME, step 6]
 EndingBlast_Init:
 	move.w	#0x18BA,d0	| 03424C
 	jsr	(Sound_Queue).w	| 034250
@@ -4211,14 +4211,14 @@ EndingBlast_Init:
 	jsr	(Sound_Queue).w	| 034260
 	andi.b	#0x7F,0x79(a6)	| 034264
 	move.l	#EndingBlast_Run,(a6)	| 03426A
-| EndingBlast_Run [I] then Ending_BlastWait (code read 2026-12-22)
+| EndingBlast_Run [C] then Ending_BlastWait (code read 2026-12-22) [ran in MAME, step 6]
 EndingBlast_Run:
 	tst.b	0x79(a6)	| 034270
 	bpl.w	Screen_Draw	| 034274
 	movea.l	0x94(a6),a0	| 034278
 	move.l	#Ending_BlastWait,(a0)	| 03427C
 	jmp	(Task_Kill).l	| 034282
-| EndingHero_Walk [I] a walking hero; when the scroll stops, Mike comes out of him (code read 2026-12-22)
+| EndingHero_Walk [C] a walking hero; when the scroll stops, Mike comes out of him (code read 2026-12-22) [ran in MAME, step 6]
 EndingHero_Walk:
 	movea.l	0x94(a6),a0	| 034288
 	btst.b	#0x0,0xB7(a0)	| 03428C
@@ -4240,7 +4240,7 @@ loc_0342D0:
 	move.l	#EndingHero_Tengu,0xA4(a6)	| 0342D4
 	move.l	#Screen_Draw,(a6)	| 0342DC
 	bra.w	Screen_Draw	| 0342E2
-| EndingHero_Tengu [I] then Crow Tengu God (code read 2026-12-22)
+| EndingHero_Tengu [C] then Crow Tengu God (code read 2026-12-22) [ran in MAME, step 6]
 EndingHero_Tengu:
 	lea.l	(EndingForm_Init,pc),a0	| 0342E6
 	nop	| 0342EA
@@ -4259,7 +4259,7 @@ loc_034320:
 	move.l	#EndingHero_Kirimaru,0xA4(a6)	| 034324
 	move.l	#Screen_Draw,(a6)	| 03432C
 	bra.w	Screen_Draw	| 034332
-| EndingHero_Kirimaru [I] then Kirimaru (code read 2026-12-22)
+| EndingHero_Kirimaru [C] then Kirimaru (code read 2026-12-22) [ran in MAME, step 6]
 EndingHero_Kirimaru:
 	lea.l	(EndingForm_Init,pc),a0	| 034336
 	nop	| 03433A
@@ -4278,7 +4278,7 @@ loc_034370:
 	move.l	#EndingHero_Leave,0xA4(a6)	| 034374
 	move.l	#Screen_Draw,(a6)	| 03437C
 	bra.w	Screen_Draw	| 034382
-| EndingHero_Leave [I] turns round (code read 2026-12-22)
+| EndingHero_Leave [C] turns round (code read 2026-12-22) [ran in MAME, step 6]
 EndingHero_Leave:
 	move.w	0xB2(a6),0x74(a6)	| 034386
 	ori.b	#0x1,0x22(a6)	| 03438C
@@ -4288,7 +4288,7 @@ EndingHero_Leave:
 	move.l	#0x13333,0x5C(a6)	| 0343A2
 loc_0343AA:
 	move.l	#EndingHero_WalkOff,(a6)	| 0343AA
-| EndingHero_WalkOff [I] off the screen to the left; the last one starts the texts (code read 2026-12-22)
+| EndingHero_WalkOff [C] off the screen to the left; the last one starts the texts (code read 2026-12-22) [ran in MAME, step 6]
 EndingHero_WalkOff:
 	move.l	0x5C(a6),d0	| 0343B0
 	sub.l	d0,0x50(a6)	| 0343B4
@@ -4303,7 +4303,7 @@ loc_0343D4:
 	movea.l	0x94(a6),a0	| 0343D4
 	move.l	#Ending_LastText1,(a0)	| 0343D8
 	rts	| 0343DE
-| EndingForm_Init [I] a form that leaves its hero (code read 2026-12-22)
+| EndingForm_Init [C] a form that leaves its hero (code read 2026-12-22) [ran in MAME, step 6]
 EndingForm_Init:
 	movea.l	0x94(a6),a0	| 0343E0
 	move.w	0x50(a0),0x50(a6)	| 0343E4
@@ -4324,7 +4324,7 @@ loc_034428:
 	clr.w	0xF2(a6)	| 03443E
 	clr.w	0xF6(a6)	| 034442
 	move.l	#EndingForm_Move,(a6)	| 034446
-| EndingForm_Move [I] goes right and shrinks away, blinking (code read 2026-12-22)
+| EndingForm_Move [C] goes right and shrinks away, blinking (code read 2026-12-22) [ran in MAME, step 6]
 EndingForm_Move:
 	move.l	0x5C(a6),d0	| 03444C
 	add.l	d0,0x50(a6)	| 034450
@@ -4354,7 +4354,7 @@ loc_0344BC:
 	eori.b	#0x2,0xB7(a6)	| 0344BC
 	beq.w	Screen_DrawNoShrink	| 0344C2
 	bra.w	Screen_Return	| 0344C6
-| EndingFormLight_Init [I] light where the form ended, sound $185D (code read 2026-12-22)
+| EndingFormLight_Init [C] light where the form ended, sound $185D (code read 2026-12-22) [ran in MAME, step 6]
 EndingFormLight_Init:
 	move.w	#0x185D,d0	| 0344CA
 	jsr	(Sound_Queue).w	| 0344CE
@@ -4366,7 +4366,7 @@ EndingFormLight_Init:
 	andi.b	#0x7F,0x79(a6)	| 0344EE
 	clr.w	0xB0(a6)	| 0344F4
 	move.l	#EndingFormLight_Run,(a6)	| 0344F8
-| EndingFormLight_Run [I] then EndingFormBurst_Init (code read 2026-12-22)
+| EndingFormLight_Run [C] then EndingFormBurst_Init (code read 2026-12-22) [ran in MAME, step 6]
 EndingFormLight_Run:
 	tst.b	0x79(a6)	| 0344FE
 	bpl.w	loc_0345A4	| 034502
@@ -4382,7 +4382,7 @@ EndingFormLight_Run:
 	move.l	a6,0x94(a1)	| 034532
 	andi.b	#0xDF,0xB7(a6)	| 034536
 	move.l	#EndingFormLight_End,(a6)	| 03453C
-| EndingFormLight_End [I] next form of the same hero (code read 2026-12-22)
+| EndingFormLight_End [C] next form of the same hero (code read 2026-12-22) [ran in MAME, step 6]
 EndingFormLight_End:
 	btst.b	#0x5,0xB7(a6)	| 034542
 	beq.w	loc_0345A4	| 034548
@@ -4391,7 +4391,7 @@ EndingFormLight_End:
 	movea.l	0x94(a0),a0	| 034556
 	move.l	0xA4(a0),(a0)	| 03455A
 	jmp	(Task_Kill).l	| 03455E
-| EndingFormBurst_Init [I] burst, sound $185C (code read 2026-12-22)
+| EndingFormBurst_Init [C] burst, sound $185C (code read 2026-12-22) [ran in MAME, step 6]
 EndingFormBurst_Init:
 	move.w	#0x185C,d0	| 034564
 	jsr	(Sound_Queue).w	| 034568
@@ -4401,7 +4401,7 @@ EndingFormBurst_Init:
 	move.w	0x54(a0),0x54(a6)	| 03457C
 	andi.b	#0x7F,0x79(a6)	| 034582
 	move.l	#EndingFormBurst_Run,(a6)	| 034588
-| EndingFormBurst_Run [I] ends with its animation (code read 2026-12-22)
+| EndingFormBurst_Run [C] ends with its animation (code read 2026-12-22) [ran in MAME, step 6]
 EndingFormBurst_Run:
 	tst.b	0x79(a6)	| 03458E
 	bpl.w	Screen_Draw	| 034592
@@ -4412,7 +4412,7 @@ loc_0345A4:
 	eori.b	#0x1,0xB0(a6)	| 0345A4
 	beq.w	Screen_Draw	| 0345AA
 	bra.w	Screen_Return	| 0345AE
-| Ranking_SetDefaults [I] copies the ten default scores and names (code read 2026-12-22)
+| Ranking_SetDefaults [C] copies the ten default scores and names (code read 2026-12-22) [ran in MAME, step 6]
 Ranking_SetDefaults:
 	lea.l	(TABLE_100004-A5_BASE,a5),a0	| 0345B2
 	lea.l	(Ranking_Defaults,pc),a1	| 0345B6
@@ -4437,7 +4437,7 @@ Ranking_SetDefaults:
 	move.l	(a1)+,(a0)+	| 0345DE
 	move.l	(a1),(a0)	| 0345E0
 	rts	| 0345E2
-| Ranking_Defaults [I] score in BCD and three letters: SNK, X, SSS, NKY, DEG, MVS, NEO, GEO, UFO, CAN (code read 2026-12-22)
+| Ranking_Defaults [C] score in BCD and three letters: SNK, X, SSS, NKY, DEG, MVS, NEO, GEO, UFO, CAN (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0345BA)
 Ranking_Defaults:
 	dc.l	0x00102400,0x534E4B20,0x00068040,0x20582020
@@ -4445,7 +4445,7 @@ Ranking_Defaults:
 	dc.l	0x00056000,0x44454720,0x00048000,0x4D565320
 	dc.l	0x00021800,0x4E454F20,0x00019500,0x47454F20
 	dc.l	0x00000143,0x55464F20,0x00000110,0x43414E20
-| NameEntry_Start [I] opens the name entry when the score enters the table (code read 2026-12-22)
+| NameEntry_Start [C] opens the name entry when the score enters the table (code read 2026-12-22) [ran in MAME, step 6]
 NameEntry_Start:
 	lea.l	(TABLE_100004-A5_BASE,a5),a4	| 034634
 	lea.l	(TABLE_100004-A5_BASE,a5),a0	| 034638
@@ -4481,7 +4481,7 @@ loc_034668:
 	bsr.w	Fix_PrintTall	| 03469E
 	move.w	d7,d1	| 0346A2
 	rts	| 0346A4
-| Ranking_FindPlace [I] place of the score in the table (code read 2026-12-22)
+| Ranking_FindPlace [C] place of the score in the table (code read 2026-12-22) [ran in MAME, step 6]
 Ranking_FindPlace:
 	lea.l	(TABLE_100004-A5_BASE,a5),a4	| 0346A6
 	lea.l	(TABLE_100004-A5_BASE,a5),a0	| 0346AA
@@ -4497,7 +4497,7 @@ loc_0346BA:
 	dbra	d1,loc_0346BA	| 0346C0
 loc_0346C4:
 	rts	| 0346C4
-| NameEntry_Run [I] left / right change the letter, A next, B back, 900 frames per letter (code read 2026-12-22)
+| NameEntry_Run [C] left / right change the letter, A next, B back, 900 frames per letter (code read 2026-12-22) [ran in MAME, step 6]
 NameEntry_Run:
 	lea.l	(TABLE_100004-A5_BASE,a5),a4	| 0346C6
 	move.b	(P1_PRESSED-A5_BASE,a5),d6	| 0346CA
@@ -4608,7 +4608,7 @@ loc_03480E:
 	bsr.w	Ranking_Insert	| 03480E
 	moveq	#0x1,d0	| 034812
 	rts	| 034814
-| Ranking_Insert [I] inserts score and name, moves the others down (code read 2026-12-22)
+| Ranking_Insert [C] inserts score and name, moves the others down (code read 2026-12-22) [ran in MAME, step 6]
 Ranking_Insert:
 	lea.l	(TABLE_100004-A5_BASE,a5),a0	| 034816
 	moveq	#0x9,d2	| 03481A
@@ -4624,14 +4624,14 @@ loc_034822:
 	move.l	d3,0x56(a4)	| 034830
 	dbra	d1,loc_034822	| 034834
 	rts	| 034838
-| Fix_AddrOfColRow2 [I] same as Fix_AddrOfColRow (code read 2026-12-22)
+| Fix_AddrOfColRow2 [C] same as Fix_AddrOfColRow (code read 2026-12-22) [ran in MAME, step 6]
 Fix_AddrOfColRow2:
 	lsl.w	#0x5,d0	| 03483A
 	add.w	d1,d0	| 03483C
 	addi.w	#0x7002,d0	| 03483E
 	swap	d0	| 034842
 	rts	| 034844
-| NameEntry_LetterIndex [I] index of a letter in NameEntry_Letters (code read 2026-12-22)
+| NameEntry_LetterIndex [C] index of a letter in NameEntry_Letters (code read 2026-12-22) [ran in MAME, step 6]
 NameEntry_LetterIndex:
 	moveq	#0x0,d1	| 034846
 	lea.l	(NameEntry_Letters,pc),a0	| 034848
@@ -4642,7 +4642,7 @@ loc_03484C:
 loc_034852:
 	addq.w	#0x1,d1	| 034852
 	bra.b	loc_03484C	| 034854
-| Fix_PrintTall [I] prints with FixFont_TallLetters (code read 2026-12-22)
+| Fix_PrintTall [C] prints with FixFont_TallLetters (code read 2026-12-22) [ran in MAME, step 6]
 Fix_PrintTall:
 	move.l	d0,d2	| 034856
 	swap	d2	| 034858
@@ -4665,12 +4665,12 @@ loc_03485A:
 	bra.b	loc_03485A	| 034890
 loc_034892:
 	rts	| 034892
-| NameEntry_Letters [I] A to Z, dot, space (code read 2026-12-22)
+| NameEntry_Letters [C] A to Z, dot, space (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $034734)
 NameEntry_Letters:
 	dc.b	0x41,0x42,0x43,0x44,0x45,0x46,0x47,0x48,0x49,0x4A,0x4B,0x4C,0x4D,0x4E,0x4F,0x50
 	dc.b	0x51,0x52,0x53,0x54,0x55,0x56,0x57,0x58,0x59,0x5A,0x2E,0x20
-| NameEntry_Blank [I] a space that makes the letter blink, followed by an unused copy of the default ranking (code read 2026-12-22)
+| NameEntry_Blank [C] a space that makes the letter blink, followed by an unused copy of the default ranking (code read 2026-12-22) [read in MAME, step 6]
 NameEntry_Blank:
 	dc.b	0x20,0xFF,0xF0,0x10,0x24,0x00,0x53,0x4E,0x4B,0x20,0xF0,0x06,0x80,0x40,0x20,0x58
 	dc.b	0x20,0x20,0xF0,0x05,0x80,0x00,0x53,0x53,0x53,0x20,0xF0,0x05,0x70,0x00,0x4E,0x4B
@@ -5360,7 +5360,7 @@ PalEdit2_TextRgb:
 PalEdit2_TextRows:
 	dc.b	0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x41,0x42,0x43,0x44,0x45,0x46
 	dc.b	0xFF,0xFF
-| Raster_Update [I] chooses the line effect of the frame by RASTER_KIND, off when RASTER_ON is 0 (code read 2026-12-22)
+| Raster_Update [C] chooses the line effect of the frame by RASTER_KIND, off when RASTER_ON is 0 (code read 2026-12-22) [ran in MAME, step 6]
 Raster_Update:
 	tst.b	(RASTER_ON-A5_BASE,a5)	| 0350C2
 	beq.w	loc_0350D8	| 0350C6
@@ -5372,7 +5372,7 @@ Raster_Update:
 loc_0350D8:
 	move.l	#RasterIrq_Off,(RASTER_FIRST-A5_BASE,a5)	| 0350D8
 	rts	| 0350E0
-| Raster_Kinds [I] routine by effect (code read 2026-12-22)
+| Raster_Kinds [C] routine by effect (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0350D2)
 Raster_Kinds:
 	dc.l	Raster_Wave
@@ -5382,7 +5382,7 @@ Raster_Kinds:
 	dc.l	Raster_Shear
 	dc.l	Raster_Shear
 	dc.l	Raster_WaveSplit
-| Raster_Wave [I] kind 0: sine wave on one layer, every line (code read 2026-12-22)
+| Raster_Wave [C] kind 0: sine wave on one layer, every line (code read 2026-12-22) [ran in MAME, step 6]
 Raster_Wave:
 	move.l	#RasterIrq_LineStart,(RASTER_FIRST-A5_BASE,a5)	| 0350FE
 	lea.l	(RASTER_WAVE-A5_BASE,a5),a1	| 035106
@@ -5428,7 +5428,7 @@ loc_03516E:
 	andi.w	#0x3E,d1	| 035178
 	dbra	d2,loc_03516E	| 03517C
 	rts	| 035180
-| Raster_Zoom [I] kind 1: rows stretched with a table (area change) (code read 2026-12-22)
+| Raster_Zoom [C] kind 1: rows stretched with a table (area change) (code read 2026-12-22) [ran in MAME, step 6]
 Raster_Zoom:
 	move.l	#RasterIrq_ZoomStart,(RASTER_FIRST-A5_BASE,a5)	| 035182
 	move.w	(RASTER_LAYER-A5_BASE,a5),d0	| 03518A
@@ -5456,7 +5456,7 @@ Raster_Zoom:
 	ori.w	#0x20,d6	| 0351D4
 	move.w	d6,(RASTER_X-A5_BASE,a5)	| 0351D8
 	rts	| 0351DC
-| Raster_BuildZoom [I] table of kind 1 (code read 2026-12-22)
+| Raster_BuildZoom [C] table of kind 1 (code read 2026-12-22) [ran in MAME, step 6]
 Raster_BuildZoom:
 	moveq	#0x0,d0	| 0351DE
 	move.w	(RASTER_STRENGTH-A5_BASE,a5),d0	| 0351E0
@@ -5494,7 +5494,7 @@ loc_035222:
 	addq.w	#0x1,d7	| 03522C
 	dbra	d6,loc_0351FA	| 03522E
 	rts	| 035232
-| Raster_Bulge [I] kind 2: rows stretched more in the middle (code read 2026-12-22)
+| Raster_Bulge [C] kind 2: rows stretched more in the middle (code read 2026-12-22) [ran in MAME, step 6]
 Raster_Bulge:
 	move.l	#RasterIrq_BulgeStart,(RASTER_FIRST-A5_BASE,a5)	| 035234
 	move.w	(RASTER_LAYER-A5_BASE,a5),d0	| 03523C
@@ -5514,7 +5514,7 @@ Raster_Bulge:
 	lsl.w	#0x7,d6	| 03526A
 	move.w	d6,(RASTER_X-A5_BASE,a5)	| 03526C
 	rts	| 035270
-| Raster_BuildBulge [I] table of kind 2 (code read 2026-12-22)
+| Raster_BuildBulge [C] table of kind 2 (code read 2026-12-22) [ran in MAME, step 6]
 Raster_BuildBulge:
 	moveq	#0x0,d0	| 035272
 	move.l	#0x21000,d1	| 035274
@@ -5540,7 +5540,7 @@ loc_0352A6:
 	clr.w	(a0)+	| 0352A6
 	dbra	d6,loc_0352A6	| 0352A8
 	rts	| 0352AC
-| Raster_BulgeTwo [I] kind 3: same on two layers in turn (code read 2026-12-22)
+| Raster_BulgeTwo [C] kind 3: same on two layers in turn (code read 2026-12-22) [ran in MAME, step 6]
 Raster_BulgeTwo:
 	move.l	#RasterIrq_TwoStart,(RASTER_FIRST-A5_BASE,a5)	| 0352AE
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a0	| 0352B6
@@ -5598,7 +5598,7 @@ loc_035350:
 	sub.l	d1,d0	| 035358
 	dbra	d6,loc_035350	| 03535A
 	rts	| 03535E
-| Raster_Shear [I] kinds 4 and 5: the table is built by the scene (code read 2026-12-22)
+| Raster_Shear [C] kinds 4 and 5: the table is built by the scene (code read 2026-12-22) [ran in MAME, step 6]
 Raster_Shear:
 	move.l	#RasterIrq_LineStart,(RASTER_FIRST-A5_BASE,a5)	| 035360
 	move.w	(RASTER_LAYER-A5_BASE,a5),d0	| 035368
@@ -5610,7 +5610,7 @@ Raster_Shear:
 	addi.w	#0x8400,d0	| 03537A
 	move.w	d0,(RASTER_VRAM_X-A5_BASE,a5)	| 03537E
 	rts	| 035382
-| Raster_BuildShear [I] lines pushed apart, more at the edges (code read 2026-12-22)
+| Raster_BuildShear [C] lines pushed apart, more at the edges (code read 2026-12-22) [ran in MAME, step 6]
 Raster_BuildShear:
 	move.l	(RASTER_STRENGTH-A5_BASE,a5),d0	| 035384
 	lea.l	(RASTER_SHEAR-A5_BASE,a5),a0	| 035388
@@ -5643,7 +5643,7 @@ loc_0353D0:
 	addq.l	#0x2,a0	| 0353D6
 	dbra	d0,loc_0353D0	| 0353D8
 	rts	| 0353DC
-| Raster_ClearLines [I] clears the line table (code read 2026-12-22)
+| Raster_ClearLines [C] clears the line table (code read 2026-12-22) [ran in MAME, step 6]
 Raster_ClearLines:
 	lea.l	(RASTER_SHEAR-A5_BASE,a5),a0	| 0353DE
 	move.w	#0x1F,d0	| 0353E2
@@ -5658,7 +5658,7 @@ loc_0353E6:
 	clr.l	(a0)+	| 0353F4
 	dbra	d0,loc_0353E6	| 0353F6
 	rts	| 0353FA
-| Raster_BuildShearHalf [I] same over 48 lines (code read 2026-12-22)
+| Raster_BuildShearHalf [C] same over 48 lines (code read 2026-12-22) [ran in MAME, step 6]
 Raster_BuildShearHalf:
 	move.l	(RASTER_STRENGTH-A5_BASE,a5),d0	| 0353FC
 	lea.l	(RASTER_SHEAR_48-A5_BASE,a5),a1	| 035400
@@ -5689,7 +5689,7 @@ loc_035442:
 	addq.l	#0x2,a0	| 035448
 	dbra	d0,loc_035442	| 03544A
 	rts	| 03544E
-| Raster_WaveSplit [I] kind 6: sine wave, odd and even lines in opposite directions (code read 2026-12-22)
+| Raster_WaveSplit [C] kind 6: sine wave, odd and even lines in opposite directions (code read 2026-12-22) [ran in MAME, step 6]
 Raster_WaveSplit:
 	move.l	#RasterIrq_LineStart,(RASTER_FIRST-A5_BASE,a5)	| 035450
 	lea.l	(RASTER_WAVE-A5_BASE,a5),a1	| 035458
@@ -5736,7 +5736,7 @@ loc_0354C2:
 	andi.w	#0x3E,d1	| 0354CC
 	dbra	d2,loc_0354C2	| 0354D0
 	rts	| 0354D4
-| RasterIrq_LineStart [I] first line interrupt: one word per line (code read 2026-12-22)
+| RasterIrq_LineStart [C] first line interrupt: one word per line (code read 2026-12-22) [ran in MAME, step 6]
 RasterIrq_LineStart:
 	move.l	#RasterIrq_Line,(RASTER_JMP_TARGET).l	| 0354D6
 	move.w	#0xE0,(RASTER_LINES).l	| 0354E0
@@ -5745,7 +5745,7 @@ RasterIrq_LineStart:
 	move	a0,usp	| 0354F0
 	movea.l	(a7)+,a0	| 0354F2
 	bra.b	loc_035524	| 0354F4
-| RasterIrq_Line [I] next line, X position of the layer (code read 2026-12-22)
+| RasterIrq_Line [C] next line, X position of the layer (code read 2026-12-22) [ran in MAME, step 6]
 RasterIrq_Line:
 	movem.l	d0/a0/a5,-(a7)	| 0354F6
 	lea.l	(ram_108000).l,a5	| 0354FA
@@ -5761,13 +5761,13 @@ loc_035520:
 loc_035524:
 	move.w	#0x2,(REG_IRQACK).l	| 035524
 	rte	| 03552C
-| RasterIrq_ZoomStart [I] first line interrupt of kind 1 (code read 2026-12-22)
+| RasterIrq_ZoomStart [C] first line interrupt of kind 1 (code read 2026-12-22) [ran in MAME, step 6]
 RasterIrq_ZoomStart:
 	move.l	#RasterIrq_Zoom,(RASTER_JMP_TARGET).l	| 03552E
 	lea.l	(RASTER_BUFFER-A5_BASE,a5),a0	| 035538
 	move	a0,usp	| 03553C
 	bra.w	loc_0355BC	| 03553E
-| RasterIrq_Zoom [I] X position and row size of the line (code read 2026-12-22)
+| RasterIrq_Zoom [C] X position and row size of the line (code read 2026-12-22) [ran in MAME, step 6]
 RasterIrq_Zoom:
 	movem.l	d0-d1/a0-a1/a5,-(a7)	| 035542
 	lea.l	(ram_108000).l,a5	| 035546
@@ -5814,12 +5814,12 @@ RasterIrq_Zoom:
 loc_0355BC:
 	move.w	#0x2,(REG_IRQACK).l	| 0355BC
 	rte	| 0355C4
-| RasterIrq_BulgeStart [I] first line interrupt of kind 2 (code read 2026-12-22)
+| RasterIrq_BulgeStart [C] first line interrupt of kind 2 (code read 2026-12-22) [ran in MAME, step 6]
 RasterIrq_BulgeStart:
 	move.l	#RasterIrq_Bulge,(RASTER_JMP_TARGET).l	| 0355C6
 	move.w	#0x30,(RASTER_LINES).l	| 0355D0
 	bra.w	loc_0356E8	| 0355D8
-| RasterIrq_Bulge [I] line of kind 2 (code read 2026-12-22)
+| RasterIrq_Bulge [C] line of kind 2 (code read 2026-12-22) [ran in MAME, step 6]
 RasterIrq_Bulge:
 	movem.l	d0-d1/a0/a5,-(a7)	| 0355DC
 	lea.l	(ram_108000).l,a5	| 0355E0
@@ -5874,7 +5874,7 @@ loc_0356E4:
 loc_0356E8:
 	move.w	#0x2,(REG_IRQACK).l	| 0356E8
 	rte	| 0356F0
-| RasterIrq_BulgeWait [I] lines between two repeats (code read 2026-12-22)
+| RasterIrq_BulgeWait [C] lines between two repeats (code read 2026-12-22) [ran in MAME, step 6]
 RasterIrq_BulgeWait:
 	subq.w	#0x1,(RASTER_LINES).l	| 0356F2
 	bne.b	loc_035716	| 0356F8
@@ -5884,7 +5884,7 @@ RasterIrq_BulgeWait:
 loc_035716:
 	move.w	#0x2,(REG_IRQACK).l	| 035716
 	rte	| 03571E
-| RasterIrq_TwoStart [I] first line interrupt of kind 3 (code read 2026-12-22)
+| RasterIrq_TwoStart [C] first line interrupt of kind 3 (code read 2026-12-22) [ran in MAME, step 6]
 RasterIrq_TwoStart:
 	move.w	(RASTER2_WORD_F).l,(REG_VRAMADDR).l	| 035720
 	move.l	#RasterIrq_Two,(RASTER_JMP_TARGET).l	| 03572A
@@ -5892,7 +5892,7 @@ RasterIrq_TwoStart:
 	move.w	(REG_VRAMADDR).l,(RASTER2_WORD_G).l	| 03573C
 	move.w	#0x0,(REG_VRAMRW).l	| 035746
 	bra.w	loc_0357DA	| 03574E
-| RasterIrq_Two [I] line of kind 3 (code read 2026-12-22)
+| RasterIrq_Two [C] line of kind 3 (code read 2026-12-22) [ran in MAME, step 6]
 RasterIrq_Two:
 	movem.l	d0-d1/a0-a1/a5,-(a7)	| 035752
 	lea.l	(ram_108000).l,a5	| 035756
@@ -5940,7 +5940,7 @@ loc_0357D6:
 loc_0357DA:
 	move.w	#0x2,(REG_IRQACK).l	| 0357DA
 	rte	| 0357E2
-| RasterIrq_TwoSwap [I] swaps the two layers (code read 2026-12-22)
+| RasterIrq_TwoSwap [C] swaps the two layers (code read 2026-12-22) [ran in MAME, step 6]
 RasterIrq_TwoSwap:
 	move.l	d0,-(a7)	| 0357E4
 	move.w	(RASTER_VRAM_X).l,d0	| 0357E6
@@ -5961,7 +5961,7 @@ RasterIrq_TwoSwap:
 	move.w	d0,(RASTER_WORD_E).l	| 03584C
 	move.l	(a7)+,d0	| 035852
 	move.l	#RasterIrq_TwoWait,(RASTER_JMP_TARGET).l	| 035854
-| RasterIrq_TwoWait [I] lines between two repeats (code read 2026-12-22)
+| RasterIrq_TwoWait [C] lines between two repeats (code read 2026-12-22) [ran in MAME, step 6]
 RasterIrq_TwoWait:
 	subq.w	#0x1,(RASTER_LINES).l	| 03585E
 	bne.b	loc_035886	| 035864
@@ -5972,11 +5972,11 @@ RasterIrq_TwoWait:
 loc_035886:
 	move.w	#0x2,(REG_IRQACK).l	| 035886
 	rte	| 03588E
-| RasterIrq_Off [I] only acknowledges the interrupt (code read 2026-12-22)
+| RasterIrq_Off [C] only acknowledges the interrupt (code read 2026-12-22) [ran in MAME, step 6]
 RasterIrq_Off:
 	move.w	#0x2,(REG_IRQACK).l	| 035890
 	rte	| 035898
-| Raster_ShrinkRows [I] 16 shrink words per size (code read 2026-12-22)
+| Raster_ShrinkRows [C] 16 shrink words per size (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $035590)
 Raster_ShrinkRows:
 	dc.w	0x0FFF,0x0FFF,0x0FFF,0x0FFF,0x0FFF,0x0FFF,0x0FFF,0x0FFF
@@ -7003,7 +7003,7 @@ Raster_ShrinkRows:
 	dc.w	0x00FF,0x00FF,0x00FF,0x00FF,0x00FF,0x00FF,0x00FF,0x00FF
 	dc.w	0x00FF,0x00FF,0x00FF,0x00FF,0x00FF,0x00FF,0x00FF,0x00FF
 	dc.w	0x00FF,0x00FF,0x00FF,0x00FF,0x00FF,0x00FF,0x00FF,0x00FF
-| Raster_Offsets [I] multiples of 80, X offset by size (code read 2026-12-22)
+| Raster_Offsets [C] multiples of 80, X offset by size (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read at $035568)
 Raster_Offsets:
 	dc.w	0x0000,0x0050,0x00A0,0x00F0,0x0140,0x0190,0x01E0,0x0230
@@ -7038,7 +7038,7 @@ Raster_Offsets:
 	dc.w	0x4880,0x48D0,0x4920,0x4970,0x49C0,0x4A10,0x4A60,0x4AB0
 	dc.w	0x4B00,0x4B00,0x4B00,0x4B00,0x4B00,0x4B00,0x4B00,0x4B00
 	dc.w	0x4B00,0x4B00,0x4B00,0x4B00,0x4B00,0x4B00,0x4B00,0x4B00
-| Raster_ZoomCurve [I] curve of kind 1, one byte per line (code read 2026-12-22)
+| Raster_ZoomCurve [C] curve of kind 1, one byte per line (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $035224)
 Raster_ZoomCurve:
 	dc.b	0x0F,0x17,0x1F,0x25,0x2A,0x2F,0x33,0x37,0x3B,0x3F,0x43,0x46,0x49,0x4C,0x4F,0x52

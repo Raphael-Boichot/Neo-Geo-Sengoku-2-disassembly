@@ -148,7 +148,7 @@ loc_0010C4:
 	jsr	(Ranking_SetDefaults).l	| 0010D8
 	clr.w	(USER_CALLS-A5_BASE,a5)	| 0010DE
 	jmp	(SYSTEM_RETURN).l	| 0010E2
-| System_ReadRegion [I] copies the BIOS country code to REGION (code read 2026-12-22)
+| System_ReadRegion [C] copies the BIOS country code to REGION (code read 2026-12-22) [ran in MAME, step 6]
 System_ReadRegion:
 	move.b	(BIOS_COUNTRY_CODE-A5_BASE,a5),(REGION-A5_BASE,a5)	| 0010E8
 	cmpi.b	#0x2,(REGION-A5_BASE,a5)	| 0010EE
@@ -360,7 +360,7 @@ PauseText:
 	dc.b	0x72,0x44,0xFF
 	.ascii	"PAUSE"
 	dc.b	0xFF,0xFF
-| Game_Start [I] start button: clears the demo, marks the players joined, reads the soft DIP difficulty, area 1 (code read 2026-12-22)
+| Game_Start [C] start button: clears the demo, marks the players joined, reads the soft DIP difficulty, area 1 (code read 2026-12-22) [ran in MAME, step 6]
 Game_Start:
 	move.b	(PLAYERS_IN_PLAY-A5_BASE,a5),d0	| 00140E
 	beq.w	loc_0014C4	| 001412
@@ -504,7 +504,7 @@ loc_0015F8:
 	move.w	#0x4,(REG_IRQACK).l	| 001610
 	move.b	#0x0,(REG_WATCHDOG).l	| 001618
 	rte	| 001620
-| Sound_SendNext [I] takes one byte of the sound queue and writes it to REG_SOUND (code read 2026-12-22)
+| Sound_SendNext [C] takes one byte of the sound queue and writes it to REG_SOUND (code read 2026-12-22) [ran in MAME, step 6]
 Sound_SendNext:
 	lea.l	(SOUND_QUEUE-A5_BASE,a5),a0	| 001622
 	move.w	(SOUND_QUEUE_TAKE-A5_BASE,a5),d0	| 001626
@@ -518,7 +518,7 @@ Sound_SendNext:
 	move.b	d1,(REG_SOUND).l	| 001646
 loc_00164C:
 	rts	| 00164C
-| Raster_Setup [I] arms the raster timer for the split-screen scenes (code read 2026-12-22)
+| Raster_Setup [C] arms the raster timer for the split-screen scenes (code read 2026-12-22) [ran in MAME, step 6]
 Raster_Setup:
 	move.w	#0x800,(REG_LSPCMODE).l	| 00164E
 	move.b	(RASTER_ON-A5_BASE,a5),d0	| 001656
@@ -538,7 +538,7 @@ Raster_Setup:
 loc_001692:
 	rts	| 001692
 	dc.b	0x33,0xFC,0x00,0x01,0x00,0x3C,0x00,0x0C,0x4E,0x73
-| Input_Read [I] reads both pads, or replays / records the demo inputs when DEMO_PLAYING is set (code read 2026-12-22)
+| Input_Read [C] reads both pads, or replays / records the demo inputs when DEMO_PLAYING is set (code read 2026-12-22) [ran in MAME, step 6]
 Input_Read:
 	move.b	(REG_P1CNT).l,d0	| 00169E
 	move.b	(REG_P2CNT).l,d3	| 0016A4
@@ -649,7 +649,7 @@ loc_0017E0:
 	move.b	(P2_RELEASED-A5_BASE,a5),d0	| 001802
 	or.b	d0,(ANY_RELEASED-A5_BASE,a5)	| 001806
 	rts	| 00180A
-| Vblank_SendSpritesA [I] sends the sprite control words of the shown sprite table (code read 2026-12-22)
+| Vblank_SendSpritesA [C] sends the sprite control words of the shown sprite table (code read 2026-12-22) [ran in MAME, step 6]
 Vblank_SendSpritesA:
 	move.w	#0x1,(REG_VRAMMOD).l	| 00180C
 	lea.l	(REG_VRAMADDR).l,a1	| 001814
@@ -684,7 +684,7 @@ loc_001872:
 	clr.w	(SPRITE_COLUMN-A5_BASE,a5)	| 001872
 	clr.w	(SPRITE_COLUMN_B-A5_BASE,a5)	| 001876
 	rts	| 00187A
-| Vblank_SendSpritesB [I] clears the sprites left over from the previous frame (code read 2026-12-22)
+| Vblank_SendSpritesB [C] clears the sprites left over from the previous frame (code read 2026-12-22) [ran in MAME, step 6]
 Vblank_SendSpritesB:
 	lea.l	(REG_VRAMADDR).l,a1	| 00187C
 	move.w	#0x1,(REG_VRAMMOD).l	| 001882
@@ -735,7 +735,7 @@ loc_0018F0:
 loc_0018FC:
 	andi.b	#0xF7,(DISPLAY_FLAGS-A5_BASE,a5)	| 0018FC
 	rts	| 001902
-| BgLayers_SendPositions [I] writes position and shrink of the 8 background layers (code read 2026-12-22)
+| BgLayers_SendPositions [C] writes position and shrink of the 8 background layers (code read 2026-12-22) [ran in MAME, step 6]
 BgLayers_SendPositions:
 	move.w	#0x200,(REG_VRAMMOD).l	| 001904
 	lea.l	(REG_VRAMADDR).l,a1	| 00190C
@@ -750,7 +750,7 @@ loc_001926:
 	lea.l	0x100(a3),a3	| 001926
 	dbra	d7,loc_001918	| 00192A
 	rts	| 00192E
-| BgLayer_SendPosition [I] one background layer: writes shrink, Y and X of its columns (code read 2026-12-22)
+| BgLayer_SendPosition [C] one background layer: writes shrink, Y and X of its columns (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_SendPosition:
 	move.w	0x70(a3),d0	| 001930
 	lsr.w	#0x6,d0	| 001934
@@ -814,7 +814,7 @@ loc_0019C4:
 	move.b	0x72(a3),d3	| 0019DA
 	moveq	#0x0,d0	| 0019DE
 	bra.w	Vram_FillWords	| 0019E0
-| Vram_CopyWords [I] copies up to $80 words from a0 to VRAM by jumping into an unrolled loop (code read 2026-12-22)
+| Vram_CopyWords [C] copies up to $80 words from a0 to VRAM by jumping into an unrolled loop (code read 2026-12-22) [ran in MAME, step 6]
 Vram_CopyWords:
 	move.w	#0x80,d2	| 0019E4
 	sub.w	d3,d2	| 0019E8
@@ -953,7 +953,7 @@ VramCopyLoop:
 	move.w	(a0)+,0x2(a1)	| 001BEA
 	move.w	(a0)+,0x2(a1)	| 001BEE
 	rts	| 001BF2
-| Vram_FillWords [I] writes d0 up to $80 times to VRAM by jumping into an unrolled loop (code read 2026-12-22)
+| Vram_FillWords [C] writes d0 up to $80 times to VRAM by jumping into an unrolled loop (code read 2026-12-22) [ran in MAME, step 6]
 Vram_FillWords:
 	move.w	#0x80,d2	| 001BF4
 	sub.w	d3,d2	| 001BF8
@@ -1070,7 +1070,7 @@ VramFillLoop:
 	move.w	d0,0x2(a1)	| 001DFA
 	move.w	d0,0x2(a1)	| 001DFE
 	rts	| 001E02
-| Sound_ClearQueue [I] empties the sound queue (code read 2026-12-22)
+| Sound_ClearQueue [C] empties the sound queue (code read 2026-12-22) [ran in MAME, step 6]
 Sound_ClearQueue:
 	move.l	#0xFF00FF00,d0	| 001E04
 	lea.l	(SOUND_QUEUE-A5_BASE,a5),a0	| 001E0A
@@ -1109,7 +1109,7 @@ Sound_ClearQueue:
 	clr.w	(SOUND_QUEUE_PUT-A5_BASE,a5)	| 001E4E
 	clr.w	(SOUND_QUEUE_TAKE-A5_BASE,a5)	| 001E52
 	rts	| 001E56
-| System_ClearFrameVars [I] clears the variables from FRAME_ROUTINE on (code read 2026-12-22)
+| System_ClearFrameVars [C] clears the variables from FRAME_ROUTINE on (code read 2026-12-22) [ran in MAME, step 6]
 System_ClearFrameVars:
 	lea.l	(FRAME_ROUTINE-A5_BASE,a5),a0	| 001E58
 	moveq	#0x15,d0	| 001E5C
@@ -1192,7 +1192,7 @@ loc_001F12:
 | row [C]: bytes (read at $001EF4)
 SoundTestCodeColumns:
 	dc.b	0x00,0x18,0x1A,0x0A,0x20,0xFF
-| Debug_ShowCounter [I] debug switch bit 2: prints a value every frame (code read 2026-12-22)
+| Debug_ShowCounter [C] debug switch bit 2: prints a value every frame (code read 2026-12-22) [ran in MAME, step 6]
 Debug_ShowCounter:
 	btst.b	#0x2,(DEBUG_SWITCHES-A5_BASE,a5)	| 001F3E
 	bne.b	loc_001F48	| 001F44
@@ -1279,7 +1279,7 @@ loc_00204C:
 	add.l	d1,d2	| 00204E
 	dbra	d0,loc_00204C	| 002050
 	rts	| 002054
-| Fix_FillRect [I] fills a rectangle of the fix layer: d0+1 columns, d1+1 rows, position d2, tile d3 (code read 2026-12-22)
+| Fix_FillRect [C] fills a rectangle of the fix layer: d0+1 columns, d1+1 rows, position d2, tile d3 (code read 2026-12-22) [ran in MAME, step 6]
 Fix_FillRect:
 	lea.l	(REG_VRAMADDR).l,a0	| 002056
 loc_00205C:
@@ -1336,11 +1336,11 @@ loc_0020C8:
 	moveq	#0x0,d0	| 0020C8
 	moveq	#0x0,d1	| 0020CA
 	rts	| 0020CC
-| DirectionAngles [I] angle of each stick direction ($FF = none) (code read 2026-12-22)
+| DirectionAngles [C] angle of each stick direction ($FF = none) (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $0020AC)
 DirectionAngles:
 	dc.b	0xFF,0x40,0xC0,0xFF,0x80,0x70,0x90,0xFF,0x00,0x10,0xF0,0xFF,0xFF,0xFF,0xFF,0xFF
-| Fix_PrintNumber8 [I] prints the 8 digits of d0 at a0, leading zeros blank (code read 2026-12-22)
+| Fix_PrintNumber8 [C] prints the 8 digits of d0 at a0, leading zeros blank (code read 2026-12-22) [ran in MAME, step 6]
 Fix_PrintNumber8:
 	clr.b	(TEXT_STATE-A5_BASE,a5)	| 0020DE
 	swap	d0	| 0020E2
@@ -1350,7 +1350,7 @@ Fix_PrintNumber8:
 	bne.b	Fix_PrintNumber4	| 0020EE
 	move.b	#0x2,(TEXT_STATE-A5_BASE,a5)	| 0020F0
 	bra.b	Fix_PrintNumber4	| 0020F6
-| Fix_PrintNumber2 [I] prints 2 digits (code read 2026-12-22)
+| Fix_PrintNumber2 [C] prints 2 digits (code read 2026-12-22) [ran in MAME, step 6]
 Fix_PrintNumber2:
 	move.w	d0,d1	| 0020F8
 	andi.w	#0xF,d0	| 0020FA
@@ -1369,7 +1369,7 @@ Fix_PrintNumber8Large:
 	tst.b	(TEXT_STATE-A5_BASE,a5)	| 00211C
 	bne.b	Fix_PrintNumber4	| 002120
 	move.b	#0x2,(TEXT_STATE-A5_BASE,a5)	| 002122
-| Fix_PrintNumber4 [I] prints the 4 digits of the low word of d0 (code read 2026-12-22)
+| Fix_PrintNumber4 [C] prints the 4 digits of the low word of d0 (code read 2026-12-22) [ran in MAME, step 6]
 Fix_PrintNumber4:
 	move.w	d0,d1	| 002128
 	move.w	d0,d2	| 00212A
@@ -1442,7 +1442,7 @@ loc_002200:
 	adda.w	#0x20,a0	| 002206
 	addi.l	#0x200000,d4	| 00220A
 	rts	| 002210
-| Fix_PrintHex2 [I] prints the byte d1 as 2 hexadecimal digits at d2 (code read 2026-12-22)
+| Fix_PrintHex2 [C] prints the byte d1 as 2 hexadecimal digits at d2 (code read 2026-12-22) [ran in MAME, step 6]
 Fix_PrintHex2:
 	move.w	d1,d0	| 002212
 	andi.w	#0xF,d0	| 002214
@@ -1462,11 +1462,11 @@ Fix_PrintHex2:
 	move.b	(a0,d0.w),d2	| 002246
 	move.l	d2,(REG_VRAMADDR).l	| 00224A
 	rts	| 002250
-| HexDigitTiles [I] characters 0-F (code read 2026-12-22)
+| HexDigitTiles [C] characters 0-F (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $002246)
 HexDigitTiles:
 	dc.b	0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x41,0x42,0x43,0x44,0x45,0x46
-| Fix_PrintBigDigits2 [I] prints a 2-digit number in tall digits (lives, power) (code read 2026-12-22)
+| Fix_PrintBigDigits2 [C] prints a 2-digit number in tall digits (lives, power) (code read 2026-12-22) [ran in MAME, step 6]
 Fix_PrintBigDigits2:
 	swap	d2	| 002262
 	move.w	d1,d0	| 002264
@@ -1492,7 +1492,7 @@ loc_002278:
 	move.l	d2,(REG_VRAMADDR).l	| 0022B2
 	addi.l	#0x1F0000,d2	| 0022B8
 	rts	| 0022BE
-| BigDigitTiles [I] fix tiles of the tall digits, top and bottom halves (code read 2026-12-22)
+| BigDigitTiles [C] fix tiles of the tall digits, top and bottom halves (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read at $00227A)
 BigDigitTiles:
 	dc.w	0x0E62,0x0E63,0x0E64,0x0E65,0x0E66,0x0E67,0x0E68,0x0E69
@@ -1540,7 +1540,7 @@ Sprite_ClearAll:
 	move.l	#0x8400C800,(REG_VRAMADDR).l	| 002374
 	subq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 00237E
 	rts	| 002382
-| Table_StickStep [I] stick nibble to a step of -1, 0 or +1 in X (d0) and Y (d1) (code read 2026-12-22)
+| Table_StickStep [C] stick nibble to a step of -1, 0 or +1 in X (d0) and Y (d1) (code read 2026-12-22) [ran in MAME, step 6]
 Table_StickStep:
 	andi.w	#0xF,d0	| 002384
 	lea.l	(StickStepOffsets,pc),a0	| 002388
@@ -1553,19 +1553,19 @@ Table_StickStep:
 	ext.w	d0	| 00239C
 	ext.w	d1	| 00239E
 	rts	| 0023A0
-| StickStepOffsets [I] offsets in StickSteps by stick nibble (code read 2026-12-22)
+| StickStepOffsets [C] offsets in StickSteps by stick nibble (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $002388)
 StickStepOffsets:
 	dc.b	0x10,0x04,0x0C,0x10,0x08,0x06,0x0A,0x10,0x00,0x02,0x0E,0x10,0x10,0x10,0x10,0x10
-| StickSteps [I] pairs X, Y (code read 2026-12-22)
+| StickSteps [C] pairs X, Y (code read 2026-12-22) [read in MAME, step 6]
 StickSteps:
 	dc.b	0x01,0x00,0x01,0xFF,0x00,0xFF,0xFF,0xFF,0xFF,0x00,0xFF,0x01,0x00,0x01,0x01,0x01
 	dc.b	0x00,0x00
-| DigitTiles [I] characters 0-F of the number printers (code read 2026-12-22)
+| DigitTiles [C] characters 0-F of the number printers (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $002198)
 DigitTiles:
 	dc.b	0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x41,0x42,0x43,0x44,0x45,0x46
-| Palette_LoadAreaTinted [I] Palette_LoadArea with the three fade levels already set by the caller (code read 2026-12-22)
+| Palette_LoadAreaTinted [C] Palette_LoadArea with the three fade levels already set by the caller (code read 2026-12-22) [ran in MAME, step 6]
 Palette_LoadAreaTinted:
 	moveq	#0x0,d0	| 0023D4
 	bra.b	loc_0023EC	| 0023D6
@@ -1701,7 +1701,7 @@ loc_002508:
 loc_002518:
 	move.l	0x24(a6),d0	| 002518
 	rts	| 00251C
-| Sound_PlayScriptPanned [I] plays one of the sounds $04, $05, $06 by SCRIPT_ARG, panned (code read 2026-12-22)
+| Sound_PlayScriptPanned [C] plays one of the sounds $04, $05, $06 by SCRIPT_ARG, panned (code read 2026-12-22) [ran in MAME, step 6]
 Sound_PlayScriptPanned:
 	movem.l	d0-d2/a0-a1,-(a7)	| 00251E
 	moveq	#0x0,d0	| 002522
@@ -1711,7 +1711,7 @@ Sound_PlayScriptPanned:
 	bsr.w	Sound_PlayPanned	| 002530
 	movem.l	(a7)+,d0-d2/a0-a1	| 002534
 	rts	| 002538
-| ScriptSounds [I] the sound numbers of Sound_PlayScriptPanned (code read 2026-12-22)
+| ScriptSounds [C] the sound numbers of Sound_PlayScriptPanned (code read 2026-12-22) [read in MAME, step 6]
 ScriptSounds:
 	dc.w	0x0405,0x06FF	| 00253A: subi.b #$ff, d5
 | Fade_Slow [C] screen task: 16-step palette fade (dat_050000 levels), then the routine at +$0C
@@ -1773,7 +1773,7 @@ Palette_UnusedCopyOne:
 	move.w	d0,(a1)+	| 0025C0
 	move.w	(a0)+,(a1)+	| 0025C2
 	bra.b	loc_0025D6	| 0025C4
-| Palette_CopyRaw [I] copies palettes to the palette buffer without fading (code read 2026-12-22)
+| Palette_CopyRaw [C] copies palettes to the palette buffer without fading (code read 2026-12-22) [ran in MAME, step 6]
 Palette_CopyRaw:
 	movea.l	(PALETTE_PTR-A5_BASE,a5),a1	| 0025C6
 	ori.b	#0x1,(DISPLAY_FLAGS-A5_BASE,a5)	| 0025CA
@@ -1795,7 +1795,7 @@ loc_0025E6:
 	move.w	#0xFFFF,(a1)	| 0025EA
 	andi.b	#0xFE,(DISPLAY_FLAGS-A5_BASE,a5)	| 0025EE
 	rts	| 0025F4
-| Sound_PlayPannedScreen [I] Sound_PlayPanned for an object whose X is a screen position (code read 2026-12-22)
+| Sound_PlayPannedScreen [C] Sound_PlayPanned for an object whose X is a screen position (code read 2026-12-22) [ran in MAME, step 6]
 Sound_PlayPannedScreen:
 	lea.l	(dat_040000).l,a1	| 0025F6
 	move.w	d0,d2	| 0025FC
@@ -1972,7 +1972,7 @@ Fix_PrintRegionText:
 	add.w	d0,d0	| 00276E
 	adda.w	d0,a0	| 002770
 	movea.l	(a0),a0	| 002772
-| Fix_DrawBlockAt [I] Fix_DrawBlock at the position given in d2 (code read 2026-12-22)
+| Fix_DrawBlockAt [C] Fix_DrawBlock at the position given in d2 (code read 2026-12-22) [ran in MAME, step 6]
 Fix_DrawBlockAt:
 	move.w	(a0)+,d0	| 002774
 	move.w	d2,d0	| 002776
@@ -2071,7 +2071,7 @@ Rand_Byte:
 	andi.w	#0xFF,d0	| 002854
 	move.b	(a0,d0.w),d0	| 002858
 	rts	| 00285C
-| Task_Idle [I] empty routine: the state of a free task block (code read 2026-12-22)
+| Task_Idle [C] empty routine: the state of a free task block (code read 2026-12-22) [ran in MAME, step 6]
 Task_Idle:
 	rts	| 00285E
 | Task_ListInit [C] makes the task list empty: head $102E6C, then queues every block in TASK_FREE_LIST
@@ -2214,7 +2214,7 @@ loc_002A18:
 	clr.b	0x1E(a6)	| 002A42
 	move.w	#0xFFFF,0x68(a6)	| 002A46
 	rts	| 002A4C
-| Obj_ResetFields [I] clears +$40 and +$70 on of the block a1, full size (code read 2026-12-22)
+| Obj_ResetFields [C] clears +$40 and +$70 on of the block a1, full size (code read 2026-12-22) [ran in MAME, step 6]
 Obj_ResetFields:
 	lea.l	0x70(a1),a0	| 002A4E
 	move.w	#0x7,d0	| 002A52
@@ -2237,7 +2237,7 @@ loc_002A56:
 	clr.b	0x1E(a1)	| 002A80
 	move.w	#0xFFFF,0x68(a1)	| 002A84
 	rts	| 002A8A
-| Obj_ClearAll [I] clears the block a1 from +$10 on, full size (code read 2026-12-22)
+| Obj_ClearAll [C] clears the block a1 from +$10 on, full size (code read 2026-12-22) [ran in MAME, step 6]
 Obj_ClearAll:
 	lea.l	0x10(a1),a0	| 002A8C
 	move.w	#0xE,d7	| 002A90
@@ -2440,7 +2440,7 @@ AnimCmd_Sound:
 	addq.w	#0x1,0x76(a6)	| 002C6C
 	addq.l	#0x2,a1	| 002C70
 	rts	| 002C72
-| Anim_SubActionCount [I] first word of the animation table of action +$72 (the number of sub-actions: I)
+| Anim_SubActionCount [C] first word of the animation table of action +$72 (the number of sub-actions: I) [ran in MAME, step 6]
 Anim_SubActionCount:
 	move.w	0x72(a6),d1	| 002C74
 	movea.l	(dat_080004).l,a0	| 002C78
@@ -2572,7 +2572,7 @@ loc_002DB6:
 loc_002DC0:
 	moveq	#0x0,d0	| 002DC0
 	rts	| 002DC2
-| Obj_ShowColumns [I] sets the 16 per-column shrink bytes to full: whole object shown (code read 2026-12-22)
+| Obj_ShowColumns [C] sets the 16 per-column shrink bytes to full: whole object shown (code read 2026-12-22) [ran in MAME, step 6]
 Obj_ShowColumns:
 	lea.l	0x40(a6),a0	| 002DC4
 	move.w	#0xFF,0x12(a6)	| 002DC8
@@ -2582,7 +2582,7 @@ Obj_ShowColumns:
 	move.l	#0xFFFFFFFF,(a0)+	| 002DE0
 	move.b	#0x0,0x40(a6)	| 002DE6
 	rts	| 002DEC
-| Obj_WipeOut [I] shrinks the object away column by column from one side; -1 when done (code read 2026-12-22)
+| Obj_WipeOut [C] shrinks the object away column by column from one side; -1 when done (code read 2026-12-22) [ran in MAME, step 6]
 Obj_WipeOut:
 	lea.l	0x41(a6),a0	| 002DEE
 	tst.b	d0	| 002DF2
@@ -2642,7 +2642,7 @@ loc_002E40:
 loc_002E70:
 	moveq	#0x0,d0	| 002E70
 	rts	| 002E72
-| Obj_HideColumns [I] sets the 16 per-column shrink bytes to 0: object hidden (code read 2026-12-22)
+| Obj_HideColumns [C] sets the 16 per-column shrink bytes to 0: object hidden (code read 2026-12-22) [ran in MAME, step 6]
 Obj_HideColumns:
 	lea.l	0x40(a6),a0	| 002E74
 	move.w	#0x0,0x12(a6)	| 002E78
@@ -2652,7 +2652,7 @@ Obj_HideColumns:
 	move.l	#0x0,(a0)+	| 002E90
 	move.b	#0x0,0x40(a6)	| 002E96
 	rts	| 002E9C
-| Obj_WipeIn [I] grows the object column by column from one side; -1 when done (code read 2026-12-22)
+| Obj_WipeIn [C] grows the object column by column from one side; -1 when done (code read 2026-12-22) [ran in MAME, step 6]
 Obj_WipeIn:
 	lea.l	0x41(a6),a0	| 002E9E
 	tst.b	d0	| 002EA2
@@ -2866,7 +2866,7 @@ Obj_Draw:
 	ori.b	#0x80,0x1E(a6)	| 0030E4
 	lea.l	(REG_VRAMRW).l,a3	| 0030EA
 	movea.l	0x3C(a6),a0	| 0030F0
-| ObjDraw_NextPiece [I] draws the next piece of a frame, format 1 (code read 2026-12-22)
+| ObjDraw_NextPiece [C] draws the next piece of a frame, format 1 (code read 2026-12-22) [ran in MAME, step 6]
 ObjDraw_NextPiece:
 	jsr	(Sprite_BuildPiece,pc)	| 0030F4
 	tst.b	0x1E(a6)	| 0030F8
@@ -2912,7 +2912,7 @@ Obj_DrawAlt:
 	ori.b	#0x80,0x1E(a6)	| 00315C
 	lea.l	(REG_VRAMRW).l,a3	| 003162
 	movea.l	0x3C(a6),a0	| 003168
-| ObjDraw_NextPieceC [I] draws the next piece of a frame, format 3 (code read 2026-12-22)
+| ObjDraw_NextPieceC [C] draws the next piece of a frame, format 3 (code read 2026-12-22) [ran in MAME, step 6]
 ObjDraw_NextPieceC:
 	jsr	(Sprite_BuildPieceC,pc)	| 00316C
 	tst.b	0x1E(a6)	| 003170
@@ -2927,7 +2927,7 @@ ObjDraw_NextPieceC:
 	jmp	(a1)	| 00318C
 loc_00318E:
 	rts	| 00318E
-| ObjDrawPieceTableC [I] end of frame, next piece of format 3 (code read 2026-12-22)
+| ObjDrawPieceTableC [C] end of frame, next piece of format 3 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $003188)
 ObjDrawPieceTableC:
 	dc.l	ObjDraw_EndFrame
@@ -3143,7 +3143,7 @@ loc_0033C8:
 	dbra	d0,loc_0033C8	| 0033CC
 loc_0033D0:
 	rts	| 0033D0
-| Sprite_WriteTiles [I] writes the tile columns of a piece to VRAM, through one of 4 copy loops by flip (code read 2026-12-22)
+| Sprite_WriteTiles [C] writes the tile columns of a piece to VRAM, through one of 4 copy loops by flip (code read 2026-12-22) [ran in MAME, step 6]
 Sprite_WriteTiles:
 	lea.l	(RowOffsetsPlain,pc),a1	| 0033D2
 	move.w	(SPR_Y-A5_BASE,a5),d0	| 0033D6
@@ -3214,7 +3214,7 @@ loc_00346C:
 	add.l	d4,d5	| 003484
 	dbra	d1,loc_00346C	| 003486
 	bra.b	loc_0034E2	| 00348A
-| TileCopyFlippedLoop [I] copy loop body (code read 2026-12-22)
+| TileCopyFlippedLoop [C] copy loop body (code read 2026-12-22) [ran in MAME, step 6]
 TileCopyFlippedLoop:
 	move.w	(a4)+,d5	| 00348C
 	move.l	d5,-0x2(a3)	| 00348E
@@ -3227,7 +3227,7 @@ TileCopyFlippedLoop:
 	add.l	d4,d5	| 0034A4
 	dbra	d1,TileCopyFlippedLoop	| 0034A6
 	bra.b	loc_0034E2	| 0034AA
-| TileCopyPlain [I] copy loop with row table (code read 2026-12-22)
+| TileCopyPlain [C] copy loop with row table (code read 2026-12-22) [ran in MAME, step 6]
 TileCopyPlain:
 	move.b	(a1,d1.w),d2	| 0034AC
 	adda.w	d2,a4	| 0034B0
@@ -3242,7 +3242,7 @@ loc_0034B2:
 	subq.w	#0x6,a4	| 0034C4
 	dbra	d1,loc_0034B2	| 0034C6
 	bra.b	loc_0034E2	| 0034CA
-| TileCopyPlainLoop [I] copy loop body (code read 2026-12-22)
+| TileCopyPlainLoop [C] copy loop body (code read 2026-12-22) [ran in MAME, step 6]
 TileCopyPlainLoop:
 	move.w	(a4)+,d5	| 0034CC
 	move.l	d5,-0x2(a3)	| 0034CE
@@ -3279,7 +3279,7 @@ loc_00350E:
 	bhi.w	loc_0036BA	| 003516
 	dbra	d0,loc_003434	| 00351A
 	rts	| 00351E
-| TileCopyLoops [I] the 4 copy loops of Sprite_WriteTiles (code read 2026-12-22)
+| TileCopyLoops [C] the 4 copy loops of Sprite_WriteTiles (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $003430)
 TileCopyLoops:
 	dc.l	TileCopyFlipped
@@ -3331,7 +3331,7 @@ loc_00358C:
 	move.w	d4,(a3)	| 00359A
 	dbra	d1,loc_00358C	| 00359C
 	bra.b	loc_0035DE	| 0035A0
-| TileCopyColumnFlippedLoop [I] copy loop body (code read 2026-12-22)
+| TileCopyColumnFlippedLoop [C] copy loop body (code read 2026-12-22) [ran in MAME, step 6]
 TileCopyColumnFlippedLoop:
 	move.w	(a4)+,d4	| 0035A2
 	move.w	d4,(a3)	| 0035A4
@@ -3342,7 +3342,7 @@ TileCopyColumnFlippedLoop:
 	move.w	d4,(a3)	| 0035B0
 	dbra	d1,TileCopyColumnFlippedLoop	| 0035B2
 	bra.b	loc_0035DE	| 0035B6
-| TileCopyColumnPlain [I] column copy loop with row table (code read 2026-12-22)
+| TileCopyColumnPlain [C] column copy loop with row table (code read 2026-12-22) [ran in MAME, step 6]
 TileCopyColumnPlain:
 	move.b	(a1,d1.w),d2	| 0035B8
 	adda.w	d2,a4	| 0035BC
@@ -3355,7 +3355,7 @@ loc_0035BE:
 	subq.w	#0x6,a4	| 0035C8
 	dbra	d1,loc_0035BE	| 0035CA
 	bra.b	loc_0035DE	| 0035CE
-| TileCopyColumnPlainLoop [I] copy loop body (code read 2026-12-22)
+| TileCopyColumnPlainLoop [C] copy loop body (code read 2026-12-22) [ran in MAME, step 6]
 TileCopyColumnPlainLoop:
 	move.w	(a4)+,d4	| 0035D0
 	move.w	d4,(a3)	| 0035D2
@@ -3389,13 +3389,13 @@ loc_003612:
 	dbra	d0,loc_003556	| 003612
 	subq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 003616
 	rts	| 00361A
-| TileCopyColumnLoops [I] the 4 column copy loops (code read 2026-12-22)
+| TileCopyColumnLoops [C] the 4 column copy loops (code read 2026-12-22) [read in MAME, step 6]
 TileCopyColumnLoops:
 	dc.l	TileCopyColumnFlipped
 	dc.l	TileCopyColumnFlippedLoop
 	dc.l	TileCopyColumnPlain
 	dc.l	TileCopyColumnPlainLoop
-| Sprite_WriteColors [I] writes palette and chain words of a piece, or repeats them for a second pass (code read 2026-12-22)
+| Sprite_WriteColors [C] writes palette and chain words of a piece, or repeats them for a second pass (code read 2026-12-22) [ran in MAME, step 6]
 Sprite_WriteColors:
 	move.w	(SPR_X-A5_BASE,a5),d0	| 00362C
 	subq.w	#0x1,d0	| 003630
@@ -3444,7 +3444,7 @@ loc_00369A:
 	add.l	d4,d3	| 0036A0
 	dbra	d0,loc_003686	| 0036A2
 	rts	| 0036A6
-| ObjDraw_EndFrame [I] end of the piece list (code read 2026-12-22)
+| ObjDraw_EndFrame [C] end of the piece list (code read 2026-12-22) [ran in MAME, step 6]
 ObjDraw_EndFrame:
 	rts	| 0036A8
 loc_0036AA:
@@ -3457,7 +3457,7 @@ loc_0036AE:
 loc_0036BA:
 	andi.b	#0x7F,0x1E(a6)	| 0036BA
 	rts	| 0036C0
-| Sprite_WriteColorsC [I] same as Sprite_WriteColors for format 3 (code read 2026-12-22)
+| Sprite_WriteColorsC [C] same as Sprite_WriteColors for format 3 (code read 2026-12-22) [ran in MAME, step 6]
 Sprite_WriteColorsC:
 	move.w	(SPR_X-A5_BASE,a5),d0	| 0036C2
 	subq.w	#0x1,d0	| 0036C6
@@ -3848,7 +3848,7 @@ loc_003B18:
 	dbra	d0,loc_003B18	| 003B1A
 loc_003B1E:
 	rts	| 003B1E
-| Sprite_BuildPieceC [I] computes position, shrink and columns of a format 3 piece (code read 2026-12-22)
+| Sprite_BuildPieceC [C] computes position, shrink and columns of a format 3 piece (code read 2026-12-22) [ran in MAME, step 6]
 Sprite_BuildPieceC:
 	clr.b	0x23(a6)	| 003B20
 	move.l	a0,d0	| 003B24
@@ -4032,7 +4032,7 @@ Shadow_Draw:
 	jmp	(Sprite_WriteColors,pc)	| 003D02
 loc_003D06:
 	rts	| 003D06
-| Shadow_BuildSprite [I] computes position, shrink and columns of a shadow (2 columns, 1 row) (code read 2026-12-22)
+| Shadow_BuildSprite [C] computes position, shrink and columns of a shadow (2 columns, 1 row) (code read 2026-12-22) [ran in MAME, step 6]
 Shadow_BuildSprite:
 	move.w	#0x2,(SPR_X-A5_BASE,a5)	| 003D08
 	move.w	#0x1,(SPR_Y-A5_BASE,a5)	| 003D0E
@@ -4159,7 +4159,7 @@ loc_003E08:
 	add.l	d4,d5	| 003E78
 	jsr	(Shadow_WriteColumn,pc)	| 003E7A
 	rts	| 003E7E
-| Shadow_WriteColumn [I] writes the tiles of one shadow column (code read 2026-12-22)
+| Shadow_WriteColumn [C] writes the tiles of one shadow column (code read 2026-12-22) [ran in MAME, step 6]
 Shadow_WriteColumn:
 	move.w	0x12(a6),d1	| 003E80
 	beq.b	loc_003EA2	| 003E84
@@ -4181,7 +4181,7 @@ loc_003EA2:
 	cmp.w	d1,d6	| 003EA8
 	bhi.w	loc_0036BA	| 003EAA
 	rts	| 003EAE
-| RowOffsetTables [I] the two row-offset tables, by flip (code read 2026-12-22)
+| RowOffsetTables [C] the two row-offset tables, by flip (code read 2026-12-22) [read in MAME, step 6]
 RowOffsetTables:
 	dc.l	RowOffsetsFlipped
 	dc.l	RowOffsetsPlain
@@ -4203,7 +4203,7 @@ RowOffsetsFlipped:
 	dc.l	dat_003F3A
 	dc.l	dat_003F39
 	dc.l	RowOffsetList
-| RowOffsetsPlain [I] pointers into the row list, 16 heights (code read 2026-12-22)
+| RowOffsetsPlain [C] pointers into the row list, 16 heights (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0033E0)
 RowOffsetsPlain:
 	dc.l	RowOffsetListUp
@@ -4255,10 +4255,10 @@ dat_003F46:
 	dc.b	0x04
 dat_003F47:
 	dc.b	0x00
-| RowOffsetListUp [I] offsets 0 to $3C (code read 2026-12-22)
+| RowOffsetListUp [C] offsets 0 to $3C (code read 2026-12-22) [read in MAME, step 6]
 RowOffsetListUp:
 	dc.l	0x0004080C,0x1014181C,0x2024282C,0x3034383C
-| ShrinkColumnTable [I] which columns lose a pixel at each of the 16 horizontal shrink steps (code read 2026-12-22)
+| ShrinkColumnTable [C] which columns lose a pixel at each of the 16 horizontal shrink steps (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $00368C)
 ShrinkColumnTable:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
@@ -4292,7 +4292,7 @@ ShrinkColumnTable:
 	dc.b	0x00,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01
 	dc.b	0x00,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01
 	dc.b	0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01,0x01
-| PerspectiveTable [I] vertical shrink by horizontal shrink, used by Obj_SetShrink (code read 2026-12-22)
+| PerspectiveTable [C] vertical shrink by horizontal shrink, used by Obj_SetShrink (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read at $002F38)
 PerspectiveTable:
 	dc.w	0x00FE,0x00FE,0x00FE,0x00FE,0x00FE,0x00FE,0x00FE,0x00FE
@@ -4330,7 +4330,7 @@ PerspectiveTable:
 	dc.w	0x0000,0x0000,0x0000,0x0000,0x0000,0x010E,0x0107,0x0104
 	dc.w	0x0103,0x0102,0x0101,0x0101,0x0101,0x0100,0x0100,0x0100
 	dc.w	0x0100,0x0100,0x0100,0x0100
-| ShakeTable [I] random offsets used while an object shakes (code read 2026-12-22)
+| ShakeTable [C] random offsets used while an object shakes (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $003216)
 ShakeTable:
 	dc.w	0x0006,0x0008,0x0006,0x0005,0x0004,0x0002,0x0008,0x000A
@@ -4341,7 +4341,7 @@ ShakeTable:
 	dc.w	0x0008,0x000A,0x0003,0x0003,0x0005,0x0005,0x000A,0x0008
 	dc.w	0x0004,0x0007,0x0006,0x000D,0x0008,0x0008,0x0006,0x0006
 	dc.w	0x0007,0x000A,0x0005,0x0007,0x000A,0x000D,0x0008
-| BgLayer_FollowCamera [I] layer routine: moves with the camera, at a fraction set by +$82 / +$83 (code read 2026-12-22)
+| BgLayer_FollowCamera [C] layer routine: moves with the camera, at a fraction set by +$82 / +$83 (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_FollowCamera:
 	moveq	#0x0,d0	| 0043EE
 	move.w	(SCROLL_STEP-A5_BASE,a5),d0	| 0043F0
@@ -4370,7 +4370,7 @@ loc_004422:
 	jsr	(BgLayer_Stream,pc)	| 004422
 	jsr	(BgLayer_SetShrink,pc)	| 004426
 	jmp	(BgLayer_UpdateScreenPos,pc)	| 00442A
-| BgLayer_AutoScroll [I] layer routine: moves at its own speed +$5C / +$60 (code read 2026-12-22)
+| BgLayer_AutoScroll [C] layer routine: moves at its own speed +$5C / +$60 (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_AutoScroll:
 	move.l	0x5C(a1),d0	| 00442E
 	add.l	d0,0x50(a1)	| 004432
@@ -4407,7 +4407,7 @@ loc_004468:
 loc_00447E:
 	add.l	d0,0x54(a1)	| 00447E
 	bra.b	BgLayer_AutoScroll	| 004482
-| BgLayer_FollowCameraScaled [I] layer routine: moves with the camera times the factors +$5C / +$60 (code read 2026-12-22)
+| BgLayer_FollowCameraScaled [C] layer routine: moves with the camera times the factors +$5C / +$60 (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_FollowCameraScaled:
 	moveq	#0x0,d0	| 004484
 	move.w	(SCROLL_STEP-A5_BASE,a5),d0	| 004486
@@ -4427,7 +4427,7 @@ BgLayer_FollowCameraScaled:
 	jsr	(BgLayer_Stream,pc)	| 0044B2
 	jsr	(BgLayer_SetShrink,pc)	| 0044B6
 	jmp	(BgLayer_UpdateScreenPos,pc)	| 0044BA
-| BgLayer_AutoScrollX [I] layer routine: own speed in X, follows the camera in Y (code read 2026-12-22)
+| BgLayer_AutoScrollX [C] layer routine: own speed in X, follows the camera in Y (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_AutoScrollX:
 	move.l	0x5C(a1),d0	| 0044BE
 	add.l	d0,0x50(a1)	| 0044C2
@@ -4488,7 +4488,7 @@ BgLayer_LoadAnimPicture:
 | BgLayer_LoadNextPicture [C] picture number from the list +$74 of layer a1 at index +$54, then BgLayer_LoadPicture (d2 = 0 or $20 by index parity) [ran in MAME: coverage or forced runs, checked 2026-12-22]
 BgLayer_LoadNextPicture:
 	moveq	#0x14,d1	| 00459A
-| BgLayer_LoadPictureAtY [I] loads the picture found in the map row at +$54 (code read 2026-12-22)
+| BgLayer_LoadPictureAtY [C] loads the picture found in the map row at +$54 (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_LoadPictureAtY:
 	movea.l	0x74(a1),a0	| 00459C
 	moveq	#0x0,d0	| 0045A0
@@ -4530,7 +4530,7 @@ loc_0045FE:
 	addi.l	#0x400000,d0	| 004602
 	dbra	d1,loc_0045FE	| 004608
 	rts	| 00460C
-| BgLayer_WriteColumn [I] writes one 16-tile column of a picture to VRAM (code read 2026-12-22)
+| BgLayer_WriteColumn [C] writes one 16-tile column of a picture to VRAM (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_WriteColumn:
 	move.l	d0,d3	| 00460E
 	moveq	#0xF,d6	| 004610
@@ -4615,7 +4615,7 @@ loc_0046E4:
 	move.w	d0,(SCROLL_STEP-A5_BASE,a5)	| 0046E4
 loc_0046E8:
 	rts	| 0046E8
-| BgLayer_UpdateScreenPos [I] layer position minus its origin gives the screen position (code read 2026-12-22)
+| BgLayer_UpdateScreenPos [C] layer position minus its origin gives the screen position (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_UpdateScreenPos:
 	move.w	0x54(a1),d0	| 0046EA
 	add.w	0x1A(a1),d0	| 0046EE
@@ -4625,7 +4625,7 @@ BgLayer_UpdateScreenPos:
 	sub.w	0x18(a1),d0	| 0046FE
 	move.w	d0,0x14(a1)	| 004702
 	rts	| 004706
-| BgLayer_SetShrink [I] fills the per-column shrink bytes of a layer (code read 2026-12-22)
+| BgLayer_SetShrink [C] fills the per-column shrink bytes of a layer (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_SetShrink:
 	lea.l	(ShrinkColumnTable).l,a0	| 004708
 	lea.l	0x40(a1),a2	| 00470E
@@ -4656,7 +4656,7 @@ loc_004744:
 	move.l	#0xF0F0F0F,(a2)+	| 004750
 	move.l	#0xF0F0F0F,(a2)+	| 004756
 	rts	| 00475C
-| BgLayer_Stream [I] loads the next column or row of the map when the layer has moved 16 pixels (code read 2026-12-22)
+| BgLayer_Stream [C] loads the next column or row of the map when the layer has moved 16 pixels (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_Stream:
 	tst.b	0x73(a1)	| 00475E
 	bpl.w	loc_0047C0	| 004762
@@ -4700,7 +4700,7 @@ BgLayer_UnusedLoadColumnLeft:
 	subi.w	#0x10,0x80(a1)	| 0047C6
 	subi.w	#0x10,0x7A(a1)	| 0047CC
 	bra.w	loc_0047E6	| 0047D2
-| BgLayer_LoadColumn [I] loads one map column on the right edge (code read 2026-12-22)
+| BgLayer_LoadColumn [C] loads one map column on the right edge (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_LoadColumn:
 	move.w	0x7A(a1),d1	| 0047D6
 	addi.w	#0x10,0x80(a1)	| 0047DA
@@ -4779,13 +4779,13 @@ loc_004888:
 loc_0048AE:
 	subq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 0048AE
 	rts	| 0048B2
-| BgLayer_LoadRowTop [I] loads one map row at the top edge (code read 2026-12-22)
+| BgLayer_LoadRowTop [C] loads one map row at the top edge (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_LoadRowTop:
 	move.w	0x7E(a1),d2	| 0048B4
 	subi.w	#0x10,0x7C(a1)	| 0048B8
 	subi.w	#0x10,0x7E(a1)	| 0048BE
 	bra.w	loc_0048D8	| 0048C4
-| BgLayer_LoadRowBottom [I] loads one map row at the bottom edge (code read 2026-12-22)
+| BgLayer_LoadRowBottom [C] loads one map row at the bottom edge (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_LoadRowBottom:
 	move.w	0x7C(a1),d2	| 0048C8
 	addi.w	#0x10,0x7C(a1)	| 0048CC
@@ -4862,7 +4862,7 @@ loc_004990:
 	dbra	d6,loc_004946	| 00499E
 	subq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 0049A2
 	rts	| 0049A6
-| BgLayer_VramPos [I] map position to sprite and row in VRAM (code read 2026-12-22)
+| BgLayer_VramPos [C] map position to sprite and row in VRAM (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_VramPos:
 	move.w	0x70(a1),d0	| 0049A8
 	move.w	d1,d3	| 0049AC
@@ -4873,7 +4873,7 @@ BgLayer_VramPos:
 	andi.w	#0x1F0,d4	| 0049B8
 	lsr.w	#0x3,d4	| 0049BC
 	rts	| 0049BE
-| BgLayer_FindPicture [I] map position to the picture that holds it (code read 2026-12-22)
+| BgLayer_FindPicture [C] map position to the picture that holds it (code read 2026-12-22) [ran in MAME, step 6]
 BgLayer_FindPicture:
 	movea.l	0x74(a1),a0	| 0049C0
 	moveq	#0x0,d0	| 0049C4
@@ -5023,7 +5023,7 @@ loc_004B2A:
 	lea.l	(SHADOW_OBJ-A5_BASE,a5),a4	| 004B4C
 	moveq	#-0x1,d1	| 004B50
 	rts	| 004B52
-| Obj_AimFreePlayer [I] aims at the nearest player no other enemy has taken and books it in TARGET_SLOT_A / B (code read 2026-12-22)
+| Obj_AimFreePlayer [C] aims at the nearest player no other enemy has taken and books it in TARGET_SLOT_A / B (code read 2026-12-22) [ran in MAME, step 6]
 Obj_AimFreePlayer:
 	move.w	#0xFFFF,0xAE(a6)	| 004B54
 	lea.l	(P1_OBJ-A5_BASE,a5),a1	| 004B5A
@@ -5083,7 +5083,7 @@ Obj_AimAtTarget:
 	move.w	d0,0xAC(a6)	| 004C0E
 	lea.l	(a1),a4	| 004C12
 	rts	| 004C14
-| Obj_AimAtAttacker [I] Obj_AimAtTarget for the object in +$A8 (code read 2026-12-22)
+| Obj_AimAtAttacker [C] Obj_AimAtTarget for the object in +$A8 (code read 2026-12-22) [ran in MAME, step 6]
 Obj_AimAtAttacker:
 	move.w	#0xFFFF,0xAE(a6)	| 004C16
 	movea.l	0xA8(a6),a1	| 004C1C
@@ -5141,11 +5141,11 @@ Obj_TargetFormInfo:
 	move.b	0xF0(a4),d4	| 004C9E
 	move.b	0xF1(a4),d5	| 004CA2
 	rts	| 004CA6
-| FormInfoTableA [I] player action to flag, used by Obj_TargetFormInfo (code read 2026-12-22)
+| FormInfoTableA [C] player action to flag, used by Obj_TargetFormInfo (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $004C96)
 FormInfoTableA:
 	dc.b	0x00,0x00,0x00,0x01,0x00,0x01,0x01,0x01,0x00,0x01,0x01,0x01,0x00,0x01,0x01,0x01
-| FormInfoTableB [I] player action to flag, used by Obj_TargetFormInfo (code read 2026-12-22)
+| FormInfoTableB [C] player action to flag, used by Obj_TargetFormInfo (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $004C9A)
 FormInfoTableB:
 	dc.b	0x01,0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
@@ -5160,7 +5160,7 @@ Obj_HeadToCentre:
 	move.w	d0,0x84(a6)	| 004CD8
 loc_004CDC:
 	rts	| 004CDC
-| HeadToCentreAngles [I] angle by screen column (code read 2026-12-22)
+| HeadToCentreAngles [C] angle by screen column (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $004CD4)
 HeadToCentreAngles:
 	dc.w	0x0000,0x0000,0x0000,0x0080,0x0080
@@ -5173,7 +5173,7 @@ Obj_DepthScale:
 	cmpi.w	#0x74,d0	| 004CF6
 	bge.b	loc_004D22	| 004CFA
 	move.w	d0,d1	| 004CFC
-	move.l	#Villager_RedWomanSetup,d0	| 004CFE
+	move.l	#0x11A7C,d0	| 004CFE
 	jsr	(Math_MulFixed).w	| 004D04
 	addi.b	#0x80,d0	| 004D08
 	move.b	d0,0x68(a6)	| 004D0C
@@ -5215,7 +5215,7 @@ Obj_FaceMoveDirection:
 	ori.b	#0x1,0x22(a6)	| 004D68
 loc_004D6E:
 	rts	| 004D6E
-| Obj_FaceAttacker [I] Obj_FaceTarget for the object in +$A8 (code read 2026-12-22)
+| Obj_FaceAttacker [C] Obj_FaceTarget for the object in +$A8 (code read 2026-12-22) [ran in MAME, step 6]
 Obj_FaceAttacker:
 	movea.l	0xA8(a6),a4	| 004D70
 	bra.b	loc_004D7A	| 004D74
@@ -5302,7 +5302,7 @@ loc_004E22:
 	swap	d1	| 004E22
 	move.l	d1,0x54(a6)	| 004E24
 	rts	| 004E28
-| Obj_ClampYToCameraMin [I] keeps the object above the lowest line of the camera; -1 when clamped (code read 2026-12-22)
+| Obj_ClampYToCameraMin [C] keeps the object above the lowest line of the camera; -1 when clamped (code read 2026-12-22) [ran in MAME, step 6]
 Obj_ClampYToCameraMin:
 	moveq	#0x0,d0	| 004E2A
 	move.l	0x54(a6),d1	| 004E2C
@@ -5373,12 +5373,12 @@ Obj_TakeScrollLock:
 	neg.b	0xF8(a6)	| 004ED4
 loc_004ED8:
 	rts	| 004ED8
-| Effect_RiseFade11 [I] small effect left on the spot of its parent: grows, rises, disappears (animation $11, set up here) (code read 2026-12-22)
+| Effect_RiseFade11 [C] small effect left on the spot of its parent: grows, rises, disappears (animation $11, set up here) (code read 2026-12-22) [ran in MAME, step 6]
 Effect_RiseFade11:
 	move.l	#Obj_Draw,0x38(a6)	| 004EDA
 	move.w	#0x0,0x72(a6)	| 004EE2
 	move.w	#0x11,0x74(a6)	| 004EE8
-| Effect_RiseFade [I] same effect with the animation chosen by the caller (code read 2026-12-22)
+| Effect_RiseFade [C] same effect with the animation chosen by the caller (code read 2026-12-22) [ran in MAME, step 6]
 Effect_RiseFade:
 	movea.l	0x94(a6),a0	| 004EEE
 	move.l	0x50(a0),0x50(a6)	| 004EF2
@@ -5395,13 +5395,13 @@ Effect_RiseFade:
 	clr.b	0x69(a6)	| 004F20
 	move.b	#0xFF,0x68(a6)	| 004F24
 	move.l	#Effect_RiseFade_Grow,(a6)	| 004F2A
-| Effect_RiseFade_Grow [I] grows to full height (code read 2026-12-22)
+| Effect_RiseFade_Grow [C] grows to full height (code read 2026-12-22) [ran in MAME, step 6]
 Effect_RiseFade_Grow:
 	addq.b	#0x5,0x69(a6)	| 004F30
 	bcc.b	loc_004F58	| 004F34
 	move.l	#Effect_RiseFade_Rise,(a6)	| 004F36
 	move.b	#0xFF,0x69(a6)	| 004F3C
-| Effect_RiseFade_Rise [I] rises and narrows, then ends (code read 2026-12-22)
+| Effect_RiseFade_Rise [C] rises and narrows, then ends (code read 2026-12-22) [ran in MAME, step 6]
 Effect_RiseFade_Rise:
 	addq.w	#0x4,0x24(a6)	| 004F42
 	subq.b	#0x2,0x68(a6)	| 004F46
@@ -5421,7 +5421,7 @@ loc_004F68:
 	move.l	a0,0x3C(a6)	| 004F74
 	jsr	(Obj_UpdateScreenPos).w	| 004F78
 	jmp	(DrawList_Add).w	| 004F7C
-| PowerUp_Drop [I] a beaten enemy with an item number drops a power-up (code read 2026-12-22)
+| PowerUp_Drop [C] a beaten enemy with an item number drops a power-up (code read 2026-12-22) [ran in MAME, step 6]
 PowerUp_Drop:
 	subq.w	#0x1,d0	| 004F80
 	bmi.b	loc_004F9A	| 004F82
@@ -5433,7 +5433,7 @@ PowerUp_Drop:
 	move.w	d6,0xB8(a1)	| 004F96
 loc_004F9A:
 	rts	| 004F9A
-| PowerUp_Init [I] power-up on the ground, kind in +$B8 (1 to 3) (code read 2026-12-22)
+| PowerUp_Init [C] power-up on the ground, kind in +$B8 (1 to 3) (code read 2026-12-22) [ran in MAME, step 6]
 PowerUp_Init:
 	move.w	#0x6,0x72(a6)	| 004F9C
 	move.w	0xB8(a6),d0	| 004FA2
@@ -5453,12 +5453,12 @@ PowerUp_Init:
 	move.w	0x54(a6),0xA(a6)	| 004FEE
 	move.w	#0x168,0xB0(a6)	| 004FF4
 	move.l	#PowerUp_Wait,(a6)	| 004FFA
-| PowerUp_Wait [I] stays 360 frames (code read 2026-12-22)
+| PowerUp_Wait [C] stays 360 frames (code read 2026-12-22) [ran in MAME, step 6]
 PowerUp_Wait:
 	subq.w	#0x1,0xB0(a6)	| 005000
 	bpl.b	loc_00501A	| 005004
 	move.l	#PowerUp_Vanish,(a6)	| 005006
-| PowerUp_Vanish [I] shrinks away (code read 2026-12-22)
+| PowerUp_Vanish [C] shrinks away (code read 2026-12-22) [ran in MAME, step 6]
 PowerUp_Vanish:
 	addq.b	#0x8,0x11(a6)	| 00500C
 	addq.b	#0x8,0x13(a6)	| 005010
@@ -5474,7 +5474,7 @@ loc_00501A:
 	move.l	a0,0x3C(a6)	| 005030
 	jsr	(Obj_UpdateScreenPos).w	| 005034
 	jmp	(DrawList_Add).w	| 005038
-| PowerUp_Taken [I] taken: sets the player's power level and its duration by kind and difficulty (kind 3 has no duration) (code read 2026-12-22)
+| PowerUp_Taken [C] taken: sets the player's power level and its duration by kind and difficulty (kind 3 has no duration) (code read 2026-12-22) [ran in MAME, step 6]
 PowerUp_Taken:
 	movea.l	0xA8(a6),a4	| 00503C
 	lea.l	(PowerUpSounds,pc),a0	| 005040
@@ -5502,7 +5502,7 @@ PowerUp_Taken:
 	move.w	(a0,d0.w),0xB2(a4)	| 00508C
 loc_005092:
 	jmp	(Task_Kill).w	| 005092
-| PowerUp_AddScore [I] score for a power-up, in play only (code read 2026-12-22)
+| PowerUp_AddScore [C] score for a power-up, in play only (code read 2026-12-22) [ran in MAME, step 6]
 PowerUp_AddScore:
 	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 005096
 	bne.b	loc_00509E	| 00509A
@@ -5527,20 +5527,20 @@ loc_0050BA:
 	abcd	-(a1),-(a0)	| 0050CC
 	abcd	-(a1),-(a0)	| 0050CE
 	rts	| 0050D0
-| PowerUpAnims [I] animation of each kind (code read 2026-12-22)
+| PowerUpAnims [C] animation of each kind (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read at $004FAC)
 PowerUpAnims:
 	dc.w	0x003B,0x0039,0x003A
-| PowerUpDurations [I] duration in frames by difficulty, kinds 1 and 2 (code read 2026-12-22)
+| PowerUpDurations [C] duration in frames by difficulty, kinds 1 and 2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $00508C)
 PowerUpDurations:
 	dc.w	0x0780,0x0708,0x0690,0x0618,0x05A0,0x0528,0x04B0,0x0438
 	dc.w	0x0438,0x03C0,0x03C0,0x0348,0x0348,0x02D0,0x02D0,0x0258
-| PowerUpSounds [I] sound of each kind (code read 2026-12-22)
+| PowerUpSounds [C] sound of each kind (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read in MAME by $00504E)
 PowerUpSounds:
 	dc.b	0x66,0x60,0x65,0xFF
-| Score_AddForEnemy [I] adds the score of a beaten enemy to the player in a4 (code read 2026-12-22)
+| Score_AddForEnemy [C] adds the score of a beaten enemy to the player in a4 (code read 2026-12-22) [ran in MAME, step 6]
 Score_AddForEnemy:
 	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 0050FC
 	bne.b	loc_005104	| 005100
@@ -5571,7 +5571,7 @@ loc_005120:
 	abcd	-(a1),-(a0)	| 005140
 	abcd	-(a1),-(a0)	| 005142
 	rts	| 005144
-| Obj_TargetDistanceBand [I] 0, 1 or 2 by the distance to the target, when it stands at the same depth (code read 2026-12-22)
+| Obj_TargetDistanceBand [C] 0, 1 or 2 by the distance to the target, when it stands at the same depth (code read 2026-12-22) [ran in MAME, step 6]
 Obj_TargetDistanceBand:
 	jsr	(Obj_FaceTarget,pc)	| 005146
 	jsr	(Obj_TargetInDepth,pc)	| 00514A
@@ -5637,7 +5637,7 @@ Obj_PlayersOnBothSides:
 	moveq	#0x0,d0	| 0051D4
 loc_0051D6:
 	rts	| 0051D6
-| Obj_AimAtScreenPoint [I] direction and distance to the screen point d5, d6 (code read 2026-12-22)
+| Obj_AimAtScreenPoint [C] direction and distance to the screen point d5, d6 (code read 2026-12-22) [ran in MAME, step 6]
 Obj_AimAtScreenPoint:
 	move.l	0x50(a6),d0	| 0051D8
 	move.l	0x54(a6),d1	| 0051DC
@@ -5654,7 +5654,7 @@ Obj_AimAtScreenPoint:
 	move.w	d1,0xAE(a6)	| 0051FA
 	move.w	d0,0xAC(a6)	| 0051FE
 	rts	| 005202
-| GoSign_Init [I] the GO sign and the anti-idle timers, one task per area (code read 2026-12-22)
+| GoSign_Init [C] the GO sign and the anti-idle timers, one task per area (code read 2026-12-22) [ran in MAME, step 6]
 GoSign_Init:
 	move.l	#Obj_Draw,0x38(a6)	| 005204
 	move.w	#0x5,0x72(a6)	| 00520C
@@ -5671,7 +5671,7 @@ GoSign_Init:
 	move.w	#0x2A30,0xB4(a6)	| 005246
 	clr.b	(ENEMY_ALIVE-A5_BASE,a5)	| 00524C
 	move.l	#GoSign_Run,(a6)	| 005250
-| GoSign_Run [I] 180 frames without a locked scroll: GO blinks; 600 frames more: a spiked wall (entry 103) comes in; scroll locked for 10,800 frames: entry 104 instead; player mode 3: the golden fish (code read 2026-12-22)
+| GoSign_Run [C] 180 frames without a locked scroll: GO blinks; 600 frames more: a spiked wall (entry 103) comes in; scroll locked for 10,800 frames: entry 104 instead; player mode 3: the golden fish (code read 2026-12-22) [ran in MAME, step 6]
 GoSign_Run:
 	btst.b	#0x3,(DEBUG_SWITCHES-A5_BASE,a5)	| 005256
 	beq.b	loc_005260	| 00525C
@@ -5740,7 +5740,7 @@ loc_005304:
 	addi.w	#0xD4,d0	| 00531C
 	move.w	d0,0x54(a1)	| 005320
 	rts	| 005324
-| EnemyScript_Start [I] starts the enemy script of the area d0 and the GO sign task (code read 2026-12-22)
+| EnemyScript_Start [C] starts the enemy script of the area d0 and the GO sign task (code read 2026-12-22) [ran in MAME, step 6]
 EnemyScript_Start:
 	lea.l	(dat_0437B2).l,a0	| 005326
 	add.w	d0,d0	| 00532C
@@ -5754,7 +5754,7 @@ EnemyScript_Start:
 	lea.l	(GoSign_Init,pc),a0	| 00534A
 	jsr	(Task_Spawn).w	| 00534E
 	rts	| 005352
-| EnemyScript_Update [I] one script block every 16 pixels of camera travel (code read 2026-12-22)
+| EnemyScript_Update [C] one script block every 16 pixels of camera travel (code read 2026-12-22) [ran in MAME, step 6]
 EnemyScript_Update:
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 005354
 	lsr.w	#0x4,d0	| 005358
@@ -5780,7 +5780,7 @@ loc_005368:
 	jsr	(Fix_PrintNumber8Large).w	| 005396
 loc_00539A:
 	rts	| 00539A
-| EnemyScript_RunBlock [I] runs the script commands up to the end of the block (code read 2026-12-22)
+| EnemyScript_RunBlock [C] runs the script commands up to the end of the block (code read 2026-12-22) [ran in MAME, step 6]
 EnemyScript_RunBlock:
 	movea.l	(SCRIPT_PTR-A5_BASE,a5),a4	| 00539C
 	clr.w	(SCROLL_WAVE-A5_BASE,a5)	| 0053A0
@@ -5791,7 +5791,7 @@ loc_0053A4:
 	add.w	d0,d0	| 0053AA
 	movea.l	(EnemyScriptCommands,pc,d0.w),a0	| 0053AC
 	jmp	(a0)	| 0053B0
-| EnemyScriptCommands [I] the 11 script commands (code read 2026-12-22)
+| EnemyScriptCommands [C] the 11 script commands (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0053AC)
 EnemyScriptCommands:
 	dc.l	ScriptCmd_EndBlock
@@ -5805,18 +5805,18 @@ EnemyScriptCommands:
 	dc.l	ScriptCmd_SetArg
 	dc.l	ScriptCmd_PlayerMode
 	dc.l	ScriptCmd_ShakeLayers
-| ScriptCmd_EndBlock [I] command 0: end of the block (code read 2026-12-22)
+| ScriptCmd_EndBlock [C] command 0: end of the block (code read 2026-12-22) [ran in MAME, step 6]
 ScriptCmd_EndBlock:
 	move.l	a4,(SCRIPT_PTR-A5_BASE,a5)	| 0053DE
 	moveq	#0x0,d0	| 0053E2
 	rts	| 0053E4
-| ScriptCmd_EndBlockFlag [I] command 6: end of the block, returns a flag to the caller (code read 2026-12-22)
+| ScriptCmd_EndBlockFlag [C] command 6: end of the block, returns a flag to the caller (code read 2026-12-22) [ran in MAME, step 6]
 ScriptCmd_EndBlockFlag:
 	move.b	(a4)+,d0	| 0053E6
 	move.l	a4,(SCRIPT_PTR-A5_BASE,a5)	| 0053E8
 	tst.b	d0	| 0053EC
 	rts	| 0053EE
-| ScriptCmd_LayerSettings [I] command 1: scroll factors and flags of a background layer (code read 2026-12-22)
+| ScriptCmd_LayerSettings [C] command 1: scroll factors and flags of a background layer (code read 2026-12-22) [ran in MAME, step 6]
 ScriptCmd_LayerSettings:
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a0	| 0053F0
 	move.b	(a4)+,-(a7)	| 0053F4
@@ -5827,7 +5827,7 @@ ScriptCmd_LayerSettings:
 	move.b	(a4)+,0x83(a0)	| 005400
 	move.b	(a4)+,0x73(a0)	| 005404
 	bra.w	loc_0053A4	| 005408
-| ScriptCmd_CameraMove [I] command 2: starts Camera_VerticalMove (code read 2026-12-22)
+| ScriptCmd_CameraMove [C] command 2: starts Camera_VerticalMove (code read 2026-12-22) [ran in MAME, step 6]
 ScriptCmd_CameraMove:
 	lea.l	(Camera_VerticalMove,pc),a0	| 00540C
 	move.w	#0x1000,d0	| 005410
@@ -5837,7 +5837,7 @@ ScriptCmd_CameraMove:
 	move.b	(a4)+,0xB9(a1)	| 005420
 	move.b	(a4)+,0xBB(a1)	| 005424
 	bra.w	loc_0053A4	| 005428
-| ScriptCmd_AreaEvent [I] command 3: starts an area event task of AreaEventTable at a position (code read 2026-12-22)
+| ScriptCmd_AreaEvent [C] command 3: starts an area event task of AreaEventTable at a position (code read 2026-12-22) [ran in MAME, step 6]
 ScriptCmd_AreaEvent:
 	moveq	#0x0,d0	| 00542C
 	move.b	(a4)+,d0	| 00542E
@@ -5871,12 +5871,12 @@ ScriptCmd_AreaEvent:
 	andi.w	#0xFFF0,d1	| 00548A
 	add.w	d1,0x54(a1)	| 00548E
 	bra.w	loc_0053A4	| 005492
-| EventPositionBases [I] what the event position is relative to: nothing, layer 0, layer 1, camera (code read 2026-12-22)
+| EventPositionBases [C] what the event position is relative to: nothing, layer 0, layer 1, camera (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $005454)
 EventPositionBases:
 	dc.l	0x00000000,0x00000000,0x0010AEBC,0x0010AEC0
 	dc.l	0x0010AFBC,0x0010AFC0,0x00100A98,0x00100A9A
-| ScriptCmd_SpawnEnemy [I] command 4: spawns an entry of EnemySpawnTable, with its condition on the number of players (code read 2026-12-22)
+| ScriptCmd_SpawnEnemy [C] command 4: spawns an entry of EnemySpawnTable, with its condition on the number of players (code read 2026-12-22) [ran in MAME, step 6]
 ScriptCmd_SpawnEnemy:
 	btst.b	#0x5,(GAME_FLAGS-A5_BASE,a5)	| 0054B6
 	bne.w	loc_005566	| 0054BC
@@ -5932,11 +5932,11 @@ loc_0054EC:
 loc_005566:
 	lea.l	0xC(a4),a4	| 005566
 	bra.w	loc_0053A4	| 00556A
-| ScriptCmd_SetByte [I] command 5: sets SCRIPT_BYTE (code read 2026-12-22)
+| ScriptCmd_SetByte [C] command 5: sets SCRIPT_BYTE (code read 2026-12-22) [ran in MAME, step 6]
 ScriptCmd_SetByte:
 	move.b	(a4)+,(SCRIPT_BYTE-A5_BASE,a5)	| 00556E
 	bra.w	loc_0053A4	| 005572
-| ScriptCmd_Sound [I] command 7: queues a sound command (code read 2026-12-22)
+| ScriptCmd_Sound [C] command 7: queues a sound command (code read 2026-12-22) [ran in MAME, step 6]
 ScriptCmd_Sound:
 	moveq	#0x0,d0	| 005576
 	move.b	(a4)+,d0	| 005578
@@ -5946,11 +5946,11 @@ loc_005580:
 	move.b	(a4)+,d0	| 005580
 	jsr	(Sound_Queue).w	| 005582
 	bra.w	loc_0053A4	| 005586
-| ScriptCmd_SetArg [I] command 8: sets SCRIPT_ARG (code read 2026-12-22)
+| ScriptCmd_SetArg [C] command 8: sets SCRIPT_ARG (code read 2026-12-22) [ran in MAME, step 6]
 ScriptCmd_SetArg:
 	move.b	(a4)+,(SCRIPT_ARG-A5_BASE,a5)	| 00558A
 	bra.w	loc_0053A4	| 00558E
-| ScriptCmd_PlayerMode [I] command 9: sets PLAYER_MODE (code read 2026-12-22)
+| ScriptCmd_PlayerMode [C] command 9: sets PLAYER_MODE (code read 2026-12-22) [ran in MAME, step 6]
 ScriptCmd_PlayerMode:
 	move.b	(a4)+,(PLAYER_MODE-A5_BASE,a5)	| 005592
 	bra.w	loc_0053A4	| 005596
@@ -5964,7 +5964,7 @@ ScriptCmd_ShakeLayers:
 	move.b	(a4)+,0xBA(a1)	| 0055AE
 	move.b	(a4)+,0xBB(a1)	| 0055B2
 	bra.w	loc_0053A4	| 0055B6
-| Camera_VerticalMove [I] moves the camera up or down by a distance, players held (SCENE_STEP 1) (code read 2026-12-22)
+| Camera_VerticalMove [C] moves the camera up or down by a distance, players held (SCENE_STEP 1) (code read 2026-12-22) [ran in MAME, step 6]
 Camera_VerticalMove:
 	ori.b	#0x1,(AMBIENCE_FLAGS-A5_BASE,a5)	| 0055BA
 	move.w	(SCENE_STEP-A5_BASE,a5),0xBC(a6)	| 0055C0
@@ -5975,7 +5975,7 @@ Camera_VerticalMove:
 	move.w	d0,0xBA(a6)	| 0055D8
 	bmi.b	Camera_MoveDown_Start	| 0055DC
 	move.l	#Camera_MoveUp_Start,(a6)	| 0055DE
-| Camera_MoveUp_Start [I] starts slowly, with a sound (code read 2026-12-22)
+| Camera_MoveUp_Start [C] starts slowly, with a sound (code read 2026-12-22) [ran in MAME, step 6]
 Camera_MoveUp_Start:
 	move.l	#0x10000,(SCRIPT_SPEED-A5_BASE,a5)	| 0055E4
 	move.w	#0x1A9A,d0	| 0055EC
@@ -5983,7 +5983,7 @@ Camera_MoveUp_Start:
 	move.w	#0x1A9B,d0	| 0055F4
 	jsr	(Sound_Queue).w	| 0055F8
 	move.l	#Camera_MoveUp_Accelerate,(a6)	| 0055FC
-| Camera_MoveUp_Accelerate [I] up to its top speed (code read 2026-12-22)
+| Camera_MoveUp_Accelerate [C] up to its top speed (code read 2026-12-22) [ran in MAME, step 6]
 Camera_MoveUp_Accelerate:
 	addi.l	#0x2000,(SCRIPT_SPEED-A5_BASE,a5)	| 005602
 	move.w	(SCRIPT_SPEED-A5_BASE,a5),d0	| 00560A
@@ -5991,7 +5991,7 @@ Camera_MoveUp_Accelerate:
 	bls.b	Camera_MoveUp_Run	| 005612
 	move.w	0xBA(a6),(SCRIPT_SPEED-A5_BASE,a5)	| 005614
 	move.l	#Camera_MoveUp_Run,(a6)	| 00561A
-| Camera_MoveUp_Run [I] until the distance is done (code read 2026-12-22)
+| Camera_MoveUp_Run [C] until the distance is done (code read 2026-12-22) [ran in MAME, step 6]
 Camera_MoveUp_Run:
 	move.w	(SCRIPT_SPEED-A5_BASE,a5),d0	| 005620
 	sub.w	d0,0xB8(a6)	| 005624
@@ -5999,7 +5999,7 @@ Camera_MoveUp_Run:
 	move.w	0xB8(a6),d0	| 00562C
 	add.w	d0,(SCRIPT_SPEED-A5_BASE,a5)	| 005630
 	bra.b	loc_00569C	| 005634
-| Camera_MoveDown_Start [I] other direction (code read 2026-12-22)
+| Camera_MoveDown_Start [C] other direction (code read 2026-12-22) [ran in MAME, step 6]
 Camera_MoveDown_Start:
 	swap	d0	| 005636
 	clr.w	d0	| 005638
@@ -6016,7 +6016,7 @@ loc_00565C:
 	jsr	(Sound_Queue).w	| 005660
 	move.w	#0x1A99,d0	| 005664
 	jsr	(Sound_Queue).w	| 005668
-| Camera_MoveDown_Accelerate [I] up to its top speed (code read 2026-12-22)
+| Camera_MoveDown_Accelerate [C] up to its top speed (code read 2026-12-22) [ran in MAME, step 6]
 Camera_MoveDown_Accelerate:
 	addi.l	#0x1000,(SCRIPT_SPEED-A5_BASE,a5)	| 00566C
 	move.w	(SCRIPT_SPEED-A5_BASE,a5),d0	| 005674
@@ -6024,7 +6024,7 @@ Camera_MoveDown_Accelerate:
 	ble.b	Camera_MoveDown_Run	| 00567C
 	move.w	#0xFFFE,(SCRIPT_SPEED-A5_BASE,a5)	| 00567E
 	move.l	#Camera_MoveDown_Run,(a6)	| 005684
-| Camera_MoveDown_Run [I] until the distance is done (code read 2026-12-22)
+| Camera_MoveDown_Run [C] until the distance is done (code read 2026-12-22) [ran in MAME, step 6]
 Camera_MoveDown_Run:
 	move.w	(SCRIPT_SPEED-A5_BASE,a5),d0	| 00568A
 	add.w	d0,0xB8(a6)	| 00568E
@@ -6034,7 +6034,7 @@ Camera_MoveDown_Run:
 loc_00569C:
 	move.l	#Camera_Move_End,(a6)	| 00569C
 	bra.b	loc_0056BC	| 0056A2
-| Camera_Move_End [I] gives the control back (code read 2026-12-22)
+| Camera_Move_End [C] gives the control back (code read 2026-12-22) [ran in MAME, step 6]
 Camera_Move_End:
 	andi.b	#0xFE,(AMBIENCE_FLAGS-A5_BASE,a5)	| 0056A4
 	move.w	0xBC(a6),(SCENE_STEP-A5_BASE,a5)	| 0056AA
@@ -6044,13 +6044,13 @@ Camera_Move_End:
 loc_0056BC:
 	move.w	(SCRIPT_SPEED-A5_BASE,a5),(SCROLL_PUSH_SAVE-A5_BASE,a5)	| 0056BC
 	rts	| 0056C2
-| Layers_Shake [I] shakes the background layers named by a bit mask for some frames (code read 2026-12-22)
+| Layers_Shake [C] shakes the background layers named by a bit mask for some frames (code read 2026-12-22) [ran in MAME, step 6]
 Layers_Shake:
 	move.w	0xB8(a6),d0	| 0056C4
 	move.w	d0,0xB0(a6)	| 0056C8
 	clr.w	0xB2(a6)	| 0056CC
 	move.l	#Layers_Shake_Run,(a6)	| 0056D0
-| Layers_Shake_Run [I] one step of ShakeSteps per period (code read 2026-12-22)
+| Layers_Shake_Run [C] one step of ShakeSteps per period (code read 2026-12-22) [ran in MAME, step 6]
 Layers_Shake_Run:
 	move.w	0xBA(a6),d0	| 0056D6
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a0	| 0056DA
@@ -6080,11 +6080,11 @@ loc_005714:
 	rts	| 00571A
 loc_00571C:
 	jmp	(Task_Kill).w	| 00571C
-| ShakeSteps [I] vertical offsets (code read 2026-12-22)
+| ShakeSteps [C] vertical offsets (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read at $0056DE)
 ShakeSteps:
 	dc.w	0x0000,0xFFFF,0x0000,0xFFFF,0xFFFE,0xFFFF,0x0000,0x0000
-| Collide_ClearLists [I] empties the four collision lists (code read 2026-12-22)
+| Collide_ClearLists [C] empties the four collision lists (code read 2026-12-22) [ran in MAME, step 6]
 Collide_ClearLists:
 	clr.w	(COLLIDE_COUNT_A-A5_BASE,a5)	| 005730
 	clr.w	(COLLIDE_COUNT_B-A5_BASE,a5)	| 005734
@@ -6108,7 +6108,7 @@ loc_005758:
 	move.l	d0,(a0)+	| 00576A
 	move.l	d0,(a0)+	| 00576C
 	rts	| 00576E
-| Collide_FillWords [I] writes 16 longs of d0 (code read 2026-12-22)
+| Collide_FillWords [C] writes 16 longs of d0 (code read 2026-12-22) [ran in MAME, step 6]
 Collide_FillWords:
 	move.l	d0,(a0)+	| 005770
 	move.l	d0,(a0)+	| 005772
@@ -6172,7 +6172,7 @@ loc_0057FE:
 	nop	| 005800
 loc_005802:
 	rts	| 005802
-| Collide_AddToListD [I] adds the object to list D when it is not being hit (code read 2026-12-22)
+| Collide_AddToListD [C] adds the object to list D when it is not being hit (code read 2026-12-22) [ran in MAME, step 6]
 Collide_AddToListD:
 	tst.b	0xE8(a6)	| 005804
 	bne.b	loc_0057FE	| 005808
@@ -6183,7 +6183,7 @@ Collide_AddToListD:
 	exg	d0,a0	| 00581E
 	move.w	a6,(a0)	| 005820
 	rts	| 005822
-| Collide_Run [I] tests list C against B, then list A against D, and empties the lists (code read 2026-12-22)
+| Collide_Run [C] tests list C against B, then list A against D, and empties the lists (code read 2026-12-22) [ran in MAME, step 6]
 Collide_Run:
 	jsr	(Collide_ListCAgainstB,pc)	| 005824
 	jsr	(Collide_ListAAgainstD,pc)	| 005828
@@ -6192,7 +6192,7 @@ Collide_Run:
 	clr.w	(COLLIDE_INDEX_D-A5_BASE,a5)	| 005834
 	clr.w	(COLLIDE_INDEX_C-A5_BASE,a5)	| 005838
 	rts	| 00583C
-| Collide_ListCAgainstB [I] attacks of players against enemies (code read 2026-12-22)
+| Collide_ListCAgainstB [C] attacks of players against enemies (code read 2026-12-22) [ran in MAME, step 6]
 Collide_ListCAgainstB:
 	lea.l	(COLLIDE_LIST_C-A5_BASE,a5),a4	| 00583E
 	lea.l	(COLLIDE_LIST_B-A5_BASE,a5),a3	| 005842
@@ -6215,7 +6215,7 @@ loc_00586E:
 	dbra	d1,loc_00586E	| 005872
 	move.l	d0,(a0)+	| 005876
 	rts	| 005878
-| Collide_AttackAgainstB [I] one attack against every object of list B (code read 2026-12-22)
+| Collide_AttackAgainstB [C] one attack against every object of list B (code read 2026-12-22) [ran in MAME, step 6]
 Collide_AttackAgainstB:
 	lea.l	(COLLIDE_LIST_B-A5_BASE,a5),a3	| 00587A
 	tst.b	0xE8(a1)	| 00587E
@@ -6237,7 +6237,7 @@ loc_005884:
 	jsr	(HitSpark_Spawn,pc)	| 0058B0
 loc_0058B4:
 	rts	| 0058B4
-| Collide_ListAAgainstD [I] attacks of enemies against players (code read 2026-12-22)
+| Collide_ListAAgainstD [C] attacks of enemies against players (code read 2026-12-22) [ran in MAME, step 6]
 Collide_ListAAgainstD:
 	lea.l	(COLLIDE_LIST_A-A5_BASE,a5),a4	| 0058B6
 loc_0058BA:
@@ -6262,7 +6262,7 @@ loc_0058EE:
 	moveq	#-0x1,d0	| 0058F2
 	jsr	(Collide_FillWords,pc)	| 0058F4
 	rts	| 0058F8
-| Collide_AttackAgainstD [I] one attack against every object of list D (code read 2026-12-22)
+| Collide_AttackAgainstD [C] one attack against every object of list D (code read 2026-12-22) [ran in MAME, step 6]
 Collide_AttackAgainstD:
 	lea.l	(COLLIDE_LIST_D-A5_BASE,a5),a3	| 0058FA
 loc_0058FE:
@@ -6276,7 +6276,7 @@ loc_0058FE:
 	beq.b	loc_0058FE	| 005916
 loc_005918:
 	rts	| 005918
-| Collide_SetHitBox [I] places the attack box of an object from its frame data (code read 2026-12-22)
+| Collide_SetHitBox [C] places the attack box of an object from its frame data (code read 2026-12-22) [ran in MAME, step 6]
 Collide_SetHitBox:
 	moveq	#0x0,d0	| 00591A
 	move.b	0xC9(a1),d0	| 00591C
@@ -6305,7 +6305,7 @@ loc_005950:
 	move.b	0xCA(a1),d0	| 00595A
 	move.w	d0,0xC4(a1)	| 00595E
 	rts	| 005962
-| Collide_TestPair [I] tests one attack against one object and sets the hit flags of both (code read 2026-12-22)
+| Collide_TestPair [C] tests one attack against one object and sets the hit flags of both (code read 2026-12-22) [ran in MAME, step 6]
 Collide_TestPair:
 	cmpa.l	a1,a2	| 005964
 	beq.w	loc_005E10	| 005966
@@ -6592,7 +6592,7 @@ loc_005D08:
 	move.l	d0,(a2)	| 005D10
 loc_005D12:
 	rts	| 005D12
-| Collide_TestGuardBox [I] does the attack touch the guard box? needs the two objects face to face (code read 2026-12-22)
+| Collide_TestGuardBox [C] does the attack touch the guard box? needs the two objects face to face (code read 2026-12-22) [ran in MAME, step 6]
 Collide_TestGuardBox:
 	move.b	0x79(a2),d0	| 005D14
 	move.w	d0,ccr	| 005D18
@@ -6625,7 +6625,7 @@ loc_005D6E:
 	jsr	(Collide_CompareX,pc)	| 005D6E
 	bhi.w	loc_005E10	| 005D72
 	bra.w	loc_005E0C	| 005D76
-| Collide_TestWeaponBox [I] does the attack touch the weapon box (clash)? needs the two objects face to face (code read 2026-12-22)
+| Collide_TestWeaponBox [C] does the attack touch the weapon box (clash)? needs the two objects face to face (code read 2026-12-22) [ran in MAME, step 6]
 Collide_TestWeaponBox:
 	move.b	0x79(a2),d0	| 005D7A
 	move.w	d0,ccr	| 005D7E
@@ -6655,7 +6655,7 @@ loc_005DCE:
 	jsr	(Collide_CompareX,pc)	| 005DCE
 	bhi.b	loc_005E10	| 005DD2
 	bra.w	loc_005E0C	| 005DD4
-| Collide_TestBodyBox [I] does the attack touch the body box? (code read 2026-12-22)
+| Collide_TestBodyBox [C] does the attack touch the body box? (code read 2026-12-22) [ran in MAME, step 6]
 Collide_TestBodyBox:
 	move.w	#0xCC,d5	| 005DD8
 	move.b	0xE7(a2),d0	| 005DDC
@@ -6699,7 +6699,7 @@ loc_005E1E:
 loc_005E32:
 	swap	d0	| 005E32
 	rts	| 005E34
-| Collide_PlaceBoxY [I] height range of a box (code read 2026-12-22)
+| Collide_PlaceBoxY [C] height range of a box (code read 2026-12-22) [ran in MAME, step 6]
 Collide_PlaceBoxY:
 	moveq	#0x0,d0	| 005E36
 	moveq	#0x0,d4	| 005E38
@@ -6715,7 +6715,7 @@ loc_005E4E:
 	move.w	d0,0x2(a2,d5.w)	| 005E52
 	move.w	d4,0x6(a2,d5.w)	| 005E56
 	rts	| 005E5A
-| Collide_CompareY [I] do the height ranges meet? (code read 2026-12-22)
+| Collide_CompareY [C] do the height ranges meet? (code read 2026-12-22) [ran in MAME, step 6]
 Collide_CompareY:
 	move.w	0x6(a2,d5.w),d0	| 005E5C
 	add.w	0xC6(a1),d0	| 005E60
@@ -6725,7 +6725,7 @@ Collide_CompareY:
 	add.w	d0,d0	| 005E6E
 	cmp.w	d0,d1	| 005E70
 	rts	| 005E72
-| Collide_PlaceBoxX [I] X range of a box (code read 2026-12-22)
+| Collide_PlaceBoxX [C] X range of a box (code read 2026-12-22) [ran in MAME, step 6]
 Collide_PlaceBoxX:
 	moveq	#0x0,d0	| 005E74
 	moveq	#0x0,d4	| 005E76
@@ -6741,7 +6741,7 @@ loc_005E8C:
 	move.w	d0,(a2,d5.w)	| 005E90
 	move.w	d4,0x4(a2,d5.w)	| 005E94
 	rts	| 005E98
-| Collide_CompareX [I] do the X ranges meet? (code read 2026-12-22)
+| Collide_CompareX [C] do the X ranges meet? (code read 2026-12-22) [ran in MAME, step 6]
 Collide_CompareX:
 	move.w	0x4(a2,d5.w),d0	| 005E9A
 	add.w	0xC4(a1),d0	| 005E9E
@@ -6751,7 +6751,7 @@ Collide_CompareX:
 	add.w	d0,d0	| 005EAC
 	cmp.w	d0,d1	| 005EAE
 	rts	| 005EB0
-| HitSpark_Spawn [I] spawns the spark of a hit on the attacker (code read 2026-12-22)
+| HitSpark_Spawn [C] spawns the spark of a hit on the attacker (code read 2026-12-22) [ran in MAME, step 6]
 HitSpark_Spawn:
 	movem.l	a0-a6,-(a7)	| 005EB2
 	movea.l	a1,a6	| 005EB6
@@ -6761,7 +6761,7 @@ HitSpark_Spawn:
 	move.l	a6,0x94(a1)	| 005EC4
 	movem.l	(a7)+,a0-a6	| 005EC8
 	rts	| 005ECC
-| HitSpark_Init [I] spark by kind of hit: weapon, guard or body, and code of the enemy (code read 2026-12-22)
+| HitSpark_Init [C] spark by kind of hit: weapon, guard or body, and code of the enemy (code read 2026-12-22) [ran in MAME, step 6]
 HitSpark_Init:
 	move.w	#0x6,0x72(a6)	| 005ECE
 	move.w	#0x30,0x74(a6)	| 005ED4
@@ -6794,7 +6794,7 @@ loc_005F20:
 	move.w	d1,0x16(a6)	| 005F34
 	clr.b	0x79(a6)	| 005F38
 	move.l	#HitSpark_Run,(a6)	| 005F3C
-| HitSpark_Run [I] plays its animation once (code read 2026-12-22)
+| HitSpark_Run [C] plays its animation once (code read 2026-12-22) [ran in MAME, step 6]
 HitSpark_Run:
 	tst.b	0x79(a6)	| 005F42
 	bpl.b	loc_005F4C	| 005F46
@@ -6838,7 +6838,7 @@ loc_005FC4:
 	move.l	a4,0x94(a6)	| 005FDC
 	clr.b	0x79(a6)	| 005FE0
 	move.l	#HitSpark_Follow,(a6)	| 005FE4
-| HitSpark_Follow [I] same, following the enemy hit (code read 2026-12-22)
+| HitSpark_Follow [C] same, following the enemy hit (code read 2026-12-22) [ran in MAME, step 6]
 HitSpark_Follow:
 	movea.l	0x94(a6),a4	| 005FEA
 	move.w	0x14(a4),0x14(a6)	| 005FEE
@@ -6852,7 +6852,7 @@ loc_006004:
 	jsr	(Anim_FrameOfAction).w	| 006008
 	move.l	a0,0x3C(a6)	| 00600C
 	jmp	(DrawList_Add).w	| 006010
-| Collide_PlayHitSound [I] sound of a hit by the attacker's form (code read 2026-12-22)
+| Collide_PlayHitSound [C] sound of a hit by the attacker's form (code read 2026-12-22) [ran in MAME, step 6]
 Collide_PlayHitSound:
 	tst.w	0x8A(a6)	| 006014
 	bpl.b	loc_00601C	| 006018
@@ -6864,19 +6864,19 @@ loc_00601C:
 	lea.l	(HitSoundRoutines,pc),a0	| 006026
 	movea.l	(a0,d0.w),a0	| 00602A
 	jmp	(a0)	| 00602E
-| HitSoundRoutines [I] by player form: blade, blow, blade, blade (code read 2026-12-22)
+| HitSoundRoutines [C] by player form: blade, blow, blade, blade (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $00602A)
 HitSoundRoutines:
 	dc.l	HitSound_Blade
 	dc.l	HitSound_Blow
 	dc.l	HitSound_Blade
 	dc.l	HitSound_Blade
-| HitSound_Blow [I] hit sound of form 1 (code read 2026-12-22)
+| HitSound_Blow [C] hit sound of form 1 (code read 2026-12-22) [ran in MAME, step 6]
 HitSound_Blow:
 	move.w	#0x66,d0	| 006040
 	jsr	(Sound_PlayPanned).w	| 006044
 	rts	| 006048
-| HitSound_Blade [I] hit sound of forms 0, 2 and 3 (code read 2026-12-22)
+| HitSound_Blade [C] hit sound of forms 0, 2 and 3 (code read 2026-12-22) [ran in MAME, step 6]
 HitSound_Blade:
 	jsr	(Rand_Byte).w	| 00604A
 	andi.w	#0x3,d0	| 00604E
@@ -6885,11 +6885,11 @@ HitSound_Blade:
 	move.w	(a0,d0.w),d0	| 006058
 	jsr	(Sound_PlayPanned).w	| 00605C
 	rts	| 006060
-| HitSoundsBlade [I] 4 sound commands, one drawn at random (code read 2026-12-22)
+| HitSoundsBlade [C] 4 sound commands, one drawn at random (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read at $006054)
 HitSoundsBlade:
 	dc.w	0x0008,0x0009,0x0051,0x007B
-| Player_PlayVoice [I] voice of the player who was hit (code read 2026-12-22)
+| Player_PlayVoice [C] voice of the player who was hit (code read 2026-12-22) [ran in MAME, step 6]
 Player_PlayVoice:
 	moveq	#0x0,d0	| 00606A
 	cmpa.l	#0x102D6C,a6	| 00606C
@@ -6907,11 +6907,11 @@ loc_00607E:
 	move.b	(a0,d0.w),d0	| 00608C
 	jsr	(Sound_PlayPanned).w	| 006090
 	rts	| 006094
-| PlayerVoiceSounds [I] sound command by player and action variant (code read 2026-12-22)
+| PlayerVoiceSounds [C] sound command by player and action variant (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $006088)
 PlayerVoiceSounds:
 	dc.b	0x03,0x01,0x0F,0x0D
-| Card_CheckPresent [I] BIOS call: is there a memory card? (code read 2026-12-22)
+| Card_CheckPresent [C] BIOS call: is there a memory card? (code read 2026-12-22) [ran in MAME, step 6]
 Card_CheckPresent:
 	clr.b	(CARD_PRESENT).l	| 00609A
 	move.b	(REG_STATUS_B).l,d0	| 0060A0
@@ -6936,7 +6936,7 @@ Card_UnusedCall4:
 loc_0060F4:
 	lea.l	(ram_108000).l,a5	| 0060F4
 	rts	| 0060FA
-| Card_Save [I] saves the area reached (AREA and AREA eor $57 in an 18-byte file) (code read 2026-12-22)
+| Card_Save [C] saves the area reached (AREA and AREA eor $57 in an 18-byte file) (code read 2026-12-22) [ran in MAME, step 6]
 Card_Save:
 	clr.b	(CARD_PRESENT).l	| 0060FC
 	jsr	(Card_CheckPresent,pc)	| 006102
@@ -6975,7 +6975,7 @@ loc_0061B8:
 loc_0061C0:
 	lea.l	(ram_108000).l,a5	| 0061C0
 	rts	| 0061C6
-| Card_FindSave [I] searches the card for the game's file and checks it (code read 2026-12-22)
+| Card_FindSave [C] searches the card for the game's file and checks it (code read 2026-12-22) [ran in MAME, step 6]
 Card_FindSave:
 	clr.b	(CARD_PRESENT).l	| 0061C8
 	jsr	(Card_CheckPresent,pc)	| 0061CE
@@ -7016,7 +7016,7 @@ loc_006276:
 	clr.b	(CARD_PRESENT).l	| 006276
 	lea.l	(ram_108000).l,a5	| 00627C
 	rts	| 006282
-| Card_Load [I] loads the saved area (code read 2026-12-22)
+| Card_Load [C] loads the saved area (code read 2026-12-22) [ran in MAME, step 6]
 Card_Load:
 	clr.b	(CARD_PRESENT).l	| 006284
 	jsr	(Card_CheckPresent,pc)	| 00628A
@@ -7042,7 +7042,7 @@ Card_Load:
 	move.b	#0x1,(CARD_PRESENT).l	| 0062EC
 	lea.l	(ram_108000).l,a5	| 0062F4
 	rts	| 0062FA
-| Card_Error [I] BIOS card error (code read 2026-12-22)
+| Card_Error [C] BIOS card error (code read 2026-12-22) [ran in MAME, step 6]
 Card_Error:
 	jsr	(CARD_ERROR).l	| 0062FC
 	tst.b	(BIOS_CRDRESULT).l	| 006302
@@ -7059,12 +7059,12 @@ loc_006320:
 	move.l	(a0)+,(a6)+	| 006320
 	dbra	d0,loc_006320	| 006322
 	rts	| 006326
-| CardSaveTitle [I] 20 bytes of text: SENGOKU2 SAVE DATA (code read 2026-12-22)
+| CardSaveTitle [C] 20 bytes of text: SENGOKU2 SAVE DATA (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $006320)
 CardSaveTitle:
 	dc.l	0x2053454E,0x474F4B55,0x32205341,0x56452044
 	dc.l	0x41544120
-| Player_Update [I] once per frame and player: timers, blink, inputs, score print, scene steps, then the state routine (code read 2026-12-22)
+| Player_Update [C] once per frame and player: timers, blink, inputs, score print, scene steps, then the state routine (code read 2026-12-22) [ran in MAME, step 6]
 Player_Update:
 	move.b	#0xFF,0x8F(a6)	| 00633C
 	btst.b	#0x6,(GAME_FLAGS-A5_BASE,a5)	| 006342
@@ -7132,13 +7132,13 @@ loc_0063DC:
 	jsr	(Collide_AddToListB).w	| 006406
 loc_00640A:
 	rts	| 00640A
-| FormMenu_Open [I] D pressed: opens the form menu, first form with power left (code read 2026-12-22)
+| FormMenu_Open [C] D pressed: opens the form menu, first form with power left (code read 2026-12-22) [ran in MAME, step 6]
 FormMenu_Open:
 	ori.b	#0x1,0xFB(a6)	| 00640C
 	move.b	#0x1,0xFD(a6)	| 006412
 	jsr	(FormMenu_NextForm,pc)	| 006418
 	move.l	#FormMenu_Run,(a6)	| 00641C
-| FormMenu_Run [I] left / right choose a form, D or a button confirms (code read 2026-12-22)
+| FormMenu_Run [C] left / right choose a form, D or a button confirms (code read 2026-12-22) [ran in MAME, step 6]
 FormMenu_Run:
 	move.b	#0x1,0xFD(a6)	| 006422
 	move.b	0x7(a4),d0	| 006428
@@ -7228,7 +7228,7 @@ loc_006536:
 	jsr	(Obj_UpdateScreenPos).w	| 00654A
 	move.w	0x54(a6),0xA(a6)	| 00654E
 	jmp	(DrawList_Add).w	| 006554
-| FormMenu_NextForm [I] next form that still has power (code read 2026-12-22)
+| FormMenu_NextForm [C] next form that still has power (code read 2026-12-22) [ran in MAME, step 6]
 FormMenu_NextForm:
 	move.b	0xFC(a6),d0	| 006558
 	btst.l	d0,0xF9(a6)	| 00655C
@@ -7243,7 +7243,7 @@ loc_006572:
 | row [C]: words (read at $006524)
 PlayerFormSubActions:
 	dc.w	0x002D,0x002C,0x0023,0x0029
-| FormMenuVramPos [I] fix positions of the menu, players 1 and 2 (code read 2026-12-22)
+| FormMenuVramPos [C] fix positions of the menu, players 1 and 2 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read at $00647A)
 FormMenuVramPos:
 	dc.w	0x70E6,0x7366,0x3435,0x3939
@@ -7251,13 +7251,13 @@ FormMenuVramPos:
 | row [C]: words (read at $0064EE)
 PlayerFormSounds:
 	dc.w	0x18CF,0x18CF,0x18CF,0x18CE
-| Player_ForceForm0 [I] no power left: back to form 0 (code read 2026-12-22)
+| Player_ForceForm0 [C] no power left: back to form 0 (code read 2026-12-22) [ran in MAME, step 6]
 Player_ForceForm0:
 	ori.b	#0x1,0xFB(a6)	| 00658C
 	clr.b	0xFC(a6)	| 006592
 	move.l	#Player_ForceForm0Wait,(a6)	| 006596
 	bra.b	loc_006520	| 00659C
-| Player_ForceForm0Wait [I] waits for the change to end (code read 2026-12-22)
+| Player_ForceForm0Wait [C] waits for the change to end (code read 2026-12-22) [ran in MAME, step 6]
 Player_ForceForm0Wait:
 	move.w	#0x5A,0xB0(a6)	| 00659E
 	ori.b	#0x3,0xFB(a6)	| 0065A4
@@ -7265,7 +7265,7 @@ Player_ForceForm0Wait:
 	jsr	(Sound_Queue).w	| 0065AE
 	move.l	#Player_ChangeForm,(a6)	| 0065B2
 	bra.w	Player_ChangeForm	| 0065B8
-| Player_OnHit [I] hit routine of every form: damage by difficulty, then the hit routine of the form and mode (code read 2026-12-22)
+| Player_OnHit [C] hit routine of every form: damage by difficulty, then the hit routine of the form and mode (code read 2026-12-22) [ran in MAME, step 6]
 Player_OnHit:
 	andi.b	#0x7F,0x7B(a6)	| 0065BC
 	andi.b	#0xFE,0x79(a6)	| 0065C2
@@ -7302,7 +7302,7 @@ loc_006604:
 	lea.l	(PlayerHitRoutines,pc),a0	| 006618
 	movea.l	(a0,d0.w),a0	| 00661C
 	jmp	(a0)	| 006620
-| PlayerHitRoutines [I] hit routine by player mode, then form (code read 2026-12-22)
+| PlayerHitRoutines [C] hit routine by player mode, then form (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $00661C)
 PlayerHitRoutines:
 	dc.l	Hero_OnHit
@@ -7321,7 +7321,7 @@ PlayerHitRoutines:
 	dc.l	Mike_OnHit
 	dc.l	Tengu_OnHit
 	dc.l	Kirimaru_OnHit
-| PlayerDamageByDifficulty [I] energy lost per hit (code read 2026-12-22)
+| PlayerDamageByDifficulty [C] energy lost per hit (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $0065EA)
 PlayerDamageByDifficulty:
 	dc.w	0x0001,0x0001,0x0001,0x0001,0x0001,0x0002,0x0001,0x0002
@@ -7341,7 +7341,7 @@ loc_006694:
 loc_00669C:
 	moveq	#0x0,d0	| 00669C
 	rts	| 00669E
-| Player_FaceTarget [I] faces the nearest enemy, or the stick direction (code read 2026-12-22)
+| Player_FaceTarget [C] faces the nearest enemy, or the stick direction (code read 2026-12-22) [ran in MAME, step 6]
 Player_FaceTarget:
 	movea.l	0x90(a6),a0	| 0066A0
 	cmpa.l	#0x10D66C,a0	| 0066A4
@@ -7367,7 +7367,7 @@ loc_0066CE:
 loc_0066E0:
 	moveq	#-0x1,d0	| 0066E0
 	rts	| 0066E2
-| Obj_FaceFromStick [I] reads the held directions of the pad block (code read 2026-12-22)
+| Obj_FaceFromStick [C] reads the held directions of the pad block (code read 2026-12-22) [ran in MAME, step 6]
 Obj_FaceFromStick:
 	move.b	(a4),d0	| 0066E4
 	bra.w	loc_006686	| 0066E6
@@ -7433,11 +7433,11 @@ loc_006752:
 	move.b	0x1(a0,d0.w),0xF7(a6)	| 00679C
 	move.b	#0xFF,(a6)	| 0067A2
 	rts	| 0067A6
-| PowerDrainRates [I] frames per unit of form power, by difficulty (code read 2026-12-22)
+| PowerDrainRates [C] frames per unit of form power, by difficulty (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $006774)
 PowerDrainRates:
 	dc.b	0x78,0xF0,0x64,0xF0,0x50,0xF0,0x46,0xF0,0x3C,0xF0,0x37,0xF0,0x32,0xF0,0x2D,0xF0
-| Player_Join [I] a player joins: falls in from height $100 (code read 2026-12-22)
+| Player_Join [C] a player joins: falls in from height $100 (code read 2026-12-22) [ran in MAME, step 6]
 Player_Join:
 	jsr	(Player_ClearStatusText,pc)	| 0067B8
 	cmpi.b	#0x1,(PLAYER_MODE-A5_BASE,a5)	| 0067BC
@@ -7483,7 +7483,7 @@ loc_006836:
 PlayerTextPos:
 	moveq	#0x64,d0	| 006886
 	moveq	#-0x1C,d1	| 006888
-| Player_WaitJoin [I] waits for start or the next credit (code read 2026-12-22)
+| Player_WaitJoin [C] waits for start or the next credit (code read 2026-12-22) [ran in MAME, step 6]
 Player_WaitJoin:
 	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 00688A
 	beq.b	loc_00689E	| 00688E
@@ -7509,7 +7509,7 @@ loc_0068C6:
 	add.w	d0,0x54(a6)	| 0068D2
 	move.b	#0xFF,(a6)	| 0068D6
 	rts	| 0068DA
-| Player_SceneStep [I] a scene is running: the player follows PlayerSceneSteps instead of the pad (code read 2026-12-22)
+| Player_SceneStep [C] a scene is running: the player follows PlayerSceneSteps instead of the pad (code read 2026-12-22) [ran in MAME, step 6]
 Player_SceneStep:
 	clr.b	0xE8(a6)	| 0068DC
 	clr.b	0x7B(a6)	| 0068E0
@@ -7519,7 +7519,7 @@ Player_SceneStep:
 	lea.l	(PlayerSceneSteps,pc),a0	| 0068EA
 	movea.l	(a0,d0.w),a0	| 0068EE
 	jmp	(a0)	| 0068F2
-| PlayerSceneSteps [I] routine by SCENE_STEP 1 to 14 (code read 2026-12-22)
+| PlayerSceneSteps [C] routine by SCENE_STEP 1 to 14 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0068EE)
 PlayerSceneSteps:
 	dc.l	PlayerScene_StandCentre
@@ -7536,7 +7536,7 @@ PlayerSceneSteps:
 	dc.l	PlayerScene_StandHigh
 	dc.l	PlayerScene_JumpOffRight
 	dc.l	PlayerScene_Leave
-| PlayerScene_StandCentre [I] step 1: goes to the middle of the screen and stands (code read 2026-12-22)
+| PlayerScene_StandCentre [C] step 1: goes to the middle of the screen and stands (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_StandCentre:
 	clr.b	0xFB(a6)	| 00692C
 	move.l	#0x8000,0x6A(a6)	| 006930
@@ -7606,7 +7606,7 @@ PlayerFormActions:
 	dc.l	dat_080008
 	dc.w	0x0011,0x0008,0x0002,0x0011,0x0016,0x0022
 	dc.w	0x0000,0x1515,0x1616,0x1717
-| PlayerScene_Release [I] step 2: back to the stand routine, menu closed (code read 2026-12-22)
+| PlayerScene_Release [C] step 2: back to the stand routine, menu closed (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_Release:
 	andi.b	#0xFE,0xFB(a6)	| 006A32
 	clr.l	0x24(a6)	| 006A38
@@ -7636,7 +7636,7 @@ PlayerFormRun:
 	dc.l	Player_MikeWalsh
 	dc.l	Player_CrowTenguGod
 	dc.l	Player_Kirimaru
-| PlayerScene_ReleaseNoInput [I] step 3: same with the pad cleared (code read 2026-12-22)
+| PlayerScene_ReleaseNoInput [C] step 3: same with the pad cleared (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_ReleaseNoInput:
 	bsr.w	Obj_ClampXToCamera	| 006AA2
 	clr.b	(a4)	| 006AA6
@@ -7666,7 +7666,7 @@ PlayerScene_ReleaseNoInput:
 	jsr	(Obj_UpdateScreenPos).w	| 006B0C
 	move.w	0x54(a6),0xA(a6)	| 006B10
 	jmp	(DrawList_Add).w	| 006B16
-| PlayerScene_ToForm0 [I] step 7: returns to form 0 and waits (before a warp) (code read 2026-12-22)
+| PlayerScene_ToForm0 [C] step 7: returns to form 0 and waits (before a warp) (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_ToForm0:
 	clr.w	0xB0(a6)	| 006B1A
 	clr.b	(a4)	| 006B1E
@@ -7720,7 +7720,7 @@ PlayerScene_Pose:
 PlayerScenePoses:
 	ori.b	#0x16,-(a1)	| 006BDA
 	ori.b	#0x14,(a1)+	| 006BDE
-| PlayerScene_WalkToLeft [I] step 5: walks to X $50, then stands (code read 2026-12-22)
+| PlayerScene_WalkToLeft [C] step 5: walks to X $50, then stands (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_WalkToLeft:
 	clr.b	0xFB(a6)	| 006BE2
 	clr.b	(a4)	| 006BE6
@@ -7757,7 +7757,7 @@ loc_006C56:
 	jsr	(Obj_UpdateScreenPos).w	| 006C6A
 	move.w	0x54(a6),0xA(a6)	| 006C6E
 	jmp	(DrawList_Add).w	| 006C74
-| PlayerScene_WalkRight [I] step 6: walks off to the right (code read 2026-12-22)
+| PlayerScene_WalkRight [C] step 6: walks off to the right (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_WalkRight:
 	clr.b	0xFB(a6)	| 006C78
 	clr.b	(a4)	| 006C7C
@@ -7792,7 +7792,7 @@ PlayerScene_WalkRight:
 	jsr	(Obj_UpdateScreenPos).w	| 006CF8
 	move.w	0x54(a6),0xA(a6)	| 006CFC
 	jmp	(DrawList_Add).w	| 006D02
-| PlayerScene_RideStart [I] step 8: starts the horse ride (code read 2026-12-22)
+| PlayerScene_RideStart [C] step 8: starts the horse ride (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_RideStart:
 	clr.b	0xFB(a6)	| 006D06
 	move.w	#0x2000,d0	| 006D0A
@@ -7816,7 +7816,7 @@ PlayerScene_RideStart:
 	move.b	#0x8,0xE5(a6)	| 006D66
 	move.b	#0x8,0xE6(a6)	| 006D6C
 	jmp	(Rider_Enter).l	| 006D72
-| PlayerScene_WalkToCentre [I] step 9: walks left to X $A0 (code read 2026-12-22)
+| PlayerScene_WalkToCentre [C] step 9: walks left to X $A0 (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_WalkToCentre:
 	clr.b	0xFB(a6)	| 006D78
 	clr.b	(a4)	| 006D7C
@@ -7855,7 +7855,7 @@ loc_006DB8:
 	jsr	(Obj_UpdateScreenPos).w	| 006E0A
 	move.w	0x54(a6),0xA(a6)	| 006E0E
 	jmp	(DrawList_Add).w	| 006E14
-| PlayerScene_RunAcross [I] step 10: form 0, runs by the scroll column (code read 2026-12-22)
+| PlayerScene_RunAcross [C] step 10: form 0, runs by the scroll column (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_RunAcross:
 	clr.b	(a4)	| 006E18
 	clr.b	0x1(a4)	| 006E1A
@@ -7886,7 +7886,7 @@ PlayerScene_RunAcross:
 	jsr	(Obj_UpdateScreenPos).w	| 006E80
 	move.w	0x54(a6),0xA(a6)	| 006E84
 	jmp	(DrawList_Add).w	| 006E8A
-| PlayerScene_RiseUp [I] step 11: rises 4 pixels per frame up to height $FA (code read 2026-12-22)
+| PlayerScene_RiseUp [C] step 11: rises 4 pixels per frame up to height $FA (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_RiseUp:
 	clr.b	0xFB(a6)	| 006E8E
 	addq.w	#0x4,0x24(a6)	| 006E92
@@ -7917,7 +7917,7 @@ loc_006EDC:
 	jsr	(Obj_UpdateScreenPos).w	| 006EF0
 	move.w	0x54(a6),0xA(a6)	| 006EF4
 	jmp	(DrawList_Add).w	| 006EFA
-| PlayerScene_StandHigh [I] step 12: stands at height $30 and tells its child object 3 (code read 2026-12-22)
+| PlayerScene_StandHigh [C] step 12: stands at height $30 and tells its child object 3 (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_StandHigh:
 	moveq	#0x0,d0	| 006EFE
 	move.b	0x8E(a6),d0	| 006F00
@@ -7935,7 +7935,7 @@ loc_006F32:
 	movea.l	0xA0(a6),a0	| 006F32
 	move.w	#0x3,0xB8(a0)	| 006F36
 	bra.b	loc_006EDC	| 006F3C
-| PlayerScene_JumpOffRight [I] step 13: pad forced to $48 (right and C), used at the end of an area (code read 2026-12-22)
+| PlayerScene_JumpOffRight [C] step 13: pad forced to $48 (right and C), used at the end of an area (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_JumpOffRight:
 	clr.b	0xFB(a6)	| 006F3E
 	move.b	#0x48,(a4)	| 006F42
@@ -7943,7 +7943,7 @@ PlayerScene_JumpOffRight:
 	move.b	#0x48,0x3(a4)	| 006F4C
 	move.b	#0x48,0x7(a4)	| 006F52
 	bra.w	loc_0063DC	| 006F58
-| PlayerScene_Leave [I] step 14: score entry, then leaves (code read 2026-12-22)
+| PlayerScene_Leave [C] step 14: score entry, then leaves (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_Leave:
 	move.b	#0xFF,(a6)	| 006F5C
 	moveq	#0x0,d0	| 006F60
@@ -7963,14 +7963,14 @@ loc_006F8A:
 	clr.b	0x8E(a6)	| 006F90
 	clr.b	0xFF(a6)	| 006F94
 	bra.w	Player_Gone	| 006F98
-| Player_HiScoreEntry [I] enters initials in the high score table (code read 2026-12-22)
+| Player_HiScoreEntry [C] enters initials in the high score table (code read 2026-12-22) [ran in MAME, step 6]
 Player_HiScoreEntry:
 	move.b	#0xFF,0xFF(a6)	| 006F9C
 	jsr	(NameEntry_Run).l	| 006FA2
 	beq.b	Player_Gone	| 006FA8
 	clr.b	0xFF(a6)	| 006FAA
 	move.l	#Player_Gone,(a6)	| 006FAE
-| Player_Gone [I] player out of the game (code read 2026-12-22)
+| Player_Gone [C] player out of the game (code read 2026-12-22) [ran in MAME, step 6]
 Player_Gone:
 	move.b	#0xFF,(a6)	| 006FB4
 	rts	| 006FB8
@@ -8010,7 +8010,7 @@ loc_007004:
 	jsr	(Fix_PrintText).w	| 007016
 loc_00701A:
 	rts	| 00701A
-| Player_LoseLife [I] one life less: respawn, continue count or high score (code read 2026-12-22)
+| Player_LoseLife [C] one life less: respawn, continue count or high score (code read 2026-12-22) [ran in MAME, step 6]
 Player_LoseLife:
 	moveq	#0x0,d0	| 00701C
 	move.b	0x8D(a6),d0	| 00701E
@@ -8124,7 +8124,7 @@ loc_00717A:
 loc_007182:
 	move.b	#0xFF,(a6)	| 007182
 	rts	| 007186
-| Player_HiScoreAfterDeath [I] enters initials, then the continue count (code read 2026-12-22)
+| Player_HiScoreAfterDeath [C] enters initials, then the continue count (code read 2026-12-22) [ran in MAME, step 6]
 Player_HiScoreAfterDeath:
 	move.b	#0xFF,0xFF(a6)	| 007188
 	jsr	(NameEntry_Run).l	| 00718E
@@ -8167,7 +8167,7 @@ loc_0071FA:
 Player_OutIdle:
 	move.b	#0xFF,(a6)	| 0071FE
 	rts	| 007202
-| Player_ClearStatusText [I] erases the player's status text (code read 2026-12-22)
+| Player_ClearStatusText [C] erases the player's status text (code read 2026-12-22) [ran in MAME, step 6]
 Player_ClearStatusText:
 	lea.l	(PlayerTextPos,pc),a0	| 007204
 	moveq	#0x0,d0	| 007208
@@ -8178,7 +8178,7 @@ Player_ClearStatusText:
 	moveq	#0x4,d1	| 007216
 	move.w	#0x320,d3	| 007218
 	jmp	(Fix_FillRect).w	| 00721C
-| PlayerStatus_Init [I] status task of a player: face, power, lives, energy and the form-change effect (code read 2026-12-22)
+| PlayerStatus_Init [C] status task of a player: face, power, lives, energy and the form-change effect (code read 2026-12-22) [ran in MAME, step 6]
 PlayerStatus_Init:
 	movea.l	0x94(a6),a4	| 007220
 	move.b	0x8D(a4),0x8D(a6)	| 007224
@@ -8191,7 +8191,7 @@ PlayerStatus_Init:
 	bra.w	loc_007338	| 007244
 loc_007248:
 	move.l	#PlayerStatus_Menu,(a6)	| 007248
-| PlayerStatus_Menu [I] form menu open: shows the chosen form over the player (code read 2026-12-22)
+| PlayerStatus_Menu [C] form menu open: shows the chosen form over the player (code read 2026-12-22) [ran in MAME, step 6]
 PlayerStatus_Menu:
 	movea.l	0x94(a6),a4	| 00724E
 	move.w	0xFA(a4),ccr	| 007252
@@ -8212,7 +8212,7 @@ loc_007262:
 	jsr	(Sound_Queue).w	| 007294
 	movea.l	0x94(a6),a4	| 007298
 	move.w	0x24(a4),0x24(a6)	| 00729C
-| PlayerStatus_ChangeSmoke [I] effect of the form change, sound $185C (code read 2026-12-22)
+| PlayerStatus_ChangeSmoke [C] effect of the form change, sound $185C (code read 2026-12-22) [ran in MAME, step 6]
 PlayerStatus_ChangeSmoke:
 	movea.l	0x94(a6),a4	| 0072A2
 	jsr	(Anim_SetAction).w	| 0072A6
@@ -8377,12 +8377,12 @@ loc_007480:
 	jsr	(Fix_DrawBlockAt).w	| 007494
 loc_007498:
 	rts	| 007498
-| PlayerJoinFlash_Wait [I] waits for the form menu (code read 2026-12-22)
+| PlayerJoinFlash_Wait [C] waits for the form menu (code read 2026-12-22) [ran in MAME, step 6]
 PlayerJoinFlash_Wait:
 	move.w	#0x6,0x72(a6)	| 00749A
 	move.l	#Obj_Draw,0x38(a6)	| 0074A0
 	move.l	#PlayerJoinFlash_WaitMenu,(a6)	| 0074A8
-| PlayerJoinFlash_WaitMenu [I] starts when the form menu opens (code read 2026-12-22)
+| PlayerJoinFlash_WaitMenu [C] starts when the form menu opens (code read 2026-12-22) [ran in MAME, step 6]
 PlayerJoinFlash_WaitMenu:
 	movea.l	0x94(a6),a4	| 0074AE
 	move.w	0xFA(a4),ccr	| 0074B2
@@ -8398,13 +8398,13 @@ loc_0074BA:
 	jsr	(Sound_Queue).w	| 0074DA
 	move.w	#0x20,0x74(a6)	| 0074DE
 	clr.b	0x79(a6)	| 0074E4
-| PlayerJoinFlash_Start [I] opening animation $20, sound $185D (code read 2026-12-22)
+| PlayerJoinFlash_Start [C] opening animation $20, sound $185D (code read 2026-12-22) [ran in MAME, step 6]
 PlayerJoinFlash_Start:
 	tst.b	0x79(a6)	| 0074E8
 	bpl.b	loc_00750C	| 0074EC
 	move.w	#0x21,0x74(a6)	| 0074EE
 	move.l	#PlayerJoinFlash_Loop,(a6)	| 0074F4
-| PlayerJoinFlash_Loop [I] animation $21 until the menu closes (code read 2026-12-22)
+| PlayerJoinFlash_Loop [C] animation $21 until the menu closes (code read 2026-12-22) [ran in MAME, step 6]
 PlayerJoinFlash_Loop:
 	movea.l	0x94(a6),a4	| 0074FA
 	move.w	0xFA(a4),ccr	| 0074FE
@@ -8423,7 +8423,7 @@ loc_00751C:
 	move.l	a0,0x3C(a6)	| 007524
 	jsr	(Obj_UpdateScreenPos).w	| 007528
 	jmp	(DrawList_Add).w	| 00752C
-| Player_DrainPower [I] form power: one unit less at the rate of the difficulty; the other forms recover, never above their maximum (code read 2026-12-22)
+| Player_DrainPower [C] form power: one unit less at the rate of the difficulty; the other forms recover, never above their maximum (code read 2026-12-22) [ran in MAME, step 6]
 Player_DrainPower:
 	tst.w	(SCENE_STEP-A5_BASE,a5)	| 007530
 	bne.b	loc_00756C	| 007534
@@ -8479,7 +8479,7 @@ loc_0075BE:
 	move.b	d1,0xF5(a4)	| 0075C4
 loc_0075C8:
 	rts	| 0075C8
-| RideHorse_Init [I] the horse under a riding player (code read 2026-12-22)
+| RideHorse_Init [C] the horse under a riding player (code read 2026-12-22) [ran in MAME, step 6]
 RideHorse_Init:
 	move.w	#0x6,0x72(a6)	| 0075CA
 	move.l	#Obj_Draw,0x38(a6)	| 0075D0
@@ -8488,7 +8488,7 @@ RideHorse_Init:
 	tst.b	0x8D(a4)	| 0075E2
 	beq.b	RideHorse_Run	| 0075E6
 	move.w	#0x1E,0xB0(a6)	| 0075E8
-| RideHorse_Run [I] follows the rider; animation by +$B8; galloping off to the right when the ride ends (code read 2026-12-22)
+| RideHorse_Run [C] follows the rider; animation by +$B8; galloping off to the right when the ride ends (code read 2026-12-22) [ran in MAME, step 6]
 RideHorse_Run:
 	movea.l	0x94(a6),a4	| 0075EE
 	move.w	#0xD0,0x54(a6)	| 0075F2
@@ -8509,7 +8509,7 @@ loc_007610:
 	cmpi.b	#0x3,d0	| 007630
 	bne.w	loc_007650	| 007634
 	move.l	#RideHorse_Leave,(a6)	| 007638
-| RideHorse_Leave [I] runs off to the right (code read 2026-12-22)
+| RideHorse_Leave [C] runs off to the right (code read 2026-12-22) [ran in MAME, step 6]
 RideHorse_Leave:
 	addq.w	#0x5,0x50(a6)	| 00763E
 	move.w	(CAMERA_X-A5_BASE,a5),d0	| 007642
@@ -8526,11 +8526,11 @@ loc_007650:
 	jmp	(DrawList_Add).w	| 00766A
 loc_00766E:
 	jmp	(Task_Kill).w	| 00766E
-| RideHorseAnims [I] sub-actions $42, $43, $44, $46 (code read 2026-12-22)
+| RideHorseAnims [C] sub-actions $42, $43, $44, $46 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: bytes (read at $007626)
 RideHorseAnims:
 	dc.b	0x42,0x43,0x44,0x46
-| RideHorse_Hoofbeats [I] sound $53 every 93 frames (77 on PAL) (code read 2026-12-22)
+| RideHorse_Hoofbeats [C] sound $53 every 93 frames (77 on PAL) (code read 2026-12-22) [ran in MAME, step 6]
 RideHorse_Hoofbeats:
 	subq.w	#0x1,0xB0(a6)	| 007676
 	bmi.b	loc_00767E	| 00767A
@@ -8545,7 +8545,7 @@ loc_00767E:
 loc_007694:
 	move.w	#0x4D,0xB0(a6)	| 007694
 	rts	| 00769A
-| SuperAttack_Init [I] attack of power level 3, all forms: charge circle around the player (code read 2026-12-22)
+| SuperAttack_Init [C] attack of power level 3, all forms: charge circle around the player (code read 2026-12-22) [ran in MAME, step 6]
 SuperAttack_Init:
 	move.w	#0x6,0x72(a6)	| 00769C
 	move.w	#0x3,0x74(a6)	| 0076A2
@@ -8560,7 +8560,7 @@ SuperAttack_Init:
 	addq.w	#0x1,0x54(a6)	| 0076D0
 	move.w	0x54(a6),0xA(a6)	| 0076D4
 	move.l	#SuperAttack_Charge,(a6)	| 0076DA
-| SuperAttack_Charge [I] waits for D (code read 2026-12-22)
+| SuperAttack_Charge [C] waits for D (code read 2026-12-22) [ran in MAME, step 6]
 SuperAttack_Charge:
 	movea.l	0x94(a6),a4	| 0076E0
 	tst.b	0xBF(a4)	| 0076E4
@@ -8589,7 +8589,7 @@ loc_00770E:
 	move.w	#0xA0,0xB0(a6)	| 007738
 	move.l	#SuperAttack_Flash,(a6)	| 00773E
 	clr.w	0xBC(a4)	| 007744
-| SuperAttack_Flash [I] 160 frames: screen flash and sounds, power level back to 0 (code read 2026-12-22)
+| SuperAttack_Flash [C] 160 frames: screen flash and sounds, power level back to 0 (code read 2026-12-22) [ran in MAME, step 6]
 SuperAttack_Flash:
 	move.w	0xB0(a6),d0	| 007748
 	andi.w	#0xF,d0	| 00774C
@@ -8618,7 +8618,7 @@ loc_007788:
 	move.l	a0,0x3C(a6)	| 007790
 	jsr	(Obj_UpdateScreenPos).w	| 007794
 	jmp	(DrawList_Add).w	| 007798
-| SuperAttack_OrbInit [I] one of the 8 shots (code read 2026-12-22)
+| SuperAttack_OrbInit [C] one of the 8 shots (code read 2026-12-22) [ran in MAME, step 6]
 SuperAttack_OrbInit:
 	move.w	#0x6,0x72(a6)	| 00779C
 	move.w	#0x4,0x74(a6)	| 0077A2
@@ -8629,7 +8629,7 @@ SuperAttack_OrbInit:
 	move.b	#0x1,0xE5(a6)	| 0077C2
 	move.b	#0x1,0xE6(a6)	| 0077C8
 	move.l	#SuperAttack_OrbSpiral,(a6)	| 0077CE
-| SuperAttack_OrbSpiral [I] spirals out to radius $140 (code read 2026-12-22)
+| SuperAttack_OrbSpiral [C] spirals out to radius $140 (code read 2026-12-22) [ran in MAME, step 6]
 SuperAttack_OrbSpiral:
 	addq.w	#0x2,0x80(a6)	| 0077D4
 	cmpi.w	#0x140,0x80(a6)	| 0077D8
@@ -8658,7 +8658,7 @@ loc_0077E4:
 	jmp	(DrawList_Add).w	| 00782A
 loc_00782E:
 	rts	| 00782E
-| SuperAttack_OrbHit [I] goes on after a hit (code read 2026-12-22)
+| SuperAttack_OrbHit [C] goes on after a hit (code read 2026-12-22) [ran in MAME, step 6]
 SuperAttack_OrbHit:
 	clr.b	0xE8(a6)	| 007830
 	move.l	0xEA(a6),(a6)	| 007834
@@ -8670,7 +8670,7 @@ Task_SpawnChild:
 	move.b	0x8D(a6),0x8D(a1)	| 007848
 	move.b	#0xFF,0x8F(a1)	| 00784E
 	rts	| 007854
-| Player_FindNearestEnemy [I] nearest enemy of COLLIDE_LIST_B, or the shadow object (code read 2026-12-22)
+| Player_FindNearestEnemy [C] nearest enemy of COLLIDE_LIST_B, or the shadow object (code read 2026-12-22) [ran in MAME, step 6]
 Player_FindNearestEnemy:
 	move.w	#0xFFFF,0xAE(a6)	| 007856
 	lea.l	(COLLIDE_LIST_B-A5_BASE,a5),a2	| 00785C
@@ -8718,7 +8718,7 @@ loc_0078BE:
 	lea.l	(SHADOW_OBJ-A5_BASE,a5),a4	| 0078E0
 	moveq	#-0x1,d1	| 0078E4
 	rts	| 0078E6
-| Score_InitExtraLife [I] first extra-life score by soft DIP (code read 2026-12-22)
+| Score_InitExtraLife [C] first extra-life score by soft DIP (code read 2026-12-22) [ran in MAME, step 6]
 Score_InitExtraLife:
 	moveq	#0x0,d0	| 0078E8
 	move.b	(SOFTDIP_BONUS_RATE-A5_BASE,a5),d0	| 0078EA
@@ -8734,11 +8734,11 @@ loc_007906:
 	move.l	d0,(SCORE_BUF_A-A5_BASE,a5)	| 007906
 	clr.b	(SCORE_BUF_FLAG-A5_BASE,a5)	| 00790A
 	rts	| 00790E
-| ExtraLifeScores [I] 50,000 / 60,000 / 120,000 (code read 2026-12-22)
+| ExtraLifeScores [C] 50,000 / 60,000 / 120,000 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: longs (read in MAME by $0078F2)
 ExtraLifeScores:
 	dc.l	0x00050000,0x00060000,0x00120000
-| Score_CheckExtraLifeBoth [I] both players (code read 2026-12-22)
+| Score_CheckExtraLifeBoth [C] both players (code read 2026-12-22) [ran in MAME, step 6]
 Score_CheckExtraLifeBoth:
 	lea.l	(P1_OBJ-A5_BASE,a5),a6	| 00791C
 	tst.b	(a6)	| 007920
@@ -8749,7 +8749,7 @@ loc_007928:
 	tst.b	(a6)	| 00792C
 	bpl.b	Score_CheckExtraLife	| 00792E
 	rts	| 007930
-| Score_CheckExtraLife [I] gives a life when the score passes the next step (code read 2026-12-22)
+| Score_CheckExtraLife [C] gives a life when the score passes the next step (code read 2026-12-22) [ran in MAME, step 6]
 Score_CheckExtraLife:
 	moveq	#0x0,d0	| 007932
 	lea.l	(SCORE_BUF_FLAG-A5_BASE,a5),a2	| 007934
@@ -8798,7 +8798,7 @@ loc_007998:
 ExtraLifeSteps:
 	ori.b	#0x0,(a3)	| 00799E
 	ori.b	#0x0,(a1)+	| 0079A2
-| Math_DirectionToFlat [I] Math_DirectionTo with depth weighted 4 times (code read 2026-12-22)
+| Math_DirectionToFlat [C] Math_DirectionTo with depth weighted 4 times (code read 2026-12-22) [ran in MAME, step 6]
 Math_DirectionToFlat:
 	move.l	#0x140,d4	| 0079A6
 	swap	d4	| 0079AC
@@ -9375,12 +9375,12 @@ VsStage_Setup:
 	move.w	(a0,d0.w),d0	| 0083DC
 	jsr	(Sound_Queue).w	| 0083E0
 	rts	| 0083E4
-| VsMusicList [I] 16 sound commands, one drawn at random for the VS mode (code read 2026-12-22)
+| VsMusicList [C] 16 sound commands, one drawn at random for the VS mode (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read at $0083D8)
 VsMusicList:
 	dc.w	0x0021,0x0023,0x0026,0x0027,0x0022,0x002A,0x002B,0x002C
 	dc.w	0x002D,0x0036,0x0038,0x0039,0x003A,0x003B,0x003F,0x003D
-| VsStage_Frame [I] VS mode, once per frame (code read 2026-12-22)
+| VsStage_Frame [C] VS mode, once per frame (code read 2026-12-22) [ran in MAME, step 6]
 VsStage_Frame:
 	lea.l	(SHADOW_OBJ-A5_BASE,a5),a0	| 008406
 	move.w	(CAMERA_X-A5_BASE,a5),0x50(a0)	| 00840A
@@ -9467,7 +9467,7 @@ loc_008516:
 	move.w	(a7)+,d7	| 008520
 	dbra	d7,loc_008516	| 008522
 	rts	| 008526
-| VsStage_Petals [I] starts a petal every 15 to 18 frames (code read 2026-12-22)
+| VsStage_Petals [C] starts a petal every 15 to 18 frames (code read 2026-12-22) [ran in MAME, step 6]
 VsStage_Petals:
 	subq.w	#0x1,0xB0(a6)	| 008528
 	bpl.b	loc_00854A	| 00852C
@@ -9480,7 +9480,7 @@ VsStage_Petals:
 	jsr	(Task_Spawn).w	| 008546
 loc_00854A:
 	rts	| 00854A
-| VsStage_PetalInit [I] one petal at a random place (code read 2026-12-22)
+| VsStage_PetalInit [C] one petal at a random place (code read 2026-12-22) [ran in MAME, step 6]
 VsStage_PetalInit:
 	move.b	#0x1,0x7C(a6)	| 00854C
 	move.l	#Obj_Draw,0x38(a6)	| 008552
@@ -9525,7 +9525,7 @@ VsStage_PetalInit:
 	jsr	(Rand_Byte).w	| 0085FA
 	andi.w	#0x1,d0	| 0085FE
 	move.b	d0,0x22(a6)	| 008602
-| VsStage_PetalFall [I] falls and drifts left (code read 2026-12-22)
+| VsStage_PetalFall [C] falls and drifts left (code read 2026-12-22) [ran in MAME, step 6]
 VsStage_PetalFall:
 	move.l	0x5C(a6),d0	| 008606
 	sub.l	0x60(a6),d0	| 00860A
@@ -9641,7 +9641,7 @@ GameOver_Init:
 	move.l	#GameOver_SaveCard,0xC(a6)	| 00877E
 	move.l	#CardSave_Ask,(FRAME_ROUTINE-A5_BASE,a5)	| 008786
 	rts	| 00878E
-| GameOver_SaveCard [I] saves on the memory card if the player said yes (code read 2026-12-22)
+| GameOver_SaveCard [C] saves on the memory card if the player said yes (code read 2026-12-22) [ran in MAME, step 6]
 GameOver_SaveCard:
 	jsr	(Fix_Clear).w	| 008790
 	tst.w	0xB0(a6)	| 008794
@@ -9678,7 +9678,7 @@ GameOver_Wait:
 loc_0087F4:
 	move.l	#0xC00444,(FRAME_ROUTINE-A5_BASE,a5)	| 0087F4
 	rts	| 0087FC
-| Area_Watch [I] once per area: nearest enemy of each player, collisions, game over when nobody plays (code read 2026-12-22)
+| Area_Watch [C] once per area: nearest enemy of each player, collisions, game over when nobody plays (code read 2026-12-22) [ran in MAME, step 6]
 Area_Watch:
 	move.l	a6,-(a7)	| 0087FE
 	lea.l	(P1_OBJ-A5_BASE,a5),a6	| 008800
@@ -9743,7 +9743,7 @@ loc_0088B6:
 	move.b	#0x3,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 0088BC
 	move.l	#GameOver_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 0088C2
 	rts	| 0088CA
-| AreaTitle_Show [I] prints the title of the area (code read 2026-12-22)
+| AreaTitle_Show [C] prints the title of the area (code read 2026-12-22) [ran in MAME, step 6]
 AreaTitle_Show:
 	subq.w	#0x1,0xB0(a6)	| 0088CC
 	bpl.w	loc_00892A	| 0088D0
@@ -9765,7 +9765,7 @@ loc_0088F0:
 loc_008900:
 	move.l	#AreaTitle_Erase,(a6)	| 008900
 	move.w	#0x78,0xB0(a6)	| 008906
-| AreaTitle_Erase [I] 120 frames later (code read 2026-12-22)
+| AreaTitle_Erase [C] 120 frames later (code read 2026-12-22) [ran in MAME, step 6]
 AreaTitle_Erase:
 	subq.w	#0x1,0xB0(a6)	| 00890C
 	bne.b	loc_00892A	| 008910
@@ -10081,7 +10081,7 @@ AreaChange_Run:
 	move.b	#0x1,(RASTER_ON-A5_BASE,a5)	| 008DB4
 	jsr	(Raster_BuildBulge).l	| 008DBA
 	clr.l	(BG1_SPEED_X-A5_BASE,a5)	| 008DC0
-| AreaChange_TintIn [I] colours come back from a tint (code read 2026-12-22)
+| AreaChange_TintIn [C] colours come back from a tint (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_TintIn:
 	tst.b	0x14(a6)	| 008DC4
 	beq.w	loc_0092F6	| 008DC8
@@ -10103,7 +10103,7 @@ AreaChange_TintIn:
 	jsr	(Palette_LoadAreaTinted).w	| 008E10
 	move.l	#AreaChange_LoadLayers,(FRAME_ROUTINE-A5_BASE,a5)	| 008E14
 	bra.w	loc_0092F6	| 008E1C
-| AreaChange_LoadLayers [I] loads the two background layers of the area (code read 2026-12-22)
+| AreaChange_LoadLayers [C] loads the two background layers of the area (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_LoadLayers:
 	lea.l	(AreaChangeLayerPictures,pc),a4	| 008E20
 	move.w	(AREA-A5_BASE,a5),d0	| 008E24
@@ -10148,7 +10148,7 @@ AreaChange_LoadLayers:
 	move.w	#0x0,(RASTER_LAYER-A5_BASE,a5)	| 008EC6
 	move.w	#0x1,(RASTER_START-A5_BASE,a5)	| 008ECC
 	move.l	#AreaChange_UntintSlowDown,(FRAME_ROUTINE-A5_BASE,a5)	| 008ED2
-| AreaChange_UntintSlowDown [I] tint to normal colours, then the scroll slows down (code read 2026-12-22)
+| AreaChange_UntintSlowDown [C] tint to normal colours, then the scroll slows down (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_UntintSlowDown:
 	move.w	(AREA_FRAMES_W-A5_BASE,a5),d0	| 008EDA
 	andi.w	#0x3,d0	| 008EDE
@@ -10161,14 +10161,14 @@ AreaChange_UntintSlowDown:
 	move.l	#AreaChange_SlowDown,(FRAME_ROUTINE-A5_BASE,a5)	| 008EF6
 loc_008EFE:
 	jsr	(Palette_LoadAreaTinted).w	| 008EFE
-| AreaChange_SlowDown [I] scroll slows down to $100 (code read 2026-12-22)
+| AreaChange_SlowDown [C] scroll slows down to $100 (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_SlowDown:
 	subi.w	#0x80,(RASTER_STRENGTH-A5_BASE,a5)	| 008F02
 	cmpi.w	#0x100,(RASTER_STRENGTH-A5_BASE,a5)	| 008F08
 	bhi.b	AreaChange_WaitObject	| 008F0E
 	move.w	#0x100,(RASTER_STRENGTH-A5_BASE,a5)	| 008F10
 	move.l	#AreaChange_WaitObject,(FRAME_ROUTINE-A5_BASE,a5)	| 008F16
-| AreaChange_WaitObject [I] waits for the title object (code read 2026-12-22)
+| AreaChange_WaitObject [C] waits for the title object (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_WaitObject:
 	tst.b	0x14(a6)	| 008F1E
 	beq.w	loc_0092F6	| 008F22
@@ -10177,7 +10177,7 @@ AreaChange_WaitObject:
 	move.w	(FADE_BLUE-A5_BASE,a5),0x24(a6)	| 008F32
 	move.w	#0x0,0x26(a6)	| 008F38
 	move.l	#AreaChange_FadeWhite,(FRAME_ROUTINE-A5_BASE,a5)	| 008F3E
-| AreaChange_FadeWhite [I] fades to white (code read 2026-12-22)
+| AreaChange_FadeWhite [C] fades to white (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_FadeWhite:
 	movea.l	0x16(a6),a0	| 008F46
 	addq.w	#0x1,0x20(a6)	| 008F4A
@@ -10200,7 +10200,7 @@ AreaChange_FadeWhite:
 	clr.b	(SCENE_MODE-A5_BASE,a5)	| 008FA4
 	clr.b	(RASTER_ON-A5_BASE,a5)	| 008FA8
 	bra.w	loc_0092F6	| 008FAC
-| AreaChange_LoadCity [I] loads the 5 layers of the next picture (code read 2026-12-22)
+| AreaChange_LoadCity [C] loads the 5 layers of the next picture (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_LoadCity:
 	cmpi.w	#0x2,(AREA-A5_BASE,a5)	| 008FB0
 	beq.w	loc_00918A	| 008FB6
@@ -10244,7 +10244,7 @@ AreaChange_LoadCity:
 	move.w	#0x2,0x1C(a1)	| 009068
 	move.l	#AreaChange_LoadCity2,(FRAME_ROUTINE-A5_BASE,a5)	| 00906E
 	bra.w	loc_0092F6	| 009076
-| AreaChange_LoadCity2 [I] last two layers, text and falling object (code read 2026-12-22)
+| AreaChange_LoadCity2 [C] last two layers, text and falling object (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_LoadCity2:
 	lea.l	(BG_LAYER_3-A5_BASE,a5),a1	| 00907A
 	move.w	#0x1840,d0	| 00907E
@@ -10287,7 +10287,7 @@ AreaChange_LoadCity2:
 	move.l	a6,0x94(a1)	| 009148
 	move.l	#AreaChange_WaitText,(FRAME_ROUTINE-A5_BASE,a5)	| 00914C
 	bra.w	loc_0092F6	| 009154
-| AreaChange_WaitText [I] waits for the text (code read 2026-12-22)
+| AreaChange_WaitText [C] waits for the text (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_WaitText:
 	tst.b	0x14(a6)	| 009158
 	beq.w	loc_0092F6	| 00915C
@@ -10327,14 +10327,14 @@ loc_00918A:
 	move.l	a6,0x94(a1)	| 0091EE
 	move.l	#AreaChange_WaitTextArea3,(FRAME_ROUTINE-A5_BASE,a5)	| 0091F2
 	bra.w	loc_0092F6	| 0091FA
-| AreaChange_WaitTextArea3 [I] same for area 3 (code read 2026-12-22)
+| AreaChange_WaitTextArea3 [C] same for area 3 (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_WaitTextArea3:
 	tst.b	0x14(a6)	| 0091FE
 	beq.w	loc_0092F6	| 009202
 	move.b	#0x80,(BG0_FLAGS-A5_BASE,a5)	| 009206
 	move.l	#AreaChange_LoadLast,(FRAME_ROUTINE-A5_BASE,a5)	| 00920C
 	bra.w	loc_0092F6	| 009214
-| AreaChange_LoadLast [I] loads the last picture (code read 2026-12-22)
+| AreaChange_LoadLast [C] loads the last picture (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_LoadLast:
 	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 009218
 	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 00921E
@@ -10364,7 +10364,7 @@ AreaChange_LoadLast:
 	move.l	a6,0x94(a1)	| 009286
 	move.l	#AreaChange_FadeIn,(FRAME_ROUTINE-A5_BASE,a5)	| 00928A
 	bra.w	loc_0092F6	| 009292
-| AreaChange_FadeIn [I] fades in, then prints the text (code read 2026-12-22)
+| AreaChange_FadeIn [C] fades in, then prints the text (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_FadeIn:
 	subq.w	#0x2,(FADE_LEVEL-A5_BASE,a5)	| 009296
 	bcc.b	loc_0092B8	| 00929A
@@ -10378,7 +10378,7 @@ loc_0092B8:
 	lea.l	(dat_0495C6).l,a0	| 0092B8
 	jsr	(Palette_LoadArea).w	| 0092BE
 	bra.w	loc_0092F6	| 0092C2
-| AreaChange_WaitEnd [I] waits for a button or the end, then the area starts (code read 2026-12-22)
+| AreaChange_WaitEnd [C] waits for a button or the end, then the area starts (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange_WaitEnd:
 	tst.b	0x14(a6)	| 0092C6
 	beq.b	loc_0092F6	| 0092CA
@@ -10409,7 +10409,7 @@ loc_00930C:
 	bne.b	loc_0092CC	| 009314
 loc_009316:
 	rts	| 009316
-| AreaChangeLayerPictures [I] two layer pictures per area (code read 2026-12-22)
+| AreaChangeLayerPictures [C] two layer pictures per area (code read 2026-12-22) [read in MAME, step 6]
 AreaChangeLayerPictures:
 	dc.b	0x00,0x01,0x00,0x00,0x00,0x04,0x00,0x03,0x00,0x0C,0x00,0x0B,0x00,0x16,0x00,0x15
 	dc.b	0x00,0x16,0x00,0x17,0x00,0x01,0x00,0x00,0x00,0x01,0x00,0x00
@@ -10417,7 +10417,7 @@ AreaChangeLayerPictures:
 AreaChangePictures:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x27,0x00,0x28,0x00,0x34,0x00,0x35,0x00,0x84,0x00,0x85
 	dc.b	0x00,0x82,0x00,0x82
-| AreaSelect_Init [I] debug switch bit 4: area select (code read 2026-12-22)
+| AreaSelect_Init [C] debug switch bit 4: area select (code read 2026-12-22) [ran in MAME, step 6]
 AreaSelect_Init:
 	tst.w	(AREA-A5_BASE,a5)	| 009348
 	bne.w	loc_0093D2	| 00934C
@@ -10430,7 +10430,7 @@ AreaSelect_Init:
 	jsr	(Fix_PrintText).w	| 00936C
 	clr.w	0xB8(a6)	| 009370
 	move.l	#AreaSelect_Run,(a6)	| 009374
-| AreaSelect_Run [I] up / down choose the area, a button starts (code read 2026-12-22)
+| AreaSelect_Run [C] up / down choose the area, a button starts (code read 2026-12-22) [ran in MAME, step 6]
 AreaSelect_Run:
 	move.b	(ANY_PRESSED-A5_BASE,a5),d0	| 00937A
 	andi.w	#0x9,d0	| 00937E
@@ -10465,11 +10465,11 @@ loc_0093D2:
 	jmp	(Task_Kill).w	| 0093E0
 loc_0093E4:
 	rts	| 0093E4
-| AreaChangeTitle_Init [I] area change: grows the title lines one after the other (code read 2026-12-22)
+| AreaChangeTitle_Init [C] area change: grows the title lines one after the other (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeTitle_Init:
 	move.l	#0x204080C0,0xB8(a6)	| 0093E6
 	move.l	#AreaChangeTitle_Run,(a6)	| 0093EE
-| AreaChangeTitle_Run [I] same, once per frame (code read 2026-12-22)
+| AreaChangeTitle_Run [C] same, once per frame (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeTitle_Run:
 	moveq	#0x3,d7	| 0093F4
 	lea.l	0xB8(a6),a4	| 0093F6
@@ -10506,7 +10506,7 @@ loc_009450:
 	bne.b	loc_00947A	| 009454
 	move.w	#0x3C,0xB0(a6)	| 009456
 	move.l	#AreaChangeTitle_End,(a6)	| 00945C
-| AreaChangeTitle_End [I] waits, then tells the scene (code read 2026-12-22)
+| AreaChangeTitle_End [C] waits, then tells the scene (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeTitle_End:
 	subq.w	#0x1,0xB0(a6)	| 009462
 	bne.b	loc_00947A	| 009466
@@ -10516,7 +10516,7 @@ AreaChangeTitle_End:
 	jmp	(Task_Kill).w	| 009476
 loc_00947A:
 	rts	| 00947A
-| AreaChangeMark_Init [I] object of the area change (code 0, animation 0) (code read 2026-12-22)
+| AreaChangeMark_Init [C] object of the area change (code 0, animation 0) (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeMark_Init:
 	move.w	#0x0,0x72(a6)	| 00947C
 	move.w	#0x0,0x74(a6)	| 009482
@@ -10529,12 +10529,12 @@ AreaChangeMark_Init:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 0094AE
 	beq.b	AreaChangeMark_Wait	| 0094B2
 	move.w	#0x19,0xB0(a6)	| 0094B4
-| AreaChangeMark_Wait [I] 30 frames (code read 2026-12-22)
+| AreaChangeMark_Wait [C] 30 frames (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeMark_Wait:
 	subq.w	#0x1,0xB0(a6)	| 0094BA
 	bne.b	loc_0094F2	| 0094BE
 	move.l	#AreaChangeMark_Shrink,(a6)	| 0094C0
-| AreaChangeMark_Shrink [I] shrinks away (code read 2026-12-22)
+| AreaChangeMark_Shrink [C] shrinks away (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeMark_Shrink:
 	subq.b	#0x2,0x68(a6)	| 0094C6
 	subq.b	#0x2,0x69(a6)	| 0094CA
@@ -10556,7 +10556,7 @@ loc_0094F2:
 	jsr	(Anim_FrameOfAction).w	| 0094FE
 	move.l	a0,0x3C(a6)	| 009502
 	jmp	(DrawList_Add).w	| 009506
-| AreaChangeObject_Init [I] object of the area change, chosen by the area (code read 2026-12-22)
+| AreaChangeObject_Init [C] object of the area change, chosen by the area (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeObject_Init:
 	move.w	#0x0,0x72(a6)	| 00950A
 	move.w	(AREA-A5_BASE,a5),d0	| 009510
@@ -10572,7 +10572,7 @@ AreaChangeObjectRoutines:
 	dc.l	AreaChangeObject_CircleInit
 	dc.l	AreaChangeObject_StandInit
 	dc.l	AreaChangeObject_StandInit
-| AreaChangeObject_RiseInit [I] areas 1 and 2: comes up from below (code read 2026-12-22)
+| AreaChangeObject_RiseInit [C] areas 1 and 2: comes up from below (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeObject_RiseInit:
 	move.w	#0xD,0x74(a6)	| 009534
 	move.w	#0x1C0,0x54(a6)	| 00953A
@@ -10584,7 +10584,7 @@ AreaChangeObject_RiseInit:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 009560
 	beq.b	AreaChangeObject_Rise	| 009564
 	move.l	#0xFFFED000,0x60(a6)	| 009566
-| AreaChangeObject_Rise [I] up to Y $100 (code read 2026-12-22)
+| AreaChangeObject_Rise [C] up to Y $100 (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeObject_Rise:
 	move.l	0x60(a6),d0	| 00956E
 	add.l	d0,0x54(a6)	| 009572
@@ -10596,7 +10596,7 @@ AreaChangeObject_Rise:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 009590
 	beq.b	AreaChangeObject_RiseWait	| 009594
 	move.w	#0x64,0xB0(a6)	| 009596
-| AreaChangeObject_RiseWait [I] 120 frames, then tells the scene (code read 2026-12-22)
+| AreaChangeObject_RiseWait [C] 120 frames, then tells the scene (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeObject_RiseWait:
 	subq.w	#0x1,0xB0(a6)	| 00959C
 	bne.b	loc_0095C0	| 0095A0
@@ -10604,7 +10604,7 @@ AreaChangeObject_RiseWait:
 	move.b	#0xFF,0x14(a0)	| 0095A6
 	move.l	#AreaChangeObject_RiseEnd,(a6)	| 0095AC
 	bra.b	loc_0095C0	| 0095B2
-| AreaChangeObject_RiseEnd [I] until the fade ends (code read 2026-12-22)
+| AreaChangeObject_RiseEnd [C] until the fade ends (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeObject_RiseEnd:
 	cmpi.w	#0x3F,(FADE_LEVEL-A5_BASE,a5)	| 0095B4
 	bls.b	loc_0095C0	| 0095BA
@@ -10620,7 +10620,7 @@ loc_0095D2:
 	jsr	(Anim_FrameOfAction).w	| 0095D6
 	move.l	a0,0x3C(a6)	| 0095DA
 	jmp	(DrawList_Add).w	| 0095DE
-| AreaChangeObject_CircleInit [I] area 3: comes on a circle (code read 2026-12-22)
+| AreaChangeObject_CircleInit [C] area 3: comes on a circle (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeObject_CircleInit:
 	move.w	#0xE,0x74(a6)	| 0095E2
 	move.w	#0x1E4,0x60(a6)	| 0095E8
@@ -10633,7 +10633,7 @@ AreaChangeObject_CircleInit:
 	jsr	(Anim_FrameOfAction).w	| 009614
 	move.l	a0,0x3C(a6)	| 009618
 	move.l	#AreaChangeObject_Circle,(a6)	| 00961C
-| AreaChangeObject_Circle [I] a quarter turn (code read 2026-12-22)
+| AreaChangeObject_Circle [C] a quarter turn (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeObject_Circle:
 	jsr	(Obj_SpeedVector).l	| 009622
 	add.l	0x5C(a6),d0	| 009628
@@ -10651,7 +10651,7 @@ AreaChangeObject_Circle:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 00965A
 	beq.b	AreaChangeObject_CircleWait	| 00965E
 	move.w	#0x5A,0xB0(a6)	| 009660
-| AreaChangeObject_CircleWait [I] then tells the scene (code read 2026-12-22)
+| AreaChangeObject_CircleWait [C] then tells the scene (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeObject_CircleWait:
 	subq.w	#0x1,0xB0(a6)	| 009666
 	bne.b	loc_00968A	| 00966A
@@ -10659,7 +10659,7 @@ AreaChangeObject_CircleWait:
 	move.b	#0xFF,0x14(a0)	| 009670
 	move.l	#AreaChangeObject_CircleEnd,(a6)	| 009676
 	bra.b	loc_00968A	| 00967C
-| AreaChangeObject_CircleEnd [I] until the fade ends (code read 2026-12-22)
+| AreaChangeObject_CircleEnd [C] until the fade ends (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeObject_CircleEnd:
 	cmpi.w	#0x3F,(FADE_LEVEL-A5_BASE,a5)	| 00967E
 	bls.b	loc_00968A	| 009684
@@ -10719,14 +10719,14 @@ loc_00971A:
 	subq.w	#0x2,0x14(a6)	| 009730
 loc_009734:
 	jmp	(DrawList_Add).w	| 009734
-| AreaChange29_Init [I] object that sinks slowly (code 0, animation $29) (code read 2026-12-22)
+| AreaChange29_Init [C] object that sinks slowly (code 0, animation $29) (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange29_Init:
 	move.w	#0x0,0x72(a6)	| 009738
 	move.w	#0x29,0x74(a6)	| 00973E
 	move.l	#Obj_Draw,0x38(a6)	| 009744
 	move.w	#0xFFE8,0x54(a6)	| 00974C
 	move.l	#AreaChange29_Sink,(a6)	| 009752
-| AreaChange29_Sink [I] until the scene ends (code read 2026-12-22)
+| AreaChange29_Sink [C] until the scene ends (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange29_Sink:
 	addi.l	#0x3000,0x54(a6)	| 009758
 	movea.l	0x94(a6),a0	| 009760
@@ -10740,7 +10740,7 @@ loc_00976E:
 	jsr	(Anim_FrameOfAction).w	| 00977A
 	move.l	a0,0x3C(a6)	| 00977E
 	jmp	(DrawList_Add).w	| 009782
-| AreaChangeFigureA_Init [I] code $2F animation $15, area 3 picture (code read 2026-12-22)
+| AreaChangeFigureA_Init [C] code $2F animation $15, area 3 picture (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeFigureA_Init:
 	move.w	#0x2F,0x72(a6)	| 009786
 	move.w	#0x15,0x74(a6)	| 00978C
@@ -10750,7 +10750,7 @@ AreaChangeFigureA_Init:
 	move.w	#0x30,0xA(a6)	| 0097A6
 	move.l	#AreaChangeFigure_Hold,(a6)	| 0097AC
 	bra.w	AreaChangeFigure_Hold	| 0097B2
-| AreaChangeFigureB_Init [I] code $2F animation $0D, area 3 picture (code read 2026-12-22)
+| AreaChangeFigureB_Init [C] code $2F animation $0D, area 3 picture (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeFigureB_Init:
 	move.w	#0x2F,0x72(a6)	| 0097B6
 	move.w	#0xD,0x74(a6)	| 0097BC
@@ -10759,7 +10759,7 @@ AreaChangeFigureB_Init:
 	move.w	#0xFC,0x16(a6)	| 0097D0
 	clr.w	0xA(a6)	| 0097D6
 	move.l	#AreaChangeFigure_Hold,(a6)	| 0097DA
-| AreaChangeFigure_Hold [I] until the scene ends (code read 2026-12-22)
+| AreaChangeFigure_Hold [C] until the scene ends (code read 2026-12-22) [ran in MAME, step 6]
 AreaChangeFigure_Hold:
 	move.b	#0x1,0x22(a6)	| 0097E0
 	movea.l	0x94(a6),a0	| 0097E6
@@ -10772,7 +10772,7 @@ loc_0097F4:
 	jsr	(Anim_FrameOfAction).w	| 0097FC
 	move.l	a0,0x3C(a6)	| 009800
 	jmp	(DrawList_Add).w	| 009804
-| StoryText_InitA [I] story text of the area, first list (code read 2026-12-22)
+| StoryText_InitA [C] story text of the area, first list (code read 2026-12-22) [ran in MAME, step 6]
 StoryText_InitA:
 	moveq	#0x0,d0	| 009808
 	move.w	(AREA-A5_BASE,a5),d0	| 00980A
@@ -10783,7 +10783,7 @@ StoryText_InitA:
 	move.l	a4,0xB8(a6)	| 00981C
 	move.l	#StoryText_Show,(a6)	| 009820
 	bra.w	StoryText_Show	| 009826
-| StoryText_InitB [I] story text of the area, second list (code read 2026-12-22)
+| StoryText_InitB [C] story text of the area, second list (code read 2026-12-22) [ran in MAME, step 6]
 StoryText_InitB:
 	moveq	#0x0,d0	| 00982A
 	move.w	(AREA-A5_BASE,a5),d0	| 00982C
@@ -10793,7 +10793,7 @@ StoryText_InitB:
 	movea.l	(a0,d0.w),a4	| 00983A
 	move.l	a4,0xB8(a6)	| 00983E
 	move.l	#StoryText_Show,(a6)	| 009842
-| StoryText_Show [I] prints one page (code read 2026-12-22)
+| StoryText_Show [C] prints one page (code read 2026-12-22) [ran in MAME, step 6]
 StoryText_Show:
 	movea.l	0xB8(a6),a4	| 009848
 loc_00984C:
@@ -10822,7 +10822,7 @@ loc_009876:
 	move.l	a4,0xB8(a6)	| 009882
 	jsr	(Sound_Queue).w	| 009886
 	move.l	#StoryText_Wait,(a6)	| 00988A
-| StoryText_Wait [I] time of a page, then erases it (code read 2026-12-22)
+| StoryText_Wait [C] time of a page, then erases it (code read 2026-12-22) [ran in MAME, step 6]
 StoryText_Wait:
 	subq.w	#0x1,0xB0(a6)	| 009890
 	bne.b	loc_0098C0	| 009894
@@ -10839,7 +10839,7 @@ StoryText_Wait:
 	jmp	(Task_Kill).w	| 0098BC
 loc_0098C0:
 	rts	| 0098C0
-| AreaChange4_Init [I] before area 4: its own picture (code read 2026-12-22)
+| AreaChange4_Init [C] before area 4: its own picture (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_Init:
 	move.w	#0x2080,(FIX_SCROLL_A-A5_BASE,a5)	| 0098C2
 	move.w	#0x3980,(FIX_SCROLL_B-A5_BASE,a5)	| 0098C8
@@ -10889,7 +10889,7 @@ AreaChange4_Init:
 	andi.b	#0x7F,(DISPLAY_FLAGS-A5_BASE,a5)	| 00998E
 	ori.b	#0x4,(DISPLAY_FLAGS-A5_BASE,a5)	| 009994
 	rts	| 00999A
-| AreaChange4_Load [I] second picture with both players (code read 2026-12-22)
+| AreaChange4_Load [C] second picture with both players (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_Load:
 	tst.b	0x14(a6)	| 00999C
 	bpl.w	loc_0092F6	| 0099A0
@@ -10917,13 +10917,13 @@ AreaChange4_Load:
 	jsr	(Task_Spawn).w	| 0099EC
 	move.l	a6,0x94(a1)	| 0099F0
 	move.l	#AreaChange4_End,(a6)	| 0099F4
-| AreaChange4_End [I] then the area starts (code read 2026-12-22)
+| AreaChange4_End [C] then the area starts (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_End:
 	tst.b	0x14(a6)	| 0099FA
 	bpl.w	loc_0092F6	| 0099FE
 	move.l	#Area_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 009A02
 	rts	| 009A0A
-| AreaChange4_Claude [I] Claude Yamamoto (code $02) in the picture (code read 2026-12-22)
+| AreaChange4_Claude [C] Claude Yamamoto (code $02) in the picture (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_Claude:
 	move.w	#0x2,0x72(a6)	| 009A0C
 	move.w	#0x0,0x74(a6)	| 009A12
@@ -10931,7 +10931,7 @@ AreaChange4_Claude:
 	move.w	#0xC8,0x54(a6)	| 009A1E
 	clr.b	0x8D(a6)	| 009A24
 	bra.b	loc_009A48	| 009A28
-| AreaChange4_Jack [I] Jack Stone (code $04) in the picture (code read 2026-12-22)
+| AreaChange4_Jack [C] Jack Stone (code $04) in the picture (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_Jack:
 	move.w	#0x4,0x72(a6)	| 009A2A
 	move.w	#0x0,0x74(a6)	| 009A30
@@ -10941,14 +10941,14 @@ AreaChange4_Jack:
 loc_009A48:
 	move.l	#Obj_Draw,0x38(a6)	| 009A48
 	move.l	#AreaChange4_HeroWait,(a6)	| 009A50
-| AreaChange4_HeroWait [I] waits, then the jump sub-action (code read 2026-12-22)
+| AreaChange4_HeroWait [C] waits, then the jump sub-action (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_HeroWait:
 	movea.l	0x94(a6),a0	| 009A56
 	tst.b	0x14(a0)	| 009A5A
 	beq.w	loc_009A8C	| 009A5E
 	move.w	#0x8,0x74(a6)	| 009A62
 	move.l	#AreaChange4_HeroRise,(a6)	| 009A68
-| AreaChange4_HeroRise [I] rises to the right (code read 2026-12-22)
+| AreaChange4_HeroRise [C] rises to the right (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_HeroRise:
 	addq.w	#0x2,0x50(a6)	| 009A6E
 	subq.w	#0x1,0x54(a6)	| 009A72
@@ -10971,7 +10971,7 @@ loc_009A8C:
 	rts	| 009AB4
 loc_009AB6:
 	jmp	(DrawList_Add).l	| 009AB6
-| AreaChange4_LightInit [I] large object with four satellites (code read 2026-12-22)
+| AreaChange4_LightInit [C] large object with four satellites (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_LightInit:
 	move.w	#0x0,0x72(a6)	| 009ABC
 	move.w	#0x0,0x74(a6)	| 009AC2
@@ -10988,7 +10988,7 @@ AreaChange4_LightInit:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 009B06
 	beq.b	AreaChange4_LightWait	| 009B0A
 	move.w	#0x19,0xB0(a6)	| 009B0C
-| AreaChange4_LightWait [I] then starts them (code read 2026-12-22)
+| AreaChange4_LightWait [C] then starts them (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_LightWait:
 	subq.w	#0x1,0xB0(a6)	| 009B12
 	bne.w	loc_009BEC	| 009B16
@@ -11006,7 +11006,7 @@ loc_009B2E:
 	dbra	d6,loc_009B2E	| 009B42
 	clr.w	0xB8(a6)	| 009B46
 	move.l	#AreaChange4_LightCall,(a6)	| 009B4A
-| AreaChange4_LightCall [I] tells the scene, sound $1840 (code read 2026-12-22)
+| AreaChange4_LightCall [C] tells the scene, sound $1840 (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_LightCall:
 	subq.w	#0x1,0xB0(a6)	| 009B50
 	bne.w	loc_009BEC	| 009B54
@@ -11022,7 +11022,7 @@ AreaChange4_LightCall:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 009B84
 	beq.b	AreaChange4_LightCarry	| 009B88
 	move.w	#0x64,0xB0(a6)	| 009B8A
-| AreaChange4_LightCarry [I] rises with the heroes (code read 2026-12-22)
+| AreaChange4_LightCarry [C] rises with the heroes (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_LightCarry:
 	addq.w	#0x2,0x50(a6)	| 009B90
 	subq.w	#0x1,0x54(a6)	| 009B94
@@ -11038,7 +11038,7 @@ AreaChange4_LightCarry:
 	tst.l	(PAL_TIMING-A5_BASE,a5)	| 009BC0
 	beq.b	AreaChange4_LightEnd	| 009BC4
 	move.w	#0x64,0xB0(a6)	| 009BC6
-| AreaChange4_LightEnd [I] picture scrolls, then the scene ends (code read 2026-12-22)
+| AreaChange4_LightEnd [C] picture scrolls, then the scene ends (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_LightEnd:
 	subq.w	#0x2,0x16(a6)	| 009BCC
 	subi.l	#0x4000,(BG0_Y-A5_BASE,a5)	| 009BD0
@@ -11053,7 +11053,7 @@ loc_009BEC:
 	jsr	(Anim_FrameOfAction).w	| 009BF4
 	move.l	a0,0x3C(a6)	| 009BF8
 	jmp	(DrawList_Add).w	| 009BFC
-| AreaChange4_SatelliteInit [I] one of the four satellites (code read 2026-12-22)
+| AreaChange4_SatelliteInit [C] one of the four satellites (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_SatelliteInit:
 	move.w	#0x1F,0x74(a6)	| 009C00
 	move.l	#Obj_Draw,0x38(a6)	| 009C06
@@ -11061,14 +11061,14 @@ AreaChange4_SatelliteInit:
 	lsl.w	#0x6,d0	| 009C12
 	move.w	d0,0x84(a6)	| 009C14
 	move.l	#AreaChange4_SatelliteWait,(a6)	| 009C18
-| AreaChange4_SatelliteWait [I] until the light starts (code read 2026-12-22)
+| AreaChange4_SatelliteWait [C] until the light starts (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_SatelliteWait:
 	movea.l	0x94(a6),a4	| 009C1E
 	tst.w	0xB8(a4)	| 009C22
 	beq.w	loc_009C46	| 009C26
 	addq.w	#0x1,0x74(a6)	| 009C2A
 	move.l	#AreaChange4_SatelliteTurn,(a6)	| 009C2E
-| AreaChange4_SatelliteTurn [I] until it ends (code read 2026-12-22)
+| AreaChange4_SatelliteTurn [C] until it ends (code read 2026-12-22) [ran in MAME, step 6]
 AreaChange4_SatelliteTurn:
 	movea.l	0x94(a6),a4	| 009C34
 	tst.w	0xB8(a4)	| 009C38
@@ -11093,13 +11093,13 @@ loc_009C46:
 	move.l	a0,0x3C(a6)	| 009C7C
 	move.w	0x54(a6),0xA(a6)	| 009C80
 	jmp	(DrawList_Add).w	| 009C86
-| SkipPrompt_Init [I] shown until a button skips the scene (code read 2026-12-22)
+| SkipPrompt_Init [C] shown until a button skips the scene (code read 2026-12-22) [ran in MAME, step 6]
 SkipPrompt_Init:
 	move.l	#Obj_Draw,0x38(a6)	| 009C8A
 	move.w	#0xA0,0x14(a6)	| 009C92
 	move.w	#0xB0,0x16(a6)	| 009C98
 	move.l	#SkipPrompt_Run,(a6)	| 009C9E
-| SkipPrompt_Run [I] waits for GAMESTART_WORD (code read 2026-12-22)
+| SkipPrompt_Run [C] waits for GAMESTART_WORD (code read 2026-12-22) [ran in MAME, step 6]
 SkipPrompt_Run:
 	movea.l	0x94(a6),a0	| 009CA4
 	tst.b	0x14(a0)	| 009CA8
@@ -11114,7 +11114,7 @@ loc_009CB8:
 	jsr	(Anim_FrameOfAction).w	| 009CC4
 	move.l	a0,0x3C(a6)	| 009CC8
 	jmp	(DrawList_Add).w	| 009CCC
-| SceneFigure43_Init [I] code 0 animation $43 in the pictures (code read 2026-12-22)
+| SceneFigure43_Init [C] code 0 animation $43 in the pictures (code read 2026-12-22) [ran in MAME, step 6]
 SceneFigure43_Init:
 	move.w	#0x0,0x72(a6)	| 009CD0
 	move.w	#0x43,0x74(a6)	| 009CD6
@@ -11123,7 +11123,7 @@ SceneFigure43_Init:
 	jsr	(Obj_UpdateScreenPos).w	| 009CEA
 	move.b	#0x1,0x1E(a6)	| 009CEE
 	move.l	#SceneFigure43_Run,(a6)	| 009CF4
-| SceneFigure43_Run [I] until the scene ends (code read 2026-12-22)
+| SceneFigure43_Run [C] until the scene ends (code read 2026-12-22) [ran in MAME, step 6]
 SceneFigure43_Run:
 	movea.l	0x94(a6),a0	| 009CFA
 	tst.b	0x14(a0)	| 009CFE
@@ -11134,7 +11134,7 @@ SceneFigure43_Run:
 	jmp	(DrawList_Add).w	| 009D10
 loc_009D14:
 	jmp	(Task_Kill).w	| 009D14
-| SceneFigure47_Init [I] code 0 animation $47, comes up from below (code read 2026-12-22)
+| SceneFigure47_Init [C] code 0 animation $47, comes up from below (code read 2026-12-22) [ran in MAME, step 6]
 SceneFigure47_Init:
 	move.w	#0x47,0x74(a6)	| 009D18
 	move.w	#0x180,0x16(a6)	| 009D1E
@@ -11143,13 +11143,13 @@ SceneFigure47_Init:
 	move.l	#Obj_Draw,0x38(a6)	| 009D30
 	clr.b	0x79(a6)	| 009D38
 	move.l	#SceneFigure47_Rise,(a6)	| 009D3C
-| SceneFigure47_Rise [I] up to Y $110 (code read 2026-12-22)
+| SceneFigure47_Rise [C] up to Y $110 (code read 2026-12-22) [ran in MAME, step 6]
 SceneFigure47_Rise:
 	subq.w	#0x1,0x16(a6)	| 009D42
 	cmpi.w	#0x110,0x16(a6)	| 009D46
 	bhi.w	loc_009716	| 009D4C
 	move.l	#SceneFigure47_Hold,(a6)	| 009D50
-| SceneFigure47_Hold [I] until the scene ends (code read 2026-12-22)
+| SceneFigure47_Hold [C] until the scene ends (code read 2026-12-22) [ran in MAME, step 6]
 SceneFigure47_Hold:
 	movea.l	0x94(a6),a0	| 009D56
 	tst.b	0x14(a0)	| 009D5A
@@ -11164,7 +11164,7 @@ Ending_SetForms:
 	add.b	(P2_FORM-A5_BASE,a5),d0	| 009D7C
 	andi.w	#0x3,d0	| 009D80
 	move.w	d0,(ENDING_FORMS-A5_BASE,a5)	| 009D84
-| Ending_Wait1 [I] first wait, players shown (code read 2026-12-22)
+| Ending_Wait1 [C] first wait, players shown (code read 2026-12-22) [ran in MAME, step 6]
 Ending_Wait1:
 	move.w	#0x6,(P1_FIELD_B0-A5_BASE,a5)	| 009D88
 	move.w	#0x6,(P2_FIELD_B0-A5_BASE,a5)	| 009D8E
@@ -11183,7 +11183,7 @@ loc_009D9C:
 	clr.b	(GAME_RUNNING-A5_BASE,a5)	| 009DC4
 loc_009DC8:
 	jsr	(Sound_Queue).w	| 009DC8
-| Ending_Wait2 [I] second wait (code read 2026-12-22)
+| Ending_Wait2 [C] second wait (code read 2026-12-22) [ran in MAME, step 6]
 Ending_Wait2:
 	move.w	#0x6,(P1_FIELD_B0-A5_BASE,a5)	| 009DCC
 	move.w	#0x6,(P2_FIELD_B0-A5_BASE,a5)	| 009DD2
@@ -11199,7 +11199,7 @@ loc_009DE0:
 	lea.l	(dat_049316).l,a0	| 009DF2
 	move.l	(a0,d0.w),0xBC(a6)	| 009DF8
 	move.l	#Ending_FadeWhite,(a6)	| 009DFE
-| Ending_FadeWhite [I] fades to white (code read 2026-12-22)
+| Ending_FadeWhite [C] fades to white (code read 2026-12-22) [ran in MAME, step 6]
 Ending_FadeWhite:
 	move.w	#0x6,(P1_FIELD_B0-A5_BASE,a5)	| 009E04
 	move.w	#0x6,(P2_FIELD_B0-A5_BASE,a5)	| 009E0A
@@ -11219,7 +11219,7 @@ loc_009E3C:
 	bne.b	Ending_WaitPlayers	| 009E46
 	move.w	#0xE,(SCENE_STEP-A5_BASE,a5)	| 009E48
 	rts	| 009E4E
-| Ending_WaitPlayers [I] waits for the high score entries (code read 2026-12-22)
+| Ending_WaitPlayers [C] waits for the high score entries (code read 2026-12-22) [ran in MAME, step 6]
 Ending_WaitPlayers:
 	move.w	#0x6,(P1_FIELD_B0-A5_BASE,a5)	| 009E50
 	move.w	#0x6,(P2_FIELD_B0-A5_BASE,a5)	| 009E56
@@ -11442,7 +11442,7 @@ loc_00A1B2:
 	jsr	(Task_Spawn).w	| 00A212
 	move.l	#StaffRoll_ScrollLast,(FRAME_ROUTINE-A5_BASE,a5)	| 00A216
 	rts	| 00A21E
-| StaffRoll_ScrollLast [I] last lines of the roll (code read 2026-12-22)
+| StaffRoll_ScrollLast [C] last lines of the roll (code read 2026-12-22) [ran in MAME, step 6]
 StaffRoll_ScrollLast:
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 00A220
 	move.l	0x54(a1),d0	| 00A224
@@ -11460,7 +11460,7 @@ StaffRoll_ScrollLast:
 	lea.l	(BG_LAYER_0-A5_BASE,a5),a1	| 00A258
 	clr.l	0x54(a1)	| 00A25C
 	move.b	#0x86,0x73(a1)	| 00A260
-| StaffRoll_ScrollOut [I] until the last line has left (code read 2026-12-22)
+| StaffRoll_ScrollOut [C] until the last line has left (code read 2026-12-22) [ran in MAME, step 6]
 StaffRoll_ScrollOut:
 	cmpi.w	#0x280,(BG0_Y-A5_BASE,a5)	| 00A266
 	bls.b	loc_00A28A	| 00A26C
@@ -11515,7 +11515,7 @@ loc_00A308:
 	move.b	#0x3,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 00A30E
 	move.l	#GameOver_Init,(FRAME_ROUTINE-A5_BASE,a5)	| 00A314
 	rts	| 00A31C
-| StaffRoll_WriteLine [I] writes one text line of the roll to VRAM (code read 2026-12-22)
+| StaffRoll_WriteLine [C] writes one text line of the roll to VRAM (code read 2026-12-22) [ran in MAME, step 6]
 StaffRoll_WriteLine:
 	moveq	#0x0,d2	| 00A31E
 	move.w	0x70(a1),d2	| 00A320
@@ -11572,7 +11572,7 @@ EndMonks_Run:
 	move.l	a0,0x3C(a6)	| 00A3B6
 	jsr	(Obj_UpdateScreenPos).w	| 00A3BA
 	jmp	(DrawList_Add).w	| 00A3BE
-| StaffRoll_Petals [I] starts two petals every 10 to 13 frames (code read 2026-12-22)
+| StaffRoll_Petals [C] starts two petals every 10 to 13 frames (code read 2026-12-22) [ran in MAME, step 6]
 StaffRoll_Petals:
 	subq.w	#0x1,0xB0(a6)	| 00A3C2
 	bpl.b	loc_00A3F0	| 00A3C6
@@ -11588,7 +11588,7 @@ StaffRoll_Petals:
 	jsr	(Task_Spawn).w	| 00A3EC
 loc_00A3F0:
 	rts	| 00A3F0
-| StaffRoll_PetalInit [I] one petal at a random place (code read 2026-12-22)
+| StaffRoll_PetalInit [C] one petal at a random place (code read 2026-12-22) [ran in MAME, step 6]
 StaffRoll_PetalInit:
 	move.b	#0x1,0x7C(a6)	| 00A3F2
 	move.l	#Obj_Draw,0x38(a6)	| 00A3F8
@@ -11636,7 +11636,7 @@ loc_00A48E:
 	jsr	(Rand_Byte).w	| 00A4A8
 	andi.w	#0x1,d0	| 00A4AC
 	move.b	d0,0x22(a6)	| 00A4B0
-| StaffRoll_PetalFall [I] falls and drifts left (code read 2026-12-22)
+| StaffRoll_PetalFall [C] falls and drifts left (code read 2026-12-22) [ran in MAME, step 6]
 StaffRoll_PetalFall:
 	move.l	0x5C(a6),d0	| 00A4B4
 	sub.l	0x60(a6),d0	| 00A4B8
@@ -11670,14 +11670,14 @@ loc_00A504:
 	jmp	(DrawList_Add).w	| 00A51E
 loc_00A522:
 	jmp	(Task_Kill).w	| 00A522
-| StaffRollPetalAnimsA [I] sub-actions of the petals (code read 2026-12-22)
+| StaffRollPetalAnimsA [C] sub-actions of the petals (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $00A498)
 StaffRollPetalAnimsA:
 	dc.w	0x0012,0x0014,0x0012,0x0013
 | StaffRollPetalAnimsB [I] sub-actions of the petals (code read 2026-12-22)
 StaffRollPetalAnimsB:
 	dc.b	0x00,0x15,0x00,0x16,0x00,0x15,0x00,0x16
-| StaffRollPaletteA [I] palettes $CA-$CC and $E6 (code read 2026-12-22)
+| StaffRollPaletteA [C] palettes $CA-$CC and $E6 (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $002414)
 StaffRollPaletteA:
 	dc.w	0x00CA,0x3335,0x1547,0x6856,0x2B64,0x3D77,0x3E99,0x5EBB
@@ -11689,7 +11689,7 @@ StaffRollPaletteA:
 	dc.w	0x00E6,0x0223,0x5233,0x0344,0x0354,0x1364,0x4375,0x0485
 	dc.w	0x4495,0x45A6,0x27B7,0x29C8,0x0AE9,0x5BF9,0x2DFA,0x5112
 	dc.w	0xFFFF
-| StaffRollPaletteB [I] palettes $10-$12 (code read 2026-12-22)
+| StaffRollPaletteB [C] palettes $10-$12 (code read 2026-12-22) [read in MAME, step 6]
 StaffRollPaletteB:
 	dc.b	0x00,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x10,0x9F,0x52,0xBF,0x54,0xDF,0x58,0xFF,0x7C,0xFF,0x7F,0xFF,0x00,0x00
@@ -11702,7 +11702,7 @@ StaffRollPaletteB:
 	dc.b	0x00,0x14,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x6F,0x8B,0x6F,0x8B,0x6F,0x8B,0x6F,0x8B,0x6F,0x8B,0x6F,0x8B,0x00,0x00
 	dc.b	0xFF,0xFF
-| StaffRollText [I] the text of the staff roll (code read 2026-12-22)
+| StaffRollText [C] the text of the staff roll (code read 2026-12-22) [read in MAME, step 6]
 StaffRollText:
 	dc.b	0x12,0x00
 	.ascii	"      THE CREW     "
@@ -11799,7 +11799,7 @@ StaffRollText:
 	dc.b	0xFE,0xFF,0x00,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20
 	dc.b	0x20,0x20,0x20,0x20,0x20,0x20,0xFE,0xFF,0x00,0x20,0x20,0x20,0x20,0x20,0x20,0x20
 	dc.b	0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0xFF
-| StaffRollFont [I] character to tile (code read 2026-12-22)
+| StaffRollFont [C] character to tile (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $00A34E)
 StaffRollFont:
 	dc.w	0x0000,0x0000,0x0000,0x0000,0x0000,0x0000,0x0000,0x0000

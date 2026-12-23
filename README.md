@@ -50,19 +50,20 @@ C: confirmed (code read with MAME evidence, or seen running). I: inferred from t
 
 | ROM area | Addresses | C | I | ? | Ran in MAME | Total |
 |---|---|---|---|---|---|---|
-| Engine: boot, objects, sprites, sound, areas | $000000-$00AC65 | 145<!--f:tag_eng_c--> | 375<!--f:tag_eng_i--> | 1<!--f:tag_eng_q--> | 344<!--f:tag_eng_r--> | 521<!--f:tag_eng_n--> |
-| Players (four forms) | $00AC66-$0119F7 | 5<!--f:tag_ply_c--> | 493<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 275<!--f:tag_ply_r--> | 498<!--f:tag_ply_n--> |
-| Enemies and bosses | $0119F8-$03049F | 1,462<!--f:tag_ene_c--> | 2,003<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 1,311<!--f:tag_ene_r--> | 3,465<!--f:tag_ene_n--> |
-| Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 67<!--f:tag_scr_c--> | 323<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 227<!--f:tag_scr_r--> | 390<!--f:tag_scr_n--> |
-| **All** | | 1,679<!--f:tag_all_c--> | 3,194<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 2,157<!--f:tag_all_r--> | 4,874<!--f:tag_all_n--> |
+| Engine: boot, objects, sprites, sound, areas | $000000-$00AC65 | 455<!--f:tag_eng_c--> | 65<!--f:tag_eng_i--> | 1<!--f:tag_eng_q--> | 344<!--f:tag_eng_r--> | 521<!--f:tag_eng_n--> |
+| Players (four forms) | $00AC66-$0119F7 | 477<!--f:tag_ply_c--> | 21<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 275<!--f:tag_ply_r--> | 498<!--f:tag_ply_n--> |
+| Enemies and bosses | $0119F8-$03049F | 3,124<!--f:tag_ene_c--> | 341<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 1,311<!--f:tag_ene_r--> | 3,465<!--f:tag_ene_n--> |
+| Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 348<!--f:tag_scr_c--> | 42<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 227<!--f:tag_scr_r--> | 390<!--f:tag_scr_n--> |
+| **All** | | 4,404<!--f:tag_all_c--> | 469<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 2,157<!--f:tag_all_r--> | 4,874<!--f:tag_all_n--> |
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): an object viewer, a live palette editor, a VS mode, an area select, and endings that change with the players' forms
 - [Enemies and bosses](docs/enemies.md): the 110 spawn-table entries, an armoured warrior that fights differently against each player form, and complete moves that nothing reaches
 - [Area scripts](docs/stage_scripts.md): 44 area events, horse rides in areas 2 to 4, and a spiked wall for players who stop
 - [Dead code](docs/dead_code.md): 106<!--f:dead_blocks--> blocks that nothing in the ROM reaches, listed by owner
+- [Not seen yet](docs/not_seen.md): the routines and tables that no MAME run, played or forced, has reached
 - [Characters](docs/characters.md): every character code with its frames from the game's own viewer
-- [Unreached tiles](docs/unreached/README.md): 2,029<!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 41<!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
+- [Unreached tiles](docs/unreached/README.md): 1,651<!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 41<!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
 - [MVS and AES paths](docs/mvs_aes.md): what the AES flag changes and how the game keeps the inputs
 - [Memory card](docs/memory_card.md): the AES save screen from the second area on, and the load screen that resumes there
 - [Debug switches](docs/debug_switches.md): the bits of `$100001` the code reads and what each one does

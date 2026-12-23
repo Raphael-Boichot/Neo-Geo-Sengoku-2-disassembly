@@ -1,6 +1,7 @@
 -- Force a code path and confirm it ran, from a saved state (owner method, 2026-12-19: poke, do not grind). Needs -debug -debugger none.
 -- SAVE=1: play the area select route to frame SAVEAT and save state "pre" (P2=1: two players). Else: load "pre",
--- apply debugger commands FORCE ("||"-separated), log breakpoints WATCH (hex list), slash bot, invincible.
+-- apply debugger commands FORCE ("||"-separated), log breakpoints WATCH (hex list), slash bot, invincible (MORTAL=1: not).
+-- BOT: slash (default), idle, or mix (every direction and button for both players, SEED=n for another order).
 local scr = manager.machine.screens[":screen"]
 dofile((debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "") .. "mame_tiles.lua")   -- TILELOG
 local sp = manager.machine.devices[":maincpu"].spaces["program"]
@@ -56,8 +57,31 @@ emu.register_frame_done(function()
   end
   if n < 4 then return end
   if os.getenv("SNAPS") then for f in os.getenv("SNAPS"):gmatch("%d+") do if tonumber(f) == n then scr:snapshot(string.format("snap_%05d.png", n)) end end end
-  sp:write_u8(0x102CF3, 6)
-  if BOT == "slash" then
+  if not os.getenv("MORTAL") then
+    sp:write_u8(0x102CF3, 6)
+    if BOT == "mix" and sp:read_u8(0x102DF3) ~= 0 then sp:write_u8(0x102DF3, 6) end
+  end
+  if BOT == "mix" then
+    -- all the inputs, always in the same order for one SEED: a direction (right more often) for 24 frames with one of the
+    -- button patterns; D opens the form menu, D again closes it on another form
+    local dirs = {"Right", "Right", "Right", "Left", "Up", "Down", "Right", ""}
+    local btns = {"A", "A", "B", "C", "AB", "BA", "ABC", "D", "Ahold", "Bhold", "down2", "AC"}
+    for p = 1, 2 do
+      local k, ph = n // 24 + p * 7919, n % 24
+      local h = (k * 1103515245 + 12345 + (tonumber(os.getenv("SEED") or "1") * 7368787)) & 0x7FFFFFFF
+      h = (h ~ (h >> 13)) * 1540483477 & 0x7FFFFFFF
+      local d, b, pre = dirs[(h >> 9) % #dirs + 1], btns[(h >> 17) % #btns + 1], "P" .. p .. " "
+      if d ~= "" then fields[pre .. d]:set_value(1) end
+      local function press(x) fields[pre .. x]:set_value(1) end
+      if b == "AB" then if ph < 4 then press("A") elseif ph > 9 and ph < 14 then press("B") end
+      elseif b == "BA" then if ph < 4 then press("B") elseif ph > 9 and ph < 14 then press("A") end
+      elseif b == "ABC" then if ph < 20 then press("A"); press("B"); press("C") end
+      elseif b == "AC" then if ph < 4 then press("A"); press("C") end
+      elseif b == "Ahold" then press("A") elseif b == "Bhold" then press("B")
+      elseif b == "down2" then if ph % 8 < 4 and d ~= "" then press(d) elseif d ~= "" then fields[pre .. d]:set_value(0) end
+      elseif ph % 8 < 4 then press(b) end
+    end
+  elseif BOT == "slash" then
     if (n // 90) % 8 < 6 then fields["P1 Right"]:set_value(1) elseif (n // 90) % 8 == 6 then fields["P1 Left"]:set_value(1) end
     if n % 10 < 3 then fields["P1 A"]:set_value(1) end
   elseif BOT == "idle" then

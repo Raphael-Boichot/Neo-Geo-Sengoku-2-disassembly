@@ -111,16 +111,19 @@ the [King of the Monsters 2 disassembly](https://github.com/Raphael-Boichot/Neo-
    (`symbols/modules.csv`, 8<!--f:modules--> files). `make relocate` builds the program with every file after `header.s` moved,
    and `tools/reloc_compare.sh` compares it with the original in MAME by frame hashes: no difference in attract
    mode (18,000 frames), in areas 1-4 (26,000 frames each from power-on) and in the 110 spawn-table entries forced
-   in area 1. Not compared: the bosses, the ending, the AES menus, the VS mode and the memory card screens. An address still
-   written as a number there would only matter to someone who inserts code.
+   in area 1. Then the boss of each area, the ending, the
+   AES level select, the VS mode and the card save and load screens: no difference either, once the scale 1.10 of `Obj_DepthScale`
+   ($011A7C, taken for an address) was a number again.
 5. **Remaining routines named from the code (L3):** in batches, tagged I. Batch 1 done (2026-12-22): the engine, the four
    player forms, the horse rides and the 44 area events ([docs/stage_scripts.md](docs/stage_scripts.md)), 846 names; every
    routine below $0119F8 has one. Batch 2 done (2026-12-22): the screens module and the states, tables and shared tails
    of the enemies, about 2,200 names. The enemy names of this batch are built from what the state does and what leads to it
    (`Fish_EmergeMove`: moves, after `Fish_Emerge`), so they say less than the ones checked by eye. Labels still called `loc_`
    are branch targets inside a named routine, or data shown as instructions.
-6. **One MAME check at the end:** the I names that run, retagged C together (fast coverage with
-   `mame_blockcov.lua`), as in the 2026-12-22 retag pass.
+6. **One MAME check at the end: done (2026-12-22).** About 400 short runs with fast coverage (`mame_blockcov.lua`): every
+   block of the area scripts, the bosses and their deaths, the 110 spawn entries, forced hits, continue and game over, the
+   screens between areas, the ending, the viewer and the card copy. 2,167 routines ran and 558 tables were read: tagged C. What is left is in
+   [docs/not_seen.md](docs/not_seen.md). The generated enemy names are confirmed as running code, not each one as the best name.
 
 Done before this order: the game finished by the bot (2026-12-14); the 110 spawn-table entries and
 their states named with forced MAME runs (2026-12-21/22, [SKILL.md](SKILL.md)). Later: the NGCD

@@ -2485,7 +2485,7 @@ AreaTitleText_Japan:
 	dc.l	dat_046E02
 	dc.l	dat_046DA0
 	dc.l	dat_046DA0
-| AreaTitleText_Export [I] per-area list of text pieces drawn at the area start for the other regions
+| AreaTitleText_Export [C] per-area list of text pieces drawn at the area start for the other regions [read in MAME, step 6]
 AreaTitleText_Export:
 	dc.l	dat_046D80
 	dc.l	dat_046D88

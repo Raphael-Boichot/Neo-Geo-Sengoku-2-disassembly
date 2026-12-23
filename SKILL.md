@@ -157,6 +157,14 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   command); `WATCH` = hex addresses, each logged once ("BP addr frame") in `seen.txt` with a
   `bp_<addr>_<frame>.png`; `SNAPS` = frames to save; `TILELOG` = tile log for the unreached lists.
   Run several in parallel, about 30 s each.
+- **Many names at once:** `tools/mame_blockcov.lua` with the list of names not seen yet (about 5 s per 2,500 frames). Start
+  the area script at each of its blocks (`d@100B44=<block>;w@100B40=0` at $2B34) from a 2-player state with `BOT=mix`, remove what
+  ran from the list, repeat. Code entered from the spawn table keeps its type byte in PC along every `bra`: list each address
+  with the types of its neighbours too. `mame_force.lua` ignores `FORCE` while `SAVE=1`: save a state first.
+- **Screens:** write the routine in `$100090` (FRAME_ROUTINE) from a state; for the pictures between areas write `GameStart_Run`, `$1001F6`
+  = next area and +$14 = 1, with `BOT=idle` (any button skips them). On the `aes` driver the inputs are
+  `:ctrl1:joy:START_SELECT` / `JOY` (`tools/mame_aes_uni.lua`).
+- **Play every form with every button** (`BOT=mix`, no force) before calling a player's tile unreached: 378 tiles came out this way.
 - **Forcing recipes.** A spawn-table entry: `bpset 5506,temp1==0,{temp1=1;d0=<index*4>;g}` (fires at
   frame ~478). A move picked by +$F9: break on the `<Char>_ChooseMove` and write `b@(a6+F9)`. Keep an
   enemy alive with `w@(a6+86)=9` at its hit routine; kill it on the first hit with `=1`. Leave a state

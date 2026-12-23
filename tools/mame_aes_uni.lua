@@ -4,7 +4,7 @@
 -- Steps: Universe BIOS first-run setup (A, then C = Europe, then B = console-AES if asked), title,
 -- P2 Start then P1 Start (both players in), level select ($100090 = $030604), the four code steps of
 -- docs/undocumented.md, cursor to line MENU (default 4 = VS MODE), A. Snapshots guide_*.png for docs/undocumented.md.
--- Env: MENU (0-4), STEPS (0-4), LAST (frames after the choice, default 900).
+-- Env: MENU (0-4), STEPS (0-4), AFTER or LAST (frames after the choice, default 900), LEVELSEL (hex).
 local sp = manager.machine.devices[":maincpu"].spaces["program"]
 local scr = manager.machine.screens[":screen"]
 local P = manager.machine.ioport.ports
@@ -14,7 +14,8 @@ local function k(p, n)
 end
 local MENU = tonumber(os.getenv("MENU") or "4")
 local STEPS = tonumber(os.getenv("STEPS") or "4")
-local LAST = tonumber(os.getenv("LAST") or "900")
+local LAST = tonumber(os.getenv("AFTER") or os.getenv("LAST") or "900")
+local LEVELSEL = tonumber(os.getenv("LEVELSEL") or "030604", 16)   -- DifficultyMenu_Run: elsewhere in a moved build
 local all = {}
 for p = 1, 2 do for _, n in ipairs({"Up", "Down", "Left", "Right", "A", "B", "C", "D", "Start", "Select"}) do all[#all + 1] = k(p, n) end end
 local function hold(list) for _, x in ipairs(all) do x:set_value(0) end; for _, x in ipairs(list) do x:set_value(1) end end
@@ -48,7 +49,7 @@ emu.register_frame_done(function()
     hold(l)
     if n == 298 or n == 418 or n == 558 or (os.getenv("BOOTSNAP") and n < 900 and n % 30 == 0) then scr:snapshot(string.format("guide_boot_%04d.png", n)) end
     if n > 600 and n % 300 == 0 then scr:snapshot(string.format("guide_wait_%05d.png", n)) end
-    if sp:read_u32(0x100090) == 0x030604 then t0 = n; script = build(); left = script[1][1]; hold(script[1][2]); print("level select at " .. n) end
+    if sp:read_u32(0x100090) == LEVELSEL then t0 = n; script = build(); left = script[1][1]; hold(script[1][2]); print("level select at " .. n) end
     if n > 12000 then print("no level select"); manager.machine:exit() end
     return
   end

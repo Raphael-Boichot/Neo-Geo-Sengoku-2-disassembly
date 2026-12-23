@@ -11,8 +11,8 @@ if os.getenv("SHOTS") then
   shots = {}
   for v in os.getenv("SHOTS"):gmatch("%d+") do shots[tonumber(v)] = true end
 end
-local dsw = manager.machine.ioport.ports[":DSW"].fields["Setting Mode"]
-local test = manager.machine.ioport.ports[":TEST"].fields["Service Mode"]
+local dsw = (manager.machine.ioport.ports[":DSW"] or {fields = {}}).fields["Setting Mode"]   -- none on the aes driver
+local test = (manager.machine.ioport.ports[":TEST"] or {fields = {}}).fields["Service Mode"]
 local function field(name)   -- find an input by name in any port
   for _, port in pairs(manager.machine.ioport.ports) do
     if port.fields[name] then return port.fields[name] end
