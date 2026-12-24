@@ -1,7 +1,16 @@
 # Neo Geo Sengoku 2 disassembly, MVS and (maybe) NGCD versions
 ## Work in progress
+This is part of a disassembly series of games I've been grinding for years on AES, MVS or NGCD. I know them sufficiently to guide the disassembly. The entry point was to [disassembly the Neo Geo sp-s2 MVS bios](https://github.com/Raphael-Boichot/Neo-Geo-sp-s2-bios-disassembly), which is generic enough to understand low level interactions of game with the various bioses of the system. All the game disassembled here have a special significance for me, the list is closed, there won't be any other game I will put effort on. The series comprises:
+- [disassembly of NGH-005 Magicien Lord](https://github.com/Raphael-Boichot/Neo-Geo-Magician-Lord-disassembly) (my beloved first AES game, punish me more!)
+- [disassembly of NGH-014 Mutation Nation](https://github.com/Raphael-Boichot/Neo-Geo-Mutation-Nation-disassembly) (my first NGCD game)
+- [disassembly of NGH-024 Last Resort](https://github.com/Raphael-Boichot/Neo-Geo-Last-Resort-disassembly) (game that I consider as one on the best shmup of all times, grinded in arcade)
+- [disassembly of NGH-032 Robo Army](https://github.com/Raphael-Boichot/Neo-Geo-Robo-Army-disassembly) (my second AES game, grinded on AES and arcade)
+- [disassembly of NGH-039 King of the Monsters 2 - The Next Thing](https://github.com/Raphael-Boichot/Neo-Geo-King-of-the-Monsters-2-disassembly) (my guilty pleasure grinded in arcade with sister)
+- [disassembly of NGH-040 Sengoku 2](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly) (my prefered game of the series by far)
+- [disassembly of NGH-089 Pulstar](https://github.com/Raphael-Boichot/Neo-Geo-Pulstar-disassembly) (my second NGCG game, finished in hard mode)
+That's it. As you can see, I'm not afraid by games considered to be of rather poor gameplay and not appealing at all in 2026. I don't care. I still consider these game as very representative the golden era of video games / 2D pixel art.
 
-## Because if it's not public, it does not exist
+## Concerning Sengoku 2 specifically
 I [like this game](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-Red-Blood) and I just wanted to verify that:
 - Recently (2026) leaked "hidden" features can be found in about 5 minutes by Claude
 - Other undocumented features exist like object viewer, level select or alternative credit staff roll (which took me about 5 more minutes to find with an oriented prompt)
@@ -11,11 +20,6 @@ Other secondary (and optional) goals, apart from a full disassembly, are:
 - Finding key differences between the MVS and NGCD versions (some bugs introduced during code porting in particular)
 - Restoring the sound effects of the MVS versions in the NGCD version because they are crap (maybe one day)
 - Elaborating an universal automatic workflow to convert any MVS games to NGCD and the inverse (maybe one day)
-- Learning enough to port other arcade games to the Neo Geo (In The Hunt my love for example 💕, maybe one day)
-
-As I work on it on my free time on rest of tokens and as it is a very huge work, It will maybe never be finished and I don't care. I started Neo Geo disassembly by this game for two simple reasons: the gameplay is poor enough to be played from the begining to the end by stupid A.I. bots and I know very well the game following my blood hack.
-
-This ends my human contribution, everything else is machine generated.
 
 ## Summary
 The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo Geo CD release, then
