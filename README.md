@@ -1,4 +1,4 @@
-# Neo Geo Sengoku 2 disassembly, MVS and (maybe) NGCD versions
+# Neo Geo Sengoku 2 disassembly, MVS and NGCD versions
 ## Work in progress
 This is part of a disassembly series of games I've been grinding for years on AES, MVS or NGCD. I know them sufficiently to guide the disassembly. The entry point was to [disassembly the Neo Geo sp-s2 MVS bios](https://github.com/Raphael-Boichot/Neo-Geo-sp-s2-bios-disassembly), which is generic enough to understand low level interactions of game with the various bioses of the system. All the game disassembled here have a special significance for me, the list is closed, there won't be any other game I will put effort on. The series comprises:
 - [disassembly of NGH-005 Magicien Lord](https://github.com/Raphael-Boichot/Neo-Geo-Magician-Lord-disassembly) (my beloved first AES game, punish me more!)
