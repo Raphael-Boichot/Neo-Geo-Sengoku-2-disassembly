@@ -13,7 +13,7 @@ That's it. As you can see, I'm not afraid by games considered to be of rather po
 
 ## Concerning Sengoku 2 specifically
 I [like this game](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-Red-Blood) and I just wanted to verify that:
-- Recently (2026) leaked "hidden" features can be found in about 5 minutes by Claude
+- Recently (2026) leaked "hidden" features can be found in about 5 minutes by Claude (in the country of the blind, the one-eyed man is king).
 - Other undocumented features exist like object viewer, level select or alternative credit staff roll (which took me about 5 more minutes to find with an oriented prompt)
 - Unused material is still present in the ROM as I like finding this kind of cryptic thing
 
