@@ -10,7 +10,7 @@ This is part of a disassembly series of games I've been grinding for years on AE
 - [disassembly of NGH-040 Sengoku 2](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly) (my prefered game of the series, grinded on all existing supports)
 - [disassembly of NGH-089 Pulstar](https://github.com/Raphael-Boichot/Neo-Geo-Pulstar-disassembly) (my second NGCG game, finished in hard mode)
 
-That's it. As you can see, most are early releases prior to the VS fighting mania and some have not aged very well from a 2026 gameplay point of view. I still consider these game as very representative of the golden era of video games / 2D pixel art.
+That's it. As you can see, most are early releases prior to the VS fighting mania and some have not aged very well from a 2026 gameplay point of view. But I still consider these game as very representative of the golden era of video games / 2D pixel art.
 
 ## Concerning Sengoku 2 specifically
 I [like this game](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-Red-Blood) and I just wanted to verify that:
