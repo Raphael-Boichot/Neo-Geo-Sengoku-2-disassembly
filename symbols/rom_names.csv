@@ -15,6 +15,7 @@ addr,name,tag,note
 001528,VBlankHandler,C,vector $64: BIOS VBlank when the BIOS owns the display; else saves registers and runs the game's VBlank work
 001622,Sound_SendNext,C,"takes one byte of the sound queue and writes it to REG_SOUND (code read 2026-12-22) [ran in MAME, step 6]"
 00164E,Raster_Setup,C,"arms the raster timer for the split-screen scenes (code read 2026-12-22) [ran in MAME, step 6]"
+001694,Irq_UnusedAck3,I,acknowledges interrupt 3 and returns; nothing reaches it (ROM searched)
 00169E,Input_Read,C,"reads both pads, or replays / records the demo inputs when DEMO_PLAYING is set (code read 2026-12-22) [ran in MAME, step 6]"
 0016F2,Input_UpdatePlayer,C,"shifts a player's 4-frame input history at (a0): held (OR of the history), pressed, released"
 00180C,Vblank_SendSpritesA,C,"sends the sprite control words of the shown sprite table (code read 2026-12-22) [ran in MAME, step 6]"
@@ -149,6 +150,7 @@ addr,name,tag,note
 0036A8,ObjDraw_EndFrame,C,"end of the piece list (code read 2026-12-22) [ran in MAME, step 6]"
 0036C2,Sprite_WriteColorsC,C,"same as Sprite_WriteColors for format 3 (code read 2026-12-22) [ran in MAME, step 6]"
 003710,Sprite_UnusedDrawFrame,I,"complete sprite routine: takes a frame of the current action, reads its size, position and picture, and builds the sprites; nothing reaches it (ROM searched)"
+003908,Sprite_UnusedShrinkFromY,I,"computes the shrink words of a sprite from SPR_WIDTH minus SPR_Y x field +$12 / 16, with a second entry that reads the table at $004350; nothing reaches it (ROM searched)"
 003948,Sprite_BuildPieceB,I,"computes position, shrink and columns of a format 2 piece (code read 2026-12-22)"
 003B20,Sprite_BuildPieceC,C,"computes position, shrink and columns of a format 3 piece (code read 2026-12-22) [ran in MAME, step 6]"
 003CF2,Shadow_Draw,C,"draws the shadow object $10D66C under the object (DrawList_Run) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
@@ -4860,6 +4862,7 @@ addr,name,tag,note
 03589A,Raster_ShrinkRows,C,"16 shrink words per size (code read 2026-12-22) [read in MAME, step 6]"
 03989A,Raster_Offsets,C,"multiples of 80, X offset by size (code read 2026-12-22) [read in MAME, step 6]"
 039A9A,Raster_ZoomCurve,C,"curve of kind 1, one byte per line (code read 2026-12-22) [read in MAME, step 6]"
+0402E8,BackgroundMaps,C,"pointers to the background maps: columns, rows, first row, picture number of each screen (code read, $00451E)"
 0435FA,EnemySpawnTable,C,"110 longs read at $005506: top byte -> +$FA, low 24 bits = routine handed to Task_Spawn (code read)"
 0437D6,EnemyScript_Demo1,C,area enemy script 7 (dat_0437B2): first attract demo stage; commands listed one a line
 043914,EnemyScript_Demo2,C,area enemy script 8 (dat_0437B2): second attract demo stage
@@ -4869,7 +4872,67 @@ addr,name,tag,note
 045A11,EnemyScript_Area4,C,area enemy script 3 to 6 (dat_0437B2): area 4; entries 4 to 6 point to it too
 046D50,AreaTitleText_Japan,I,"per-area list of {position, text} drawn at the area start when REGION is 0 (Japan)"
 046D68,AreaTitleText_Export,C,"per-area list of text pieces drawn at the area start for the other regions [read in MAME, step 6]"
+046F1C,DemoInputs1,C,"recorded inputs of a demo: P1CNT and P2CNT of each frame, read at $0016C4"
+047F1C,DemoInputs2,C,recorded inputs of the other demo
 04BFD4,Fix_DrawRegionText,C,draws text block d0 of the current REGION (pointer table dat_04BED4 per region) with Fix_DrawBlock
+04D816,BuildDate,C,TUE DEC 01 09:17:49 1992
+054060,RegionBlocks,C,"one list of 61 fix layer blocks and texts per REGION (Fix_DrawRegionBlock, Fix_PrintRegionText)"
+080000,SpriteData_Root,C,"two pointers: the picture groups and the animation tree (Obj_Draw, Anim_FrameOf)"
+080008,PictureGroups,C,63 picture groups: table of the pictures of each; $FFFFFFFF = no such group (read by Obj_Draw)
+080104,AnimationTree,C,"table by character code, then by sub-action, then the script (Anim_FrameOf)"
 089B1E,Anim_UnusedScript089B1E,I,"animation script (9 frames, ends with a command) that no animation table points to: nothing in the ROM holds its address (ROM searched, 2026-12-22)"
 08A7E6,Anim_UnusedScript08A7E6,I,"animation script (2 frames) that no animation table points to: nothing in the ROM holds its address (ROM searched, 2026-12-22)"
 08C53E,Anim_UnusedScript08C53E,I,"animation script (7 frames) that no animation table points to: nothing in the ROM holds its address (ROM searched, 2026-12-22)"
+091B1C,Pictures_00,C,pictures of group $00 (docs/pictures.md)
+09849C,Pictures_01,C,pictures of group $01 (docs/pictures.md)
+0B97C8,Pictures_02,C,pictures of group $02 (docs/pictures.md)
+0B9CD0,Pictures_03,C,pictures of group $03 (docs/pictures.md)
+0BA56C,Pictures_04,C,pictures of group $04 (docs/pictures.md)
+0BB158,Pictures_05,C,pictures of group $05 (docs/pictures.md)
+0BB950,Pictures_06,C,pictures of group $06 (docs/pictures.md)
+0BBE08,Pictures_07,C,pictures of group $07 (docs/pictures.md)
+0BCCE8,Pictures_08,C,pictures of group $08 (docs/pictures.md)
+0BD540,Pictures_09,C,pictures of group $09 (docs/pictures.md)
+0CD49C,Pictures_0A,C,pictures of group $0A (docs/pictures.md)
+0CEBEC,Pictures_0B,C,pictures of group $0B (docs/pictures.md)
+0CF91C,Pictures_0C,C,pictures of group $0C (docs/pictures.md)
+0CF9EC,Pictures_0E,C,pictures of group $0E (docs/pictures.md)
+0D0C9C,Pictures_0F,C,pictures of group $0F (docs/pictures.md)
+0D1904,Pictures_10,C,pictures of group $10 (docs/pictures.md)
+0D3AF4,Pictures_12,C,pictures of group $12 (docs/pictures.md)
+0D6D40,Pictures_13,C,pictures of group $13 (docs/pictures.md)
+0D6E18,Pictures_14,C,pictures of group $14 (docs/pictures.md)
+0D71FC,Pictures_16,C,pictures of group $16 (docs/pictures.md)
+0D74C4,Pictures_17,C,pictures of group $17 (docs/pictures.md)
+0D7718,Pictures_18,C,pictures of group $18 (docs/pictures.md)
+0D7A34,Pictures_19,C,pictures of group $19 (docs/pictures.md)
+0D7BE4,Pictures_1A,C,pictures of group $1A (docs/pictures.md)
+0D7D00,Pictures_1C,C,pictures of group $1C (docs/pictures.md)
+0D7E30,Pictures_1D,C,pictures of group $1D (docs/pictures.md)
+0D8868,Pictures_1E,C,pictures of group $1E (docs/pictures.md)
+0D8D0C,Pictures_15,C,pictures of group $15 (docs/pictures.md)
+0D8E6C,Pictures_23,C,pictures of group $23 (docs/pictures.md)
+0D9218,Pictures_24,C,pictures of group $24 (docs/pictures.md)
+0DA0A0,Pictures_25,C,pictures of group $25 (docs/pictures.md)
+0DAB68,Pictures_26,C,pictures of group $26 (docs/pictures.md)
+0DACF8,Pictures_27,C,pictures of group $27 (docs/pictures.md)
+0DB100,Pictures_28,C,pictures of group $28 (docs/pictures.md)
+0DFBE8,Pictures_2A,C,pictures of group $2A (docs/pictures.md)
+0E0024,Pictures_2B,C,pictures of group $2B (docs/pictures.md)
+0E0048,Pictures_2C,C,pictures of group $2C (docs/pictures.md)
+0E04FC,Pictures_2D,C,pictures of group $2D (docs/pictures.md)
+0E1A1C,Pictures_2E,C,pictures of group $2E (docs/pictures.md)
+0E3500,Pictures_2F,C,pictures of group $2F (docs/pictures.md)
+0E3EA4,Pictures_30,C,pictures of group $30 (docs/pictures.md)
+0E3EB4,Pictures_31,C,pictures of group $31 (docs/pictures.md)
+0E4850,Pictures_32,C,pictures of group $32 (docs/pictures.md)
+0E6338,Pictures_34,C,pictures of group $34 (docs/pictures.md)
+0E6C5C,Pictures_35,C,pictures of group $35 (docs/pictures.md)
+0E9634,Pictures_36,C,pictures of group $36 (docs/pictures.md)
+0E9FBC,Pictures_37,C,pictures of group $37 (docs/pictures.md)
+0EA1A0,Pictures_38,C,pictures of group $38 (docs/pictures.md)
+0EAE88,Pictures_39,C,pictures of group $39 (docs/pictures.md)
+0ECA30,Pictures_3A,C,pictures of group $3A (docs/pictures.md)
+0ECD5C,Pictures_3C,C,pictures of group $3C (docs/pictures.md)
+0ED61C,Pictures_3D,C,pictures of group $3D (docs/pictures.md)
+0ED844,Pictures_3E,C,pictures of group $3E (docs/pictures.md)

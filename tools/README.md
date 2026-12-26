@@ -6,6 +6,8 @@
 | `trace.py` | recursive-descent tracer of the P ROM (Capstone): roots, tables, object state routines, speculative passes |
 | `layout.py` | rows of the data tables for `gen_source.py`, from `symbols/data_layout.csv` (from King of the Monsters 2) |
 | `gen_m1.py`, `z80dis.py` | `m1/m1.asm` (z80asm) from the sound program and `m1/names.csv` (`make m1-source`, `m1-check`) |
+| `music.py`, `mame_music_log.lua` | walks the tunes of the M1 ROM: `docs/music_table.md` (`make music`), `--dump`, and `--compare` with the key-ons logged in MAME |
+| `pictures.py` | walks the animation tree, frames and pictures of the sprites: `docs/pictures.md` and the unused ones (`make pictures`) |
 | `gfx.py` | S1 and C ROMs as indexed PNG tile sheets, and back (`make gfx-source`, `gfx-check`) |
 | `samples.py` | V ROMs cut along `m1/samples.csv` into `.adpcm` pieces (with `.wav` copies), and back (`make samples-source`, `samples-check`) |
 | `dead_code.py` | `docs/dead_code.md` from the `_Unused` names of `symbols/rom_names.csv`, and `docs/not_seen.md` from its other names tagged I (`make dead-code`) |

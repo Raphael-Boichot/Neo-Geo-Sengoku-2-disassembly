@@ -290,7 +290,7 @@ write during the ending scene is enough.
   card (`REG_CRDUNLOCK1/2`) and copies the program from `$000000` (card 1) and then from `$080000`
   (card 2) to `$800000`, 512 KB each with a compare (`$033682`): a tool that writes the 1 MB program
   onto two large RAM cards.
-- **Build date** `TUE DEC 01 09:17:49 1992` (`dat_04D816`), printed on the fix layer only by
+- **Build date** `TUE DEC 01 09:17:49 1992` (`BuildDate`), printed on the fix layer only by
   `$0334F0` (`$0334E6`, debug switch bit 7).
 - **Unreferenced card code**: `$0060B6` calls the system ROM CARD with `BIOS_CRDF` = 4 after the card
   check `$00609A`; no branch, call or pointer reaches it (traced only by the speculative pass).
@@ -298,6 +298,9 @@ write during the ending scene is enough.
   ACT CODE, ZOOM SIZE and POS (text at `$046C96`). No branch or pointer reaches it. Forced in MAME it still works, with
   Start of player 1 held: P1 A/B change the character code, C/D the sub-action; the player 2 stick moves the object, and P2 A
   sets the shadow flag, B flips it, C/D change its size.
+- **Another sound program, with music** (M1 ROM, `$18000` to the end): most of a second version of the sound driver, bytes swapped
+  two by two, with 11 tunes that can still be read to their end and are not those of this game. See [music.md](music.md#another-sound-program-in-the-rom).
+- **138 pictures that no animation shows**, among them poses of the heroes and a wartime plane: [drawn here](unreached/README.md#pictures-that-no-script-shows).
 - **Third hit of the how-to-play demo** (`HowToPlayEnemy_UnusedHit3`, `$0321AA`): an extra step with its own text (number 5);
   the demo never calls it.
 

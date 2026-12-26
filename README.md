@@ -39,15 +39,15 @@ paths: level select, limited continues, memory card), so they share one column.
 | Level | MVS / AES P ROM (`040-p1.p1`) | M1, S1, C, V ROMs | NGCD (`P040.PRG` and files) |
 |---|---|---|---|
 | L0 identical rebuild | done: `make check` gives the ROM's SHA-1 | done: `make roms-rebuild` gives the SHA-1 of all 8 files | not started (files extracted from track 1, `.SPR` tiles mapped) |
-| L1 every byte typed | partial: code, data, free split; 1,533<!--f:layout_tables--> data tables written as rows by their reader ([data_layout.csv](symbols/data_layout.csv)), 217,451<!--f:layout_bytes--> bytes, among them the enemy scripts, the state-machine transitions and the animation scripts; the rest as bytes | partial: M1 driver code traced ([m1/m1.asm](m1/m1.asm), 5,293<!--f:m1_insns--> Z80 instructions, the music data taken from the dump); S1 and C as editable PNG tile sheets; V cut into 176<!--f:samples--> samples heard in MAME ([samples.csv](m1/samples.csv), 200<!--f:sample_pieces--> pieces with the gaps) | not started |
+| L1 every byte typed | partial: code, data, free split; 5,429<!--f:layout_tables--> data tables written as rows by their reader ([data_layout.csv](symbols/data_layout.csv)), 665,105<!--f:layout_bytes--> bytes, among them the enemy scripts, the state-machine transitions, the animation scripts, frames and pictures, the texts and the palettes; a few hundred short values are still plain bytes | partial: M1 driver code traced ([m1/m1.asm](m1/m1.asm), 5,391<!--f:m1_insns--> Z80 instructions, the music data taken from the dump, its [format](docs/music.md) decoded); S1 and C as editable PNG tile sheets; V cut into 176<!--f:samples--> samples heard in MAME ([samples.csv](m1/samples.csv), 200<!--f:sample_pieces--> pieces with the gaps) | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 24,809<!--f:covered--> addresses run in 17<!--f:coverage_runs--> [MAME runs](coverage/README.md) (whole game to the ending, AES menus, VS, card) | sound commands mapped by playing | not started (`neocdz` boots the game in MAME) |
-| L3 names | partial: 4,874<!--f:rom_names--> routines named, tagged C / I / ? | partial: 21 M1 names ([m1/names.csv](m1/names.csv)) | not started (names to carry over from MVS by trace alignment) |
+| L3 names | partial: 4,937<!--f:rom_names--> routines named, tagged C / I / ? | partial: 98<!--f:m1_names--> M1 names ([m1/names.csv](m1/names.csv)) | not started (names to carry over from MVS by trace alignment) |
 | L4 RAM names applied | partial: 294<!--f:ram_names--> names, every address the code uses except `$108000`, the base of a5; [object blocks](docs/objects.md) | not started | not started |
-| L5 editable tree | done: `src/` in 8<!--f:modules--> files, 4,112<!--f:pointer_cells--> more ROM addresses in the data written as labels ([pointers.csv](symbols/pointers.csv)); with every file moved (`make relocate`) the game gives the same frames as the original in MAME: attract mode, areas 1 to 4 for the first 26,000 frames from power-on, the 110 spawn-table entries | not started | not started |
+| L5 editable tree | done: `src/` in 8<!--f:modules--> files, 4,111<!--f:pointer_cells--> more ROM addresses in the data written as labels ([pointers.csv](symbols/pointers.csv)); with every file moved (`make relocate`) the game gives the same frames as the original in MAME: attract mode, areas 1 to 4 for the first 26,000 frames from power-on, the 110 spawn-table entries | not started | not started |
 | L6 understanding | partial: hidden content (area select, VS, ending variants by form), sound command map, characters, screen flow | not started | not started |
 
-The program is 45,309<!--f:instructions--> instructions with 14,665<!--f:labels--> labels.
-Each byte is code (195,630<!--f:bytes_code-->), data (668,617<!--f:bytes_data-->) or free `$FF` fill
+The program is 45,324<!--f:instructions--> instructions with 14,734<!--f:labels--> labels.
+Each byte is code (195,732<!--f:bytes_code-->), data (668,515<!--f:bytes_data-->) or free `$FF` fill
 (184,329<!--f:bytes_free-->).
 
 ### Names by tag
@@ -56,24 +56,26 @@ C: confirmed (code read with MAME evidence, or seen running). I: inferred from t
 
 | ROM area | Addresses | C | I | ? | Ran in MAME | Total |
 |---|---|---|---|---|---|---|
-| Engine: boot, objects, sprites, sound, areas | $000000-$00AC65 | 455<!--f:tag_eng_c--> | 65<!--f:tag_eng_i--> | 1<!--f:tag_eng_q--> | 344<!--f:tag_eng_r--> | 521<!--f:tag_eng_n--> |
+| Engine: boot, objects, sprites, sound, areas | $000000-$00AC65 | 455<!--f:tag_eng_c--> | 67<!--f:tag_eng_i--> | 1<!--f:tag_eng_q--> | 344<!--f:tag_eng_r--> | 523<!--f:tag_eng_n--> |
 | Players (four forms) | $00AC66-$0119F7 | 477<!--f:tag_ply_c--> | 21<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 275<!--f:tag_ply_r--> | 498<!--f:tag_ply_n--> |
 | Enemies and bosses | $0119F8-$03049F | 3,124<!--f:tag_ene_c--> | 341<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 1,311<!--f:tag_ene_r--> | 3,465<!--f:tag_ene_n--> |
-| Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 348<!--f:tag_scr_c--> | 42<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 227<!--f:tag_scr_r--> | 390<!--f:tag_scr_n--> |
-| **All** | | 4,404<!--f:tag_all_c--> | 469<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 2,157<!--f:tag_all_r--> | 4,874<!--f:tag_all_n--> |
+| Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 409<!--f:tag_scr_c--> | 42<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 227<!--f:tag_scr_r--> | 451<!--f:tag_scr_n--> |
+| **All** | | 4,465<!--f:tag_all_c--> | 471<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 2,157<!--f:tag_all_r--> | 4,937<!--f:tag_all_n--> |
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): an object viewer, a live palette editor, a VS mode, an area select, and endings that change with the players' forms
 - [Enemies and bosses](docs/enemies.md): the 110 spawn-table entries, an armoured warrior that fights differently against each player form, and complete moves that nothing reaches
 - [Area scripts](docs/stage_scripts.md): 44 area events, horse rides in areas 2 to 4, and a spiked wall for players who stop
-- [Dead code](docs/dead_code.md): 106<!--f:dead_blocks--> blocks that nothing in the ROM reaches, listed by owner
+- [Dead code](docs/dead_code.md): 108<!--f:dead_blocks--> blocks that nothing in the ROM reaches, listed by owner
 - [Not seen yet](docs/not_seen.md): the routines and tables that no MAME run, played or forced, has reached
 - [Characters](docs/characters.md): every character code with its frames from the game's own viewer
 - [Unreached tiles](docs/unreached/README.md): 1,651<!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 41<!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
 - [MVS and AES paths](docs/mvs_aes.md): what the AES flag changes and how the game keeps the inputs
 - [Memory card](docs/memory_card.md): the AES save screen from the second area on, and the load screen that resumes there
 - [Debug switches](docs/debug_switches.md): the bits of `$100001` the code reads and what each one does
+- [Music](docs/music.md): the format, every tune and [who asks for it](docs/music_table.md); the end of the sound ROM still holds most of another sound program, with 11 tunes that are none of the game's own
 - [Sound](docs/sound.md): the sound commands the program sends
+- [Pictures](docs/pictures.md): the 2,669<!--f:layout_picture--> pictures of the sprites, 138<!--f:unused_pictures--> of them [shown by nothing](docs/unreached/README.md#pictures-that-no-script-shows)
 - [Objects](docs/objects.md): the task blocks and what each field holds
 - [Lots of Engrish](docs/engrish.md): spelling mistakes in the game's English and Spanish texts, because I like that
 

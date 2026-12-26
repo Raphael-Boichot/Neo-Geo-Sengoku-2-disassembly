@@ -16,3 +16,13 @@ The 38 tiles of the dragon's leap (19:05) were reached by an unforced bot fight 
 - unused animations: action-table entries of the bosses, the kunoichi and the hannya masks that no routine selects and no MAME run logged, each forced in MAME and captured ([unused_subactions.csv](unused_subactions.csv), [sheets](unused/), 2026-12-20);
 - [who can show them](callers.md), and the owner's verdicts in [owner_verdicts.csv](owner_verdicts.csv).
 
+## Pictures that no script shows
+
+138 of the 2,669 pictures are in no frame of any animation script, so the game cannot show them ([list](unused_pictures.csv), [groups](../pictures.md)). They explain 349 of
+the never-seen tiles. 75 only arrange tiles that other pictures show; 63 have tiles of their own; these are drawn here from the ROM, the smallest left out. The palettes are those of
+neighbouring pictures in MAME runs, so some colours can be wrong (I).
+
+![Unused pictures](unused/pictures_1.png)
+
+The 11 pictures of group `$3E` are copies of group `$39`, which the game uses. The planes 722 and 730 of group `$01` look like victims of a typing mistake: two frames ask for
+pictures 17106 and 17114, which is 722 and 730 with `$4000` added instead of the `$8000` that means "mirrored" (I).

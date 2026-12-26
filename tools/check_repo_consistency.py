@@ -159,11 +159,13 @@ def facts():
     lay = list(csv.DictReader(open('symbols/data_layout.csv', newline='')))
     F['layout_tables'] = len(lay)
     F['layout_bytes'] = sum(int(r['end'], 16) - int(r['start'], 16) for r in lay)
-    for kind in ('enemyscript', 'anim', 'counted'):
+    for kind in ('enemyscript', 'anim', 'counted', 'frame', 'picture'):
         F[f'layout_{kind}'] = sum(r['row'] == kind for r in lay)
     F['layout_states'] = sum(r['fields'].startswith('state transitions') for r in lay)
     F['m1_insns'] = sum(1 for line in open('m1/m1.asm') if line.startswith('\t') and not line.startswith('\tdefb')
                         and '; ' in line and not line.startswith('\torg') and not line.startswith('\tincbin'))
+    F['m1_names'] = sum(1 for _ in csv.DictReader(open('m1/names.csv', newline='')))
+    F['unused_pictures'] = sum(1 for _ in csv.DictReader(open('docs/unreached/unused_pictures.csv', newline='')))
     smp = list(csv.DictReader(open('m1/samples.csv', newline='')))
     F['samples'] = sum(1 for r in smp if r['codec'])
     F['sample_pieces'] = sum(1 for r in smp if not r['inside'])
@@ -265,6 +267,7 @@ for t in glob.glob('tools/*.lua') + glob.glob('tools/*.sh') + glob.glob('tools/*
     TOOL_WORDS |= set(re.findall(r'[A-Za-z][A-Za-z0-9_]+', open(t, encoding='utf-8', errors='replace').read()))
 NOT_SYMBOLS = {'Crom_to_png',          # MATLAB tool of the Neo-Geo-Sengoku-2-Red-Blood repository
                'OBJ_X'}                # planned name in the roadmap
+ALL_NAMES |= {r['name'] for r in csv.DictReader(open('m1/names.csv', newline=''))}      # Z80 names
 cand = re.compile(r'`([A-Z][A-Za-z0-9]*_[A-Za-z0-9_]+)`')
 missing = {}
 for doc in DOCS:
@@ -403,11 +406,13 @@ if A.roundtrip:
             out = os.path.join(tmp, 'dead_code.md')
             out2 = os.path.join(tmp, 'not_seen.md')
             subprocess.run([sys.executable, 'tools/dead_code.py', out, out2], capture_output=True, text=True)
-            for o, d in ((out, 'docs/dead_code.md'), (out2, 'docs/not_seen.md')):
+            out3 = os.path.join(tmp, 'music_table.md')
+            subprocess.run([sys.executable, 'tools/music.py', 'roms/mvs/040-m1.m1', out3], capture_output=True, text=True)
+            for o, d in ((out, 'docs/dead_code.md'), (out2, 'docs/not_seen.md'), (out3, 'docs/music_table.md')):
                 if os.path.exists(o) and filecmp.cmp(o, d, shallow=False):
                     ok('dead_code', f'{d} is fresh')
                 else:
-                    bad('dead_code', f'{d} is not what tools/dead_code.py writes (make dead-code)')
+                    bad('dead_code', f'{d} is not what its tool writes (make dead-code, make music)')
         r = subprocess.run(['make', '-s', 'check'], capture_output=True, text=True)
         if r.returncode or 'OK' not in r.stdout:
             bad('source', 'make check: ' + (r.stdout + r.stderr)[-300:])

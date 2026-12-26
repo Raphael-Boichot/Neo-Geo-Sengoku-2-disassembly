@@ -4,21 +4,23 @@
 ; Reset [C] start of the program
 Reset:
 	di	; 0000
-	jp loc_00B0	; 0001
+	jp Driver_Init	; 0001
 	defb 000h,000h,000h,000h	; 0004
-loc_0008:
+; Rst08_Wait [C] short wait after a chip address write
+Rst08_Wait:
 	jp loc_17A4	; 0008
 	defb 000h,000h,000h,000h,000h	; 000B
-loc_0010:
+; Rst10_Wait [C] wait after a chip data write
+Rst10_Wait:
 	jp loc_17A5	; 0010
 	defb 000h,0e5h,01bh,000h,000h	; 0013
-	jp loc_2AB5	; 0018
+	jp Ym_WriteA	; 0018
 	defb 0c9h,000h,000h,000h,000h	; 001B
-	jp loc_2AC0	; 0020
+	jp Ym_WriteB	; 0020
 	defb 000h,000h,000h,000h,000h	; 0023
-	jp loc_0C2D	; 0028
+	jp SystemCommand	; 0028
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 002B
-; Irq_Entry [I] YM2610 timer interrupt (same place as in King of the Monsters 2)
+; Irq_Entry [C] YM2610 timer interrupt: runs the music
 Irq_Entry:
 	di	; 0038
 	jp loc_2033	; 0039
@@ -28,7 +30,7 @@ DriverVersion:
 	defb 056h,065h,072h,020h,033h,02eh,030h,020h,062h,079h,020h,04dh,041h,04bh,04fh,054h	; 003E
 	defb 04fh,02eh,030h,034h,02fh,030h,033h,02fh,031h,030h,020h,074h,06fh,020h,053h,04bh	; 004E
 	defb 000h,000h,000h,000h,000h,000h,000h,000h	; 005E
-; Nmi_Command [C] a byte from the 68000 (port 0): $01, $03 and $10 act at once, the others go to the ring at $FE4A (docs/sound.md)
+; Nmi_Command [C] a byte from the 68000: $01, $03 and $10 act at once, $00 is ignored, the others go to the queue at $FE4A
 Nmi_Command:
 	push af	; 0066
 	push bc	; 0067
@@ -63,8 +65,11 @@ loc_0096:
 	pop af	; 0099
 	retn	; 009A
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 009C
+; Protection_Pointers [C] two addresses for the check at $1EEDC, which reads them at $00CC instead
+Protection_Pointers:
 	defb 088h,001h,095h,001h	; 00AC
-loc_00B0:
+; Driver_Init [C] clears the RAM, silences the chip, sets the timers, tests the ROM windows
+Driver_Init:
 	ld sp,0fffch	; 00B0
 	im 1	; 00B3
 	xor a	; 00B5
@@ -81,15 +86,15 @@ loc_00B0:
 	ld a,003h	; 00D1
 	ld (0fe29h),a	; 00D3
 	ld (0feb6h),a	; 00D6
-	call loc_0AC5	; 00D9
+	call Fm_AllOff	; 00D9
 	call loc_0AF7	; 00DC
-	call loc_0ADE	; 00DF
+	call Ssg_AllOff	; 00DF
 	ld de,02730h	; 00E2
-	call loc_2AB5	; 00E5
+	call Ym_WriteA	; 00E5
 	ld de,01001h	; 00E8
-	call loc_2AB5	; 00EB
+	call Ym_WriteA	; 00EB
 	ld de,01c00h	; 00EE
-	call loc_2AB5	; 00F1
+	call Ym_WriteA	; 00F1
 	ld a,024h	; 00F4
 	in a,(008h)	; 00F6
 	ld a,009h	; 00F8
@@ -111,11 +116,11 @@ loc_010A:
 	call loc_2A8F	; 0113
 	ld a,00ah	; 0116
 	ld (0fe22h),a	; 0118
-	call loc_0183	; 011B
-	call loc_019D	; 011E
+	call Protection_Jump	; 011B
+	call Bank_SetDefault	; 011E
 	call loc_177A	; 0121
 	out (008h),a	; 0124
-; Main_Loop [C] takes the next byte of the ring (docs/sound.md)
+; Main_Loop [C] takes the next byte of the queue, then answers the 68000
 Main_Loop:
 	ei	; 0126
 	ld a,(0feb1h)	; 0127
@@ -134,7 +139,7 @@ Main_Loop:
 	ld (hl),d	; 013F
 	ld (0fe3dh),a	; 0140
 	ld (0feb4h),a	; 0143
-	call loc_01AE	; 0146
+	call Command_Dispatch	; 0146
 	ei	; 0149
 	ld hl,0feb4h	; 014A
 	ld a,(0feb7h)	; 014D
@@ -159,11 +164,12 @@ loc_0169:
 	ld (0fed0h),a	; 016F
 	ld (0fee0h),a	; 0172
 	ld (0fef0h),a	; 0175
-	call loc_01E6	; 0178
+	call Reply_Count	; 0178
 	ld a,(0fed0h)	; 017B
 	out (00ch),a	; 017E
 	jp Main_Loop	; 0180
-loc_0183:
+; Protection_Jump [C] if the two ROM windows showed the same bytes, jumps into the ROM at $1EEDC through the window at $E000
+Protection_Jump:
 	ld a,(0feb3h)	; 0183
 	or a	; 0186
 	ret nz	; 0187
@@ -174,8 +180,15 @@ loc_0183:
 	ld de,0e000h	; 0190
 	add hl,de	; 0193
 	jp (hl)	; 0194
-	defb 0edh,052h,07dh,0b4h,032h,0b3h,0feh,0c9h	; 0195
-loc_019D:
+; Protection_Unreached [C] would keep the result of the check at $FEB3; the check jumps to $3532 instead (docs/music.md)
+Protection_Unreached:
+	sbc hl,de	; 0195 not referenced
+	ld a,l	; 0197 not referenced
+	or h	; 0198 not referenced
+	ld (0feb3h),a	; 0199 not referenced
+	ret	; 019C not referenced
+; Bank_SetDefault [C] the four ROM windows in their first position
+Bank_SetDefault:
 	ld a,01eh	; 019D
 	in a,(008h)	; 019F
 	ld a,00eh	; 01A1
@@ -185,10 +198,11 @@ loc_019D:
 	ld a,002h	; 01A9
 	in a,(00bh)	; 01AB
 	ret	; 01AD
-loc_01AE:
+; Command_Dispatch [C] reads the kind of the code in CommandKinds
+Command_Dispatch:
 	ld e,a	; 01AE
 	ld d,000h	; 01AF
-	ld hl,dat_2BF1	; 01B1
+	ld hl,ReplyTable	; 01B1
 	add hl,de	; 01B4
 	ld a,(hl)	; 01B5
 	ld (0feb7h),a	; 01B6
@@ -199,15 +213,15 @@ loc_01AE:
 	or a	; 01C1
 	ret z	; 01C2
 	dec a	; 01C3
-	jp z,loc_0C2D	; 01C4
+	jp z,SystemCommand	; 01C4
 	dec a	; 01C7
 	jp z,loc_01DF	; 01C8
 	dec a	; 01CB
-	jp z,loc_028C	; 01CC
+	jp z,PlayEffectSingle	; 01CC
 	dec a	; 01CF
-	jp z,loc_0596	; 01D0
+	jp z,PlayVoiceB	; 01D0
 	dec a	; 01D3
-	jp z,loc_099C	; 01D4
+	jp z,PlaySsgEffect	; 01D4
 loc_01D7:
 	xor a	; 01D7
 	ld (0fe3fh),a	; 01D8
@@ -216,8 +230,9 @@ loc_01D7:
 loc_01DF:
 	xor a	; 01DF
 	ld (0fe27h),a	; 01E0
-	jp loc_1049	; 01E3
-loc_01E6:
+	jp PlayMusic	; 01E3
+; Reply_Count [C] 16-bit count of the answers, by steps of 2, at $FEB6 and $FEB5
+Reply_Count:
 	ld hl,0feb6h	; 01E6
 	ld a,(hl)	; 01E9
 	add a,002h	; 01EA
@@ -227,7 +242,7 @@ loc_01E6:
 	adc a,000h	; 01F0
 	ld (hl),a	; 01F2
 	ret	; 01F3
-; Queue_WaitByte [C] reads the second byte of a two-byte command (docs/sound.md)
+; Queue_WaitByte [C] answers the first byte, then waits for the second byte of a two-byte code
 Queue_WaitByte:
 	ld hl,0feb4h	; 01F4
 	ld a,(0feb7h)	; 01F7
@@ -252,7 +267,7 @@ loc_0213:
 	ld (0fed0h),a	; 0219
 	ld (0fee0h),a	; 021C
 	ld (0fef0h),a	; 021F
-	call loc_01E6	; 0222
+	call Reply_Count	; 0222
 	ld a,(0feb8h)	; 0225
 	out (00ch),a	; 0228
 loc_022A:
@@ -274,7 +289,7 @@ loc_022A:
 	ld (0feb4h),a	; 0246
 	ld e,a	; 0249
 	ld d,000h	; 024A
-	ld hl,dat_2BF1	; 024C
+	ld hl,ReplyTable	; 024C
 	add hl,de	; 024F
 	ld a,(hl)	; 0250
 	ld (0feb7h),a	; 0251
@@ -301,23 +316,25 @@ loc_0273:
 	ld (0fed0h),a	; 0279
 	ld (0fee0h),a	; 027C
 	ld (0fef0h),a	; 027F
-	call loc_01E6	; 0282
+	call Reply_Count	; 0282
 	ld a,(0fed0h)	; 0285
 	out (00ch),a	; 0288
 	ld a,e	; 028A
 	ret	; 028B
-loc_028C:
+; PlayEffectSingle [C] codes $C0 to $F9: ADPCM-A effect
+PlayEffectSingle:
 	di	; 028C
 	ld a,(0fe3dh)	; 028D
 	ld (0fe3eh),a	; 0290
 	call loc_0410	; 0293
-loc_0296:
+; PlayEffectBank18 [C] A = number in EffectBank18
+PlayEffectBank18:
 	ld e,a	; 0296
 	ex af,af'	; 0297
 	ld a,e	; 0298
 	ex af,af'	; 0299
 	push bc	; 029A
-	ld a,(dat_5AEE)	; 029B
+	ld a,(OverrideCode)	; 029B
 	ld b,a	; 029E
 	ld a,(0fe3eh)	; 029F
 	cp b	; 02A2
@@ -329,20 +346,21 @@ loc_0296:
 loc_02AB:
 	ld a,e	; 02AB
 	cp 0f0h	; 02AC
-	jp nc,loc_04AE	; 02AE
-	call loc_041B	; 02B1
+	jp nc,PlayEffectSequence	; 02AE
+	call EffectBank18_Get	; 02B1
 	xor a	; 02B4
 	ld (0feb2h),a	; 02B5
-	call loc_0443	; 02B8
+	call EffectChannel_Find	; 02B8
 	ret c	; 02BB
 	jp loc_02DB	; 02BC
-loc_02BF:
+; PlayEffectBank1A [C] A = number in EffectBank1A
+PlayEffectBank1A:
 	ld e,a	; 02BF
 	ex af,af'	; 02C0
 	ld a,e	; 02C1
 	ex af,af'	; 02C2
 	push bc	; 02C3
-	ld a,(dat_5AEE)	; 02C4
+	ld a,(OverrideCode)	; 02C4
 	ld b,a	; 02C7
 	ld a,(0fe3eh)	; 02C8
 	cp b	; 02CB
@@ -352,8 +370,8 @@ loc_02BF:
 	or a	; 02D2
 	ret nz	; 02D3
 loc_02D4:
-	call loc_042F	; 02D4
-	call loc_0443	; 02D7
+	call EffectBank1A_Get	; 02D4
+	call EffectChannel_Find	; 02D7
 	ret c	; 02DA
 loc_02DB:
 	sub 008h	; 02DB
@@ -362,10 +380,10 @@ loc_02DB:
 	add a,b	; 02E0
 	ld d,a	; 02E1
 	ld e,(ix+10)	; 02E2
-	call loc_2AC0	; 02E5
+	call Ym_WriteB	; 02E5
 	ld a,c	; 02E8
 loc_02E9:
-	ld hl,dat_2BEB	; 02E9
+	ld hl,ChannelBits	; 02E9
 	ld e,a	; 02EC
 	ld d,000h	; 02ED
 	add hl,de	; 02EF
@@ -376,13 +394,13 @@ loc_02E9:
 	or e	; 02F5
 	ld d,000h	; 02F6
 	ld e,a	; 02F8
-	call loc_2AC0	; 02F9
+	call Ym_WriteB	; 02F9
 	ex af,af'	; 02FC
 	ld d,01ch	; 02FD
 	ld e,b	; 02FF
-	call loc_2AB5	; 0300
+	call Ym_WriteA	; 0300
 	ld de,01c00h	; 0303
-	call loc_2AB5	; 0306
+	call Ym_WriteA	; 0306
 	ld c,a	; 0309
 	call loc_0400	; 030A
 	ld a,(ix+5)	; 030D
@@ -420,51 +438,54 @@ loc_033C:
 	ld c,(ix+3)	; 0344
 	ld b,(ix+4)	; 0347
 loc_034A:
-	call loc_0361	; 034A
+	call AdpcmA_SetAddresses	; 034A
 	ld a,(0fe2ch)	; 034D
 	or a	; 0350
 	jr nz,loc_0359	; 0351
 	ld de,0013fh	; 0353
-	call loc_2AC0	; 0356
+	call Ym_WriteB	; 0356
 loc_0359:
 	pop bc	; 0359
 	ld d,000h	; 035A
 	ld e,b	; 035C
-	call loc_2AC0	; 035D
+	call Ym_WriteB	; 035D
 	ret	; 0360
-loc_0361:
+; AdpcmA_SetAddresses [C] start and end registers of one channel
+AdpcmA_SetAddresses:
 	ld e,010h	; 0361
 	add a,e	; 0363
 	ld d,a	; 0364
 	ld e,l	; 0365
-	call loc_2AC0	; 0366
+	call Ym_WriteB	; 0366
 	add a,008h	; 0369
 	ld d,a	; 036B
 	ld e,h	; 036C
-	call loc_2AC0	; 036D
+	call Ym_WriteB	; 036D
 	add a,008h	; 0370
 	ld d,a	; 0372
 	ld e,c	; 0373
-	call loc_2AC0	; 0374
+	call Ym_WriteB	; 0374
 	add a,008h	; 0377
 	ld d,a	; 0379
 	ld e,b	; 037A
-	call loc_2AC0	; 037B
+	call Ym_WriteB	; 037B
 	ret	; 037E
-	defb 0f3h,0d6h,008h,047h	; 037F
+	di	; 037F not referenced
+	sub 008h	; 0380 not referenced
+	ld b,a	; 0382 not referenced
 loc_0383:
 	di	; 0383
 	ld a,b	; 0384
-	ld hl,dat_2BEB	; 0385
+	ld hl,ChannelBits	; 0385
 	ld e,b	; 0388
 	ld d,000h	; 0389
 	add hl,de	; 038B
 	ld c,(hl)	; 038C
 	ld d,01ch	; 038D
 	ld e,c	; 038F
-	call loc_2AB5	; 0390
+	call Ym_WriteA	; 0390
 	ld de,01c00h	; 0393
-	call loc_2AB5	; 0396
+	call Ym_WriteA	; 0396
 	push bc	; 0399
 	call loc_0400	; 039A
 	xor a	; 039D
@@ -487,11 +508,11 @@ loc_03A9:
 	ld b,(hl)	; 03B1
 loc_03B2:
 	ex de,hl	; 03B2
-	call loc_0361	; 03B3
+	call AdpcmA_SetAddresses	; 03B3
 	pop bc	; 03B6
 	ld d,000h	; 03B7
 	ld e,c	; 03B9
-	call loc_2AC0	; 03BA
+	call Ym_WriteB	; 03BA
 	ret	; 03BD
 loc_03BE:
 	ld a,b	; 03BE
@@ -518,12 +539,13 @@ loc_03D4:
 	ret	; 03D8
 loc_03D9:
 	ld a,b	; 03D9
-	call loc_03E7	; 03DA
+	call EffectSlot_Get	; 03DA
 	ret c	; 03DD
 	ld (ix+0),000h	; 03DE
 	ld (ix+2),000h	; 03E2
 	ret	; 03E6
-loc_03E7:
+; EffectSlot_Get [C] IX = state of effect channel A
+EffectSlot_Get:
 	push de	; 03E7
 	sub 003h	; 03E8
 	jr c,loc_03FE	; 03EA
@@ -562,11 +584,12 @@ loc_0410:
 	sub 0c0h	; 0410
 	ld e,a	; 0412
 	ld d,000h	; 0413
-	ld hl,dat_5AAE	; 0415
+	ld hl,EffectNumbers	; 0415
 	add hl,de	; 0418
 	ld a,(hl)	; 0419
 	ret	; 041A
-loc_041B:
+; EffectBank18_Get [C] E = number: IX = record of EffectBank18
+EffectBank18_Get:
 	push de	; 041B
 	ld l,e	; 041C
 	ld h,000h	; 041D
@@ -577,13 +600,14 @@ loc_041B:
 	add hl,de	; 0423
 	add hl,de	; 0424
 	add hl,de	; 0425
-	ld de,dat_3BFA	; 0426
+	ld de,EffectBank18	; 0426
 	add hl,de	; 0429
 	push hl	; 042A
 	pop ix	; 042B
 	pop de	; 042D
 	ret	; 042E
-loc_042F:
+; EffectBank1A_Get [C] E = number: IX = record of EffectBank1A
+EffectBank1A_Get:
 	push de	; 042F
 	ld l,e	; 0430
 	ld h,000h	; 0431
@@ -594,13 +618,14 @@ loc_042F:
 	add hl,de	; 0437
 	add hl,de	; 0438
 	add hl,de	; 0439
-	ld de,dat_464A	; 043A
+	ld de,EffectBank1A	; 043A
 	add hl,de	; 043D
 	push hl	; 043E
 	pop ix	; 043F
 	pop de	; 0441
 	ret	; 0442
-loc_0443:
+; EffectChannel_Find [C] free channel among 4 to 6, else one with a lower priority; carry = none
+EffectChannel_Find:
 	push iy	; 0443
 	ld iy,0fbech	; 0445
 	ld de,0000ah	; 0449
@@ -654,11 +679,12 @@ loc_048C:
 	pop iy	; 04AA
 	or a	; 04AC
 	ret	; 04AD
-loc_04AE:
+; PlayEffectSequence [C] codes whose number is $F0 or more: small sequence instead of one sample
+PlayEffectSequence:
 	sub 0f0h	; 04AE
 	ld e,a	; 04B0
 	ld d,000h	; 04B1
-	ld hl,dat_509A	; 04B3
+	ld hl,EffectSequenceTable	; 04B3
 	add hl,de	; 04B6
 	add hl,de	; 04B7
 	ld e,(hl)	; 04B8
@@ -715,7 +741,8 @@ loc_0508:
 	ld (iy+11),l	; 0525
 	ld (iy+12),h	; 0528
 	ret	; 052B
-	defb 0f1h,0c9h	; 052C
+	pop af	; 052C not referenced
+	ret	; 052D not referenced
 loc_052E:
 	push iy	; 052E
 	ld iy,0fbech	; 0530
@@ -769,7 +796,8 @@ loc_0577:
 	pop iy	; 0592
 	or a	; 0594
 	ret	; 0595
-loc_0596:
+; PlayVoiceB [C] codes $87 to $98: ADPCM-B sample
+PlayVoiceB:
 	di	; 0596
 	ld a,(0fe3dh)	; 0597
 	ld (0fe3eh),a	; 059A
@@ -777,7 +805,7 @@ loc_0596:
 loc_05A0:
 	cp 0f0h	; 05A0
 	jp nc,loc_090A	; 05A2
-	call loc_0867	; 05A5
+	call VoiceBank19_Get	; 05A5
 	ld iy,0fcd3h	; 05A8
 	ld (iy+9),000h	; 05AC
 	jr loc_05BD	; 05B0
@@ -790,7 +818,7 @@ loc_05BD:
 	push bc	; 05BE
 	xor a	; 05BF
 	ld (0fe44h),a	; 05C0
-	ld a,(dat_5AEE)	; 05C3
+	ld a,(OverrideCode)	; 05C3
 	ld b,a	; 05C6
 	ld a,(0fe3eh)	; 05C7
 	cp b	; 05CA
@@ -837,11 +865,11 @@ loc_05F4:
 	rlca	; 061B
 	ld e,a	; 061C
 	ld (iy+1),e	; 061D
-	call loc_2AB5	; 0620
+	call Ym_WriteA	; 0620
 	ld d,01bh	; 0623
 	ld e,(ix+12)	; 0625
 	ld (iy+11),e	; 0628
-	call loc_2AB5	; 062B
+	call Ym_WriteA	; 062B
 	ld b,e	; 062E
 	call loc_08AB	; 062F
 	call loc_1DF8	; 0632
@@ -850,45 +878,45 @@ loc_05F4:
 	ld h,(ix+11)	; 063B
 	push af	; 063E
 	ld de,01001h	; 063F
-	call loc_2AB5	; 0642
+	call Ym_WriteA	; 0642
 	pop af	; 0645
 	ld de,01c80h	; 0646
-	call loc_2AB5	; 0649
+	call Ym_WriteA	; 0649
 	ld de,01c00h	; 064C
 	ld (iy+12),e	; 064F
-	call loc_2AB5	; 0652
+	call Ym_WriteA	; 0652
 	ld de,01000h	; 0655
 	ld (iy+0),e	; 0658
-	call loc_2AB5	; 065B
+	call Ym_WriteA	; 065B
 	ld d,019h	; 065E
 	ld e,l	; 0660
 	ld (iy+9),e	; 0661
-	call loc_2AB5	; 0664
+	call Ym_WriteA	; 0664
 	ld d,01ah	; 0667
 	ld e,h	; 0669
 	ld (iy+10),e	; 066A
-	call loc_2AB5	; 066D
+	call Ym_WriteA	; 066D
 	ld (0fa8ah),hl	; 0670
 	ld d,012h	; 0673
 	ld l,(ix+1)	; 0675
 	ld (iy+2),l	; 0678
 	ld e,l	; 067B
-	call loc_2AB5	; 067C
+	call Ym_WriteA	; 067C
 	ld d,013h	; 067F
 	ld h,(ix+2)	; 0681
 	ld (iy+3),h	; 0684
 	ld e,h	; 0687
-	call loc_2AB5	; 0688
+	call Ym_WriteA	; 0688
 	ld d,014h	; 068B
 	ld c,(ix+3)	; 068D
 	ld (iy+4),c	; 0690
 	ld e,c	; 0693
-	call loc_2AB5	; 0694
+	call Ym_WriteA	; 0694
 	ld d,015h	; 0697
 	ld b,(ix+4)	; 0699
 	ld (iy+5),b	; 069C
 	ld e,b	; 069F
-	call loc_2AB5	; 06A0
+	call Ym_WriteA	; 06A0
 	ld (0fc46h),bc	; 06A3
 	ld a,(ix+5)	; 06A7
 	or a	; 06AA
@@ -904,56 +932,56 @@ loc_05F4:
 loc_06C7:
 	ld de,01080h	; 06C7
 	ld (iy+0),e	; 06CA
-	call loc_2AB5	; 06CD
+	call Ym_WriteA	; 06CD
 	ret	; 06D0
 loc_06D1:
 	ld de,01100h	; 06D1
-	call loc_2AB5	; 06D4
+	call Ym_WriteA	; 06D4
 	ld de,01400h	; 06D7
-	call loc_2AB5	; 06DA
+	call Ym_WriteA	; 06DA
 	ld de,01500h	; 06DD
-	call loc_2AB5	; 06E0
+	call Ym_WriteA	; 06E0
 	push af	; 06E3
 	ld de,01001h	; 06E4
-	call loc_2AB5	; 06E7
+	call Ym_WriteA	; 06E7
 	pop af	; 06EA
 	ld de,01c80h	; 06EB
-	call loc_2AB5	; 06EE
+	call Ym_WriteA	; 06EE
 	ld de,01c00h	; 06F1
 	ld (iy+12),e	; 06F4
-	call loc_2AB5	; 06F7
+	call Ym_WriteA	; 06F7
 	ld de,01000h	; 06FA
 	ld (iy+0),e	; 06FD
-	call loc_2AB5	; 0700
+	call Ym_WriteA	; 0700
 	ld d,019h	; 0703
 	ld e,l	; 0705
 	ld (iy+9),e	; 0706
-	call loc_2AB5	; 0709
+	call Ym_WriteA	; 0709
 	ld d,01ah	; 070C
 	ld e,h	; 070E
 	ld (iy+10),e	; 070F
-	call loc_2AB5	; 0712
+	call Ym_WriteA	; 0712
 	ld (0fa8ah),hl	; 0715
 	ld d,012h	; 0718
 	ld l,(ix+1)	; 071A
 	ld (iy+2),l	; 071D
 	ld e,l	; 0720
-	call loc_2AB5	; 0721
+	call Ym_WriteA	; 0721
 	ld d,013h	; 0724
 	ld h,(ix+2)	; 0726
 	ld (iy+3),h	; 0729
 	ld e,h	; 072C
-	call loc_2AB5	; 072D
+	call Ym_WriteA	; 072D
 	ld d,014h	; 0730
 	ld c,(ix+3)	; 0732
 	ld (iy+4),c	; 0735
 	ld e,c	; 0738
-	call loc_2AB5	; 0739
+	call Ym_WriteA	; 0739
 	ld d,015h	; 073C
 	ld b,(ix+4)	; 073E
 	ld (iy+5),b	; 0741
 	ld e,b	; 0744
-	call loc_2AB5	; 0745
+	call Ym_WriteA	; 0745
 	ld (0fc46h),bc	; 0748
 	ld a,(ix+5)	; 074C
 	or a	; 074F
@@ -981,11 +1009,11 @@ loc_077A:
 loc_0780:
 	ld d,01bh	; 0780
 	ld e,(iy+11)	; 0782
-	call loc_2AB5	; 0785
+	call Ym_WriteA	; 0785
 loc_0788:
 	ld de,01080h	; 0788
 	ld (iy+0),e	; 078B
-	call loc_2AB5	; 078E
+	call Ym_WriteA	; 078E
 	ret	; 0791
 loc_0792:
 	ld (0fa8ah),hl	; 0792
@@ -1003,18 +1031,19 @@ loc_07A3:
 loc_07A9:
 	ld d,01bh	; 07A9
 	ld e,(iy+11)	; 07AB
-	call loc_2AB5	; 07AE
+	call Ym_WriteA	; 07AE
 loc_07B1:
 	ld d,019h	; 07B1
 	ld e,l	; 07B3
 	ld (iy+9),e	; 07B4
-	call loc_2AB5	; 07B7
+	call Ym_WriteA	; 07B7
 	ld d,01ah	; 07BA
 	ld e,h	; 07BC
 	ld (iy+10),e	; 07BD
-	call loc_2AB5	; 07C0
+	call Ym_WriteA	; 07C0
 	ret	; 07C3
-loc_07C4:
+; AdpcmB_End [C] end of an ADPCM-B sample: repeat or stop
+AdpcmB_End:
 	di	; 07C4
 	push iy	; 07C5
 	ld a,(0fc41h)	; 07C7
@@ -1031,19 +1060,19 @@ loc_07D8:
 	ld bc,(0fc44h)	; 07DB
 loc_07DF:
 	ld de,01000h	; 07DF
-	call loc_2AB5	; 07E2
+	call Ym_WriteA	; 07E2
 	ld de,01c80h	; 07E5
-	call loc_2AB5	; 07E8
+	call Ym_WriteA	; 07E8
 	ld de,01c00h	; 07EB
-	call loc_2AB5	; 07EE
+	call Ym_WriteA	; 07EE
 	call loc_083E	; 07F1
 	ld de,01080h	; 07F4
-	call loc_2AB5	; 07F7
+	call Ym_WriteA	; 07F7
 	pop iy	; 07FA
 	ret	; 07FC
 loc_07FD:
 	ld de,01000h	; 07FD
-	call loc_2AB5	; 0800
+	call Ym_WriteA	; 0800
 	ld iy,0fcd3h	; 0803
 	ld (iy+0),000h	; 0807
 	ld a,(0fc38h)	; 080B
@@ -1080,21 +1109,22 @@ loc_083E:
 	ld d,012h	; 0842
 	ld e,l	; 0844
 	ld (iy+2),e	; 0845
-	call loc_2AB5	; 0848
+	call Ym_WriteA	; 0848
 	ld d,013h	; 084B
 	ld e,h	; 084D
 	ld (iy+3),e	; 084E
-	call loc_2AB5	; 0851
+	call Ym_WriteA	; 0851
 	ld d,014h	; 0854
 	ld e,c	; 0856
 	ld (iy+4),e	; 0857
-	call loc_2AB5	; 085A
+	call Ym_WriteA	; 085A
 	ld d,015h	; 085D
 	ld e,b	; 085F
 	ld (iy+5),e	; 0860
-	call loc_2AB5	; 0863
+	call Ym_WriteA	; 0863
 	ret	; 0866
-loc_0867:
+; VoiceBank19_Get [C] A = number: IX = record of VoiceBank19
+VoiceBank19_Get:
 	ld l,a	; 0867
 	ld h,000h	; 0868
 	ld c,l	; 086A
@@ -1108,7 +1138,7 @@ loc_0867:
 	add hl,de	; 0873
 	add hl,bc	; 0874
 	add hl,bc	; 0875
-	ld de,dat_50EE	; 0876
+	ld de,VoiceBank19	; 0876
 	add hl,de	; 0879
 	push hl	; 087A
 	pop ix	; 087B
@@ -1136,11 +1166,17 @@ loc_0895:
 	sub 080h	; 0895
 	ld e,a	; 0897
 	ld d,000h	; 0898
-	ld hl,dat_5A6E	; 089A
+	ld hl,VoiceNumbers	; 089A
 	add hl,de	; 089D
 	ld a,(hl)	; 089E
 	ret	; 089F
-	defb 0d6h,040h,05fh,016h,000h,021h,0feh,056h,019h,07eh,0c9h	; 08A0
+	sub 040h	; 08A0 not referenced
+	ld e,a	; 08A2 not referenced
+	ld d,000h	; 08A3 not referenced
+	ld hl,dat_56FE	; 08A5 not referenced
+	add hl,de	; 08A8 not referenced
+	ld a,(hl)	; 08A9 not referenced
+	ret	; 08AA not referenced
 loc_08AB:
 	push bc	; 08AB
 	ld hl,0fa8ah	; 08AC
@@ -1190,7 +1226,7 @@ loc_090A:
 	push hl	; 0918
 	pop ix	; 0919
 	push bc	; 091B
-	ld a,(dat_5AEE)	; 091C
+	ld a,(OverrideCode)	; 091C
 	ld b,a	; 091F
 	ld a,(0fe3eh)	; 0920
 	cp b	; 0923
@@ -1244,8 +1280,11 @@ loc_0949:
 	ld b,(ix+3)	; 0990
 	ld (iy+7),b	; 0993
 	ret	; 0996
-	defb 03ah,039h,0fch,0b8h,0c9h	; 0997
-loc_099C:
+	ld a,(0fc39h)	; 0997 not referenced
+	cp b	; 099A not referenced
+	ret	; 099B not referenced
+; PlaySsgEffect [C] codes $60 to $68 and $7F
+PlaySsgEffect:
 	di	; 099C
 	ld a,(0fe3dh)	; 099D
 	ld (0fe3eh),a	; 09A0
@@ -1265,7 +1304,7 @@ loc_09A3:
 	pop ix	; 09B5
 	ld iy,0fd9ch	; 09B7
 	push bc	; 09BB
-	ld a,(dat_5AEE)	; 09BC
+	ld a,(OverrideCode)	; 09BC
 	ld b,a	; 09BF
 	ld a,(0fe3eh)	; 09C0
 	cp b	; 09C3
@@ -1291,7 +1330,7 @@ loc_09E1:
 	ld (0fe1dh),a	; 09E2
 	ld a,0ffh	; 09E5
 	ld (0fe1ch),a	; 09E7
-	call loc_0ADE	; 09EA
+	call Ssg_AllOff	; 09EA
 	ld de,00010h	; 09ED
 	ld hl,0f827h	; 09F0
 	ld (hl),000h	; 09F3
@@ -1377,26 +1416,28 @@ loc_0AB1:
 	pop hl	; 0AC2
 	pop af	; 0AC3
 	ret	; 0AC4
-loc_0AC5:
+; Fm_AllOff [C] stops the four FM channels (key off)
+Fm_AllOff:
 	ld de,02801h	; 0AC5
-	call loc_2AB5	; 0AC8
+	call Ym_WriteA	; 0AC8
 	ld de,02802h	; 0ACB
-	call loc_2AB5	; 0ACE
+	call Ym_WriteA	; 0ACE
 	ld de,02805h	; 0AD1
-	call loc_2AB5	; 0AD4
+	call Ym_WriteA	; 0AD4
 	ld de,02806h	; 0AD7
-	call loc_2AB5	; 0ADA
+	call Ym_WriteA	; 0ADA
 	ret	; 0ADD
-loc_0ADE:
+; Ssg_AllOff [C] volume 0 on the three SSG channels
+Ssg_AllOff:
 	ld a,(0fe44h)	; 0ADE
 	cp 004h	; 0AE1
 	ret z	; 0AE3
 	ld de,00800h	; 0AE4
-	call loc_2AB5	; 0AE7
+	call Ym_WriteA	; 0AE7
 	ld de,00900h	; 0AEA
-	call loc_2AB5	; 0AED
+	call Ym_WriteA	; 0AED
 	ld de,00a00h	; 0AF0
-	call loc_2AB5	; 0AF3
+	call Ym_WriteA	; 0AF3
 	ret	; 0AF6
 loc_0AF7:
 	push ix	; 0AF7
@@ -1405,55 +1446,55 @@ loc_0AF7:
 	ld d,01ch	; 0AFC
 	exx	; 0AFE
 	ld e,087h	; 0AFF
-	call loc_2AC0	; 0B01
+	call Ym_WriteB	; 0B01
 	exx	; 0B04
 	ld e,007h	; 0B05
-	call loc_2AB5	; 0B07
+	call Ym_WriteA	; 0B07
 	exx	; 0B0A
 	ld a,(0fe46h)	; 0B0B
 	or a	; 0B0E
 	jr nz,loc_0B1D	; 0B0F
 	ld e,088h	; 0B11
-	call loc_2AC0	; 0B13
+	call Ym_WriteB	; 0B13
 	exx	; 0B16
 	ld e,008h	; 0B17
-	call loc_2AB5	; 0B19
+	call Ym_WriteA	; 0B19
 	exx	; 0B1C
 loc_0B1D:
 	ld a,(0fe47h)	; 0B1D
 	or a	; 0B20
 	jr nz,loc_0B2F	; 0B21
 	ld e,090h	; 0B23
-	call loc_2AC0	; 0B25
+	call Ym_WriteB	; 0B25
 	exx	; 0B28
 	ld e,010h	; 0B29
-	call loc_2AB5	; 0B2B
+	call Ym_WriteA	; 0B2B
 	exx	; 0B2E
 loc_0B2F:
 	ld a,(0fe48h)	; 0B2F
 	or a	; 0B32
 	jr nz,loc_0B41	; 0B33
 	ld e,0a0h	; 0B35
-	call loc_2AC0	; 0B37
+	call Ym_WriteB	; 0B37
 	exx	; 0B3A
 	ld e,020h	; 0B3B
-	call loc_2AB5	; 0B3D
+	call Ym_WriteA	; 0B3D
 	exx	; 0B40
 loc_0B41:
 	ld a,(0fe44h)	; 0B41
 	cp 003h	; 0B44
 	jr z,loc_0B5A	; 0B46
 	ld de,01001h	; 0B48
-	call loc_2AB5	; 0B4B
+	call Ym_WriteA	; 0B4B
 	ld de,01000h	; 0B4E
-	call loc_2AB5	; 0B51
+	call Ym_WriteA	; 0B51
 	ld de,01c80h	; 0B54
-	call loc_2AB5	; 0B57
+	call Ym_WriteA	; 0B57
 loc_0B5A:
 	ld de,01c00h	; 0B5A
-	call loc_2AB5	; 0B5D
+	call Ym_WriteA	; 0B5D
 	ld de,0013fh	; 0B60
-	call loc_2AC0	; 0B63
+	call Ym_WriteB	; 0B63
 	pop ix	; 0B66
 	ret	; 0B68
 loc_0B69:
@@ -1469,13 +1510,13 @@ loc_0B77:
 	cp 003h	; 0B7A
 	jr z,loc_0BA4	; 0B7C
 	ld de,01001h	; 0B7E
-	call loc_2AB5	; 0B81
+	call Ym_WriteA	; 0B81
 	ld de,01000h	; 0B84
-	call loc_2AB5	; 0B87
+	call Ym_WriteA	; 0B87
 	ld de,01c80h	; 0B8A
-	call loc_2AB5	; 0B8D
+	call Ym_WriteA	; 0B8D
 	ld de,01c00h	; 0B90
-	call loc_2AB5	; 0B93
+	call Ym_WriteA	; 0B93
 	xor a	; 0B96
 	ld (0fc38h),a	; 0B97
 	ld (0fe33h),a	; 0B9A
@@ -1500,10 +1541,10 @@ loc_0BBE:
 	ld (ix+0),000h	; 0BBE
 	ld (ix+7),000h	; 0BC2
 	ld e,088h	; 0BC6
-	call loc_2AC0	; 0BC8
+	call Ym_WriteB	; 0BC8
 	exx	; 0BCB
 	ld e,008h	; 0BCC
-	call loc_2AB5	; 0BCE
+	call Ym_WriteA	; 0BCE
 	exx	; 0BD1
 loc_0BD2:
 	ld ix,0fbf6h	; 0BD2
@@ -1521,10 +1562,10 @@ loc_0BEA:
 	ld (ix+0),000h	; 0BEA
 	ld (ix+7),000h	; 0BEE
 	ld e,090h	; 0BF2
-	call loc_2AC0	; 0BF4
+	call Ym_WriteB	; 0BF4
 	exx	; 0BF7
 	ld e,010h	; 0BF8
-	call loc_2AB5	; 0BFA
+	call Ym_WriteA	; 0BFA
 	exx	; 0BFD
 loc_0BFE:
 	ld ix,0fc00h	; 0BFE
@@ -1542,15 +1583,16 @@ loc_0C16:
 	ld (ix+0),000h	; 0C16
 	ld (ix+7),000h	; 0C1A
 	ld e,0a0h	; 0C1E
-	call loc_2AC0	; 0C20
+	call Ym_WriteB	; 0C20
 	exx	; 0C23
 	ld e,020h	; 0C24
-	call loc_2AB5	; 0C26
+	call Ym_WriteA	; 0C26
 	exx	; 0C29
 loc_0C2A:
 	pop ix	; 0C2A
 	ret	; 0C2C
-loc_0C2D:
+; SystemCommand [C] codes $00 to $1B: jumps through SystemCommandTable
+SystemCommand:
 	ld a,(0fe3dh)	; 0C2D
 	ld e,a	; 0C30
 	ld d,000h	; 0C31
@@ -1559,36 +1601,36 @@ loc_0C2D:
 	add hl,de	; 0C37
 	add hl,de	; 0C38
 	jp (hl)	; 0C39
-; SystemCommandTable [C] 28 jp instructions: commands $00 to $1B
+; SystemCommandTable [C] 28 jp instructions
 SystemCommandTable:
 	jp loc_0CB3	; 0C3A
-	jp loc_0CBF	; 0C3D
-	jp loc_0CB4	; 0C40
-	jp loc_0E67	; 0C43
-	jp loc_0E86	; 0C46
+	jp Cmd01_Shutdown	; 0C3D
+	jp Cmd02_StopMusic	; 0C40
+	jp Cmd03_Restart	; 0C43
+	jp Cmd04_AllOff	; 0C46
 	jp loc_0EBD	; 0C49
 	jp loc_0ECD	; 0C4C
 	jp loc_0EDA	; 0C4F
 	jp loc_0EE6	; 0C52
 	jp loc_0EEF	; 0C55
-	jp Cmd0A	; 0C58
+	jp Cmd0A_Fade	; 0C58
 	jp loc_0F28	; 0C5B
 	jp loc_0F34	; 0C5E
 	jp loc_0F5E	; 0C61
 	jp loc_0F81	; 0C64
-	jp loc_0F72	; 0C67
-	jp loc_0F90	; 0C6A
+	jp Cmd0F_SsgOff	; 0C67
+	jp Cmd10_SelfTest	; 0C6A
 	jp loc_0F17	; 0C6D
 	jp loc_0F2E	; 0C70
 	jp loc_0F39	; 0C73
-	jp Cmd14_StopEffect	; 0C76
-	jp Cmd15_StopEffect	; 0C79
+	jp Cmd14_StopEffect18	; 0C76
+	jp Cmd15_StopEffect1A	; 0C79
 	jp loc_0DD8	; 0C7C
 	jp loc_0DCB	; 0C7F
-	jp Cmd18_PlayEffect	; 0C82
-	jp Cmd19	; 0C85
-	jp Cmd1A_PlayEffect	; 0C88
-	jp Cmd1B	; 0C8B
+	jp Cmd18_Effect	; 0C82
+	jp Cmd19_VoiceB	; 0C85
+	jp Cmd1A_Effect	; 0C88
+	jp Cmd1B_VoiceB	; 0C8B
 loc_0C8E:
 	xor a	; 0C8E
 	out (00ch),a	; 0C8F
@@ -1612,16 +1654,18 @@ loc_0CAA:
 	retn	; 0CB1
 loc_0CB3:
 	ret	; 0CB3
-loc_0CB4:
+; Cmd02_StopMusic [C] plays the internal tune $5F
+Cmd02_StopMusic:
 	di	; 0CB4
 	xor a	; 0CB5
 	ld (0fe27h),a	; 0CB6
 	ld a,05fh	; 0CB9
 	push af	; 0CBB
 	jp loc_1061	; 0CBC
-loc_0CBF:
+; Cmd01_Shutdown [C] silences the chip, then waits in RAM
+Cmd01_Shutdown:
 	di	; 0CBF
-	call loc_019D	; 0CC0
+	call Bank_SetDefault	; 0CC0
 	ld b,030h	; 0CC3
 loc_0CC5:
 	djnz loc_0CC5	; 0CC5
@@ -1631,43 +1675,43 @@ loc_0CC5:
 	ld (0fe2ch),a	; 0CCE
 	di	; 0CD1
 	ld de,0b500h	; 0CD2
-	call loc_2AB5	; 0CD5
-	call loc_2AC0	; 0CD8
+	call Ym_WriteA	; 0CD5
+	call Ym_WriteB	; 0CD8
 	ld de,0b600h	; 0CDB
-	call loc_2AB5	; 0CDE
-	call loc_2AC0	; 0CE1
+	call Ym_WriteA	; 0CDE
+	call Ym_WriteB	; 0CE1
 	ld de,000bfh	; 0CE4
-	call loc_2AC0	; 0CE7
+	call Ym_WriteB	; 0CE7
 	ld de,01001h	; 0CEA
-	call loc_2AB5	; 0CED
+	call Ym_WriteA	; 0CED
 	ld de,01cbfh	; 0CF0
-	call loc_2AB5	; 0CF3
+	call Ym_WriteA	; 0CF3
 	ld de,01c00h	; 0CF6
-	call loc_2AB5	; 0CF9
+	call Ym_WriteA	; 0CF9
 	ld b,00dh	; 0CFC
 	ld de,dat_417F	; 0CFE
 loc_0D01:
-	call loc_2AB5	; 0D01
-	call loc_2AC0	; 0D04
+	call Ym_WriteA	; 0D01
+	call Ym_WriteB	; 0D04
 	ex de,hl	; 0D07
 	ld de,00100h	; 0D08
 	add hl,de	; 0D0B
 	ex de,hl	; 0D0C
 	djnz loc_0D01	; 0D0D
 	ld de,02801h	; 0D0F
-	call loc_2AB5	; 0D12
+	call Ym_WriteA	; 0D12
 	ld de,02802h	; 0D15
-	call loc_2AB5	; 0D18
+	call Ym_WriteA	; 0D18
 	ld de,02805h	; 0D1B
-	call loc_2AB5	; 0D1E
+	call Ym_WriteA	; 0D1E
 	ld de,02806h	; 0D21
-	call loc_2AB5	; 0D24
+	call Ym_WriteA	; 0D24
 	ld de,00800h	; 0D27
-	call loc_2AB5	; 0D2A
+	call Ym_WriteA	; 0D2A
 	ld de,00900h	; 0D2D
-	call loc_2AB5	; 0D30
+	call Ym_WriteA	; 0D30
 	ld de,00a00h	; 0D33
-	call loc_2AB5	; 0D36
+	call Ym_WriteA	; 0D36
 	ld hl,0fffdh	; 0D39
 	ld (hl),0c3h	; 0D3C
 	ld (0fffeh),hl	; 0D3E
@@ -1675,25 +1719,25 @@ loc_0D01:
 	ld (0fe97h),a	; 0D43
 	out (00ch),a	; 0D46
 	jp 0fffdh	; 0D48
-; Cmd18_PlayEffect [C] two-byte command $18: effect number, bitmap $3BBA (docs/sound.md)
-Cmd18_PlayEffect:
+; Cmd18_Effect [C] next byte = number in EffectBank18
+Cmd18_Effect:
 	call Queue_WaitByte	; 0D4B
 	cp 010h	; 0D4E
 	jp c,loc_01D7	; 0D50
-	ld hl,dat_3BBA	; 0D53
+	ld hl,EffectBank18Allowed	; 0D53
 	call loc_0D86	; 0D56
 	ret z	; 0D59
 	ld a,018h	; 0D5A
 	ld (0fe3eh),a	; 0D5C
 	ld a,(0fe3dh)	; 0D5F
 	di	; 0D62
-	jp loc_0296	; 0D63
-; Cmd1A_PlayEffect [C] two-byte command $1A: effect number, bitmap $3BDA
-Cmd1A_PlayEffect:
+	jp PlayEffectBank18	; 0D63
+; Cmd1A_Effect [C] next byte = number in EffectBank1A
+Cmd1A_Effect:
 	call Queue_WaitByte	; 0D66
 	cp 010h	; 0D69
 	jp c,loc_01D7	; 0D6B
-	ld hl,dat_3BDA	; 0D6E
+	ld hl,EffectBank1AAllowed	; 0D6E
 	call loc_0D86	; 0D71
 	ret z	; 0D74
 	ld a,018h	; 0D75
@@ -1702,9 +1746,11 @@ Cmd1A_PlayEffect:
 	ld (0feb2h),a	; 0D7C
 	ld a,(0fe3dh)	; 0D7F
 	di	; 0D82
-	jp loc_02BF	; 0D83
+	jp PlayEffectBank1A	; 0D83
 loc_0D86:
 	push bc	; 0D86
+; Bitmap_Test [C] is number A allowed by the bitmap at HL
+Bitmap_Test:
 	ld c,a	; 0D87
 	and 007h	; 0D88
 	ld b,003h	; 0D8A
@@ -1724,23 +1770,23 @@ loc_0D9B:
 	and (hl)	; 0D9C
 	pop bc	; 0D9D
 	ret	; 0D9E
-; Cmd19 [I] two-byte command $19, bitmap $50AE (not tested)
-Cmd19:
+; Cmd19_VoiceB [C] same for ADPCM-B, first bank: its bitmap is empty, so it never plays
+Cmd19_VoiceB:
 	call Queue_WaitByte	; 0D9F
 	cp 010h	; 0DA2
 	jp c,loc_01D7	; 0DA4
-	ld hl,dat_50AE	; 0DA7
+	ld hl,VoiceBank19Allowed	; 0DA7
 	call loc_0D86	; 0DAA
 	ret z	; 0DAD
 	ld a,(0fe3dh)	; 0DAE
 	di	; 0DB1
 	jp loc_05A0	; 0DB2
-; Cmd1B [I] two-byte command $1B, bitmap $50CE (not tested)
-Cmd1B:
+; Cmd1B_VoiceB [C] same for ADPCM-B, second bank: its bitmap is empty, so it never plays
+Cmd1B_VoiceB:
 	call Queue_WaitByte	; 0DB5
 	cp 010h	; 0DB8
 	jp c,loc_01D7	; 0DBA
-	ld hl,dat_50CE	; 0DBD
+	ld hl,VoiceBank1BAllowed	; 0DBD
 	call loc_0D86	; 0DC0
 	ret z	; 0DC3
 	ld a,(0fe3dh)	; 0DC4
@@ -1755,12 +1801,12 @@ loc_0DCB:
 	ret	; 0DD7
 loc_0DD8:
 	ret	; 0DD8
-; Cmd14_StopEffect [I] two-byte command $14: stops the effect on the channels playing it
-Cmd14_StopEffect:
+; Cmd14_StopEffect18 [C] stops effect number (next byte) of bank $18
+Cmd14_StopEffect18:
 	call Queue_WaitByte	; 0DD9
 	cp 010h	; 0DDC
 	jp c,loc_01D7	; 0DDE
-	ld hl,dat_3BBA	; 0DE1
+	ld hl,EffectBank18Allowed	; 0DE1
 	call loc_0D86	; 0DE4
 	ret z	; 0DE7
 	di	; 0DE8
@@ -1792,12 +1838,12 @@ loc_0E07:
 	call loc_16C3	; 0E1B
 	pop bc	; 0E1E
 	ret	; 0E1F
-; Cmd15_StopEffect [I] two-byte command $15: same, bitmap $3BDA
-Cmd15_StopEffect:
+; Cmd15_StopEffect1A [C] stops effect number (next byte) of bank $1A
+Cmd15_StopEffect1A:
 	call Queue_WaitByte	; 0E20
 	cp 010h	; 0E23
 	jp c,loc_01D7	; 0E25
-	ld hl,dat_3BDA	; 0E28
+	ld hl,EffectBank1AAllowed	; 0E28
 	call loc_0D86	; 0E2B
 	ret z	; 0E2E
 	di	; 0E2F
@@ -1829,21 +1875,23 @@ loc_0E4E:
 	call loc_16C3	; 0E62
 	pop bc	; 0E65
 	ret	; 0E66
-loc_0E67:
+; Cmd03_Restart [C] silences the chip and restarts the program
+Cmd03_Restart:
 	di	; 0E67
-	call loc_019D	; 0E68
+	call Bank_SetDefault	; 0E68
 	xor a	; 0E6B
 	out (000h),a	; 0E6C
 	inc a	; 0E6E
 	ld (0fe99h),a	; 0E6F
 	ld de,0b500h	; 0E72
-	call loc_2AB5	; 0E75
-	call loc_2AC0	; 0E78
+	call Ym_WriteA	; 0E75
+	call Ym_WriteB	; 0E78
 	ld d,0b6h	; 0E7B
-	call loc_2AB5	; 0E7D
-	call loc_2AC0	; 0E80
+	call Ym_WriteA	; 0E7D
+	call Ym_WriteB	; 0E80
 	jp Reset	; 0E83
-loc_0E86:
+; Cmd04_AllOff [C] stops every voice; effects stay off until another code
+Cmd04_AllOff:
 	di	; 0E86
 	xor a	; 0E87
 	ld (0fe33h),a	; 0E88
@@ -1851,15 +1899,15 @@ loc_0E86:
 	ld (0fe2ch),a	; 0E8E
 	ld (0fcd3h),a	; 0E91
 	ld de,0b500h	; 0E94
-	call loc_2AB5	; 0E97
-	call loc_2AC0	; 0E9A
+	call Ym_WriteA	; 0E97
+	call Ym_WriteB	; 0E9A
 	ld d,0b6h	; 0E9D
-	call loc_2AB5	; 0E9F
-	call loc_2AC0	; 0EA2
+	call Ym_WriteA	; 0E9F
+	call Ym_WriteB	; 0EA2
 	call loc_0B69	; 0EA5
-	call loc_0AC5	; 0EA8
+	call Fm_AllOff	; 0EA8
 	call loc_0AF7	; 0EAB
-	call loc_0ADE	; 0EAE
+	call Ssg_AllOff	; 0EAE
 	call loc_178F	; 0EB1
 	ld a,0ffh	; 0EB4
 	ld (0fe35h),a	; 0EB6
@@ -1867,7 +1915,7 @@ loc_0E86:
 	ret	; 0EBC
 loc_0EBD:
 	di	; 0EBD
-	call loc_0AC5	; 0EBE
+	call Fm_AllOff	; 0EBE
 	xor a	; 0EC1
 	ld (0fe2dh),a	; 0EC2
 	dec a	; 0EC5
@@ -1877,7 +1925,7 @@ loc_0EBD:
 loc_0ECD:
 	di	; 0ECD
 	call loc_0B69	; 0ECE
-	call loc_0ADE	; 0ED1
+	call Ssg_AllOff	; 0ED1
 	ld a,0ffh	; 0ED4
 	ld (0fe35h),a	; 0ED6
 	ret	; 0ED9
@@ -1900,8 +1948,8 @@ loc_0EEF:
 	ld (0fe35h),a	; 0EF1
 	call loc_177A	; 0EF4
 	ret	; 0EF7
-; Cmd0A [?] two-byte command $0A: stored in the channel block at $FABE
-Cmd0A:
+; Cmd0A_Fade [C] fade out, speed in the next byte
+Cmd0A_Fade:
 	call Queue_WaitByte	; 0EF8
 	or a	; 0EFB
 	jp z,loc_01D7	; 0EFC
@@ -1938,8 +1986,22 @@ loc_0F39:
 	xor a	; 0F39
 	ld (0fc37h),a	; 0F3A
 	ret	; 0F3D
-	defb 03eh,0ffh,032h,08ah,0feh,03ah,030h,0feh,0b7h,020h,0f5h,03eh,0ffh,032h,030h,0feh	; 0F3E
-	defb 03ah,03dh,0feh,0e6h,003h,032h,029h,0feh,0c9h,0f3h,03eh,003h,032h,029h,0feh,0c9h	; 0F4E
+loc_0F3E:
+	ld a,0ffh	; 0F3E not referenced
+	ld (0fe8ah),a	; 0F40 not referenced
+	ld a,(0fe30h)	; 0F43 not referenced
+	or a	; 0F46 not referenced
+	jr nz,loc_0F3E	; 0F47 not referenced
+	ld a,0ffh	; 0F49 not referenced
+	ld (0fe30h),a	; 0F4B not referenced
+	ld a,(0fe3dh)	; 0F4E not referenced
+	and 003h	; 0F51 not referenced
+	ld (0fe29h),a	; 0F53 not referenced
+	ret	; 0F56 not referenced
+	di	; 0F57 not referenced
+	ld a,003h	; 0F58 not referenced
+	ld (0fe29h),a	; 0F5A not referenced
+	ret	; 0F5D not referenced
 loc_0F5E:
 	di	; 0F5E
 	ld hl,0fc0ah	; 0F5F
@@ -1948,15 +2010,18 @@ loc_0F5E:
 	ld bc,00029h	; 0F67
 	ldir	; 0F6A
 	ret	; 0F6C
-	defb 0afh,032h,041h,0fch,0c9h	; 0F6D
-loc_0F72:
+	xor a	; 0F6D not referenced
+	ld (0fc41h),a	; 0F6E not referenced
+	ret	; 0F71 not referenced
+; Cmd0F_SsgOff [C] stops the SSG effect
+Cmd0F_SsgOff:
 	di	; 0F72
 	ld a,(0fe44h)	; 0F73
 	cp 004h	; 0F76
 	ret z	; 0F78
 	xor a	; 0F79
 	ld (0fe1ch),a	; 0F7A
-	call loc_0ADE	; 0F7D
+	call Ssg_AllOff	; 0F7D
 	ret	; 0F80
 loc_0F81:
 	call Queue_WaitByte	; 0F81
@@ -1964,11 +2029,12 @@ loc_0F81:
 	jp z,loc_01D7	; 0F85
 	di	; 0F88
 	ld a,(0fe3dh)	; 0F89
-	call loc_2A7D	; 0F8C
+	call Tempo_Set	; 0F8C
 	ret	; 0F8F
-loc_0F90:
+; Cmd10_SelfTest [C] the self test
+Cmd10_SelfTest:
 	di	; 0F90
-	call loc_019D	; 0F91
+	call Bank_SetDefault	; 0F91
 	ld a,(0fe97h)	; 0F94
 	exx	; 0F97
 	ld b,a	; 0F98
@@ -2086,10 +2152,9 @@ loc_1043:
 	set 2,a	; 1044
 	ex af,af'	; 1046
 	jp (ix)	; 1047
-loc_1049:
-	di	; 1049
-; PlayMusic [C] commands $20 and up: address in MusicTable, ROM window in MusicBanks
+; PlayMusic [C] codes $20 to $5F: address in MusicTable, ROM window in MusicBanks
 PlayMusic:
+	di	; 1049
 	ld a,(0fe3dh)	; 104A
 loc_104D:
 	push af	; 104D
@@ -2106,9 +2171,9 @@ loc_1061:
 	xor a	; 1061
 	ld (0fc41h),a	; 1062
 	ld de,01001h	; 1065
-	call loc_2AB5	; 1068
+	call Ym_WriteA	; 1068
 	ld de,01000h	; 106B
-	call loc_2AB5	; 106E
+	call Ym_WriteA	; 106E
 loc_1071:
 	ld a,0ffh	; 1071
 	ld (0fe2dh),a	; 1073
@@ -2125,7 +2190,7 @@ loc_1071:
 	ld a,(hl)	; 1086
 	or a	; 1087
 	jr nz,loc_108F	; 1088
-	call loc_019D	; 108A
+	call Bank_SetDefault	; 108A
 	jr loc_109F	; 108D
 loc_108F:
 	ld a,02eh	; 108F
@@ -2152,7 +2217,7 @@ loc_109F:
 	push hl	; 10AE
 	pop ix	; 10AF
 	ld iy,0fcech	; 10B1
-	call loc_0AC5	; 10B5
+	call Fm_AllOff	; 10B5
 	ld hl,0f837h	; 10B8
 	ld de,00010h	; 10BB
 	ld (hl),000h	; 10BE
@@ -2189,7 +2254,7 @@ loc_10F1:
 	djnz loc_10F1	; 10F4
 	ld a,(ix+23)	; 10F6
 	ld (0fe2fh),a	; 10F9
-	call loc_2A7D	; 10FC
+	call Tempo_Set	; 10FC
 	ld a,001h	; 10FF
 	ld b,007h	; 1101
 	call loc_2A6B	; 1103
@@ -2373,7 +2438,7 @@ loc_10F1:
 	ld e,(ix+25)	; 12F5
 	ld (iy+6),e	; 12F8
 	ld d,001h	; 12FB
-	call loc_2AC0	; 12FD
+	call Ym_WriteB	; 12FD
 	ld hl,00000h	; 1300
 	ld (0fe38h),hl	; 1303
 loc_1306:
@@ -2405,7 +2470,7 @@ loc_1326:
 	pop ix	; 1330
 	ret	; 1332
 loc_1333:
-	call loc_0ADE	; 1333
+	call Ssg_AllOff	; 1333
 	ld a,(0fe44h)	; 1336
 	cp 004h	; 1339
 	ret z	; 133B
@@ -2461,7 +2526,7 @@ loc_1397:
 	ret	; 1397
 loc_1398:
 	ld (ix+0),000h	; 1398
-	call loc_0ADE	; 139C
+	call Ssg_AllOff	; 139C
 	xor a	; 139F
 	ld (0fe1ch),a	; 13A0
 	ret	; 13A3
@@ -2600,7 +2665,7 @@ loc_1452:
 	ld (0fe49h),a	; 145F
 	jr z,loc_146E	; 1462
 	ex af,af'	; 1464
-	ld hl,dat_2BEB	; 1465
+	ld hl,ChannelBits	; 1465
 	ld e,a	; 1468
 	ld d,000h	; 1469
 	add hl,de	; 146B
@@ -2616,7 +2681,7 @@ loc_146E:
 	cpl	; 1477
 	ld d,007h	; 1478
 	ld e,a	; 147A
-	call loc_2AB5	; 147B
+	call Ym_WriteA	; 147B
 	ld e,c	; 147E
 	ld d,000h	; 147F
 	ld a,e	; 1481
@@ -2688,7 +2753,7 @@ loc_14E3:
 	or a	; 14E4
 	jr z,loc_1503	; 14E5
 	ld d,006h	; 14E7
-	call loc_2AB5	; 14E9
+	call Ym_WriteA	; 14E9
 	ld a,007h	; 14EC
 	out (004h),a	; 14EE
 	rst 008h	; 14F0
@@ -2701,7 +2766,7 @@ loc_14E3:
 	cpl	; 14FB
 	ld d,007h	; 14FC
 	ld e,a	; 14FE
-	call loc_2AB5	; 14FF
+	call Ym_WriteA	; 14FF
 	ret	; 1502
 loc_1503:
 	ld a,007h	; 1503
@@ -2713,7 +2778,7 @@ loc_1503:
 	cpl	; 150D
 	ld d,007h	; 150E
 	ld e,a	; 1510
-	call loc_2AB5	; 1511
+	call Ym_WriteA	; 1511
 	ret	; 1514
 loc_1515:
 	push af	; 1515
@@ -2747,7 +2812,7 @@ loc_1538:
 	push ix	; 1539
 	sub 008h	; 153B
 	ld c,a	; 153D
-	call loc_03E7	; 153E
+	call EffectSlot_Get	; 153E
 	jr c,loc_1568	; 1541
 	ld a,(0fc3bh)	; 1543
 	or a	; 1546
@@ -2782,7 +2847,7 @@ loc_1577:
 	bit 3,(ix+0)	; 157A
 	ex (sp),ix	; 157E
 	jp nz,loc_144E	; 1580
-	call loc_041B	; 1583
+	call EffectBank18_Get	; 1583
 	call loc_02E9	; 1586
 	jp loc_144E	; 1589
 loc_158C:
@@ -2834,7 +2899,7 @@ loc_15C8:
 	call loc_175F	; 15DD
 	push hl	; 15E0
 	ld a,(0fe40h)	; 15E1
-	call loc_0867	; 15E4
+	call VoiceBank19_Get	; 15E4
 	pop hl	; 15E7
 	push iy	; 15E8
 	ld iy,0fc83h	; 15EA
@@ -2870,7 +2935,7 @@ loc_1621:
 	ld hl,(0fe40h)	; 1621
 	call loc_1739	; 1624
 	push hl	; 1627
-	call loc_0867	; 1628
+	call VoiceBank19_Get	; 1628
 	pop hl	; 162B
 	push iy	; 162C
 	ld iy,0fc83h	; 162E
@@ -2904,7 +2969,7 @@ loc_164C:
 	jp loc_144E	; 1662
 loc_1665:
 	ld a,e	; 1665
-	call loc_0867	; 1666
+	call VoiceBank19_Get	; 1666
 	ld l,(ix+10)	; 1669
 	ld h,(ix+11)	; 166C
 	push iy	; 166F
@@ -2959,14 +3024,14 @@ loc_16C3:
 	push ix	; 16C9
 	sub 008h	; 16CB
 	ld c,a	; 16CD
-	call loc_03E7	; 16CE
+	call EffectSlot_Get	; 16CE
 	jr c,loc_16DA	; 16D1
 	xor a	; 16D3
 	or (ix+0)	; 16D4
 	jp nz,loc_16FB	; 16D7
 loc_16DA:
 	ld a,c	; 16DA
-	ld hl,dat_2BEB	; 16DB
+	ld hl,ChannelBits	; 16DB
 	ld e,a	; 16DE
 	ld d,000h	; 16DF
 	add hl,de	; 16E1
@@ -2977,13 +3042,13 @@ loc_16DA:
 	or e	; 16E7
 	ld d,000h	; 16E8
 	ld e,a	; 16EA
-	call loc_2AC0	; 16EB
+	call Ym_WriteB	; 16EB
 	ex af,af'	; 16EE
 	ld e,b	; 16EF
 	ld d,01ch	; 16F0
-	call loc_2AB5	; 16F2
+	call Ym_WriteA	; 16F2
 	ld de,01c00h	; 16F5
-	call loc_2AB5	; 16F8
+	call Ym_WriteA	; 16F8
 loc_16FB:
 	pop ix	; 16FB
 	pop hl	; 16FD
@@ -3005,7 +3070,7 @@ loc_1710:
 loc_1713:
 	push iy	; 1713
 	ld de,01100h	; 1715
-	call loc_2AB5	; 1718
+	call Ym_WriteA	; 1718
 	pop iy	; 171B
 	pop ix	; 171D
 	pop hl	; 171F
@@ -3086,20 +3151,25 @@ loc_175F:
 	ret	; 1779
 loc_177A:
 	ld de,0273fh	; 177A
-	call loc_2AB5	; 177D
+	call Ym_WriteA	; 177D
 	ret	; 1780
-	defb 011h,000h,027h,0cdh,0b5h,02ah,0c9h,011h,03ah,027h,0cdh,0b5h,02ah,0c9h	; 1781
+	ld de,02700h	; 1781 not referenced
+	call Ym_WriteA	; 1784 not referenced
+	ret	; 1787 not referenced
+	ld de,0273ah	; 1788 not referenced
+	call Ym_WriteA	; 178B not referenced
+	ret	; 178E not referenced
 loc_178F:
 	ld de,02735h	; 178F
-	call loc_2AB5	; 1792
+	call Ym_WriteA	; 1792
 	ret	; 1795
 loc_1796:
 	ld de,0271fh	; 1796
-	call loc_2AB5	; 1799
+	call Ym_WriteA	; 1799
 	ret	; 179C
 loc_179D:
-	ld de,loc_272F	; 179D
-	call loc_2AB5	; 17A0
+	ld de,Music37_TimerA	; 179D
+	call Ym_WriteA	; 17A0
 	ret	; 17A3
 loc_17A4:
 	ret	; 17A4
@@ -3111,7 +3181,8 @@ loc_17A5:
 	pop de	; 17A9
 	pop bc	; 17AA
 	ret	; 17AB
-loc_17AC:
+; Fm_LoadPatch [C] A = instrument number in FmPatches
+Fm_LoadPatch:
 	push af	; 17AC
 	push ix	; 17AD
 	push hl	; 17AF
@@ -3128,7 +3199,7 @@ loc_17AC:
 	add hl,de	; 17BB
 	pop de	; 17BC
 	add hl,de	; 17BD
-	ld de,dat_2D50	; 17BE
+	ld de,FmPatches	; 17BE
 	add hl,de	; 17C1
 	push hl	; 17C2
 	pop ix	; 17C3
@@ -3563,7 +3634,9 @@ loc_1ABC:
 	ld (iy+1),07eh	; 1ABC
 	set 3,(iy+0)	; 1AC0
 	ret	; 1AC4
-	defb 0fdh,036h,006h,001h,0fdh,0cbh,000h,0e6h,0c9h	; 1AC5
+	ld (iy+6),001h	; 1AC5 not referenced
+	set 4,(iy+0)	; 1AC9 not referenced
+	ret	; 1ACD not referenced
 loc_1ACE:
 	ld a,000h	; 1ACE
 	set 5,(iy+0)	; 1AD0
@@ -3611,7 +3684,7 @@ loc_1B1E:
 	push ix	; 1B1F
 	ld a,(0fe3ch)	; 1B21
 	sub 008h	; 1B24
-	call loc_03E7	; 1B26
+	call EffectSlot_Get	; 1B26
 	jr c,loc_1B36	; 1B29
 	xor a	; 1B2B
 	or (ix+7)	; 1B2C
@@ -3844,11 +3917,58 @@ loc_1CF1:
 	res 1,(iy+8)	; 1CF1
 	ld bc,00000h	; 1CF5
 	ret	; 1CF8
-	defb 008h,057h,008h,07ah,0cdh,028h,01dh,009h,008h,0feh,003h,030h,010h,01eh,0a4h,083h	; 1CF9
-	defb 057h,05ch,0cdh,0b5h,02ah,0d6h,004h,057h,05dh,0cdh,0b5h,02ah,0c9h,0d6h,002h,01eh	; 1D09
-	defb 0a4h,083h,057h,05ch,0cdh,0c0h,02ah,0d6h,004h,057h,05dh,0cdh,0c0h,02ah,0c9h,021h	; 1D19
-	defb 0deh,0fah,0feh,003h,038h,005h,021h,065h,0fbh,0d6h,002h,05fh,016h,000h,019h,01eh	; 1D29
-	defb 070h,016h,000h,019h,05eh,023h,023h,023h,023h,056h,0ebh,0c9h	; 1D39
+	ex af,af'	; 1CF9 not referenced
+	ld d,a	; 1CFA not referenced
+	ex af,af'	; 1CFB not referenced
+	ld a,d	; 1CFC not referenced
+	call loc_1D28	; 1CFD not referenced
+	add hl,bc	; 1D00 not referenced
+	ex af,af'	; 1D01 not referenced
+	cp 003h	; 1D02 not referenced
+	jr nc,loc_1D16	; 1D04 not referenced
+	ld e,0a4h	; 1D06 not referenced
+	add a,e	; 1D08 not referenced
+	ld d,a	; 1D09 not referenced
+	ld e,h	; 1D0A not referenced
+	call Ym_WriteA	; 1D0B not referenced
+	sub 004h	; 1D0E not referenced
+	ld d,a	; 1D10 not referenced
+	ld e,l	; 1D11 not referenced
+	call Ym_WriteA	; 1D12 not referenced
+	ret	; 1D15 not referenced
+loc_1D16:
+	sub 002h	; 1D16 not referenced
+	ld e,0a4h	; 1D18 not referenced
+	add a,e	; 1D1A not referenced
+	ld d,a	; 1D1B not referenced
+	ld e,h	; 1D1C not referenced
+	call Ym_WriteB	; 1D1D not referenced
+	sub 004h	; 1D20 not referenced
+	ld d,a	; 1D22 not referenced
+	ld e,l	; 1D23 not referenced
+	call Ym_WriteB	; 1D24 not referenced
+	ret	; 1D27 not referenced
+loc_1D28:
+	ld hl,0fadeh	; 1D28 not referenced
+	cp 003h	; 1D2B not referenced
+	jr c,loc_1D34	; 1D2D not referenced
+	ld hl,0fb65h	; 1D2F not referenced
+	sub 002h	; 1D32 not referenced
+loc_1D34:
+	ld e,a	; 1D34 not referenced
+	ld d,000h	; 1D35 not referenced
+	add hl,de	; 1D37 not referenced
+	ld e,070h	; 1D38 not referenced
+	ld d,000h	; 1D3A not referenced
+	add hl,de	; 1D3C not referenced
+	ld e,(hl)	; 1D3D not referenced
+	inc hl	; 1D3E not referenced
+	inc hl	; 1D3F not referenced
+	inc hl	; 1D40 not referenced
+	inc hl	; 1D41 not referenced
+	ld d,(hl)	; 1D42 not referenced
+	ex de,hl	; 1D43 not referenced
+	ret	; 1D44 not referenced
 loc_1D45:
 	push iy	; 1D45
 	ld a,(0fe3ch)	; 1D47
@@ -3913,7 +4033,7 @@ loc_1D89:
 	ld (0faa0h),a	; 1DB6
 	ld d,01bh	; 1DB9
 	ld e,a	; 1DBB
-	call loc_2AB5	; 1DBC
+	call Ym_WriteA	; 1DBC
 	ret	; 1DBF
 loc_1DC0:
 	ld a,(0faa3h)	; 1DC0
@@ -3934,13 +4054,13 @@ loc_1DC0:
 	ld (0faa0h),a	; 1DDF
 	ld d,01bh	; 1DE2
 	ld e,a	; 1DE4
-	call loc_2AB5	; 1DE5
+	call Ym_WriteA	; 1DE5
 	ret	; 1DE8
 loc_1DE9:
 	ld a,(0fa9eh)	; 1DE9
 	ld d,01bh	; 1DEC
 	ld e,a	; 1DEE
-	call loc_2AB5	; 1DEF
+	call Ym_WriteA	; 1DEF
 	ld a,001h	; 1DF2
 	ld (0faa2h),a	; 1DF4
 	ret	; 1DF7
@@ -3971,7 +4091,7 @@ loc_1E1C:
 	ld a,(0fa9dh)	; 1E1C
 	ld d,01bh	; 1E1F
 	ld e,a	; 1E21
-	call loc_2AB5	; 1E22
+	call Ym_WriteA	; 1E22
 loc_1E25:
 	ld (0faa0h),a	; 1E25
 	xor a	; 1E28
@@ -4015,10 +4135,10 @@ loc_1E66:
 	add hl,de	; 1E6D
 	ld d,019h	; 1E6E
 	ld e,l	; 1E70
-	call loc_2AB5	; 1E71
+	call Ym_WriteA	; 1E71
 	ld d,01ah	; 1E74
 	ld e,h	; 1E76
-	call loc_2AB5	; 1E77
+	call Ym_WriteA	; 1E77
 	ld hl,(0fa8ch)	; 1E7A
 	ld bc,(0fa96h)	; 1E7D
 	xor a	; 1E81
@@ -4185,11 +4305,11 @@ loc_1FA2:
 	pop hl	; 1FBE
 	ld d,01bh	; 1FBF
 	ld e,a	; 1FC1
-	call loc_2AB5	; 1FC2
+	call Ym_WriteA	; 1FC2
 	ret	; 1FC5
 loc_1FC6:
 	ld de,01b00h	; 1FC6
-	call loc_2AB5	; 1FC9
+	call Ym_WriteA	; 1FC9
 	xor a	; 1FCC
 	ld (0fe23h),a	; 1FCD
 	push hl	; 1FD0
@@ -4240,7 +4360,7 @@ loc_2033:
 	in a,(006h)	; 204C
 	ld (0fe37h),a	; 204E
 	bit 7,a	; 2051
-	call nz,loc_07C4	; 2053
+	call nz,AdpcmB_End	; 2053
 	ld b,005h	; 2056
 	ld a,(0fe37h)	; 2058
 	bit 5,a	; 205B
@@ -4437,7 +4557,7 @@ loc_223C:
 	bit 1,(ix+0)	; 2249
 	jp nz,loc_2379	; 224D
 	jp loc_2395	; 2250
-	defb 0c9h	; 2253
+	ret	; 2253 not referenced
 loc_2254:
 	ld a,(ix+0)	; 2254
 	and 008h	; 2257
@@ -4446,7 +4566,7 @@ loc_2254:
 	ld (ix+0),a	; 225C
 	ld l,(ix+9)	; 225F
 	ld h,(ix+10)	; 2262
-	call loc_23F4	; 2265
+	call Track_ReadByte	; 2265
 	ld (ix+9),l	; 2268
 	ld (ix+10),h	; 226B
 	ld a,(0fe3ch)	; 226E
@@ -4563,7 +4683,7 @@ loc_233C:
 	ld a,(ix+1)	; 2346
 	and 0c0h	; 2349
 	ld e,a	; 234B
-	call loc_2AB5	; 234C
+	call Ym_WriteA	; 234C
 	ret	; 234F
 loc_2350:
 	ld d,005h	; 2350
@@ -4572,7 +4692,7 @@ loc_2350:
 	ld a,(ix+1)	; 2357
 	and 0c0h	; 235A
 	ld e,a	; 235C
-	call loc_2AB5	; 235D
+	call Ym_WriteA	; 235D
 	ret	; 2360
 loc_2361:
 	ld a,(ix+6)	; 2361
@@ -4650,7 +4770,8 @@ loc_23E6:
 	pop af	; 23F0
 	ei	; 23F1
 	reti	; 23F2
-loc_23F4:
+; Track_ReadByte [C] reads the next byte of a track: length and note
+Track_ReadByte:
 	ld a,(0fe3ch)	; 23F4
 	ld b,a	; 23F7
 	ex af,af'	; 23F8
@@ -4665,13 +4786,13 @@ loc_23F4:
 	jp c,loc_24EF	; 2407
 	bit 7,a	; 240A
 	jp nz,loc_2412	; 240C
-	jp loc_23F4	; 240F
+	jp Track_ReadByte	; 240F
 loc_2412:
 	sub 080h	; 2412
 	ex af,af'	; 2414
 	ld c,a	; 2415
 	ex af,af'	; 2416
-	call loc_17AC	; 2417
+	call Fm_LoadPatch	; 2417
 	ld a,(0fe3ch)	; 241A
 	call loc_1994	; 241D
 	inc hl	; 2420
@@ -4681,7 +4802,7 @@ loc_2412:
 	call nz,loc_2463	; 2428
 	bit 7,(hl)	; 242B
 	call nz,loc_245B	; 242D
-	jp loc_23F4	; 2430
+	jp Track_ReadByte	; 2430
 loc_2433:
 	ld a,(0fe3ch)	; 2433
 	cp 008h	; 2436
@@ -4741,7 +4862,7 @@ loc_2481:
 	ex af,af'	; 2481
 	ld a,(0fe3ch)	; 2482
 	ex af,af'	; 2485
-	call loc_2A29	; 2486
+	call Track_SetLength	; 2486
 	ld (ix+4),b	; 2489
 	ld (ix+5),a	; 248C
 	inc hl	; 248F
@@ -4804,7 +4925,7 @@ loc_24EF:
 	sub 030h	; 24EF
 	inc hl	; 24F1
 	exx	; 24F2
-	ld hl,loc_23F4	; 24F3
+	ld hl,Track_ReadByte	; 24F3
 	push hl	; 24F6
 	ld e,a	; 24F7
 	add a,a	; 24F8
@@ -4814,47 +4935,47 @@ loc_24EF:
 	ld hl,MusicOpcodeTable	; 24FD
 	add hl,de	; 2500
 	jp (hl)	; 2501
-; MusicOpcodeTable [C] 48 jp instructions: bytes $30 to $5F of the music data (same table as in King of the Monsters 2)
+; MusicOpcodeTable [C] 48 jp instructions: bytes $30 to $5F of the music data
 MusicOpcodeTable:
 	jp loc_2592	; 2502
-	jp loc_2943	; 2505
-	jp loc_2943	; 2508
-	jp loc_2726	; 250B
-	jp loc_299B	; 250E
-	jp loc_29B7	; 2511
-	jp loc_29D0	; 2514
-	jp loc_272F	; 2517
-	jp loc_299B	; 251A
-	jp loc_293D	; 251D
-	jp loc_2A20	; 2520
-	jp loc_29E8	; 2523
+	jp Music31_Repeat	; 2505
+	jp Music31_Repeat	; 2508
+	jp Music33_Tempo	; 250B
+	jp Music34_RepeatEnd	; 250E
+	jp Music35_Call	; 2511
+	jp Music36_Return	; 2514
+	jp Music37_TimerA	; 2517
+	jp Music34_RepeatEnd	; 251A
+	jp Music39_Jump	; 251D
+	jp Music3A_Transpose	; 2520
+	jp Music3B_Effect	; 2523
 	jp loc_2592	; 2526
-	jp loc_2A0A	; 2529
+	jp Music3D_Gate	; 2529
 	jp loc_2592	; 252C
-	jp loc_2A14	; 252F
-	jp loc_28FB	; 2532
-	jp loc_28F7	; 2535
-	jp loc_292F	; 2538
-	jp loc_29F9	; 253B
-	jp loc_2857	; 253E
-	jp loc_2851	; 2541
-	jp loc_280A	; 2544
-	jp loc_27FE	; 2547
+	jp Music3F_Fade	; 252F
+	jp Music40_End	; 2532
+	jp Music41_Halt	; 2535
+	jp Music42_Restart	; 2538
+	jp Music43_VoiceB	; 253B
+	jp Music44_Side	; 253E
+	jp Music45_Clear	; 2541
+	jp Music46_SampleB	; 2544
+	jp Music47_NextTune	; 2547
 	jp loc_2592	; 254A
 	jp loc_2592	; 254D
 	jp loc_2592	; 2550
-	jp loc_27A0	; 2553
-	jp loc_2792	; 2556
+	jp Music4B_VibratoB	; 2553
+	jp Music4C_VibratoBOn	; 2556
 	jp loc_2842	; 2559
-	jp loc_2789	; 255C
+	jp Music4E_Lfo	; 255C
 	jp loc_2775	; 255F
-	jp loc_276C	; 2562
+	jp Music50_ChipWrite	; 2562
 	jp loc_2765	; 2565
 	jp loc_2799	; 2568
 	jp loc_274D	; 256B
 	jp loc_2715	; 256E
 	jp loc_26FB	; 2571
-	jp loc_26F2	; 2574
+	jp Music56_Volume	; 2574
 	jp loc_26A6	; 2577
 	jp loc_2693	; 257A
 	jp loc_2672	; 257D
@@ -4955,32 +5076,32 @@ loc_262C:
 	xor a	; 262C
 	ld (0fbf3h),a	; 262D
 	ld de,00088h	; 2630
-	call loc_2AC0	; 2633
+	call Ym_WriteB	; 2633
 	ld de,01c08h	; 2636
-	call loc_2AB5	; 2639
+	call Ym_WriteA	; 2639
 	ld de,01c00h	; 263C
-	call loc_2AB5	; 263F
+	call Ym_WriteA	; 263F
 	ret	; 2642
-	defb 0c9h	; 2643
+	ret	; 2643 not referenced
 loc_2644:
 	xor a	; 2644
 	ld (0fbfdh),a	; 2645
 	ld de,00090h	; 2648
-	call loc_2AC0	; 264B
+	call Ym_WriteB	; 264B
 	ld de,01c10h	; 264E
-	call loc_2AB5	; 2651
+	call Ym_WriteA	; 2651
 	ld de,01c00h	; 2654
-	call loc_2AB5	; 2657
+	call Ym_WriteA	; 2657
 	ret	; 265A
 loc_265B:
 	xor a	; 265B
 	ld (0fc07h),a	; 265C
 	ld de,000a0h	; 265F
-	call loc_2AC0	; 2662
+	call Ym_WriteB	; 2662
 	ld de,01c20h	; 2665
-	call loc_2AB5	; 2668
+	call Ym_WriteA	; 2668
 	ld de,01c00h	; 266B
-	call loc_2AB5	; 266E
+	call Ym_WriteA	; 266E
 	ret	; 2671
 loc_2672:
 	exx	; 2672
@@ -4988,13 +5109,13 @@ loc_2672:
 	ld (0fc38h),a	; 2674
 	ld (0fe33h),a	; 2677
 	ld de,01001h	; 267A
-	call loc_2AB5	; 267D
+	call Ym_WriteA	; 267D
 	ld de,01c80h	; 2680
-	call loc_2AB5	; 2683
+	call Ym_WriteA	; 2683
 	ld de,01c00h	; 2686
-	call loc_2AB5	; 2689
+	call Ym_WriteA	; 2689
 	ld de,01000h	; 268C
-	call loc_2AB5	; 268F
+	call Ym_WriteA	; 268F
 	ret	; 2692
 loc_2693:
 	exx	; 2693
@@ -5058,7 +5179,8 @@ loc_26D8:
 	ld (0fab9h),a	; 26ED
 	inc hl	; 26F0
 	ret	; 26F1
-loc_26F2:
+; Music56_Volume [C] 1 byte: volume + $80
+Music56_Volume:
 	exx	; 26F2
 	ld a,(hl)	; 26F3
 	sub 080h	; 26F4
@@ -5075,7 +5197,7 @@ loc_26FB:
 loc_2707:
 	xor a	; 2707
 	ld (0fe1ch),a	; 2708
-	call loc_0ADE	; 270B
+	call Ssg_AllOff	; 270B
 	ld sp,(0fe24h)	; 270E
 	jp loc_23D1	; 2712
 loc_2715:
@@ -5090,26 +5212,28 @@ loc_2715:
 	pop hl	; 2723
 	inc hl	; 2724
 	ret	; 2725
-loc_2726:
+; Music33_Tempo [C] 1 byte: timer B of the YM2610
+Music33_Tempo:
 	exx	; 2726
 	ld a,(hl)	; 2727
 	exx	; 2728
-	call loc_2A7D	; 2729
+	call Tempo_Set	; 2729
 	exx	; 272C
 	inc hl	; 272D
 	ret	; 272E
-loc_272F:
+; Music37_TimerA [C] 2 bytes: registers $25 and $24
+Music37_TimerA:
 	exx	; 272F
 	push ix	; 2730
 	ld ix,0faceh	; 2732
 	ld e,(hl)	; 2736
 	ld d,025h	; 2737
-	call loc_2AB5	; 2739
+	call Ym_WriteA	; 2739
 	ld (ix+5),e	; 273C
 	inc hl	; 273F
 	ld e,(hl)	; 2740
 	ld d,024h	; 2741
-	call loc_2AB5	; 2743
+	call Ym_WriteA	; 2743
 	ld (ix+4),e	; 2746
 	inc hl	; 2749
 	pop ix	; 274A
@@ -5119,15 +5243,15 @@ loc_274D:
 	ld a,(hl)	; 274E
 	ld e,a	; 274F
 	ld d,00dh	; 2750
-	call loc_2AB5	; 2752
+	call Ym_WriteA	; 2752
 	inc hl	; 2755
 	ld e,(hl)	; 2756
 	ld d,00bh	; 2757
-	call loc_2AB5	; 2759
+	call Ym_WriteA	; 2759
 	inc hl	; 275C
 	ld e,(hl)	; 275D
 	ld d,00ch	; 275E
-	call loc_2AB5	; 2760
+	call Ym_WriteA	; 2760
 	inc hl	; 2763
 	ret	; 2764
 loc_2765:
@@ -5136,13 +5260,14 @@ loc_2765:
 	ld (0fe1eh),a	; 2767
 	inc hl	; 276A
 	ret	; 276B
-loc_276C:
+; Music50_ChipWrite [C] 2 bytes: register and value
+Music50_ChipWrite:
 	exx	; 276C
 	ld d,(hl)	; 276D
 	inc hl	; 276E
 	ld e,(hl)	; 276F
 	inc hl	; 2770
-	call loc_2AB5	; 2771
+	call Ym_WriteA	; 2771
 	ret	; 2774
 loc_2775:
 	exx	; 2775
@@ -5160,14 +5285,16 @@ loc_2775:
 	exx	; 2786
 	inc hl	; 2787
 	ret	; 2788
-loc_2789:
+; Music4E_Lfo [C] 1 byte: register $22 of the YM2610
+Music4E_Lfo:
 	exx	; 2789
 	ld e,(hl)	; 278A
 	ld d,022h	; 278B
-	call loc_2AB5	; 278D
+	call Ym_WriteA	; 278D
 	inc hl	; 2790
 	ret	; 2791
-loc_2792:
+; Music4C_VibratoBOn [C] 1 byte
+Music4C_VibratoBOn:
 	exx	; 2792
 	ld a,(hl)	; 2793
 	ld (0fc36h),a	; 2794
@@ -5179,7 +5306,8 @@ loc_2799:
 	ld (0fc37h),a	; 279B
 	inc hl	; 279E
 	ret	; 279F
-loc_27A0:
+; Music4B_VibratoB [C] 8 bytes: vibrato of the ADPCM-B notes
+Music4B_VibratoB:
 	exx	; 27A0
 	ld a,(0fc3bh)	; 27A1
 	or a	; 27A4
@@ -5239,13 +5367,15 @@ loc_27DB:
 	inc hl	; 27F8
 	ld (0fab0h),de	; 27F9
 	ret	; 27FD
-loc_27FE:
+; Music47_NextTune [C] 1 byte: code of the tune to start
+Music47_NextTune:
 	exx	; 27FE
 	ld a,(hl)	; 27FF
 	call loc_104D	; 2800
 	ld sp,(0fe24h)	; 2803
 	jp loc_23D1	; 2807
-loc_280A:
+; Music46_SampleB [C] 1 byte: sample of the ADPCM-B notes
+Music46_SampleB:
 	exx	; 280A
 	ld a,(hl)	; 280B
 	cp 040h	; 280C
@@ -5291,12 +5421,14 @@ loc_284B:
 	djnz loc_284B	; 284D
 	exx	; 284F
 	ret	; 2850
-loc_2851:
+; Music45_Clear [C] clears $FC41
+Music45_Clear:
 	exx	; 2851
 	xor a	; 2852
 	ld (0fc41h),a	; 2853
 	ret	; 2856
-loc_2857:
+; Music44_Side [C] 1 byte: left, right or both
+Music44_Side:
 	ld a,(0fe3ch)	; 2857
 	cp 005h	; 285A
 	jr c,loc_286B	; 285C
@@ -5315,7 +5447,7 @@ loc_286B:
 	ld h,000h	; 2874
 	ld de,0faaeh	; 2876
 	call loc_2895	; 2879
-	call loc_2AB5	; 287C
+	call Ym_WriteA	; 287C
 	exx	; 287F
 	ret	; 2880
 loc_2881:
@@ -5327,7 +5459,7 @@ loc_2881:
 	ld h,000h	; 2888
 	ld de,0fb35h	; 288A
 	call loc_2895	; 288D
-	call loc_2AC0	; 2890
+	call Ym_WriteB	; 2890
 	exx	; 2893
 	ret	; 2894
 loc_2895:
@@ -5400,49 +5532,54 @@ loc_28F4:
 	exx	; 28F4
 	inc hl	; 28F5
 	ret	; 28F6
-loc_28F7:
+; Music41_Halt [C] stops the Z80
+Music41_Halt:
 	exx	; 28F7
 	di	; 28F8
 	halt	; 28F9
 	ret	; 28FA
-loc_28FB:
+; Music40_End [C] end of the tune
+Music40_End:
 	exx	; 28FB
 loc_28FC:
 	xor a	; 28FC
 	ld (0fe2dh),a	; 28FD
 	ld (0fe2ch),a	; 2900
-	call loc_0AC5	; 2903
+	call Fm_AllOff	; 2903
 	ld a,(0fe33h)	; 2906
 	or a	; 2909
 	jr nz,loc_291E	; 290A
 	ld de,01001h	; 290C
-	call loc_2AB5	; 290F
+	call Ym_WriteA	; 290F
 	ld de,01000h	; 2912
-	call loc_2AB5	; 2915
+	call Ym_WriteA	; 2915
 	ld de,00087h	; 2918
-	call loc_2AC0	; 291B
+	call Ym_WriteB	; 291B
 loc_291E:
 	ld d,001h	; 291E
 	ld e,03fh	; 2920
-	call loc_2AC0	; 2922
-	call loc_019D	; 2925
+	call Ym_WriteB	; 2922
+	call Bank_SetDefault	; 2925
 	ld sp,(0fe24h)	; 2928
 	jp loc_23D1	; 292C
-loc_292F:
+; Music42_Restart [C] back to the first byte of the track
+Music42_Restart:
 	exx	; 292F
 	ld l,(ix+11)	; 2930
 	ld h,(ix+12)	; 2933
 	ld (ix+9),l	; 2936
 	ld (ix+10),h	; 2939
 	ret	; 293C
-loc_293D:
+; Music39_Jump [C] 2 bytes: address; ends most looping tunes
+Music39_Jump:
 	exx	; 293D
 	ld e,(hl)	; 293E
 	inc hl	; 293F
 	ld h,(hl)	; 2940
 	ld l,e	; 2941
 	ret	; 2942
-loc_2943:
+; Music31_Repeat [C] start of a passage played n times; 1 byte: n
+Music31_Repeat:
 	ld hl,0f827h	; 2943
 	call loc_295C	; 2946
 	exx	; 2949
@@ -5507,7 +5644,8 @@ loc_2993:
 	ld d,000h	; 2997
 	add hl,de	; 2999
 	ret	; 299A
-loc_299B:
+; Music34_RepeatEnd [C] end of the passage
+Music34_RepeatEnd:
 	ld hl,0f827h	; 299B
 	call loc_295C	; 299E
 	ld a,(hl)	; 29A1
@@ -5530,7 +5668,8 @@ loc_29B2:
 	dec (hl)	; 29B4
 	exx	; 29B5
 	ret	; 29B6
-loc_29B7:
+; Music35_Call [C] plays a passage kept elsewhere; 2 bytes: address
+Music35_Call:
 	ld hl,0f957h	; 29B7
 	call loc_295C	; 29BA
 	inc (hl)	; 29BD
@@ -5550,7 +5689,8 @@ loc_29B7:
 	ld (hl),d	; 29CD
 	exx	; 29CE
 	ret	; 29CF
-loc_29D0:
+; Music36_Return [C] end of a passage that was called
+Music36_Return:
 	exx	; 29D0
 	push hl	; 29D1
 	ld hl,0f957h	; 29D2
@@ -5569,19 +5709,21 @@ loc_29D0:
 loc_29E6:
 	pop hl	; 29E6
 	ret	; 29E7
-loc_29E8:
+; Music3B_Effect [C] 1 byte: number in EffectBank18
+Music3B_Effect:
 	exx	; 29E8
 	push ix	; 29E9
 	push iy	; 29EB
 	push hl	; 29ED
 	ld a,(hl)	; 29EE
-	call loc_0296	; 29EF
+	call PlayEffectBank18	; 29EF
 	pop hl	; 29F2
 	pop iy	; 29F3
 	pop ix	; 29F5
 	inc hl	; 29F7
 	ret	; 29F8
-loc_29F9:
+; Music43_VoiceB [C] 1 byte: number in VoiceBank19
+Music43_VoiceB:
 	exx	; 29F9
 	push ix	; 29FA
 	push iy	; 29FC
@@ -5593,14 +5735,16 @@ loc_29F9:
 	pop ix	; 2A06
 	inc hl	; 2A08
 	ret	; 2A09
-loc_2A0A:
+; Music3D_Gate [C] 1 byte: row of GateTable
+Music3D_Gate:
 	exx	; 2A0A
 	ld b,(hl)	; 2A0B
 	ld a,(0fe3ch)	; 2A0C
 	call loc_2A6B	; 2A0F
 	inc hl	; 2A12
 	ret	; 2A13
-loc_2A14:
+; Music3F_Fade [C] 1 byte: speed
+Music3F_Fade:
 	exx	; 2A14
 	ld a,001h	; 2A15
 	ld (0fe27h),a	; 2A17
@@ -5608,14 +5752,16 @@ loc_2A14:
 	ld (iy+2),a	; 2A1B
 	inc hl	; 2A1E
 	ret	; 2A1F
-loc_2A20:
+; Music3A_Transpose [C] 1 byte: semitones + $88
+Music3A_Transpose:
 	exx	; 2A20
 	ld a,(hl)	; 2A21
 	sub 088h	; 2A22
 	ld (ix+7),a	; 2A24
 	inc hl	; 2A27
 	ret	; 2A28
-loc_2A29:
+; Track_SetLength [C] length of a note in ticks
+Track_SetLength:
 	push hl	; 2A29
 	ld c,a	; 2A2A
 	rrca	; 2A2B
@@ -5651,7 +5797,7 @@ loc_2A52:
 	ld a,c	; 2A52
 	ld e,b	; 2A53
 	ld d,000h	; 2A54
-	ld hl,dat_2BAB	; 2A56
+	ld hl,GateTable	; 2A56
 	add hl,de	; 2A59
 	add a,a	; 2A5A
 	add a,a	; 2A5B
@@ -5685,12 +5831,13 @@ loc_2A6B:
 	pop hl	; 2A7A
 	pop af	; 2A7B
 	ret	; 2A7C
-loc_2A7D:
+; Tempo_Set [C] YM2610 timer B
+Tempo_Set:
 	push ix	; 2A7D
 	ld ix,0faceh	; 2A7F
 	ld e,a	; 2A83
 	ld d,026h	; 2A84
-	call loc_2AB5	; 2A86
+	call Ym_WriteA	; 2A86
 	ld (ix+6),a	; 2A89
 	pop ix	; 2A8C
 	ret	; 2A8E
@@ -5705,16 +5852,17 @@ loc_2A8F:
 	add hl,de	; 2A9E
 	ld e,(hl)	; 2A9F
 	ld d,025h	; 2AA0
-	call loc_2AB5	; 2AA2
+	call Ym_WriteA	; 2AA2
 	ld (ix+5),e	; 2AA5
 	inc hl	; 2AA8
 	ld e,(hl)	; 2AA9
 	ld d,024h	; 2AAA
-	call loc_2AB5	; 2AAC
+	call Ym_WriteA	; 2AAC
 	ld (ix+4),e	; 2AAF
 	pop ix	; 2AB2
 	ret	; 2AB4
-loc_2AB5:
+; Ym_WriteA [C] register D = E, first port
+Ym_WriteA:
 	push af	; 2AB5
 	ld a,d	; 2AB6
 	out (004h),a	; 2AB7
@@ -5724,7 +5872,8 @@ loc_2AB5:
 	rst 010h	; 2ABD
 	pop af	; 2ABE
 	ret	; 2ABF
-loc_2AC0:
+; Ym_WriteB [C] register D = E, second port
+Ym_WriteB:
 	push af	; 2AC0
 	ld a,d	; 2AC1
 	out (006h),a	; 2AC2
@@ -5832,7 +5981,7 @@ loc_2B57:
 	ld d,a	; 2B5B
 	ld a,b	; 2B5C
 	ld e,b	; 2B5D
-	call loc_2AB5	; 2B5E
+	call Ym_WriteA	; 2B5E
 	pop de	; 2B61
 	ex af,af'	; 2B62
 	ret	; 2B63
@@ -5849,7 +5998,7 @@ loc_2B64:
 	ld d,a	; 2B74
 	ld e,b	; 2B75
 	ld (ix+8),e	; 2B76
-	call loc_2AC0	; 2B79
+	call Ym_WriteB	; 2B79
 	pop ix	; 2B7C
 	pop de	; 2B7E
 	pop af	; 2B7F
@@ -5861,7 +6010,7 @@ loc_2B81:
 	ld (ix+11),b	; 2B88
 	ld d,01bh	; 2B8B
 	ld e,b	; 2B8D
-	call loc_2AB5	; 2B8E
+	call Ym_WriteA	; 2B8E
 	pop ix	; 2B91
 	pop de	; 2B93
 	ret	; 2B94
@@ -5869,14 +6018,17 @@ dat_2B95:
 	defb 008h,008h,008h,008h,00ah,00eh,00eh,00fh	; 2B95
 dat_2B9D:
 	defb 0ebh,002h,0d5h,001h,0c0h,000h,051h,000h,032h,000h,028h,000h,01eh,000h	; 2B9D
-dat_2BAB:
+; GateTable [C] ticks cut from the end of a note: 8 columns of the length / 4, 8 rows chosen by command $3D
+GateTable:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,001h,001h,001h,001h,001h,001h,001h,001h	; 2BAB
 	defb 001h,001h,001h,001h,002h,002h,002h,002h,001h,001h,002h,002h,002h,002h,003h,003h	; 2BBB
 	defb 001h,001h,002h,002h,003h,003h,004h,004h,001h,001h,002h,003h,003h,004h,005h,005h	; 2BCB
 	defb 001h,002h,002h,003h,004h,005h,005h,006h,001h,002h,003h,004h,004h,005h,006h,007h	; 2BDB
-dat_2BEB:
+; ChannelBits [C] 1, 2, 4, 8, 16, 32
+ChannelBits:
 	defb 001h,002h,004h,008h,010h,020h	; 2BEB
-dat_2BF1:
+; ReplyTable [C] answer to codes $FC, $FD and $FE; 0 = answer the code itself. The 68000 never reads it
+ReplyTable:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 2BF1
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 2C01
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 2C11
@@ -5895,13 +6047,14 @@ dat_2BF1:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,043h,012h,021h,000h	; 2CE1
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 2CF1
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 2D01
-; MusicBanks [C] 1 = the tune is in the second position of the ROM windows (read at $107F)
+; MusicBanks [C] 1 = the tune is in the second position of the ROM windows
 MusicBanks:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,001h,001h,001h,001h,000h	; 2D10
 	defb 000h,000h,001h,000h,000h,000h,000h,000h,000h,001h,001h,001h,000h,000h,001h,000h	; 2D20
 	defb 000h,001h,000h,000h,001h,000h,000h,001h,000h,000h,000h,000h,000h,000h,000h,000h	; 2D30
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 2D40
-dat_2D50:
+; FmPatches [C] 20 FM instruments of 52 bytes
+FmPatches:
 	defb 001h,004h,000h,000h,000h,000h,000h,000h,006h,001h,014h,000h,01ah,000h,000h,001h	; 2D50
 	defb 003h,001h,019h,019h,019h,019h,002h,006h,002h,00ch,00ah,00ah,009h,00fh,001h,001h	; 2D60
 	defb 000h,00ah,003h,003h,003h,004h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 2D70
@@ -5967,7 +6120,7 @@ dat_2D50:
 	defb 000h,000h,000h,000h,006h,001h,014h,000h,01ah,000h,000h,001h,003h,001h,019h,019h	; 3130
 	defb 019h,019h,002h,006h,002h,00ch,00ah,00ah,009h,00fh,001h,001h,000h,00ah,004h,005h	; 3140
 	defb 002h,005h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 3150
-; MusicTable [C] address of each tune, from command $20 (read at $10A5)
+; MusicTable [C] address of each tune, from code $20
 MusicTable:
 	defb 06fh,05bh,0e4h,05bh,02bh,083h,083h,09bh,000h,000h,000h,000h,0f3h,0ach,022h,0b4h	; 3160
 	defb 000h,000h,000h,000h,041h,0bdh,000h,080h,001h,090h,066h,09bh,0cch,0ach,09eh,0cbh	; 3170
@@ -5977,7 +6130,7 @@ MusicTable:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 31B0
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 31C0
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,011h,0f5h	; 31D0
-; SsgEffectTable [C] SSG effects $60-$68, $7F (docs/sound.md)
+; SsgEffectTable [C] address of each SSG effect, from code $60
 SsgEffectTable:
 	defb 0d3h,034h,00eh,036h,0b9h,036h,019h,037h,0c1h,037h,0eeh,037h,0dbh,038h,0ceh,039h	; 31E0
 	defb 0b2h,03ah,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 31F0
@@ -6137,13 +6290,16 @@ SsgEffectTable:
 	defb 0a0h,004h,006h,0a0h,004h,08ah,0c4h,004h,004h,0c4h,004h,088h,0c4h,004h,004h,0c4h	; 3B90
 	defb 004h,086h,0c4h,004h,003h,0c4h,004h,084h,0c4h,004h,002h,0c4h,004h,082h,0c4h,004h	; 3BA0
 	defb 001h,0c4h,055h,030h,040h,000h,00ah,040h,000h,042h	; 3BB0
-dat_3BBA:
+; EffectBank18Allowed [C] bitmap: numbers that $18 may play
+EffectBank18Allowed:
 	defb 000h,000h,000h,000h,000h,000h,000h,01fh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0feh,003h	; 3BBA
 	defb 0ffh,0ffh,03fh,003h,000h,007h,0e0h,07fh,0e0h,0f3h,0c0h,01fh,0ffh,0ffh,000h,000h	; 3BCA
-dat_3BDA:
+; EffectBank1AAllowed [C] bitmap: numbers that $1A may play
+EffectBank1AAllowed:
 	defb 000h,000h,07fh,0ffh,00fh,0c0h,001h,01fh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 3BDA
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0feh,07fh,0ffh,0fbh,0ffh,0ffh,0ffh,0ffh,000h,000h	; 3BEA
-dat_3BFA:
+; EffectBank18 [C] 240 records of 11 bytes: priority, start, end, repeats, repeat start and end, volume and side; also read by the music
+EffectBank18:
 	defb 001h,000h,000h,088h,001h,000h,000h,000h,0ffh,0ffh,0dfh,001h,089h,001h,0d3h,001h	; 3BFA
 	defb 000h,000h,000h,0ffh,0ffh,0dfh,001h,0d4h,001h,0dbh,001h,000h,000h,000h,0ffh,0ffh	; 3C0A
 	defb 0dfh,001h,0dch,001h,0e3h,001h,000h,000h,000h,0ffh,0ffh,0dfh,001h,0e4h,001h,0ech	; 3C1A
@@ -6311,7 +6467,8 @@ dat_417F:
 	defb 0feh,00ch,054h,00dh,000h,000h,000h,0ffh,0ffh,0dch,004h,0feh,00ch,054h,00dh,000h	; 461F
 	defb 000h,000h,0ffh,0ffh,05fh,005h,086h,022h,0beh,022h,000h,000h,000h,0ffh,0ffh,0dfh	; 462F
 	defb 005h,065h,023h,09bh,023h,000h,000h,000h,0ffh,0ffh,0dfh	; 463F
-dat_464A:
+; EffectBank1A [C] 240 records, same format
+EffectBank1A:
 	defb 001h,000h,000h,0ffh,0ffh,000h,000h,000h,0ffh,0ffh,0d0h,001h,000h,000h,0ffh,0ffh	; 464A
 	defb 000h,000h,000h,0ffh,0ffh,0d0h,001h,000h,000h,0ffh,0ffh,000h,000h,000h,0ffh,0ffh	; 465A
 	defb 0d0h,001h,000h,000h,0ffh,0ffh,000h,000h,000h,0ffh,0ffh,0d0h,001h,000h,000h,0ffh	; 466A
@@ -6477,16 +6634,20 @@ dat_464A:
 	defb 000h,0ffh,0ffh,0dah,011h,000h,018h,015h,018h,000h,000h,000h,0ffh,0ffh,05fh,010h	; 506A
 	defb 0a5h,017h,0d6h,017h,000h,000h,000h,0ffh,0ffh,09fh,010h,0a5h,017h,0d6h,017h,000h	; 507A
 	defb 000h,000h,0ffh,0ffh,0dah,010h,0a5h,017h,0d6h,017h,000h,000h,000h,0ffh,0ffh,05fh	; 508A
-dat_509A:
+; EffectSequenceTable [C] address of each small sequence
+EffectSequenceTable:
 	defb 020h,032h,0a8h,032h,0c4h,032h,0e9h,032h,00bh,033h,02dh,033h,047h,033h,063h,033h	; 509A
 	defb 07fh,033h,019h,034h	; 50AA
-dat_50AE:
+; VoiceBank19Allowed [C] empty
+VoiceBank19Allowed:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 50AE
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 50BE
-dat_50CE:
+; VoiceBank1BAllowed [C] empty
+VoiceBank1BAllowed:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 50CE
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 50DE
-dat_50EE:
+; VoiceBank19 [C] records of 26 bytes for ADPCM-B
+VoiceBank19:
 	defb 001h,000h,028h,0e0h,028h,000h,000h,024h,0ffh,023h,0b3h,06eh,080h,000h,030h,000h	; 50EE
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,001h,0e1h,028h,0b6h,029h,000h	; 50FE
 	defb 000h,024h,0ffh,023h,0b3h,06eh,080h,000h,030h,000h,000h,000h,000h,000h,000h,000h	; 510E
@@ -6629,7 +6790,7 @@ dat_586E:
 	defb 000h,000h,000h,000h,0eah,0b9h,00fh,0d0h,089h,06eh,020h,07ch,0cch,08bh,0dah,093h	; 593E
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 594E
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 595E
-; CommandKinds [C] 256 bytes: the kind of each command (1 system, 2 music, 3 ADPCM-A, 4 ADPCM-B, 5 SSG)
+; CommandKinds [C] kind of each code: 1 system, 2 music, 3 effect, 4 voice, 5 SSG, 0 ignored
 CommandKinds:
 	defb 001h,001h,001h,001h,001h,001h,001h,001h,001h,001h,001h,001h,001h,001h,001h,001h	; 596E
 	defb 001h,001h,001h,001h,001h,001h,001h,001h,001h,001h,001h,001h,001h,001h,001h,000h	; 597E
@@ -6647,17 +6808,20 @@ CommandKinds:
 	defb 003h,003h,003h,003h,003h,003h,003h,003h,003h,003h,003h,003h,003h,003h,003h,003h	; 5A3E
 	defb 003h,003h,003h,003h,000h,003h,003h,003h,003h,000h,000h,000h,000h,000h,000h,000h	; 5A4E
 	defb 003h,003h,003h,003h,003h,003h,003h,003h,003h,003h,003h,003h,000h,000h,000h,003h	; 5A5E
-dat_5A6E:
+; VoiceNumbers [C] number of codes $80 to $BF
+VoiceNumbers:
 	defb 000h,000h,000h,000h,000h,000h,000h,019h,01ah,000h,01ch,01eh,000h,021h,000h,023h	; 5A6E
 	defb 000h,000h,0f7h,000h,000h,031h,032h,033h,034h,000h,000h,000h,000h,000h,000h,000h	; 5A7E
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 5A8E
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 5A9E
-dat_5AAE:
+; EffectNumbers [C] number of codes $C0 to $FF
+EffectNumbers:
 	defb 077h,078h,079h,07ah,07bh,07ch,07dh,090h,091h,098h,099h,09ah,09bh,09ch,09dh,09bh	; 5AAE
 	defb 09ch,09dh,09bh,09ch,09dh,0a0h,0a1h,0a2h,0a6h,0a7h,0a8h,0a3h,0a4h,0a5h,0a9h,0aah	; 5ABE
 	defb 0abh,0f5h,0f6h,0f0h,0ach,0b3h,0b4h,0b5h,0f7h,000h,000h,000h,000h,000h,000h,000h	; 5ACE
 	defb 0c3h,0c4h,0c7h,0cch,0cdh,0f2h,0f3h,0f4h,0dah,0c5h,0c6h,06ch,000h,000h,000h,0b6h	; 5ADE
-dat_5AEE:
+; OverrideCode [C] the one code that plays even when effects are off
+OverrideCode:
 	defb 07fh	; 5AEE
 dat_5AEF:
 	defb 09eh,003h,08fh,002h,0dfh,002h,000h,000h,06ah,003h,0d5h,003h,04eh,004h,000h,000h	; 5AEF
@@ -6669,6 +6833,6 @@ dat_5B2F:
 	defb 000h,000h,000h,000h,0ddh,008h,0e6h,007h,0e8h,00eh,048h,00dh,0d5h,00bh,02bh,00bh	; 5B3F
 	defb 0beh,009h,0ddh,00dh,054h,00ch,0cbh,0ffh,055h,00ah,02fh,009h,029h,008h,0cbh,0ffh	; 5B4F
 	defb 0cbh,0ffh,0cbh,0ffh,0a8h,008h,0b1h,007h,0b3h,00eh,013h,00dh,0a0h,00bh,0f6h,00ah	; 5B5F
-; MusicData [C] first tune (MusicTable entry 0); the music data runs to the end of the ROM
+; MusicData [C] music data from here on, to the end of the ROM
 ; the bytes come from the dump (build/m1_music.bin)
 	incbin "build/m1_music.bin"

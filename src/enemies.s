@@ -2396,6 +2396,7 @@ Fish_Script19Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script19:
 	dc.l	Fish_Script19Values
+| row [C]: pointers
 tbl_013B2A:
 	dc.l	Fish_WalkIn
 	dc.l	Fish_StartLineUp
@@ -2412,6 +2413,7 @@ Fish_Script20Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script20:
 	dc.l	Fish_Script20Values
+| row [C]: pointers
 tbl_013B7E:
 	dc.l	Fish_RunIn
 	dc.l	Fish_StartLineUpB
@@ -2427,6 +2429,7 @@ Fish_Script21Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script21:
 	dc.l	Fish_Script21Values
+| row [C]: pointers
 tbl_013BC2:
 	dc.l	Fish_Emerge
 	dc.l	Fish_StartLineUpB
@@ -2446,6 +2449,7 @@ Fish_Script22Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script22:
 	dc.l	Fish_Script22Values
+| row [C]: pointers
 tbl_013C52:
 	dc.l	Fish_Emerge
 	dc.l	Fish_StartLineUp
@@ -2465,6 +2469,7 @@ Fish_Script23Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Fish_Script23:
 	dc.l	Fish_Script23Values
+| row [C]: pointers
 tbl_013CA6:
 	dc.l	Fish_RunIn
 	dc.l	Fish_StartLineUpB
@@ -2727,6 +2732,7 @@ Fish_OnHit02End:
 	jsr	(Obj_ReleaseScrollLock).w	| 01400A
 	jmp	(Task_Kill).l	| 01400E
 | Fish_OnHitTable [I] pointer table read by Fish_OnHitBlink (code read 2026-12-22)
+| row [C]: pointers
 Fish_OnHitTable:
 	dc.l	Fish_OnHit00Nothing
 	dc.l	Fish_OnHit01Nothing
@@ -3163,11 +3169,13 @@ Fish_AttackTable:
 	dc.l	Fish_AttackValues
 	dc.l	Fish_AttackValues2
 | Fish_AttackValues [C] values read by Fish_AttackTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Fish_AttackValues:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x0C,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x000C,0x0000,0x0000,0xFFFF
 | Fish_AttackValues2 [C] values read by Fish_AttackTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Fish_AttackValues2:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x0A,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x000A,0x0000,0x0000,0xFFFF
 | BigFish_Spawn28 [C] EnemySpawnTable entry 28, code $09: blue lion beast with a yellow mane; in the forced area 1 spawn it stayed at the right edge for 1,000 frames (MAME snapshots, 2026-12-21)
 BigFish_Spawn28:
 	move.w	#0x9,0x72(a6)	| 014670
@@ -3239,6 +3247,7 @@ BigFish_Spawn28Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_Script:
 	dc.l	BigFish_Spawn28Values
+| row [C]: pointers
 tbl_01476C:
 	dc.l	BigFish_Spawn28WaitWave
 	dc.l	BigFish_ResumeSaved
@@ -3251,6 +3260,7 @@ BigFish_MoveValues:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable:
 	dc.l	BigFish_MoveValues
+| row [C]: pointers
 tbl_014798:
 	dc.l	BigFish_Move1Curl
 	dc.l	BigFish_ResumeSaved
@@ -3263,6 +3273,7 @@ BigFish_MoveValues2:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable2:
 	dc.l	BigFish_MoveValues2
+| row [C]: pointers
 tbl_0147C4:
 	dc.l	BigFish_Move2LeapAtP1
 	dc.l	BigFish_ResumeSaved
@@ -3275,6 +3286,7 @@ BigFish_MoveValues3:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable3:
 	dc.l	BigFish_MoveValues3
+| row [C]: pointers
 tbl_0147F0:
 	dc.l	BigFish_Move3Leap
 	dc.l	BigFish_ResumeSaved
@@ -3287,6 +3299,7 @@ BigFish_MoveValues4:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable4:
 	dc.l	BigFish_MoveValues4
+| row [C]: pointers
 tbl_01481C:
 	dc.l	BigFish_Move4CurlLeap
 	dc.l	BigFish_ResumeSaved
@@ -3299,6 +3312,7 @@ BigFish_MoveValues5:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable5:
 	dc.l	BigFish_MoveValues5
+| row [C]: pointers
 tbl_014848:
 	dc.l	BigFish_Move5CurlWalk
 	dc.l	BigFish_ResumeSaved
@@ -3311,6 +3325,7 @@ BigFish_MoveValues6:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable6:
 	dc.l	BigFish_MoveValues6
+| row [C]: pointers
 tbl_014874:
 	dc.l	BigFish_Move6Stand
 	dc.l	BigFish_ResumeSaved
@@ -3323,6 +3338,7 @@ BigFish_MoveValues7:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 BigFish_MoveTable7:
 	dc.l	BigFish_MoveValues7
+| row [C]: pointers
 tbl_0148A0:
 	dc.l	BigFish_Move7CurlBounce
 	dc.l	BigFish_ResumeSaved
@@ -4580,8 +4596,9 @@ loc_015972:
 BigFish_DieTable:
 	dc.l	BigFish_DieValues
 | BigFish_DieValues [C] values read by BigFish_DieTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 BigFish_DieValues:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x0B,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x000B,0x0000,0x0000,0xFFFF
 | SkullFace_Spawn29 [C] EnemySpawnTable entry 29, code $0E: red demon face in green flames that floats about the screen (forced spawn in area 1, MAME snapshots, 2026-12-21)
 SkullFace_Spawn29:
 	move.w	#0xE,0x72(a6)	| 015984
@@ -4656,6 +4673,7 @@ SkullFace_UnusedFixedScript:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_Script:
 	dc.l	SkullFace_UnusedFixedScript
+| row [C]: pointers
 tbl_015A88:
 	dc.l	SkullFace_Spawn29WaitWave
 	dc.l	SkullFace_ResumeSaved
@@ -4668,6 +4686,8 @@ SkullFace_MoveValues:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_MoveTable:
 	dc.l	SkullFace_MoveValues
+| row [C]: pointers
+dat_015AB4:
 	dc.l	SkullFace_Move1
 	dc.l	SkullFace_ResumeSaved
 | SkullFace_MoveValues2 [C] values read by SkullFace_MoveTable2 (code read 2026-12-22) [read in MAME, step 6]
@@ -4690,6 +4710,8 @@ SkullFace_MoveValues3:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_MoveTable3:
 	dc.l	SkullFace_MoveValues3
+| row [C]: pointers
+dat_015B0C:
 	dc.l	SkullFace_Move3
 	dc.l	SkullFace_ResumeSaved
 | SkullFace_MoveValues4 [C] values read by SkullFace_MoveTable4 (code read 2026-12-22) [read in MAME, step 6]
@@ -4701,6 +4723,8 @@ SkullFace_MoveValues4:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_MoveTable4:
 	dc.l	SkullFace_MoveValues4
+| row [C]: pointers
+dat_015B38:
 	dc.l	SkullFace_Move4Breath
 	dc.l	SkullFace_ResumeSaved
 | SkullFace_MoveValues5 [C] values read by SkullFace_MoveTable5 (code read 2026-12-22) [read in MAME, step 6]
@@ -4712,6 +4736,8 @@ SkullFace_MoveValues5:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_MoveTable5:
 	dc.l	SkullFace_MoveValues5
+| row [C]: pointers
+dat_015B64:
 	dc.l	SkullFace_Move5Breath
 	dc.l	SkullFace_ResumeSaved
 | SkullFace_MoveValues6 [C] values read by SkullFace_MoveTable6 (code read 2026-12-22) [read in MAME, step 6]
@@ -4736,6 +4762,8 @@ SkullFace_MoveValues7:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_MoveTable7:
 	dc.l	SkullFace_MoveValues7
+| row [C]: pointers
+dat_015BBC:
 	dc.l	SkullFace_Move7
 	dc.l	SkullFace_ResumeSaved
 | SkullFace_PartBlinkNothing [C] returns at once; branched to from SkullFace_PartBlink (code read 2026-12-22) [ran in MAME, step 6]
@@ -5201,6 +5229,7 @@ SkullFace_HitPickTable:
 	dc.l	SkullFace_HitPick01Chain
 	dc.l	SkullFace_HitPick02Chain
 | SkullFace_HitPickTable2 [I] pointer table read by SkullFace_HitPickDispatch (code read 2026-12-22)
+| row [C]: pointers
 SkullFace_HitPickTable2:
 	dc.l	SkullFace_HitPick00Chain3
 	dc.l	SkullFace_HitPick01Chain3
@@ -6730,26 +6759,33 @@ SkullFace_Spawn29Table2:
 	dc.l	SkullFace_Spawn29Values6
 	dc.l	SkullFace_Spawn29Values7
 | SkullFace_Spawn29Values [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 SkullFace_Spawn29Values:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0001,0x0000,0x0000,0xFFFF
 | SkullFace_Spawn29Values2 [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 SkullFace_Spawn29Values2:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x09,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0009,0x0000,0x0000,0xFFFF
 | SkullFace_Spawn29Values3 [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 SkullFace_Spawn29Values3:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x0B,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x000B,0x0000,0x0000,0xFFFF
 | SkullFace_Spawn29Values4 [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 SkullFace_Spawn29Values4:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x0D,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x000D,0x0000,0x0000,0xFFFF
 | SkullFace_Spawn29Values5 [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 SkullFace_Spawn29Values5:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x1C,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x001C,0x0000,0x0000,0xFFFF
 | SkullFace_Spawn29Values6 [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 SkullFace_Spawn29Values6:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x19,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0019,0x0000,0x0000,0xFFFF
 | SkullFace_Spawn29Values7 [C] values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 SkullFace_Spawn29Values7:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x0E,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x000E,0x0000,0x0000,0xFFFF
 | PuppetWarrior_Spawn31 [C] EnemySpawnTable entry 31, code $12: the same armoured samurai holding a blond woman (viewer sheet 12 and MAME snapshots 2026-12-22; was described as a blond warrior); +$B6 = $FF, enters by PuppetWarrior_Aim (forced spawn in area 1, MAME snapshots, 2026-12-21)
 PuppetWarrior_Spawn31:
 	move.w	#0x12,0x72(a6)	| 017670
@@ -8845,6 +8881,7 @@ Soldier_MoveValues:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script34:
 	dc.l	Soldier_MoveValues
+| row [C]: pointers
 tbl_019380:
 	dc.l	Soldier_WalkAcross
 	dc.l	Soldier_NextStateDispatch
@@ -8858,6 +8895,7 @@ Soldier_Script35Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script35:
 	dc.l	Soldier_Script35Values
+| row [C]: pointers
 tbl_0193BC:
 	dc.l	Soldier_WaitWaveA
 	dc.l	Soldier_DropIn
@@ -8872,6 +8910,7 @@ Soldier_Script36Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script36:
 	dc.l	Soldier_Script36Values
+| row [C]: pointers
 tbl_0193FC:
 	dc.l	Soldier_WaitWaveB
 	dc.l	Soldier_DropIn
@@ -8885,6 +8924,7 @@ Soldier_Script37Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script37:
 	dc.l	Soldier_Script37Values
+| row [C]: pointers
 tbl_01942C:
 	dc.l	Soldier_WaitWaveRandomSide
 	dc.l	Soldier_NextStateDispatch
@@ -8897,6 +8937,7 @@ Soldier_Script38Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_Script38:
 	dc.l	Soldier_Script38Values
+| row [C]: pointers
 tbl_019458:
 	dc.l	Soldier_WaitWaveTruck
 	dc.l	Soldier_NextStateDispatch
@@ -8909,6 +8950,7 @@ Soldier_MoveValues2:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable:
 	dc.l	Soldier_MoveValues2
+| row [C]: pointers
 tbl_019484:
 	dc.l	Soldier_JumpAtP1
 	dc.l	Soldier_NextStateDispatch
@@ -8921,6 +8963,7 @@ Soldier_MoveValues3:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable2:
 	dc.l	Soldier_MoveValues3
+| row [C]: pointers
 tbl_0194B0:
 	dc.l	Soldier_FireRifle
 	dc.l	Soldier_NextStateDispatch
@@ -8933,6 +8976,7 @@ Soldier_MoveValues4:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable3:
 	dc.l	Soldier_MoveValues4
+| row [C]: pointers
 tbl_0194DC:
 	dc.l	Soldier_Throw
 	dc.l	Soldier_NextStateDispatch
@@ -8945,6 +8989,7 @@ Soldier_MoveValues5:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable4:
 	dc.l	Soldier_MoveValues5
+| row [C]: pointers
 tbl_019508:
 	dc.l	Soldier_FireRifleB
 	dc.l	Soldier_NextStateDispatch
@@ -8957,6 +9002,7 @@ Soldier_MoveValues6:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable5:
 	dc.l	Soldier_MoveValues6
+| row [C]: pointers
 tbl_019534:
 	dc.l	Soldier_StepDepth
 	dc.l	Soldier_NextStateDispatch
@@ -8989,6 +9035,7 @@ Soldier_MoveValues9:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable8:
 	dc.l	Soldier_MoveValues9
+| row [C]: pointers
 tbl_019590:
 	dc.l	Soldier_Action05
 	dc.l	Soldier_NextStateDispatch
@@ -9001,6 +9048,7 @@ Soldier_MoveValues10:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Soldier_MoveTable9:
 	dc.l	Soldier_MoveValues10
+| row [C]: pointers
 tbl_0195BC:
 	dc.l	Soldier_Action10
 	dc.l	Soldier_NextStateDispatch
@@ -9363,6 +9411,7 @@ Soldier_OnHitSoundAnim0CBlinkWait:
 	move.l	0xA4(a6),(a6)	| 019A6C
 	bra.w	Soldier_FrameNoCollide	| 019A70
 | Soldier_OnHitDispatch_1Table [I] pointer table read by Soldier_OnHitDispatch_1 (code read 2026-12-22)
+| row [C]: pointers
 Soldier_OnHitDispatch_1Table:
 	dc.l	Soldier_OnHitDispatch_100Nothing
 	dc.l	Soldier_OnHitDispatch_101Nothing
@@ -10581,20 +10630,25 @@ Soldier_OnHitSoundAnim0CTable:
 	dc.l	Soldier_OnHitSoundAnim0CValues4
 	dc.l	Soldier_OnHitSoundAnim0CValues5
 | Soldier_OnHitSoundAnim0CValues [C] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Soldier_OnHitSoundAnim0CValues:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x0D,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x000D,0x0000,0x0000,0xFFFF
 | Soldier_OnHitSoundAnim0CValues2 [C] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Soldier_OnHitSoundAnim0CValues2:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x09,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0009,0x0000,0x0000,0xFFFF
 | Soldier_OnHitSoundAnim0CValues3 [C] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Soldier_OnHitSoundAnim0CValues3:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x0E,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x000E,0x0000,0x0000,0xFFFF
 | Soldier_OnHitSoundAnim0CValues4 [C] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Soldier_OnHitSoundAnim0CValues4:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x17,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0017,0x0000,0x0000,0xFFFF
 | Soldier_OnHitSoundAnim0CValues5 [C] values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Soldier_OnHitSoundAnim0CValues5:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x16,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0016,0x0000,0x0000,0xFFFF
 | SpiritLantern_FrameEnd [C] lantern frame end: action, shrink, frame, screen position, both collision lists, draw (ran in MAME forced spawns 2026-12-22)
 SpiritLantern_FrameEnd:
 	jsr	(Anim_SetAction).w	| 01AC54
@@ -13249,6 +13303,7 @@ GreyLionDog_Script52Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 GreyLionDog_Script52:
 	dc.l	GreyLionDog_Script52Values
+| row [C]: pointers
 tbl_01D18C:
 	dc.l	GreyLionDog_FirstState
 	dc.l	GreyLionDog_Watch
@@ -13700,6 +13755,7 @@ GreyLionDog_SwapPaletteBytes:
 	move.w	d0,0x20(a6)	| 01D7D6
 	rts	| 01D7DA
 | GreyLionDog_OnHitDispatch_1Table [C] pointer table read by GreyLionDog_OnHitDispatch_1 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: pointers
 GreyLionDog_OnHitDispatch_1Table:
 	dc.l	GreyLionDog_OnHitDispatch_100Chain
 	dc.l	GreyLionDog_OnHitWaitAnim0E
@@ -14163,8 +14219,9 @@ loc_01DE60:
 GreyLionDog_BreathSpawnAnim08Table:
 	dc.l	GreyLionDog_BreathSpawnAnim08Values
 | GreyLionDog_BreathSpawnAnim08Values [C] values read by GreyLionDog_BreathSpawnAnim08Table (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 GreyLionDog_BreathSpawnAnim08Values:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x0C,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x000C,0x0000,0x0000,0xFFFF
 | Dragon_SetDefaults [C] Area 4 dragon boss (code $19): +$72 = $19, hit routine +$EA = Dragon_OnHit, state script runner +$0C = Dragon_NextState, drawn by Obj_Draw, then Dragon_Start (MAME object dump, 2026-12-15)
 Dragon_SetDefaults:
 	move.w	#0x19,0x72(a6)	| 01DE72
@@ -14218,6 +14275,8 @@ Dragon_ScriptsMain:
 | Dragon_ScriptTransitions1 [C] pointer table read by Dragon_ScriptTable (code read 2026-12-22) [read in MAME, step 6]
 Dragon_ScriptTransitions1:
 	dc.l	Dragon_ScriptsMain
+| row [C]: pointers
+dat_01DF64:
 	dc.l	Dragon_Claw
 	dc.l	Dragon_Rush
 	dc.l	Dragon_Walk
@@ -14225,6 +14284,7 @@ Dragon_ScriptTransitions1:
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
 | Dragon_ScriptRows2 [C] values read by Dragon_ScriptTransitions2 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Dragon_ScriptRows2:
 	dc.b	0x03,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
@@ -14234,6 +14294,8 @@ Dragon_ScriptRows2:
 | Dragon_ScriptTransitions2 [C] pointer table read by Dragon_ScriptTable (code read 2026-12-22) [read in MAME, step 6]
 Dragon_ScriptTransitions2:
 	dc.l	Dragon_ScriptRows2
+| row [C]: pointers
+dat_01DFD0:
 	dc.l	Dragon_FireBreath
 	dc.l	Dragon_Rush
 	dc.l	Dragon_Leap
@@ -14241,40 +14303,52 @@ Dragon_ScriptTransitions2:
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
 | Dragon_ScriptData [I] counted values, then a script of the dragon (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 Dragon_ScriptData:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.l	Dragon_ScriptData
+| row [C]: pointers
+dat_01E00C:
 	dc.l	Dragon_Leap
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
 | Dragon_ScriptRows3 [C] values read by Dragon_ScriptTransitions3 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Dragon_ScriptRows3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Dragon_ScriptTransitions3 [C] pointer table read by Dragon_ScriptTable (code read 2026-12-22) [read in MAME, step 6]
 Dragon_ScriptTransitions3:
 	dc.l	Dragon_ScriptRows3
+| row [C]: pointers
+dat_01E03C:
 	dc.l	Dragon_Walk
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
 | Dragon_ScriptRows4 [I] values read by Dragon_ScriptTransitions4 (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 Dragon_ScriptRows4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Dragon_ScriptTransitions4 [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
 Dragon_ScriptTransitions4:
 	dc.l	Dragon_ScriptRows4
+| row [C]: pointers
+dat_01E06C:
 	dc.l	Dragon_Leap
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
 | Dragon_ScriptRows5 [I] values read by Dragon_ScriptTransitions5 (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 Dragon_ScriptRows5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Dragon_ScriptTransitions5 [I] pointer table read by Dragon_ScriptTable (code read 2026-12-22)
 Dragon_ScriptTransitions5:
 	dc.l	Dragon_ScriptRows5
+| row [C]: pointers
+dat_01E09C:
 	dc.l	Dragon_Rush
 	dc.l	Dragon_Idle
 	dc.l	Dragon_PickScript
@@ -14889,6 +14963,7 @@ DragonHead_FallAct15Wait:
 DragonHead_FallAct15End:
 	jmp	(Task_Kill).l	| 01E8D8
 | Dragon_HitAirTable [I] Dragon_OnHit: reaction by hit kind (+$B0 0-2) when the dragon is off the ground (+$24)
+| row [C]: pointers
 Dragon_HitAirTable:
 	dc.l	Dragon_HitAirPush
 	dc.l	Dragon_HitAirFall
@@ -15485,26 +15560,29 @@ Dragon_PartPlacement:
 	dc.l	Dragon_PartPlacementValues3
 	dc.l	Dragon_PartPlacementValues4
 | Dragon_PartPlacementValues [C] values read by Dragon_PartPlacement (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Dragon_PartPlacementValues:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x3F,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x003F,0x0000,0x0000,0xFFFF
 | Dragon_PartPlacementValues2 [I] values read by Dragon_PartPlacement (code read 2026-12-22)
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Dragon_PartPlacementValues2:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0000,0x0000,0x0000,0xFFFF
 | Dragon_PartPlacementValues3 [C] values read by Dragon_PartPlacement (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Dragon_PartPlacementValues3:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x29,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0029,0x0000,0x0000,0xFFFF
 | Dragon_PartPlacementValues4 [C] values read by Dragon_PartPlacement (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Dragon_PartPlacementValues4:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x12,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0012,0x0000,0x0000,0xFFFF
 | Dragon_PaletteTaskLoadValues [C] values read by Dragon_PaletteTaskLoad (code read 2026-12-22) [read in MAME, step 6]
 | row [C]: words (read in MAME by $03298E)
 Dragon_PaletteTaskLoadValues:
 	dc.w	0x0002,0x0000
 | Dragon_Palette [C] Palette_LoadArea list loaded when the dragon appears [read in MAME, step 6]
-| row [C]: words (read in MAME by $002414)
+| row [C]: palettes: number, then the colours 1 to 15 ($FFFF ends the list)
 Dragon_Palette:
-	dc.w	0x0067,0x2840,0x4B70,0x4D90,0x0344,0x7288,0x39CC,0x0800
-	dc.w	0x0C00,0x4F00,0x2520,0x7F55,0x7FFF,0x1FB2,0x7FD5,0x0000
+	dc.w	0x0067,0x2840,0x4B70,0x4D90,0x0344,0x7288,0x39CC,0x0800,0x0C00,0x4F00,0x2520,0x7F55,0x7FFF,0x1FB2,0x7FD5,0x0000
 	dc.w	0xFFFF
 | ArmourWarrior_Spawn55 [C] EnemySpawnTable entry 55, code $0A armoured warrior, dark grey (forced spawn in area 1, MAME snapshots, 2026-12-21)
 ArmourWarrior_Spawn55:
@@ -18298,6 +18376,8 @@ Giant_NextState:
 | Giant_Spawn59Table [C] pointer table read by Giant_Spawn59 (code read 2026-12-22) [read in MAME, step 6]
 Giant_Spawn59Table:
 	dc.l	Giant_Spawn59Values
+| row [C]: pointers
+dat_021864:
 	dc.l	Giant_PickByPlayer
 	dc.l	Giant_Spawn5902Aim
 | Giant_ResumeSaved [C] goes on with the routine kept in +$40 (code read 2026-12-22) [ran in MAME, step 6]
@@ -18342,6 +18422,7 @@ Giant_Spawn59Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_Script59:
 	dc.l	Giant_Spawn59Values
+| row [C]: pointers
 tbl_0218F2:
 	dc.l	Giant_CartStart
 	dc.l	Giant_ResumeSaved
@@ -18354,6 +18435,7 @@ Giant_Script60Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_Script60:
 	dc.l	Giant_Script60Values
+| row [C]: pointers
 tbl_02191E:
 	dc.l	Giant_CrouchStart
 	dc.l	Giant_ResumeSaved
@@ -18366,6 +18448,7 @@ Giant_Script61Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_Script61:
 	dc.l	Giant_Script61Values
+| row [C]: pointers
 tbl_02194A:
 	dc.l	Giant_Start61
 	dc.l	Giant_ResumeSaved
@@ -18378,6 +18461,7 @@ Giant_ChooseMoveValues:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable2:
 	dc.l	Giant_ChooseMoveValues
+| row [C]: pointers
 tbl_021976:
 	dc.l	Giant_ArmSwing
 	dc.l	Giant_ResumeSaved
@@ -18390,6 +18474,7 @@ Giant_ChooseMoveValues2:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable3:
 	dc.l	Giant_ChooseMoveValues2
+| row [C]: pointers
 tbl_0219A2:
 	dc.l	Giant_Hop
 	dc.l	Giant_ResumeSaved
@@ -18402,6 +18487,7 @@ Giant_ChooseMoveValues3:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable4:
 	dc.l	Giant_ChooseMoveValues3
+| row [C]: pointers
 tbl_0219CE:
 	dc.l	Giant_JumpAtP1
 	dc.l	Giant_ResumeSaved
@@ -18414,6 +18500,7 @@ Giant_ChooseMoveValues4:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable5:
 	dc.l	Giant_ChooseMoveValues4
+| row [C]: pointers
 tbl_0219FA:
 	dc.l	Giant_LeapAtP1
 	dc.l	Giant_ResumeSaved
@@ -18426,6 +18513,7 @@ Giant_ChooseMoveValues5:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable6:
 	dc.l	Giant_ChooseMoveValues5
+| row [C]: pointers
 tbl_021A26:
 	dc.l	Giant_Charge
 	dc.l	Giant_ResumeSaved
@@ -18438,6 +18526,7 @@ Giant_ChooseMoveValues6:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable7:
 	dc.l	Giant_ChooseMoveValues6
+| row [C]: pointers
 tbl_021A52:
 	dc.l	Giant_Pose11
 	dc.l	Giant_ResumeSaved
@@ -18450,6 +18539,7 @@ Giant_ChooseMoveValues7:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable8:
 	dc.l	Giant_ChooseMoveValues7
+| row [C]: pointers
 tbl_021A7E:
 	dc.l	Giant_WalkToP1
 	dc.l	Giant_ResumeSaved
@@ -18462,6 +18552,7 @@ Giant_ChooseMoveValues8:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable9:
 	dc.l	Giant_ChooseMoveValues8
+| row [C]: pointers
 tbl_021AAA:
 	dc.l	Giant_StepToP1
 	dc.l	Giant_ResumeSaved
@@ -18474,6 +18565,7 @@ Giant_ChooseMoveValues9:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable10:
 	dc.l	Giant_ChooseMoveValues9
+| row [C]: pointers
 tbl_021AD6:
 	dc.l	Giant_Wait
 	dc.l	Giant_ResumeSaved
@@ -18499,6 +18591,7 @@ Giant_ChooseMoveValues11:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Giant_ChooseMoveTable12:
 	dc.l	Giant_ChooseMoveValues11
+| row [C]: pointers
 tbl_021B2E:
 	dc.l	Giant_LeapInPlace
 	dc.l	Giant_ResumeSaved
@@ -20190,11 +20283,13 @@ Giant_CartStartTable:
 	dc.l	Giant_CartStartValues
 	dc.l	Giant_CartStartValues2
 | Giant_CartStartValues [C] values read by Giant_CartStartTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Giant_CartStartValues:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x07,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0007,0x0000,0x0000,0xFFFF
 | Giant_CartStartValues2 [C] values read by Giant_CartStartTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Giant_CartStartValues2:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x17,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0017,0x0000,0x0000,0xFFFF
 | Axeman_Spawn63 [C] EnemySpawnTable entry 63, code $0D axeman, green (forced spawn in area 1, MAME snapshots, 2026-12-21)
 Axeman_Spawn63:
 	move.w	#0xD,0x72(a6)	| 02325A
@@ -20305,69 +20400,91 @@ Axeman_MoveScripts:
 	dc.l	Axeman_MoveTable14
 	dc.l	Axeman_MoveTable15
 | Axeman_MoveValues [C] values read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_Script63 [C] Obj_NextState script of entry 63 (code read) [read in MAME, step 6]
 Axeman_Script63:
 	dc.l	Axeman_MoveValues
+| row [C]: pointers
+dat_023452:
 	dc.l	Axeman_Start63
 	dc.l	Axeman_PickByPlayer
 | Axeman_Script64Values [C] values read by Axeman_Script64 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_Script64Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_Script64 [C] Obj_NextState script of entry 64 (code read) [read in MAME, step 6]
 Axeman_Script64:
 	dc.l	Axeman_Script64Values
+| row [C]: pointers
+dat_02347E:
 	dc.l	Axeman_Start64
 	dc.l	Axeman_PickByPlayer
 | Axeman_Script65Values [C] values read by Axeman_Script65 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_Script65Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_Script65 [C] Obj_NextState script of entries 65 and 66 (code read) [read in MAME, step 6]
 Axeman_Script65:
 	dc.l	Axeman_Script65Values
+| row [C]: pointers
+dat_0234AA:
 	dc.l	Axeman_Start65
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues2 [C] values read by Axeman_MoveTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_MoveTable [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable:
 	dc.l	Axeman_MoveValues2
+| row [C]: pointers
+dat_0234D6:
 	dc.l	Axeman_Wander
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues3 [C] values read by Axeman_MoveTable2 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_MoveTable2 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable2:
 	dc.l	Axeman_MoveValues3
+| row [C]: pointers
+dat_023502:
 	dc.l	Axeman_ToDepth
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues4 [I] values read by Axeman_MoveTable3 (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 Axeman_MoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_MoveTable3 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
 Axeman_MoveTable3:
 	dc.l	Axeman_MoveValues4
+| row [C]: pointers
+dat_02352E:
 	dc.l	Axeman_Wait0A
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues5 [C] values read by Axeman_MoveTable4 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues5:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_MoveTable4 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable4:
 	dc.l	Axeman_MoveValues5
+| row [C]: pointers
+dat_02355A:
 	dc.l	Axeman_Leap
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues6 [I] values read by Axeman_MoveTable5 (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 Axeman_MoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
@@ -20375,10 +20492,13 @@ Axeman_MoveValues6:
 | Axeman_MoveTable5 [I] pointer table read by Axeman_MoveScripts (code read 2026-12-22)
 Axeman_MoveTable5:
 	dc.l	Axeman_MoveValues6
+| row [C]: pointers
+dat_023596:
 	dc.l	Axeman_Wait0C
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues7 [C] values read by Axeman_MoveTable6 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
@@ -20386,19 +20506,25 @@ Axeman_MoveValues7:
 | Axeman_MoveTable6 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable6:
 	dc.l	Axeman_MoveValues7
+| row [C]: pointers
+dat_0235D6:
 	dc.l	Axeman_Attack03
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues8 [C] values read by Axeman_MoveTable7 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_MoveTable7 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable7:
 	dc.l	Axeman_MoveValues8
+| row [C]: pointers
+dat_023606:
 	dc.l	Axeman_Wait0B
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues9 [C] values read by Axeman_MoveTable8 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues9:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
@@ -20406,19 +20532,25 @@ Axeman_MoveValues9:
 | Axeman_MoveTable8 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable8:
 	dc.l	Axeman_MoveValues9
+| row [C]: pointers
+dat_023642:
 	dc.l	Axeman_Leap
 	dc.l	Axeman_Attack03
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues10 [C] values read by Axeman_MoveTable9 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues10:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_MoveTable9 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable9:
 	dc.l	Axeman_MoveValues10
+| row [C]: pointers
+dat_023672:
 	dc.l	Axeman_BackStep
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues11 [C] values read by Axeman_MoveTable10 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues11:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03
@@ -20427,11 +20559,14 @@ Axeman_MoveValues11:
 | Axeman_MoveTable10 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable10:
 	dc.l	Axeman_MoveValues11
+| row [C]: pointers
+dat_0236BE:
 	dc.l	Axeman_Leap
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_Attack03
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues12 [C] values read by Axeman_MoveTable11 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues12:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
@@ -20439,10 +20574,13 @@ Axeman_MoveValues12:
 | Axeman_MoveTable11 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable11:
 	dc.l	Axeman_MoveValues12
+| row [C]: pointers
+dat_023702:
 	dc.l	Axeman_Wait0C
 	dc.l	Axeman_Leap
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues13 [C] values read by Axeman_MoveTable12 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues13:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
@@ -20450,10 +20588,13 @@ Axeman_MoveValues13:
 | Axeman_MoveTable12 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable12:
 	dc.l	Axeman_MoveValues13
+| row [C]: pointers
+dat_023742:
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_ToCentre
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues14 [C] values read by Axeman_MoveTable13 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues14:
 	dc.b	0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
@@ -20461,19 +20602,25 @@ Axeman_MoveValues14:
 | Axeman_MoveTable13 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable13:
 	dc.l	Axeman_MoveValues14
+| row [C]: pointers
+dat_023782:
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_Attack03
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues15 [C] values read by Axeman_MoveTable14 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues15:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Axeman_MoveTable14 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable14:
 	dc.l	Axeman_MoveValues15
+| row [C]: pointers
+dat_0237B2:
 	dc.l	Axeman_LeapBack
 	dc.l	Axeman_PickByPlayer
 | Axeman_MoveValues16 [C] values read by Axeman_MoveTable15 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Axeman_MoveValues16:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x02,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x04
@@ -20483,6 +20630,8 @@ Axeman_MoveValues16:
 | Axeman_MoveTable15 [C] pointer table read by Axeman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Axeman_MoveTable15:
 	dc.l	Axeman_MoveValues16
+| row [C]: pointers
+dat_02380E:
 	dc.l	Axeman_Wait0B
 	dc.l	Axeman_Attack02
 	dc.l	Axeman_Attack03
@@ -21937,8 +22086,9 @@ loc_024CD0:
 Axeman_Action18SpawnTable:
 	dc.l	Axeman_Action18SpawnValues
 | Axeman_Action18SpawnValues [C] values read by Axeman_Action18SpawnTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Axeman_Action18SpawnValues:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x17,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0017,0x0000,0x0000,0xFFFF
 | HorseSamurai_Spawn68 [C] EnemySpawnTable entry 68, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)
 HorseSamurai_Spawn68:
 	move.w	#0x21,0x72(a6)	| 024CE2
@@ -25298,22 +25448,15 @@ loc_027AB0:
 	move.l	#PaletteCycle_Init,(a6)	| 027AC2
 	rts	| 027AC8
 | Yoshitsune_ScenePalette [C] Yoshitsune_SceneFade: palette of the new scene. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
-| row [C]: words (read in MAME by $002414)
+| row [C]: palettes: number, then the colours 1 to 15 ($FFFF ends the list)
 Yoshitsune_ScenePalette:
-	dc.w	0x00BE,0x0125,0x0136,0x4147,0x5347,0x3448,0x0559,0x3659
-	dc.w	0x466A,0x077B,0x0799,0x29AA,0x0ABB,0x0BCC,0x3113,0x6012
-	dc.w	0x00BF,0x4024,0x0135,0x4146,0x1256,0x1366,0x0477,0x4588
-	dc.w	0x0799,0x3899,0x29AA,0x0ABB,0x7ABB,0x0BCC,0x7013,0x5012
-	dc.w	0x00C1,0x1221,0x5243,0x1364,0x6476,0x5797,0x0321,0x5431
-	dc.w	0x7642,0x6122,0x6233,0x2455,0x3764,0x4896,0x0AAA,0x0111
-	dc.w	0x00E2,0x2258,0x5279,0x539A,0x44BB,0x6ABB,0x558A,0x737A
-	dc.w	0x427A,0x3269,0x1269,0x2268,0x1389,0x55AA,0x729A,0x7379
-	dc.w	0x00E3,0x2820,0x5279,0x539A,0x44BB,0x6ABB,0x0D30,0x737A
-	dc.w	0x1346,0x3269,0x5378,0x36AE,0x39FF,0x55AA,0x729A,0x7379
-	dc.w	0x00E4,0x6877,0x3113,0x7415,0x2637,0x3875,0x2766,0x737A
-	dc.w	0x427A,0x3269,0x1269,0x2268,0x1389,0x55AA,0x729A,0x7379
-	dc.w	0x00E5,0x1983,0x6C94,0x6EC2,0x5FF6,0x3875,0x3CB9,0x6DDC
-	dc.w	0x2637,0x3113,0x7415,0x2766,0x1555,0x4245,0x6124,0x6877
+	dc.w	0x00BE,0x0125,0x0136,0x4147,0x5347,0x3448,0x0559,0x3659,0x466A,0x077B,0x0799,0x29AA,0x0ABB,0x0BCC,0x3113,0x6012
+	dc.w	0x00BF,0x4024,0x0135,0x4146,0x1256,0x1366,0x0477,0x4588,0x0799,0x3899,0x29AA,0x0ABB,0x7ABB,0x0BCC,0x7013,0x5012
+	dc.w	0x00C1,0x1221,0x5243,0x1364,0x6476,0x5797,0x0321,0x5431,0x7642,0x6122,0x6233,0x2455,0x3764,0x4896,0x0AAA,0x0111
+	dc.w	0x00E2,0x2258,0x5279,0x539A,0x44BB,0x6ABB,0x558A,0x737A,0x427A,0x3269,0x1269,0x2268,0x1389,0x55AA,0x729A,0x7379
+	dc.w	0x00E3,0x2820,0x5279,0x539A,0x44BB,0x6ABB,0x0D30,0x737A,0x1346,0x3269,0x5378,0x36AE,0x39FF,0x55AA,0x729A,0x7379
+	dc.w	0x00E4,0x6877,0x3113,0x7415,0x2637,0x3875,0x2766,0x737A,0x427A,0x3269,0x1269,0x2268,0x1389,0x55AA,0x729A,0x7379
+	dc.w	0x00E5,0x1983,0x6C94,0x6EC2,0x5FF6,0x3875,0x3CB9,0x6DDC,0x2637,0x3113,0x7415,0x2766,0x1555,0x4245,0x6124,0x6877
 	dc.w	0xFFFF
 | Area4Boss_Start [C] Area 4 boss controller (area event task $010C18): spawns General_Start, then waits. Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged).
 Area4Boss_Start:
@@ -26297,42 +26440,55 @@ Spearman_MoveScripts:
 	dc.l	Spearman_MoveValues
 	dc.l	Spearman_MoveTable14
 | Spearman_MoveValues [C] values read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_Script75 [C] Obj_NextState script of entry 75 (code read) [read in MAME, step 6]
 Spearman_Script75:
 	dc.l	Spearman_MoveValues
+| row [C]: pointers
+dat_028994:
 	dc.l	Spearman_Start75
 	dc.l	Spearman_PickByPlayer
 | Spearman_Script76Values [C] values read by Spearman_Script76 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_Script76Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_Script76 [C] Obj_NextState script of entry 76 (code read) [read in MAME, step 6]
 Spearman_Script76:
 	dc.l	Spearman_Script76Values
+| row [C]: pointers
+dat_0289C0:
 	dc.l	Spearman_Start76
 	dc.l	Spearman_PickByPlayer
 | Spearman_Script77Values [C] values read by Spearman_Script77 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_Script77Values:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_Script77 [C] Obj_NextState script of entry 77 (code read) [read in MAME, step 6]
 Spearman_Script77:
 	dc.l	Spearman_Script77Values
+| row [C]: pointers
+dat_0289EC:
 	dc.l	Spearman_Start77
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues2 [C] values read by Spearman_MoveTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues2:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_MoveTable [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable:
 	dc.l	Spearman_MoveValues2
+| row [C]: pointers
+dat_028A18:
 	dc.l	Spearman_Wander
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues3 [C] values read by Spearman_MoveTable2 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues3:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
@@ -26340,55 +26496,73 @@ Spearman_MoveValues3:
 | Spearman_MoveTable2 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable2:
 	dc.l	Spearman_MoveValues3
+| row [C]: pointers
+dat_028A54:
 	dc.l	Spearman_Advance
 	dc.l	Spearman_Attack04
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues4 [C] values read by Spearman_MoveTable3 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues4:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_MoveTable3 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable3:
 	dc.l	Spearman_MoveValues4
+| row [C]: pointers
+dat_028A84:
 	dc.l	Spearman_Attack04
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues5 [C] values read by Spearman_MoveTable4 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues5:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_MoveTable4 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable4:
 	dc.l	Spearman_MoveValues5
+| row [C]: pointers
+dat_028AB0:
 	dc.l	Spearman_Wait0C
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues6 [C] values read by Spearman_MoveTable5 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues6:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_MoveTable5 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable5:
 	dc.l	Spearman_MoveValues6
+| row [C]: pointers
+dat_028ADC:
 	dc.l	Spearman_Advance
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues7 [C] values read by Spearman_MoveTable6 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues7:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_MoveTable6 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable6:
 	dc.l	Spearman_MoveValues7
+| row [C]: pointers
+dat_028B08:
 	dc.l	Spearman_Leap
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues8 [C] values read by Spearman_MoveTable7 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues8:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_MoveTable7 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable7:
 	dc.l	Spearman_MoveValues8
+| row [C]: pointers
+dat_028B34:
 	dc.l	Spearman_BackStep
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues9 [C] values read by Spearman_MoveTable8 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues9:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
@@ -26396,55 +26570,73 @@ Spearman_MoveValues9:
 | Spearman_MoveTable8 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable8:
 	dc.l	Spearman_MoveValues9
+| row [C]: pointers
+dat_028B70:
 	dc.l	Spearman_Attack02
 	dc.l	Spearman_Attack04
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues10 [C] values read by Spearman_MoveTable9 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues10:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_MoveTable9 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable9:
 	dc.l	Spearman_MoveValues10
+| row [C]: pointers
+dat_028BA0:
 	dc.l	Spearman_ToDepth
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues11 [C] values read by Spearman_MoveTable10 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues11:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_MoveTable10 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable10:
 	dc.l	Spearman_MoveValues11
+| row [C]: pointers
+dat_028BCC:
 	dc.l	Spearman_Attack05
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues12 [I] values read by Spearman_MoveTable11 (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 Spearman_MoveValues12:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_MoveTable11 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
 Spearman_MoveTable11:
 	dc.l	Spearman_MoveValues12
+| row [C]: pointers
+dat_028BF8:
 	dc.l	Spearman_Attack01
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues13 [C] values read by Spearman_MoveTable12 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues13:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_MoveTable12 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable12:
 	dc.l	Spearman_MoveValues13
+| row [C]: pointers
+dat_028C24:
 	dc.l	Spearman_Action17
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues14 [C] values read by Spearman_MoveTable13 (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: state transitions: one row a state
 Spearman_MoveValues14:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 | Spearman_MoveTable13 [C] pointer table read by Spearman_MoveScripts (code read 2026-12-22) [read in MAME, step 6]
 Spearman_MoveTable13:
 	dc.l	Spearman_MoveValues14
+| row [C]: pointers
+dat_028C50:
 	dc.l	Spearman_Action16
 	dc.l	Spearman_PickByPlayer
 | Spearman_MoveValues15 [I] values read by Spearman_MoveTable14 (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 Spearman_MoveValues15:
 	dc.b	0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
 	dc.b	0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02
@@ -26452,6 +26644,8 @@ Spearman_MoveValues15:
 | Spearman_MoveTable14 [I] pointer table read by Spearman_MoveScripts (code read 2026-12-22)
 Spearman_MoveTable14:
 	dc.l	Spearman_MoveValues15
+| row [C]: pointers
+dat_028C8C:
 	dc.l	Spearman_Attack02
 	dc.l	Spearman_Leap
 	dc.l	Spearman_PickByPlayer
@@ -27522,6 +27716,7 @@ Spearman_UnusedRandom12Launch:
 	jsr	(Obj_FaceTarget).w	| 029BD6
 	rts	| 029BDA
 | Spearman_UnusedRandom12Values [I] values read by Spearman_UnusedRandom12 (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 Spearman_UnusedRandom12Values:
 	dc.b	0x01,0x00,0x00,0xDF,0x00,0x20,0x00,0xB1,0x01,0x00,0x00,0xB1,0x00,0x20,0x00,0xDF
 | Spearman_UnusedRandom12Values2 [I] values read by Spearman_UnusedRandom12Random (code read 2026-12-22)
@@ -27993,11 +28188,13 @@ Spearman_HitInAir0Table:
 	dc.l	Spearman_HitInAir0Values
 	dc.l	Spearman_HitInAir0Values2
 | Spearman_HitInAir0Values [C] values read by Spearman_HitInAir0Table (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Spearman_HitInAir0Values:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x11,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0011,0x0000,0x0000,0xFFFF
 | Spearman_HitInAir0Values2 [C] values read by Spearman_HitInAir0Table (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Spearman_HitInAir0Values2:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x0F,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x000F,0x0000,0x0000,0xFFFF
 | Kunoichi_Setup78 [I] EnemySpawnTable entry 78: code $10 kunoichi, state table $02A5BE (Kunoichi_Start81 then Kunoichi_UnusedStart), idle Kunoichi_IdleA. Never used: no enemy-script record has entry 78 and nothing else spawns by table index (ROM searched)
 Kunoichi_Setup78:
 	move.l	#Kunoichi_OnHit,0xEA(a6)	| 02A1D8
@@ -28194,6 +28391,7 @@ Kunoichi_PickScriptAValues:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_Setup78Table:
 	dc.l	Kunoichi_PickScriptAValues
+| row [C]: pointers
 tbl_02A5C2:
 	dc.l	Kunoichi_Start81
 	dc.l	Kunoichi_UnusedStart
@@ -28207,6 +28405,7 @@ Kunoichi_Setup79Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_Setup79Table:
 	dc.l	Kunoichi_Setup79Values
+| row [C]: pointers
 tbl_02A5F2:
 	dc.l	Kunoichi_Start79
 	dc.l	Kunoichi_BackToIdle
@@ -28242,6 +28441,7 @@ Kunoichi_PickScriptAValues2:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable2:
 	dc.l	Kunoichi_PickScriptAValues2
+| row [C]: pointers
 tbl_02A662:
 	dc.l	Kunoichi_MoveA1
 	dc.l	Kunoichi_BackToIdle
@@ -28254,6 +28454,7 @@ Kunoichi_PickScriptAValues3:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable3:
 	dc.l	Kunoichi_PickScriptAValues3
+| row [C]: pointers
 tbl_02A68E:
 	dc.l	Kunoichi_MoveA2
 	dc.l	Kunoichi_BackToIdle
@@ -28266,6 +28467,7 @@ Kunoichi_PickScriptAValues4:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable4:
 	dc.l	Kunoichi_PickScriptAValues4
+| row [C]: pointers
 tbl_02A6BA:
 	dc.l	Kunoichi_MoveA3
 	dc.l	Kunoichi_BackToIdle
@@ -28278,6 +28480,7 @@ Kunoichi_PickScriptAValues5:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable5:
 	dc.l	Kunoichi_PickScriptAValues5
+| row [C]: pointers
 tbl_02A6E6:
 	dc.l	Kunoichi_MoveA4
 	dc.l	Kunoichi_BackToIdle
@@ -28303,6 +28506,7 @@ Kunoichi_PickScriptAValues7:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable7:
 	dc.l	Kunoichi_PickScriptAValues7
+| row [C]: pointers
 tbl_02A73E:
 	dc.l	Kunoichi_UnusedMoveA6
 	dc.l	Kunoichi_BackToIdle
@@ -28315,6 +28519,7 @@ Kunoichi_PickScriptAValues8:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable8:
 	dc.l	Kunoichi_PickScriptAValues8
+| row [C]: pointers
 tbl_02A76A:
 	dc.l	Kunoichi_MoveA7
 	dc.l	Kunoichi_BackToIdle
@@ -28328,6 +28533,7 @@ Kunoichi_PickScriptAValues9:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable9:
 	dc.l	Kunoichi_PickScriptAValues9
+| row [C]: pointers
 tbl_02A7A6:
 	dc.l	Kunoichi_MoveA8
 	dc.l	Kunoichi_MoveA12
@@ -28341,6 +28547,7 @@ Kunoichi_PickScriptAValues10:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable10:
 	dc.l	Kunoichi_PickScriptAValues10
+| row [C]: pointers
 tbl_02A7D6:
 	dc.l	Kunoichi_MoveA9
 	dc.l	Kunoichi_BackToIdle
@@ -28353,6 +28560,7 @@ Kunoichi_PickScriptAValues11:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable11:
 	dc.l	Kunoichi_PickScriptAValues11
+| row [C]: pointers
 tbl_02A802:
 	dc.l	Kunoichi_MoveA10
 	dc.l	Kunoichi_BackToIdle
@@ -28365,6 +28573,7 @@ Kunoichi_PickScriptAValues12:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable12:
 	dc.l	Kunoichi_PickScriptAValues12
+| row [C]: pointers
 tbl_02A82E:
 	dc.l	Kunoichi_MoveA11
 	dc.l	Kunoichi_BackToIdle
@@ -28377,6 +28586,7 @@ Kunoichi_PickScriptAValues13:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable13:
 	dc.l	Kunoichi_PickScriptAValues13
+| row [C]: pointers
 tbl_02A85A:
 	dc.l	Kunoichi_MoveA12
 	dc.l	Kunoichi_BackToIdle
@@ -28389,6 +28599,7 @@ Kunoichi_PickScriptAValues14:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable14:
 	dc.l	Kunoichi_PickScriptAValues14
+| row [C]: pointers
 tbl_02A886:
 	dc.l	Kunoichi_MoveA13
 	dc.l	Kunoichi_BackToIdle
@@ -28401,6 +28612,7 @@ Kunoichi_PickScriptAValues15:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable15:
 	dc.l	Kunoichi_PickScriptAValues15
+| row [C]: pointers
 tbl_02A8B2:
 	dc.l	Kunoichi_MoveA14
 	dc.l	Kunoichi_BackToIdle
@@ -28413,6 +28625,7 @@ Kunoichi_PickScriptAValues16:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptATable16:
 	dc.l	Kunoichi_PickScriptAValues16
+| row [C]: pointers
 tbl_02A8DE:
 	dc.l	Kunoichi_MoveA15
 	dc.l	Kunoichi_BackToIdle
@@ -28479,6 +28692,7 @@ Kunoichi_Setup82Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_Setup82Table:
 	dc.l	Kunoichi_Setup82Values
+| row [C]: pointers
 tbl_02A9E0:
 	dc.l	Kunoichi_Start81
 	dc.l	Kunoichi_UnusedStart
@@ -28494,6 +28708,7 @@ Kunoichi_Setup83Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_Setup83Table:
 	dc.l	Kunoichi_Setup83Values
+| row [C]: pointers
 tbl_02AA24:
 	dc.l	Kunoichi_Start80
 	dc.l	Kunoichi_BecomeCode23
@@ -28507,6 +28722,7 @@ Kunoichi_Setup84Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_Setup84Table:
 	dc.l	Kunoichi_Setup84Values
+| row [C]: pointers
 tbl_02AA54:
 	dc.l	Kunoichi_Start84
 	dc.l	Kunoichi_BackToIdle
@@ -28519,6 +28735,7 @@ Kunoichi_Setup85Values:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_Setup85Table:
 	dc.l	Kunoichi_Setup85Values
+| row [C]: pointers
 tbl_02AA80:
 	dc.l	Kunoichi_Start85
 	dc.l	Kunoichi_BackToIdle
@@ -28531,6 +28748,7 @@ Kunoichi_PickScriptBValues:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable2:
 	dc.l	Kunoichi_PickScriptBValues
+| row [C]: pointers
 tbl_02AAAC:
 	dc.l	Kunoichi_MoveB1
 	dc.l	Kunoichi_BackToIdle
@@ -28543,6 +28761,7 @@ Kunoichi_PickScriptBValues2:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable3:
 	dc.l	Kunoichi_PickScriptBValues2
+| row [C]: pointers
 tbl_02AAD8:
 	dc.l	Kunoichi_MoveB2
 	dc.l	Kunoichi_BackToIdle
@@ -28556,6 +28775,7 @@ Kunoichi_PickScriptBValues3:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable4:
 	dc.l	Kunoichi_PickScriptBValues3
+| row [C]: pointers
 tbl_02AB14:
 	dc.l	Kunoichi_MoveB3
 	dc.l	Kunoichi_MoveB8
@@ -28569,6 +28789,7 @@ Kunoichi_PickScriptBValues4:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable5:
 	dc.l	Kunoichi_PickScriptBValues4
+| row [C]: pointers
 tbl_02AB44:
 	dc.l	Kunoichi_MoveB4
 	dc.l	Kunoichi_BackToIdle
@@ -28581,6 +28802,7 @@ Kunoichi_PickScriptBValues5:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable6:
 	dc.l	Kunoichi_PickScriptBValues5
+| row [C]: pointers
 tbl_02AB70:
 	dc.l	Kunoichi_MoveB5
 	dc.l	Kunoichi_BackToIdle
@@ -28593,6 +28815,7 @@ Kunoichi_PickScriptBValues6:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable7:
 	dc.l	Kunoichi_PickScriptBValues6
+| row [C]: pointers
 tbl_02AB9C:
 	dc.l	Kunoichi_MoveB6
 	dc.l	Kunoichi_BackToIdle
@@ -28605,6 +28828,7 @@ Kunoichi_PickScriptBValues7:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 Kunoichi_PickScriptBTable8:
 	dc.l	Kunoichi_PickScriptBValues7
+| row [C]: pointers
 tbl_02ABC8:
 	dc.l	Kunoichi_MoveB7
 	dc.l	Kunoichi_BackToIdle
@@ -31295,14 +31519,17 @@ Kunoichi_DefeatedTable:
 	dc.l	Kunoichi_DefeatedValues2
 	dc.l	Kunoichi_DefeatedValues3
 | Kunoichi_DefeatedValues [C] values read by Kunoichi_DefeatedTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Kunoichi_DefeatedValues:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x20,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0020,0x0000,0x0000,0xFFFF
 | Kunoichi_DefeatedValues2 [C] values read by Kunoichi_DefeatedTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Kunoichi_DefeatedValues2:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x11,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0011,0x0000,0x0000,0xFFFF
 | Kunoichi_DefeatedValues3 [C] values read by Kunoichi_DefeatedTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 Kunoichi_DefeatedValues3:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x25,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0025,0x0000,0x0000,0xFFFF
 | HannyaMask_Setup87 [C] EnemySpawnTable entry 87 (area 3 record $045790, 2-player games only: record condition 2): code $31 flying hannya mask, starts with HannyaMask_Start87. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)
 HannyaMask_Setup87:
 	move.w	#0x31,0x72(a6)	| 02D0B4
@@ -31405,6 +31632,7 @@ HannyaMask_UnusedNextState:
 	movea.l	(a6),a0	| 02D2D4
 	jmp	(a0)	| 02D2D6
 | HannyaMask_Setup87Values [I] values read by HannyaMask_Setup87Table (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 HannyaMask_Setup87Values:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 | HannyaMask_Setup87Table [I] pointer table read by HannyaMask_Setup87 (code read 2026-12-22)
@@ -31412,6 +31640,7 @@ HannyaMask_Setup87Table:
 	dc.l	HannyaMask_Setup87Values
 	dc.l	HannyaMask_Start87
 | HannyaMask_Setup88Values [I] values read by HannyaMask_Setup88Table (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 HannyaMask_Setup88Values:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 | HannyaMask_Setup88Table [I] pointer table read by HannyaMask_Setup88 (code read 2026-12-22)
@@ -31419,6 +31648,7 @@ HannyaMask_Setup88Table:
 	dc.l	HannyaMask_Setup88Values
 	dc.l	HannyaMask_Start88
 | HannyaMask_Setup89Values [I] values read by HannyaMask_Setup89Table (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 HannyaMask_Setup89Values:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 | HannyaMask_Setup89Table [I] pointer table read by HannyaMask_Setup89 (code read 2026-12-22)
@@ -31426,6 +31656,7 @@ HannyaMask_Setup89Table:
 	dc.l	HannyaMask_Setup89Values
 	dc.l	HannyaMask_Start89
 | HannyaMask_Setup90Values [I] values read by HannyaMask_Setup90Table (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 HannyaMask_Setup90Values:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 | HannyaMask_Setup90Table [I] pointer table read by HannyaMask_Setup90 (code read 2026-12-22)
@@ -31433,6 +31664,7 @@ HannyaMask_Setup90Table:
 	dc.l	HannyaMask_Setup90Values
 	dc.l	HannyaMask_Start90
 | HannyaMask_Setup91Values [I] values read by HannyaMask_Setup91Table (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 HannyaMask_Setup91Values:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 | HannyaMask_Setup91Table [I] pointer table read by HannyaMask_Setup91 (code read 2026-12-22)
@@ -31440,6 +31672,7 @@ HannyaMask_Setup91Table:
 	dc.l	HannyaMask_Setup91Values
 	dc.l	HannyaMask_Start91
 | HannyaMask_Setup92Values [I] values read by HannyaMask_Setup92Table (code read 2026-12-22)
+| row [C]: state transitions: one row a state
 HannyaMask_Setup92Values:
 	dc.b	0x7D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7D
 | HannyaMask_Setup92Table [I] pointer table read by HannyaMask_Setup92 (code read 2026-12-22)
@@ -31686,6 +31919,7 @@ HannyaMask_HitKinds:
 	dc.l	HannyaMask_HitKind1
 	dc.l	HannyaMask_HitKind2
 | HannyaMask_GroundKinds [I] routine by kind of hit on the ground, all three empty (code read 2026-12-22)
+| row [C]: pointers
 HannyaMask_GroundKinds:
 	dc.l	HannyaMask_GroundKind0
 	dc.l	HannyaMask_GroundKind1
@@ -32422,8 +32656,9 @@ loc_02E030:
 HannyaMask_DefeatedTable:
 	dc.l	HannyaMask_DefeatedValues
 | HannyaMask_DefeatedValues [C] values read by HannyaMask_DefeatedTable (code read 2026-12-22) [read in MAME, step 6]
+| row [C]: Obj_SetFromTable: x, y, sub-action, depth, height, the two bytes of +$68 as a word
 HannyaMask_DefeatedValues:
-	dc.b	0x00,0x00,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x00,0xFF,0xFF
+	dc.w	0x0000,0x0000,0x0003,0x0000,0x0000,0xFFFF
 | General_SetDefaultsWave [C] General as a wave enemy (code $2A, EnemySpawnTable entry 94, area 2 enemy script record $044B0C): +$BC = 0 (not the boss), waits for its wave. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C).
 General_SetDefaultsWave:
 	move.w	#0x2A,0x72(a6)	| 02E044

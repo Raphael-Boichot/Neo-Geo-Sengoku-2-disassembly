@@ -125,6 +125,8 @@ class Tracer:
     def run(self):
         while self.queue:
             addr = self.queue.pop()
+            if addr in self.hints.get('data', ()):
+                continue
             prev = []                  # last instructions of this run, newest last
             last_lea = None            # last lea (tbl,pc),a0 of this run (move pickers)
             while True:
@@ -362,7 +364,7 @@ def free_mask(rom, minrun=32):
 
 
 def load_hints(path):
-    hints = {'entry': [], 'noreturn': set(), 'longtable': [], 'longtable24': [], 'number': set(), 'a4': set(), 'spawner': set()}
+    hints = {'entry': [], 'noreturn': set(), 'longtable': [], 'longtable24': [], 'number': set(), 'a4': set(), 'spawner': set(), 'data': set()}
     if not path:
         return hints
     for line in open(path):
@@ -381,6 +383,8 @@ def load_hints(path):
             hints['longtable24'].append(val)
         elif key == 'number':
             hints['number'].add(val)
+        elif key == 'data':
+            hints['data'].add(val)
         elif key == 'a4':
             hints['a4'].add(val)
         elif key == 'spawner':

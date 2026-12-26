@@ -940,6 +940,7 @@ loc_031330:
 	move.l	#HowToPlay_Animation,(a6)	| 031344
 	rts	| 03134A
 | CardLoad_Actions [I] routine by answer (code read 2026-12-22)
+| row [C]: pointers
 CardLoad_Actions:
 	dc.l	CardLoad_No
 	dc.l	CardLoad_Yes
@@ -3263,7 +3264,7 @@ Debug_PrintBuildDate:
 	swap	d0	| 0334F4
 	move.w	#0x300,d0	| 0334F6
 	move.l	#0x200000,d1	| 0334FA
-	lea.l	(dat_04D816).l,a0	| 033500
+	lea.l	(BuildDate).l,a0	| 033500
 	moveq	#0x17,d2	| 033506
 loc_033508:
 	move.b	(a0)+,d0	| 033508
@@ -3316,7 +3317,7 @@ CardCopy_Card2:
 	jsr	(Fix_PrintText).w	| 0335BA
 	move.b	#0xFF,(REG_CRDUNLOCK1).l	| 0335BE
 	move.b	#0xFF,(REG_CRDUNLOCK2).l	| 0335C6
-	lea.l	(dat_080000).l,a0	| 0335CE
+	lea.l	(SpriteData_Root).l,a0	| 0335CE
 	lea.l	(0x800000).l,a1	| 0335D4
 	bsr.w	CardCopy_CopyCompare	| 0335DA
 	bne.b	loc_033600	| 0335DE
@@ -4865,6 +4866,7 @@ PalEdit2_Dec:
 loc_034B3A:
 	rts	| 034B3A
 | PalEdit2_Moves [C] routine by direction, Select not held (code read; used in MAME 2026-12-22)
+| row [C]: pointers
 PalEdit2_Moves:
 	dc.l	PalEdit2_ResetRepeat
 	dc.l	PalEdit2_PrevColour
@@ -4986,6 +4988,7 @@ loc_034C98:
 loc_034C9E:
 	rts	| 034C9E
 | PalEdit2_WindowMoves [C] routine by direction, Select held (code read; used in MAME 2026-12-22)
+| row [C]: pointers
 PalEdit2_WindowMoves:
 	dc.l	PalEdit2_NoMove
 	dc.l	PalEdit2_WindowUp

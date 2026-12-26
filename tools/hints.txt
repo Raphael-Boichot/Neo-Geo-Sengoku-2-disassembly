@@ -1,4 +1,4 @@
-; tracer hints: entry ADDR, noreturn ADDR, longtable ADDR, number ADDR (a data long, or the instruction whose #immediate is a number) (one per line, ; reason)
+; tracer hints: entry ADDR, noreturn ADDR, longtable ADDR, data ADDR (never code), number ADDR (a data long, or the instruction whose #immediate is a number) (one per line, ; reason)
 longtable $034B3C ; jsr (a0) at $034988: a0 = this table or $034CA0 (lea at $03495A / $03496A, chosen by a bit of $380000), index -$7E2C(a5) & $F
 longtable $034CA0 ; second table of the same dispatch
 longtable24 $0435FA ; enemy spawn table (110 entries) read at $005506: top byte -> +$FA, low 24 bits = routine given to Task_Spawn (code read)
@@ -62,3 +62,35 @@ number $008726 ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_
 number $03395A ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
 number $03396A ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
 number $03398C ; lea of a fix layer address in VRAM ($7000-$74FF), given to sub_002110 or sub_0020DE
+data $04A5FC ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04A88E ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04AA1C ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04AD30 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04ADF0 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04AE64 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04BAF8 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04BC5E ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04BD84 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04BDD0 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04BE14 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04BE74 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D17C ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D1F8 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D23C ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D2B0 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D490 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D594 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D5B2 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D5D0 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D5F0 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D684 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D6C0 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D6D8 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D6FA ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D71E ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D746 ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+data $04D7DA ; page of a text writer (TextWriter_Blocks, TextWriter_Letters) or text after its pointer list, taken for a routine (code read)
+entry $003908 ; dead code after an rts, nothing branches to it (ROM searched); its first bytes read as text
+entry $001694 ; dead code: acknowledges interrupt 3 and returns, nothing in the ROM holds its address (ROM searched)
+entry $001C02 ; loop unrolled 28 times, entered in its middle (code read)
+entry $0019F2 ; loop unrolled 28 times, entered in its middle (code read)

@@ -275,6 +275,12 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   one. Pitfalls found here: a count word can be the LAST INDEX, not the number of entries (the animation
   tables hold count + 1 pointers: the extra entries showed up as "unreferenced" scripts whose pointer sits
   just after the counted ones); records can start at any even address, not on a long; scripts share tails.
+- Sprite data: walk it from the root (code -> sub-action -> script -> frame -> picture) and require that the walk explains
+  the whole range with no gap and no overlap; what is left over is unused content. Compare an unused group with
+  the used ones before calling it cut content: group `$3E` here is a copy of `$39`.
+- Pointer lists that lie one after the other are read too long: a page of text after a list of routines was traced as code.
+  Give it a `data` hint (`tools/hints.txt`). The reverse also happens: code whose first bytes are printable was written as text,
+  so read every short text run of the code area.
 - Mark the bytes of byte-only rows so the code-pointer scan skips them: transition rows full of small
   numbers looked like pointers (`loc_010200`). A `p` cell forces a pointer, also to an odd address.
 
@@ -314,6 +320,12 @@ Numbers that looked like addresses:
   (`mame_sound_test.lua` with `RESETCMD=07` for this game: with `$03` nothing plays) and log the ADPCM-A
   start and end registers at each key-on and the ADPCM-B ones at each start (`ADDRLOG=`). Nested samples
   are `inside` rows; the gaps between samples are pieces without a codec.
+- Names: match the two drivers instruction by instruction with the absolute addresses masked, then carry the names over.
+  Music: `tools/music.py` walks every track to its end, then `--compare` checks the key-ons logged in MAME; accept the format
+  only when both are complete.
+- Look at the unused end of the ROM both as it is and with the bytes swapped two by two. To find the base of a leftover program, take
+  the targets of its `call` instructions and vote for the base that puts most of them just after a `ret`; its tables
+  then read like those of the current one.
 - Each rebuild compares with `roms.sha1`; the checker runs `make roms-rebuild`.
 
 ## Discipline

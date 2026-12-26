@@ -16,7 +16,7 @@ alone after the reset command `$07`, and every YM2610 register write was logged
 
 ## The Z80 driver (C, from the M1 code)
 
-The M1 starts with the string `Ver 3.0 by MAKOTO.04/03/10`.
+The routines have names in [m1/names.csv](../m1/names.csv). The M1 starts with the string `Ver 3.0 by MAKOTO.04/03/10`.
 
 - The NMI handler (`$0066`) reads port 0. Commands `$01` and `$03` (driver resets) and `$10` are
   handled at once; every other byte goes to a ring buffer at `$FE4A`.
@@ -42,7 +42,7 @@ below `$10` is ignored; above it, a bitmap selects which arguments are allowed.
 | `$1A` | `$0D66` | effect number, bitmap `$3BDA`, played through `$02BF` | 190 of 191 sound, all on ADPCM-A |
 | `$14` | `$0DD9` | effect number (bitmap `$3BBA`) | nothing: it stops that effect on the channels playing it (I, from the code) |
 | `$15` | `$0E20` | same, bitmap `$3BDA` | stop (I, not tested) |
-| `$19`, `$1B` | `$0D9F`, `$0DB5` | bitmaps `$50AE`, `$50CE` | not tested |
+| `$19`, `$1B` | `$0D9F`, `$0DB5` | bitmaps `$50AE`, `$50CE` | nothing: both bitmaps are empty, so no argument is allowed (C) |
 | `$0A` | `$0EF8` | stored in the channel block at `$FABE` | `$0A20` sounded, `$0A30` did not: effect not identified (?) |
 
 `$18` and `$1A` are the effect banks the game uses most: in a 20-minute play session the bytes
@@ -52,12 +52,12 @@ as immediates in the P ROM (`$18`, `$1A`, `$14` and `$0A` followed by a code).
 ## Music and jingles heard (single commands)
 
 29 music tracks (still playing after 9.5 s: they loop) and 4 jingles (`$30`, `$31`, `$35`, `$42`,
-3.8-5.9 s). Which area or screen uses which track is the next step: log the `$2x-$5F` bytes the game
-sends in each scenario of the play bot.
+3.8-5.9 s). Which area or screen asks for each one is in [music_table.md](music_table.md), and the
+format of the music in [music.md](music.md).
 
 ## Open points
 
 - Names for the tracks and effects (listening, with the owner).
 - The 14 `$18 xx` and the one `$1A xx` requests that stayed silent: gated by the bitmap or need a
   playing sound (?).
-- `$19`, `$1B`, `$15` not tested; the NGCD `.Z80` driver differs and plays music from CD audio.
+- `$15` not tested; the NGCD `.Z80` driver differs and plays music from CD audio.

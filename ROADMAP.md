@@ -61,11 +61,11 @@ Each stage ends with a measurable result and a status line in the README. Levels
 - [x] Tracer taught the game's idioms: pointer tables, `pea` returns, the task spawner `sub_0028C2`
       (routine in `a0`), MAME addresses as roots, the `Obj_NextState` scripts (pointer at +$F2), and the
       enemy spawn table at `$0435FA`, whose 110 longs carry a type byte above a 24-bit routine address
-      (2026-12-15: it hid the area 4 boss family, dragon included, and added 4,761 instructions); the 44 tasks of the enemy-script op 3 table `dat_00E76A` (2026-12-19: 14 were untraced, among them the boss arrivals of areas 2-4, 561 instructions). 45,309<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved
-      computed jumps, 8<!--f:raw_words--> raw words, 14,665<!--f:labels--> labels; 145 spawned routines,
+      (2026-12-15: it hid the area 4 boss family, dragon included, and added 4,761 instructions); the 44 tasks of the enemy-script op 3 table `dat_00E76A` (2026-12-19: 14 were untraced, among them the boss arrivals of areas 2-4, 561 instructions). 45,324<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved
+      computed jumps, 3<!--f:raw_words--> raw words, 14,734<!--f:labels--> labels; 145 spawned routines,
       192<!--f:speculative--> speculative entries kept apart.
 - [x] L2 observed, organic: attract, the SP-S2 bot, the varied bot (4 seeds, P2, no-continue), AES
-      level select, both VS modes, memory card save and load (`coverage/`, 17<!--f:coverage_runs--> runs, 24,809<!--f:covered--> addresses, 54.8<!--f:coverage_pct--> % of the traced instructions).
+      level select, both VS modes, memory card save and load (`coverage/`, 17<!--f:coverage_runs--> runs, 24,809<!--f:covered--> addresses, 54.7<!--f:coverage_pct--> % of the traced instructions).
 - [x] L2 observed, forced (listed apart): AES flag forced on MVS, the debug object viewer
       (`$100001` bit 4). Hidden content: [docs/undocumented.md](docs/undocumented.md).
 - [x] Maps: P ROM byte map ([docs/rom_map.png](docs/rom_map.png)), C ROM tile sheets (played /
@@ -90,23 +90,25 @@ the [King of the Monsters 2 disassembly](https://github.com/Raphael-Boichot/Neo-
    absolute address has a name (`symbols/ram.csv`; only `$108000`, the `a5` base, and a BIOS buffer are
    left). Next: object fields per routine family ([docs/objects.md](docs/objects.md)), checks of the I names.
 2. **Data as readable tables (L1): passes 1 and 2 done (2026-12-22).** `tools/layout.py` (ported from King
-   of the Monsters 2) and `symbols/data_layout.csv`: 1,533<!--f:layout_tables--> tables, 217,451<!--f:layout_bytes--> of the
-   668,617 data bytes. Pass 1: fixed rows typed by their reader (the `lea table` + read in the code, or the
+   of the Monsters 2) and `symbols/data_layout.csv`: 5,429<!--f:layout_tables--> tables, 665,105<!--f:layout_bytes--> of the
+   668,515<!--f:bytes_data--> data bytes. Pass 1: fixed rows typed by their reader (the `lea table` + read in the code, or the
    words the 68000 read in the MAME runs, `build/romreads/`). Pass 2: the variable records, each with its own
    row kind: the area enemy scripts (`enemyscript`, 1 command a line, in 1<!--f:layout_enemyscript--> block for the 6 scripts),
-   the Obj_NextState transition tables (16 bytes a state, 91<!--f:layout_states--> tables) with their
+   the Obj_NextState transition tables (16 bytes a state, 138<!--f:layout_states--> tables) with their
    script heads as pointers, and the animation tree of `dat_080004` (`counted` tables of
    pointers, 44<!--f:layout_counted--> of them, and `anim` scripts, 992<!--f:layout_anim--> runs, one frame or command a line;
-   3 scripts that no table points to). Next: the sprite frames between the scripts (10-byte records) and
-   the blocks read with mixed sizes.
+   3 scripts that no table points to). Pass 3 (2026-12-26): the sprite frames and
+   pictures, 541<!--f:layout_frame--> runs and 2,669<!--f:layout_picture--> pictures ([docs/pictures.md](docs/pictures.md)), the texts and blocks of the
+   fix layer, the pages of the text writers, the palettes, the background maps and the demo inputs. Left: short values in the enemy code.
 3. **Other ROMs rebuilt (L0-L1 for M1, S1, C, V): done (2026-12-22).** `make roms-rebuild` gives the
    SHA-1 of all 8 files. M1: `tools/gen_m1.py` and `z80dis.py` (ported, same MAKOTO driver as King of the
-   Monsters 2 at other addresses) write `m1/m1.asm`, 5,293<!--f:m1_insns--> instructions, rebuilt with z80asm; the music
+   Monsters 2 at other addresses) write `m1/m1.asm`, 5,391<!--f:m1_insns--> instructions, rebuilt with z80asm; the music
    data from `$5B6F` on comes from the dump. S1 and C: `tools/gfx.py` (same board layout as King of the
    Monsters 2) writes indexed PNG sheets and back. V: `tools/samples.py` cuts the V ROMs along
    `m1/samples.csv`, made by playing every sound command in MAME and logging the YM2610 address registers
-   (`tools/mame_sound_test.lua ADDRLOG=`): 176<!--f:samples--> samples, the gaps as pieces of their own. Next: the M1
-   names (95 in King of the Monsters 2 to carry over by matching code), the music format.
+   (`tools/mame_sound_test.lua ADDRLOG=`): 176<!--f:samples--> samples, the gaps as pieces of their own. The M1 names
+   (98<!--f:m1_names-->, carried over by matching code) and the music format ([docs/music.md](docs/music.md)) followed on 2026-12-26. Next: play the
+   tunes of the other sound program left in the ROM.
 4. **Source split into movable files (L5): done (2026-12-22).** `src/` has one file per module
    (`symbols/modules.csv`, 8<!--f:modules--> files). `make relocate` builds the program with every file after `header.s` moved,
    and `tools/reloc_compare.sh` compares it with the original in MAME by frame hashes: no difference in attract

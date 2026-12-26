@@ -80,3 +80,15 @@ Read in the code of the four forms (2026-12-22, I unless noted). a4 points to th
 
 While `SCENE_STEP` (`$1001CC`) is not 0, `Player_SceneStep` moves the players instead of the pad (`PlayerSceneSteps`, 14 steps:
 stand, walk to a mark, rise, leave...). Players on horseback run `Rider_*` ([area scripts](stage_scripts.md)).
+
+## Frames and pictures
+
+Read in the code of `Obj_Draw` and `Sprite_BuildPiece`, then checked by walking the whole range `$091B1C-$0EE130`: every byte is explained, with no gap and no overlap (C).
+The list of the groups, the unused pictures and the mistakes in the data are in [pictures.md](pictures.md) (`make pictures`).
+
+1. **Script** (`AnimationTree`, `$080104`): object code, then sub-action, then the script. An entry is one long: the top byte is the time in frames, bits 21 to 23 are flips, the
+   rest is the address of a frame. A long `$FFFF00nn` is a command.
+2. **Frame**: pieces of 5 words: picture group, x, y, picture number (`$8000` added = mirrored), then 1 if another piece follows, 0 at the end.
+3. **Group** (`PictureGroups`, `$080008`): 63 pointers to tables of pictures; `$FFFFFFFF` is an empty group.
+4. **Picture**: columns, rows, x, y (words), then column after column two words per tile: the low 16 bits of the tile number, and its attributes (bits 4 to 7 are the
+   top bits of the tile number).

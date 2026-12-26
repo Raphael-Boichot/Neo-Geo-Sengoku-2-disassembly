@@ -27,7 +27,7 @@ AS := m68k-linux-gnu-as -m68000 --register-prefix-optional
 LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := e432e63feb88c71629ec96aa84650dcfe356a551
 
-.PHONY: check source relocate stats missed rom-map consistency dead-code
+.PHONY: check source relocate stats missed rom-map consistency dead-code pictures music
 
 # figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
 consistency:
@@ -72,6 +72,14 @@ rom-map: roms/mvs/040-p1.p1
 
 dead-code: $(wildcard src/*.s)
 	$(PY) tools/dead_code.py docs/dead_code.md docs/not_seen.md
+
+# pictures of the sprites: groups, pictures and frames that no script shows
+pictures: build/p1.bin
+	$(PY) tools/pictures.py $<
+
+# tunes of the sound ROM (no note is copied)
+music: roms/mvs/040-m1.m1
+	$(PY) tools/music.py $< docs/music_table.md
 
 # ---------------------------------------------------------------- M1, S1, C, V
 .PHONY: m1-source m1-check gfx-source gfx-check samples-source samples-check roms-rebuild

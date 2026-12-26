@@ -13,7 +13,7 @@ import z80dis
 SYSTEM_COMMANDS, MUSIC_OPCODES = (0x0C3A, 28), (0x2502, 48)         # tables of 3-byte jp instructions
 CHECKSUM_RETURN = 0x0FC5                                             # loaded in IX, reached by jp (ix)
 # code that nothing refers to, found by reading the gaps
-DEAD = ()
+DEAD = (0x0195, 0x037F, 0x052C, 0x08A0, 0x0997, 0x0F3E, 0x0F57, 0x0F6D, 0x1781, 0x1788, 0x1AC5, 0x1CF9, 0x2253, 0x2643)
 MUSIC = 0x5B6F
 
 
