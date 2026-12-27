@@ -5678,7 +5678,7 @@ loc_00501A:
 	move.l	a0,0x3C(a6)	| 005030
 	jsr	(Obj_UpdateScreenPos).w	| 005034
 	jmp	(DrawList_Add).w	| 005038
-| PowerUp_Taken [C] taken: sets the player's power level and its duration by kind and difficulty (kind 3 has no duration) (code read 2026-12-22) [ran in MAME, step 6]
+| PowerUp_Taken [C] taken: puts the kind (1 blue, 2 purple, 3 yellow) in the player's +$BC and its duration by kind and difficulty in +$B2 (kind 3 has no duration) [seen in MAME 2026-12-27]
 PowerUp_Taken:
 	movea.l	0xA8(a6),a4	| 00503C
 	lea.l	(PowerUpSounds,pc),a0	| 005040
@@ -8763,7 +8763,7 @@ SuperAttack_Init:
 	addq.w	#0x1,0x54(a6)	| 0076D0
 	move.w	0x54(a6),0xA(a6)	| 0076D4
 	move.l	#SuperAttack_Charge,(a6)	| 0076DA
-| SuperAttack_Charge [C] waits for D (code read 2026-12-22) [ran in MAME, step 6]
+| SuperAttack_Charge [C] lightning strikes around the player; waits for a new press of A, B, C or D (mask $F0) [seen in MAME 2026-12-27]
 SuperAttack_Charge:
 	movea.l	0x94(a6),a4	| 0076E0
 	tst.b	0xBF(a4)	| 0076E4
@@ -8832,7 +8832,7 @@ SuperAttack_OrbInit:
 	move.b	#0x1,0xE5(a6)	| 0077C2
 	move.b	#0x1,0xE6(a6)	| 0077C8
 	move.l	#SuperAttack_OrbSpiral,(a6)	| 0077CE
-| SuperAttack_OrbSpiral [C] spirals out to radius $140 (code read 2026-12-22) [ran in MAME, step 6]
+| SuperAttack_OrbSpiral [C] one of 8 bolts of lightning, spirals out to radius $140 [seen in MAME 2026-12-27]
 SuperAttack_OrbSpiral:
 	addq.w	#0x2,0x80(a6)	| 0077D4
 	cmpi.w	#0x140,0x80(a6)	| 0077D8

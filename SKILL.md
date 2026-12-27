@@ -223,6 +223,11 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
 - **Name from snapshots, not from code alone.** Look at the `bp_*.png` and `SNAPS` frames before
   describing what an object looks like or does (a "horse" and a "blond warrior" were invented once).
   Tag C only for what ran (forced or in `coverage/*.txt`), say "forced" in the note.
+- **A player FAQ is a list of leads, not a source.** Compare each claim with the names and the pictures, then settle
+  it in MAME: one from 1999 showed that a boss's "shadow" was a boat and a "water wave" a fireball, both named from
+  the code alone; it was itself wrong on the charge buttons. State facts in your own words and credit it.
+- **Jump a live object to one of its states:** a `bpset ...{pc=...}` does nothing here; from Lua, find its task block
+  (126 x $100 from `$10306C`) by its routine and write the new routine at +0.
 - **Per character, always look for unused content:** dead code, unreached tiles, sub-actions that
   no code sets.
 - **Unreached tiles are two lists:** `docs/unreached/unreached_labels.csv` (never seen) and

@@ -8091,7 +8091,7 @@ GoldenDemon_OnHit:
 loc_0187B6:
 	movea.l	(a6),a0	| 0187B6
 	jmp	(a0)	| 0187B8
-| GoldenDemon_Recoil [C] Golden demon hit: one hit less (+$86), shakes 25 frames flickering, then GoldenDemon_Recover or GoldenDemon_Die. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+| GoldenDemon_Recoil [C] Golden demon hit: one hit less (+$86), shakes 25 frames flickering, then GoldenDemon_Recover or GoldenDemon_Die. In the four fights of 2026-12-27 each of these hits came from an orb struck or guarded back. [seen in MAME 2026-12-27]
 GoldenDemon_Recoil:
 	move.w	#0x19,0xB0(a6)	| 0187BA
 	clr.l	0x64(a6)	| 0187C0
@@ -8152,7 +8152,7 @@ GoldenDemon_IgnoreHit:
 	move.l	#GoldenDemon_OnHit,0xEA(a6)	| 018876
 	movea.l	(a6),a0	| 01887E
 	jmp	(a0)	| 018880
-| GoldenDemon_Blocked [C] Golden demon hit with no damage (Obj_PackStatus 0): pushed back 10 frames, then resumes. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+| GoldenDemon_Blocked [C] Golden demon hit with no damage (Obj_PackStatus 0), as by a sword blow: pushed back 10 frames, then resumes. [seen in MAME 2026-12-27]
 GoldenDemon_Blocked:
 	move.l	#GoldenDemon_BlockedHitHold,(a6)	| 018882
 	move.l	0x5C(a6),0x40(a6)	| 018888
@@ -24179,7 +24179,7 @@ loc_0268FA:
 	jsr	(Obj_UpdateScreenPos).w	| 026906
 	move.w	0x54(a6),0xA(a6)	| 02690A
 	jmp	(DrawList_Add).w	| 026910
-| Yoshitsune_Start [C] Yoshitsune, area 3 boss: spawned by the area event task $010C06 (enemy-script op 3, index $17, at the end of area 3's script). Code $1A, 9 hits; enters from the right at X $190; spawns his shadow Yoshitsune_Shadow. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+| Yoshitsune_Start [C] Yoshitsune, area 3 boss: spawned by the area event task $010C06 (enemy-script op 3, index $17, at the end of area 3's script). Code $1A, 9 hits; enters from the right at X $190; spawns his boat YoshitsuneBoat_Start. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
 Yoshitsune_Start:
 	move.w	#0x1A,0x72(a6)	| 026914
 	move.w	#0x1,0x74(a6)	| 02691A
@@ -24196,7 +24196,7 @@ Yoshitsune_Start:
 	move.w	#0xA0,0x54(a6)	| 026962
 	move.b	#0x1,0x22(a6)	| 026968
 	move.b	#0x3,0x1E(a6)	| 02696E
-	lea.l	(Yoshitsune_Shadow,pc),a0	| 026974
+	lea.l	(YoshitsuneBoat_Start,pc),a0	| 026974
 	move.w	#0x1500,d0	| 026978
 	jsr	(Task_Spawn).w	| 02697C
 	move.l	a6,0x94(a1)	| 026980
@@ -24651,23 +24651,23 @@ loc_026F6E:
 	bmi.w	Yoshitsune_DrawHit	| 026F94
 	move.l	0xC(a6),(a6)	| 026F98
 	bra.w	Yoshitsune_DrawHit	| 026F9C
-| Yoshitsune_Vanish [C] Yoshitsune: every 4th hit (+$B6 = 0), jumps off the top of the screen (sub-actions $0A, $0B) while the shadow chases the player (+$BC = 1). Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits (flags at $0271F4-$027200).
-Yoshitsune_Vanish:
+| Yoshitsune_JumpToBoat [C] Yoshitsune: every 4th hit (+$B6 = 0, so twice in his 9 hits) he jumps off the top of the screen (sub-actions $0A, $0B) to reach his boat (+$BC = 1). [seen in MAME 2026-12-27]
+Yoshitsune_JumpToBoat:
 	move.w	#0x1,0xBC(a6)	| 026FA0
 	move.w	#0xA,0x74(a6)	| 026FA6
 	clr.b	0x79(a6)	| 026FAC
-	move.l	#Yoshitsune_VanishAnim,(a6)	| 026FB0
-| Yoshitsune_VanishAnim [C] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_Vanish (code read 2026-12-22) [ran in MAME, step 6]
-Yoshitsune_VanishAnim:
+	move.l	#Yoshitsune_JumpToBoatAnim,(a6)	| 026FB0
+| Yoshitsune_JumpToBoatAnim [C] sets its speed; until its animation ends; sub-action $B; after Yoshitsune_JumpToBoat (code read 2026-12-22) [ran in MAME, step 6]
+Yoshitsune_JumpToBoatAnim:
 	tst.b	0x79(a6)	| 026FB6
 	bpl.w	Yoshitsune_Draw	| 026FBA
 	move.w	#0xB,0x74(a6)	| 026FBE
 	move.l	#0xC0000,0x64(a6)	| 026FC4
 	move.l	#0x4000,0x6A(a6)	| 026FCC
 	clr.b	0x1E(a6)	| 026FD4
-	move.l	#Yoshitsune_Drop,(a6)	| 026FD8
-| Yoshitsune_Drop [C] Yoshitsune: above $FA px drops onto his shadow (+$BC = 2). Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits (flags at $0271F4-$027200).
-Yoshitsune_Drop:
+	move.l	#Yoshitsune_LandOnBoat,(a6)	| 026FD8
+| Yoshitsune_LandOnBoat [C] Yoshitsune: above $FA px, comes down onto the boat (+$BC = 2). [seen in MAME 2026-12-27]
+Yoshitsune_LandOnBoat:
 	jsr	(Obj_ApplyGravity).w	| 026FDE
 	cmpi.w	#0xFA,0x24(a6)	| 026FE2
 	bls.w	Yoshitsune_Draw	| 026FE8
@@ -24675,17 +24675,17 @@ Yoshitsune_Drop:
 	movea.l	0x98(a6),a0	| 026FF2
 	move.l	0x50(a0),0x50(a6)	| 026FF6
 	move.l	0x54(a0),0x54(a6)	| 026FFC
-	move.l	#Yoshitsune_DropFall,(a6)	| 027002
-| Yoshitsune_DropFall [C] moves up and down with gravity; sub-action $C; after Yoshitsune_Drop (code read 2026-12-22) [ran in MAME, step 6]
-Yoshitsune_DropFall:
+	move.l	#Yoshitsune_LandOnBoatFall,(a6)	| 027002
+| Yoshitsune_LandOnBoatFall [C] moves up and down with gravity; sub-action $C; after Yoshitsune_LandOnBoat (code read 2026-12-22) [ran in MAME, step 6]
+Yoshitsune_LandOnBoatFall:
 	move.b	#0x2,0x1E(a6)	| 027008
 	jsr	(Obj_ApplyGravity).w	| 02700E
 	bne.w	Yoshitsune_Draw	| 027012
 	move.w	#0xC,0x74(a6)	| 027016
 	clr.b	0x79(a6)	| 02701C
-	move.l	#Yoshitsune_Dash,(a6)	| 027020
-| Yoshitsune_Dash [C] Yoshitsune: sub-action $18, runs to the screen edge for 60-123 frames, then leaps at player 1 (sub-action $0A, high jump). Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits (flags at $0271F4-$027200).
-Yoshitsune_Dash:
+	move.l	#Yoshitsune_RideBoat,(a6)	| 027020
+| Yoshitsune_RideBoat [C] Yoshitsune: sub-action $18, rides the boat to the screen edge for 60-123 frames, then leaps at player 1 (sub-action $0A, high jump). [seen in MAME 2026-12-27]
+Yoshitsune_RideBoat:
 	tst.b	0x79(a6)	| 027026
 	bpl.w	Yoshitsune_Draw	| 02702A
 	move.w	#0x18,0x74(a6)	| 02702E
@@ -24694,14 +24694,14 @@ Yoshitsune_Dash:
 	andi.w	#0x3F,d0	| 02703E
 	addi.w	#0x3C,d0	| 027042
 	move.w	d0,0xB0(a6)	| 027046
-	move.l	#Yoshitsune_DashWait,(a6)	| 02704A
+	move.l	#Yoshitsune_RideBoatWait,(a6)	| 02704A
 	jsr	(Obj_ScreenColumn).w	| 027050
 	neg.w	d0	| 027054
 	move.w	d0,0x5C(a6)	| 027056
-	bne.b	Yoshitsune_DashWait	| 02705A
+	bne.b	Yoshitsune_RideBoatWait	| 02705A
 	move.w	#0xFFFF,0x5C(a6)	| 02705C
-| Yoshitsune_DashWait [C] sets its speed; tests where it is on the screen; aims at a player; sets its speed toward the target; waits +$B0 frames; moves; sub-action $A; after Yoshitsune_Dash (code read 2026-12-22) [ran in MAME, step 6]
-Yoshitsune_DashWait:
+| Yoshitsune_RideBoatWait [C] sets its speed; tests where it is on the screen; aims at a player; sets its speed toward the target; waits +$B0 frames; moves; sub-action $A; after Yoshitsune_RideBoat (code read 2026-12-22) [ran in MAME, step 6]
+Yoshitsune_RideBoatWait:
 	jsr	(Obj_ScreenColumn).w	| 027062
 	tst.w	d0	| 027066
 	beq.b	loc_027070	| 027068
@@ -24723,16 +24723,16 @@ loc_027070:
 	move.w	#0xA,0x74(a6)	| 0270A6
 	clr.b	0x79(a6)	| 0270AC
 	jsr	(Obj_FaceMoveDirection).w	| 0270B0
-	move.l	#Yoshitsune_DashAnim,(a6)	| 0270B4
-| Yoshitsune_DashAnim [C] sets its speed; until its animation ends; after Yoshitsune_DashWait (code read 2026-12-22) [ran in MAME, step 6]
-Yoshitsune_DashAnim:
+	move.l	#Yoshitsune_RideBoatAnim,(a6)	| 0270B4
+| Yoshitsune_RideBoatAnim [C] sets its speed; until its animation ends; after Yoshitsune_RideBoatWait (code read 2026-12-22) [ran in MAME, step 6]
+Yoshitsune_RideBoatAnim:
 	tst.b	0x79(a6)	| 0270BA
 	bpl.w	Yoshitsune_Draw	| 0270BE
 	move.l	#0x98000,0x64(a6)	| 0270C2
 	move.l	#0x8000,0x6A(a6)	| 0270CA
-	move.l	#Yoshitsune_DashLeap,(a6)	| 0270D2
-| Yoshitsune_DashLeap [C] Yoshitsune: the leap of Yoshitsune_Dash, then lands (sub-action $0C). Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits (flags at $0271F4-$027200).
-Yoshitsune_DashLeap:
+	move.l	#Yoshitsune_LeapFromBoat,(a6)	| 0270D2
+| Yoshitsune_LeapFromBoat [C] Yoshitsune: the leap from the boat back onto the roof, then lands (sub-action $0C). [seen in MAME 2026-12-27]
+Yoshitsune_LeapFromBoat:
 	move.l	0x5C(a6),d0	| 0270D8
 	add.l	d0,0x50(a6)	| 0270DC
 	move.l	0x60(a6),d0	| 0270E0
@@ -24740,11 +24740,11 @@ Yoshitsune_DashLeap:
 	jsr	(Obj_ClampYToCameraMin).w	| 0270E8
 	jsr	(Obj_ApplyGravity).w	| 0270EC
 	bne.w	Yoshitsune_Draw	| 0270F0
-	move.l	#Yoshitsune_DashLeapAnim,(a6)	| 0270F4
+	move.l	#Yoshitsune_LeapFromBoatAnim,(a6)	| 0270F4
 	move.w	#0xC,0x74(a6)	| 0270FA
 	clr.b	0x79(a6)	| 027100
-| Yoshitsune_DashLeapAnim [C] goes on with Yoshitsune_DrawHit; until its animation ends; after Yoshitsune_DashLeap (code read 2026-12-22) [ran in MAME, step 6]
-Yoshitsune_DashLeapAnim:
+| Yoshitsune_LeapFromBoatAnim [C] goes on with Yoshitsune_DrawHit; until its animation ends; after Yoshitsune_LeapFromBoat (code read 2026-12-22) [ran in MAME, step 6]
+Yoshitsune_LeapFromBoatAnim:
 	tst.b	0x79(a6)	| 027104
 	bpl.w	Yoshitsune_DrawHit	| 027108
 	move.l	#Yoshitsune_Think,(a6)	| 02710C
@@ -24944,7 +24944,7 @@ loc_02736E:
 loc_027384:
 	move.b	d0,0x20(a6)	| 027384
 	bra.w	Yoshitsune_Draw	| 027388
-| Yoshitsune_Recover [C] Yoshitsune: after a hit, Yoshitsune_Vanish on every 4th hit, else Yoshitsune_HopBack. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+| Yoshitsune_Recover [C] Yoshitsune: after a hit, Yoshitsune_JumpToBoat on every 4th hit, else Yoshitsune_HopBack. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
 Yoshitsune_Recover:
 	move.b	0x21(a6),0x20(a6)	| 02738C
 	move.l	#Yoshitsune_OnHit,0xEA(a6)	| 027392
@@ -24952,7 +24952,7 @@ Yoshitsune_Recover:
 	clr.b	0x79(a6)	| 02739E
 	tst.w	0xB6(a6)	| 0273A2
 	bne.b	loc_0273B2	| 0273A6
-	move.l	#Yoshitsune_Vanish,(a6)	| 0273A8
+	move.l	#Yoshitsune_JumpToBoat,(a6)	| 0273A8
 	bra.w	Yoshitsune_Draw	| 0273AE
 loc_0273B2:
 	jsr	(Obj_AimAtP1).w	| 0273B2
@@ -25031,7 +25031,7 @@ Yoshitsune_PushedFall:
 	move.l	#Yoshitsune_OnHit,0xEA(a6)	| 0274BE
 	clr.b	0xE8(a6)	| 0274C6
 	bra.w	Yoshitsune_Recover	| 0274CA
-| Yoshitsune_Die [C] Yoshitsune: last hit: jumps off the top of the screen (+$BC = 3, the shadow leaves), lands at the right of the screen. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
+| Yoshitsune_Die [C] Yoshitsune: last hit: jumps off the top of the screen (+$BC = 3, his boat leaves), lands at the right of the screen. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
 Yoshitsune_Die:
 	move.w	#0xA,0x74(a6)	| 0274CE
 	clr.b	0x79(a6)	| 0274D4
@@ -25272,40 +25272,40 @@ loc_02783C:
 	jsr	(Obj_UpdateScreenPos).w	| 027848
 	clr.w	0xA(a6)	| 02784C
 	jmp	(DrawList_Add).w	| 027850
-| Yoshitsune_Shadow [C] Yoshitsune's shadow: code $00 sub-action $24, follows him (+$BC 0), chases the player (1), stays (2) or leaves to the left (3). Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
-Yoshitsune_Shadow:
+| YoshitsuneBoat_Start [C] The boat behind the roof in Yoshitsune's fight, with its boatman: code $00 sub-action $24. By his +$BC: 0 keeps its place, 1 comes to the player's X, 2 carries him, 3 leaves to the left. [seen in MAME 2026-12-27]
+YoshitsuneBoat_Start:
 	move.w	#0x0,0x72(a6)	| 027854
 	move.w	#0x24,0x74(a6)	| 02785A
 	move.b	#0x1,0x1E(a6)	| 027860
 	move.l	#Obj_Draw,0x38(a6)	| 027866
-	move.l	#Yoshitsune_ShadowExit,(a6)	| 02786E
+	move.l	#YoshitsuneBoat_Exit,(a6)	| 02786E
 	movea.l	0x94(a6),a0	| 027874
 	move.l	0x54(a0),0x54(a6)	| 027878
 	subq.w	#0x1,0x54(a6)	| 02787E
 	move.b	0x22(a0),0x22(a6)	| 027882
-| Yoshitsune_ShadowExit [C] goes on elsewhere; after Yoshitsune_Shadow (code read 2026-12-22) [ran in MAME, step 6]
-Yoshitsune_ShadowExit:
+| YoshitsuneBoat_Exit [C] goes on elsewhere; after YoshitsuneBoat_Start (code read 2026-12-22) [ran in MAME, step 6]
+YoshitsuneBoat_Exit:
 	movea.l	0x94(a6),a4	| 027888
 	move.w	0xBC(a4),d0	| 02788C
-	lea.l	(Yoshitsune_ShadowTable,pc),a0	| 027890
+	lea.l	(YoshitsuneBoat_Table,pc),a0	| 027890
 	add.w	d0,d0	| 027894
 	add.w	d0,d0	| 027896
 	movea.l	(a0,d0.w),a0	| 027898
 	jmp	(a0)	| 02789C
-| Yoshitsune_ShadowTable [C] Yoshitsune_Shadow: routine by the boss's +$BC. Seen in MAME 2026-12-20 (area 3 boss fight from a saved state; area 3 enemy script pointed at its end).
+| YoshitsuneBoat_Table [C] Yoshitsune's boat: routine by the boss's +$BC. [seen in MAME 2026-12-27]
 | row [C]: longs (read in MAME by $027898)
-Yoshitsune_ShadowTable:
-	dc.l	Yoshitsune_Shadow00Chain
-	dc.l	Yoshitsune_ShadowChase
-	dc.l	Yoshitsune_Shadow02Chain
-	dc.l	Yoshitsune_ShadowLeave
-| Yoshitsune_Shadow00Chain [C] goes on with Yoshitsune_Draw; entry of Yoshitsune_ShadowTable (code read 2026-12-22) [ran in MAME, step 6]
-Yoshitsune_Shadow00Chain:
+YoshitsuneBoat_Table:
+	dc.l	YoshitsuneBoat_Follow
+	dc.l	YoshitsuneBoat_Approach
+	dc.l	YoshitsuneBoat_Stay
+	dc.l	YoshitsuneBoat_Leave
+| YoshitsuneBoat_Follow [C] goes on with Yoshitsune_Draw; entry of YoshitsuneBoat_Table (code read 2026-12-22) [ran in MAME, step 6]
+YoshitsuneBoat_Follow:
 	move.l	0x50(a4),0x50(a6)	| 0278AE
 	clr.l	0x80(a6)	| 0278B4
 	bra.w	Yoshitsune_Draw	| 0278B8
-| Yoshitsune_ShadowChase [C] Yoshitsune_Shadow: moves to the player at speed 4. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits (flags at $0271F4-$027200).
-Yoshitsune_ShadowChase:
+| YoshitsuneBoat_Approach [C] Yoshitsune's boat: moves to the player at speed 4 while he is in the air. [seen in MAME 2026-12-27]
+YoshitsuneBoat_Approach:
 	move.l	a4,0x90(a6)	| 0278BC
 	move.l	#0x40000,0x80(a6)	| 0278C0
 	jsr	(Obj_AimAtTarget).w	| 0278C8
@@ -25319,11 +25319,11 @@ Yoshitsune_ShadowChase:
 loc_0278EA:
 	clr.l	0x80(a6)	| 0278EA
 	bra.w	Yoshitsune_Draw	| 0278EE
-| Yoshitsune_Shadow02Chain [C] goes on with Yoshitsune_Draw; entry of Yoshitsune_ShadowTable (code read 2026-12-22) [ran in MAME, step 6]
-Yoshitsune_Shadow02Chain:
+| YoshitsuneBoat_Stay [C] goes on with Yoshitsune_Draw; entry of YoshitsuneBoat_Table (code read 2026-12-22) [ran in MAME, step 6]
+YoshitsuneBoat_Stay:
 	bra.w	Yoshitsune_Draw	| 0278F2
-| Yoshitsune_ShadowLeave [C] Yoshitsune_Shadow: slides off to the left, then Task_Kill. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement.
-Yoshitsune_ShadowLeave:
+| YoshitsuneBoat_Leave [C] Yoshitsune's boat: slides off to the left when he is beaten, then Task_Kill. [seen in MAME 2026-12-27]
+YoshitsuneBoat_Leave:
 	subi.l	#0x28000,0x50(a6)	| 0278F6
 	cmpi.w	#0xFF60,0x50(a6)	| 0278FE
 	bge.w	Yoshitsune_Draw	| 027904
@@ -34519,7 +34519,7 @@ BlueDragon_MoveTable:
 	dc.l	BlueDragon_Rain
 	dc.l	BlueDragon_Rain
 	dc.l	BlueDragon_Breath
-| BlueDragon_Breath [C] Blue dragon: moves to X $140 and height $40, then sub-action 1 spits BlueDragon_Wave at animation flag bit 3. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+| BlueDragon_Breath [C] Blue dragon: moves to X $140 and height $40, then sub-action 1 spits BlueDragon_Fireball at animation flag bit 3. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
 BlueDragon_Breath:
 	move.w	#0x0,0x74(a6)	| 02F9CE
 	move.l	#BlueDragon_BreathMove,(a6)	| 02F9D4
@@ -34544,12 +34544,12 @@ loc_02FA04:
 	clr.b	0x79(a6)	| 02FA12
 	clr.b	0x70(a6)	| 02FA16
 	move.l	#BlueDragon_BreathSpawn,(a6)	| 02FA1A
-| BlueDragon_BreathSpawn [C] spawns BlueDragon_Wave; acts on a given animation frame; after BlueDragon_BreathMove (code read 2026-12-22) [ran in MAME, step 6]
+| BlueDragon_BreathSpawn [C] spawns BlueDragon_Fireball; acts on a given animation frame; after BlueDragon_BreathMove (code read 2026-12-22) [ran in MAME, step 6]
 BlueDragon_BreathSpawn:
 	btst.b	#0x3,0x79(a6)	| 02FA20
 	beq.w	BlueDragon_DrawHit	| 02FA26
 	move.w	#0x3000,d0	| 02FA2A
-	lea.l	(BlueDragon_Wave,pc),a0	| 02FA2E
+	lea.l	(BlueDragon_Fireball,pc),a0	| 02FA2E
 	jsr	(Task_Spawn).w	| 02FA32
 	move.l	a6,0x94(a1)	| 02FA36
 	move.l	#BlueDragon_BreathRest,(a6)	| 02FA3A
@@ -34843,8 +34843,8 @@ BlueDragon_FishStruck:
 	move.w	#0x8,0x5C(a6)	| 02FE1A
 	move.w	#0x2,0x64(a6)	| 02FE20
 	bra.b	loc_02FE06	| 02FE26
-| BlueDragon_Wave [C] Blue dragon's water wave: code $32 sub-action 3, sound $1AC4, falls from height $90, then sub-actions 4 and 5 (sound $1AC9) and sweeps left; wait from BlueDragon_WaveDelay by DIFFICULTY. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
-BlueDragon_Wave:
+| BlueDragon_Fireball [C] Blue dragon's fireball: code $32 sub-action 3, sound $1AC4, falls from height $90 to the roof; bursts (sub-action 4), then sweeps left as a ring of fire (sub-action 5, sound $1AC9) after BlueDragon_FireballDelay by DIFFICULTY. [seen in MAME 2026-12-27]
+BlueDragon_Fireball:
 	move.w	#0x32,0x72(a6)	| 02FE28
 	move.w	#0x3,0x74(a6)	| 02FE2E
 	move.b	#0x2,0x1E(a6)	| 02FE34
@@ -34857,27 +34857,27 @@ BlueDragon_Wave:
 	jsr	(Sound_Queue).w	| 02FE5A
 	move.b	#0x1,0xE5(a6)	| 02FE5E
 	move.b	#0x1,0xE6(a6)	| 02FE64
-	move.l	#BlueDragon_WaveResume,0xEA(a6)	| 02FE6A
+	move.l	#BlueDragon_FireballResume,0xEA(a6)	| 02FE6A
 	move.b	#0x1,0x22(a6)	| 02FE72
 	subi.w	#0x40,0x50(a6)	| 02FE78
 	move.w	#0x90,0x24(a6)	| 02FE7E
 	move.b	#0x60,0xE4(a6)	| 02FE84
-	move.l	#BlueDragon_WaveMove,(a6)	| 02FE8A
-| BlueDragon_WaveMove [C] moves; sub-action $4; after BlueDragon_Wave (code read 2026-12-22) [ran in MAME, step 6]
-BlueDragon_WaveMove:
+	move.l	#BlueDragon_FireballBurst,(a6)	| 02FE8A
+| BlueDragon_FireballBurst [C] Blue dragon's fireball: bursts on the roof, sub-action 4. [seen in MAME 2026-12-27]
+BlueDragon_FireballBurst:
 	subi.l	#0x10000,0x50(a6)	| 02FE90
 	subq.w	#0x4,0x24(a6)	| 02FE98
 	bpl.b	loc_02FEEE	| 02FE9C
 	clr.w	0x24(a6)	| 02FE9E
 	move.w	#0x4,0x74(a6)	| 02FEA2
-	lea.l	(BlueDragon_WaveDelay,pc),a0	| 02FEA8
+	lea.l	(BlueDragon_FireballDelay,pc),a0	| 02FEA8
 	moveq	#0x0,d0	| 02FEAC
 	move.b	(DIFFICULTY-A5_BASE,a5),d0	| 02FEAE
 	add.w	d0,d0	| 02FEB2
 	move.w	(a0,d0.w),0xB0(a6)	| 02FEB4
-	move.l	#BlueDragon_WaveWait,(a6)	| 02FEBA
-| BlueDragon_WaveWait [C] sets its speed; sound $1AC9; waits +$B0 frames; sub-action $5; after BlueDragon_WaveMove (code read 2026-12-22) [ran in MAME, step 6]
-BlueDragon_WaveWait:
+	move.l	#BlueDragon_FireballRing,(a6)	| 02FEBA
+| BlueDragon_FireballRing [C] Blue dragon's fireball: the ring of fire sweeps left, sound $1AC9, sub-action 5. [seen in MAME 2026-12-27]
+BlueDragon_FireballRing:
 	subq.w	#0x1,0xB0(a6)	| 02FEC0
 	bpl.b	loc_02FEEE	| 02FEC4
 	clr.l	0x5C(a6)	| 02FEC6
@@ -34898,16 +34898,16 @@ loc_02FEEE:
 	jsr	(Obj_KillIfOffscreen).l	| 02FEFE
 	jsr	(Collide_AddToListA).w	| 02FF04
 	jmp	(DrawList_Add).w	| 02FF08
-| BlueDragon_WaveResume [C] goes on with the saved routine; sets or uses its hit routine; after BlueDragon_Wave (code read 2026-12-22) [ran in MAME, step 6]
-BlueDragon_WaveResume:
+| BlueDragon_FireballResume [C] goes on with the saved routine; sets or uses its hit routine; after BlueDragon_Fireball (code read 2026-12-22) [ran in MAME, step 6]
+BlueDragon_FireballResume:
 	move.l	0xEA(a6),(a6)	| 02FF0C
 	clr.b	0xE8(a6)	| 02FF10
-	move.l	#BlueDragon_WaveResume,0xEA(a6)	| 02FF14
+	move.l	#BlueDragon_FireballResume,0xEA(a6)	| 02FF14
 	movea.l	(a6),a0	| 02FF1C
 	jmp	(a0)	| 02FF1E
-| BlueDragon_WaveDelay [C] BlueDragon_Wave: wait before the sweep, one word per DIFFICULTY. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it).
+| BlueDragon_FireballDelay [C] BlueDragon_Fireball: wait before the ring sweeps, one word per DIFFICULTY. [seen in MAME 2026-12-27]
 | row [C]: words (read at $02FEA8)
-BlueDragon_WaveDelay:
+BlueDragon_FireballDelay:
 	dc.w	0x0078,0x0064,0x0050,0x003C,0x0028,0x001E,0x0014,0x000A
 	dc.w	0x302E,0x0054,0x0440,0x00AC,0x6B24,0x0C40,0x0033,0x6C26
 	dc.w	0x3200,0x203C,0x0000,0x5555,0x4EB8,0x268C,0x0600,0x00EE

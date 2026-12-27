@@ -539,7 +539,7 @@ Hero_SuperAttack:
 	move.l	a1,0x98(a6)	| 00B386
 	move.l	#Hero_SuperAttackWait,(a6)	| 00B38A
 	bra.w	Hero_AnimAndDraw	| 00B390
-| Hero_SuperAttackWait [C] waits for D (code read 2026-12-22) [ran in MAME, step 6]
+| Hero_SuperAttackWait [C] waits for a new press of A, B, C or D (mask $F0) [seen in MAME 2026-12-27]
 Hero_SuperAttackWait:
 	move.b	0x7(a4),d0	| 00B394
 	andi.w	#0xF0,d0	| 00B398
@@ -1357,12 +1357,12 @@ loc_00BF44:
 	jsr	(Obj_UpdateScreenPos).w	| 00BF58
 	move.w	0x54(a6),0xA(a6)	| 00BF5C
 	jmp	(DrawList_Add).l	| 00BF62
-| Mike_Guard [I] A+B: sub-action $1E (code read 2026-12-22)
+| Mike_Guard [C] A+B: guard, sub-action $1E [seen in MAME 2026-12-27]
 Mike_Guard:
 	move.w	#0x1E,0x74(a6)	| 00BF68
 	move.b	#0x4,0xF0(a6)	| 00BF6E
 	move.l	#Mike_GuardHold,(a6)	| 00BF74
-| Mike_GuardHold [I] while A+B are held (code read 2026-12-22)
+| Mike_GuardHold [C] guard, while A+B are held [seen in MAME 2026-12-27]
 Mike_GuardHold:
 	tst.b	0x79(a6)	| 00BF7A
 	bmi.b	loc_00BF94	| 00BF7E
@@ -1827,7 +1827,7 @@ Mike_SuperAttack:
 	move.l	a1,0x98(a6)	| 00C5C2
 	move.l	#Mike_SuperAttackWait,(a6)	| 00C5C6
 	bra.w	Mike_AnimAndDraw	| 00C5CC
-| Mike_SuperAttackWait [C] waits for D (code read 2026-12-22) [ran in MAME, step 6]
+| Mike_SuperAttackWait [C] waits for a new press of A, B, C or D (mask $F0) [seen in MAME 2026-12-27]
 Mike_SuperAttackWait:
 	move.b	0x7(a4),d0	| 00C5D0
 	andi.w	#0xF0,d0	| 00C5D4
@@ -2087,7 +2087,7 @@ loc_00C984:
 	andi.w	#0x1,d0	| 00C996
 	move.b	d0,0x20(a6)	| 00C99A
 	jmp	(DrawList_Add).w	| 00C99E
-| MikeCharge_OnHit [C] stays on the enemy it hits, sound $6E (code read 2026-12-22) [ran in MAME, step 6]
+| MikeCharge_OnHit [C] the disc has caught an enemy, sound $6E; a blue ghost of Mike comes next [seen in MAME 2026-12-27]
 MikeCharge_OnHit:
 	movea.l	0xA8(a6),a4	| 00C9A2
 	move.l	a4,0x98(a6)	| 00C9A6
@@ -2105,9 +2105,9 @@ MikeCharge_OnHit:
 	clr.w	0x8A(a6)	| 00C9E4
 	move.w	#0x6E,d0	| 00C9E8
 	jsr	(Sound_PlayPanned).w	| 00C9EC
-	move.l	#MikeCharge_Grow,(a6)	| 00C9F0
-| MikeCharge_Grow [C] grows on the enemy (code read 2026-12-22) [ran in MAME, step 6]
-MikeCharge_Grow:
+	move.l	#MikeCharge_GhostRise,(a6)	| 00C9F0
+| MikeCharge_GhostRise [C] a blue ghost of Mike rises from the ground at the enemy [seen in MAME 2026-12-27]
+MikeCharge_GhostRise:
 	movea.l	0x98(a6),a4	| 00C9F6
 	move.l	0x50(a4),0x50(a6)	| 00C9FA
 	move.l	0x54(a4),0x54(a6)	| 00CA00
@@ -2115,12 +2115,12 @@ MikeCharge_Grow:
 	addq.b	#0x8,0x69(a6)	| 00CA0C
 	bcc.b	loc_00CA1E	| 00CA10
 	move.b	#0xFF,0x69(a6)	| 00CA12
-	move.l	#MikeCharge_Burn,(a6)	| 00CA18
+	move.l	#MikeCharge_GhostStrike,(a6)	| 00CA18
 loc_00CA1E:
 	jsr	(Obj_SetShrink).w	| 00CA1E
 	bra.b	loc_00CA3A	| 00CA22
-| MikeCharge_Burn [C] plays its animation on the enemy (code read 2026-12-22) [ran in MAME, step 6]
-MikeCharge_Burn:
+| MikeCharge_GhostStrike [C] the ghost strikes the enemy [seen in MAME 2026-12-27]
+MikeCharge_GhostStrike:
 	jsr	(Anim_SetAction).w	| 00CA24
 	jsr	(Anim_FrameOfAction).w	| 00CA28
 	move.l	a0,0x3C(a6)	| 00CA2C
@@ -2372,7 +2372,7 @@ loc_00CD68:
 	move.b	0x3(a4),d2	| 00CDA2
 	andi.b	#0x60,d2	| 00CDA6
 	cmpi.b	#0x60,d2	| 00CDAA
-	beq.w	Tengu_Move09	| 00CDAE
+	beq.w	Tengu_StaffKick	| 00CDAE
 loc_00CDB2:
 	move.b	0x1(a4),d2	| 00CDB2
 	lsr.w	#0x4,d2	| 00CDB6
@@ -2718,14 +2718,14 @@ TenguFinishOffsets:
 	dc.w	0x0000,0x0000,0x0000,0x0000,0x0000,0x0010,0x0030,0x0020
 	dc.w	0x0040,0x0000,0x0000,0x0060,0x0000,0x0000,0x0060,0x0000
 	dc.w	0x0000
-| Tengu_Move09 [C] B+C: sub-action 9 (code read 2026-12-22) [ran in MAME, step 6]
-Tengu_Move09:
+| Tengu_StaffKick [C] B+C: flying side kick, swinging on the staff he plants in the ground (sub-action 9) [seen in MAME 2026-12-27]
+Tengu_StaffKick:
 	move.w	#0x9,0x74(a6)	| 00D232
 	move.b	#0x2,0xF0(a6)	| 00D238
-	move.l	#Tengu_Move09End,(a6)	| 00D23E
+	move.l	#Tengu_StaffKickEnd,(a6)	| 00D23E
 	bra.w	Tengu_AnimAndDraw	| 00D244
-| Tengu_Move09End [C] end of the animation (code read 2026-12-22) [ran in MAME, step 6]
-Tengu_Move09End:
+| Tengu_StaffKickEnd [C] end of the animation (code read 2026-12-22) [ran in MAME, step 6]
+Tengu_StaffKickEnd:
 	tst.b	0x79(a6)	| 00D248
 	bpl.w	Tengu_AnimAndDraw	| 00D24C
 	move.l	#Player_CrowTenguGod,(a6)	| 00D250
@@ -2850,7 +2850,7 @@ Tengu_SuperAttack:
 	move.l	a1,0x98(a6)	| 00D3F0
 	move.l	#Tengu_SuperAttackWait,(a6)	| 00D3F4
 	bra.w	Tengu_AnimAndDraw	| 00D3FA
-| Tengu_SuperAttackWait [C] waits for D (code read 2026-12-22) [ran in MAME, step 6]
+| Tengu_SuperAttackWait [C] waits for a new press of A, B, C or D (mask $F0) [seen in MAME 2026-12-27]
 Tengu_SuperAttackWait:
 	move.b	0x7(a4),d0	| 00D3FE
 	andi.w	#0xF0,d0	| 00D402
@@ -3507,14 +3507,14 @@ Kirimaru_ChargeShot:
 	move.w	#0x21,0x74(a6)	| 00DD26
 	move.l	#Kirimaru_ChargeShotFire,(a6)	| 00DD2C
 	bra.w	Kirimaru_AnimAndDraw	| 00DD32
-| Kirimaru_ChargeShotFire [C] spawns KirimaruFox_Init on the marked frame (code read 2026-12-22) [ran in MAME, step 6]
+| Kirimaru_ChargeShotFire [C] spawns KirimaruPup_Init on the marked frame (code read 2026-12-22) [ran in MAME, step 6]
 Kirimaru_ChargeShotFire:
 	move.b	0x79(a6),d0	| 00DD36
 	move.w	d0,ccr	| 00DD3A
 	bpl.w	Kirimaru_AnimAndDraw	| 00DD3C
 	clr.b	0x79(a6)	| 00DD40
 	move.w	#0x4000,d0	| 00DD44
-	lea.l	(KirimaruFox_Init,pc),a0	| 00DD48
+	lea.l	(KirimaruPup_Init,pc),a0	| 00DD48
 	jsr	(Task_SpawnChild).w	| 00DD4C
 	move.l	a6,0x94(a1)	| 00DD50
 	move.l	#Kirimaru_ChargeShotEnd,(a6)	| 00DD54
@@ -3817,7 +3817,7 @@ Kirimaru_SuperAttack:
 	move.l	a1,0x98(a6)	| 00E14C
 	move.l	#Kirimaru_SuperAttackWait,(a6)	| 00E150
 	bra.w	Kirimaru_AnimAndDraw	| 00E156
-| Kirimaru_SuperAttackWait [C] waits for D (code read 2026-12-22) [ran in MAME, step 6]
+| Kirimaru_SuperAttackWait [C] waits for a new press of A, B, C or D (mask $F0) [seen in MAME 2026-12-27]
 Kirimaru_SuperAttackWait:
 	move.b	0x7(a4),d0	| 00E15A
 	andi.w	#0xF0,d0	| 00E15E
@@ -4022,11 +4022,11 @@ loc_00E434:
 	clr.b	0xE8(a6)	| 00E440
 	clr.b	0x7A(a6)	| 00E444
 	bra.b	KirimaruBlade_Grow	| 00E448
-| KirimaruFox_Init [C] the small fox (code $22) of the charge shot, lives 180 frames (code read 2026-12-22) [ran in MAME, step 6]
-KirimaruFox_Init:
+| KirimaruPup_Init [C] the small pale pup (code $22) of the charge attack, lives 180 frames [seen in MAME 2026-12-27]
+KirimaruPup_Init:
 	move.l	#Obj_Draw,0x38(a6)	| 00E44A
 	move.b	#0x2,0x1E(a6)	| 00E452
-	move.l	#KirimaruFox_OnHit,0xEA(a6)	| 00E458
+	move.l	#KirimaruPup_OnHit,0xEA(a6)	| 00E458
 	movea.l	0x94(a6),a0	| 00E460
 	move.w	#0x22,0x72(a6)	| 00E464
 	move.w	#0x22,0x74(a6)	| 00E46A
@@ -4042,22 +4042,22 @@ KirimaruFox_Init:
 loc_00E49E:
 	add.w	d0,0x50(a6)	| 00E49E
 loc_00E4A2:
-	move.l	#KirimaruFox_FindEnemy,(a6)	| 00E4A2
-| KirimaruFox_FindEnemy [C] picks the nearest enemy (code read 2026-12-22) [ran in MAME, step 6]
-KirimaruFox_FindEnemy:
+	move.l	#KirimaruPup_FindEnemy,(a6)	| 00E4A2
+| KirimaruPup_FindEnemy [C] picks the nearest enemy (code read 2026-12-22) [ran in MAME, step 6]
+KirimaruPup_FindEnemy:
 	move.w	#0x22,0x74(a6)	| 00E4A8
 	jsr	(Player_FindNearestEnemy).w	| 00E4AE
 	cmpi.w	#0xFFFF,d1	| 00E4B2
 	beq.w	loc_00E58A	| 00E4B6
 	move.l	a4,0x90(a6)	| 00E4BA
-	move.l	#KirimaruFox_Chase,(a6)	| 00E4BE
-| KirimaruFox_Chase [C] runs at it, jumps when it is in the air or near (code read 2026-12-22) [ran in MAME, step 6]
-KirimaruFox_Chase:
+	move.l	#KirimaruPup_Chase,(a6)	| 00E4BE
+| KirimaruPup_Chase [C] runs at it, jumps when it is in the air or near (code read 2026-12-22) [ran in MAME, step 6]
+KirimaruPup_Chase:
 	movea.l	0x90(a6),a4	| 00E4C4
 	tst.w	0x86(a4)	| 00E4C8
 	bne.b	loc_00E4D6	| 00E4CC
-	move.l	#KirimaruFox_FindEnemy,(a6)	| 00E4CE
-	bra.b	KirimaruFox_FindEnemy	| 00E4D4
+	move.l	#KirimaruPup_FindEnemy,(a6)	| 00E4CE
+	bra.b	KirimaruPup_FindEnemy	| 00E4D4
 loc_00E4D6:
 	move.w	#0x24,0x74(a6)	| 00E4D6
 	move.l	0x50(a6),d0	| 00E4DC
@@ -4079,18 +4079,18 @@ loc_00E4D6:
 	bne.w	loc_00E5B6	| 00E51C
 	move.w	#0x25,0x74(a6)	| 00E520
 	clr.b	0x79(a6)	| 00E526
-	move.l	#KirimaruFox_BeforeLeap,(a6)	| 00E52A
-| KirimaruFox_BeforeLeap [C] end of the animation (code read 2026-12-22) [ran in MAME, step 6]
-KirimaruFox_BeforeLeap:
+	move.l	#KirimaruPup_BeforeLeap,(a6)	| 00E52A
+| KirimaruPup_BeforeLeap [C] end of the animation (code read 2026-12-22) [ran in MAME, step 6]
+KirimaruPup_BeforeLeap:
 	tst.b	0x79(a6)	| 00E530
 	bpl.w	loc_00E5B6	| 00E534
 loc_00E538:
 	move.l	#0x90000,0x64(a6)	| 00E538
 	move.l	#0x4000,0x6A(a6)	| 00E540
 	move.w	#0x26,0x74(a6)	| 00E548
-	move.l	#KirimaruFox_Leap,(a6)	| 00E54E
-| KirimaruFox_Leap [C] in the air (code read 2026-12-22) [ran in MAME, step 6]
-KirimaruFox_Leap:
+	move.l	#KirimaruPup_Leap,(a6)	| 00E54E
+| KirimaruPup_Leap [C] in the air (code read 2026-12-22) [ran in MAME, step 6]
+KirimaruPup_Leap:
 	move.l	0x5C(a6),d0	| 00E554
 	add.l	d0,0x50(a6)	| 00E558
 	move.l	0x60(a6),d0	| 00E55C
@@ -4099,12 +4099,12 @@ KirimaruFox_Leap:
 	bne.w	loc_00E5B6	| 00E568
 	move.w	#0x27,0x74(a6)	| 00E56C
 	clr.b	0x79(a6)	| 00E572
-	move.l	#KirimaruFox_Land,(a6)	| 00E576
-| KirimaruFox_Land [C] landing (code read 2026-12-22) [ran in MAME, step 6]
-KirimaruFox_Land:
+	move.l	#KirimaruPup_Land,(a6)	| 00E576
+| KirimaruPup_Land [C] landing (code read 2026-12-22) [ran in MAME, step 6]
+KirimaruPup_Land:
 	tst.b	0x79(a6)	| 00E57C
 	bpl.w	loc_00E5B6	| 00E580
-	move.l	#KirimaruFox_FindEnemy,(a6)	| 00E584
+	move.l	#KirimaruPup_FindEnemy,(a6)	| 00E584
 loc_00E58A:
 	jsr	(Rand_Byte).w	| 00E58A
 	andi.w	#0x1F,d0	| 00E58E
@@ -4112,15 +4112,15 @@ loc_00E58A:
 	bls.b	loc_00E5B6	| 00E596
 	clr.b	0x79(a6)	| 00E598
 	move.w	#0x23,0x74(a6)	| 00E59C
-	move.l	#KirimaruFox_Idle,(a6)	| 00E5A2
-| KirimaruFox_Idle [C] no enemy: random idle animation (code read 2026-12-22) [ran in MAME, step 6]
-KirimaruFox_Idle:
+	move.l	#KirimaruPup_Idle,(a6)	| 00E5A2
+| KirimaruPup_Idle [C] no enemy: random idle animation (code read 2026-12-22) [ran in MAME, step 6]
+KirimaruPup_Idle:
 	tst.b	0x79(a6)	| 00E5A8
 	bpl.w	loc_00E5B6	| 00E5AC
-	move.l	#KirimaruFox_FindEnemy,(a6)	| 00E5B0
+	move.l	#KirimaruPup_FindEnemy,(a6)	| 00E5B0
 loc_00E5B6:
 	subq.w	#0x1,0xB0(a6)	| 00E5B6
-	bmi.w	KirimaruFox_Vanish	| 00E5BA
+	bmi.w	KirimaruPup_Vanish	| 00E5BA
 	jsr	(Obj_SetShrink).w	| 00E5BE
 	jsr	(Anim_SetAction).w	| 00E5C2
 	jsr	(Anim_FrameOfAction).w	| 00E5C6
@@ -4130,16 +4130,16 @@ loc_00E5B6:
 	move.w	0x54(a6),0xA(a6)	| 00E5D8
 	jsr	(Collide_AddToListC).w	| 00E5DE
 	jmp	(DrawList_Add).w	| 00E5E2
-| KirimaruFox_Vanish [C] time over (code read 2026-12-22) [ran in MAME, step 6]
-KirimaruFox_Vanish:
+| KirimaruPup_Vanish [C] time over (code read 2026-12-22) [ran in MAME, step 6]
+KirimaruPup_Vanish:
 	move.w	#0x6,0x72(a6)	| 00E5E6
 	move.w	#0x45,0x74(a6)	| 00E5EC
 	clr.b	0x1E(a6)	| 00E5F2
 	clr.b	0x79(a6)	| 00E5F6
-	move.l	#KirimaruFox_VanishEnd,(a6)	| 00E5FA
+	move.l	#KirimaruPup_VanishEnd,(a6)	| 00E5FA
 	clr.w	0x20(a6)	| 00E600
-| KirimaruFox_VanishEnd [C] animation $45 (code read 2026-12-22) [ran in MAME, step 6]
-KirimaruFox_VanishEnd:
+| KirimaruPup_VanishEnd [C] animation $45 (code read 2026-12-22) [ran in MAME, step 6]
+KirimaruPup_VanishEnd:
 	tst.b	0x79(a6)	| 00E604
 	bpl.b	loc_00E60E	| 00E608
 	jmp	(Task_Kill).w	| 00E60A
@@ -4149,17 +4149,17 @@ loc_00E60E:
 	move.l	a0,0x3C(a6)	| 00E616
 	jsr	(Obj_UpdateScreenPos).w	| 00E61A
 	jmp	(DrawList_Add).w	| 00E61E
-| KirimaruFox_OnHit [C] has caught an enemy, sound $37 (code read 2026-12-22) [ran in MAME, step 6]
-KirimaruFox_OnHit:
+| KirimaruPup_OnHit [C] has caught an enemy, sound $37 (code read 2026-12-22) [ran in MAME, step 6]
+KirimaruPup_OnHit:
 	move.w	#0x37,d0	| 00E622
 	jsr	(Sound_PlayPanned).w	| 00E626
 	movea.l	0xA8(a6),a4	| 00E62A
 	move.l	a4,0x90(a6)	| 00E62E
 	move.w	#0x28,0x74(a6)	| 00E632
 	clr.b	0x79(a6)	| 00E638
-	move.l	#KirimaruFox_Bite,(a6)	| 00E63C
-| KirimaruFox_Bite [C] stays on it for one animation (code read 2026-12-22) [ran in MAME, step 6]
-KirimaruFox_Bite:
+	move.l	#KirimaruPup_Bite,(a6)	| 00E63C
+| KirimaruPup_Bite [C] stays on it for one animation (code read 2026-12-22) [ran in MAME, step 6]
+KirimaruPup_Bite:
 	movea.l	0x90(a6),a0	| 00E642
 	move.l	0x50(a0),0x50(a6)	| 00E646
 	move.l	0x54(a0),0x54(a6)	| 00E64C
@@ -4167,7 +4167,7 @@ KirimaruFox_Bite:
 	addq.w	#0x1,0x54(a6)	| 00E658
 	tst.b	0x79(a6)	| 00E65C
 	bpl.w	loc_00E5B6	| 00E660
-	bra.b	KirimaruFox_Vanish	| 00E664
+	bra.b	KirimaruPup_Vanish	| 00E664
 | KirimaruPower1_UnusedEnd [I] spare end of a frame: jumps by height; nothing reaches it (ROM searched) (code read 2026-12-22)
 KirimaruPower1_UnusedEnd:
 	tst.w	0x24(a6)	| 00E666

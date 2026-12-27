@@ -57,14 +57,15 @@ C: confirmed (code read with MAME evidence, or seen running). I: inferred from t
 | ROM area | Addresses | C | I | ? | Ran in MAME | Total |
 |---|---|---|---|---|---|---|
 | Engine: boot, objects, sprites, sound, areas | $000000-$00AC65 | 455<!--f:tag_eng_c--> | 67<!--f:tag_eng_i--> | 1<!--f:tag_eng_q--> | 344<!--f:tag_eng_r--> | 523<!--f:tag_eng_n--> |
-| Players (four forms) | $00AC66-$0119F7 | 477<!--f:tag_ply_c--> | 21<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 275<!--f:tag_ply_r--> | 498<!--f:tag_ply_n--> |
+| Players (four forms) | $00AC66-$0119F7 | 479<!--f:tag_ply_c--> | 19<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 275<!--f:tag_ply_r--> | 498<!--f:tag_ply_n--> |
 | Enemies and bosses | $0119F8-$03049F | 3,124<!--f:tag_ene_c--> | 341<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 1,311<!--f:tag_ene_r--> | 3,465<!--f:tag_ene_n--> |
 | Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 409<!--f:tag_scr_c--> | 42<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 227<!--f:tag_scr_r--> | 451<!--f:tag_scr_n--> |
-| **All** | | 4,465<!--f:tag_all_c--> | 471<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 2,157<!--f:tag_all_r--> | 4,937<!--f:tag_all_n--> |
+| **All** | | 4,467<!--f:tag_all_c--> | 469<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 2,157<!--f:tag_all_r--> | 4,937<!--f:tag_all_n--> |
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): an object viewer, a live palette editor, a VS mode, an area select, and endings that change with the players' forms
 - [Enemies and bosses](docs/enemies.md): the 110 spawn-table entries, an armoured warrior that fights differently against each player form, and complete moves that nothing reaches
+- [Players' moves and orbs](docs/special_moves.md): what each button and orb does in the four forms, and time limits that shrink with the difficulty
 - [Area scripts](docs/stage_scripts.md): 44 area events, horse rides in areas 2 to 4, and a spiked wall for players who stop
 - [Dead code](docs/dead_code.md): 108<!--f:dead_blocks--> blocks that nothing in the ROM reaches, listed by owner
 - [Not seen yet](docs/not_seen.md): the routines and tables that no MAME run, played or forced, has reached
@@ -92,4 +93,5 @@ No ROM, CD file or extracted asset is in this repository: they are SNK's. Use yo
 - [Neo Geo SP-S2 BIOS disassembly](https://github.com/Raphael-Boichot/Neo-Geo-sp-s2-bios-disassembly): the BIOS side, the MAME coverage tools and the method this project started from.
 - [Sengoku 2 Red Blood hack](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-Red-Blood): image naming and C ROM tile format.
 - [Game Boy Camera disassembly](https://github.com/Raphael-Boichot/Game-Boy-Camera-disassembly): the levels L0-L6 and the repository consistency checker.
+- Sengoku 2 FAQ by Dan GC (GameFAQs, 1999): a player's view of the moves and bosses, checked against the code in [special_moves.md](docs/special_moves.md).
 - [MAME](https://www.mamedev.org/): emulation, debugger and Lua scripting used for every run.

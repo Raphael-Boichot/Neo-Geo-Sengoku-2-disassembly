@@ -38,7 +38,7 @@ addr,name,tag,note
 102C6B,TASK_FREE_PUT,C,byte index where a released block is put back (loc_00292C)
 102CBC,P1_X,C,player 1 X position in the level (word; P1 block $102C80 + $3C; grows when walking right)
 102CF3,P1_HEALTH,C,"player 1 health: 6 at each life, minus 2 per hit, a life is lost at 0 (MAME)"
-102D2C,P1_POWER,I,"player 1 power level, 2-4 in area 1, changes by steps (MAME RAM dumps)"
+102D2C,P1_POWER,I,"P1 +$C0: 2-4 in area 1, changes by steps (MAME RAM dumps); not the orb held, which is +$BC ($102D28)"
 102DBC,P2_X,I,player 2 X position (P2 block $102D80 + $3C)
 102DF3,P2_HEALTH,C,player 2 health (as P1_HEALTH; MAME)
 102E6C,TASK_LIST_HEAD,C,"head of the active task list: +4 next, +6 previous, ordered by the priority word at +8 (spawner)"

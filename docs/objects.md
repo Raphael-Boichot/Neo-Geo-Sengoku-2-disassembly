@@ -70,6 +70,7 @@ Read in the code of the four forms (2026-12-22, I unless noted). a4 points to th
 | +$A8 | opponent |
 | +$B2 | frames left of a power-up |
 | +$B8 / +$BF | side / stage of the slash combo |
+| +$BC | orb held: 1 blue, 2 purple, 3 yellow, $FF none |
 | +$BD | power level of the energy shot (1, 2 or 3) |
 | +$BE | charge counter of the energy shot |
 | +$F0 / +$F1 | current action and its variant (read by the axeman, spearman and giant to choose their move) |
