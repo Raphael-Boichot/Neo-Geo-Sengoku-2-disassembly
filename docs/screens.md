@@ -1,6 +1,6 @@
 # Screen flow (frame routine `$100090`)
 
-The screen task is the block at `$100090` (`FRAME_ROUTINE`): +$00 is the routine run each frame,
+The screen task is the block at `$100090` (`lFrameRoutine`): +$00 is the routine run each frame,
 +$0C the routine to run after a fade, +$B8 the fade step. Every screen change goes through
 `Fade_Slow` (16 steps) or `Fade_Fast` (8 steps) and `Fade_Step`, which then jumps to +$0C.
 
@@ -24,11 +24,11 @@ Other screens: [ending](screens/Ending.png), [ending texts by region](screens/En
 | `TitleFlash_Run` | SENGOKU 2 logo flashing white | 206 |
 | `Ranking_Init` / `Ranking_Show` / `Ranking_Scroll` | RANKING over the boss picture | 361 |
 | `Ranking_End` | fade out | 1 |
-| `DemoArea_Init` / `DemoArea_Show` | demo stage set-up (`AREA` = 7, then 6, alternately) | 21 |
+| `DemoArea_Init` / `DemoArea_Show` | demo stage set-up (`wArea` = 7, then 6, alternately) | 21 |
 | `Game_Frame` | demo play | 2,041 |
 | BIOS `$C00444` | the BIOS's own attract screens, then back to `Demo_Start` | 470 |
 
-The demo stages use `AREA` values 6 and 7, which the game never uses: two demo loops alternate (C).
+The demo stages use `wArea` values 6 and 7, which the game never uses: two demo loops alternate (C).
 
 ## Game (USER request 3, then Start)
 
@@ -46,7 +46,7 @@ The demo stages use `AREA` values 6 and 7, which the game never uses: two demo l
 
 | Routine | Screen | Frames |
 |---|---|---|
-| `GameStart_Init` / `GameStart_Show` / `GameStart_Run` | `AREA` becomes 4 | 3 |
+| `GameStart_Init` / `GameStart_Show` / `GameStart_Run` | `wArea` becomes 4 | 3 |
 | `Ending_Init` / `Ending_Show` / `Ending_Scene` | ending scene, region text (`Ending_Text`) | about 3,000 |
 | `StaffRoll_Init` / `StaffRoll_Show` / `StaffRoll_Start` | | 2 |
 | `StaffRoll_Scroll` | staff roll, first part | about 2,000 |
@@ -64,13 +64,13 @@ with a snapshot 20 frames after each call (C):
 
 | Picture (d0) | Layer (a1) | Screen |
 |---|---|---|
-| `$12` | `BG_LAYER_0` and `BG_LAYER_1` | SNK logo (black background) |
-| `$44` | `BG_LAYER_0` | title (SENGOKU 2 logo) |
-| `$30` | `BG_LAYER_0` | ranking (the General) |
-| `$10` + `$38` | `BG_LAYER_0` + `BG_LAYER_1` | demo, area 1 (city street) |
-| `$3F` + `$29` | `BG_LAYER_0` + `BG_LAYER_1` | demo, second loop (ruins) |
-| `$95` + `$92` | `BG_LAYER_1` | staff roll, green field (`StaffRoll_Start`) |
-| `$76` + `$77` | `BG_LAYER_1` | staff roll, cherry blossoms (`StaffRoll_StartBlossoms`) |
+| `$12` | `tBgLayer0` and `tBgLayer1` | SNK logo (black background) |
+| `$44` | `tBgLayer0` | title (SENGOKU 2 logo) |
+| `$30` | `tBgLayer0` | ranking (the General) |
+| `$10` + `$38` | `tBgLayer0` + `tBgLayer1` | demo, area 1 (city street) |
+| `$3F` + `$29` | `tBgLayer0` + `tBgLayer1` | demo, second loop (ruins) |
+| `$95` + `$92` | `tBgLayer1` | staff roll, green field (`StaffRoll_Start`) |
+| `$76` + `$77` | `tBgLayer1` | staff roll, cherry blossoms (`StaffRoll_StartBlossoms`) |
 
 The last two rows come from the forced ending runs (docs/undocumented.md). Snapshots:
 `docs/screens/BgLayer_pictures_attract.png`.

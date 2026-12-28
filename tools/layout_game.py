@@ -27,7 +27,7 @@ class Records:
             yield 'b' * (1 + size), name
             a += 1 + size
 
-    # animation script commands (AnimCommandTable): number -> (argument cells, name)
+    # animation script commands (Anim_CommandTable): number -> (argument cells, name)
     ANIM_OPS = {0: ('bbbb bbbb bbbb', 'three boxes'), 1: ('bbbb', 'wait'), 2: ('bbbb', 'box +$D4'), 3: ('bbbb', 'box +$E0'),
                 4: ('bbbb', 'box +$C8'), 5: ('ww', 'sound, panned'), 6: ('w', 'go to entry'), 7: ('', 'end: stay on the last frame'),
                 8: ('ww', 'sound'), 9: ('ww', 'sound, panned'), 10: ('ww', 'sound')}

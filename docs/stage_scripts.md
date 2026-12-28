@@ -12,7 +12,7 @@ Tags: the names come from reading the code (I), unless the text says "seen in MA
 
 *Areas 2, 3 and 4 (events 17, 12 and 20), forced in MAME from saved states.*
 
-Events 12, 17 and 20 warp the players to a ride on horseback: `Ride_Start` sets `PLAYER_MODE` (`$10DF73`) to 1 and the
+Events 12, 17 and 20 warp the players to a ride on horseback: `Ride_Start` sets `bPlayerMode` (`$10DF73`) to 1 and the
 players run a routine family of their own (`Rider_*`), with their own characters in the graphics: code `$1F` for Claude and `$26`
 for Jack. There is no form change during a ride. Seen in MAME.
 
@@ -31,11 +31,11 @@ pictures. The players are always put back to their first form before the light c
 | 180 frames (3 s) without a scroll lock | the GO sign blinks |
 | 600 frames (10 s) more | the spiked wall (spawn-table entry 103) comes in from the left |
 | scroll locked for 10,800 frames (3 min) without a kill | spawn-table entry 104 |
-| the same waits with `PLAYER_MODE` 3 | the golden fish (entry 27) instead |
+| the same waits with `bPlayerMode` 3 | the golden fish (entry 27) instead |
 
 ## The events
 
-`AreaEventTable` (`$00E76A`). The record is the first script command found that starts the event.
+`Event_Table` (`$00E76A`). The record is the first script command found that starts the event.
 
 | Event | Routine | Record | What it does |
 |---|---|---|---|
@@ -66,8 +66,8 @@ pictures. The players are always put back to their first form before the light c
 | 24 | `Event24_Area4Boss` (`$010C18`) | `$046680` | starts Area4Boss_Start |
 | 25 | `Event25_PaletteCycle` (`$010C32`) | `$046600` | colour cycling |
 | 26 | `Event26_Anim40` (`$010C52`) | `$046636` | animation $40 with its own colour cycling, blinks |
-| 27 | `Event27_Anim54` (`$00E83E`) | `$043A43` | animation $54 until SCENE_STEP 13 |
-| 28 | `Event28_Anim53` (`$00E836`) | `$043A4A` | animation $53 until SCENE_STEP 13 |
+| 27 | `Event27_Anim54` (`$00E83E`) | `$043A43` | animation $54 until wSceneStep 13 |
+| 28 | `Event28_Anim53` (`$00E836`) | `$043A4A` | animation $53 until wSceneStep 13 |
 | 29 | `Event29_Launch` (`$00FC70`) | `$043C60` | small object from the right, animation 9 |
 | 30 | `Event30_Rise` (`$00FD38`) | none found | small object from below, sound $E3 and the layers shake |
 | 31 | `Event31_Falling` (`$00F8E4`) | `$044698` | animation $2F, falls across the screen |

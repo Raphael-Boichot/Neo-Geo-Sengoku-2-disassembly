@@ -1,295 +1,295 @@
 addr,name,tag,note
-100000,GAME_FLAGS,I,bit 3 set by the VS difficulties: player objects then call $005792 (players hit each other); docs/undocumented.md
-100001,DEBUG_SWITCHES,C,never set by the game (only cleared); bits open the debug tools (docs/undocumented.md; forced runs)
-10008C,USER_CALLS,C,counts calls of the USER entry
-100090,FRAME_ROUTINE,C,the game's frame routine pointer ($008680 in play; MAME RAM dumps)
-100192,DISPLAY_FLAGS,I,bit 0 set by Palette_LoadArea; bit 1 forbids the pause; $88 at the title and the demo
-10019A,RAND_INDEX,C,"index into the BIOS random table $C04200, +1 per Rand_Byte call"
-10019D,PLAYERS_JOINED,C,"bit 0 P1, bit 1 P2: set by PLAYER_START; the ending shows the heroes of the players that joined"
-10019E,REGION,C,"region index read by the ending text table dat_04D0C0 (0 Japan, 1 USA, 2 Europe, 3 Spanish; forced runs)"
-10019F,AES_FLAG,C,copy of BIOS_MVS_FLAG (0 = AES): level select and AES paths (docs/aes.md)
-1001A3,DIFFICULTY,C,copied from the soft DIP byte $10FD8A at the start (MVS) or set by the AES level select (docs/aes.md); scales enemy values
-1001A4,PAUSED,C,pause flag (docs/undocumented.md)
-1001AA,PAL_TIMING,C,0 on a 60 Hz system; $3000 when REG_LSPCMODE bit 3 says 50 Hz (PAL): added to the timer reload and tested to shorten waits
-1001AF,P1_LIVES,C,lives left of player 1 (MAME: 3 per credit; extra lives by score)
-1001B1,P2_LIVES,C,lives left of player 2
-1001B2,P1_SCORE,C,player 1 score (BCD long; MAME)
-1001B6,P2_SCORE,C,player 2 score (BCD long; MAME)
-1001D4,P1_HELD,C,player 1 keys held (input handler $0016F2-$0017BC; docs/aes.md)
-1001D5,P1_PRESSED,C,player 1 keys pressed this frame (from a 4-frame queue)
-1001D6,P1_RELEASED,C,player 1 keys released this frame
-1001DF,P2_HELD,C,player 2 keys held
-1001E0,P2_PRESSED,C,player 2 keys pressed this frame
-1001E1,P2_RELEASED,C,player 2 keys released this frame
-1001EA,STATUS_HELD,C,"Start / Select bits held (0 P1 Start, 1 P1 Select, 2 P2 Start, 3 P2 Select)"
-1001EB,STATUS_PRESSED,C,Start / Select bits pressed this frame
-1001EC,STATUS_RELEASED,C,Start / Select bits released this frame
-1001F6,AREA,C,"area counter (word): 0-3 the four areas, 4 the ending, 8 the VS stage (MAME runs, docs/aes.md)"
-1001F8,FADE_LEVEL,I,palette brightness: Palette_LoadArea copies half of it to $1001FA-$1001FE
-100298,DRAW_LIST,C,queue of object block offsets to draw this frame (DrawList_Run)
-100A98,CAMERA_X,I,"scroll X of the playfield: object X minus this is the screen X (sound panning, sprite placement)"
-100A9A,CAMERA_Y,C,scroll Y of the playfield (Obj_UpdateScreenPos)
-100B32,SCROLL_PUSH,I,largest distance of a player past screen X $A8 this frame (Camera_NoteObjectX)
-100B34,SCROLL_ROOM,I,smallest room of a player to the left screen edge this frame (Camera_NoteObjectX)
-100B36,SCROLL_STEP,I,scroll step of the frame (Camera_Scroll)
-100B3C,SCROLL_LOCKS,I,count of enemies that hold the scroll (Obj_TakeScrollLock / Obj_ReleaseScrollLock)
-102B6A,TASK_FREE_LIST,C,"offsets (from $100000) of the free task blocks, taken by the spawner sub_0028C2"
-102C6A,TASK_FREE_TAKE,C,byte index of the next free block in TASK_FREE_LIST (spawner)
-102C6B,TASK_FREE_PUT,C,byte index where a released block is put back (loc_00292C)
-102CBC,P1_X,C,player 1 X position in the level (word; P1 block $102C80 + $3C; grows when walking right)
-102CF3,P1_HEALTH,C,"player 1 health: 6 at each life, minus 2 per hit, a life is lost at 0 (MAME)"
-102D2C,P1_POWER,I,"P1 +$C0: 2-4 in area 1, changes by steps (MAME RAM dumps); not the orb held, which is +$BC ($102D28)"
-102DBC,P2_X,I,player 2 X position (P2 block $102D80 + $3C)
-102DF3,P2_HEALTH,C,player 2 health (as P1_HEALTH; MAME)
-102E6C,TASK_LIST_HEAD,C,"head of the active task list: +4 next, +6 previous, ordered by the priority word at +8 (spawner)"
-10AE6C,BG_LAYER_0,I,background layer block 0 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
-10AF6C,BG_LAYER_1,I,background layer block 1 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
-10B06C,BG_LAYER_2,I,background layer block 2 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
-10B16C,BG_LAYER_3,I,background layer block 3 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
-10B26C,BG_LAYER_4,I,background layer block 4 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
-10B36C,BG_LAYER_5,I,background layer block 5 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
-10B46C,BG_LAYER_6,I,background layer block 6 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
-10B56C,BG_LAYER_7,I,background layer block 7 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
-10D66C,SHADOW_OBJ,I,block of the shadow drawn under objects in the air (DrawList_Run)
-10D78C,SOUND_QUEUE,C,ring of sound request bytes for the Z80 (sub_00263C; docs/sound.md)
-10DD76,CARD_PRESENT,C,1 when a memory card is in (set by $00609A); the SAVE screen needs it (docs/aes.md)
-10DF5A,DRAW_COUNT,C,number of objects in DRAW_LIST
-10E1D2,AES_MENU_LINE,C,"AES level select: menu table index (1 VS MODE line, 2 VS difficulties; docs/aes.md)"
-10E1D0,ENDING_FORMS,C,"(P1 form + P2 form) & 3 at the end (Ending_SetForms; debug area select also writes it); bit 0 other staff roll path, bit 1 monks under END"
-10FD88,SOFTDIP_HERO,C,"soft DIP count setting 1 (BIOS_GAME_DIP+4, NeoGeoDev layout): HERO = lives per credit; header text"
-10FD8A,SOFTDIP_DIFFICULTY,C,"soft DIP list 1: DIFFICULTY, LEVEL 1-8; copied to DIFFICULTY"
-10FD8B,SOFTDIP_BONUS,C,soft DIP list 2: NO BONUS / SECOND BONUS / EVERY BONUS (extra life by score)
-10FD8C,SOFTDIP_BONUS_RATE,C,"soft DIP list 3: 50000/100000, 60000/130000, 120000/190000"
-10FD8D,SOFTDIP_DEMO_SOUND,C,soft DIP list 4: DEMO SOUND with / without
-10FD8E,SOFTDIP_CREDIT,C,soft DIP list 5: CREDIT display with / without
-10FD8F,SOFTDIP_HOW_TO_PLAY,C,soft DIP list 6: HOW TO PLAY with / without
-10FD91,SOFTDIP_CONTINUE,C,soft DIP list 8 (list 7 is the blank NEXT PAGE): CONTINUE without / with
-10FD92,SOFTDIP_LANGUAGE,C,"soft DIP list 9, European header only: ENGLISH / SPANISH"
-100B4A,SCROLL_WAVE,C,"wave of the area: + 1 each time SCROLL_LOCKS falls to 0 (pc $004E96, seen in MAME 2026-12-15, WWATCH), cleared at $0053A0, low byte also loaded from the area data at $00556E; compared with the object field +$B8 (Obj_IsCurrentWave, I)"
-100002,FRAME_TOGGLE,I,"word: incremented and masked to bit 0 in Area_Show / DemoArea_Show, read by User_Demo"
-100004,TABLE_100004,I,long buffer start taken with lea by the ending routines $0325EA-$0346A6
-100084,VBLANK_TICKS,I,"long: +1 each VBlankHandler, cleared in User_Init"
-100190,SYSTEM_FLAGS,I,"byte/word flags: bit 7 set by sub_00140E, tested by sub_005096 and sub_007204"
-100193,VBLANK_DONE,I,"set to 1 by VBlankHandler, tested and cleared by User_Demo (frame sync)"
-100194,DISPLAY_BUSY,I,"counter raised and lowered around Fix_Clear, Sprite_ClearAll and sprite builds"
-100195,USER_DEMO_FLAG,I,cleared by User_Demo
-100196,AREA_FRAMES,I,"long: +1 each VBlankHandler, cleared by Area_Show"
-100198,AREA_FRAMES_W,I,"low word of AREA_FRAMES: read 39 times as a running counter (animations, flashes)"
-100199,AREA_FRAMES_B,I,"low byte of AREA_FRAMES: bit 0 = odd frame (players, sub_00FB64)"
-10019C,PLAYERS_IN_PLAY,I,"bit 0 P1, bit 1 P2 in the game (cleared by GameOver_Wait, set by PLAYER_START)"
-1001A0,P1_CONTINUE_TIMER,I,"compared with 100 and counted down: continue countdown of P1 (PLAYER_START, PlayerFormRun)"
-1001A1,P2_CONTINUE_TIMER,I,same for P2
-1001A2,GAME_RUNNING,I,"set to 1 / cleared by PlayerFormRun, Ending_SetForms, GameOver_Wait"
-1001AE,P1_LIVES_W,I,word holding P1_LIVES (low byte); taken with lea by the score routines
-1001B0,P2_LIVES_W,I,word holding P2_LIVES
-1001BA,SCORE_ADD,I,score value to add (lea by sub_005096 and sub_0050FC)
-1001BE,SCORE_BUF_A,I,long written by sub_0078E8 and sub_007932
-1001C2,SCORE_BUF_B,I,long written by sub_0078E8
-1001C6,SCORE_BUF_FLAG,I,byte cleared by sub_0078E8 and sub_007932
-1001C7,SCORE_BUF_FLAG2,I,byte cleared by sub_0078E8
-1001CC,SCENE_STEP,I,"word: step of PlayerSceneSteps (1 to 14) while a scene moves the players by itself, 0 in play (code read 2026-12-22)"
-1001CE,P1_PREV_HELD,I,previous joystick byte of P1 (sub_00169E)
-1001CF,P1_INPUT_A,I,byte kept by Input_UpdatePlayer for P1
-1001D0,P1_INPUT_B,I,second byte kept by Input_UpdatePlayer for P1
-1001D1,P1_INPUT_C,I,byte written by sub_00169E
-1001D2,P1_INPUT_D,I,byte written by Input_UpdatePlayer
-1001D3,P1_INPUT_E,I,byte written by Input_UpdatePlayer
-1001D7,P1_INPUT_BLOCK,I,input block of P1 taken with lea by sub_00169E
-1001D8,P1_INPUT_F,I,read by sub_0303A8 (demo / title)
-1001E2,P2_INPUT_BLOCK,I,input block of P2 taken with lea by Input_UpdatePlayer
-1001E3,P2_INPUT_F,I,read by sub_0303A8
-1001ED,STATUS_HELD_OR,I,"OR of held buttons, copied from P1_HELD (Input_UpdatePlayer)"
-1001EE,ANY_PRESSED,I,OR of pressed buttons of both players: bits tested by AreaChange_Run and sub_0303A8
-1001EF,ANY_RELEASED,I,"OR of released buttons, copied from P1_RELEASED"
-1001FA,FADE_RED,I,"colour step of the fade (AreaChange_Run, Palette_LoadArea), copied to +$20 of a palette object"
-1001FC,FADE_GREEN,I,second colour step of the fade
-1001FE,FADE_BLUE,I,third colour step of the fade
-100200,AREA_PALETTE_SET,C,palette set index used by Palette_LoadArea (dat_050000); written by the scene scripts
-100282,SCENE_MODE,I,"byte written 37 times by AreaChange_Run, GameOver_Init, sub_0303A8: mode of the scene being shown"
-100284,FIX_SCROLL_A,I,word written with VRAM addresses ($2880...) by sub_00180C and the demo setups
-100286,FIX_SCROLL_B,I,second VRAM address word of sub_00180C ($3980...)
-100288,FIX_SCROLL_C,I,third word of sub_00180C (values $54 / $64)
-10028C,SPRITE_COLUMN,I,"word used by sub_0033D2, sub_0036C2 and Sprite_BuildPiece"
-10028E,FIX_SCROLL_D,I,word of sub_00180C ($840...)
-100290,FIX_SCROLL_E,I,word of sub_00180C ($1040...)
-100292,FIX_SCROLL_F,I,word of sub_00180C ($20...)
-100296,SPRITE_COLUMN_B,I,second word of sub_0033D2 / sub_0036C2
-100898,SPRITE_TABLE_A,I,buffer taken with lea by sub_00180C and Sprite_BuildPiece
-100998,SPRITE_TABLE_B,I,second buffer of sub_00180C
-100A9C,CAMERA_MIN_X,I,left limit added in Obj_ClampXToCamera ($38 in the demo stages)
-100A9E,CAMERA_MAX_X,I,"right limit used by Obj_ClampXToCamera ($80, $D8, $108)"
-100AA0,CAMERA_MIN_Y,I,upper limit added in Obj_ClampYToCamera ($DF)
-100AA2,CAMERA_MAX_Y,I,"lower limit used by Obj_ClampYToCamera ($B0, $C8)"
-100AA4,CAMERA_ORIGIN_X,I,"long cleared by the area setups, added to the screen X by Obj_UpdateScreenPos"
-100AA8,CAMERA_ORIGIN_Y,I,"long cleared by the area setups, added to the screen Y by Obj_UpdateScreenPos"
-100AAC,BG_COLUMN_X,I,word of sub_0047D6 / sub_0048C8 (background column)
-100AAE,BG_COLUMN_STEP,I,"word: + $40, masked with $7C0 (column address in VRAM) by sub_0048C8"
-100AB0,BG_COLUMN_BUF,I,buffer taken with lea by sub_0047D6 / sub_0048C8
-100B38,SCROLL_PUSH_SAVE,I,"word copied and cleared by sub_003E80, tbl_0053B2"
-100B3A,SCROLL_PUSH_SET,I,value (1 or 2) copied to SCROLL_PUSH each frame by Game_Frame
-100B3D,SCROLL_LOCKS_COPY,I,copy of SCROLL_LOCKS made by Camera_Scroll
-100B3E,AMBIENCE_FLAGS,I,"bit 0 = ambient sound on (Ambience_SoundLoop), set and cleared by the scripts"
-100B40,SCRIPT_BLOCK,C,enemy script block reached (CAMERA_X/16 compared with it at $2B34; forced runs)
-100B44,SCRIPT_PTR,C,enemy script pointer (forced runs set it to start a record)
-100B4B,SCRIPT_BYTE,I,byte read from the enemy script by tbl_0053B2
-100B50,TEXT_MODE,I,"byte 0/4/8 set by sub_001F3E, Title_Wait"
-100B51,TEXT_STATE,I,"state of the text writer sub_002110 / sub_03279E (0, 1, 2)"
-100B52,PALETTE_PTR,I,"pointer to the palette to load (Palette_LoadArea, sub_0025C6)"
-100B5A,PALETTE_BUF,I,palette buffer; $FFFF at its end marks it empty (VBlankHandler)
-102B5C,TARGET_SLOT_A,C,"object pointer slot (Obj_ClearTargetSlots, Obj_InTargetSlots), $FFFFFFFF = empty"
-102B60,TARGET_SLOT_B,C,second slot
-102C6C,P1_OBJ,C,"object block of P1 (P1_X = +$50, P1_HEALTH = +$87)"
-102C80,P1_SCREEN_X,I,P1 +$14
-102C8E,P1_FLAGS,I,P1 +$22 (bit 0 facing left)
-102C90,P1_HEIGHT,I,P1 +$24 height above the ground
-102CC0,P1_Y,I,P1 +$54 world Y
-102CD0,P1_SPEED_Y,I,P1 +$64
-102CD4,P1_SCALE,I,P1 +$68 depth scale
-102CD5,P1_SCALE_V,I,P1 +$69
-102CFA,P1_FORM,C,P1 +$8E player form (docs/objects.md)
-102D1C,P1_FIELD_B0,I,P1 +$B0 (set to 6 / $B4 by Ending_SetForms)
-102D67,P1_FIELD_FB,I,"P1 +$FB: bit 0 form menu open, bit 1 changing form"
-102D6B,P1_FIELD_FF,I,P1 +$FF tested by Ending_SetForms
-102D6C,P2_OBJ,C,object block of P2
-102D6E,P2_OBJ_END_TEST,I,"P2 +$02, compared with a2 by sub_005964 (end of the player blocks)"
-102D80,P2_SCREEN_X,I,P2 +$14
-102D8E,P2_FLAGS,I,P2 +$22
-102D90,P2_HEIGHT,I,P2 +$24
-102DC0,P2_Y,I,P2 +$54
-102DD0,P2_SPEED_Y,I,P2 +$64
-102DD4,P2_SCALE,I,P2 +$68
-102DD5,P2_SCALE_V,I,P2 +$69
-102DFA,P2_FORM,C,P2 +$8E
-102E1C,P2_FIELD_B0,I,P2 +$B0
-102E67,P2_FIELD_FB,I,"P2 +$FB: bit 0 form menu open, bit 1 changing form"
-102E6B,P2_FIELD_FF,I,P2 +$FF
-102F6C,TASK_BLOCK_PLAYERS,I,start of the task blocks handed out by Task_ListInit
-10306C,TASK_BLOCKS,C,126 task blocks of $100 bytes (Task_ListInit)
-10AE84,BG0_OFS_X,I,"layer 0 +$18, subtracted by Obj_ScreenPosOnLayer0"
-10AE86,BG0_OFS_Y,I,layer 0 +$1A
-10AE88,BG0_FIELD_1C,I,layer 0 +$1C ($20 or 0)
-10AEBC,BG0_X,I,layer 0 +$50 world X
-10AEC0,BG0_Y,I,layer 0 +$54 world Y
-10AEC8,BG0_SPEED_X,I,layer 0 +$5C
-10AECC,BG0_SPEED_Y,I,layer 0 +$60
-10AEDF,BG0_FLAGS,I,"layer 0 +$73: bit flags (bit 0, 1, 2, 7) set by the scene scripts"
-10AF84,BG1_OFS_X,I,layer 1 +$18
-10AF86,BG1_OFS_Y,I,layer 1 +$1A
-10AF88,BG1_FIELD_1C,I,layer 1 +$1C
-10AFBC,BG1_X,I,layer 1 +$50
-10AFC0,BG1_Y,I,layer 1 +$54
-10AFC8,BG1_SPEED_X,I,layer 1 +$5C (Yoshitsune_Quake shakes it)
-10AFCC,BG1_SPEED_Y,I,layer 1 +$60
-10AFDF,BG1_FLAGS,I,layer 1 +$73
-10B0C0,BG2_Y,I,layer 2 +$54
-10B0C8,BG2_SPEED_X,I,layer 2 +$5C
-10B0CC,BG2_SPEED_Y,I,layer 2 +$60
-10B0DF,BG2_FLAGS,I,layer 2 +$73
-10B1C8,BG3_SPEED_X,I,layer 3 +$5C
-10B1CC,BG3_SPEED_Y,I,layer 3 +$60
-10B1DF,BG3_FLAGS,I,layer 3 +$73
-10B2C8,BG4_SPEED_X,I,layer 4 +$5C
-10B2CC,BG4_SPEED_Y,I,layer 4 +$60
-10B2DF,BG4_FLAGS,I,layer 4 +$73
-10B3DF,BG5_FLAGS,I,layer 5 +$73
-10B4DF,BG6_FLAGS,I,layer 6 +$73
-10B5DF,BG7_FLAGS,I,layer 7 +$73
-10B66C,DRAW_BUFFER,I,"buffer reset by DrawList_Clear, filled by DrawList_Run"
-10D62C,DRAW_BUFFER_END,I,end of DRAW_BUFFER (DrawList_AddGhost)
-10D80C,SOUND_QUEUE_PUT,I,"write index of SOUND_QUEUE (+2, masked $7E; Sound_Queue)"
-10D80E,SOUND_QUEUE_TAKE,I,read index of SOUND_QUEUE
-10D812,COIN_SOUND_COUNT,I,"counter raised by COIN_SOUND, lowered by User_Demo"
-10D814,RASTER_JMP,I,jmp opcode ($4EF9): the line interrupt jumps through RAM (code read 2026-12-22)
-10D816,RASTER_JMP_TARGET,I,routine of the next line interrupt (code read 2026-12-22)
-10D81A,RASTER_FIRST,I,routine of the first line interrupt of the frame (code read 2026-12-22)
-10D81E,RASTER_START,I,line effect kind 1: first line of the curve (code read 2026-12-22)
-10D820,SCENE_VALUE,I,word written by sub_00164E
-10D822,SCENE_PHASE,I,"word 1 / 2: phase of the scene (AreaChange_Run, sub_00FB64)"
-10D824,RASTER_INDEX,I,line effects: offset in RASTER_BUFFER (code read 2026-12-22)
-10D826,RASTER_LINES,I,"line effects: lines left ($E0, $30, $34) (code read 2026-12-22)"
-10D828,RASTER_KIND,I,line effect 0 to 6 (Raster_Kinds) (code read 2026-12-22)
-10D82A,RASTER_LAYER,I,line effects: number of the background layer (high byte of a word) (code read 2026-12-22)
-10D82C,RASTER_VRAM_X,I,line effects: VRAM address of the X position (code read 2026-12-22)
-10D82E,RASTER_VRAM_SIZE,I,line effects: VRAM address of the size (code read 2026-12-22)
-10D830,RASTER_X,I,line effects: X position of the layer (code read 2026-12-22)
-10D832,RASTER_WORD_D,I,line effects: fourth word (code read 2026-12-22)
-10D834,RASTER_WORD_E,I,line effects: fifth word (code read 2026-12-22)
-10D836,RASTER2_VRAM_X,I,line effects: same as RASTER_VRAM_X for the second layer (code read 2026-12-22)
-10D838,RASTER2_VRAM_SIZE,I,line effects: second layer (code read 2026-12-22)
-10D83A,RASTER2_X,I,line effects: second layer (code read 2026-12-22)
-10D83C,RASTER2_WORD_F,I,line effects kind 3 (code read 2026-12-22)
-10D83E,RASTER2_WORD_G,I,line effects kind 3 (code read 2026-12-22)
-10D84C,RASTER_STRENGTH,I,line effects: size of the wave or of the shear (code read 2026-12-22)
-10D850,RASTER_ZOOM_STEP,I,line effect kind 1: size change per line (code read 2026-12-22)
-10D854,RASTER_ON,I,line effects: 1 while one runs (code read 2026-12-22)
-10D855,LSPC_FLAG,I,byte written by sub_00164E (REG_LSPCMODE)
-10D856,RASTER_BUFFER,I,line effects: one word per line (code read 2026-12-22)
-10DD56,CARD_BUFFER,I,"memory card data block (a6 for sub_0060FC, sub_0061C8)"
-10DD6A,CARD_BUFFER_B,I,second card block
-10DF40,DEMO_INPUT_PTR,I,"pointer moved by sub_00169E, set by Area_Show / DemoArea_Show ($200000, $46F1C): attract demo inputs"
-10DF44,DEMO_PLAYING,C,1 in the attract demos (MAME log; Enemy_AddSpeedByLevel)
-10DF45,DEMO_COUNTER,I,counter of User_Demo
-10DF46,PRINT_ON,I,flag of the printer sub_001E68 (Fix_PrintText)
-10DF47,PRINT_STEP,I,step of sub_001E68 (up to 4)
-10DF48,PRINT_X,I,column of sub_001E68
-10DF49,PRINT_Y,I,byte cleared by sub_001E68
-10DF4A,PRINT_VRAM,I,VRAM word kept by Fix_PrintText
-10DF4C,PRINT_ATTR,I,second word kept by Fix_PrintText
-10DF4E,SPR_X,I,"word read 14 times by Sprite_BuildPiece, sub_003B20, sub_0033D2: X of the piece being built"
-10DF50,SPR_Y,I,Y of the piece being built
-10DF51,SPR_Y_B,I,low byte of SPR_Y
-10DF52,SPR_SHRINK,I,shrink byte / word of the piece
-10DF53,SPR_SHRINK_V,I,second shrink byte
-10DF54,SPR_STEP,I,word added to a4 by sub_0033D2 / sub_0036C2
-10DF56,SPR_WIDTH,I,word of Sprite_BuildPiece / sub_003B20
-10DF58,SPR_INDEX,I,"next sprite (+$40 per sprite, -2(a3) store)"
-10DF5C,DRAW_GHOSTS,I,counter of DrawList_AddGhost
-10DF5E,DRAW_LIST_END,I,end pointer of the draw list ($00FFFE when empty)
-10DF60,GHOST_DEPTH,I,depth key compared by DrawList_AddGhost
-10DF62,DRAW_PUT,I,write pointer into DRAW_BUFFER
-10DF64,GHOST_STEP,I,word + $40 in DrawList_AddGhost
-10DF66,SPR_TABLE_PTR,I,pointer of sub_0033D2
-10DF6A,SPR_LEFT,I,word of sub_0033D2 / sub_0036C2
-10DF6C,SPR_FLIP,I,flip byte of the piece
-10DF6D,SPR_FLIP_B,I,second flip byte (eor)
-10DF6E,SCRIPT_SPEED,I,"long: speed set by the enemy script reader tbl_0053B2 ($2000, $1000, $10000)"
-10DF72,SCRIPT_ARG,I,byte read from the script by tbl_0053B2
-10DF73,PLAYER_MODE,I,"0 = on foot, 1 = horse ride (Rider_*, seen in MAME), 3 = the golden fish replaces the spiked wall of the anti-idle task; set by enemy script command 9 and Ride_Start (code read 2026-12-22)"
-10DF74,ENEMY_ALIVE,I,flag 1/0 set by sub_0051D8 and Obj_ReleaseScrollLock
-10DF76,COLLIDE_COUNT_A,C,count of the list Collide_AddToListA
-10DF78,COLLIDE_COUNT_B,C,count of the list Collide_AddToListB
-10DF7A,COLLIDE_INDEX_D,I,"ring index (+2, masked $1E) of the list at $10E186"
-10DF7C,COLLIDE_INDEX_C,C,ring index of the list Collide_AddToListC
-10DF7E,COLLIDE_LIST_A,C,list of Collide_AddToListA
-10E082,COLLIDE_LIST_B,C,list of Collide_AddToListB
-10E186,COLLIDE_LIST_D,I,ring of 16 words (Obj_AimNearestInList)
-10E1AA,COLLIDE_LIST_C,C,ring of 16 words of Collide_AddToListC
-10E1CE,GAMESTART_WORD,I,word read by tbl_009520 and cleared by GameStart_Show
-10E1CF,GAMESTART_BYTE,I,byte read from a table by tbl_009520
-10E1D1,ENDING_FORMS_B,I,bits 0 and 1 tested by StaffRoll_Start / StaffRoll_End (low byte of ENDING_FORMS)
-10E1D4,PALEDIT1_ON,I,on flag of the unused palette editor (Debug_UnusedPaletteEditor) (code read 2026-12-22)
-10E1D6,PALEDIT1_HELD,I,"directions held, unused palette editor (code read 2026-12-22)"
-10E1D9,PALEDIT1_PRESSED,I,"buttons A to D pressed, unused palette editor (code read 2026-12-22)"
-10E1DE,PALEDIT1_BLINK,I,unused palette editor: inverted at each opening (code read 2026-12-22)
-10E1E2,PALEDIT1_WAIT,I,unused palette editor: waits for the frame (code read 2026-12-22)
-10E1E3,PALEDIT1_BUSY,I,unused palette editor: input skipped while its low bits are set (code read 2026-12-22)
-10E1E4,PALEDIT1_READ,I,unused palette editor: read the palette (code read 2026-12-22)
-10E1E5,PALEDIT1_WRITE,I,unused palette editor: write the palette (code read 2026-12-22)
-10E1E6,PALEDIT1_PALETTE,I,unused palette editor: palette number (code read 2026-12-22)
-10E1E7,PALEDIT1_COLOUR,I,unused palette editor: colour 0 to 15 (code read 2026-12-22)
-10E1E8,PALEDIT1_RGB,I,"unused palette editor: R, G, B of the 16 colours (code read 2026-12-22)"
-10E228,PALEDIT2_X,I,palette editor (debug bit 1): cursor column (code read 2026-12-22)
-10E22A,PALEDIT2_Y,I,palette editor: cursor row (code read 2026-12-22)
-10E22C,PALEDIT2_WIN_X,I,palette editor: window column (code read 2026-12-22)
-10E22E,PALEDIT2_WIN_Y,I,palette editor: window row (code read 2026-12-22)
-10E230,PALEDIT2_COLOUR,I,palette editor: selected colour 0 to 15 (code read 2026-12-22)
-10E232,PALEDIT2_ROW,I,palette editor: row counter (code read 2026-12-22)
-10E234,PALEDIT2_REPEAT,I,palette editor: delay before the key repeat (code read 2026-12-22)
-10E235,PALEDIT2_RATE,I,palette editor: rate of the key repeat (code read 2026-12-22)
-10E236,PALEDIT2_PALETTE,I,palette editor: palette number (code read 2026-12-22)
-10E238,PALEDIT2_SAVED,I,palette editor: the 16 colours put back when the palette is left (code read 2026-12-22)
-10E258,PALEDIT2_FLAGS,I,"palette editor: bit 7 open, bit 2 keep the changes, bits 0 and 1 key repeat (code read 2026-12-22)"
-10E25A,RASTER_WAVE,I,line effects: 32 words of the wave (code read 2026-12-22)
-10E29A,RASTER_SHEAR,I,line effects: one long per line (code read 2026-12-22)
-10E35A,RASTER_SHEAR_48,I,end of the 48 lines of RASTER_SHEAR (code read 2026-12-22)
-10E61E,RASTER_SHEAR_END,I,end of RASTER_SHEAR (code read 2026-12-22)
+100000,bGameFlags,I,bit 3 set by the VS difficulties: player objects then call $005792 (players hit each other); docs/undocumented.md
+100001,bDebugSwitches,C,never set by the game (only cleared); bits open the debug tools (docs/undocumented.md; forced runs)
+10008C,wUserCalls,C,counts calls of the USER entry
+100090,lFrameRoutine,C,the game's frame routine pointer ($008680 in play; MAME RAM dumps)
+100192,bDisplayFlags,I,bit 0 set by Palette_LoadArea; bit 1 forbids the pause; $88 at the title and the demo
+10019A,wRandIndex,C,"index into the BIOS random table $C04200, +1 per Rand_Byte call"
+10019D,bPlayersJoined,C,"bit 0 P1, bit 1 P2: set by PLAYER_START; the ending shows the heroes of the players that joined"
+10019E,bRegion,C,"region index read by the ending text table dat_04D0C0 (0 Japan, 1 USA, 2 Europe, 3 Spanish; forced runs)"
+10019F,bAesFlag,C,copy of BIOS_MVS_FLAG (0 = AES): level select and AES paths (docs/aes.md)
+1001A3,bDifficulty,C,copied from the soft DIP byte $10FD8A at the start (MVS) or set by the AES level select (docs/aes.md); scales enemy values
+1001A4,bPaused,C,pause flag (docs/undocumented.md)
+1001AA,lPalTiming,C,0 on a 60 Hz system; $3000 when REG_LSPCMODE bit 3 says 50 Hz (PAL): added to the timer reload and tested to shorten waits
+1001AF,bLivesP1,C,lives left of player 1 (MAME: 3 per credit; extra lives by score)
+1001B1,bLivesP2,C,lives left of player 2
+1001B2,lScoreP1,C,player 1 score (BCD long; MAME)
+1001B6,lScoreP2,C,player 2 score (BCD long; MAME)
+1001D4,bHeldP1,C,player 1 keys held (input handler $0016F2-$0017BC; docs/aes.md)
+1001D5,bPressedP1,C,player 1 keys pressed this frame (from a 4-frame queue)
+1001D6,bReleasedP1,C,player 1 keys released this frame
+1001DF,bHeldP2,C,player 2 keys held
+1001E0,bPressedP2,C,player 2 keys pressed this frame
+1001E1,bReleasedP2,C,player 2 keys released this frame
+1001EA,bStatusHeld,C,"Start / Select bits held (0 P1 Start, 1 P1 Select, 2 P2 Start, 3 P2 Select)"
+1001EB,bStatusPressed,C,Start / Select bits pressed this frame
+1001EC,bStatusReleased,C,Start / Select bits released this frame
+1001F6,wArea,C,"area counter (word): 0-3 the four areas, 4 the ending, 8 the VS stage (MAME runs, docs/aes.md)"
+1001F8,wFadeLevel,I,palette brightness: Palette_LoadArea copies half of it to $1001FA-$1001FE
+100298,tDrawList,C,queue of object block offsets to draw this frame (DrawList_Run)
+100A98,wCameraX,I,"scroll X of the playfield: object X minus this is the screen X (sound panning, sprite placement)"
+100A9A,wCameraY,C,scroll Y of the playfield (Obj_UpdateScreenPos)
+100B32,wScrollPush,I,largest distance of a player past screen X $A8 this frame (Camera_NoteObjectX)
+100B34,wScrollRoom,I,smallest room of a player to the left screen edge this frame (Camera_NoteObjectX)
+100B36,wScrollStep,I,scroll step of the frame (Camera_Scroll)
+100B3C,bScrollLocks,I,count of enemies that hold the scroll (Obj_TakeScrollLock / Obj_ReleaseScrollLock)
+102B6A,tTaskFreeList,C,"offsets (from $100000) of the free task blocks, taken by the spawner sub_0028C2"
+102C6A,bTaskFreeTake,C,byte index of the next free block in tTaskFreeList (spawner)
+102C6B,bTaskFreePut,C,byte index where a released block is put back (loc_00292C)
+102CBC,wPosXP1,C,player 1 X position in the level (word; P1 block $102C80 + $3C; grows when walking right)
+102CF3,bHealthP1,C,"player 1 health: 6 at each life, minus 2 per hit, a life is lost at 0 (MAME)"
+102D2C,bPowerP1,I,"P1 +$C0: 2-4 in area 1, changes by steps (MAME RAM dumps); not the orb held, which is +$BC ($102D28)"
+102DBC,wPosXP2,I,player 2 X position (P2 block $102D80 + $3C)
+102DF3,bHealthP2,C,player 2 health (as bHealthP1; MAME)
+102E6C,tTaskListHead,C,"head of the active task list: +4 next, +6 previous, ordered by the priority word at +8 (spawner)"
+10AE6C,tBgLayer0,I,background layer block 0 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10AF6C,tBgLayer1,I,background layer block 1 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10B06C,tBgLayer2,I,background layer block 2 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10B16C,tBgLayer3,I,background layer block 3 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10B26C,tBgLayer4,I,background layer block 4 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10B36C,tBgLayer5,I,background layer block 5 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10B46C,tBgLayer6,I,background layer block 6 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10B56C,tBgLayer7,I,background layer block 7 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
+10D66C,tShadowObj,I,block of the shadow drawn under objects in the air (DrawList_Run)
+10D78C,tSoundQueue,C,ring of sound request bytes for the Z80 (sub_00263C; docs/sound.md)
+10DD76,bCardPresent,C,1 when a memory card is in (set by $00609A); the SAVE screen needs it (docs/aes.md)
+10DF5A,wDrawCount,C,number of objects in tDrawList
+10E1D2,wAesMenuLine,C,"AES level select: menu table index (1 VS MODE line, 2 VS difficulties; docs/aes.md)"
+10E1D0,wEndingForms,C,"(P1 form + P2 form) & 3 at the end (Ending_SetForms; debug area select also writes it); bit 0 other staff roll path, bit 1 monks under END"
+10FD88,bSoftDipHero,C,"soft DIP count setting 1 (BIOS_GAME_DIP+4, NeoGeoDev layout): HERO = lives per credit; header text"
+10FD8A,bSoftDipDifficulty,C,"soft DIP list 1: DIFFICULTY, LEVEL 1-8; copied to bDifficulty"
+10FD8B,bSoftDipBonus,C,soft DIP list 2: NO BONUS / SECOND BONUS / EVERY BONUS (extra life by score)
+10FD8C,bSoftDipBonusRate,C,"soft DIP list 3: 50000/100000, 60000/130000, 120000/190000"
+10FD8D,bSoftDipDemoSound,C,soft DIP list 4: DEMO SOUND with / without
+10FD8E,bSoftDipCredit,C,soft DIP list 5: CREDIT display with / without
+10FD8F,bSoftDipHowToPlay,C,soft DIP list 6: HOW TO PLAY with / without
+10FD91,bSoftDipContinue,C,soft DIP list 8 (list 7 is the blank NEXT PAGE): CONTINUE without / with
+10FD92,bSoftDipLanguage,C,"soft DIP list 9, European header only: ENGLISH / SPANISH"
+100B4A,wScrollWave,C,"wave of the area: + 1 each time bScrollLocks falls to 0 (pc $004E96, seen in MAME 2026-12-15, WWATCH), cleared at $0053A0, low byte also loaded from the area data at $00556E; compared with the object field +$B8 (Obj_IsCurrentWave, I)"
+100002,wFrameToggle,I,"word: incremented and masked to bit 0 in Area_Show / DemoArea_Show, read by User_Demo"
+100004,tTable100004,I,long buffer start taken with lea by the ending routines $0325EA-$0346A6
+100084,lVBlankTicks,I,"long: +1 each VBlank_Handler, cleared in User_Init"
+100190,wSystemFlags,I,"byte/word flags: bit 7 set by sub_00140E, tested by sub_005096 and sub_007204"
+100193,bVBlankDone,I,"set to 1 by VBlank_Handler, tested and cleared by User_Demo (frame sync)"
+100194,bDisplayBusy,I,"counter raised and lowered around Fix_Clear, Sprite_ClearAll and sprite builds"
+100195,bUserDemoFlag,I,cleared by User_Demo
+100196,lAreaFrames,I,"long: +1 each VBlank_Handler, cleared by Area_Show"
+100198,wAreaFrames,I,"low word of lAreaFrames: read 39 times as a running counter (animations, flashes)"
+100199,bAreaFrames,I,"low byte of lAreaFrames: bit 0 = odd frame (players, sub_00FB64)"
+10019C,bPlayersInPlay,I,"bit 0 P1, bit 1 P2 in the game (cleared by GameOver_Wait, set by PLAYER_START)"
+1001A0,bContinueTimerP1,I,"compared with 100 and counted down: continue countdown of P1 (PLAYER_START, Player_FormRun)"
+1001A1,bContinueTimerP2,I,same for P2
+1001A2,bGameRunning,I,"set to 1 / cleared by Player_FormRun, Ending_SetForms, GameOver_Wait"
+1001AE,wLivesP1,I,word holding bLivesP1 (low byte); taken with lea by the score routines
+1001B0,wLivesP2,I,word holding bLivesP2
+1001BA,lScoreAdd,I,score value to add (lea by sub_005096 and sub_0050FC)
+1001BE,lScoreBufA,I,long written by sub_0078E8 and sub_007932
+1001C2,lScoreBufB,I,long written by sub_0078E8
+1001C6,bScoreBufFlag,I,byte cleared by sub_0078E8 and sub_007932
+1001C7,bScoreBufFlag2,I,byte cleared by sub_0078E8
+1001CC,wSceneStep,I,"word: step of PlayerScene_Steps (1 to 14) while a scene moves the players by itself, 0 in play (code read 2026-12-22)"
+1001CE,bPrevHeldP1,I,previous joystick byte of P1 (sub_00169E)
+1001CF,bInputAP1,I,byte kept by Input_UpdatePlayer for P1
+1001D0,bInputBP1,I,second byte kept by Input_UpdatePlayer for P1
+1001D1,bInputCP1,I,byte written by sub_00169E
+1001D2,bInputDP1,I,byte written by Input_UpdatePlayer
+1001D3,bInputEP1,I,byte written by Input_UpdatePlayer
+1001D7,tInputBlockP1,I,input block of P1 taken with lea by sub_00169E
+1001D8,bInputFP1,I,read by sub_0303A8 (demo / title)
+1001E2,tInputBlockP2,I,input block of P2 taken with lea by Input_UpdatePlayer
+1001E3,bInputFP2,I,read by sub_0303A8
+1001ED,bStatusHeldOr,I,"OR of held buttons, copied from bHeldP1 (Input_UpdatePlayer)"
+1001EE,bAnyPressed,I,OR of pressed buttons of both players: bits tested by AreaChange_Run and sub_0303A8
+1001EF,bAnyReleased,I,"OR of released buttons, copied from bReleasedP1"
+1001FA,wFadeRed,I,"colour step of the fade (AreaChange_Run, Palette_LoadArea), copied to +$20 of a palette object"
+1001FC,wFadeGreen,I,second colour step of the fade
+1001FE,wFadeBlue,I,third colour step of the fade
+100200,wAreaPaletteSet,C,palette set index used by Palette_LoadArea (dat_050000); written by the scene scripts
+100282,bSceneMode,I,"byte written 37 times by AreaChange_Run, GameOver_Init, sub_0303A8: mode of the scene being shown"
+100284,wFixScrollA,I,word written with VRAM addresses ($2880...) by sub_00180C and the demo setups
+100286,wFixScrollB,I,second VRAM address word of sub_00180C ($3980...)
+100288,wFixScrollC,I,third word of sub_00180C (values $54 / $64)
+10028C,wSpriteColumn,I,"word used by sub_0033D2, sub_0036C2 and Sprite_BuildPiece"
+10028E,wFixScrollD,I,word of sub_00180C ($840...)
+100290,wFixScrollE,I,word of sub_00180C ($1040...)
+100292,wFixScrollF,I,word of sub_00180C ($20...)
+100296,wSpriteColumnB,I,second word of sub_0033D2 / sub_0036C2
+100898,tSpriteTableA,I,buffer taken with lea by sub_00180C and Sprite_BuildPiece
+100998,tSpriteTableB,I,second buffer of sub_00180C
+100A9C,wCameraMinX,I,left limit added in Obj_ClampXToCamera ($38 in the demo stages)
+100A9E,wCameraMaxX,I,"right limit used by Obj_ClampXToCamera ($80, $D8, $108)"
+100AA0,wCameraMinY,I,upper limit added in Obj_ClampYToCamera ($DF)
+100AA2,wCameraMaxY,I,"lower limit used by Obj_ClampYToCamera ($B0, $C8)"
+100AA4,lCameraOriginX,I,"long cleared by the area setups, added to the screen X by Obj_UpdateScreenPos"
+100AA8,lCameraOriginY,I,"long cleared by the area setups, added to the screen Y by Obj_UpdateScreenPos"
+100AAC,wBgColumnX,I,word of sub_0047D6 / sub_0048C8 (background column)
+100AAE,wBgColumnStep,I,"word: + $40, masked with $7C0 (column address in VRAM) by sub_0048C8"
+100AB0,tBgColumnBuf,I,buffer taken with lea by sub_0047D6 / sub_0048C8
+100B38,wScrollPushSave,I,"word copied and cleared by sub_003E80, tbl_0053B2"
+100B3A,wScrollPushSet,I,value (1 or 2) copied to wScrollPush each frame by Game_Frame
+100B3D,bScrollLocksCopy,I,copy of bScrollLocks made by Camera_Scroll
+100B3E,bAmbienceFlags,I,"bit 0 = ambient sound on (Ambience_SoundLoop), set and cleared by the scripts"
+100B40,wScriptBlock,C,enemy script block reached (wCameraX/16 compared with it at $2B34; forced runs)
+100B44,lScriptPtr,C,enemy script pointer (forced runs set it to start a record)
+100B4B,bScriptByte,I,byte read from the enemy script by tbl_0053B2
+100B50,bTextMode,I,"byte 0/4/8 set by sub_001F3E, Title_Wait"
+100B51,bTextState,I,"state of the text writer sub_002110 / sub_03279E (0, 1, 2)"
+100B52,lPalettePtr,I,"pointer to the palette to load (Palette_LoadArea, sub_0025C6)"
+100B5A,tPaletteBuf,I,palette buffer; $FFFF at its end marks it empty (VBlank_Handler)
+102B5C,lTargetSlotA,C,"object pointer slot (Obj_ClearTargetSlots, Obj_InTargetSlots), $FFFFFFFF = empty"
+102B60,lTargetSlotB,C,second slot
+102C6C,tObjP1,C,"object block of P1 (wPosXP1 = +$50, bHealthP1 = +$87)"
+102C80,wScreenXP1,I,P1 +$14
+102C8E,bFlagsP1,I,P1 +$22 (bit 0 facing left)
+102C90,lHeightP1,I,P1 +$24 height above the ground
+102CC0,wPosYP1,I,P1 +$54 world Y
+102CD0,lSpeedYP1,I,P1 +$64
+102CD4,wScaleP1,I,P1 +$68 depth scale
+102CD5,bScaleVP1,I,P1 +$69
+102CFA,bFormP1,C,P1 +$8E player form (docs/objects.md)
+102D1C,wFieldB0P1,I,P1 +$B0 (set to 6 / $B4 by Ending_SetForms)
+102D67,bFieldFBP1,I,"P1 +$FB: bit 0 form menu open, bit 1 changing form"
+102D6B,bFieldFFP1,I,P1 +$FF tested by Ending_SetForms
+102D6C,tObjP2,C,object block of P2
+102D6E,tObjP2EndTest,I,"P2 +$02, compared with a2 by sub_005964 (end of the player blocks)"
+102D80,wScreenXP2,I,P2 +$14
+102D8E,bFlagsP2,I,P2 +$22
+102D90,lHeightP2,I,P2 +$24
+102DC0,wPosYP2,I,P2 +$54
+102DD0,lSpeedYP2,I,P2 +$64
+102DD4,wScaleP2,I,P2 +$68
+102DD5,bScaleVP2,I,P2 +$69
+102DFA,bFormP2,C,P2 +$8E
+102E1C,wFieldB0P2,I,P2 +$B0
+102E67,bFieldFBP2,I,"P2 +$FB: bit 0 form menu open, bit 1 changing form"
+102E6B,bFieldFFP2,I,P2 +$FF
+102F6C,tTaskBlockPlayers,I,start of the task blocks handed out by Task_ListInit
+10306C,tTaskBlocks,C,126 task blocks of $100 bytes (Task_ListInit)
+10AE84,wBg0OffsetX,I,"layer 0 +$18, subtracted by Obj_ScreenPosOnLayer0"
+10AE86,wBg0OffsetY,I,layer 0 +$1A
+10AE88,wBg0Field1C,I,layer 0 +$1C ($20 or 0)
+10AEBC,lBg0X,I,layer 0 +$50 world X
+10AEC0,lBg0Y,I,layer 0 +$54 world Y
+10AEC8,lBg0SpeedX,I,layer 0 +$5C
+10AECC,lBg0SpeedY,I,layer 0 +$60
+10AEDF,bBg0Flags,I,"layer 0 +$73: bit flags (bit 0, 1, 2, 7) set by the scene scripts"
+10AF84,wBg1OffsetX,I,layer 1 +$18
+10AF86,wBg1OffsetY,I,layer 1 +$1A
+10AF88,wBg1Field1C,I,layer 1 +$1C
+10AFBC,lBg1X,I,layer 1 +$50
+10AFC0,lBg1Y,I,layer 1 +$54
+10AFC8,lBg1SpeedX,I,layer 1 +$5C (Yoshitsune_Quake shakes it)
+10AFCC,lBg1SpeedY,I,layer 1 +$60
+10AFDF,bBg1Flags,I,layer 1 +$73
+10B0C0,wBg2Y,I,layer 2 +$54
+10B0C8,lBg2SpeedX,I,layer 2 +$5C
+10B0CC,lBg2SpeedY,I,layer 2 +$60
+10B0DF,bBg2Flags,I,layer 2 +$73
+10B1C8,lBg3SpeedX,I,layer 3 +$5C
+10B1CC,lBg3SpeedY,I,layer 3 +$60
+10B1DF,bBg3Flags,I,layer 3 +$73
+10B2C8,lBg4SpeedX,I,layer 4 +$5C
+10B2CC,lBg4SpeedY,I,layer 4 +$60
+10B2DF,bBg4Flags,I,layer 4 +$73
+10B3DF,bBg5Flags,I,layer 5 +$73
+10B4DF,bBg6Flags,I,layer 6 +$73
+10B5DF,bBg7Flags,I,layer 7 +$73
+10B66C,tDrawBuffer,I,"buffer reset by DrawList_Clear, filled by DrawList_Run"
+10D62C,tDrawBufferEnd,I,end of tDrawBuffer (DrawList_AddGhost)
+10D80C,wSoundQueuePut,I,"write index of tSoundQueue (+2, masked $7E; Sound_Queue)"
+10D80E,wSoundQueueTake,I,read index of tSoundQueue
+10D812,bCoinSoundCount,I,"counter raised by COIN_SOUND, lowered by User_Demo"
+10D814,wRasterJmp,I,jmp opcode ($4EF9): the line interrupt jumps through RAM (code read 2026-12-22)
+10D816,lRasterJmpTarget,I,routine of the next line interrupt (code read 2026-12-22)
+10D81A,lRasterFirst,I,routine of the first line interrupt of the frame (code read 2026-12-22)
+10D81E,wRasterStart,I,line effect kind 1: first line of the curve (code read 2026-12-22)
+10D820,wSceneValue,I,word written by sub_00164E
+10D822,wScenePhase,I,"word 1 / 2: phase of the scene (AreaChange_Run, sub_00FB64)"
+10D824,wRasterIndex,I,line effects: offset in tRasterBuffer (code read 2026-12-22)
+10D826,wRasterLines,I,"line effects: lines left ($E0, $30, $34) (code read 2026-12-22)"
+10D828,wRasterKind,I,line effect 0 to 6 (Raster_Kinds) (code read 2026-12-22)
+10D82A,bRasterLayer,I,line effects: number of the background layer (high byte of a word) (code read 2026-12-22)
+10D82C,wRasterVramX,I,line effects: VRAM address of the X position (code read 2026-12-22)
+10D82E,wRasterVramSize,I,line effects: VRAM address of the size (code read 2026-12-22)
+10D830,wRasterX,I,line effects: X position of the layer (code read 2026-12-22)
+10D832,wRasterWordD,I,line effects: fourth word (code read 2026-12-22)
+10D834,wRasterWordE,I,line effects: fifth word (code read 2026-12-22)
+10D836,wRaster2VramX,I,line effects: same as wRasterVramX for the second layer (code read 2026-12-22)
+10D838,wRaster2VramSize,I,line effects: second layer (code read 2026-12-22)
+10D83A,wRaster2X,I,line effects: second layer (code read 2026-12-22)
+10D83C,wRaster2WordF,I,line effects kind 3 (code read 2026-12-22)
+10D83E,wRaster2WordG,I,line effects kind 3 (code read 2026-12-22)
+10D84C,wRasterStrength,I,line effects: size of the wave or of the shear (code read 2026-12-22)
+10D850,lRasterZoomStep,I,line effect kind 1: size change per line (code read 2026-12-22)
+10D854,bRasterOn,I,line effects: 1 while one runs (code read 2026-12-22)
+10D855,bLspcFlag,I,byte written by sub_00164E (REG_LSPCMODE)
+10D856,tRasterBuffer,I,line effects: one word per line (code read 2026-12-22)
+10DD56,tCardBuffer,I,"memory card data block (a6 for sub_0060FC, sub_0061C8)"
+10DD6A,tCardBufferB,I,second card block
+10DF40,lDemoInputPtr,I,"pointer moved by sub_00169E, set by Area_Show / DemoArea_Show ($200000, $46F1C): attract demo inputs"
+10DF44,bDemoPlaying,C,1 in the attract demos (MAME log; Enemy_AddSpeedByLevel)
+10DF45,bDemoCounter,I,counter of User_Demo
+10DF46,bPrintOn,I,flag of the printer sub_001E68 (Fix_PrintText)
+10DF47,bPrintStep,I,step of sub_001E68 (up to 4)
+10DF48,bPrintX,I,column of sub_001E68
+10DF49,bPrintY,I,byte cleared by sub_001E68
+10DF4A,wPrintVram,I,VRAM word kept by Fix_PrintText
+10DF4C,wPrintAttr,I,second word kept by Fix_PrintText
+10DF4E,wSpriteX,I,"word read 14 times by Sprite_BuildPiece, sub_003B20, sub_0033D2: X of the piece being built"
+10DF50,wSpriteY,I,Y of the piece being built
+10DF51,bSpriteY,I,low byte of wSpriteY
+10DF52,wSpriteShrink,I,shrink byte / word of the piece
+10DF53,bSpriteShrinkV,I,second shrink byte
+10DF54,wSpriteStep,I,word added to a4 by sub_0033D2 / sub_0036C2
+10DF56,wSpriteWidth,I,word of Sprite_BuildPiece / sub_003B20
+10DF58,wSpriteIndex,I,"next sprite (+$40 per sprite, -2(a3) store)"
+10DF5C,wDrawGhosts,I,counter of DrawList_AddGhost
+10DF5E,lDrawListEnd,I,end pointer of the draw list ($00FFFE when empty)
+10DF60,wGhostDepth,I,depth key compared by DrawList_AddGhost
+10DF62,lDrawPut,I,write pointer into tDrawBuffer
+10DF64,wGhostStep,I,word + $40 in DrawList_AddGhost
+10DF66,lSpriteTablePtr,I,pointer of sub_0033D2
+10DF6A,wSpriteLeft,I,word of sub_0033D2 / sub_0036C2
+10DF6C,bSpriteFlip,I,flip byte of the piece
+10DF6D,bSpriteFlipB,I,second flip byte (eor)
+10DF6E,lScriptSpeed,I,"long: speed set by the enemy script reader tbl_0053B2 ($2000, $1000, $10000)"
+10DF72,bScriptArg,I,byte read from the script by tbl_0053B2
+10DF73,bPlayerMode,I,"0 = on foot, 1 = horse ride (Rider_*, seen in MAME), 3 = the golden fish replaces the spiked wall of the anti-idle task; set by enemy script command 9 and Ride_Start (code read 2026-12-22)"
+10DF74,bEnemyAlive,I,flag 1/0 set by sub_0051D8 and Obj_ReleaseScrollLock
+10DF76,wCollideCountA,C,count of the list Collide_AddToListA
+10DF78,wCollideCountB,C,count of the list Collide_AddToListB
+10DF7A,wCollideIndexD,I,"ring index (+2, masked $1E) of the list at $10E186"
+10DF7C,wCollideIndexC,C,ring index of the list Collide_AddToListC
+10DF7E,tCollideListA,C,list of Collide_AddToListA
+10E082,tCollideListB,C,list of Collide_AddToListB
+10E186,tCollideListD,I,ring of 16 words (Obj_AimNearestInList)
+10E1AA,tCollideListC,C,ring of 16 words of Collide_AddToListC
+10E1CE,wGameStartWord,I,word read by tbl_009520 and cleared by GameStart_Show
+10E1CF,bGameStartByte,I,byte read from a table by tbl_009520
+10E1D1,bEndingForms,I,bits 0 and 1 tested by StaffRoll_Start / StaffRoll_End (low byte of wEndingForms)
+10E1D4,wPalEdit1On,I,on flag of the unused palette editor (Debug_UnusedPaletteEditor) (code read 2026-12-22)
+10E1D6,bPalEdit1Held,I,"directions held, unused palette editor (code read 2026-12-22)"
+10E1D9,bPalEdit1Pressed,I,"buttons A to D pressed, unused palette editor (code read 2026-12-22)"
+10E1DE,wPalEdit1Blink,I,unused palette editor: inverted at each opening (code read 2026-12-22)
+10E1E2,bPalEdit1Wait,I,unused palette editor: waits for the frame (code read 2026-12-22)
+10E1E3,bPalEdit1Busy,I,unused palette editor: input skipped while its low bits are set (code read 2026-12-22)
+10E1E4,bPalEdit1Read,I,unused palette editor: read the palette (code read 2026-12-22)
+10E1E5,bPalEdit1Write,I,unused palette editor: write the palette (code read 2026-12-22)
+10E1E6,bPalEdit1Palette,I,unused palette editor: palette number (code read 2026-12-22)
+10E1E7,bPalEdit1Colour,I,unused palette editor: colour 0 to 15 (code read 2026-12-22)
+10E1E8,tPalEdit1Rgb,I,"unused palette editor: R, G, B of the 16 colours (code read 2026-12-22)"
+10E228,wPalEdit2X,I,palette editor (debug bit 1): cursor column (code read 2026-12-22)
+10E22A,wPalEdit2Y,I,palette editor: cursor row (code read 2026-12-22)
+10E22C,wPalEdit2WinX,I,palette editor: window column (code read 2026-12-22)
+10E22E,wPalEdit2WinY,I,palette editor: window row (code read 2026-12-22)
+10E230,wPalEdit2Colour,I,palette editor: selected colour 0 to 15 (code read 2026-12-22)
+10E232,wPalEdit2Row,I,palette editor: row counter (code read 2026-12-22)
+10E234,bPalEdit2Repeat,I,palette editor: delay before the key repeat (code read 2026-12-22)
+10E235,bPalEdit2Rate,I,palette editor: rate of the key repeat (code read 2026-12-22)
+10E236,bPalEdit2Palette,I,palette editor: palette number (code read 2026-12-22)
+10E238,tPalEdit2Saved,I,palette editor: the 16 colours put back when the palette is left (code read 2026-12-22)
+10E258,bPalEdit2Flags,I,"palette editor: bit 7 open, bit 2 keep the changes, bits 0 and 1 key repeat (code read 2026-12-22)"
+10E25A,tRasterWave,I,line effects: 32 words of the wave (code read 2026-12-22)
+10E29A,tRasterShear,I,line effects: one long per line (code read 2026-12-22)
+10E35A,tRasterShear48,I,end of the 48 lines of tRasterShear (code read 2026-12-22)
+10E61E,tRasterShearEnd,I,end of tRasterShear (code read 2026-12-22)

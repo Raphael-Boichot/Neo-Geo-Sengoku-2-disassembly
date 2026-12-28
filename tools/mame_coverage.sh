@@ -32,7 +32,7 @@ import sys
 seen = set()
 for line in open(sys.argv[1], "rb"):
     # PC as 6 hex digits, or more when a routine was entered through a pointer with a tag in its top
-    # byte (EnemySpawnTable): the 68000 ignores that byte, so keep the low 24 bits
+    # byte (Enemy_SpawnTable): the 68000 ignores that byte, so keep the low 24 bits
     i = line.find(b":")
     if 6 <= i <= 8:
         try:

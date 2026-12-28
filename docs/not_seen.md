@@ -11,15 +11,17 @@ Most are steps of a reaction to one kind of hit (dragon, armoured warrior, giant
 
 | Owner | Address and name |
 |---|---|
-| Shared (6) | `$0019F2` `VramCopyLoop`, `$001C02` `VramFillLoop`, `$0029B2` `TaskKilledText`, `$003466` `TileCopyFlipped`, `$003586` `TileCopyColumnFlipped`, `$00799E` `ExtraLifeSteps` |
+| Vram (3) | `$0019F2` `Vram_CopyLoop`, `$001C02` `Vram_FillLoop`, `$007A34` `Vram_SetFixScrollA` |
 | SoundTest (1) | `$001E68` `SoundTest_Run` |
 | Fix (4) | `$002110` `Fix_PrintNumber8Large`, `$002758` `Fix_PrintRegionText`, `$0027C6` `Fix_PrintLine`, `$03503A` `Fix_ClearBox` |
+| Task (1) | `$0029B2` `Task_KilledText` |
 | ObjDraw (1) | `$003130` `ObjDraw_NextPieceB` |
+| Tile (2) | `$003466` `Tile_CopyFlipped`, `$003586` `Tile_CopyColumnFlipped` |
 | Sprite (1) | `$003948` `Sprite_BuildPieceB` |
 | ScriptCmd (1) | `$00559A` `ScriptCmd_ShakeLayers` |
 | PlayerScene (1) | `$006B74` `PlayerScene_Pose` |
 | Player (5) | `$007098` `Player_ContinueStart`, `$0070F0` `Player_ContinueCount`, `$0071A4` `Player_OutStart`, `$0071D2` `Player_OutWait`, `$0071FE` `Player_OutIdle` |
-| Vram (1) | `$007A34` `Vram_SetFixScrollA` |
+| Score (1) | `$00799E` `Score_ExtraLifeSteps` |
 | Area (1) | `$0088AE` `Area_WatchEndVs` |
 | AreaChangeObject (5) | `$0096A4` `AreaChangeObject_StandInit`, `$0096D4` `AreaChangeObject_StandWait`, `$0096E0` `AreaChangeObject_StandPlay`, `$0096F2` `AreaChangeObject_StandHold`, `$00970A` `AreaChangeObject_StandEnd` |
 | EndMonks (1) | `$00A3AE` `EndMonks_Run` |
@@ -59,8 +61,20 @@ Most are steps of a reaction to one kind of hit (dragon, armoured warrior, giant
 
 | Owner | Address and name |
 |---|---|
-| Shared (20) | `$0013FA` `PauseEraseText`, `$001404` `PauseText`, `$001F38` `SoundTestCodeColumns`, `$001F90` `SoundTestKindTexts`, `$001FA4` `SoundTestText`, `$001FC3` `SoundTestEraseText`, `$0029E8` `TaskOverText`, `$002CBC` `AnimCommandSizes`, `$003154` `ObjDrawPieceTableB`, `$003EB8` `RowOffsetsFlipped`, `$003F38` `RowOffsetList`, `$006886` `PlayerTextPos`, `$006BDA` `PlayerScenePoses`, `$008678` `VsStagePetalAnims`, `$009334` `AreaChangePictures`, `$009520` `AreaChangeObjectRoutines`, `$00A52E` `StaffRollPetalAnimsB`, `$00D85A` `TenguPower2TrailFrames`, `$00E9D6` `RideLeafAnimsA`, `$00E9DE` `RideLeafAnimsB` |
+| Pause (2) | `$0013FA` `Pause_EraseText`, `$001404` `Pause_Text` |
+| SoundTest (4) | `$001F38` `SoundTest_CodeColumns`, `$001F90` `SoundTest_KindTexts`, `$001FA4` `SoundTest_Text`, `$001FC3` `SoundTest_EraseText` |
 | SoundTestText (5) | `$001FE6` `SoundTestText_Normal`, `$001FF7` `SoundTestText_PcmA1`, `$002008` `SoundTestText_PcmA2`, `$002019` `SoundTestText_FadeOut`, `$00202A` `SoundTestText_MusicStop` |
+| Task (1) | `$0029E8` `Task_OverText` |
+| Anim (1) | `$002CBC` `Anim_CommandSizes` |
+| Obj (1) | `$003154` `Obj_DrawPieceTableB` |
+| Sprite (2) | `$003EB8` `Sprite_RowOffsetsFlipped`, `$003F38` `Sprite_RowOffsetList` |
+| Player (1) | `$006886` `Player_TextPos` |
+| PlayerScene (1) | `$006BDA` `PlayerScene_Poses` |
+| VsStage (1) | `$008678` `VsStage_PetalAnims` |
+| AreaChange (2) | `$009334` `AreaChange_Pictures`, `$009520` `AreaChange_ObjectRoutines` |
+| StaffRoll (1) | `$00A52E` `StaffRoll_PetalAnimsB` |
+| TenguPower2 (1) | `$00D85A` `TenguPower2_TrailFrames` |
+| Ride (2) | `$00E9D6` `Ride_LeafAnimsA`, `$00E9DE` `Ride_LeafAnimsB` |
 | Fish (8) | `$013B26` `Fish_Script19`, `$013B3A` `Fish_Script20Values`, `$013B7A` `Fish_Script20`, `$013CF2` `Fish_Script26Values`, `$013D02` `Fish_Script26`, `$013D0A` `Fish_ScriptGold27Values`, `$013D1A` `Fish_ScriptGold27`, `$014014` `Fish_OnHitTable` |
 | SkullFace (13) | `$015B98` `SkullFace_MoveValues7`, `$015BB8` `SkullFace_MoveTable7`, `$0161E8` `SkullFace_HitPickTable2`, `$017124` `SkullFace_AIPick01Values4`, `$01713C` `SkullFace_AIPick01Values5`, `$0171C0` `SkullFace_AIPick01Values8`, `$0171C4` `SkullFace_AIPick01Values9`, `$0172D2` `SkullFace_AIPick02Values7`, `$0172D4` `SkullFace_AIPick02Values8`, `$017342` `SkullFace_AIPick02Values9`, `$01734C` `SkullFace_AIPick02Values10`, `$017350` `SkullFace_AIPick02Values11`, `$017354` `SkullFace_AIPick02Values12` |
 | Soldier (1) | `$019A74` `Soldier_OnHitDispatch_1Table` |

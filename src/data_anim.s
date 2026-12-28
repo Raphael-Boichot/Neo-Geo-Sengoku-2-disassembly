@@ -4,12 +4,12 @@
 | SpriteData_Root [C] two pointers: the picture groups and the animation tree (Obj_Draw, Anim_FrameOf)
 | row [C]: picture groups, then the animation tree (code, sub-action, script)
 SpriteData_Root:
-	dc.l	PictureGroups
+	dc.l	Sprite_PictureGroups
 dat_080004:
-	dc.l	AnimationTree
-| PictureGroups [C] 63 picture groups: table of the pictures of each; $FFFFFFFF = no such group (read by Obj_Draw)
+	dc.l	Anim_Tree
+| Sprite_PictureGroups [C] 63 picture groups: table of the pictures of each; $FFFFFFFF = no such group (read by Obj_Draw)
 | row [C]: picture group: table of its pictures; $FFFFFFFF = no such group
-PictureGroups:
+Sprite_PictureGroups:
 	dc.l	Pictures_00
 	dc.l	Pictures_01
 	dc.l	Pictures_02
@@ -73,9 +73,9 @@ PictureGroups:
 	dc.l	Pictures_3C
 	dc.l	Pictures_3D
 	dc.l	Pictures_3E
-| AnimationTree [C] table by character code, then by sub-action, then the script (Anim_FrameOf)
+| Anim_Tree [C] table by character code, then by sub-action, then the script (Anim_FrameOf)
 | row [C]: animation root (dat_080004): one table a line per action +$72 (Anim_FrameOf)
-AnimationTree:
+Anim_Tree:
 	dc.w	0x0032	| last index 50
 	dc.l	dat_0801D2
 	dc.l	dat_0801D2

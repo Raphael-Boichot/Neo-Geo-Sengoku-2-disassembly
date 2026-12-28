@@ -739,7 +739,7 @@ start,end,row,index,tag,fields
 04057B,040582,screenmap,,C,"pictures of a background, screen by screen"
 040582,043582,16b,,C,bytes (read in MAME by $00461E)
 043582,0435FA,16b,,C,bytes (read in MAME by $005140)
-0435FA,0437B2,q,,C,EnemySpawnTable: object type in the top byte + address of the setup routine (read at $005506)
+0435FA,0437B2,q,,C,Enemy_SpawnTable: object type in the top byte + address of the setup routine (read at $005506)
 0437B2,0437D6,p,,C,area enemy script of each area (read at $005330)
 0437D6,0466A8,enemyscript,,C,area enemy scripts: one command a line (read by sub_00539C)
 0466C4,0466E0,fixblock,,C,fix layer blocks (Fix_DrawBlock)

@@ -32,4 +32,4 @@ code,asked_by
 43,"`Intro_Show`, other version"
 44,"`Ending_Picture1`"
 47,"`EndingCastle_Init`"
-5F,"the sound program itself (`Cmd02_StopMusic`)"
+5F,"the system ROM, for its NEO-GEO logo screen (command `$02`, `Cmd02_LogoTune`)"

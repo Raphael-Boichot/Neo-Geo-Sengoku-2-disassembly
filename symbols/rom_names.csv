@@ -1,72 +1,72 @@
 addr,name,tag,note
 000EF8,Header_SecurityCode,W,security code that every cartridge holds: the system ROM compares its 122 bytes with its own copy ($C146A2 in the SP-S2) and the game never runs it
-000F72,PLAYER_START,C,cartridge header jump at $128: BIOS calls it when a player presses Start
-001048,DEMO_END,C,cartridge header jump at $12E: clears $10019C and the debug bit 1
-001054,COIN_SOUND,C,cartridge header jump at $134: counts coins in $10D812 for the sound
-00105C,USER,C,cartridge header jump at $122: dispatches BIOS_USER_REQUEST through UserRequestTable
-001082,UserRequestTable,C,"four USER entries: 0 init, 1 eye catcher, 2 demo/game, 3 title"
+000F72,Game_PlayerStart,C,cartridge header jump at $128: BIOS calls it when a player presses Start
+001048,Game_DemoEnd,C,cartridge header jump at $12E: clears $10019C and the debug bit 1
+001054,Game_CoinSound,C,cartridge header jump at $134: counts coins in $10D812 for the sound
+00105C,Game_User,C,cartridge header jump at $122: dispatches BIOS_USER_REQUEST through User_RequestTable
+001082,User_RequestTable,C,"four USER entries: 0 init, 1 eye catcher, 2 demo/game, 3 title"
 001092,User_Init,C,USER request 0: clears the game RAM and returns to the BIOS
-0010E8,System_ReadRegion,C,"copies the BIOS country code to REGION (code read 2026-12-22) [ran in MAME, step 6]"
+0010E8,System_ReadRegion,C,"copies the BIOS country code to bRegion (code read 2026-12-22) [ran in MAME, step 6]"
 001108,User_EyeCatcher,C,USER request 1: nothing to do (the BIOS draws the eye catcher)
 001112,User_Title,C,"USER request 3: title screen, frame routine $0332A2"
 001138,User_Demo,C,"USER request 2: attract demo and game, frame routine $030C2A"
-0013FA,PauseEraseText,I,fix text: blanks over PAUSE (code read 2026-12-22)
-001404,PauseText,I,fix text: PAUSE (code read 2026-12-22)
+0013FA,Pause_EraseText,I,fix text: blanks over PAUSE (code read 2026-12-22)
+001404,Pause_Text,I,fix text: PAUSE (code read 2026-12-22)
 00140E,Game_Start,C,"start button: clears the demo, marks the players joined, reads the soft DIP difficulty, area 1 (code read 2026-12-22) [ran in MAME, step 6]"
-001528,VBlankHandler,C,vector $64: BIOS VBlank when the BIOS owns the display; else saves registers and runs the game's VBlank work
+001528,VBlank_Handler,C,vector $64: BIOS VBlank when the BIOS owns the display; else saves registers and runs the game's VBlank work
 001622,Sound_SendNext,C,"takes one byte of the sound queue and writes it to REG_SOUND (code read 2026-12-22) [ran in MAME, step 6]"
 00164E,Raster_Setup,C,"arms the raster timer for the split-screen scenes (code read 2026-12-22) [ran in MAME, step 6]"
 001694,Irq_UnusedAck3,I,acknowledges interrupt 3 and returns; nothing reaches it (ROM searched)
-00169E,Input_Read,C,"reads both pads, or replays / records the demo inputs when DEMO_PLAYING is set (code read 2026-12-22) [ran in MAME, step 6]"
+00169E,Input_Read,C,"reads both pads, or replays / records the demo inputs when bDemoPlaying is set (code read 2026-12-22) [ran in MAME, step 6]"
 0016F2,Input_UpdatePlayer,C,"shifts a player's 4-frame input history at (a0): held (OR of the history), pressed, released"
-00180C,Vblank_SendSpritesA,C,"sends the sprite control words of the shown sprite table (code read 2026-12-22) [ran in MAME, step 6]"
-00187C,Vblank_SendSpritesB,C,"clears the sprites left over from the previous frame (code read 2026-12-22) [ran in MAME, step 6]"
+00180C,VBlank_SendSpritesA,C,"sends the sprite control words of the shown sprite table (code read 2026-12-22) [ran in MAME, step 6]"
+00187C,VBlank_SendSpritesB,C,"clears the sprites left over from the previous frame (code read 2026-12-22) [ran in MAME, step 6]"
 001904,BgLayers_SendPositions,C,"writes position and shrink of the 8 background layers (code read 2026-12-22) [ran in MAME, step 6]"
 001930,BgLayer_SendPosition,C,"one background layer: writes shrink, Y and X of its columns (code read 2026-12-22) [ran in MAME, step 6]"
 0019E4,Vram_CopyWords,C,"copies up to $80 words from a0 to VRAM by jumping into an unrolled loop (code read 2026-12-22) [ran in MAME, step 6]"
-0019F2,VramCopyLoop,I,unrolled loop of Vram_CopyWords (code read 2026-12-22)
+0019F2,Vram_CopyLoop,I,unrolled loop of Vram_CopyWords (code read 2026-12-22)
 001BF4,Vram_FillWords,C,"writes d0 up to $80 times to VRAM by jumping into an unrolled loop (code read 2026-12-22) [ran in MAME, step 6]"
-001C02,VramFillLoop,I,unrolled loop of Vram_FillWords (code read 2026-12-22)
+001C02,Vram_FillLoop,I,unrolled loop of Vram_FillWords (code read 2026-12-22)
 001E04,Sound_ClearQueue,C,"empties the sound queue (code read 2026-12-22) [ran in MAME, step 6]"
-001E58,System_ClearFrameVars,C,"clears the variables from FRAME_ROUTINE on (code read 2026-12-22) [ran in MAME, step 6]"
+001E58,System_ClearFrameVars,C,"clears the variables from lFrameRoutine on (code read 2026-12-22) [ran in MAME, step 6]"
 001E68,SoundTest_Run,I,debug sound test: prints CODE and lets the pad pick a sound command (code read 2026-12-22)
-001F38,SoundTestCodeColumns,I,sound test: codes per kind (code read 2026-12-22)
+001F38,SoundTest_CodeColumns,I,sound test: codes per kind (code read 2026-12-22)
 001F3E,Debug_ShowCounter,C,"debug switch bit 2: prints a value every frame (code read 2026-12-22) [ran in MAME, step 6]"
-001F90,SoundTestKindTexts,I,pointers to the five kind texts of the sound test (code read 2026-12-22)
-001FA4,SoundTestText,I,sound test: header text (code read 2026-12-22)
-001FC3,SoundTestEraseText,I,sound test: blanks (code read 2026-12-22)
+001F90,SoundTest_KindTexts,I,pointers to the five kind texts of the sound test (code read 2026-12-22)
+001FA4,SoundTest_Text,I,sound test: header text (code read 2026-12-22)
+001FC3,SoundTest_EraseText,I,sound test: blanks (code read 2026-12-22)
 001FE6,SoundTestText_Normal,I,sound test kind: NORMAL CODE (code read 2026-12-22)
 001FF7,SoundTestText_PcmA1,I,sound test kind: PCM A - 1 (code read 2026-12-22)
 002008,SoundTestText_PcmA2,I,sound test kind: PCM A - 2 (code read 2026-12-22)
 002019,SoundTestText_FadeOut,I,sound test kind: FADE OUT (code read 2026-12-22)
 00202A,SoundTestText_MusicStop,I,sound test kind: MUSIC STOP (code read 2026-12-22)
-00203C,VRAM_Fill,C,"d0+1 VRAM words from address d2 set to d1 (address and data as one long to REG_VRAMADDR, +1 each)"
+00203C,Vram_Fill,C,"d0+1 VRAM words from address d2 set to d1 (address and data as one long to REG_VRAMADDR, +1 each)"
 002056,Fix_FillRect,C,"fills a rectangle of the fix layer: d0+1 columns, d1+1 rows, position d2, tile d3 (code read 2026-12-22) [ran in MAME, step 6]"
 00207A,Math_Polar,C,"(d0 length, d1 angle) to d4 = d0 x cos, d5 = -(d0 x sin)"
 002090,Obj_SpeedVector,C,"velocity vector of the block: length +$80 (16.16), angle +$84; result in d0 (X) and d1 (Y) after the exg; 140 calls"
 00209A,Obj_UnusedAngleFromObj,I,two instructions: loads +$84 as the angle for the code at loc_0020B8; nothing reaches it (ROM searched)
 0020A0,Table_ByteOfNibble,?,reads dat_0020CE[d0 & 15]; purpose not read yet
-0020CE,DirectionAngles,C,"angle of each stick direction ($FF = none) (code read 2026-12-22) [read in MAME, step 6]"
+0020CE,Math_DirectionAngles,C,"angle of each stick direction ($FF = none) (code read 2026-12-22) [read in MAME, step 6]"
 0020DE,Fix_PrintNumber8,C,"prints the 8 digits of d0 at a0, leading zeros blank (code read 2026-12-22) [ran in MAME, step 6]"
 0020F8,Fix_PrintNumber2,C,"prints 2 digits (code read 2026-12-22) [ran in MAME, step 6]"
 002110,Fix_PrintNumber8Large,I,"prints the 8 digits of d0, four at a time (code read 2026-12-22)"
 002128,Fix_PrintNumber4,C,"prints the 4 digits of the low word of d0 (code read 2026-12-22) [ran in MAME, step 6]"
 002212,Fix_PrintHex2,C,"prints the byte d1 as 2 hexadecimal digits at d2 (code read 2026-12-22) [ran in MAME, step 6]"
-002252,HexDigitTiles,C,"characters 0-F (code read 2026-12-22) [read in MAME, step 6]"
+002252,Fix_HexDigitTiles,C,"characters 0-F (code read 2026-12-22) [read in MAME, step 6]"
 002262,Fix_PrintBigDigits2,C,"prints a 2-digit number in tall digits (lives, power) (code read 2026-12-22) [ran in MAME, step 6]"
-0022C0,BigDigitTiles,C,"fix tiles of the tall digits, top and bottom halves (code read 2026-12-22) [read in MAME, step 6]"
+0022C0,Fix_BigDigitTiles,C,"fix tiles of the tall digits, top and bottom halves (code read 2026-12-22) [read in MAME, step 6]"
 002300,Fix_Clear,C,"whole fix map ($7000-$77FF) set to tile $320, then Fix_MaskBorders"
 00231E,Fix_MaskBorders,C,fix rows at $7000 and $701E (top and bottom of every column) set to $5020 through sub_002056
-002340,Sprite_ClearAll,C,"VRAM_Fill: SCB1 from $0040 cleared, then SCB2 ($8000) of 380 sprites set to $0FFF (full size); $100194 busy count around it [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+002340,Sprite_ClearAll,C,"Vram_Fill: SCB1 from $0040 cleared, then SCB2 ($8000) of 380 sprites set to $0FFF (full size); $100194 busy count around it [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 002384,Table_StickStep,C,"stick nibble to a step of -1, 0 or +1 in X (d0) and Y (d1) (code read 2026-12-22) [ran in MAME, step 6]"
-0023A2,StickStepOffsets,C,"offsets in StickSteps by stick nibble (code read 2026-12-22) [read in MAME, step 6]"
-0023B2,StickSteps,C,"pairs X, Y (code read 2026-12-22) [read in MAME, step 6]"
-0023C4,DigitTiles,C,"characters 0-F of the number printers (code read 2026-12-22) [read in MAME, step 6]"
+0023A2,Input_StickStepOffsets,C,"offsets in Input_StickSteps by stick nibble (code read 2026-12-22) [read in MAME, step 6]"
+0023B2,Input_StickSteps,C,"pairs X, Y (code read 2026-12-22) [read in MAME, step 6]"
+0023C4,Fix_DigitTiles,C,"characters 0-F of the number printers (code read 2026-12-22) [read in MAME, step 6]"
 0023D4,Palette_LoadAreaTinted,C,"Palette_LoadArea with the three fade levels already set by the caller (code read 2026-12-22) [ran in MAME, step 6]"
 0023D8,Palette_LoadArea,C,"loads the palette set of the area from dat_050000 indexed by $100200 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0024E6,Obj_ApplyGravity,C,"subtracts the gravity +$6A from the vertical speed +$64 and adds the speed to the height +$24 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-00251E,Sound_PlayScriptPanned,C,"plays one of the sounds $04, $05, $06 by SCRIPT_ARG, panned (code read 2026-12-22) [ran in MAME, step 6]"
-00253A,ScriptSounds,C,"the sound numbers of Sound_PlayScriptPanned (code read 2026-12-22) [read in MAME, step 6]"
+00251E,Sound_PlayScriptPanned,C,"plays one of the sounds $04, $05, $06 by bScriptArg, panned (code read 2026-12-22) [ran in MAME, step 6]"
+00253A,EnemyScript_Sounds,C,"the sound numbers of Sound_PlayScriptPanned (code read 2026-12-22) [read in MAME, step 6]"
 00253E,Fade_Slow,C,"screen task: 16-step palette fade (dat_050000 levels), then the routine at +$0C"
 002546,Fade_Fast,C,"screen task: 8-step palette fade, then the routine at +$0C"
 002552,Fade_Step,C,one fade step per frame: palette level +$B8 from dat_050000; at the end runs the routine at +$0C
@@ -76,31 +76,31 @@ addr,name,tag,note
 0025C6,Palette_CopyRaw,C,"copies palettes to the palette buffer without fading (code read 2026-12-22) [ran in MAME, step 6]"
 0025F6,Sound_PlayPannedScreen,C,"Sound_PlayPanned for an object whose X is a screen position (code read 2026-12-22) [ran in MAME, step 6]"
 00260C,Sound_PlayPanned,C,"sound command d0 chosen left, centre or right from the object X (a6)+$50 minus the camera $100A98 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-00263C,Sound_Queue,C,queues sound command d0 in SOUND_QUEUE for the Z80 (441 commands: docs/sound.md)
+00263C,Sound_Queue,C,queues sound command d0 in tSoundQueue for the Z80 (441 commands: docs/sound.md)
 00268C,Math_MulFixed,C,"signed 16.16 value d0 times the word d1 (sign kept in the saved SR) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0026B8,Math_UnusedSignedMul,I,signed version of the fixed-point multiplication; nothing reaches it (ROM searched) (code read 2026-12-22)
 002706,Fix_PrintText,C,"fix layer text: word VRAM address, high byte (palette/bank), then characters; $0D next line, $FE new string, $FF end; writes address+data as one long to REG_VRAMADDR"
 002758,Fix_PrintRegionText,I,draws text d0 of the region's text table at d2 (code read 2026-12-22)
 002774,Fix_DrawBlockAt,C,"Fix_DrawBlock at the position given in d2 (code read 2026-12-22) [ran in MAME, step 6]"
-00277A,Fix_DrawRegionBlock,C,draws fix block d0 of the current REGION (pointer table dat_054060 per region) with Fix_DrawBlock
+00277A,Fix_DrawRegionBlock,C,draws fix block d0 of the current bRegion (pointer table dat_054060 per region) with Fix_DrawBlock
 002796,Fix_DrawBlock,C,"fix layer block: d0 first tile, records {columns, rows, VRAM address}, $FF end; tiles numbered down each column (+$20 per row)"
 0027C6,Fix_PrintLine,I,text printer: moves to a new position (code read 2026-12-22)
 00281E,Math_CosMul,C,"d0 = d0 x cos(d1) (angle byte, 256 per turn; adds $40 and falls into Math_SinMul)"
 002822,Math_SinMul,C,"d0 = d0 x sin(d1) through AbsSineTable ($C04000), sign from bit 7 of the angle"
-002846,Rand_Byte,C,"next byte of the BIOS random table at $C04200, indexed by RAND_INDEX ($10019A, +1 per call): replays are deterministic"
+002846,Rand_Byte,C,"next byte of the BIOS random table at $C04200, indexed by wRandIndex ($10019A, +1 per call): replays are deterministic"
 00285E,Task_Idle,C,"empty routine: the state of a free task block (code read 2026-12-22) [ran in MAME, step 6]"
-002860,Task_ListInit,C,"makes the task list empty: head $102E6C, then queues every block in TASK_FREE_LIST"
-0028C2,Task_Spawn,C,"takes a free 256-byte block from TASK_FREE_LIST, sets routine a0 and priority d0, inserts it in the task list by priority"
-00292C,Task_Kill,C,unlinks the running block (a6) from the task list and puts it on TASK_FREE_LIST; 222 calls
-0029B2,TaskKilledText,I,debug text: THIS TASK IS ALREADY KILL! (code read 2026-12-22)
-0029E8,TaskOverText,I,debug text: TASK OVER !! (code read 2026-12-22)
+002860,Task_ListInit,C,"makes the task list empty: head $102E6C, then queues every block in tTaskFreeList"
+0028C2,Task_Spawn,C,"takes a free 256-byte block from tTaskFreeList, sets routine a0 and priority d0, inserts it in the task list by priority"
+00292C,Task_Kill,C,unlinks the running block (a6) from the task list and puts it on tTaskFreeList; 222 calls
+0029B2,Task_KilledText,I,debug text: THIS TASK IS ALREADY KILL! (code read 2026-12-22)
+0029E8,Task_OverText,I,debug text: TASK OVER !! (code read 2026-12-22)
 002A10,Obj_ClearFields,C,clears the object block from +$70 to +$EF and from +$40
 002A4E,Obj_ResetFields,C,"clears +$40 and +$70 on of the block a1, full size (code read 2026-12-22) [ran in MAME, step 6]"
 002A8C,Obj_ClearAll,C,"clears the block a1 from +$10 on, full size (code read 2026-12-22) [ran in MAME, step 6]"
 002AA8,Math_DirectionTo,C,"direction from (d0,d1) to (d2,d3) (16.16 world positions): quadrant bits in d4, then the angle; used for aiming [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 002B34,Anim_SetAction,C,"object animation: when the action (a6)+$72/$74 changed, copies it to +$70/+$71 and restarts the animation"
-002B86,Anim_Step,C,"runs the animation script of +$72/+$74 at index +$76: negative entries are commands (AnimCommandTable), a frame sets +$78 and returns -1"
-002BAE,AnimCommandTable,C,"11 animation script commands: 0 three boxes + wait, 1 wait, 2-4 one box, 5 and 9 panned sound, 6 goto, 7 end, 8 and 10 sound"
+002B86,Anim_Step,C,"runs the animation script of +$72/+$74 at index +$76: negative entries are commands (Anim_CommandTable), a frame sets +$78 and returns -1"
+002BAE,Anim_CommandTable,C,"11 animation script commands: 0 three boxes + wait, 1 wait, 2-4 one box, 5 and 9 panned sound, 6 goto, 7 end, 8 and 10 sound"
 002BDA,AnimCmd_Boxes,C,"command 0: the three boxes (AnimCmd_BoxD4, AnimCmd_BoxE0, AnimCmd_BoxC8), then the wait"
 002BE6,AnimCmd_Wait,C,command 1: frame duration into +$79
 002BF0,AnimCmd_BoxD4,C,command 2: four bytes into +$D4-$D7 (a box: I)
@@ -111,12 +111,12 @@ addr,name,tag,note
 002C52,AnimCmd_End,C,"command 7: stays on the last frame, sets bit 7 of +$79"
 002C5E,AnimCmd_Sound,C,commands 8 and 10: sound by Sound_Queue
 002C74,Anim_SubActionCount,C,"first word of the animation table of action +$72 (the number of sub-actions: I) [ran in MAME, step 6]"
-002CBC,AnimCommandSizes,I,bytes taken by each animation command (code read 2026-12-22)
+002CBC,Anim_CommandSizes,I,bytes taken by each animation command (code read 2026-12-22)
 002CD2,Anim_FrameOfAction,C,"looks up the animation frame of action +$72, sub-action +$74, frame +$76 in the table at dat_080004"
 002CDE,Anim_FrameOf,C,"animation script entry for action d0, sub-action d1, index d2 from the table at dat_080004 (a0 = entry, a1 = next)"
-002D02,Obj_UpdateScreenPos,C,screen X +$14 = world X +$50 - CAMERA_X + $100AA4; screen Y +$16 = Y +$54 - height +$24 - CAMERA_Y + $100AA8 + 16
-002D2C,Obj_ScreenPosOnLayer0,C,screen position (+$14/+$16) relative to the background layer block BG_LAYER_0
-002D56,Obj_ScreenPosOnLayer1,C,screen position (+$14/+$16) relative to BG_LAYER_1
+002D02,Obj_UpdateScreenPos,C,screen X +$14 = world X +$50 - wCameraX + $100AA4; screen Y +$16 = Y +$54 - height +$24 - wCameraY + $100AA8 + 16
+002D2C,Obj_ScreenPosOnLayer0,C,screen position (+$14/+$16) relative to the background layer block tBgLayer0
+002D56,Obj_ScreenPosOnLayer1,C,screen position (+$14/+$16) relative to tBgLayer1
 002D80,Obj_UnusedPushByte,I,small stack of bytes at +$40; nothing reaches it (ROM searched) (code read 2026-12-22)
 002DC4,Obj_ShowColumns,C,"sets the 16 per-column shrink bytes to full: whole object shown (code read 2026-12-22) [ran in MAME, step 6]"
 002DEE,Obj_WipeOut,C,"shrinks the object away column by column from one side; -1 when done (code read 2026-12-22) [ran in MAME, step 6]"
@@ -125,59 +125,59 @@ addr,name,tag,note
 002F30,Obj_SetShrink,C,"+$10 / +$12 (horizontal / vertical sprite shrink) from the table dat_004148 indexed by +$68 / +$69 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 002F52,DrawList_Clear,C,clears the draw list $100298 (48 x 32 bytes) and its count $10DF5A
 002F84,DrawList_Run,C,"for each queued object: its shadow (every other frame, when in the air and +$1E bit 1) then its draw routine +$38"
-003034,DrawList_Add,C,"inserts the object into DRAW_LIST, ordered by its depth key +$0A"
+003034,DrawList_Add,C,"inserts the object into tDrawList, ordered by its depth key +$0A"
 00303C,DrawList_AddGhost,C,"copies the draw fields (+$10-$25, +$0A, routine a0, frame a1) into a draw-only block from the pool at $10DF62 (up to $10D62C), then DrawList_Add; d6 = -1 when the pool is full"
 0030E4,Obj_Draw,C,the default draw routine (+$38) of objects
 0030F4,ObjDraw_NextPiece,C,"draws the next piece of a frame, format 1 (code read 2026-12-22) [ran in MAME, step 6]"
-003118,ObjDrawPieceTable,C,"Obj_Draw: word after each sprite piece: 0 = end (loc_0036A8), 1 = next piece"
+003118,Obj_DrawPieceTable,C,"Obj_Draw: word after each sprite piece: 0 = end (loc_0036A8), 1 = next piece"
 003130,ObjDraw_NextPieceB,I,"draws the next piece of a frame, format 2 (code read 2026-12-22)"
-003154,ObjDrawPieceTableB,I,"end of frame, next piece of format 2 (code read 2026-12-22)"
+003154,Obj_DrawPieceTableB,I,"end of frame, next piece of format 2 (code read 2026-12-22)"
 00315C,Obj_DrawAlt,C,"second draw routine, same loop as Obj_Draw with sub_003B20 / sub_0036C2 (another sprite format) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 00316C,ObjDraw_NextPieceC,C,"draws the next piece of a frame, format 3 (code read 2026-12-22) [ran in MAME, step 6]"
-003190,ObjDrawPieceTableC,C,"end of frame, next piece of format 3 (code read 2026-12-22) [read in MAME, step 6]"
+003190,Obj_DrawPieceTableC,C,"end of frame, next piece of format 3 (code read 2026-12-22) [read in MAME, step 6]"
 003198,Sprite_BuildPiece,C,"Obj_Draw: one piece of the frame at a0 into sprite VRAM (REG_VRAMRW in a3) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0033D2,Sprite_WriteTiles,C,"writes the tile columns of a piece to VRAM, through one of 4 copy loops by flip (code read 2026-12-22) [ran in MAME, step 6]"
-003466,TileCopyFlipped,I,"copy loop with row table, first word fixed (code read 2026-12-22)"
-00348C,TileCopyFlippedLoop,C,"copy loop body (code read 2026-12-22) [ran in MAME, step 6]"
-0034AC,TileCopyPlain,C,"copy loop with row table (code read 2026-12-22) [ran in MAME, step 6]"
-0034CC,TileCopyPlainLoop,C,"copy loop body (code read 2026-12-22) [ran in MAME, step 6]"
-003520,TileCopyLoops,C,"the 4 copy loops of Sprite_WriteTiles (code read 2026-12-22) [read in MAME, step 6]"
-003586,TileCopyColumnFlipped,I,"column copy loop with row table, first word fixed (code read 2026-12-22)"
-0035A2,TileCopyColumnFlippedLoop,C,"copy loop body (code read 2026-12-22) [ran in MAME, step 6]"
-0035B8,TileCopyColumnPlain,C,"column copy loop with row table (code read 2026-12-22) [ran in MAME, step 6]"
-0035D0,TileCopyColumnPlainLoop,C,"copy loop body (code read 2026-12-22) [ran in MAME, step 6]"
-00361C,TileCopyColumnLoops,C,"the 4 column copy loops (code read 2026-12-22) [read in MAME, step 6]"
-00362C,Sprite_WriteColors,C,"writes palette and chain words of a piece, or repeats them for a second pass (code read 2026-12-22) [ran in MAME, step 6]"
+003466,Tile_CopyFlipped,I,"copy loop with row table, first word fixed (code read 2026-12-22)"
+00348C,Tile_CopyFlippedLoop,C,"copy loop body (code read 2026-12-22) [ran in MAME, step 6]"
+0034AC,Tile_CopyPlain,C,"copy loop with row table (code read 2026-12-22) [ran in MAME, step 6]"
+0034CC,Tile_CopyPlainLoop,C,"copy loop body (code read 2026-12-22) [ran in MAME, step 6]"
+003520,Tile_CopyLoops,C,"the 4 copy loops of Sprite_WriteTiles (code read 2026-12-22) [read in MAME, step 6]"
+003586,Tile_CopyColumnFlipped,I,"column copy loop with row table, first word fixed (code read 2026-12-22)"
+0035A2,Tile_CopyColumnFlippedLoop,C,"copy loop body (code read 2026-12-22) [ran in MAME, step 6]"
+0035B8,Tile_CopyColumnPlain,C,"column copy loop with row table (code read 2026-12-22) [ran in MAME, step 6]"
+0035D0,Tile_CopyColumnPlainLoop,C,"copy loop body (code read 2026-12-22) [ran in MAME, step 6]"
+00361C,Tile_CopyColumnLoops,C,"the 4 column copy loops (code read 2026-12-22) [read in MAME, step 6]"
+00362C,Sprite_WriteColours,C,"writes palette and chain words of a piece, or repeats them for a second pass (code read 2026-12-22) [ran in MAME, step 6]"
 0036A8,ObjDraw_EndFrame,C,"end of the piece list (code read 2026-12-22) [ran in MAME, step 6]"
-0036C2,Sprite_WriteColorsC,C,"same as Sprite_WriteColors for format 3 (code read 2026-12-22) [ran in MAME, step 6]"
+0036C2,Sprite_WriteColoursC,C,"same as Sprite_WriteColours for format 3 (code read 2026-12-22) [ran in MAME, step 6]"
 003710,Sprite_UnusedDrawFrame,I,"complete sprite routine: takes a frame of the current action, reads its size, position and picture, and builds the sprites; nothing reaches it (ROM searched)"
-003908,Sprite_UnusedShrinkFromY,I,"computes the shrink words of a sprite from SPR_WIDTH minus SPR_Y x field +$12 / 16, with a second entry that reads the table at $004350; nothing reaches it (ROM searched)"
+003908,Sprite_UnusedShrinkFromY,I,"computes the shrink words of a sprite from wSpriteWidth minus wSpriteY x field +$12 / 16, with a second entry that reads the table at $004350; nothing reaches it (ROM searched)"
 003948,Sprite_BuildPieceB,I,"computes position, shrink and columns of a format 2 piece (code read 2026-12-22)"
 003B20,Sprite_BuildPieceC,C,"computes position, shrink and columns of a format 3 piece (code read 2026-12-22) [ran in MAME, step 6]"
 003CF2,Shadow_Draw,C,"draws the shadow object $10D66C under the object (DrawList_Run) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 003D08,Shadow_BuildSprite,C,"computes position, shrink and columns of a shadow (2 columns, 1 row) (code read 2026-12-22) [ran in MAME, step 6]"
 003E80,Shadow_WriteColumn,C,"writes the tiles of one shadow column (code read 2026-12-22) [ran in MAME, step 6]"
-003EB0,RowOffsetTables,C,"the two row-offset tables, by flip (code read 2026-12-22) [read in MAME, step 6]"
-003EB8,RowOffsetsFlipped,I,"pointers into the row list, 16 heights, flipped (code read 2026-12-22)"
-003EF8,RowOffsetsPlain,C,"pointers into the row list, 16 heights (code read 2026-12-22) [read in MAME, step 6]"
-003F38,RowOffsetList,I,"offsets $3C down to 0 (descending), then RowOffsetListUp (code read 2026-12-22)"
-003F48,RowOffsetListUp,C,"offsets 0 to $3C (code read 2026-12-22) [read in MAME, step 6]"
-003F58,ShrinkColumnTable,C,"which columns lose a pixel at each of the 16 horizontal shrink steps (code read 2026-12-22) [read in MAME, step 6]"
-004148,PerspectiveTable,C,"vertical shrink by horizontal shrink, used by Obj_SetShrink (code read 2026-12-22) [read in MAME, step 6]"
-004370,ShakeTable,C,"random offsets used while an object shakes (code read 2026-12-22) [read in MAME, step 6]"
+003EB0,Sprite_RowOffsetTables,C,"the two row-offset tables, by flip (code read 2026-12-22) [read in MAME, step 6]"
+003EB8,Sprite_RowOffsetsFlipped,I,"pointers into the row list, 16 heights, flipped (code read 2026-12-22)"
+003EF8,Sprite_RowOffsetsPlain,C,"pointers into the row list, 16 heights (code read 2026-12-22) [read in MAME, step 6]"
+003F38,Sprite_RowOffsetList,I,"offsets $3C down to 0 (descending), then Sprite_RowOffsetListUp (code read 2026-12-22)"
+003F48,Sprite_RowOffsetListUp,C,"offsets 0 to $3C (code read 2026-12-22) [read in MAME, step 6]"
+003F58,Sprite_ShrinkColumnTable,C,"which columns lose a pixel at each of the 16 horizontal shrink steps (code read 2026-12-22) [read in MAME, step 6]"
+004148,Obj_PerspectiveTable,C,"vertical shrink by horizontal shrink, used by Obj_SetShrink (code read 2026-12-22) [read in MAME, step 6]"
+004370,Camera_ShakeTable,C,"random offsets used while an object shakes (code read 2026-12-22) [read in MAME, step 6]"
 0043EE,BgLayer_FollowCamera,C,"layer routine: moves with the camera, at a fraction set by +$82 / +$83 (code read 2026-12-22) [ran in MAME, step 6]"
 00442E,BgLayer_AutoScroll,C,"layer routine: moves at its own speed +$5C / +$60 (code read 2026-12-22) [ran in MAME, step 6]"
-00444A,BgLayer_UnusedScrollStep,I,moves a layer by SCROLL_STEP divided by +$82; nothing reaches it (ROM searched) (code read 2026-12-22)
+00444A,BgLayer_UnusedScrollStep,I,moves a layer by wScrollStep divided by +$82; nothing reaches it (ROM searched) (code read 2026-12-22)
 004484,BgLayer_FollowCameraScaled,C,"layer routine: moves with the camera times the factors +$5C / +$60 (code read 2026-12-22) [ran in MAME, step 6]"
 0044BE,BgLayer_AutoScrollX,C,"layer routine: own speed in X, follows the camera in Y (code read 2026-12-22) [ran in MAME, step 6]"
-0044CA,BgLayer_Init,C,"background layer block a1 (BG_LAYER_0/1 in the MAME log): +$70 = d0 (first sprite), +$72 = d1 (width), +$73 = $82, clears the scroll; 57 calls"
+0044CA,BgLayer_Init,C,"background layer block a1 (tBgLayer0/1 in the MAME log): +$70 = d0 (first sprite), +$72 = d1 (width), +$73 = $82, clears the scroll; 57 calls"
 00456C,BgLayer_LoadAnimPicture,C,"picture number from the animation of the object in a1 (+$74 list, + frame +$79, + low byte of +$54) loaded into layer $14 at VRAM $0500 (+$20 when that byte is odd) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 00459A,BgLayer_LoadNextPicture,C,"picture number from the list +$74 of layer a1 at index +$54, then BgLayer_LoadPicture (d2 = 0 or $20 by index parity) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 00459C,BgLayer_LoadPictureAtY,C,"loads the picture found in the map row at +$54 (code read 2026-12-22) [ran in MAME, step 6]"
 0045B4,BgLayer_LoadPicture,C,"background picture d0 (640-byte entries at $056A30) into the layer a1; d1 rows, d2 offset; MAME log docs/screens.md"
 00460E,BgLayer_WriteColumn,C,"writes one 16-tile column of a picture to VRAM (code read 2026-12-22) [ran in MAME, step 6]"
 00465A,Camera_NoteObjectX,C,"per player each frame (not in VS): how far the object is right of screen X $A8 (max in $100B32) and its room to the left edge (min in $100B34) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-0046A8,Camera_Scroll,C,"scroll step $100B36 from $100B32 / $100B34, held while SCROLL_LOCKS ($100B3C) is not 0 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+0046A8,Camera_Scroll,C,"scroll step $100B36 from $100B32 / $100B34, held while bScrollLocks ($100B3C) is not 0 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0046EA,BgLayer_UpdateScreenPos,C,"layer position minus its origin gives the screen position (code read 2026-12-22) [ran in MAME, step 6]"
 004708,BgLayer_SetShrink,C,"fills the per-column shrink bytes of a layer (code read 2026-12-22) [ran in MAME, step 6]"
 00475E,BgLayer_Stream,C,"loads the next column or row of the map when the layer has moved 16 pixels (code read 2026-12-22) [ran in MAME, step 6]"
@@ -189,33 +189,33 @@ addr,name,tag,note
 0049C0,BgLayer_FindPicture,C,"map position to the picture that holds it (code read 2026-12-22) [ran in MAME, step 6]"
 004A2A,Obj_PackStatus,C,"+$F0 = bit 0 airborne (+$24 not 0), bit 1 = bit 6 of +$E8, bit 2 = bit 5 of +$E8, bit 3 = owner +$A8 form $FF (read by Obj_TargetFormInfo) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004A64,Obj_AimAtP1,C,angle and distance from the object to player 1 ($102C6C) into +$AC / +$AE (+$AE = -1 when P1 is not active)
-004AD0,Obj_AimNearestInList,C,"aims at the nearest object of the $FFFF-ended word list at $10E1AA (second entry $004ADC: list $10E186) into +$AC / +$AE and returns it in a4, the distance in d1; empty list: aims at SHADOW_OBJ, d1 = -1 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-004ADC,Obj_UnusedAimNearestInListD,I,nearest object of COLLIDE_LIST_D; nothing reaches it (ROM searched) (code read 2026-12-22)
-004B54,Obj_AimFreePlayer,C,"aims at the nearest player no other enemy has taken and books it in TARGET_SLOT_A / B (code read 2026-12-22) [ran in MAME, step 6]"
+004AD0,Obj_AimNearestInList,C,"aims at the nearest object of the $FFFF-ended word list at $10E1AA (second entry $004ADC: list $10E186) into +$AC / +$AE and returns it in a4, the distance in d1; empty list: aims at tShadowObj, d1 = -1 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+004ADC,Obj_UnusedAimNearestInListD,I,nearest object of tCollideListD; nothing reaches it (ROM searched) (code read 2026-12-22)
+004B54,Obj_AimFreePlayer,C,"aims at the nearest player no other enemy has taken and books it in lTargetSlotA / B (code read 2026-12-22) [ran in MAME, step 6]"
 004BEA,Obj_AimAtTarget,C,angle and distance from the object to its target +$90 into +$AC / +$AE; returns the target in a4
 004C16,Obj_AimAtAttacker,C,"Obj_AimAtTarget for the object in +$A8 (code read 2026-12-22) [ran in MAME, step 6]"
 004C42,Obj_ClearTargetSlots,C,"clears the target slots $102B5C / $102B60 that point to this object [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004C60,Obj_InTargetSlots,C,"d0 = 0 when $102B5C or $102B60 points to this object, else -1 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004C76,Obj_TargetFormInfo,C,"for the target +$90 (in a4): d2 / d3 from tbl_004CA8 / tbl_004CB8 at (form +$8E x 4 + +$BD), d4 / d5 = its status bytes +$F0 / +$F1 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-004CA8,FormInfoTableA,C,"player action to flag, used by Obj_TargetFormInfo (code read 2026-12-22) [read in MAME, step 6]"
-004CB8,FormInfoTableB,C,"player action to flag, used by Obj_TargetFormInfo (code read 2026-12-22) [read in MAME, step 6]"
+004CA8,Player_FormInfoTableA,C,"player action to flag, used by Obj_TargetFormInfo (code read 2026-12-22) [read in MAME, step 6]"
+004CB8,Player_FormInfoTableB,C,"player action to flag, used by Obj_TargetFormInfo (code read 2026-12-22) [read in MAME, step 6]"
 004CC8,Obj_HeadToCentre,C,"direction +$84 (Obj_SpeedVector angle) = $0080 (left) when Obj_ScreenColumn says right of centre (1, 2), $0000 (right) on the left (-1, -2), unchanged at the centre; ran in area 1 (MAME exec log, 2026-12-15) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-004CDE,HeadToCentreAngles,C,"angle by screen column (code read 2026-12-22) [read in MAME, step 6]"
-004CE8,Obj_DepthScale,C,"scale +$68 / +$69 from the screen Y (Y +$54 - CAMERA_Y - $3C, x loc_011A7C with Math_MulFixed, + $80); d0 = 1 in the band, -1 above it ($8080), else $FFFF [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+004CDE,Obj_HeadToCentreAngles,C,"angle by screen column (code read 2026-12-22) [read in MAME, step 6]"
+004CE8,Obj_DepthScale,C,"scale +$68 / +$69 from the screen Y (Y +$54 - wCameraY - $3C, x loc_011A7C with Math_MulFixed, + $80); d0 = 1 in the band, -1 above it ($8080), else $FFFF [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004D2C,Obj_NextState,C,"state machine step: table +$F2 = {transition table, routines}; new state +$F6 = transition[+$F6 x 16 + event +$F9] (event cleared), its routine goes into the object's routine (a6) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004D56,Obj_FaceMoveDirection,C,"sets bit 0 of +$22 (facing left) when the X speed +$5C is negative, clears it when positive"
 004D70,Obj_FaceAttacker,C,"Obj_FaceTarget for the object in +$A8 (code read 2026-12-22) [ran in MAME, step 6]"
 004D76,Obj_FaceTarget,C,"sets bit 0 of +$22 (facing left) when the target +$90 is to the left, clears it when to the right"
 004D96,Obj_ScreenColumn,C,"d0 = -2 to +2 from the object's screen X (off left, left, centre, right, off right) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-004DC8,Obj_IsCurrentWave,C,"d0 = 0 when the object's wave +$B8 is SCROLL_WAVE, else -1 (entry $004DCC compares d0 instead); 55 calls [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+004DC8,Obj_IsCurrentWave,C,"d0 = 0 when the object's wave +$B8 is wScrollWave, else -1 (entry $004DCC compares d0 instead); 55 calls [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004DDA,Obj_TargetInDepth,C,"d0 = -1 when the Y distance to the target +$90, doubled, is within the sum of both depths +$E4 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-004DFE,Obj_ClampYToCamera,C,keeps Y (+$54) between CAMERA_Y+($100AA2) and CAMERA_Y+($100AA0); d0 = -1 when clamped
+004DFE,Obj_ClampYToCamera,C,keeps Y (+$54) between wCameraY+($100AA2) and wCameraY+($100AA0); d0 = -1 when clamped
 004E2A,Obj_ClampYToCameraMin,C,"keeps the object above the lowest line of the camera; -1 when clamped (code read 2026-12-22) [ran in MAME, step 6]"
 004E4A,Obj_SnapDirectionH,C,"rounds the direction +$84 to the nearer horizontal one ($00 or $80) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004E5C,Obj_TurnVertical,C,"direction +$84 = $40 with its left / right bit 7 kept (a vertical heading for Obj_SpeedVector); ran in area 1 (MAME exec log, 2026-12-15) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-004E6E,Obj_ReleaseScrollLock,C,"on an enemy's removal: clears its +$F8 lock and decrements SCROLL_LOCKS [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-004EA2,Obj_DropScrollLock,C,"same as the end of Obj_ReleaseScrollLock without the removal: clears +$86; when the object held a scroll lock (+$F8), clears it and decrements SCROLL_LOCKS; at 0 the next wave starts (SCROLL_WAVE + 1, $10DF74 = 1) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-004EC8,Obj_TakeScrollLock,C,"an enemy with +$F8 > 0 increments SCROLL_LOCKS once (the value is negated) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+004E6E,Obj_ReleaseScrollLock,C,"on an enemy's removal: clears its +$F8 lock and decrements bScrollLocks [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+004EA2,Obj_DropScrollLock,C,"same as the end of Obj_ReleaseScrollLock without the removal: clears +$86; when the object held a scroll lock (+$F8), clears it and decrements bScrollLocks; at 0 the next wave starts (wScrollWave + 1, $10DF74 = 1) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+004EC8,Obj_TakeScrollLock,C,"an enemy with +$F8 > 0 increments bScrollLocks once (the value is negated) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 004EDA,Effect_RiseFade11,C,"small effect left on the spot of its parent: grows, rises, disappears (animation $11, set up here) (code read 2026-12-22) [ran in MAME, step 6]"
 004EEE,Effect_RiseFade,C,"same effect with the animation chosen by the caller (code read 2026-12-22) [ran in MAME, step 6]"
 004F30,Effect_RiseFade_Grow,C,"grows to full height (code read 2026-12-22) [ran in MAME, step 6]"
@@ -226,9 +226,9 @@ addr,name,tag,note
 00500C,PowerUp_Vanish,C,"shrinks away (code read 2026-12-22) [ran in MAME, step 6]"
 00503C,PowerUp_Taken,C,"taken: puts the kind (1 blue, 2 purple, 3 yellow) in the player's +$BC and its duration by kind and difficulty in +$B2 (kind 3 has no duration) [seen in MAME 2026-12-27]"
 005096,PowerUp_AddScore,C,"score for a power-up, in play only (code read 2026-12-22) [ran in MAME, step 6]"
-0050D2,PowerUpAnims,C,"animation of each kind (code read 2026-12-22) [read in MAME, step 6]"
-0050D8,PowerUpDurations,C,"duration in frames by difficulty, kinds 1 and 2 (code read 2026-12-22) [read in MAME, step 6]"
-0050F8,PowerUpSounds,C,"sound of each kind (code read 2026-12-22) [read in MAME, step 6]"
+0050D2,PowerUp_Anims,C,"animation of each kind (code read 2026-12-22) [read in MAME, step 6]"
+0050D8,PowerUp_Durations,C,"duration in frames by difficulty, kinds 1 and 2 (code read 2026-12-22) [read in MAME, step 6]"
+0050F8,PowerUp_Sounds,C,"sound of each kind (code read 2026-12-22) [read in MAME, step 6]"
 0050FC,Score_AddForEnemy,C,"adds the score of a beaten enemy to the player in a4 (code read 2026-12-22) [ran in MAME, step 6]"
 005146,Obj_TargetDistanceBand,C,"0, 1 or 2 by the distance to the target, when it stands at the same depth (code read 2026-12-22) [ran in MAME, step 6]"
 005188,Obj_TargetDepthSide,C,"faces the target, then d0 = 0 when it is out of depth range (Obj_TargetInDepth), 1 when the object's Y +$54 is greater than the target's, 2 otherwise [ran in MAME: coverage or forced runs, checked 2026-12-22]"
@@ -241,20 +241,20 @@ addr,name,tag,note
 005326,EnemyScript_Start,C,"starts the enemy script of the area d0 and the GO sign task (code read 2026-12-22) [ran in MAME, step 6]"
 005354,EnemyScript_Update,C,"one script block every 16 pixels of camera travel (code read 2026-12-22) [ran in MAME, step 6]"
 00539C,EnemyScript_RunBlock,C,"runs the script commands up to the end of the block (code read 2026-12-22) [ran in MAME, step 6]"
-0053B2,EnemyScriptCommands,C,"the 11 script commands (code read 2026-12-22) [read in MAME, step 6]"
+0053B2,EnemyScript_Commands,C,"the 11 script commands (code read 2026-12-22) [read in MAME, step 6]"
 0053DE,ScriptCmd_EndBlock,C,"command 0: end of the block (code read 2026-12-22) [ran in MAME, step 6]"
 0053E6,ScriptCmd_EndBlockFlag,C,"command 6: end of the block, returns a flag to the caller (code read 2026-12-22) [ran in MAME, step 6]"
 0053F0,ScriptCmd_LayerSettings,C,"command 1: scroll factors and flags of a background layer (code read 2026-12-22) [ran in MAME, step 6]"
 00540C,ScriptCmd_CameraMove,C,"command 2: starts Camera_VerticalMove (code read 2026-12-22) [ran in MAME, step 6]"
-00542C,ScriptCmd_AreaEvent,C,"command 3: starts an area event task of AreaEventTable at a position (code read 2026-12-22) [ran in MAME, step 6]"
-005496,EventPositionBases,C,"what the event position is relative to: nothing, layer 0, layer 1, camera (code read 2026-12-22) [read in MAME, step 6]"
-0054B6,ScriptCmd_SpawnEnemy,C,"command 4: spawns an entry of EnemySpawnTable, with its condition on the number of players (code read 2026-12-22) [ran in MAME, step 6]"
-00556E,ScriptCmd_SetByte,C,"command 5: sets SCRIPT_BYTE (code read 2026-12-22) [ran in MAME, step 6]"
+00542C,ScriptCmd_AreaEvent,C,"command 3: starts an area event task of Event_Table at a position (code read 2026-12-22) [ran in MAME, step 6]"
+005496,Event_PositionBases,C,"what the event position is relative to: nothing, layer 0, layer 1, camera (code read 2026-12-22) [read in MAME, step 6]"
+0054B6,ScriptCmd_SpawnEnemy,C,"command 4: spawns an entry of Enemy_SpawnTable, with its condition on the number of players (code read 2026-12-22) [ran in MAME, step 6]"
+00556E,ScriptCmd_SetByte,C,"command 5: sets bScriptByte (code read 2026-12-22) [ran in MAME, step 6]"
 005576,ScriptCmd_Sound,C,"command 7: queues a sound command (code read 2026-12-22) [ran in MAME, step 6]"
-00558A,ScriptCmd_SetArg,C,"command 8: sets SCRIPT_ARG (code read 2026-12-22) [ran in MAME, step 6]"
-005592,ScriptCmd_PlayerMode,C,"command 9: sets PLAYER_MODE (code read 2026-12-22) [ran in MAME, step 6]"
+00558A,ScriptCmd_SetArg,C,"command 8: sets bScriptArg (code read 2026-12-22) [ran in MAME, step 6]"
+005592,ScriptCmd_PlayerMode,C,"command 9: sets bPlayerMode (code read 2026-12-22) [ran in MAME, step 6]"
 00559A,ScriptCmd_ShakeLayers,I,command 10: starts Layers_Shake (code read 2026-12-22)
-0055BA,Camera_VerticalMove,C,"moves the camera up or down by a distance, players held (SCENE_STEP 1) (code read 2026-12-22) [ran in MAME, step 6]"
+0055BA,Camera_VerticalMove,C,"moves the camera up or down by a distance, players held (wSceneStep 1) (code read 2026-12-22) [ran in MAME, step 6]"
 0055E4,Camera_MoveUp_Start,C,"starts slowly, with a sound (code read 2026-12-22) [ran in MAME, step 6]"
 005602,Camera_MoveUp_Accelerate,C,"up to its top speed (code read 2026-12-22) [ran in MAME, step 6]"
 005620,Camera_MoveUp_Run,C,"until the distance is done (code read 2026-12-22) [ran in MAME, step 6]"
@@ -263,8 +263,8 @@ addr,name,tag,note
 00568A,Camera_MoveDown_Run,C,"until the distance is done (code read 2026-12-22) [ran in MAME, step 6]"
 0056A4,Camera_Move_End,C,"gives the control back (code read 2026-12-22) [ran in MAME, step 6]"
 0056C4,Layers_Shake,C,"shakes the background layers named by a bit mask for some frames (code read 2026-12-22) [ran in MAME, step 6]"
-0056D6,Layers_Shake_Run,C,"one step of ShakeSteps per period (code read 2026-12-22) [ran in MAME, step 6]"
-005720,ShakeSteps,C,"vertical offsets (code read 2026-12-22) [read in MAME, step 6]"
+0056D6,Layers_Shake_Run,C,"one step of Camera_ShakeSteps per period (code read 2026-12-22) [ran in MAME, step 6]"
+005720,Camera_ShakeSteps,C,"vertical offsets (code read 2026-12-22) [read in MAME, step 6]"
 005730,Collide_ClearLists,C,"empties the four collision lists (code read 2026-12-22) [ran in MAME, step 6]"
 005770,Collide_FillWords,C,"writes 16 longs of d0 (code read 2026-12-22) [ran in MAME, step 6]"
 005792,Collide_AddToListB,C,"adds the object to the list at $10E082 (count $10DF78) unless +$E8 is set [ran in MAME: coverage or forced runs, checked 2026-12-22]"
@@ -293,53 +293,53 @@ addr,name,tag,note
 005F42,HitSpark_Run,C,"plays its animation once (code read 2026-12-22) [ran in MAME, step 6]"
 005FEA,HitSpark_Follow,C,"same, following the enemy hit (code read 2026-12-22) [ran in MAME, step 6]"
 006014,Collide_PlayHitSound,C,"sound of a hit by the attacker's form (code read 2026-12-22) [ran in MAME, step 6]"
-006030,HitSoundRoutines,C,"by player form: blade, blow, blade, blade (code read 2026-12-22) [read in MAME, step 6]"
+006030,HitSound_Routines,C,"by player form: blade, blow, blade, blade (code read 2026-12-22) [read in MAME, step 6]"
 006040,HitSound_Blow,C,"hit sound of form 1 (code read 2026-12-22) [ran in MAME, step 6]"
 00604A,HitSound_Blade,C,"hit sound of forms 0, 2 and 3 (code read 2026-12-22) [ran in MAME, step 6]"
-006062,HitSoundsBlade,C,"4 sound commands, one drawn at random (code read 2026-12-22) [read in MAME, step 6]"
+006062,HitSound_BladeSounds,C,"4 sound commands, one drawn at random (code read 2026-12-22) [read in MAME, step 6]"
 00606A,Player_PlayVoice,C,"voice of the player who was hit (code read 2026-12-22) [ran in MAME, step 6]"
-006096,PlayerVoiceSounds,C,"sound command by player and action variant (code read 2026-12-22) [read in MAME, step 6]"
+006096,Player_VoiceSounds,C,"sound command by player and action variant (code read 2026-12-22) [read in MAME, step 6]"
 00609A,Card_CheckPresent,C,"BIOS call: is there a memory card? (code read 2026-12-22) [ran in MAME, step 6]"
 0060B6,Card_UnusedCall4,I,system ROM CARD with command 4 after the card check; nothing reaches it (ROM searched) (code read 2026-12-22)
-0060FC,Card_Save,C,"saves the area reached (AREA and AREA eor $57 in an 18-byte file) (code read 2026-12-22) [ran in MAME, step 6]"
+0060FC,Card_Save,C,"saves the area reached (wArea and wArea eor $57 in an 18-byte file) (code read 2026-12-22) [ran in MAME, step 6]"
 0061C8,Card_FindSave,C,"searches the card for the game's file and checks it (code read 2026-12-22) [ran in MAME, step 6]"
 006284,Card_Load,C,"loads the saved area (code read 2026-12-22) [ran in MAME, step 6]"
 0062FC,Card_Error,C,"BIOS card error (code read 2026-12-22) [ran in MAME, step 6]"
 006310,Card_SetSaveHeader,C,clears BIOS_CRDFILE and copies the 20-byte file name ' SENGOKU2 SAVE DATA ' to a6
-006328,CardSaveTitle,C,"20 bytes of text: SENGOKU2 SAVE DATA (code read 2026-12-22) [read in MAME, step 6]"
+006328,CardSave_Title,C,"20 bytes of text: SENGOKU2 SAVE DATA (code read 2026-12-22) [read in MAME, step 6]"
 00633C,Player_Update,C,"once per frame and player: timers, blink, inputs, score print, scene steps, then the state routine (code read 2026-12-22) [ran in MAME, step 6]"
 00640C,FormMenu_Open,C,"D pressed: opens the form menu, first form with power left (code read 2026-12-22) [ran in MAME, step 6]"
 006422,FormMenu_Run,C,"left / right choose a form, D or a button confirms (code read 2026-12-22) [ran in MAME, step 6]"
-0064D0,Player_ChangeForm,C,"form change after D: marks the old form +$8E in +$F9, takes the chosen form +$FC, plays its sound (PlayerFormSounds) and jumps to its routine (PlayerFormRun)"
+0064D0,Player_ChangeForm,C,"form change after D: marks the old form +$8E in +$F9, takes the chosen form +$FC, plays its sound (Player_FormSounds) and jumps to its routine (Player_FormRun)"
 006558,FormMenu_NextForm,C,"next form that still has power (code read 2026-12-22) [ran in MAME, step 6]"
-006574,PlayerFormSubActions,C,word per form: sub-action +$74 kept when the change is cancelled
-00657C,FormMenuVramPos,C,"fix positions of the menu, players 1 and 2 (code read 2026-12-22) [read in MAME, step 6]"
-006584,PlayerFormSounds,C,word per form: sound command of the change ($18CF x3; $18CE for form 3)
+006574,Player_FormSubActions,C,word per form: sub-action +$74 kept when the change is cancelled
+00657C,FormMenu_VramPos,C,"fix positions of the menu, players 1 and 2 (code read 2026-12-22) [read in MAME, step 6]"
+006584,Player_FormSounds,C,word per form: sound command of the change ($18CF x3; $18CE for form 3)
 00658C,Player_ForceForm0,C,"no power left: back to form 0 (code read 2026-12-22) [ran in MAME, step 6]"
 00659E,Player_ForceForm0Wait,C,"waits for the change to end (code read 2026-12-22) [ran in MAME, step 6]"
 0065BC,Player_OnHit,C,"hit routine of every form: damage by difficulty, then the hit routine of the form and mode (code read 2026-12-22) [ran in MAME, step 6]"
-006622,PlayerHitRoutines,C,"hit routine by player mode, then form (code read 2026-12-22) [read in MAME, step 6]"
-006662,PlayerDamageByDifficulty,C,"energy lost per hit (code read 2026-12-22) [read in MAME, step 6]"
+006622,Player_HitRoutines,C,"hit routine by player mode, then form (code read 2026-12-22) [read in MAME, step 6]"
+006662,Player_DamageByDifficulty,C,"energy lost per hit (code read 2026-12-22) [read in MAME, step 6]"
 006682,Obj_FaceFromSign,C,"faces by the sign of byte 3 of a4: negative clears bit 0 of +$22 (right), positive sets it (left), zero leaves it; d0 = 0 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0066A0,Player_FaceTarget,C,"faces the nearest enemy, or the stick direction (code read 2026-12-22) [ran in MAME, step 6]"
 0066E4,Obj_FaceFromStick,C,"reads the held directions of the pad block (code read 2026-12-22) [ran in MAME, step 6]"
-0066EA,Obj_ClampXToCamera,C,"keeps X (d0, 16.16) between CAMERA_X+($100A9C) and CAMERA_X+($100A9E); X twin of Obj_ClampYToCamera"
-00672A,Player_Spawn,C,"puts a joined player (index d1 into +$8D) on stage: Obj_ClearFields, action 2 (P1) or 4 (P2), routine loc_00688A, hero form; run when PLAYERS_JOINED has its bit (MAME, 2026-12-15)"
-0067A8,PowerDrainRates,C,"frames per unit of form power, by difficulty (code read 2026-12-22) [read in MAME, step 6]"
+0066EA,Obj_ClampXToCamera,C,"keeps X (d0, 16.16) between wCameraX+($100A9C) and wCameraX+($100A9E); X twin of Obj_ClampYToCamera"
+00672A,Player_Spawn,C,"puts a joined player (index d1 into +$8D) on stage: Obj_ClearFields, action 2 (P1) or 4 (P2), routine loc_00688A, hero form; run when bPlayersJoined has its bit (MAME, 2026-12-15)"
+0067A8,Player_PowerDrainRates,C,"frames per unit of form power, by difficulty (code read 2026-12-22) [read in MAME, step 6]"
 0067B8,Player_Join,C,"a player joins: falls in from height $100 (code read 2026-12-22) [ran in MAME, step 6]"
-006886,PlayerTextPos,I,fix positions of each player's status text (code read 2026-12-22)
+006886,Player_TextPos,I,fix positions of each player's status text (code read 2026-12-22)
 00688A,Player_WaitJoin,C,"waits for start or the next credit (code read 2026-12-22) [ran in MAME, step 6]"
-0068DC,Player_SceneStep,C,"a scene is running: the player follows PlayerSceneSteps instead of the pad (code read 2026-12-22) [ran in MAME, step 6]"
-0068F4,PlayerSceneSteps,C,"routine by SCENE_STEP 1 to 14 (code read 2026-12-22) [read in MAME, step 6]"
+0068DC,Player_SceneStep,C,"a scene is running: the player follows PlayerScene_Steps instead of the pad (code read 2026-12-22) [ran in MAME, step 6]"
+0068F4,PlayerScene_Steps,C,"routine by wSceneStep 1 to 14 (code read 2026-12-22) [read in MAME, step 6]"
 00692C,PlayerScene_StandCentre,C,"step 1: goes to the middle of the screen and stands (code read 2026-12-22) [ran in MAME, step 6]"
-0069FA,PlayerFormStart,C,"long per form (x2): routine at the start of an area, indexed by +$8E"
-006A1A,PlayerFormActions,C,"word per form: sub-action, then character code +$72 (forms 0-3: $02, $11, $16, $22)"
+0069FA,Player_FormStart,C,"long per form (x2): routine at the start of an area, indexed by +$8E"
+006A1A,Player_FormActions,C,"word per form: sub-action, then character code +$72 (forms 0-3: $02, $11, $16, $22)"
 006A32,PlayerScene_Release,C,"step 2: back to the stand routine, menu closed (code read 2026-12-22) [ran in MAME, step 6]"
-006A92,PlayerFormRun,C,long per form: the form's main routine
+006A92,Player_FormRun,C,long per form: the form's main routine
 006AA2,PlayerScene_ReleaseNoInput,C,"step 3: same with the pad cleared (code read 2026-12-22) [ran in MAME, step 6]"
 006B1A,PlayerScene_ToForm0,C,"step 7: returns to form 0 and waits (before a warp) (code read 2026-12-22) [ran in MAME, step 6]"
 006B74,PlayerScene_Pose,I,step 4: holds the pose of the form (code read 2026-12-22)
-006BDA,PlayerScenePoses,I,"sub-action of the pose, by form (code read 2026-12-22)"
+006BDA,PlayerScene_Poses,I,"sub-action of the pose, by form (code read 2026-12-22)"
 006BE2,PlayerScene_WalkToLeft,C,"step 5: walks to X $50, then stands (code read 2026-12-22) [ran in MAME, step 6]"
 006C78,PlayerScene_WalkRight,C,"step 6: walks off to the right (code read 2026-12-22) [ran in MAME, step 6]"
 006D06,PlayerScene_RideStart,C,"step 8: starts the horse ride (code read 2026-12-22) [ran in MAME, step 6]"
@@ -370,7 +370,7 @@ addr,name,tag,note
 0075CA,RideHorse_Init,C,"the horse under a riding player (code read 2026-12-22) [ran in MAME, step 6]"
 0075EE,RideHorse_Run,C,"follows the rider; animation by +$B8; galloping off to the right when the ride ends (code read 2026-12-22) [ran in MAME, step 6]"
 00763E,RideHorse_Leave,C,"runs off to the right (code read 2026-12-22) [ran in MAME, step 6]"
-007672,RideHorseAnims,C,"sub-actions $42, $43, $44, $46 (code read 2026-12-22) [read in MAME, step 6]"
+007672,RideHorse_Anims,C,"sub-actions $42, $43, $44, $46 (code read 2026-12-22) [read in MAME, step 6]"
 007676,RideHorse_Hoofbeats,C,"sound $53 every 93 frames (77 on PAL) (code read 2026-12-22) [ran in MAME, step 6]"
 00769C,SuperAttack_Init,C,"attack of power level 3, all forms: charge circle around the player (code read 2026-12-22) [ran in MAME, step 6]"
 0076E0,SuperAttack_Charge,C,"lightning strikes around the player; waits for a new press of A, B, C or D (mask $F0) [seen in MAME 2026-12-27]"
@@ -379,34 +379,34 @@ addr,name,tag,note
 0077D4,SuperAttack_OrbSpiral,C,"one of 8 bolts of lightning, spirals out to radius $140 [seen in MAME 2026-12-27]"
 007830,SuperAttack_OrbHit,C,"goes on after a hit (code read 2026-12-22) [ran in MAME, step 6]"
 007844,Task_SpawnChild,C,"Task_Spawn, then the child copies the player index +$8D and gets +$8F = $FF"
-007856,Player_FindNearestEnemy,C,"nearest enemy of COLLIDE_LIST_B, or the shadow object (code read 2026-12-22) [ran in MAME, step 6]"
+007856,Player_FindNearestEnemy,C,"nearest enemy of tCollideListB, or the shadow object (code read 2026-12-22) [ran in MAME, step 6]"
 0078E8,Score_InitExtraLife,C,"first extra-life score by soft DIP (code read 2026-12-22) [ran in MAME, step 6]"
-007910,ExtraLifeScores,C,"50,000 / 60,000 / 120,000 (code read 2026-12-22) [read in MAME, step 6]"
+007910,Score_ExtraLifeScores,C,"50,000 / 60,000 / 120,000 (code read 2026-12-22) [read in MAME, step 6]"
 00791C,Score_CheckExtraLifeBoth,C,"both players (code read 2026-12-22) [ran in MAME, step 6]"
 007932,Score_CheckExtraLife,C,"gives a life when the score passes the next step (code read 2026-12-22) [ran in MAME, step 6]"
-00799E,ExtraLifeSteps,I,"score between two extra lives, read backwards (code read 2026-12-22)"
+00799E,Score_ExtraLifeSteps,I,"score between two extra lives, read backwards (code read 2026-12-22)"
 0079A6,Math_DirectionToFlat,C,"Math_DirectionTo with depth weighted 4 times (code read 2026-12-22) [ran in MAME, step 6]"
 007A34,Vram_SetFixScrollA,I,unused as code; its immediate $2080 is read as data by the area set-ups (code read 2026-12-22)
-007A44,DemoArea_Init,C,"attract: sets up a demo stage (AREA 6 or 7), then fades in; MAME frame log"
+007A44,DemoArea_Init,C,"attract: sets up a demo stage (wArea 6 or 7), then fades in; MAME frame log"
 007A9E,DemoArea_Show,C,"attract: first frame of the demo stage, then Game_Frame; MAME frame log"
 007AF2,Area_Init,C,"game: sets up the area, then fades in; MAME frame log"
 007B4C,Area_Show,C,game: first frame after the fade-in; MAME frame log
-007BF4,AreaSetupTable,C,"long per AREA 0-8: the area's set-up routine (0-3 the four areas, 4-5 as area 1, 6-7 the demo stages, 8 the VS stage)"
-007C18,DemoStage6_Setup,C,set-up of the attract demo stage AREA 6 (AreaSetupTable)
-007D14,DemoStage7_Setup,C,set-up of the attract demo stage AREA 7 (AreaSetupTable)
-007E28,Area1_Setup,C,set-up of area 1 (AREA 0): background layer blocks $10AE6C-$10B56C (AreaSetupTable)
+007BF4,Area_SetupTable,C,"long per wArea 0-8: the area's set-up routine (0-3 the four areas, 4-5 as area 1, 6-7 the demo stages, 8 the VS stage)"
+007C18,DemoStage6_Setup,C,set-up of the attract demo stage wArea 6 (Area_SetupTable)
+007D14,DemoStage7_Setup,C,set-up of the attract demo stage wArea 7 (Area_SetupTable)
+007E28,Area1_Setup,C,set-up of area 1 (wArea 0): background layer blocks $10AE6C-$10B56C (Area_SetupTable)
 007EC2,Area_FirstStart,C,"game, area 1 only: one frame between Area_Show and Game_Frame; MAME frame log [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 007EEC,Area_FirstStart2,C,"game, area 1 only: second frame before Game_Frame; MAME frame log [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-007F74,Area2_Setup,C,set-up of area 2 (AREA 1) (AreaSetupTable)
-00807C,Area3_Setup,C,set-up of area 3 (AREA 2) (AreaSetupTable)
-00819C,Area4_Setup,C,set-up of area 4 (AREA 3) (AreaSetupTable)
-0082B2,VsStage_Setup,C,set-up of the VS stage (AREA 8) (AreaSetupTable)
-0083E6,VsMusicList,C,"16 sound commands, one drawn at random for the VS mode (code read 2026-12-22) [read in MAME, step 6]"
+007F74,Area2_Setup,C,set-up of area 2 (wArea 1) (Area_SetupTable)
+00807C,Area3_Setup,C,set-up of area 3 (wArea 2) (Area_SetupTable)
+00819C,Area4_Setup,C,set-up of area 4 (wArea 3) (Area_SetupTable)
+0082B2,VsStage_Setup,C,set-up of the VS stage (wArea 8) (Area_SetupTable)
+0083E6,VsStage_MusicList,C,"16 sound commands, one drawn at random for the VS mode (code read 2026-12-22) [read in MAME, step 6]"
 008406,VsStage_Frame,C,"VS mode, once per frame (code read 2026-12-22) [ran in MAME, step 6]"
 008528,VsStage_Petals,C,"starts a petal every 15 to 18 frames (code read 2026-12-22) [ran in MAME, step 6]"
 00854C,VsStage_PetalInit,C,"one petal at a random place (code read 2026-12-22) [ran in MAME, step 6]"
 008606,VsStage_PetalFall,C,"falls and drifts left (code read 2026-12-22) [ran in MAME, step 6]"
-008678,VsStagePetalAnims,I,sub-actions of the petals (code read 2026-12-22)
+008678,VsStage_PetalAnims,I,sub-actions of the petals (code read 2026-12-22)
 008680,Game_Frame,C,the in-game frame routine (play and attract demo); MAME frame log
 008748,GameOver_Init,C,after END (and at a game over): GAME OVER text; MAME frame log
 008790,GameOver_SaveCard,C,"saves on the memory card if the player said yes (code read 2026-12-22) [ran in MAME, step 6]"
@@ -417,13 +417,13 @@ addr,name,tag,note
 0088CC,AreaTitle_Show,C,"prints the title of the area (code read 2026-12-22) [ran in MAME, step 6]"
 00890C,AreaTitle_Erase,C,"120 frames later (code read 2026-12-22) [ran in MAME, step 6]"
 00894E,ObjectViewer_UnusedStart,I,"start of a first, smaller object viewer (ObjectViewer_Wait, ObjectViewer_Run); nothing reaches it (ROM searched) (code read 2026-12-22)"
-00897C,ObjectViewer_UnusedWait,I,"a first, smaller object viewer: waits for bit 0 of GAME_FLAGS; only ObjectViewer_UnusedStart leads to it, nothing reaches it (ROM searched)"
+00897C,ObjectViewer_UnusedWait,I,"a first, smaller object viewer: waits for bit 0 of bGameFlags; only ObjectViewer_UnusedStart leads to it, nothing reaches it (ROM searched)"
 008996,ObjectViewer_UnusedRun,I,"pad 1 picks code and sub-action, pad 2 moves, flips and shrinks; only ObjectViewer_UnusedWait leads to it, nothing reaches it (ROM searched)"
 008AFA,Players_SpawnBoth,C,"Player_Spawn for P1 ($102C6C) and P2 ($102D6C), each with its two helper tasks (loc_007220, loc_00749A) pointing back at it in +$94"
 008B58,GameStart_Init,C,"game start and each area change: fades, then GameStart_Show; MAME frame log"
 008BB2,GameStart_Show,C,first frame after the fade; MAME frame log
 008C76,GameStart_Run,C,"chooses the next step: Area_Init at the start, else AreaChange_Run; MAME frame log"
-008CFC,AreaChange_Run,C,"between areas (AREA 1 and up), before Area_Init; MAME frame log [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+008CFC,AreaChange_Run,C,"between areas (wArea 1 and up), before Area_Init; MAME frame log [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 008DC4,AreaChange_TintIn,C,"colours come back from a tint (code read 2026-12-22) [ran in MAME, step 6]"
 008E20,AreaChange_LoadLayers,C,"loads the two background layers of the area (code read 2026-12-22) [ran in MAME, step 6]"
 008EDA,AreaChange_UntintSlowDown,C,"tint to normal colours, then the scroll slows down (code read 2026-12-22) [ran in MAME, step 6]"
@@ -437,8 +437,8 @@ addr,name,tag,note
 009218,AreaChange_LoadLast,C,"loads the last picture (code read 2026-12-22) [ran in MAME, step 6]"
 009296,AreaChange_FadeIn,C,"fades in, then prints the text (code read 2026-12-22) [ran in MAME, step 6]"
 0092C6,AreaChange_WaitEnd,C,"waits for a button or the end, then the area starts (code read 2026-12-22) [ran in MAME, step 6]"
-009318,AreaChangeLayerPictures,C,"two layer pictures per area (code read 2026-12-22) [read in MAME, step 6]"
-009334,AreaChangePictures,I,two pictures per area (code read 2026-12-22)
+009318,AreaChange_LayerPictures,C,"two layer pictures per area (code read 2026-12-22) [read in MAME, step 6]"
+009334,AreaChange_Pictures,I,two pictures per area (code read 2026-12-22)
 009348,AreaSelect_Init,C,"debug switch bit 4: area select (code read 2026-12-22) [ran in MAME, step 6]"
 00937A,AreaSelect_Run,C,"up / down choose the area, a button starts (code read 2026-12-22) [ran in MAME, step 6]"
 0093E6,AreaChangeTitle_Init,C,"area change: grows the title lines one after the other (code read 2026-12-22) [ran in MAME, step 6]"
@@ -448,7 +448,7 @@ addr,name,tag,note
 0094BA,AreaChangeMark_Wait,C,"30 frames (code read 2026-12-22) [ran in MAME, step 6]"
 0094C6,AreaChangeMark_Shrink,C,"shrinks away (code read 2026-12-22) [ran in MAME, step 6]"
 00950A,AreaChangeObject_Init,C,"object of the area change, chosen by the area (code read 2026-12-22) [ran in MAME, step 6]"
-009520,AreaChangeObjectRoutines,I,by area (code read 2026-12-22)
+009520,AreaChange_ObjectRoutines,I,by area (code read 2026-12-22)
 009534,AreaChangeObject_RiseInit,C,"areas 1 and 2: comes up from below (code read 2026-12-22) [ran in MAME, step 6]"
 00956E,AreaChangeObject_Rise,C,"up to Y $100 (code read 2026-12-22) [ran in MAME, step 6]"
 00959C,AreaChangeObject_RiseWait,C,"120 frames, then tells the scene (code read 2026-12-22) [ran in MAME, step 6]"
@@ -487,13 +487,13 @@ addr,name,tag,note
 009C1E,AreaChange4_SatelliteWait,C,"until the light starts (code read 2026-12-22) [ran in MAME, step 6]"
 009C34,AreaChange4_SatelliteTurn,C,"until it ends (code read 2026-12-22) [ran in MAME, step 6]"
 009C8A,SkipPrompt_Init,C,"shown until a button skips the scene (code read 2026-12-22) [ran in MAME, step 6]"
-009CA4,SkipPrompt_Run,C,"waits for GAMESTART_WORD (code read 2026-12-22) [ran in MAME, step 6]"
+009CA4,SkipPrompt_Run,C,"waits for wGameStartWord (code read 2026-12-22) [ran in MAME, step 6]"
 009CD0,SceneFigure43_Init,C,"code 0 animation $43 in the pictures (code read 2026-12-22) [ran in MAME, step 6]"
 009CFA,SceneFigure43_Run,C,"until the scene ends (code read 2026-12-22) [ran in MAME, step 6]"
 009D18,SceneFigure47_Init,C,"code 0 animation $47, comes up from below (code read 2026-12-22) [ran in MAME, step 6]"
 009D42,SceneFigure47_Rise,C,"up to Y $110 (code read 2026-12-22) [ran in MAME, step 6]"
 009D56,SceneFigure47_Hold,C,"until the scene ends (code read 2026-12-22) [ran in MAME, step 6]"
-009D66,Ending_SetForms,C,last fight won: ENDING_FORMS = (P1 form + P2 form) & 3; docs/undocumented.md
+009D66,Ending_SetForms,C,last fight won: wEndingForms = (P1 form + P2 form) & 3; docs/undocumented.md
 009D88,Ending_Wait1,C,"first wait, players shown (code read 2026-12-22) [ran in MAME, step 6]"
 009DCC,Ending_Wait2,C,"second wait (code read 2026-12-22) [ran in MAME, step 6]"
 009E04,Ending_FadeWhite,C,"fades to white (code read 2026-12-22) [ran in MAME, step 6]"
@@ -503,11 +503,11 @@ addr,name,tag,note
 009FBE,StaffRoll_Start,C,one frame before the scroll; MAME frame log
 00A0B4,StaffRoll_Scroll,C,"staff roll, first part (about 2,000 frames in the logged run); MAME frame log"
 00A0FA,StaffRoll_Crew,C,"staff roll over the clouds (THE CREW, about 1,300 frames); MAME frame log"
-00A136,StaffRoll_StartBlossoms,C,bit 0 of ENDING_FORMS: staff roll over cherry blossoms (pictures $76/$77); forced run
+00A136,StaffRoll_StartBlossoms,C,bit 0 of wEndingForms: staff roll over cherry blossoms (pictures $76/$77); forced run
 00A220,StaffRoll_ScrollLast,C,"last lines of the roll (code read 2026-12-22) [ran in MAME, step 6]"
 00A266,StaffRoll_ScrollOut,C,"until the last line has left (code read 2026-12-22) [ran in MAME, step 6]"
 00A294,StaffRoll_End,C,end of the staff roll; MAME frame log
-00A2BC,EndMonks_Spawn,C,"bit 1 of ENDING_FORMS: two objects, the row of monks under END; forced run"
+00A2BC,EndMonks_Spawn,C,"bit 1 of wEndingForms: two objects, the row of monks under END; forced run"
 00A2D6,End_Show,C,"the END title, 61 frames; MAME frame log"
 00A2F2,End_Fade,C,"END fades, then GameOver_Init; MAME frame log"
 00A31E,StaffRoll_WriteLine,C,"writes one text line of the roll to VRAM (code read 2026-12-22) [ran in MAME, step 6]"
@@ -517,12 +517,12 @@ addr,name,tag,note
 00A3C2,StaffRoll_Petals,C,"starts two petals every 10 to 13 frames (code read 2026-12-22) [ran in MAME, step 6]"
 00A3F2,StaffRoll_PetalInit,C,"one petal at a random place (code read 2026-12-22) [ran in MAME, step 6]"
 00A4B4,StaffRoll_PetalFall,C,"falls and drifts left (code read 2026-12-22) [ran in MAME, step 6]"
-00A526,StaffRollPetalAnimsA,C,"sub-actions of the petals (code read 2026-12-22) [read in MAME, step 6]"
-00A52E,StaffRollPetalAnimsB,I,sub-actions of the petals (code read 2026-12-22)
-00A536,StaffRollPaletteA,C,"palettes $CA-$CC and $E6 (code read 2026-12-22) [read in MAME, step 6]"
-00A5B8,StaffRollPaletteB,C,"palettes $10-$12 (code read 2026-12-22) [read in MAME, step 6]"
-00A65A,StaffRollText,C,"the text of the staff roll (code read 2026-12-22) [read in MAME, step 6]"
-00ABF0,StaffRollFont,C,"character to tile (code read 2026-12-22) [read in MAME, step 6]"
+00A526,StaffRoll_PetalAnimsA,C,"sub-actions of the petals (code read 2026-12-22) [read in MAME, step 6]"
+00A52E,StaffRoll_PetalAnimsB,I,sub-actions of the petals (code read 2026-12-22)
+00A536,StaffRoll_PaletteA,C,"palettes $CA-$CC and $E6 (code read 2026-12-22) [read in MAME, step 6]"
+00A5B8,StaffRoll_PaletteB,C,"palettes $10-$12 (code read 2026-12-22) [read in MAME, step 6]"
+00A65A,StaffRoll_Text,C,"the text of the staff roll (code read 2026-12-22) [read in MAME, step 6]"
+00ABF0,StaffRoll_Font,C,"character to tile (code read 2026-12-22) [read in MAME, step 6]"
 00AC66,Player_Hero,C,"main routine of form 0, the hero (Claude Yamamoto for P1, Jack Stone for P2 (character $02; P1 routine $00AC66-$00AFC0 in MAME) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 00ACAE,Hero_Walk,C,"stands and walks, reads the buttons: A or B slash, C jump, A+B guard, A+B+C charge (code read 2026-12-22) [ran in MAME, step 6]"
 00ADA0,Hero_AnimAndDraw,C,"common end of the states: animation step, then draw (code read 2026-12-22) [ran in MAME, step 6]"
@@ -564,8 +564,8 @@ addr,name,tag,note
 00B368,Hero_SuperAttack,C,"power level 3: spawns SuperAttack_Init (code read 2026-12-22) [ran in MAME, step 6]"
 00B394,Hero_SuperAttackWait,C,"waits for a new press of A, B, C or D (mask $F0) [seen in MAME 2026-12-27]"
 00B3B4,Hero_ClashWon,C,"moving counter (code read 2026-12-22) [ran in MAME, step 6]"
-00B3D8,Hero_ClashWonMove,C,"moves by HeroClashWonOffsets (code read 2026-12-22) [ran in MAME, step 6]"
-00B430,HeroClashWonOffsets,C,"X offset per animation step (code read 2026-12-22) [read in MAME, step 6]"
+00B3D8,Hero_ClashWonMove,C,"moves by Hero_ClashWonOffsets (code read 2026-12-22) [ran in MAME, step 6]"
+00B430,Hero_ClashWonOffsets,C,"X offset per animation step (code read 2026-12-22) [read in MAME, step 6]"
 00B484,Hero_OnHit,C,"hit routine of form 0 (code read 2026-12-22) [ran in MAME, step 6]"
 00B556,Hero_PushedBack,C,"slides back, guard kept (code read 2026-12-22) [ran in MAME, step 6]"
 00B598,Hero_HitEnd,C,"end of the hit animation, or death (code read 2026-12-22) [ran in MAME, step 6]"
@@ -635,8 +635,8 @@ addr,name,tag,note
 00C3A8,Mike_AirAttackAHit,C,"stops in the air, then drops (code read 2026-12-22) [ran in MAME, step 6]"
 00C3D4,Mike_AirAttackALand,C,"landing (code read 2026-12-22) [ran in MAME, step 6]"
 00C3F2,Mike_DashMove,C,"B+C: moving attack (code read 2026-12-22) [ran in MAME, step 6]"
-00C416,Mike_DashMoveRun,C,"moves by MikeDashOffsets (code read 2026-12-22) [ran in MAME, step 6]"
-00C45E,MikeDashOffsets,C,"X offset per animation step (code read 2026-12-22) [read in MAME, step 6]"
+00C416,Mike_DashMoveRun,C,"moves by Mike_DashOffsets (code read 2026-12-22) [ran in MAME, step 6]"
+00C45E,Mike_DashOffsets,C,"X offset per animation step (code read 2026-12-22) [read in MAME, step 6]"
 00C482,Mike_Dead,C,"no energy left (code read 2026-12-22) [ran in MAME, step 6]"
 00C488,Mike_DeathStart,C,"death animation, sound $18EF (code read 2026-12-22) [ran in MAME, step 6]"
 00C4BC,Mike_DeathEnd,C,"then Player_LoseLife (code read 2026-12-22) [ran in MAME, step 6]"
@@ -674,7 +674,7 @@ addr,name,tag,note
 00CBFA,MikePower2_PieceTurn,C,"a piece circles around Mike (code read 2026-12-22) [ran in MAME, step 6]"
 00CC74,MikePower2_PieceBounce,C,"a piece bounces away (code read 2026-12-22) [ran in MAME, step 6]"
 00CCEC,MikePower2_PieceOnHit,C,"goes on after a hit (code read 2026-12-22) [ran in MAME, step 6]"
-00CD04,MikePower2PieceAngles,C,"start angles (code read 2026-12-22) [read in MAME, step 6]"
+00CD04,MikePower2_PieceAngles,C,"start angles (code read 2026-12-22) [read in MAME, step 6]"
 00CD0A,Player_CrowTenguGod,C,"main routine of form 2, Crow Tengu God (character $16) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 00CD4E,Tengu_Walk,C,"stands and walks, reads the buttons (code read 2026-12-22) [ran in MAME, step 6]"
 00CE86,Tengu_AnimAndDraw,C,"common end of the states (code read 2026-12-22) [ran in MAME, step 6]"
@@ -695,8 +695,8 @@ addr,name,tag,note
 00D122,Tengu_AirAttackEnd,C,"then falls (code read 2026-12-22) [ran in MAME, step 6]"
 00D17A,Tengu_Land,C,"landing, C jumps again (code read 2026-12-22) [ran in MAME, step 6]"
 00D1A6,Tengu_FinishB,C,"finishing move of button B (code read 2026-12-22) [ran in MAME, step 6]"
-00D1C4,Tengu_FinishBMove,C,"moves by TenguFinishOffsets (code read 2026-12-22) [ran in MAME, step 6]"
-00D210,TenguFinishOffsets,C,"X offset per animation step (code read 2026-12-22) [read in MAME, step 6]"
+00D1C4,Tengu_FinishBMove,C,"moves by Tengu_FinishOffsets (code read 2026-12-22) [ran in MAME, step 6]"
+00D210,Tengu_FinishOffsets,C,"X offset per animation step (code read 2026-12-22) [read in MAME, step 6]"
 00D232,Tengu_StaffKick,C,"B+C: flying side kick, swinging on the staff he plants in the ground (sub-action 9) [seen in MAME 2026-12-27]"
 00D248,Tengu_StaffKickEnd,C,"end of the animation (code read 2026-12-22) [ran in MAME, step 6]"
 00D25A,Tengu_Guard,C,"A+B: sub-action $19 (code read 2026-12-22) [ran in MAME, step 6]"
@@ -727,7 +727,7 @@ addr,name,tag,note
 00D728,TenguShot_Burst,C,"animation $45 (code read 2026-12-22) [ran in MAME, step 6]"
 00D746,TenguPower2_Init,C,"shot of power level 2 (code read 2026-12-22) [ran in MAME, step 6]"
 00D7CE,TenguPower2_Fly,C,"draws a trail of its last 4 positions (code read 2026-12-22) [ran in MAME, step 6]"
-00D85A,TenguPower2TrailFrames,I,"which trail images are shown, by frame (code read 2026-12-22)"
+00D85A,TenguPower2_TrailFrames,I,"which trail images are shown, by frame (code read 2026-12-22)"
 00D862,TenguReturn_Init,C,"thrown object that comes back (code read 2026-12-22) [ran in MAME, step 6]"
 00D8D6,TenguReturn_Out,C,"flies out (code read 2026-12-22) [ran in MAME, step 6]"
 00D8F4,TenguReturn_Back,C,"comes back, then tells the Tengu (code read 2026-12-22) [ran in MAME, step 6]"
@@ -796,22 +796,22 @@ addr,name,tag,note
 00E642,KirimaruPup_Bite,C,"stays on it for one animation (code read 2026-12-22) [ran in MAME, step 6]"
 00E666,KirimaruPower1_UnusedEnd,I,spare end of a frame: jumps by height; nothing reaches it (ROM searched) (code read 2026-12-22)
 00E672,KirimaruPower2_Init,C,"power level 2: spawns 6 objects (code read 2026-12-22) [ran in MAME, step 6]"
-00E6AA,KirimaruPower2List,C,"X offset, delay and sound of each (code read 2026-12-22) [read in MAME, step 6]"
+00E6AA,KirimaruPower2_List,C,"X offset, delay and sound of each (code read 2026-12-22) [read in MAME, step 6]"
 00E6CE,KirimaruPower2_PieceInit,C,"one of them (code read 2026-12-22) [ran in MAME, step 6]"
 00E706,KirimaruPower2_PieceWait,C,"its delay (code read 2026-12-22) [ran in MAME, step 6]"
 00E71C,KirimaruPower2_PieceRun,C,"plays its animation once (code read 2026-12-22) [ran in MAME, step 6]"
 00E754,KirimaruPower2_PieceOnHit,C,"goes on after a hit (code read 2026-12-22) [ran in MAME, step 6]"
-00E76A,AreaEventTable,C,"the 44 area events started by script command 3 (entry 18 is empty) (code read 2026-12-22) [read in MAME, step 6]"
+00E76A,Event_Table,C,"the 44 area events started by script command 3 (entry 18 is empty) (code read 2026-12-22) [read in MAME, step 6]"
 00E81A,Event37_Static46,C,"still object on layer 0 (code of the block, animation $46) (code read 2026-12-22) [ran in MAME, step 6]"
-00E836,Event28_Anim53,C,"animation $53 until SCENE_STEP 13 (code read 2026-12-22) [ran in MAME, step 6]"
-00E83E,Event27_Anim54,C,"animation $54 until SCENE_STEP 13 (code read 2026-12-22) [ran in MAME, step 6]"
+00E836,Event28_Anim53,C,"animation $53 until wSceneStep 13 (code read 2026-12-22) [ran in MAME, step 6]"
+00E83E,Event27_Anim54,C,"animation $54 until wSceneStep 13 (code read 2026-12-22) [ran in MAME, step 6]"
 00E860,Event27_Run,C,"draws on layer 0 (code read 2026-12-22) [ran in MAME, step 6]"
 00E880,Ride_Leaves,C,"horse ride: starts two petals or leaves every 12 to 19 frames (code read 2026-12-22) [ran in MAME, step 6]"
 00E8BE,Ride_LeafInit,C,"one of them at a random place (code read 2026-12-22) [ran in MAME, step 6]"
 00E95E,Ride_LeafFall,C,"falls and flies left (code read 2026-12-22) [ran in MAME, step 6]"
 00E980,Ride_LeafGround,C,"on the ground, leaves on the left (code read 2026-12-22) [ran in MAME, step 6]"
-00E9D6,RideLeafAnimsA,I,sub-actions (code read 2026-12-22)
-00E9DE,RideLeafAnimsB,I,sub-actions (code read 2026-12-22)
+00E9D6,Ride_LeafAnimsA,I,sub-actions (code read 2026-12-22)
+00E9DE,Ride_LeafAnimsB,I,sub-actions (code read 2026-12-22)
 00E9E6,Event08_AreaExit,C,"end of an area: walks the players off (code read 2026-12-22) [ran in MAME, step 6]"
 00E9F2,Event08_WaitPlayers,C,"until both have reached X $50 (code read 2026-12-22) [ran in MAME, step 6]"
 00EA20,Event08_WaitWave,C,"until the last wave is over (code read 2026-12-22) [ran in MAME, step 6]"
@@ -908,9 +908,9 @@ addr,name,tag,note
 00FB76,Event35_Flying,C,"animation $37, slows down, then falls (code read 2026-12-22) [ran in MAME, step 6]"
 00FBC2,Event35_SlowDown,C,"until it stops rising (code read 2026-12-22) [ran in MAME, step 6]"
 00FBF6,Event_FallStart,C,"turns and falls (code read 2026-12-22) [ran in MAME, step 6]"
-00FC18,Event_FallTurn,C,"sub-actions of EventFallAnims, shrinks (code read 2026-12-22) [ran in MAME, step 6]"
+00FC18,Event_FallTurn,C,"sub-actions of Event_FallAnims, shrinks (code read 2026-12-22) [ran in MAME, step 6]"
 00FC42,Event_Fall,C,"until Y $160 (code read 2026-12-22) [ran in MAME, step 6]"
-00FC68,EventFallAnims,C,"sub-actions by time left (code read 2026-12-22) [read in MAME, step 6]"
+00FC68,Event_FallAnims,C,"sub-actions by time left (code read 2026-12-22) [read in MAME, step 6]"
 00FC70,Event29_Launch,C,"small object from the right, animation 9 (code read 2026-12-22) [ran in MAME, step 6]"
 00FCA6,Event29_Enter,C,"to X $E7 (code read 2026-12-22) [ran in MAME, step 6]"
 00FCCA,Event29_Wait,C,"30 frames, sound $E3 and the layers shake (code read 2026-12-22) [ran in MAME, step 6]"
@@ -937,7 +937,7 @@ addr,name,tag,note
 0100B4,Event05_UnusedPieceC,I,same with a shadow; nothing reaches it (ROM searched) (code read 2026-12-22)
 0100CE,Debris_Init,C,"one piece at a random place (code read 2026-12-22) [ran in MAME, step 6]"
 010146,Debris_Fly,C,"falls (code read 2026-12-22) [ran in MAME, step 6]"
-010172,DebrisSpeeds,C,"8 X speeds (code read 2026-12-22) [read in MAME, step 6]"
+010172,Debris_Speeds,C,"8 X speeds (code read 2026-12-22) [read in MAME, step 6]"
 010192,Event05_FlyerInit,C,"object that comes out (animation $0A) (code read 2026-12-22) [ran in MAME, step 6]"
 0101D2,Event05_FlyerRise,C,"58 frames (code read 2026-12-22) [ran in MAME, step 6]"
 0101E8,Event05_FlyerTurn,C,"animation 9 (code read 2026-12-22) [ran in MAME, step 6]"
@@ -952,7 +952,7 @@ addr,name,tag,note
 010438,Event06_CameraDown,C,"camera comes down, then Kojiro_SetDefaults (code read 2026-12-22) [ran in MAME, step 6]"
 010458,Event06_HoldPlayers,C,"keeps the players on it (code read 2026-12-22) [ran in MAME, step 6]"
 01047C,Event06_Fly,C,"small objects pass by, the stage sways during the fight (code read 2026-12-22) [ran in MAME, step 6]"
-010506,StageSwayTable,C,"vertical sway of the camera, 64 steps (code read 2026-12-22) [read in MAME, step 6]"
+010506,VsStage_SwayTable,C,"vertical sway of the camera, 64 steps (code read 2026-12-22) [read in MAME, step 6]"
 010586,Event06_DriftList,C,"4 pairs: picture, X, Y, speed (code read 2026-12-22) [read in MAME, step 6]"
 0105C6,Event06_BackInit,C,"still object behind the boss stage (code read 2026-12-22) [ran in MAME, step 6]"
 010600,Event06_BackRun,C,"draws it (code read 2026-12-22) [ran in MAME, step 6]"
@@ -971,7 +971,7 @@ addr,name,tag,note
 0108CE,Event21_End,C,"done (code read 2026-12-22) [ran in MAME, step 6]"
 0108F2,OpeningStars_Init,C,"three objects circling down on a player (code read 2026-12-22) [ran in MAME, step 6]"
 010920,OpeningStars_Turn,C,"radius and height go down (code read 2026-12-22) [ran in MAME, step 6]"
-0109E4,OpeningStarAnims,C,"sub-action and palette, by player (code read 2026-12-22) [read in MAME, step 6]"
+0109E4,OpeningStars_Anims,C,"sub-action and palette, by player (code read 2026-12-22) [read in MAME, step 6]"
 010A00,Event22_KitsuneStage,C,"area 2 boss stage (code read 2026-12-22) [ran in MAME, step 6]"
 010A16,Event22_FadeOut,C,"fades out, loads the layers (code read 2026-12-22) [ran in MAME, step 6]"
 010AA2,Event22_FadeIn,C,"fades in (code read 2026-12-22) [ran in MAME, step 6]"
@@ -1021,33 +1021,33 @@ addr,name,tag,note
 01198E,Credits_PrintOne,C,"one counter: CREDIT or CREDITS tiles, then two digits (code read 2026-12-22) [ran in MAME, step 6]"
 0119E0,CreditTiles_One,C,"fix tiles for a count below 2 (code read 2026-12-22) [read in MAME, step 6]"
 0119EC,CreditTiles_Several,C,"fix tiles for a count of 2 or more (code read 2026-12-22) [read in MAME, step 6]"
-0119F8,Ambience_SoundLoop,C,"EnemySpawnTable entries 0 and 1: no sprite; while ram_100B3E is set, queues sound $1ABE every $37 frames ($2E with PAL_TIMING), then dies when the flag clears (forced spawn seen running in MAME, 2026-12-21) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+0119F8,Ambience_SoundLoop,C,"Enemy_SpawnTable entries 0 and 1: no sprite; while ram_100B3E is set, queues sound $1ABE every $37 frames ($2E with lPalTiming), then dies when the flag clears (forced spawn seen running in MAME, 2026-12-21) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 011A06,Ambience_SoundLoopSetup,C,"prepares the next state; after Ambience_SoundLoop (code read 2026-12-22) [ran in MAME, step 6]"
 011A24,Ambience_SoundLoopEnd,C,"ends the object; after Ambience_SoundLoopSetup (code read 2026-12-22) [ran in MAME, step 6]"
 011A34,Ambience_SoundTick,C,"Ambience_SoundLoop: the sound timer [ran in MAME, step 6]"
-011A62,Villager_RedWoman,C,"EnemySpawnTable entry 2, code $00: woman in red standing (sub-action $4B + 2 x variant, palette from dat_011E1A), then walks left off screen; sounds $1ADE / $1845 (forced spawn in area 1, MAME snapshot, 2026-12-21)"
+011A62,Villager_RedWoman,C,"Enemy_SpawnTable entry 2, code $00: woman in red standing (sub-action $4B + 2 x variant, palette from dat_011E1A), then walks left off screen; sounds $1ADE / $1845 (forced spawn in area 1, MAME snapshot, 2026-12-21)"
 011A7C,Villager_RedWomanSetup,C,"a woman who runs (palettes in Villager_RedWomanPalettes): picks her sub-action, sets her palette (code read 2026-12-22) [ran in MAME, step 6]"
 011AB0,Villager_RedWomanSetupWaitWave,C,"waits for its wave; after Villager_RedWomanSetup (code read 2026-12-22) [ran in MAME, step 6]"
 011ABE,Villager_RedWomanSetupWait,C,"waits +$B0 frames; after Villager_RedWomanSetupWaitWave (code read 2026-12-22) [ran in MAME, step 6]"
 011ACC,Villager_RedWomanSetupAnim,C,"sound $1ADE, $1845; until its animation ends; after Villager_RedWomanSetupWait (code read 2026-12-22) [ran in MAME, step 6]"
 011AF8,Villager_RedWomanSetupEnd,C,"ends the object; moves; after Villager_RedWomanSetupAnim (code read 2026-12-22) [ran in MAME, step 6]"
-011B10,Villager_BlueWoman,C,"EnemySpawnTable entry 3, code $00: woman in blue running across the screen at 2 px a frame (sub-action $4C + 2 x variant, palette from dat_011E22) (forced spawn in area 1, MAME snapshot, 2026-12-21)"
+011B10,Villager_BlueWoman,C,"Enemy_SpawnTable entry 3, code $00: woman in blue running across the screen at 2 px a frame (sub-action $4C + 2 x variant, palette from dat_011E22) (forced spawn in area 1, MAME snapshot, 2026-12-21)"
 011B76,Villager_BlueWomanWaitWave,C,"waits for its wave; after Villager_BlueWoman (code read 2026-12-22) [ran in MAME, step 6]"
 011B84,Villager_BlueWomanWait,C,"sound $1ADE; waits +$B0 frames; after Villager_BlueWomanWaitWave (code read 2026-12-22) [ran in MAME, step 6]"
 011BA0,Villager_BlueWomanMove,C,"sets its speed; tests where it is on the screen; moves; after Villager_BlueWomanWait (code read 2026-12-22) [ran in MAME, step 6]"
 011BB8,Villager_BlueWomanLeave,C,"sets its speed; goes on with Bystander_FrameEnd; ends when off the screen; moves; after Villager_BlueWomanMove (code read 2026-12-22) [ran in MAME, step 6]"
-011BCA,Rat_Run,C,"EnemySpawnTable entry 4, code $00: a rat running along the ground at 3 px a frame (sub-action $22/$23) (forced spawn in area 1, MAME snapshot, 2026-12-21)"
+011BCA,Rat_Run,C,"Enemy_SpawnTable entry 4, code $00: a rat running along the ground at 3 px a frame (sub-action $22/$23) (forced spawn in area 1, MAME snapshot, 2026-12-21)"
 011C18,Rat_RunWaitWave,C,"waits for its wave; after Rat_Run (code read 2026-12-22) [ran in MAME, step 6]"
 011C26,Rat_RunWait,C,"waits +$B0 frames; after Rat_RunWaitWave (code read 2026-12-22) [ran in MAME, step 6]"
 011C3C,Rat_RunMove,C,"sets its speed; tests where it is on the screen; moves; after Rat_RunWait (code read 2026-12-22) [ran in MAME, step 6]"
 011C54,Rat_RunLeave,C,"sets its speed; goes on with Bystander_FrameEnd; ends when off the screen; moves; after Rat_RunMove (code read 2026-12-22) [ran in MAME, step 6]"
-011C66,Crow_FlyAway,C,"EnemySpawnTable entry 5, code $00: a crow taking off in a random direction across the top of the screen (sub-action $2A, then $2B) (forced spawn in area 1, MAME snapshot, 2026-12-21)"
+011C66,Crow_FlyAway,C,"Enemy_SpawnTable entry 5, code $00: a crow taking off in a random direction across the top of the screen (sub-action $2A, then $2B) (forced spawn in area 1, MAME snapshot, 2026-12-21)"
 011CC2,Crow_FlyAwayWaitWave,C,"waits for its wave; after Crow_FlyAway (code read 2026-12-22) [ran in MAME, step 6]"
 011CD0,Crow_FlyAwayWait,C,"waits +$B0 frames; after Crow_FlyAwayWaitWave (code read 2026-12-22) [ran in MAME, step 6]"
 011CE6,Crow_FlyAwayAnim,C,"until its animation ends; after Crow_FlyAwayWait (code read 2026-12-22) [ran in MAME, step 6]"
 011CF8,Crow_FlyAwayColumnTest,C,"tests where it is on the screen; after Crow_FlyAwayAnim (code read 2026-12-22) [ran in MAME, step 6]"
 011D06,Crow_FlyAwayLeave,C,"sets its speed; ends when off the screen; moves with its speed; after Crow_FlyAwayColumnTest (code read 2026-12-22) [ran in MAME, step 6]"
-011D3A,Crow_Fly,C,"EnemySpawnTable entry 6, code $00: a crow flying away from the player in an arc (sub-action $2B); spawned in normal area 1 play (coverage runs, MAME, 2026-12-21)"
+011D3A,Crow_Fly,C,"Enemy_SpawnTable entry 6, code $00: a crow flying away from the player in an arc (sub-action $2B); spawned in normal area 1 play (coverage runs, MAME, 2026-12-21)"
 011D96,Crow_FlyWaitWave,C,"waits for its wave; after Crow_Fly (code read 2026-12-22) [ran in MAME, step 6]"
 011DA4,Crow_FlyWait,C,"waits +$B0 frames; after Crow_FlyWaitWave (code read 2026-12-22) [ran in MAME, step 6]"
 011DBA,Crow_FlyColumnTest,C,"tests where it is on the screen; after Crow_FlyWait (code read 2026-12-22) [ran in MAME, step 6]"
@@ -1056,29 +1056,29 @@ addr,name,tag,note
 011E1A,Villager_RedWomanPalettes,C,"4 palette words for Villager_RedWoman variants [read in MAME, step 6]"
 011E22,Villager_BlueWomanPalettes,C,"4 palette words for Villager_BlueWoman variants [read in MAME, step 6]"
 011E2A,Monk_SetDefaults,C,"Ninka Monk (code $07): +$72 = $07, hit routine +$EA = Monk_OnHit, depth +$E4 = $10, holds a scroll lock (+$F8), shadow in the air (+$1E), drawn by Obj_Draw"
-011E66,Monk_Spawn08,C,"EnemySpawnTable entry 8: purple Ninka Monk (palette $2B2B) that walks in (Monk_WalkIn) then runs a fixed move script (+$0C chain: aim, attack, retreat, Monk_ScriptAttackA) (forced spawn in area 1, MAME, 2026-12-21)"
+011E66,Monk_Spawn08,C,"Enemy_SpawnTable entry 8: purple Ninka Monk (palette $2B2B) that walks in (Monk_WalkIn) then runs a fixed move script (+$0C chain: aim, attack, retreat, Monk_ScriptAttackA) (forced spawn in area 1, MAME, 2026-12-21)"
 011E88,Monk_Spawn08Chain,C,"goes on with Monk_ScriptAim; after Monk_Spawn08 (code read 2026-12-22) [ran in MAME, step 6]"
 011EA6,Monk_Spawn08Chain2,C,"goes on with Monk_ScriptAimWaitAnim12; after Monk_Spawn08Chain (code read 2026-12-22) [ran in MAME, step 6]"
 011EB2,Monk_Spawn08Chain3,C,"sets its speed; goes on with Monk_ScriptRetreat; after Monk_Spawn08Chain2 (code read 2026-12-22) [ran in MAME, step 6]"
 011ED8,Monk_Spawn08Chain4,C,"sets its speed; goes on with Monk_ScriptAttackA; after Monk_Spawn08Chain3 (code read 2026-12-22) [ran in MAME, step 6]"
-011EF2,Monk_Spawn09,C,"EnemySpawnTable entry 9: Ninka Monk that appears in smoke (Monk_AppearInSmoke), then a fixed move script ending in Monk_ScriptAttackB (forced spawn in area 1, MAME, 2026-12-21)"
+011EF2,Monk_Spawn09,C,"Enemy_SpawnTable entry 9: Ninka Monk that appears in smoke (Monk_AppearInSmoke), then a fixed move script ending in Monk_ScriptAttackB (forced spawn in area 1, MAME, 2026-12-21)"
 011F08,Monk_Spawn09Chain,C,"sets its speed; goes on with Monk_ScriptAim; after Monk_Spawn09 (code read 2026-12-22) [ran in MAME, step 6]"
 011F2E,Monk_Spawn09Chain2,C,"goes on with Monk_ScriptAimWaitAnim11; after Monk_Spawn09Chain (code read 2026-12-22) [ran in MAME, step 6]"
 011F3A,Monk_Spawn09Chain3,C,"goes on with Monk_ScriptAimWaitAnim12; after Monk_Spawn09Chain2 (code read 2026-12-22) [ran in MAME, step 6]"
 011F46,Monk_Spawn09Chain4,C,"sets its speed; goes on with Monk_ScriptAttackB; after Monk_Spawn09Chain3 (code read 2026-12-22) [ran in MAME, step 6]"
-011F60,Monk_Spawn10,C,"EnemySpawnTable entry 10: purple Ninka Monk (palette $2B2B) that enters with sub-action $23 (Monk_WalkInB), then a fixed move script (forced spawn in area 1, MAME, 2026-12-21)"
+011F60,Monk_Spawn10,C,"Enemy_SpawnTable entry 10: purple Ninka Monk (palette $2B2B) that enters with sub-action $23 (Monk_WalkInB), then a fixed move script (forced spawn in area 1, MAME, 2026-12-21)"
 011F84,Monk_Spawn10Chain,C,"goes on with Monk_ScriptAim; after Monk_Spawn10 (code read 2026-12-22) [ran in MAME, step 6]"
 011FA2,Monk_Spawn10Chain2,C,"goes on with Monk_ScriptAimWaitAnim12; after Monk_Spawn10Chain (code read 2026-12-22) [ran in MAME, step 6]"
 011FAE,Monk_Spawn10Chain3,C,"sets its speed; goes on with Monk_ScriptRetreat; after Monk_Spawn10Chain2 (code read 2026-12-22) [ran in MAME, step 6]"
 011FD4,Monk_Spawn10Chain4,C,"sets its speed; goes on with Monk_ScriptAttackA; after Monk_Spawn10Chain3 (code read 2026-12-22) [ran in MAME, step 6]"
-011FEE,Monk_Spawn11,C,"EnemySpawnTable entry 11: Ninka Monk that walks in, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)"
-01200C,Monk_Spawn12,C,"EnemySpawnTable entry 12: Ninka Monk that drops in from above the screen (Monk_DropIn), then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)"
-012034,Monk_Spawn13,C,"EnemySpawnTable entry 13: Ninka Monk that appears in smoke, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)"
-01204A,Monk_Spawn14,C,"EnemySpawnTable entry 14: Ninka Monk that starts hidden (Monk_HiddenStart, sub-action $02), random facing, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)"
-01206C,Monk_Spawn15,C,"EnemySpawnTable entry 15: Ninka Monk that starts under his cloak (Monk_CloakedStart, a white smoke ball on screen), random facing, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)"
-01208E,Monk_Spawn16,C,"EnemySpawnTable entry 16: Ninka Monk that starts as the flying cloak (Monk_CloakFliesStart), random facing, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)"
-0120B0,Monk_Spawn17,C,"EnemySpawnTable entry 17: green Ninka Monk (palette $2C2C) circling the screen centre, angle +1 a frame (Monk_Circle) (forced spawn in area 1, MAME, 2026-12-21)"
-0120B8,Monk_Spawn18,C,"EnemySpawnTable entry 18: green Ninka Monk (palette $2C2C) circling the screen centre, angle -1 a frame (Monk_Circle) (forced spawn in area 1, MAME, 2026-12-21)"
+011FEE,Monk_Spawn11,C,"Enemy_SpawnTable entry 11: Ninka Monk that walks in, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)"
+01200C,Monk_Spawn12,C,"Enemy_SpawnTable entry 12: Ninka Monk that drops in from above the screen (Monk_DropIn), then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)"
+012034,Monk_Spawn13,C,"Enemy_SpawnTable entry 13: Ninka Monk that appears in smoke, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)"
+01204A,Monk_Spawn14,C,"Enemy_SpawnTable entry 14: Ninka Monk that starts hidden (Monk_HiddenStart, sub-action $02), random facing, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)"
+01206C,Monk_Spawn15,C,"Enemy_SpawnTable entry 15: Ninka Monk that starts under his cloak (Monk_CloakedStart, a white smoke ball on screen), random facing, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)"
+01208E,Monk_Spawn16,C,"Enemy_SpawnTable entry 16: Ninka Monk that starts as the flying cloak (Monk_CloakFliesStart), random facing, then Monk_Think (forced spawn in area 1, MAME, 2026-12-21)"
+0120B0,Monk_Spawn17,C,"Enemy_SpawnTable entry 17: green Ninka Monk (palette $2C2C) circling the screen centre, angle +1 a frame (Monk_Circle) (forced spawn in area 1, MAME, 2026-12-21)"
+0120B8,Monk_Spawn18,C,"Enemy_SpawnTable entry 18: green Ninka Monk (palette $2C2C) circling the screen centre, angle -1 a frame (Monk_Circle) (forced spawn in area 1, MAME, 2026-12-21)"
 0120BE,Monk_Circle,C,"Monk_Spawn17/18: waits for its wave, takes a scroll lock, then circles a point $A0 right of and $C8 below the camera, shrinking the radius to $8C, then Monk_CircleEnd (forced spawn, MAME, 2026-12-21)"
 0120E6,Monk_CircleWaitWave,C,"waits for its wave; after Monk_Circle (code read 2026-12-22) [ran in MAME, step 6]"
 0120F8,Monk_CircleWait,C,"waits +$B2 frames; after Monk_CircleWaitWave (code read 2026-12-22) [ran in MAME, step 6]"
@@ -1120,7 +1120,7 @@ addr,name,tag,note
 0126EC,Monk_ThinkAim_3,C,"state reached from Monk_Think; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls"
 012722,Monk_ThinkAim_3Chain,C,"goes on with Monk_ScriptAimWaitAnim12, Monk_Think; after Monk_ThinkAim_3 (code read 2026-12-22) [ran in MAME, step 6]"
 01272E,Monk_ThinkAim_3Chain2,C,"goes on with Monk_FrameAndCollide; branched to from Monk_ThinkAim_3 (code read 2026-12-22) [ran in MAME, step 6]"
-012738,Monk_AttackChance,C,"d0 = random 0-15 + DIFFICULTY + 2 x AREA; at 11 or less -1; else aims at the nearest object of the list (Obj_AimNearestInList): -1 out of depth, 0 when it is busy (+$94 set, or status +$F0 3 or above 6), 1 to attack; ran in area 1 (MAME exec log, 2026-12-15) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+012738,Monk_AttackChance,C,"d0 = random 0-15 + bDifficulty + 2 x wArea; at 11 or less -1; else aims at the nearest object of the list (Obj_AimNearestInList): -1 out of depth, 0 when it is busy (+$94 set, or status +$F0 3 or above 6), 1 to attack; ran in area 1 (MAME exec log, 2026-12-15) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 012784,Monk_WalkInB,C,"Ninka Monk entry like Monk_WalkIn with sub-action $23 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0127C0,Monk_WalkInBMove,C,"state reached from Monk_WalkInB; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls"
 0127DE,Monk_WalkIn,C,"Ninka Monk entry: waits for its wave, takes a scroll lock, walks in from the side (sub-action $01) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
@@ -1147,7 +1147,7 @@ addr,name,tag,note
 012A78,Monk_ScriptAttackBMove_2,C,"state reached from Monk_ScriptAttackB; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls"
 012A94,Monk_ClearCounters,C,"clears +$BC and +$BD (code read 2026-12-22) [ran in MAME, step 6]"
 012A9C,Monk_ScriptAttackBAim_2,C,"state reached from Monk_ScriptAttackB; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls"
-012AD2,Monk_Teleport,C,"Ninka Monk vanishes and comes back: sub-action $2B, then a puff of smoke (code $19 sub-action $0F, palette $53, seen in MAME 2026-12-15), then it reappears at a random screen edge (CAMERA_X + $1E or + $122, Y +/- random) in smoke and turns back into code $07; from Monk_Think when off the right edge"
+012AD2,Monk_Teleport,C,"Ninka Monk vanishes and comes back: sub-action $2B, then a puff of smoke (code $19 sub-action $0F, palette $53, seen in MAME 2026-12-15), then it reappears at a random screen edge (wCameraX + $1E or + $122, Y +/- random) in smoke and turns back into code $07; from Monk_Think when off the right edge"
 012AEC,Monk_TeleportWaitAnim0F,C,"state reached from Monk_Teleport; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls"
 012B26,Monk_TeleportWaitAnim0FExit,C,"goes on elsewhere; after Monk_TeleportWaitAnim0F (code read 2026-12-22) [ran in MAME, step 6]"
 012B2A,Monk_TeleportWaitAnim0FAnim,C,"until its animation ends; after Monk_TeleportWaitAnim0F (code read 2026-12-22) [ran in MAME, step 6]"
@@ -1172,7 +1172,7 @@ addr,name,tag,note
 012D44,Monk_LoadWeaponAnim,C,"until its animation ends; after Monk_LoadWeapon (code read 2026-12-22) [ran in MAME, step 6]"
 012D58,Monk_LoadWeaponFallAnim0B,C,"state reached from Monk_LoadWeapon; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls"
 012D70,Monk_LoadWeaponFallAnim0BAnim,C,"goes on with the saved routine; goes on with Monk_FrameAndCollide; until its animation ends; after Monk_LoadWeaponFallAnim0B (code read 2026-12-22) [ran in MAME, step 6]"
-012D80,Monk_AppearInSmoke,C,"waits for its wave (Obj_IsCurrentWave) and for SCROLL_LOCKS at 3 or less, takes a scroll lock and appears in a puff of smoke (code $19 sub-action $0F) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+012D80,Monk_AppearInSmoke,C,"waits for its wave (Obj_IsCurrentWave) and for bScrollLocks at 3 or less, takes a scroll lock and appears in a puff of smoke (code $19 sub-action $0F) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 012D8E,Monk_AppearInSmokeLockTest,C,"goes on only with at most 3 scroll locks (code read 2026-12-22) [ran in MAME, step 6]"
 012D98,Monk_AppearInSmokeEnterAnim0F,C,"state reached from Monk_AppearInSmoke; ran in MAME (forced spawn, area 3, 2 players, 2026-12-22); name from what the code calls"
 012DB4,Monk_AppearInSmokeWaitAnim00,C,"state reached from Monk_AppearInSmoke; ran in MAME (forced spawns of entries 8-18, 2026-12-22); name from what the code calls"
@@ -1244,28 +1244,28 @@ addr,name,tag,note
 01363A,Monk_OnHitSetSpeed2,C,"sets its speed; sound $23; sub-action $13; branched to from Monk_OnHit (code read 2026-12-22) [ran in MAME, step 6]"
 013682,Monk_OnHitWait,C,"waits +$B0 frames; sub-action $1C; after Monk_OnHitSetSpeed2 (code read 2026-12-22) [ran in MAME, step 6]"
 013694,Monk_OnHitEnd2,C,"sets its speed; tests where it is on the screen; ends the object; moves with its speed; after Monk_OnHitWait (code read 2026-12-22) [ran in MAME, step 6]"
-0136B8,Fish_Spawn19,C,"EnemySpawnTable entry 19, code $13: red fish creature walking on legs, move script Fish_Script19 (forced spawn in area 1, MAME snapshot, 2026-12-21)"
+0136B8,Fish_Spawn19,C,"Enemy_SpawnTable entry 19, code $13: red fish creature walking on legs, move script Fish_Script19 (forced spawn in area 1, MAME snapshot, 2026-12-21)"
 013708,Fish_WaitWave19,I,entry 19: waits for its wave (code read)
 01372C,Fish_Delay19,C,"entry 19: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)"
-01373E,Fish_Spawn20,C,"EnemySpawnTable entry 20: red fish creature, move script Fish_Script20 (forced spawn in area 1, MAME, 2026-12-21)"
+01373E,Fish_Spawn20,C,"Enemy_SpawnTable entry 20: red fish creature, move script Fish_Script20 (forced spawn in area 1, MAME, 2026-12-21)"
 01378E,Fish_WaitWave20,I,entry 20: waits for its wave (code read)
 0137B2,Fish_Delay20,C,"entry 20: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)"
-0137C4,Fish_Spawn21,C,"EnemySpawnTable entry 21: red fish creature starting with sub-action $04, move script Fish_Script21 (forced spawn in area 1, MAME, 2026-12-21)"
+0137C4,Fish_Spawn21,C,"Enemy_SpawnTable entry 21: red fish creature starting with sub-action $04, move script Fish_Script21 (forced spawn in area 1, MAME, 2026-12-21)"
 01381E,Fish_WaitWave21,C,entry 21: waits for its wave (ran in MAME: coverage runs)
 013842,Fish_Delay21,C,"entry 21: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)"
-013854,Fish_Spawn22,C,"EnemySpawnTable entries 22 and 25: red fish creature starting with sub-action $04, move script Fish_Script22 (forced spawn in area 1, MAME, 2026-12-21)"
+013854,Fish_Spawn22,C,"Enemy_SpawnTable entries 22 and 25: red fish creature starting with sub-action $04, move script Fish_Script22 (forced spawn in area 1, MAME, 2026-12-21)"
 0138AE,Fish_WaitWave22,I,entry 22: waits for its wave (code read)
 0138D2,Fish_Delay22,C,"entry 22: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)"
-0138E4,Fish_Spawn23,C,"EnemySpawnTable entry 23: red fish creature, move script Fish_Script23 (forced spawn in area 1, MAME, 2026-12-21)"
+0138E4,Fish_Spawn23,C,"Enemy_SpawnTable entry 23: red fish creature, move script Fish_Script23 (forced spawn in area 1, MAME, 2026-12-21)"
 013934,Fish_WaitWave23,C,entry 23: waits for its wave (ran in MAME: coverage runs)
 013958,Fish_Delay23,C,"entry 23: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)"
-01396A,Fish_Spawn24,C,"EnemySpawnTable entry 24: red fish creature, move script Fish_Script24 (forced spawn in area 1, MAME, 2026-12-21)"
+01396A,Fish_Spawn24,C,"Enemy_SpawnTable entry 24: red fish creature, move script Fish_Script24 (forced spawn in area 1, MAME, 2026-12-21)"
 0139BA,Fish_WaitWave24,C,entry 24: waits for its wave (ran in MAME: coverage runs)
 0139DE,Fish_Delay24,C,"entry 24: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)"
-0139F0,Fish_Spawn26,C,"EnemySpawnTable entry 26: small red fish lying on the ground (sub-action $0B); its 8 tiles $036B3-$036BA are seen in no unforced run (forced spawn in area 1, MAME, 2026-12-21)"
+0139F0,Fish_Spawn26,C,"Enemy_SpawnTable entry 26: small red fish lying on the ground (sub-action $0B); its 8 tiles $036B3-$036BA are seen in no unforced run (forced spawn in area 1, MAME, 2026-12-21)"
 013A40,Fish_WaitWave26,I,entry 26: waits for its wave (code read)
 013A5E,Fish_Delay26,C,"entry 26: counts down +$B0, then the script goes on (ran in MAME: forced spawns 2026-12-22)"
-013A70,Fish_SpawnGold27,C,"EnemySpawnTable entry 27: golden fish creature; hit routine Fish_GoldIgnoreHit, so blows do not hurt it (forced spawn in area 1, MAME snapshot, 2026-12-21)"
+013A70,Fish_SpawnGold27,C,"Enemy_SpawnTable entry 27: golden fish creature; hit routine Fish_GoldIgnoreHit, so blows do not hurt it (forced spawn in area 1, MAME snapshot, 2026-12-21)"
 013AC6,Fish_WaitWaveGold27,I,entry 27: waits for its wave (code read)
 013ADE,Fish_NextState,C,"fish creatures (+$0C): Obj_NextState then jumps to the new state [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 013AE6,Fish_Script19Values,C,"values read by Fish_Script19 (code read 2026-12-22) [read in MAME, step 6]"
@@ -1349,7 +1349,7 @@ addr,name,tag,note
 014650,Fish_AttackTable,C,"pointer table read by Fish_Attack (code read 2026-12-22) [read in MAME, step 6]"
 014658,Fish_AttackValues,C,"values read by Fish_AttackTable (code read 2026-12-22) [read in MAME, step 6]"
 014664,Fish_AttackValues2,C,"values read by Fish_AttackTable (code read 2026-12-22) [read in MAME, step 6]"
-014670,BigFish_Spawn28,C,"EnemySpawnTable entry 28, code $09: blue lion beast with a yellow mane; in the forced area 1 spawn it stayed at the right edge for 1,000 frames (MAME snapshots, 2026-12-21)"
+014670,BigFish_Spawn28,C,"Enemy_SpawnTable entry 28, code $09: blue lion beast with a yellow mane; in the forced area 1 spawn it stayed at the right edge for 1,000 frames (MAME snapshots, 2026-12-21)"
 0146E6,BigFish_NextState,C,"code $09 beast (+$0C): Obj_NextState then jumps to the new state [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 0146EE,BigFish_Spawn28Table,C,"pointer table read by BigFish_Spawn28 (code read 2026-12-22) [read in MAME, step 6]"
 0146F6,BigFish_ResumeSaved,C,"goes on with the routine kept in +$40 (code read 2026-12-22) [ran in MAME, step 6]"
@@ -1506,7 +1506,7 @@ addr,name,tag,note
 015960,BigFish_UnusedColumnTestColumnTest,I,tests where it is on the screen; after BigFish_UnusedColumnTest (code read 2026-12-22)
 015974,BigFish_DieTable,C,"pointer table read by BigFish_Die (code read 2026-12-22) [read in MAME, step 6]"
 015978,BigFish_DieValues,C,"values read by BigFish_DieTable (code read 2026-12-22) [read in MAME, step 6]"
-015984,SkullFace_Spawn29,C,"EnemySpawnTable entry 29, code $0E: red demon face in green flames that floats about the screen (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+015984,SkullFace_Spawn29,C,"Enemy_SpawnTable entry 29, code $0E: red demon face in green flames that floats about the screen (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 015A06,SkullFace_NextState,C,"code $0E face (+$0C): Obj_NextState then jumps to the new state [ran in MAME, step 6]"
 015A0E,SkullFace_Spawn29Table,C,"pointer table read by SkullFace_Spawn29 (code read 2026-12-22) [read in MAME, step 6]"
 015A16,SkullFace_ResumeSaved,C,"goes on with the routine kept in +$40 (code read 2026-12-22) [ran in MAME, step 6]"
@@ -1729,8 +1729,8 @@ addr,name,tag,note
 01764C,SkullFace_Spawn29Values5,C,"values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]"
 017658,SkullFace_Spawn29Values6,C,"values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]"
 017664,SkullFace_Spawn29Values7,C,"values read by SkullFace_Spawn29Table2 (code read 2026-12-22) [read in MAME, step 6]"
-017670,PuppetWarrior_Spawn31,C,"EnemySpawnTable entry 31, code $12: the same armoured samurai holding a blond woman (viewer sheet 12 and MAME snapshots 2026-12-22; was described as a blond warrior); +$B6 = $FF, enters by PuppetWarrior_Aim (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-017680,PuppetWarrior_Spawn30,C,"EnemySpawnTable entry 30, code $08: armoured samurai with a sword; +$B6 = 0, enters by PuppetWarrior_WaitWave (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+017670,PuppetWarrior_Spawn31,C,"Enemy_SpawnTable entry 31, code $12: the same armoured samurai holding a blond woman (viewer sheet 12 and MAME snapshots 2026-12-22; was described as a blond warrior); +$B6 = $FF, enters by PuppetWarrior_Aim (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+017680,PuppetWarrior_Spawn30,C,"Enemy_SpawnTable entry 30, code $08: armoured samurai with a sword; +$B6 = 0, enters by PuppetWarrior_WaitWave (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 017692,PuppetWarrior_SetDefaults,C,"entries 30 and 31: hit routine PuppetWarrior_OnHit, depth $10, holds a scroll lock, drawn by Obj_Draw [ran in MAME, step 6]"
 0176DA,PuppetWarrior_Aim,C,"entry 31: waits for its wave, takes a scroll lock and aims at player 1 [ran in MAME, step 6]"
 01772C,PuppetWarrior_WaitColumn31,C,entry 31: waits on Obj_ScreenColumn (ran in MAME: forced spawns 2026-12-22)
@@ -1794,7 +1794,7 @@ addr,name,tag,note
 0180F6,PuppetWarrior_HitResume,C,"hit over: hit routine reset, back to its state (ran in MAME: forced spawns 2026-12-22)"
 018116,PuppetWarrior_OnHitSetSpeed,C,"sets its speed; branched to from PuppetWarrior_OnHit (code read 2026-12-22) [ran in MAME, step 6]"
 018144,PuppetWarrior_PushedBack,C,pushed back without damage (ran in MAME: forced spawns 2026-12-22)
-01817E,PuppetWarrior_HitChance,C,"hit: remembers the attacker (+$4C), then a random check against a table by DIFFICULTY (dat_0182B4) (ran in MAME: forced spawn, 2-player state, 2026-12-22)"
+01817E,PuppetWarrior_HitChance,C,"hit: remembers the attacker (+$4C), then a random check against a table by bDifficulty (dat_0182B4) (ran in MAME: forced spawn, 2-player state, 2026-12-22)"
 0181CC,PuppetWarrior_HitChanceWait,C,"waits until the attacker is done with its hit; waits +$B4 frames; moves; sub-action $1F; after PuppetWarrior_HitChance (code read 2026-12-22) [ran in MAME, step 6]"
 018230,PuppetWarrior_HitChanceAnim,C,"until its animation ends; after PuppetWarrior_HitChanceWait (code read 2026-12-22) [ran in MAME, step 6]"
 018250,PuppetWarrior_HitChanceMove,I,sound $1B; moves; sub-action $16; branched to from PuppetWarrior_HitChance (code read 2026-12-22)
@@ -1812,12 +1812,12 @@ addr,name,tag,note
 018488,PuppetWarrior_LeaveScreen,C,off screen: Task_Kill (ran in MAME: forced spawns 2026-12-22)
 0184A0,PuppetWarrior_StepAim,C,"random choice; aims at a player; sub-action $12, $13; called by PuppetWarrior_Step (code read 2026-12-22) [ran in MAME, step 6]"
 018540,PuppetWarrior_ChanceByLevel,C,"chance from the difficulty and the area; none in the demo (code read 2026-12-22) [ran in MAME, step 6]"
-01856C,GoldenDemon_SetDefaultsWave,C,"Golden demon as a wave enemy (code $14, EnemySpawnTable entry 33, area 3 enemy script record $0454F5): appears small at camera X+$104, Y+$78, waits for its wave, then GoldenDemon_Arrive. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)"
+01856C,GoldenDemon_SetDefaultsWave,C,"Golden demon as a wave enemy (code $14, Enemy_SpawnTable entry 33, area 3 enemy script record $0454F5): appears small at camera X+$104, Y+$78, waits for its wave, then GoldenDemon_Arrive. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)"
 0185DA,GoldenDemon_SetDefaultsWaveWaitWave,I,waits for its wave; after GoldenDemon_SetDefaultsWave (code read 2026-12-22)
 0185E2,GoldenDemon_Arrive,C,"Golden demon (wave): sound $1AA5, takes a scroll lock, spawns GoldenDemonSummon_Start, grows to full size and comes down to camera Y+$C0, then GoldenDemon_Float. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)"
 018604,GoldenDemon_ArriveZoom,C,"changes its size; after GoldenDemon_Arrive (code read 2026-12-22) [ran in MAME, step 6]"
 01861A,GoldenDemon_ArriveMove,C,"moves; after GoldenDemon_ArriveZoom (code read 2026-12-22) [ran in MAME, step 6]"
-018638,GoldenDemon_SetDefaults,C,"Golden demon, Kojiro's second form (spawned by Kojiro_BecomeDemon; also EnemySpawnTable entry 32): 10 hits, +$BE = $FF (boss), fades in where Kojiro stood (sub_002DC4 / sub_002DEE), then GoldenDemon_FlyIn. Executed in coverage/bot_area1_s3 (MAME trace)"
+018638,GoldenDemon_SetDefaults,C,"Golden demon, Kojiro's second form (spawned by Kojiro_BecomeDemon; also Enemy_SpawnTable entry 32): 10 hits, +$BE = $FF (boss), fades in where Kojiro stood (sub_002DC4 / sub_002DEE), then GoldenDemon_FlyIn. Executed in coverage/bot_area1_s3 (MAME trace)"
 01869C,GoldenDemon_SetDefaultsSetSpeed,C,"sets its speed; after GoldenDemon_SetDefaults (code read 2026-12-22) [ran in MAME, step 6]"
 0186BE,GoldenDemon_FlyIn,C,"Golden demon: flies at speed 2 to X $104, Y $B4, then GoldenDemon_Float. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)"
 0186FC,GoldenDemon_FadeFrame,C,Golden demon frame end while fading in: drawn every other frame. Executed in coverage/bot_area1_s3 (MAME trace)
@@ -1842,11 +1842,11 @@ addr,name,tag,note
 018A8A,GoldenDemonShell_Start,C,Dying golden demon: shell part (code $14 sub-action 9) that slides left after 60 frames and ends. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
 018ACA,GoldenDemonShell_StartWait,C,"waits +$B2 frames; after GoldenDemonShell_Start (code read 2026-12-22) [ran in MAME, step 6]"
 018ADC,GoldenDemonShell_StartWait2,C,"ends the object; waits +$B2 frames; moves; after GoldenDemonShell_StartWait (code read 2026-12-22) [ran in MAME, step 6]"
-018AF0,GoldenDemonCore_Start,C,"Dying golden demon: core part (code $14 sub-action 8); when the demon ends, becomes an explosion (code $06 sub-action $3F, sounds $18BC $18BD); for the boss it then runs Ending_SetForms (ENDING_FORMS), for the wave demon it ends. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)"
+018AF0,GoldenDemonCore_Start,C,"Dying golden demon: core part (code $14 sub-action 8); when the demon ends, becomes an explosion (code $06 sub-action $3F, sounds $18BC $18BD); for the boss it then runs Ending_SetForms (wEndingForms), for the wave demon it ends. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)"
 018B24,GoldenDemonCore_StartClearText,C,"clears a fix text; sound $18BC, $18BD; sub-action $3F; after GoldenDemonCore_Start (code read 2026-12-22) [ran in MAME, step 6]"
 018B74,GoldenDemonCore_StartAnim,C,"until its animation ends; after GoldenDemonCore_StartClearText (code read 2026-12-22) [ran in MAME, step 6]"
 018B84,GoldenDemonCore_StartAnim2,C,"ends the object; until its animation ends; after GoldenDemonCore_StartClearText (code read 2026-12-22) [ran in MAME, step 6]"
-018B92,GoldenDemon_Float,C,Golden demon main loop: sub-action 0; spawns an orb ring (GoldenDemonRing_Start) when it has none and a random 0-31 plus DIFFICULTY is over $0C; drifts toward player 1; GoldenDemon_Swipe when a target is level and near. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
+018B92,GoldenDemon_Float,C,Golden demon main loop: sub-action 0; spawns an orb ring (GoldenDemonRing_Start) when it has none and a random 0-31 plus bDifficulty is over $0C; drifts toward player 1; GoldenDemon_Swipe when a target is level and near. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)
 018BAE,GoldenDemon_FloatLaunch,C,"sets its speed; random choice; aims at a player; sets its speed toward the target; spawns GoldenDemonRing_Start; after GoldenDemon_Float (code read 2026-12-22) [ran in MAME, step 6]"
 018C26,GoldenDemon_Swipe,C,"Golden demon: sub-action 1 (swipe, sound $1D) until the animation ends, then GoldenDemon_Float. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)"
 018C3E,GoldenDemon_SwipeAnim,C,"goes on with GoldenDemon_FrameAndCollide; until its animation ends; after GoldenDemon_Swipe (code read 2026-12-22) [ran in MAME, step 6]"
@@ -1855,11 +1855,11 @@ addr,name,tag,note
 018CD0,GoldenDemonBlast_Start,C,"Explosion (code $06 sub-action $3F) after a delay (+$B0), at the dying golden demon. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)"
 018CEA,GoldenDemonBlast_StartWait,C,"waits +$B0 frames; after GoldenDemonBlast_Start (code read 2026-12-22) [ran in MAME, step 6]"
 018CF8,GoldenDemonBlast_StartAnim,C,"ends the object; until its animation ends; after GoldenDemonBlast_StartWait (code read 2026-12-22) [ran in MAME, step 6]"
-018D04,GoldenDemonRing_Start,C,"Golden demon's orb ring (code $14 sub-action 4): spawns 1 + N orbs (GoldenDemonRing_Counts by DIFFICULTY) around the demon, rises to height $AA, lets them go one by one, comes down and ends. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)"
+018D04,GoldenDemonRing_Start,C,"Golden demon's orb ring (code $14 sub-action 4): spawns 1 + N orbs (GoldenDemonRing_Counts by bDifficulty) around the demon, rises to height $AA, lets them go one by one, comes down and ends. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)"
 018D66,GoldenDemonRing_StartSetup,C,"prepares the next state; after GoldenDemonRing_Start (code read 2026-12-22) [ran in MAME, step 6]"
 018D7E,GoldenDemonRing_StartSetup2,C,"prepares the next state; after GoldenDemonRing_StartSetup (code read 2026-12-22) [ran in MAME, step 6]"
 018D8A,GoldenDemonRing_StartEnd,C,"ends the object; after GoldenDemonRing_StartSetup2 (code read 2026-12-22) [ran in MAME, step 6]"
-018DD6,GoldenDemonRing_Counts,C,"GoldenDemonRing_Start: by DIFFICULTY, number of orbs - 1 and the angle step between them. Read in every ring of the MAME fights"
+018DD6,GoldenDemonRing_Counts,C,"GoldenDemonRing_Start: by bDifficulty, number of orbs - 1 and the angle step between them. Read in every ring of the MAME fights"
 018DE6,GoldenDemonOrb_Start,C,"Golden demon orb (code $14 sub-action 5): circles the ring; once released, dives at player 1 (sound $18B9), sub-action 6 on the ground, ends. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)"
 018E26,GoldenDemonOrb_StartLaunch,C,"sets its speed; aims at a player; sets its speed toward the target; sound $18B9; after GoldenDemonOrb_Start (code read 2026-12-22) [ran in MAME, step 6]"
 018EB2,GoldenDemonOrb_StartMove,C,"sets its speed; moves with its speed; sub-action $6; after GoldenDemonOrb_StartLaunch (code read 2026-12-22) [ran in MAME, step 6]"
@@ -1875,12 +1875,12 @@ addr,name,tag,note
 019090,GoldenDemonSummon_StartEnd,C,"ends the object; branched to from GoldenDemonSummon_StartAnim (code read 2026-12-22) [ran in MAME, step 6]"
 0190C2,GoldenDemonSummon_Table,C,"GoldenDemonSummon_Start: two entries of sub-action, screen X, Y and effect parameter. Seen in MAME 2026-12-19 (fight from a saved state; the area 3 one reached by starting the enemy script at the demon record)"
 0190D2,GoldenDemonSummon_StartValues,C,"values read by GoldenDemonSummon_StartPalette (code read 2026-12-22) [read in MAME, step 6]"
-019114,Soldier_Spawn34,C,"EnemySpawnTable entry 34, code $1B green soldier: walks across the screen (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+019114,Soldier_Spawn34,C,"Enemy_SpawnTable entry 34, code $1B green soldier: walks across the screen (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 01916C,Soldier_Spawn34WaitWave,C,"waits for its wave; after Soldier_Spawn34 (code read 2026-12-22) [ran in MAME, step 6]"
-01918A,Soldier_Spawn35,C,"EnemySpawnTable entry 35, code $1B green soldier: waits for its wave, then drops in (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-0191E6,Soldier_Spawn36,C,"EnemySpawnTable entry 36, code $1B green soldier: second wait-and-drop variant (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-019242,Soldier_Spawn37,C,"EnemySpawnTable entry 37, code $1B green soldier: waits for its wave, enters from a random side (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01929E,Soldier_Spawn38,C,"EnemySpawnTable entry 38, code $1B green soldier: waits for its wave, then fires a shot (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01918A,Soldier_Spawn35,C,"Enemy_SpawnTable entry 35, code $1B green soldier: waits for its wave, then drops in (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+0191E6,Soldier_Spawn36,C,"Enemy_SpawnTable entry 36, code $1B green soldier: second wait-and-drop variant (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+019242,Soldier_Spawn37,C,"Enemy_SpawnTable entry 37, code $1B green soldier: waits for its wave, enters from a random side (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01929E,Soldier_Spawn38,C,"Enemy_SpawnTable entry 38, code $1B green soldier: waits for its wave, then fires a shot (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 0192FA,Soldier_NextState,C,next-state routine (+$0C) of the code $1B soldiers: Obj_NextState then jump to the new state (ran in the forced spawns)
 019302,Soldier_NextStateDispatch,C,"state reached from Soldier_NextState; ran in MAME (forced entries 34-38, 2026-12-22); name from what the code calls"
 01930A,Soldier_ChooseMove,C,"state $19302 target: loads the move script from Soldier_MoveScripts by +$F9 (move 0-10), resets +$F9 to 8 (ran in the forced spawns, MAME 2026-12-21)"
@@ -2076,8 +2076,8 @@ addr,name,tag,note
 01AC48,Soldier_OnHitSoundAnim0CValues5,C,"values read by Soldier_OnHitSoundAnim0CTable (code read 2026-12-22) [read in MAME, step 6]"
 01AC54,SpiritLantern_FrameEnd,C,"lantern frame end: action, shrink, frame, screen position, both collision lists, draw (ran in MAME forced spawns 2026-12-22)"
 01AC7A,SpiritLantern_FrameNoCollide,C,lantern frame end without collision (ran in MAME forced spawns 2026-12-22)
-01AC98,SpiritLantern_Spawn40,C,"EnemySpawnTable entry 40, code $15 blue spirit lantern, +$40 = +1, then shares entry 39's setup (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01ACA0,SpiritLantern_Spawn39,C,"EnemySpawnTable entry 39, code $15 blue spirit lantern, +$40 = -1 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01AC98,SpiritLantern_Spawn40,C,"Enemy_SpawnTable entry 40, code $15 blue spirit lantern, +$40 = +1, then shares entry 39's setup (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01ACA0,SpiritLantern_Spawn39,C,"Enemy_SpawnTable entry 39, code $15 blue spirit lantern, +$40 = -1 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 01AD02,SpiritLantern_WaitWave,C,"entries 39 and 40 first state: waits for its wave, takes a scroll lock (code read) [ran in MAME, step 6]"
 01AD14,SpiritLantern_Delay,C,"entries 39/40: waits +$B2 frames, then sound $77 and takes the screen centre as circle centre (ran in MAME forced spawns 2026-12-22)"
 01AD1C,SpiritLantern_DelaySound,C,"state reached from SpiritLantern_Delay; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls"
@@ -2088,7 +2088,7 @@ addr,name,tag,note
 01AE12,SpiritLantern_ChargeOn,C,"entries 39/40: keeps its speed for 50 more frames, then SpiritLantern_NextState (ran in MAME forced spawns 2026-12-22)"
 01AE30,SpiritLantern_NextState,C,"next-state routine (+$0C) of entries 39 and 40 (code read) [ran in MAME, step 6]"
 01AE5A,SpiritLantern_CircleOut,C,"entries 39/40: back out to radius $96, then circles again after a random 60-123 frames (code read) [ran in MAME, step 6]"
-01AEC8,SpiritLantern_Spawn41,C,"EnemySpawnTable entry 41, code $15 blue spirit lantern (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01AEC8,SpiritLantern_Spawn41,C,"Enemy_SpawnTable entry 41, code $15 blue spirit lantern (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 01AF1A,SpiritLantern_Spawn41WaitWave,C,"waits for its wave; after SpiritLantern_Spawn41 (code read 2026-12-22) [ran in MAME, step 6]"
 01AF2C,SpiritLantern_Delay41,C,"entry 41: waits +$B0 frames, sound $77, lines up with player 1 in depth (ran in MAME forced spawns 2026-12-22)"
 01AF34,SpiritLantern_Delay41SoundAnim00,C,"state reached from SpiritLantern_Delay41; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls"
@@ -2098,14 +2098,14 @@ addr,name,tag,note
 01AF9E,SpiritLantern_NextState41,C,"next-state routine (+$0C) of entry 41 (code read) [ran in MAME, step 6]"
 01AFB6,SpiritLantern_NextState41Move,C,"state reached from SpiritLantern_NextState41; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls"
 01AFC4,SpiritLantern_FlyOff,C,"entry 41: flies straight on and is removed at the screen edge, dropping its scroll lock (ran in MAME forced spawns 2026-12-22)"
-01AFEE,SpiritLantern_Spawn42,C,"EnemySpawnTable entry 42, code $15 blue spirit lantern; sets no hit routine and no next-state routine (forced spawn in area 1, MAME snapshots, 2026-12-21; hit-less from code read)"
+01AFEE,SpiritLantern_Spawn42,C,"Enemy_SpawnTable entry 42, code $15 blue spirit lantern; sets no hit routine and no next-state routine (forced spawn in area 1, MAME snapshots, 2026-12-21; hit-less from code read)"
 01B010,SpiritLantern_Spawn42WaitWave,I,waits for its wave; after SpiritLantern_Spawn42 (code read 2026-12-22)
 01B01E,SpiritLantern_Delay42,C,"entry 42: waits +$B0 frames, then sound $77 and sub-action 2 (ran in MAME forced spawns 2026-12-22)"
 01B026,SpiritLantern_Delay42SoundAnim02,C,"state reached from SpiritLantern_Delay42; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls"
 01B05C,SpiritLantern_Cross42,C,"entry 42: crosses the screen at 2 px per frame from the nearer side, no collision (ran in MAME forced spawns 2026-12-22)"
 01B06A,SpiritLantern_CrossOff42,C,entry 42: removed once past the far screen edge (ran in MAME forced spawns 2026-12-22)
 01B078,SpiritLantern_CrossOff42Move,C,"state reached from SpiritLantern_CrossOff42; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls"
-01B084,SpiritLantern_Spawn43,C,"EnemySpawnTable entry 43, code $15 blue spirit lantern, palette 0 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01B084,SpiritLantern_Spawn43,C,"Enemy_SpawnTable entry 43, code $15 blue spirit lantern, palette 0 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 01B0D6,SpiritLantern_Spawn43WaitWave,C,"waits for its wave; after SpiritLantern_Spawn43 (code read 2026-12-22) [ran in MAME, step 6]"
 01B0E8,SpiritLantern_Delay43,C,"entry 43: waits +$B0 frames, then sound $76 (ran in MAME forced spawns 2026-12-22)"
 01B0F0,SpiritLantern_Delay43SoundAnim00,C,"state reached from SpiritLantern_Delay43; ran in MAME (forced entries 39-43, 2026-12-22); name from what the code calls"
@@ -2124,10 +2124,10 @@ addr,name,tag,note
 01B2A4,SpiritLantern_FleeEnd,C,"sets its speed; tests where it is on the screen; ends the object; moves with its speed; after SpiritLantern_Flee (code read 2026-12-22) [ran in MAME, step 6]"
 01B2C8,SwordGuard_FrameEnd,C,"sword guard frame end: action, shrink, frame, screen position, both collision lists, draw (ran in MAME forced spawns 2026-12-21)"
 01B2EE,SwordGuard_FrameNoCollide,C,"sword guard frame end without collision, used while hit (ran in MAME forced spawns 2026-12-21)"
-01B30C,SwordGuard_Spawn105,C,"EnemySpawnTable entry 105, code $0B sword guard, palette $5656, +$40 = -1 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01B31A,SwordGuard_Spawn106,C,"EnemySpawnTable entry 106, code $0B sword guard, palette $5656, +$40 = +1 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01B328,SwordGuard_Spawn45,C,"EnemySpawnTable entry 45, code $0B sword guard (swordsman in white), +$40 = +1, then shares entry 44's setup (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01B330,SwordGuard_Spawn44,C,"EnemySpawnTable entry 44, code $0B sword guard, +$40 = -1, palette $3838 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01B30C,SwordGuard_Spawn105,C,"Enemy_SpawnTable entry 105, code $0B sword guard, palette $5656, +$40 = -1 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01B31A,SwordGuard_Spawn106,C,"Enemy_SpawnTable entry 106, code $0B sword guard, palette $5656, +$40 = +1 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01B328,SwordGuard_Spawn45,C,"Enemy_SpawnTable entry 45, code $0B sword guard (swordsman in white), +$40 = +1, then shares entry 44's setup (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01B330,SwordGuard_Spawn44,C,"Enemy_SpawnTable entry 44, code $0B sword guard, +$40 = -1, palette $3838 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 01B348,SwordGuard_SetDefaults,C,"shared setup tail of the code $0B sword guards: code, hit routine, draw routine [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 01B38C,SwordGuard_WaitWave,C,"entries 44 and 45 first state: waits for its wave, takes a scroll lock [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 01B394,SwordGuard_WaitWaveEnter,C,"state reached from SwordGuard_WaitWave; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls"
@@ -2141,8 +2141,8 @@ addr,name,tag,note
 01B4B4,SwordGuard_NextState,C,"next-state routine (+$0C) of entries 44 and 45 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 01B4DE,SwordGuard_CircleOut,C,"entries 44/45: spirals back out to radius $96, then circles again after a random 60-123 frames (ran in MAME forced spawns 2026-12-21)"
 01B504,SwordGuard_CircleOutAim,C,"state reached from SwordGuard_CircleOut; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls"
-01B53C,SwordGuard_Spawn107,C,"EnemySpawnTable entry 107: entry 46 with palette $5656 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01B544,SwordGuard_Spawn46,C,"EnemySpawnTable entry 46, code $0B sword guard, palette $3939 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01B53C,SwordGuard_Spawn107,C,"Enemy_SpawnTable entry 107: entry 46 with palette $5656 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01B544,SwordGuard_Spawn46,C,"Enemy_SpawnTable entry 46, code $0B sword guard, palette $3939 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 01B590,SwordGuard_WaitWave46,C,"entry 46 first state: waits for its wave [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 01B5A2,SwordGuard_Delay46,C,"entry 46: waits +$B0 frames, then lines up with player 1 in depth (ran in MAME forced spawns 2026-12-21)"
 01B5AA,SwordGuard_Delay46AimAnim06,C,"state reached from SwordGuard_Delay46; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls"
@@ -2153,8 +2153,8 @@ addr,name,tag,note
 01B628,SwordGuard_NextState46,C,"next-state routine (+$0C) of entry 46 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 01B640,SwordGuard_NextState46Move,C,"state reached from SwordGuard_NextState46; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls"
 01B64E,SwordGuard_RunOff,C,"entries 46/48 after their attack: runs straight on and is removed at the screen edge, dropping its scroll lock (ran in MAME forced spawns 2026-12-21)"
-01B678,SwordGuard_Spawn108,C,"EnemySpawnTable entry 108: entry 47 with palette $5656 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01B680,SwordGuard_Spawn47,C,"EnemySpawnTable entry 47, code $0B sword guard (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01B678,SwordGuard_Spawn108,C,"Enemy_SpawnTable entry 108: entry 47 with palette $5656 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01B680,SwordGuard_Spawn47,C,"Enemy_SpawnTable entry 47, code $0B sword guard (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 01B6CA,SwordGuard_WaitWave47,C,"entry 47 first state: waits for its wave [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 01B700,SwordGuard_WalkIn47,C,entry 47: walks in from the nearer screen side at 3 px per frame for +$B0 frames (ran in MAME forced spawns 2026-12-21)
 01B720,SwordGuard_Watch47,C,"entry 47: faces player 1 for +$B2 frames, then picks a random speed of 2-3 px per frame (ran in MAME forced spawns 2026-12-21)"
@@ -2165,8 +2165,8 @@ addr,name,tag,note
 01B7E8,SwordGuard_NextState47,C,"next-state routine (+$0C) of entry 47 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 01B81E,SwordGuard_Retreat47,C,"entry 47: walks back toward the screen centre for a random 10-73 frames, then watches again (ran in MAME forced spawns 2026-12-21)"
 01B82A,SwordGuard_Retreat47Move,C,"state reached from SwordGuard_Retreat47; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls"
-01B860,SwordGuard_Spawn109,C,"EnemySpawnTable entry 109: entry 48 with palette $5656 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01B868,SwordGuard_Spawn48,C,"EnemySpawnTable entry 48, code $0B sword guard, palette 0 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01B860,SwordGuard_Spawn109,C,"Enemy_SpawnTable entry 109: entry 48 with palette $5656 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01B868,SwordGuard_Spawn48,C,"Enemy_SpawnTable entry 48, code $0B sword guard, palette 0 (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 01B8B4,SwordGuard_WaitWave48,C,"entry 48 first state: waits for its wave [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 01B8C6,SwordGuard_Delay48,C,"entry 48: waits +$B0 frames, then lines up with player 1 in depth (ran in MAME forced spawns 2026-12-21)"
 01B8CE,SwordGuard_Delay48AimAnim06,C,"state reached from SwordGuard_Delay48; ran in MAME (forced entries 44-48 and 105-109, 2026-12-22); name from what the code calls"
@@ -2200,8 +2200,8 @@ addr,name,tag,note
 01BC5A,SwordGuard_Flee,C,"attacker with +$8E = $FF: sub-action $0E, accelerates away and is removed at the screen edge [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 01BC94,SwordGuard_FleeEnd,C,"sets its speed; tests where it is on the screen; ends the object; moves with its speed; after SwordGuard_Flee (code read 2026-12-22) [ran in MAME, step 6]"
 01BCB8,Kojiro_SetDefaults,C,"Area 1 boss Kojiro (code $0C, spawned at $01044A): 10 hits (+$86), hit routine Kojiro_OnHit, +$BE = $FFFF (dies into the golden demon), spawns his mount (KojiroMount_Start), then Kojiro_IntroRise. Executed in coverage/bot_area1_s3 (MAME trace)"
-01BD3A,Kojiro_SetDefaultsWave,C,"Kojiro as a wave enemy (EnemySpawnTable entry 50, in the enemy scripts of areas 2 and 4): hits from the spawn record, +$BE = 0 (no demon), waits for its wave (Kojiro_WaitWave). Forced in MAME 2026-12-19 from a saved state: area 2 enemy script started at its Kojiro record ($044CC3) with SCROLL_WAVE = 4"
-01BD8A,Kojiro_WaitWave,C,"Kojiro (wave): waits until its wave is current, takes a scroll lock, then Kojiro_Think. Forced in MAME 2026-12-19 from a saved state: area 2 enemy script started at its Kojiro record ($044CC3) with SCROLL_WAVE = 4"
+01BD3A,Kojiro_SetDefaultsWave,C,"Kojiro as a wave enemy (Enemy_SpawnTable entry 50, in the enemy scripts of areas 2 and 4): hits from the spawn record, +$BE = 0 (no demon), waits for its wave (Kojiro_WaitWave). Forced in MAME 2026-12-19 from a saved state: area 2 enemy script started at its Kojiro record ($044CC3) with wScrollWave = 4"
+01BD8A,Kojiro_WaitWave,C,"Kojiro (wave): waits until its wave is current, takes a scroll lock, then Kojiro_Think. Forced in MAME 2026-12-19 from a saved state: area 2 enemy script started at its Kojiro record ($044CC3) with wScrollWave = 4"
 01BDA0,Kojiro_IntroRise,C,"Kojiro intro: rises 2 px per frame to Y $40, sub-action 7, then 8: jumps off his mount, grows (+$68 shrink up to full size) and lands (sub-action 9). Executed in coverage/bot_area1_s3 (MAME trace)"
 01BDC0,Kojiro_IntroRiseAnim,C,"sets its speed; until its animation ends; sub-action $8; after Kojiro_IntroRise (code read 2026-12-22) [ran in MAME, step 6]"
 01BDF0,Kojiro_IntroRiseZoom,C,"changes its size; after Kojiro_IntroRiseAnim (code read 2026-12-22) [ran in MAME, step 6]"
@@ -2225,7 +2225,7 @@ addr,name,tag,note
 01C124,Kojiro_HitAirFall,C,"moves up and down with gravity; sets its speed; moves with its speed; reads or changes the hits left (+$86); after Kojiro_HitAirWait (code read 2026-12-22) [ran in MAME, step 6]"
 01C154,Kojiro_Recover,C,"Kojiro after a hit: rearms Kojiro_OnHit, sub-action 0 or 1, then by the attacker's +$F0 & 3: Kojiro_JumpAway or Kojiro_Counter. Executed in coverage/bot_area1_s3 (MAME trace)"
 01C192,Kojiro_JumpAway,C,"Kojiro: jumps away from player 1 toward the screen centre (speed 3), then Kojiro_Think. Executed in coverage/bot_area1_s3 (MAME trace)"
-01C1E2,Kojiro_Counter,C,"Kojiro: when player 1 is within $96 and a random 0-31 plus DIFFICULTY is over $10, sub-action 4 then 5 (slash, sound $1D); else Kojiro_Think. Executed in coverage/bot_area1_s3 (MAME trace)"
+01C1E2,Kojiro_Counter,C,"Kojiro: when player 1 is within $96 and a random 0-31 plus bDifficulty is over $10, sub-action 4 then 5 (slash, sound $1D); else Kojiro_Think. Executed in coverage/bot_area1_s3 (MAME trace)"
 01C21A,Kojiro_CounterAnim,C,"sound $1D; until its animation ends; sub-action $5; after Kojiro_Counter (code read 2026-12-22) [ran in MAME, step 6]"
 01C240,Kojiro_CounterAnim2,C,"goes on with Kojiro_FrameAndCollide; until its animation ends; after Kojiro_CounterAnim (code read 2026-12-22) [ran in MAME, step 6]"
 01C252,Kojiro_RecoverTable,C,"Kojiro_Recover: Kojiro_Counter, Kojiro_Counter, Kojiro_JumpAway, Kojiro_Counter by the attacker's +$F0 & 3; both targets ran in MAME"
@@ -2254,7 +2254,7 @@ addr,name,tag,note
 01C576,Kojiro_Approach,C,"Kojiro move: walks to player 1 (sub-action 2, speed 2.25); within $50: Kojiro_Guard, Kojiro_Slash, then Kojiro_AfterSlash. Executed in coverage/bot_area1_s3 (MAME trace)"
 01C590,Kojiro_ApproachLaunch,C,"sets its speed; goes on with Kojiro_FrameAndCollide; aims at a player; sets its speed toward the target; moves; after Kojiro_Approach (code read 2026-12-22) [ran in MAME, step 6]"
 01C602,Kojiro_ApproachChain,C,"goes on with Kojiro_AfterSlash, Kojiro_FrameAndCollide; after Kojiro_ApproachLaunch (code read 2026-12-22) [ran in MAME, step 6]"
-01C614,Kojiro_AfterSlash,C,"Kojiro: random 0-31 plus DIFFICULTY up to $10: jumps away (Kojiro_Jump), else Kojiro_Chase. Forced in MAME 2026-12-19 from a saved state: d4 = 0"
+01C614,Kojiro_AfterSlash,C,"Kojiro: random 0-31 plus bDifficulty up to $10: jumps away (Kojiro_Jump), else Kojiro_Chase. Forced in MAME 2026-12-19 from a saved state: d4 = 0"
 01C676,Kojiro_AfterSlashChain,C,"goes on with Kojiro_FrameAndCollide; after Kojiro_AfterSlash (code read 2026-12-22) [ran in MAME, step 6]"
 01C680,Kojiro_Chase,C,"Kojiro: runs at player 1 (sub-action 3, speed 2.5), then Kojiro_Slash again. Forced in MAME 2026-12-19 from a saved state: d4 = 0"
 01C6E8,Kojiro_GuardRush,C,"Kojiro move: Kojiro_Guard, then runs at player 1 (sub-action 3); if player 1's form has a ranged attack (Obj_TargetFormInfo d2), Kojiro_WaveThenLeap; near: Kojiro_Slash or Kojiro_Stance. Executed in coverage/bot_area1_s3 (MAME trace)"
@@ -2310,9 +2310,9 @@ addr,name,tag,note
 01CF14,KojiroMount_StartSetup,C,"prepares the next state; after KojiroMount_StartMove (code read 2026-12-22) [ran in MAME, step 6]"
 01CF24,KojiroMount_FrameNoCollide,C,"frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]"
 01CF50,KojiroMount_Palette,C,"two palettes, then the end mark (code read 2026-12-22) [read in MAME, step 6]"
-01CF92,GreyLionDog_Spawn51,C,"EnemySpawnTable entry 51, code $1D: grey lion dog, a regular-enemy form of the area 2 boss mount (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01CFEC,GreyLionDog_Spawn52,C,"EnemySpawnTable entry 52, code $1D grey lion dog (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01D046,GreyLionDog_Spawn53,C,"EnemySpawnTable entry 53, code $1D grey lion dog (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01CF92,GreyLionDog_Spawn51,C,"Enemy_SpawnTable entry 51, code $1D: grey lion dog, a regular-enemy form of the area 2 boss mount (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01CFEC,GreyLionDog_Spawn52,C,"Enemy_SpawnTable entry 52, code $1D grey lion dog (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01D046,GreyLionDog_Spawn53,C,"Enemy_SpawnTable entry 53, code $1D grey lion dog (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 01D0A0,GreyLionDog_NextState,C,"next-state routine (+$0C) of entries 51-53 (code read) [ran in MAME, step 6]"
 01D0A8,GreyLionDog_Script51Values,C,"values read by GreyLionDog_Script51 (code read 2026-12-22) [read in MAME, step 6]"
 01D118,GreyLionDog_Script51,C,"Obj_NextState script of entry 51 (code read) [read in MAME, step 6]"
@@ -2570,10 +2570,10 @@ addr,name,tag,note
 01F196,Dragon_PartPlacementValues4,C,"values read by Dragon_PartPlacement (code read 2026-12-22) [read in MAME, step 6]"
 01F1A2,Dragon_PaletteTaskLoadValues,C,"values read by Dragon_PaletteTaskLoad (code read 2026-12-22) [read in MAME, step 6]"
 01F1A6,Dragon_Palette,C,"Palette_LoadArea list loaded when the dragon appears [read in MAME, step 6]"
-01F1C8,ArmourWarrior_Spawn55,C,"EnemySpawnTable entry 55, code $0A armoured warrior, dark grey (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01F210,ArmourWarrior_Spawn56,C,"EnemySpawnTable entry 56, code $0A armoured warrior, dark grey (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01F258,ArmourWarrior_Spawn57,C,"EnemySpawnTable entry 57, code $0A armoured warrior, blue (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-01F2A0,ArmourWarrior_Spawn58,C,"EnemySpawnTable entry 58, code $0A armoured warrior, brown (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01F1C8,ArmourWarrior_Spawn55,C,"Enemy_SpawnTable entry 55, code $0A armoured warrior, dark grey (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01F210,ArmourWarrior_Spawn56,C,"Enemy_SpawnTable entry 56, code $0A armoured warrior, dark grey (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01F258,ArmourWarrior_Spawn57,C,"Enemy_SpawnTable entry 57, code $0A armoured warrior, blue (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+01F2A0,ArmourWarrior_Spawn58,C,"Enemy_SpawnTable entry 58, code $0A armoured warrior, brown (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 01F2EA,ArmourWarrior_FrameEnd,C,armoured warrior frame end (ran in MAME forced spawns 2026-12-22)
 01F310,ArmourWarrior_FrameNoCollide,C,"frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]"
 01F32E,ArmourWarrior_OnHit,C,"hit routine (+$EA) of entries 55-58 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
@@ -2827,10 +2827,10 @@ addr,name,tag,note
 021624,ArmourWarrior_OnHitSetSpeed4,I,sets its speed; sub-action $48; after ArmourWarrior_OnHitSpawn3 (code read 2026-12-22)
 02164C,ArmourWarrior_OnHitMove4,I,sets its speed; moves; sub-action $15; after ArmourWarrior_OnHitSpawn2 (code read 2026-12-22)
 0216AA,ArmourWarrior_OnHitFall4,I,moves up and down with gravity; sets its speed; ends when off the screen; moves with its speed; after ArmourWarrior_OnHitMove4 (code read 2026-12-22)
-0216C6,Enemy_AddSpeedByLevel,C,"unless $10DF44 is set (it is 1 in the attract demos: MAME log, no change there), adds (DIFFICULTY x 2 + AREA x 18) x $400 to the speed +$80; 66 calls from enemy set-ups [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-0216F6,Giant_Spawn59,C,"EnemySpawnTable entry 59, code $27 giant, arrives on a wheeled cart (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-02176C,Giant_Spawn60,C,"EnemySpawnTable entries 60 and 62, code $27 golden giant, crouching (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-0217E2,Giant_Spawn61,C,"EnemySpawnTable entry 61, code $27 giant; ran, but nothing new showed on screen in 1,000 frames (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+0216C6,Enemy_AddSpeedByLevel,C,"unless $10DF44 is set (it is 1 in the attract demos: MAME log, no change there), adds (bDifficulty x 2 + wArea x 18) x $400 to the speed +$80; 66 calls from enemy set-ups [ran in MAME: coverage or forced runs, checked 2026-12-22]"
+0216F6,Giant_Spawn59,C,"Enemy_SpawnTable entry 59, code $27 giant, arrives on a wheeled cart (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+02176C,Giant_Spawn60,C,"Enemy_SpawnTable entries 60 and 62, code $27 golden giant, crouching (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+0217E2,Giant_Spawn61,C,"Enemy_SpawnTable entry 61, code $27 giant; ran, but nothing new showed on screen in 1,000 frames (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 021858,Giant_NextState,C,"next-state routine (+$0C) of entries 59-62 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 021860,Giant_Spawn59Table,C,"pointer table read by Giant_Spawn59 (code read 2026-12-22) [read in MAME, step 6]"
 02186C,Giant_ResumeSaved,C,"goes on with the routine kept in +$40 (code read 2026-12-22) [ran in MAME, step 6]"
@@ -3029,11 +3029,11 @@ addr,name,tag,note
 02323A,Giant_CartStartTable,C,"pointer table read by Giant_CartStartSpawn (code read 2026-12-22) [read in MAME, step 6]"
 023242,Giant_CartStartValues,C,"values read by Giant_CartStartTable (code read 2026-12-22) [read in MAME, step 6]"
 02324E,Giant_CartStartValues2,C,"values read by Giant_CartStartTable (code read 2026-12-22) [read in MAME, step 6]"
-02325A,Axeman_Spawn63,C,"EnemySpawnTable entry 63, code $0D axeman, green (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-0232B4,Axeman_Spawn64,C,"EnemySpawnTable entry 64, code $0D axeman, green, throws his axe (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-02330E,Axeman_Spawn65,C,"EnemySpawnTable entries 65 and 66, code $0D axeman, red, jumps in (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+02325A,Axeman_Spawn63,C,"Enemy_SpawnTable entry 63, code $0D axeman, green (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+0232B4,Axeman_Spawn64,C,"Enemy_SpawnTable entry 64, code $0D axeman, green, throws his axe (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+02330E,Axeman_Spawn65,C,"Enemy_SpawnTable entries 65 and 66, code $0D axeman, red, jumps in (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 023358,Axeman_Start65Palette,C,"Axeman_Start65 with palettes $2E and $01 (code read 2026-12-22) [ran in MAME, step 6]"
-023368,Axeman_Spawn67,C,"EnemySpawnTable entry 67, code $0D; ran, but nothing new showed on screen in 1,000 frames (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+023368,Axeman_Spawn67,C,"Enemy_SpawnTable entry 67, code $0D; ran, but nothing new showed on screen in 1,000 frames (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 023392,Axeman_Spawn67WaitWave,C,"waits for its wave; after Axeman_Spawn67 (code read 2026-12-22) [ran in MAME, step 6]"
 0233AE,Axeman_Spawn67Anim,C,"ends the object; until its animation ends; after Axeman_Spawn67WaitWave (code read 2026-12-22) [ran in MAME, step 6]"
 0233C0,Axeman_NextState,C,"next-state routine (+$0C) of entries 63-66 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
@@ -3217,17 +3217,17 @@ addr,name,tag,note
 024CBE,Axeman_UnusedScreenColumnFlagsColumnTest,I,tests where it is on the screen; after Axeman_UnusedScreenColumnFlags (code read 2026-12-22)
 024CD2,Axeman_Action18SpawnTable,C,"pointer table read by Axeman_Action18Spawn (code read 2026-12-22) [read in MAME, step 6]"
 024CD6,Axeman_Action18SpawnValues,C,"values read by Axeman_Action18SpawnTable (code read 2026-12-22) [read in MAME, step 6]"
-024CE2,HorseSamurai_Spawn68,C,"EnemySpawnTable entry 68, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+024CE2,HorseSamurai_Spawn68,C,"Enemy_SpawnTable entry 68, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 024D32,HorseSamurai_Spawn68WaitWave,C,"waits for its wave; after HorseSamurai_Spawn68 (code read 2026-12-22) [ran in MAME, step 6]"
 024D44,HorseSamurai_Spawn68Wait,C,"waits +$B0 frames; after HorseSamurai_Spawn68WaitWave (code read 2026-12-22) [ran in MAME, step 6]"
 024D52,HorseSamurai_NextState68,C,"next-state routine (+$0C) of entry 68 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
-024D74,HorseSamurai_Spawn69,C,"EnemySpawnTable entry 69, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+024D74,HorseSamurai_Spawn69,C,"Enemy_SpawnTable entry 69, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 024DBE,HorseSamurai_Spawn69WaitWave,C,"waits for its wave; after HorseSamurai_Spawn69 (code read 2026-12-22) [ran in MAME, step 6]"
 024DD0,HorseSamurai_Spawn69Wait,C,"waits +$B0 frames; after HorseSamurai_Spawn69WaitWave (code read 2026-12-22) [ran in MAME, step 6]"
 024DDE,HorseSamurai_Spawn69Move,C,"sets its speed; moves; after HorseSamurai_Spawn69Wait (code read 2026-12-22) [ran in MAME, step 6]"
 024DF6,HorseSamurai_NextState69,C,"next-state routine (+$0C) of entry 69 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 024E66,HorseSamurai_NextState69End,C,"sets its speed; ends the object; moves with its speed; after HorseSamurai_NextState69 (code read 2026-12-22) [ran in MAME, step 6]"
-024E8E,HorseSamurai_Spawn70,C,"EnemySpawnTable entry 70, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+024E8E,HorseSamurai_Spawn70,C,"Enemy_SpawnTable entry 70, code $21 samurai on horseback (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 024EDA,HorseSamurai_Spawn70WaitWave,C,"waits for its wave; after HorseSamurai_Spawn70 (code read 2026-12-22) [ran in MAME, step 6]"
 024EEC,HorseSamurai_Spawn70Move,C,"sets its speed; moves; after HorseSamurai_Spawn70WaitWave (code read 2026-12-22) [ran in MAME, step 6]"
 024F04,HorseSamurai_NextState70,C,"next-state routine (+$0C) of entry 70 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
@@ -3360,7 +3360,7 @@ addr,name,tag,note
 02619E,LionDog_Start,C,"Red lion dog, the Kitsune's mount (spawned by Kitsune_Start): code $1D, 10 hits, 16 px behind its rider (+$94). Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end)."
 02620A,LionDog_WaitRider,C,"Red lion dog: follows Kitsune, sub-action $11 while Kitsune's +$BC is 0; when it turns positive, roar (sound $72) and LionDog_Think. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end)."
 026254,LionDog_Think,C,"Red lion dog: sub-action $0F, gets to the player's depth (LionDog_GetInDepth), then LionDog_Choose. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end)."
-02626E,LionDog_Choose,C,Red lion dog: within $5A px LionDog_Bite; otherwise sometimes (Rand_Byte + DIFFICULTY up to $0A) waits 30-93 frames in LionDog_Stalk. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
+02626E,LionDog_Choose,C,Red lion dog: within $5A px LionDog_Bite; otherwise sometimes (Rand_Byte + bDifficulty up to $0A) waits 30-93 frames in LionDog_Stalk. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end).
 0262B0,LionDog_Stalk,C,"Red lion dog: compares the player's distance with the last one: LionDog_Breath, LionDog_Pounce or LionDog_Growl. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end)."
 0262C2,LionDog_Growl,C,"Red lion dog: sub-action $11 for 30 frames, sound $72. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end)."
 0262EC,LionDog_Pounce,C,"Red lion dog: sub-action $12, then jumps at the player at speed 4. Seen in MAME 2026-12-19 (area 2 boss fight from a saved state; area 2 enemy script pointed at its end)."
@@ -3523,7 +3523,7 @@ addr,name,tag,note
 027AAA,Yoshitsune_Fx7,C,"Effect task (type 7, $0303D6) spawned by Yoshitsune_SceneFade. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement."
 027ACA,Yoshitsune_ScenePalette,C,"Yoshitsune_SceneFade: palette of the new scene. Forced in MAME 2026-12-20 (area 3 boss state, mame_force.lua): damaging hits, +$86 set to 0-1 before the decrement."
 027BAC,Area4Boss_Start,C,"Area 4 boss controller (area event task $010C18): spawns General_Start, then waits. Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged)."
-027BCC,Area4Boss_WaitWave,C,"Area 4 boss controller: waits for scroll wave $0A, then takes a scroll lock; in a 2-player game (PLAYERS_JOINED = 3) it becomes the Dark Monarch at once ($027C26), which then sets +$BC = -1 after 160 frames so the General starts too and both fight together (owner, and code at $027C84); in a 1-player game sets +$BC = -1 for General_WaitController and the Dark Monarch comes after the General. Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged)."
+027BCC,Area4Boss_WaitWave,C,"Area 4 boss controller: waits for scroll wave $0A, then takes a scroll lock; in a 2-player game (bPlayersJoined = 3) it becomes the Dark Monarch at once ($027C26), which then sets +$BC = -1 after 160 frames so the General starts too and both fight together (owner, and code at $027C84); in a 1-player game sets +$BC = -1 for General_WaitController and the Dark Monarch comes after the General. Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged)."
 027C02,Area4Boss_WaitIntro,C,"Area 4 boss controller: waits for the General to clear +$BC, then sound $2D and +$BC = 1. Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged)."
 027C1E,Area4Boss_WaitGeneral,C,"Area 4 boss controller: waits until the defeated General sets +$BC negative, then becomes the Dark Monarch ($027C26, code $2F). Ran in MAME 2026-12-20 (area 4 boss state: the General's intro and the controller's change into the Dark Monarch, $027C26, were logged)."
 027C26,Area4Boss_HeadArrive,C,"Area 4 boss controller turned into the giant head of the final boss (code $2F sub-action $0D) at camera X+$190: spawns Monarch_Start standing on it. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked)."
@@ -3543,7 +3543,7 @@ addr,name,tag,note
 027E30,Area4Boss_DrawNoDepth,C,Area 4 boss controller: draw with depth 0. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 027E36,Area4Boss_Draw,C,Area 4 boss controller: draw. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 027E50,Area4Boss_HeadSound,C,Giant head: sound $1ABE every 56 frames (47 PAL) while it slides. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
-027E6E,Area4Boss_HeadSoundPAL,C,Area4Boss_HeadSound: the PAL delay. Forced in MAME 2026-12-20 (mame_force.lua): Z flag cleared at $027E6A (PAL_TIMING).
+027E6E,Area4Boss_HeadSoundPAL,C,Area4Boss_HeadSound: the PAL delay. Forced in MAME 2026-12-20 (mame_force.lua): Z flag cleared at $027E6A (lPalTiming).
 027E76,FinalHead_Think,C,"Giant head: player within $80 px: FinalHead_AttackNear, else FinalHead_AttackFar. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked)."
 027E92,FinalHead_AttackNear,C,"Giant head: opens its mouth (sub-actions 2, 3), the snake comes out, shoots twice, goes back in, then 60 frames (sub-action 4). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked)."
 027EA2,FinalHead_AttackNearAnim,C,"until its animation ends; sub-action $3; after FinalHead_AttackNear (code read 2026-12-22) [ran in MAME, step 6]"
@@ -3552,7 +3552,7 @@ addr,name,tag,note
 027EE4,FinalHead_AttackNearSetup3,C,"prepares the next state; after FinalHead_AttackNearSetup2 (code read 2026-12-22) [ran in MAME, step 6]"
 027EF8,FinalHead_AttackNearAct4,C,"sub-action $4; after FinalHead_AttackNearSetup3 (code read 2026-12-22) [ran in MAME, step 6]"
 027F12,FinalHead_AttackNearAct4Wait,C,"goes on with FinalHead_Think; waits +$B0 frames; after FinalHead_AttackNearAct4 (code read 2026-12-22) [ran in MAME, step 6]"
-027F24,FinalHead_AttackFar,C,"Giant head: same, shooting 1 to 4 + DIFFICULTY times, then waits 30-93 frames. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked)."
+027F24,FinalHead_AttackFar,C,"Giant head: same, shooting 1 to 4 + bDifficulty times, then waits 30-93 frames. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked)."
 027F34,FinalHead_AttackFarAnim,C,"random choice; until its animation ends; sub-action $3; after FinalHead_AttackFar (code read 2026-12-22) [ran in MAME, step 6]"
 027F5E,FinalHead_AttackFarSetup,C,"prepares the next state; after FinalHead_AttackFarAnim (code read 2026-12-22) [ran in MAME, step 6]"
 027F72,FinalHead_AttackFarWait,C,"waits +$B0 frames; after FinalHead_AttackFarSetup (code read 2026-12-22) [ran in MAME, step 6]"
@@ -3565,7 +3565,7 @@ addr,name,tag,note
 02807A,FinalSnake_Table,C,FinalSnake_Command: 5 routines. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
 02808E,FinalSnake_OutSetup,C,"prepares the next state; branched to from FinalSnake_Out (code read 2026-12-22) [ran in MAME, step 6]"
 0280C2,FinalSnake_Out,C,Green snake: comes out of the mouth to camera X+$104 (sub-action 0). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked).
-0280E0,FinalSnake_Shoot,C,"Green snake: sub-action 2; at animation flag bit 3 spits FinalSnake_Fireball (Rand_Byte + DIFFICULTY over $10, sound $18B9) or FinalSnake_Orb (sound $1AC6). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked)."
+0280E0,FinalSnake_Shoot,C,"Green snake: sub-action 2; at animation flag bit 3 spits FinalSnake_Fireball (Rand_Byte + bDifficulty over $10, sound $18B9) or FinalSnake_Orb (sound $1AC6). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked)."
 0280F4,FinalSnake_ShootRandom,C,"random choice; spawns FinalSnake_Fireball, FinalSnake_Orb; sound $18B9, $1AC6; acts on a given animation frame; after FinalSnake_Shoot (code read 2026-12-22) [ran in MAME, step 6]"
 028154,FinalSnake_ShootAnim,C,"goes on with FinalSnake_Done; until its animation ends; after FinalSnake_ShootRandom (code read 2026-12-22) [ran in MAME, step 6]"
 028160,FinalSnake_UnusedWait,I,"Green snake: command 3, sub-action 1 for +$B0 frames; dead code: the head never sets +$BE = 3 (ROM searched)."
@@ -3609,9 +3609,9 @@ addr,name,tag,note
 028782,FinalSnake_SparkAnim,C,"ends the object; until its animation ends; after FinalSnake_SparkFall (code read 2026-12-22) [ran in MAME, step 6]"
 02878E,FinalSnake_FrameAndCollide2,C,"frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22) [ran in MAME, step 6]"
 0287B2,FinalSnake_SparkOnHit,C,"FinalSnake_Spark: struck, it bounces up. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked)."
-0287EC,Spearman_Spawn75,C,"EnemySpawnTable entry 75, code $0F: big spearman with a long spear, red robes (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-028846,Spearman_Spawn76,C,"EnemySpawnTable entry 76, code $0F big spearman, green robes (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-0288A0,Spearman_Spawn77,C,"EnemySpawnTable entry 77, code $0F big spearman, blue armour (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+0287EC,Spearman_Spawn75,C,"Enemy_SpawnTable entry 75, code $0F: big spearman with a long spear, red robes (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+028846,Spearman_Spawn76,C,"Enemy_SpawnTable entry 76, code $0F big spearman, green robes (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+0288A0,Spearman_Spawn77,C,"Enemy_SpawnTable entry 77, code $0F big spearman, blue armour (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 0288FA,Spearman_NextState,C,"next-state routine (+$0C) of entries 75-77 [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 028902,Spearman_ChooseMove,C,"loads a move script from Spearman_MoveScripts by +$F9 (18 moves), resets +$F9 to 8 (ran in MAME: forced spawns 2026-12-22 or coverage runs)"
 028928,Spearman_MoveScripts,C,"18 Obj_NextState scripts, each a chain of move blocks ending in Spearman_PickByPlayer (code read) [read in MAME, step 6]"
@@ -3796,15 +3796,15 @@ addr,name,tag,note
 02A1B8,Spearman_HitInAir0Table,C,"pointer table read by Spearman_HitInAir0Spawn (code read 2026-12-22) [read in MAME, step 6]"
 02A1C0,Spearman_HitInAir0Values,C,"values read by Spearman_HitInAir0Table (code read 2026-12-22) [read in MAME, step 6]"
 02A1CC,Spearman_HitInAir0Values2,C,"values read by Spearman_HitInAir0Table (code read 2026-12-22) [read in MAME, step 6]"
-02A1D8,Kunoichi_Setup78,I,"EnemySpawnTable entry 78: code $10 kunoichi, state table $02A5BE (Kunoichi_Start81 then Kunoichi_UnusedStart), idle Kunoichi_IdleA. Never used: no enemy-script record has entry 78 and nothing else spawns by table index (ROM searched)"
-02A234,Kunoichi_Setup79,C,"EnemySpawnTable entry 79 (area 2 records $044E65/$044E72): code $10 kunoichi, starts with Kunoichi_Start79, idle Kunoichi_IdleA. Seen in MAME 2026-12-20"
-02A290,Kunoichi_Setup80,C,"EnemySpawnTable entry 80 (area 2, 6 records from $044C5B): code $10 kunoichi, starts with Kunoichi_Start80, idle Kunoichi_IdleA. Seen in MAME 2026-12-20"
-02A2EC,Kunoichi_Setup81,C,"EnemySpawnTable entry 81 (area 3 records $04556E/$04557B/$045614): code $10 kunoichi, Kunoichi_Start81 then Kunoichi_BecomeCode23, idle Kunoichi_IdleB. Seen in MAME 2026-12-20"
-02A348,Kunoichi_Setup82,I,EnemySpawnTable entry 82: like entry 81 with Kunoichi_UnusedStart in its state table ($02A9DC). Never used: no enemy-script record has entry 82 (ROM searched)
-02A3A4,Kunoichi_Setup83,C,"EnemySpawnTable entry 83 (area 2 $044D85, area 4 $045EAF): code $10 kunoichi, Kunoichi_Start80 then Kunoichi_BecomeCode23, idle Kunoichi_IdleB. Seen in MAME 2026-12-20"
-02A400,Kunoichi_Setup84,C,"EnemySpawnTable entry 84 (area 3, 5 records from $0456D5; area 4 $045E03): +$E5 = 8, starts with Kunoichi_Start84 (code $23), idle Kunoichi_IdleB; also stored as +$80 by $020CCE/$020E18/$020F28. Seen in MAME 2026-12-20"
-02A45C,Kunoichi_Setup85,C,"EnemySpawnTable entry 85 (area 2 $044E4B/$044E58, area 4 $045EC9/$045ED6): +$E5 = 8, starts with Kunoichi_Start85 (code $23), idle Kunoichi_IdleB. Seen in MAME 2026-12-20"
-02A4B8,Kunoichi_Setup86,C,"EnemySpawnTable entry 86, also reached by jmp from $022DCE (the code $10 child spawned at $022C9E turns into it): 8 hits, idle Kunoichi_IdleC. Executed in coverage (MAME trace)"
+02A1D8,Kunoichi_Setup78,I,"Enemy_SpawnTable entry 78: code $10 kunoichi, state table $02A5BE (Kunoichi_Start81 then Kunoichi_UnusedStart), idle Kunoichi_IdleA. Never used: no enemy-script record has entry 78 and nothing else spawns by table index (ROM searched)"
+02A234,Kunoichi_Setup79,C,"Enemy_SpawnTable entry 79 (area 2 records $044E65/$044E72): code $10 kunoichi, starts with Kunoichi_Start79, idle Kunoichi_IdleA. Seen in MAME 2026-12-20"
+02A290,Kunoichi_Setup80,C,"Enemy_SpawnTable entry 80 (area 2, 6 records from $044C5B): code $10 kunoichi, starts with Kunoichi_Start80, idle Kunoichi_IdleA. Seen in MAME 2026-12-20"
+02A2EC,Kunoichi_Setup81,C,"Enemy_SpawnTable entry 81 (area 3 records $04556E/$04557B/$045614): code $10 kunoichi, Kunoichi_Start81 then Kunoichi_BecomeCode23, idle Kunoichi_IdleB. Seen in MAME 2026-12-20"
+02A348,Kunoichi_Setup82,I,Enemy_SpawnTable entry 82: like entry 81 with Kunoichi_UnusedStart in its state table ($02A9DC). Never used: no enemy-script record has entry 82 (ROM searched)
+02A3A4,Kunoichi_Setup83,C,"Enemy_SpawnTable entry 83 (area 2 $044D85, area 4 $045EAF): code $10 kunoichi, Kunoichi_Start80 then Kunoichi_BecomeCode23, idle Kunoichi_IdleB. Seen in MAME 2026-12-20"
+02A400,Kunoichi_Setup84,C,"Enemy_SpawnTable entry 84 (area 3, 5 records from $0456D5; area 4 $045E03): +$E5 = 8, starts with Kunoichi_Start84 (code $23), idle Kunoichi_IdleB; also stored as +$80 by $020CCE/$020E18/$020F28. Seen in MAME 2026-12-20"
+02A45C,Kunoichi_Setup85,C,"Enemy_SpawnTable entry 85 (area 2 $044E4B/$044E58, area 4 $045EC9/$045ED6): +$E5 = 8, starts with Kunoichi_Start85 (code $23), idle Kunoichi_IdleB. Seen in MAME 2026-12-20"
+02A4B8,Kunoichi_Setup86,C,"Enemy_SpawnTable entry 86, also reached by jmp from $022DCE (the code $10 child spawned at $022C9E turns into it): 8 hits, idle Kunoichi_IdleC. Executed in coverage (MAME trace)"
 02A514,Kunoichi_NextState,C,"+$0C of every kunoichi: Obj_NextState, then runs the new state. Seen in MAME 2026-12-20"
 02A51C,Kunoichi_BackToIdle,C,end of every state list: back to the idle routine +$40. Seen in MAME 2026-12-20
 02A524,Kunoichi_PickScriptA,C,"+$F2 = Kunoichi_ScriptTableA[+$F9], +$F6 = 0, event +$F9 = 8, then Kunoichi_NextState (idle routines A and C). Seen in MAME 2026-12-20"
@@ -4025,7 +4025,7 @@ addr,name,tag,note
 02C194,KunoichiProj_StartEnd,C,"state reached from KunoichiProj_Start; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls"
 02C19A,KunoichiProj_Aim,C,direction to the nearer of the two players (ram_102C6C / ram_102D6C) into +$AC / +$AE. Executed in coverage (MAME trace)
 02C1F6,KunoichiProj_AimAim,C,"state reached from KunoichiProj_Aim; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls"
-02C206,KunoichiProj_AimAtShadow,C,no player alive (+$AE still $FFFF): aims at SHADOW_OBJ. Forced in MAME 2026-12-20 from a saved state (+$AE = $FFFF at $02C1F6)
+02C206,KunoichiProj_AimAtShadow,C,no player alive (+$AE still $FFFF): aims at tShadowObj. Forced in MAME 2026-12-20 from a saved state (+$AE = $FFFF at $02C1F6)
 02C230,Kunoichi_MoveA13,C,"script A13: jump (sub-actions 7, 8, 9). Executed in coverage (MAME trace)"
 02C276,Kunoichi_MoveA13WaitAnim08,C,"state reached from Kunoichi_MoveA13; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls"
 02C29A,Kunoichi_MoveA13Move,C,"state reached from Kunoichi_MoveA13; ran in MAME (forced spawns of entries 78-86, 2026-12-22); name from what the code calls"
@@ -4146,12 +4146,12 @@ addr,name,tag,note
 02D090,Kunoichi_DefeatedValues,C,"values read by Kunoichi_DefeatedTable (code read 2026-12-22) [read in MAME, step 6]"
 02D09C,Kunoichi_DefeatedValues2,C,"values read by Kunoichi_DefeatedTable (code read 2026-12-22) [read in MAME, step 6]"
 02D0A8,Kunoichi_DefeatedValues3,C,"values read by Kunoichi_DefeatedTable (code read 2026-12-22) [read in MAME, step 6]"
-02D0B4,HannyaMask_Setup87,C,"EnemySpawnTable entry 87 (area 3 record $045790, 2-player games only: record condition 2): code $31 flying hannya mask, starts with HannyaMask_Start87. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)"
-02D10E,HannyaMask_Setup88,C,"EnemySpawnTable entry 88: no enemy-script record uses it, so it never runs in play. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)"
-02D168,HannyaMask_Setup89,C,"EnemySpawnTable entry 89 (area 3, 5 records from $045776). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)"
-02D1C2,HannyaMask_Setup90,C,EnemySpawnTable entry 90 (area 3 $04579D; $0457C4 in 2-player games). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
-02D21C,HannyaMask_Setup91,C,"EnemySpawnTable entry 91 (area 3 $045783, $0457D1). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)"
-02D276,HannyaMask_Setup92,C,"EnemySpawnTable entry 92: no enemy-script record uses it, so it never runs in play. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)"
+02D0B4,HannyaMask_Setup87,C,"Enemy_SpawnTable entry 87 (area 3 record $045790, 2-player games only: record condition 2): code $31 flying hannya mask, starts with HannyaMask_Start87. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)"
+02D10E,HannyaMask_Setup88,C,"Enemy_SpawnTable entry 88: no enemy-script record uses it, so it never runs in play. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)"
+02D168,HannyaMask_Setup89,C,"Enemy_SpawnTable entry 89 (area 3, 5 records from $045776). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)"
+02D1C2,HannyaMask_Setup90,C,Enemy_SpawnTable entry 90 (area 3 $04579D; $0457C4 in 2-player games). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)
+02D21C,HannyaMask_Setup91,C,"Enemy_SpawnTable entry 91 (area 3 $045783, $0457D1). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)"
+02D276,HannyaMask_Setup92,C,"Enemy_SpawnTable entry 92: no enemy-script record uses it, so it never runs in play. Forced in MAME 2026-12-20 from a saved state (spawn index overridden at $005506)"
 02D2D0,HannyaMask_UnusedNextState,I,"+$0C of all six setups (Obj_NextState), but no routine of the mask engine jumps through +$0C and the state tables +$F2 ($02D2E8-$02D360) are never read: never runs"
 02D2D8,HannyaMask_Setup87Values,I,values read by HannyaMask_Setup87Table (code read 2026-12-22)
 02D2E8,HannyaMask_Setup87Table,I,pointer table read by HannyaMask_Setup87 (code read 2026-12-22)
@@ -4266,7 +4266,7 @@ addr,name,tag,note
 02E024,HannyaMask_OutsideRange,C,"d0 = 1 when the screen X in d0 is outside [d1, d1 + d2). Seen in MAME 2026-12-20 (area 3 records spawned from a saved state)"
 02E034,HannyaMask_DefeatedTable,C,"pointer table read by HannyaMask_Defeated (code read 2026-12-22) [read in MAME, step 6]"
 02E038,HannyaMask_DefeatedValues,C,"values read by HannyaMask_DefeatedTable (code read 2026-12-22) [read in MAME, step 6]"
-02E044,General_SetDefaultsWave,C,"General as a wave enemy (code $2A, EnemySpawnTable entry 94, area 2 enemy script record $044B0C): +$BC = 0 (not the boss), waits for its wave. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C)."
+02E044,General_SetDefaultsWave,C,"General as a wave enemy (code $2A, Enemy_SpawnTable entry 94, area 2 enemy script record $044B0C): +$BC = 0 (not the boss), waits for its wave. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C)."
 02E08A,General_WaitWave,C,"General (wave): waits until its wave is current, takes a scroll lock, walks in from the screen side. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C)."
 02E0C6,General_WalkIn,C,General (wave): walks in until on screen. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C).
 02E0DC,General_WaveThink,C,"General (wave): gets to the player's depth, then General_WaveChoose. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C)."
@@ -4285,7 +4285,7 @@ addr,name,tag,note
 02E2D6,General_Think,C,"General: gets to the player's depth, then General_Choose. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end)."
 02E2E8,General_Choose,C,"General: past $78 px walks closer (General_Approach), within $32 px General_Retreat, else a random spell sequence from General_SpellTable. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end)."
 02E320,General_Approach,C,General: walks at speed 2 toward the player. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
-02E34A,General_Retreat,C,"General: sub-action 9 (or 4, by Rand_Byte + DIFFICULTY) while backing off, then runs away 32 frames toward the centre (sub-action 1). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end)."
+02E34A,General_Retreat,C,"General: sub-action 9 (or 4, by Rand_Byte + bDifficulty) while backing off, then runs away 32 frames toward the centre (sub-action 1). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end)."
 02E372,General_RetreatLaunch,C,"sets its speed; sets its speed toward the target; after General_Retreat (code read 2026-12-22) [ran in MAME, step 6]"
 02E398,General_RetreatAnim,C,"sets its speed; aims at a player; sets its speed toward the target; until its animation ends; moves; sub-action $1; after General_RetreatLaunch (code read 2026-12-22) [ran in MAME, step 6]"
 02E3E6,General_RetreatRun,C,"General: the run of General_Retreat; the boss returns to General_Think, the wave one to General_WaveThink. Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end)."
@@ -4320,7 +4320,7 @@ addr,name,tag,note
 02E858,General_WalkOff,C,"General (wave) at 0 hits: walks off to the right, then Task_Kill. Seen in MAME 2026-12-20 (from a saved state: area 2 enemy script started at record $044B0C)."
 02E872,General_WalkOffEnd,C,"sets its speed; tests where it is on the screen; ends the object; moves with its speed; after General_WalkOff (code read 2026-12-22) [ran in MAME, step 6]"
 02E88A,General_HumSound,C,General: sound $185A every 120 frames (100 PAL). Seen in MAME 2026-12-20 (area 4 boss fight from a saved state; area 4 enemy script pointed at its end).
-02E8A8,General_HumSoundPAL,C,General_HumSound: the PAL delay. Forced in MAME 2026-12-20 (mame_force.lua): Z flag cleared at $02E8A4 (PAL_TIMING).
+02E8A8,General_HumSoundPAL,C,General_HumSound: the PAL delay. Forced in MAME 2026-12-20 (mame_force.lua): Z flag cleared at $02E8A4 (lPalTiming).
 02E8B0,Monarch_Start,C,"Dark Monarch: code $2F, sub-action 9 (in a red cloak), 15 hits; stands on the giant head (Area4Boss_HeadArrive). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked)."
 02E904,Monarch_RideHead,C,"Dark Monarch: follows the giant head until it sets +$BD. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked)."
 02E922,Monarch_Intro,C,"Dark Monarch: sub-action $0A, then sub-action $0B, fix block $25 (text DON'T STAND IN MY WAY!), sound $F4, 100 frames (83 PAL). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked)."
@@ -4334,7 +4334,7 @@ addr,name,tag,note
 02EA26,Monarch_Think,C,"Dark Monarch: gets to the player's depth, then Monarch_Choose. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game)."
 02EA38,Monarch_Choose,C,"Dark Monarch: past $78 px Monarch_Approach, within $32 px Monarch_Retreat, else slash (sub-action 1 or 2, Monarch_Slash). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game)."
 02EA6E,Monarch_Approach,C,"Dark Monarch: past $96 px leaps at the player (Monarch_Leap), else walks (sub-action $12). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game)."
-02EAD6,Monarch_Retreat,C,"Dark Monarch: sub-action 6 (or 1, by Rand_Byte + DIFFICULTY) while backing off, then leaps toward the centre. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game)."
+02EAD6,Monarch_Retreat,C,"Dark Monarch: sub-action 6 (or 1, by Rand_Byte + bDifficulty) while backing off, then leaps toward the centre. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game)."
 02EAFE,Monarch_RetreatLaunch,C,"sets its speed; sets its speed toward the target; after Monarch_Retreat (code read 2026-12-22) [ran in MAME, step 6]"
 02EB28,Monarch_RetreatAnim,C,"sets its speed; goes on with Monarch_Leap, Monarch_Think; aims at a player; sets its speed toward the target; until its animation ends; moves; after Monarch_RetreatLaunch (code read 2026-12-22) [ran in MAME, step 6]"
 02EB7E,Monarch_Leap,C,"Dark Monarch: sub-actions 3 (crouch), 4 (air), 5 (landing), then the next step (+$0C). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game)."
@@ -4367,9 +4367,9 @@ addr,name,tag,note
 02EFEE,Monarch_Cloak,C,"The Dark Monarch's red cloak thrown off in his intro: code $2F sub-action $0C, sound $1893, flies off to the right for 60 frames. Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game; snapshots checked)."
 02F044,Monarch_CloakFall,C,"moves up and down with gravity; sets its speed; ends the object; waits +$B0 frames; moves; after Monarch_Cloak (code read 2026-12-22) [ran in MAME, step 6]"
 02F05C,Monarch_HumSound,C,"Dark Monarch: sound $185A every 120 frames (100 PAL). Seen in MAME 2026-12-20 (from a state saved when the area 4 boss controller became the Dark Monarch, 1-player game)."
-02F07A,Monarch_HumSoundPAL,C,Monarch_HumSound: the PAL delay. Forced in MAME 2026-12-20 (mame_force.lua): Z flag cleared at $02F076 (PAL_TIMING).
+02F07A,Monarch_HumSoundPAL,C,Monarch_HumSound: the PAL delay. Forced in MAME 2026-12-20 (mame_force.lua): Z flag cleared at $02F076 (lPalTiming).
 02F082,Puppet_GeneralStart,C,"The General's puppet (code $2B, red, +$BC = 0) on a neck coming out of the giant head, upper lane, home at camera X+$E2. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked)."
-02F0C0,Puppet_MonarchStart,C,"The Dark Monarch's puppet (code $2C, blue, +$BC = 1) on a neck coming out of the giant head, lower lane, home at camera X+$EC; sets DISPLAY_FLAGS bit 6. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked)."
+02F0C0,Puppet_MonarchStart,C,"The Dark Monarch's puppet (code $2C, blue, +$BC = 1) on a neck coming out of the giant head, lower lane, home at camera X+$EC; sets bDisplayFlags bit 6. Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked)."
 02F102,Puppet_Init,C,"Puppet: hit routine Puppet_OnHit, then fades in (+$69). Seen in MAME 2026-12-20 (final boss fight from a saved state at Area4Boss_FinalStart; snapshots checked)."
 02F14C,Puppet_InitZoom,C,"changes its size; after Puppet_Init (code read 2026-12-22) [ran in MAME, step 6]"
 02F162,Puppet_InitZoom2,C,"sets its speed; changes its size; after Puppet_InitZoom (code read 2026-12-22) [ran in MAME, step 6]"
@@ -4421,7 +4421,7 @@ addr,name,tag,note
 02F9CE,BlueDragon_Breath,C,"Blue dragon: moves to X $140 and height $40, then sub-action 1 spits BlueDragon_Fireball at animation flag bit 3. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it)."
 02F9DA,BlueDragon_BreathMove,C,"moves; sub-action $1; after BlueDragon_Breath (code read 2026-12-22) [ran in MAME, step 6]"
 02FA20,BlueDragon_BreathSpawn,C,"spawns BlueDragon_Fireball; acts on a given animation frame; after BlueDragon_BreathMove (code read 2026-12-22) [ran in MAME, step 6]"
-02FA40,BlueDragon_BreathRest,C,"Blue dragon: rests (8 - DIFFICULTY) * 16 + 30 frames, sinking to height $30. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it)."
+02FA40,BlueDragon_BreathRest,C,"Blue dragon: rests (8 - bDifficulty) * 16 + 30 frames, sinking to height $30. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it)."
 02FA64,BlueDragon_BreathRestWait,C,"waits +$B0 frames; after BlueDragon_BreathRest (code read 2026-12-22) [ran in MAME, step 6]"
 02FA88,BlueDragon_Rain,C,"Blue dragon: moves to X $160 and height $20, spawns one BlueDragon_Fish, then rests 50-113 frames. Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it)."
 02FA94,BlueDragon_RainRandom,C,"random choice; spawns BlueDragon_Fish; moves; after BlueDragon_Rain (code read 2026-12-22) [ran in MAME, step 6]"
@@ -4450,16 +4450,16 @@ addr,name,tag,note
 02FDE8,BlueDragon_FishMove,C,"sets its speed; moves with its speed; after BlueDragon_FishWait2 (code read 2026-12-22) [ran in MAME, step 6]"
 02FDFC,BlueDragon_FishOnHit,C,"BlueDragon_Fish: struck with +$E8 bit 5, it flies off to the right (BlueDragon_FishStruck). Seen in MAME 2026-12-20 (from a saved state made when Yoshitsune's forced death spawned it)."
 02FE1A,BlueDragon_FishStruck,C,"BlueDragon_Fish: speed 8 to the right. Forced in MAME 2026-12-20 (blue dragon state, mame_force.lua): +$E8 = $20 written at $02FDFC."
-02FE28,BlueDragon_Fireball,C,"Blue dragon's fireball: code $32 sub-action 3, sound $1AC4, falls from height $90 to the roof; bursts (sub-action 4), then sweeps left as a ring of fire (sub-action 5, sound $1AC9) after BlueDragon_FireballDelay by DIFFICULTY. [seen in MAME 2026-12-27]"
+02FE28,BlueDragon_Fireball,C,"Blue dragon's fireball: code $32 sub-action 3, sound $1AC4, falls from height $90 to the roof; bursts (sub-action 4), then sweeps left as a ring of fire (sub-action 5, sound $1AC9) after BlueDragon_FireballDelay by bDifficulty. [seen in MAME 2026-12-27]"
 02FE90,BlueDragon_FireballBurst,C,"Blue dragon's fireball: bursts on the roof, sub-action 4. [seen in MAME 2026-12-27]"
 02FEC0,BlueDragon_FireballRing,C,"Blue dragon's fireball: the ring of fire sweeps left, sound $1AC9, sub-action 5. [seen in MAME 2026-12-27]"
 02FEDE,BlueDragon_FrameAndCollide,C,"frame end: animation, size, place on screen, collision list A, draw list (code read 2026-12-22) [ran in MAME, step 6]"
 02FF0C,BlueDragon_FireballResume,C,"goes on with the saved routine; sets or uses its hit routine; after BlueDragon_Fireball (code read 2026-12-22) [ran in MAME, step 6]"
-02FF20,BlueDragon_FireballDelay,C,"BlueDragon_Fireball: wait before the ring sweeps, one word per DIFFICULTY. [seen in MAME 2026-12-27]"
-02FF6E,Prop_StoneLantern,C,"EnemySpawnTable entry 99, code $00 sub-action $30: stone lantern (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-02FF7C,Prop_StreetLamp,C,"EnemySpawnTable entry 100, code $00 sub-action $32: street lamp (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-02FF8A,Prop_Spawn101,C,"EnemySpawnTable entry 101, code $00 sub-action $44; ran, but nothing new showed on screen in 1,000 frames (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-02FF98,Prop_GoldenStatueRock,C,"EnemySpawnTable entry 102, code $00 sub-action $35: dark rock with a golden figure (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+02FF20,BlueDragon_FireballDelay,C,"BlueDragon_Fireball: wait before the ring sweeps, one word per bDifficulty. [seen in MAME 2026-12-27]"
+02FF6E,Prop_StoneLantern,C,"Enemy_SpawnTable entry 99, code $00 sub-action $30: stone lantern (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+02FF7C,Prop_StreetLamp,C,"Enemy_SpawnTable entry 100, code $00 sub-action $32: street lamp (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+02FF8A,Prop_Spawn101,C,"Enemy_SpawnTable entry 101, code $00 sub-action $44; ran, but nothing new showed on screen in 1,000 frames (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+02FF98,Prop_GoldenStatueRock,C,"Enemy_SpawnTable entry 102, code $00 sub-action $35: dark rock with a golden figure (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 02FFA4,Prop_SetDefaults,C,"shared setup of the code $00 props, entries 99-102 (code read) [ran in MAME, step 6]"
 02FFD2,Prop_SetDefaultsWaitWave,C,"tests where it is on the screen; waits for its wave; ends the object; after Prop_SetDefaults (code read 2026-12-22) [ran in MAME, step 6]"
 030024,Prop_FrameNoCollide,C,"frame end: animation, size, place on screen, no collision, draw list (code read 2026-12-22) [ran in MAME, step 6]"
@@ -4477,8 +4477,8 @@ addr,name,tag,note
 0301E8,Prop_OnHitWait4,C,"waits +$B0 frames; after Prop_OnHitRandom2 (code read 2026-12-22) [ran in MAME, step 6]"
 030200,Debris_BounceInit,C,"a piece of debris with random place and speed (table dat_01DF10) (code read 2026-12-22) [ran in MAME, step 6]"
 03025E,Debris_BounceRun,C,"falls, bounces with sound $70, then ends (code read 2026-12-22) [ran in MAME, step 6]"
-030298,SpikedWall_Spawn104,C,"EnemySpawnTable entry 104, code $00 sub-action $3E: spiked wall on wheels pushed in from the left; sets +$BC then shares entry 103's setup (forced spawn in area 1, MAME snapshots, 2026-12-21)"
-03029E,SpikedWall_Spawn103,C,"EnemySpawnTable entry 103: spiked wall with +$BC clear; ran, but the wall stayed off screen in 1,000 frames (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+030298,SpikedWall_Spawn104,C,"Enemy_SpawnTable entry 104, code $00 sub-action $3E: spiked wall on wheels pushed in from the left; sets +$BC then shares entry 103's setup (forced spawn in area 1, MAME snapshots, 2026-12-21)"
+03029E,SpikedWall_Spawn103,C,"Enemy_SpawnTable entry 103: spiked wall with +$BC clear; ran, but the wall stayed off screen in 1,000 frames (forced spawn in area 1, MAME snapshots, 2026-12-21)"
 030304,SpikedWall_Move,C,"spiked wall state: moves right at 1.5 px per frame while +$BC is set (MAME trace) [ran in MAME: coverage or forced runs, checked 2026-12-22]"
 030388,SpikedWall_MoveEnd,C,"ends the object; changes its size; after SpikedWall_Move (code read 2026-12-22) [ran in MAME, step 6]"
 030394,SpikedWall_OnHit,C,"hit routine (+$EA) of the spiked wall [ran in MAME: coverage or forced runs, checked 2026-12-22]"
@@ -4491,9 +4491,9 @@ addr,name,tag,note
 030604,DifficultyMenu_Run,C,"left / right choose a difficulty (or the VS mode line once unlocked), a button starts (code read 2026-12-22) [ran in MAME, step 6]"
 0306EE,VsCommand_Start,C,"the secret command that unlocks the VS mode, first step: watches the pads of both players (code read 2026-12-22) [ran in MAME, step 6]"
 030728,VsCommand_Step2,C,"second step of the command (code read 2026-12-22) [ran in MAME, step 6]"
-030738,VsCommand_Step3,C,"third step: AES_MENU_LINE 1, the VS MODE line (code read 2026-12-22) [ran in MAME, step 6]"
+030738,VsCommand_Step3,C,"third step: wAesMenuLine 1, the VS MODE line (code read 2026-12-22) [ran in MAME, step 6]"
 030764,VsCommand_Step4,C,"fourth step (code read 2026-12-22) [ran in MAME, step 6]"
-03078A,VsCommand_Done,C,"AES_MENU_LINE 2: VS difficulties (code read 2026-12-22) [ran in MAME, step 6]"
+03078A,VsCommand_Done,C,"wAesMenuLine 2: VS difficulties (code read 2026-12-22) [ran in MAME, step 6]"
 030792,Debug_UnusedPaletteEditor,I,"a palette editor on the fix layer (PALETTE CODE, PALETTE DATA R G B), gated by bit 7 of $100001; nothing reaches it (ROM searched) (code read 2026-12-22)"
 0307D0,PalEdit1_Open,I,part of Debug_UnusedPaletteEditor: draws the text (code read 2026-12-22)
 030806,PalEdit1_Input,I,"part of Debug_UnusedPaletteEditor: pad to palette number, colour, R, G, B (code read 2026-12-22)"
@@ -4724,7 +4724,7 @@ addr,name,tag,note
 0337E0,ViewerObject_Run,C,"P1 A / B change code and sub-action, the P2 stick scrolls (code read 2026-12-22) [ran in MAME, step 6]"
 0338AE,ViewerCursor_Init,C,"the cross that measures distances (code read 2026-12-22) [ran in MAME, step 6]"
 0338F6,ViewerCursor_Run,C,"P1 stick moves it, D switches to the range box (code read 2026-12-22) [ran in MAME, step 6]"
-033AB6,Ending_Init,C,"GameStart_Run with AREA 4: the ending, fades; MAME frame log"
+033AB6,Ending_Init,C,"GameStart_Run with wArea 4: the ending, fades; MAME frame log"
 033B10,Ending_Show,C,first frame after the fade; MAME frame log
 033B7E,Ending_Scene,C,"the ending scene (flying castle, region text by Ending_Text), about 3,000 frames; MAME frame log"
 033B80,Ending_Start,C,"starts Ending_Controller (code read 2026-12-22) [ran in MAME, step 6]"
@@ -4738,7 +4738,7 @@ addr,name,tag,note
 033CA2,Ending_Picture1Palette,C,"palette of the first picture (code read 2026-12-22) [ran in MAME, step 6]"
 033CC0,Ending_Picture1,C,"sound $44, picture $5C (code read 2026-12-22) [ran in MAME, step 6]"
 033CFA,Ending_Picture1FadeIn,C,"then Ending_Text (code read 2026-12-22) [ran in MAME, step 6]"
-033D04,Ending_Text,C,ending task: prints the region's ending text from dat_04D0C0 indexed by REGION
+033D04,Ending_Text,C,ending task: prints the region's ending text from dat_04D0C0 indexed by bRegion
 033D6E,Ending_TextHold,C,"sound $F8, 200 frames (code read 2026-12-22) [ran in MAME, step 6]"
 033D9C,Ending_TextClear,C,"clears the text (code read 2026-12-22) [ran in MAME, step 6]"
 033DB0,Ending_Picture1FadeOut,C,"palette fade (code read 2026-12-22) [ran in MAME, step 6]"
@@ -4835,7 +4835,7 @@ addr,name,tag,note
 03509E,PalEdit2_TextPalNo,C,PAL_NO= (code read; used in MAME 2026-12-22)
 0350A6,PalEdit2_TextRgb,C,R G B (code read; used in MAME 2026-12-22)
 0350B0,PalEdit2_TextRows,C,0 to F (code read; used in MAME 2026-12-22)
-0350C2,Raster_Update,C,"chooses the line effect of the frame by RASTER_KIND, off when RASTER_ON is 0 (code read 2026-12-22) [ran in MAME, step 6]"
+0350C2,Raster_Update,C,"chooses the line effect of the frame by wRasterKind, off when bRasterOn is 0 (code read 2026-12-22) [ran in MAME, step 6]"
 0350E2,Raster_Kinds,C,"routine by effect (code read 2026-12-22) [read in MAME, step 6]"
 0350FE,Raster_Wave,C,"kind 0: sine wave on one layer, every line (code read 2026-12-22) [ran in MAME, step 6]"
 035182,Raster_Zoom,C,"kind 1: rows stretched with a table (area change) (code read 2026-12-22) [ran in MAME, step 6]"
@@ -4863,24 +4863,24 @@ addr,name,tag,note
 03589A,Raster_ShrinkRows,C,"16 shrink words per size (code read 2026-12-22) [read in MAME, step 6]"
 03989A,Raster_Offsets,C,"multiples of 80, X offset by size (code read 2026-12-22) [read in MAME, step 6]"
 039A9A,Raster_ZoomCurve,C,"curve of kind 1, one byte per line (code read 2026-12-22) [read in MAME, step 6]"
-0402E8,BackgroundMaps,C,"pointers to the background maps: columns, rows, first row, picture number of each screen (code read, $00451E)"
-0435FA,EnemySpawnTable,C,"110 longs read at $005506: top byte -> +$FA, low 24 bits = routine handed to Task_Spawn (code read)"
+0402E8,BgLayer_Maps,C,"pointers to the background maps: columns, rows, first row, picture number of each screen (code read, $00451E)"
+0435FA,Enemy_SpawnTable,C,"110 longs read at $005506: top byte -> +$FA, low 24 bits = routine handed to Task_Spawn (code read)"
 0437D6,EnemyScript_Demo1,C,area enemy script 7 (dat_0437B2): first attract demo stage; commands listed one a line
 043914,EnemyScript_Demo2,C,area enemy script 8 (dat_0437B2): second attract demo stage
 043A17,EnemyScript_Area1,C,area enemy script 0 (dat_0437B2): area 1 (memory: script pointer poked to its end reaches Kojiro)
 04451F,EnemyScript_Area2,C,area enemy script 1 (dat_0437B2): area 2
 045083,EnemyScript_Area3,C,area enemy script 2 (dat_0437B2): area 3
 045A11,EnemyScript_Area4,C,area enemy script 3 to 6 (dat_0437B2): area 4; entries 4 to 6 point to it too
-046D50,AreaTitleText_Japan,I,"per-area list of {position, text} drawn at the area start when REGION is 0 (Japan)"
+046D50,AreaTitleText_Japan,I,"per-area list of {position, text} drawn at the area start when bRegion is 0 (Japan)"
 046D68,AreaTitleText_Export,C,"per-area list of text pieces drawn at the area start for the other regions [read in MAME, step 6]"
-046F1C,DemoInputs1,C,"recorded inputs of a demo: P1CNT and P2CNT of each frame, read at $0016C4"
-047F1C,DemoInputs2,C,recorded inputs of the other demo
-04BFD4,Fix_DrawRegionText,C,draws text block d0 of the current REGION (pointer table dat_04BED4 per region) with Fix_DrawBlock
-04D816,BuildDate,C,TUE DEC 01 09:17:49 1992
-054060,RegionBlocks,C,"one list of 61 fix layer blocks and texts per REGION (Fix_DrawRegionBlock, Fix_PrintRegionText)"
+046F1C,Demo_Inputs1,C,"recorded inputs of a demo: P1CNT and P2CNT of each frame, read at $0016C4"
+047F1C,Demo_Inputs2,C,recorded inputs of the other demo
+04BFD4,Fix_DrawRegionText,C,draws text block d0 of the current bRegion (pointer table dat_04BED4 per region) with Fix_DrawBlock
+04D816,Game_BuildDate,C,TUE DEC 01 09:17:49 1992
+054060,BgLayer_RegionBlocks,C,"one list of 61 fix layer blocks and texts per bRegion (Fix_DrawRegionBlock, Fix_PrintRegionText)"
 080000,SpriteData_Root,C,"two pointers: the picture groups and the animation tree (Obj_Draw, Anim_FrameOf)"
-080008,PictureGroups,C,63 picture groups: table of the pictures of each; $FFFFFFFF = no such group (read by Obj_Draw)
-080104,AnimationTree,C,"table by character code, then by sub-action, then the script (Anim_FrameOf)"
+080008,Sprite_PictureGroups,C,63 picture groups: table of the pictures of each; $FFFFFFFF = no such group (read by Obj_Draw)
+080104,Anim_Tree,C,"table by character code, then by sub-action, then the script (Anim_FrameOf)"
 089B1E,Anim_UnusedScript089B1E,I,"animation script (9 frames, ends with a command) that no animation table points to: nothing in the ROM holds its address (ROM searched, 2026-12-22)"
 08A7E6,Anim_UnusedScript08A7E6,I,"animation script (2 frames) that no animation table points to: nothing in the ROM holds its address (ROM searched, 2026-12-22)"
 08C53E,Anim_UnusedScript08C53E,I,"animation script (7 frames) that no animation table points to: nothing in the ROM holds its address (ROM searched, 2026-12-22)"

@@ -183,9 +183,9 @@ with its two bytes swapped, so the bytes in the file are the reverse pair of the
 | Patch | CPU address | Instruction | CPU bytes | File offset | File bytes |
 |---|---|---|---|---|---|
 | viewer | `$032F6C` | `bne.b` → `bra.b` (title C test of bit 4) | `66 02` → `60 02` | `0x032F6C` | `02 66` → `02 60` |
-| vs | `$03060C` | `move.w AES_MENU_LINE,d0` → `moveq #2,d0; nop` | `30 2D 61 D2` → `70 02 4E 71` | `0x03060C` | `2D 30 D2 61` → `02 70 71 4E` |
+| vs | `$03060C` | `move.w wAesMenuLine,d0` → `moveq #2,d0; nop` | `30 2D 61 D2` → `70 02 4E 71` | `0x03060C` | `2D 30 D2 61` → `02 70 71 4E` |
 | vs | `$030668` | `bne.b` → `bra.b` (VS MODE line shown) | `66 06` → `60 06` | `0x030668` | `06 66` → `06 60` |
-| vs | `$0306CE` | `bne.b` → `nop` (VS on every line, `GAME_FLAGS` bit 3) | `66 06` → `4E 71` | `0x0306CE` | `06 66` → `71 4E` |
+| vs | `$0306CE` | `bne.b` → `nop` (VS on every line, `bGameFlags` bit 3) | `66 06` → `4E 71` | `0x0306CE` | `06 66` → `71 4E` |
 | endings | `$009D78` | `move.b P1 form,d0; add.b P2 form,d0` → `moveq #3,d0; nop; nop; nop` | `10 2D AC FA D0 2D AD FA` → `70 03 4E 71 4E 71 4E 71` | `0x009D78` | `2D 10 FA AC 2D D0 FA AD` → `03 70 71 4E 71 4E 71 4E` |
 
 MAME prints `WRONG CHECKSUMS` (its own ROM database) and runs; the European MVS BIOS and the game ran
@@ -209,7 +209,7 @@ starts, so the bit must be set **after the coin is inserted** and before Start.
 4. Press Start. After the opening scene (about 45 seconds, let it run) the AREA SELECT screen shows `1`.
 5. Up or Right adds 1, Down or Left takes 1 (1 to 9, wrapping); A, B, C or D starts.
 
-| Shown | `AREA` | Starts |
+| Shown | `wArea` | Starts |
 |---|---|---|
 | 1-4 | 0-3 | that area (4, the dragon's area, seen; 1-3 read in the code) |
 | 5 | 4 | the ending: the dragon's castle falls, the princess's speech |
@@ -219,10 +219,10 @@ starts, so the bit must be set **after the coin is inserted** and before Start.
 
 ![Universe BIOS 4.0 area select: In Game Menu, Patch Memory $100001 = $10, AREA SELECT 1 and 4, area 4, ending (5), staff roll (6), VS stage (9)](guide/Area_select_Unibios40.png)
 
-In the code: `$009348` (a task spawned at `$008C58` when the game starts) runs only when `AREA` is 0 and
-bit 4 is set; it also copies the low two bits of `$100198` to `ENDING_FORMS`. The digit comes from
-`dat_048F92`; `$1001EE` masks `$09` (Up, Right) and `$06` (Down, Left) step `AREA`, `$F0` (A-D) leaves.
-`GameStart_Run` then sends `AREA` 4 to `Ending_Init` and 5 to `StaffRoll_Init`.
+In the code: `$009348` (a task spawned at `$008C58` when the game starts) runs only when `wArea` is 0 and
+bit 4 is set; it also copies the low two bits of `$100198` to `wEndingForms`. The digit comes from
+`dat_048F92`; `$1001EE` masks `$09` (Up, Right) and `$06` (Down, Left) step `wArea`, `$F0` (A-D) leaves.
+`GameStart_Run` then sends `wArea` 4 to `Ending_Init` and 5 to `StaffRoll_Init`.
 
 MAME run (`tools/mame_sched.lua`, frames at 60 per second): 1900 Coin 1, 1960 Start+A+B+C, 1990 Down,
 2020 Down, 2050 A, 2110 A, 2140 Right, 2170 Right, 2200 A, 2230-2350 Right x5, 2380 A, 2410 Right,
@@ -247,7 +247,7 @@ branch in `StaffRoll_End` (C, code read and forced run):
 
 - `Ending_SetForms` (`$009D66`) runs when the last fight is won. It stores
   `(P1 form + P2 form) & 3` (block field +$8E: 0 hero, 1 Mike Walsh, 2 Crow Tengu God, 3 Kirimaru;
-  a player who is not playing counts 0) in `ENDING_FORMS` (`$10E1D0`, word; the low byte is `$10E1D1`).
+  a player who is not playing counts 0) in `wEndingForms` (`$10E1D0`, word; the low byte is `$10E1D1`).
 - Bit 0 set: `StaffRoll_Start` calls `StaffRoll_StartBlossoms` (`$00A136`), the staff roll over a dark
   sky with falling cherry blossoms (background pictures `$76` / `$77`) instead of the scrolling green
   field (pictures `$95` / `$92`). Same text, same length (3,333 frames from `StaffRoll_Start` to END in
@@ -267,7 +267,7 @@ owner's "monks" are these objects is I (picture match).
 
 ### Forcing both variants
 
-Checked on 2026-12-15 in MAME. `ENDING_FORMS` has only two writers: `Ending_SetForms` at the last
+Checked on 2026-12-15 in MAME. `wEndingForms` has only two writers: `Ending_SetForms` at the last
 clear, and the area select (debug switch bit 4). After the last fight, nothing writes it again, so one
 write during the ending scene is enough.
 
@@ -290,7 +290,7 @@ write during the ending scene is enough.
   card (`REG_CRDUNLOCK1/2`) and copies the program from `$000000` (card 1) and then from `$080000`
   (card 2) to `$800000`, 512 KB each with a compare (`$033682`): a tool that writes the 1 MB program
   onto two large RAM cards.
-- **Build date** `TUE DEC 01 09:17:49 1992` (`BuildDate`), printed on the fix layer only by
+- **Build date** `TUE DEC 01 09:17:49 1992` (`Game_BuildDate`), printed on the fix layer only by
   `$0334F0` (`$0334E6`, debug switch bit 7).
 - **Unreferenced card code**: `$0060B6` calls the system ROM CARD with `BIOS_CRDF` = 4 after the card
   check `$00609A`; no branch, call or pointer reaches it (traced only by the speculative pass).

@@ -50,8 +50,8 @@ dat_040000:
 	dc.w	0x1A66,0x1A67,0x1AD8,0x1AD9,0x1ADA,0x1ADB,0x1ADC,0x1ADD
 	dc.w	0x1ADF,0x1AB9,0x1AE0,0x1846,0x1847,0x1848,0x189E,0x189F
 	dc.w	0x18CB,0x00D8,0x00DC,0x18E6
-| BackgroundMaps [C] pointers to the background maps: columns, rows, first row, picture number of each screen (code read, $00451E)
-BackgroundMaps:
+| BgLayer_Maps [C] pointers to the background maps: columns, rows, first row, picture number of each screen (code read, $00451E)
+BgLayer_Maps:
 	dc.l	dat_04040C
 	dc.l	dat_040442
 	dc.l	dat_040466
@@ -1182,9 +1182,9 @@ dat_043582:
 	dc.b	0x00,0x25,0x00,0x00,0x00,0x30,0x00,0x00,0x00,0x40,0x00,0x00,0x00,0x03,0x00,0x00
 	dc.b	0x00,0x04,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-| EnemySpawnTable [C] 110 longs read at $005506: top byte -> +$FA, low 24 bits = routine handed to Task_Spawn (code read)
-| row [C]: EnemySpawnTable: object type in the top byte + address of the setup routine (read at $005506)
-EnemySpawnTable:
+| Enemy_SpawnTable [C] 110 longs read at $005506: top byte -> +$FA, low 24 bits = routine handed to Task_Spawn (code read)
+| row [C]: Enemy_SpawnTable: object type in the top byte + address of the setup routine (read at $005506)
+Enemy_SpawnTable:
 	dc.l	Ambience_SoundLoop
 	dc.l	Ambience_SoundLoop
 	dc.l	Villager_RedWoman
@@ -2737,7 +2737,7 @@ dat_046CC8:
 	dc.w	0x7078 ; dc.b	0x03	| VRAM address, high byte of the tiles
 	.ascii	"                     " ; dc.b	0xFF
 	dc.b	0xFF	| filler
-| AreaTitleText_Japan [I] per-area list of {position, text} drawn at the area start when REGION is 0 (Japan)
+| AreaTitleText_Japan [I] per-area list of {position, text} drawn at the area start when bRegion is 0 (Japan)
 AreaTitleText_Japan:
 	dc.l	dat_046DA0
 	dc.l	dat_046DC2
@@ -2800,8 +2800,8 @@ dat_046E98:
 	dc.b	0x4E,0xC6,0x4E,0xC7,0x4F,0x19,0x4F,0x1A,0x4F,0x1B,0x4F,0x1C,0x4F,0x1D,0x4F,0x1E
 	dc.b	0x4F,0x1F,0x4F,0x20,0x4F,0x21,0x4F,0x22,0x4F,0x23,0x4F,0x24,0x4F,0x25,0x4E,0xC8
 	dc.b	0x4E,0xC9,0x4E,0xCA
-| DemoInputs1 [C] recorded inputs of a demo: P1CNT and P2CNT of each frame, read at $0016C4
-DemoInputs1:
+| Demo_Inputs1 [C] recorded inputs of a demo: P1CNT and P2CNT of each frame, read at $0016C4
+Demo_Inputs1:
 	dc.b	0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
 	dc.b	0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xF7,0xFF,0xF7,0xFF
 	dc.b	0xF7,0xFF,0xF7,0xFF,0xF7,0xFF,0xF7,0xFF,0xF7,0xFF,0xF7,0xFF,0xF7,0xFF,0xF7,0xFF
@@ -3057,8 +3057,8 @@ dat_047B08:
 	dc.b	0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFD,0xFF,0xFD,0xFF,0xFD,0xFF,0xFD,0xFF
 	dc.b	0xFD,0xFF,0xF5,0xFF,0xF5,0xFF,0xF5,0xFF,0x10,0x78,0x0D,0x28,0x10,0x82,0x0D,0x28
 	dc.b	0x10,0x8C,0x0D,0x28
-| DemoInputs2 [C] recorded inputs of the other demo
-DemoInputs2:
+| Demo_Inputs2 [C] recorded inputs of the other demo
+Demo_Inputs2:
 	.fill	82,1,0xFF	| 047F1C-047F6D free (82 bytes)
 | row [C]: recorded inputs of the demo: P1CNT and P2CNT of each frame, eight frames a line
 dat_047F6E:
@@ -4581,11 +4581,11 @@ dat_04BF98:
 	dc.l	dat_04C5DE
 	dc.l	dat_04C620
 	dc.l	dat_04C6F4
-| Fix_DrawRegionText [C] draws text block d0 of the current REGION (pointer table dat_04BED4 per region) with Fix_DrawBlock
+| Fix_DrawRegionText [C] draws text block d0 of the current bRegion (pointer table dat_04BED4 per region) with Fix_DrawBlock
 Fix_DrawRegionText:
 	lea.l	(dat_04BED4,pc),a0	| 04BFD4
 	moveq	#0x0,d1	| 04BFD8
-	move.b	(REGION-A5_BASE,a5),d1	| 04BFDA
+	move.b	(bRegion-A5_BASE,a5),d1	| 04BFDA
 	add.w	d1,d1	| 04BFDE
 	add.w	d1,d1	| 04BFE0
 	movea.l	(a0,d1.w),a0	| 04BFE2
@@ -5401,8 +5401,8 @@ dat_04D7DA:
 	dc.w	0x0005,0x0003,0x0002,0x0003	| column, row, frames per letter, high byte of the tiles
 	.ascii	"REMEMBER,THERE IS ALWAYS EVIL" ; dc.b	0x0D
 	.ascii	"WHEN GOODNESS EXISTS." ; dc.b	0x00
-| BuildDate [C] TUE DEC 01 09:17:49 1992
+| Game_BuildDate [C] TUE DEC 01 09:17:49 1992
 | row [C]: build date
-BuildDate:
+Game_BuildDate:
 	.ascii	"TUE DEC 01 09:17:49 1992"
 	.org	0x50000,0xFF	| 04D82E-04FFFF free (10194 bytes)

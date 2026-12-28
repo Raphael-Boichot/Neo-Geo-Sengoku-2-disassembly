@@ -36,9 +36,9 @@ strike around the player, and a second press of A, B, C or D sends eight bolts s
 
 ## Time limits
 
-A form has 60 units of time, but a unit is a real second only at level 5 (`PowerDrainRates`). A form left aside
+A form has 60 units of time, but a unit is a real second only at level 5 (`Player_PowerDrainRates`). A form left aside
 wins back one unit every 4 seconds at every level, and one with 5 units or less cannot be chosen. At 0 the player is
-the hero again. The orbs' time also shrinks with the difficulty (`PowerUpDurations`); the yellow one has no limit.
+the hero again. The orbs' time also shrinks with the difficulty (`PowerUp_Durations`); the yellow one has no limit.
 Seconds, at 60 frames each:
 
 | Difficulty level | 1 | 2 | 3 | 4 (default) | 5 | 6 | 7 | 8 |

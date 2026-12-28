@@ -26,7 +26,7 @@
 	dc.l	0x00C00426
 	dc.l	0x00C00426
 	dc.l	0x00C00432
-	dc.l	VBlankHandler
+	dc.l	VBlank_Handler
 	dc.l	0x0010D814
 	dc.l	loc_000192
 	dc.l	loc_000192
@@ -39,10 +39,10 @@
 	dc.l	dat_000800
 	dc.l	dat_0009AC
 	dc.l	dat_000B58
-	jmp	(USER).l	| 000122
-	jmp	(PLAYER_START).l	| 000128
-	jmp	(DEMO_END).l	| 00012E
-	jmp	(COIN_SOUND).l	| 000134
+	jmp	(Game_User).l	| 000122
+	jmp	(Game_PlayerStart).l	| 000128
+	jmp	(Game_DemoEnd).l	| 00012E
+	jmp	(Game_CoinSound).l	| 000134
 	.fill	72,1,0xFF	| 00013A-000181 free (72 bytes)
 	dc.l	Header_SecurityCode
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01

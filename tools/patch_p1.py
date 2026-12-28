@@ -9,13 +9,13 @@ shows them. docs/undocumented.md explains each patch.
 import sys
 
 PATCHES = {
-    # title screen: open the debug keys (C = object viewer, D = program card copy) without DEBUG_SWITCHES bit 4
+    # title screen: open the debug keys (C = object viewer, D = program card copy) without bDebugSwitches bit 4
     'viewer': [(0x032F6C, '6602', '6002')],              # bne.b loc_032F70 -> bra.b
     # the level select shows the VS lines and VS MODE without the button codes
-    'vs': [(0x03060C, '302D', '7002'), (0x03060E, '61D2', '4E71'),   # move.w (AES_MENU_LINE),d0 -> moveq #2,d0; nop
+    'vs': [(0x03060C, '302D', '7002'), (0x03060E, '61D2', '4E71'),   # move.w (wAesMenuLine),d0 -> moveq #2,d0; nop
            (0x030668, '6606', '6006'),                   # bne.b loc_030670 -> bra.b (cursor reaches VS MODE)
-           (0x0306CE, '6606', '4E71')],                  # VS difficulties: GAME_FLAGS bit 3 always set
-    # Ending_SetForms: ENDING_FORMS = 3 whatever the forms (blossom staff roll and row of monks)
+           (0x0306CE, '6606', '4E71')],                  # VS difficulties: bGameFlags bit 3 always set
+    # Ending_SetForms: wEndingForms = 3 whatever the forms (blossom staff roll and row of monks)
     'endings': [(0x009D78, '102D', '7003'), (0x009D7A, 'ACFA', '4E71'),  # move.b (P1 form),d0 -> moveq #3,d0; nop
                 (0x009D7C, 'D02D', '4E71'), (0x009D7E, 'ADFA', '4E71')],  # add.b (P2 form),d0 -> nop; nop
 }

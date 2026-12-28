@@ -10,7 +10,7 @@
 #   astate N save an area N state of each build, two players (needed by force)
 #   force NAME N LAST FORCE   debugger commands (mame_force.lua) from the area N state; write ROM addresses as @hex:
 #            they are shifted for the moved build. CARD=<file> puts a memory card in the slot
-#   spawn I  entry I (0-109) of EnemySpawnTable forced from that state, one frame in 10 to frame 1400
+#   spawn I  entry I (0-109) of Enemy_SpawnTable forced from that state, one frame in 10 to frame 1400
 # Needs make moved-roms and mame/roms (sengoku2 and neogeo sets). Output in build/reloc/cmp.
 R=$(cd "$(dirname "$0")/.." && pwd); W=$R/build/reloc/cmp; mkdir -p "$W"
 MODE=$1; shift

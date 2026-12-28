@@ -142,8 +142,8 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   viewer pass over pictures must move the viewer's own character off screen.
 - **Cutscenes are skipped by any button** (`$0098C2`, before the fourth area): a search bot whose
   tries press keys skips them inside a try, before any rest that starts at the segment end. Zero the
-  keys from the frame AREA changes (tools/mame_bot_search.lua). Areas count from 0: "Fourth Area" is
-  AREA 3, AREA 4 is the ending.
+  keys from the frame wArea changes (tools/mame_bot_search.lua). Areas count from 0: "Fourth Area" is
+  wArea 3, wArea 4 is the ending.
 
 ## Verifying routines by forcing them in MAME (owner's method since 2026-12-19, all C)
 
@@ -161,7 +161,7 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   the area script at each of its blocks (`d@100B44=<block>;w@100B40=0` at $2B34) from a 2-player state with `BOT=mix`, remove what
   ran from the list, repeat. Code entered from the spawn table keeps its type byte in PC along every `bra`: list each address
   with the types of its neighbours too. `mame_force.lua` ignores `FORCE` while `SAVE=1`: save a state first.
-- **Screens:** write the routine in `$100090` (FRAME_ROUTINE) from a state; for the pictures between areas write `GameStart_Run`, `$1001F6`
+- **Screens:** write the routine in `$100090` (lFrameRoutine) from a state; for the pictures between areas write `GameStart_Run`, `$1001F6`
   = next area and +$14 = 1, with `BOT=idle` (any button skips them). On the `aes` driver the inputs are
   `:ctrl1:joy:START_SELECT` / `JOY` (`tools/mame_aes_uni.lua`).
 - **Play every form with every button** (`BOT=mix`, no force) before calling a player's tile unreached: 378 tiles came out this way.
@@ -173,7 +173,7 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
   conditional bp (`bpset A,(b@(a0+B7)&20)==0,{b@(a0+B7)=b@(a0+B7)+20;g}`).
 - **Debugger traps (each one cost a pass):** numbers are hex, and `A0` is register a0, so write `0A0`;
   but `0B...` is a binary literal, so write `0xB`; a `bpset` on an address that already has one is
-  ignored; routines entered through `EnemySpawnTable` ($0435FA) carry the table's top byte in PC
+  ignored; routines entered through `Enemy_SpawnTable` ($0435FA) carry the table's top byte in PC
   (watch `401A266`), while the states they move to run untagged (watch `1A266`); `printf` only reaches
   `seen.txt` through a `BP ` prefix. The coverage logger keeps the low 24 bits of PC for the same
   reason (tagged code was missing from every trace before 874dcb3).
@@ -246,7 +246,7 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
    branch targets inside a routine as `loc_`.
 3. Tag I, date the note ("code read"), and describe only what the code does. For what it looks like, start it in MAME from its
    script record and look at the snapshots; if the screen is too crowded to tell, keep the behaviour.
-4. A flag guessed from two compares is a doubt: `PLAYER_MODE` 1 looked like the VS mode and is the horse ride (one forced event showed it).
+4. A flag guessed from two compares is a doubt: `bPlayerMode` 1 looked like the VS mode and is the horse ride (one forced event showed it).
 5. Reread every "nothing reaches it" claim when the neighbouring code gets named: a `lea` in a routine that was read later
    reached one (`MikePower2_PieceInit`).
 6. For hundreds of small states, build the name from the parent state and what the code does (`<Parent><Fall|Wait|Aim|...>`), and put
@@ -257,12 +257,23 @@ or `not started`. Never one percentage for the game. Start L4 and L5 as soon as 
 8. Forcing dead code in MAME: assigning `pc` in a breakpoint does nothing, write the routine pointer instead (`d@(a6)=ADDR`) at the
    object's frame end; `|` separates commands, so it cannot be an OR inside one.
 
+## Names (kit style, applied to every name on 2026-12-28)
+
+- Program: `Subject_WhatItDoes`, British spelling. The subject is the character, screen or part of the engine (`Obj`, `Sprite`, `Fix`, `Tile`,
+  `Player`, `EnemyScript`, `Anim`, `Camera`, `Math`...); no name without an underscore. The four header entries are `Game_User`,
+  `Game_PlayerStart`, `Game_DemoEnd`, `Game_CoinSound`, as in the other games.
+- RAM: a letter for the size, then the name: `b` byte, `w` word, `l` long, `t` table or block (`bLivesP1`, `wCameraX`, `lScoreP1`, `tDrawList`).
+  Take the letter from the instructions that use the address, not from its note. The word that holds a byte variable has the same name with
+  another letter (`wLivesP1` and `bLivesP1`).
+- Rename in one batch, from one table `old,new` applied by a script to `symbols/`, `tools/hints.txt` and the documents, then rebuild.
+  Words that are both a name and plain text (`AREA SELECT`, the header entry USER) need an exception.
+
 ## Naming the RAM (L4)
 
 - `python3 tools/ram_access.py src build/ram_access.csv build/ram_map.csv` lists every work RAM
   address the code uses by its absolute address (or `a5`-relative), with its readers and writers.
 - Name each from what reads and writes it (tag I); fields of the fixed object blocks take the block's
-  name and the field (`P1_OBJ` $102C6C + $14 = `P1_SCREEN_X`, layer 0 $10AE6C + $73 = `BG0_FLAGS`).
+  name and the field (`tObjP1` $102C6C + $14 = `wScreenXP1`, layer 0 $10AE6C + $73 = `bBg0Flags`).
   BIOS addresses keep their `symbols/bios/ram.csv` names. Run `make source` and check that no `ram_`
   label is left in `build/ram_map.csv`.
 
@@ -305,7 +316,7 @@ the code moved shows which numbers are addresses. Order that worked on Sengoku 2
 Addresses that were still numbers:
 - tables of data addresses: list every long read by a `move(a).l` in the ROM-read logs that holds a ROM address, grow each one to the
   whole table, write it to `symbols/pointers.csv`; then, for what never ran, every `lea table` followed by `movea.l (aN,dM.w)`;
-- longs with a type in the top byte (`EnemySpawnTable`, animation frames): `q` cells of the layout (`label+0x09000000`);
+- longs with a type in the top byte (`Enemy_SpawnTable`, animation frames): `q` cells of the layout (`label+0x09000000`);
 - the cartridge header (DIP settings, security code), `p` rows of the layout;
 - script heads that only `move.l #script,$F2(a6)` names, demo inputs that start inside a `$FF` run;
 - code left as bytes: its own addresses do not move (SkullFace move 2 crashed this way). Look for data that a pointer table points to

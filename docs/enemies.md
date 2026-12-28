@@ -1,6 +1,6 @@
 # Enemies and bosses
 
-Every enemy, boss, bystander and prop of the game starts from one table, `EnemySpawnTable` (`$0435FA`):
+Every enemy, boss, bystander and prop of the game starts from one table, `Enemy_SpawnTable` (`$0435FA`):
 110 long pointers. The top byte of each pointer is a type tag that the 68000 ignores (it only uses 24 address
 bits), so the routine runs with that byte still in the program counter; tools that keep only 6-digit
 addresses miss all of this code (fixed in `tools/mame_coverage.sh`, 2026-12-21).

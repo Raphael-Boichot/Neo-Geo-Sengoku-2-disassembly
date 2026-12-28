@@ -40,7 +40,7 @@ The length is that of one pass, and "loops to" is the time where the tune starts
 | `$43` | `$0EF0A` | `Intro_Show`, other version | 31.5 s | end of tune | FM 4, A 3, B | 181 | 199 | 48 | 2 | 4 |
 | `$44` | `$162DB` | `Ending_Picture1` | 42.7 s | end of tune | FM 4, A 3, B | 1216 | 237 | 30 | 1 | 2 |
 | `$47` | `$16672` | `EndingCastle_Init` | 16.1 s | end of tune | A 6 | 0 | 91 | 0 | 0 | 4 |
-| `$5F` | `$0F511` | the sound program itself (`Cmd02_StopMusic`) | 7.1 s | end of tune | FM 4 | 144 | 0 | 0 | 2 | 0 |
+| `$5F` | `$0F511` | the system ROM, for its NEO-GEO logo screen (command `$02`, `Cmd02_LogoTune`) | 7.1 s | end of tune | FM 4 | 144 | 0 | 0 | 2 | 0 |
 
 ## Bytes that no tune reads
 
