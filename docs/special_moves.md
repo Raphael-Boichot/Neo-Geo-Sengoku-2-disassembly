@@ -2,7 +2,8 @@
 
 What the buttons do in each form, read in the code of the four forms (`src/player.s`) and checked in MAME on
 2026-12-27 (C). A 1999 player FAQ by Dan GC (GameFAQs) served as the list of things to check; where it and the
-code disagree, the code is given and the difference is noted.
+code disagree, the code is given and the difference is noted. The official names of the moves, from the Japanese manual, are in
+[game_terms.md](game_terms.md#attacks-and-orbs); it calls the purple orb red.
 
 ## Buttons
 
