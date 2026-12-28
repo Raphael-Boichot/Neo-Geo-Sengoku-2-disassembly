@@ -7,16 +7,26 @@ An immediate, or an address held in data, is listed when its value also reads as
   round     a multiple of $1000: a position or speed in 16.16 ($0A0000 = 10 pixels), or a mask
   vram      $7000 to $75FF, the fix layer, in an instruction: the number may be a place on the screen
   score     decimal digits only and at least two zeros at the end: a score in BCD (70000)
-Read each one in the code. A number takes the hint `number ADDRESS` in tools/hints.txt (ADDRESS = the instruction); an address needs nothing,
-its label is right. Data: a cell that is not a pointer takes another letter in symbols/data_layout.csv.
+Read each one in the code. In tools/hints.txt (ADDRESS = the instruction), a number takes the hint `number ADDRESS` and an address that was read
+takes `address ADDRESS ; reason`: it is then no longer listed. Data: a cell that is not a pointer takes another letter in symbols/data_layout.csv.
 """
 import glob
 import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config    # noqa: E402
+
+
+def addresses_read():
+    if not os.path.exists(config.HINTS):
+        return set()
+    return {int(a, 16) for a in re.findall(r'^address \$?([0-9A-Fa-f]+)', open(config.HINTS, encoding='utf-8').read(), re.M)}
+
 
 def main():
+    read = addresses_read()
     src = sys.argv[1] if len(sys.argv) > 1 else 'src'
     at, uses = {}, []
     for f in sorted(glob.glob(os.path.join(src, '*.s'))):
@@ -50,10 +60,10 @@ def main():
             why.append('vram')
         if re.fullmatch(r'[1-9][0-9]*00', f'{v:X}'):
             why.append('score')
-        if why:
+        if why and int(here, 16) not in read:
             listed += 1
             print(f'{here}  {"/".join(why):12} {v:06X}  {code.expandtabs(1)}   ({f}:{n})')
-    print(f'{len(uses)} immediates written as labels, {listed} to read')
+    print(f'{len(uses)} immediates written as labels, {listed} to read, {len(read)} read and explained in the hints')
 
 
 if __name__ == '__main__':
