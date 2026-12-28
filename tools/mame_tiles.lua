@@ -17,6 +17,10 @@ local dirty = {}
 local ntiles = tonumber(os.getenv("TILES_IN_ROM") or "49152")
 local hole_lo, hole_hi = tonumber(os.getenv("TILES_HOLE_LO") or "24576"), tonumber(os.getenv("TILES_HOLE_HI") or "32767")
 local outside = 0
+-- the video chip ignores the number bits above the C ROMs: the number wraps at the next power of two
+local tmask = 1
+while tmask < ntiles do tmask = tmask * 2 end
+tmask = tmask - 1
 -- TILEWATCH=lo-hi (hex): log the frames that write a tile of that range, with a snapshot (at most 40 frames)
 local wlo, whi = (os.getenv("TILEWATCH") or ""):match("^(%x+)-(%x+)$")
 wlo, whi = wlo and tonumber(wlo, 16), whi and tonumber(whi, 16)
@@ -38,7 +42,7 @@ function TILE_FLUSH()
   PENDING = {}
 end
 local function note(even_word, odd_word)
-  local tile = even_word | ((odd_word & 0xF0) << 12)
+  local tile = (even_word | ((odd_word & 0xF0) << 12)) & tmask
   local pal = (odd_word >> 8) & 0xFF
   local n = 1
   if odd_word & 0x8 ~= 0 then tile = tile & ~7; n = 8 elseif odd_word & 0x4 ~= 0 then tile = tile & ~3; n = 4 end

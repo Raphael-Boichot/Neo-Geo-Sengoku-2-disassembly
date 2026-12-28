@@ -353,6 +353,8 @@ so that it works for every game.
   neither mode shows is in `undocumented.md` and `debug_switches.md`.
 - **Unused graphics:** `make unused` draws the raw and the colour sheet from the ROM, outside the game. A palette is C only when the same tiles were seen
   with it; say "inferred" otherwise.
+- **MAME scripts:** the autoboot script has its own globals; a value for a file it loads with `dofile` must be set as `_G.NAME`. After a change in
+  `tools/*.lua`, start one short run of each launcher (`mame_play.sh`, `mame_coverage.sh`).
 - **`make doubtful`:** each listed value gets the hint `number` or `address` with its reason, until none is left.
 - **`docs/gameplay_and_trivia.md`** holds the owner's entries: check each one against the code, write none. README.md has no gameplay and no trivia.
 

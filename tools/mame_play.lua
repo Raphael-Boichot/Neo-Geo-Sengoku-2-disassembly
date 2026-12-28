@@ -4,7 +4,7 @@
 local here = (debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "")
 local inputs = dofile(here .. "mame_inputs.lua")
 dofile(here .. "mame_tiles.lua")
-ROMREADS_TAP_ONLY = true
+_G.ROMREADS_TAP_ONLY = true   -- _G: MAME gives this script its own globals, which the files it loads do not see
 dofile(here .. "mame_romreads.lua")   -- ROMREADS: data reads of the P ROM with their reader
 dofile(here .. "mame_bglog.lua")      -- BGLOG: background picture loads
 dofile(here .. "mame_actwatch.lua")   -- ACTWATCH: writes of a character code to +$72
