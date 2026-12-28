@@ -3,9 +3,7 @@
 
 Usage: pictures.py PROGRAM_IN_68000_ORDER                      writes docs/pictures.md and docs/unreached/unused_pictures.csv (make pictures)
        pictures.py PROGRAM_IN_68000_ORDER --layout             adds the tables, frames and pictures to symbols/data_layout.csv
-       pictures.py PROGRAM_IN_68000_ORDER --sheets PALETTE.bin draws the unused pictures with tiles of their own in
-                                                               docs/unreached/unused (palette RAM dump,
-                                                               PALDUMP of tools/mame_bglog.lua; C ROMs in roms/mvs)
+The unused pictures are drawn by `make unused` (tools/unused_game.py).
 The format is explained in docs/objects.md, "Frames and pictures".
 """
 import collections
@@ -21,8 +19,6 @@ GROUPS, GROUPS_END, TREE, REGION_END = 0x080008, 0x080104, 0x080104, 0x0EE130
 FIRST_GROUP = 0x091B1C
 LAYOUT = 'symbols/data_layout.csv'
 ARGS = {n: sum(layout.SIZES[c] for c in cells.replace(' ', '')) for n, (cells, _) in layout.Layout.ANIM_OPS.items()}
-# palettes seen in MAME on the tiles of a picture, or on those of the nearest picture of the group; empty = none, drawn in grey
-PALETTES = 'docs/unreached/picture_palettes.csv'
 
 
 class Pictures:
@@ -202,7 +198,7 @@ def page(p):
     out = ['# Pictures of the sprites', '',
            'Written by `tools/pictures.py` (`make pictures`) from the P ROM. The format is explained in [objects.md](objects.md#frames-and-pictures).', '',
            f'- **{len(p.picture):,}** pictures in **{len(p.count)}** groups, shown by **{len(p.shown):,}** frames of the animation scripts.',
-           f'- **{len(unused)}** pictures are in no frame of any script: [list](unreached/unused_pictures.csv), [drawn from the ROM](unreached/README.md#pictures-that-no-script-shows). '
+           f'- **{len(unused)}** pictures are in no frame of any script: [list](unreached/unused_pictures.csv), [drawn from the ROM](graphics.md#pictures-that-no-script-shows). '
            f'{sum(1 for _, _, a in unused if p.own_tiles(a))} of them have tiles that no shown picture has; the others arrange known tiles in another way. '
            f'Together they explain {len(all_tiles)} of the tiles that no MAME run showed.',
            f'- **{len(spare)}** frames are in no script: ' + ', '.join(f'`${a:06X}`' for a, _ in spare) + '.',
@@ -230,66 +226,12 @@ def page(p):
     print(f'{len(unused)} unused pictures, {len(spare)} spare frames, {len(p.wrong)} wrong entries, {len(all_tiles)} never-seen tiles explained')
 
 
-def sheets(p, palette_file):
-    import numpy as np
-    from PIL import Image, ImageDraw
-    import render_picture
-    import tile_sheet
-    parts = []
-    for pair, start, length in tile_sheet.LAYOUT:
-        if pair is None:
-            parts.append(np.zeros((length // 64, 16, 16), np.uint8))
-        else:
-            parts.append(tile_sheet.decode(*(open(name, 'rb').read()[start:start + length] for name in pair)))
-    tiles = np.concatenate(parts)
-    colours = render_picture.colours(palette_file)
-    palette = {(int(r['group'], 16), int(r['picture'])): r['palette'] for r in csv.DictReader(open(PALETTES, newline=''))}
-    cells = []
-    grey = np.repeat(np.arange(16, dtype=np.uint8)[:, None] * 17, 3, 1)
-    for g, n, a in p.unused():
-        if not p.own_tiles(a):                                       # other arrangements of tiles that the game shows
-            continue
-        number = palette.get((g, n), '')
-        paint = colours[int(number, 16)] if number else grey
-        im = np.full((16 * p.word(a + 2), 16 * p.word(a), 3), (60, 66, 84), np.uint8)
-        blank = True
-        for c, r, t, attr in p.tiles(a):
-            px = tiles[t] if t < len(tiles) else np.zeros((16, 16), np.uint8)
-            px = px[:, ::-1] if attr & 1 else px
-            px = px[::-1] if attr & 2 else px
-            block = im[16 * r:16 * r + 16, 16 * c:16 * c + 16]
-            block[px != 0] = paint[px[px != 0]]
-            blank = blank and not px.any()
-        if not blank:
-            cells.append((f'{g:02X}:{n}', Image.fromarray(im)))
-    width, limit, pages, x, y, line = 1280, 1200, [], 4, 4, 0
-    sheet = Image.new('RGB', (width, limit), (30, 32, 42))
-    draw = ImageDraw.Draw(sheet)
-    for text, im in cells:
-        w = max(im.width, 6 * len(text)) + 6
-        if x + w > width:
-            x, y, line = 4, y + line + 18, 0
-        if y + im.height + 18 > limit:
-            pages.append(sheet.crop((0, 0, width, y)))
-            sheet = Image.new('RGB', (width, limit), (30, 32, 42))
-            draw, x, y, line = ImageDraw.Draw(sheet), 4, 4, 0
-        draw.text((x, y), text, fill=(255, 255, 0))
-        sheet.paste(im, (x, y + 12))
-        x, line = x + w, max(line, im.height)
-    pages.append(sheet.crop((0, 0, width, y + line + 18)))
-    for k, im in enumerate(pages, 1):
-        im.save(f'docs/unreached/unused/pictures_{k}.png')
-    print(f'{len(cells)} pictures on {len(pages)} sheets')
-
-
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     p = Pictures(open(sys.argv[1], 'rb').read())
     if sys.argv[2:3] == ['--layout']:
         write_layout(p)
-    elif sys.argv[2:3] == ['--sheets']:
-        sheets(p, sys.argv[3])
     else:
         page(p)
 

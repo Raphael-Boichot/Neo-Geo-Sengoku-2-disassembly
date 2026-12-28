@@ -3,7 +3,7 @@
 Written by `tools/pictures.py` (`make pictures`) from the P ROM. The format is explained in [objects.md](objects.md#frames-and-pictures).
 
 - **2,669** pictures in **53** groups, shown by **3,142** frames of the animation scripts.
-- **138** pictures are in no frame of any script: [list](unreached/unused_pictures.csv), [drawn from the ROM](unreached/README.md#pictures-that-no-script-shows). 63 of them have tiles that no shown picture has; the others arrange known tiles in another way. Together they explain 349 of the tiles that no MAME run showed.
+- **138** pictures are in no frame of any script: [list](unreached/unused_pictures.csv), [drawn from the ROM](graphics.md#pictures-that-no-script-shows). 63 of them have tiles that no shown picture has; the others arrange known tiles in another way. Together they explain 349 of the tiles that no MAME run showed.
 - **53** frames are in no script: `$081F7A`, `$0828C4`, `$084232`, `$0856D0`, `$088A0E`, `$088A18`, `$089862`, `$089B42`, `$089B4C`, `$089B56`, `$089B60`, `$089B6A`, `$08A060`, `$08A06A`, `$08A814`, `$08A828`, `$08B2FC`, `$08C570`, `$08C57A`, `$08D8F6`, `$08F3A2`, `$08F406`, `$08F410`, `$08F486`, `$08F490`, `$08F49A`, `$08F4AE`, `$08F4D4`, `$08F4E8`, `$08F576`, `$08F580`, `$08F58A`, `$08F594`, `$08F680`, `$08F68A`, `$08F694`, `$08F69E`, `$08F6A8`, `$08F6B2`, `$08F6BC`, `$08F6C6`, `$08F6D0`, `$08F6DA`, `$090A78`, `$090A82`, `$090A8C`, `$090A96`, `$091422`, `$09142C`, `$091436`, `$0914C2`, `$0914CC`, `$0914D6`.
 - **10** group numbers are empty (`$FFFFFFFF`): `$0D`, `$11`, `$1B`, `$1F`, `$20`, `$21`, `$22`, `$29`, `$33`, `$3B`.
 
