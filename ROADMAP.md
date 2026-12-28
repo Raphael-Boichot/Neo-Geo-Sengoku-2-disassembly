@@ -67,7 +67,8 @@ Each stage ends with a measurable result and a status line in the README. Levels
 - [x] L2 observed, organic: attract, the SP-S2 bot, the varied bot (4 seeds, P2, no-continue), AES
       level select, both VS modes, memory card save and load (`coverage/`, 17<!--f:coverage_runs--> runs, 24,809<!--f:covered--> addresses, 54.7<!--f:coverage_pct--> % of the traced instructions).
 - [x] L2 observed, forced (listed apart): AES flag forced on MVS, the debug object viewer
-      (`$100001` bit 4). Hidden content: [docs/undocumented.md](docs/undocumented.md).
+      (`$100001` bit 4). Hidden content: [docs/undocumented.md](docs/undocumented.md); what a player can reach: [docs/menus.md](docs/menus.md), [docs/codes.md](docs/codes.md), [docs/endings.md](docs/endings.md).
+- [x] Tools, names and documents aligned with the shared kit of the eight games (2026-12-28).
 - [x] Maps: P ROM byte map ([docs/rom_map.png](docs/rom_map.png)), C ROM tile sheets (played /
       never seen), sound command map ([docs/sound.md](docs/sound.md)).
 - [x] Reach the late areas: the search bot (`BOT=search`, save / reload segments, two players)

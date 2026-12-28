@@ -1,21 +1,21 @@
 addr,name,tag,note
-100000,bGameFlags,I,bit 3 set by the VS difficulties: player objects then call $005792 (players hit each other); docs/undocumented.md
-100001,bDebugSwitches,C,never set by the game (only cleared); bits open the debug tools (docs/undocumented.md; forced runs)
+100000,bGameFlags,I,bit 3 set by the VS difficulties: player objects then call $005792 (players hit each other); docs/codes.md
+100001,bDebugSwitches,C,never set by the game (only cleared); bits open the debug tools (docs/debug_switches.md; forced runs)
 10008C,wUserCalls,C,counts calls of the USER entry
 100090,lFrameRoutine,C,the game's frame routine pointer ($008680 in play; MAME RAM dumps)
 100192,bDisplayFlags,I,bit 0 set by Palette_LoadArea; bit 1 forbids the pause; $88 at the title and the demo
 10019A,wRandIndex,C,"index into the BIOS random table $C04200, +1 per Rand_Byte call"
 10019D,bPlayersJoined,C,"bit 0 P1, bit 1 P2: set by PLAYER_START; the ending shows the heroes of the players that joined"
 10019E,bRegion,C,"region index read by the ending text table dat_04D0C0 (0 Japan, 1 USA, 2 Europe, 3 Spanish; forced runs)"
-10019F,bAesFlag,C,copy of BIOS_MVS_FLAG (0 = AES): level select and AES paths (docs/aes.md)
-1001A3,bDifficulty,C,copied from the soft DIP byte $10FD8A at the start (MVS) or set by the AES level select (docs/aes.md); scales enemy values
-1001A4,bPaused,C,pause flag (docs/undocumented.md)
+10019F,bAesFlag,C,copy of BIOS_MVS_FLAG (0 = AES): level select and AES paths (docs/mvs_aes.md)
+1001A3,bDifficulty,C,copied from the soft DIP byte $10FD8A at the start (MVS) or set by the AES level select (docs/mvs_aes.md); scales enemy values
+1001A4,bPaused,C,pause flag (docs/menus.md)
 1001AA,lPalTiming,C,0 on a 60 Hz system; $3000 when REG_LSPCMODE bit 3 says 50 Hz (PAL): added to the timer reload and tested to shorten waits
 1001AF,bLivesP1,C,lives left of player 1 (MAME: 3 per credit; extra lives by score)
 1001B1,bLivesP2,C,lives left of player 2
 1001B2,lScoreP1,C,player 1 score (BCD long; MAME)
 1001B6,lScoreP2,C,player 2 score (BCD long; MAME)
-1001D4,bHeldP1,C,player 1 keys held (input handler $0016F2-$0017BC; docs/aes.md)
+1001D4,bHeldP1,C,player 1 keys held (input handler $0016F2-$0017BC; docs/mvs_aes.md)
 1001D5,bPressedP1,C,player 1 keys pressed this frame (from a 4-frame queue)
 1001D6,bReleasedP1,C,player 1 keys released this frame
 1001DF,bHeldP2,C,player 2 keys held
@@ -24,7 +24,7 @@ addr,name,tag,note
 1001EA,bStatusHeld,C,"Start / Select bits held (0 P1 Start, 1 P1 Select, 2 P2 Start, 3 P2 Select)"
 1001EB,bStatusPressed,C,Start / Select bits pressed this frame
 1001EC,bStatusReleased,C,Start / Select bits released this frame
-1001F6,wArea,C,"area counter (word): 0-3 the four areas, 4 the ending, 8 the VS stage (MAME runs, docs/aes.md)"
+1001F6,wArea,C,"area counter (word): 0-3 the four areas, 4 the ending, 8 the VS stage (MAME runs, docs/mvs_aes.md)"
 1001F8,wFadeLevel,I,palette brightness: Palette_LoadArea copies half of it to $1001FA-$1001FE
 100298,tDrawList,C,queue of object block offsets to draw this frame (DrawList_Run)
 100A98,wCameraX,I,"scroll X of the playfield: object X minus this is the screen X (sound panning, sprite placement)"
@@ -52,9 +52,9 @@ addr,name,tag,note
 10B56C,tBgLayer7,I,background layer block 7 (256 bytes; routine set by the area set-up; +$73 = shown when $80)
 10D66C,tShadowObj,I,block of the shadow drawn under objects in the air (DrawList_Run)
 10D78C,tSoundQueue,C,ring of sound request bytes for the Z80 (sub_00263C; docs/sound.md)
-10DD76,bCardPresent,C,1 when a memory card is in (set by $00609A); the SAVE screen needs it (docs/aes.md)
+10DD76,bCardPresent,C,1 when a memory card is in (set by $00609A); the SAVE screen needs it (docs/mvs_aes.md)
 10DF5A,wDrawCount,C,number of objects in tDrawList
-10E1D2,wAesMenuLine,C,"AES level select: menu table index (1 VS MODE line, 2 VS difficulties; docs/aes.md)"
+10E1D2,wAesMenuLine,C,"AES level select: menu table index (1 VS MODE line, 2 VS difficulties; docs/mvs_aes.md)"
 10E1D0,wEndingForms,C,"(P1 form + P2 form) & 3 at the end (Ending_SetForms; debug area select also writes it); bit 0 other staff roll path, bit 1 monks under END"
 10FD88,bSoftDipHero,C,"soft DIP count setting 1 (BIOS_GAME_DIP+4, NeoGeoDev layout): HERO = lives per credit; header text"
 10FD8A,bSoftDipDifficulty,C,"soft DIP list 1: DIFFICULTY, LEVEL 1-8; copied to bDifficulty"

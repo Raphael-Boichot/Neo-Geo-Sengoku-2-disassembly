@@ -493,7 +493,7 @@ addr,name,tag,note
 009D18,SceneFigure47_Init,C,"code 0 animation $47, comes up from below (code read 2026-12-22) [ran in MAME, step 6]"
 009D42,SceneFigure47_Rise,C,"up to Y $110 (code read 2026-12-22) [ran in MAME, step 6]"
 009D56,SceneFigure47_Hold,C,"until the scene ends (code read 2026-12-22) [ran in MAME, step 6]"
-009D66,Ending_SetForms,C,last fight won: wEndingForms = (P1 form + P2 form) & 3; docs/undocumented.md
+009D66,Ending_SetForms,C,last fight won: wEndingForms = (P1 form + P2 form) & 3; docs/endings.md
 009D88,Ending_Wait1,C,"first wait, players shown (code read 2026-12-22) [ran in MAME, step 6]"
 009DCC,Ending_Wait2,C,"second wait (code read 2026-12-22) [ran in MAME, step 6]"
 009E04,Ending_FadeWhite,C,"fades to white (code read 2026-12-22) [ran in MAME, step 6]"
@@ -4708,7 +4708,7 @@ addr,name,tag,note
 03346C,TitleCastle_Rise,C,"2 pixels per frame up to Y $70, then the logo (code read 2026-12-22) [ran in MAME, step 6]"
 0334A0,TitleCastle_Draw,C,"draws it (code read 2026-12-22) [ran in MAME, step 6]"
 0334B4,Title_PrintLegal,C,"copyright lines by region and console (code read 2026-12-22) [ran in MAME, step 6]"
-0334E6,Debug_HexMonitor,C,runs only with debug switch bit 7 ($100001); docs/undocumented.md
+0334E6,Debug_HexMonitor,C,runs only with debug switch bit 7 ($100001); docs/debug_switches.md
 0334F0,Debug_PrintBuildDate,C,prints the build date string at dat_04D816 (TUE DEC 01 09:17:49 1992)
 033518,CardCopy_Init,C,"debug tool: copies the program to two cards (PROGRAM CARD COPY) (code read 2026-12-22) [ran in MAME, step 6]"
 033548,CardCopy_Card1,C,"asks for card 1, A copies $000000-$07FFFF (code read 2026-12-22) [ran in MAME, step 6]"

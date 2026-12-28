@@ -11408,7 +11408,7 @@ SceneFigure47_Hold:
 	tst.b	0x14(a0)	| 009D5A
 	beq.w	loc_009716	| 009D5E
 	jmp	(Task_Kill).w	| 009D62
-| Ending_SetForms [C] last fight won: wEndingForms = (P1 form + P2 form) & 3; docs/undocumented.md
+| Ending_SetForms [C] last fight won: wEndingForms = (P1 form + P2 form) & 3; docs/endings.md
 Ending_SetForms:
 	move.w	#0x3,(wSceneStep-A5_BASE,a5)	| 009D66
 	move.w	#0x3C,0xB0(a6)	| 009D6C

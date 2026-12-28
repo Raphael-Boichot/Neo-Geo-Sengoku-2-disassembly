@@ -3252,7 +3252,7 @@ Title_PrintLegal:
 loc_0334E0:
 	jsr	(Fix_PrintText).w	| 0334E0
 	rts	| 0334E4
-| Debug_HexMonitor [C] runs only with debug switch bit 7 ($100001); docs/undocumented.md
+| Debug_HexMonitor [C] runs only with debug switch bit 7 ($100001); docs/debug_switches.md
 Debug_HexMonitor:
 	btst.b	#0x7,(bDebugSwitches-A5_BASE,a5)	| 0334E6
 	bne.b	Debug_PrintBuildDate	| 0334EC

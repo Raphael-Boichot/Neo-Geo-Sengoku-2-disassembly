@@ -344,6 +344,18 @@ Numbers that looked like addresses:
   then read like those of the current one.
 - Each rebuild compares with `roms.sha1`; the checker runs `make roms-rebuild`.
 
+## The shared kit
+
+`tools/`, the `Makefile` and the names of the documents are the same in the eight games of the series. What is Sengoku 2 only is in
+`game.json` (keys explained in `tools/config.py`), `game.mk`, `tools/*_game.py`, `tools/hints.txt` and `symbols/`. When a tool has to change, change it
+so that it works for every game.
+- **Hidden or genuine:** what a player reaches in at least one mode, AES or MVS, is genuine (`menus.md`, `codes.md`, `endings.md`); only what
+  neither mode shows is in `undocumented.md` and `debug_switches.md`.
+- **Unused graphics:** `make unused` draws the raw and the colour sheet from the ROM, outside the game. A palette is C only when the same tiles were seen
+  with it; say "inferred" otherwise.
+- **`make doubtful`:** each listed value gets the hint `number` or `address` with its reason, until none is left.
+- **`docs/gameplay_and_trivia.md`** holds the owner's entries: check each one against the code, write none. README.md has no gameplay and no trivia.
+
 ## Discipline
 
 - Tags: C (code read or seen in MAME; say "forced" for a forced run), W (public reference or the
