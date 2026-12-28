@@ -13,6 +13,7 @@ object blocks, counted apart by the struct work.
 The map has one row per address: first / last access size, counts of R / W / RW / P, the number
 of routines, the first writer and first reader, and the name if there is one.
 """
+import glob
 import collections
 import csv
 import os
@@ -64,8 +65,8 @@ def main():
         if names else re.compile(r'\b(ram_[0-9A-F]{6})\b')
     rows = []
     routine = '?'
-    files = [src] if src.endswith('.s') else [os.path.join(src, f) for f in sorted(os.listdir(src)) if f.endswith('.s')]
-    for line in (x for f in files for x in open(f)):
+    files = [src] if src.endswith('.s') else sorted(glob.glob(os.path.join(src, '*.s')))
+    for line in (ln for f in files for ln in open(f)):
         if re.match(r'^(sub_|loc_|ent_|spawn_)?[A-Za-z_][\w]*:', line) and not line.startswith('\t'):
             lab = line.split(':')[0]
             if lab.startswith('sub_') or not lab.startswith(('loc_', 'dat_')):

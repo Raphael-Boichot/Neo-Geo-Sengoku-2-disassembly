@@ -1,0 +1,115 @@
+{
+ "title": "Sengoku 2 / Sengoku Denshou 2",
+ "set": "sengoku2",
+ "program": [
+  [
+   "040-p1.p1",
+   "100000"
+  ]
+ ],
+ "banks": [],
+ "graphics": {
+  "fix": "040-s1.s1",
+  "sprites": [
+   [
+    "0",
+    "040-c1.c1",
+    "040-c2.c2",
+    "0",
+    "100000"
+   ],
+   [
+    "4000",
+    "040-c3.c3",
+    "040-c4.c4",
+    "0",
+    "80000"
+   ],
+   [
+    "8000",
+    "040-c1.c1",
+    "040-c2.c2",
+    "100000",
+    "100000"
+   ]
+  ]
+ },
+ "samples": [
+  [
+   "040-v1.v1",
+   "200000"
+  ],
+  [
+   "040-v2.v2",
+   "100000"
+  ]
+ ],
+ "ngh": "0040",
+ "a5_base": "108000",
+ "last_used": "0EE130",
+ "pointer_scan_end": "040000",
+ "free_run": 32,
+ "immediates": "fields",
+ "speculative_pointers": "all",
+ "pointer_fields": [
+  "",
+  "$c",
+  "$26",
+  "$38",
+  "$98",
+  "$a0",
+  "$a4",
+  "$ea",
+  "$f2",
+  "$100"
+ ],
+ "pointer_or_number_fields": [
+  "$bc",
+  "$b8",
+  "$40"
+ ],
+ "speeds": [
+  "1000",
+  "20000",
+  "26666",
+  "40000",
+  "4CCCC",
+  "4CCCD"
+ ],
+ "data_register_pointers": [
+  "442E",
+  "43EE"
+ ],
+ "sound": {
+  "rom": "040-m1.m1",
+  "system_commands": [
+   "0C3A",
+   28
+  ],
+  "music_opcodes": [
+   "2502",
+   48
+  ],
+  "checksum_return": "0FC5",
+  "dead": [
+   "0195",
+   "037F",
+   "052C",
+   "08A0",
+   "0997",
+   "0F3E",
+   "0F57",
+   "0F6D",
+   "1781",
+   "1788",
+   "1AC5",
+   "1CF9",
+   "2253",
+   "2643"
+  ],
+  "data": "5B6F",
+  "music_table": "3160",
+  "music_banks": "2D10",
+  "effect_bank": "3BFA"
+ }
+}

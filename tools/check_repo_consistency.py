@@ -2,10 +2,9 @@
 """Repository consistency check: the figures and names that the docs repeat must agree with the files
 they come from, and the generated source must be fresh.
 
-usage: tools/check_repo_consistency.py [--rom roms/mvs/040-p1.p1] [--roundtrip] [-q]
+usage: tools/check_repo_consistency.py [--rom build/prom.mame] [--roundtrip] [-q]
   Run it from anywhere; it works on the repository that holds it. Exit status 1 when a check fails.
-  The ROM defaults to roms/mvs/040-p1.p1; without it, the checks that need it are skipped and said so.
-  Model: tools/check_repo_consistency.py of the Game-Boy-Camera-disassembly repository.
+  The ROM defaults to build/prom.mame (made by `make build/prom.mame`); without it, the checks that need it are skipped and said so.
 
 Checks (one report line each)
   symbols   symbols/*.csv and symbols/bios/*.csv: columns addr,name,tag,note; hex addresses; tags W / C / I / ?;
@@ -17,15 +16,15 @@ Checks (one report line each)
   docnames  every `Name_Like_This` / `UPPER_NAME` in backticks that looks like a symbol is a symbol
             (ROM name, RAM name, BIOS name) or is listed in NOT_SYMBOLS
   links     every relative Markdown link and image points to a file that exists
-  private   no tracked file is a ROM, a CD file, a card image or audio (extension, a binary over 1 MB,
-            or SHA-1 of a dump listed in roms.sha1): SNK's data never goes in the repository
+  private   nothing of SNK's data goes in the repository, which is public: no tracked file and no file of an older commit is a ROM,
+            a CD file, a card image, music or samples (extension, a binary over 1 MB, SHA-1 of a dump listed in roms.sha1, or a piece
+            of a graphics, sound or sample ROM inside a file that is not text), and no picture is a whole tile sheet of gfx.py
   pictures  owner rules for the screenshots (docs/screens/, docs/guide/, docs/characters/sheets/): MAME frames at full 320x224,
             merged with 4-pixel gaps (tools/merge_shots.py), at most 3 side by side, and no frame
             black or blank (under 1 % of pixels brighter than 40, or fewer than 20 distinct 8x8 tiles).
-            Choosing between captures: take the one with the most tiles and colours (tools/best_frames.py).
-  makefile  the P ROM SHA-1 that the Makefile checks is the one the docs quote
   source    (--roundtrip) tools/gen_source.py regenerates src/ identically into a temporary folder,
-            and `make check` rebuilds 040-p1.p1 byte for byte
+            and `make check` rebuilds the P ROMs byte for byte
+  game      figures, areas and checks of one game: tools/check_game.py, when it exists (see `GAME` below)
 
 Add a tag when a doc starts quoting a new figure, and a fact here when the figure is new: the point is
 that a changed count fails here instead of staying stale in three files.
@@ -42,14 +41,22 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import config    # noqa: E402
+
+ROOT = config.ROOT        # GAME_DIR=<folder> checks another version of the game
 ap = argparse.ArgumentParser()
-ap.add_argument('--rom', default=os.path.join(ROOT, 'roms', 'mvs', '040-p1.p1'))
+ap.add_argument('--rom', default=os.path.join(ROOT, 'build', 'prom.mame'))
 ap.add_argument('--roundtrip', action='store_true')
 ap.add_argument('-q', action='store_true')
 A = ap.parse_args()
 os.chdir(ROOT)
 FAIL, WARN = [], []
+# tools/check_game.py may define AREAS {key: [(first, end)]} (more rows of "Names by tag"), NOT_SYMBOLS (a set), facts(F) (adds figures to F)
+# and check(ok, bad, roundtrip) (more checks)
+GAME = None
+if os.path.exists(os.path.join(HERE, 'check_game.py')):
+    import check_game as GAME    # noqa: E402
 
 
 def ok(name, msg=''):
@@ -71,60 +78,78 @@ def fmt(n):
     return '{:,}'.format(n) if isinstance(n, int) else str(n)
 
 
+def table(path):
+    return list(csv.DictReader(open(path, newline=''))) if os.path.exists(path) else []
+
+
 def tracked():
     out = subprocess.run(['git', 'ls-files', '-z'], capture_output=True, text=True).stdout
     return [p for p in out.split('\0') if p]
 
 
-DOCS = sorted(p for p in tracked() if p.endswith('.md'))
+FILES = tracked()
+if not FILES:
+    bad('files', 'git lists no file here: the checks of the documents and of SNK data would pass without looking at anything')
+VERSIONS = tuple(os.path.dirname(p) + '/' for p in FILES if os.path.basename(p) == 'game.json' and os.path.dirname(p))   # checked by their own run
+DOCS = sorted(p for p in FILES if p.endswith('.md') and not p.startswith(VERSIONS))
 HAVE_ROM = os.path.exists(A.rom)
 
 # ------------------------------------------------------------------ symbols
 SYMS = {}          # file -> {name: addr}
-for path in ['symbols/data_layout.csv']:          # table rows (tools/layout.py): ordered, no overlap, known tags
-    if not os.path.exists(path):
-        continue
-    rows = list(csv.DictReader(open(path, newline='')))
-    errs, last = [], 0
-    for i, r in enumerate(rows, 2):
-        if None in r or list(r) != ['start', 'end', 'row', 'index', 'tag', 'fields']:
-            errs.append(f'line {i}: columns'); continue
-        s, e = int(r['start'], 16), int(r['end'], 16)
-        if s < last or e <= s or r['tag'] not in ('C', 'W', 'I', '?'):
-            errs.append(f'line {i}: order, range or tag')
-        last = e
-    if errs:
-        bad('symbols', f'{path}: ' + '; '.join(errs[:5]))
-    else:
-        ok('layout', f'{path}: {len(rows)} tables, {sum(int(r["end"], 16) - int(r["start"], 16) for r in rows):,} bytes')
-for path, cols in (('symbols/modules.csv', ['start', 'file', 'description']),          # one source file per module
-                   ('symbols/pointers.csv', ['start', 'count', 'step', 'reader', 'tag'])):    # tables of ROM addresses
-    rows = list(csv.DictReader(open(path, newline='')))
-    errs, last = [], -1
-    for i, r in enumerate(rows, 2):
-        if None in r or list(r) != cols or not re.fullmatch(r'[0-9A-F]{6}', r['start'] or ''):
-            errs.append(f'line {i}: columns or address'); continue
-        if int(r['start'], 16) <= last:
-            errs.append(f'line {i}: not in address order or overlaps the line before')
-        last = int(r['start'], 16)
-        if path.endswith('pointers.csv'):         # a long cannot be both an address and a number
-            errs += [f'line {i}: ${a:06X} is a number in tools/hints.txt' for a in range(last, last + int(r['count']) * int(r['step']), int(r['step']))
-                     if a in {int(h, 16) for h in re.findall(r'^number \$([0-9A-F]+)', open('tools/hints.txt').read(), re.M)}]
-        if 'count' in r:
-            if not (r['count'].isdigit() and r['step'].isdigit() and int(r['count']) > 0 and int(r['step']) >= 4):
-                errs.append(f'line {i}: count or step'); continue
-            last += int(r['step']) * (int(r['count']) - 1) + 3
-            if r['tag'] not in ('C', 'I'):
-                errs.append(f'line {i}: tag')
-        elif not os.path.exists('src/' + r['file']):
-            errs.append(f'line {i}: no src/{r["file"]}')
-    if errs:
-        bad('symbols', f'{path}: ' + '; '.join(errs[:5]))
-    else:
-        ok('symbols', f'{path}: {len(rows)} rows')
-for path in sorted(p for p in glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv') if os.path.basename(p) not in ('data_layout.csv', 'modules.csv', 'pointers.csv')):
+LAYOUTS = {        # files with other columns: first address column, columns
+    'symbols/modules.csv': ('start', ['start', 'file', 'description']),
+    'symbols/pointers.csv': ('start', ['start', 'count', 'step', 'reader', 'tag']),
+    'symbols/data_layout.csv': ('start', ['start', 'end', 'row', 'index', 'tag', 'fields'])}
+for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv')):
     rows = list(csv.DictReader(open(path, newline='')))
     names, addrs, errs = {}, set(), []
+    if path == 'symbols/unused_graphics.csv':       # pictures for tools/unused_sheets.py
+        cols = ['name', 'tag', 'tiles', 'width', 'height', 'frames', 'order', 'map', 'map_format', 'palette', 'palette_tag', 'note']
+        if any(list(r) != cols or r['tag'] not in ('C', 'W', 'I', '?') or r['palette_tag'] not in ('', 'C', 'W', 'I', '?') for r in rows):
+            bad('symbols', f'{path}: columns or tags')
+        else:
+            ok('symbols', f'{path}: {len(rows)} pictures')
+        continue
+    if path == 'symbols/constants.csv':
+        if any(list(r) != ['name', 'value', 'note'] or not re.fullmatch(r'[0-9A-F]{6}', r['value'] or '') for r in rows):
+            bad('symbols', f'{path}: columns or value')
+        continue
+    if path == 'symbols/shared_names.csv':          # names for several games (tools/common_names.py): unique inside each set only
+        keys = [(r['set'], k, (r[k] or '').upper()) for r in rows for k in ('addr', 'name')]
+        if any(list(r) != ['set', 'addr', 'name', 'tag', 'note'] or not re.fullmatch(r'[0-9A-F]{6}', r['addr'] or '') or r['tag'] not in ('W', 'C', 'I', '?')
+               for r in rows) or len(set(keys)) != len(keys):
+            bad('symbols', f'{path}: columns, address, tag, or an address or name twice in a set')
+        else:
+            ok('symbols', f'{path}: {len(rows)} rows')
+        continue
+    if path in LAYOUTS:
+        key, cols = LAYOUTS[path]
+        last = -1
+        for i, r in enumerate(rows, 2):
+            if None in r or list(r) != cols or not re.fullmatch(r'[0-9A-F]{6}', r[key] or ''):
+                errs.append(f'line {i}: columns or address'); continue
+            if int(r[key], 16) <= last:
+                errs.append(f'line {i}: not in address order or overlaps the line before')
+            last = int(r[key], 16)
+            if 'count' in r:
+                if not (r['count'].isdigit() and r['step'].isdigit() and int(r['count']) > 0 and int(r['step']) >= 4):
+                    errs.append(f'line {i}: count or step'); continue
+                last += int(r['step']) * (int(r['count']) - 1) + 3
+                if r['tag'] not in ('C', 'I'):
+                    errs.append(f'line {i}: tag')
+            elif 'end' in r:
+                if not re.fullmatch(r'[0-9A-F]{6}', r['end']) or int(r['end'], 16) <= last or not r['row'] or not r['fields']:
+                    errs.append(f'line {i}: end, row or fields'); continue
+                last = int(r['end'], 16) - 1
+                if r['tag'] not in ('C', 'W', 'I', '?'):
+                    errs.append(f'line {i}: tag')
+            elif not os.path.exists('src/' + r['file']):
+                errs.append(f'line {i}: no src/{r["file"]}')
+        if errs:
+            bad('symbols', f'{path}: ' + '; '.join(errs[:5]) + (f' (+{len(errs) - 5})' if len(errs) > 5 else ''))
+        else:
+            ok('symbols', f'{path}: {len(rows)} rows')
+        continue
     for i, r in enumerate(rows, 2):
         if None in r or not {'addr', 'name', 'tag'} <= set(r):
             errs.append(f'line {i}: columns'); continue
@@ -156,56 +181,36 @@ def facts():
     F = {}
     F['rom_names'] = len(SYMS.get('symbols/rom_names.csv', {}))
     F['ram_names'] = len(SYMS.get('symbols/ram.csv', {}))
-    lay = list(csv.DictReader(open('symbols/data_layout.csv', newline='')))
-    F['layout_tables'] = len(lay)
-    F['layout_bytes'] = sum(int(r['end'], 16) - int(r['start'], 16) for r in lay)
-    for kind in ('enemyscript', 'anim', 'counted', 'frame', 'picture'):
-        F[f'layout_{kind}'] = sum(r['row'] == kind for r in lay)
-    F['layout_states'] = sum(r['fields'].startswith('state transitions') for r in lay)
-    F['m1_insns'] = sum(1 for line in open('m1/m1.asm') if line.startswith('\t') and not line.startswith('\tdefb')
-                        and '; ' in line and not line.startswith('\torg') and not line.startswith('\tincbin'))
-    F['m1_names'] = sum(1 for _ in csv.DictReader(open('m1/names.csv', newline='')))
-    F['unused_pictures'] = sum(1 for _ in csv.DictReader(open('docs/unreached/unused_pictures.csv', newline='')))
-    smp = list(csv.DictReader(open('m1/samples.csv', newline='')))
-    F['samples'] = sum(1 for r in smp if r['codec'])
-    F['sample_pieces'] = sum(1 for r in smp if not r['inside'])
-    F['tiles_never'] = sum(1 for _ in csv.DictReader(open('docs/unreached/unreached_labels.csv', newline='')))
-    F['tiles_forced'] = sum(1 for _ in csv.DictReader(open('docs/unreached/forced_only.csv', newline='')))
-    # names by tag (C / I / ?) per ROM area, quoted in the README table "Names by tag"
-    areas = {'eng': (0x000000, 0x00AC66), 'ply': (0x00AC66, 0x0119F8),
-             'ene': (0x0119F8, 0x0304A0), 'scr': (0x0304A0, 0x1000000), 'all': (0, 0x1000000)}
-    tags = {'C': 'c', 'I': 'i', '?': 'q'}
-    for k in areas:
-        for t in tags.values():
-            F[f'tag_{k}_{t}'] = 0
-        F[f'tag_{k}_n'] = 0
-    F['modules'] = sum(1 for _ in csv.DictReader(open('symbols/modules.csv', newline='')))
-    F['pointer_cells'] = sum(int(r['count']) for r in csv.DictReader(open('symbols/pointers.csv', newline='')))
-    F['dead_blocks'] = sum('_Unused' in r['name'] and not re.search(r'(?<!same as )\b\w+_Unused\w+', r['note'])
-                           for r in csv.DictReader(open('symbols/rom_names.csv', newline='')))
-    ran = set()                          # addresses run in the traced MAME runs (coverage/*.txt)
-    for c in glob.glob('coverage/*.txt'):
-        ran |= {int(x, 16) for x in open(c).read().split()}
-    for k in areas:
-        F[f'tag_{k}_r'] = 0
-    for r in csv.DictReader(open('symbols/rom_names.csv', newline='')):
-        a = int(r['addr'], 16)
-        for k, (lo, hi) in areas.items():
-            if lo <= a < hi and r['tag'] in tags:
-                F[f'tag_{k}_{tags[r["tag"]]}'] += 1
-                F[f'tag_{k}_n'] += 1
-                F[f'tag_{k}_r'] += a in ran
-    F['sound_commands'] = sum(1 for _ in csv.DictReader(open('docs/sound_commands.csv', newline='')))
     covs = sorted(glob.glob('coverage/*.txt'))
     seen = set()
     for c in covs:
         seen |= {ln.strip() for ln in open(c) if ln.strip()}
     F['coverage_runs'] = len(covs)
     F['covered'] = len(seen)
-    m = re.search(r'^P1_SHA1\s*:=\s*([0-9a-f]{40})', open('Makefile').read(), re.M)
-    F['p1_sha1'] = m.group(1)[:8] if m else None
+    # names by tag: whole program, and one row per area of the ROM when tools/check_game.py gives them
+    areas = {'all': [(0, 0x1000000)], **getattr(GAME, 'AREAS', {})}
+    rows = [(int(r['addr'], 16), r['tag']) for r in table('symbols/rom_names.csv')]
+    for k, parts in areas.items():
+        here = [(a, t) for a, t in rows if any(lo <= a < hi for lo, hi in parts)]
+        F[f'tag_{k}_c'] = sum(t == 'C' for _, t in here)
+        F[f'tag_{k}_i'] = sum(t in 'WI' for _, t in here)
+        F[f'tag_{k}_q'] = sum(t == '?' for _, t in here)
+        F[f'tag_{k}_n'] = len(here)
+        F[f'tag_{k}_r'] = sum(f'{a:06X}' in seen for a, _ in here)
+    # the work RAM and the sound program have their own rows
+    for k, path in (('ram', 'symbols/ram.csv'), ('snd', 'm1/names.csv')):
+        tags = [r['tag'] for r in table(path)]
+        F[f'tag_{k}_c'] = tags.count('C')
+        F[f'tag_{k}_i'] = sum(t in 'WI' for t in tags)
+        F[f'tag_{k}_q'] = tags.count('?')
+        F[f'tag_{k}_n'] = len(tags)
+    if os.path.exists('docs/unreached/unreached_labels.csv'):
+        lists = [open(f'docs/unreached/{n}.csv').read().split('\n')[1:-1] for n in ('unreached_labels', 'forced_only')]
+        F['tiles_never'], F['tiles_forced'] = map(len, lists)
+        if {r[:5] for r in lists[0]} & {r[:5] for r in lists[1]}:
+            bad('facts', 'docs/unreached: a tile is in both lists')
     if HAVE_ROM:
-        out = subprocess.run([sys.executable, 'tools/stats.py', A.rom], capture_output=True, text=True).stdout
+        out = subprocess.run([sys.executable, os.path.join(HERE, 'stats.py'), A.rom], capture_output=True, text=True).stdout
         pats = {'instructions': r'instructions (\d+), tables',
                 'speculative': r'speculative entries (\d+)',
                 'labels': r'L3 labels (\d+)',
@@ -223,6 +228,8 @@ def facts():
         F['unresolved'] = len(m.group(1).split()) if m else None
         m = re.search(r'\(([\d.]+) %\)', out)
         F['coverage_pct'] = m.group(1) if m else None
+    if hasattr(GAME, 'facts'):
+        GAME.facts(F)
     return F
 
 
@@ -247,7 +254,7 @@ if not any(f.startswith('facts:') for f in FAIL):
 
 # figures the facts know, quoted untagged next to their word
 WORDS = {'instructions': 'instructions', 'labels': 'labels', 'covered': 'addresses|of .* traced',
-         'sound_commands': 'commands', 'coverage_runs': 'runs'}
+         'coverage_runs': 'runs'}
 for doc in DOCS:
     text = TAG.sub('', open(doc, encoding='utf-8').read())
     for key, w in WORDS.items():
@@ -261,13 +268,12 @@ for doc in DOCS:
                 warn('untagged', f'{doc}:{line}: "{m.group(0)}" (the files say {fmt(v)} {key})')
 
 # ------------------------------------------------------------------ docnames
+ALL_NAMES = set(ALL_NAMES) | {r['name'] for r in table('m1/names.csv')}     # routines of the sound program
 # names that are not symbols: tool parameters (any word that tools/ itself uses) and file names of other repositories
 TOOL_WORDS = set()
-for t in glob.glob('tools/*.lua') + glob.glob('tools/*.sh') + glob.glob('tools/*.py') + ['Makefile']:
+for t in [p for kind in ('lua', 'sh', 'py') for p in glob.glob(f'{HERE}/*.{kind}')] + [os.path.join(config.REPO, 'Makefile')]:
     TOOL_WORDS |= set(re.findall(r'[A-Za-z][A-Za-z0-9_]+', open(t, encoding='utf-8', errors='replace').read()))
-NOT_SYMBOLS = {'Crom_to_png',          # MATLAB tool of the Neo-Geo-Sengoku-2-Red-Blood repository
-               'OBJ_X'}                # planned name in the roadmap
-ALL_NAMES |= {r['name'] for r in csv.DictReader(open('m1/names.csv', newline=''))}      # Z80 names
+NOT_SYMBOLS = {'Object_MoveLeft', 'Subject_WhatItDoes', 'Player_Jump', 'Boss3_Setup', 'Stage_LoadPalette', 'Maxima_Punch'} | getattr(GAME, 'NOT_SYMBOLS', set())      # examples of SKILL.md
 cand = re.compile(r'`([A-Z][A-Za-z0-9]*_[A-Za-z0-9_]+)`')
 missing = {}
 for doc in DOCS:
@@ -302,8 +308,29 @@ else:
 dump_sha1 = set()
 if os.path.exists('roms.sha1'):
     dump_sha1 = {ln.split()[0] for ln in open('roms.sha1') if ln.strip()}
-BAD_EXT = ('.p1', '.s1', '.m1', '.v1', '.v2', '.c1', '.c2', '.c3', '.c4', '.bin', '.cue', '.iso', '.prg', '.spr',
-           '.fix', '.z80', '.pcm', '.pat', '.wav', '.ogg', '.mp3', '.zip', '.rom', '.sta', '.nv')
+BAD_EXT = re.compile(r'\.((p|s|m|c|v|sp|pg)\d{1,2}|bin|cue|iso|prg|spr|fix|z80|pcm|adpcm|pat|wav|ogg|mp3|flac|vgm|vgz|zip|7z|rom|sta|nv|o)$')
+
+
+def rom_pieces():
+    """32 bytes of the graphics, sound and sample ROMs, every 32 bytes, where they are not filling"""
+    out = set()
+    for p in glob.glob('roms/mvs/*'):
+        if os.path.isfile(p) and re.search(r'\.[cvsm]\d+$', p.lower()):
+            b = open(p, 'rb').read()
+            out.update(x for x in (b[i:i + 32] for i in range(0, len(b), 32 if len(b) < 1 << 20 else 256)) if len(set(x)) > 8)
+    return out
+
+
+def whole_sheet(p):
+    """a picture written by gfx.py: 4,096 tiles, 32 in a row"""
+    if re.fullmatch(r'(sprites_[0-9A-F]{4}|fix)\.png', os.path.basename(p)):
+        return True
+    b = open(p, 'rb').read(24)
+    w, h = int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
+    return (w, h) in ((512, 2048), (256, 1024))
+
+
+PIECES = None
 leaks = []
 for p in tracked():
     if not os.path.isfile(p):
@@ -311,14 +338,27 @@ for p in tracked():
     low = p.lower()
     size = os.path.getsize(p)
     text_kind = low.endswith(('.s', '.inc', '.md', '.csv', '.txt', '.py', '.lua', '.sh', '.png'))
-    if low.endswith(BAD_EXT) or (size > 1 << 20 and not text_kind):
+    if low.endswith('.png') and whole_sheet(p):
+        leaks.append(f'{p} (a whole tile sheet)')
+    elif BAD_EXT.search(low) or (size > 1 << 20 and not text_kind):
         leaks.append(f'{p} ({size} bytes)')
     elif dump_sha1 and size >= 4096 and hashlib.sha1(open(p, 'rb').read()).hexdigest() in dump_sha1:
         leaks.append(f'{p} (a dump)')
+    elif not text_kind and size >= 32:
+        b = open(p, 'rb').read()
+        if b'\0' in b:                                         # not text: look for pieces of the ROMs
+            PIECES = rom_pieces() if PIECES is None else PIECES
+            if sum(b[i:i + 32] in PIECES for i in range(len(b) - 31)) > 3:
+                leaks.append(f'{p} (holds pieces of a ROM)')
+old = subprocess.run(['git', 'rev-list', '--objects', '--all'], capture_output=True, text=True).stdout
+for ln in old.splitlines():
+    p = ln.partition(' ')[2]
+    if BAD_EXT.search(p.lower()) and not any(x.startswith(p + ' ') for x in leaks):
+        leaks.append(f'{p} (in an older commit: a push would publish it)')
 if leaks:
     bad('private', 'tracked files that look like SNK data: ' + ', '.join(leaks))
 else:
-    ok('private', 'no ROM, CD, card or audio file is tracked')
+    ok('private', 'no ROM, CD, card, music, sample or whole tile sheet, in the files or in the older commits')
 
 # ------------------------------------------------------------------ pictures
 def pictures():
@@ -347,6 +387,10 @@ def pictures():
                 if r == rows - 1 and c > 0 and (f == f[0, 0]).all() \
                         and (a[r * 228:, c * 324:] == f[0, 0]).all():
                     continue   # empty filler after the last frame of the last row
+                if p.startswith('docs/characters/sheets/'):      # one object on a plain backdrop, above the numbers of the viewer
+                    if (f[:184] == f[0, 0]).all():
+                        errs.append(f'{p}: frame row {r + 1} column {c + 1} shows nothing')
+                    continue
                 lit = (f.max(2) > 40).mean()
                 t = f.reshape(28, 8, 40, 8, 3).transpose(0, 2, 1, 3, 4).reshape(-1, 192)
                 tiles = len({b.tobytes() for b in t})
@@ -360,24 +404,16 @@ def pictures():
 
 pictures()
 
-# ------------------------------------------------------------------ makefile
-quoted = set()
-for doc in DOCS:
-    quoted |= set(re.findall(r'SHA-1 `([0-9a-f]{8})', open(doc, encoding='utf-8').read()))
-if FACTS['p1_sha1'] and quoted and quoted != {FACTS['p1_sha1']}:
-    bad('makefile', f'docs quote SHA-1 {sorted(quoted)}, the Makefile checks {FACTS["p1_sha1"]}')
-else:
-    ok('makefile', f'P ROM SHA-1 {FACTS["p1_sha1"]}...')
-
 # ------------------------------------------------------------------ source
 if A.roundtrip:
     if not HAVE_ROM:
         bad('source', f'--roundtrip needs the ROM ({A.rom})')
     else:
         with tempfile.TemporaryDirectory() as tmp:
-            r = subprocess.run([sys.executable, 'tools/gen_source.py', A.rom, tmp, 'tools/hints.txt'],
+            r = subprocess.run([sys.executable, os.path.join(HERE, 'gen_source.py'), A.rom, tmp, config.HINTS],
                                capture_output=True, text=True)
-            diff = [os.path.basename(p) for p in glob.glob('src/*')
+            banks = {f'src/bank{n}.s' for n in range(len(config.C['bank_frames']))}      # written by bank_source.py
+            diff = [os.path.basename(p) for p in glob.glob('src/*') if p.replace(os.sep, '/') not in banks
                     if not os.path.exists(os.path.join(tmp, os.path.basename(p)))
                     or not filecmp.cmp(p, os.path.join(tmp, os.path.basename(p)), shallow=False)]
             if r.returncode:
@@ -386,38 +422,14 @@ if A.roundtrip:
                 bad('source', 'src/ is not what gen_source.py writes: ' + ', '.join(sorted(diff)))
             else:
                 ok('source', 'src/ is fresh')
-        with tempfile.TemporaryDirectory() as tmp:          # the moved build assembles and really differs
-            r = subprocess.run([sys.executable, 'tools/relocate.py', 'src', tmp], capture_output=True, text=True)
-            if r.returncode:
-                bad('relocate', 'tools/relocate.py failed: ' + r.stderr[-300:])
-            else:
-                ok('relocate', 'every module can be moved (the MAME comparison is tools/reloc_compare.sh)')
-        with tempfile.TemporaryDirectory() as tmp:          # the other ROMs: sound program source fresh, all rebuilt
-            out = os.path.join(tmp, 'm1.asm')
-            subprocess.run([sys.executable, 'tools/gen_m1.py', 'roms/mvs/040-m1.m1', 'm1/names.csv', out], capture_output=True)
-            if not (os.path.exists(out) and filecmp.cmp(out, 'm1/m1.asm', shallow=False)):
-                bad('m1', 'm1/m1.asm is not what tools/gen_m1.py writes (make m1-source)')
-            r = subprocess.run(['make', '-s', 'roms-rebuild'], capture_output=True, text=True)
-            if r.returncode or r.stdout.count('OK') != 8:
-                bad('roms', 'make roms-rebuild: ' + (r.stdout + r.stderr)[-300:])
-            else:
-                ok('roms', 'M1, S1, C1-C4, V1-V2 rebuilt from their sources, SHA-1 as roms.sha1')
-        with tempfile.TemporaryDirectory() as tmp:
-            out = os.path.join(tmp, 'dead_code.md')
-            out2 = os.path.join(tmp, 'not_seen.md')
-            subprocess.run([sys.executable, 'tools/dead_code.py', out, out2], capture_output=True, text=True)
-            out3 = os.path.join(tmp, 'music_table.md')
-            subprocess.run([sys.executable, 'tools/music.py', 'roms/mvs/040-m1.m1', out3], capture_output=True, text=True)
-            for o, d in ((out, 'docs/dead_code.md'), (out2, 'docs/not_seen.md'), (out3, 'docs/music_table.md')):
-                if os.path.exists(o) and filecmp.cmp(o, d, shallow=False):
-                    ok('dead_code', f'{d} is fresh')
-                else:
-                    bad('dead_code', f'{d} is not what its tool writes (make dead-code, make music)')
-        r = subprocess.run(['make', '-s', 'check'], capture_output=True, text=True)
-        if r.returncode or 'OK' not in r.stdout:
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'build.py'), 'program'], capture_output=True, text=True)
+        if r.returncode or 'OK' not in r.stdout or 'DIFF' in r.stdout:
             bad('source', 'make check: ' + (r.stdout + r.stderr)[-300:])
         else:
             ok('source', r.stdout.strip().splitlines()[-1])
+
+if hasattr(GAME, 'check'):
+    GAME.check(ok, bad, A.roundtrip and HAVE_ROM)
 
 print(f'\n{len(FAIL)} failed, {len(WARN)} warnings' + ('' if HAVE_ROM else ' (no ROM: ROM checks skipped)'))
 sys.exit(1 if FAIL else 0)

@@ -5,7 +5,7 @@ Usage: tile_sheet.py OUT_PREFIX TILELOG [TILELOG ...]
        tile_sheet.py OUT_PREFIX --unreached LABELS_CSV [TILELOG ...]
   (--unreached: every tile is taken as logged except those of LABELS_CSV, first column, e.g.
   docs/unreached/unreached_labels.csv: updates the sheets from new runs without the old tile logs)
-  ROMs from roms/mvs/040-c1.c1 .. c4.c4. Writes:
+  ROMs from roms/mvs, in the order of game.json (graphics). Writes:
     OUT_PREFIX_unreached.png  only the tiles never logged, in ROM order, 32 tiles per row; every row
                               starts with a 4-pixel strip whose colour cycles every 8 rows; the tile
                               numbers of each row are in OUT_PREFIX_unreached.csv
@@ -17,19 +17,34 @@ each ROM of the pair; bytes 0-31 are the right half, 32-63 the left half; rows o
 ROM (planes 0, 1) and 2 bytes in the even ROM (planes 2, 3); bit 0 is the leftmost pixel.
 """
 import csv
+import os
 import sys
 
 import numpy as np
 from PIL import Image
 
-# Tile numbers as the hardware sees them (MAME region :cslot1:sprites, checked byte for byte against a
-# dump of the region): 0-16383 first MB of C1/C2, 16384-24575 C3/C4, 24576-32767 empty, 32768-49151
-# second MB of C1/C2. (ROM pair, start byte, length) in tile order; None = empty tiles.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config    # noqa: E402
+
+# Tile numbers as the hardware sees them (MAME region :cslot1:sprites): compare once with a dump of the region before publishing a
+# sheet. King of the Monsters 2 and Sengoku 2 have a hole at 24576-32767, because C1/C2 are cut in two around C3/C4.
 MB = 0x100000
-LAYOUT = [(('roms/mvs/040-c1.c1', 'roms/mvs/040-c2.c2'), 0, MB),
-          (('roms/mvs/040-c3.c3', 'roms/mvs/040-c4.c4'), 0, MB // 2),
-          (None, 0, MB // 2),
-          (('roms/mvs/040-c1.c1', 'roms/mvs/040-c2.c2'), MB, MB)]
+
+
+
+def layout():
+    """game.json, graphics.sprites: [first tile, odd ROM, even ROM, start byte in each, bytes of each]; holes become None"""
+    out, at = [], 0
+    for first, odd, even, start, size in config.game('graphics', 'tile_sheet.py')['sprites']:
+        first, start, size = (config.number(v) for v in (first, start, size))
+        if first * 64 > at:
+            out.append((None, 0, first * 64 - at))
+        out.append((('roms/mvs/' + odd, 'roms/mvs/' + even), start, size))
+        at = first * 64 + size
+    return out
+
+
+LAYOUT = layout()
 PER_ROW = 32
 
 

@@ -114,14 +114,20 @@ local force_aes = tonumber(os.getenv("FORCE_AES") or "-1")
 local ramdump, ramdump_every = os.getenv("RAMDUMP"), tonumber(os.getenv("RAMDUMP_EVERY") or "30")
 local ramdump_f = ramdump and io.open(ramdump, "wb")
 -- POKES="addr=value,addr=value" (hex, bytes) written every frame from POKES_AT (default 0) until
--- POKES_UNTIL (default: the end): forced runs (e.g. POKES=1001AF=3, P1 lives)
+-- POKES_UNTIL (default: the end): forced runs (e.g. POKES=1001AF=3, P1 lives);
+-- "addr=value@from-until" gives this poke its own frames;
+-- "addr|value" sets these bits and keeps the others (a flag byte that the game uses)
 local pokes, pokes_at = {}, tonumber(os.getenv("POKES_AT") or "0")
 local pokes_until = tonumber(os.getenv("POKES_UNTIL") or "1e12")
-for a, v in string.gmatch(os.getenv("POKES") or "", "(%x+)=(%x+)") do pokes[#pokes + 1] = {tonumber(a, 16), tonumber(v, 16)} end
+for a, how, v, from, to in string.gmatch(os.getenv("POKES") or "", "(%x+)([=|])(%x+)@?(%d*)%-?(%d*)") do
+  pokes[#pokes + 1] = {tonumber(a, 16), tonumber(v, 16), how == "|", tonumber(from) or pokes_at, tonumber(to) or pokes_until}
+end
 local main_space = manager.machine.devices[":maincpu"].spaces["program"]
 return function(f)
   if force_aes >= 0 and f >= force_aes then main_space:write_u8(0x10FD82, 0) end
-  if f >= pokes_at and f < pokes_until then for _, p in ipairs(pokes) do main_space:write_u8(p[1], p[2]) end end
+  for _, p in ipairs(pokes) do
+    if f >= p[4] and f < p[5] then main_space:write_u8(p[1], p[3] and main_space:read_u8(p[1]) | p[2] or p[2]) end
+  end
   if ramdump_f and f % ramdump_every == 0 then
     ramdump_f:write(main_space:read_range(0x100000, 0x10FFFF, 8)); ramdump_f:flush()
   end

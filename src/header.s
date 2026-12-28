@@ -44,7 +44,7 @@
 	jmp	(DEMO_END).l	| 00012E
 	jmp	(COIN_SOUND).l	| 000134
 	.fill	72,1,0xFF	| 00013A-000181 free (72 bytes)
-	dc.l	dat_000EF8
+	dc.l	Header_SecurityCode
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01
 	dc.l	dat_000D28
 loc_000192:

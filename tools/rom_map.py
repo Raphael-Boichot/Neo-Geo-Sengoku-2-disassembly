@@ -80,7 +80,7 @@ def classify(rom):
     reads = {}
     for p in glob.glob(os.path.join(ROOT, 'build', 'romreads', '*.csv')):
         for line in open(p):
-            a, pc, _ = line.strip().split(',')
+            a, pc = line.strip().split(',')[:2]
             a, pc = int(a, 16), int(pc, 16)
             reads.setdefault(a, set()).add(reader_class(pc))
     # code reached only from a speculative root: walk owner chains is costly, so mark instructions

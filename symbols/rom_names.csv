@@ -1,4 +1,5 @@
 addr,name,tag,note
+000EF8,Header_SecurityCode,W,security code that every cartridge holds: the system ROM compares its 122 bytes with its own copy ($C146A2 in the SP-S2) and the game never runs it
 000F72,PLAYER_START,C,cartridge header jump at $128: BIOS calls it when a player presses Start
 001048,DEMO_END,C,cartridge header jump at $12E: clears $10019C and the debug bit 1
 001054,COIN_SOUND,C,cartridge header jump at $134: counts coins in $10D812 for the sound

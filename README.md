@@ -41,13 +41,13 @@ paths: level select, limited continues, memory card), so they share one column.
 | L0 identical rebuild | done: `make check` gives the ROM's SHA-1 | done: `make roms-rebuild` gives the SHA-1 of all 8 files | not started (files extracted from track 1, `.SPR` tiles mapped) |
 | L1 every byte typed | partial: code, data, free split; 5,429<!--f:layout_tables--> data tables written as rows by their reader ([data_layout.csv](symbols/data_layout.csv)), 665,105<!--f:layout_bytes--> bytes, among them the enemy scripts, the state-machine transitions, the animation scripts, frames and pictures, the texts and the palettes; a few hundred short values are still plain bytes | partial: M1 driver code traced ([m1/m1.asm](m1/m1.asm), 5,391<!--f:m1_insns--> Z80 instructions, the music data taken from the dump, its [format](docs/music.md) decoded); S1 and C as editable PNG tile sheets; V cut into 176<!--f:samples--> samples heard in MAME ([samples.csv](m1/samples.csv), 200<!--f:sample_pieces--> pieces with the gaps) | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 24,809<!--f:covered--> addresses run in 17<!--f:coverage_runs--> [MAME runs](coverage/README.md) (whole game to the ending, AES menus, VS, card) | sound commands mapped by playing | not started (`neocdz` boots the game in MAME) |
-| L3 names | partial: 4,937<!--f:rom_names--> routines named, tagged C / I / ? | partial: 98<!--f:m1_names--> M1 names ([m1/names.csv](m1/names.csv)) | not started (names to carry over from MVS by trace alignment) |
+| L3 names | partial: 4,938<!--f:rom_names--> routines named, tagged C / I / ? | partial: 107<!--f:m1_names--> M1 names ([m1/names.csv](m1/names.csv)) | not started (names to carry over from MVS by trace alignment) |
 | L4 RAM names applied | partial: 294<!--f:ram_names--> names, every address the code uses except `$108000`, the base of a5; [object blocks](docs/objects.md) | not started | not started |
 | L5 editable tree | done: `src/` in 8<!--f:modules--> files, 4,111<!--f:pointer_cells--> more ROM addresses in the data written as labels ([pointers.csv](symbols/pointers.csv)); with every file moved (`make relocate`) the game gives the same frames as the original in MAME: attract mode, areas 1 to 4 for the first 26,000 frames from power-on, the 110 spawn-table entries | not started | not started |
 | L6 understanding | partial: hidden content (area select, VS, ending variants by form), sound command map, characters, screen flow | not started | not started |
 
-The program is 45,324<!--f:instructions--> instructions with 14,734<!--f:labels--> labels.
-Each byte is code (195,732<!--f:bytes_code-->), data (668,515<!--f:bytes_data-->) or free `$FF` fill
+The program is 45,341<!--f:instructions--> instructions with 14,753<!--f:labels--> labels.
+Each byte is code (195,784<!--f:bytes_code-->), data (668,463<!--f:bytes_data-->) or free `$FF` fill
 (184,329<!--f:bytes_free-->).
 
 ### Names by tag
@@ -56,11 +56,11 @@ C: confirmed (code read with MAME evidence, or seen running). I: inferred from t
 
 | ROM area | Addresses | C | I | ? | Ran in MAME | Total |
 |---|---|---|---|---|---|---|
-| Engine: boot, objects, sprites, sound, areas | $000000-$00AC65 | 455<!--f:tag_eng_c--> | 67<!--f:tag_eng_i--> | 1<!--f:tag_eng_q--> | 344<!--f:tag_eng_r--> | 523<!--f:tag_eng_n--> |
+| Engine: boot, objects, sprites, sound, areas | $000000-$00AC65 | 455<!--f:tag_eng_c--> | 68<!--f:tag_eng_i--> | 1<!--f:tag_eng_q--> | 344<!--f:tag_eng_r--> | 524<!--f:tag_eng_n--> |
 | Players (four forms) | $00AC66-$0119F7 | 479<!--f:tag_ply_c--> | 19<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 275<!--f:tag_ply_r--> | 498<!--f:tag_ply_n--> |
 | Enemies and bosses | $0119F8-$03049F | 3,124<!--f:tag_ene_c--> | 341<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 1,311<!--f:tag_ene_r--> | 3,465<!--f:tag_ene_n--> |
 | Screens (title, demo, ending, ranking) and data | $0304A0-$0FFFFF | 409<!--f:tag_scr_c--> | 42<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 227<!--f:tag_scr_r--> | 451<!--f:tag_scr_n--> |
-| **All** | | 4,467<!--f:tag_all_c--> | 469<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 2,157<!--f:tag_all_r--> | 4,937<!--f:tag_all_n--> |
+| **All** | | 4,467<!--f:tag_all_c--> | 470<!--f:tag_all_i--> | 1<!--f:tag_all_q--> | 2,157<!--f:tag_all_r--> | 4,938<!--f:tag_all_n--> |
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): an object viewer, a live palette editor, a VS mode, an area select, and endings that change with the players' forms

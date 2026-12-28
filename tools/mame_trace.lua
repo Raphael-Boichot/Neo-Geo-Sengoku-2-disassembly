@@ -20,15 +20,8 @@ local function field(name)
 end
 local here = (debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "")
 local inputs = dofile(here .. "mame_inputs.lua")
--- BOT=1: also play with tools/mame_bot_sengoku2.lua (walk right, attack, continues; states every 1,200 frames)
-dofile(here .. "mame_tiles.lua")
-if os.getenv("BOT") == "search" then dofile(here .. "mame_bot_search.lua")   -- REPLAY= a kept run
-elseif os.getenv("BOT") == "varied" then dofile(here .. "mame_bot_varied.lua")
-elseif os.getenv("BOT") == "viewer" then dofile(here .. "mame_viewer.lua")   -- forced: hidden object viewer
-elseif os.getenv("BOT") == "aesmenu" then                -- AES level select codes, then the varied bot
-  dofile(here .. "mame_aes_menu.lua")
-  if os.getenv("AESBOT") then dofile(here .. "mame_bot_varied.lua") end
-elseif os.getenv("BOT") then dofile(here .. "mame_bot_sengoku2.lua") end
+-- BOT=1: also play with tools/mame_bot.lua (credits, start, attack; SEED, P2=1)
+if os.getenv("BOT") then dofile(here .. "mame_bot.lua") end
 emu.register_frame_done(function()
   local f = manager.machine.screens[":screen"]:frame_number()
   if os.getenv("MODE") == "dip" and f < 2 then dsw.user_value = 0 end

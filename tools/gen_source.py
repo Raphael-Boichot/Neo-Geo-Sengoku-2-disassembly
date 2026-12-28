@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Generate reassemblable 68000 source (GNU as, Motorola syntax) for the Sengoku 2
-P ROM and check that it rebuilds byte for byte (adapted from the SP-S2 disassembly).
+"""Generate reassemblable 68000 source (GNU as, Motorola syntax) for the 68000 program of a
+Neo Geo game and check that it rebuilds byte for byte (shared kit, merged from King of the Monsters 2 and Sengoku 2).
 
-Usage: gen_source.py <040-p1.p1 (MAME word-swapped)> <out_dir> [hints.txt]
+Usage: gen_source.py <build/prom.mame (P ROMs joined, MAME word-swapped)> <out_dir> [hints.txt]
 
 Writes <out_dir>/p1.s (or one file per module and p1.s including them), neogeo.inc and ram.inc.  Any instruction that the
 assembler would encode differently from the original (e.g. it silently picks
 MOVEQ for MOVE.L #imm) is kept as raw words with the instruction in a comment.
 """
 import bisect
+import collections
 import os
 import re
 import struct
@@ -17,9 +18,10 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config         # noqa: E402
+import layout as D    # noqa: E402
 import symbols as S  # noqa: E402
 import trace as T    # noqa: E402
-import layout as D   # noqa: E402
 
 BASE, SIZE = T.BASE, T.SIZE
 AS = ['m68k-linux-gnu-as', '-m68000', '--register-prefix-optional']
@@ -60,11 +62,42 @@ def swap(b):
     return bytes(b[i ^ 1] for i in range(len(b)))
 
 
-A5_BASE = 0x108000      # a5: set only by the 16 `lea $108000,a5`, otherwise saved and restored (C, code read)
+FOREIGN_A5 = [(config.number(a), config.number(b)) for a, b in config.C['foreign_a5']]     # code with another a5
+A5_BASE = config.number(config.C['a5_base'])      # found by setup() when game.json does not give it
 A4_BASE = None
-LAST_USED = 0x0EE130    # first byte of the final $FF fill (docs/intake.md)
-DATA_START = 0x40000    # from here on the ROM holds only data
+REG = config.C['base_register']     # the register that holds A5_BASE
+LAST_USED = config.number(config.C['last_used'])            # first byte of the final fill, found by setup()
+PTR_END = config.number(config.C['pointer_scan_end'])
+FILL_BELOW = config.C['fill_below']
+BY_FIELD = T.BY_FIELD
 MIN_PTR = 0x200         # ROM pointers below the header end are not taken as labels (small numbers)
+
+# instructions whose immediate long can be the address of a routine; in and, add, sub it is a mask or a number
+ADDRESS_MOVES = ('move.l', 'movea.l', 'cmpi.l', 'cmpa.l')
+
+
+def setup(rom, t):
+    """Values that game.json leaves out: base of a5 and end of the used part of the ROM."""
+    global A5_BASE, LAST_USED, PTR_END
+    if A5_BASE is None:
+        found = collections.Counter()
+        for ins in t.insn.values():
+            mm = re.match(r'^(?:#)?\$(1[0-9a-f]{5})(?:\.l)?, ' + REG + '$', ins.op_str)
+            if mm and ins.mnemonic in ('lea.l', 'lea', 'movea.l'):
+                found[int(mm.group(1), 16)] += 1
+        if found:
+            print(REG + ' bases:', ', '.join(f'${a:06X} x{n}' for a, n in found.most_common()))
+            if 2 * found.most_common(1)[0][1] > sum(found.values()):
+                A5_BASE = found.most_common(1)[0][0]
+            else:
+                print(f'{REG} is an ordinary register in this game: no RAM base (set base_register or a5_base in game.json if that is wrong)')
+    if LAST_USED is None:
+        n = len(rom)
+        while n and rom[n - 1] == rom[-1] and rom[-1] in (0x00, 0xFF):
+            n -= 1
+        LAST_USED = BASE + n
+    if PTR_END is None:
+        PTR_END = LAST_USED
 
 
 def ram_kind(v):
@@ -76,6 +109,15 @@ def ram_kind(v):
 def code_ptr(t, v):
     """A ROM value written as a label: an instruction start past the header."""
     return MIN_PTR <= v < LAST_USED and v in t.insn
+
+
+def routine_ptr(t, v):
+    """Same for a value found in data or in an immediate: it must also start a routine (nothing falls into it),
+    or numbers such as the speed $00020000 would be written as labels."""
+    if not code_ptr(t, v):
+        return False
+    prev = t.owner[v - BASE - 1]
+    return prev is None or t.insn[prev].mnemonic in T.STOPPERS or t.insn[prev].mnemonic.startswith('bra')
 
 
 class Gen:
@@ -141,12 +183,14 @@ class Gen:
             return
         if addr in S.ROM_NAMES:
             name = S.ROM_NAMES[addr]
+        elif addr in S.AUTO_NAMES:
+            name = S.AUTO_NAMES[addr]
         elif own is not None:
-            name = ('sub_' if kind == 'call' else 'loc_') + f'{addr:06X}'
+            name = ('sub_' if kind == 'call' else 'loc_') + f'{addr:06X}' + S.AUTO_SUFFIX
         elif kind == 'table':
-            name = f'tbl_{addr:06X}'
+            name = f'tbl_{addr:06X}{S.AUTO_SUFFIX}'
         else:
-            name = f'dat_{addr:06X}'
+            name = f'dat_{addr:06X}{S.AUTO_SUFFIX}'
         self.labels[addr] = name
 
     def collect(self):
@@ -160,71 +204,63 @@ class Gen:
             if ins.operands and ins.operands[-1].type == T.m.M68K_OP_BR_DISP:
                 self.want(t.branch_target(ins), 'call' if mn.startswith('bsr') else 'code')
             v, kind = t.ea_target(ins)
-            if v is not None and T.in_rom(v) and a not in t.hints.get('number', ()):
+            if v is not None and T.in_rom(v):
                 self.want(v, 'call' if mn == 'jsr' else
                           ('table' if '(pc, d' in ins.op_str else 'data'))
             for mm in re.finditer(r'#\$([0-9a-f]+)', ins.op_str):
                 v = int(mm.group(1), 16)
-                if mn.endswith('.l') and T.in_rom(v) and T.imm_is_pointer(ins, v) and v >= MIN_PTR:
-                    if code_ptr(t, v):
-                        self.want(v, 'code')
-                    elif v % 2 == 0 and v < LAST_USED and self.kinds[v - BASE] in 'DF' and t.owner[v - BASE] is None:
-                        self.want(v, 'data')
+                if BY_FIELD:
+                    if a not in t.hints.get('number', ()) and mn.endswith('.l') and T.in_rom(v) and T.imm_is_pointer(ins, v) and v >= MIN_PTR:
+                        if code_ptr(t, v):
+                            self.want(v, 'code')
+                        elif v % 2 == 0 and v < LAST_USED and self.kinds[v - BASE] in 'DF' and t.owner[v - BASE] is None:
+                            self.want(v, 'data')
+                elif mn in ADDRESS_MOVES and routine_ptr(t, v) and a not in t.hints.get('number', ()):
+                    self.want(v, 'code')
+                elif a in t.hints.get('address', ()):
+                    self.want(v, 'data')
         for tbl, (_, n, _) in t.tables.items():
             self.want(tbl, 'table')
             for i in range(n):
                 self.ptr_longs.add(tbl - BASE + 4 * i)
                 self.want(struct.unpack('>I', self.rom[tbl - BASE + 4 * i:tbl - BASE + 4 * i + 4])[0], 'code')
-        for start, n, step in S.POINTERS:             # tables of ROM addresses proven one by one (symbols/pointers.csv)
-            for i in range(n):
-                off = start - BASE + i * step
-                if off not in self.ptr_longs:
-                    v = struct.unpack('>I', self.rom[off:off + 4])[0]
-                    self.ptr_longs.add(off)
-                    self.want(v, 'code' if v in t.insn else 'data')
-        # other longs inside the data of the code region that hold the address of a routine (code pointers, I): the
-        # target must start a routine (the instruction before it does not fall through) or stand next to another pointer.
-        # The tables from DATA_START on are all given by data_layout.csv and pointers.csv: there, byte pairs such as
-        # $0001,$0200 look like addresses too often.
-        ends = {a + i.size: i.mnemonic.split('.')[0] for a, i in t.insn.items()}
-        cand = {}
-        for off in range(0x200, DATA_START - BASE, 2):
+        for start, n, step in S.POINTERS:             # tables of data addresses (symbols/pointers.csv)
+            for off in range(start - BASE, start - BASE + step * n, step):
+                self.ptr_longs.add(off)
+                v = struct.unpack('>I', self.rom[off:off + 4])[0]
+                self.want(v, 'code' if v in t.insn else 'data')
+        # longs inside data that hold the address of a traced routine (code pointers, I); $0000FFxx are pairs of
+        # words (0, small negative number), not the few routines of that page
+        for off in range(0x200, PTR_END - 3, 2):
             if any(self.kinds[off + k] != 'D' for k in range(4)) or off in self.ptr_longs or \
                     off + BASE in t.hints.get('number', ()) or off + BASE in self.layout.no_long:
                 continue
             v = struct.unpack('>I', self.rom[off:off + 4])[0]
-            if code_ptr(t, v) and v & 0xFF:
-                cand[off] = v
-        for off, v in cand.items():
-            if (off - 2) in self.ptr_longs or (off + 2) in self.ptr_longs:
-                continue
-            near = any(o in self.ptr_longs or o in cand for o in (off - 4, off + 4))
-            if ends.get(v, 'rts') in ('rts', 'rte', 'bra', 'jmp') or near:
+            if routine_ptr(t, v) and not 0xFF00 <= v < 0x10000 and (off - 2) not in self.ptr_longs:
                 self.ptr_longs.add(off)
                 self.want(v, 'code')
+        # cells of the layout: p = pointer, q = pointer with a number in its top byte; in 'fields' mode, l cells that hold an address
+        for a in self.layout.longs if BY_FIELD else ():
+            v = struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0]
+            if 0x200 <= v < BASE + SIZE and v % 2 == 0 and v & 0xFFFF and a not in t.hints.get('number', ()) and \
+                    (v in t.insn or (self.kinds[v - BASE] == 'D' and t.owner[v - BASE] is None)) and a - BASE not in self.ptr_longs:
+                self.ptr_longs.add(a - BASE)
+                self.want(v, 'code' if v in t.insn else 'data')
+        self.tagged = {}
+        for a in self.layout.tagged:
+            v = struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0]
+            self.tagged[a - BASE] = v
+            self.ptr_longs.add(a - BASE)
+            self.want(v & 0xFFFFFF, 'data')
+        for a in self.layout.pointers:
+            self.ptr_longs.add(a - BASE)
+            self.want(struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0], 'data')
         # named instructions that nothing references (dead code, entries reached only from tables) still get their label
         for a in S.ROM_NAMES:
             if T.in_rom(a) and a in self.t.insn and self.t.owner[a - BASE] == a:
                 self.want(a, 'code')
         for a in self.layout.heads:                   # tables of symbols/data_layout.csv
             self.want(a, 'data')
-        # l cells of the layout that hold the address of an instruction or of the start of a data run (I): pointers.
-        # A value whose low word is 0 is taken as a number ($00050000 is a colour pair, not dat_050000).
-        for a in self.layout.longs:
-            v = struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0]
-            if 0x200 <= v < BASE + SIZE and v % 2 == 0 and v & 0xFFFF and a not in t.hints.get('number', ()) and \
-                    (v in t.insn or (self.kinds[v - BASE] == 'D' and self.t.owner[v - BASE] is None)) and a - BASE not in self.ptr_longs:
-                self.ptr_longs.add(a - BASE)
-                self.want(v, 'code' if v in t.insn else 'data')
-        self.tagged = {}                              # q cells: top byte a number, low 24 bits an address
-        for a in self.layout.tagged:
-            v = struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0]
-            self.tagged[a - BASE] = v
-            self.ptr_longs.add(a - BASE)
-            self.want(v & 0xFFFFFF, 'data')
-        for a in self.layout.pointers:                # p cells: pointers given by the layout
-            self.ptr_longs.add(a - BASE)
-            self.want(struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0], 'data')
         self.ptr_sorted = sorted(self.ptr_longs)
 
     def ram(self, v):
@@ -268,10 +304,10 @@ class Gen:
             if mm.group(2) == 'w':
                 if (v & 0xFFFF) in S.CART:
                     return f'({S.CART[v & 0xFFFF]}).w'
-                if v < 0x8000 and code_ptr(t, v) and ins.address not in t.hints.get('number', ()):
+                if MIN_PTR <= v < 0x8000 and (code_ptr(t, v) or v in self.labels) and ins.address not in t.hints.get('number', ()):
                     return f'({self.ref(v)}).w'
                 return f'(0x{v & 0xFFFF:04X}).w'
-            if T.in_rom(v) and (code_ptr(t, v) or v in self.labels or v >= MIN_PTR):
+            if T.in_rom(v) and (code_ptr(t, v) or v in self.labels):
                 return f'({self.ref(v)}).l'
             if v in S.BIOS_CALLS:
                 return f'({S.BIOS_CALLS[v]}).l'
@@ -295,8 +331,10 @@ class Gen:
 
         def imm(mm):
             neg, v = mm.group(1), int(mm.group(2), 16)
-            if not neg and mn.endswith('.l') and T.imm_is_pointer(ins, v) and \
-                    (code_ptr(t, v) or v in self.labels or v >= MIN_PTR):
+            if BY_FIELD and not neg and mn.endswith('.l') and ins.address not in t.hints.get('number', ()) and \
+                    T.imm_is_pointer(ins, v) and T.in_rom(v) and (code_ptr(t, v) or v in self.labels):
+                return '#' + self.ref(v)
+            if not neg and (not BY_FIELD and mn in ADDRESS_MOVES and routine_ptr(t, v) and ins.address not in t.hints.get('number', ()) or ins.address in t.hints.get('address', ())):
                 return '#' + self.ref(v)
             if not neg and mn.endswith('.l') and v in S.BIOS_CALLS:
                 return '#' + S.BIOS_CALLS[v]
@@ -306,11 +344,15 @@ class Gen:
         op = re.sub(r'#(-?)\$([0-9a-f]+)', imm, op)
         op = re.sub(r'(-?)\$([0-9a-f]+)(?=\()', lambda mm: f'{mm.group(1)}0x{mm.group(2).upper()}', op)
         op = op.replace('$', '0x').replace(', ', ',')
+        # this game keeps zero displacements (0(aN) as d16): GNU drops them unless the size is written
+        op = re.sub(r'(?<![0-9A-Fa-fx])0x0\((a[0-7])\)', r'(0.w,\1)', op)
 
         def a5rel(mm):                      # x(a5) -> (NAME-A5_BASE,a5)
             d = int(mm.group(2), 16) * (-1 if mm.group(1) else 1)
-            return f'({self.ram(A5_BASE + d)}-A5_BASE,a5{mm.group(3) or ""})'
-        op = re.sub(r'(-?)0x([0-9A-Fa-f]+)\(a5(,[ad][0-7]\.[wl])?\)', a5rel, op)
+            if A5_BASE is None or not ram_kind(A5_BASE + d) or any(a <= ins.address < b for a, b in FOREIGN_A5):
+                return mm.group(0)
+            return f'({self.ram(A5_BASE + d)}-A5_BASE,{REG}{mm.group(3) or ""})'
+        op = re.sub(r'(-?)0x([0-9A-Fa-f]+)\(' + REG + r'(,[ad][0-7]\.[wl])?\)', a5rel, op)
 
         def a4rel(mm):                      # x(a4) with a4 = $D08000 -> (NAME-A4_BASE,a4)
             d = int(mm.group(2), 16) * (-1 if mm.group(1) else 1)
@@ -340,6 +382,8 @@ class Gen:
             if a >= addr and a == at and at + size <= end and not (at - BASE) in self.ptr_longs:
                 v = int.from_bytes(self.rom[at - BASE:at - BASE + size], 'big', signed=c.isupper())
                 text = chr(v) if c == 't' else str(v) if c.isupper() else f'0x{v:0{2 * size}X}'
+                if c == 't' and not (0x20 <= v < 0x7F and text not in '"\\'):
+                    c, text = 'b', f'0x{v:02X}'      # the assembler does not take this character in a string
                 if parts and parts[-1][0] == c.lower():
                     parts[-1][1].append(text)
                 else:
@@ -384,7 +428,7 @@ class Gen:
             # next pointer long limits the byte run
             k = bisect.bisect_right(self.ptr_sorted, off)
             stop = min(end, self.ptr_sorted[k]) if k < len(self.ptr_sorted) else end
-            chunk = self.rom[off:stop]
+            chunk = self.rom[off:min(stop, off + 4096)]   # one line needs no more: the text search was quadratic on P2
             in_table = any(a <= BASE + off <= b for a, b in S.TABLE_RANGES)
             mm = None if in_table else TEXT_RUN.match(chunk)
             if mm:
@@ -399,7 +443,7 @@ class Gen:
         return out
 
     def generate(self, fallback):
-        L = ['| Sengoku 2 (MVS) P ROM disassembly - generated by tools/gen_source.py',
+        L = [f'| {config.C["title"]} (MVS / AES) P ROM disassembly - generated by tools/gen_source.py',
              '| Assemble with GNU as (m68k), Motorola syntax: see Makefile and HOW_TO_DISASSEMBLE.md',
              '',
              '\t.include\t"neogeo.inc"',
@@ -424,7 +468,8 @@ class Gen:
             if kinds[off] == 'C':
                 ins = self.t.insn[addr]
                 if addr in fallback:
-                    words = ','.join(f'0x{ins.bytes[i]:02X}{ins.bytes[i + 1]:02X}'
+                    raw = self.rom[off:off + ins.size]     # not ins.bytes: decode() may have read a cleaned copy
+                    words = ','.join(f'0x{raw[i]:02X}{raw[i + 1]:02X}'
                                      for i in range(0, ins.size, 2))
                     c = S.COMMENTS.get(addr)
                     L.append(f'\tdc.w\t{words}\t| {addr:06X}: {ins.mnemonic} {ins.op_str}' + (f'  {c}' if c else ''))
@@ -440,7 +485,7 @@ class Gen:
             while end < SIZE and kinds[end] == kinds[off] and BASE + end not in self.labels \
                     and end not in bounds:
                 end += 1
-            if kinds[off] == 'F' and (end - off < 1024):
+            if kinds[off] == 'F' and end - off < FILL_BELOW:
                 # a short free run is filler inside a block: it moves with the block
                 L.append(f'\t.fill\t{end - off},1,0xFF\t| {addr:06X}-{BASE + end - 1:06X} free ({end - off} bytes)')
             elif kinds[off] == 'F':
@@ -490,7 +535,8 @@ def write_inc(path):
         f.write('\n| Cartridge program header (symbols/cart_header.csv)\n\n')
         for v, n in sorted(S.CART.items()):
             f.write(f'\t.equ\t{n},0x{v:06X}\n')
-        f.write(f'\n| BIOS work RAM base, held in a5 by the BIOS code\n\t.equ\tA5_BASE,0x{A5_BASE:06X}\n')
+        if A5_BASE is not None:
+            f.write(f'\n| BIOS work RAM base, held in {REG} by the program\n\t.equ\tA5_BASE,0x{A5_BASE:06X}\n')
 
 
 
@@ -549,8 +595,11 @@ def main():
     out_dir = sys.argv[2]
     hints = T.load_hints(sys.argv[3] if len(sys.argv) > 3 else None)
     os.makedirs(out_dir, exist_ok=True)
-    write_inc(os.path.join(out_dir, 'neogeo.inc'))
+    if len(rom) != SIZE:
+        sys.exit(f'{sys.argv[1]}: {len(rom)} bytes, game.json says {SIZE}')
     t = T.trace(rom, hints)
+    setup(rom, t)
+    write_inc(os.path.join(out_dir, 'neogeo.inc'))
     g = Gen(rom, t)
     fallback = set()
     src_path = os.path.join(out_dir, MAIN)
@@ -578,11 +627,12 @@ def main():
             fallback |= drift
             continue
         n = min(len(img), len(rom))
-        i = next((k for k in range(n) if img[k] != rom[k]), n)
-        own = t.owner[i] if i < SIZE else None
-        if own is None or own in fallback:
-            sys.exit(f'mismatch at ${BASE + i:06X} not fixable by fallback (kind {g.kinds[i]})')
-        fallback.add(own)
+        # sizes agree now: every instruction whose bytes differ, in one pass
+        own = {t.owner[k] for k in range(n) if img[k] != rom[k]}
+        if None in own or not own - fallback:
+            i = next((k for k in range(n) if img[k] != rom[k]), n)
+            sys.exit(f'mismatch at ${BASE + i:06X} not fixable by fallback (sizes {len(img)} / {len(rom)})')
+        fallback |= own
     else:
         sys.exit('did not converge')
     stray = sorted(set(S.COMMENTS) - g.comments_used)
@@ -599,7 +649,7 @@ def main():
         sys.exit('split source does not rebuild the ROM:\n' + err[:2000])
     print(f'identical rebuild: {len(t.insn)} instructions, {len(fallback)} kept as raw words, '
           f'{len(g.labels)} labels, {it + 1} passes')
-    for a in sorted(fallback):
+    for a in sorted(fallback)[:50]:
         ins = t.insn[a]
         print(f'  raw {a:06X}: {ins.mnemonic} {ins.op_str}')
     if len(fallback) > 50:

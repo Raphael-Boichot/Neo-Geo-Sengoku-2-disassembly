@@ -2899,8 +2899,7 @@ loc_032F8C:
 	rts	| 032F94
 | TitleFlash_Pictures [I] 4 bytes of data (first pictures of the two layers, 50 and 60 Hz), listed as instructions (code read 2026-12-22)
 TitleFlash_Pictures:
-	btst.l	d7,(a0)	| 032F96
-	move.b	(a2),-(a0)	| 032F98
+	dc.b	0x0F,0x10,0x11,0x12
 | TitleLogo_Init [C] the SENGOKU 2 logo: sounds, one object per piece of the region's list (code read 2026-12-22) [ran in MAME, step 6]
 TitleLogo_Init:
 	move.w	#0x1861,d0	| 032F9A
@@ -3345,7 +3344,7 @@ loc_033620:
 	bne.b	loc_03362A	| 033626
 	rts	| 033628
 loc_03362A:
-	move.l	#0xC00444,(FRAME_ROUTINE-A5_BASE,a5)	| 03362A
+	move.l	#SYSTEM_RETURN,(FRAME_ROUTINE-A5_BASE,a5)	| 03362A
 	rts	| 033632
 | CardCopy_Ready [C] card present, not protected and A pressed (code read 2026-12-22) [ran in MAME, step 6]
 CardCopy_Ready:
@@ -4316,7 +4315,7 @@ EndingForm_Init:
 	beq.w	loc_034428	| 03440C
 	move.l	#0x4CCCC,0x5C(a6)	| 034410
 	move.l	#0x4CCCC,0xB8(a6)	| 034418
-	move.l	#0x001333,0xBC(a6)	| 034420
+	move.l	#0x1333,0xBC(a6)	| 034420
 loc_034428:
 	ori.b	#0x1,0x22(a6)	| 034428
 	clr.b	0xB7(a6)	| 03442E

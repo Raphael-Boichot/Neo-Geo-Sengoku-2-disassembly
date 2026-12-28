@@ -4442,7 +4442,7 @@ BigFish_Spawn280101Random:
 	bra.w	BigFish_ChooseMove	| 0157B6
 | BigFish_Spawn280101Values [C] values read by BigFish_Spawn280101Random (code read 2026-12-22) [read in MAME, step 6]
 BigFish_Spawn280101Values:
-	dc.w	0x0606,0x0602	| 0157BA: addi.b #$2, d6
+	dc.b	0x06,0x06,0x06,0x02
 | BigFish_Spawn280102Random [C] random choice; reads or changes the hits left (+$86); entry of BigFish_Spawn2801Table (code read 2026-12-22) [ran in MAME, step 6]
 BigFish_Spawn280102Random:
 	move.b	#0x4,0xF9(a6)	| 0157BE
@@ -4687,7 +4687,7 @@ SkullFace_MoveValues:
 SkullFace_MoveTable:
 	dc.l	SkullFace_MoveValues
 | row [C]: pointers
-dat_015AB4:
+tbl_015AB4:
 	dc.l	SkullFace_Move1
 	dc.l	SkullFace_ResumeSaved
 | SkullFace_MoveValues2 [C] values read by SkullFace_MoveTable2 (code read 2026-12-22) [read in MAME, step 6]
@@ -4699,6 +4699,7 @@ SkullFace_MoveValues2:
 | row [C]: state script: transition table, then one routine per state (Obj_NextState)
 SkullFace_MoveTable2:
 	dc.l	SkullFace_MoveValues2
+tbl_015AE0:
 	dc.l	SkullFace_Move2
 	dc.l	SkullFace_ResumeSaved
 | SkullFace_MoveValues3 [C] values read by SkullFace_MoveTable3 (code read 2026-12-22) [read in MAME, step 6]
@@ -4711,7 +4712,7 @@ SkullFace_MoveValues3:
 SkullFace_MoveTable3:
 	dc.l	SkullFace_MoveValues3
 | row [C]: pointers
-dat_015B0C:
+tbl_015B0C:
 	dc.l	SkullFace_Move3
 	dc.l	SkullFace_ResumeSaved
 | SkullFace_MoveValues4 [C] values read by SkullFace_MoveTable4 (code read 2026-12-22) [read in MAME, step 6]
@@ -4724,7 +4725,7 @@ SkullFace_MoveValues4:
 SkullFace_MoveTable4:
 	dc.l	SkullFace_MoveValues4
 | row [C]: pointers
-dat_015B38:
+tbl_015B38:
 	dc.l	SkullFace_Move4Breath
 	dc.l	SkullFace_ResumeSaved
 | SkullFace_MoveValues5 [C] values read by SkullFace_MoveTable5 (code read 2026-12-22) [read in MAME, step 6]
@@ -4737,7 +4738,7 @@ SkullFace_MoveValues5:
 SkullFace_MoveTable5:
 	dc.l	SkullFace_MoveValues5
 | row [C]: pointers
-dat_015B64:
+tbl_015B64:
 	dc.l	SkullFace_Move5Breath
 	dc.l	SkullFace_ResumeSaved
 | SkullFace_MoveValues6 [C] values read by SkullFace_MoveTable6 (code read 2026-12-22) [read in MAME, step 6]
@@ -4750,7 +4751,7 @@ SkullFace_MoveValues6:
 SkullFace_MoveTable6:
 	dc.l	SkullFace_MoveValues6
 | row [C]: longs (read in MAME by $004D52)
-dat_015B90:
+tbl_015B90:
 	dc.l	SkullFace_Move6
 	dc.l	SkullFace_ResumeSaved
 | SkullFace_MoveValues7 [I] values read by SkullFace_MoveTable7 (code read 2026-12-22)
@@ -4763,7 +4764,7 @@ SkullFace_MoveValues7:
 SkullFace_MoveTable7:
 	dc.l	SkullFace_MoveValues7
 | row [C]: pointers
-dat_015BBC:
+tbl_015BBC:
 	dc.l	SkullFace_Move7
 	dc.l	SkullFace_ResumeSaved
 | SkullFace_PartBlinkNothing [C] returns at once; branched to from SkullFace_PartBlink (code read 2026-12-22) [ran in MAME, step 6]
@@ -7594,7 +7595,7 @@ PuppetWarrior_BackToThink:
 	bra.w	PuppetWarrior_FrameEnd	| 0180EE
 | PuppetWarrior_GuardPickValues [C] values read by PuppetWarrior_GuardPick (code read 2026-12-22) [read in MAME, step 6]
 PuppetWarrior_GuardPickValues:
-	dc.w	0x0607,0x0809	| 0180F2: addi.b #$9, d7
+	dc.b	0x06,0x07,0x08,0x09
 | PuppetWarrior_HitResume [C] hit over: hit routine reset, back to its state (ran in MAME: forced spawns 2026-12-22)
 PuppetWarrior_HitResume:
 	move.l	0xEA(a6),(a6)	| 0180F6
@@ -15922,7 +15923,7 @@ ArmourWarrior_OnHitPick:
 	clr.b	0xE8(a6)	| 01F662
 	jsr	(Rand_Byte).w	| 01F666
 	andi.w	#0x3,d0	| 01F66A
-	lea.l	(loc_01F70E,pc),a0	| 01F66E
+	lea.l	(dat_01F70E,pc),a0	| 01F66E
 	move.b	(a0,d0.w),d0	| 01F672
 	move.w	d0,0x74(a6)	| 01F676
 	clr.b	0x79(a6)	| 01F67A
@@ -15971,8 +15972,8 @@ loc_01F700:
 	beq.w	ArmourWarrior_FrameEnd	| 01F704
 	move.l	a4,(a6)	| 01F708
 	bra.w	ArmourWarrior_FrameEnd	| 01F70A
-loc_01F70E:
-	movep.w	0x91A(a0),d3	| 01F70E
+dat_01F70E:
+	dc.b	0x07,0x08,0x09,0x1A
 | ArmourWarrior_OnHitDispatch_2 [C] state reached from ArmourWarrior_OnHit; ran in MAME (forced entries 55-58, 2026-12-22); name from what the code calls
 ArmourWarrior_OnHitDispatch_2:
 	move.l	0xEA(a6),(a6)	| 01F712
@@ -16404,7 +16405,7 @@ loc_01FCAC:
 	bgt.b	loc_01FCEA	| 01FCC6
 	jsr	(Rand_Byte).w	| 01FCC8
 	andi.w	#0x3,d0	| 01FCCC
-	lea.l	(loc_01F70E,pc),a0	| 01FCD0
+	lea.l	(dat_01F70E,pc),a0	| 01FCD0
 	move.b	(a0,d0.w),d0	| 01FCD4
 	move.w	d0,0x74(a6)	| 01FCD8
 	clr.b	0x79(a6)	| 01FCDC
@@ -16475,7 +16476,7 @@ loc_01FD8A:
 	bgt.b	loc_01FDE6	| 01FDA4
 	jsr	(Rand_Byte).w	| 01FDA6
 	andi.w	#0x3,d0	| 01FDAA
-	lea.l	(loc_01F70E,pc),a0	| 01FDAE
+	lea.l	(dat_01F70E,pc),a0	| 01FDAE
 	move.b	(a0,d0.w),d0	| 01FDB2
 	move.w	d0,0x74(a6)	| 01FDB6
 	clr.b	0x79(a6)	| 01FDBA
@@ -16529,7 +16530,7 @@ loc_01FE3E:
 	bgt.b	loc_01FE9A	| 01FE58
 	jsr	(Rand_Byte).w	| 01FE5A
 	andi.w	#0x3,d0	| 01FE5E
-	lea.l	(loc_01F70E,pc),a0	| 01FE62
+	lea.l	(dat_01F70E,pc),a0	| 01FE62
 	move.b	(a0,d0.w),d0	| 01FE66
 	move.w	d0,0x74(a6)	| 01FE6A
 	clr.b	0x79(a6)	| 01FE6E
@@ -18145,7 +18146,7 @@ ArmourWarrior_BackOffPick_2:
 	jsr	(Obj_FaceTarget).w	| 0214F6
 	jsr	(Rand_Byte).w	| 0214FA
 	andi.w	#0x3,d0	| 0214FE
-	lea.l	(loc_01F70E,pc),a0	| 021502
+	lea.l	(dat_01F70E,pc),a0	| 021502
 	move.b	(a0,d0.w),d0	| 021506
 	move.w	d0,0x74(a6)	| 02150A
 	clr.b	0x79(a6)	| 02150E
@@ -19675,11 +19676,11 @@ Giant_WaitRandom:
 	jsr	(Obj_AimAtP1).w	| 022AFE
 	move.l	a4,0x90(a6)	| 022B02
 	jsr	(Obj_FaceTarget).w	| 022B06
-	lea.l	(loc_022BE2,pc),a1	| 022B0A
+	lea.l	(dat_022BE2,pc),a1	| 022B0A
 	nop	| 022B0E
 	btst.b	#0x0,0x22(a6)	| 022B10
 	beq.w	loc_022B20	| 022B16
-	lea.l	(loc_022BE6,pc),a1	| 022B1A
+	lea.l	(dat_022BE6,pc),a1	| 022B1A
 	nop	| 022B1E
 loc_022B20:
 	moveq	#0x0,d0	| 022B20
@@ -19707,7 +19708,6 @@ Giant_WaitRandomAnim:
 	jsr	(Obj_SpeedVector).w	| 022B78
 	move.l	d0,0x5C(a6)	| 022B7C
 	move.l	d1,0x60(a6)	| 022B80
-loc_022B84:
 	move.l	#Giant_WaitRandomFall,(a6)	| 022B84
 | Giant_WaitRandomFall [C] moves up and down with gravity; sets its speed; sound $45; moves with its speed; sub-action $5; after Giant_WaitRandomAnim (code read 2026-12-22) [ran in MAME, step 6]
 Giant_WaitRandomFall:
@@ -19733,12 +19733,10 @@ Giant_WaitRandomWait:
 	move.b	#0x0,0xF9(a6)	| 022BD4
 	move.l	0xC(a6),(a6)	| 022BDA
 	bra.w	Giant_FrameEnd	| 022BDE
-loc_022BE2:
-	move.l	-(a0),(a0)+	| 022BE2
-	asr.b	d0,d0	| 022BE4
-loc_022BE6:
-	bra.b	loc_022B84+4	| 022BE6
-	dc.b	0xA0,0x60
+dat_022BE2:
+	dc.b	0x20,0xE0,0xE0,0x20
+dat_022BE6:
+	dc.b	0x60,0xA0,0xA0,0x60
 | Giant_Start61 [C] first state of entry 61 [ran in MAME: coverage or forced runs, checked 2026-12-22]
 Giant_Start61:
 	jsr	(Obj_IsCurrentWave).w	| 022BEA

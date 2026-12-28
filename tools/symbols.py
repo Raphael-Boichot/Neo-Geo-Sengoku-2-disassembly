@@ -14,7 +14,11 @@ MAME (the docs say MAME when it ran), I = inferred, ? = doubt.
 import csv
 import os
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'symbols')
+import config
+
+# GAME_SYMBOLS: names of another build of the same game (older revision, prototype)
+ROOT = os.environ.get('GAME_SYMBOLS') or os.path.join(config.ROOT, 'symbols')
+SHARED = os.path.join(config.REPO, 'symbols')     # bios/ is the same for every version of the game
 
 
 NOTES = {}      # address -> (tag, note) of every loaded name
@@ -23,6 +27,8 @@ NOTES = {}      # address -> (tag, note) of every loaded name
 def load(name):
     rows = {}
     path = os.path.join(ROOT, name)
+    if not os.path.exists(path) and name.startswith('bios/'):
+        path = os.path.join(SHARED, name)
     if not os.path.exists(path):
         return rows
     names = set()
@@ -135,6 +141,20 @@ def load_modules():
 MODULES = load_modules()
 
 
+def load_pointers():
+    """symbols/pointers.csv: (start, count, step) of the tables of ROM addresses in the data, beyond the code pointers
+    the generator finds alone; reader = the instruction that loads them;
+    step = bytes from one address to the next (more than 4 in tables of records)."""
+    path = os.path.join(ROOT, 'pointers.csv')
+    if not os.path.exists(path):
+        return []
+    with open(path, newline='') as f:
+        return [(int(r['start'], 16), int(r['count']), int(r['step'])) for r in csv.DictReader(f)]
+
+
+POINTERS = load_pointers()
+
+
 def load_comments(name):
     """symbols/comments.csv: addr,comment - a line comment for the instruction (or data line) that
     starts at addr, or for the first line of a data block. The generator puts it after the address comment;
@@ -157,15 +177,27 @@ def load_comments(name):
 COMMENTS = load_comments('comments.csv')
 
 
-def load_pointers():
-    """symbols/pointers.csv: (start, count, step) of the tables of ROM addresses in the data, beyond the code pointers
-    the generator finds alone; reader = the instruction that loads them;
-    step = bytes from one address to the next (more than 4 in tables of records)."""
-    path = os.path.join(ROOT, 'pointers.csv')
+def load_constants(name):
+    """symbols/constants.csv: name,value,note - the few ROM addresses that the tools themselves need."""
+    path = os.path.join(ROOT, name)
     if not os.path.exists(path):
-        return []
+        return {}
     with open(path, newline='') as f:
-        return [(int(r['start'], 16), int(r['count']), int(r['step'])) for r in csv.DictReader(f)]
+        return {r['name']: int(r['value'], 16) for r in csv.DictReader(f)}
 
 
-POINTERS = load_pointers()
+CONSTANTS = load_constants('constants.csv')
+
+
+def load_auto(name):
+    """auto_names.csv (other builds only, written by tools/port.py): addr,name - the automatic label (loc_ADDR...) that
+    the same place has in the retail source, so that the sources can be compared line by line."""
+    path = os.path.join(ROOT, name)
+    if not os.path.exists(path):
+        return {}
+    with open(path, newline='') as f:
+        return {int(r['addr'], 16): r['name'] for r in csv.DictReader(f)}
+
+
+AUTO_NAMES = load_auto('auto_names.csv')
+AUTO_SUFFIX = os.environ.get('GAME_SUFFIX', '')       # end of the automatic labels that have no retail counterpart

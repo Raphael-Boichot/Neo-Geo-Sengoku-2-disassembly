@@ -295,7 +295,7 @@ An identical rebuild proves nothing about the labels: `dc.l dat_068040` and `dc.
 the code moved shows which numbers are addresses. Order that worked on Sengoku 2 (2026-12-22, all C):
 
 1. Split `src/` by `symbols/modules.csv`; long `$FF` runs are `.org` (they absorb the move), short ones `.fill`.
-2. `make relocate`, then `tools/reloc_compare.sh attract`. Same inputs on both builds, one frame hash in 20. Check first that two runs of
+2. `make moved-roms`, then `tools/reloc_compare.sh attract`. Same inputs on both builds, one frame hash in 20. Check first that two runs of
    the original give the same hashes, or a difference means nothing.
 3. A crash: log the exceptions (breakpoints on the BIOS vectors) or trace the last frames. A wrong picture: look at both snapshots.
    Same picture, later difference: dump `$100000-$10F2FF` of both builds frame by frame and ignore the longs that differ by the shift
@@ -323,7 +323,7 @@ Numbers that looked like addresses:
   music opcodes, the IX return, the start of the music data from the music table).
 - The V sample map comes from MAME, not from a table in the M1: play every sound command
   (`mame_sound_test.lua` with `RESETCMD=07` for this game: with `$03` nothing plays) and log the ADPCM-A
-  start and end registers at each key-on and the ADPCM-B ones at each start (`ADDRLOG=`). Nested samples
+  start and end registers at each key-on and the ADPCM-B ones at each start (`SAMPLES=`). Nested samples
   are `inside` rows; the gaps between samples are pieces without a codec.
 - Names: match the two drivers instruction by instruction with the absolute addresses masked, then carry the names over.
   Music: `tools/music.py` walks every track to its end, then `--compare` checks the key-ons logged in MAME; accept the format

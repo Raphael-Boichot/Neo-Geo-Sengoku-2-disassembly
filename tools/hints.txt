@@ -94,3 +94,7 @@ entry $003908 ; dead code after an rts, nothing branches to it (ROM searched); i
 entry $001694 ; dead code: acknowledges interrupt 3 and returns, nothing in the ROM holds its address (ROM searched)
 entry $001C02 ; loop unrolled 28 times, entered in its middle (code read)
 entry $0019F2 ; loop unrolled 28 times, entered in its middle (code read)
+entry $00CA5E   ; MikePower2_Init: only reached through a spawn that the tracer does not follow; it ran in MAME (step 6, and 2026-12-27)
+data $04A4AE $04A536   ; words of the screen texts and positions, read as `ori` by the speculative pass
+entry $00D9F6   ; TenguAirCut_Init: spawned through a register, ran in MAME (step 6)
+entry $00E9E6   ; Event08_AreaExit: area event, ran in MAME (step 6)

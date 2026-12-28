@@ -95,5 +95,5 @@
 	.equ	CART_SECURITY_PTR,0x000182
 	.equ	CART_HEADER_186,0x000186
 
-| BIOS work RAM base, held in a5 by the BIOS code
+| BIOS work RAM base, held in a5 by the program
 	.equ	A5_BASE,0x108000

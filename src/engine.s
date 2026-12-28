@@ -171,16 +171,56 @@ dat_000D48:
 	.ascii	"LANGUAGE    "
 	.ascii	"ENGLISH     "
 	.ascii	"SPANISH     "
+| Header_SecurityCode [W] security code that every cartridge holds: the system ROM compares its 122 bytes with its own copy ($C146A2 in the SP-S2) and the game never runs it
 | row [I]: code that the BIOS compares byte for byte with its own copy before it starts the cartridge; the game never runs it
-dat_000EF8:
-	dc.b	0x76,0x00,0x4A,0x6D,0x0A,0x14,0x66,0x00,0x00,0x3C,0x20,0x6D,0x0A,0x04,0x3E,0x2D
-	dc.b	0x0A,0x08,0x13,0xC0,0x00,0x30,0x00,0x01,0x32,0x10,0x0C,0x01,0x00,0xFF,0x67,0x1A
-	dc.b	0x30,0x28,0x00,0x02,0xB0,0x2D,0x0A,0xCE,0x66,0x10,0x30,0x28,0x00,0x04,0xB0,0x2D
-	dc.b	0x0A,0xCF,0x66,0x06,0xB2,0x2D,0x0A,0xD0,0x67,0x08,0x50,0x88,0x51,0xCF,0xFF,0xD4
-	dc.b	0x36,0x07,0x4E,0x75,0x20,0x6D,0x0A,0x04,0x3E,0x2D,0x0A,0x08,0x32,0x10,0xE0,0x49
-	dc.b	0x0C,0x01,0x00,0xFF,0x67,0x1A,0x30,0x10,0xB0,0x2D,0x0A,0xCE,0x66,0x12,0x30,0x28
-	dc.b	0x00,0x02,0xE0,0x48,0xB0,0x2D,0x0A,0xCF,0x66,0x06,0xB2,0x2D,0x0A,0xD0,0x67,0x08
-	dc.b	0x58,0x88,0x51,0xCF,0xFF,0xD8,0x36,0x07,0x4E,0x75
+Header_SecurityCode:
+	moveq	#0x0,d3	| 000EF8
+	tst.w	(ram_108A14-A5_BASE,a5)	| 000EFA
+	bne.w	loc_000F3C	| 000EFE
+	movea.l	(ram_108A04-A5_BASE,a5),a0	| 000F02
+	move.w	(ram_108A08-A5_BASE,a5),d7	| 000F06
+loc_000F0A:
+	move.b	d0,(REG_WATCHDOG).l	| 000F0A
+	move.w	(a0),d1	| 000F10
+	cmpi.b	#0xFF,d1	| 000F12
+	beq.b	loc_000F32	| 000F16
+	move.w	0x2(a0),d0	| 000F18
+	cmp.b	(ram_108ACE-A5_BASE,a5),d0	| 000F1C
+	bne.b	loc_000F32	| 000F20
+	move.w	0x4(a0),d0	| 000F22
+	cmp.b	(ram_108ACF-A5_BASE,a5),d0	| 000F26
+	bne.b	loc_000F32	| 000F2A
+	cmp.b	(ram_108AD0-A5_BASE,a5),d1	| 000F2C
+	beq.b	loc_000F3A	| 000F30
+loc_000F32:
+	addq.l	#0x8,a0	| 000F32
+	dbra	d7,loc_000F0A	| 000F34
+	move.w	d7,d3	| 000F38
+loc_000F3A:
+	rts	| 000F3A
+loc_000F3C:
+	movea.l	(ram_108A04-A5_BASE,a5),a0	| 000F3C
+	move.w	(ram_108A08-A5_BASE,a5),d7	| 000F40
+loc_000F44:
+	move.w	(a0),d1	| 000F44
+	lsr.w	#0x8,d1	| 000F46
+	cmpi.b	#0xFF,d1	| 000F48
+	beq.b	loc_000F68	| 000F4C
+	move.w	(a0),d0	| 000F4E
+	cmp.b	(ram_108ACE-A5_BASE,a5),d0	| 000F50
+	bne.b	loc_000F68	| 000F54
+	move.w	0x2(a0),d0	| 000F56
+	lsr.w	#0x8,d0	| 000F5A
+	cmp.b	(ram_108ACF-A5_BASE,a5),d0	| 000F5C
+	bne.b	loc_000F68	| 000F60
+	cmp.b	(ram_108AD0-A5_BASE,a5),d1	| 000F62
+	beq.b	loc_000F70	| 000F66
+loc_000F68:
+	addq.l	#0x4,a0	| 000F68
+	dbra	d7,loc_000F44	| 000F6A
+	move.w	d7,d3	| 000F6E
+loc_000F70:
+	rts	| 000F70
 | PLAYER_START [C] cartridge header jump at $128: BIOS calls it when a player presses Start
 PLAYER_START:
 	lea.l	(ram_108000).l,a5	| 000F72
@@ -396,7 +436,7 @@ loc_0011D6:
 	move.b	#0x0,(RASTER_LAYER-A5_BASE,a5)	| 00124E
 	move.w	#0x0,(RASTER_KIND-A5_BASE,a5)	| 001254
 	move.w	#0xFFFF,(PALETTE_BUF-A5_BASE,a5)	| 00125A
-	move.l	#0x100B5A,(PALETTE_PTR-A5_BASE,a5)	| 001260
+	move.l	#PALETTE_BUF,(PALETTE_PTR-A5_BASE,a5)	| 001260
 	move.l	#RasterIrq_Off,(RASTER_FIRST-A5_BASE,a5)	| 001268
 	jsr	(DrawList_Clear).w	| 001270
 	clr.b	(PALEDIT2_FLAGS-A5_BASE,a5)	| 001274
@@ -1897,7 +1937,7 @@ Sound_PlayScriptPanned:
 	rts	| 002538
 | ScriptSounds [C] the sound numbers of Sound_PlayScriptPanned (code read 2026-12-22) [read in MAME, step 6]
 ScriptSounds:
-	dc.w	0x0405,0x06FF	| 00253A: subi.b #$ff, d5
+	dc.b	0x04,0x05,0x06,0xFF
 | Fade_Slow [C] screen task: 16-step palette fade (dat_050000 levels), then the routine at +$0C
 Fade_Slow:
 	move.w	#0xF,0xB8(a6)	| 00253E
@@ -2923,7 +2963,7 @@ loc_002F5A:
 	move.l	d0,(a0)+	| 002F66
 	move.l	d0,(a0)+	| 002F68
 	dbra	d1,loc_002F5A	| 002F6A
-	move.l	#0x10B66C,(DRAW_PUT-A5_BASE,a5)	| 002F6E
+	move.l	#DRAW_BUFFER,(DRAW_PUT-A5_BASE,a5)	| 002F6E
 	move.l	#0xFFFE,(DRAW_LIST_END-A5_BASE,a5)	| 002F76
 	clr.w	(DRAW_COUNT-A5_BASE,a5)	| 002F7E
 	rts	| 002F82
@@ -2976,7 +3016,7 @@ loc_00300A:
 	subq.w	#0x1,(DRAW_COUNT-A5_BASE,a5)	| 003012
 	bne.w	loc_002F98	| 003016
 loc_00301A:
-	move.l	#0x10B66C,(DRAW_PUT-A5_BASE,a5)	| 00301A
+	move.l	#DRAW_BUFFER,(DRAW_PUT-A5_BASE,a5)	| 00301A
 	move.l	#0xFFFE,(DRAW_LIST_END-A5_BASE,a5)	| 003022
 	subq.b	#0x1,(DISPLAY_BUSY-A5_BASE,a5)	| 00302A
 	clr.w	(DRAW_GHOSTS-A5_BASE,a5)	| 00302E
@@ -2995,7 +3035,7 @@ DrawList_AddGhost:
 	move.l	0x22(a6),d4	| 00304C
 	move.w	0xA(a6),d5	| 003050
 	movea.l	(DRAW_PUT-A5_BASE,a5),a3	| 003054
-	cmpa.l	#0x10D62C,a3	| 003058
+	cmpa.l	#DRAW_BUFFER_END,a3	| 003058
 	ble.b	loc_003064	| 00305E
 	moveq	#-0x1,d6	| 003060
 	rts	| 003062
@@ -6568,7 +6608,7 @@ loc_0059E4:
 	and.b	0x79(a2),d0	| 005A0E
 	andi.w	#0x4,d0	| 005A12
 	beq.w	loc_005A86	| 005A16
-	cmpa.l	#0x102D6E,a2	| 005A1A
+	cmpa.l	#P2_OBJ_END_TEST,a2	| 005A1A
 	bls.w	loc_005AA8	| 005A20
 	move.w	0x50(a1),d0	| 005A24
 	sub.w	0x50(a2),d0	| 005A28
@@ -6723,7 +6763,7 @@ loc_005C20:
 	and.b	0x79(a2),d0	| 005C32
 	andi.w	#0x4,d0	| 005C36
 	beq.b	loc_005C62	| 005C3A
-	cmpa.l	#0x102D6E,a2	| 005C3C
+	cmpa.l	#P2_OBJ_END_TEST,a2	| 005C3C
 	bls.b	loc_005C62	| 005C42
 	jsr	(Collide_TestWeaponBox,pc)	| 005C44
 	bmi.b	loc_005C62	| 005C48
@@ -7096,7 +7136,7 @@ HitSoundsBlade:
 | Player_PlayVoice [C] voice of the player who was hit (code read 2026-12-22) [ran in MAME, step 6]
 Player_PlayVoice:
 	moveq	#0x0,d0	| 00606A
-	cmpa.l	#0x102D6C,a6	| 00606C
+	cmpa.l	#P2_OBJ,a6	| 00606C
 	bhi.b	loc_006076	| 006072
 	moveq	#0x2,d0	| 006074
 loc_006076:
@@ -7548,7 +7588,7 @@ loc_00669C:
 | Player_FaceTarget [C] faces the nearest enemy, or the stick direction (code read 2026-12-22) [ran in MAME, step 6]
 Player_FaceTarget:
 	movea.l	0x90(a6),a0	| 0066A0
-	cmpa.l	#0x10D66C,a0	| 0066A4
+	cmpa.l	#SHADOW_OBJ,a0	| 0066A4
 	beq.b	Obj_FaceFromStick	| 0066AA
 	jsr	(Obj_TargetInDepth).w	| 0066AC
 	tst.w	d0	| 0066B0
@@ -7685,8 +7725,7 @@ loc_006836:
 	rts	| 006884
 | PlayerTextPos [I] fix positions of each player's status text (code read 2026-12-22)
 PlayerTextPos:
-	moveq	#0x64,d0	| 006886
-	moveq	#-0x1C,d1	| 006888
+	dc.b	0x70,0x64,0x72,0xE4
 | Player_WaitJoin [C] waits for start or the next credit (code read 2026-12-22) [ran in MAME, step 6]
 Player_WaitJoin:
 	tst.w	(SYSTEM_FLAGS-A5_BASE,a5)	| 00688A
@@ -7921,8 +7960,7 @@ PlayerScene_Pose:
 	jmp	(DrawList_Add).w	| 006BD6
 | PlayerScenePoses [I] sub-action of the pose, by form (code read 2026-12-22)
 PlayerScenePoses:
-	ori.b	#0x16,-(a1)	| 006BDA
-	ori.b	#0x14,(a1)+	| 006BDE
+	dc.b	0x00,0x21,0x00,0x16,0x00,0x19,0x00,0x14
 | PlayerScene_WalkToLeft [C] step 5: walks to X $50, then stands (code read 2026-12-22) [ran in MAME, step 6]
 PlayerScene_WalkToLeft:
 	clr.b	0xFB(a6)	| 006BE2
@@ -8206,7 +8244,9 @@ loc_006FD8:
 loc_007004:
 	add.w	d1,d1	| 007004
 	add.w	d1,d1	| 007006
+loc_007008:
 	lsl.w	#0x4,d0	| 007008
+loc_00700A:
 	add.w	d0,d1	| 00700A
 	lea.l	(dat_046798).l,a0	| 00700C
 	movea.l	(a0,d1.w),a0	| 007012
@@ -8228,6 +8268,7 @@ Player_LoseLife:
 	move.b	0x8D(a6),d0	| 007040
 	add.w	d0,d0	| 007044
 	add.w	d0,d0	| 007046
+loc_007048:
 	lea.l	(P1_SCORE-A5_BASE,a5),a0	| 007048
 	move.l	(a0,d0.w),d0	| 00704C
 	jsr	(NameEntry_Start).l	| 007050
@@ -8237,6 +8278,7 @@ Player_LoseLife:
 	bra.w	Player_HiScoreAfterDeath	| 007060
 loc_007064:
 	lea.l	(BIOS_PLAYER_MOD1-A5_BASE,a5),a0	| 007064
+loc_007068:
 	lea.l	(P1_CONTINUE_TIMER-A5_BASE,a5),a1	| 007068
 	moveq	#0x0,d1	| 00706C
 	move.b	0x8D(a6),d1	| 00706E
@@ -8263,6 +8305,7 @@ Player_ContinueStart:
 	moveq	#0x0,d5	| 0070B8
 	move.b	0x8D(a6),d5	| 0070BA
 	lea.l	(P1_CONTINUE_TIMER-A5_BASE,a5),a0	| 0070BE
+loc_0070C2:
 	move.b	(a0,d5.w),d6	| 0070C2
 	lsl.w	#0x3,d5	| 0070C6
 	movea.l	(a3,d5.w),a0	| 0070C8
@@ -8281,6 +8324,7 @@ Player_ContinueCount:
 	cmpi.b	#0x7,0xB6(a6)	| 0070F0
 	bhi.b	loc_007106	| 0070F6
 	move.b	0x7(a4),d0	| 0070F8
+loc_0070FC:
 	andi.w	#0xF0,d0	| 0070FC
 	beq.b	loc_007106	| 007100
 	clr.b	0xB7(a6)	| 007102
@@ -8355,7 +8399,9 @@ loc_0071CC:
 Player_OutWait:
 	subq.w	#0x1,0xB6(a6)	| 0071D2
 	bne.b	Player_OutIdle	| 0071D6
+loc_0071D8:
 	clr.b	0xFF(a6)	| 0071D8
+loc_0071DC:
 	moveq	#0x0,d1	| 0071DC
 	lea.l	(BIOS_PLAYER_MOD1-A5_BASE,a5),a0	| 0071DE
 	move.b	0x8D(a6),d1	| 0071E2
@@ -8378,7 +8424,9 @@ Player_ClearStatusText:
 	add.w	d0,d0	| 00720E
 	move.w	(a0,d0.w),d2	| 007210
 	moveq	#0xE,d0	| 007214
+loc_007216:
 	moveq	#0x4,d1	| 007216
+loc_007218:
 	move.w	#0x320,d3	| 007218
 	jmp	(Fix_FillRect).w	| 00721C
 | PlayerStatus_Init [C] status task of a player: face, power, lives, energy and the form-change effect (code read 2026-12-22) [ran in MAME, step 6]
@@ -8408,6 +8456,7 @@ loc_007262:
 	bcc.w	loc_0072BE	| 007272
 	move.w	#0x33,0x74(a6)	| 007276
 	move.w	#0xFFFF,0x68(a6)	| 00727C
+loc_007282:
 	clr.b	0x79(a6)	| 007282
 	clr.b	0x20(a6)	| 007286
 	move.l	#PlayerStatus_ChangeSmoke,(a6)	| 00728A
@@ -8504,6 +8553,7 @@ loc_0073B8:
 	move.b	(a1,d1.w),d1	| 0073B8
 	cmpi.w	#0x19,d1	| 0073BC
 	bgt.b	loc_0073D2	| 0073C0
+loc_0073C2:
 	moveq	#0x0,d1	| 0073C2
 	move.w	(AREA_FRAMES_W-A5_BASE,a5),d1	| 0073C4
 	andi.w	#0x20,d1	| 0073C8
@@ -9764,8 +9814,7 @@ loc_008674:
 	jmp	(Task_Kill).w	| 008674
 | VsStagePetalAnims [I] sub-actions of the petals (code read 2026-12-22)
 VsStagePetalAnims:
-	ori.b	#0x16,(a5)	| 008678
-	ori.b	#0x16,(a5)	| 00867C
+	dc.b	0x00,0x15,0x00,0x16,0x00,0x15,0x00,0x16
 | Game_Frame [C] the in-game frame routine (play and attract demo); MAME frame log
 Game_Frame:
 	clr.w	(SCROLL_PUSH-A5_BASE,a5)	| 008680
@@ -9824,7 +9873,7 @@ loc_008736:
 	bmi.b	loc_00873E	| 00873A
 	rts	| 00873C
 loc_00873E:
-	move.l	#0xC00444,(FRAME_ROUTINE-A5_BASE,a5)	| 00873E
+	move.l	#SYSTEM_RETURN,(FRAME_ROUTINE-A5_BASE,a5)	| 00873E
 	rts	| 008746
 | GameOver_Init [C] after END (and at a game over): GAME OVER text; MAME frame log
 GameOver_Init:
@@ -9879,7 +9928,7 @@ GameOver_Wait:
 	bmi.b	loc_0087F4	| 0087F0
 	rts	| 0087F2
 loc_0087F4:
-	move.l	#0xC00444,(FRAME_ROUTINE-A5_BASE,a5)	| 0087F4
+	move.l	#SYSTEM_RETURN,(FRAME_ROUTINE-A5_BASE,a5)	| 0087F4
 	rts	| 0087FC
 | Area_Watch [C] once per area: nearest enemy of each player, collisions, game over when nobody plays (code read 2026-12-22) [ran in MAME, step 6]
 Area_Watch:

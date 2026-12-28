@@ -46,7 +46,7 @@ Each stage ends with a measurable result and a status line in the README. Levels
 - [x] Size, CRC32, SHA-1 of every file: `roms.sha1` (`make roms-check`), [docs/intake.md](docs/intake.md);
       `.gitignore` covers `roms/`, `build/` and every ROM / CD file extension
 - [x] Questions settled: sizes, no P2 bank, PRG byte order (68000 order), `.SPR` byte order, FIX = S1
-- [x] CD data track extracted (`tools/ngcd_extract.py`, `make ngcd-files` checks it against
+- [x] CD data track extracted (`tools/ngcd_extract.py`, `make ngcd-check` checks it against
       `ngcd/files.csv`) and every `.SPR` tile mapped to its C ROM tile (`make spr-map`)
 - [x] Copied the SP-S2 toolchain (`tools/sp-s2/`, unmodified, commit `60864c8`) as the starting point: `romtool.py` (swap, hash, check), `trace.py`,
       `gen_source.py`, `stats.py`, `symbols.py`, `mame_coverage.sh`, `coverage.py`, `mame_inputs.lua`,
@@ -61,9 +61,9 @@ Each stage ends with a measurable result and a status line in the README. Levels
 - [x] Tracer taught the game's idioms: pointer tables, `pea` returns, the task spawner `sub_0028C2`
       (routine in `a0`), MAME addresses as roots, the `Obj_NextState` scripts (pointer at +$F2), and the
       enemy spawn table at `$0435FA`, whose 110 longs carry a type byte above a 24-bit routine address
-      (2026-12-15: it hid the area 4 boss family, dragon included, and added 4,761 instructions); the 44 tasks of the enemy-script op 3 table `dat_00E76A` (2026-12-19: 14 were untraced, among them the boss arrivals of areas 2-4, 561 instructions). 45,324<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved
-      computed jumps, 3<!--f:raw_words--> raw words, 14,734<!--f:labels--> labels; 145 spawned routines,
-      192<!--f:speculative--> speculative entries kept apart.
+      (2026-12-15: it hid the area 4 boss family, dragon included, and added 4,761 instructions); the 44 tasks of the enemy-script op 3 table `dat_00E76A` (2026-12-19: 14 were untraced, among them the boss arrivals of areas 2-4, 561 instructions). 45,341<!--f:instructions--> instructions, 0<!--f:unresolved--> unresolved
+      computed jumps, 0<!--f:raw_words--> raw words, 14,753<!--f:labels--> labels; 145 spawned routines,
+      119<!--f:speculative--> speculative entries kept apart.
 - [x] L2 observed, organic: attract, the SP-S2 bot, the varied bot (4 seeds, P2, no-continue), AES
       level select, both VS modes, memory card save and load (`coverage/`, 17<!--f:coverage_runs--> runs, 24,809<!--f:covered--> addresses, 54.7<!--f:coverage_pct--> % of the traced instructions).
 - [x] L2 observed, forced (listed apart): AES flag forced on MVS, the debug object viewer
@@ -91,7 +91,7 @@ the [King of the Monsters 2 disassembly](https://github.com/Raphael-Boichot/Neo-
    left). Next: object fields per routine family ([docs/objects.md](docs/objects.md)), checks of the I names.
 2. **Data as readable tables (L1): passes 1 and 2 done (2026-12-22).** `tools/layout.py` (ported from King
    of the Monsters 2) and `symbols/data_layout.csv`: 5,429<!--f:layout_tables--> tables, 665,105<!--f:layout_bytes--> of the
-   668,515<!--f:bytes_data--> data bytes. Pass 1: fixed rows typed by their reader (the `lea table` + read in the code, or the
+   668,463<!--f:bytes_data--> data bytes. Pass 1: fixed rows typed by their reader (the `lea table` + read in the code, or the
    words the 68000 read in the MAME runs, `build/romreads/`). Pass 2: the variable records, each with its own
    row kind: the area enemy scripts (`enemyscript`, 1 command a line, in 1<!--f:layout_enemyscript--> block for the 6 scripts),
    the Obj_NextState transition tables (16 bytes a state, 138<!--f:layout_states--> tables) with their
@@ -106,8 +106,8 @@ the [King of the Monsters 2 disassembly](https://github.com/Raphael-Boichot/Neo-
    data from `$5B6F` on comes from the dump. S1 and C: `tools/gfx.py` (same board layout as King of the
    Monsters 2) writes indexed PNG sheets and back. V: `tools/samples.py` cuts the V ROMs along
    `m1/samples.csv`, made by playing every sound command in MAME and logging the YM2610 address registers
-   (`tools/mame_sound_test.lua ADDRLOG=`): 176<!--f:samples--> samples, the gaps as pieces of their own. The M1 names
-   (98<!--f:m1_names-->, carried over by matching code) and the music format ([docs/music.md](docs/music.md)) followed on 2026-12-26. Next: play the
+   (`tools/mame_sound_test.lua SAMPLES=`): 176<!--f:samples--> samples, the gaps as pieces of their own. The M1 names
+   (107<!--f:m1_names-->, carried over by matching code) and the music format ([docs/music.md](docs/music.md)) followed on 2026-12-26. Next: play the
    tunes of the other sound program left in the ROM.
 4. **Source split into movable files (L5): done (2026-12-22).** `src/` has one file per module
    (`symbols/modules.csv`, 8<!--f:modules--> files). `make relocate` builds the program with every file after `header.s` moved,

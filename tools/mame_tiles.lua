@@ -12,9 +12,8 @@ local vaddr, vmod = 0, 1
 local scb1 = {}
 local seen = {}
 local dirty = {}
--- Tile numbers as the hardware sees them (MAME's sprite region, 6 MB = 49,152 tiles for Sengoku 2):
--- 0-16383 = first MB of C1/C2, 16384-24575 = C3/C4, 24576-32767 = empty, 32768-49151 = second MB of
--- C1/C2 (read from MAME's region :cslot1:sprites). A number in the empty part, or above, is not logged.
+-- Tile numbers as the hardware sees them (MAME's region :cslot1:sprites). TILES_IN_ROM, TILES_HOLE_LO and
+-- TILES_HOLE_HI are set from game.json by tools/mame.py; the defaults are those of King of the Monsters 2 and Sengoku 2. A number in the empty part, or above, is not logged.
 local ntiles = tonumber(os.getenv("TILES_IN_ROM") or "49152")
 local hole_lo, hole_hi = tonumber(os.getenv("TILES_HOLE_LO") or "24576"), tonumber(os.getenv("TILES_HOLE_HI") or "32767")
 local outside = 0
@@ -64,6 +63,7 @@ local function on_write(offset, data, mask)
   end
   return data
 end
+local from = tonumber(os.getenv("TILE_FROM") or "300")   -- the BIOS video RAM test writes patterns before
 TILE_TAP = nil
 local function install()
   if TILE_TAP then TILE_TAP:remove() end
@@ -74,6 +74,7 @@ install()
 if os.getenv("TILE_PERIODIC") then TILE_PER = emu.register_periodic(function() install() end) end
 WRITES = 0
 emu.register_frame_done(function()
+  if manager.machine.screens[":screen"]:frame_number() < from then dirty = {} end
   for a in pairs(dirty) do
     if scb1[a] and scb1[a + 1] then note(scb1[a], scb1[a + 1]) end
   end

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Measured counts behind the level table (README / ROADMAP).
 
-Usage: stats.py <040-p1.p1> [src_dir] [coverage_dir]
+Usage: stats.py <build/prom.mame> [src_dir] [coverage_dir]
 """
 import collections
 import glob
@@ -10,18 +10,19 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config            # noqa: E402
 import gen_source as G  # noqa: E402
 import trace as T       # noqa: E402
 
 rom = G.swap(open(sys.argv[1], 'rb').read())
 SRC_DIR = sys.argv[2] if len(sys.argv) > 2 else 'src'
 COV_DIR = sys.argv[3] if len(sys.argv) > 3 else 'coverage'
-t = T.trace(rom, T.load_hints('tools/hints.txt'))
+t = T.trace(rom, T.load_hints(config.HINTS))
 kinds, _ = T.summary(rom, t)
 
 print('L1 bytes: code %d, data %d, free %d' % tuple(kinds.count(k) for k in 'CDF'))
 spec = collections.Counter(k for _, k in t.speculative)
-print(f'   instructions {len(t.insn)}, tables {len(t.tables)}, state routines (move.l #r,(a6)) {len(t.state_ptrs)}, '
+print(f'   instructions {len(t.insn)}, tables {len(t.tables)}, state routines (state_field) {len(t.state_ptrs)}, '
       f'speculative entries {len(t.speculative)} ({", ".join(f"{k} {n}" for k, n in sorted(spec.items()))}), '
       f'conflicts {len(t.conflicts)}')
 comp = [a for a, i in t.insn.items() if i.mnemonic in ('jmp', 'jsr') and re.search(r'\(a\d|\(pc, d', i.op_str)]

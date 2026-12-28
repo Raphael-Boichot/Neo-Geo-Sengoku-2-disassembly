@@ -2,11 +2,11 @@
 """V ROM samples: cut the two ROMs along m1/samples.csv, and join the pieces back.
 
 Usage: samples.py extract ROM_DIR m1/samples.csv OUT_DIR   (one .adpcm per piece, and a .wav of each sample to listen to)
-       samples.py build   m1/samples.csv IN_DIR OUT_DIR    (the .adpcm pieces -> 040-v1.v1 and 040-v2.v2)
+       samples.py build   m1/samples.csv IN_DIR OUT_DIR    (the .adpcm pieces -> the V ROMs of game.json)
 
 The .adpcm files are the source: they hold the ROM bytes. The .wav files are only decoded copies (4-bit ADPCM loses detail, so a
 WAV encoded again would not give the same bytes).
-samples.csv (made with tools/mame_sound_test.lua ADDRLOG=): start,end in units of 256 bytes, counted through V1 then V2; codec A (ADPCM-A, 18.5 kHz) or B (ADPCM-B, `rate` in Hz, the
+samples.csv: start,end in units of 256 bytes, counted through the V ROMs in order; codec A (ADPCM-A, 18.5 kHz) or B (ADPCM-B, `rate` in Hz, the
 most used in the tunes); `inside` = the sample is a part of this larger one, so it makes no piece of its own.
 """
 import csv
@@ -15,7 +15,10 @@ import struct
 import sys
 import wave
 
-ROMS = (('040-v1.v1', 0x200000), ('040-v2.v2', 0x100000))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config    # noqa: E402
+
+ROMS = [(f, config.number(n)) for f, n in config.game('samples', 'samples.py')]
 RATE_A = 18519
 STEPS = [16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230,
          253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552]

@@ -11,7 +11,7 @@
 #   force NAME N LAST FORCE   debugger commands (mame_force.lua) from the area N state; write ROM addresses as @hex:
 #            they are shifted for the moved build. CARD=<file> puts a memory card in the slot
 #   spawn I  entry I (0-109) of EnemySpawnTable forced from that state, one frame in 10 to frame 1400
-# Needs make relocate and mame/roms (sengoku2 and neogeo sets). Output in build/reloc/cmp.
+# Needs make moved-roms and mame/roms (sengoku2 and neogeo sets). Output in build/reloc/cmp.
 R=$(cd "$(dirname "$0")/.." && pwd); W=$R/build/reloc/cmp; mkdir -p "$W"
 MODE=$1; shift
 one() {   # one NAME BUILD [env...]: a run of the build, in its own folder

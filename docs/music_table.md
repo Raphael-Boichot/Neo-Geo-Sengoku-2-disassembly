@@ -2,7 +2,7 @@
 
 Written by `tools/music.py` (`make music`) from the M1 ROM; the format is explained in [music.md](music.md). No note is copied here.
 
-"Asked by" says who requests the tune, from the 68000 program ([music_requests.csv](music_requests.csv)).
+"Asked by" says who requests the tune: from the 68000 program ([music_requests.csv](music_requests.csv)).
 The length is that of one pass, and "loops to" is the time where the tune starts again. Notes count one pass, tied notes left out.
 
 | Code | Address | Asked by | Length | Ends with | Channels | FM notes | Drum hits | ADPCM-B notes | Instruments | Samples |

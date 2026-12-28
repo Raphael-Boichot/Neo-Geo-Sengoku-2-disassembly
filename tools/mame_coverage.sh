@@ -1,5 +1,5 @@
 #!/bin/bash
-# Traced MAME run of Sengoku 2 (adapted from SP-S2): writes the unique executed addresses to coverage/NAME.txt
+# Full trace of one MAME run (slow; `mame.py cover` is the fast way): writes the unique executed addresses to coverage/NAME.txt
 # usage: tools/mame_coverage.sh NAME GAME [VAR=value ...]   (variables as in tools/mame_trace.lua)
 # MAME binary: MAME (default mame). ROMs: MAME_ROMS (default mame/roms) must hold neogeo.zip and the game set.
 # NVRAM_DIR: keep the backup RAM between runs (default: a fresh one per run).

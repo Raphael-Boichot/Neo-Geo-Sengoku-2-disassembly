@@ -1,7 +1,7 @@
 # Intake (Stage 0, 2026-12-13)
 
 What the dumps are, measured with the tools of this repository. SHA-1 of every input: `roms.sha1`
-(`make roms-check`); the CD files: `ngcd/files.csv` (`make ngcd-files`). Tags as in `ROADMAP.md`.
+(`make roms-check`); the CD files: `ngcd/files.csv` (`make ngcd-check`). Tags as in `ROADMAP.md`.
 
 ## MVS cartridge (MAME `sengoku2`)
 

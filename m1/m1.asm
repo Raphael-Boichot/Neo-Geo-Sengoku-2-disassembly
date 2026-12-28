@@ -1,4 +1,4 @@
-; Sengoku 2, sound program (040-m1.m1), Z80. Written by tools/gen_m1.py: do not edit, change m1/names.csv.
+; Sengoku 2 / Sengoku Denshou 2, sound program (040-m1.m1), Z80. Written by tools/gen_m1.py: do not edit, change m1/names.csv.
 ; "not referenced": code that nothing in the program reaches.
 	org 0
 ; Reset [C] start of the program
@@ -1605,19 +1605,19 @@ SystemCommand:
 SystemCommandTable:
 	jp loc_0CB3	; 0C3A
 	jp Cmd01_Shutdown	; 0C3D
-	jp Cmd02_StopMusic	; 0C40
+	jp Cmd02_LogoTune	; 0C40
 	jp Cmd03_Restart	; 0C43
 	jp Cmd04_AllOff	; 0C46
-	jp loc_0EBD	; 0C49
-	jp loc_0ECD	; 0C4C
-	jp loc_0EDA	; 0C4F
-	jp loc_0EE6	; 0C52
-	jp loc_0EEF	; 0C55
+	jp Cmd05_StopMusic	; 0C49
+	jp Cmd06_StopEffects	; 0C4C
+	jp Cmd07_AllowAll	; 0C4F
+	jp Cmd08_AllowMusic	; 0C52
+	jp Cmd09_AllowEffects	; 0C55
 	jp Cmd0A_Fade	; 0C58
-	jp loc_0F28	; 0C5B
-	jp loc_0F34	; 0C5E
-	jp loc_0F5E	; 0C61
-	jp loc_0F81	; 0C64
+	jp Cmd0B_VibratoBOn	; 0C5B
+	jp Cmd0C_VibratoBOff	; 0C5E
+	jp Cmd0D_ClearEffectState	; 0C61
+	jp Cmd0E_Tempo	; 0C64
 	jp Cmd0F_SsgOff	; 0C67
 	jp Cmd10_SelfTest	; 0C6A
 	jp loc_0F17	; 0C6D
@@ -1654,8 +1654,8 @@ loc_0CAA:
 	retn	; 0CB1
 loc_0CB3:
 	ret	; 0CB3
-; Cmd02_StopMusic [C] plays the internal tune $5F
-Cmd02_StopMusic:
+; Cmd02_LogoTune [C] plays tune $5F, the jingle of the NEO-GEO logo: the system ROM sends $02 for its logo screen (SP-S2, $C1802E)
+Cmd02_LogoTune:
 	di	; 0CB4
 	xor a	; 0CB5
 	ld (0fe27h),a	; 0CB6
@@ -1913,7 +1913,8 @@ Cmd04_AllOff:
 	ld (0fe35h),a	; 0EB6
 	ld (0fe34h),a	; 0EB9
 	ret	; 0EBC
-loc_0EBD:
+; Cmd05_StopMusic [C] stops the music and refuses it until $07 or $08
+Cmd05_StopMusic:
 	di	; 0EBD
 	call Fm_AllOff	; 0EBE
 	xor a	; 0EC1
@@ -1922,27 +1923,31 @@ loc_0EBD:
 	ld (0fe34h),a	; 0EC6
 	call loc_178F	; 0EC9
 	ret	; 0ECC
-loc_0ECD:
+; Cmd06_StopEffects [C] stops the effects and refuses them until $07 or $09
+Cmd06_StopEffects:
 	di	; 0ECD
 	call loc_0B69	; 0ECE
 	call Ssg_AllOff	; 0ED1
 	ld a,0ffh	; 0ED4
 	ld (0fe35h),a	; 0ED6
 	ret	; 0ED9
-loc_0EDA:
+; Cmd07_AllowAll [C] music and effects play again
+Cmd07_AllowAll:
 	di	; 0EDA
 	call loc_177A	; 0EDB
 	xor a	; 0EDE
 	ld (0fe34h),a	; 0EDF
 	ld (0fe35h),a	; 0EE2
 	ret	; 0EE5
-loc_0EE6:
+; Cmd08_AllowMusic [C]
+Cmd08_AllowMusic:
 	di	; 0EE6
 	xor a	; 0EE7
 	ld (0fe34h),a	; 0EE8
 	call loc_177A	; 0EEB
 	ret	; 0EEE
-loc_0EEF:
+; Cmd09_AllowEffects [C]
+Cmd09_AllowEffects:
 	di	; 0EEF
 	xor a	; 0EF0
 	ld (0fe35h),a	; 0EF1
@@ -1970,7 +1975,8 @@ loc_0F17:
 	and 0c7h	; 0F22
 	ld (iy+0),a	; 0F24
 	ret	; 0F27
-loc_0F28:
+; Cmd0B_VibratoBOn [I] same flag as Music4C_VibratoBOn
+Cmd0B_VibratoBOn:
 	ld a,001h	; 0F28
 	ld (0fc36h),a	; 0F2A
 	ret	; 0F2D
@@ -1978,7 +1984,8 @@ loc_0F2E:
 	ld a,001h	; 0F2E
 	ld (0fc37h),a	; 0F30
 	ret	; 0F33
-loc_0F34:
+; Cmd0C_VibratoBOff [I]
+Cmd0C_VibratoBOff:
 	xor a	; 0F34
 	ld (0fc36h),a	; 0F35
 	ret	; 0F38
@@ -2002,7 +2009,8 @@ loc_0F3E:
 	ld a,003h	; 0F58 not referenced
 	ld (0fe29h),a	; 0F5A not referenced
 	ret	; 0F5D not referenced
-loc_0F5E:
+; Cmd0D_ClearEffectState [I] clears the state of the effect channels
+Cmd0D_ClearEffectState:
 	di	; 0F5E
 	ld hl,0fc0ah	; 0F5F
 	ld (hl),000h	; 0F62
@@ -2023,7 +2031,8 @@ Cmd0F_SsgOff:
 	ld (0fe1ch),a	; 0F7A
 	call Ssg_AllOff	; 0F7D
 	ret	; 0F80
-loc_0F81:
+; Cmd0E_Tempo [C] next byte = tempo of the music
+Cmd0E_Tempo:
 	call Queue_WaitByte	; 0F81
 	or a	; 0F84
 	jp z,loc_01D7	; 0F85

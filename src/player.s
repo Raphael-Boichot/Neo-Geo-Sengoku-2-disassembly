@@ -3161,10 +3161,7 @@ loc_00D856:
 	jmp	(Task_Kill).w	| 00D856
 | TenguPower2TrailFrames [I] which trail images are shown, by frame (code read 2026-12-22)
 TenguPower2TrailFrames:
-	btst.l	d0,d6	| 00D85A
-	btst.l	d1,d6	| 00D85C
-	btst.l	d3,d5	| 00D85E
-	btst.l	d7,d4	| 00D860
+	dc.b	0x01,0x06,0x03,0x06,0x07,0x05,0x0F,0x04
 | TenguReturn_Init [C] thrown object that comes back (code read 2026-12-22) [ran in MAME, step 6]
 TenguReturn_Init:
 	movea.l	0x94(a6),a4	| 00D862
@@ -4422,12 +4419,10 @@ loc_00E9D2:
 	jmp	(Task_Kill).w	| 00E9D2
 | RideLeafAnimsA [I] sub-actions (code read 2026-12-22)
 RideLeafAnimsA:
-	ori.b	#0x14,(a2)	| 00E9D6
-	ori.b	#0x13,(a2)	| 00E9DA
+	dc.b	0x00,0x12,0x00,0x14,0x00,0x12,0x00,0x13
 | RideLeafAnimsB [I] sub-actions (code read 2026-12-22)
 RideLeafAnimsB:
-	ori.b	#0x16,(a5)	| 00E9DE
-	ori.b	#0x16,(a5)	| 00E9E2
+	dc.b	0x00,0x15,0x00,0x16,0x00,0x15,0x00,0x16
 | Event08_AreaExit [C] end of an area: walks the players off (code read 2026-12-22) [ran in MAME, step 6]
 Event08_AreaExit:
 	move.w	#0x5,(SCENE_STEP-A5_BASE,a5)	| 00E9E6
